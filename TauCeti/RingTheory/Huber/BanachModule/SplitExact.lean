@@ -7,6 +7,9 @@ module
 
 public import Mathlib.Algebra.Exact.Basic
 public import TauCeti.RingTheory.Huber.BanachModule.CompletedTensor
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Split exactness of completed module tensor products
@@ -16,13 +19,14 @@ No completeness, separation or lattice assumptions on the factors are needed:
 the assertions follow from the completed tensor product's continuous bilinear universal
 property. The splitting maps must be continuous; algebraic splittings alone do not suffice.
 
-`TauCeti.Huber.BanachModule.CompletedTensor.exact_of_split` proves middle exactness from a
+{forward}`TauCeti.Huber.BanachModule.CompletedTensor.exact_of_split` proves middle exactness from a
 continuous splitting identity. Retractions and sections remain retractions and sections by
-`map_comp` and `map_id`, so a topologically split short exact sequence remains such after
-completed tensoring.
+{forward}`TauCeti.Huber.BanachModule.CompletedTensor.map_comp` and
+{forward}`TauCeti.Huber.BanachModule.CompletedTensor.map_id`, so a topologically split short exact
+sequence remains such after completed tensoring.
 
 For Banach modules this is the split case of the tensor exactness discussed in Kedlaya–Liu,
-*Relative p-adic Hodge theory: Foundations*, §2.2, Lemma 2.2.9. Here the tensor product is
+_Relative p-adic Hodge theory: Foundations_, §2.2, Lemma 2.2.9. Here the tensor product is
 formed with the tensor topology, without choosing norms.
 -/
 
@@ -40,10 +44,10 @@ variable {A : Type*} [CommRing A] [TopologicalSpace A] [IsTopologicalRing A]
 
 /-- Completed tensoring preserves the exactness of a continuously split pair.
 
-The equation `i ∘ r + s ∘ p = id` supplies a preimage of every element of the kernel,
-including elements only present after completion. If `r ∘ i = id` and `p ∘ s = id` as well,
-`map_comp` and `map_id` preserve these equations, giving a topologically split short exact
-sequence, not just middle exactness. -/
+The equation $`i \circ r + s \circ p = id` supplies a preimage of every element of the kernel,
+including elements only present after completion. If $`r \circ i = id` and $`p \circ s = id` as
+well, {name}`map_comp` and {name}`map_id` preserve these equations, giving a topologically split
+short exact sequence, not just middle exactness. -/
 theorem exact_of_split
     {i : U →L[A] V} {p : V →L[A] Q} (r : V →L[A] U) (s : Q →L[A] V)
     (hpi : p.comp i = 0) (hsplit : ∀ v, i (r v) + s (p v) = v) :

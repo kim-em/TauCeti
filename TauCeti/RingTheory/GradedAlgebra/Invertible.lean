@@ -8,22 +8,26 @@ module
 public import Mathlib.Algebra.GradedMonoid
 public import Mathlib.RingTheory.PicardGroup
 import TauCeti.RingTheory.GradedAlgebra.MulEquiv
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Invertible pieces of a graded algebra
 
-Let `A` be an algebra over `R`, graded by a group `G`, with `R` as its piece of degree zero. If
-`1 = ∑ j, e j * f j` for finitely many `e j` of degree `g` and `f j` of degree `-g`, then the piece
-of degree `g` is an invertible `R`-module. In particular, it is finite and projective. It need not
-be free: the finite sum replaces a single unit of degree `g`.
+Let $`A` be an algebra over $`R`, graded by a group $`G`, with $`R` as its piece of degree zero. If
+$`1 = \sum_j e(j) \cdot f(j)` for finitely many $`e(j)` of degree $`g` and $`f(j)` of degree $`-g`,
+then the piece of degree $`g` is an invertible $`R`-module. In particular, it is finite and
+projective. It need not be free: the finite sum replaces a single unit of degree $`g`.
 
 ## Main results
 
-* `TauCeti.invertible_graded_of_sum_mul_eq_one`: the piece of degree `g` is an invertible module.
+* {forward}`TauCeti.invertible_graded_of_sum_mul_eq_one`: the piece of degree $`g` is an invertible
+  module.
 
 ## References
 
-* S. Garoufalidis, P. Scholze, C. Wheeler, D. Zagier, *The Habiro ring of a number field*,
+* S. Garoufalidis, P. Scholze, C. Wheeler, D. Zagier, _The Habiro ring of a number field_,
   Theorem 2.
 -/
 
@@ -31,9 +35,10 @@ public section
 
 namespace TauCeti
 
-/-- Let `𝒜` be a grading of an `R`-algebra `A` by a group, such that `algebraMap R A` is injective
-and `𝒜 0` is contained in the image of `R`. If `∑ j, e j * f j = 1` for elements `e j` of degree `g`
-and `f j` of degree `-g`, then `𝒜 g` is an invertible `R`-module. -/
+/-- Let {lean}`𝒜` be a grading of an {lean}`R`-algebra {lean}`A` by a group, such that
+{lean}`algebraMap R A` is injective and {lean}`𝒜 0` is contained in the image of {lean}`R`. If
+{lean}`∑ j, (e j : A) * f j = 1` for elements $`e(j)` of degree {lean}`g` and $`f(j)` of degree
+$`-g`, then {lean}`𝒜 g` is an invertible {lean}`R`-module. -/
 theorem invertible_graded_of_sum_mul_eq_one {R A G : Type*} [CommSemiring R] [Semiring A]
     [Algebra R A] [AddGroup G] (𝒜 : G → Submodule R A) [SetLike.GradedMonoid 𝒜]
     (hinj : Function.Injective (algebraMap R A)) (h₀ : 𝒜 0 ≤ 1) {κ : Type*} [Fintype κ] {g : G}

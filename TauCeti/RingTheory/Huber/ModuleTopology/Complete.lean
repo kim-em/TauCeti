@@ -9,42 +9,51 @@ public import TauCeti.RingTheory.Huber.ModuleTopology.Basic
 
 import Mathlib.RingTheory.AdicCompletion.Noetherian
 import TauCeti.RingTheory.Finiteness.Tower
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Separatedness and closed submodules of finite modules over a Huber ring
 
-Let `A` be a complete Hausdorff Huber ring with a pair of definition `(A₀, I)` such that `A₀` is
-noetherian, and let `M` be a finitely generated `A`-module with its natural topology
-(`IsModuleTopology A M`). This file proves that `M` is Hausdorff and that every `A`-submodule of
-`M` is closed (Huber, *A generalization of formal schemes and rigid analytic varieties*,
-Lemma 2.3(ii)).
+Let $`A` be a complete Hausdorff Huber ring with a pair of definition $`(A_0, I)` such that $`A_0`
+is noetherian, and let $`M` be a finitely generated $`A`-module with its natural topology
+({name}`IsModuleTopology` on $`M`). This file proves that $`M` is Hausdorff and that every
+$`A`-submodule of $`M` is closed (Huber, _A generalization of formal schemes and rigid analytic
+varieties_, Lemma 2.3(ii)).
 
-The ring of definition of a complete Hausdorff Huber ring is `I`-adically complete
-(`TauCeti.Huber.PairOfDefinition.isAdicComplete_idealOfDefinition`). When `A₀` is noetherian,
-every finitely generated `A₀`-submodule `M₀ ⊆ M` is therefore `I`-adically complete, by
-`IsAdicComplete.of_finite`, and in particular `I`-adically separated. If `M₀` spans `M` over `A`,
-the submodules `Iⁿ • M₀` form a neighbourhood basis of `0` in `M`, so this separatedness makes
-`M` Hausdorff; applied to `M ⧸ N`, it makes every submodule `N` closed. Completeness of `M`
-itself needs no noetherian hypothesis: it holds over any complete first-countable ring, by
-`IsOpenQuotientMap.completeSpace` (see `TauCeti.completeSpace_moduleTopology`).
+The ring of definition of a complete Hausdorff Huber ring is $`I`-adically complete
+({name}`TauCeti.Huber.PairOfDefinition.isAdicComplete_idealOfDefinition`). When $`A_0` is
+noetherian, every finitely generated $`A_0`-submodule $`M_0 \subseteq M` is therefore $`I`-adically
+complete, by {name (scope := "TauCeti.RingTheory.AdicCompletion.Finite")}`IsAdicComplete.of_finite`,
+and in particular $`I`-adically separated. If $`M_0` spans $`M` over $`A`, the submodules
+$`I^n \cdot M_0` form a neighbourhood basis of $`0` in $`M`, so this separatedness makes $`M`
+Hausdorff; applied to $`M / N`, it makes every submodule $`N` closed. Completeness of $`M` itself
+needs no noetherian hypothesis: it holds over any complete first-countable ring, by
+{name (scope := "TauCeti.Topology.Algebra.Module.Finite")}`IsOpenQuotientMap.completeSpace` (see
+{name (scope := "TauCeti.Topology.Algebra.Module.Finite")}`TauCeti.completeSpace_moduleTopology`).
 
-These are the facts about finite modules that Huber's sheafiness theorem for rings with a
-noetherian ring of definition uses, alongside the strictness of linear maps
-(`TauCeti.Huber.PairOfDefinition.isStrictMap_of_isNoetherianRing`). For complete noetherian Tate
-rings the corresponding statements are `TauCeti.Huber.IsTateRing.t2Space_moduleTopology` and
-`TauCeti.Huber.isClosed_of_isNoetherian`; here `A` need not be Tate.
+These are the facts about finite modules that Huber's sheafiness theorem for rings with a noetherian
+ring of definition uses, alongside the strictness of linear maps
+({name (scope := "TauCeti.RingTheory.Huber.ModuleTopology.Strict")}`TauCeti.Huber.PairOfDefinition.isStrictMap_of_isNoetherianRing`).
+For complete noetherian Tate rings the corresponding statements are
+{name (scope := "TauCeti.RingTheory.Huber.FiniteModuleTopology")}`TauCeti.Huber.IsTateRing.t2Space_moduleTopology`
+and
+{name (scope := "TauCeti.RingTheory.Huber.ClosedSubmodule")}`TauCeti.Huber.isClosed_of_isNoetherian`;
+here $`A` need not be Tate.
 
 ## Main results
 
-* `TauCeti.Huber.PairOfDefinition.t2Space_of_isNoetherianRing`: a finite module is Hausdorff.
-* `TauCeti.Huber.PairOfDefinition.isClosed_of_isNoetherianRing`: every submodule of a finite
-  module is closed.
+* {forward}`TauCeti.Huber.PairOfDefinition.t2Space_of_isNoetherianRing`: a finite module is
+  Hausdorff.
+* {forward}`TauCeti.Huber.PairOfDefinition.isClosed_of_isNoetherianRing`: every submodule of a
+  finite module is closed.
 
 ## References
 
-* R. Huber, *A generalization of formal schemes and rigid analytic varieties*, Math. Z. 217
+* R. Huber, _A generalization of formal schemes and rigid analytic varieties_, Math. Z. 217
   (1994), §2, Lemma 2.3(ii) and its proof.
-* A. Grothendieck, J. Dieudonné, *Éléments de géométrie algébrique I*, Chapitre 0, (7.3.6).
+* A. Grothendieck, J. Dieudonné, _Éléments de géométrie algébrique I_, Chapitre 0, (7.3.6).
 -/
 
 public section
@@ -62,9 +71,9 @@ section Complete
 variable [UniformSpace A] [IsUniformAddGroup A] [CompleteSpace A] [T0Space A] [IsTopologicalRing A]
   [Module.Finite A M] [TopologicalSpace M] [IsModuleTopology A M]
 
-/-- **Finite modules over a complete Huber ring with a noetherian ring of definition are
-Hausdorff** (Huber, Lemma 2.3(ii)). If `A` is complete and Hausdorff with a noetherian ring of
-definition, every finite `A`-module is Hausdorff in its natural topology. -/
+/-- *Finite modules over a complete Huber ring with a noetherian ring of definition are
+Hausdorff* (Huber, Lemma 2.3(ii)). If {lean}`A` is complete and Hausdorff with a noetherian ring of
+definition, every finite {lean}`A`-module is Hausdorff in its natural topology. -/
 theorem t2Space_of_isNoetherianRing (P : PairOfDefinition A)
     [IsNoetherianRing P.ringOfDefinition] : T2Space M := by
   have := IsModuleTopology.isTopologicalAddGroup A M
@@ -82,9 +91,10 @@ theorem t2Space_of_isNoetherianRing (P : PairOfDefinition A)
   rw [SModEq.zero, Submodule.mem_smul_top_iff]
   exact hmem n
 
-/-- **Submodules of finite modules over a complete Huber ring with a noetherian ring of definition
-are closed** (Huber, Lemma 2.3(ii)). If `A` is complete and Hausdorff with a noetherian ring of
-definition, every `A`-submodule of a finite `A`-module is closed in its natural topology. -/
+/-- *Submodules of finite modules over a complete Huber ring with a noetherian ring of definition
+are closed* (Huber, Lemma 2.3(ii)). If {lean}`A` is complete and Hausdorff with a noetherian ring of
+definition, every {lean}`A`-submodule of a finite {lean}`A`-module is closed in its natural
+topology. -/
 theorem isClosed_of_isNoetherianRing (P : PairOfDefinition A)
     [IsNoetherianRing P.ringOfDefinition] (N : Submodule A M) : IsClosed (N : Set M) := by
   -- The quotient `M ⧸ N` is a finite module, hence Hausdorff, and `N` is the kernel of `M → M ⧸ N`.

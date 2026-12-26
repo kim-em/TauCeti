@@ -8,33 +8,39 @@ module
 public import Mathlib.LinearAlgebra.Matrix.Unique
 public import TauCeti.RingTheory.GeneralizedMatrixAlgebra.Basic
 public import TauCeti.RingTheory.Idempotents.Matrix
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # The matrix algebra as a generalized matrix algebra with scalar blocks
 
-The matrix algebra `Mₙ(A)` over a commutative semiring `A` carries GMA data with one block of size
-one for each index: the block idempotents are the diagonal matrix units `Eᵢᵢ`, and each corner
-`A Eᵢᵢ` is identified with `M₁(A)` through its `(i, i)` entry. The trace of these GMA data is the
-matrix trace, the entry module `A_{ij}` is the line `A Eᵢⱼ`, and the scalar pairing multiplies
-coefficients: `φ(a Eᵢⱼ, b Eⱼᵢ) = ab`. This is the basic example of a generalized matrix algebra, in
-which every entry module is free of rank one.
+The matrix algebra $`M_n(A)` over a commutative semiring $`A` carries GMA data with one block of
+size one for each index: the block idempotents are the diagonal matrix units $`E_{ii}`, and each
+corner $`A E_{ii}` is identified with $`M_1(A)` through its $`(i, i)` entry. The trace of these GMA
+data is the matrix trace, the entry module $`A_{ij}` is the line $`A E_{ij}`, and the scalar pairing
+multiplies coefficients: $`\varphi(a E_{ij}, b E_{ji}) = ab`. This is the basic example of a
+generalized matrix algebra, in which every entry module is free of rank one.
 
 ## Main definitions
 
-* `Matrix.scalarGMAData`: the GMA data on `Mₙ(A)` with scalar blocks.
+* {forward}`Matrix.scalarGMAData`: the GMA data on $`M_n(A)` with scalar blocks.
 
 ## Main results
 
-* `Matrix.cornerEquiv_scalarGMAData_apply`: its corner isomorphisms read off the diagonal entry.
-* `Matrix.trace_scalarGMAData`: its trace is the matrix trace.
-* `Matrix.primitiveIdempotent_scalarGMAData`: its block idempotents `Eᵢ` are the `Eᵢᵢ`.
-* `Matrix.mem_entry_scalarGMAData_iff`: its entry module `A_{ij}` consists of the multiples of
-  `Eᵢⱼ`.
-* `Matrix.pairing_scalarGMAData`: its scalar pairing is `φ(a Eᵢⱼ, b Eⱼᵢ) = ab`.
+* {forward}`Matrix.cornerEquiv_scalarGMAData_apply`: its corner isomorphisms read off the diagonal
+  entry.
+* {forward}`Matrix.trace_scalarGMAData`: its trace is the matrix trace.
+* {forward}`Matrix.primitiveIdempotent_scalarGMAData`: its block idempotents $`E_i` are the
+  $`E_{ii}`.
+* {forward}`Matrix.mem_entry_scalarGMAData_iff`: its entry module $`A_{ij}` consists of the
+  multiples of $`E_{ij}`.
+* {forward}`Matrix.pairing_scalarGMAData`: its scalar pairing is
+  $`\varphi(a E_{ij}, b E_{ji}) = ab`.
 
 ## References
 
-* J. Bellaïche, G. Chenevier, *Families of Galois representations and Selmer groups*,
+* J. Bellaïche, G. Chenevier, _Families of Galois representations and Selmer groups_,
   Astérisque 324 (2009), §1.3.
 -/
 
@@ -44,8 +50,9 @@ namespace Matrix
 
 variable (A n : Type*) [CommSemiring A] [Fintype n] [DecidableEq n]
 
-/-- The identification of the corner of `Eᵢᵢ` in `Mₙ(A)` with `M₁(A)`, through the `(i, i)`
-entry followed by Mathlib's `Matrix.uniqueRingEquiv`, upgraded to an `A`-algebra isomorphism. -/
+/-- The identification of the corner of $`E_{ii}` in $`M_n(A)` with $`M_1(A)`, through the $`(i, i)`
+entry followed by Mathlib's {name}`Matrix.uniqueRingEquiv`, upgraded to an {lean}`A`-algebra
+isomorphism. -/
 private def scalarCornerEquiv (i : n) :
     (isIdempotentElem_single_one (α := A) i).Corner ≃ₐ[A] Matrix (Fin 1) (Fin 1) A :=
   (cornerSingleOneAlgEquiv A i).trans <| AlgEquiv.ofCommutes (e := uniqueRingEquiv.symm) fun a ↦ by
@@ -57,9 +64,10 @@ private def scalarCornerEquiv (i : n) :
     -- definitionally, and `exact` applies the lemma across them.
     exact (congrFun₂ (uniqueRingEquiv_symm_apply _) l l).trans (of_apply _ l l)
 
-/-- `scalarCornerEquiv` sends an element of the corner of `Eᵢᵢ` to the `1 × 1` matrix of its
-`(i, i)` entry. The last step is `uniqueRingEquiv_symm_apply`, applied across the two
-definitionally equal instance paths on `Fin 1` explained in `scalarCornerEquiv`. -/
+/-- {name}`scalarCornerEquiv` sends an element of the corner of $`E_{ii}` to the $`1 \times 1`
+matrix of its $`(i, i)` entry. The last step is {name}`uniqueRingEquiv_symm_apply`, applied across
+the two definitionally equal instance paths on {lean}`Fin 1` explained in {name}`scalarCornerEquiv`.
+-/
 private theorem scalarCornerEquiv_apply (i : n)
     (x : (isIdempotentElem_single_one (α := A) i).Corner) :
     scalarCornerEquiv A n i x = of fun _ _ ↦ x.val i i := by
@@ -84,9 +92,9 @@ private theorem sum_trace_scalarCornerEquiv_compress (x : Matrix n n A) :
       x.trace := by
   simp_rw [trace_scalarCornerEquiv_compress, Matrix.trace, diag_apply]
 
-/-- The **GMA data with scalar blocks** on the matrix algebra `Mₙ(A)`: one block of size one for
-each index `i`, with block idempotent the diagonal matrix unit `Eᵢᵢ` and corner `A Eᵢᵢ ≃ M₁(A)`
-given by the `(i, i)` entry. -/
+/-- The *GMA data with scalar blocks* on the matrix algebra $`M_n(A)`: one block of size one for
+each index $`i`, with block idempotent the diagonal matrix unit $`E_{ii}` and corner
+$`A E_{ii} \simeq M_1(A)` given by the $`(i, i)` entry. -/
 def scalarGMAData : TauCeti.GMAData A (Matrix n n A) fun _ : n ↦ 1 where
   idempotent i := single i i 1
   completeOrthogonalIdempotents := completeOrthogonalIdempotents_single_one
@@ -101,21 +109,21 @@ variable {A n}
 theorem idempotent_scalarGMAData (i : n) : (scalarGMAData A n).idempotent i = single i i 1 :=
   (rfl)
 
-/-- The corner isomorphism `ψᵢ` of the scalar-block GMA data reads off the `(i, i)` entry. -/
+/-- The corner isomorphism $`\psi_i` of the scalar-block GMA data reads off the $`(i, i)` entry. -/
 @[simp]
 theorem cornerEquiv_scalarGMAData_apply (i : n)
     (x : ((scalarGMAData A n).isIdempotentElem_idempotent i).Corner) :
     (scalarGMAData A n).cornerEquiv i x = of fun _ _ ↦ x.val i i :=
   scalarCornerEquiv_apply A n i x
 
-/-- The inverse of the corner isomorphism `ψᵢ` of the scalar-block GMA data sends a `1 × 1` matrix
-`(a)` to `a Eᵢᵢ`. -/
+/-- The inverse of the corner isomorphism $`\psi_i` of the scalar-block GMA data sends a
+$`1 \times 1` matrix $`(a)` to $`a E_{ii}`. -/
 @[simp]
 theorem val_cornerEquiv_scalarGMAData_symm_apply (i : n) (M : Matrix (Fin 1) (Fin 1) A) :
     (((scalarGMAData A n).cornerEquiv i).symm M).val = single i i (M 0 0) :=
   val_scalarCornerEquiv_symm_apply A n i M
 
-/-- **The trace of the scalar-block GMA data is the matrix trace.** -/
+/-- *The trace of the scalar-block GMA data is the matrix trace.* -/
 @[simp]
 theorem trace_scalarGMAData (x : Matrix n n A) : (scalarGMAData A n).trace x = x.trace := by
   rw [TauCeti.GMAData.trace_apply]
@@ -131,14 +139,14 @@ theorem matrixUnit_scalarGMAData (i : n) (k l : Fin 1) :
   rw [TauCeti.GMAData.matrixUnit_def, h, map_one, IsIdempotentElem.Corner.val_one,
     idempotent_scalarGMAData]
 
-/-- The block idempotents `Eᵢ` of the scalar-block GMA data are the diagonal matrix units. -/
+/-- The block idempotents $`E_i` of the scalar-block GMA data are the diagonal matrix units. -/
 @[simp]
 theorem primitiveIdempotent_scalarGMAData (i : n) :
     (scalarGMAData A n).primitiveIdempotent i = single i i 1 := by
   rw [TauCeti.GMAData.primitiveIdempotent_def, matrixUnit_scalarGMAData]
 
-/-- **The entry modules of the scalar-block GMA data are the lines `A Eᵢⱼ`**: a matrix lies in
-`A_{ij}` exactly when it is supported on the entry `(i, j)`. -/
+/-- *The entry modules of the scalar-block GMA data are the lines $`A E_{ij}`*: a matrix lies in
+$`A_{ij}` exactly when it is supported on the entry $`(i, j)`. -/
 theorem mem_entry_scalarGMAData_iff {i j : n} {x : Matrix n n A} :
     x ∈ (scalarGMAData A n).entry i j ↔ single i j (x i j) = x := by
   rw [TauCeti.GMAData.mem_entry_iff, primitiveIdempotent_scalarGMAData,
@@ -148,8 +156,8 @@ theorem single_mem_entry_scalarGMAData (i j : n) (a : A) :
     single i j a ∈ (scalarGMAData A n).entry i j := by
   rw [mem_entry_scalarGMAData_iff, single_apply_same]
 
-/-- **The scalar pairing of the scalar-block GMA data multiplies coefficients**:
-`φ(a Eᵢⱼ, b Eⱼᵢ) = ab`. -/
+/-- *The scalar pairing of the scalar-block GMA data multiplies coefficients*:
+$`\varphi(a E_{ij}, b E_{ji}) = ab`. -/
 theorem pairing_scalarGMAData (i j : n) (a b : A) :
     (scalarGMAData A n).pairing i j ⟨single i j a, single_mem_entry_scalarGMAData i j a⟩
       ⟨single j i b, single_mem_entry_scalarGMAData j i b⟩ = a * b := by

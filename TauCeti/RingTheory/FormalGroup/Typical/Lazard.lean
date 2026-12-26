@@ -10,45 +10,61 @@ public import TauCeti.RingTheory.FormalGroup.LazardRing.Localization
 public import TauCeti.RingTheory.FormalGroup.Typical
 public import TauCeti.RingTheory.GradedAlgebra.Localization
 import TauCeti.RingTheory.GradedAlgebra.Basic
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
-# Quillen's `p`-typicalization idempotent on the localized Lazard ring
+# Quillen's $`p`-typicalization idempotent on the localized Lazard ring
 
-Let `L = TauCeti.LazardRing`, let `p` be a prime, and let `S` be any localization of `L` at
-`TauCeti.LazardRing.coprimeSubmonoid p` (`L_{(p)} = L ⊗ ℤ_{(p)}`). Every prime `q ≠ p` is a unit in
-`S`, so the base change `F_S` of the universal formal group law admits Cartier–Quillen's canonical
-`p`-typicalization `F_S.pTypicalFormalGroup p _`, classified by **Quillen's `p`-typicalization
-idempotent** `TauCeti.LazardRing.typicalIdempotent p S : S →+* S`. Precomposing a classifying map
-with `e_p` classifies the canonical `p`-typicalization, so `f ∘ e_p = f` iff the classified law is
-`p`-typical and `e_p ∘ e_p = e_p`. Restricting `F_S` along `(typicalIdempotent p S).rangeRestrict`
-yields the universal `p`-typical formal group law `TauCeti.LazardRing.typicalFormalGroup p S` over
-`(typicalIdempotent p S).range` (`TauCeti.LazardRing.typicalLocalizedLift`). The canonical
-coordinate `F_S.pTypicalCoordinate p _` gives
-`TauCeti.LazardRing.typicalCoordinateHom : L[b₁, b₂, …] →+* S` intertwining `η_L` with
-`algebraMap L S` and `η_R` with `e_p ∘ algebraMap L S`, and `e_p` preserves compatible
-`ℕ`-gradings on `S`.
+Let {forward_lean}`L = TauCeti.LazardRing`, let $`p` be a prime, and let $`S` be any localization of
+$`L` at {forward_lean}`TauCeti.LazardRing.coprimeSubmonoid p`
+($`L_{(p)} = L \otimes \mathbb{Z}_{(p)}`). Every prime $`q \ne p` is a unit in $`S`, so the base
+change $`F_S` of the universal formal group law admits Cartier–Quillen's canonical
+$`p`-typicalization {name}`FormalGroup.pTypicalFormalGroup` of $`F_S` at $`p`, classified by
+*Quillen's $`p`-typicalization idempotent* {forward}`TauCeti.LazardRing.typicalIdempotent`
+applied to $`p` and $`S`, a ring endomorphism of $`S`. Precomposing a classifying map with
+$`e_p` classifies the canonical
+$`p`-typicalization, so $`f \circ e_p = f` iff the classified law is $`p`-typical and
+$`e_p \circ e_p = e_p`. Restricting $`F_S` along {name}`RingHom.rangeRestrict` of
+{forward}`TauCeti.LazardRing.typicalIdempotent` (at $`p` and $`S`) yields the universal $`p`-typical
+formal group law {forward}`TauCeti.LazardRing.typicalFormalGroup` at $`p` and $`S` over
+{name}`RingHom.range` of {forward}`TauCeti.LazardRing.typicalIdempotent` (at $`p` and $`S`)
+({forward}`TauCeti.LazardRing.typicalLocalizedLift`). The canonical coordinate
+{name}`FormalGroup.pTypicalCoordinate` of $`F_S` at $`p` gives the ring homomorphism
+{forward}`TauCeti.LazardRing.typicalCoordinateHom` from $`L[b_1, b_2, \ldots]` to $`S`
+intertwining $`\eta_L` with {name}`algebraMap` from $`L` to $`S` and $`\eta_R` with
+$`e_p \circ \operatorname{algebraMap}(L, S)`, and $`e_p` preserves compatible $`\mathbb{N}`-gradings
+on $`S`.
 
 ## Main definitions and results
 
-* `TauCeti.LazardRing.typicalIdempotent`, `TauCeti.LazardRing.localizedLift_comp_typicalIdempotent`,
-  `TauCeti.LazardRing.comp_typicalIdempotent_eq_self_iff`,
-  `TauCeti.LazardRing.typicalIdempotent_comp_typicalIdempotent`: Quillen's idempotent `e_p`.
-* `TauCeti.LazardRing.typicalFormalGroup`, `TauCeti.LazardRing.typicalLocalizedLift`: the universal
-  `p`-typical formal group law over `(typicalIdempotent p S).range` and its universal property.
-* `TauCeti.LazardRing.typicalCoordinateHom`, `TauCeti.LazardRing.typicalCoordinateHom_comp_C`,
-  `TauCeti.LazardRing.map_typicalCoordinateHom_universalStrictCoordinate`,
-  `TauCeti.LazardRing.typicalCoordinateHom_comp_rightUnit`: compatibility with `(L, L[b₁, b₂, …])`.
-* `TauCeti.LazardRing.typicalIdempotent_mem_graded`, `TauCeti.LazardRing.gradedTypicalIdempotent`:
-  grading preservation and graded endomorphism packaging.
+* {forward}`TauCeti.LazardRing.typicalIdempotent`,
+  {forward}`TauCeti.LazardRing.localizedLift_comp_typicalIdempotent`,
+  {forward}`TauCeti.LazardRing.comp_typicalIdempotent_eq_self_iff`,
+  {forward}`TauCeti.LazardRing.typicalIdempotent_comp_typicalIdempotent`: Quillen's idempotent
+  $`e_p`.
+* {forward}`TauCeti.LazardRing.typicalFormalGroup`,
+  {forward}`TauCeti.LazardRing.typicalLocalizedLift`: the universal $`p`-typical formal group law
+  over {name}`RingHom.range` of {forward}`TauCeti.LazardRing.typicalIdempotent` (at $`p` and
+  $`S`) and its universal property.
+* {forward}`TauCeti.LazardRing.typicalCoordinateHom`,
+  {forward}`TauCeti.LazardRing.typicalCoordinateHom_comp_C`,
+  {forward}`TauCeti.LazardRing.map_typicalCoordinateHom_universalStrictCoordinate`,
+  {forward}`TauCeti.LazardRing.typicalCoordinateHom_comp_rightUnit`: compatibility with
+  $`(L, L[b_1, b_2, \ldots])`.
+* {forward}`TauCeti.LazardRing.typicalIdempotent_mem_graded`,
+  {forward}`TauCeti.LazardRing.gradedTypicalIdempotent`: grading preservation and graded
+  endomorphism packaging.
 
 ## References
 
-* P. Cartier, *Modules associés à un groupe formel commutatif. Courbes typiques*, C. R. Acad. Sci.
+* P. Cartier, _Modules associés à un groupe formel commutatif. Courbes typiques_, C. R. Acad. Sci.
   Paris Sér. A-B 265 (1967), A129–A132.
-* D. Quillen, *On the formal group laws of unoriented and complex cobordism theory*, Bull. Amer.
+* D. Quillen, _On the formal group laws of unoriented and complex cobordism theory_, Bull. Amer.
   Math. Soc. 75 (1969), 1293–1298.
-* [M. Hazewinkel, *Formal Groups and Applications*][hazewinkel1978], Chapter III, §16.
-* D. C. Ravenel, *Complex Cobordism and Stable Homotopy Groups of Spheres* (1986), Ch. 4 §1, A2.1.
+* {cite "hazewinkel1978"}[M. Hazewinkel, _Formal Groups and Applications_], Chapter III, §16.
+* D. C. Ravenel, _Complex Cobordism and Stable Homotopy Groups of Spheres_ (1986), Ch. 4 §1, A2.1.
 -/
 
 public section
@@ -63,7 +79,8 @@ section Localization
 
 variable (p : ℕ) [hp : Fact p.Prime]
 
-/-- For a prime `p`, if every prime `q ∤ p` is a unit in `R`, then so is every prime `q ≠ p`. -/
+/-- For a prime {lean}`p`, if every prime $`q \nmid p` is a unit in {name}`R`, then so is every
+prime $`q \ne p`. -/
 theorem isUnit_prime_ne_of_forall_not_dvd {R : Type*} [CommRing R]
     (hunit : ∀ q : ℕ, q.Prime → ¬ q ∣ p → IsUnit (q : R)) (q : ℕ) (hq : q.Prime) (hqp : q ≠ p) :
     IsUnit (q : R) :=
@@ -71,30 +88,32 @@ theorem isUnit_prime_ne_of_forall_not_dvd {R : Type*} [CommRing R]
 
 variable (S : Type*) [CommRing S] [Algebra LazardRing S] [IsLocalization (coprimeSubmonoid p) S]
 
-/-- For a prime `p`, every prime `q ≠ p` is invertible in any localization `S` of `LazardRing` at
-`coprimeSubmonoid p`. -/
+/-- For a prime {lean}`p`, every prime $`q \ne p` is invertible in any localization {lean}`S` of
+{name}`LazardRing` at {lean}`coprimeSubmonoid p`. -/
 theorem isUnit_prime_ne_of_isLocalization (q : ℕ) (hq : q.Prime) (hqp : q ≠ p) :
     IsUnit (q : S) :=
   isUnit_prime_ne_of_forall_not_dvd p (isUnit_prime_of_isLocalization p S) q hq hqp
 
-/-! ### Quillen's `p`-typicalization idempotent and its fixed subring -/
+/-! ### Quillen's $`p`-typicalization idempotent and its fixed subring -/
 
-/-- **Quillen's `p`-typicalization idempotent** `e_p : S →+* S`: the endomorphism classifying
-Cartier's canonical `p`-typicalization of `formalGroup.map (algebraMap LazardRing S)`. -/
+/-- *Quillen's {lean}`p`-typicalization idempotent* $`e_p`, of type {lean}`S →+* S`: the
+endomorphism classifying Cartier's canonical {lean}`p`-typicalization of
+{lean}`formalGroup.map (algebraMap LazardRing S)`.
+-/
 def typicalIdempotent : S →+* S :=
   localizedLift p S (isUnit_prime_of_isLocalization p S)
     ⟨(formalGroup.map (algebraMap LazardRing S)).pTypicalFormalGroup p
       (isUnit_prime_ne_of_isLocalization p S), inferInstance⟩
 
-/-- Base-changing `formalGroup.map (algebraMap LazardRing S)` along `typicalIdempotent p S` gives
-its canonical `p`-typicalization. -/
+/-- Base-changing {lean}`formalGroup.map (algebraMap LazardRing S)` along
+{lean}`typicalIdempotent p S` gives its canonical {lean}`p`-typicalization. -/
 theorem map_typicalIdempotent :
     (formalGroup.map (algebraMap LazardRing S)).map (typicalIdempotent p S) =
       (formalGroup.map (algebraMap LazardRing S)).pTypicalFormalGroup p
         (isUnit_prime_ne_of_isLocalization p S) := map_localizedLift p S _ _
 
-/-- Restricting `typicalIdempotent p S` along `algebraMap LazardRing S` classifies the
-`p`-typicalization of `formalGroup.map (algebraMap LazardRing S)`. -/
+/-- Restricting {lean}`typicalIdempotent p S` along {lean}`algebraMap LazardRing S` classifies the
+{lean}`p`-typicalization of {lean}`formalGroup.map (algebraMap LazardRing S)`. -/
 @[simp]
 theorem typicalIdempotent_comp_algebraMap :
     (typicalIdempotent p S).comp (algebraMap LazardRing S) =
@@ -102,14 +121,14 @@ theorem typicalIdempotent_comp_algebraMap :
         (isUnit_prime_ne_of_isLocalization p S), inferInstance⟩ :=
   localizedLift_comp_algebraMap p S _ _
 
-/-- The formal group law classified by `typicalIdempotent p S` is `p`-typical. -/
+/-- The formal group law classified by {lean}`typicalIdempotent p S` is {lean}`p`-typical. -/
 theorem isPTypical_map_typicalIdempotent :
     ((formalGroup.map (algebraMap LazardRing S)).map (typicalIdempotent p S)).IsPTypical p := by
   rw [FormalGroup.isPTypical_congr (map_typicalIdempotent p S)]
   exact (formalGroup.map (algebraMap LazardRing S)).isPTypical_pTypicalFormalGroup p _
 
-/-- Precomposing the classifying map of `F` with `typicalIdempotent p S` classifies the canonical
-`p`-typicalization of `F`. -/
+/-- Precomposing the classifying map of {lean}`F` with {lean}`typicalIdempotent p S` classifies the
+canonical {lean}`p`-typicalization of {lean}`F`. -/
 theorem localizedLift_comp_typicalIdempotent {R : Type*} [CommRing R]
     (hunit : ∀ q : ℕ, q.Prime → ¬ q ∣ p → IsUnit (q : R)) (F : FormalGroup R) [F.IsComm] :
     (localizedLift p S hunit ⟨F, inferInstance⟩).comp (typicalIdempotent p S) =
@@ -121,7 +140,8 @@ theorem localizedLift_comp_typicalIdempotent {R : Type*} [CommRing R]
       FormalGroup.pTypicalFormalGroup_congr (map_localizedLift p S hunit ⟨F, inferInstance⟩) p _,
       map_localizedLift]
 
-/-- `f ∘ typicalIdempotent p S = f` iff the formal group law classified by `f` is `p`-typical. -/
+/-- {lean}`f ∘ typicalIdempotent p S = f` iff the formal group law classified by {lean}`f` is
+{lean}`p`-typical. -/
 @[simp]
 theorem comp_typicalIdempotent_eq_self_iff {R : Type*} [CommRing R] (f : S →+* R) :
     f.comp (typicalIdempotent p S) = f ↔
@@ -132,25 +152,25 @@ theorem comp_typicalIdempotent_eq_self_iff {R : Type*} [CommRing R] (f : S →+*
     (formalGroup.map (algebraMap LazardRing S)).map_pTypicalFormalGroup f p _,
     FormalGroup.pTypicalFormalGroup_eq_self_iff]
 
-/-- **Quillen's `p`-typicalization endomorphism is idempotent.** -/
+/-- *Quillen's {lean}`p`-typicalization endomorphism is idempotent.* -/
 @[simp]
 theorem typicalIdempotent_comp_typicalIdempotent :
     (typicalIdempotent p S).comp (typicalIdempotent p S) = typicalIdempotent p S :=
   (comp_typicalIdempotent_eq_self_iff p S (typicalIdempotent p S)).mpr
     (isPTypical_map_typicalIdempotent p S)
 
-/-- Evaluating `typicalIdempotent p S` twice is the same as evaluating it once. -/
+/-- Evaluating {lean}`typicalIdempotent p S` twice is the same as evaluating it once. -/
 @[simp]
 theorem typicalIdempotent_typicalIdempotent (x : S) :
     typicalIdempotent p S (typicalIdempotent p S x) = typicalIdempotent p S x :=
   RingHom.congr_fun (typicalIdempotent_comp_typicalIdempotent p S) x
 
-/-- An element of `S` is fixed by `typicalIdempotent p S` iff it lies in its range. -/
+/-- An element of {lean}`S` is fixed by {lean}`typicalIdempotent p S` iff it lies in its range. -/
 theorem typicalIdempotent_eq_self_iff_mem_range {x : S} :
     typicalIdempotent p S x = x ↔ x ∈ (typicalIdempotent p S).range :=
   ⟨fun hx ↦ ⟨x, hx⟩, fun ⟨y, hy⟩ ↦ hy ▸ typicalIdempotent_typicalIdempotent p S y⟩
 
-/-- `(typicalIdempotent p S).rangeRestrict` retracts the subtype inclusion of the range. -/
+/-- {lean}`(typicalIdempotent p S).rangeRestrict` retracts the subtype inclusion of the range. -/
 @[simp]
 theorem typicalIdempotent_rangeRestrict_comp_subtype :
     (typicalIdempotent p S).rangeRestrict.comp (typicalIdempotent p S).range.subtype =
@@ -162,11 +182,13 @@ private theorem typicalIdempotent_subtype_comp_rangeRestrict :
     (typicalIdempotent p S).range.subtype.comp (typicalIdempotent p S).rangeRestrict =
       typicalIdempotent p S := RingHom.ext (RingHom.coe_rangeRestrict (typicalIdempotent p S))
 
-/-- The **universal `p`-typical formal group law** over `(typicalIdempotent p S).range`. -/
+/-- The *universal {lean}`p`-typical formal group law* over {lean}`(typicalIdempotent p S).range`.
+-/
 def typicalFormalGroup : FormalGroup (typicalIdempotent p S).range :=
   (formalGroup.map (algebraMap LazardRing S)).map (typicalIdempotent p S).rangeRestrict
 
-/-- Unfold `typicalFormalGroup p S` as base change along `(typicalIdempotent p S).rangeRestrict`. -/
+/-- Unfold {lean}`typicalFormalGroup p S` as base change along
+{lean}`(typicalIdempotent p S).rangeRestrict`. -/
 theorem typicalFormalGroup_def : typicalFormalGroup p S =
     (formalGroup.map (algebraMap LazardRing S)).map (typicalIdempotent p S).rangeRestrict := (rfl)
 
@@ -174,8 +196,8 @@ instance : (typicalFormalGroup p S).IsComm :=
   inferInstanceAs
     (((formalGroup.map (algebraMap LazardRing S)).map (typicalIdempotent p S).rangeRestrict).IsComm)
 
-/-- Extending `typicalFormalGroup p S` from `(typicalIdempotent p S).range` to `S` gives
-`(formalGroup.map (algebraMap LazardRing S)).pTypicalFormalGroup p _`. -/
+/-- Extending {lean}`typicalFormalGroup p S` from {lean}`(typicalIdempotent p S).range` to {lean}`S`
+gives {lean}`(formalGroup.map (algebraMap LazardRing S)).pTypicalFormalGroup p _`. -/
 @[simp]
 theorem map_subtype_typicalFormalGroup :
     (typicalFormalGroup p S).map (typicalIdempotent p S).range.subtype =
@@ -184,7 +206,7 @@ theorem map_subtype_typicalFormalGroup :
   rw [typicalFormalGroup_def, FormalGroup.map_comp, typicalIdempotent_subtype_comp_rangeRestrict,
     map_typicalIdempotent]
 
-/-- The formal group law `typicalFormalGroup p S` is `p`-typical. -/
+/-- The formal group law {lean}`typicalFormalGroup p S` is {lean}`p`-typical. -/
 @[simp]
 theorem isPTypical_typicalFormalGroup : (typicalFormalGroup p S).IsPTypical p := by
   rw [← FormalGroup.isPTypical_map_iff (F := typicalFormalGroup p S)
@@ -192,8 +214,8 @@ theorem isPTypical_typicalFormalGroup : (typicalFormalGroup p S).IsPTypical p :=
     FormalGroup.isPTypical_congr (map_subtype_typicalFormalGroup p S)]
   exact (formalGroup.map (algebraMap LazardRing S)).isPTypical_pTypicalFormalGroup p _
 
-/-- Ring homomorphisms out of `(typicalIdempotent p S).range` are determined by the base change of
-`typicalFormalGroup p S` along them. -/
+/-- Ring homomorphisms out of {lean}`(typicalIdempotent p S).range` are determined by the base
+change of {lean}`typicalFormalGroup p S` along them. -/
 theorem typicalLocalizedHom_ext {S : Type*} [CommRing S] [Algebra LazardRing S]
     [IsLocalization (coprimeSubmonoid p) S] {R : Type*} [CommRing R]
     {f g : (typicalIdempotent p S).range →+* R}
@@ -210,9 +232,10 @@ section TypicalLift
 variable {R : Type*} [CommRing R] (hunit : ∀ q : ℕ, q.Prime → ¬ q ∣ p → IsUnit (q : R))
 include hunit
 
-/-- **Universal property of `(typicalIdempotent p S).range`**: for any commutative ring `R` in which
-every prime `q ∤ p` is invertible, `p`-typical commutative formal group laws over `R` correspond
-bijectively to ring homomorphisms `(typicalIdempotent p S).range →+* R`. -/
+/-- *Universal property of {lean}`(typicalIdempotent p S).range`*: for any commutative ring
+{name}`R` in which every prime $`q \nmid p` is invertible, {lean}`p`-typical commutative formal
+group laws over {name}`R` correspond bijectively to ring homomorphisms
+{lean}`(typicalIdempotent p S).range →+* R`. -/
 def typicalLocalizedLift :
     {F : FormalGroup R // ∃ (_ : F.IsComm), F.IsPTypical p} ≃
       ((typicalIdempotent p S).range →+* R) where
@@ -236,25 +259,27 @@ def typicalLocalizedLift :
       FormalGroup.pTypicalFormalGroup_eq_self_of_isPTypical _ p _
         ((isPTypical_typicalFormalGroup p S).map g)]
 
-/-- Base-changing `typicalFormalGroup p S` along `typicalLocalizedLift p S hunit F` recovers `F`. -/
+/-- Base-changing {lean}`typicalFormalGroup p S` along {lean}`typicalLocalizedLift p S hunit F`
+recovers {lean}`F`. -/
 @[simp]
 theorem map_typicalLocalizedLift (F : {F : FormalGroup R // ∃ (_ : F.IsComm), F.IsPTypical p}) :
     (typicalFormalGroup p S).map (typicalLocalizedLift p S hunit F) = F.val :=
   Subtype.ext_iff.mp ((typicalLocalizedLift p S hunit).left_inv F)
 
-/-- The `p`-typical law classified by `g` is `(typicalFormalGroup p S).map g`. -/
+/-- The {lean}`p`-typical law classified by {lean}`g` is {lean}`(typicalFormalGroup p S).map g`. -/
 @[simp]
 theorem coe_typicalLocalizedLift_symm (g : (typicalIdempotent p S).range →+* R) :
     ((typicalLocalizedLift p S hunit).symm g).val = (typicalFormalGroup p S).map g := (rfl)
 
-/-- On elements of `(typicalIdempotent p S).range`, `typicalLocalizedLift` agrees with
-`localizedLift`. -/
+/-- On elements of {lean}`(typicalIdempotent p S).range`, {name}`typicalLocalizedLift` agrees with
+{name}`localizedLift`. -/
 theorem typicalLocalizedLift_apply (F : {F : FormalGroup R // ∃ (_ : F.IsComm), F.IsPTypical p})
     (x : (typicalIdempotent p S).range) :
     typicalLocalizedLift p S hunit F x = localizedLift p S hunit ⟨F.val, F.property.1⟩ x := (rfl)
 
-/-- Extending `typicalLocalizedLift p S hunit F` along `(typicalIdempotent p S).rangeRestrict`
-recovers `localizedLift p S hunit ⟨F.1, F.2.1⟩`. -/
+/-- Extending {lean}`typicalLocalizedLift p S hunit F` along
+{lean}`(typicalIdempotent p S).rangeRestrict` recovers {lean}`localizedLift p S hunit ⟨F.1, F.2.1⟩`.
+-/
 @[simp]
 theorem typicalLocalizedLift_comp_rangeRestrict
     (F : {F : FormalGroup R // ∃ (_ : F.IsComm), F.IsPTypical p}) :
@@ -267,8 +292,8 @@ theorem typicalLocalizedLift_comp_rangeRestrict
     (FormalGroup.isPTypical_congr (map_localizedLift p S hunit ⟨F.val,
         F.property.1⟩) p).mpr F.property.2
 
-/-- On images of `(typicalIdempotent p S).rangeRestrict`, `typicalLocalizedLift` agrees with
-`localizedLift`. -/
+/-- On images of {lean}`(typicalIdempotent p S).rangeRestrict`, {name}`typicalLocalizedLift` agrees
+with {name}`localizedLift`. -/
 @[simp]
 theorem typicalLocalizedLift_rangeRestrict
     (F : {F : FormalGroup R // ∃ (_ : F.IsComm), F.IsPTypical p}) (x : S) :
@@ -278,10 +303,10 @@ theorem typicalLocalizedLift_rangeRestrict
 
 end TypicalLift
 
-/-! ### Compatibility with `(L, L[b₁, b₂, …])` and with grading -/
+/-! ### Compatibility with $`(L, L[b_1, b_2, \ldots])` and with grading -/
 
-/-- The homomorphism `L[b₁, b₂, …] →+* S` classifying `F_S` together with its canonical
-`p`-typicalization coordinate. -/
+/-- The homomorphism from $`L[b_1, b_2, \ldots]` to $`S` classifying $`F_S` together with its
+canonical {lean}`p`-typicalization coordinate. -/
 def typicalCoordinateHom : MvPolynomial ℕ+ LazardRing →+* S :=
   coordinateChangeLift
     (⟨formalGroup.map (algebraMap LazardRing S), inferInstance⟩,
@@ -289,28 +314,31 @@ def typicalCoordinateHom : MvPolynomial ℕ+ LazardRing →+* S :=
         (isUnit_prime_ne_of_isLocalization p S),
         (formalGroup.map (algebraMap LazardRing S)).pTypicalCoordinate_mem_ker_linearCoeff p _⟩)
 
-/-- Along `η_L = C`, `typicalCoordinateHom p S` restricts to `algebraMap LazardRing S`. -/
+/-- Along $`\eta_L = C`, {lean}`typicalCoordinateHom p S` restricts to
+{lean}`algebraMap LazardRing S`. -/
 @[simp]
 theorem typicalCoordinateHom_comp_C :
     (typicalCoordinateHom p S).comp C = algebraMap LazardRing S :=
   (coordinateChangeLift_comp_C _).trans (hom_ext (map_lift _))
 
-/-- On constants from `LazardRing`, `typicalCoordinateHom p S` equals `algebraMap LazardRing S`. -/
+/-- On constants from {name}`LazardRing`, {lean}`typicalCoordinateHom p S` equals
+{lean}`algebraMap LazardRing S`. -/
 @[simp]
 theorem typicalCoordinateHom_C (r : LazardRing) :
     typicalCoordinateHom p S (C r) = algebraMap LazardRing S r :=
   RingHom.congr_fun (typicalCoordinateHom_comp_C p S) r
 
-/-- `typicalCoordinateHom p S` sends `bᵢ` to `coeff (i + 1)` of the canonical `p`-typicalization
-coordinate of `F_S`. -/
+/-- {lean}`typicalCoordinateHom p S` sends $`b_i` to {name}`PowerSeries.coeff` $`(i + 1)` of the
+canonical {lean}`p`-typicalization coordinate of $`F_S`. -/
 @[simp]
 theorem typicalCoordinateHom_X (i : ℕ+) :
     typicalCoordinateHom p S (X i) = PowerSeries.coeff (i + 1)
       ((formalGroup.map (algebraMap LazardRing S)).pTypicalCoordinate p
         (isUnit_prime_ne_of_isLocalization p S)).toPowerSeries := coordinateChangeLift_X _ i
 
-/-- `typicalCoordinateHom p S` specializes `universalStrictCoordinate` to the canonical
-`p`-typicalization coordinate of `F_S`. -/
+/-- {lean}`typicalCoordinateHom p S` specializes
+{name (full := TauCeti.FormalCoordinate.universalStrictCoordinate)}`universalStrictCoordinate` to
+the canonical {lean}`p`-typicalization coordinate of $`F_S`. -/
 @[simp]
 theorem map_typicalCoordinateHom_universalStrictCoordinate :
     FormalCoordinate.map (typicalCoordinateHom p S) FormalCoordinate.universalStrictCoordinate =
@@ -318,7 +346,9 @@ theorem map_typicalCoordinateHom_universalStrictCoordinate :
         (isUnit_prime_ne_of_isLocalization p S) :=
   map_coordinateChangeLift_universalStrictCoordinate _
 
-/-- Along `η_R`, `typicalCoordinateHom p S` restricts to `e_p ∘ algebraMap LazardRing S`. -/
+/-- Along $`\eta_R`, {lean}`typicalCoordinateHom p S` restricts to $`e_p` composed with
+{lean}`algebraMap LazardRing S`.
+-/
 @[simp]
 theorem typicalCoordinateHom_comp_rightUnit :
     (typicalCoordinateHom p S).comp rightUnit =
@@ -334,8 +364,8 @@ variable {τ : Type*} [SetLike τ S] [AddSubgroupClass τ S] {ℬ : ℕ → τ} 
   (halg : ∀ ⦃k : ℕ⦄ ⦃x : LazardRing⦄, x ∈ grading k → algebraMap LazardRing S x ∈ ℬ k)
 include halg
 
-/-- **Quillen's `p`-typicalization idempotent preserves homogeneous degrees** for any compatible
-`ℕ`-grading `ℬ` on `S`. -/
+/-- *Quillen's {lean}`p`-typicalization idempotent preserves homogeneous degrees* for any compatible
+$`\mathbb{N}`-grading {lean}`ℬ` on {lean}`S`. -/
 theorem typicalIdempotent_mem_graded {k : ℕ} {b : S} (hb : b ∈ ℬ k) :
     typicalIdempotent p S b ∈ ℬ k := by
   let f : grading →+*ᵍ ℬ := ⟨algebraMap LazardRing S, fun hx ↦ halg hx⟩
@@ -367,22 +397,24 @@ theorem typicalIdempotent_mem_graded {k : ℕ} {b : S} (hb : b ∈ ℬ k) :
     (IsLocalization.map_units S m).isRegular.left.mem_nonZeroDivisorsLeft
     (by rw [zero_add, mul_comm]; exact hmul)
 
-/-- `typicalIdempotent p S` bundled as a graded ring endomorphism `ℬ →+*ᵍ ℬ`. -/
+/-- {lean}`typicalIdempotent p S` bundled as a graded ring endomorphism {lean}`ℬ →+*ᵍ ℬ`. -/
 def gradedTypicalIdempotent : ℬ →+*ᵍ ℬ where
   toRingHom := typicalIdempotent p S
   map_mem hx := typicalIdempotent_mem_graded p S halg hx
 
-/-- The underlying ring homomorphism of `gradedTypicalIdempotent` is `typicalIdempotent`. -/
+/-- The underlying ring homomorphism of {name}`gradedTypicalIdempotent` is
+{name}`typicalIdempotent`. -/
 @[simp]
 theorem toRingHom_gradedTypicalIdempotent :
     (gradedTypicalIdempotent p S halg).toRingHom = typicalIdempotent p S := (rfl)
 
-/-- Coercing `gradedTypicalIdempotent p S halg` to a function gives `typicalIdempotent p S`. -/
+/-- Coercing {lean}`gradedTypicalIdempotent p S halg` to a function gives
+{lean}`typicalIdempotent p S`. -/
 @[simp]
 theorem coe_gradedTypicalIdempotent :
     ⇑(gradedTypicalIdempotent p S halg) = typicalIdempotent p S := (rfl)
 
-/-- `gradedTypicalIdempotent p S halg` is idempotent as a graded ring endomorphism. -/
+/-- {lean}`gradedTypicalIdempotent p S halg` is idempotent as a graded ring endomorphism. -/
 @[simp]
 theorem gradedTypicalIdempotent_comp_gradedTypicalIdempotent :
     (gradedTypicalIdempotent p S halg).comp (gradedTypicalIdempotent p S halg) =

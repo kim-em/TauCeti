@@ -14,60 +14,68 @@ public import Mathlib.RingTheory.Spectrum.Prime.Topology
 public import TauCeti.Algebra.Module.LocalizedModule.Submodule
 public import TauCeti.LinearAlgebra.TensorProduct.Tower
 public import TauCeti.RingTheory.Grassmannian.Basic
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Points of the Grassmannian are Zariski-local
 
-Let `M` be a module over a commutative ring `R`, and `A` a commutative `R`-algebra. This file
-proves that the points of the Grassmannian functor `A ↦ G(k, A ⊗[R] M; A)` glue uniquely along
-a standard Zariski cover of `Spec A`: for elements `s ⊆ A` generating the unit ideal, a point
-`N ∈ G(k, A ⊗[R] M; A)` is determined by its base changes to the localizations `A[1/r]`,
-`r ∈ s`, and a family of points over the `A[1/r]` whose base changes to the overlaps
-`A[1/r] ⊗[A] A[1/r']` agree comes from a point over `A`. This is the sheaf property of
-the Grassmannian functor for standard Zariski covers, the input needed to identify the points of
-the glued Grassmannian scheme with the points of the functor.
+Let $`M` be a module over a commutative ring $`R`, and $`A` a commutative $`R`-algebra. This file
+proves that the points of the Grassmannian functor $`A \mapsto G(k, A \otimes_{R} M; A)` glue
+uniquely along a standard Zariski cover of $`\operatorname{Spec} A`: for elements $`s \subseteq A`
+generating the unit ideal, a point $`N \in G(k, A \otimes_{R} M; A)` is determined by its base
+changes to the localizations $`A[1/r]`, $`r \in s`, and a family of points over the $`A[1/r]` whose
+base changes to the overlaps $`A[1/r] \otimes_{A} A[1/r']` agree comes from a point over $`A`. This
+is the sheaf property of the Grassmannian functor for standard Zariski covers, the input needed to
+identify the points of the glued Grassmannian scheme with the points of the functor.
 
 The gluing of kernels and finite projective quotients is also provided without a constant-rank
 assumption. In particular, quotients of different ranks on disjoint clopen pieces assemble into
 a finite projective quotient on the entire spectrum. The same construction applies to arbitrary
 standard Zariski covers, provided the kernels agree on the overlaps.
 
-The tool is a description of base change along a localization. If `B` is the localization of
-`A` at a submonoid `S` and `N` is a submodule of `A ⊗[R] M`, then the image of `x ∈ A ⊗[R] M` lies
-in the kernel of `baseChangeMkQ B N`, the base change of `N` to `B`, exactly when `t • x ∈ N` for
-some `t ∈ S` (`Module.Grassmannian.rTensor_mem_ker_baseChangeMkQ_iff`). The glued submodule
-`Module.Grassmannian.glueSubmodule` consists of the `x` whose images in each `A[1/r] ⊗[R] M` lie in
-the given submodule. Its quotient is finite projective when its base change to each `A[1/r]` is, by
-the local–global principles for finite presentation and flatness. In the fixed-rank corollary for
-points of the Grassmannian, the quotient moreover has rank `k`, since its local ranks are all `k`.
+The tool is a description of base change along a localization. If $`B` is the localization of $`A`
+at a submonoid $`S` and $`N` is a submodule of $`A \otimes_{R} M`, then the image of
+$`x \in A \otimes_{R} M` lies in the kernel of $`\operatorname{baseChangeMkQ}(B, N)`, the base
+change of $`N` to $`B`, exactly when $`t \cdot x \in N` for some $`t \in S`
+({forward}`Module.Grassmannian.rTensor_mem_ker_baseChangeMkQ_iff`). The glued submodule
+{forward}`Module.Grassmannian.glueSubmodule` consists of the $`x` whose images in each
+$`A[1/r] \otimes_{R} M` lie in the given submodule. Its quotient is finite projective when its base
+change to each $`A[1/r]` is, by the local–global principles for finite presentation and flatness. In
+the fixed-rank corollary for points of the Grassmannian, the quotient moreover has rank $`k`, since
+its local ranks are all $`k`.
 
 ## Main results
 
-* `Module.Grassmannian.glueSubmodule`: the submodule specified by local membership conditions.
-* `Module.Grassmannian.glueSubmodule_mem_invtSubmodule`: it is stable under an endomorphism when
-  the local submodules are.
-* `Module.Grassmannian.GlueCompatible`: compatibility of local submodules on the overlaps, and
-  `Module.Grassmannian.glueCompatible_toSubmodule_iff`: its meaning for points of the Grassmannian.
-* `Module.Grassmannian.ker_baseChangeMkQ_glueSubmodule`: the prescribed localized kernels of the
-  glued submodule.
-* `Module.Grassmannian.glueSubmoduleQuotientEquiv`: the base changes of the glued quotient are the
-  prescribed local quotients.
-* `Module.Grassmannian.eq_glueSubmodule_iff`: the uniqueness characterization.
-* `Module.Grassmannian.finite_projective_quotient_glueSubmodule`: local finite projective
+* {forward}`Module.Grassmannian.glueSubmodule`: the submodule specified by local membership
+  conditions.
+* {forward}`Module.Grassmannian.glueSubmodule_mem_invtSubmodule`: it is stable under an endomorphism
+  when the local submodules are.
+* {forward}`Module.Grassmannian.GlueCompatible`: compatibility of local submodules on the overlaps,
+  and {forward}`Module.Grassmannian.glueCompatible_toSubmodule_iff`: its meaning for points of the
+  Grassmannian.
+* {forward}`Module.Grassmannian.ker_baseChangeMkQ_glueSubmodule`: the prescribed localized kernels
+  of the glued submodule.
+* {forward}`Module.Grassmannian.glueSubmoduleQuotientEquiv`: the base changes of the glued quotient
+  are the prescribed local quotients.
+* {forward}`Module.Grassmannian.eq_glueSubmodule_iff`: the uniqueness characterization.
+* {forward}`Module.Grassmannian.finite_projective_quotient_glueSubmodule`: local finite projective
   quotients glue without a constant-rank assumption.
-* `Module.Grassmannian.rTensor_mem_map_iff`: membership in the base change of a point along a
-  localization.
-* `Module.Grassmannian.eq_of_isLocalized_span`: a point of `G(k, A ⊗[R] M; A)` is determined by
-  its base changes to the localizations `A[1/r]` for `r` in a set generating the unit ideal.
-* `Module.Grassmannian.exists_map_eq_of_isLocalized_span`: points over the localizations `A[1/r]`
-  at a set generating the unit ideal, compatible on the overlaps `A[1/r] ⊗[A] A[1/r']`,
-  glue to a point over `A`.
-* `Module.Grassmannian.eq_of_forall_map_evalAlgHom`: a point over a finite product of algebras is
-  determined by its base changes to the factors.
+* {forward}`Module.Grassmannian.rTensor_mem_map_iff`: membership in the base change of a point along
+  a localization.
+* {forward}`Module.Grassmannian.eq_of_isLocalized_span`: a point of $`G(k, A \otimes_{R} M; A)` is
+  determined by its base changes to the localizations $`A[1/r]` for $`r` in a set generating the
+  unit ideal.
+* {forward}`Module.Grassmannian.exists_map_eq_of_isLocalized_span`: points over the localizations
+  $`A[1/r]` at a set generating the unit ideal, compatible on the overlaps
+  $`A[1/r] \otimes_{A} A[1/r']`, glue to a point over $`A`.
+* {forward}`Module.Grassmannian.eq_of_forall_map_evalAlgHom`: a point over a finite product of
+  algebras is determined by its base changes to the factors.
 
 ## References
 
-* A. Grothendieck, J. Dieudonné, *Éléments de géométrie algébrique I* (Springer, 1971), 9.7.
+* A. Grothendieck, J. Dieudonné, _Éléments de géométrie algébrique I_ (Springer, 1971), 9.7.
 * [The Stacks Project, Tag 089R](https://stacks.math.columbia.edu/tag/089R), for the Grassmannian
   functor.
 -/
@@ -87,7 +95,7 @@ variable {R : Type u} [CommSemiring R] {M : Type v} [AddCommMonoid M] [Module R 
   {B : s → Type w} [∀ r, CommSemiring (B r)] [∀ r, Algebra R (B r)] [∀ r, Algebra A (B r)]
   [∀ r, IsScalarTower R A (B r)] (N : ∀ r : s, Submodule (B r) (B r ⊗[R] M))
 
-/-- The vectors of `A ⊗[R] M` whose image in every `B r ⊗[R] M` lies in `N r`. -/
+/-- The vectors of $`A \otimes_{R} M` whose image in every $`B r \otimes_{R} M` lies in $`N(r)`. -/
 def glueSubmodule : Submodule A (A ⊗[R] M) :=
   ⨅ r : s, ((N r).restrictScalars A).comap
     (AlgebraTensorModule.rTensor R M (Algebra.linearMap A (B r)))
@@ -111,8 +119,9 @@ theorem glueSubmodule_mem_invtSubmodule {t : Module.End R M}
   rw [LinearMap.rTensor_baseChange]
   exact (Module.End.mem_invtSubmodule_iff_forall_mem_of_mem _).mp (hN r) _ (hx r)
 
-/-- A family of submodules `N r` of `B r ⊗[R] M` is compatible on the overlaps when, for all `r`
-and `r'`, the images of `N r` and `N r'` span the same submodule of `(B r ⊗[A] B r') ⊗[R] M`. -/
+/-- A family of submodules $`N(r)` of $`B r \otimes_{R} M` is compatible on the overlaps when, for
+all $`r` and $`r'`, the images of $`N(r)` and $`N(r')` span the same submodule of
+$`(B r \otimes_{A} B r') \otimes_{R} M`. -/
 def GlueCompatible : Prop :=
   ∀ r r' : s, Submodule.span (B r ⊗[A] B r')
       ((Algebra.TensorProduct.includeLeft :
@@ -140,8 +149,9 @@ section BaseChange
 variable {A B : Type w} [CommRing A] [Algebra R A] [CommRing B] [Algebra R B] [Algebra A B]
   [IsScalarTower R A B] (S : Submonoid A) [IsLocalization S B]
 
-/-- Let `B` be the localization of `A` at `S`. The image of `x ∈ A ⊗[R] M` in `B ⊗[R] M` lies in
-the kernel of `baseChangeMkQ B N` exactly when `t • x ∈ N` for some `t ∈ S`. -/
+/-- Let {lean}`B` be the localization of {lean}`A` at {lean}`S`. The image of
+$`x \in A \otimes_{R} M` in $`B \otimes_{R} M` lies in the kernel of {lean}`baseChangeMkQ B N`
+exactly when $`t \cdot x \in N` for some $`t \in S`. -/
 theorem rTensor_mem_ker_baseChangeMkQ_iff (N : Submodule A (A ⊗[R] M)) (x : A ⊗[R] M) :
     (IsScalarTower.toAlgHom R A B).toLinearMap.rTensor M x ∈
         LinearMap.ker (baseChangeMkQ B N) ↔ ∃ t ∈ S, t • x ∈ N := by
@@ -149,9 +159,9 @@ theorem rTensor_mem_ker_baseChangeMkQ_iff (N : Submodule A (A ⊗[R] M)) (x : A 
     ← TensorProduct.mk_apply, IsLocalizedModule.eq_zero_iff S]
   simp [Submonoid.smul_def, ← Submodule.Quotient.mk_smul, Submodule.Quotient.mk_eq_zero]
 
-/-- **Base change along a localization.** Let `B` be the localization of `A` at `S` and
-`N ∈ G(k, A ⊗[R] M; A)`. The image of `x ∈ A ⊗[R] M` lies in the base change of `N` to `B`
-exactly when `t • x ∈ N` for some `t ∈ S`. -/
+/-- *Base change along a localization.* Let {lean}`B` be the localization of {lean}`A` at {lean}`S`
+and $`N \in G(k, A \otimes_{R} M; A)`. The image of $`x \in A \otimes_{R} M` lies in the base change
+of {lean}`N` to {lean}`B` exactly when $`t \cdot x \in N` for some $`t \in S`. -/
 theorem rTensor_mem_map_iff (N : G(k, A ⊗[R] M; A)) (x : A ⊗[R] M) :
     (IsScalarTower.toAlgHom R A B).toLinearMap.rTensor M x ∈
         (map (IsScalarTower.toAlgHom R A B) N).toSubmodule ↔ ∃ t ∈ S, t • x ∈ N.toSubmodule := by
@@ -196,11 +206,15 @@ end Local
 
 section Glue
 
-/-! Throughout, the image of `x ∈ A ⊗[R] M` in `B r ⊗[R] M` is written as the base change
-`(IsScalarTower.toAlgHom R A (B r)).toLinearMap.rTensor M x` of the structure map. As a function
-this is the `A`-linear map `AlgebraTensorModule.rTensor R M (Algebra.linearMap A (B r))`
-(`TensorProduct.AlgebraTensorModule.rTensor_linearMap_apply`), which is how its `A`-linearity is
-used. -/
+/-! Throughout, the image of $`x \in A \otimes_{R} M` in $`B r \otimes_{R} M` is written as the base
+change {name}`LinearMap.rTensor` for $`M`, applied to $`x`, of the linear map
+{name}`AlgHom.toLinearMap` of the structure map {name}`IsScalarTower.toAlgHom` for $`R`, $`A`,
+$`B(r)`. As a
+function this is the $`A`-linear map
+{name (full := TensorProduct.AlgebraTensorModule.rTensor)}`AlgebraTensorModule.rTensor` for $`R`,
+$`M` of {name}`Algebra.linearMap` for $`A`, $`B(r)`
+({name}`TensorProduct.AlgebraTensorModule.rTensor_linearMap_apply`), which is how its $`A`-linearity
+is used. -/
 
 variable {A : Type w} [CommRing A] [Algebra R A] {s : Set A}
   {B : s → Type w} [∀ r, CommRing (B r)] [∀ r, Algebra R (B r)] [∀ r, Algebra A (B r)]
@@ -217,8 +231,9 @@ theorem glueCompatible_toSubmodule_iff (N : ∀ r : s, G(k, B r ⊗[R] M; B r)) 
 
 variable [∀ r : s, IsLocalization.Away r.val (B r)]
 
-/-- Under the compatibility hypothesis, if the image of `x` in `B r ⊗[R] M` lies in `N r`, then
-for every `r'` some power of `r` moves the image of `x` in `B r' ⊗[R] M` into `N r'`. -/
+/-- Under the compatibility hypothesis, if the image of {lean}`x` in {lean}`B r ⊗[R] M` lies in
+{lean}`N r`, then for every {lean}`r'` some power of {lean}`r` moves the image of {lean}`x` in
+{lean}`B r' ⊗[R] M` into {lean}`N r'`. -/
 private theorem exists_pow_smul_rTensor_mem
     (hN : GlueCompatible N) {r : s} {x : A ⊗[R] M}
     (hx : (IsScalarTower.toAlgHom R A (B r)).toLinearMap.rTensor M x ∈ N r)
@@ -249,8 +264,8 @@ private theorem exists_pow_smul_rTensor_mem
   refine ⟨n, ?_⟩
   rwa [AlgHom.rTensor_toLinearMap_apply_smul, IsScalarTower.toAlgHom_apply]
 
-/-- Under the compatibility hypothesis, the image of `x` in `B r ⊗[R] M` lies in `N r` exactly
-when some power of `r` moves `x` into `glueSubmodule N`. -/
+/-- Under the compatibility hypothesis, the image of {lean}`x` in {lean}`B r ⊗[R] M` lies in
+{lean}`N r` exactly when some power of {lean}`r` moves {lean}`x` into {lean}`glueSubmodule N`. -/
 private theorem rTensor_mem_iff_exists_pow_smul_mem (hs : Ideal.span s = ⊤) (hN : GlueCompatible N)
     (r : s) (x : A ⊗[R] M) :
     (IsScalarTower.toAlgHom R A (B r)).toLinearMap.rTensor M x ∈ N r ↔
@@ -274,7 +289,8 @@ private theorem rTensor_mem_iff_exists_pow_smul_mem (hs : Ideal.span s = ⊤) (h
       algebraMap_smul] at this
     exact (IsLocalization.smul_mem_iff (S := .powers r.val) (s := ⟨r.val ^ n, n, rfl⟩)).mp this
 
-/-- Under the compatibility hypothesis, the base change of `glueSubmodule N` to `B r` is `N r`. -/
+/-- Under the compatibility hypothesis, the base change of {lean}`glueSubmodule N` to {lean}`B r` is
+{lean}`N r`. -/
 theorem ker_baseChangeMkQ_glueSubmodule (hs : Ideal.span s = ⊤) (hN : GlueCompatible N)
     (r : s) : LinearMap.ker (baseChangeMkQ (B r) (glueSubmodule N)) = N r := by
   let g := AlgebraTensorModule.rTensor R M (Algebra.linearMap A (B r))
@@ -299,15 +315,15 @@ theorem eq_glueSubmodule_iff (hs : Ideal.span s = ⊤) (hN : GlueCompatible N)
 -- Mathlib's `baseChangeMkQEquiv` has an unexposed body and no evaluation lemma, so the definition
 -- uses the first isomorphism theorem for `baseChangeMkQ` directly.
 /-- The quotient by the glued submodule has the prescribed local quotients: its base change to
-`B r` is the quotient of `B r ⊗[R] M` by `N r`, through the map `baseChangeMkQ`
-(`Module.Grassmannian.glueSubmoduleQuotientEquiv_mk`). -/
+{lean}`B r` is the quotient of {lean}`B r ⊗[R] M` by {lean}`N r`, through the map
+{name}`baseChangeMkQ` ({forward}`Module.Grassmannian.glueSubmoduleQuotientEquiv_mk`). -/
 noncomputable def glueSubmoduleQuotientEquiv (hs : Ideal.span s = ⊤) (hN : GlueCompatible N)
     (r : s) : ((B r ⊗[R] M) ⧸ N r) ≃ₗ[B r] B r ⊗[A] ((A ⊗[R] M) ⧸ glueSubmodule N) :=
   Submodule.quotEquivOfEq _ _ (ker_baseChangeMkQ_glueSubmodule N hs hN r).symm ≪≫ₗ
     (baseChangeMkQ (B r) (glueSubmodule N)).quotKerEquivOfSurjective
       (baseChangeMkQ_surjective (glueSubmodule N))
 
-/-- On the class of `x`, the equivalence is the base change map `baseChangeMkQ`. -/
+/-- On the class of {lean}`x`, the equivalence is the base change map {name}`baseChangeMkQ`. -/
 @[simp]
 theorem glueSubmoduleQuotientEquiv_mk (hs : Ideal.span s = ⊤) (hN : GlueCompatible N)
     (r : s) (x : B r ⊗[R] M) :
@@ -344,11 +360,11 @@ theorem finite_projective_quotient_glueSubmodule (hs : Ideal.span s = ⊤) (hN :
 variable (N : ∀ r : s, G(k, B r ⊗[R] M; B r))
 
 variable (s) in
-/-- **Points of the Grassmannian glue along a Zariski cover.** Let `s ⊆ A` generate the unit
-ideal, and let `B r` be the localization `A[1/r]` for `r ∈ s`. Given points
-`N r ∈ G(k, B r ⊗[R] M; B r)` whose base changes to every overlap `B r ⊗[A] B r'` agree, there is
-a point of `G(k, A ⊗[R] M; A)` whose base change to each `B r` is `N r`. By
-`Module.Grassmannian.eq_of_isLocalized_span` it is unique. -/
+/-- *Points of the Grassmannian glue along a Zariski cover.* Let $`s \subseteq A` generate the unit
+ideal, and let $`B(r)` be the localization $`A[1/r]` for $`r \in s`. Given points
+$`N(r) \in G(k, B(r) \otimes_{R} M; B(r))` whose base changes to every overlap
+$`B r \otimes_{A} B r'` agree, there is a point of {lean}`G(k, A ⊗[R] M; A)` whose base change to
+each $`B(r)` is $`N(r)`. By {name}`Module.Grassmannian.eq_of_isLocalized_span` it is unique. -/
 theorem exists_map_eq_of_isLocalized_span (hs : Ideal.span s = ⊤)
     (hN : ∀ r r' : s, map (Algebra.TensorProduct.includeLeft : B r →ₐ[R] B r ⊗[A] B r') (N r) =
       map ((Algebra.TensorProduct.includeRight : B r' →ₐ[A] B r ⊗[A] B r').restrictScalars R)
@@ -383,9 +399,10 @@ section Pi
 
 variable {ι : Type w} [Finite ι] {B : ι → Type w} [∀ i, CommRing (B i)] [∀ i, Algebra R (B i)]
 
-/-- **Points over a finite product are determined factorwise.** A point of the Grassmannian over a
-finite product of algebras `∏ i, B i` is determined by its base changes to the factors `B i`. Each
-projection `∏ i, B i → B i` is the localization away from the idempotent `Pi.single i 1`. -/
+/-- *Points over a finite product are determined factorwise.* A point of the Grassmannian over a
+finite product of algebras $`\prod_{i} B(i)` is determined by its base changes to the factors
+$`B(i)`. Each projection $`\prod_{i} B(i) \to B(i)` is the localization away from the idempotent
+{name}`Pi.single` at $`i` with value $`1`. -/
 theorem eq_of_forall_map_evalAlgHom {N N' : G(k, (∀ i, B i) ⊗[R] M; ∀ i, B i)}
     (h : ∀ i, map (Pi.evalAlgHom R B i) N = map (Pi.evalAlgHom R B i) N') : N = N' := by
   classical

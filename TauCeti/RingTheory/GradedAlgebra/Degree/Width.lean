@@ -9,47 +9,61 @@ public import Mathlib.Algebra.Order.Group.Defs
 public import Mathlib.Data.Finset.Max
 public import Mathlib.RingTheory.GradedAlgebra.Basic
 public import TauCeti.Algebra.DirectSum.Internal
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Extremal homogeneous parts and degree width in graded rings
 
-Let `A` be an additive commutative monoid with an internal direct-sum decomposition `𝒜 : ι → σ`
-indexed by a linearly ordered type `ι` with `0`. Every nonzero element `x : A` has a nonempty
-finite support of homogeneous degrees, giving a least degree `minDeg 𝒜 x`, a greatest degree
-`maxDeg 𝒜 x` (both `0` when `x = 0`), and the extremal homogeneous components
-`minHomogPart 𝒜 x ∈ 𝒜 (minDeg 𝒜 x)` and `maxHomogPart 𝒜 x ∈ 𝒜 (maxDeg 𝒜 x)`. An element is
-homogeneous if and only if its greatest and least degrees coincide
-(`exists_mem_iff_maxDeg_eq_minDeg`).
+Let $`A` be an additive commutative monoid with an internal direct-sum decomposition
+$`\mathcal{A} : \iota \to \sigma` indexed by a linearly ordered type $`\iota` with $`0`. Every
+nonzero element $`x : A` has a nonempty finite support of homogeneous degrees, giving a least degree
+$`\operatorname{minDeg}(\mathcal{A}, x)`, a greatest degree $`\operatorname{maxDeg}(\mathcal{A}, x)`
+(both $`0` when $`x = 0`), and the extremal homogeneous components
+$`\operatorname{minHomogPart}(\mathcal{A}, x) \in \mathcal{A}(\operatorname{minDeg}(\mathcal{A}, x))`
+and
+$`\operatorname{maxHomogPart}(\mathcal{A}, x) \in \mathcal{A}(\operatorname{maxDeg}(\mathcal{A}, x))`.
+An element is homogeneous if and only if its greatest and least degrees coincide
+({forward (full := TauCeti.GradedAlgebra.exists_mem_iff_maxDeg_eq_minDeg)}`exists_mem_iff_maxDeg_eq_minDeg`).
 
-When `A` is a (not necessarily commutative) semiring graded by `𝒜` over a linearly ordered
-additive monoid `ι` with strictly monotone addition on both sides, the component of a product
-`x * y` (`x ≠ 0`, `y ≠ 0`) in degree `minDeg 𝒜 x + minDeg 𝒜 y` is the single product
-`minHomogPart 𝒜 x * minHomogPart 𝒜 y`, and all components of strictly smaller degree vanish; the
-symmetric statement holds for `maxDeg` and `maxHomogPart`.
+When $`A` is a (not necessarily commutative) semiring graded by $`\mathcal{A}` over a linearly
+ordered additive monoid $`\iota` with strictly monotone addition on both sides, the component of a
+product $`x \cdot y` ($`x \ne 0`, $`y \ne 0`) in degree
+$`\operatorname{minDeg}(\mathcal{A}, x) + \operatorname{minDeg}(\mathcal{A}, y)` is the single
+product
+$`\operatorname{minHomogPart}(\mathcal{A}, x) \cdot \operatorname{minHomogPart}(\mathcal{A}, y)`,
+and all components of strictly smaller degree vanish; the symmetric statement holds for
+{forward (full := TauCeti.GradedAlgebra.maxDeg)}`maxDeg` and
+{forward (full := TauCeti.GradedAlgebra.maxHomogPart)}`maxHomogPart`.
 
 ## Main definitions
 
-* `TauCeti.GradedAlgebra.minDeg`, `TauCeti.GradedAlgebra.maxDeg`: the least and greatest degrees in
-  the homogeneous support of `x` (`0` when `x = 0`).
-* `TauCeti.GradedAlgebra.minHomogPart`, `TauCeti.GradedAlgebra.maxHomogPart`,
-  `TauCeti.GradedAlgebra.minHomogPartHom`, `TauCeti.GradedAlgebra.maxHomogPartHom`: the extremal
-  homogeneous components and, in the absence of zero divisors, the bundled `MonoidWithZeroHom`s
-  `A →*₀ A`.
-* `TauCeti.GradedAlgebra.degWidth`: for an ordered commutative additive group `ι`, the degree width
-  `maxDeg 𝒜 x - minDeg 𝒜 x`.
+* {forward}`TauCeti.GradedAlgebra.minDeg`, {forward}`TauCeti.GradedAlgebra.maxDeg`: the least and
+  greatest degrees in the homogeneous support of $`x` ($`0` when $`x = 0`).
+* {forward}`TauCeti.GradedAlgebra.minHomogPart`, {forward}`TauCeti.GradedAlgebra.maxHomogPart`,
+  {forward}`TauCeti.GradedAlgebra.minHomogPartHom`,
+  {forward}`TauCeti.GradedAlgebra.maxHomogPartHom`: the extremal homogeneous components and, in the
+  absence of zero divisors, the bundled {name}`MonoidWithZeroHom`s from $`A` to $`A`.
+* {forward}`TauCeti.GradedAlgebra.degWidth`: for an ordered commutative additive group $`\iota`, the
+  degree width $`\operatorname{maxDeg}(\mathcal{A}, x) - \operatorname{minDeg}(\mathcal{A}, x)`.
 
 ## Main results
 
-* `TauCeti.GradedAlgebra.noZeroDivisors_of_graded`: if nonzero homogeneous elements have no zero
-  divisors between them, then `A` has no zero divisors.
-* `TauCeti.GradedAlgebra.minDeg_mul`, `TauCeti.GradedAlgebra.maxDeg_mul`: when `A` has no zero
-  divisors, `minDeg` and `maxDeg` are additive on nonzero products.
-* `TauCeti.GradedAlgebra.mem_minDeg_of_mul_mem`, `TauCeti.GradedAlgebra.exists_mem_of_dvd_of_mem`,
-  `TauCeti.GradedAlgebra.exists_mem_of_isUnit`: factors of nonzero homogeneous elements, and all
-  units, are homogeneous.
-* `TauCeti.GradedAlgebra.degWidth_eq_zero_iff`, `TauCeti.GradedAlgebra.degWidth_mul`,
-  `TauCeti.GradedAlgebra.degWidth_le_of_dvd`: degree width is nonnegative, vanishes precisely on
-  homogeneous elements, is additive on nonzero products, and is monotone under divisibility.
+* {forward}`TauCeti.GradedAlgebra.noZeroDivisors_of_graded`: if nonzero homogeneous elements have no
+  zero divisors between them, then $`A` has no zero divisors.
+* {forward}`TauCeti.GradedAlgebra.minDeg_mul`, {forward}`TauCeti.GradedAlgebra.maxDeg_mul`: when
+  $`A` has no zero divisors, {forward (full := TauCeti.GradedAlgebra.minDeg)}`minDeg` and
+  {forward (full := TauCeti.GradedAlgebra.maxDeg)}`maxDeg` are additive on nonzero products.
+* {forward}`TauCeti.GradedAlgebra.mem_minDeg_of_mul_mem`,
+  {forward}`TauCeti.GradedAlgebra.exists_mem_of_dvd_of_mem`,
+  {forward}`TauCeti.GradedAlgebra.exists_mem_of_isUnit`: factors of nonzero homogeneous elements,
+  and all units, are homogeneous.
+* {forward}`TauCeti.GradedAlgebra.degWidth_eq_zero_iff`,
+  {forward}`TauCeti.GradedAlgebra.degWidth_mul`,
+  {forward}`TauCeti.GradedAlgebra.degWidth_le_of_dvd`: degree width is nonnegative, vanishes
+  precisely on homogeneous elements, is additive on nonzero products, and is monotone under
+  divisibility.
 -/
 
 public section
@@ -64,20 +78,20 @@ variable {ι A σ : Type*} [DecidableEq ι] [Zero ι] [LinearOrder ι]
   [AddCommMonoid A] [SetLike σ A] [AddSubmonoidClass σ A] (𝒜 : ι → σ) [Decomposition 𝒜]
 
 open Classical in
-/-- The least degree in the homogeneous support of `x`, or `0` when `x = 0`. -/
+/-- The least degree in the homogeneous support of {lean}`x`, or $`0` when $`x = 0`. -/
 noncomputable def minDeg (x : A) : ι :=
   if h : (decompose 𝒜 x).support.Nonempty then (decompose 𝒜 x).support.min' h else 0
 
 open Classical in
-/-- The greatest degree in the homogeneous support of `x`, or `0` when `x = 0`. -/
+/-- The greatest degree in the homogeneous support of {lean}`x`, or $`0` when $`x = 0`. -/
 noncomputable def maxDeg (x : A) : ι :=
   if h : (decompose 𝒜 x).support.Nonempty then (decompose 𝒜 x).support.max' h else 0
 
-/-- The homogeneous component of `x` of least degree (`0` when `x = 0`). -/
+/-- The homogeneous component of {lean}`x` of least degree ($`0` when $`x = 0`). -/
 noncomputable def minHomogPart (x : A) : A :=
   (decompose 𝒜 x (minDeg 𝒜 x) : A)
 
-/-- The homogeneous component of `x` of greatest degree (`0` when `x = 0`). -/
+/-- The homogeneous component of {lean}`x` of greatest degree ($`0` when $`x = 0`). -/
 noncomputable def maxHomogPart (x : A) : A :=
   (decompose 𝒜 x (maxDeg 𝒜 x) : A)
 
@@ -131,7 +145,7 @@ theorem minHomogPart_eq_zero {x : A} : minHomogPart 𝒜 x = 0 ↔ x = 0 :=
 theorem maxHomogPart_eq_zero {x : A} : maxHomogPart 𝒜 x = 0 ↔ x = 0 :=
   ⟨fun h ↦ by_contra fun hx ↦ maxHomogPart_ne_zero 𝒜 hx h, fun h ↦ h ▸ maxHomogPart_zero 𝒜⟩
 
-/-- Every nonzero homogeneous component of `x` has degree at least `minDeg 𝒜 x`. -/
+/-- Every nonzero homogeneous component of {lean}`x` has degree at least {lean}`minDeg 𝒜 x`. -/
 theorem minDeg_le_of_decompose_ne_zero {x : A} {i : ι} (hi : (decompose 𝒜 x i : A) ≠ 0) :
     minDeg 𝒜 x ≤ i := by
   classical
@@ -139,7 +153,7 @@ theorem minDeg_le_of_decompose_ne_zero {x : A} {i : ι} (hi : (decompose 𝒜 x 
   have hne : (decompose 𝒜 x).support.Nonempty := ⟨i, hmem⟩
   simpa only [minDeg, hne, ↓reduceDIte] using Finset.min'_le _ i hmem
 
-/-- Every nonzero homogeneous component of `x` has degree at most `maxDeg 𝒜 x`. -/
+/-- Every nonzero homogeneous component of {lean}`x` has degree at most {lean}`maxDeg 𝒜 x`. -/
 theorem le_maxDeg_of_decompose_ne_zero {x : A} {i : ι} (hi : (decompose 𝒜 x i : A) ≠ 0) :
     i ≤ maxDeg 𝒜 x := by
   classical
@@ -160,8 +174,8 @@ theorem minDeg_le_maxDeg (x : A) : minDeg 𝒜 x ≤ maxDeg 𝒜 x := by
   · simp [hx]
   · exact le_maxDeg_of_decompose_ne_zero 𝒜 (minHomogPart_ne_zero 𝒜 hx)
 
-/-- Characterization of `minDeg 𝒜 x` for a nonzero element `x` by nonvanishing in degree `d` and
-vanishing in all strictly smaller degrees. -/
+/-- Characterization of {lean}`minDeg 𝒜 x` for a nonzero element {lean}`x` by nonvanishing in degree
+{lean}`d` and vanishing in all strictly smaller degrees. -/
 theorem minDeg_eq_iff {x : A} (hx : x ≠ 0) {d : ι} :
     minDeg 𝒜 x = d ↔ (decompose 𝒜 x d : A) ≠ 0 ∧ ∀ i < d, (decompose 𝒜 x i : A) = 0 := by
   refine ⟨?_, fun ⟨hd, hlt⟩ ↦ le_antisymm (minDeg_le_of_decompose_ne_zero 𝒜 hd) ?_⟩
@@ -169,8 +183,8 @@ theorem minDeg_eq_iff {x : A} (hx : x ≠ 0) {d : ι} :
     exact ⟨minHomogPart_ne_zero 𝒜 hx, fun _ hi ↦ coe_decompose_eq_zero_of_lt_minDeg 𝒜 hi⟩
   · exact le_of_not_gt fun h ↦ minHomogPart_ne_zero 𝒜 hx (hlt _ h)
 
-/-- Characterization of `maxDeg 𝒜 x` for a nonzero element `x` by nonvanishing in degree `d` and
-vanishing in all strictly larger degrees. -/
+/-- Characterization of {lean}`maxDeg 𝒜 x` for a nonzero element {lean}`x` by nonvanishing in degree
+{lean}`d` and vanishing in all strictly larger degrees. -/
 theorem maxDeg_eq_iff {x : A} (hx : x ≠ 0) {d : ι} :
     maxDeg 𝒜 x = d ↔ (decompose 𝒜 x d : A) ≠ 0 ∧ ∀ i, d < i → (decompose 𝒜 x i : A) = 0 := by
   refine ⟨?_, fun ⟨hd, hgt⟩ ↦ le_antisymm ?_ (le_maxDeg_of_decompose_ne_zero 𝒜 hd)⟩
@@ -198,7 +212,8 @@ theorem maxHomogPart_of_mem {x : A} {d : ι} (hx : x ∈ 𝒜 d) : maxHomogPart 
   · simp [hx0]
   · rw [maxHomogPart, maxDeg_of_mem_ne_zero 𝒜 hx hx0, decompose_of_mem_same 𝒜 hx]
 
-/-- An element `x` lies in `𝒜 (minDeg 𝒜 x)` if and only if `maxDeg 𝒜 x = minDeg 𝒜 x`. -/
+/-- An element {lean}`x` lies in {lean}`𝒜 (minDeg 𝒜 x)` if and only if
+{lean}`maxDeg 𝒜 x = minDeg 𝒜 x`. -/
 theorem mem_minDeg_iff_maxDeg_eq_minDeg {x : A} :
     x ∈ 𝒜 (minDeg 𝒜 x) ↔ maxDeg 𝒜 x = minDeg 𝒜 x := by
   by_cases hx0 : x = 0
@@ -319,7 +334,7 @@ variable [AddLeftStrictMono ι] [AddRightStrictMono ι]
 
 attribute [local instance] addLeftMono_of_addLeftStrictMono addRightMono_of_addRightStrictMono
 
-/-- Below `minDeg 𝒜 x + minDeg 𝒜 y`, every homogeneous component of `x * y` vanishes. -/
+/-- Below {lean}`minDeg 𝒜 x + minDeg 𝒜 y`, every homogeneous component of $`x \cdot y` vanishes. -/
 theorem coe_decompose_mul_eq_zero_of_lt {x y : A} {k : ι} (hk : k < minDeg 𝒜 x + minDeg 𝒜 y) :
     (decompose 𝒜 (x * y) k : A) = 0 := by
   classical
@@ -336,7 +351,7 @@ theorem coe_decompose_mul_eq_zero_of_lt {x y : A} {k : ι} (hk : k < minDeg 𝒜
     minDeg_le_of_decompose_ne_zero 𝒜 ((mem_support_decompose_iff 𝒜).mp hij.1.2)
   exact absurd (hij.2 ▸ add_le_add hi hj) hk.not_ge
 
-/-- Above `maxDeg 𝒜 x + maxDeg 𝒜 y`, every homogeneous component of `x * y` vanishes. -/
+/-- Above {lean}`maxDeg 𝒜 x + maxDeg 𝒜 y`, every homogeneous component of $`x \cdot y` vanishes. -/
 theorem coe_decompose_mul_eq_zero_of_gt {x y : A} {k : ι} (hk : maxDeg 𝒜 x + maxDeg 𝒜 y < k) :
     (decompose 𝒜 (x * y) k : A) = 0 := by
   classical
@@ -353,9 +368,9 @@ theorem coe_decompose_mul_eq_zero_of_gt {x y : A} {k : ι} (hk : maxDeg 𝒜 x +
     le_maxDeg_of_decompose_ne_zero 𝒜 ((mem_support_decompose_iff 𝒜).mp hij.1.2)
   exact absurd (hij.2 ▸ add_le_add hi hj) hk.not_ge
 
-/-- **Extremal lower convolution identity.** For nonzero `x` and `y`, the homogeneous component of
-`x * y` in degree `minDeg 𝒜 x + minDeg 𝒜 y` is the single product
-`minHomogPart 𝒜 x * minHomogPart 𝒜 y`. -/
+/-- *Extremal lower convolution identity.* For nonzero {lean}`x` and {lean}`y`, the homogeneous
+component of $`x \cdot y` in degree {lean}`minDeg 𝒜 x + minDeg 𝒜 y` is the single product
+{lean}`minHomogPart 𝒜 x * minHomogPart 𝒜 y`. -/
 theorem coe_decompose_mul_minDeg_add {x y : A} (hx : x ≠ 0) (hy : y ≠ 0) :
     (decompose 𝒜 (x * y) (minDeg 𝒜 x + minDeg 𝒜 y) : A) =
       minHomogPart 𝒜 x * minHomogPart 𝒜 y := by
@@ -377,9 +392,9 @@ theorem coe_decompose_mul_minDeg_add {x y : A} (hx : x ≠ 0) (hy : y ≠ 0) :
     exact ⟨⟨(mem_support_decompose_iff 𝒜).mpr (minHomogPart_ne_zero 𝒜 hx),
       (mem_support_decompose_iff 𝒜).mpr (minHomogPart_ne_zero 𝒜 hy)⟩, rfl⟩
 
-/-- **Extremal upper convolution identity.** For nonzero `x` and `y`, the homogeneous component of
-`x * y` in degree `maxDeg 𝒜 x + maxDeg 𝒜 y` is the single product
-`maxHomogPart 𝒜 x * maxHomogPart 𝒜 y`. -/
+/-- *Extremal upper convolution identity.* For nonzero {lean}`x` and {lean}`y`, the homogeneous
+component of $`x \cdot y` in degree {lean}`maxDeg 𝒜 x + maxDeg 𝒜 y` is the single product
+{lean}`maxHomogPart 𝒜 x * maxHomogPart 𝒜 y`. -/
 theorem coe_decompose_mul_maxDeg_add {x y : A} (hx : x ≠ 0) (hy : y ≠ 0) :
     (decompose 𝒜 (x * y) (maxDeg 𝒜 x + maxDeg 𝒜 y) : A) =
       maxHomogPart 𝒜 x * maxHomogPart 𝒜 y := by
@@ -401,8 +416,8 @@ theorem coe_decompose_mul_maxDeg_add {x y : A} (hx : x ≠ 0) (hy : y ≠ 0) :
     exact ⟨⟨(mem_support_decompose_iff 𝒜).mpr (maxHomogPart_ne_zero 𝒜 hx),
       (mem_support_decompose_iff 𝒜).mpr (maxHomogPart_ne_zero 𝒜 hy)⟩, rfl⟩
 
-/-- **A ring graded by an ordered cancellative monoid has no zero divisors as soon as its
-homogeneous elements have none.** -/
+/-- *A ring graded by an ordered cancellative monoid has no zero divisors as soon as its
+homogeneous elements have none.* -/
 theorem noZeroDivisors_of_graded
     (h : ∀ {i j : ι} {a b : A}, a ∈ 𝒜 i → b ∈ 𝒜 j → a * b = 0 → a = 0 ∨ b = 0) :
     NoZeroDivisors A :=
@@ -413,7 +428,8 @@ theorem noZeroDivisors_of_graded
     rw [← coe_decompose_mul_minDeg_add 𝒜 hne.1 hne.2, hxy]
     simp⟩
 
-/-- Whenever the product of least homogeneous parts is nonzero, `minDeg` adds on the product. -/
+/-- Whenever the product of least homogeneous parts is nonzero, {name}`minDeg` adds on the product.
+-/
 theorem minDeg_mul_of_mul_ne_zero {x y : A} (h : minHomogPart 𝒜 x * minHomogPart 𝒜 y ≠ 0) :
     minDeg 𝒜 (x * y) = minDeg 𝒜 x + minDeg 𝒜 y := by
   have hx : x ≠ 0 := fun hx0 ↦ h (by simp [hx0])
@@ -423,7 +439,8 @@ theorem minDeg_mul_of_mul_ne_zero {x y : A} (h : minHomogPart 𝒜 x * minHomogP
   have hxy : x * y ≠ 0 := fun h0 ↦ hcomp (by simp [h0])
   exact (minDeg_eq_iff 𝒜 hxy).mpr ⟨hcomp, fun _ hk ↦ coe_decompose_mul_eq_zero_of_lt 𝒜 hk⟩
 
-/-- Whenever the product of greatest homogeneous parts is nonzero, `maxDeg` adds on the product. -/
+/-- Whenever the product of greatest homogeneous parts is nonzero, {name}`maxDeg` adds on the
+product. -/
 theorem maxDeg_mul_of_mul_ne_zero {x y : A} (h : maxHomogPart 𝒜 x * maxHomogPart 𝒜 y ≠ 0) :
     maxDeg 𝒜 (x * y) = maxDeg 𝒜 x + maxDeg 𝒜 y := by
   have hx : x ≠ 0 := fun hx0 ↦ h (by simp [hx0])
@@ -509,7 +526,7 @@ theorem maxDeg_pow {x : A} (hx : x ≠ 0) (n : ℕ) : maxDeg 𝒜 (x ^ n) = n �
   | succ n ih =>
     rw [pow_succ', maxDeg_mul 𝒜 hx (pow_ne_zero n hx), ih, succ_nsmul']
 
-/-- **Factors of a nonzero homogeneous product are homogeneous.** -/
+/-- *Factors of a nonzero homogeneous product are homogeneous.* -/
 theorem mem_minDeg_of_mul_mem {a b : A} {d : ι} (hab : a * b ∈ 𝒜 d) (hne : a * b ≠ 0) :
     a ∈ 𝒜 (minDeg 𝒜 a) ∧ b ∈ 𝒜 (minDeg 𝒜 b) := by
   have ha : a ≠ 0 := left_ne_zero_of_mul hne
@@ -524,7 +541,7 @@ theorem mem_minDeg_of_mul_mem {a b : A} {d : ι} (hab : a * b ∈ 𝒜 d) (hne :
   · exact (hle_a.eq_of_not_lt fun hlt ↦ (add_lt_add_of_lt_of_le hlt hle_b).ne heq).symm
   · exact (hle_b.eq_of_not_lt fun hlt ↦ (add_lt_add_of_le_of_lt hle_a hlt).ne heq).symm
 
-/-- Every divisor of a nonzero homogeneous element lies in `𝒜 (minDeg 𝒜 a)`. -/
+/-- Every divisor of a nonzero homogeneous element lies in {lean}`𝒜 (minDeg 𝒜 a)`. -/
 theorem mem_minDeg_of_dvd_of_mem {a b : A} {d : ι} (hdvd : a ∣ b) (hb : b ∈ 𝒜 d) (hb0 : b ≠ 0) :
     a ∈ 𝒜 (minDeg 𝒜 a) := by
   obtain ⟨c, rfl⟩ := hdvd
@@ -535,7 +552,7 @@ theorem exists_mem_of_dvd_of_mem {a b : A} {d : ι} (hdvd : a ∣ b) (hb : b ∈
     ∃ i, a ∈ 𝒜 i :=
   ⟨minDeg 𝒜 a, mem_minDeg_of_dvd_of_mem 𝒜 hdvd hb hb0⟩
 
-/-- **Every unit of a graded ring without zero divisors lies in `𝒜 (minDeg 𝒜 u)`.** -/
+/-- *Every unit of a graded ring without zero divisors lies in {lean}`𝒜 (minDeg 𝒜 u)`.* -/
 theorem mem_minDeg_of_isUnit {u : A} (hu : IsUnit u) : u ∈ 𝒜 (minDeg 𝒜 u) := by
   by_cases h1 : (1 : A) = 0
   · have hu0 : u = 0 := by rw [← mul_one u, h1, mul_zero]
@@ -594,8 +611,8 @@ section Decomposition
 variable {A σ : Type*} [AddCommMonoid A] [SetLike σ A] [AddSubmonoidClass σ A]
   (𝒜 : ι → σ) [Decomposition 𝒜]
 
-/-- The **degree width** of `x` in an internally decomposed module indexed by an ordered additive
-group: the difference `maxDeg 𝒜 x - minDeg 𝒜 x`. -/
+/-- The *degree width* of {lean}`x` in an internally decomposed module indexed by an ordered
+additive group: the difference {lean}`maxDeg 𝒜 x - minDeg 𝒜 x`. -/
 noncomputable def degWidth (x : A) : ι :=
   maxDeg 𝒜 x - minDeg 𝒜 x
 
@@ -609,7 +626,7 @@ theorem degWidth_zero : degWidth 𝒜 (0 : A) = 0 := by
 theorem degWidth_nonneg [IsOrderedAddMonoid ι] (x : A) : 0 ≤ degWidth 𝒜 x :=
   sub_nonneg.mpr (minDeg_le_maxDeg 𝒜 x)
 
-/-- **The degree width of `x` vanishes if and only if `x` is homogeneous.** -/
+/-- *The degree width of {lean}`x` vanishes if and only if {lean}`x` is homogeneous.* -/
 @[simp]
 theorem degWidth_eq_zero_iff {x : A} : degWidth 𝒜 x = 0 ↔ ∃ d, x ∈ 𝒜 d := by
   rw [degWidth, sub_eq_zero, exists_mem_iff_maxDeg_eq_minDeg]
@@ -640,7 +657,7 @@ theorem degWidth_one : degWidth 𝒜 (1 : A) = 0 := by
   simp [degWidth]
 
 /-- Multiplying on the left by a homogeneous unit preserves the degree width without any
-zero-divisor hypothesis on `A`. -/
+zero-divisor hypothesis on {lean}`A`. -/
 theorem degWidth_mul_of_isUnit_of_mem_left [IsOrderedAddMonoid ι] {u : A} {d : ι}
     (hu : IsUnit u) (hud : u ∈ 𝒜 d) (x : A) :
     degWidth 𝒜 (u * x) = degWidth 𝒜 x := by
@@ -657,7 +674,7 @@ theorem degWidth_mul_of_isUnit_of_mem_left [IsOrderedAddMonoid ι] {u : A} {d : 
   rw [degWidth, hmax, hmin, add_sub_add_left_eq_sub, ← degWidth]
 
 /-- Multiplying on the right by a homogeneous unit preserves the degree width without any
-zero-divisor hypothesis on `A`. -/
+zero-divisor hypothesis on {lean}`A`. -/
 theorem degWidth_mul_of_isUnit_of_mem_right [IsOrderedAddMonoid ι] {u : A} {d : ι}
     (hu : IsUnit u) (hud : u ∈ 𝒜 d) (x : A) :
     degWidth 𝒜 (x * u) = degWidth 𝒜 x := by
@@ -677,7 +694,7 @@ section NoZeroDivisors
 
 variable [IsOrderedAddMonoid ι] [NoZeroDivisors A]
 
-/-- **Degree width is additive on nonzero products** in a graded ring without zero divisors. -/
+/-- *Degree width is additive on nonzero products* in a graded ring without zero divisors. -/
 theorem degWidth_mul {x y : A} (hx : x ≠ 0) (hy : y ≠ 0) :
     degWidth 𝒜 (x * y) = degWidth 𝒜 x + degWidth 𝒜 y := by
   simp only [degWidth, minDeg_mul 𝒜 hx hy, maxDeg_mul 𝒜 hx hy]

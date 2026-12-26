@@ -7,33 +7,39 @@ module
 
 public import Mathlib.RingTheory.HahnSeries.PowerSeries
 public import Mathlib.RingTheory.PowerSeries.WellKnown
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Geometric series of a positive monomial in Hahn series
 
-Let `Γ` be a partially ordered cancellative additive monoid and `0 < g`. The multiples `n • g`
-form an ordered copy of `ℕ` in `Γ`, so substituting the monomial `t ^ g` for `X` is an injective
-ring homomorphism `R⟦X⟧ →+* R⟦Γ⟧`. It carries the geometric series identity
-`(1 - r X) (1 + r X + r² X² + ⋯) = 1` to Hahn series: `1 - r t ^ g` is a unit with inverse
-`∑ₙ rⁿ t ^ (n • g)`.
+Let $`\Gamma` be a partially ordered cancellative additive monoid and $`0 < g`. The multiples
+$`n \cdot g` form an ordered copy of $`\mathbb{N}` in $`\Gamma`, so substituting the monomial $`t^g`
+for $`X` is an injective ring homomorphism from $`R[\![X]\!]` to
+$`R[\![\Gamma]\!]`. It carries the geometric series identity
+$`(1 - r X) (1 + r X + r^2 X^2 + \cdots) = 1` to Hahn series: $`1 - r t^g` is a unit with inverse
+$`\sum_n r^n t^{n \cdot g}`.
 
-Mathlib proves the invertibility of such series when `Γ` is linearly ordered
-(`HahnSeries.isUnit_of_orderTop_pos`). Exponents ordered by a cone, as for characters of
-representations, are only partially ordered, and this file covers that case.
+Mathlib proves the invertibility of such series when $`\Gamma` is linearly ordered
+({name (scope := "Mathlib.RingTheory.HahnSeries.Summable")}`HahnSeries.isUnit_of_orderTop_pos`).
+Exponents ordered by a cone, as for characters of representations, are only partially ordered, and
+this file covers that case.
 
 ## Main definitions
 
-* `HahnSeries.ofPowerSeriesSingle hg`: the ring homomorphism `R⟦X⟧ →+* R⟦Γ⟧` sending `X` to
-  `t ^ g`, for `0 < g`.
+* {forward}`HahnSeries.ofPowerSeriesSingle` applied to $`hg`: the ring homomorphism from
+  $`R[\![X]\!]` to $`R[\![\Gamma]\!]` sending $`X` to $`t^g`, for
+  $`0 < g`.
 
 ## Main results
 
-* `HahnSeries.ofPowerSeriesSingle_X`: it sends `X` to `single g 1`.
-* `HahnSeries.coeff_ofPowerSeriesSingle_nsmul` and
-  `HahnSeries.coeff_ofPowerSeriesSingle_of_forall_ne`: its coefficients.
-* `HahnSeries.one_sub_single_mul_ofPowerSeriesSingle_mk_pow`:
-  `(1 - r t ^ g) * ∑ₙ rⁿ t ^ (n • g) = 1`.
-* `HahnSeries.isUnit_one_sub_single`: `1 - r t ^ g` is a unit.
+* {forward}`HahnSeries.ofPowerSeriesSingle_X`: it sends $`X` to {name}`HahnSeries.single` $`g` $`1`.
+* {forward}`HahnSeries.coeff_ofPowerSeriesSingle_nsmul` and
+  {forward}`HahnSeries.coeff_ofPowerSeriesSingle_of_forall_ne`: its coefficients.
+* {forward}`HahnSeries.one_sub_single_mul_ofPowerSeriesSingle_mk_pow`:
+  $`(1 - r t^g) \cdot \sum_n r^n t^{n \cdot g} = 1`.
+* {forward}`HahnSeries.isUnit_one_sub_single`: $`1 - r t^g` is a unit.
 -/
 
 public section
@@ -46,19 +52,20 @@ section Semiring
 
 variable [Semiring R]
 
-/-- For `0 < g`, taking multiples of `g` is strictly monotone. -/
+/-- For $`0 < g`, taking multiples of {lean}`g` is strictly monotone. -/
 private theorem strictMono_multiplesHom (hg : 0 < g) : StrictMono (multiplesHom Γ g) :=
   nsmul_left_strictMono hg
 
 variable (R) in
-/-- For `0 < g`, the ring homomorphism `R⟦X⟧ →+* R⟦Γ⟧` substituting the monomial `t ^ g` for
-`X`: it moves the coefficient of `Xⁿ` to the exponent `n • g`. -/
+/-- For $`0 < g`, the ring homomorphism from $`R[\![X]\!]` to
+$`R[\![\Gamma]\!]` substituting the monomial $`t^g` for $`X`: it moves the coefficient
+of $`X^n` to the exponent $`n \cdot g`. -/
 noncomputable def ofPowerSeriesSingle (hg : 0 < g) : PowerSeries R →+* R⟦Γ⟧ :=
   (embDomainRingHom (multiplesHom Γ g) (strictMono_multiplesHom hg).injective
     fun _ _ ↦ (strictMono_multiplesHom hg).le_iff_le).comp toPowerSeries.symm.toRingHom
 
-/-- The coefficient of `ofPowerSeriesSingle R hg f` at `n • g` is the `n`-th coefficient
-of `f`. -/
+/-- The coefficient of {lean}`ofPowerSeriesSingle R hg f` at $`n \cdot g` is the {lean}`n`-th
+coefficient of {lean}`f`. -/
 @[simp]
 theorem coeff_ofPowerSeriesSingle_nsmul (hg : 0 < g) (f : PowerSeries R) (n : ℕ) :
     (ofPowerSeriesSingle R hg f).coeff (n • g) = PowerSeries.coeff n f := by
@@ -66,20 +73,20 @@ theorem coeff_ofPowerSeriesSingle_nsmul (hg : 0 < g) (f : PowerSeries R) (n : �
     embDomain_mk_coeff]
   simp
 
-/-- `ofPowerSeriesSingle R hg f` vanishes away from the multiples of `g`. -/
+/-- {lean}`ofPowerSeriesSingle R hg f` vanishes away from the multiples of {lean}`g`. -/
 theorem coeff_ofPowerSeriesSingle_of_forall_ne (hg : 0 < g) (f : PowerSeries R) {a : Γ}
     (ha : ∀ n : ℕ, n • g ≠ a) : (ofPowerSeriesSingle R hg f).coeff a = 0 := by
   rw [ofPowerSeriesSingle, RingHom.comp_apply, embDomainRingHom_apply]
   exact embDomain_of_notMem_range fun ⟨n, hn⟩ ↦ ha n hn
 
-/-- Substituting `t ^ g` for `X` is injective. -/
+/-- Substituting $`t^g` for $`X` is injective. -/
 theorem ofPowerSeriesSingle_injective (hg : 0 < g) :
     Function.Injective (ofPowerSeriesSingle R hg) := by
   intro f f' h
   ext n
   rw [← coeff_ofPowerSeriesSingle_nsmul hg, h, coeff_ofPowerSeriesSingle_nsmul]
 
-/-- `ofPowerSeriesSingle R hg` sends `X` to the monomial `t ^ g`. -/
+/-- {lean}`ofPowerSeriesSingle R hg` sends $`X` to the monomial $`t^g`. -/
 @[simp]
 theorem ofPowerSeriesSingle_X (hg : 0 < g) :
     ofPowerSeriesSingle R hg PowerSeries.X = single g 1 := by
@@ -88,7 +95,7 @@ theorem ofPowerSeriesSingle_X (hg : 0 < g) :
     simp [PowerSeries.coeff_X, coeff_single]
   simp [ofPowerSeriesSingle, hX, embDomain_single]
 
-/-- `ofPowerSeriesSingle R hg` sends constants to constants. -/
+/-- {lean}`ofPowerSeriesSingle R hg` sends constants to constants. -/
 @[simp]
 theorem ofPowerSeriesSingle_C (hg : 0 < g) (r : R) :
     ofPowerSeriesSingle R hg (PowerSeries.C r) = C r := by
@@ -103,8 +110,8 @@ section CommRing
 
 variable [CommRing R]
 
-/-- **The geometric series of a positive monomial**: for `0 < g`,
-`(1 - r t ^ g) * ∑ₙ rⁿ t ^ (n • g) = 1`. -/
+/-- *The geometric series of a positive monomial*: for $`0 < g`,
+$`(1 - r t^g) \cdot \sum_n r^n t^{n \cdot g} = 1`. -/
 theorem one_sub_single_mul_ofPowerSeriesSingle_mk_pow (hg : 0 < g) (r : R) :
     (1 - single g r) * ofPowerSeriesSingle R hg (PowerSeries.mk fun n ↦ r ^ n) = 1 := by
   have h := congrArg (PowerSeries.rescale r) (PowerSeries.mk_one_mul_one_sub_eq_one R)
@@ -112,7 +119,7 @@ theorem one_sub_single_mul_ofPowerSeriesSingle_mk_pow (hg : 0 < g) (r : R) :
     Pi.one_apply, mul_one] at h
   simpa [single_mul_single, mul_comm] using congrArg (ofPowerSeriesSingle R hg) h
 
-/-- For `0 < g`, the series `1 - r t ^ g` is a unit, with inverse `∑ₙ rⁿ t ^ (n • g)`. -/
+/-- For $`0 < g`, the series $`1 - r t^g` is a unit, with inverse $`\sum_n r^n t^{n \cdot g}`. -/
 theorem isUnit_one_sub_single (hg : 0 < g) (r : R) : IsUnit (1 - single g r) :=
   IsUnit.of_mul_eq_one _ (one_sub_single_mul_ofPowerSeriesSingle_mk_pow hg r)
 

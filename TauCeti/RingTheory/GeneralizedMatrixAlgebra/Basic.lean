@@ -8,64 +8,76 @@ module
 public import Mathlib.LinearAlgebra.Matrix.Trace
 public import TauCeti.RingTheory.Idempotents.Corner.Basic
 import Mathlib.Data.Matrix.Basis
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Generalized matrix algebras
 
-Let `A` be a commutative semiring and `R` an `A`-algebra. Following Bellaïche–Chenevier, *GMA data*
-of block sizes `d = (dᵢ)ᵢ` on `R` consist of a complete family of orthogonal idempotents `eᵢ ∈ R`,
-`A`-algebra isomorphisms `ψᵢ : eᵢ R eᵢ ≃ M_{dᵢ}(A)` of the diagonal corners with matrix algebras,
-and the requirement that the resulting trace `T(x) = ∑ᵢ tr ψᵢ(eᵢ x eᵢ)` be central:
-`T(xy) = T(yx)`. An `A`-algebra with GMA data is a *generalized matrix algebra* (GMA).
+Let $`A` be a commutative semiring and $`R` an $`A`-algebra. Following Bellaïche–Chenevier, _GMA
+data_ of block sizes $`d = (d_i)_i` on $`R` consist of a complete family of orthogonal idempotents
+$`e_i \in R`, $`A`-algebra isomorphisms $`\psi_i : e_i R e_i \simeq M_{d_i}(A)` of the diagonal
+corners with matrix algebras, and the requirement that the resulting trace
+$`T(x) = \sum_i \operatorname{tr} \psi_i(e_i x e_i)` be central: $`T(xy) = T(yx)`. An $`A`-algebra
+with GMA data is a _generalized matrix algebra_ (GMA).
 
 Generalized matrix algebras are the integral substitute for matrix algebras in the theory of
-pseudocharacters: over a henselian local ring `A`, the Cayley–Hamilton quotient of a group algebra
+pseudocharacters: over a henselian local ring $`A`, the Cayley–Hamilton quotient of a group algebra
 by a residually multiplicity-free determinant is a GMA (Bellaïche–Chenevier, Theorem 1.4.4),
-although in general not a matrix algebra over `A`. The off-diagonal entries of a GMA live in
-`A`-modules `A_{ij}`, which need not be free, and the products `A_{ij} A_{ji} ⊆ A` measure how far
-the representation is from being reducible.
+although in general not a matrix algebra over $`A`. The off-diagonal entries of a GMA live in
+$`A`-modules $`A_{ij}`, which need not be free, and the products $`A_{ij} A_{ji} \subseteq A`
+measure how far the representation is from being reducible.
 
-The matrix units `E_i^{kl} = ψᵢ⁻¹(E_{kl})` of the diagonal blocks are `E.matrixUnit i k l`. When
-every block is nonempty, block `i` has the idempotent `Eᵢ = E_i^{00}` and the *entry module* is
-`A_{ij} = Eᵢ R Eⱼ`. Multiplication in `R` restricts to bilinear maps `A_{ij} × A_{jk} → A_{ik}`;
-on `A_{ii} = A Eᵢ` it lands in the scalars, and the resulting scalar pairing
-`A_{ij} × A_{ji} → A`, which is `(x, y) ↦ T(xy)`, is symmetric because `T` is central.
+The matrix units $`E_i^{kl} = \psi_i^{-1}(E_{kl})` of the diagonal blocks are
+{forward}`TauCeti.GMAData.matrixUnit` of $`E` at $`i`, $`k`, $`l`. When every block is nonempty,
+block $`i` has the idempotent $`E_i = E_i^{00}` and the _entry module_ is $`A_{ij} = E_i R E_j`.
+Multiplication in $`R` restricts to bilinear maps $`A_{ij} \times A_{jk} \to A_{ik}`; on
+$`A_{ii} = A E_i` it lands in the scalars, and the resulting scalar pairing
+$`A_{ij} \times A_{ji} \to A`, which is $`(x, y) \mapsto T(xy)`, is symmetric because $`T` is
+central.
 
-The decomposition of `R` into the blocks `eᵢ R eⱼ` is the two-sided Peirce decomposition
-`CompleteOrthogonalIdempotents.isInternal_cornerSubmodule`. The matrix units identify
-each block `eᵢ R eⱼ` with the `dᵢ × dⱼ` matrices with entries in `A_{ij}`, and under this
-identification multiplication of blocks is matrix multiplication.
+The decomposition of $`R` into the blocks $`e_i R e_j` is the two-sided Peirce decomposition
+{name (scope := "TauCeti.RingTheory.Idempotents.Corner.Peirce")}`CompleteOrthogonalIdempotents.isInternal_cornerSubmodule`.
+The matrix units identify each block $`e_i R e_j` with the $`d_i \times d_j` matrices with entries
+in $`A_{ij}`, and under this identification multiplication of blocks is matrix multiplication.
 
 ## Main definitions
 
-* `TauCeti.GMAData A R d`: GMA data of block sizes `d` on the `A`-algebra `R`.
-* `TauCeti.GMAData.trace`: the trace `T(x) = ∑ᵢ tr ψᵢ(eᵢ x eᵢ)`.
-* `TauCeti.GMAData.matrixUnit`: the matrix units `E_i^{kl}` of the diagonal blocks.
-* `TauCeti.GMAData.primitiveIdempotent`: the idempotent `Eᵢ = E_i^{00}` of a block.
-* `TauCeti.GMAData.entry`: the entry module `A_{ij} = Eᵢ R Eⱼ`.
-* `TauCeti.GMAData.entrySelfEquiv`: the identification `A ≃ A_{ii}`, `a ↦ a Eᵢ`.
-* `TauCeti.GMAData.entryMul`: the multiplication `A_{ij} × A_{jk} → A_{ik}`.
-* `TauCeti.GMAData.pairing`: the scalar pairing `A_{ij} × A_{ji} → A`.
-* `TauCeti.GMAData.blockEquiv`: the identification of the block `eᵢ R eⱼ` with the matrices
-  `M_{dᵢ × dⱼ}(A_{ij})`.
+* {forward}`TauCeti.GMAData` applied to $`A`, $`R` and $`d`: GMA data of block sizes $`d` on the
+  $`A`-algebra $`R`.
+* {forward}`TauCeti.GMAData.trace`: the trace $`T(x) = \sum_i \operatorname{tr} \psi_i(e_i x e_i)`.
+* {forward}`TauCeti.GMAData.matrixUnit`: the matrix units $`E_i^{kl}` of the diagonal blocks.
+* {forward}`TauCeti.GMAData.primitiveIdempotent`: the idempotent $`E_i = E_i^{00}` of a block.
+* {forward}`TauCeti.GMAData.entry`: the entry module $`A_{ij} = E_i R E_j`.
+* {forward}`TauCeti.GMAData.entrySelfEquiv`: the identification $`A \simeq A_{ii}`,
+  $`a \mapsto a E_i`.
+* {forward}`TauCeti.GMAData.entryMul`: the multiplication $`A_{ij} \times A_{jk} \to A_{ik}`.
+* {forward}`TauCeti.GMAData.pairing`: the scalar pairing $`A_{ij} \times A_{ji} \to A`.
+* {forward}`TauCeti.GMAData.blockEquiv`: the identification of the block $`e_i R e_j` with the
+  matrices $`M_{d_i \times d_j}(A_{ij})`.
 
 ## Main results
 
-* `TauCeti.GMAData.trace_mul_comm`: the trace is central.
-* `TauCeti.GMAData.trace_one`: the trace of `1` is the total size `∑ᵢ dᵢ`.
-* `TauCeti.GMAData.matrixUnit_mul_mul_matrixUnit`: `E_i^{ak} x E_i^{lb}` is the `(k, l)` entry
-  of `ψᵢ(eᵢ x eᵢ)` times `E_i^{ab}`.
-* `TauCeti.GMAData.trace_smul_primitiveIdempotent`: every element `x` of `A_{ii}` is `T(x) Eᵢ`.
-* `TauCeti.GMAData.entryMul_assoc`: the multiplication maps of the entry modules are associative.
-* `TauCeti.GMAData.pairing_comm`: the scalar pairing is symmetric, `φ(x, y) = φ(y, x)`.
-* `TauCeti.GMAData.pairing_smul_primitiveIdempotent`: `xy = φ(x, y) Eᵢ` for `x ∈ A_{ij}` and
-  `y ∈ A_{ji}`.
-* `TauCeti.GMAData.coe_blockEquiv_mul_apply`: under `blockEquiv`, multiplication of blocks is
-  matrix multiplication with entries multiplied in `R`.
+* {forward}`TauCeti.GMAData.trace_mul_comm`: the trace is central.
+* {forward}`TauCeti.GMAData.trace_one`: the trace of $`1` is the total size $`\sum_i d_i`.
+* {forward}`TauCeti.GMAData.matrixUnit_mul_mul_matrixUnit`: $`E_i^{ak} x E_i^{lb}` is the $`(k, l)`
+  entry of $`\psi_i(e_i x e_i)` times $`E_i^{ab}`.
+* {forward}`TauCeti.GMAData.trace_smul_primitiveIdempotent`: every element $`x` of $`A_{ii}` is
+  $`T(x) E_i`.
+* {forward}`TauCeti.GMAData.entryMul_assoc`: the multiplication maps of the entry modules are
+  associative.
+* {forward}`TauCeti.GMAData.pairing_comm`: the scalar pairing is symmetric,
+  $`\varphi(x, y) = \varphi(y, x)`.
+* {forward}`TauCeti.GMAData.pairing_smul_primitiveIdempotent`: $`xy = \varphi(x, y) E_i` for
+  $`x \in A_{ij}` and $`y \in A_{ji}`.
+* {forward}`TauCeti.GMAData.coe_blockEquiv_mul_apply`: under
+  {forward (full := TauCeti.GMAData.blockEquiv)}`blockEquiv`, multiplication of blocks is matrix
+  multiplication with entries multiplied in $`R`.
 
 ## References
 
-* J. Bellaïche, G. Chenevier, *Families of Galois representations and Selmer groups*,
+* J. Bellaïche, G. Chenevier, _Families of Galois representations and Selmer groups_,
   Astérisque 324 (2009), §1.3: Definition 1.3.1, §1.3.2 and Lemma 1.3.5; §1.4: Theorem 1.4.4.
 -/
 
@@ -77,20 +89,23 @@ namespace TauCeti
 
 variable (A R : Type*) [CommSemiring A] [Semiring R] [Algebra A R] {ι : Type*} [Fintype ι]
 
-/-- **GMA data** of block sizes `d = (dᵢ)ᵢ` on an `A`-algebra `R` (Bellaïche–Chenevier,
-Definition 1.3.1): a complete family of orthogonal idempotents `eᵢ`, `A`-algebra isomorphisms
-`ψᵢ : eᵢ R eᵢ ≃ M_{dᵢ}(A)` of the diagonal corners with matrix algebras, such that the trace
-`T(x) = ∑ᵢ tr ψᵢ(eᵢ x eᵢ)` is central. The trace is `TauCeti.GMAData.trace`. -/
+/-- *GMA data* of block sizes $`d = (d_i)_i` on an {lean}`A`-algebra {lean}`R` (Bellaïche–Chenevier,
+Definition 1.3.1): a complete family of orthogonal idempotents $`e_i`, {lean}`A`-algebra
+isomorphisms $`\psi_i : e_i R e_i \simeq M_{d_i}(A)` of the diagonal corners with matrix algebras,
+such that the trace $`T(x) = \sum_i \operatorname{tr} \psi_i(e_i x e_i)` is central. The trace is
+{forward}`TauCeti.GMAData.trace`. -/
 structure GMAData (d : ι → ℕ) where
-  /-- The block idempotents `eᵢ`. -/
+  /-- The block idempotents $`e_i`. -/
   idempotent : ι → R
   /-- The block idempotents form a complete family of orthogonal idempotents. -/
   completeOrthogonalIdempotents : CompleteOrthogonalIdempotents idempotent
-  /-- The identification `ψᵢ` of the diagonal corner `eᵢ R eᵢ` with the matrix algebra
-  `M_{dᵢ}(A)`. -/
+  /-- The identification $`\psi_i` of the diagonal corner $`e_i R e_i` with the matrix algebra
+  $`M_{d_i}(A)`. -/
   cornerEquiv (i : ι) :
     (completeOrthogonalIdempotents.idem i).Corner ≃ₐ[A] Matrix (Fin (d i)) (Fin (d i)) A
-  /-- The trace `x ↦ ∑ᵢ tr ψᵢ(eᵢ x eᵢ)` is central. Use `TauCeti.GMAData.trace_mul_comm`. -/
+  /-- The trace $`x \mapsto \sum_i \operatorname{tr} \psi_i(e_i x e_i)` is central. Use
+  {forward}`TauCeti.GMAData.trace_mul_comm`.
+-/
   trace_mul_comm' (x y : R) :
     ∑ i, (cornerEquiv i ((completeOrthogonalIdempotents.idem i).compress (x * y))).trace =
       ∑ i, (cornerEquiv i ((completeOrthogonalIdempotents.idem i).compress (y * x))).trace
@@ -110,7 +125,8 @@ theorem idempotent_mul_idempotent_of_ne {i j : ι} (h : i ≠ j) :
 
 /-! ### The trace -/
 
-/-- The **trace** of a generalized matrix algebra, `T(x) = ∑ᵢ tr ψᵢ(eᵢ x eᵢ)`. -/
+/-- The *trace* of a generalized matrix algebra,
+$`T(x) = \sum_i \operatorname{tr} \psi_i(e_i x e_i)`. -/
 def trace : R →ₗ[A] A where
   toFun x := ∑ i, (E.cornerEquiv i ((E.isIdempotentElem_idempotent i).compress x)).trace
   map_add' x y := by simp [Finset.sum_add_distrib]
@@ -120,11 +136,12 @@ theorem trace_apply (x : R) :
     E.trace x = ∑ i, (E.cornerEquiv i ((E.isIdempotentElem_idempotent i).compress x)).trace :=
   (rfl)
 
-/-- **The trace of a generalized matrix algebra is central.** -/
+/-- *The trace of a generalized matrix algebra is central.* -/
 theorem trace_mul_comm (x y : R) : E.trace (x * y) = E.trace (y * x) :=
   E.trace_mul_comm' x y
 
-/-- On the diagonal corner `eᵢ R eᵢ`, the trace is the matrix trace transported along `ψᵢ`. -/
+/-- On the diagonal corner $`e_i R e_i`, the trace is the matrix trace transported along $`\psi_i`.
+-/
 theorem trace_val (i : ι) (b : (E.isIdempotentElem_idempotent i).Corner) :
     E.trace b.val = (E.cornerEquiv i b).trace := by
   rw [trace_apply, Finset.sum_eq_single i]
@@ -137,15 +154,15 @@ theorem trace_val (i : ι) (b : (E.isIdempotentElem_idempotent i).Corner) :
     rw [h, map_zero, Matrix.trace_zero]
   · simp
 
-/-- **The trace of `1` is the total size** `∑ᵢ dᵢ` of the blocks. -/
+/-- *The trace of $`1` is the total size* $`\sum_i d_i` of the blocks. -/
 @[simp]
 theorem trace_one : E.trace 1 = ∑ i, (d i : A) := by
   simp [trace_apply, IsIdempotentElem.compress_one, Matrix.trace_one]
 
 /-! ### Matrix units -/
 
-/-- The **matrix unit** `E_i^{kl} = ψᵢ⁻¹(E_{kl})` of the diagonal block `eᵢ R eᵢ`, as an element
-of `R`. -/
+/-- The *matrix unit* $`E_i^{kl} = \psi_i^{-1}(E_{kl})` of the diagonal block $`e_i R e_i`, as an
+element of {lean}`R`. -/
 def matrixUnit (i : ι) (k l : Fin (d i)) : R :=
   ((E.cornerEquiv i).symm (single k l 1)).val
 
@@ -153,7 +170,8 @@ theorem matrixUnit_def (i : ι) (k l : Fin (d i)) :
     E.matrixUnit i k l = ((E.cornerEquiv i).symm (single k l 1)).val :=
   (rfl)
 
-/-- The `A`-linear inclusion `M_{dᵢ}(A) ≃ eᵢ R eᵢ ⊆ R` of a diagonal block. -/
+/-- The {lean}`A`-linear inclusion $`M_{d_i}(A) \simeq e_i R e_i \subseteq R` of a diagonal block.
+-/
 private def blockInclusion (i : ι) : Matrix (Fin (d i)) (Fin (d i)) A →ₗ[A] R :=
   (TauCeti.cornerSubmodule A (E.idempotent i) (E.idempotent i)).subtype ∘ₗ
     ((E.isIdempotentElem_idempotent i).cornerLinearEquivCornerSubmodule (R := A)).toLinearMap ∘ₗ
@@ -163,14 +181,14 @@ private theorem blockInclusion_apply (i : ι) (m : Matrix (Fin (d i)) (Fin (d i)
     E.blockInclusion i m = ((E.cornerEquiv i).symm m).val := by
   simp [blockInclusion]
 
-/-- The preimage under `ψᵢ` of the single-entry matrix `c E_{kl}` is `c E_i^{kl}`. -/
+/-- The preimage under $`\psi_i` of the single-entry matrix $`c E_{kl}` is $`c E_i^{kl}`. -/
 theorem val_cornerEquiv_symm_single (i : ι) (k l : Fin (d i)) (c : A) :
     ((E.cornerEquiv i).symm (single k l c)).val = c • E.matrixUnit i k l := by
   rw [show single k l c = c • single k l (1 : A) by rw [smul_single, smul_eq_mul, mul_one],
     map_smul, IsIdempotentElem.Corner.val_smul, matrixUnit]
 
-/-- An element of the diagonal block `eᵢ R eᵢ` expands in the matrix units:
-`ψᵢ⁻¹(m) = ∑_{k,l} m_{kl} E_i^{kl}`. -/
+/-- An element of the diagonal block $`e_i R e_i` expands in the matrix units:
+$`\psi_i^{-1}(m) = \sum_{k,l} m_{kl} E_i^{kl}`. -/
 theorem val_cornerEquiv_symm_apply (i : ι) (m : Matrix (Fin (d i)) (Fin (d i)) A) :
     ((E.cornerEquiv i).symm m).val = ∑ k, ∑ l, m k l • E.matrixUnit i k l := by
   rw [← blockInclusion_apply]
@@ -197,8 +215,8 @@ theorem matrixUnit_mul_idempotent_of_ne {i j : ι} (h : i ≠ j) (k l : Fin (d i
     E.matrixUnit i k l * E.idempotent j = 0 := by
   rw [← E.matrixUnit_mul_idempotent, mul_assoc, E.idempotent_mul_idempotent_of_ne h, mul_zero]
 
-/-- **Multiplication of matrix units** within one block: `E_i^{kl} E_i^{l'm}` is `E_i^{km}` if
-`l = l'` and `0` otherwise. -/
+/-- *Multiplication of matrix units* within one block: $`E_i^{kl} E_i^{l'm}` is $`E_i^{km}` if
+$`l = l'` and $`0` otherwise. -/
 theorem matrixUnit_mul_matrixUnit (i : ι) (k l l' m : Fin (d i)) :
     E.matrixUnit i k l * E.matrixUnit i l' m = if l = l' then E.matrixUnit i k m else 0 := by
   rw [matrixUnit, matrixUnit, ← IsIdempotentElem.Corner.val_mul, ← map_mul]
@@ -225,9 +243,9 @@ theorem sum_matrixUnit_self (i : ι) : ∑ k, E.matrixUnit i k k = E.idempotent 
   rw [Finset.sum_eq_single k (fun l _ hlk ↦ by rw [one_apply_ne' hlk, zero_smul]) (by simp),
     one_apply_eq, one_smul]
 
-/-- **Matrix coefficients.** Cutting `x` down by matrix units of the block `i` on both sides
-gives the `(k, l)` entry of the matrix `ψᵢ(eᵢ x eᵢ)`:
-`E_i^{ak} x E_i^{lb} = ψᵢ(eᵢ x eᵢ)_{kl} E_i^{ab}`. -/
+/-- *Matrix coefficients.* Cutting {lean}`x` down by matrix units of the block {lean}`i` on both
+sides gives the $`(k, l)` entry of the matrix $`\psi_i(e_i x e_i)`:
+$`E_i^{ak} x E_i^{lb} = \psi_i(e_i x e_i)_{kl} E_i^{ab}`. -/
 theorem matrixUnit_mul_mul_matrixUnit (i : ι) (a k l b : Fin (d i)) (x : R) :
     E.matrixUnit i a k * x * E.matrixUnit i l b =
       E.cornerEquiv i ((E.isIdempotentElem_idempotent i).compress x) k l • E.matrixUnit i a b := by
@@ -243,7 +261,7 @@ theorem matrixUnit_mul_mul_matrixUnit (i : ι) (a k l b : Fin (d i)) (x : R) :
     ((E.isIdempotentElem_idempotent i).compress x), ← map_mul, ← map_mul, single_mul_mul_single,
     one_mul, mul_one, val_cornerEquiv_symm_single]
 
-/-- The trace of a matrix unit is `1` on the diagonal and `0` off it. -/
+/-- The trace of a matrix unit is $`1` on the diagonal and $`0` off it. -/
 @[simp]
 theorem trace_matrixUnit (i : ι) (k l : Fin (d i)) :
     E.trace (E.matrixUnit i k l) = if k = l then 1 else 0 := by
@@ -252,14 +270,14 @@ theorem trace_matrixUnit (i : ι) (k l : Fin (d i)) :
   · rw [h, trace_single_eq_same]
   · exact trace_single_eq_of_ne _ _ _ h
 
-/-! ### The idempotents `Eᵢ` and entry modules -/
+/-! ### The idempotents $`E_i` and entry modules -/
 
 variable [∀ i, NeZero (d i)]
 
-/-- The idempotent `Eᵢ = E_i^{00}` of the block `i`, the first diagonal matrix unit of that block.
-Its corner `Eᵢ R Eᵢ` is `A Eᵢ` (see `entrySelfEquiv`), so `Eᵢ` is a primitive idempotent of `R`
-only when `A` has no idempotents other than `0` and `1`. The name refers to `Eᵢ` being a single
-diagonal matrix unit, not to primitivity in `R`. -/
+/-- The idempotent $`E_i = E_i^{00}` of the block {lean}`i`, the first diagonal matrix unit of that
+block. Its corner $`E_i R E_i` is $`A E_i` (see {forward}`entrySelfEquiv`), so $`E_i` is a primitive
+idempotent of {lean}`R` only when {lean}`A` has no idempotents other than $`0` and $`1`. The name
+refers to $`E_i` being a single diagonal matrix unit, not to primitivity in {lean}`R`. -/
 def primitiveIdempotent (i : ι) : R :=
   E.matrixUnit i 0 0
 
@@ -274,8 +292,8 @@ theorem isIdempotentElem_primitiveIdempotent (i : ι) :
 theorem trace_primitiveIdempotent (i : ι) : E.trace (E.primitiveIdempotent i) = 1 := by
   simp [primitiveIdempotent, trace_matrixUnit]
 
-/-- The **entry module** `A_{ij} = Eᵢ R Eⱼ` of a generalized matrix algebra, cut out by the
-idempotents `Eᵢ` and `Eⱼ` of the blocks `i` and `j`. -/
+/-- The *entry module* $`A_{ij} = E_i R E_j` of a generalized matrix algebra, cut out by the
+idempotents $`E_i` and $`E_j` of the blocks {lean}`i` and {lean}`j`. -/
 def entry (i j : ι) : Submodule A R :=
   TauCeti.cornerSubmodule A (E.primitiveIdempotent i) (E.primitiveIdempotent j)
 
@@ -289,7 +307,7 @@ theorem mem_entry_iff {i j : ι} {x : R} :
   TauCeti.mem_cornerSubmodule_iff A (E.isIdempotentElem_primitiveIdempotent i)
     (E.isIdempotentElem_primitiveIdempotent j)
 
-/-- Cutting an element down by `Eᵢ` and `Eⱼ` lands in the entry module `A_{ij}`. -/
+/-- Cutting an element down by $`E_i` and $`E_j` lands in the entry module $`A_{ij}`. -/
 theorem primitiveIdempotent_mul_mul_mem_entry (i j : ι) (x : R) :
     E.primitiveIdempotent i * x * E.primitiveIdempotent j ∈ E.entry i j :=
   TauCeti.mul_mul_mem_cornerSubmodule A _ _ x
@@ -306,7 +324,7 @@ theorem mul_primitiveIdempotent_of_mem_entry {i j : ι} {x : R} (hx : x ∈ E.en
     x * E.primitiveIdempotent j = x :=
   TauCeti.mul_eq_self_of_mem_cornerSubmodule_right (E.isIdempotentElem_primitiveIdempotent j) hx
 
-/-- The entry module `A_{ij}` lies in the block `eᵢ R eⱼ`. -/
+/-- The entry module $`A_{ij}` lies in the block $`e_i R e_j`. -/
 theorem entry_le_cornerSubmodule (i j : ι) :
     E.entry i j ≤ TauCeti.cornerSubmodule A (E.idempotent i) (E.idempotent j) := by
   intro x hx
@@ -315,25 +333,25 @@ theorem entry_le_cornerSubmodule (i j : ι) :
   simp only [primitiveIdempotent_def, ← mul_assoc, idempotent_mul_matrixUnit]
   simp only [mul_assoc, matrixUnit_mul_idempotent]
 
-/-- The entry modules are closed under multiplication: `A_{ij} A_{jk} ⊆ A_{ik}`. -/
+/-- The entry modules are closed under multiplication: $`A_{ij} A_{jk} \subseteq A_{ik}`. -/
 theorem mul_mem_entry {i j k : ι} {x y : R} (hx : x ∈ E.entry i j) (hy : y ∈ E.entry j k) :
     x * y ∈ E.entry i k :=
   TauCeti.mul_mem_cornerSubmodule hx hy
 
-/-- Cutting `x` down by the matrix units `E_i^{0k}` and `E_j^{l0}` lands in `A_{ij}`. -/
+/-- Cutting {lean}`x` down by the matrix units $`E_i^{0k}` and $`E_j^{l_0}` lands in $`A_{ij}`. -/
 theorem matrixUnit_mul_mul_matrixUnit_mem_entry {i j : ι} (k : Fin (d i)) (l : Fin (d j))
     (x : R) : E.matrixUnit i 0 k * x * E.matrixUnit j l 0 ∈ E.entry i j := by
   rw [mem_entry_iff, primitiveIdempotent, primitiveIdempotent, ← mul_assoc, ← mul_assoc,
     matrixUnit_mul_matrixUnit_same, mul_assoc, matrixUnit_mul_matrixUnit_same]
 
-/-- **The diagonal entry modules are the scalars**: every `x ∈ A_{ii}` is `T(x) Eᵢ`. -/
+/-- *The diagonal entry modules are the scalars*: every $`x \in A_{ii}` is $`T(x) E_i`. -/
 theorem trace_smul_primitiveIdempotent {i : ι} {x : R} (hx : x ∈ E.entry i i) :
     E.trace x • E.primitiveIdempotent i = x := by
   have h := E.matrixUnit_mul_mul_matrixUnit i 0 0 0 0 x
   rw [← primitiveIdempotent, E.mem_entry_iff.1 hx] at h
   rw [h, map_smul, trace_primitiveIdempotent, smul_eq_mul, mul_one]
 
-/-- The identification `A ≃ A_{ii}`, `a ↦ a Eᵢ`, with inverse the trace. -/
+/-- The identification $`A \simeq A_{ii}`, $`a \mapsto a E_i`, with inverse the trace. -/
 def entrySelfEquiv (i : ι) : A ≃ₗ[A] E.entry i i where
   toFun a := ⟨a • E.primitiveIdempotent i,
     Submodule.smul_mem _ a (E.primitiveIdempotent_mem_entry i)⟩
@@ -355,8 +373,8 @@ theorem entrySelfEquiv_symm_apply (i : ι) (x : E.entry i i) :
 
 /-! ### The multiplication of entry modules and the scalar pairing -/
 
-/-- The **multiplication of entry modules** `A_{ij} × A_{jk} → A_{ik}`, the restriction of the
-multiplication of `R`. -/
+/-- The *multiplication of entry modules* $`A_{ij} \times A_{jk} \to A_{ik}`, the restriction of the
+multiplication of {lean}`R`. -/
 def entryMul (i j k : ι) : E.entry i j →ₗ[A] E.entry j k →ₗ[A] E.entry i k :=
   LinearMap.mk₂ A (fun x y ↦ ⟨x * y, E.mul_mem_entry x.property y.property⟩)
     (fun x x' y ↦ Subtype.ext (add_mul (x : R) x' y))
@@ -369,14 +387,14 @@ theorem coe_entryMul_apply {i j k : ι} (x : E.entry i j) (y : E.entry j k) :
     (E.entryMul i j k x y : R) = x * y :=
   (rfl)
 
-/-- **The multiplication maps of the entry modules are associative.** -/
+/-- *The multiplication maps of the entry modules are associative.* -/
 theorem entryMul_assoc {i j k l : ι} (x : E.entry i j) (y : E.entry j k) (z : E.entry k l) :
     E.entryMul i k l (E.entryMul i j k x y) z = E.entryMul i j l x (E.entryMul j k l y z) :=
   Subtype.ext (mul_assoc (x : R) y z)
 
-/-- The **scalar pairing** `φ : A_{ij} × A_{ji} → A` of a generalized matrix algebra: the product
-`xy ∈ A_{ii}`, read as a scalar through `A ≃ A_{ii}`. It is `(x, y) ↦ T(xy)`
-(`TauCeti.GMAData.pairing_apply`). -/
+/-- The *scalar pairing* $`\varphi : A_{ij} \times A_{ji} \to A` of a generalized matrix algebra:
+the product $`xy \in A_{ii}`, read as a scalar through $`A \simeq A_{ii}`. It is
+$`(x, y) \mapsto T(xy)` ({forward}`TauCeti.GMAData.pairing_apply`). -/
 def pairing (i j : ι) : E.entry i j →ₗ[A] E.entry j i →ₗ[A] A :=
   (E.entryMul i j i).compr₂ (E.entrySelfEquiv i).symm.toLinearMap
 
@@ -385,14 +403,14 @@ theorem pairing_apply {i j : ι} (x : E.entry i j) (y : E.entry j i) :
     E.pairing i j x y = E.trace (x * y) :=
   (rfl)
 
-/-- **The product of opposite entries is a scalar**: `xy = φ(x, y) Eᵢ` for `x ∈ A_{ij}` and
-`y ∈ A_{ji}`. -/
+/-- *The product of opposite entries is a scalar*: $`xy = \varphi(x, y) E_i` for $`x \in A_{ij}` and
+$`y \in A_{ji}`. -/
 theorem pairing_smul_primitiveIdempotent {i j : ι} (x : E.entry i j) (y : E.entry j i) :
     E.pairing i j x y • E.primitiveIdempotent i = x * y :=
   E.trace_smul_primitiveIdempotent (E.mul_mem_entry x.property y.property)
 
-/-- **The scalar pairing is symmetric**: `φ(x, y) = φ(y, x)` for `x ∈ A_{ij}` and `y ∈ A_{ji}`.
-This is where centrality of the trace enters. -/
+/-- *The scalar pairing is symmetric*: $`\varphi(x, y) = \varphi(y, x)` for $`x \in A_{ij}` and
+$`y \in A_{ji}`. This is where centrality of the trace enters. -/
 theorem pairing_comm {i j : ι} (x : E.entry i j) (y : E.entry j i) :
     E.pairing i j x y = E.pairing j i y x := by
   rw [pairing_apply, pairing_apply, trace_mul_comm]
@@ -400,15 +418,15 @@ theorem pairing_comm {i j : ι} (x : E.entry i j) (y : E.entry j i) :
 theorem pairing_flip (i j : ι) : (E.pairing i j).flip = E.pairing j i :=
   LinearMap.ext₂ fun y x ↦ E.pairing_comm x y
 
-/-- A product of opposite entries acts on `A_{ik}` from the left by its scalar pairing:
-`x y z = φ(x, y) z`. -/
+/-- A product of opposite entries acts on $`A_{ik}` from the left by its scalar pairing:
+$`x y z = \varphi(x, y) z`. -/
 theorem pairing_smul_of_mem_entry {i j k : ι} (x : E.entry i j) (y : E.entry j i) {z : R}
     (hz : z ∈ E.entry i k) : E.pairing i j x y • z = x * y * z := by
   rw [← E.pairing_smul_primitiveIdempotent, smul_mul_assoc,
     E.primitiveIdempotent_mul_of_mem_entry hz]
 
-/-- A product of opposite entries acts on `A_{ki}` from the right by its scalar pairing:
-`z x y = φ(x, y) z`. -/
+/-- A product of opposite entries acts on $`A_{ki}` from the right by its scalar pairing:
+$`z x y = \varphi(x, y) z`. -/
 theorem pairing_smul_of_mem_entry_right {i j k : ι} (x : E.entry i j) (y : E.entry j i) {z : R}
     (hz : z ∈ E.entry k i) : E.pairing i j x y • z = z * (x * y) := by
   rw [← E.pairing_smul_primitiveIdempotent, mul_smul_comm,
@@ -416,7 +434,8 @@ theorem pairing_smul_of_mem_entry_right {i j k : ι} (x : E.entry i j) (y : E.en
 
 /-! ### Blocks as matrices over the entry modules -/
 
-/-- The `(k, l)` entry `E_i^{0k} x E_j^{l0} ∈ A_{ij}` of an element `x` of the block `eᵢ R eⱼ`. -/
+/-- The $`(k, l)` entry $`E_i^{0k} x E_j^{l_0} \in A_{ij}` of an element {lean}`x` of the block
+$`e_i R e_j`. -/
 private def blockEntry {i j : ι} (x : R) (k : Fin (d i)) (l : Fin (d j)) : E.entry i j :=
   ⟨E.matrixUnit i 0 k * x * E.matrixUnit j l 0, E.matrixUnit_mul_mul_matrixUnit_mem_entry k l x⟩
 
@@ -424,8 +443,8 @@ private theorem coe_blockEntry {i j : ι} (x : R) (k : Fin (d i)) (l : Fin (d j)
     (E.blockEntry x k l : R) = E.matrixUnit i 0 k * x * E.matrixUnit j l 0 :=
   (rfl)
 
-/-- The element `∑_{k,l} E_i^{k0} a_{kl} E_j^{0l}` of the block `eᵢ R eⱼ` with entries
-`a_{kl} ∈ A_{ij}`. -/
+/-- The element $`\sum_{k,l} E_i^{k_0} a_{kl} E_j^{0l}` of the block $`e_i R e_j` with entries
+$`a_{kl} \in A_{ij}`. -/
 private theorem sum_sum_matrixUnit_mul_mul_matrixUnit_mem {i j : ι}
     (a : Matrix (Fin (d i)) (Fin (d j)) (E.entry i j)) :
     ∑ k, ∑ l, E.matrixUnit i k 0 * (a k l : R) * E.matrixUnit j 0 l ∈
@@ -467,10 +486,10 @@ private theorem sum_sum_matrixUnit_mul_blockEntry_mul_matrixUnit {i j : ι} {x :
   exact (TauCeti.mem_cornerSubmodule_iff A (E.isIdempotentElem_idempotent i)
     (E.isIdempotentElem_idempotent j)).1 hx
 
-/-- **Blocks are matrices over the entry modules** (Bellaïche–Chenevier, §1.3.2): the block
-`eᵢ R eⱼ` is identified with the `dᵢ × dⱼ` matrices with entries in `A_{ij}`, the `(k, l)` entry
-of `x` being `E_i^{0k} x E_j^{l0}`. The inverse sends `(a_{kl})` to
-`∑_{k,l} E_i^{k0} a_{kl} E_j^{0l}`. -/
+/-- *Blocks are matrices over the entry modules* (Bellaïche–Chenevier, §1.3.2): the block
+$`e_i R e_j` is identified with the $`d_i \times d_j` matrices with entries in $`A_{ij}`, the
+$`(k, l)` entry of $`x` being $`E_i^{0k} x E_j^{l_0}`. The inverse sends $`(a_{kl})` to
+$`\sum_{k,l} E_i^{k_0} a_{kl} E_j^{0l}`. -/
 def blockEquiv (i j : ι) :
     TauCeti.cornerSubmodule A (E.idempotent i) (E.idempotent j) ≃ₗ[A]
       Matrix (Fin (d i)) (Fin (d j)) (E.entry i j) where
@@ -500,9 +519,9 @@ theorem coe_blockEquiv_symm_apply {i j : ι} (a : Matrix (Fin (d i)) (Fin (d j))
       ∑ k, ∑ l, E.matrixUnit i k 0 * (a k l : R) * E.matrixUnit j 0 l :=
   (rfl)
 
-/-- **Multiplication of blocks is matrix multiplication** over the entry modules: for `x ∈ eᵢ R eⱼ`
-and `y ∈ eⱼ R eₖ`, the `(a, c)` entry of `xy` is `∑_b x_{ab} y_{bc}`, the products being taken by
-`TauCeti.GMAData.entryMul`. -/
+/-- *Multiplication of blocks is matrix multiplication* over the entry modules: for
+$`x \in e_i R e_j` and $`y \in e_j R e_k`, the $`(a, c)` entry of $`xy` is $`\sum_b x_{ab} y_{bc}`,
+the products being taken by {name}`TauCeti.GMAData.entryMul`. -/
 theorem coe_blockEquiv_mul_apply {i j k : ι}
     (x : TauCeti.cornerSubmodule A (E.idempotent i) (E.idempotent j))
     (y : TauCeti.cornerSubmodule A (E.idempotent j) (E.idempotent k))

@@ -8,36 +8,39 @@ module
 public import TauCeti.Algebra.Group.Submonoid.Membership
 public import TauCeti.RingTheory.GradedAlgebra.HomogeneousLocalization.Basic
 public import TauCeti.RingTheory.GradedAlgebra.Veronese.Subalgebra
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Homogeneous localizations of a Veronese subalgebra
 
-Let `A = ⨁ₙ 𝒜 n` be an `ℕ`-graded commutative `R`-algebra, `d ≠ 0`, and
-`A^{(d)} = ⨁ₖ 𝒜 (d k)` its Veronese subalgebra. Reinterpreting a fraction of degree `k` in
-`A^{(d)}` as one of degree `d k` in `A` gives an `R`-algebra map on homogeneous localizations.
-When the source denominator submonoid is the preimage of the target submonoid, this map is
-surjective: a fraction `a / b` can be written as `a b^(d-1) / b^d`, whose degree is divisible
-by `d`.
-When the target submonoid is the image of the source submonoid, the map is also injective.
+Let $`A = \bigoplus_n \mathcal{A}_n` be an $`\mathbb{N}`-graded commutative $`R`-algebra,
+$`d \ne 0`, and $`A^{(d)} = \bigoplus_k \mathcal{A}(d k)` its Veronese subalgebra. Reinterpreting a
+fraction of degree $`k` in $`A^{(d)}` as one of degree $`d k` in $`A` gives an $`R`-algebra map on
+homogeneous localizations. When the source denominator submonoid is the preimage of the target
+submonoid, this map is surjective: a fraction $`a / b` can be written as $`a b^{d-1} / b^d`, whose
+degree is divisible by $`d`. When the target submonoid is the image of the source submonoid, the map
+is also injective.
 
-In particular, for every `f ∈ A^{(d)}` there is an `R`-algebra isomorphism
-`A^{(d)}_{(f)} ≅ A_{(f)}`. These isomorphisms provide the affine charts of the identification
-`Proj A^{(d)} ≅ Proj A`. Both directions commute with chart transitions, the identification of
-degree-zero parts, and maps induced by graded ring homomorphisms.
+In particular, for every $`f \in A^{(d)}` there is an $`R`-algebra isomorphism
+$`A^{(d)}_{(f)} \cong A_{(f)}`. These isomorphisms provide the affine charts of the identification
+$`\operatorname{Proj} A^{(d)} \cong \operatorname{Proj} A`. Both directions commute with chart
+transitions, the identification of degree-zero parts, and maps induced by graded ring homomorphisms.
 
 ## Main definitions and results
 
-* `TauCeti.GradedAlgebra.veroneseHomogeneousLocalizationMap`: the map from the homogeneous
-  localization of `A^{(d)}` at `P` to that of `A` at `Q`, where `Q` contains the image of `P`.
-* `TauCeti.GradedAlgebra.veroneseHomogeneousLocalizationMap_injective` and
-  `TauCeti.GradedAlgebra.veroneseHomogeneousLocalizationMap_surjective`: bijectivity when `Q`
-  is the image of `P`.
-* `TauCeti.GradedAlgebra.awayVeroneseEquiv`: the chart isomorphism
-  `A^{(d)}_{(f)} ≃ₐ[R] A_{(f)}`, with fraction formulas in both directions.
-* `TauCeti.GradedAlgebra.awayVeroneseEquiv_awayMap`,
-  `TauCeti.GradedAlgebra.awayVeroneseEquiv_fromZeroRingHom`, and
-  `TauCeti.GradedAlgebra.awayVeroneseEquiv_map_veroneseMap`: compatibility with chart transitions,
-  degree-zero parts, and graded ring maps; each also has a `symm` counterpart.
+* {forward}`TauCeti.GradedAlgebra.veroneseHomogeneousLocalizationMap`: the map from the homogeneous
+  localization of $`A^{(d)}` at $`P` to that of $`A` at $`Q`, where $`Q` contains the image of $`P`.
+* {forward}`TauCeti.GradedAlgebra.veroneseHomogeneousLocalizationMap_injective` and
+  {forward}`TauCeti.GradedAlgebra.veroneseHomogeneousLocalizationMap_surjective`: bijectivity when
+  $`Q` is the image of $`P`.
+* {forward}`TauCeti.GradedAlgebra.awayVeroneseEquiv`: the chart isomorphism
+  $`A^{(d)}_{(f)} \cong A_{(f)}` of $`R`-algebras, with fraction formulas in both directions.
+* {forward}`TauCeti.GradedAlgebra.awayVeroneseEquiv_awayMap`,
+  {forward}`TauCeti.GradedAlgebra.awayVeroneseEquiv_fromZeroRingHom`, and
+  {forward}`TauCeti.GradedAlgebra.awayVeroneseEquiv_map_veroneseMap`: compatibility with chart
+  transitions, degree-zero parts, and graded ring maps; each also has a {name}`symm` counterpart.
 
 ## References
 
@@ -56,8 +59,8 @@ variable {R A : Type*} [CommRing R] [CommRing A] [Algebra R A]
   {𝒜 : ℕ → Submodule R A} [GradedAlgebra 𝒜] {d : ℕ}
   {P : Submonoid (veronese 𝒜 d)} {Q : Submonoid A} {hPQ : P ≤ Q.comap (veronese 𝒜 d).val.toRingHom}
 
-/-- A fraction of degree `k` of the Veronese subalgebra, read as a fraction of degree `d k`
-of `A`. -/
+/-- A fraction of degree $`k` of the Veronese subalgebra, read as a fraction of degree $`d k`
+of {lean}`A`. -/
 private def ofVeronese
     (c : NumDenSameDeg (veroneseGrading 𝒜 d) P) : NumDenSameDeg 𝒜 Q where
   deg := d * c.deg
@@ -79,7 +82,7 @@ private theorem embedding_ofVeronese (c : NumDenSameDeg (veroneseGrading 𝒜 d)
   simp [NumDenSameDeg.embedding, NumDenSameDeg.ofVeronese,
     Localization.mk_eq_mk', IsLocalization.map_mk']
 
-/-- The function underlying `TauCeti.GradedAlgebra.veroneseHomogeneousLocalizationMap`. -/
+/-- The function underlying {forward}`TauCeti.GradedAlgebra.veroneseHomogeneousLocalizationMap`. -/
 private def veroneseHomogeneousLocalizationFun :
     HomogeneousLocalization (veroneseGrading 𝒜 d) P → HomogeneousLocalization 𝒜 Q :=
   Quotient.map' (NumDenSameDeg.ofVeronese (hPQ := hPQ)) fun x y (e : x.embedding = y.embedding) ↦
@@ -96,9 +99,9 @@ private theorem val_veroneseHomogeneousLocalizationFun
 
 variable [NeZero d]
 
-/-- The homogeneous localization of the Veronese subalgebra `A^{(d)}` at a submonoid `P` maps to
-the homogeneous localization of `A` at a submonoid `Q` containing the image of `P`: a fraction of
-degree `k` of `A^{(d)}` is a fraction of degree `d k` of `A`. -/
+/-- The homogeneous localization of the Veronese subalgebra $`A^{(d)}` at a submonoid {lean}`P` maps
+to the homogeneous localization of {lean}`A` at a submonoid {lean}`Q` containing the image of
+{lean}`P`: a fraction of degree $`k` of $`A^{(d)}` is a fraction of degree $`d k` of {lean}`A`. -/
 noncomputable def veroneseHomogeneousLocalizationMap :
     HomogeneousLocalization (veroneseGrading 𝒜 d) P →ₐ[R] HomogeneousLocalization 𝒜 Q where
   toFun := veroneseHomogeneousLocalizationFun 𝒜 d hPQ
@@ -113,9 +116,9 @@ noncomputable def veroneseHomogeneousLocalizationMap :
     simp only [AlgHom.toRingHom_eq_coe, RingHom.coe_coe, AlgHom.commutes,
       ← IsScalarTower.algebraMap_apply R A (Localization Q)]
 
-/-- On underlying fractions, `TauCeti.GradedAlgebra.veroneseHomogeneousLocalizationMap` is
+/-- On underlying fractions, {name}`TauCeti.GradedAlgebra.veroneseHomogeneousLocalizationMap` is
 the ordinary localization map; this characterizes it, since
-`HomogeneousLocalization.val` is injective. -/
+{name}`HomogeneousLocalization.val` is injective. -/
 @[simp]
 theorem val_veroneseHomogeneousLocalizationMap
     (x : HomogeneousLocalization (veroneseGrading 𝒜 d) P) :
@@ -158,7 +161,7 @@ theorem veroneseHomogeneousLocalizationMap_injective
       ((congrArg val h).trans (val_veroneseHomogeneousLocalizationMap ..)))
 
 /-- The Veronese homogeneous localization map is surjective when the source denominator
-submonoid is the preimage of the target submonoid: replace `a / b` by `a b^(d-1) / b^d`. -/
+submonoid is the preimage of the target submonoid: replace $`a / b` by $`a b^{d-1} / b^d`. -/
 theorem veroneseHomogeneousLocalizationMap_surjective
     (hQP : Q.comap (veronese 𝒜 d).val.toRingHom ≤ P) :
     Function.Surjective (veroneseHomogeneousLocalizationMap 𝒜 d hPQ) := by
@@ -206,8 +209,8 @@ section Away
 
 variable {𝒜 d} (f : veronese 𝒜 d)
 
-/-- The homogeneous localizations `A^{(d)}_{(f)}` and `A_{(f)}` agree as `R`-algebras.
-No homogeneity assumption on `f` is needed. -/
+/-- The homogeneous localizations $`A^{(d)}_{(f)}` and $`A_{(f)}` agree as {lean}`R`-algebras.
+No homogeneity assumption on {lean}`f` is needed. -/
 noncomputable def awayVeroneseEquiv :
     Away (veroneseGrading 𝒜 d) f ≃ₐ[R] Away 𝒜 (f : A) :=
   AlgEquiv.ofBijective
@@ -238,7 +241,7 @@ theorem val_awayVeroneseEquiv (x : Away (veroneseGrading 𝒜 d) f) :
 
 variable {f}
 
-/-- The chart equivalence sends a homogeneous fraction to the same fraction in `A`. -/
+/-- The chart equivalence sends a homogeneous fraction to the same fraction in {lean}`A`. -/
 @[simp]
 theorem awayVeroneseEquiv_mk {k : ℕ} (hf : f ∈ veroneseGrading 𝒜 d k) (n : ℕ)
     (a : veronese 𝒜 d) (ha : a ∈ veroneseGrading 𝒜 d (n • k)) :
@@ -260,7 +263,7 @@ theorem awayVeroneseEquiv_symm_mk {k : ℕ} (hf : (f : A) ∈ 𝒜 (d * k)) (n :
   apply (awayVeroneseEquiv f).injective
   rw [AlgEquiv.apply_symm_apply, awayVeroneseEquiv_mk]
 
-/-- The Veronese chart equivalence commutes with the transition maps `A_{(f)} → A_{(fg)}`. -/
+/-- The Veronese chart equivalence commutes with the transition maps $`A_{(f)} \to A_{(fg)}`. -/
 theorem awayVeroneseEquiv_awayMap {g x : veronese 𝒜 d} {k' : ℕ}
     (hg : g ∈ veroneseGrading 𝒜 d k') (hfg : x = f * g)
     (a : Away (veroneseGrading 𝒜 d) f) :

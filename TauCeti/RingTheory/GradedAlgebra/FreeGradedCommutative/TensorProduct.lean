@@ -10,41 +10,49 @@ public import TauCeti.Data.Finsupp.Sum
 public import TauCeti.RingTheory.GradedAlgebra.FreeGradedCommutative
 public import TauCeti.RingTheory.GradedAlgebra.TensorProduct
 import TauCeti.Algebra.GradedFunLike
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Tensor products and splittings of free graded-commutative algebras
 
-If `A` is free graded-commutative on generators `x i`, `i : ι`, and `B` on generators `y j`,
-`j : κ`, then the Koszul-signed tensor product `A ᵍ⊗ B` is free graded-commutative on the
-generators `x i ᵍ⊗ₜ 1` and `1 ᵍ⊗ₜ y j`, indexed by the ordered sum `ι ⊕ₗ κ` in which every
-generator of `A` precedes every generator of `B`: `ΛV ⊗ ΛW ≅ Λ(V ⊕ W)`. No hypothesis on the
-ground ring is needed. Ordering the generators of `A` first makes each standard monomial of
-`A ᵍ⊗ B` the pure tensor of a standard monomial of `A` and one of `B`, so the standard monomials
-form the tensor product of the two bases.
+If $`A` is free graded-commutative on generators $`x(i)`, $`i : \iota`, and $`B` on generators
+$`y(j)`, $`j : \kappa`, then the Koszul-signed tensor product
+$`A \mathbin{{}^{\mathrm{g}}\otimes} B` is free graded-commutative on the generators
+$`x(i) \mathbin{{}^{\mathrm{g}}\otimes} 1` and $`1 \mathbin{{}^{\mathrm{g}}\otimes} y(j)`, indexed
+by the ordered sum {forward_lean}`ι ⊕ₗ κ` in which every generator of $`A` precedes every generator
+of $`B`: $`\Lambda V \otimes \Lambda W \cong \Lambda(V \oplus W)`. No hypothesis on the ground ring
+is needed. Ordering the generators of $`A` first makes each standard monomial of
+$`A \mathbin{{}^{\mathrm{g}}\otimes} B` the pure tensor of a standard monomial of $`A` and one of
+$`B`, so the standard monomials form the tensor product of the two bases.
 
 Conversely, partition the generators of a free graded-commutative algebra into a subset and its
 complement. When multiplication by 2 is injective on the coefficient ring, multiplication
 identifies the Koszul-signed tensor product of the two generated subalgebras with the original
 algebra, preserving total degree.
 
-These describe the algebra underlying a Hirsch extension `B ⊗ ΛW` of a Sullivan algebra `B`,
-separating its old and new generators, and the model `ΛV ⊗ ΛW` of a product of spaces.
-The splitting uses the universal properties of the presentation and of the graded tensor
-product, as in `TauCeti.SignedSym.prodEquiv` for signed symmetric algebras.
+These describe the algebra underlying a Hirsch extension $`B \otimes \Lambda W` of a Sullivan
+algebra $`B`, separating its old and new generators, and the model $`\Lambda V \otimes \Lambda W` of
+a product of spaces. The splitting uses the universal properties of the presentation and of the
+graded tensor product, as in
+{name (scope := "TauCeti.LinearAlgebra.SignedSymmetricAlgebra.Prod.Basic")}`TauCeti.SignedSym.prodEquiv`
+for signed symmetric algebras.
 
 ## Main results
 
-* `TauCeti.IsFreeGradedCommutative.gradedTensorProduct`: the Koszul-signed tensor product of free
-  graded-commutative algebras is free graded-commutative on the two families of generators.
-* `TauCeti.IsFreeGradedCommutative.adjoinComplTensorEquiv`: when multiplication by 2 is
-  injective, the algebra equivalence from the tensor product of the subalgebras on `S` and on
-  `Sᶜ`, which is multiplication (`TauCeti.IsFreeGradedCommutative.adjoinComplTensorEquiv_tmul`).
+* {forward}`TauCeti.IsFreeGradedCommutative.gradedTensorProduct`: the Koszul-signed tensor product
+  of free graded-commutative algebras is free graded-commutative on the two families of generators.
+* {forward}`TauCeti.IsFreeGradedCommutative.adjoinComplTensorEquiv`: when multiplication by 2 is
+  injective, the algebra equivalence from the tensor product of the subalgebras on $`S` and on
+  $`S^c`, which is multiplication
+  ({forward}`TauCeti.IsFreeGradedCommutative.adjoinComplTensorEquiv_tmul`).
 
 ## References
 
-* Y. Félix, S. Halperin, J.-C. Thomas, *Rational homotopy theory*, Graduate Texts in Mathematics
+* Y. Félix, S. Halperin, J.-C. Thomas, _Rational homotopy theory_, Graduate Texts in Mathematics
   205, Springer, 2001, §3.
-* J. W. Morgan, *The algebraic topology of smooth algebraic varieties*, Publ. Math. IHÉS 48
+* J. W. Morgan, _The algebraic topology of smooth algebraic varieties_, Publ. Math. IHÉS 48
   (1978), Definition 5.1, for Hirsch extensions.
 -/
 
@@ -61,8 +69,9 @@ open Finsupp
 variable {ι κ : Type*} [LinearOrder ι] [LinearOrder κ] {degx : ι → ℕ} {degy : κ → ℕ}
 
 omit [LinearOrder ι] [LinearOrder κ] in
-/-- An exponent vector over `ι ⊕ₗ κ` is a pair of exponent vectors over `ι` and `κ`: the splitting
-`Finsupp.sumLexFinsuppEquivProdFinsupp`, restricted to exponent vectors. -/
+/-- An exponent vector over {lean}`ι ⊕ₗ κ` is a pair of exponent vectors over {lean}`ι` and
+{lean}`κ`: the splitting {name}`Finsupp.sumLexFinsuppEquivProdFinsupp`, restricted to exponent
+vectors. -/
 private noncomputable def exponentVectorSumEquiv :
     ExponentVector degx × ExponentVector degy ≃ ExponentVector (Sum.elim degx degy ∘ ofLex) :=
   Equiv.subtypeProdEquivProd.symm.trans <|
@@ -109,9 +118,10 @@ private theorem standardMonomial_comp_sumEquiv
     GradedTensorProduct.includeRight_apply, GradedTensorProduct.tmul_one_mul_one_tmul,
     Module.Basis.map_apply, Module.Basis.tensorProduct_apply', basis_apply, basis_apply]
 
-/-- **`ΛV ⊗ ΛW = Λ(V ⊕ W)`.** The Koszul-signed tensor product of a free graded-commutative
-algebra on the `x i` and one on the `y j` is free graded-commutative on the `x i ᵍ⊗ₜ 1` and the
-`1 ᵍ⊗ₜ y j`, indexed by the ordered sum `ι ⊕ₗ κ`, for the total-degree grading. -/
+/-- *$`\Lambda V \otimes \Lambda W = \Lambda(V \oplus W)`.* The Koszul-signed tensor product of a
+free graded-commutative algebra on the $`x(i)` and one on the $`y(j)` is free graded-commutative on
+the $`x(i) \mathbin{{}^{\mathrm{g}}\otimes} 1` and the $`1 \mathbin{{}^{\mathrm{g}}\otimes} y(j)`,
+indexed by the ordered sum {lean}`ι ⊕ₗ κ`, for the total-degree grading. -/
 theorem gradedTensorProduct (hx : IsFreeGradedCommutative 𝒜 x degx)
     (hy : IsFreeGradedCommutative ℬ y degy) :
     IsFreeGradedCommutative (gradedTensorGrading 𝒜 ℬ)
@@ -267,14 +277,14 @@ theorem adjoinComplTensorEquiv_tmul (a : Algebra.adjoin K (x '' S))
   rw [← AlgEquiv.toAlgHom_apply, adjoinComplTensorEquiv_toAlgHom,
     GradedAlgHom.coe_toAlgHom, adjoinMul_tmul]
 
-/-- An element of the left subalgebra splits as `a ⊗ 1`. -/
+/-- An element of the left subalgebra splits as $`a \otimes 1`. -/
 @[simp]
 theorem adjoinComplTensorEquiv_symm_coe_left (a : Algebra.adjoin K (x '' S)) :
     (hx.adjoinComplTensorEquiv S h₂).symm (a : A) = withAdjoinGrading (a ᵍ⊗ₜ[K] 1) := by
   apply (hx.adjoinComplTensorEquiv S h₂).injective
   simp
 
-/-- An element of the right subalgebra splits as `1 ⊗ b`. -/
+/-- An element of the right subalgebra splits as $`1 \otimes b`. -/
 @[simp]
 theorem adjoinComplTensorEquiv_symm_coe_right (b : Algebra.adjoin K (x '' Sᶜ)) :
     (hx.adjoinComplTensorEquiv S h₂).symm (b : A) = withAdjoinGrading (1 ᵍ⊗ₜ[K] b) := by

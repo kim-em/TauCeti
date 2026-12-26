@@ -8,24 +8,29 @@ module
 public import TauCeti.RingTheory.Huber.ModuleTopology.Basic
 public import TauCeti.Topology.Algebra.Nonarchimedean.AdicTopology.FiniteModule
 public import TauCeti.RingTheory.AdicCompletion.ModuleComparison
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # The induced topology on a defining lattice
 
-Let `(A₀, I)` be a pair of definition of a topological ring `A`. If a finitely generated
-`A₀`-submodule `L` of a naturally topologised `A`-module spans that module over `A`, its
-subspace topology is exactly its `I`-adic module topology, hence its natural `A₀`-module
+Let $`(A_0, I)` be a pair of definition of a topological ring $`A`. If a finitely generated
+$`A_0`-submodule $`L` of a naturally topologised $`A`-module spans that module over $`A`, its
+subspace topology is exactly its $`I`-adic module topology, hence its natural $`A_0`-module
 topology. Neither noetherianity nor completeness is needed for this comparison.
 
-This identifies the topology on the defining lattices used in finite-module completion:
-algebraic statements about the quotients `L / IⁿL` then refer to the actual induced topology,
-not to an independently chosen topology on `L`. When `A₀` is noetherian,
-`latticeCompletionEquiv` identifies the separated completion of the induced uniformity with
-`AdicCompletion I L`, sending original lattice elements to their compatible residue classes.
+This identifies the topology on the defining lattices used in finite-module completion: algebraic
+statements about the quotients $`L / I^nL` then refer to the actual induced topology, not to an
+independently chosen topology on $`L`. When $`A_0` is noetherian,
+{forward (full := TauCeti.Huber.PairOfDefinition.latticeCompletionEquiv)}`latticeCompletionEquiv`
+identifies the separated completion of the induced uniformity with {name}`AdicCompletion` $`I` $`L`
+(the $`I`-adic completion of $`L`), sending original lattice elements to their compatible residue
+classes.
 
 ## References
 
-* R. Huber, *A generalization of formal schemes and rigid analytic varieties*, Math. Z. 217
+* R. Huber, _A generalization of formal schemes and rigid analytic varieties_, Math. Z. 217
   (1994), §2, before Lemma 2.3 and its proof.
 -/
 
@@ -39,7 +44,7 @@ variable {A : Type*} [CommRing A] [TopologicalSpace A] [IsTopologicalRing A]
   {M : Type*} [AddCommGroup M] [Module A M] [TopologicalSpace M] [IsModuleTopology A M]
   (P : PairOfDefinition A) {L : Submodule P.ringOfDefinition M}
 
-/-- The powers `IⁿL` form a zero-neighbourhood basis in the subspace topology of a finite
+/-- The powers $`I^nL` form a zero-neighbourhood basis in the subspace topology of a finite
 spanning defining lattice. -/
 theorem hasBasis_nhds_zero_lattice (hL : L.FG)
     (hspan : Submodule.span A (L : Set M) = ⊤) :

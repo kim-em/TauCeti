@@ -17,49 +17,57 @@ import TauCeti.LinearAlgebra.Charpoly.Projective
 import TauCeti.LinearAlgebra.PolynomialFamily
 import TauCeti.RingTheory.Huber.OpenIdeal
 import TauCeti.Topology.Algebra.Nonarchimedean.GeometricSeries
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Finite étale algebras over uniform Tate rings are uniform
 
-Let `A` be a complete Hausdorff Tate ring and `B` a finite projective `A`-algebra with its natural
-topology. The trace `Tr_{B/A}` of a power-bounded element of `B` is bounded uniformly: there is a
-unit `d` of `A`, depending only on `A` and on a presentation of `B` as a direct summand of some
-`Aⁿ`, such that `d · Tr_{B/A}(b) ∈ A°` for every `b ∈ B°`. When `A` is moreover uniform, the
-traces of the power-bounded elements of `B` therefore form a bounded subset of `A`
-(`TauCeti.Huber.isBounded_image_projectiveTrace_setOf_isPowerBounded`).
+Let $`A` be a complete Hausdorff Tate ring and $`B` a finite projective $`A`-algebra with its
+natural topology. The trace $`\operatorname{Tr}_{B/A}` of a power-bounded element of $`B` is bounded
+uniformly: there is a unit $`d` of $`A`, depending only on $`A` and on a presentation of $`B` as a
+direct summand of some $`A^n`, such that $`d \cdot \operatorname{Tr}_{B/A}(b) \in A^\circ` for every
+$`b \in B^\circ`. When $`A` is moreover uniform, the traces of the power-bounded elements of $`B`
+therefore form a bounded subset of $`A`
+({forward}`TauCeti.Huber.isBounded_image_projectiveTrace_setOf_isPowerBounded`).
 
-If `B` is finite étale over `A`, its trace pairing is perfect
-(`Algebra.etale_iff_projectiveTraceForm_bijective`), so every coordinate functional of `B` is of
-the form `b ↦ Tr_{B/A}(x b)`. Bounded traces then bound the coordinates of the power-bounded
-elements, and `B` is uniform (`TauCeti.Huber.IsUniform.of_isModuleTopology_of_etale`). This makes
-the Huber pair `(B, B⁺)` of a finite étale algebra over a complete uniform Tate Huber pair again
-uniform. The étale hypothesis cannot be dropped: over a complete nontrivially valued field `K`,
-the dual numbers `K[ε]/(ε²)` are finite but not uniform, since every `a ε` is power-bounded.
+If $`B` is finite étale over $`A`, its trace pairing is perfect
+({name}`Algebra.etale_iff_projectiveTraceForm_bijective`), so every coordinate functional of $`B` is
+of the form $`b \mapsto \operatorname{Tr}_{B/A}(x b)`. Bounded traces then bound the coordinates of
+the power-bounded elements, and $`B` is uniform
+({forward}`TauCeti.Huber.IsUniform.of_isModuleTopology_of_etale`). This makes the Huber pair
+$`(B, B^+)` of a finite étale algebra over a complete uniform Tate Huber pair again uniform. The
+étale hypothesis cannot be dropped: over a complete nontrivially valued field $`K`, the dual numbers
+$`K[\varepsilon]/(\varepsilon^2)` are finite but not uniform, since every $`a \varepsilon` is
+power-bounded.
 
 ## The trace estimate
 
-Write `B` as a direct summand of `Aⁿ`. The norm `N_{B/A}(c)` is then a determinant on `Aⁿ` whose
-matrix entries are coordinates of `c`, so norms of power-bounded elements are power-bounded
-(`TauCeti.Huber.IsPowerBounded.projectiveNorm`). The reversed characteristic polynomial
-`Q = det (1 - X b)` of multiplication by `b` has degree at most `n`, coefficient `-Tr_{B/A}(b)` in
-degree one, and value `N_{B/A}(1 - t b)` at `t ∈ A`, which lies in `A°` when `b ∈ B°` and
-`t ∈ A°`. Cramer's rule at the points `t = ϖ⁰, …, ϖⁿ⁺¹` of a pseudouniformiser `ϖ` recovers
-`Tr_{B/A}(b)` from these values up to the Vandermonde determinant
-`∏ (ϖʲ - ϖⁱ) = ± ∏ ϖⁱ (1 - ϖʲ⁻ⁱ)`, a unit of the complete ring `A` that does not depend on `b`.
+Write $`B` as a direct summand of $`A^n`. The norm $`N_{B/A}(c)` is then a determinant on $`A^n`
+whose matrix entries are coordinates of $`c`, so norms of power-bounded elements are power-bounded
+({name}`TauCeti.Huber.IsPowerBounded.projectiveNorm`). The reversed characteristic polynomial
+$`Q = \det(1 - X(b))` of multiplication by $`b` has degree at most $`n`, coefficient
+$`-\operatorname{Tr}_{B/A}(b)` in degree one, and value $`N_{B/A}(1 - t b)` at $`t \in A`, which
+lies in $`A^\circ` when $`b \in B^\circ` and $`t \in A^\circ`. Cramer's rule at the points
+$`t = \varpi^0, \ldots, \varpi^{n+1}` of a pseudouniformiser $`\varpi` recovers
+$`\operatorname{Tr}_{B/A}(b)` from these values up to the Vandermonde determinant
+$`\prod (\varpi^j - \varpi^i) = \pm \prod \varpi^i (1 - \varpi^{j-i})`, a unit of the complete ring
+$`A` that does not depend on $`b`.
 
 ## Main results
 
-* `TauCeti.Huber.isBounded_image_projectiveTrace_setOf_isPowerBounded`: over a complete uniform
-  Tate ring, the traces of the power-bounded elements of a finite projective algebra form a
+* {forward}`TauCeti.Huber.isBounded_image_projectiveTrace_setOf_isPowerBounded`: over a complete
+  uniform Tate ring, the traces of the power-bounded elements of a finite projective algebra form a
   bounded set.
-* `TauCeti.Huber.IsUniform.of_isModuleTopology_of_etale`: a finite étale algebra over a complete
-  uniform Tate ring, with its natural topology, is uniform.
+* {forward}`TauCeti.Huber.IsUniform.of_isModuleTopology_of_etale`: a finite étale algebra over a
+  complete uniform Tate ring, with its natural topology, is uniform.
 
 ## References
 
-* K. S. Kedlaya, *Sheaves, stacks, and shtukas*, notes for the 2017 Arizona Winter School,
+* K. S. Kedlaya, _Sheaves, stacks, and shtukas_, notes for the 2017 Arizona Winter School,
   Lecture 1, §1.10, Lemma 1.10.1 and its proof, whose trace-pairing argument is followed here. The
-  bound on traces is obtained by interpolating norms rather than through integrality of `B°`.
+  bound on traces is obtained by interpolating norms rather than through integrality of $`B^\circ`.
 -/
 
 public section
@@ -77,9 +85,10 @@ section Trace
 variable [UniformSpace A] [IsUniformAddGroup A] [IsTopologicalRing A] [CompleteSpace A]
   [T2Space A] [IsTateRing A] [TopologicalSpace B] [IsModuleTopology A B] [Module.Finite A B]
 
-/-- **The trace of a power-bounded element is bounded up to a fixed unit.** For a finite
-projective algebra `B` over a complete Hausdorff Tate ring `A`, with its natural topology, there is
-a unit `d` of `A` with `d · Tr_{B/A}(b) ∈ A°` for every power-bounded `b ∈ B`. -/
+/-- *The trace of a power-bounded element is bounded up to a fixed unit.* For a finite projective
+algebra {lean}`B` over a complete Hausdorff Tate ring {lean}`A`, with its natural topology, there is
+a unit $`d` of {lean}`A` with $`d \cdot \operatorname{Tr}_{B/A}(b) \in A^\circ` for every
+power-bounded $`b \in B`. -/
 private theorem exists_isUnit_forall_mul_projectiveTrace_mem [Module.Projective A B] :
     ∃ d : A, IsUnit d ∧ ∀ b : B, IsPowerBounded b →
       d * Algebra.projectiveTrace A B b ∈ powerBoundedSubring A := by
@@ -136,9 +145,10 @@ private theorem exists_isUnit_forall_mul_projectiveTrace_mem [Module.Projective 
       rw [eval_eq_sum_range' hdeg] at hi
       simpa [mul_comm] using hi
 
-/-- **Traces of power-bounded elements are bounded.** For a finite projective algebra `B` over a
-complete Hausdorff uniform Tate ring `A`, with its natural topology, the traces `Tr_{B/A}(b)` of
-the power-bounded elements `b ∈ B` form a bounded subset of `A`. -/
+/-- *Traces of power-bounded elements are bounded.* For a finite projective algebra {lean}`B` over a
+complete Hausdorff uniform Tate ring {lean}`A`, with its natural topology, the traces
+$`\operatorname{Tr}_{B/A}(b)` of the power-bounded elements $`b \in B` form a bounded subset of
+{lean}`A`. -/
 theorem isBounded_image_projectiveTrace_setOf_isPowerBounded [IsUniform A]
     [Module.Projective A B] :
     IsBounded (Algebra.projectiveTrace A B '' {b : B | IsPowerBounded b}) := by
@@ -156,9 +166,9 @@ variable [UniformSpace A] [IsUniformAddGroup A] [IsTopologicalRing A] [CompleteS
   [T2Space A] [IsTateRing A] [IsUniform A] [TopologicalSpace B] [IsModuleTopology A B]
   [Module.Finite A B]
 
-/-- **Finite étale algebras over complete uniform Tate rings are uniform.** If `A` is a complete
-Hausdorff uniform Tate ring and `B` a finite étale `A`-algebra with its natural topology, then the
-power-bounded elements of `B` form a bounded set. -/
+/-- *Finite étale algebras over complete uniform Tate rings are uniform.* If {lean}`A` is a complete
+Hausdorff uniform Tate ring and {lean}`B` a finite étale {lean}`A`-algebra with its natural
+topology, then the power-bounded elements of {lean}`B` form a bounded set. -/
 theorem IsUniform.of_isModuleTopology_of_etale [Algebra.Etale A B] : IsUniform B := by
   have : IsTopologicalRing B := IsModuleTopology.isTopologicalRing A B
   have : IsTateRing B := IsTateRing.of_isModuleTopology (A := A)

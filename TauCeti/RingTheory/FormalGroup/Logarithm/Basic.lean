@@ -15,90 +15,100 @@ import Mathlib.RingTheory.PowerSeries.WellKnown
 import TauCeti.RingTheory.PowerSeries.Derivative
 import TauCeti.RingTheory.PowerSeries.Primitive
 import TauCeti.RingTheory.PowerSeries.Subst.Inv
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # The invariant differential and the logarithm of a formal group law
 
-Let `F(X, Y)` be a one-dimensional formal group law over a commutative ring `R`. Its normalised
-**invariant differential** is `ω = P(T) dT` with `P(T) = F_X(0, T)⁻¹`, where `F_X` is the partial
-derivative of `F` in its first variable; the constant coefficient of `F_X(0, T)` is `1`, so the
-inverse exists over any `R`. Differentiating the associativity law `F(F(U, T), S) = F(U, F(T, S))`
-in `U` and setting `U = 0` shows that `ω` is invariant under translation:
-`P(F(T, S)) · F_X(T, S) = P(T)`.
+Let $`F(X, Y)` be a one-dimensional formal group law over a commutative ring $`R`. Its normalised
+*invariant differential* is $`\omega = P(T)\, dT` with $`P(T) = F_X(0, T)^{-1}`, where $`F_X` is the
+partial derivative of $`F` in its first variable; the constant coefficient of $`F_X(0, T)` is $`1`,
+so the inverse exists over any $`R`. Differentiating the associativity law
+$`F(F(U, T), S) = F(U, F(T, S))` in $`U` and setting $`U = 0` shows that $`\omega` is invariant
+under translation: $`P(F(T, S)) \cdot F_X(T, S) = P(T)`.
 
-When `R` is an algebra over `ℚ`, the **formal logarithm** `log_F(T) = ∫ P(T) dT` is the power series
-with zero constant coefficient and derivative `P`. Invariance of `ω` makes `log_F` a homomorphism
-from `F` to the additive formal group law:
+When $`R` is an algebra over $`\mathbb{Q}`, the *formal logarithm* $`\log_F(T) = \int P(T)\, dT` is
+the power series with zero constant coefficient and derivative $`P`. Invariance of $`\omega` makes
+$`\log_F` a homomorphism from $`F` to the additive formal group law:
 
-  `log_F(F(X, Y)) = log_F(X) + log_F(Y)`.
+  $`\log_F(F(X, Y)) = \log_F(X) + \log_F(Y)`.
 
-The logarithm has linear coefficient `1`, so it has a compositional inverse, the **formal
-exponential** `exp_F`, and `F(X, Y) = exp_F(log_F(X) + log_F(Y))`: over a `ℚ`-algebra every
-formal group law is strictly isomorphic to the additive one. Up to a scalar, `log_F` is the only
-power series that is additive along `F`.
+The logarithm has linear coefficient $`1`, so it has a compositional inverse, the *formal
+exponential* $`\exp_F`, and $`F(X, Y) = \exp_F(\log_F(X) + \log_F(Y))`: over a $`\mathbb{Q}`-algebra
+every formal group law is strictly isomorphic to the additive one. Up to a scalar, $`\log_F` is the
+only power series that is additive along $`F`.
 
-For the additive formal group law `X + Y` the invariant differential is `dT` and both `log` and
-`exp` are `T`. For the multiplicative formal group law `X + Y + XY` the invariant differential is
-`dT / (1 + T)`, and `log` and `exp` are Mathlib's `PowerSeries.log`, the series of `log(1 + T)`,
-and `e^T - 1`.
+For the additive formal group law $`X + Y` the invariant differential is $`dT` and both
+{forward (full := FormalGroup.log)}`log` and {forward (full := FormalGroup.exp)}`exp` are $`T`. For
+the multiplicative formal group law $`X + Y + XY` the invariant differential is $`dT / (1 + T)`, and
+{forward (full := FormalGroup.log)}`log` and {forward (full := FormalGroup.exp)}`exp` are Mathlib's
+{name}`PowerSeries.log`, the series of $`\log(1 + T)`, and $`e^T - 1`.
 
 ## Main definitions
 
-* `FormalGroup.invariantDifferential`: the coefficient `P(T)` of the normalised invariant
-  differential `ω = P(T) dT` of `F`.
-* `FormalGroup.invariantDerivation`: the dual derivation `F_X(0, T) d/dT`.
-* `FormalGroup.log`: the formal logarithm of `F`, over a `ℚ`-algebra.
-* `FormalGroup.exp`: the formal exponential of `F`, the compositional inverse of `FormalGroup.log`.
+* {forward}`FormalGroup.invariantDifferential`: the coefficient $`P(T)` of the normalised invariant
+  differential $`\omega = P(T)\, dT` of $`F`.
+* {forward}`FormalGroup.invariantDerivation`: the dual derivation $`F_X(0, T) \frac{d}{dT}`.
+* {forward}`FormalGroup.log`: the formal logarithm of $`F`, over a $`\mathbb{Q}`-algebra.
+* {forward}`FormalGroup.exp`: the formal exponential of $`F`, the compositional inverse of
+  {forward}`FormalGroup.log`.
 
 ## Main results
 
-* `TauCeti.FormalGroupHom.subst_invariantDifferential_mul_derivative`: every homomorphism pulls
-  back the normalised invariant differential by its linear coefficient,
-  `P_G(f(T)) · f'(T) = f'(0) • P_F(T)`.
-* `TauCeti.FormalGroupHom.C_coeff_one_dvd_derivative`: the linear coefficient of a homomorphism
-  divides its derivative.
-* `TauCeti.FormalGroupHom.derivative_eq_zero_iff`: a homomorphism has zero derivative exactly
-  when its linear coefficient vanishes, over any commutative coefficient ring.
+* {forward}`TauCeti.FormalGroupHom.subst_invariantDifferential_mul_derivative`: every homomorphism
+  pulls back the normalised invariant differential by its linear coefficient,
+  $`P_G(f(T)) \cdot f'(T) = f'(0) \cdot P_F(T)`.
+* {forward}`TauCeti.FormalGroupHom.C_coeff_one_dvd_derivative`: the linear coefficient of a
+  homomorphism divides its derivative.
+* {forward}`TauCeti.FormalGroupHom.derivative_eq_zero_iff`: a homomorphism has zero derivative
+  exactly when its linear coefficient vanishes, over any commutative coefficient ring.
 
-* `FormalGroup.subst_invariantDifferential_mul_pderiv`: **the invariant differential is
-  invariant**, `P(F(X, Y)) · F_X(X, Y) = P(X)`.
-* `FormalGroup.subst_invariantDifferential_mul_pderiv_one`: for commutative `F`, the same in the
-  second variable, `P(F(X, Y)) · F_Y(X, Y) = P(Y)`.
-* `FormalGroup.invariantDifferential_mul_invariantDerivation`: multiplying the invariant
-  derivative by `P(T)` recovers the ordinary derivative.
-* `FormalGroup.invariantDerivation_log`: the invariant derivative of `log_F` is `1`.
-* `FormalGroup.map_invariantDerivation`: the invariant derivation commutes with coefficient maps.
-* `FormalGroup.map_invariantDifferential` and `FormalGroup.coeff_invariantDifferential_map`:
-  the invariant differential and its coefficients commute with coefficient maps.
-* `FormalGroup.natCast_mul_coeff_log_mem_range`: each logarithm coefficient becomes integral
-  after multiplication by its degree.
-* `FormalGroup.subst_toPowerSeries_eq_add_of_derivative_eq`: over a ring without additive
-  torsion, a power series with no constant term whose derivative is `P` is additive along `F`.
-* `FormalGroup.subst_toPowerSeries_log`: `log_F(F(X, Y)) = log_F(X) + log_F(Y)`.
-* `FormalGroup.subst_subst_toPowerSeries_log`: the same at any pair of power series that can be
-  substituted.
-* `FormalGroup.subst_toPowerSeries_eq_add_iff`: a power series `g` satisfies
-  `g(F(X, Y)) = g(X) + g(Y)` exactly when it is a scalar multiple of `log_F`.
-* `FormalGroup.subst_exp_log` and `FormalGroup.subst_log_exp`: `log_F` and `exp_F` are inverse.
-* `FormalGroup.eq_exp_of_subst_log_eq_X`: `exp_F` is the only right inverse of `log_F`.
-* `FormalGroup.map_log` and `FormalGroup.map_exp`: the logarithm and exponential commute with
-  base change along homomorphisms of `ℚ`-algebras.
-* `FormalGroup.derivative_exp`: `exp_F'(T) = F_X(0, exp_F(T))`.
-* `FormalGroup.toPowerSeries_eq_subst_exp`: `F(X, Y) = exp_F(log_F(X) + log_F(Y))`.
-* `FormalGroup.invariantDifferential_injective`: over a `ℚ`-algebra, a formal group law is
-  determined by its invariant differential.
-* `FormalGroup.logIso`: the strict isomorphism from `F` to the additive formal group, with
-  forward homomorphism `FormalGroup.logHom` and inverse `FormalGroup.expHom`.
-* `FormalGroup.eq_logIso`: this is the unique strict isomorphism to the additive formal group.
-* `FormalGroup.invariantDifferential_𝔾ₐ`, `FormalGroup.log_𝔾ₐ`, `FormalGroup.exp_𝔾ₐ`: the additive
-  formal group law has invariant differential `dT`, and logarithm and exponential `T`.
-* `FormalGroup.invariantDifferential_𝔾ₘ`, `FormalGroup.log_𝔾ₘ`, `FormalGroup.exp_𝔾ₘ`: the
-  multiplicative formal group law has invariant differential `dT / (1 + T)`, logarithm
-  `log(1 + T)` and exponential `e^T - 1`.
+* {forward}`FormalGroup.subst_invariantDifferential_mul_pderiv`: *the invariant differential is
+  invariant*, $`P(F(X, Y)) \cdot F_X(X, Y) = P(X)`.
+* {forward}`FormalGroup.subst_invariantDifferential_mul_pderiv_one`: for commutative $`F`, the same
+  in the second variable, $`P(F(X, Y)) \cdot F_Y(X, Y) = P(Y)`.
+* {forward}`FormalGroup.invariantDifferential_mul_invariantDerivation`: multiplying the invariant
+  derivative by $`P(T)` recovers the ordinary derivative.
+* {forward}`FormalGroup.invariantDerivation_log`: the invariant derivative of $`\log_F` is $`1`.
+* {forward}`FormalGroup.map_invariantDerivation`: the invariant derivation commutes with coefficient
+  maps.
+* {forward}`FormalGroup.map_invariantDifferential` and
+  {forward}`FormalGroup.coeff_invariantDifferential_map`: the invariant differential and its
+  coefficients commute with coefficient maps.
+* {forward}`FormalGroup.natCast_mul_coeff_log_mem_range`: each logarithm coefficient becomes
+  integral after multiplication by its degree.
+* {forward}`FormalGroup.subst_toPowerSeries_eq_add_of_derivative_eq`: over a ring without additive
+  torsion, a power series with no constant term whose derivative is $`P` is additive along $`F`.
+* {forward}`FormalGroup.subst_toPowerSeries_log`: $`\log_F(F(X, Y)) = \log_F(X) + \log_F(Y)`.
+* {forward}`FormalGroup.subst_subst_toPowerSeries_log`: the same at any pair of power series that
+  can be substituted.
+* {forward}`FormalGroup.subst_toPowerSeries_eq_add_iff`: a power series $`g` satisfies
+  $`g(F(X, Y)) = g(X) + g(Y)` exactly when it is a scalar multiple of $`\log_F`.
+* {forward}`FormalGroup.subst_exp_log` and {forward}`FormalGroup.subst_log_exp`: $`\log_F` and
+  $`\exp_F` are inverse.
+* {forward}`FormalGroup.eq_exp_of_subst_log_eq_X`: $`\exp_F` is the only right inverse of $`\log_F`.
+* {forward}`FormalGroup.map_log` and {forward}`FormalGroup.map_exp`: the logarithm and exponential
+  commute with base change along homomorphisms of $`\mathbb{Q}`-algebras.
+* {forward}`FormalGroup.derivative_exp`: $`\exp_F'(T) = F_X(0, \exp_F(T))`.
+* {forward}`FormalGroup.toPowerSeries_eq_subst_exp`: $`F(X, Y) = \exp_F(\log_F(X) + \log_F(Y))`.
+* {forward}`FormalGroup.invariantDifferential_injective`: over a $`\mathbb{Q}`-algebra, a formal
+  group law is determined by its invariant differential.
+* {forward}`FormalGroup.logIso`: the strict isomorphism from $`F` to the additive formal group, with
+  forward homomorphism {forward}`FormalGroup.logHom` and inverse {forward}`FormalGroup.expHom`.
+* {forward}`FormalGroup.eq_logIso`: this is the unique strict isomorphism to the additive formal
+  group.
+* {forward}`FormalGroup.invariantDifferential_𝔾ₐ`, {forward}`FormalGroup.log_𝔾ₐ`,
+  {forward}`FormalGroup.exp_𝔾ₐ`: the additive formal group law has invariant differential $`dT`, and
+  logarithm and exponential $`T`.
+* {forward}`FormalGroup.invariantDifferential_𝔾ₘ`, {forward}`FormalGroup.log_𝔾ₘ`,
+  {forward}`FormalGroup.exp_𝔾ₘ`: the multiplicative formal group law has invariant differential
+  $`dT / (1 + T)`, logarithm $`\log(1 + T)` and exponential $`e^T - 1`.
 
 ## References
 
-* [J. Silverman, *The Arithmetic of Elliptic Curves*][silverman2009], IV.4 and IV.5.
+* {cite "silverman2009"}[J. Silverman, _The Arithmetic of Elliptic Curves_], IV.4 and IV.5.
 -/
 
 public section
@@ -111,7 +121,8 @@ variable {R : Type*} [CommRing R] (F : FormalGroup R)
 
 /-! ### The invariant differential -/
 
-/-- `F_X(0, T)`, the partial derivative of `F` in its first variable, restricted to `X = 0`. -/
+/-- $`F_X(0, T)`, the partial derivative of {lean}`F` in its first variable, restricted to $`X = 0`.
+-/
 private noncomputable abbrev derivZeroX : PowerSeries R :=
   subst ![0, PowerSeries.X] (pderiv 0 F.toPowerSeries)
 
@@ -126,7 +137,7 @@ private theorem constantCoeff_derivZeroX : PowerSeries.constantCoeff F.derivZero
   rwa [← coe_substAlgHom ha, map_sub, map_one, map_sub, map_one, sub_eq_zero,
     coe_substAlgHom] at this
 
-/-- Substituting `g` into `F_X(0, T)` is substituting `(0, g)` into `F_X`. -/
+/-- Substituting {lean}`g` into $`F_X(0, T)` is substituting $`(0, g)` into $`F_X`. -/
 private theorem subst_derivZeroX {σ : Type*} {g : MvPowerSeries σ R}
     (hg : PowerSeries.HasSubst g) :
     PowerSeries.subst g F.derivZeroX = subst ![0, g] (pderiv 0 F.toPowerSeries) := by
@@ -138,8 +149,8 @@ private theorem subst_derivZeroX {σ : Type*} {g : MvPowerSeries σ R}
   · simpa using map_zero (substAlgHom (R := R) hg.const)
   · simp [← PowerSeries.subst_def, PowerSeries.subst_X hg]
 
-/-- Differentiating associativity `F(F(U, T), S) = F(U, F(T, S))` in `U` at `U = 0`:
-`F_X(T, S) · F_X(0, T) = F_X(0, F(T, S))`. -/
+/-- Differentiating associativity $`F(F(U, T), S) = F(U, F(T, S))` in $`U` at $`U = 0`:
+$`F_X(T, S) \cdot F_X(0, T) = F_X(0, F(T, S))`. -/
 private theorem pderiv_mul_subst_derivZeroX :
     pderiv 0 F.toPowerSeries * PowerSeries.subst (X 0) F.derivZeroX =
       PowerSeries.subst F.toPowerSeries F.derivZeroX := by
@@ -178,25 +189,26 @@ private theorem pderiv_mul_subst_derivZeroX :
     (PowerSeries.HasSubst.of_constantCoeff_zero F.zero_constantCoeff)]
   exact this
 
-/-- **The invariant differential** of a formal group law `F`, recorded by its coefficient: the
-power series `P(T) = F_X(0, T)⁻¹`, so that `ω = P(T) dT` is the normalised invariant differential of
-`F` (Silverman IV.4.2). Here `F_X` is the partial derivative of `F` in its first variable. -/
+/-- *The invariant differential* of a formal group law {lean}`F`, recorded by its coefficient: the
+power series $`P(T) = F_X(0, T)^{-1}`, so that $`\omega = P(T)\, dT` is the normalised invariant
+differential of {lean}`F` (Silverman IV.4.2). Here $`F_X` is the partial derivative of {lean}`F` in
+its first variable. -/
 noncomputable def invariantDifferential : PowerSeries R :=
   PowerSeries.invOfUnit F.derivZeroX 1
 
-/-- The invariant differential is normalised: `P(0) = 1`. -/
+/-- The invariant differential is normalised: $`P(0) = 1`. -/
 @[simp]
 theorem constantCoeff_invariantDifferential :
     PowerSeries.constantCoeff F.invariantDifferential = 1 := by
   simp [invariantDifferential, PowerSeries.constantCoeff_invOfUnit]
 
-/-- `P(T) · F_X(0, T) = 1`: the defining property of the invariant differential. -/
+/-- $`P(T) \cdot F_X(0, T) = 1`: the defining property of the invariant differential. -/
 theorem invariantDifferential_mul_subst_pderiv :
     F.invariantDifferential * subst ![0, PowerSeries.X] (pderiv 0 F.toPowerSeries) = 1 :=
   PowerSeries.invOfUnit_mul _ _ (by simp [constantCoeff_derivZeroX])
 
-/-- The invariant derivation `F_X(0, T) d/dT` of a formal group law. Its dual invariant
-differential is `dT / F_X(0, T)`. -/
+/-- The invariant derivation $`F_X(0, T) \frac{d}{dT}` of a formal group law. Its dual invariant
+differential is $`dT / F_X(0, T)`. -/
 noncomputable def invariantDerivation :
     Derivation R (PowerSeries R) (PowerSeries R) :=
   (subst ![(0 : PowerSeries R), PowerSeries.X] (pderiv 0 F.toPowerSeries)) •
@@ -244,8 +256,8 @@ theorem invariantDifferential_mul_invariantDerivation (g : PowerSeries R) :
     F.invariantDifferential * F.invariantDerivation g = PowerSeries.derivative g := by
   rw [invariantDerivation_apply, ← mul_assoc, invariantDifferential_mul_subst_pderiv, one_mul]
 
-/-- **The invariant differential is invariant** (Silverman IV.4.2): `ω(F(X, Y)) = ω(X)`, that is
-`P(F(X, Y)) · F_X(X, Y) = P(X)`. -/
+/-- *The invariant differential is invariant* (Silverman IV.4.2): $`\omega(F(X, Y)) = \omega(X)`,
+that is $`P(F(X, Y)) \cdot F_X(X, Y) = P(X)`. -/
 theorem subst_invariantDifferential_mul_pderiv :
     PowerSeries.subst F.toPowerSeries F.invariantDifferential * pderiv 0 F.toPowerSeries =
       PowerSeries.subst (X 0) F.invariantDifferential := by
@@ -263,9 +275,9 @@ theorem subst_invariantDifferential_mul_pderiv :
           mul_one]
     _ = _ := by rw [pderiv_mul_subst_derivZeroX, h₁ _ hF, one_mul]
 
-/-- **The invariant differential is invariant in the second variable** for a commutative formal
-group law: `P(F(X, Y)) · F_Y(X, Y) = P(Y)`, where `F_Y` is the partial derivative of `F` in its
-second variable. -/
+/-- *The invariant differential is invariant in the second variable* for a commutative formal group
+law: $`P(F(X, Y)) \cdot F_Y(X, Y) = P(Y)`, where $`F_Y` is the partial derivative of {lean}`F` in
+its second variable. -/
 theorem subst_invariantDifferential_mul_pderiv_one [F.IsComm] :
     PowerSeries.subst F.toPowerSeries F.invariantDifferential * pderiv 1 F.toPowerSeries =
       PowerSeries.subst (X 1) F.invariantDifferential := by
@@ -286,7 +298,7 @@ theorem subst_invariantDifferential_mul_pderiv_one [F.IsComm] :
 
 /-! ### The additive and multiplicative formal group laws -/
 
-/-- The invariant differential of the additive formal group law `X + Y` is `dT`. -/
+/-- The invariant differential of the additive formal group law $`X + Y` is $`dT`. -/
 @[simp]
 theorem invariantDifferential_𝔾ₐ : (𝔾ₐ (R := R)).invariantDifferential = 1 := by
   have ha : HasSubst (![0, PowerSeries.X] : Fin 2 → PowerSeries R) := HasSubst.zero_X
@@ -294,8 +306,8 @@ theorem invariantDifferential_𝔾ₐ : (𝔾ₐ (R := R)).invariantDifferential
   have h := (𝔾ₐ (R := R)).invariantDifferential_mul_subst_pderiv
   rwa [hD, ← coe_substAlgHom ha, map_one, mul_one] at h
 
-/-- The invariant differential of the multiplicative formal group law `X + Y + XY` is
-`dT / (1 + T) = (1 - T + T² - ⋯) dT`. -/
+/-- The invariant differential of the multiplicative formal group law $`X + Y + XY` is
+$`dT / (1 + T) = (1 - T + T^2 - \cdots)\, dT`. -/
 @[simp]
 theorem invariantDifferential_𝔾ₘ :
     (𝔾ₘ (R := R)).invariantDifferential = PowerSeries.mk fun n ↦ (-1) ^ n := by
@@ -309,11 +321,12 @@ theorem invariantDifferential_𝔾ₘ :
 
 /-! ### Antiderivatives of the invariant differential -/
 
-/-- **An antiderivative of the invariant differential is additive along `F`**: over a ring without
-additive torsion, a power series `g` with no constant term and `g' = P` satisfies
-`g(F(X, Y)) = g(X) + g(Y)`. Over a `ℚ`-algebra, `g` is the logarithm (`FormalGroup.log`); the
-hypotheses can also hold over a ring not containing `ℚ`, for instance for the rescaled logarithm
-`FormalGroup.rescaleLog`. -/
+/-- *An antiderivative of the invariant differential is additive along {lean}`F`*: over a ring
+without additive torsion, a power series {lean}`g` with no constant term and $`g' = P` satisfies
+$`g(F(X, Y)) = g(X) + g(Y)`. Over a $`\mathbb{Q}`-algebra, {lean}`g` is the logarithm
+({forward}`FormalGroup.log`); the hypotheses can also hold over a ring not containing $`\mathbb{Q}`,
+for instance for the rescaled logarithm
+{name (scope := "TauCeti.RingTheory.FormalGroup.Logarithm.Rescale")}`FormalGroup.rescaleLog`. -/
 theorem subst_toPowerSeries_eq_add_of_derivative_eq [HasUniqueDiv R] {g : PowerSeries R}
     (hg₀ : PowerSeries.constantCoeff g = 0)
     (hg : PowerSeries.derivative g = F.invariantDifferential) :
@@ -340,14 +353,15 @@ theorem subst_toPowerSeries_eq_add_of_derivative_eq [HasUniqueDiv R] {g : PowerS
 
 variable [Algebra ℚ R]
 
-/-- **The formal logarithm** `log_F(T) = ∫ P(T) dT` of a formal group law `F` over a `ℚ`-algebra:
-the power series with zero constant coefficient whose derivative is the invariant differential
-(Silverman IV.5). -/
+/-- *The formal logarithm* $`\log_F(T) = \int P(T)\, dT` of a formal group law {lean}`F` over a
+$`\mathbb{Q}`-algebra: the power series with zero constant coefficient whose derivative is the
+invariant differential (Silverman IV.5). -/
 noncomputable def log : PowerSeries R :=
   PowerSeries.primitive F.invariantDifferential
 
-/-- The coefficients of the logarithm: `log_F(T) = ∑_{n ≥ 1} (pₙ₋₁ / n) Tⁿ` for
-`P(T) = ∑ₙ pₙ Tⁿ`. At `n = 0` the formula reads `0`, since `0⁻¹ = 0` in `ℚ`. -/
+/-- The coefficients of the logarithm: $`\log_F(T) = \sum_{n \ge 1} (p_{n-1} / n) T^n` for
+$`P(T) = \sum_n p_n T^n`. At $`n = 0` the formula reads $`0`, since $`0^{-1} = 0` in $`\mathbb{Q}`.
+-/
 theorem coeff_log (n : ℕ) :
     PowerSeries.coeff n F.log = (n : ℚ)⁻¹ • PowerSeries.coeff (n - 1) F.invariantDifferential :=
   PowerSeries.coeff_primitive _ n
@@ -357,7 +371,7 @@ theorem coeff_log (n : ℕ) :
 theorem constantCoeff_log : PowerSeries.constantCoeff F.log = 0 :=
   PowerSeries.constantCoeff_primitive _
 
-/-- The logarithm has linear coefficient `1`: `log_F(T) = T + ⋯`. -/
+/-- The logarithm has linear coefficient $`1`: $`\log_F(T) = T + \cdots`. -/
 @[simp]
 theorem coeff_one_log : PowerSeries.coeff 1 F.log = 1 := by
   simp [coeff_log]
@@ -387,16 +401,16 @@ theorem invariantDerivation_log : F.invariantDerivation F.log = 1 := by
   rw [invariantDerivation_apply, derivative_log, mul_comm,
     invariantDifferential_mul_subst_pderiv]
 
-/-- **The logarithm is additive along `F`** (Silverman IV.5.2):
-`log_F(F(X, Y)) = log_F(X) + log_F(Y)`. -/
+/-- *The logarithm is additive along {lean}`F`* (Silverman IV.5.2):
+$`\log_F(F(X, Y)) = \log_F(X) + \log_F(Y)`. -/
 theorem subst_toPowerSeries_log :
     PowerSeries.subst F.toPowerSeries F.log =
       PowerSeries.subst (X 0) F.log + PowerSeries.subst (X 1) F.log :=
   have : HasUniqueDiv R := .of_isTorsionFree ℚ R
   F.subst_toPowerSeries_eq_add_of_derivative_eq F.constantCoeff_log F.derivative_log
 
-/-- **The logarithm is additive along `F`** at any pair of power series `f₀, f₁` that can be
-substituted: `log_F(F(f₀, f₁)) = log_F(f₀) + log_F(f₁)`. -/
+/-- *The logarithm is additive along {lean}`F`* at any pair of power series $`f_0, f_1` that can be
+substituted: $`\log_F(F(f_0, f_1)) = \log_F(f_0) + \log_F(f_1)`. -/
 theorem subst_subst_toPowerSeries_log {σ : Type*} {f₀ f₁ : MvPowerSeries σ R}
     (h₀ : PowerSeries.HasSubst f₀) (h₁ : PowerSeries.HasSubst f₁) :
     PowerSeries.subst (subst ![f₀, f₁] F.toPowerSeries) F.log =
@@ -405,8 +419,9 @@ theorem subst_subst_toPowerSeries_log {σ : Type*} {f₀ f₁ : MvPowerSeries σ
     (PowerSeries.HasSubst.of_constantCoeff_zero F.zero_constantCoeff) F.subst_toPowerSeries_log
     h₀ h₁
 
-/-- **The additive power series along `F` are the multiples of the logarithm**: a power series
-`g` satisfies `g(F(X, Y)) = g(X) + g(Y)` exactly when `g = c • log_F` for some `c : R`. -/
+/-- *The additive power series along {lean}`F` are the multiples of the logarithm*: a power series
+{lean}`g` satisfies $`g(F(X, Y)) = g(X) + g(Y)` exactly when $`g = c \cdot \log_F` for some
+$`c : R`. -/
 theorem subst_toPowerSeries_eq_add_iff {g : PowerSeries R} :
     PowerSeries.subst F.toPowerSeries g =
         PowerSeries.subst (X 0) g + PowerSeries.subst (X 1) g ↔
@@ -444,8 +459,8 @@ theorem subst_toPowerSeries_eq_add_iff {g : PowerSeries R} :
     rw [PowerSeries.subst_smul hF, PowerSeries.subst_smul (hX 0), PowerSeries.subst_smul (hX 1),
       subst_toPowerSeries_log, smul_add]
 
-/-- **The formal exponential** `exp_F` of a formal group law `F` over a `ℚ`-algebra: the
-compositional inverse of the logarithm, which exists since `log_F(T) = T + ⋯`. -/
+/-- *The formal exponential* $`\exp_F` of a formal group law {lean}`F` over a $`\mathbb{Q}`-algebra:
+the compositional inverse of the logarithm, which exists since $`\log_F(T) = T + \cdots`. -/
 noncomputable def exp : PowerSeries R :=
   F.log.substInvOfIsUnit (by simp)
 
@@ -454,22 +469,22 @@ noncomputable def exp : PowerSeries R :=
 theorem constantCoeff_exp : PowerSeries.constantCoeff F.exp = 0 := by
   simp [exp]
 
-/-- The exponential has linear coefficient `1`: `exp_F(T) = T + ⋯`. -/
+/-- The exponential has linear coefficient $`1`: $`\exp_F(T) = T + \cdots`. -/
 @[simp]
 theorem coeff_one_exp : PowerSeries.coeff 1 F.exp = 1 := by
   simp [exp]
 
-/-- `log_F(exp_F(T)) = T`. -/
+/-- $`\log_F(\exp_F(T)) = T`. -/
 @[simp]
 theorem subst_exp_log : PowerSeries.subst F.exp F.log = PowerSeries.X :=
   PowerSeries.subst_substInvOfIsUnit_right _ F.constantCoeff_log _
 
-/-- `exp_F(log_F(T)) = T`. -/
+/-- $`\exp_F(\log_F(T)) = T`. -/
 @[simp]
 theorem subst_log_exp : PowerSeries.subst F.log F.exp = PowerSeries.X :=
   PowerSeries.subst_substInvOfIsUnit_left _ F.constantCoeff_log _
 
-/-- `exp_F(log_F(a)) = a` for every power series `a` that can be substituted. -/
+/-- $`\exp_F(\log_F(a)) = a` for every power series {lean}`a` that can be substituted. -/
 @[simp]
 theorem subst_subst_log_exp {σ : Type*} {a : MvPowerSeries σ R} (ha : PowerSeries.HasSubst a) :
     PowerSeries.subst (PowerSeries.subst a F.log) F.exp = a := by
@@ -477,14 +492,14 @@ theorem subst_subst_log_exp {σ : Type*} {a : MvPowerSeries σ R} (ha : PowerSer
       (PowerSeries.HasSubst.of_constantCoeff_zero' F.constantCoeff_log) ha,
     subst_log_exp, PowerSeries.subst_X ha]
 
-/-- The exponential is the only right inverse of the logarithm: if `log_F(Q(T)) = T` then
-`Q = exp_F`. -/
+/-- The exponential is the only right inverse of the logarithm: if $`\log_F(Q(T)) = T` then
+$`Q = \exp_F`. -/
 theorem eq_exp_of_subst_log_eq_X {Q : PowerSeries R} (hQ : PowerSeries.HasSubst Q)
     (h : PowerSeries.subst Q F.log = PowerSeries.X) : Q = F.exp := by
   simpa only [exp] using F.log.eq_substInvOfIsUnit_of_subst_eq_X F.constantCoeff_log (by simp) hQ h
 
-/-- **The logarithm commutes with base change**: applying a ring homomorphism `f : R →+* S` of
-`ℚ`-algebras to the coefficients of `log_F` gives the logarithm of `F.map f`. -/
+/-- *The logarithm commutes with base change*: applying a ring homomorphism {lean}`f : R →+* S` of
+$`\mathbb{Q}`-algebras to the coefficients of $`\log_F` gives the logarithm of {lean}`F.map f`. -/
 @[simp]
 theorem map_log {S : Type*} [CommRing S] [Algebra ℚ S] (f : R →+* S) :
     F.log.map f = (F.map f).log := by
@@ -492,8 +507,8 @@ theorem map_log {S : Type*} [CommRing S] [Algebra ℚ S] (f : R →+* S) :
   rw [PowerSeries.coeff_map, coeff_log, coeff_log, map_rat_smul, ← map_invariantDifferential,
     PowerSeries.coeff_map]
 
-/-- **The exponential commutes with base change**: applying a ring homomorphism `f : R →+* S` of
-`ℚ`-algebras to the coefficients of `exp_F` gives the exponential of `F.map f`. -/
+/-- *The exponential commutes with base change*: applying a ring homomorphism {lean}`f : R →+* S` of
+$`\mathbb{Q}`-algebras to the coefficients of $`\exp_F` gives the exponential of {lean}`F.map f`. -/
 @[simp]
 theorem map_exp {S : Type*} [CommRing S] [Algebra ℚ S] (f : R →+* S) :
     F.exp.map f = (F.map f).exp := by
@@ -502,7 +517,7 @@ theorem map_exp {S : Type*} [CommRing S] [Algebra ℚ S] (f : R →+* S) :
   exact F.map_log f
 
 /-- The formal exponential solves the invariant differential equation
-`exp_F'(T) = F_X(0, exp_F(T))`. -/
+$`\exp_F'(T) = F_X(0, \exp_F(T))`. -/
 theorem derivative_exp :
     PowerSeries.derivative F.exp =
       PowerSeries.subst F.exp
@@ -522,17 +537,17 @@ theorem derivative_exp :
           PowerSeries.derivative F.exp := by rw [hi, one_mul]
     _ = _ := by rw [mul_right_comm, hd, one_mul]
 
-/-- **A formal group law over a `ℚ`-algebra is strictly isomorphic to the additive one**
-(Silverman IV.5.2): `F(X, Y) = exp_F(log_F(X) + log_F(Y))`. -/
+/-- *A formal group law over a $`\mathbb{Q}`-algebra is strictly isomorphic to the additive one*
+(Silverman IV.5.2): $`F(X, Y) = \exp_F(\log_F(X) + \log_F(Y))`. -/
 theorem toPowerSeries_eq_subst_exp :
     F.toPowerSeries =
       PowerSeries.subst (PowerSeries.subst (X 0) F.log + PowerSeries.subst (X 1) F.log) F.exp := by
   rw [← subst_toPowerSeries_log,
     F.subst_subst_log_exp (PowerSeries.HasSubst.of_constantCoeff_zero F.zero_constantCoeff)]
 
-/-- **A formal group law over a `ℚ`-algebra is determined by its invariant differential**: the
-invariant differential determines `log_F`, hence `exp_F`, and
-`F(X, Y) = exp_F(log_F(X) + log_F(Y))`. -/
+/-- *A formal group law over a $`\mathbb{Q}`-algebra is determined by its invariant differential*:
+the invariant differential determines $`\log_F`, hence $`\exp_F`, and
+$`F(X, Y) = \exp_F(\log_F(X) + \log_F(Y))`. -/
 theorem invariantDifferential_injective :
     Function.Injective (invariantDifferential : FormalGroup R → PowerSeries R) := by
   intro F G h
@@ -555,7 +570,7 @@ noncomputable def logHom : TauCeti.FormalGroupHom F (𝔾ₐ (R := R)) where
 @[simp]
 theorem logHom_toPowerSeries : F.logHom.toPowerSeries = F.log := (rfl)
 
-/-- The normalized logarithm is a strict isomorphism from `F` to the additive formal group,
+/-- The normalized logarithm is a strict isomorphism from {lean}`F` to the additive formal group,
 with the formal exponential as its inverse. -/
 noncomputable def logIso : TauCeti.FormalGroupIso F (𝔾ₐ (R := R)) :=
   F.logHom.toIso (by simp)
@@ -581,7 +596,7 @@ instance : F.logIso.IsStrict where
 
 variable {F} in
 /-- A homomorphism to the additive group is its linear coefficient times the logarithm:
-`f(X) = f'(0) · log_F(X)`. -/
+$`f(X) = f'(0) \cdot \log_F(X)`. -/
 theorem _root_.TauCeti.FormalGroupHom.toPowerSeries_eq_coeff_one_smul_log
     (f : TauCeti.FormalGroupHom F (𝔾ₐ (R := R))) :
     f.toPowerSeries = PowerSeries.coeff 1 f.toPowerSeries • F.log := by
@@ -597,7 +612,7 @@ theorem eq_logHom_of_coeff_one (f : TauCeti.FormalGroupHom F (𝔾ₐ (R := R)))
   apply TauCeti.FormalGroupHom.ext
   rw [f.toPowerSeries_eq_coeff_one_smul_log, hf, one_smul, logHom_toPowerSeries]
 
-/-- The logarithm is the unique strict isomorphism from `F` to the additive formal group. -/
+/-- The logarithm is the unique strict isomorphism from {lean}`F` to the additive formal group. -/
 theorem eq_logIso (f : TauCeti.FormalGroupIso F (𝔾ₐ (R := R))) [f.IsStrict] :
     f = F.logIso := by
   apply TauCeti.FormalGroupIso.ext
@@ -606,25 +621,26 @@ theorem eq_logIso (f : TauCeti.FormalGroupIso F (𝔾ₐ (R := R))) [f.IsStrict]
 
 /-! ### The logarithms of the additive and multiplicative formal group laws -/
 
-/-- The logarithm of the additive formal group law is `log_{𝔾ₐ}(T) = T`. -/
+/-- The logarithm of the additive formal group law is $`\log_{\mathbb{G}_a}(T) = T`. -/
 @[simp]
 theorem log_𝔾ₐ : (𝔾ₐ (R := R)).log = PowerSeries.X := by
   have : HasUniqueDiv R := .of_isTorsionFree ℚ R
   exact PowerSeries.derivative.ext (by simp) (by simp)
 
-/-- The exponential of the additive formal group law is `exp_{𝔾ₐ}(T) = T`. -/
+/-- The exponential of the additive formal group law is $`\exp_{\mathbb{G}_a}(T) = T`. -/
 @[simp]
 theorem exp_𝔾ₐ : (𝔾ₐ (R := R)).exp = PowerSeries.X := by
   simpa [PowerSeries.X_subst] using (𝔾ₐ (R := R)).subst_log_exp
 
 /-- The logarithm of the multiplicative formal group law is the logarithm series
-`log_{𝔾ₘ}(T) = log(1 + T) = T - T² / 2 + T³ / 3 - ⋯`. -/
+$`\log_{\mathbb{G}_m}(T) = \log(1 + T) = T - T^2 / 2 + T^3 / 3 - \cdots`. -/
 @[simp]
 theorem log_𝔾ₘ : (𝔾ₘ (R := R)).log = PowerSeries.log R := by
   have : HasUniqueDiv R := .of_isTorsionFree ℚ R
   exact PowerSeries.derivative.ext (by simp [PowerSeries.derivative_log]) (by simp)
 
-/-- The exponential of the multiplicative formal group law is `exp_{𝔾ₘ}(T) = e^T - 1`. -/
+/-- The exponential of the multiplicative formal group law is $`\exp_{\mathbb{G}_m}(T) = e^T - 1`.
+-/
 @[simp]
 theorem exp_𝔾ₘ : (𝔾ₘ (R := R)).exp = PowerSeries.exp R - 1 := by
   have hlog {Q : PowerSeries R} := (PowerSeries.log R).eq_substInvOfIsUnit_of_subst_eq_X (Q := Q)
@@ -641,9 +657,9 @@ open MvPowerSeries
 
 variable {R : Type*} [CommRing R] {F G : FormalGroup R}
 
-/-- **Pullback of the invariant differential along a formal-group homomorphism**
-(Silverman IV.4.2(b)): `P_G(f(T)) · f'(T) = f'(0) • P_F(T)`, over any commutative coefficient ring
-and without commutativity of the formal groups. -/
+/-- *Pullback of the invariant differential along a formal-group homomorphism* (Silverman
+IV.4.2(b)): $`P_G(f(T)) \cdot f'(T) = f'(0) \cdot P_F(T)`, over any commutative coefficient ring and
+without commutativity of the formal groups. -/
 theorem subst_invariantDifferential_mul_derivative (f : FormalGroupHom F G) :
     PowerSeries.subst f.toPowerSeries G.invariantDifferential *
       PowerSeries.derivative f.toPowerSeries =
@@ -696,8 +712,8 @@ theorem subst_invariantDifferential_mul_derivative (f : FormalGroupHom F G) :
     _ = PowerSeries.coeff 1 f.toPowerSeries • F.invariantDifferential := by
         rw [hG, one_mul, smul_eq_C_mul]
 
-/-- **The linear coefficient of a homomorphism divides its derivative**:
-`f'(T) = f'(0) · G_X(0, f(T)) · P_F(T)`, over any commutative coefficient ring and without
+/-- *The linear coefficient of a homomorphism divides its derivative*:
+$`f'(T) = f'(0) \cdot G_X(0, f(T)) \cdot P_F(T)`, over any commutative coefficient ring and without
 commutativity of the formal groups. -/
 theorem C_coeff_one_dvd_derivative (f : FormalGroupHom F G) :
     PowerSeries.C (PowerSeries.coeff 1 f.toPowerSeries) ∣

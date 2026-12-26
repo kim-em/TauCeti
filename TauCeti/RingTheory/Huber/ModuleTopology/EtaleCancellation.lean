@@ -9,24 +9,26 @@ public import TauCeti.RingTheory.Huber.ModuleTopology.Pair
 import TauCeti.Topology.Algebra.Module.ModuleTopology
 import Mathlib.Topology.Algebra.Algebra
 
+set_option doc.verso true
+
 /-!
 # Cancellation for finite étale morphisms of Huber pairs
 
-For morphisms `(A, A⁺) → (B, B⁺) → (C, C⁺)`, if the composite is finite étale and the
-underlying ring map `A → B` is étale, then `(B, B⁺) → (C, C⁺)` is finite étale. In
+For morphisms $`(A, A^+) \to (B, B^+) \to (C, C^+)`, if the composite is finite étale and the
+underlying ring map $`A \to B` is étale, then $`(B, B^+) \to (C, C^+)` is finite étale. In
 particular, finite étale morphisms of Huber pairs satisfy cancellation. This is the affinoid
 algebra statement underlying cancellation for finite étale morphisms of adic spaces.
 
-The intermediate map need not be finite or give `B` its natural `A`-module topology, and its
-plus ring need not be the integral closure of `A⁺`. The target already has its natural
-`A`-module topology and hence its natural `B`-module topology. Its plus ring is the integral
-closure of the image of `A⁺`, and therefore also of the larger image of `B⁺`.
+The intermediate map need not be finite or give $`B` its natural $`A`-module topology, and its
+plus ring need not be the integral closure of $`A^+`. The target already has its natural
+$`A`-module topology and hence its natural $`B`-module topology. Its plus ring is the integral
+closure of the image of $`A^+`, and therefore also of the larger image of $`B^+`.
 
 ## References
 
-* K. S. Kedlaya and R. Liu, *Relative p-adic Hodge theory: foundations*, Astérisque 371
+* K. S. Kedlaya and R. Liu, _Relative p-adic Hodge theory: foundations_, Astérisque 371
   (2015), §8.2, Definition 8.2.16, for the finite étale plus-ring condition.
-* P. Scholze and J. Weinstein, *Berkeley lectures on p-adic geometry*, Lecture 7,
+* P. Scholze and J. Weinstein, _Berkeley lectures on p-adic geometry_, Lecture 7,
   Proposition 7.5.2(3), for cancellation of finite étale morphisms.
 -/
 
@@ -40,7 +42,7 @@ variable {A B C : Type*}
   [CommRing C] [TopologicalSpace C] [IsTopologicalRing C] [IsHuberRing C]
   {S : Pair A} {T : Pair B} {U : Pair C}
 
-/-- **Cancellation for finite étale morphisms of Huber pairs.** If the composite of two
+/-- *Cancellation for finite étale morphisms of Huber pairs.* If the composite of two
 morphisms is finite étale and the first underlying ring map is étale, then the second
 morphism is finite étale. In particular, this applies when the first morphism is finite
 étale. No finiteness or plus-ring equality is required of the first morphism. -/

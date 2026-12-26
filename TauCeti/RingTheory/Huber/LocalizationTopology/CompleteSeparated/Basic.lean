@@ -7,63 +7,79 @@ module
 
 public import TauCeti.RingTheory.Huber.LocalizationTopology.Presentation
 public import TauCeti.Topology.Category.TopCommRingCat.CompleteSeparated.Basic
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
-# `A⟨T/s⟩` is a complete separated topological ring
+# $`A\langle T/s\rangle` is a complete separated topological ring
 
-The adic structure presheaf assigns `A⟨T/s⟩` to the rational subset `R(T/s)`, and its values are
-required to be *complete separated* topological rings (*Adic Spaces*, arXiv:1910.05934v1,
+The adic structure presheaf assigns $`A\langle T/s\rangle` to the rational subset $`R(T/s)`, and its
+values are required to be _complete separated_ topological rings (_Adic Spaces_, arXiv:1910.05934v1,
 §8.1–§8.2). This module supplies the categorical packaging that assignment needs: it exhibits
-`A⟨T/s⟩` as an object of `CompleteSeparatedTopCommRingCat`, lifts continuous comparison maps to
-morphisms, and packages mutually compatible comparisons as isomorphisms.
+$`A\langle T/s\rangle` as an object of
+{forward_lean (ns := TauCeti.Huber.PairOfDefinition)}`CompleteSeparatedTopCommRingCat`, lifts
+continuous comparison maps to morphisms, and packages mutually compatible comparisons as
+isomorphisms.
 
-The objects here are *presentationwise*: they depend on the data `(T, s, S, hden)` presenting the
-localisation, not only on the subset `R(T/s)`. The isomorphism constructed here is conditional on
-compatible comparison maps in both directions. Restriction maps of refinements are made
-morphisms of `CompleteSeparatedTopCommRingCat` in
-`LocalizationTopology.CompleteSeparated.Restriction`, and a presheaf is assembled from them in
-`TauCeti.AlgebraicGeometry.AdicSpace.Spa.StructurePresheaf.Basic`.
+The objects here are _presentationwise_: they depend on the data $`(T, s, S, \mathrm{hden})`
+presenting the localisation, not only on the subset $`R(T/s)`. The isomorphism constructed here is
+conditional on compatible comparison maps in both directions. Restriction maps of refinements are
+made morphisms of
+{forward_lean (ns := TauCeti.Huber.PairOfDefinition)}`CompleteSeparatedTopCommRingCat` in
+{module -checked}`TauCeti.RingTheory.Huber.LocalizationTopology.CompleteSeparated.Restriction`, and
+a presheaf is assembled from them in
+{module -checked}`TauCeti.AlgebraicGeometry.AdicSpace.Spa.StructurePresheaf.Basic`.
 
-Nothing here is deep — `A⟨T/s⟩` is a separated completion, so it is complete and Hausdorff for its
-own uniformity, and `CompleteSeparatedTopCommRingCat.of` bundles exactly that. What the module
-supplies is the *bookkeeping*: `locTopology` is not an instance, so the uniform structures on `Aₛ`
-are not in scope by inference, and a consumer would otherwise repeat the three-declaration preamble
-`locUniformSpace`, `isUniformAddGroup_locUniformSpace`, `isTopologicalRing_locUniformSpace` at
-every use. The definition below carries it once.
+Nothing here is deep — $`A\langle T/s\rangle` is a separated completion, so it is complete and
+Hausdorff for its own uniformity, and
+{name (full := TauCeti.CompleteSeparatedTopCommRingCat.of)}`CompleteSeparatedTopCommRingCat.of`
+bundles exactly that. What the module supplies is the _bookkeeping_:
+{name (full := TauCeti.Huber.PairOfDefinition.locTopology)}`locTopology` is not an instance, so the
+uniform structures on $`A_s` are not in scope by inference, and a consumer would otherwise repeat
+the three-declaration preamble
+{name (full := TauCeti.Huber.PairOfDefinition.locUniformSpace)}`locUniformSpace`,
+{name (full := TauCeti.Huber.PairOfDefinition.isUniformAddGroup_locUniformSpace)}`isUniformAddGroup_locUniformSpace`,
+{name (full := TauCeti.Huber.PairOfDefinition.isTopologicalRing_locUniformSpace)}`isTopologicalRing_locUniformSpace`
+at every use. The definition below carries it once.
 
 ## Main definitions
 
-* `TauCeti.Huber.PairOfDefinition.completionLocObj` : `A⟨T/s⟩` as an object of
-  `CompleteSeparatedTopCommRingCat`, presentationwise in `(T, s, S, hden)`.
-* `TauCeti.Huber.PairOfDefinition.completionLocObjHom` : a continuous comparison map as a
+* {forward}`TauCeti.Huber.PairOfDefinition.completionLocObj` : $`A\langle T/s\rangle` as an object
+  of {forward_lean (ns := TauCeti.Huber.PairOfDefinition)}`CompleteSeparatedTopCommRingCat`,
+  presentationwise in $`(T, s, S, \mathrm{hden})`.
+* {forward}`TauCeti.Huber.PairOfDefinition.completionLocObjHom` : a continuous comparison map as a
   morphism between presentationwise objects.
-* `TauCeti.Huber.PairOfDefinition.completionLocObjIso` : compatible comparisons in both
+* {forward}`TauCeti.Huber.PairOfDefinition.completionLocObjIso` : compatible comparisons in both
   directions as an isomorphism of complete separated topological rings.
 
 ## Main results
 
-* `TauCeti.Huber.PairOfDefinition.completionLocObj_obj` : the underlying `TopCommRingCat` of that
-  object is `UniformSpace.Completion S` with the topology `locUniformSpace` induces.
-* `TauCeti.Huber.PairOfDefinition.completionLocObj_congr_pairOfDefinition` : the object does not
-  depend on the pair of definition.
-* `TauCeti.Huber.PairOfDefinition.completionLocObjHom_eq_id` and
-  `TauCeti.Huber.PairOfDefinition.completionLocObjHom_eq_comp` : identity and composition for
-  comparison morphisms compatible with the structure maps from `A`.
+* {forward}`TauCeti.Huber.PairOfDefinition.completionLocObj_obj` : the underlying
+  {name}`TopCommRingCat` of that object is {name}`UniformSpace.Completion` of $`S` with the topology
+  {name (full := TauCeti.Huber.PairOfDefinition.locUniformSpace)}`locUniformSpace` induces.
+* {forward}`TauCeti.Huber.PairOfDefinition.completionLocObj_congr_pairOfDefinition` : the object
+  does not depend on the pair of definition.
+* {forward}`TauCeti.Huber.PairOfDefinition.completionLocObjHom_eq_id` and
+  {forward}`TauCeti.Huber.PairOfDefinition.completionLocObjHom_eq_comp` : identity and composition
+  for comparison morphisms compatible with the structure maps from $`A`.
 
 ## Provenance
 
 The packaging here is this repository's own, built on the localisation topology of
-`LocalizationTopology.Basic`, which is the AINTLIB port — see that module's Provenance section for
-the source file and commit. AINTLIB's own structure-presheaf files supplied nothing here: it
-carries the codomain fact inside its presheaf construction rather than as a separate object, so
-there was nothing at this granularity to port.
+{module}`TauCeti.RingTheory.Huber.LocalizationTopology.Basic`, which is the AINTLIB port — see that
+module's Provenance section for the source file and commit. AINTLIB's own structure-presheaf files
+supplied nothing here: it carries the codomain fact inside its presheaf construction rather than as
+a separate object, so there was nothing at this granularity to port.
 
 ## References
 
-* [T. Wedhorn, *Adic Spaces*][wedhorn_adic] (arXiv:1910.05934v1), §8.1–§8.2, where the structure
-  presheaf of an adic space is built with complete separated topological rings as its codomain.
-* [T. Wedhorn, *Adic Spaces*][wedhorn_adic], Proposition and Definition 5.51, §5.6, for `A⟨T/s⟩`
-  itself, which `LocalizationTopology.Completion` constructs.
+* {cite "wedhorn_adic"}[T. Wedhorn, _Adic Spaces_] (arXiv:1910.05934v1), §8.1–§8.2, where the
+  structure presheaf of an adic space is built with complete separated topological rings as its
+  codomain.
+* {cite "wedhorn_adic"}[T. Wedhorn, _Adic Spaces_], Proposition and Definition 5.51, §5.6, for
+  $`A\langle T/s\rangle` itself, which
+  {module}`TauCeti.RingTheory.Huber.LocalizationTopology.Completion` constructs.
 -/
 
 namespace TauCeti.Huber
@@ -78,17 +94,18 @@ variable {A : Type v} [CommRing A] [TopologicalSpace A]
 
 namespace PairOfDefinition
 
-/-! ### `A⟨T/s⟩` as an object of `CompleteSeparatedTopCommRingCat` -/
+/-! ### $`A\langle T/s\rangle` as an object of {name}`CompleteSeparatedTopCommRingCat` -/
 
-/-- **`A⟨T/s⟩` as an object of `CompleteSeparatedTopCommRingCat`**: the separated completion of
-`Aₛ` under `locTopology`, which is complete and Hausdorff for its own uniformity.
+/-- *$`A\langle T/s\rangle` as an object of {name}`CompleteSeparatedTopCommRingCat`*: the separated
+completion of $`A_s` under {name}`locTopology`, which is complete and Hausdorff for its own
+uniformity.
 
-This is the object the adic structure presheaf is intended to take on the rational subset
-`R(T/s)`; it is presentationwise, depending on `(T, s, S, hden)` and not yet known to depend only
-on `R(T/s)`, and the restriction maps are later work.
+This is the object the adic structure presheaf is intended to take on the rational subset $`R(T/s)`;
+it is presentationwise, depending on $`(T, s, S, \mathrm{hden})` and not yet known to depend only on
+$`R(T/s)`, and the restriction maps are later work.
 
-`completionLocObj_obj` identifies the underlying object; the body is not exported, so that is how
-a consumer computes with it. -/
+{forward}`completionLocObj_obj` identifies the underlying object; the body is not exported, so that
+is how a consumer computes with it. -/
 noncomputable def completionLocObj [IsTopologicalRing A] (P : PairOfDefinition A) (T : Finset A)
     (s : A) (S : Type u) [CommRing S] [Algebra A S] [IsLocalization.Away s S]
     (hden : HasDenominatorPower P T s S) : CompleteSeparatedTopCommRingCat :=
@@ -97,8 +114,8 @@ noncomputable def completionLocObj [IsTopologicalRing A] (P : PairOfDefinition A
   letI := isTopologicalRing_locUniformSpace P T s S hden
   CompleteSeparatedTopCommRingCat.of (UniformSpace.Completion S)
 
-/-- The underlying topological ring of `completionLocObj` is `A⟨T/s⟩` itself: the completion of
-`Aₛ` for the uniformity `locUniformSpace`. -/
+/-- The underlying topological ring of {name}`completionLocObj` is $`A\langle T/s\rangle` itself:
+the completion of $`A_s` for the uniformity {name}`locUniformSpace`. -/
 @[simp]
 theorem completionLocObj_obj [IsTopologicalRing A] (P : PairOfDefinition A) (T : Finset A) (s : A)
     (S : Type u) [CommRing S] [Algebra A S] [IsLocalization.Away s S]
@@ -112,15 +129,15 @@ theorem completionLocObj_obj [IsTopologicalRing A] (P : PairOfDefinition A) (T :
   let _ := isTopologicalRing_locUniformSpace P T s S hden
   exact CompleteSeparatedTopCommRingCat.of_obj _
 
-/-- **`A⟨T/s⟩` does not depend on the pair of definition.** Two pairs of definition for which
-`(T, s)` satisfies the standing hypothesis `HasDenominatorPower` give the same object of
-`CompleteSeparatedTopCommRingCat`. When `T` spans an open ideal,
-`hasDenominatorPower_of_isOpen_span` supplies that hypothesis for every pair of definition.
+/-- *$`A\langle T/s\rangle` does not depend on the pair of definition.* Two pairs of definition for
+which $`(T, s)` satisfies the standing hypothesis {name}`HasDenominatorPower` give the same object
+of {name}`CompleteSeparatedTopCommRingCat`. When {lean}`T` spans an open ideal,
+{name}`hasDenominatorPower_of_isOpen_span` supplies that hypothesis for every pair of definition.
 
-The corresponding equalities on `Aₛ` are `locTopology_congr_pairOfDefinition` (topologies) and
-`locUniformSpace_congr_pairOfDefinition` (uniformities). Compare `completionLocObjIso`, which
-instead changes the presentation `(T, s)` and gives an isomorphism from compatible comparison
-maps. -/
+The corresponding equalities on $`A_s` are {name}`locTopology_congr_pairOfDefinition` (topologies)
+and {name}`locUniformSpace_congr_pairOfDefinition` (uniformities). Compare
+{forward}`completionLocObjIso`, which instead changes the presentation $`(T, s)` and gives an
+isomorphism from compatible comparison maps. -/
 theorem completionLocObj_congr_pairOfDefinition [IsTopologicalRing A] (P P' : PairOfDefinition A)
     (T : Finset A) (s : A) (S : Type u) [CommRing S] [Algebra A S] [IsLocalization.Away s S]
     (hden : HasDenominatorPower P T s S) (hden' : HasDenominatorPower P' T s S) :
@@ -135,11 +152,11 @@ theorem completionLocObj_congr_pairOfDefinition [IsTopologicalRing A] (P P' : Pa
 /-! ### Comparison morphisms between presentationwise objects -/
 
 /-- A continuous ring homomorphism between two completed localisations, as a morphism between
-their presentationwise objects in `CompleteSeparatedTopCommRingCat`.
+their presentationwise objects in {name}`CompleteSeparatedTopCommRingCat`.
 
-No compatibility with the structure maps from `A` is required merely to form the morphism. That
-compatibility is used by `completionLocObjHom_eq_id`, `completionLocObjHom_eq_comp`, and
-`completionLocObjIso`. -/
+No compatibility with the structure maps from {lean}`A` is required merely to form the morphism.
+That compatibility is used by {forward}`completionLocObjHom_eq_id`,
+{forward}`completionLocObjHom_eq_comp`, and {forward}`completionLocObjIso`. -/
 noncomputable def completionLocObjHom [IsTopologicalRing A]
     (P : PairOfDefinition A) (T : Finset A) (s : A)
     (S : Type u) [CommRing S] [Algebra A S] [IsLocalization.Away s S]
@@ -168,8 +185,8 @@ noncomputable def completionLocObjHom [IsTopologicalRing A]
         TopCommRingCat.of (UniformSpace.Completion S')) ≫
       eqToHom (completionLocObj_obj P T' s' S' hden').symm)
 
-/-- The underlying morphism of `completionLocObjHom` is the given ring homomorphism, transported
-across `completionLocObj_obj` at its source and target. -/
+/-- The underlying morphism of {name}`completionLocObjHom` is the given ring homomorphism,
+transported across {name}`completionLocObj_obj` at its source and target. -/
 @[simp]
 theorem completionLocObjHom_hom [IsTopologicalRing A]
     (P : PairOfDefinition A) (T : Finset A) (s : A)
@@ -193,7 +210,7 @@ theorem completionLocObjHom_hom [IsTopologicalRing A]
   intro g hg
   rfl
 
-/-- A comparison endomorphism compatible with the structure map from `A` is the identity
+/-- A comparison endomorphism compatible with the structure map from {lean}`A` is the identity
 morphism of the presentationwise complete separated object. -/
 @[simp]
 theorem completionLocObjHom_eq_id [IsTopologicalRing A]
@@ -223,8 +240,8 @@ theorem completionLocObjHom_eq_id [IsTopologicalRing A]
   rw [hG]
   simp
 
-/-- Comparison morphisms compatible with the structure maps from `A` compose categorically.
-This is the cocycle law for presentationwise objects in `CompleteSeparatedTopCommRingCat`. -/
+/-- Comparison morphisms compatible with the structure maps from {lean}`A` compose categorically.
+This is the cocycle law for presentationwise objects in {name}`CompleteSeparatedTopCommRingCat`. -/
 theorem completionLocObjHom_eq_comp [IsTopologicalRing A]
     (P : PairOfDefinition A) (T : Finset A) (s : A)
     (S : Type u) [CommRing S] [Algebra A S] [IsLocalization.Away s S]
@@ -289,11 +306,11 @@ theorem completionLocObjHom_eq_comp [IsTopologicalRing A]
 /-! ### Isomorphisms between presentationwise objects -/
 
 /-- Compatible comparison maps in both directions give an isomorphism between the associated
-objects of `CompleteSeparatedTopCommRingCat`.
+objects of {name}`CompleteSeparatedTopCommRingCat`.
 
-This is the categorical form of `presentationRingEquiv`. As there, the construction is
+This is the categorical form of {name}`presentationRingEquiv`. As there, the construction is
 conditional: equality of rational subsets must separately supply the two comparison maps and
-their compatibility with the structure maps from `A`. -/
+their compatibility with the structure maps from {lean}`A`. -/
 noncomputable def completionLocObjIso [IsTopologicalRing A]
     (P : PairOfDefinition A) (T : Finset A) (s : A)
     (S : Type u) [CommRing S] [Algebra A S] [IsLocalization.Away s S]
@@ -349,7 +366,7 @@ noncomputable def completionLocObjIso [IsTopologicalRing A]
       _ = 𝟙 (completionLocObj P T' s' S' hden') :=
         completionLocObjHom_eq_id P T' s' S' hden' (g.comp h) (hg.comp hh) hcomp
 
-/-- The forward morphism of `completionLocObjIso` is the packaged forward comparison map. -/
+/-- The forward morphism of {name}`completionLocObjIso` is the packaged forward comparison map. -/
 @[simp]
 theorem completionLocObjIso_hom [IsTopologicalRing A]
     (P : PairOfDefinition A) (T : Finset A) (s : A)
@@ -374,7 +391,7 @@ theorem completionLocObjIso_hom [IsTopologicalRing A]
   intro g h hg hh hgc hhc
   rfl
 
-/-- The inverse morphism of `completionLocObjIso` is the packaged backward comparison map. -/
+/-- The inverse morphism of {name}`completionLocObjIso` is the packaged backward comparison map. -/
 @[simp]
 theorem completionLocObjIso_inv [IsTopologicalRing A]
     (P : PairOfDefinition A) (T : Finset A) (s : A)

@@ -8,37 +8,43 @@ module
 public import TauCeti.LinearAlgebra.Multilinear.Curry
 public import TauCeti.RingTheory.HochschildCohomology.Coboundary
 import TauCeti.Data.Fin.Tuple.Basic
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Hochschild cochains with coefficients in the dual bimodule
 
-Let `A` be an algebra over a commutative semiring `R` and `N` an `R`-module. The linear maps
-`A →ₗ[R] N` form an `A`-bimodule under `(x • f) y = f (y * x)` and `(op x • f) y = f (x * y)`.
-For `N = R` this is the algebraic dual `A*` with `(x φ x') y = φ (x' y x)`. Whenever `N` is
-itself an `A`-module, `A →ₗ[R] N` also carries the pointwise action `(x • f) y = x • f y`, so
-the dual actions are scoped instances in `TauCeti.DualBimodule`, as for Mathlib's
-`TensorProduct.RightActions`.
+Let $`A` be an algebra over a commutative semiring $`R` and $`N` an $`R`-module. The linear maps
+$`\operatorname{Hom}_R(A, N)` form an $`A`-bimodule under $`(x \cdot f)(y) = f(y \cdot x)` and
+$`(op x \cdot f)(y) = f(x \cdot y)`. For $`N = R` this is the algebraic dual $`A^*` with
+$`(x \varphi x')(y) = \varphi(x' y x)`. Whenever $`N` is itself an $`A`-module,
+$`\operatorname{Hom}_R(A, N)` also carries the pointwise action $`(x \cdot f) y = x \cdot f y`, so
+the dual actions are scoped instances in {forward}`TauCeti.DualBimodule`, as for Mathlib's the
+namespace TensorProduct.RightActions.
 
-Currying the first argument (`TauCeti.multilinearCurryFirstEquiv`) identifies the `N`-valued
-cochains in `n + 1` arguments, the degree-`n` cochains on which the Hochschild coboundary `b` of
-`TauCeti.RingTheory.CyclicCohomology.Cochain` acts, with the `(A →ₗ[R] N)`-valued cochains in `n`
-arguments. Under this identification `b` is the coboundary `δ` with coefficients in the dual
-bimodule: the face multiplying `a₀ a₁` is the left action of `a₁`, and the cyclic face
-`(aₙ₊₁ a₀, a₁, …, aₙ)` is the right action of `aₙ₊₁`. Thus the cochain complex underlying cyclic
-cohomology is the Hochschild complex of `A` with coefficients in its dual.
+Currying the first argument ({name}`TauCeti.multilinearCurryFirstEquiv`) identifies the $`N`-valued
+cochains in $`n + 1` arguments, the degree-$`n` cochains on which the Hochschild coboundary $`b` of
+{module}`TauCeti.RingTheory.CyclicCohomology.Cochain` acts, with the
+$`\operatorname{Hom}_R(A, N)`-valued cochains in $`n` arguments. Under this identification $`b` is
+the coboundary $`\delta` with coefficients in the dual bimodule: the face multiplying $`a_0 a_1` is
+the left action of $`a_1`, and the cyclic face $`(a_{n+1} a_0, a_1, \ldots, a_n)` is the right
+action of $`a_{n+1}`. Thus the cochain complex underlying cyclic cohomology is the Hochschild
+complex of $`A` with coefficients in its dual.
 
 ## Main results
 
-* `TauCeti.hochschildBimoduleCoface_multilinearCurryFirstEquiv`: each coface with coefficients
-  in the dual bimodule is the corresponding Hochschild coface of the uncurried cochain.
-* `TauCeti.multilinearCurryFirstEquiv_hochschildCoboundary`: currying intertwines `b` and `δ`.
-* `TauCeti.hochschildCoboundary_multilinearCurryFirstEquiv_symm`: the same comparison read in
-  the other direction.
+* {forward}`TauCeti.hochschildBimoduleCoface_multilinearCurryFirstEquiv`: each coface with
+  coefficients in the dual bimodule is the corresponding Hochschild coface of the uncurried cochain.
+* {forward}`TauCeti.multilinearCurryFirstEquiv_hochschildCoboundary`: currying intertwines $`b` and
+  $`\delta`.
+* {forward}`TauCeti.hochschildCoboundary_multilinearCurryFirstEquiv_symm`: the same comparison read
+  in the other direction.
 
 ## References
 
-* A. Connes, *Noncommutative Geometry*, Chapter III, §1.
-* J.-L. Loday, *Cyclic Homology*, §§1.5, 2.1.
+* A. Connes, _Noncommutative Geometry_, Chapter III, §1.
+* J.-L. Loday, _Cyclic Homology_, §§1.5, 2.1.
 -/
 
 public section
@@ -52,11 +58,13 @@ namespace DualBimodule
 variable {R A N : Type*} [CommSemiring R] [Semiring A] [Algebra R A] [AddCommMonoid N]
   [Module R N]
 
-/-- The left action `(x • f) y = f (y * x)` of `A` on linear maps out of `A`. -/
+/-- The left action $`(x \cdot f)(y) = f(y \cdot x)` of {lean}`A` on linear maps out of {lean}`A`.
+-/
 scoped instance instSMul : SMul A (A →ₗ[R] N) :=
   ⟨fun x f ↦ f ∘ₗ LinearMap.mulRight R x⟩
 
-/-- The right action `(op x • f) y = f (x * y)` of `A` on linear maps out of `A`. -/
+/-- The right action $`(op x \cdot f)(y) = f(x \cdot y)` of {lean}`A` on linear maps out of
+{lean}`A`. -/
 scoped instance instSMulOp : SMul Aᵐᵒᵖ (A →ₗ[R] N) :=
   ⟨fun x f ↦ f ∘ₗ LinearMap.mulLeft R x.unop⟩
 
@@ -71,7 +79,8 @@ theorem op_smul_linearMap_apply (x : Aᵐᵒᵖ) (f : A →ₗ[R] N) (y : A) :
     (x • f) y = f (x.unop * y) :=
   rfl
 
-/-- Linear maps out of `A` form a left `A`-module under `(x • f) y = f (y * x)`. -/
+/-- Linear maps out of {lean}`A` form a left {lean}`A`-module under
+$`(x \cdot f)(y) = f(y \cdot x)`. -/
 scoped instance instModule : Module A (A →ₗ[R] N) where
   one_smul f := LinearMap.ext fun y ↦ by simp
   mul_smul x x' f := LinearMap.ext fun y ↦ by simp [mul_assoc]
@@ -80,7 +89,8 @@ scoped instance instModule : Module A (A →ₗ[R] N) where
   add_smul x x' f := LinearMap.ext fun y ↦ by simp [mul_add]
   zero_smul f := LinearMap.ext fun y ↦ by simp
 
-/-- Linear maps out of `A` form a left `Aᵐᵒᵖ`-module under `(op x • f) y = f (x * y)`. -/
+/-- Linear maps out of {lean}`A` form a left $`A^{mop}`-module under
+$`(op x \cdot f)(y) = f(x \cdot y)`. -/
 scoped instance instModuleOp : Module Aᵐᵒᵖ (A →ₗ[R] N) where
   one_smul f := LinearMap.ext fun y ↦ by simp
   mul_smul x x' f := LinearMap.ext fun y ↦ by simp [mul_assoc]
@@ -93,11 +103,11 @@ scoped instance instModuleOp : Module Aᵐᵒᵖ (A →ₗ[R] N) where
 scoped instance instSMulCommClass : SMulCommClass A Aᵐᵒᵖ (A →ₗ[R] N) :=
   ⟨fun x x' f ↦ LinearMap.ext fun y ↦ by simp [mul_assoc]⟩
 
-/-- The left action of the dual bimodule is `R`-linear. -/
+/-- The left action of the dual bimodule is {lean}`R`-linear. -/
 scoped instance instIsScalarTower : IsScalarTower R A (A →ₗ[R] N) :=
   ⟨fun r x f ↦ LinearMap.ext fun y ↦ by simp⟩
 
-/-- The right action of the dual bimodule is `R`-linear. -/
+/-- The right action of the dual bimodule is {lean}`R`-linear. -/
 scoped instance instIsScalarTowerOp : IsScalarTower R Aᵐᵒᵖ (A →ₗ[R] N) :=
   ⟨fun r x f ↦ LinearMap.ext fun y ↦ by simp⟩
 
@@ -133,8 +143,9 @@ theorem hochschildBimoduleCoface_multilinearCurryFirstEquiv (i : Fin (n + 2))
         Fin.succ_castSucc, hochschildFace_castSucc, ← Fin.succ_castSucc,
         Fin.contractNth_succ_cons]
 
-/-- Under currying of the first argument, the Hochschild coboundary `b` of `N`-valued cochains
-is the Hochschild coboundary `δ` with coefficients in the dual bimodule `A →ₗ[R] N`. -/
+/-- Under currying of the first argument, the Hochschild coboundary $`b` of {lean}`N`-valued
+cochains is the Hochschild coboundary $`\delta` with coefficients in the dual bimodule
+{lean}`A →ₗ[R] N`. -/
 theorem multilinearCurryFirstEquiv_hochschildCoboundary
     (φ : MultilinearMap (RingHom.id R) (fun _ : Fin (n + 1) ↦ A) N) :
     multilinearCurryFirstEquiv (RingHom.id R) (fun _ : Fin (n + 2) ↦ A) N
@@ -146,8 +157,8 @@ theorem multilinearCurryFirstEquiv_hochschildCoboundary
     hochschildBimoduleCoboundary_apply, LinearMap.sum_apply]
   simp only [LinearMap.smul_apply, hochschildBimoduleCoface_multilinearCurryFirstEquiv]
 
-/-- Uncurrying the first argument turns the Hochschild coboundary `δ` with coefficients in the
-dual bimodule into the Hochschild coboundary `b` of `N`-valued cochains. -/
+/-- Uncurrying the first argument turns the Hochschild coboundary $`\delta` with coefficients in the
+dual bimodule into the Hochschild coboundary $`b` of {lean}`N`-valued cochains. -/
 theorem hochschildCoboundary_multilinearCurryFirstEquiv_symm
     (ψ : MultilinearMap (RingHom.id R) (fun _ : Fin n ↦ A) (A →ₗ[R] N)) :
     hochschildCoboundary R A N n

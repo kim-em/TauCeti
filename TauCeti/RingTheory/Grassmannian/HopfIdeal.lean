@@ -12,52 +12,63 @@ public import TauCeti.RingTheory.Grassmannian.ClosedCondition
 
 import TauCeti.Algebra.Bialgebra.BaseChange
 import TauCeti.Algebra.HopfAlgebra.HopfIdeal.Map
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # The closed locus of Hopf ideals in the Grassmannian
 
-Let `H` be a Hopf algebra over a commutative ring `R`. A point of the Grassmannian functor
-`A ↦ G(k, A ⊗[R] H; A)` is an `A`-submodule `N` of `A ⊗[R] H` whose quotient is finite projective
-of constant rank `k`. When `N` is a two-sided Hopf ideal, the quotient is a Hopf algebra over `A`,
-so for commutative `H` the closed subscheme `Spec ((A ⊗[R] H) ⧸ N)` is a subgroup scheme of the
-base change of `Spec H` to `A`, finite locally free of rank `k` over `A`. This file shows that being
-a two-sided Hopf ideal is a closed condition on the Grassmannian: there is an ideal
-`N.hopfIdealLocus` of `A` such that, for every `R`-algebra map `f : A → B`, the base change of `N`
-to `B` is a two-sided Hopf ideal of `B ⊗[R] H` exactly when `f` kills `N.hopfIdealLocus`
-(`Module.Grassmannian.hopfIdealLocus_le_ker_iff`). The formation of the ideal commutes with base
-change (`Module.Grassmannian.hopfIdealLocus_map`). This is the input for cutting out, inside the
-Grassmannian scheme, the closed subscheme which parametrises the subgroup schemes of rank `k`.
+Let $`H` be a Hopf algebra over a commutative ring $`R`. A point of the Grassmannian functor
+$`A \mapsto G(k, A \otimes_{R} H; A)` is an $`A`-submodule $`N` of $`A \otimes_{R} H` whose quotient
+is finite projective of constant rank $`k`. When $`N` is a two-sided Hopf ideal, the quotient is a
+Hopf algebra over $`A`, so for commutative $`H` the closed subscheme
+$`\operatorname{Spec} ((A \otimes_{R} H) / N)` is a subgroup scheme of the base change of
+$`\operatorname{Spec} H` to $`A`, finite locally free of rank $`k` over $`A`. This file shows that
+being a two-sided Hopf ideal is a closed condition on the Grassmannian: there is an ideal
+$`\operatorname{hopfIdealLocus}(N)` of $`A` such that, for every $`R`-algebra map $`f : A \to B`,
+the base change of $`N` to $`B` is a two-sided Hopf ideal of $`B \otimes_{R} H` exactly when $`f`
+kills {forward}`Module.Grassmannian.hopfIdealLocus` of $`N`
+({forward}`Module.Grassmannian.hopfIdealLocus_le_ker_iff`). The formation of the ideal commutes with
+base change ({forward}`Module.Grassmannian.hopfIdealLocus_map`). This is the input for cutting out,
+inside the Grassmannian scheme, the closed subscheme which parametrises the subgroup schemes of rank
+$`k`.
 
-The ideal is the sum of five contents, one for each condition. Write `π : A ⊗[R] H → Q` for the
-quotient by `N`. The image of `N` under the counit, under `π ∘ S` for the antipode `S`, under
-`(π ⊗ π) ∘ Δ` for the comultiplication `Δ`, under `π ∘ (1 ⊗ₜ h) * -` and under `π ∘ - * (1 ⊗ₜ h)`
-for each `h : H` is a submodule of a finite projective `A`-module (`A`, `Q`, `Q ⊗[A] Q`, `Q` and
-`Q`), and its content (`Submodule.minorsIdeal 1`) is the ideal along which it vanishes after base
-change (`Module.Grassmannian.ker_baseChangeMkQ_le_ker_iff_minorsIdeal_le`). The counit and the
-antipode commute with base change (`LinearMap.counit_rTensor` and
-`TensorProduct.antipode_rTensor`). For commutative `H` the last two summands coincide.
+The ideal is the sum of five contents, one for each condition. Write $`\pi : A \otimes_{R} H \to Q`
+for the quotient by $`N`. The image of $`N` under the counit, under $`\pi \circ S` for the antipode
+$`S`, under $`(\pi \otimes \pi) \circ \Delta` for the comultiplication $`\Delta`, under
+$`\pi \circ (1 \otimes h) * -` and under $`\pi \circ - * (1 \otimes h)` for each $`h : H` is a
+submodule of a finite projective $`A`-module ($`A`, $`Q`, $`Q \otimes_{A} Q`, $`Q` and $`Q`), and
+its content ({name}`Submodule.minorsIdeal` with argument $`1`) is the ideal along which it vanishes
+after base change ({name}`Module.Grassmannian.ker_baseChangeMkQ_le_ker_iff_minorsIdeal_le`). The
+counit and the antipode commute with base change ({name}`LinearMap.counit_rTensor` and
+{name}`TensorProduct.antipode_rTensor`). For commutative $`H` the last two summands coincide.
 
 ## Main definitions
 
-* `Module.Grassmannian.hopfIdealLocus N`: the ideal of `A` cutting out the locus where `N` is a
-  two-sided Hopf ideal.
+* {forward}`Module.Grassmannian.hopfIdealLocus` of $`N`: the ideal of $`A` cutting out the locus
+  where $`N` is a two-sided Hopf ideal.
 
 ## Main results
 
-* `Module.Grassmannian.hopfIdealLocus_le_ker_iff`: the base change of `N` along `f` is a two-sided
-  Hopf ideal exactly when `f` kills `N.hopfIdealLocus`.
-* `Module.Grassmannian.hopfIdealLocus_eq_bot_iff`: `N` itself is a two-sided Hopf ideal exactly
-  when `N.hopfIdealLocus = ⊥`.
-* `Module.Grassmannian.hopfIdealLocus_map`: the formation of `hopfIdealLocus` commutes with base
-  change.
-* `Module.Grassmannian.hopfIdealLocus_map_eq_bot`: the Hopf-ideal locus is stable under base change.
-* `Module.Grassmannian.hopfIdealLocus_grassmannianCongr`: the ideal is unchanged when a point is
-  transported along an isomorphism of Hopf algebras `H ≃ₐc[R] H'`.
-* `IsBaseChange.hopfIdealLocus_grassmannianEquiv`: more generally, for a base change `H → H'`
-  along `R → R'` whose extension `R' ⊗[R] H ≃ H'` is an isomorphism of bialgebras, the ideal is
-  unchanged when a point of the Grassmannian of `H'` is read as a point of the Grassmannian of `H`.
-* `Module.Grassmannian.hopfIdealLocus_fg`: for `H` finite over `R`, the ideal `N.hopfIdealLocus` is
-  finitely generated.
+* {forward}`Module.Grassmannian.hopfIdealLocus_le_ker_iff`: the base change of $`N` along $`f` is a
+  two-sided Hopf ideal exactly when $`f` kills {forward}`Module.Grassmannian.hopfIdealLocus` of
+  $`N`.
+* {forward}`Module.Grassmannian.hopfIdealLocus_eq_bot_iff`: $`N` itself is a two-sided Hopf ideal
+  exactly when {forward}`Module.Grassmannian.hopfIdealLocus` of $`N` is $`\bot`.
+* {forward}`Module.Grassmannian.hopfIdealLocus_map`: the formation of
+  {forward (full := Module.Grassmannian.hopfIdealLocus)}`hopfIdealLocus` commutes with base change.
+* {forward}`Module.Grassmannian.hopfIdealLocus_map_eq_bot`: the Hopf-ideal locus is stable under
+  base change.
+* {forward}`Module.Grassmannian.hopfIdealLocus_grassmannianCongr`: the ideal is unchanged when a
+  point is transported along an isomorphism of Hopf algebras an $`R`-bialgebra isomorphism from $`H`
+  to $`H'`.
+* {forward}`IsBaseChange.hopfIdealLocus_grassmannianEquiv`: more generally, for a base change
+  $`H \to H'` along $`R \to R'` whose extension $`R' \otimes_{R} H \simeq H'` is an isomorphism of
+  bialgebras, the ideal is unchanged when a point of the Grassmannian of $`H'` is read as a point of
+  the Grassmannian of $`H`.
+* {forward}`Module.Grassmannian.hopfIdealLocus_fg`: for $`H` finite over $`R`, the ideal
+  {forward}`Module.Grassmannian.hopfIdealLocus` of $`N` is finitely generated.
 
 ## References
 
@@ -78,14 +89,15 @@ variable {R : Type u} [CommRing R] {k : ℕ} {A B : Type w} [CommRing A] [Algebr
 
 variable {H : Type v} [Ring H] [HopfAlgebra R H]
 
-/-- The **locus of Hopf ideals**: for a point `N` of the Grassmannian of rank-`k` quotients of
-`A ⊗[R] H`, the ideal of `A` killed by an `R`-algebra map `f : A → B` exactly when the base change
-of `N` to `B` is a two-sided Hopf ideal of `B ⊗[R] H`
-(`Module.Grassmannian.hopfIdealLocus_le_ker_iff`).
+/-- The *locus of Hopf ideals*: for a point {lean}`N` of the Grassmannian of rank-{lean}`k`
+quotients of $`A \otimes_{R} H`, the ideal of {lean}`A` killed by an {lean}`R`-algebra map
+$`f : A \to B` exactly when the base change of {lean}`N` to $`B` is a two-sided Hopf ideal of
+$`B \otimes_{R} H` ({forward}`Module.Grassmannian.hopfIdealLocus_le_ker_iff`).
 
-With `π : A ⊗[R] H → Q` the quotient by `N`, it is the sum of the contents of the images of `N`
-under the counit, under `π ∘ S` for the antipode `S`, under `(π ⊗ π) ∘ Δ` for the
-comultiplication `Δ`, and under `π ∘ (1 ⊗ₜ h) * -` and `π ∘ - * (1 ⊗ₜ h)` for all `h : H`. -/
+With $`\pi : A \otimes_{R} H \to Q` the quotient by {lean}`N`, it is the sum of the contents of the
+images of {lean}`N` under the counit, under $`\pi \circ S` for the antipode $`S`, under
+$`(\pi \otimes \pi) \circ \Delta` for the comultiplication $`\Delta`, and under
+$`\pi \circ (1 \otimes h) * -` and $`\pi \circ - * (1 \otimes h)` for all $`h : H`. -/
 noncomputable def hopfIdealLocus (N : G(k, A ⊗[R] H; A)) : Ideal A :=
   (N.toSubmodule.map (Coalgebra.counit (R := A) (A := A ⊗[R] H))).minorsIdeal 1 ⊔
     (N.toSubmodule.map (N.toSubmodule.mkQ ∘ₗ HopfAlgebra.antipode A)).minorsIdeal 1 ⊔
@@ -100,8 +112,8 @@ section BaseChange
 
 variable [Algebra A B] [IsScalarTower R A B]
 
-/-- The comultiplication of `B ⊗[R] H`, followed by the base change of `π ⊗ π`, is the base change
-of `(π ⊗ π) ∘ Δ`. -/
+/-- The comultiplication of $`B \otimes_{R} H`, followed by the base change of $`\pi \otimes \pi`,
+is the base change of $`(\pi \otimes \pi) \circ \Delta`. -/
 private theorem map_baseChangeMkQ_comul_rTensor (N : Submodule A (A ⊗[R] H)) (x : A ⊗[R] H) :
     TensorProduct.map (baseChangeMkQ B N) (baseChangeMkQ B N)
         (Coalgebra.comul (R := B) ((IsScalarTower.toAlgHom R A B).toLinearMap.rTensor H x)) =
@@ -120,9 +132,9 @@ private theorem map_baseChangeMkQ_comul_rTensor (N : Submodule A (A ⊗[R] H)) (
     | add s t hs ht => simp only [tmul_add, map_add, hs, ht]
   | add x y hx hy => simp only [map_add, tmul_add, hx, hy]
 
-/-- The five summands of `hopfIdealLocus` are killed by `A → B` exactly when the counit, the
-antipode, the comultiplication and the left and right multiplications by the `1 ⊗ₜ h` are compatible
-with the base change of `N` to `B`. -/
+/-- The five summands of {name}`hopfIdealLocus` are killed by $`A \to B` exactly when the counit,
+the antipode, the comultiplication and the left and right multiplications by the $`1 \otimes h` are
+compatible with the base change of {lean}`N` to {lean}`B`. -/
 private theorem hopfIdealLocus_le_ker_algebraMap_iff_ker_le (N : G(k, A ⊗[R] H; A)) :
     N.hopfIdealLocus ≤ RingHom.ker (algebraMap A B) ↔
       (((LinearMap.ker (baseChangeMkQ B N.toSubmodule) ≤
@@ -189,7 +201,7 @@ private theorem hopfIdealLocus_le_ker_algebraMap_iff_ker_le (N : G(k, A ⊗[R] H
   simp only [hopfIdealLocus, sup_le_iff, iSup_le_iff, ← hcounit, ← hantipode, ← hcomul, ← hmul,
     ← hmulRight]
 
-/-- The universal property of `hopfIdealLocus`, for an algebra `B` over `A`. -/
+/-- The universal property of {name}`hopfIdealLocus`, for an algebra {lean}`B` over {lean}`A`. -/
 private theorem hopfIdealLocus_le_ker_algebraMap_iff (N : G(k, A ⊗[R] H; A)) :
     N.hopfIdealLocus ≤ RingHom.ker (algebraMap A B) ↔
       ∃ I : Ideal (B ⊗[R] H), I.restrictScalars B = LinearMap.ker (baseChangeMkQ B N.toSubmodule) ∧
@@ -245,9 +257,10 @@ private theorem hopfIdealLocus_le_ker_algebraMap_iff (N : G(k, A ⊗[R] H; A)) :
 
 end BaseChange
 
-/-- **Being a two-sided Hopf ideal is a closed condition on the Grassmannian.** For a point `N`
-of `G(k, A ⊗[R] H; A)` and an `R`-algebra map `f : A → B`, the base change of `N` to `B` is a
-two-sided Hopf ideal of `B ⊗[R] H` exactly when `f` kills `N.hopfIdealLocus`. -/
+/-- *Being a two-sided Hopf ideal is a closed condition on the Grassmannian.* For a point {lean}`N`
+of {lean}`G(k, A ⊗[R] H; A)` and an {lean}`R`-algebra map $`f : A \to B`, the base change of
+{lean}`N` to {lean}`B` is a two-sided Hopf ideal of $`B \otimes_{R} H` exactly when {lean}`f` kills
+{lean}`N.hopfIdealLocus`. -/
 theorem hopfIdealLocus_le_ker_iff (f : A →ₐ[R] B) (N : G(k, A ⊗[R] H; A)) :
     N.hopfIdealLocus ≤ RingHom.ker (f : A →+* B) ↔
       ∃ I : Ideal (B ⊗[R] H), I.restrictScalars B = (map f N).toSubmodule ∧ I.IsTwoSided ∧
@@ -258,8 +271,8 @@ theorem hopfIdealLocus_le_ker_iff (f : A →ₐ[R] B) (N : G(k, A ⊗[R] H; A)) 
   rw [← hf, map_toAlgHom_toSubmodule]
   exact hopfIdealLocus_le_ker_algebraMap_iff N
 
-/-- A point `N` of `G(k, A ⊗[R] H; A)` is a two-sided Hopf ideal of `A ⊗[R] H` exactly when
-`N.hopfIdealLocus` vanishes. -/
+/-- A point {lean}`N` of {lean}`G(k, A ⊗[R] H; A)` is a two-sided Hopf ideal of $`A \otimes_{R} H`
+exactly when {lean}`N.hopfIdealLocus` vanishes. -/
 theorem hopfIdealLocus_eq_bot_iff (N : G(k, A ⊗[R] H; A)) :
     N.hopfIdealLocus = ⊥ ↔
       ∃ I : Ideal (A ⊗[R] H), I.restrictScalars A = N.toSubmodule ∧ I.IsTwoSided ∧
@@ -268,7 +281,7 @@ theorem hopfIdealLocus_eq_bot_iff (N : G(k, A ⊗[R] H; A)) :
     (RingHom.injective_iff_ker_eq_bot _).1 Function.injective_id
   rw [← le_bot_iff, ← hker, hopfIdealLocus_le_ker_iff, map_id k (.of R A) N]
 
-/-- The formation of `hopfIdealLocus` commutes with base change. -/
+/-- The formation of {name}`hopfIdealLocus` commutes with base change. -/
 @[simp]
 theorem hopfIdealLocus_map (f : A →ₐ[R] B) (N : G(k, A ⊗[R] H; A)) :
     (map f N).hopfIdealLocus = Ideal.map (f : A →+* B) N.hopfIdealLocus := by
@@ -290,13 +303,13 @@ theorem hopfIdealLocus_map (f : A →ₐ[R] B) (N : G(k, A ⊗[R] H; A)) :
       Ideal.Quotient.eq_zero_iff_mem] at hx'
 
 
-/-- **The Hopf-ideal locus is stable under base change.** -/
+/-- *The Hopf-ideal locus is stable under base change.* -/
 theorem hopfIdealLocus_map_eq_bot {N : G(k, A ⊗[R] H; A)} (hN : N.hopfIdealLocus = ⊥)
     (f : A →ₐ[R] B) : (map f N).hopfIdealLocus = ⊥ := by
   rw [hopfIdealLocus_map, hN, Ideal.map_bot]
 
-/-- For `H` finite over `R`, the ideal `N.hopfIdealLocus` is finitely generated: being a two-sided
-Hopf ideal is cut out by finitely many equations. -/
+/-- For {lean}`H` finite over {lean}`R`, the ideal {lean}`N.hopfIdealLocus` is finitely generated:
+being a two-sided Hopf ideal is cut out by finitely many equations. -/
 theorem hopfIdealLocus_fg [Module.Finite R H] (N : G(k, A ⊗[R] H; A)) : N.hopfIdealLocus.FG := by
   obtain ⟨s, hs⟩ := Module.Finite.fg_top (R := R) (M := H)
   have hN : N.toSubmodule.FG := N.fg_toSubmodule
@@ -324,12 +337,13 @@ variable {R R' : Type*} [CommRing R] [CommRing R'] [Algebra R R'] {k : ℕ} {A :
   [HopfAlgebra R H] [Ring H'] [HopfAlgebra R' H'] [Module R H'] [IsScalarTower R R' H']
   {f : H →ₗ[R] H'} (hf : IsBaseChange R' f)
 
-/-- **The locus of Hopf ideals is compatible with base changes of Hopf algebras.** Let `f : H → H'`
-be a base change along `R → R'` from a Hopf algebra over `R` to a Hopf algebra over `R'`, whose
-extension `R' ⊗[R] H ≃ H'` is an isomorphism of bialgebras `φ`. For a point `N` of the
-Grassmannian of `H'` over an `R'`-algebra `A`, the ideal cutting out the Hopf ideals is the same
-for `N` and for its image in `G(k, A ⊗[R] H; A)` under `A ⊗[R'] H' ≃ A ⊗[R] H`
-(`IsBaseChange.grassmannianEquiv`). -/
+/-- *The locus of Hopf ideals is compatible with base changes of Hopf algebras.* Let $`f : H \to H'`
+be a base change along $`R \to R'` from a Hopf algebra over {lean}`R` to a Hopf algebra over
+{lean}`R'`, whose extension $`R' \otimes_{R} H \simeq H'` is an isomorphism of bialgebras {lean}`φ`.
+For a point {lean}`N` of the Grassmannian of {lean}`H'` over an {lean}`R'`-algebra {lean}`A`, the
+ideal cutting out the Hopf ideals is the same for {lean}`N` and for its image in
+{lean}`G(k, A ⊗[R] H; A)` under $`A \otimes_{R'} H' \simeq A \otimes_{R} H`
+({name}`IsBaseChange.grassmannianEquiv`). -/
 theorem _root_.IsBaseChange.hopfIdealLocus_grassmannianEquiv (φ : R' ⊗[R] H ≃ₐc[R'] H')
     (hφ : ∀ h, φ (1 ⊗ₜ h) = f h) (N : G(k, A ⊗[R'] H'; A)) :
     (hf.grassmannianEquiv A N).hopfIdealLocus = N.hopfIdealLocus := by
@@ -369,7 +383,8 @@ variable {R R' : Type*} [CommRing R] [CommRing R'] [Algebra R R'] {k : ℕ} {A :
   [HopfAlgebra R H]
 
 /-- The Hopf-ideal locus is unchanged under the canonical equivalence between points of the
-Grassmannian of `R' ⊗[R] H` and points of the Grassmannian of `H` over an `R'`-algebra. -/
+Grassmannian of $`R' \otimes_{R} H` and points of the Grassmannian of {lean}`H` over an
+{lean}`R'`-algebra. -/
 @[simp]
 theorem hopfIdealLocus_baseChangeEquiv (N : G(k, A ⊗[R'] (R' ⊗[R] H); A)) :
     (baseChangeEquiv R' N).hopfIdealLocus = N.hopfIdealLocus := by
@@ -384,10 +399,10 @@ section Congr
 variable {R : Type*} [CommRing R] {k : ℕ} {A : Type w} [CommRing A] [Algebra R A]
   {H H' : Type*} [Ring H] [HopfAlgebra R H] [Ring H'] [HopfAlgebra R H']
 
-/-- **The locus of Hopf ideals is invariant under isomorphisms of Hopf algebras.** For a bialgebra
-equivalence `e : H ≃ₐc[R] H'` of Hopf algebras over `R` and a point `N` of `G(k, A ⊗[R] H; A)`,
-the ideal cutting out the Hopf ideals is the same for `N` and for its image under the base change
-`A ⊗[R] H ≃ A ⊗[R] H'` of `e`. -/
+/-- *The locus of Hopf ideals is invariant under isomorphisms of Hopf algebras.* For a bialgebra
+equivalence {lean}`e : H ≃ₐc[R] H'` of Hopf algebras over {lean}`R` and a point {lean}`N` of
+{lean}`G(k, A ⊗[R] H; A)`, the ideal cutting out the Hopf ideals is the same for {lean}`N` and for
+its image under the base change $`A \otimes_{R} H \simeq A \otimes_{R} H'` of {lean}`e`. -/
 @[simp]
 theorem hopfIdealLocus_grassmannianCongr (e : H ≃ₐc[R] H') (N : G(k, A ⊗[R] H; A)) :
     ((e.toLinearEquiv.baseChange R A H H').grassmannianCongr N).hopfIdealLocus =

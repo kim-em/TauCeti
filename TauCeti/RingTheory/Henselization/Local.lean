@@ -8,32 +8,38 @@ module
 public import TauCeti.RingTheory.Henselization.Lift
 import TauCeti.RingTheory.Henselian.Basic
 import TauCeti.RingTheory.Henselization.Henselian
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # The henselization of a local ring
 
-The henselization of a pair `(R, 𝔪)` with `𝔪` a maximal ideal is a henselian local ring whose
-maximal ideal is the extended ideal `𝔪 R^h`. When `R` is local with maximal ideal `𝔪`, the
-structure map `R → R^h` is a local homomorphism inducing an isomorphism of residue fields, and
-`R^h` is universal among local homomorphisms from `R` to henselian local rings. So the
-henselization of the pair `(R, 𝔪)` is the henselization of the local ring `R`.
+The henselization of a pair $`(R, \mathfrak{m})` with $`\mathfrak{m}` a maximal ideal is a henselian
+local ring whose maximal ideal is the extended ideal $`\mathfrak{m} R^h`. When $`R` is local with
+maximal ideal $`\mathfrak{m}`, the structure map $`R \to R^h` is a local homomorphism inducing an
+isomorphism of residue fields, and $`R^h` is universal among local homomorphisms from $`R` to
+henselian local rings. So the henselization of the pair $`(R, \mathfrak{m})` is the henselization of
+the local ring $`R`.
 
 ## Main results
 
-* `TauCeti.Henselization.henselianLocalRing`: the henselization along a maximal ideal is a
-  henselian local ring, with maximal ideal `extended I` (`maximalIdeal_eq_extended`).
-* `TauCeti.Henselization.isLocalHom_algebraMap`: for a local ring `R`, the structure map to the
-  henselization along the maximal ideal is local.
-* `TauCeti.Henselization.residueField_map_bijective`, `TauCeti.Henselization.residueFieldEquiv`,
-  `TauCeti.Henselization.toResidueField`: it induces an isomorphism of residue fields and a
-  canonical surjective `R`-algebra map onto `ResidueField R`.
-* `TauCeti.Henselization.existsUnique_isLocalHom`: every local homomorphism from `R` to a
+* {forward}`TauCeti.Henselization.henselianLocalRing`: the henselization along a maximal ideal is a
+  henselian local ring, with maximal ideal $`\operatorname{extended}(I)`
+  ({forward (full := TauCeti.Henselization.maximalIdeal_eq_extended)}`maximalIdeal_eq_extended`).
+* {forward}`TauCeti.Henselization.isLocalHom_algebraMap`: for a local ring $`R`, the structure map
+  to the henselization along the maximal ideal is local.
+* {forward}`TauCeti.Henselization.residueField_map_bijective`,
+  {forward}`TauCeti.Henselization.residueFieldEquiv`,
+  {forward}`TauCeti.Henselization.toResidueField`: it induces an isomorphism of residue fields and a
+  canonical surjective $`R`-algebra map onto {name}`IsLocalRing.ResidueField` of $`R`.
+* {forward}`TauCeti.Henselization.existsUnique_isLocalHom`: every local homomorphism from $`R` to a
   henselian local ring factors through a unique local homomorphism out of the henselization.
 
 ## References
 
 * [Stacks Project, Lemma 15.12.3](https://stacks.math.columbia.edu/tag/0A03), the henselization
-  of the pair `(R, 𝔪)` is the henselization of the local ring `R`.
+  of the pair $`(R, \mathfrak{m})` is the henselization of the local ring $`R`.
 * Stacks Project, Definition 10.155.3, the henselization of a local ring.
 -/
 
@@ -54,7 +60,7 @@ instance isLocalRing [I.IsMaximal] : IsLocalRing (algebra I) :=
     (extended_le_jacobson I).trans <| (Ring.jacobson_eq_sInf_isMaximal _).trans_le <|
       sInf_le hM).symm⟩
 
-/-- The maximal ideal of the henselization along a maximal ideal `I` is the extended ideal. -/
+/-- The maximal ideal of the henselization along a maximal ideal {lean}`I` is the extended ideal. -/
 theorem maximalIdeal_eq_extended [I.IsMaximal] : maximalIdeal (algebra I) = extended I :=
   (eq_maximalIdeal inferInstance).symm
 
@@ -64,8 +70,8 @@ instance henselianLocalRing [I.IsMaximal] : HenselianLocalRing (algebra I) :=
     maximalIdeal_eq_extended I ▸ inferInstance
   HenselianRing.henselianLocalRing _
 
-/-- The map from the henselization along a maximal ideal `I` to a henselian local ring in which
-`I` generates a proper ideal is a local homomorphism. -/
+/-- The map from the henselization along a maximal ideal {lean}`I` to a henselian local ring in
+which {lean}`I` generates a proper ideal is a local homomorphism. -/
 theorem isLocalHom_lift [I.IsMaximal] {S : Type v} [CommRing S] [HenselianLocalRing S]
     [Algebra R S] (hI : I.map (algebraMap R S) ≤ maximalIdeal S) : IsLocalHom (lift hI) := by
   have : IsLocalHom (lift hI : algebra I →+* S) := ((local_hom_tfae _).out 1 3).mpr <| by
@@ -95,8 +101,9 @@ theorem residueField_map_bijective :
   exact (Ideal.Quotient.mk_eq_mk_iff_sub_mem _ _).mpr
     (maximalIdeal_eq_extended (maximalIdeal R) ▸ hr)
 
-/-- For a local ring `R`, the structure map of the henselization along `maximalIdeal R` induces an
-`R`-algebra isomorphism between `ResidueField R` and `ResidueField (algebra (maximalIdeal R))`. -/
+/-- For a local ring {lean}`R`, the structure map of the henselization along {lean}`maximalIdeal R`
+induces an {lean}`R`-algebra isomorphism between {lean}`ResidueField R` and
+{lean}`ResidueField (algebra (maximalIdeal R))`. -/
 noncomputable def residueFieldEquiv :
     ResidueField R ≃ₐ[R] ResidueField (algebra (maximalIdeal R)) :=
   have he : ⇑(IsScalarTower.toAlgHom R (ResidueField R)
@@ -109,47 +116,50 @@ noncomputable def residueFieldEquiv :
     (IsScalarTower.toAlgHom R (ResidueField R) (ResidueField (algebra (maximalIdeal R))))
     (he ▸ residueField_map_bijective R)
 
-/-- `residueFieldEquiv R` sends `residue R r` to the residue of `algebraMap R _ r`. -/
+/-- {lean}`residueFieldEquiv R` sends {lean}`residue R r` to the residue of
+$`\operatorname{algebraMap}(R, \_, r)`. -/
 @[simp]
 theorem residueFieldEquiv_residue (r : R) :
     residueFieldEquiv R (residue R r) =
       residue (algebra (maximalIdeal R)) (algebraMap R (algebra (maximalIdeal R)) r) := by
   simp [← ResidueField.algebraMap_eq, ← IsScalarTower.algebraMap_apply]
 
-/-- The canonical `R`-algebra map from the henselization of a local ring `R` onto `ResidueField R`,
-obtained by composing the residue map of `algebra (maximalIdeal R)` with
-`(residueFieldEquiv R).symm`. -/
+/-- The canonical {lean}`R`-algebra map from the henselization of a local ring {lean}`R` onto
+{lean}`ResidueField R`, obtained by composing the residue map of {lean}`algebra (maximalIdeal R)`
+with {lean}`(residueFieldEquiv R).symm`. -/
 noncomputable def toResidueField : algebra (maximalIdeal R) →ₐ[R] ResidueField R :=
   (residueFieldEquiv R).symm.toAlgHom.comp
     (IsScalarTower.toAlgHom R (algebra (maximalIdeal R))
       (ResidueField (algebra (maximalIdeal R))))
 
-/-- The inverse of `residueFieldEquiv R` sends the residue of `x` to `toResidueField R x`. -/
+/-- The inverse of {lean}`residueFieldEquiv R` sends the residue of {lean}`x` to
+{lean}`toResidueField R x`. -/
 @[simp]
 theorem residueFieldEquiv_symm_residue (x : algebra (maximalIdeal R)) :
     (residueFieldEquiv R).symm (residue (algebra (maximalIdeal R)) x) = toResidueField R x := by
   simp [toResidueField]
 
-/-- Applying `residueFieldEquiv R` after `toResidueField R` recovers the residue map of
-`algebra (maximalIdeal R)`. -/
+/-- Applying {lean}`residueFieldEquiv R` after {lean}`toResidueField R` recovers the residue map of
+{lean}`algebra (maximalIdeal R)`. -/
 @[simp]
 theorem residueFieldEquiv_toResidueField (x : algebra (maximalIdeal R)) :
     residueFieldEquiv R (toResidueField R x) = residue (algebra (maximalIdeal R)) x :=
   (residueFieldEquiv R).apply_symm_apply _
 
-/-- `toResidueField R` is surjective. -/
+/-- {lean}`toResidueField R` is surjective. -/
 theorem toResidueField_surjective : Function.Surjective (toResidueField R) :=
   (residueFieldEquiv R).symm.surjective.comp residue_surjective
 
-/-- The kernel of `toResidueField R` is the maximal ideal of `algebra (maximalIdeal R)`. -/
+/-- The kernel of {lean}`toResidueField R` is the maximal ideal of {lean}`algebra (maximalIdeal R)`.
+-/
 @[simp]
 theorem ker_toResidueField :
     RingHom.ker (toResidueField R : algebra (maximalIdeal R) →+* ResidueField R) =
       maximalIdeal (algebra (maximalIdeal R)) :=
   IsLocalRing.ker_eq_maximalIdeal (toResidueField R).toRingHom (toResidueField_surjective R)
 
-/-- `toResidueField R` is the unique `R`-algebra map
-`algebra (maximalIdeal R) →ₐ[R] ResidueField R`. -/
+/-- {lean}`toResidueField R` is the unique {lean}`R`-algebra map
+{lean}`algebra (maximalIdeal R) →ₐ[R] ResidueField R`. -/
 theorem eq_toResidueField (f : algebra (maximalIdeal R) →ₐ[R] ResidueField R) :
     f = toResidueField R :=
   algHom_ext_of_map_le_jacobson <| Ideal.map_le_iff_le_comap.mpr fun _ hr ↦ by
@@ -158,10 +168,11 @@ theorem eq_toResidueField (f : algebra (maximalIdeal R) →ₐ[R] ResidueField R
 variable {R} {S : Type v} [CommRing S] [HenselianLocalRing S] [Algebra R S]
   [IsLocalHom (algebraMap R S)]
 
-/-- **The universal property of the henselization of a local ring.** Every local homomorphism
-from a local ring `R` to a henselian local ring `S` factors through a unique local
-`R`-algebra map from the henselization of `R` along its maximal ideal. Every `R`-algebra map
-from the henselization to `S` is in fact local and equal to this one (`eq_lift`). -/
+/-- *The universal property of the henselization of a local ring.* Every local homomorphism from a
+local ring {lean}`R` to a henselian local ring {lean}`S` factors through a unique local
+{lean}`R`-algebra map from the henselization of {lean}`R` along its maximal ideal. Every
+{lean}`R`-algebra map from the henselization to {lean}`S` is in fact local and equal to this one
+({name}`eq_lift`). -/
 @[stacks 0A03]
 theorem existsUnique_isLocalHom :
     ∃! f : algebra (maximalIdeal R) →ₐ[R] S, IsLocalHom f :=

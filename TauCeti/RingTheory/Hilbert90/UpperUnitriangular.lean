@@ -18,50 +18,59 @@ import TauCeti.RingTheory.Valuation.ValuationSubring
 import TauCeti.LinearAlgebra.Matrix.GeneralLinearGroup.Map
 -- `Matrix.GeneralLinearGroup.iterate_mul_map_eq_twistedNorm_mul_map`: iterates of `v ↦ s * σ(v)`.
 import TauCeti.LinearAlgebra.Matrix.GeneralLinearGroup.TwistedNorm
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Hilbert's Theorem 90 for upper-unitriangular congruence subgroups
 
-Let `R` be a commutative ring, `I` an ideal in the Jacobson radical of `R`, `σ : R →+* R` a ring
-endomorphism with `σ(I) ⊆ I`, and `U(I) ⊆ GL_m(R)` the upper-unitriangular congruence subgroup
-modulo `I` (`TauCeti.upperUnitriangularCongruenceSubgroup`). Over a local ring with `I` the maximal
-ideal, `U(I)` is `TauCeti.iwahoriOne`, the subgroup of matrices upper unitriangular modulo the
-maximal ideal; over the valuation ring of a nonarchimedean local field with residue characteristic
-`p`, this is the pro-`p` Iwahori subgroup.
+Let $`R` be a commutative ring, $`I` an ideal in the Jacobson radical of $`R`, $`\sigma : R \to R` a
+ring endomorphism with $`\sigma(I) \subseteq I`, and $`U(I) \subseteq \operatorname{GL}_m(R)` the
+upper-unitriangular congruence subgroup modulo $`I`
+({name}`TauCeti.upperUnitriangularCongruenceSubgroup`). Over a local ring with $`I` the maximal
+ideal, $`U(I)` is {name}`TauCeti.iwahoriOne`, the subgroup of matrices upper unitriangular modulo
+the maximal ideal; over the valuation ring of a nonarchimedean local field with residue
+characteristic $`p`, this is the pro-$`p` Iwahori subgroup.
 
-Fix a length `n : ℕ`. If some `c : R` has `∑ i ∈ range n, σ^i(c) = 1`, then every `s ∈ U(I)` whose
-twisted norm `N_σ(s) = s * σ(s) * ⋯ * σ^(n-1)(s)` is `1` is a coboundary in `U(I)`:
-`s * σ(t) = t` for some `t ∈ U(I)`. With the partial twisted norms `N_i := N_{σ,i}(s)`, the
-`i`-th iterate of `τ : v ↦ s * σ(v)` sends `c • 1` to `σ^i(c) • N_i`, and `τ^n (c • 1) = c • 1`
-because `N_n = 1` and `σ^n(c) = c` (which follows from the trace condition on `c`). So `τ` fixes
-the orbit sum `t := ∑ i ∈ range n, σ^i(c) • N_i`, the weighted sum of the classical proof of
-Hilbert's Theorem 90. Each `N_i` lies in `U(I)`, as `U(I)` is stable under `σ`; so `t` is upper
-triangular modulo `I` with diagonal entries `≡ ∑ i ∈ range n, σ^i(c) = 1`, and by
-`TauCeti.exists_mem_upperUnitriangularCongruenceSubgroup_coe_eq` it is invertible and lies in
-`U(I)`.
+Fix a length $`n : \mathbb{N}`. If some $`c : R` has $`\sum_{i=0}^{n-1} \sigma^i(c) = 1`, then every
+$`s \in U(I)` whose twisted norm
+$`N_{\sigma}(s) = s \cdot \sigma(s) \cdot \cdots \cdot \sigma^{n-1}(s)` is $`1` is a coboundary in
+$`U(I)`: $`s \cdot \sigma(t) = t` for some $`t \in U(I)`. With the partial twisted norms
+$`N_i := N_{\sigma,i}(s)`, the $`i`-th iterate of $`\tau : v \mapsto s \cdot \sigma(v)` sends
+$`c \cdot 1` to $`\sigma^i(c) \cdot N_i`, and $`\tau^n (c \cdot 1) = c \cdot 1` because $`N_n = 1`
+and $`\sigma^n(c) = c` (which follows from the trace condition on $`c`). So $`\tau` fixes the orbit
+sum $`t := \sum_{i=0}^{n-1} \sigma^i(c) \cdot N_i`, the weighted sum of the classical proof of
+Hilbert's Theorem 90. Each $`N_i` lies in $`U(I)`, as $`U(I)` is stable under $`\sigma`; so $`t` is
+upper triangular modulo $`I` with diagonal entries $`\equiv \sum_{i=0}^{n-1} \sigma^i(c) = 1`, and
+by {name}`TauCeti.exists_mem_upperUnitriangularCongruenceSubgroup_coe_eq` it is invertible and lies
+in $`U(I)`.
 
-The theorem needs no finiteness of the period of `σ`, no Artinian or profinite hypothesis on `R`
-and no condition on `σ` modulo primes, unlike the congruence-level Hilbert 90 of
-`TauCeti.TameHilbert90.IsTameAtLevel.exists_mul_map_eq_of_twistedNorm_eq_one` and its profinite
-version, which treat the principal congruence subgroups `1 + m • Matrix n n R`.
+The theorem needs no finiteness of the period of $`\sigma`, no Artinian or profinite hypothesis on
+$`R` and no condition on $`\sigma` modulo primes, unlike the congruence-level Hilbert 90 of
+{name (scope := "TauCeti.RingTheory.Hilbert90.TameLevel")}`TauCeti.TameHilbert90.IsTameAtLevel.exists_mul_map_eq_of_twistedNorm_eq_one`
+and its profinite version, which treat the principal congruence subgroups
+$`1 + m \cdot \operatorname{Matrix}(n, n, R)`.
 
 ## Main results
 
-* `TauCeti.exists_mul_map_eq_of_twistedNorm_eq_one_upperUnitriangularCongruenceSubgroup`:
-  Hilbert's Theorem 90 for `U(I)`.
-* `TauCeti.exists_mul_map_eq_of_twistedNorm_eq_one_iwahoriOne`: the case of `iwahoriOne m R` over a
-  local ring `R`, for a local endomorphism `σ`.
-* `TauCeti.exists_mul_map_eq_of_twistedNorm_eq_one_map_iwahoriOne`: the same inside `GL_m(K)` for
-  a valuation subring `A` of a field `K` and an endomorphism `σ` of `K` with `σ⁻¹(A) = A`, for the
-  image of `iwahoriOne m A` in `GL_m(K)` (the pro-`p` Iwahori subgroup of `GL_m(K)` when `K` is a
-  nonarchimedean local field with valuation ring `A`).
+* {forward}`TauCeti.exists_mul_map_eq_of_twistedNorm_eq_one_upperUnitriangularCongruenceSubgroup`:
+  Hilbert's Theorem 90 for $`U(I)`.
+* {forward}`TauCeti.exists_mul_map_eq_of_twistedNorm_eq_one_iwahoriOne`: the case of
+  $`\operatorname{iwahoriOne}(m, R)` over a local ring $`R`, for a local endomorphism $`\sigma`.
+* {forward}`TauCeti.exists_mul_map_eq_of_twistedNorm_eq_one_map_iwahoriOne`: the same inside
+  $`\operatorname{GL}_m(K)` for a valuation subring $`A` of a field $`K` and an endomorphism
+  $`\sigma` of $`K` with $`\sigma^{-1}(A) = A`, for the image of $`\operatorname{iwahoriOne}(m, A)`
+  in $`\operatorname{GL}_m(K)` (the pro-$`p` Iwahori subgroup of $`\operatorname{GL}_m(K)` when $`K`
+  is a nonarchimedean local field with valuation ring $`A`).
 
 ## References
 
-* J.-P. Serre, *Local Fields*, Chapter X, §1, Proposition 3 (Hilbert's Theorem 90 for `GL_n`).
-* A related formalization of this result: the folder `grh` of
+* J.-P. Serre, _Local Fields_, Chapter X, §1, Proposition 3 (Hilbert's Theorem 90 for
+  $`\operatorname{GL}_n`).
+* A related formalization of this result: the folder grh of
   https://github.com/lsernau/grh-lean at commit 72fead102f663d5c7a407964a13dc0cf9d977207,
-  `Lib/GaloisRep/BaseChange/IwahoriEigenforms` (`New.exists_coboundary_proIwahori`).
+  Lib/GaloisRep/BaseChange/IwahoriEigenforms (the source's theorem on pro-Iwahori coboundaries).
 -/
 
 public section
@@ -72,11 +81,12 @@ namespace TauCeti
 
 variable {m : Type*} [Fintype m] [LinearOrder m] {R : Type*} [CommRing R]
 
-/-- **Hilbert's Theorem 90 for upper-unitriangular congruence subgroups.** Let `I` be an ideal in
-the Jacobson radical of `R`, `σ : R →+* R` a ring endomorphism with `I ≤ I.comap σ`, `n : ℕ`, and
-`c : R` with `∑ i ∈ range n, σ^i(c) = 1`. If `s` lies in the upper-unitriangular congruence
-subgroup modulo `I` and its twisted norm `s * σ(s) * ⋯ * σ^(n-1)(s)` is `1`, then
-`s * σ(t) = t` for some `t` in that subgroup. -/
+/-- *Hilbert's Theorem 90 for upper-unitriangular congruence subgroups.* Let {lean}`I` be an ideal
+in the Jacobson radical of {lean}`R`, {lean}`σ : R →+* R` a ring endomorphism with
+{lean}`I ≤ I.comap σ`, $`n : \mathbb{N}`, and $`c : R` with $`\sum_{i=0}^{n-1} \sigma^i(c) = 1`. If
+{lean}`s` lies in the upper-unitriangular congruence subgroup modulo {lean}`I` and its twisted norm
+$`s \cdot \sigma(s) \cdot \cdots \cdot \sigma^{n-1}(s)` is $`1`, then $`s \cdot \sigma(t) = t` for
+some $`t` in that subgroup. -/
 theorem exists_mul_map_eq_of_twistedNorm_eq_one_upperUnitriangularCongruenceSubgroup
     {I : Ideal R} (hI : I ≤ Ring.jacobson R) {σ : R →+* R} (hσI : I ≤ I.comap σ) {n : ℕ} {c : R}
     (hc : ∑ i ∈ range n, (σ ^ i) c = 1)
@@ -124,12 +134,13 @@ theorem exists_mul_map_eq_of_twistedNorm_eq_one_upperUnitriangularCongruenceSubg
   rw [Units.val_mul, GeneralLinearGroup.val_map_apply]
   exact hmat
 
-/-- **Hilbert's Theorem 90 for `iwahoriOne`.** Let `R` be a local ring (for instance the valuation
-ring of a nonarchimedean local field, where `iwahoriOne m R` is the pro-`p` Iwahori subgroup),
-`σ : R →+* R` a local ring endomorphism, `n : ℕ`, and `c : R` with `∑ i ∈ range n, σ^i(c) = 1`.
-If `s` lies in `iwahoriOne m R`, the subgroup of matrices upper unitriangular modulo the maximal
-ideal, and its twisted norm `s * σ(s) * ⋯ * σ^(n-1)(s)` is `1`, then `s * σ(t) = t` for some `t`
-in `iwahoriOne m R`. -/
+/-- *Hilbert's Theorem 90 for {name}`iwahoriOne`.* Let {lean}`R` be a local ring (for instance the
+valuation ring of a nonarchimedean local field, where {lean}`iwahoriOne m R` is the pro-$`p` Iwahori
+subgroup), {lean}`σ : R →+* R` a local ring endomorphism, $`n : \mathbb{N}`, and $`c : R` with
+$`\sum_{i=0}^{n-1} \sigma^i(c) = 1`. If {lean}`s` lies in {lean}`iwahoriOne m R`, the subgroup of
+matrices upper unitriangular modulo the maximal ideal, and its twisted norm
+$`s \cdot \sigma(s) \cdot \cdots \cdot \sigma^{n-1}(s)` is $`1`, then $`s \cdot \sigma(t) = t` for
+some $`t` in {lean}`iwahoriOne m R`. -/
 theorem exists_mul_map_eq_of_twistedNorm_eq_one_iwahoriOne [IsLocalRing R] {σ : R →+* R}
     [IsLocalHom σ] {n : ℕ} {c : R} (hc : ∑ i ∈ range n, (σ ^ i) c = 1) {s : GL m R}
     (hs : s ∈ iwahoriOne m R)
@@ -142,12 +153,14 @@ section ValuationSubring
 
 variable {K : Type*} [Field K] {A : ValuationSubring K}
 
-/-- **Hilbert's Theorem 90 for the image of `iwahoriOne m A` in `GL_m(K)`.** Let `A` be a
-valuation subring of a field `K` (for instance the valuation ring of a nonarchimedean local
-field, where this image is the pro-`p` Iwahori subgroup of `GL_m(K)`), `σ : K →+* K` a field
-endomorphism with `σ⁻¹(A) = A`, `n : ℕ`, and `c ∈ A` with `∑ i ∈ range n, σ^i(c) = 1`. If `s`
-lies in the image of `iwahoriOne m A` in `GL_m(K)` and its twisted norm
-`s * σ(s) * ⋯ * σ^(n-1)(s)` is `1`, then `s * σ(t) = t` for some `t` in that image. -/
+/-- *Hilbert's Theorem 90 for the image of {lean}`iwahoriOne m A` in $`\operatorname{GL}_m(K)`.* Let
+{lean}`A` be a valuation subring of a field {lean}`K` (for instance the valuation ring of a
+nonarchimedean local field, where this image is the pro-$`p` Iwahori subgroup of
+$`\operatorname{GL}_m(K)`), {lean}`σ : K →+* K` a field endomorphism with $`\sigma^{-1}(A) = A`,
+$`n : \mathbb{N}`, and $`c \in A` with $`\sum_{i=0}^{n-1} \sigma^i(c) = 1`. If {lean}`s` lies in the
+image of {lean}`iwahoriOne m A` in $`\operatorname{GL}_m(K)` and its twisted norm
+$`s \cdot \sigma(s) \cdot \cdots \cdot \sigma^{n-1}(s)` is $`1`, then $`s \cdot \sigma(t) = t` for
+some $`t` in that image. -/
 theorem exists_mul_map_eq_of_twistedNorm_eq_one_map_iwahoriOne {σ : K →+* K}
     (hσ : A.comap σ = A) {n : ℕ} {c : A} (hc : ∑ i ∈ range n, (σ ^ i) (c : K) = 1) {s : GL m K}
     (hs : s ∈ (iwahoriOne m A).map (GeneralLinearGroup.map (algebraMap A K)))

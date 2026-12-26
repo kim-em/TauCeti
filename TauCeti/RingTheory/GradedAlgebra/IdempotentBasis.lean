@@ -12,48 +12,53 @@ import TauCeti.LinearAlgebra.LinearIndependent.BaseChange
 import TauCeti.LinearAlgebra.Matrix.Idempotent.Basic
 import TauCeti.LinearAlgebra.Matrix.Triangular
 import TauCeti.RingTheory.MvPolynomial.WeightedHomogeneous
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Homogeneous bases of images of graded idempotents
 
-Let `A` be a commutative `R`-algebra graded by `𝒜 : ℤ → Submodule R A`, concentrated in
-nonnegative degrees, whose degree-zero part is a copy of `R`, a principal ideal domain. Give the
-coordinate `j` of `ι → A` the shift `s j`, so that `v` is homogeneous of degree `d` when each
-`v j` lies in `𝒜 (d - s j)`: this is the finite sum `⨁ⱼ A{s j}` with the convention
-`(M{a})_d = M_(d - a)`. This file shows that the image of a degree-zero idempotent endomorphism
-`p` of this sum is free with a finite basis of homogeneous vectors,
-`TauCeti.exists_homogeneous_basis_range_idempotent`. In other words, every graded retract of a
-finite sum of shifted copies of `A` is graded free.
+Let $`A` be a commutative $`R`-algebra graded by
+$`\mathcal{A} : \mathbb{Z} \to \operatorname{Submodule}(R, A)`, concentrated in nonnegative degrees,
+whose degree-zero part is a copy of $`R`, a principal ideal domain. Give the coordinate $`j` of
+$`\iota \to A` the shift $`s(j)`, so that $`v` is homogeneous of degree $`d` when each $`v(j)` lies
+in $`\mathcal{A}(d - s(j))`: this is the finite sum $`\bigoplus_j A\{s(j)\}` with the convention
+$`(M\{a\})_d = M_{d - a}`. This file shows that the image of a degree-zero idempotent endomorphism
+$`p` of this sum is free with a finite basis of homogeneous vectors,
+{forward}`TauCeti.exists_homogeneous_basis_range_idempotent`. In other words, every graded retract
+of a finite sum of shifted copies of $`A` is graded free.
 
-The main example is a weighted polynomial ring over `ℤ` with positive weights,
-`TauCeti.exists_weightedHomogeneous_basis_range_idempotent`, such as the ring
-`Λ_N = ℤ[e₁, …, e_N]` of symmetric polynomials in `N` variables, with `eᵢ` in degree `2i`. This is
-the coefficient ring of equivariant `gl(N)` foam evaluation, where homogeneous bases of such
-images are what decompose a planar web into a finite sum of shifted empty webs.
+The main example is a weighted polynomial ring over $`\mathbb{Z}` with positive weights,
+{forward}`TauCeti.exists_weightedHomogeneous_basis_range_idempotent`, such as the ring
+$`\Lambda_N = \mathbb{Z}[e_1, \ldots, e_N]` of symmetric polynomials in $`N` variables, with $`e_i`
+in degree $`2i`. This is the coefficient ring of equivariant $`\operatorname{gl}(N)` foam
+evaluation, where homogeneous bases of such images are what decompose a planar web into a finite sum
+of shifted empty webs.
 
-The matrix of `p` has entries `p j k` of degree `s k - s j`, so it is block upper triangular for
-the shifts, with diagonal blocks over `R`. Its block-diagonal part `p₀`, the reduction of `p`
-modulo positive degrees, is an idempotent with entries in `R`. Over the principal ideal domain `R`,
-the image of each block of `p₀` is free, and these bases give a basis of the image of `p₀` whose
-vectors are homogeneous of the shift of their block. The difference `p - p₀` strictly raises the
-shift, so `p` maps the image of `p₀` bijectively onto the image of `p`
-(`Matrix.BlockTriangular.bijOn_range_blockDiagonalPart`). Since `p` has degree zero, it carries
-the homogeneous basis of the image of `p₀` to a homogeneous basis of the image of `p`.
+The matrix of $`p` has entries $`p(j, k)` of degree $`s(k) - s(j)`, so it is block upper triangular
+for the shifts, with diagonal blocks over $`R`. Its block-diagonal part $`p_0`, the reduction of
+$`p` modulo positive degrees, is an idempotent with entries in $`R`. Over the principal ideal domain
+$`R`, the image of each block of $`p_0` is free, and these bases give a basis of the image of $`p_0`
+whose vectors are homogeneous of the shift of their block. The difference $`p - p_0` strictly raises
+the shift, so $`p` maps the image of $`p_0` bijectively onto the image of $`p`
+({name}`Matrix.BlockTriangular.bijOn_range_blockDiagonalPart`). Since $`p` has degree zero, it
+carries the homogeneous basis of the image of $`p_0` to a homogeneous basis of the image of $`p`.
 
 ## Main results
 
-* `TauCeti.exists_homogeneous_basis_range_idempotent`: the image of a degree-zero idempotent on a
-  finite sum of shifts of a nonnegatively graded algebra with degree-zero part a principal ideal
-  domain has a finite basis of homogeneous vectors.
-* `TauCeti.exists_weightedHomogeneous_basis_range_idempotent`: the same for weighted polynomial
-  rings over a principal ideal domain with positive integer weights.
+* {forward}`TauCeti.exists_homogeneous_basis_range_idempotent`: the image of a degree-zero
+  idempotent on a finite sum of shifts of a nonnegatively graded algebra with degree-zero part a
+  principal ideal domain has a finite basis of homogeneous vectors.
+* {forward}`TauCeti.exists_weightedHomogeneous_basis_range_idempotent`: the same for weighted
+  polynomial rings over a principal ideal domain with positive integer weights.
 
 ## References
 
-* L.-H. Robert and E. Wagner, *A closed formula for the evaluation of sl(N)-foams*,
-  `arXiv:1702.04140v3`, Theorem 3.30, for the decomposition of planar webs that these bases
-  provide.
-* T. Y. Lam, *A First Course in Noncommutative Rings*, second edition, Graduate Texts in
+* L.-H. Robert and E. Wagner, _A closed formula for the evaluation of sl(N)-foams_,
+  [arXiv:1702.04140v3](https://arxiv.org/abs/1702.04140v3), Theorem 3.30, for the decomposition of
+  planar webs that these bases provide.
+* T. Y. Lam, _A First Course in Noncommutative Rings_, second edition, Graduate Texts in
   Mathematics 131, Springer (2001), §21, for idempotents that agree modulo a nil ideal.
 -/
 
@@ -69,7 +74,7 @@ section BlockDiagonal
 
 variable {R : Type*} [CommRing R] {ι : Type*} [Fintype ι] [DecidableEq ι] {s : ι → ℤ}
 
-/-- The diagonal matrix projecting onto the coordinates of shift `t`. -/
+/-- The diagonal matrix projecting onto the coordinates of shift {lean}`t`. -/
 private abbrev shiftMask (s : ι → ℤ) (t : ℤ) : Matrix ι ι R :=
   diagonal fun j ↦ if s j = t then 1 else 0
 
@@ -130,7 +135,7 @@ private theorem mulVec_single_mem_range_shiftMask_mul (k : ι) :
   · rw [mulVec_single_one, col_apply, hblock j k hj]
 
 /-- Over a principal ideal domain, the image of each block of a block-diagonal idempotent matrix
-`P` has a basis, and these bases have a dual family of linear forms: the coordinates of the
+{lean}`P` has a basis, and these bases have a dual family of linear forms: the coordinates of the
 projection onto the image of each block. -/
 private theorem exists_basis_dual_of_isIdempotentElem [IsDomain R] [IsPrincipalIdealRing R]
     (hP : IsIdempotentElem P) :
@@ -162,9 +167,10 @@ private theorem exists_basis_dual_of_isIdempotentElem [IsDomain R] [IsPrincipalI
 variable [IsDomain R] [IsPrincipalIdealRing R] {A : Type*} [CommRing A] (f : R →+* A)
 
 omit [DecidableEq ι] in
-/-- Let `P` be an idempotent matrix over a principal ideal domain `R` that is block diagonal for
-the shifts `s`. After applying a ring homomorphism `f : R →+* A` entrywise, its image has a basis
-consisting of the images under `f` of vectors over `R` supported in a single shift each. -/
+/-- Let {lean}`P` be an idempotent matrix over a principal ideal domain {lean}`R` that is block
+diagonal for the shifts {lean}`s`. After applying a ring homomorphism {lean}`f : R →+* A` entrywise,
+its image has a basis consisting of the images under {lean}`f` of vectors over {lean}`R` supported
+in a single shift each. -/
 private theorem exists_basis_range_map_of_isIdempotentElem (hP : IsIdempotentElem P) :
     ∃ (X : Type) (_ : Fintype X) (b : Module.Basis X A (range (P.map f).mulVecLin))
       (d : X → ℤ), ∀ x, ∃ u : ι → R, (b x : ι → A) = f ∘ u ∧ ∀ j, s j ≠ d x → u j = 0 := by
@@ -215,8 +221,9 @@ variable {R A : Type*} [CommRing R] [IsDomain R] [IsPrincipalIdealRing R] [CommR
   [Algebra R A] (𝒜 : ℤ → Submodule R A) [SetLike.GradedOne 𝒜]
 
 omit [IsDomain R] [IsPrincipalIdealRing R] [SetLike.GradedOne 𝒜] in
-/-- If a degree-zero endomorphism `p` maps a submodule `V` bijectively onto its image, then it
-carries a homogeneous basis of `V` to a homogeneous basis of its image, reindexed by `Fin n`. -/
+/-- If a degree-zero endomorphism {lean}`p` maps a submodule {lean}`V` bijectively onto its image,
+then it carries a homogeneous basis of {lean}`V` to a homogeneous basis of its image, reindexed by
+{forward_lean}`Fin n`. -/
 private theorem exists_homogeneous_basis_of_bijOn {ι X : Type*} [Finite X] {s : ι → ℤ}
     {p : Module.End A (ι → A)}
     (hhom : ∀ (d : ℤ) (v : ι → A), (∀ j, v j ∈ 𝒜 (d - s j)) → ∀ j, p v j ∈ 𝒜 (d - s j))
@@ -241,10 +248,11 @@ private theorem exists_homogeneous_basis_of_bijOn {ι X : Type*} [Finite X] {s :
   rw [hBi]
   exact hhom _ _ (hB (e.symm i)) j
 
-/-- Let `A` be graded by `𝒜` in nonnegative degrees, with degree-zero part a copy of the principal
-ideal domain `R`, and give the coordinate `j` of `ι → A` the shift `s j`. Then the image of an
-idempotent endomorphism `p` of degree zero has a finite basis of homogeneous vectors: the `i`th
-basis vector has degree `d i`, that is, its coordinate `j` lies in `𝒜 (d i - s j)`. -/
+/-- Let {lean}`A` be graded by {lean}`𝒜` in nonnegative degrees, with degree-zero part a copy of the
+principal ideal domain {lean}`R`, and give the coordinate $`j` of $`\iota \to A` the shift $`s(j)`.
+Then the image of an idempotent endomorphism {lean}`p` of degree zero has a finite basis of
+homogeneous vectors: the $`i`th basis vector has degree $`d(i)`, that is, its coordinate $`j` lies
+in $`\mathcal{A}(d(i) - s(j))`. -/
 theorem exists_homogeneous_basis_range_idempotent (h𝒜 : ∀ n < 0, 𝒜 n = ⊥)
     (h𝒜₀ : ∀ x ∈ 𝒜 0, x ∈ (⊥ : Subalgebra R A)) (hinj : Function.Injective (algebraMap R A))
     {ι : Type*} [Finite ι] (s : ι → ℤ) (p : Module.End A (ι → A)) (hp : IsIdempotentElem p)
@@ -297,10 +305,11 @@ theorem exists_homogeneous_basis_range_idempotent (h𝒜 : ∀ n < 0, 𝒜 n = �
   · rw [hsupp j hj, map_zero]
     exact zero_mem _
 
-/-- For a weighted polynomial ring over a principal ideal domain with positive integer weights,
-the image of an idempotent endomorphism of degree zero of a finite sum of shifted copies has a
-finite basis of weighted homogeneous vectors. For `R = ℤ`, `σ = Fin N` and weights `2 (i + 1)`,
-this is the coefficient ring `Λ_N = ℤ[e₁, …, e_N]` with `eᵢ` in degree `2i`. -/
+/-- For a weighted polynomial ring over a principal ideal domain with positive integer weights, the
+image of an idempotent endomorphism of degree zero of a finite sum of shifted copies has a finite
+basis of weighted homogeneous vectors. For $`R = \mathbb{Z}`, {forward_lean}`σ = Fin N` and weights
+$`2(i + 1)`, this is the coefficient ring $`\Lambda_N = \mathbb{Z}[e_1, \ldots, e_N]` with $`e_i` in
+degree $`2i`. -/
 theorem exists_weightedHomogeneous_basis_range_idempotent {σ : Type*} (w : σ → ℤ)
     (hw : ∀ i, 0 < w i) {ι : Type*} [Finite ι] (s : ι → ℤ)
     (p : Module.End (MvPolynomial σ R) (ι → MvPolynomial σ R)) (hp : IsIdempotentElem p)

@@ -16,72 +16,90 @@ import Mathlib.FieldTheory.PurelyInseparable.Basic
 import TauCeti.RingTheory.Etale.AdjoinRoot
 import TauCeti.RingTheory.LocalRing.Etale
 import TauCeti.RingTheory.Unramified.LocalRing
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Strictly henselian local rings
 
-A local ring `S` is *strictly henselian* (`TauCeti.IsStrictlyHenselianLocalRing`) if it is a
-henselian local ring and its residue field `ResidueField S` is separably closed.
+A local ring $`S` is _strictly henselian_ ({forward}`TauCeti.IsStrictlyHenselianLocalRing`) if it is
+a henselian local ring and its residue field {name}`IsLocalRing.ResidueField` $`S` is separably
+closed.
 
-The class extends `HenselianLocalRing S` by the field `isSepClosed_residueField`. As with Mathlib's
-`IsSepClosure.sep_closed`, that projection is not registered as a global instance because the
-converse constructor `TauCeti.IsStrictlyHenselianLocalRing.of_isSepClosed` is an instance and the
-two together would form an instance cycle. Consequently, statements taking
-`[IsStrictlyHenselianLocalRing S]` apply automatically when `[HenselianLocalRing S]` and
-`[IsSepClosed (ResidueField S)]` are in scope, while statements phrased in terms of the pair apply
-under `[IsStrictlyHenselianLocalRing S]` by supplying `isSepClosed_residueField` (and at the prime
-residue field `(maximalIdeal S).ResidueField` automatically via
-`TauCeti.IsStrictlyHenselianLocalRing.isSepClosed_maximalIdeal_residueField`).
+The class extends {name}`HenselianLocalRing` $`S` by the field
+{forward (full := TauCeti.IsStrictlyHenselianLocalRing.isSepClosed_residueField)}`isSepClosed_residueField`.
+As with Mathlib's {name}`IsSepClosure.sep_closed`, that projection is not registered as a global
+instance because the converse constructor
+{forward}`TauCeti.IsStrictlyHenselianLocalRing.of_isSepClosed` is an instance and the two together
+would form an instance cycle. Consequently, statements taking a
+{forward}`TauCeti.IsStrictlyHenselianLocalRing` instance on $`S` apply automatically when a
+{name}`HenselianLocalRing` instance on $`S` and an {name}`IsSepClosed` instance on
+{name}`IsLocalRing.ResidueField` $`S` are in scope, while statements phrased in terms of the pair
+apply under a {forward}`TauCeti.IsStrictlyHenselianLocalRing` instance on $`S` by supplying
+{forward (full := TauCeti.IsStrictlyHenselianLocalRing.isSepClosed_residueField)}`isSepClosed_residueField`
+(and at the prime residue field the {name}`Ideal.ResidueField` of {name}`IsLocalRing.maximalIdeal`
+$`S` automatically via
+{forward}`TauCeti.IsStrictlyHenselianLocalRing.isSepClosed_maximalIdeal_residueField`).
 
-Over a strictly henselian local ring `S`, every prime `𝔮` of an étale `S`-algebra `T` lying over
-the maximal ideal `𝔪_S` has residue field separable over `κ(𝔪_S)`, hence equal to `κ(𝔪_S)`
-(`TauCeti.residueFieldMap_bijective_of_isSepClosed_of_isUnramifiedAt`), so
-`HenselianLocalRing.existsUnique_algHom_comap_maximalIdeal_of_residueFieldMap_surjective` produces a
-unique `S`-algebra retraction `τ : T →ₐ[S] S` with `τ⁻¹(𝔪_S) = 𝔮`
-(`TauCeti.IsStrictlyHenselianLocalRing.existsUnique_algHom_comap_maximalIdeal_of_etale`).
-Conversely, this étale retraction property implies both `HenselianLocalRing S` (via
-`HenselianLocalRing.tfae_etale`) and `IsSepClosed (ResidueField S)` (by retracting the finite étale
-local algebra `S[X]/(g)` attached to a monic lift `g` of an irreducible separable polynomial over
-`ResidueField S`), yielding the equivalence `TauCeti.IsStrictlyHenselianLocalRing.tfae` (Stacks,
-Tag 04GG).
+Over a strictly henselian local ring $`S`, every prime $`\mathfrak{q}` of an étale $`S`-algebra $`T`
+lying over the maximal ideal $`\mathfrak{m}_S` has residue field separable over
+$`\kappa(\mathfrak{m}_S)`, hence equal to $`\kappa(\mathfrak{m}_S)`
+({name}`TauCeti.residueFieldMap_bijective_of_isSepClosed_of_isUnramifiedAt`), so
+{name (full := TauCeti.HenselianLocalRing.existsUnique_algHom_comap_maximalIdeal_of_residueFieldMap_surjective)}`HenselianLocalRing.existsUnique_algHom_comap_maximalIdeal_of_residueFieldMap_surjective`
+produces a unique $`S`-algebra retraction $`\tau`, an $`S`-algebra map from $`T` to $`S` with
+$`\tau^{-1}(\mathfrak{m}_S) = \mathfrak{q}`
+({forward}`TauCeti.IsStrictlyHenselianLocalRing.existsUnique_algHom_comap_maximalIdeal_of_etale`).
+Conversely, this étale retraction property implies both {name}`HenselianLocalRing` $`S` (via
+{name (full := TauCeti.HenselianLocalRing.tfae_etale)}`HenselianLocalRing.tfae_etale`) and
+{name}`IsSepClosed` of {name}`IsLocalRing.ResidueField` $`S` (by retracting the finite étale local
+algebra $`S[X]/(g)` attached to a monic lift $`g` of an irreducible separable polynomial over
+{name}`IsLocalRing.ResidueField` $`S`), yielding the equivalence
+{forward}`TauCeti.IsStrictlyHenselianLocalRing.tfae` (Stacks, Tag 04GG).
 
 The second half of the file establishes permanence properties (Stacks, Tag 04GH):
-* separably closed fields are strictly henselian (`TauCeti.Field.isSepClosed_residueField` together
-  with `Field.henselian` and `IsStrictlyHenselianLocalRing.of_isSepClosed`);
+* separably closed fields are strictly henselian ({name}`TauCeti.Field.isSepClosed_residueField`
+  together with {name}`Field.henselian` and
+  {forward (full := TauCeti.IsStrictlyHenselianLocalRing.of_isSepClosed)}`IsStrictlyHenselianLocalRing.of_isSepClosed`);
 * surjective ring homomorphisms onto nontrivial targets and ring isomorphisms preserve strict
-  henselianity (`RingHom.isStrictlyHenselianLocalRing_of_surjective`,
-  `Ideal.isStrictlyHenselianLocalRing_quotient`, `RingEquiv.isStrictlyHenselianLocalRing`);
+  henselianity ({forward}`RingHom.isStrictlyHenselianLocalRing_of_surjective`,
+  {forward}`Ideal.isStrictlyHenselianLocalRing_quotient`,
+  {forward}`RingEquiv.isStrictlyHenselianLocalRing`);
 * integral (in particular finite) local extensions and integral closures in domains over strictly
-  henselian local rings are strictly henselian (`IsStrictlyHenselianLocalRing.of_isIntegral`,
-  `integralClosure.isStrictlyHenselianLocalRing`);
-* every strictly henselian local ring satisfies `IsFiniteEtaleSplit`
-  (`IsStrictlyHenselianLocalRing.isFiniteEtaleSplit`), so finite étale algebras over it split as
-  finite products of copies of the base (`Algebra.IsFiniteSplit.of_isFiniteEtaleSplit`).
+  henselian local rings are strictly henselian
+  ({forward (full := TauCeti.IsStrictlyHenselianLocalRing.of_isIntegral)}`IsStrictlyHenselianLocalRing.of_isIntegral`,
+  {forward (full := TauCeti.integralClosure.isStrictlyHenselianLocalRing)}`integralClosure.isStrictlyHenselianLocalRing`);
+* every strictly henselian local ring satisfies
+  {forward_lean (ns := TauCeti.IsStrictlyHenselianLocalRing)}`IsFiniteEtaleSplit`
+  ({forward (full := TauCeti.IsStrictlyHenselianLocalRing.isFiniteEtaleSplit)}`IsStrictlyHenselianLocalRing.isFiniteEtaleSplit`),
+  so finite étale algebras over it split as finite products of copies of the base
+  ({name}`Algebra.IsFiniteSplit.of_isFiniteEtaleSplit`).
 
 ## Main definitions and results
 
-* `TauCeti.IsStrictlyHenselianLocalRing`: typeclass for strictly henselian local rings.
-* `TauCeti.IsStrictlyHenselianLocalRing.of_isSepClosed`: instance from `HenselianLocalRing S` and
-  `IsSepClosed (ResidueField S)`.
-* `TauCeti.IsStrictlyHenselianLocalRing.isSepClosed_maximalIdeal_residueField`: instance giving
-  `IsSepClosed (maximalIdeal S).ResidueField` from `[IsStrictlyHenselianLocalRing S]`.
-* `TauCeti.IsStrictlyHenselianLocalRing.existsUnique_algHom_comap_maximalIdeal_of_etale`: unique
-  `S`-algebra retraction at any prime of an étale `S`-algebra lying over the maximal ideal.
-* `TauCeti.IsStrictlyHenselianLocalRing.tfae`: characterisations of strictly henselian local rings
-  (Stacks, Tag 04GG).
-* `TauCeti.IsStrictlyHenselianLocalRing.isFiniteEtaleSplit`: strictly henselian local rings have no
-  nonsplit finite étale covers.
-* `RingHom.isStrictlyHenselianLocalRing_of_surjective`,
-  `Ideal.isStrictlyHenselianLocalRing_quotient`,
-  `TauCeti.IsStrictlyHenselianLocalRing.of_isIntegral`: permanence under quotients and integral
-  local extensions (Stacks, Tag 04GH).
+* {forward}`TauCeti.IsStrictlyHenselianLocalRing`: typeclass for strictly henselian local rings.
+* {forward}`TauCeti.IsStrictlyHenselianLocalRing.of_isSepClosed`: instance from
+  {name}`HenselianLocalRing` $`S` and {name}`IsSepClosed` of {name}`IsLocalRing.ResidueField` $`S`.
+* {forward}`TauCeti.IsStrictlyHenselianLocalRing.isSepClosed_maximalIdeal_residueField`: instance
+  giving {name}`IsSepClosed` of the {name}`Ideal.ResidueField` of {name}`IsLocalRing.maximalIdeal`
+  $`S` from a {forward}`TauCeti.IsStrictlyHenselianLocalRing` instance on $`S`.
+* {forward}`TauCeti.IsStrictlyHenselianLocalRing.existsUnique_algHom_comap_maximalIdeal_of_etale`:
+  unique $`S`-algebra retraction at any prime of an étale $`S`-algebra lying over the maximal ideal.
+* {forward}`TauCeti.IsStrictlyHenselianLocalRing.tfae`: characterisations of strictly henselian
+  local rings (Stacks, Tag 04GG).
+* {forward}`TauCeti.IsStrictlyHenselianLocalRing.isFiniteEtaleSplit`: strictly henselian local rings
+  have no nonsplit finite étale covers.
+* {forward}`RingHom.isStrictlyHenselianLocalRing_of_surjective`,
+  {forward}`Ideal.isStrictlyHenselianLocalRing_quotient`,
+  {forward}`TauCeti.IsStrictlyHenselianLocalRing.of_isIntegral`: permanence under quotients and
+  integral local extensions (Stacks, Tag 04GH).
 
 ## References
 
 * [Stacks Project, Definition 10.153.1 (Tag 04GF)](https://stacks.math.columbia.edu/tag/04GF)
 * [Stacks Project, Lemma 10.153.3 (Tag 04GG)](https://stacks.math.columbia.edu/tag/04GG)
 * [Stacks Project, Lemma 10.153.4 (Tag 04GH)](https://stacks.math.columbia.edu/tag/04GH)
-* P. Scholze, *Étale cohomology of diamonds*, Lemma 15.3, for rings without nonsplit finite étale
+* P. Scholze, _Étale cohomology of diamonds_, Lemma 15.3, for rings without nonsplit finite étale
   covers.
 -/
 
@@ -93,37 +111,41 @@ universe u
 
 namespace TauCeti
 
-/-- A local ring is *strictly henselian* if it is henselian and its residue field is separably
+/-- A local ring is _strictly henselian_ if it is henselian and its residue field is separably
 closed. Stacks, Definition 10.153.1 (04GF), (2). -/
 @[stacks 04GF "(2)"]
 class IsStrictlyHenselianLocalRing (S : Type*) [CommRing S] : Prop
     extends HenselianLocalRing S where
   /-- The residue field is separably closed. It is not an instance, as Mathlib's
-  `IsSepClosure.sep_closed` is not: with `of_isSepClosed` it would close a cycle of instances. -/
+  {name}`IsSepClosure.sep_closed` is not: with
+  {forward (full := TauCeti.IsStrictlyHenselianLocalRing.of_isSepClosed)}`of_isSepClosed` it would
+  close a cycle of instances. -/
   isSepClosed_residueField : IsSepClosed (_root_.IsLocalRing.ResidueField S)
 
 namespace IsStrictlyHenselianLocalRing
 
-/-- A henselian local ring with separably closed residue field is strictly henselian, so a
-statement taking the class applies under the pair; in the other direction the parent instance
-gives `HenselianLocalRing S` and the field `isSepClosed_residueField`, supplied by name, gives
-`IsSepClosed (ResidueField S)`. -/
+/-- A henselian local ring with separably closed residue field is strictly henselian, so a statement
+taking the class applies under the pair; in the other direction the parent instance gives
+{lean}`HenselianLocalRing S` and the field {name}`isSepClosed_residueField`, supplied by name, gives
+{lean}`IsSepClosed (ResidueField S)`. -/
 instance of_isSepClosed {S : Type*} [CommRing S] [HenselianLocalRing S]
     [IsSepClosed (_root_.IsLocalRing.ResidueField S)] : IsStrictlyHenselianLocalRing S where
   isSepClosed_residueField := ‹_›
 
-/-- `IsStrictlyHenselianLocalRing S` is equivalent to the conjunction of `HenselianLocalRing S`
-and `IsSepClosed (ResidueField S)` once `S` is a local ring. -/
+/-- {lean}`IsStrictlyHenselianLocalRing S` is equivalent to the conjunction of
+{lean}`HenselianLocalRing S` and {lean}`IsSepClosed (ResidueField S)` once {lean}`S` is a local
+ring. -/
 theorem iff_henselianLocalRing_and_isSepClosed (S : Type*) [CommRing S] [_root_.IsLocalRing S] :
     IsStrictlyHenselianLocalRing S ↔
       HenselianLocalRing S ∧ IsSepClosed (_root_.IsLocalRing.ResidueField S) :=
   ⟨fun h ↦ ⟨h.toHenselianLocalRing, h.isSepClosed_residueField⟩,
     fun ⟨_, _⟩ ↦ of_isSepClosed⟩
 
-/-- Over a strictly henselian local ring `S`, the prime residue field
-`(maximalIdeal S).ResidueField` at the maximal ideal is separably closed. Unlike
-`isSepClosed_residueField`, this can be registered as an instance without cycling with
-`of_isSepClosed` because its head is the residue field of `Localization.AtPrime (maximalIdeal S)`.
+/-- Over a strictly henselian local ring {lean}`S`, the prime residue field
+{lean}`(maximalIdeal S).ResidueField` at the maximal ideal is separably closed. Unlike
+{name}`isSepClosed_residueField`, this can be registered as an instance without cycling with
+{name}`of_isSepClosed` because its head is the residue field of
+{lean}`Localization.AtPrime (maximalIdeal S)`.
 -/
 instance isSepClosed_maximalIdeal_residueField (S : Type*) [CommRing S]
     [IsStrictlyHenselianLocalRing S] :
@@ -135,8 +157,9 @@ section Etale
 
 variable {S T : Type*} [CommRing S] [IsStrictlyHenselianLocalRing S] [CommRing T] [Algebra S T]
 
-/-- Over a strictly henselian local ring `S`, every prime `𝔮` of an étale `S`-algebra `T` lying
-over `𝔪_S` is the preimage of `𝔪_S` under a unique `S`-algebra retraction `τ : T →ₐ[S] S`. -/
+/-- Over a strictly henselian local ring {lean}`S`, every prime {lean}`𝔮` of an étale
+{lean}`S`-algebra {lean}`T` lying over $`\mathfrak{m}_S` is the preimage of $`\mathfrak{m}_S` under
+a unique {lean}`S`-algebra retraction $`\tau` of type {lean}`T →ₐ[S] S`. -/
 @[stacks 04GG "(1) ⇒ (8), strictly henselian form"]
 theorem existsUnique_algHom_comap_maximalIdeal_of_etale [Algebra.Etale S T] (𝔮 : Ideal T)
     [𝔮.IsPrime] (h𝔮 : 𝔮.comap (algebraMap S T) = maximalIdeal S) :
@@ -146,13 +169,14 @@ theorem existsUnique_algHom_comap_maximalIdeal_of_etale [Algebra.Etale S T] (�
 
 end Etale
 
-/-- **Strictly henselian local rings.** For a local ring `S`, the class, the pair "henselian with
-separably closed residue field", and unique retractions of étale neighbourhoods of the closed
-point are equivalent: every étale `S`-algebra `T` with a prime `𝔮` over the maximal ideal has a
-unique `S`-algebra map `τ : T → S` with `τ⁻¹(𝔪) = 𝔮`. Stacks, Lemma 10.153.3 (04GG), (8), where
-`κ(𝔮) = κ` holds because the residue field is separably closed; conversely a retraction of the
-finite étale local algebra `S[X]/(g)` of a lifted separable irreducible polynomial gives a root of
-it in `κ`. -/
+/-- *Strictly henselian local rings.* For a local ring {lean}`S`, the class, the pair "henselian
+with separably closed residue field", and unique retractions of étale neighbourhoods of the closed
+point are equivalent: every étale {lean}`S`-algebra $`T` with a prime $`\mathfrak{q}` over the
+maximal ideal has a unique {lean}`S`-algebra map $`\tau : T \to S` with
+$`\tau^{-1}(\mathfrak{m}) = \mathfrak{q}`. Stacks, Lemma 10.153.3 (04GG), (8), where
+$`\kappa(\mathfrak{q}) = \kappa` holds because the residue field is separably closed; conversely a
+retraction of the finite étale local algebra $`S[X]/(g)` of a lifted separable irreducible
+polynomial gives a root of it in $`\kappa`. -/
 @[stacks 04GG "(1) iff (8), strictly henselian form"]
 theorem tfae (S : Type u) [CommRing S] [_root_.IsLocalRing S] :
     List.TFAE
@@ -195,8 +219,8 @@ instance isFiniteEtaleSplit (R : Type u) [CommRing R] [IsStrictlyHenselianLocalR
     have ⟨φ, _⟩ := (HenselianLocalRing.comp_bijective (R := R) (S := T)).2 ψ
     ⟨φ⟩
 
-/-- **Integral local extensions of strictly henselian local rings.** Any local ring `S` integral
-over a strictly henselian local ring `R` is strictly henselian. -/
+/-- *Integral local extensions of strictly henselian local rings.* Any local ring {lean}`S` integral
+over a strictly henselian local ring {lean}`R` is strictly henselian. -/
 @[stacks 04GH "(2)"]
 theorem of_isIntegral (R S : Type*) [CommRing R] [CommRing S] [Algebra R S]
     [IsStrictlyHenselianLocalRing R] [_root_.IsLocalRing S] [Algebra.IsIntegral R S] :
@@ -273,7 +297,7 @@ end Ideal
 
 namespace RingEquiv
 
-/-- A ring isomorphism transports `TauCeti.IsStrictlyHenselianLocalRing`. -/
+/-- A ring isomorphism transports {name}`TauCeti.IsStrictlyHenselianLocalRing`. -/
 protected theorem isStrictlyHenselianLocalRing {R S : Type*} [CommRing R]
     [TauCeti.IsStrictlyHenselianLocalRing R] [CommRing S] (e : R ≃+* S) :
     TauCeti.IsStrictlyHenselianLocalRing S :=

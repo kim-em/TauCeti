@@ -14,56 +14,63 @@ import TauCeti.Algebra.GroupWithZero.Units.Basic
 import TauCeti.FieldTheory.Finite.Card
 import TauCeti.GroupTheory.OrderOfElement.Basic
 import TauCeti.RingTheory.LocalRing.Basic
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # The Teichmüller lift of a Henselian local ring with finite residue field
 
-Let `R` be a Henselian local ring whose residue field `k` is finite, of cardinality `q`. Reduction
-`Rˣ → kˣ` identifies the `(q - 1)`-st roots of unity on both sides, because `q - 1` is a
-unit in `R`. Since every unit of `k` is a `(q - 1)`-st root of unity, the inverse equivalence gives
-the *Teichmüller lift* `teichmuller R : kˣ →* Rˣ`.
+Let $`R` be a Henselian local ring whose residue field $`k` is finite, of cardinality $`q`.
+Reduction $`R^x \to k^x` identifies the $`(q - 1)`-st roots of unity on both sides, because $`q - 1`
+is a unit in $`R`. Since every unit of $`k` is a $`(q - 1)`-st root of unity, the inverse
+equivalence gives the _Teichmüller lift_ $`\operatorname{teichmuller}(R)`, a monoid homomorphism
+from $`k^\times` to $`R^\times`.
 
 Thus this construction reuses the general Henselian roots-of-unity equivalence. Its public
-characterization says that the lift of `x` is the unique `(q - 1)`-st root of unity reducing to
-`x`; in particular its image is exactly `μ_{q-1}(R)`, and it is the *only* multiplicative section
-of reduction.
+characterization says that the lift of $`x` is the unique $`(q - 1)`-st root of unity reducing to
+$`x`; in particular its image is exactly $`\mu_{q-1}(R)`, and it is the _only_ multiplicative
+section of reduction.
 
-Adding `0`, the values of the lift are exactly the roots of `X ^ q - X` in `R`, and these form a set
-of representatives of `k`: reduction maps them bijectively onto `k`.
+Adding $`0`, the values of the lift are exactly the roots of $`X^q - X` in $`R`, and these form a
+set of representatives of $`k`: reduction maps them bijectively onto $`k`.
 
-Since the lift is a section of reduction, `Rˣ` is the internal direct product of `μ_{q-1}(R)`
-and the kernel `1 + 𝔪` of reduction on units, the *principal units*: this is the Teichmüller
-splitting `Rˣ ≃* μ_{q-1}(R) × (1 + 𝔪)`, whose inverse is multiplication.
+Since the lift is a section of reduction, $`R^x` is the internal direct product of $`\mu_{q-1}(R)`
+and the kernel $`1 + \mathfrak{m}` of reduction on units, the _principal units_: this is the
+Teichmüller splitting $`R^\times \simeq_{*} \mu_{q-1}(R) \times (1 + \mathfrak{m})`, whose inverse
+is multiplication.
 
-A ring `R` that is moreover integrally closed in an `R`-algebra `A` has the same `(q - 1)`-st
-roots of unity as `A`, since roots of unity are integral. This gives the corresponding
-identification `μ_{q-1}(A) ≃* kˣ`; the case of a fraction ring of `R` is the one used for local
-fields.
+A ring $`R` that is moreover integrally closed in an $`R`-algebra $`A` has the same $`(q - 1)`-st
+roots of unity as $`A`, since roots of unity are integral. This gives the corresponding
+identification $`\mu_{q-1}(A) \simeq_{*} k^\times`; the case of a fraction ring of $`R` is the one
+used for local fields.
 
 ## Main results
 
-* `TauCeti.teichmuller`: the Teichmüller lift `kˣ →* Rˣ`.
-* `TauCeti.teichmuller_eq_iff`: the characterization of its values.
-* `TauCeti.eq_teichmuller`: it is the only multiplicative section of reduction.
-* `TauCeti.range_teichmuller`: its image is exactly `μ_{q-1}(R)`.
-* `TauCeti.teichmuller_neg_one`: for odd `q` it sends `-1` to `-1`.
-* `TauCeti.pow_card_residueField_eq_self_iff`: the roots of `X ^ q - X` in `R` are `0` and the
-  values of the lift.
-* `TauCeti.bijOn_residue_setOf_pow_card_residueField_eq_self`: these roots form a set of
+* {forward}`TauCeti.teichmuller`: the Teichmüller lift a monoid homomorphism from $`k^\times` to
+  $`R^\times`.
+* {forward}`TauCeti.teichmuller_eq_iff`: the characterization of its values.
+* {forward}`TauCeti.eq_teichmuller`: it is the only multiplicative section of reduction.
+* {forward}`TauCeti.range_teichmuller`: its image is exactly $`\mu_{q-1}(R)`.
+* {forward}`TauCeti.teichmuller_neg_one`: for odd $`q` it sends $`-1` to $`-1`.
+* {forward}`TauCeti.pow_card_residueField_eq_self_iff`: the roots of $`X^q - X` in $`R` are $`0` and
+  the values of the lift.
+* {forward}`TauCeti.bijOn_residue_setOf_pow_card_residueField_eq_self`: these roots form a set of
   representatives of the residue field (Prestel–Roquette, Lemma 3.5).
-* `TauCeti.unitsMap_teichmuller`: it is natural along local homomorphisms.
-* `TauCeti.rootsOfUnityMulEquivUnitsResidueField`: reduction is an isomorphism `μ_{q-1}(R) ≃* kˣ`.
-* `TauCeti.isComplement'_rootsOfUnity_ker_unitsMap_residue`,
-  `TauCeti.unitsMulEquivRootsOfUnityProdKerResidue`: the Teichmüller splitting
-  `Rˣ ≃* μ_{q-1}(R) × (1 + 𝔪)`.
-* `TauCeti.rootsOfUnityAlgebraMulEquivUnitsResidueField`: if `R` is integrally closed in an
-  `R`-algebra `A`, then `μ_{q-1}(A) ≃* kˣ`.
+* {forward}`TauCeti.unitsMap_teichmuller`: it is natural along local homomorphisms.
+* {forward}`TauCeti.rootsOfUnityMulEquivUnitsResidueField`: reduction is an isomorphism
+  $`\mu_{q-1}(R) \simeq_{*} k^\times`.
+* {forward}`TauCeti.isComplement'_rootsOfUnity_ker_unitsMap_residue`,
+  {forward}`TauCeti.unitsMulEquivRootsOfUnityProdKerResidue`: the Teichmüller splitting
+  $`R^\times \simeq_{*} \mu_{q-1}(R) \times (1 + \mathfrak{m})`.
+* {forward}`TauCeti.rootsOfUnityAlgebraMulEquivUnitsResidueField`: if $`R` is integrally closed in
+  an $`R`-algebra $`A`, then $`\mu_{q-1}(A) \simeq_{*} k^\times`.
 
 ## References
 
-* J.-P. Serre, *Corps Locaux*, II §4.
-* J. Neukirch, *Algebraic Number Theory*, II §5.
-* A. Prestel, P. Roquette, *Formally p-adic fields*, Lecture Notes in Mathematics 1050, Springer,
+* J.-P. Serre, _Corps Locaux_, II §4.
+* J. Neukirch, _Algebraic Number Theory_, II §5.
+* A. Prestel, P. Roquette, _Formally p-adic fields_, Lecture Notes in Mathematics 1050, Springer,
   1984, Lemma 3.5.
 -/
 
@@ -77,7 +84,7 @@ namespace TauCeti
 
 variable (R : Type*) [CommRing R] [HenselianLocalRing R] [Finite (ResidueField R)]
 
-/-- A finite field has at least two elements, so the exponent `q - 1` is nonzero. -/
+/-- A finite field has at least two elements, so the exponent $`q - 1` is nonzero. -/
 theorem card_residueField_sub_one_ne_zero : Nat.card (ResidueField R) - 1 ≠ 0 :=
   Nat.sub_ne_zero_of_lt Finite.one_lt_card
 
@@ -87,7 +94,7 @@ private theorem isUnit_card_residueField_sub_one :
     TauCeti.natCast_natCard_sub_one_eq_neg_one, neg_ne_zero]
   exact one_ne_zero
 
-/-- Reduction identifies the `(q - 1)`-st roots of unity of `R` with the units of its residue
+/-- Reduction identifies the $`(q - 1)`-st roots of unity of {lean}`R` with the units of its residue
 field. -/
 noncomputable def rootsOfUnityMulEquivUnitsResidueField :
     rootsOfUnity (Nat.card (ResidueField R) - 1) R ≃* (ResidueField R)ˣ :=
@@ -100,28 +107,28 @@ noncomputable def rootsOfUnityMulEquivUnitsResidueField :
   rw [rootsOfUnityMulEquivUnitsResidueField, MulEquiv.trans_apply, rootsOfUnityEquivUnits_apply]
   exact coe_rootsOfUnityEquivResidueField _ u
 
-/-- The **Teichmüller lift** of a Henselian local ring `R` with finite residue field `k` of
-cardinality `q`: the multiplicative section of reduction that sends `x` to the unique
-`(q - 1)`-st root of unity above `x`. -/
+/-- The *Teichmüller lift* of a Henselian local ring {lean}`R` with finite residue field $`k` of
+cardinality $`q`: the multiplicative section of reduction that sends $`x` to the unique
+$`(q - 1)`-st root of unity above $`x`. -/
 noncomputable def teichmuller : (ResidueField R)ˣ →* Rˣ :=
   (rootsOfUnity (Nat.card (ResidueField R) - 1) R).subtype.comp
     (rootsOfUnityMulEquivUnitsResidueField R).symm.toMonoidHom
 
-/-- The Teichmüller lift is the inverse of the roots-of-unity equivalence, read in `Rˣ`. This
-unfolds the definition of `teichmuller`; stating it once lets the proofs below work with the
+/-- The Teichmüller lift is the inverse of the roots-of-unity equivalence, read in $`R^x`. This
+unfolds the definition of {name}`teichmuller`; stating it once lets the proofs below work with the
 equivalence. -/
 @[simp] theorem rootsOfUnityMulEquivUnitsResidueField_symm_apply (x : (ResidueField R)ˣ) :
     ((rootsOfUnityMulEquivUnitsResidueField R).symm x : Rˣ) = teichmuller R x := by
   rw [teichmuller, MonoidHom.comp_apply, MulEquiv.coe_toMonoidHom, Subgroup.subtype_apply]
 
-/-- The Teichmüller lift takes its values in the `(q - 1)`-st roots of unity. -/
+/-- The Teichmüller lift takes its values in the $`(q - 1)`-st roots of unity. -/
 theorem teichmuller_pow_card_sub_one (x : (ResidueField R)ˣ) :
     teichmuller R x ^ (Nat.card (ResidueField R) - 1) = 1 := by
   rw [← rootsOfUnityMulEquivUnitsResidueField_symm_apply]
   exact (mem_rootsOfUnity _ _).1 ((rootsOfUnityMulEquivUnitsResidueField R).symm x).property
 
 /-- The simplifier-normalized form of the torsion property of the Teichmüller lift, stated with
-`Fintype.card` rather than `Nat.card`. -/
+{name}`Fintype.card` rather than {name}`Nat.card`. -/
 @[simp] theorem teichmuller_pow_fintype_card_sub_one (x : (ResidueField R)ˣ) :
     teichmuller R x ^ (@Fintype.card (ResidueField R) (Fintype.ofFinite _) - 1) = 1 := by
   rw [← @Nat.card_eq_fintype_card (ResidueField R) (Fintype.ofFinite _)]
@@ -138,8 +145,8 @@ theorem teichmuller_pow_card_sub_one (x : (ResidueField R)ˣ) :
     Units.map (residue R : R →* ResidueField R) (teichmuller R x) = x :=
   Units.ext (residue_teichmuller R x)
 
-/-- The Teichmüller lift of `x` is the unique root of unity of order dividing `q - 1` above
-`x`. -/
+/-- The Teichmüller lift of {lean}`x` is the unique root of unity of order dividing $`q - 1` above
+{lean}`x`. -/
 theorem teichmuller_eq_iff {x : (ResidueField R)ˣ} {u : Rˣ} :
     teichmuller R x = u ↔
       u ^ (Nat.card (ResidueField R) - 1) = 1 ∧ residue R (u : R) = x := by
@@ -160,14 +167,14 @@ theorem teichmuller_injective : Function.Injective (teichmuller R) := fun x y h 
   simpa using congrArg (Units.map (residue R : R →* ResidueField R)) h
 
 /-- The Teichmüller lift is the only multiplicative section of reduction. No torsion assumption on
-the section is needed: a monoid hom out of `kˣ`, a group of order `q - 1`, automatically takes
-`(q - 1)`-st roots of unity as values. -/
+the section is needed: a monoid hom out of $`k^x`, a group of order $`q - 1`, automatically takes
+$`(q - 1)`-st roots of unity as values. -/
 theorem eq_teichmuller (s : (ResidueField R)ˣ →* Rˣ) (hsec : ∀ x, residue R (s x : R) = x) :
     s = teichmuller R :=
   MonoidHom.ext fun x ↦ ((teichmuller_eq_iff R).2
     ⟨by rw [← map_pow, ← Nat.card_units, pow_card_eq_one', map_one], hsec x⟩).symm
 
-/-- The image of the Teichmüller lift is `μ_{q-1}(R)`. -/
+/-- The image of the Teichmüller lift is $`\mu_{q-1}(R)`. -/
 theorem range_teichmuller :
     (teichmuller R).range = rootsOfUnity (Nat.card (ResidueField R) - 1) R := by
   ext u
@@ -178,9 +185,10 @@ theorem range_teichmuller :
   · rw [← rootsOfUnityMulEquivUnitsResidueField_symm_apply, MulEquiv.symm_apply_apply]
 
 omit [Finite (ResidueField R)] in
-/-- A Henselian local ring with finite residue field of cardinality `q` has exactly `q - 1` roots
-of unity of order dividing `q - 1`. For an infinite residue field both sides are `0` (the
-`Nat.card` of an infinite type), since `rootsOfUnity 0 R` is all of `Rˣ`, which is infinite. -/
+/-- A Henselian local ring with finite residue field of cardinality $`q` has exactly $`q - 1` roots
+of unity of order dividing $`q - 1`. For an infinite residue field both sides are $`0` (the
+{name}`Nat.card` of an infinite type), since {lean}`rootsOfUnity 0 R` is all of $`R^x`, which is
+infinite. -/
 theorem card_rootsOfUnity :
     Nat.card (rootsOfUnity (Nat.card (ResidueField R) - 1) R) =
       Nat.card (ResidueField R) - 1 := by
@@ -193,16 +201,16 @@ theorem card_rootsOfUnity :
       Subgroup.card_top]
     exact Nat.card_eq_zero_of_infinite
 
-/-- For odd `q`, the Teichmüller lift of `-1` is `-1`. (For even `q` the residue `-1` is `1`,
-whose lift is `1`.) -/
+/-- For odd $`q`, the Teichmüller lift of $`-1` is $`-1`. (For even $`q` the residue $`-1` is $`1`,
+whose lift is $`1`.) -/
 @[simp]
 theorem teichmuller_neg_one (hq : Odd (Nat.card (ResidueField R))) :
     teichmuller R (-1) = -1 :=
   (teichmuller_eq_iff R).2 ⟨(Nat.Odd.sub_odd hq odd_one).neg_one_pow, by simp⟩
 
-/-! ### The roots of `X ^ q - X` -/
+/-! ### The roots of $`X^q - X` -/
 
-/-- The roots of `X ^ q - X` in `R`, for `q` the order of the residue field, are `0` and the
+/-- The roots of $`X^q - X` in {lean}`R`, for $`q` the order of the residue field, are $`0` and the
 values of the Teichmüller lift. -/
 theorem pow_card_residueField_eq_self_iff {x : R} :
     x ^ Nat.card (ResidueField R) = x ↔ x = 0 ∨ ∃ a, (teichmuller R a : R) = x := by
@@ -217,23 +225,23 @@ theorem pow_card_residueField_eq_self_iff {x : R} :
   · rintro ⟨a, rfl⟩
     rw [← Units.val_pow_eq_pow_val, teichmuller_pow_card_sub_one, Units.val_one]
 
-/-- The Teichmüller lift takes its values among the roots of `X ^ q - X`. -/
+/-- The Teichmüller lift takes its values among the roots of $`X^q - X`. -/
 theorem teichmuller_pow_card (x : (ResidueField R)ˣ) :
     (teichmuller R x : R) ^ Nat.card (ResidueField R) = teichmuller R x :=
   (pow_card_residueField_eq_self_iff R).2 (.inr ⟨x, rfl⟩)
 
-/-- The simplifier-normalized form of `teichmuller_pow_card`, stated with `Fintype.card` rather
-than `Nat.card`. -/
+/-- The simplifier-normalized form of {name}`teichmuller_pow_card`, stated with {name}`Fintype.card`
+rather than {name}`Nat.card`. -/
 @[simp] theorem teichmuller_pow_fintype_card (x : (ResidueField R)ˣ) :
     (teichmuller R x : R) ^ @Fintype.card (ResidueField R) (Fintype.ofFinite _) =
       teichmuller R x := by
   rw [← @Nat.card_eq_fintype_card (ResidueField R) (Fintype.ofFinite _)]
   exact teichmuller_pow_card R x
 
-/-- **Teichmüller representatives.** The roots of `X ^ q - X` in `R`, for `q` the order of the
+/-- *Teichmüller representatives.* The roots of $`X^q - X` in {lean}`R`, for $`q` the order of the
 residue field, form a set of representatives of the residue field: reduction maps them
 bijectively onto it. For a henselian p-valued field this is the first step of Prestel–Roquette,
-*Formally p-adic fields*, Lemma 3.5. -/
+_Formally p-adic fields_, Lemma 3.5. -/
 theorem bijOn_residue_setOf_pow_card_residueField_eq_self :
     Set.BijOn (residue R) {x : R | x ^ Nat.card (ResidueField R) = x} Set.univ := by
   refine ⟨Set.mapsTo_univ _ _, fun x hx y hy hxy ↦ ?_, fun a _ ↦ ?_⟩
@@ -256,9 +264,10 @@ section Naturality
 
 variable {R} {S : Type*} [CommRing S] [HenselianLocalRing S] [Finite (ResidueField S)]
 
-/-- **Naturality of the Teichmüller lift.** For a local homomorphism `f : R → S` of Henselian local
-rings with finite residue fields, `f` carries the Teichmüller lift in `R` of `x` to the
-Teichmüller lift in `S` of the image of `x` under the induced map of residue fields. -/
+/-- *Naturality of the Teichmüller lift.* For a local homomorphism $`f : R \to S` of Henselian local
+rings with finite residue fields, {lean}`f` carries the Teichmüller lift in {lean}`R` of {lean}`x`
+to the Teichmüller lift in {lean}`S` of the image of {lean}`x` under the induced map of residue
+fields. -/
 @[simp] theorem unitsMap_teichmuller (f : R →+* S) [IsLocalHom f] (x : (ResidueField R)ˣ) :
     Units.map (f : R →* S) (teichmuller R x) =
       teichmuller S (Units.map (ResidueField.map f : ResidueField R →* ResidueField S) x) := by
@@ -274,14 +283,14 @@ end Naturality
 
 /-! ### The Teichmüller splitting of the unit group
 
-The Teichmüller lift is a section of reduction `Rˣ → kˣ`, so `Rˣ` is the internal direct product
-of `μ_{q-1}(R)`, the image of the lift, and the kernel `1 + 𝔪` of reduction on units, the
-*principal units*. -/
+The Teichmüller lift is a section of reduction $`R^x \to k^x`, so $`R^x` is the internal direct
+product of $`\mu_{q-1}(R)`, the image of the lift, and the kernel $`1 + \mathfrak{m}` of reduction
+on units, the _principal units_. -/
 
 section Splitting
 
-/-- **The Teichmüller splitting**, as complementary subgroups: every unit of `R` is uniquely the
-product of a `(q - 1)`-st root of unity and a principal unit, that is a unit reducing to `1` in
+/-- *The Teichmüller splitting*, as complementary subgroups: every unit of {lean}`R` is uniquely the
+product of a $`(q - 1)`-st root of unity and a principal unit, that is a unit reducing to $`1` in
 the residue field. -/
 theorem isComplement'_rootsOfUnity_ker_unitsMap_residue :
     (rootsOfUnity (Nat.card (ResidueField R) - 1) R).IsComplement'
@@ -303,9 +312,10 @@ theorem isComplement'_rootsOfUnity_ker_unitsMap_residue :
         inv_mul_cancel]
     · rw [mul_inv_cancel_left]
 
-/-- **The Teichmüller splitting of the unit group**, `Rˣ ≃* μ_{q-1}(R) × (1 + 𝔪)`: a unit `u`
-goes to the Teichmüller representative `ω(ū)` of its residue class together with the principal
-unit `ω(ū)⁻¹ * u`, and the inverse is multiplication. -/
+/-- *The Teichmüller splitting of the unit group*,
+$`R^\times \simeq_{*} \mu_{q-1}(R) \times (1 + \mathfrak{m})`: a unit $`u` goes to the Teichmüller
+representative $`\omega(\bar{u})` of its residue class together with the principal unit
+$`\omega(\bar{u})^{-1} u`, and the inverse is multiplication. -/
 noncomputable def unitsMulEquivRootsOfUnityProdKerResidue :
     Rˣ ≃* rootsOfUnity (Nat.card (ResidueField R) - 1) R ×
       (Units.map (residue R : R →* ResidueField R)).ker :=
@@ -313,7 +323,8 @@ noncomputable def unitsMulEquivRootsOfUnityProdKerResidue :
     ((Subgroup.isComplement_iff_bijective _ _).mp
       (isComplement'_rootsOfUnity_ker_unitsMap_residue R))).symm
 
-/-- The inverse of the Teichmüller splitting is multiplication, `(ζ, v) ↦ ζ * v`. -/
+/-- The inverse of the Teichmüller splitting is multiplication, $`(\zeta, v) \mapsto \zeta \cdot v`.
+-/
 @[simp]
 theorem unitsMulEquivRootsOfUnityProdKerResidue_symm_apply
     (x : rootsOfUnity (Nat.card (ResidueField R) - 1) R ×
@@ -321,7 +332,7 @@ theorem unitsMulEquivRootsOfUnityProdKerResidue_symm_apply
     (unitsMulEquivRootsOfUnityProdKerResidue R).symm x = x.1 * x.2 :=
   (rfl)
 
-/-- The root-of-unity component of a unit `u` is the Teichmüller representative of its residue
+/-- The root-of-unity component of a unit {lean}`u` is the Teichmüller representative of its residue
 class. -/
 @[simp]
 theorem coe_unitsMulEquivRootsOfUnityProdKerResidue_apply_fst (u : Rˣ) :
@@ -337,8 +348,8 @@ theorem coe_unitsMulEquivRootsOfUnityProdKerResidue_apply_fst (u : Rˣ) :
     mul_one] at h'
   exact congrArg Units.val h'
 
-/-- The principal-unit component of a unit `u` is `u` divided by the Teichmüller representative
-of its residue class. -/
+/-- The principal-unit component of a unit {lean}`u` is {lean}`u` divided by the Teichmüller
+representative of its residue class. -/
 @[simp]
 theorem coe_unitsMulEquivRootsOfUnityProdKerResidue_apply_snd (u : Rˣ) :
     ((unitsMulEquivRootsOfUnityProdKerResidue R u).2 : Rˣ) =
@@ -354,9 +365,9 @@ section IsIntegrallyClosedIn
 
 variable (A : Type*) [CommRing A] [Algebra R A] [IsIntegrallyClosedIn R A]
 
-/-- If `R` is integrally closed in an `R`-algebra `A`, reduction identifies `μ_{q-1}(A)` with
-the unit group of the residue field: the roots of unity of `A` are integral over `R`, hence
-already lie in `R`. -/
+/-- If {lean}`R` is integrally closed in an {lean}`R`-algebra {lean}`A`, reduction identifies
+$`\mu_{q-1}(A)` with the unit group of the residue field: the roots of unity of {lean}`A` are
+integral over {lean}`R`, hence already lie in {lean}`R`. -/
 noncomputable def rootsOfUnityAlgebraMulEquivUnitsResidueField :
     rootsOfUnity (Nat.card (ResidueField R) - 1) A ≃* (ResidueField R)ˣ :=
   haveI : NeZero (Nat.card (ResidueField R) - 1) := ⟨card_residueField_sub_one_ne_zero R⟩
@@ -369,16 +380,16 @@ noncomputable def rootsOfUnityAlgebraMulEquivUnitsResidueField :
   have : NeZero (Nat.card (ResidueField R) - 1) := ⟨card_residueField_sub_one_ne_zero R⟩
   simp [rootsOfUnityAlgebraMulEquivUnitsResidueField]
 
-/-- The forward direction of the equivalence, read in `A`: the Teichmüller lift of the value at a
-root of unity `u` of `A` is `u` itself. -/
+/-- The forward direction of the equivalence, read in {lean}`A`: the Teichmüller lift of the value
+at a root of unity {lean}`u` of {lean}`A` is {lean}`u` itself. -/
 @[simp] theorem algebraMap_teichmuller_rootsOfUnityAlgebraMulEquivUnitsResidueField
     (u : rootsOfUnity (Nat.card (ResidueField R) - 1) A) :
     algebraMap R A (teichmuller R (rootsOfUnityAlgebraMulEquivUnitsResidueField R A u) : R) =
       ((u : Aˣ) : A) := by
   rw [← rootsOfUnityAlgebraMulEquivUnitsResidueField_symm_apply, MulEquiv.symm_apply_apply]
 
-/-- The value of the equivalence at a root of unity `u` of `A` is the reduction of the element of
-`R` that `u` comes from. -/
+/-- The value of the equivalence at a root of unity {lean}`u` of {lean}`A` is the reduction of the
+element of {lean}`R` that {lean}`u` comes from. -/
 theorem coe_rootsOfUnityAlgebraMulEquivUnitsResidueField
     (u : rootsOfUnity (Nat.card (ResidueField R) - 1) A) {y : R}
     (hy : algebraMap R A y = ((u : Aˣ) : A)) :

@@ -8,34 +8,39 @@ module
 public import TauCeti.RingTheory.Henselian.IndEtale
 public import TauCeti.RingTheory.Henselization.IndEtale
 public import TauCeti.RingTheory.Henselization.Map
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Recognising the henselization of a pair
 
-The henselization `(Rʰ, Iʰ)` of a pair `(R, I)` is ind-étale over `R`
-(`TauCeti.Henselization.indEtale`), has the same closed fibre `R ⧸ I`
-(`TauCeti.Henselization.quotient_bijective`) and is Henselian
-(`TauCeti.Henselization.henselian`). This file shows that these three properties characterise it:
-if `S` is an ind-étale `R`-algebra such that `R ⧸ I → S ⧸ IS` is bijective and `(S, IS)` is
-Henselian, then the `R`-algebra map `Rʰ → S` of the universal property is an isomorphism. Flatness
-of `S` is automatic for an ind-étale algebra and is not a hypothesis.
+The henselization $`(R^h, I^h)` of a pair $`(R, I)` is ind-étale over $`R`
+({name}`TauCeti.Henselization.indEtale`), has the same closed fibre $`R / I`
+({name}`TauCeti.Henselization.quotient_bijective`) and is Henselian
+({name}`TauCeti.Henselization.henselian`). This file shows that these three properties characterise
+it: if $`S` is an ind-étale $`R`-algebra such that $`R / I \to S / IS` is bijective and $`(S, IS)`
+is Henselian, then the $`R`-algebra map $`R^h \to S` of the universal property is an isomorphism.
+Flatness of $`S` is automatic for an ind-étale algebra and is not a hypothesis.
 
-The inverse `S → Rʰ` is the lift, through the Henselian pair `(Rʰ, Iʰ)`, of the map
-`S → S ⧸ IS ≅ R ⧸ I → Rʰ ⧸ Iʰ`; such lifts exist and are unique for ind-étale algebras
-(`TauCeti.HenselianRing.comp_bijective_of_indEtale`). The two composites are the identity by
+The inverse $`S \to R^h` is the lift, through the Henselian pair $`(R^h, I^h)`, of the map
+$`S \to S / IS \cong R / I \to R^h / I^h`; such lifts exist and are unique for ind-étale algebras
+({name}`TauCeti.HenselianRing.comp_bijective_of_indEtale`). The two composites are the identity by
 uniqueness of lifts on either side.
 
 As a consequence, henselization is insensitive to ind-étale extensions with the same closed
-fibre: the henselization of `(S, IS)` is the henselization of `(R, I)`. For example, the
-henselization of `ℤ_(5)` at `5` is the henselization of `(ℤ, (5))`.
+fibre: the henselization of $`(S, IS)` is the henselization of $`(R, I)`. For example, the
+henselization of $`\mathbb{Z}_5` at $`5` is the henselization of $`(\mathbb{Z}, (5))`.
 
 ## Main results
 
-* `TauCeti.Henselization.bijective_lift_of_indEtale`: for an ind-étale `R`-algebra `S` which is
-  Henselian along `IS` and has `R ⧸ I → S ⧸ IS` bijective, the map `Rʰ → S` is bijective.
-* `TauCeti.Henselization.algEquivOfIndEtale`: the resulting `R`-algebra isomorphism `Rʰ ≃ S`.
-* `TauCeti.Henselization.mapAlgEquivOfIndEtale`: for an ind-étale `R`-algebra `S` with
-  `R ⧸ I → S ⧸ IS` bijective, the henselization of `(R, I)` is the henselization of `(S, IS)`.
+* {forward}`TauCeti.Henselization.bijective_lift_of_indEtale`: for an ind-étale $`R`-algebra $`S`
+  which is Henselian along $`IS` and has $`R / I \to S / IS` bijective, the map $`R^h \to S` is
+  bijective.
+* {forward}`TauCeti.Henselization.algEquivOfIndEtale`: the resulting $`R`-algebra isomorphism
+  $`R^h \simeq S`.
+* {forward}`TauCeti.Henselization.mapAlgEquivOfIndEtale`: for an ind-étale $`R`-algebra $`S` with
+  $`R / I \to S / IS` bijective, the henselization of $`(R, I)` is the henselization of $`(S, IS)`.
 
 ## References
 
@@ -56,9 +61,9 @@ section Henselian
 variable {R : Type u} [CommRing R] (I : Ideal R) (S : Type u) [CommRing S] [Algebra R S]
   [Algebra.IndEtale R S] [HenselianRing S (I.map (algebraMap R S))]
 
-/-- **Recognition of the henselization.** Let `S` be an ind-étale `R`-algebra such that
-`(S, IS)` is a Henselian pair and `R ⧸ I → S ⧸ IS` is bijective. Then the `R`-algebra map from
-the henselization of `(R, I)` to `S` given by the universal property is bijective. -/
+/-- *Recognition of the henselization.* Let {lean}`S` be an ind-étale {lean}`R`-algebra such that
+$`(S, IS)` is a Henselian pair and $`R / I \to S / IS` is bijective. Then the {lean}`R`-algebra map
+from the henselization of $`(R, I)` to {lean}`S` given by the universal property is bijective. -/
 theorem bijective_lift_of_indEtale (h : Function.Bijective (reducedMap I S)) :
     Function.Bijective (lift (I := I) (J := I.map (algebraMap R S)) le_rfl) := by
   set J := I.map (algebraMap R S)
@@ -85,15 +90,15 @@ theorem bijective_lift_of_indEtale (h : Function.Bijective (reducedMap I S)) :
   rw [AlgHom.comp_apply, AlgHom.comp_apply, hs, ← AlgHom.comp_apply l, ← AlgHom.comp_assoc, hlq]
   simp
 
-/-- **Recognition of the henselization.** The henselization of `(R, I)` is isomorphic, as an
-`R`-algebra, to any ind-étale `R`-algebra `S` such that `(S, IS)` is a Henselian pair and
-`R ⧸ I → S ⧸ IS` is bijective. The isomorphism is the map of the universal property
-(`coe_algEquivOfIndEtale`). -/
+/-- *Recognition of the henselization.* The henselization of $`(R, I)` is isomorphic, as an
+{lean}`R`-algebra, to any ind-étale {lean}`R`-algebra {lean}`S` such that $`(S, IS)` is a Henselian
+pair and $`R / I \to S / IS` is bijective. The isomorphism is the map of the universal property
+({forward}`coe_algEquivOfIndEtale`). -/
 noncomputable def algEquivOfIndEtale (h : Function.Bijective (reducedMap I S)) :
     algebra I ≃ₐ[R] S :=
   AlgEquiv.ofBijective _ (bijective_lift_of_indEtale I S h)
 
-/-- The recognition isomorphism is the map `lift` of the universal property. -/
+/-- The recognition isomorphism is the map {name}`lift` of the universal property. -/
 @[simp]
 theorem coe_algEquivOfIndEtale (h : Function.Bijective (reducedMap I S)) :
     ⇑(algEquivOfIndEtale I S h) = lift (I := I) (J := I.map (algebraMap R S)) le_rfl :=
@@ -107,10 +112,11 @@ variable {R : Type u} [CommRing R] (I : Ideal R) (S : Type u) [CommRing S] [Alge
   [Algebra.IndEtale R S] [Algebra R (algebra (I.map (algebraMap R S)))]
   [IsScalarTower R S (algebra (I.map (algebraMap R S)))]
 
-/-- **Henselization is insensitive to ind-étale extensions with the same closed fibre.** If `S` is
-an ind-étale `R`-algebra such that `R ⧸ I → S ⧸ IS` is bijective, then the henselization of
-`(R, I)` is isomorphic, as an `R`-algebra, to the henselization of `(S, IS)`. The isomorphism is the
-map of henselizations induced by `R → S` (`coe_mapAlgEquivOfIndEtale`). -/
+/-- *Henselization is insensitive to ind-étale extensions with the same closed fibre.* If {lean}`S`
+is an ind-étale {lean}`R`-algebra such that $`R / I \to S / IS` is bijective, then the henselization
+of $`(R, I)` is isomorphic, as an {lean}`R`-algebra, to the henselization of $`(S, IS)`. The
+isomorphism is the map of henselizations induced by $`R \to S`
+({forward}`coe_mapAlgEquivOfIndEtale`). -/
 noncomputable def mapAlgEquivOfIndEtale (h : Function.Bijective (reducedMap I S)) :
     algebra I ≃ₐ[R] algebra (I.map (algebraMap R S)) :=
   have hI : (I.map (algebraMap R S)).map (algebraMap S (algebra (I.map (algebraMap R S)))) =
@@ -121,7 +127,8 @@ noncomputable def mapAlgEquivOfIndEtale (h : Function.Bijective (reducedMap I S)
     hI ▸ henselian (I.map (algebraMap R S))
   algEquivOfIndEtale I _ (reducedMap_bijective_of_tower I S _ h (quotient_bijective _))
 
-/-- The isomorphism `mapAlgEquivOfIndEtale` is the map of henselizations induced by `R → S`. -/
+/-- The isomorphism {name}`mapAlgEquivOfIndEtale` is the map of henselizations induced by
+$`R \to S`. -/
 @[simp]
 theorem coe_mapAlgEquivOfIndEtale (h : Function.Bijective (reducedMap I S)) :
     ⇑(mapAlgEquivOfIndEtale I S h) = map (algebraMap R S) le_rfl :=

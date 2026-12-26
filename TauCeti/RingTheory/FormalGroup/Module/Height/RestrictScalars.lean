@@ -12,6 +12,8 @@ import TauCeti.NumberTheory.RamificationInertia.Tower
 import TauCeti.RingTheory.DiscreteValuationRing.Basic
 import TauCeti.RingTheory.RamificationInertia.DiscreteValuationRing
 
+set_option doc.verso true
+
 /-!
 # Restriction of scalars and formal-module height
 
@@ -84,7 +86,7 @@ theorem height_eq_formalGroup_height [Algebra ℤ_[p] R] (ρ : FormalModule ℤ_
     ρ.act_natCast, F.map_nsmulSeries, FormalGroup.height_eq_log_order_nsmulSeries]
 
 /-- The ordinary p-height of the special fibre of the underlying formal group is the rank of
-`O` over the p-adic integers times the formal-module height. -/
+{lean}`O` over the p-adic integers times the formal-module height. -/
 theorem formalGroup_height_eq_finrank_mul_height [Algebra ℤ_[p] O] [Module.Finite ℤ_[p] O]
     (ρ : FormalModule O F) :
     (F.map (residue R)).height p = Module.finrank ℤ_[p] O * ρ.height := by

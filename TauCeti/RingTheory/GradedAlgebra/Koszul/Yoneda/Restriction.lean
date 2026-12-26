@@ -11,6 +11,8 @@ public import TauCeti.RingTheory.GradedAlgebra.Koszul.Yoneda.Quadratic
 public import TauCeti.RingTheory.GradedAlgebra.Koszul.Yoneda.RightDual
 import TauCeti.Algebra.Module.GradedModule.Bottom
 
+set_option doc.verso true
+
 /-!
 # Restriction to quadratic relations
 

@@ -10,16 +10,22 @@ public import TauCeti.RingTheory.FormalGroup.Height.Basic
 public import TauCeti.RingTheory.FormalGroup.LubinTate.FormalModule
 import Mathlib.RingTheory.DedekindDomain.IntegralClosure
 import TauCeti.RingTheory.FormalGroup.Module.Height.RestrictScalars
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # The ordinary height of a Lubin–Tate formal group
 
-`IsLubinTateSeries.map_residue_formalGroup_height_eq_finrank` computes the ordinary height
-of the special fibre over a DVR finite over `ℤ_[p]`: it is the rank of the DVR over `ℤ_[p]`,
-by `IsLubinTateSeries.formalModule_height_eq_one` and
-`FormalModule.formalGroup_height_eq_finrank_mul_height`.
-`IsLubinTateSeries.map_residue_formalGroup_height_eq_finrank_integralClosure` identifies this
-rank with the extension degree over `ℚ_[p]` using `IsIntegralClosure.rank`.
+{forward (full := TauCeti.IsLubinTateSeries.map_residue_formalGroup_height_eq_finrank)}`IsLubinTateSeries.map_residue_formalGroup_height_eq_finrank`
+computes the ordinary height of the special fibre over a DVR finite over $`\mathbb{Z}_p`: it is the
+rank of the DVR over $`\mathbb{Z}_p`, by
+{name (full := TauCeti.IsLubinTateSeries.formalModule_height_eq_one)}`IsLubinTateSeries.formalModule_height_eq_one`
+and
+{name (full := TauCeti.FormalModule.formalGroup_height_eq_finrank_mul_height)}`FormalModule.formalGroup_height_eq_finrank_mul_height`.
+{forward (full := TauCeti.IsLubinTateSeries.map_residue_formalGroup_height_eq_finrank_integralClosure)}`IsLubinTateSeries.map_residue_formalGroup_height_eq_finrank_integralClosure`
+identifies this rank with the extension degree over $`\mathbb{Q}_p` using
+{name}`IsIntegralClosure.rank`.
 -/
 
 public section
@@ -30,9 +36,9 @@ namespace TauCeti.IsLubinTateSeries
 
 variable {p : ℕ} [Fact p.Prime]
 
-/-- The special fibre of a Lubin–Tate formal group over a DVR finite over `ℤ_[p]` has
-`FormalGroup.height` at `p` equal to the rank over `ℤ_[p]`. Here `π` is a uniformizer and the
-Lubin–Tate parameter is the residue-field cardinality. -/
+/-- The special fibre of a Lubin–Tate formal group over a DVR finite over $`\mathbb{Z}_p` has
+{name}`FormalGroup.height` at {lean}`p` equal to the rank over $`\mathbb{Z}_p`. Here {lean}`π` is a
+uniformizer and the Lubin–Tate parameter is the residue-field cardinality. -/
 theorem map_residue_formalGroup_height_eq_finrank {O : Type*} [CommRing O] [IsDomain O]
     [IsDiscreteValuationRing O] [Algebra ℤ_[p] O] [Module.Finite ℤ_[p] O]
     {π : O} {f : PowerSeries O} (hf : IsLubinTateSeries π (Nat.card (ResidueField O)) f)
@@ -42,7 +48,7 @@ theorem map_residue_formalGroup_height_eq_finrank {O : Type*} [CommRing O] [IsDo
     hf.formalModule_height_eq_one hπ, mul_one]
 
 /-- The special fibre of a Lubin–Tate formal group over the integers of a finite extension
-`K/ℚ_[p]` has `FormalGroup.height` at `p` equal to the extension degree. -/
+$`K/\mathbb{Q}_p` has {name}`FormalGroup.height` at {lean}`p` equal to the extension degree. -/
 theorem map_residue_formalGroup_height_eq_finrank_integralClosure {K : Type*} [Field K]
     [Algebra ℚ_[p] K] [FiniteDimensional ℚ_[p] K] [Algebra ℤ_[p] K]
     [IsScalarTower ℤ_[p] ℚ_[p] K]

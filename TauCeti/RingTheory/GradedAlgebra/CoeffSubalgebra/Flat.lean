@@ -9,18 +9,20 @@ public import TauCeti.RingTheory.GradedAlgebra.CoeffSubalgebra.Basic
 public import Mathlib.RingTheory.Flat.TorsionFree
 import Mathlib.Algebra.Polynomial.Monic
 
+set_option doc.verso true
+
 /-!
 # Flatness of coefficient subalgebras over the parameter ring
 
-A coefficient subalgebra of `B[t]` containing the parameter is flat over `k[t]` when `k` is
-a field. No domain hypothesis on `B` is needed: a nonzero scalar polynomial has invertible
-leading coefficient after mapping to `B`, so multiplication by it is injective. The
+A coefficient subalgebra of $`B[t]` containing the parameter is flat over $`k[t]` when $`k` is
+a field. No domain hypothesis on $`B` is needed: a nonzero scalar polynomial has invertible
+leading coefficient after mapping to $`B`, so multiplication by it is injective. The
 Dedekind-domain torsion-free criterion then gives flatness. This applies to Rees algebras
 of increasing multiplicative filtrations, including induced filtrations on subalgebras.
 
 ## References
 
-* D. Eisenbud, *Commutative Algebra with a View Toward Algebraic Geometry*, §15.8.
+* D. Eisenbud, _Commutative Algebra with a View Toward Algebraic Geometry_, §15.8.
 -/
 
 public section
@@ -32,7 +34,7 @@ namespace TauCeti.coeffSubalgebra
 variable {k B : Type*} [Field k] [Ring B] [Algebra k B]
   (M : ℕ → Submodule k B) [SetLike.GradedMonoid M] (h1 : (1 : B) ∈ M 1)
 
-/-- A coefficient subalgebra containing the parameter has no torsion over `k[t]`, even when
+/-- A coefficient subalgebra containing the parameter has no torsion over $`k[t]`, even when
 its coefficient algebra has zero divisors. -/
 theorem isTorsionFree :
     letI := algebra M h1

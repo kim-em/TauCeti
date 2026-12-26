@@ -27,12 +27,12 @@ every $`n > 1` coprime to $`p` (without assuming $`p` is prime); when $`p` is pr
 coprime formulations are equivalent.
 
 $`p`-typical curves form an additive subgroup {forward}`FormalGroup.pTypicalCurveSubgroup` of $`F`
-and $`p` of {name}`FormalGroup.Curve` of $`F`, stable under all Frobenius operators $`f_n`, under Verschiebung $`V_{p^k}` when $`p` is prime, under
-every elementary Cartier projector, under Cartier's homothety operators $`[r]`, and under base
-change and homomorphisms of formal group laws. Over a $`\mathbb{Q}`-algebra, $`\gamma` is
-$`p`-typical precisely when $`\log_F(\gamma(T))` has zero coefficients in every nonzero degree
-divisible by a prime $`q \ne p` (equivalently, when $`p` is prime, in every degree outside the
-powers $`p^n`).
+and $`p` of {name}`FormalGroup.Curve` of $`F`, stable under all Frobenius operators $`f_n`, under
+Verschiebung $`V_{p^k}` when $`p` is prime, under every elementary Cartier projector, under
+Cartier's homothety operators $`[r]`, and under base change and homomorphisms of formal group laws.
+Over a $`\mathbb{Q}`-algebra, $`\gamma` is $`p`-typical precisely when $`\log_F(\gamma(T))` has zero
+coefficients in every nonzero degree divisible by a prime $`q \ne p` (equivalently, when $`p` is
+prime, in every degree outside the powers $`p^n`).
 
 When every prime $`q \ne p` is invertible in $`R`, iterating the commuting elementary Cartier
 projectors $`1 - V_q [q]^{-1} f_q` from {name}`FormalGroup.cartierProjectorCurve` across primes

@@ -28,17 +28,18 @@ $`n \ge 1`, the recursion
 
   $`p m_n = \sum_{0 \le i < n} m_i v_{n - i}^{p^i}`.
 
-When $`p > 1`, the power series `f(X) = ∑ₙ mₙ X^(pⁿ)` ({forward}`TauCeti.hazewinkelLog`) is a strict
-formal coordinate, and $`F_v(X, Y) = f^{-1}(f(X) + f(Y))` ({forward}`TauCeti.hazewinkelFormalGroup`)
-is a commutative formal group law with logarithm $`f`. For $`K = \mathbb{Q}[v_1, v_2, \ldots]` and
-$`p` prime this is the formal group law of Brown–Peterson theory written in Hazewinkel's generators,
-rationally: `BP_* ⊗ ℚ = ℚ[v₁, v₂, …]` with logarithm `∑ mₙ X^(pⁿ)`. By Hazewinkel's functional
-equation lemma, applied through the second recursion below, the coefficients of $`F_v` then lie in
-$`\mathbb{Z}_p[v_1, v_2, \ldots]`.
+When $`p > 1`, the power series $`f(X) = \sum_n m_n X^{p^n}` ({forward}`TauCeti.hazewinkelLog`) is a
+strict formal coordinate, and $`F_v(X, Y) = f^{-1}(f(X) + f(Y))`
+({forward}`TauCeti.hazewinkelFormalGroup`) is a commutative formal group law with logarithm $`f`.
+For $`K = \mathbb{Q}[v_1, v_2, \ldots]` and $`p` prime this is the formal group law of
+Brown–Peterson theory written in Hazewinkel's generators, rationally:
+$`BP_* \otimes \mathbb{Q} = \mathbb{Q}[v_1, v_2, \ldots]` with logarithm $`\sum m_n X^{p^n}`. By
+Hazewinkel's functional equation lemma, applied through the second recursion below, the coefficients
+of $`F_v` then lie in $`\mathbb{Z}_p[v_1, v_2, \ldots]`.
 
 Unwinding the recursion, $`m_n` is the sum over all chains $`0 = s_0 < s_1 < \cdots < s_k = n` of
-`∏ⱼ v_(sⱼ - sⱼ₋₁)^(p^(sⱼ₋₁)) / pᵏ`. The defining recursion splits off the last step of the chain;
-splitting off the first step instead gives, for $`p \ne 0` and $`n \ge 1`,
+$`\prod_j v_{s_j - s_{j-1}}^{p^{s_{j-1}}} / p^k`. The defining recursion splits off the last step of
+the chain; splitting off the first step instead gives, for $`p \ne 0` and $`n \ge 1`,
 
   $`p m_n(v) = \sum_{1 \le i \le n} v_i m_{n - i}(v^{p^i})`,
 
@@ -65,9 +66,10 @@ coordinate $`X`.
 ## Main definitions
 
 * {forward}`TauCeti.hazewinkelLogCoeff`: Hazewinkel's logarithm coefficients $`m_n(v)`.
-* {forward}`TauCeti.hazewinkelLog`: the strict formal coordinate `∑ₙ mₙ(v) X^(pⁿ)` (for $`p > 1`).
-* {forward}`TauCeti.hazewinkelFormalGroup`: the formal group law with logarithm `∑ₙ mₙ(v) X^(pⁿ)`
-  (for $`p > 1`).
+* {forward}`TauCeti.hazewinkelLog`: the strict formal coordinate $`\sum_n m_n(v) X^{p^n}` (for
+  $`p > 1`).
+* {forward}`TauCeti.hazewinkelFormalGroup`: the formal group law with logarithm
+  $`\sum_n m_n(v) X^{p^n}` (for $`p > 1`).
 
 ## Main results
 
@@ -140,8 +142,8 @@ theorem natCast_mul_hazewinkelLogCoeff_succ (hp : p ≠ 0) (n : ℕ) :
   rw [hazewinkelLogCoeff_succ, ← nsmul_eq_mul, ← Nat.cast_smul_eq_nsmul ℚ,
     ← eq_inv_smul_iff₀ (Nat.cast_ne_zero.2 hp)]
 
-/-- In `p mₙ₊₁ = ∑ᵢ mᵢ v_(n + 1 - i)^(pⁱ)` the term $`i = 0` is $`v_{n+1}`, and the other terms only
-involve $`v_1, \ldots, v_n`. -/
+/-- In $`p m_{n+1} = \sum_i m_i v_{n + 1 - i}^{p^i}` the term $`i = 0` is $`v_{n+1}`, and the other
+terms only involve $`v_1, \ldots, v_n`. -/
 private theorem natCast_mul_hazewinkelLogCoeff_succ_eq_add (hp : p ≠ 0) (n : ℕ) :
     (p : K) * hazewinkelLogCoeff p v (n + 1) = v n.succPNat + ∑ i ∈ range n,
       hazewinkelLogCoeff p v (i + 1) * v (n - (i + 1)).succPNat ^ p ^ (i + 1) := by
@@ -268,9 +270,9 @@ theorem exists_hazewinkelLogCoeff_eq (hp : p ≠ 0) {ℓ : ℕ → K} (h₀ : �
 /-! ### The logarithm and the formal group law -/
 
 variable (p) in
-/-- *Hazewinkel's logarithm*, a strict formal coordinate: for $`p > 1` it is `∑ₙ mₙ(v) X^(pⁿ)`. In
-general its coefficient of $`X^k` is $`m_{\log_p k}(v)` if $`k` is a power of {lean}`p` and $`0`
-otherwise, so for $`p \le 1` it is {name}`X`. -/
+/-- *Hazewinkel's logarithm*, a strict formal coordinate: for $`p > 1` it is
+$`\sum_n m_n(v) X^{p^n}`. In general its coefficient of $`X^k` is $`m_{\log_p k}(v)` if $`k` is a
+power of {lean}`p` and $`0` otherwise, so for $`p \le 1` it is {name}`X`. -/
 noncomputable def hazewinkelLog : FormalCoordinate K where
   toPowerSeries := PowerSeries.mk fun k ↦
     if p ^ Nat.log p k = k then hazewinkelLogCoeff p v (Nat.log p k) else 0
@@ -308,7 +310,7 @@ theorem map_hazewinkelLog (φ : K →+* L) :
 
 variable (p) in
 /-- *Hazewinkel's formal group law* $`F_v(X, Y) = f^{-1}(f(X) + f(Y))`, where $`f` is Hazewinkel's
-logarithm {name}`TauCeti.hazewinkelLog` (`∑ₙ mₙ(v) X^(pⁿ)` for $`p > 1`). -/
+logarithm {name}`TauCeti.hazewinkelLog` ($`\sum_n m_n(v) X^{p^n}` for $`p > 1`). -/
 noncomputable def hazewinkelFormalGroup : FormalGroup K :=
   (hazewinkelLog p v)⁻¹ • FormalGroup.𝔾ₐ
 

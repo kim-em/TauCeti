@@ -11,11 +11,14 @@ import Mathlib.RingTheory.Flat.Equalizer
 import TauCeti.LinearAlgebra.Span.Basic
 import TauCeti.LinearAlgebra.TensorProduct.Kernel
 import TauCeti.LinearAlgebra.TensorProduct.Submodule
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Extension of scalars of a quotient Grassmannian point
 
-A quotient Grassmannian point over `R` extends to every commutative `R`-algebra. Its kernel
+A quotient Grassmannian point over $`R` extends to every commutative $`R`-algebra. Its kernel
 is the extension of scalars of the original kernel. This uses the existing Grassmannian
 functor through the base change of the quotient map.
 
@@ -23,26 +26,28 @@ The same holds for kernels of varying rank: base change of a kernel with finite 
 quotient keeps the quotient finite projective, with the pulled-back stalk ranks, and base change
 kernels are transitive along towers of coefficient algebras.
 
-The extended kernel is spanned by the tensors `1 ⊗ x` (`toSubmodule_baseChange_eq_span`).
+The extended kernel is spanned by the tensors $`1 \otimes x`
+({forward (full := Module.Grassmannian.toSubmodule_baseChange_eq_span)}`toSubmodule_baseChange_eq_span`).
 
-Let `f : M → N` be linear over `R`, and let `V` be a point of `M` over `R` and `V'` a point of
-`N` over `A` of the same quotient rank. Suppose the kernel of `V'` contains `f(V)`. If the map
-`A ⊗[R] M → N` induced by `f` is surjective, the kernel is the span of `f(V)`
-(`toSubmodule_eq_span_of_span_le`). If this map is bijective, `f` restricts to a base change
-`V → V'` (`IsBaseChange.exists_isBaseChange_restrict_of_span_le`). Extending `V'`
-to any `A`-algebra `C` and cancelling `f` gives the extension of `V` to `C`
-(`IsBaseChange.grassmannianEquiv_baseChange_of_span_le`). For `C = A`, cancelling `f` is
-transport along `hf.equiv⁻¹` (`IsBaseChange.grassmannianEquiv_self_baseChange`), and agreement
-characterizes the span condition
-(`IsBaseChange.grassmannianEquiv_self_baseChange_eq_baseChange_iff`). Applying the inverse
-point equivalence to the transported point recovers the extension of `V'` to its own ring
-(`IsBaseChange.grassmannianEquiv_symm_grassmannianCongr`).
+Let $`f : M \to N` be linear over $`R`, and let $`V` be a point of $`M` over $`R` and $`V'` a point
+of $`N` over $`A` of the same quotient rank. Suppose the kernel of $`V'` contains $`f(V)`. If the
+map $`A \otimes_{R} M \to N` induced by $`f` is surjective, the kernel is the span of $`f(V)`
+({forward (full := Module.Grassmannian.toSubmodule_eq_span_of_span_le)}`toSubmodule_eq_span_of_span_le`).
+If this map is bijective, $`f` restricts to a base change $`V \to V'`
+({forward}`IsBaseChange.exists_isBaseChange_restrict_of_span_le`). Extending $`V'` to any
+$`A`-algebra $`C` and cancelling $`f` gives the extension of $`V` to $`C`
+({forward}`IsBaseChange.grassmannianEquiv_baseChange_of_span_le`). For $`C = A`, cancelling $`f` is
+transport along the inverse of {name}`IsBaseChange.equiv` of $`hf`
+({forward}`IsBaseChange.grassmannianEquiv_self_baseChange`), and agreement characterizes the span
+condition ({forward}`IsBaseChange.grassmannianEquiv_self_baseChange_eq_baseChange_iff`). Applying
+the inverse point equivalence to the transported point recovers the extension of $`V'` to its own
+ring ({forward}`IsBaseChange.grassmannianEquiv_symm_grassmannianCongr`).
 
 ## Source
 
-The span lemmas, the base-change property of the restriction `V → V'` and the
-characterization of the span condition are adapted from `IntervalBaseChange` and
-`IntervalNaturality` in Richard Eager's unpublished Lean formalization of Grassmannians.
+The span lemmas, the base-change property of the restriction $`V \to V'` and the
+characterization of the span condition are adapted from IntervalBaseChange and
+IntervalNaturality in Richard Eager's unpublished Lean formalization of Grassmannians.
 -/
 
 public section
@@ -72,8 +77,9 @@ theorem toSubmodule_baseChange (P : G(k, M; R)) :
     Submodule.ker_mkQ]
 
 variable (B) [Algebra A B] [IsScalarTower R A B] in
-/-- Over a tower `R → A → B`, extending scalars from `A` to `B` agrees with the
-Grassmannian map along `A → B` after identifying `B ⊗[A] (A ⊗[R] M)` with `B ⊗[R] M`. -/
+/-- Over a tower $`R \to A \to B`, extending scalars from {lean}`A` to {lean}`B` agrees with the
+Grassmannian map along $`A \to B` after identifying $`B \otimes_{A} (A \otimes_{R} M)` with
+$`B \otimes_{R} M`. -/
 theorem baseChangeEquiv_baseChange (U : G(k, A ⊗[R] M; A)) :
     baseChangeEquiv A (U.baseChange B) = map (IsScalarTower.toAlgHom R A B) U := by
   ext : 1
@@ -92,8 +98,8 @@ theorem map_baseChange (f : A →ₐ[R] B) (P : G(k, M; R)) :
   congr 1
   exact Set.image_congr fun x _ ↦ by simp
 
-/-- Extending scalars from `R` to itself and identifying `R ⊗[R] M` with `M` recovers
-the original quotient Grassmannian point. -/
+/-- Extending scalars from {lean}`R` to itself and identifying $`R \otimes_{R} M` with {lean}`M`
+recovers the original quotient Grassmannian point. -/
 @[simp]
 theorem grassmannianCongr_lid_baseChange (P : G(k, M; R)) :
     (TensorProduct.lid R M).grassmannianCongr (P.baseChange R) = P := by
@@ -103,7 +109,7 @@ theorem grassmannianCongr_lid_baseChange (P : G(k, M; R)) :
 section Span
 
 variable (A) in
-/-- The kernel of an extended point is spanned by the tensors `1 ⊗ₜ x` with `x` in the
+/-- The kernel of an extended point is spanned by the tensors $`1 \otimes x` with $`x` in the
 original kernel. -/
 theorem toSubmodule_baseChange_eq_span (P : G(k, M; R)) :
     (P.baseChange A).toSubmodule =
@@ -113,9 +119,10 @@ theorem toSubmodule_baseChange_eq_span (P : G(k, M; R)) :
 variable {N : Type*} [AddCommGroup N] [Module A N] [Module R N] [IsScalarTower R A N]
   {f : M →ₗ[R] N}
 
-/-- Suppose the comparison `A ⊗[R] M → N` induced by `f` is surjective. If the kernel of a
-point `V'` of `N` over `A` contains the image of the kernel of a point `V` of `M` over `R` of the
-same quotient rank, then it is the `A`-span of that image. -/
+/-- Suppose the comparison $`A \otimes_{R} M \to N` induced by {lean}`f` is surjective. If the
+kernel of a point {lean}`V'` of {lean}`N` over {lean}`A` contains the image of the kernel of a point
+{lean}`V` of {lean}`M` over {lean}`R` of the same quotient rank, then it is the {lean}`A`-span of
+that image. -/
 theorem toSubmodule_eq_span_of_span_le (hf : Function.Surjective (f.liftBaseChange A))
     {V : G(k, M; R)} {V' : G(k, N; A)}
     (h : Submodule.span A (f '' V.toSubmodule) ≤ V'.toSubmodule) :
@@ -130,8 +137,8 @@ theorem toSubmodule_eq_span_of_span_le (hf : Function.Surjective (f.liftBaseChan
     exact h)
   rw [← him, he, toSubmodule_comap, Submodule.map_comap_eq_of_surjective hf]
 
-/-- If the kernel of `V'` contains the image of the kernel of `V` under a base change `f`
-and the quotient ranks agree, then `f` restricts to a base change of the kernels. -/
+/-- If the kernel of {lean}`V'` contains the image of the kernel of {lean}`V` under a base change
+{lean}`f` and the quotient ranks agree, then {lean}`f` restricts to a base change of the kernels. -/
 theorem _root_.IsBaseChange.exists_isBaseChange_restrict_of_span_le (hf : IsBaseChange A f)
     {V : G(k, M; R)} {V' : G(k, N; A)}
     (hV : Submodule.span A (f '' V.toSubmodule) ≤ V'.toSubmodule) :
@@ -153,8 +160,9 @@ theorem _root_.IsBaseChange.exists_isBaseChange_restrict_of_span_le (hf : IsBase
   exact LinearMap.lTensor_injective_of_exact_of_flat _ V.toSubmodule.mkQ_surjective _
     V.toSubmodule.injective_subtype (LinearMap.exact_subtype_mkQ _) A
 
-/-- Let `f : M → N` be a base change along `R → A`. Extending a point `V'` of `N` over `A` to `A`
-itself and cancelling `f` is transport of `V'` along `hf.equiv⁻¹ : N ≃ A ⊗[R] M`. -/
+/-- Let $`f : M \to N` be a base change along $`R \to A`. Extending a point {lean}`V'` of {lean}`N`
+over {lean}`A` to {lean}`A` itself and cancelling {lean}`f` is transport of {lean}`V'` along the
+inverse comparison {lean}`(hf.equiv.symm : N ≃ₗ[A] A ⊗[R] M)`. -/
 @[simp]
 theorem _root_.IsBaseChange.grassmannianEquiv_self_baseChange (hf : IsBaseChange A f)
     (V' : G(k, N; A)) :
@@ -170,9 +178,10 @@ theorem _root_.IsBaseChange.grassmannianEquiv_symm_grassmannianCongr (hf : IsBas
     (hf.grassmannianEquiv A).symm (hf.equiv.symm.grassmannianCongr V') = V'.baseChange A := by
   rw [← hf.grassmannianEquiv_self_baseChange, Equiv.symm_apply_apply]
 
-/-- Let `f : M → N` be a base change along `R → A`. A point `V'` of `N` over `A` and a point
-`V` of `M` over `R` of the same quotient rank agree after base change to `A` and cancelling `f`
-exactly when the kernel of `V'` is spanned by the image of the kernel of `V`. -/
+/-- Let $`f : M \to N` be a base change along $`R \to A`. A point {lean}`V'` of {lean}`N` over
+{lean}`A` and a point {lean}`V` of {lean}`M` over {lean}`R` of the same quotient rank agree after
+base change to {lean}`A` and cancelling {lean}`f` exactly when the kernel of {lean}`V'` is spanned
+by the image of the kernel of {lean}`V`. -/
 theorem _root_.IsBaseChange.grassmannianEquiv_self_baseChange_eq_baseChange_iff
     (hf : IsBaseChange A f) (V : G(k, M; R)) (V' : G(k, N; A)) :
     hf.grassmannianEquiv A (V'.baseChange A) = V.baseChange A ↔
@@ -182,10 +191,10 @@ theorem _root_.IsBaseChange.grassmannianEquiv_self_baseChange_eq_baseChange_iff
     hf.span_image_eq_map_baseChange]
   exact (Submodule.map_symm_eq_iff hf.equiv).trans eq_comm
 
-/-- Let `f : M → N` be a base change along `R → A`, and let `V` and `V'` be points of `M` over
-`R` and of `N` over `A` of the same quotient rank with `f(V) ⊆ V'`. Then for
-every `A`-algebra `C`, extending `V'` to `C` and cancelling `f` gives the extension of `V` to
-`C`. -/
+/-- Let $`f : M \to N` be a base change along $`R \to A`, and let {lean}`V` and {lean}`V'` be points
+of {lean}`M` over {lean}`R` and of {lean}`N` over {lean}`A` of the same quotient rank with
+$`f(V) \subseteq V'`. Then for every {lean}`A`-algebra {lean}`C`, extending {lean}`V'` to {lean}`C`
+and cancelling {lean}`f` gives the extension of {lean}`V` to {lean}`C`. -/
 theorem _root_.IsBaseChange.grassmannianEquiv_baseChange_of_span_le (hf : IsBaseChange A f)
     {V : G(k, M; R)} {V' : G(k, N; A)}
     (hV : Submodule.span A (f '' V.toSubmodule) ≤ V'.toSubmodule) (C : Type*) [CommRing C]
@@ -232,8 +241,8 @@ theorem rankAtStalk_quotient_ker_baseChangeMkQ [Module.Finite A ((A ⊗[R] M) �
     ((baseChangeMkQ B N).quotKerEquivOfSurjective (baseChangeMkQ_surjective N)),
     rankAtStalk_baseChange]
 
-/-- The base change of the kernel over `B` along an `A`-algebra map `χ : B → C` spans the
-kernel over `C`. -/
+/-- The base change of the kernel over {lean}`B` along an {lean}`A`-algebra map $`\chi : B \to C`
+spans the kernel over {lean}`C`. -/
 theorem span_rTensor_image_ker_baseChangeMkQ [Algebra R C] [Algebra A C] [IsScalarTower R A C]
     (χ : B →ₐ[A] C) :
     Submodule.span C
@@ -246,7 +255,7 @@ theorem span_rTensor_image_ker_baseChangeMkQ [Algebra R C] [Algebra A C] [IsScal
   refine congrArg (Submodule.span C) (Set.image_congr fun x _ ↦ ?_)
   rw [← LinearMap.rTensor_comp_apply, h]
 
-/-- Base change kernels are transitive along a tower `A → B → C`. -/
+/-- Base change kernels are transitive along a tower $`A \to B \to C`. -/
 theorem ker_baseChangeMkQ_ker_baseChangeMkQ [Algebra R C] [Algebra A C] [IsScalarTower R A C]
     [Algebra B C] [IsScalarTower R B C] [IsScalarTower A B C] :
     (baseChangeMkQ C (baseChangeMkQ B N).ker).ker = (baseChangeMkQ C N).ker := by

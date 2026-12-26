@@ -13,49 +13,58 @@ import TauCeti.LinearAlgebra.Trace.Exact
 import TauCeti.RingTheory.GradedAlgebra.HilbertSeries.RegularSequence
 import TauCeti.RingTheory.Ideal.Quotient.Operations
 import TauCeti.RingTheory.Regular.RegularSequence
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Graded traces modulo a homogeneous regular element
 
-Let `A` be a nonnegatively graded algebra over a field, with finite-dimensional pieces.
-Suppose `T` preserves the grading, commutes with multiplication by a homogeneous regular
-element `f` of degree `d`, and induces `Q` on `A/(f)`. Then the trace series of `Q` is the
-trace series of `T` multiplied by `1 - t^d`.
+Let $`A` be a nonnegatively graded algebra over a field, with finite-dimensional pieces.
+Suppose $`T` preserves the grading, commutes with multiplication by a homogeneous regular
+element $`f` of degree $`d`, and induces $`Q` on $`A/(f)`. Then the trace series of $`Q` is the
+trace series of $`T` multiplied by $`1 - t^d`.
 
-In particular, a graded algebra automorphism fixing `f` satisfies the multiplication
+In particular, a graded algebra automorphism fixing $`f` satisfies the multiplication
 compatibility. Applied to group elements and invariant relations, this is the equivariant
 one-relation exact-sequence formula for computing graded coinvariant characters. Unlike a
 Hilbert series, its coefficients record the action of each element, not only dimensions.
-No finite-order, characteristic-zero, or positivity assumption on `d` is needed.
+No finite-order, characteristic-zero, or positivity assumption on $`d` is needed.
 
 The maps are linear, rather than necessarily multiplicative, so the result also applies
 to endomorphisms of the multiplication/quotient exact sequence. Compatibility with the
 quotient map supplies preservation of the quotient pieces.
 
 Iterating over a homogeneous weakly regular sequence multiplies the trace series by one factor
-`1 - t^d` for each element. Here `T` need only commute with multiplication by the elements of the
+$`1 - t^d` for each element. Here $`T` need only commute with multiplication by the elements of the
 sequence; it then preserves the ideal they generate, and induces the endomorphism of each
 intermediate quotient used in the induction.
 
 ## Main results
 
-* `trace_quotientPiece_span_singleton_add`: trace additivity in degrees at least `d`.
-* `trace_quotientPiece_span_singleton_of_lt`: traces are unchanged below `d`.
-* `mk_trace_quotientPiece_span_singleton`: the trace-series identity.
-* `trace_quotientPiece_of_eq_bot`: quotienting by the zero ideal does not change traces.
-* `mk_trace_quotientPiece_sup_span_singleton`: the trace-series identity for one further element,
-  regular modulo a homogeneous ideal.
-* `mk_trace_quotientPiece_of_isWeaklyRegular`: the trace-series identity for a homogeneous weakly
-  regular sequence.
+* {forward (full := TauCeti.GradedAlgebra.trace_quotientPiece_span_singleton_add)}`trace_quotientPiece_span_singleton_add`:
+  trace additivity in degrees at least $`d`.
+* {forward (full := TauCeti.GradedAlgebra.trace_quotientPiece_span_singleton_of_lt)}`trace_quotientPiece_span_singleton_of_lt`:
+  traces are unchanged below $`d`.
+* {forward (full := TauCeti.GradedAlgebra.mk_trace_quotientPiece_span_singleton)}`mk_trace_quotientPiece_span_singleton`:
+  the trace-series identity.
+* {forward (full := TauCeti.GradedAlgebra.trace_quotientPiece_of_eq_bot)}`trace_quotientPiece_of_eq_bot`:
+  quotienting by the zero ideal does not change traces.
+* {forward (full := TauCeti.GradedAlgebra.mk_trace_quotientPiece_sup_span_singleton)}`mk_trace_quotientPiece_sup_span_singleton`:
+  the trace-series identity for one further element, regular modulo a homogeneous ideal.
+* {forward (full := TauCeti.GradedAlgebra.mk_trace_quotientPiece_of_isWeaklyRegular)}`mk_trace_quotientPiece_of_isWeaklyRegular`:
+  the trace-series identity for a homogeneous weakly regular sequence.
 
 ## References
 
-* R. P. Stanley, *Invariants of finite groups and their applications to combinatorics*,
-  Bull. Amer. Math. Soc. (N.S.) **1** (1979), §3.
+* R. P. Stanley, _Invariants of finite groups and their applications to combinatorics_,
+  Bull. Amer. Math. Soc. (N.S.) *1* (1979), §3.
 
-The exact sequences are those of `HilbertSeries.RegularElement`; trace additivity uses
-`LinearMap.trace_eq_add_of_exact`. The induction over a sequence follows the dimension version
-`mk_finrank_quotientPiece_of_isWeaklyRegular` in `HilbertSeries.RegularSequence`.
+The exact sequences are those of
+{module}`TauCeti.RingTheory.GradedAlgebra.HilbertSeries.RegularElement`; trace additivity uses
+{name}`LinearMap.trace_eq_add_of_exact`. The induction over a sequence follows the dimension version
+{name (full := TauCeti.GradedAlgebra.mk_finrank_quotientPiece_of_isWeaklyRegular)}`mk_finrank_quotientPiece_of_isWeaklyRegular`
+in {module}`TauCeti.RingTheory.GradedAlgebra.HilbertSeries.RegularSequence`.
 -/
 
 public section
@@ -101,8 +110,8 @@ variable [Field k] [Algebra k A]
   (hT : ∀ n x, x ∈ 𝒜 n → T x ∈ 𝒜 n)
   (hQ : ∀ x, Q (Ideal.Quotient.mk _ x) = Ideal.Quotient.mk _ (T x))
 
-/-- The trace in degree `d + n` before quotienting is the sum of the quotient trace
-and the original degree-`n` trace, for an endomorphism commuting with multiplication
+/-- The trace in degree $`d + n` before quotienting is the sum of the quotient trace
+and the original degree-{lean}`n` trace, for an endomorphism commuting with multiplication
 by the homogeneous regular relation. -/
 theorem trace_quotientPiece_span_singleton_add (hf : f ∈ 𝒜 d)
     (hreg : IsLeftRegular f) (hmul : ∀ x, T (f * x) = f * T x)
@@ -128,8 +137,8 @@ theorem trace_quotientPiece_span_singleton_add (hf : f ∈ 𝒜 d)
     (by ext x; exact (hQ x).symm)
   exact (add_comm _ _).trans h.symm
 
-/-- Quotienting by a homogeneous regular element of degree `d` multiplies the graded
-trace series by `1 - t^d`, provided the endomorphism commutes with multiplication by
+/-- Quotienting by a homogeneous regular element of degree {lean}`d` multiplies the graded
+trace series by $`1 - t^d`, provided the endomorphism commutes with multiplication by
 that element. The coefficients lie in the original field, in arbitrary characteristic. -/
 theorem mk_trace_quotientPiece_span_singleton [∀ n, Module.Finite k (𝒜 n)]
     (hf : f ∈ 𝒜 d) (hreg : IsLeftRegular f) (hmul : ∀ x, T (f * x) = f * T x) :
@@ -156,7 +165,7 @@ variable [CommRing k] [Algebra k A] (𝒜 : ℕ → Submodule k A)
   (T : A →ₗ[k] A) (hT : ∀ n x, x ∈ 𝒜 n → T x ∈ 𝒜 n)
 
 /-- Quotienting by the zero ideal does not change the traces of a compatible endomorphism. The
-family `𝒜` need not be a grading. -/
+family {lean}`𝒜` need not be a grading. -/
 theorem trace_quotientPiece_of_eq_bot {J : Ideal A} (hJ : J = ⊥) (Q : (A ⧸ J) →ₗ[k] (A ⧸ J))
     (hQ : ∀ x, Q (Ideal.Quotient.mk J x) = Ideal.Quotient.mk J (T x)) (n : ℕ) :
     LinearMap.trace k (quotientPiece 𝒜 J n)
@@ -176,10 +185,11 @@ variable [Field k] [Algebra k A]
   (𝒜 : ℕ → Submodule k A) [GradedAlgebra 𝒜]
   (T : A →ₗ[k] A) (hT : ∀ n x, x ∈ 𝒜 n → T x ∈ 𝒜 n)
 
-/-- Quotienting further by a homogeneous element `f` of degree `d`, regular modulo a homogeneous
-ideal `I` (its class is left-regular in `A ⧸ I`), multiplies the graded trace series by `1 - t^d`,
-provided the endomorphism `T` commutes with multiplication by `f`. Here `Q₀` and `Q` are the
-endomorphisms induced by `T` on `A ⧸ I` and on `A ⧸ J`, where `J = I ⊔ (f)`. -/
+/-- Quotienting further by a homogeneous element {lean}`f` of degree {lean}`d`, regular modulo a
+homogeneous ideal {lean}`I` (its class is left-regular in $`A / I`), multiplies the graded trace
+series by $`1 - t^d`, provided the endomorphism {lean}`T` commutes with multiplication by {lean}`f`.
+Here {lean}`Q₀` and {lean}`Q` are the endomorphisms induced by {lean}`T` on $`A / I` and on
+$`A / J`, where $`J = I \sqcup (f)`. -/
 theorem mk_trace_quotientPiece_sup_span_singleton [∀ n, Module.Finite k (𝒜 n)] {I : Ideal A}
     (hI : I.IsHomogeneous 𝒜) {f : A} {d : ℕ} (hf : f ∈ 𝒜 d)
     (hreg : IsLeftRegular (Ideal.Quotient.mk I f))
@@ -224,13 +234,13 @@ theorem mk_trace_quotientPiece_sup_span_singleton [∀ n, Module.Finite k (𝒜 
     exact (DoubleQuot.quotQuotEquivQuotSup_quotQuotMk I (Ideal.span {f}) x).symm
   · simp [Q', LinearEquiv.conj_apply]
 
-/-- Quotienting by a homogeneous weakly regular sequence multiplies the graded trace series by
-one factor `1 - t^d` for each element, provided the endomorphism `T` commutes with multiplication
-by every element of the sequence; `Q` is the endomorphism it induces on the quotient. The quotient
-is taken by any ideal `J` equal to the ideal generated by the sequence, such as an ideal defined
-independently and shown to be generated by it. A list of element-degree pairs keeps the degrees
-attached to their chosen elements, including when an element is zero or has degree zero. The
-coefficients lie in the original field, in arbitrary characteristic. -/
+/-- Quotienting by a homogeneous weakly regular sequence multiplies the graded trace series by one
+factor $`1 - t^d` for each element, provided the endomorphism {lean}`T` commutes with multiplication
+by every element of the sequence; {lean}`Q` is the endomorphism it induces on the quotient. The
+quotient is taken by any ideal {lean}`J` equal to the ideal generated by the sequence, such as an
+ideal defined independently and shown to be generated by it. A list of element-degree pairs keeps
+the degrees attached to their chosen elements, including when an element is zero or has degree zero.
+The coefficients lie in the original field, in arbitrary characteristic. -/
 theorem mk_trace_quotientPiece_of_isWeaklyRegular [∀ n, Module.Finite k (𝒜 n)]
     (fs : List (A × ℕ)) (hhom : ∀ p ∈ fs, p.1 ∈ 𝒜 p.2)
     (hreg : RingTheory.Sequence.IsWeaklyRegular A (fs.map Prod.fst))

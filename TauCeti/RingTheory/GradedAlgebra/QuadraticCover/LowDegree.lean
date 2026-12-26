@@ -8,6 +8,8 @@ module
 public import TauCeti.RingTheory.GradedAlgebra.QuadraticCover.Basic
 public import TauCeti.LinearAlgebra.TensorAlgebra.RelativeQuadratic.Square
 
+set_option doc.verso true
+
 /-!
 # The first three components of the canonical quadratic cover
 
@@ -16,8 +18,8 @@ In length two its image is the submodule spanned by products of two degree-one e
 It is injective there because the defining relations kill precisely the kernel of
 balanced multiplication. No generation or Koszul hypothesis is required.
 
-For the quadratic approximation of Positselski, *Relative Nonhomogeneous Koszul Duality*,
-Remark 1.4 (arXiv version), see also `QuadraticCover/Grading` for the integer grading.
+For the quadratic approximation of Positselski, _Relative Nonhomogeneous Koszul Duality_,
+Remark 1.4 (arXiv version), see also the QuadraticCover Grading file for the integer grading.
 -/
 
 public noncomputable section

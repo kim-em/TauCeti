@@ -8,20 +8,23 @@ module
 public import TauCeti.RingTheory.Grassmannian.Chart.Transition
 public import TauCeti.RingTheory.Grassmannian.QuotientHopfAlgebra
 
+set_option doc.verso true
+
 /-!
 # Affine charts parametrising Hopf ideals
 
-For a commutative Hopf algebra `H` over `R` and a tuple `x : Fin k → H`, the quotient
-`HopfIdealChart.CoordinateRing R x` of the Grassmannian chart algebra represents the Hopf ideals
-in `A ⊗[R] H` whose quotients have the images of `1 ⊗ x i` as a basis. Its universal
-quotient is a commutative Hopf algebra, free of rank `k` over the chart algebra. Thus its
-spectrum is the universal finite free subgroup on this chart of the subgroup parameter space.
+For a commutative Hopf algebra $`H` over $`R` and a tuple $`x \colon \operatorname{Fin}(k) \to H`,
+the quotient {name}`TauCeti.HopfIdealChart.CoordinateRing` of $`R` and $`x` of the Grassmannian
+chart algebra represents the Hopf ideals in $`A \otimes_{R} H` whose quotients have the images of
+$`1 \otimes x i` as a basis. Its universal quotient is a commutative Hopf algebra, free of rank
+$`k` over the chart algebra. Thus its spectrum is the universal finite free subgroup on this chart
+of the subgroup parameter space.
 
-The construction uses `Module.Grassmannian.chartHomEquiv` for the ambient chart and
-`Module.Grassmannian.hopfIdealLocus` for the closed equations. The equations agree under
-the Grassmannian transition isomorphisms, as needed to glue the closed charts. When `H` is
-finitely presented as an `R`-module, as it is for a finite locally free group scheme, each closed
-chart is a finitely presented `R`-algebra.
+The construction uses {name}`Module.Grassmannian.chartHomEquiv` for the ambient chart and
+{name}`Module.Grassmannian.hopfIdealLocus` for the closed equations. The equations agree under
+the Grassmannian transition isomorphisms, as needed to glue the closed charts. When $`H` is
+finitely presented as an $`R`-module, as it is for a finite locally free group scheme, each closed
+chart is a finitely presented $`R`-algebra.
 
 ## References
 
@@ -39,14 +42,14 @@ namespace TauCeti.HopfIdealChart
 variable (R : Type u) [CommRing R] {H : Type u} [CommRing H] [HopfAlgebra R H]
   {k : ℕ} (x : Fin k → H)
 
-/-- The equations cutting out Hopf ideals in the Grassmannian chart at `x`. -/
+/-- The equations cutting out Hopf ideals in the Grassmannian chart at {lean}`x`. -/
 def ideal : Ideal (ChartAlgebra R x) :=
   ((chartHomEquiv R x _ (AlgHom.id R _)).val).hopfIdealLocus
 
 -- A nominal type keeps instance search from choosing the module structure from the inner
 -- quotient defining `ChartAlgebra` when forming tensor products over `R`.
-/-- The coordinate algebra of the closed chart parametrising rank-`k` Hopf quotients
-with basis given by the images of `x`. -/
+/-- The coordinate algebra of the closed chart parametrising rank-{lean}`k` Hopf quotients
+with basis given by the images of {lean}`x`. -/
 def CoordinateRing := ChartAlgebra R x ⧸ ideal R x
   deriving CommRing, Algebra R
 
@@ -63,9 +66,9 @@ theorem mk_surjective : Function.Surjective (mk R x) :=
 theorem ker_mk : RingHom.ker (mk R x : ChartAlgebra R x →+* CoordinateRing R x) = ideal R x :=
   Ideal.Quotient.mkₐ_ker R _
 
-/-- For `H` finitely presented as an `R`-module, the closed chart is a finitely presented
-`R`-algebra: the ambient chart algebra is finitely presented, and the Hopf-ideal equations are
-finitely generated (`Module.Grassmannian.hopfIdealLocus_fg`). -/
+/-- For {lean}`H` finitely presented as an {lean}`R`-module, the closed chart is a finitely
+presented {lean}`R`-algebra: the ambient chart algebra is finitely presented, and the Hopf-ideal
+equations are finitely generated ({name}`Module.Grassmannian.hopfIdealLocus_fg`). -/
 instance [Module.FinitePresentation R H] : Algebra.FinitePresentation R (CoordinateRing R x) :=
   Algebra.FinitePresentation.quotient (hopfIdealLocus_fg _)
 
@@ -121,7 +124,7 @@ theorem hopfIdealLocus_universalPoint : (universalPoint R x).val.hopfIdealLocus 
   rw [universalPoint, ← ideal_map]
   exact (Ideal.map_eq_bot_iff_le_ker _).2 (ker_mk R x).ge
 
-/-- The universal Hopf ideal in the base change of `H` to the closed chart. -/
+/-- The universal Hopf ideal in the base change of {lean}`H` to the closed chart. -/
 def universalIdeal : Ideal (CoordinateRing R x ⊗[R] H) :=
   (universalPoint R x).val.hopfIdeal (hopfIdealLocus_universalPoint R x)
 
@@ -138,7 +141,8 @@ instance : (universalIdeal R x).IsHopfIdeal (CoordinateRing R x) :=
 /-- The universal finite free Hopf quotient on the chart. -/
 abbrev Quotient := (CoordinateRing R x ⊗[R] H) ⧸ universalIdeal R x
 
-/-- The images of `1 ⊗ x i` identify the universal quotient with a free module of rank `k`. -/
+/-- The images of $`1 \otimes x i` identify the universal quotient with a free module of rank
+{lean}`k`. -/
 def quotientEquiv : (Fin k → CoordinateRing R x) ≃ₗ[CoordinateRing R x] Quotient R x :=
   (chartQuotEquiv (universalPoint R x)).trans
     (Submodule.quotEquivOfEq (universalPoint R x).val.toSubmodule
@@ -164,11 +168,11 @@ theorem quotientEquiv_symm_apply_mk (i : Fin k) :
   apply (LinearEquiv.symm_apply_eq _).2
   rw [quotientEquiv_apply, Fintype.linearCombination_apply_single, one_smul]
 
-/-- The universal quotient has its distinguished basis, induced by the tuple `x`. -/
+/-- The universal quotient has its distinguished basis, induced by the tuple {lean}`x`. -/
 def basis : Module.Basis (Fin k) (CoordinateRing R x) (Quotient R x) :=
   (Pi.basisFun (CoordinateRing R x) (Fin k)).map (quotientEquiv R x)
 
-/-- The distinguished basis vectors are the images of the chosen elements of `H`. -/
+/-- The distinguished basis vectors are the images of the chosen elements of {lean}`H`. -/
 @[simp]
 theorem basis_apply (i : Fin k) :
     basis R x i = Ideal.Quotient.mk (universalIdeal R x) ((1 : CoordinateRing R x) ⊗ₜ[R] x i) := by
@@ -205,7 +209,7 @@ def homEquiv (A : Type u) [CommRing A] [Algebra R A] :
     dsimp only
     rw [lift_comp_mk, Equiv.apply_symm_apply]
 
-/-- Forgetting the Hopf condition in `homEquiv` gives the ambient chart point. -/
+/-- Forgetting the Hopf condition in {name}`homEquiv` gives the ambient chart point. -/
 @[simp]
 theorem homEquiv_apply {A : Type u} [CommRing A] [Algebra R A] (f : CoordinateRing R x →ₐ[R] A) :
     (homEquiv A f).val = chartHomEquiv R x A (f.comp (mk R x)) :=

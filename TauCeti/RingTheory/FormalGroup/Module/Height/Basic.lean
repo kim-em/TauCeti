@@ -12,23 +12,26 @@ import TauCeti.RingTheory.LocalRing.Module
 import TauCeti.RingTheory.PowerSeries.Order
 import Mathlib.FieldTheory.Finite.GaloisField
 
+set_option doc.verso true
+
 /-!
 # Height of a formal module
 
-For a formal module over a local ring `R` with scalars in a DVR `O`, the height is computed on
+For a formal module over a local ring $`R` with scalars in a DVR $`O`, the height is computed on
 the special fibre. It is infinite when the reduced uniformizer action is zero. Otherwise it is
-the logarithm of the order of that action with base `Nat.card (ResidueField O)`.
+the logarithm of the order of that action with base the cardinality ({name}`Nat.card`) of
+the residue field ({name}`IsLocalRing.ResidueField`) of $`O`.
 
-For finite residue cardinality `q`, the reduced uniformizer action has order `q ^ h` exactly
-when the formal module has height `h`, and then the reduced action of `π ^ m` has order
-`q ^ (h m)`; in particular it is nonzero. Any uniformizer gives the same height, and local base
+For finite residue cardinality $`q`, the reduced uniformizer action has order $`q^h` exactly
+when the formal module has height $`h`, and then the reduced action of $`\pi^m` has order
+$`q^{hm}`; in particular it is nonzero. Any uniformizer gives the same height, and local base
 change and changes of formal coordinate preserve it. Finite height forces the residue field
-of `O` to be finite. The order characterization also lets one compare heights under
+of $`O` to be finite. The order characterization also lets one compare heights under
 restriction of scalars by comparing the two uniformizer actions.
 
 ## References
 
-* E. Viehmann and K. Ziegler, *Formal moduli of formal O_K-modules*, Astérisque 312 (2007),
+* E. Viehmann and K. Ziegler, _Formal moduli of formal O\_K-modules_, Astérisque 312 (2007),
   57–66, Lemma 2.1 and Definition 2.2.
 -/
 
@@ -104,8 +107,8 @@ section Local
 variable [IsDomain O] [IsDiscreteValuationRing O] [IsLocalRing R]
 
 /-- The height of a formal module over a local base is read on its special fibre. It is
-infinite when the uniformizer acts by zero there. For finite residue cardinality `q`, finite
-height `h` means that the reduced action has order `q ^ h`. -/
+infinite when the uniformizer acts by zero there. For finite residue cardinality $`q`, finite
+height $`h` means that the reduced action has order $`q^h`. -/
 noncomputable def height : ℕ∞ :=
   let π := (IsDiscreteValuationRing.exists_irreducible O).choose
   ENat.map (Nat.log (Nat.card (ResidueField O)))
@@ -154,8 +157,8 @@ theorem height_eq_natCast_iff {π : O} (hπ : Irreducible π) {h : ℕ} :
     have heq : Nat.log 0 (0 ^ 0) = h ↔ 0 ^ 0 = (0 : ℕ) ^ h := by cases h <;> simp
     exact ENat.natCast_inj.trans (heq.trans ENat.natCast_inj.symm)
 
-/-- At finite height `h`, the reduction of `[π ^ m]` modulo the maximal ideal has order
-`q ^ (h m)`, where `q` is the residue cardinality of `O`. -/
+/-- At finite height {lean}`h`, the reduction of $`[\pi^m]` modulo the maximal ideal has order
+$`q^{h m}`, where $`q` is the residue cardinality of {lean}`O`. -/
 theorem order_map_residue_act_pow {π : O} (hπ : Irreducible π) {h : ℕ} (hρ : ρ.height = h)
     (m : ℕ) : ((ρ.act (π ^ m)).toPowerSeries.map (residue R)).order =
       (Nat.card (ResidueField O) ^ (h * m) : ℕ) := by
@@ -165,7 +168,7 @@ theorem order_map_residue_act_pow {π : O} (hπ : Irreducible π) {h : ℕ} (hρ
   rw [hpow, hord, pow_mul]
   norm_cast
 
-/-- At finite height, the reduction of `[π ^ m]` modulo the maximal ideal is nonzero. -/
+/-- At finite height, the reduction of $`[\pi^m]` modulo the maximal ideal is nonzero. -/
 theorem map_residue_act_pow_ne_zero {π : O} (hπ : Irreducible π) (hρ : ρ.height ≠ ⊤) (m : ℕ) :
     (ρ.act (π ^ m)).toPowerSeries.map (residue R) ≠ 0 := by
   obtain ⟨h, hh⟩ := ENat.ne_top_iff_exists.mp hρ
@@ -232,10 +235,10 @@ theorem one_le_height [IsLocalHom (algebraMap O R)] : 1 ≤ ρ.height := by
   rw [PowerSeries.coeff_map, ρ.coeff_one_act, residue_eq_zero_iff]
   exact map_nonunit _ _ hπ.not_isUnit
 
-/-- A formal module of finite height over a local algebra of the scalar DVR `O` forces the residue
-field of `O` to be finite: with an infinite residue field the residue cardinality is zero, so the
-reduced uniformizer action would have order `0 ^ h = 0`, which its zero constant coefficient rules
-out. -/
+/-- A formal module of finite height over a local algebra of the scalar DVR {lean}`O` forces the
+residue field of {lean}`O` to be finite: with an infinite residue field the residue cardinality is
+zero, so the reduced uniformizer action would have order $`0^h = 0`, which its zero constant
+coefficient rules out. -/
 theorem finite_residueField_of_height_ne_top [IsLocalHom (algebraMap O R)] (hρ : ρ.height ≠ ⊤) :
     Finite (ResidueField O) := by
   obtain ⟨π, hπ⟩ := _root_.IsDiscreteValuationRing.exists_irreducible O

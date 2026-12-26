@@ -12,62 +12,66 @@ import TauCeti.RingTheory.FormalGroup.Basic
 import TauCeti.RingTheory.FormalGroup.Obstruction
 import TauCeti.RingTheory.MvPowerSeries.Order
 import TauCeti.RingTheory.PowerSeries.Substitution
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Homomorphisms of formal group laws modulo a degree
 
-Let `F` and `G` be formal group laws over a commutative ring `R`. The homomorphism defect
-`Φ(X, Y) = g(F(X, Y)) - G(g(X), g(Y))` (`FormalGroup.homDefect`) of a power series `g` with zero
-constant term vanishes exactly when `g` is a homomorphism from `F` to `G`. When `Φ` has order at
-least `n`, the series `g` is a homomorphism up to terms of degree `n`. This file builds such
-approximate homomorphisms degree by degree, following Lazard's proof that formal group laws over
-a separably closed field are classified by their height.
+Let $`F` and $`G` be formal group laws over a commutative ring $`R`. The homomorphism defect
+$`\Phi(X, Y) = g(F(X, Y)) - G(g(X), g(Y))` ({name}`FormalGroup.homDefect`) of a power series $`g`
+with zero constant term vanishes exactly when $`g` is a homomorphism from $`F` to $`G`. When $`\Phi`
+has order at least $`n`, the series $`g` is a homomorphism up to terms of degree $`n`. This file
+builds such approximate homomorphisms degree by degree, following Lazard's proof that formal group
+laws over a separably closed field are classified by their height.
 
-Suppose that `F` and `G` are commutative and that `Φ` vanishes below degree `n ≥ 2`. Then the
-degree-`n` part of `Φ` is `r C_n` for the Lazard cocycle `C_n = ((X + Y)ⁿ - Xⁿ - Yⁿ) / d_n`
-(`FormalGroup.exists_homogeneousComponent_homDefect_eq_smul_lazardCocycle`).
+Suppose that $`F` and $`G` are commutative and that $`\Phi` vanishes below degree $`n \ge 2`. Then
+the degree-$`n` part of $`\Phi` is $`r C_n` for the Lazard cocycle
+$`C_n = ((X + Y)^n - X^n - Y^n) / d_n`
+({name}`FormalGroup.exists_homogeneousComponent_homDefect_eq_smul_lazardCocycle`).
 
-* If `d_n` is a unit in `R`, replacing `g` by `g - r d_n⁻¹ Xⁿ` makes the defect vanish below
-  degree `n + 1` (`FormalGroup.exists_succ_le_order_homDefect_sub_smul_X_pow`). This applies to
-  every `n` that is not a power of `p` when `p = 0` in `R`.
-* If `p` is a prime with `p = 0` in `R` and `n = pᵏ`, the coefficient `r` is the
-  coefficient of `Xⁿ` in `[p]_G(g(X)) - g([p]_F(X))`
-  (`FormalGroup.homogeneousComponent_homDefect_eq_smul_lazardCocycle`).
-  For `g = X + ⋯`, if `[p]_F` and `[p]_G` have order at least `n` and the same coefficient of `Xⁿ`,
-  then `r = 0` (`FormalGroup.succ_le_order_homDefect_of_coeff_nsmulSeries_eq`).
+* If $`d_n` is a unit in $`R`, replacing $`g` by $`g - r d_n^{-1} X^n` makes the defect vanish below
+  degree $`n + 1` ({forward}`FormalGroup.exists_succ_le_order_homDefect_sub_smul_X_pow`). This
+  applies to every $`n` that is not a power of $`p` when $`p = 0` in $`R`.
+* If $`p` is a prime with $`p = 0` in $`R` and $`n = p^k`, the coefficient $`r` is the coefficient
+  of $`X^n` in $`[p]_G(g(X)) - g([p]_F(X))`
+  ({name}`FormalGroup.homogeneousComponent_homDefect_eq_smul_lazardCocycle`). For $`g = X + \cdots`,
+  if $`[p]_F` and $`[p]_G` have order at least $`n` and the same coefficient of $`X^n`, then
+  $`r = 0` ({forward}`FormalGroup.succ_le_order_homDefect_of_coeff_nsmulSeries_eq`).
 
-Starting from `g = X`, these two steps reach every degree below `N` when the `p`-series of `F`
-and `G` have order at least `N`: then some `g = X + ⋯` is a homomorphism from `F` to `G` up to
-terms of degree `N` (`FormalGroup.exists_le_order_homDefect_of_le_order_nsmulSeries`). If
-`N = pʰ` and the `p`-series also have the same coefficient of `X^(pʰ)`, they reach degree `pʰ` as
-well
-(`FormalGroup.exists_le_order_homDefect_of_coeff_nsmulSeries_eq`). Over a field of
-characteristic `p` this applies to two formal group laws of height `h` whose `p`-series have the
-same leading coefficient. In the degrees `pᵏ` with `k > h` the obstruction no longer vanishes
+Starting from $`g = X`, these two steps reach every degree below $`N` when the $`p`-series of $`F`
+and $`G` have order at least $`N`: then some $`g = X + \cdots` is a homomorphism from $`F` to $`G`
+up to terms of degree $`N`
+({forward}`FormalGroup.exists_le_order_homDefect_of_le_order_nsmulSeries`). If $`N = p^h` and the
+$`p`-series also have the same coefficient of $`X^{p^h}`, they reach degree $`p^h` as well
+({forward}`FormalGroup.exists_le_order_homDefect_of_coeff_nsmulSeries_eq`). Over a field of
+characteristic $`p` this applies to two formal group laws of height $`h` whose $`p`-series have the
+same leading coefficient. In the degrees $`p^k` with $`k > h` the obstruction no longer vanishes
 automatically; over a separably closed field it is removed by solving an Artin–Schreier type
 equation. Those degrees are not treated in this file.
 
 ## Main results
 
-* `FormalGroup.le_order_homDefect_sub_smul_X_pow`,
-  `FormalGroup.homogeneousComponent_homDefect_sub_smul_X_pow`: subtracting `c Xⁿ` from `g`
-  subtracts `c ((X + Y)ⁿ - Xⁿ - Yⁿ)` from the degree-`n` part of the defect.
-* `FormalGroup.exists_succ_le_order_homDefect_sub_smul_X_pow`: in a degree `n` with `d_n` a unit,
-  the defect can be removed by subtracting a multiple of `Xⁿ`.
-* `FormalGroup.succ_le_order_homDefect_of_coeff_nsmulSeries_eq`: in a degree `pᵏ` where both
-  `p`-series have order at least `pᵏ` and the same coefficient of `X^(pᵏ)`, the defect of
-  `g = X + ⋯` vanishes automatically.
-* `FormalGroup.exists_le_order_homDefect_of_le_order_nsmulSeries`: commutative formal group laws
-  whose `p`-series have order at least `N` are strictly isomorphic below degree `N`.
-* `FormalGroup.exists_le_order_homDefect_of_coeff_nsmulSeries_eq`: commutative formal group laws
-  whose `p`-series have order at least `pʰ` and the same coefficient of `X^(pʰ)` are strictly
-  isomorphic up to degree `pʰ`.
+* {forward}`FormalGroup.le_order_homDefect_sub_smul_X_pow`,
+  {forward}`FormalGroup.homogeneousComponent_homDefect_sub_smul_X_pow`: subtracting $`c X^n` from
+  $`g` subtracts $`c ((X + Y)^n - X^n - Y^n)` from the degree-$`n` part of the defect.
+* {forward}`FormalGroup.exists_succ_le_order_homDefect_sub_smul_X_pow`: in a degree $`n` with $`d_n`
+  a unit, the defect can be removed by subtracting a multiple of $`X^n`.
+* {forward}`FormalGroup.succ_le_order_homDefect_of_coeff_nsmulSeries_eq`: in a degree $`p^k` where
+  both $`p`-series have order at least $`p^k` and the same coefficient of $`X^{p^k}`, the defect of
+  $`g = X + \cdots` vanishes automatically.
+* {forward}`FormalGroup.exists_le_order_homDefect_of_le_order_nsmulSeries`: commutative formal group
+  laws whose $`p`-series have order at least $`N` are strictly isomorphic below degree $`N`.
+* {forward}`FormalGroup.exists_le_order_homDefect_of_coeff_nsmulSeries_eq`: commutative formal group
+  laws whose $`p`-series have order at least $`p^h` and the same coefficient of $`X^{p^h}` are
+  strictly isomorphic up to degree $`p^h`.
 
 ## References
 
-* M. Lazard, *Sur les groupes de Lie formels à un paramètre*, Bull. Soc. Math. France 83 (1955).
-* A. Fröhlich, *Formal Groups*, Lecture Notes in Mathematics 74 (1968).
-* D. C. Ravenel, *Complex Cobordism and Stable Homotopy Groups of Spheres*, Appendix A2.2.
+* M. Lazard, _Sur les groupes de Lie formels à un paramètre_, Bull. Soc. Math. France 83 (1955).
+* A. Fröhlich, _Formal Groups_, Lecture Notes in Mathematics 74 (1968).
+* D. C. Ravenel, _Complex Cobordism and Stable Homotopy Groups of Spheres_, Appendix A2.2.
 -/
 
 public section
@@ -82,8 +86,8 @@ section Leading
 
 variable {F G : FormalGroup R}
 
-/-- Subtracting `c Xⁿ` from `g` keeps the homomorphism defect zero below degree `n` if it was, and
-subtracts `c ((X + Y)ⁿ - Xⁿ - Yⁿ)` from its degree-`n` part. -/
+/-- Subtracting $`c X^n` from {lean}`g` keeps the homomorphism defect zero below degree {lean}`n` if
+it was, and subtracts $`c ((X + Y)^n - X^n - Y^n)` from its degree-{lean}`n` part. -/
 private theorem homDefect_sub_smul_X_pow {n : ℕ} (hn₀ : n ≠ 0) {g : PowerSeries R}
     (hg : PowerSeries.constantCoeff g = 0) (c : R) :
     ((n : ℕ∞) ≤ (homDefect F G g).order →
@@ -138,14 +142,15 @@ private theorem homDefect_sub_smul_X_pow {n : ℕ} (hn₀ : n ≠ 0) {g : PowerS
   refine ⟨fun hn ↦ le_order_sub (le_order_sub (le_order_sub hn hQ) (hlt _ h₀)) (hlt _ h₁), ?_⟩
   rw [map_sub, map_sub, map_sub, hzero _ h₀, hzero _ h₁, hQc, sub_zero, sub_zero]
 
-/-- If the homomorphism defect of `g` vanishes below degree `n ≠ 0`, so does that of `g - c Xⁿ`. -/
+/-- If the homomorphism defect of {lean}`g` vanishes below degree $`n \ne 0`, so does that of
+$`g - c X^n`. -/
 theorem le_order_homDefect_sub_smul_X_pow {n : ℕ} (hn₀ : n ≠ 0) {g : PowerSeries R}
     (hg : PowerSeries.constantCoeff g = 0) (hn : n ≤ (homDefect F G g).order) (c : R) :
     (n : ℕ∞) ≤ (homDefect F G (g - c • PowerSeries.X ^ n)).order :=
   (homDefect_sub_smul_X_pow hn₀ hg c).1 hn
 
-/-- **Correcting the leading defect.** For `n ≠ 0`, subtracting `c Xⁿ` from `g` subtracts
-`c ((X + Y)ⁿ - Xⁿ - Yⁿ)` from the degree-`n` part of the homomorphism defect. -/
+/-- *Correcting the leading defect.* For $`n \ne 0`, subtracting $`c X^n` from {lean}`g` subtracts
+$`c ((X + Y)^n - X^n - Y^n)` from the degree-{lean}`n` part of the homomorphism defect. -/
 theorem homogeneousComponent_homDefect_sub_smul_X_pow {n : ℕ} (hn₀ : n ≠ 0)
     {g : PowerSeries R} (hg : PowerSeries.constantCoeff g = 0) (c : R) :
     homogeneousComponent n (homDefect F G (g - c • PowerSeries.X ^ n)) =
@@ -160,10 +165,11 @@ section Step
 
 variable {F G : FormalGroup R} [F.IsComm] [G.IsComm]
 
-/-- **Correcting the defect in degrees with invertible `d_n`.** Let `F` and `G` be commutative and
-let the homomorphism defect of `g` vanish below degree `n ≥ 2`. If `d_n = TauCeti.lazardGcd n` is a
-unit in `R`, for instance if `n` is not a power of a prime `p` with `p = 0` in `R`, then for some
-`c` the defect of `g - c Xⁿ` vanishes below degree `n + 1`. -/
+/-- *Correcting the defect in degrees with invertible $`d_n`.* Let {lean}`F` and {lean}`G` be
+commutative and let the homomorphism defect of {lean}`g` vanish below degree $`n \ge 2`. If $`d_n` =
+{lean}`(TauCeti.lazardGcd n : R)` is a unit in {lean}`R`, for instance if {lean}`n` is not a power
+of a prime $`p` with $`p = 0` in {lean}`R`, then for some $`c` the defect of $`g - c X^n` vanishes
+below degree $`n + 1`. -/
 theorem exists_succ_le_order_homDefect_sub_smul_X_pow {n : ℕ} (hn₂ : 2 ≤ n)
     (hd : IsUnit (TauCeti.lazardGcd n : R)) {g : PowerSeries R}
     (hg : PowerSeries.constantCoeff g = 0) (hn : n ≤ (homDefect F G g).order) :
@@ -179,10 +185,10 @@ theorem exists_succ_le_order_homDefect_sub_smul_X_pow {n : ℕ} (hn₂ : 2 ≤ n
     (le_order_homDefect_sub_smul_X_pow (by omega) hg hn (r * ↑hd.unit⁻¹)) ?_⟩
   rw [homogeneousComponent_homDefect_sub_smul_X_pow (by omega) hg, hr, hc, sub_self]
 
-/-- **No defect in degree `pᵏ` when the `p`-series agree.** Let `F` and `G` be commutative and let
-the homomorphism defect of `g = X + ⋯` vanish below degree `n = pᵏ`. If the `p`-series of
-`F` and `G` both have order at least `n` and the same coefficient of `Xⁿ`, the defect of `g`
-vanishes below degree `n + 1`. -/
+/-- *No defect in degree $`p^k` when the {lean}`p`-series agree.* Let {lean}`F` and {lean}`G` be
+commutative and let the homomorphism defect of $`g = X + \cdots` vanish below degree $`n = p^k`. If
+the {lean}`p`-series of {lean}`F` and {lean}`G` both have order at least $`n` and the same
+coefficient of $`X^n`, the defect of {lean}`g` vanishes below degree $`n + 1`. -/
 theorem succ_le_order_homDefect_of_coeff_nsmulSeries_eq {p : ℕ} (hp : p.Prime) {k : ℕ}
     {g : PowerSeries R} (hg : PowerSeries.constantCoeff g = 0)
     (hg₁ : PowerSeries.coeff 1 g = 1) (hn : ((p ^ k : ℕ) : ℕ∞) ≤ (homDefect F G g).order)
@@ -216,10 +222,10 @@ theorem succ_le_order_homDefect_of_coeff_nsmulSeries_eq {p : ℕ} (hp : p.Prime)
   rw [homogeneousComponent_homDefect_eq_smul_lazardCocycle hg hp hpR hn, map_sub, hG', hF',
     hFG, sub_self, zero_smul, MvPolynomial.coe_zero]
 
-/-- The inductive step: a normalised `g` whose homomorphism defect vanishes below a degree
-`2 ≤ n ≤ N`, where both `p`-series have order at least `N`, can be modified in degree `n` so that
-its defect vanishes below degree `n + 1`. The `p`-series need to have the same coefficient of
-`X^N` only when `n = N`. -/
+/-- The inductive step: a normalised {lean}`g` whose homomorphism defect vanishes below a degree
+$`2 \le n \le N`, where both {lean}`p`-series have order at least {lean}`N`, can be modified in
+degree {lean}`n` so that its defect vanishes below degree $`n + 1`. The {lean}`p`-series need to
+have the same coefficient of $`X^N` only when $`n = N`. -/
 private theorem exists_succ_le_order_homDefect {p : ℕ} (hp : p.Prime) {N : ℕ}
     (hF : (N : ℕ∞) ≤ (F.nsmulSeries p).order) (hG : (N : ℕ∞) ≤ (G.nsmulSeries p).order)
     {n : ℕ} (hn₂ : 2 ≤ n) (hnN : n ≤ N)
@@ -251,11 +257,11 @@ private theorem exists_succ_le_order_homDefect {p : ℕ} (hp : p.Prime) {N : ℕ
     exact ⟨g - c • PowerSeries.X ^ n, by simp [hg, show n ≠ 0 by omega],
       by simp [hg₁, PowerSeries.coeff_X_pow, show 1 ≠ n by omega], hc⟩
 
-/-- **Formal group laws whose `p`-series vanish below degree `N` are strictly isomorphic below
-degree `N`.** Let `p` be a prime and let `F` and `G` be commutative formal group laws over a
-commutative ring `R` whose `p`-series both have order at least `N`. Then some power series
-`g = X + ⋯` is a homomorphism from `F` to `G` up to terms of degree `N`:
-`g(F(X, Y)) - G(g(X), g(Y))` has order at least `N`. -/
+/-- *Formal group laws whose {lean}`p`-series vanish below degree {lean}`N` are strictly isomorphic
+below degree {lean}`N`.* Let {lean}`p` be a prime and let {lean}`F` and {lean}`G` be commutative
+formal group laws over a commutative ring {lean}`R` whose {lean}`p`-series both have order at least
+{lean}`N`. Then some power series $`g = X + \cdots` is a homomorphism from {lean}`F` to {lean}`G` up
+to terms of degree {lean}`N`: $`g(F(X, Y)) - G(g(X), g(Y))` has order at least {lean}`N`. -/
 theorem exists_le_order_homDefect_of_le_order_nsmulSeries {p : ℕ} (hp : p.Prime) {N : ℕ}
     (hF : (N : ℕ∞) ≤ (F.nsmulSeries p).order) (hG : (N : ℕ∞) ≤ (G.nsmulSeries p).order) :
     ∃ g : PowerSeries R, PowerSeries.constantCoeff g = 0 ∧ PowerSeries.coeff 1 g = 1 ∧
@@ -277,14 +283,15 @@ theorem exists_le_order_homDefect_of_le_order_nsmulSeries {p : ℕ} (hp : p.Prim
   · obtain ⟨g, hg⟩ := key (N - 2) (by omega)
     exact ⟨g, by rwa [Nat.sub_add_cancel hge] at hg⟩
 
-/-- **Formal group laws with matching `p`-series are strictly isomorphic up to degree `pʰ`.**
-Let `p` be a prime and let `F` and `G` be commutative formal group laws over a commutative ring
-`R` whose `p`-series both have order at least `pʰ` and the same coefficient of `X^(pʰ)`. Then
-some power series `g = X + ⋯` is a homomorphism from `F` to `G` up to terms of degree greater
-than `pʰ`: `g(F(X, Y)) - G(g(X), g(Y))` has order at least `pʰ + 1`.
+/-- *Formal group laws with matching {lean}`p`-series are strictly isomorphic up to degree $`p^h`.*
+Let {lean}`p` be a prime and let {lean}`F` and {lean}`G` be commutative formal group laws over a
+commutative ring {lean}`R` whose {lean}`p`-series both have order at least $`p^h` and the same
+coefficient of $`X^{p^h}`. Then some power series $`g = X + \cdots` is a homomorphism from {lean}`F`
+to {lean}`G` up to terms of degree greater than $`p^h`: $`g(F(X, Y)) - G(g(X), g(Y))` has order at
+least $`p^h + 1`.
 
-Over a field of characteristic `p`, this applies to two formal group laws of height `h` whose
-`p`-series have the same leading coefficient. -/
+Over a field of characteristic {lean}`p`, this applies to two formal group laws of height {lean}`h`
+whose {lean}`p`-series have the same leading coefficient. -/
 theorem exists_le_order_homDefect_of_coeff_nsmulSeries_eq {p : ℕ} (hp : p.Prime) {h : ℕ}
     (hF : ((p ^ h : ℕ) : ℕ∞) ≤ (F.nsmulSeries p).order)
     (hG : ((p ^ h : ℕ) : ℕ∞) ≤ (G.nsmulSeries p).order)

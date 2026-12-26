@@ -8,17 +8,20 @@ module
 public import TauCeti.RingTheory.Huber.NoetherianCech.Continuous
 public import Mathlib.Topology.Algebra.GroupCompletion
 
+set_option doc.verso true
+
 /-!
 # The separated completed rational-localization Čech complex
 
 Complete the terms of the rational-localization Čech complex for their natural additive
 uniformities. Continuity of the algebraic maps gives continuous maps on the separated
-completions, using Mathlib’s `AddMonoidHom.completion` on
-`TauCeti.cechLocalizationAugmentation` and `TauCeti.cechLocalizationDifferential`. Their values
-on the dense algebraic terms characterize them, and consecutive maps compose to zero.
+completions, using Mathlib’s {name}`AddMonoidHom.completion` on
+{name}`TauCeti.cechLocalizationAugmentation` and
+{name}`TauCeti.cechLocalizationDifferential`. Their values on the dense algebraic
+terms characterize them, and consecutive maps compose to zero.
 
 These are the maps of the separated completion of the topologised algebraic Čech complex.
-For `M = B` they give the maps of Huber's analytic Čech complex; for finite `M` over a ring with a
+For $`M = B` they give the maps of Huber's analytic Čech complex; for finite $`M` over a ring with a
 noetherian ring of definition, identifying the completed terms with Huber's terms requires a
 comparison not proved here. This construction does not assert exactness: that requires strictness
 of the algebraic complex, in addition to its algebraic exactness. The construction here allows
@@ -27,8 +30,8 @@ ring, or finite generation of the module.
 
 ## References
 
-* R. Huber, *A generalization of formal schemes and rigid analytic varieties*, Math. Z. 217
-  (1994), §2, complexes (*) and (**) in the proof of Theorem 2.5, Case I.
+* R. Huber, _A generalization of formal schemes and rigid analytic varieties_, Math. Z. 217
+  (1994), §2, complexes (\*) and (\*\*) in the proof of Theorem 2.5, Case I.
 -/
 
 public section
@@ -41,7 +44,7 @@ variable {B : Type*} [CommRing B] [TopologicalSpace B] [IsTopologicalRing B]
   {ι : Type*} (f : ι → B) (P : PairOfDefinition B) (M : Type*) [AddCommGroup M] [Module B M]
   (hf : Ideal.span (Set.range f) = ⊤)
 
-/-- The separated completion of the degree-`p` term of the rational-localization Čech complex,
+/-- The separated completion of the degree-{lean}`p` term of the rational-localization Čech complex,
 for the product of the natural module topologies on its faces. -/
 abbrev completedTerm (p : ℕ) :=
   @Completion (cechLocalizationTerm M f p) (termUniformSpace f P M hf p)
@@ -100,7 +103,8 @@ section Augmentation
 
 variable [UniformSpace M] [IsUniformAddGroup M] [IsModuleTopology B M]
 
-/-- The augmentation from the separated completion of `M` to the degree-zero completed term. -/
+/-- The augmentation from the separated completion of {lean}`M` to the degree-zero completed term.
+-/
 noncomputable def completedAugmentation : Completion M →+ completedTerm f P M hf 0 := by
   let targetUniform := termUniformSpace f P M hf 0
   exact (cechLocalizationAugmentation M f).toAddMonoidHom.completion <| by

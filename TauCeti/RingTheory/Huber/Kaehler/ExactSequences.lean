@@ -10,22 +10,29 @@ public import TauCeti.RingTheory.Huber.Kaehler.FiniteType
 
 import TauCeti.RingTheory.Derivation.Quotient
 import TauCeti.RingTheory.Huber.Kaehler.FiniteTarget
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Exact sequences for continuous differentials
 
 This file proves Huber (1996), Proposition 1.6.3(i)–(ii), mirroring Mathlib's
-`KaehlerDifferential.exact_mapBaseChange_map` and
-`KaehlerDifferential.exact_kerCotangentToTensor_mapBaseChange`:
+{name}`KaehlerDifferential.exact_mapBaseChange_map` and
+{name}`KaehlerDifferential.exact_kerCotangentToTensor_mapBaseChange`:
 
-* First fundamental sequence (Proposition 1.6.3(i)): `exact_mapBaseChange_mapTower` (via
-  `exact_mapBaseChange_mapTower_of_isTopologicallyFiniteType_comp`).
-* Conormal sequence (Proposition 1.6.3(ii)): `exact_kerCotangentToTensor_mapBaseChange` and
-  `mapBaseChange_surjective`.
+* First fundamental sequence (Proposition 1.6.3(i)):
+  {forward (full := TauCeti.Huber.ContinuousKaehlerDifferential.exact_mapBaseChange_mapTower)}`exact_mapBaseChange_mapTower`
+  (via
+  {forward (full := TauCeti.Huber.ContinuousKaehlerDifferential.exact_mapBaseChange_mapTower_of_isTopologicallyFiniteType_comp)}`exact_mapBaseChange_mapTower_of_isTopologicallyFiniteType_comp`).
+* Conormal sequence (Proposition 1.6.3(ii)):
+  {forward (full := TauCeti.Huber.ContinuousKaehlerDifferential.exact_kerCotangentToTensor_mapBaseChange)}`exact_kerCotangentToTensor_mapBaseChange`
+  and
+  {forward (full := TauCeti.Huber.ContinuousKaehlerDifferential.mapBaseChange_surjective)}`mapBaseChange_surjective`.
 
 ## References
 
-* R. Huber, *Étale cohomology of rigid analytic varieties and adic spaces*, Aspects of
+* R. Huber, _Étale cohomology of rigid analytic varieties and adic spaces_, Aspects of
   Mathematics E30 (1996), §1.6, Proposition 1.6.3(i)–(ii).
 -/
 
@@ -49,10 +56,10 @@ variable {A B C : Type*} [CommRing A] [CommRing B] [CommRing C]
   [CompleteSpace C] [T0Space C] [IsNoetherianType C]
   [IsAdicHom (algebraMap A B)] [IsAdicHom (algebraMap B C)]
 
-/-- **First fundamental exact sequence from topological finite type of the composite**: when `A, C`
-are Huber, `B, C` are complete Hausdorff nonarchimedean with `C` of noetherian type, `A → B` and
-`B → C` are adic, and `A → C` is topologically of finite type,
-`C ⊗[B] Ωᶜ[B⁄A] → Ωᶜ[C⁄A] → Ωᶜ[C⁄B]` is exact. -/
+/-- *First fundamental exact sequence from topological finite type of the composite*: when $`A, C`
+are Huber, $`B, C` are complete Hausdorff nonarchimedean with {lean}`C` of noetherian type,
+$`A \to B` and $`B \to C` are adic, and $`A \to C` is topologically of finite type,
+$`C \otimes_B \Omega^{c}[B/A] \to \Omega^{c}[C/A] \to \Omega^{c}[C/B]` is exact. -/
 theorem exact_mapBaseChange_mapTower_of_isTopologicallyFiniteType_comp
     (hAC : IsTopologicallyFiniteType (algebraMap A C)) :
     haveI : IsAdicHom (algebraMap A C) :=
@@ -102,9 +109,10 @@ variable {A B C : Type*} [CommRing A] [CommRing B] [CommRing C]
   [UniformSpace C] [IsUniformAddGroup C] [IsTopologicalRing C] [IsHuberRing C]
   [CompleteSpace C] [T0Space C] [IsAdicHom (algebraMap A B)] [IsAdicHom (algebraMap B C)]
 
-/-- **Huber Proposition 1.6.3(i) (First fundamental exact sequence)**: for topologically finite
-type homomorphisms `A → B` and `B → C` between Huber rings with `B, C` complete Hausdorff and `B`
-of noetherian type, `C ⊗[B] Ωᶜ[B⁄A] → Ωᶜ[C⁄A] → Ωᶜ[C⁄B]` is exact. -/
+/-- *Huber Proposition 1.6.3(i) (First fundamental exact sequence)*: for topologically finite type
+homomorphisms $`A \to B` and $`B \to C` between Huber rings with $`B, C` complete Hausdorff and
+{lean}`B` of noetherian type, $`C \otimes_B \Omega^{c}[B/A] \to \Omega^{c}[C/A] \to \Omega^{c}[C/B]`
+is exact. -/
 theorem exact_mapBaseChange_mapTower
     (hAB : IsTopologicallyFiniteType (algebraMap A B))
     (hBC : IsTopologicallyFiniteType (algebraMap B C)) :
@@ -131,9 +139,9 @@ variable {A B C : Type*} [CommRing A] [CommRing B] [CommRing C]
   [UniformSpace C] [IsUniformAddGroup C] [NonarchimedeanRing C] [CompleteSpace C] [T0Space C]
   [IsAdicHom (algebraMap A B)] [IsAdicHom (algebraMap A C)]
 
-/-- **Surjectivity in the conormal sequence** (Huber 1996, Proposition 1.6.3(ii)): when
-`C ⊗̂_A C` is of noetherian type and the image of `B` topologically generates `C` over `A`,
-`C ⊗[B] Ωᶜ[B⁄A] → Ωᶜ[C⁄A]` is surjective. -/
+/-- *Surjectivity in the conormal sequence* (Huber 1996, Proposition 1.6.3(ii)): when
+$`C \hat{\otimes}_A C` is of noetherian type and the image of {lean}`B` topologically generates
+{lean}`C` over {lean}`A`, $`C \otimes_B \Omega^{c}[B/A] \to \Omega^{c}[C/A]` is surjective. -/
 theorem mapBaseChange_surjective [IsNoetherianType (CompletedTensor A C C)]
     (hc : Continuous (algebraMap B C))
     (hdense : Dense (Algebra.adjoin A (Set.range (algebraMap B C)) : Set C)) :
@@ -156,7 +164,8 @@ variable {A B C : Type*} [CommRing A] [CommRing B] [CommRing C]
 
 omit [IsHuberRing A] [IsHuberRing B] [UniformSpace C] [IsUniformAddGroup C]
   [NonarchimedeanRing C] [CompleteSpace C] [T0Space C] in
-/-- Algebraic quotient derivation `C → (C ⊗[B] Ωᶜ[B⁄A]) ⧸ L` along a surjection `B → C`. -/
+/-- Algebraic quotient derivation $`C \to (C \otimes_B \Omega^{c}[B/A]) / L` along a surjection
+$`B \to C`. -/
 private noncomputable def conormalQuotientDerivation
     (hsurj : Function.Surjective (algebraMap B C))
     (L : Submodule C (C ⊗[B] ContinuousKaehlerDifferential A B))
@@ -189,10 +198,10 @@ private noncomputable def conormalQuotientDerivation
     Ideal.quotientKerAlgEquivOfSurjective_symm_apply (f := f) hsurj b]
   exact Derivation.liftQuotient_mk J dB _ b
 
-/-- **Huber Proposition 1.6.3(ii) (Conormal exact sequence)**: when `A, B` are Huber with `B`
-complete Hausdorff of noetherian type, `A → B` topologically of finite type, and `B → C` an open
-quotient map into complete Hausdorff nonarchimedean `C`, the sequence
-`J / J² → C ⊗[B] Ωᶜ[B⁄A] → Ωᶜ[C⁄A]` is exact for `J = ker(B → C)`. -/
+/-- *Huber Proposition 1.6.3(ii) (Conormal exact sequence)*: when $`A, B` are Huber with {lean}`B`
+complete Hausdorff of noetherian type, $`A \to B` topologically of finite type, and $`B \to C` an
+open quotient map into complete Hausdorff nonarchimedean {lean}`C`, the sequence
+$`J / J^2 \to C \otimes_B \Omega^{c}[B/A] \to \Omega^{c}[C/A]` is exact for $`J = \ker(B \to C)`. -/
 theorem exact_kerCotangentToTensor_mapBaseChange [IsNoetherianType B]
     (hAB : IsTopologicallyFiniteType (algebraMap A B))
     (hBC : IsOpenQuotientMap (algebraMap B C)) :

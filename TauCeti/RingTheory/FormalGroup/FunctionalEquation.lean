@@ -22,11 +22,11 @@ set_option doc.verso true
 # Hazewinkel's functional equation lemma
 
 Let $`A` be a subring of a commutative ring $`K`, let $`p` be a prime, let $`\sigma` be a ring
-endomorphism of $`K` that maps $`A` into itself and lifts the Frobenius of `A / p A`, so that
-$`\sigma(a) \equiv a^p` modulo `p A` for $`a \in A`, and let $`s_1, s_2, \ldots` be elements of $`K`
-with $`p s_i \in A`. A power series $`h` over $`K` satisfies the _functional equation_ if
+endomorphism of $`K` that maps $`A` into itself and lifts the Frobenius of $`A / p A`, so that
+$`\sigma(a) \equiv a^p` modulo $`p A` for $`a \in A`, and let $`s_1, s_2, \ldots` be elements of
+$`K` with $`p s_i \in A`. A power series $`h` over $`K` satisfies the _functional equation_ if
 
-  `h(X) - ∑_{i ≥ 1} sᵢ (σⁱ h)(X ^ (pⁱ)) ∈ A⟦X⟧`,
+  $`h(X) - \sum_{i \ge 1} s_i (\sigma^i h)(X^{p^i}) \in A[[X]]`,
 
 where $`\sigma^i h` applies $`\sigma^i` to the coefficients of $`h`. Formally the sum is truncated
 in each degree ({forward}`TauCeti.functionalEquationSum`); as $`p \ge 2`, this agrees with the
@@ -47,17 +47,18 @@ is the sum of the integral defects of $`f(X)` and $`f(Y)`.
 
 With $`A = \mathbb{Z}_p[v_1, v_2, \ldots]` inside $`K = \mathbb{Q}[v_1, v_2, \ldots]`,
 $`\sigma(v_i) = v_i^p` and $`s_i = v_i / p`, the lemma shows that the logarithm defined by
-Hazewinkel's recursion `p mₙ = ∑ vᵢ σⁱ(m_(n - i))` is the logarithm of a formal group law over
-$`\mathbb{Z}_p[v_1, v_2, \ldots]`. With $`\sigma = id` and a single nonzero $`s_h = 1 / p` it gives
-the formal group law over $`\mathbb{Z}_p` with logarithm `∑ₖ X ^ (p ^ (h k)) / pᵏ`.
+Hazewinkel's recursion $`p m_n = \sum v_i \sigma^i(m_{n - i})` is the logarithm of a formal group
+law over $`\mathbb{Z}_p[v_1, v_2, \ldots]`. With $`\sigma = id` and a single nonzero $`s_h = 1 / p`
+it gives the formal group law over $`\mathbb{Z}_p` with logarithm $`\sum_k X^{p^{h(k)}} / p^k`.
 
 ## Main definitions
 
-* `TauCeti.functionalEquationSum p σ s`: the twisted sum `h ↦ ∑_{i ≥ 1} sᵢ (σⁱ h)(X ^ (pⁱ))`,
-  truncated in degree $`d` to the terms $`1 \le i \le |d|`. For $`p \ge 2` and $`h` of zero constant
-  coefficient this is the infinite sum.
-* `TauCeti.SatisfiesFunctionalEquation p σ s A h`: $`h` satisfies the functional equation, that is
-  $`h - \operatorname{functionalEquationSum}(p, \sigma, s, h)` has coefficients in $`A`.
+* $`\operatorname{functionalEquationSum}(p, \sigma, s)`: the twisted sum
+  $`h \mapsto \sum_{i \ge 1} s_i (\sigma^i h)(X^{p^i})`, truncated in degree $`d` to the terms
+  $`1 \le i \le |d|`. For $`p \ge 2` and $`h` of zero constant coefficient this is the infinite sum.
+* $`\operatorname{SatisfiesFunctionalEquation}(p, \sigma, s, A, h)`: $`h` satisfies the functional
+  equation, that is $`h - \operatorname{functionalEquationSum}(p, \sigma, s, h)` has coefficients in
+  $`A`.
 
 ## Main results
 
@@ -101,11 +102,12 @@ variable (p : ℕ) [NeZero p] (σ : K →+* K) (s : ℕ → K)
 $`\sum_{1 \le i \le |d|} s_i` times the coefficient of $`X^d` in $`(\sigma^i h)(X^{p^i})`, where
 $`\sigma^i h` applies $`\sigma^i` to the coefficients of $`h`; in degree zero it is $`0`.
 
-For $`p \ge 2` it is the infinite sum `∑_{i ≥ 1} sᵢ (σⁱ h)(X ^ (pⁱ))` in every nonzero degree $`d`:
-the terms with $`i > |d|` vanish, because $`p^i > |d|` cannot divide a nonzero exponent of $`X^d`.
-In degree zero the infinite sum is $`0` only when $`h` has zero constant coefficient. So for
-$`p \ge 2` and $`h` of zero constant coefficient this is `∑_{i ≥ 1} sᵢ (σⁱ h)(X ^ (pⁱ))`; for
-$`p = 1` or a nonzero constant coefficient it is only the truncation. -/
+For $`p \ge 2` it is the infinite sum $`\sum_{i \ge 1} s_i (\sigma^i h)(X^{p^i})` in every nonzero
+degree $`d`: the terms with $`i > |d|` vanish, because $`p^i > |d|` cannot divide a nonzero exponent
+of $`X^d`. In degree zero the infinite sum is $`0` only when $`h` has zero constant coefficient. So
+for $`p \ge 2` and $`h` of zero constant coefficient this is
+$`\sum_{i \ge 1} s_i (\sigma^i h)(X^{p^i})`; for $`p = 1` or a nonzero constant coefficient it is
+only the truncation. -/
 noncomputable def functionalEquationSum : MvPowerSeries τ K →+ MvPowerSeries τ K where
   toFun h d := ∑ i ∈ Finset.Icc 1 d.degree,
     s i * coeff d (expand (p ^ i) (NeZero.ne _) (map (σ ^ i) h))
@@ -140,7 +142,7 @@ theorem powerSeries_coeff_functionalEquationSum (f : PowerSeries K) (n : ℕ) :
 /-- {lean}`h` satisfies the *functional equation* for $`(p, \sigma, s)` relative to the subring
 {lean}`A`: {lean}`h - functionalEquationSum p σ s h` has all its coefficients in {lean}`A`. For
 $`p \ge 2` and {lean}`h` of zero constant coefficient, this says that
-`h - ∑_{i ≥ 1} sᵢ (σⁱ h)(X ^ (pⁱ))` is integral. -/
+$`h - \sum_{i \ge 1} s_i (\sigma^i h)(X^{p^i})` is integral. -/
 def SatisfiesFunctionalEquation (A : Subring K) (h : MvPowerSeries τ K) : Prop :=
   ∀ d, coeff d (h - functionalEquationSum p σ s h) ∈ A
 
@@ -236,8 +238,8 @@ theorem SatisfiesFunctionalEquation.natCast_pow_factorization_mul_coeff_mem
     exact mul_mem (mul_mem (pow_mem (natCast_mem A p) j) (hs _)) hmem
   · simp
 
-/-- Substituting {lean}`ψ` into `∑_{i ≥ 1} sᵢ (σⁱ f)(X ^ (pⁱ))` substitutes $`\psi^{p^i}` into
-$`\sigma^i f`. -/
+/-- Substituting {lean}`ψ` into $`\sum_{i \ge 1} s_i (\sigma^i f)(X^{p^i})` substitutes
+$`\psi^{p^i}` into $`\sigma^i f`. -/
 private theorem coeff_subst_functionalEquationSum {f : PowerSeries K}
     (hf₀ : PowerSeries.constantCoeff f = 0) {ψ : MvPowerSeries τ K} (hψ₀ : constantCoeff ψ = 0)
     (d : τ →₀ ℕ) :
@@ -356,7 +358,7 @@ theorem SatisfiesFunctionalEquation.subst (hσ : Set.MapsTo σ A A)
   exact mul_coeff_pow_sub_expand_pow_mem hσ hσp hs hf hψ i m d
 
 /-- If {lean}`ψ` and {lean}`ψ'` have zero constant coefficient and agree below degree $`D \ge 1`,
-then in degree {lean}`D` the defects `h - ∑ sᵢ (σⁱ h)(X ^ (pⁱ))` of $`h = f(\psi)` and
+then in degree {lean}`D` the defects $`h - \sum s_i (\sigma^i h)(X^{p^i})` of $`h = f(\psi)` and
 $`h = f(\psi')` differ by $`f'(0) (\psi - \psi')`: the twisted sums agree there, as
 $`(\sigma^i h)(X^{p^i})` only involves the coefficients of $`h` in degrees at most $`D / p^i < D`.
 -/
@@ -583,8 +585,8 @@ theorem SatisfiesFunctionalEquation.exists_coeff_subst_eq_pow_mul_iff (hσ : Set
 
 /-- *{lean}`p`-divisibility of substitutions.* Let $`f = b_1 X + \cdots` satisfy the functional
 equation with zero constant coefficient and $`b_1` a unit of {lean}`A`. For a power series {lean}`ψ`
-of zero constant coefficient, every coefficient of $`f(\psi)` lies in `p A` if and only if every
-coefficient of {lean}`ψ` lies in `p A`. -/
+of zero constant coefficient, every coefficient of $`f(\psi)` lies in $`p A` if and only if every
+coefficient of {lean}`ψ` lies in $`p A`. -/
 theorem SatisfiesFunctionalEquation.exists_coeff_subst_eq_mul_iff (hσ : Set.MapsTo σ A A)
     (hs : ∀ i, (p : K) * s i ∈ A) {f : PowerSeries K} (hf₀ : PowerSeries.constantCoeff f = 0)
     (hf₁ : ∃ u ∈ A, u * PowerSeries.coeff 1 f = 1) (hf : SatisfiesFunctionalEquation p σ s A f)

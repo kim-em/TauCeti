@@ -8,6 +8,8 @@ module
 public import TauCeti.RingTheory.FormalGroup.Hom.Basic
 import TauCeti.RingTheory.FormalGroup.AdditiveSeries
 
+set_option doc.verso true
+
 /-!
 # Endomorphisms of the additive formal group without additive torsion
 
@@ -17,7 +19,7 @@ by conjugating an integral formal-group homomorphism by integral logarithms.
 
 ## References
 
-* M. Hazewinkel, *Formal Groups and Applications*, I §1.
+* M. Hazewinkel, _Formal Groups and Applications_, I §1.
 -/
 
 public section

@@ -9,6 +9,8 @@ public import TauCeti.RingTheory.Henselian.Basic
 import Mathlib.FieldTheory.Finite.Basic
 import TauCeti.Algebra.Group.Even
 
+set_option doc.verso true
+
 /-!
 # Unit square classes in a Henselian local ring
 
@@ -18,12 +20,13 @@ square class, so a product of two units is a square exactly when both or neither
 These are the square tests used to select the two unimodular bilinear forms of each positive
 rank.
 
-The root lifting uses `TauCeti.HenselianLocalRing.exists_pow_eq_of_residue_pow_eq`; the finite
-field calculation uses Mathlib's `FiniteField.isSquare_iff` and `FiniteField.pow_dichotomy`.
+The root lifting uses {name}`TauCeti.HenselianLocalRing.exists_pow_eq_of_residue_pow_eq`; the finite
+field calculation uses Mathlib's {name}`FiniteField.isSquare_iff` and
+{name}`FiniteField.pow_dichotomy`.
 
 ## References
 
-* J.-P. Serre, *A Course in Arithmetic*, Chapter II, §2.
+* J.-P. Serre, _A Course in Arithmetic_, Chapter II, §2.
 -/
 
 public section

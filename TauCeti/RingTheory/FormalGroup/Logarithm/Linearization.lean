@@ -8,12 +8,14 @@ module
 public import TauCeti.RingTheory.FormalGroup.Logarithm.IdealPoint
 import TauCeti.RingTheory.Ideal.IsPrincipal
 
+set_option doc.verso true
+
 /-!
 # Integral logarithms linearise homomorphisms on ideal points
 
-Suppose `n + 1` divides `sⁿ` in a commutative ring without additive torsion. The integral
-logarithm of `F.rescale s` conjugates homomorphisms to multiplication by their linear
-coefficient. Source and target may be rescaled by different amounts.
+Suppose $`n + 1` divides $`s^n` in a commutative ring without additive torsion. The integral
+logarithm of {name}`FormalGroup.rescale` $`F` by $`s` conjugates homomorphisms to multiplication
+by their linear coefficient. Source and target may be rescaled by different amounts.
 
 On an ideal of topologically nilpotent elements in a complete Hausdorff linearly topologized
 ring, evaluating these logarithms gives the same conjugacy between group homomorphisms. The image
@@ -23,7 +25,7 @@ No unit assumption on the linear coefficient is needed.
 
 ## References
 
-* [J. Silverman, *The Arithmetic of Elliptic Curves*][silverman2009], IV.5–6.
+* {cite "silverman2009"}[J. Silverman, _The Arithmetic of Elliptic Curves_], IV.5–6.
 -/
 
 public section

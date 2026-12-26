@@ -10,6 +10,8 @@ public import TauCeti.LinearAlgebra.Dimension.Localization
 public import TauCeti.RingTheory.FractionalIdeal.Projective
 import TauCeti.RingTheory.FractionalIdeal.LinearEquiv
 
+set_option doc.verso true
+
 /-!
 # Finite torsion-free modules over rings with invertible ideals
 

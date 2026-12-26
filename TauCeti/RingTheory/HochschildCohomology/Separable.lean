@@ -12,54 +12,60 @@ import Mathlib.Algebra.Module.BigOperators
 import Mathlib.LinearAlgebra.TensorProduct.Finiteness
 import Mathlib.Tactic.LinearCombination
 import TauCeti.Data.Fin.Tuple.Basic
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Hochschild cohomology of a separable algebra vanishes in positive degree; derivations are inner
 
-A separability idempotent for an `R`-algebra `A` (`TauCeti.IsSeparabilityIdempotent`) is an
-element `e = ∑ᵢ xᵢ ⊗ yᵢ` of `A ⊗[R] A` with `∑ᵢ xᵢ yᵢ = 1` and `(a ⊗ 1) e = e (1 ⊗ a)` for every
-`a : A`; despite the name, it is idempotent in `A ⊗[R] Aᵐᵒᵖ` rather than in the ring `A ⊗[R] A`.
-For such an `e` and any `A`-bimodule `M`, every Hochschild cocycle `ψ` of positive degree `n + 1`
-is the coboundary of the `n`-cochain `(a₁, …, aₙ) ↦ ∑ᵢ xᵢ ψ(yᵢ, a₁, …, aₙ)`. Hence
-`HHⁿ⁺¹(A, M) = 0`.
+A separability idempotent for an $`R`-algebra $`A` ({name}`TauCeti.IsSeparabilityIdempotent`) is an
+element $`e = \sum_i x_i \otimes y_i` of $`A \otimes_{R} A` with $`\sum_i x_i y_i = 1` and
+$`(a \otimes 1) e = e (1 \otimes a)` for every $`a : A`; despite the name, it is idempotent in
+$`A \otimes_{R} A^{mop}` rather than in the ring $`A \otimes_{R} A`. For such an $`e` and any
+$`A`-bimodule $`M`, every Hochschild cocycle $`\psi` of positive degree $`n + 1` is the coboundary
+of the $`n`-cochain $`(a_1, \ldots, a_n) \mapsto \sum_i x_i \psi(y_i, a_1, \ldots, a_n)`. Hence
+$`\operatorname{HH}^{n+1}(A, M) = 0`.
 
-The ground ring `R` (with `e = 1 ⊗ 1`) and the matrix algebras `Matrix ι ι R` (with
-`e = ∑ⱼ Eⱼᵣ ⊗ Eᵣⱼ` for a fixed index `r`) have separability idempotents
-(`TauCeti.isSeparabilityIdempotent_one_tmul_one`,
-`TauCeti.isSeparabilityIdempotent_matrix_sum_single`). Hence `R` and `Matrix ι ι R` have
-`HH^{≥1}(A, M) = 0`, while `HH⁰(A, A)` is the centre
-(`TauCeti.mem_hochschildBimoduleCocycles_zero_iff`).
+The ground ring $`R` (with $`e = 1 \otimes 1`) and the matrix algebras {forward_lean}`Matrix ι ι R`
+(with $`e = \sum_j E_{jr} \otimes E_{rj}` for a fixed index $`r`) have separability idempotents
+({name}`TauCeti.isSeparabilityIdempotent_one_tmul_one`,
+{name}`TauCeti.isSeparabilityIdempotent_matrix_sum_single`). Hence $`R` and
+{forward_lean}`Matrix ι ι R` have $`\operatorname{HH}^{\geq 1}(A, M) = 0`, while
+$`\operatorname{HH}^0(A, A)` is the centre
+({name}`TauCeti.mem_hochschildBimoduleCocycles_zero_iff`).
 
-In degree one, the vanishing of `HH¹(A, M)` for separable `A` says that every derivation `A → M`
-(degree-one cocycle) is inner, that is, of the form `a ↦ a m - m a`. Over a field and for
-finite-dimensional `M`, rank-nullity for `m ↦ (a ↦ a m - m a)` then gives
-`dim Der(A, M) + dim Z(M) = dim M`, where the centre `Z(M)` is `HH⁰(A, M)`. If the two actions
-on `M` agree, every inner derivation vanishes, so a separable algebra has no nonzero derivations
-into such an `M`; in particular, for a commutative ring `R`, every `R`-linear derivation `R → R` is
-zero.
+In degree one, the vanishing of $`\operatorname{HH}^1(A, M)` for separable $`A` says that every
+derivation $`A \to M` (degree-one cocycle) is inner, that is, of the form $`a \mapsto a m - m a`.
+Over a field and for finite-dimensional $`M`, rank-nullity for $`m \mapsto (a \mapsto a m - m a)`
+then gives $`\dim \operatorname{Der}(A, M) + \dim Z(M) = \dim M`, where the centre $`Z(M)` is
+$`\operatorname{HH}^0(A, M)`. If the two actions on $`M` agree, every inner derivation vanishes, so
+a separable algebra has no nonzero derivations into such an $`M`; in particular, for a commutative
+ring $`R`, every $`R`-linear derivation $`R \to R` is zero.
 
 ## Main results
 
-* `IsSeparabilityIdempotent.hochschildBimoduleCocycles_succ_le_hochschildBimoduleCoboundaries`:
+* {forward (full := TauCeti.IsSeparabilityIdempotent.hochschildBimoduleCocycles_succ_le_hochschildBimoduleCoboundaries)}`IsSeparabilityIdempotent.hochschildBimoduleCocycles_succ_le_hochschildBimoduleCoboundaries`:
   in positive degree every cocycle is a coboundary.
-* `TauCeti.hochschildBimoduleCohomology.subsingleton_succ_of_isSeparabilityIdempotent`:
-  `HHⁿ⁺¹(A, M) = 0`.
-* `TauCeti.IsSeparabilityIdempotent.hochschildBimoduleCocycles_one_eq_range`: every derivation
-  `A → M` is inner.
-* `TauCeti.IsSeparabilityIdempotent.finrank_hochschildBimoduleCocycles_one_add_finrank_zero`:
-  over a field and for finite-dimensional `M`, `dim Der(A, M) + dim Z(M) = dim M`.
-* `TauCeti.IsSeparabilityIdempotent.hochschildBimoduleCocycles_one_eq_bot`: a separable algebra
-  has no nonzero derivations into a bimodule whose two actions agree.
-* `TauCeti.hochschildBimoduleCocycles_one_self_eq_bot`: a commutative ring `R` has no nonzero
-  `R`-linear derivations `R → R`.
+* {forward}`TauCeti.hochschildBimoduleCohomology.subsingleton_succ_of_isSeparabilityIdempotent`:
+  $`\operatorname{HH}^{n+1}(A, M) = 0`.
+* {forward}`TauCeti.IsSeparabilityIdempotent.hochschildBimoduleCocycles_one_eq_range`: every
+  derivation $`A \to M` is inner.
+* {forward}`TauCeti.IsSeparabilityIdempotent.finrank_hochschildBimoduleCocycles_one_add_finrank_zero`:
+  over a field and for finite-dimensional $`M`,
+  $`\dim \operatorname{Der}(A, M) + \dim Z(M) = \dim M`.
+* {forward}`TauCeti.IsSeparabilityIdempotent.hochschildBimoduleCocycles_one_eq_bot`: a separable
+  algebra has no nonzero derivations into a bimodule whose two actions agree.
+* {forward}`TauCeti.hochschildBimoduleCocycles_one_self_eq_bot`: a commutative ring $`R` has no
+  nonzero $`R`-linear derivations $`R \to R`.
 
 ## References
 
-* G. Hochschild, *On the cohomology groups of an associative algebra*, Ann. of Math. (2) 46
+* G. Hochschild, _On the cohomology groups of an associative algebra_, Ann. of Math. (2) 46
   (1945), 58–67.
-* C. A. Weibel, *An Introduction to Homological Algebra*, Cambridge Studies in Advanced
+* C. A. Weibel, _An Introduction to Homological Algebra_, Cambridge Studies in Advanced
   Mathematics 38, Cambridge University Press, 1994, §9.2.
-* F. DeMeyer and E. Ingraham, *Separable Algebras over Commutative Rings*, Lecture Notes in
+* F. DeMeyer and E. Ingraham, _Separable Algebras over Commutative Rings_, Lecture Notes in
   Mathematics 181, Springer, 1971.
 -/
 
@@ -78,7 +84,8 @@ variable {R A M : Type*} [CommSemiring R] [Semiring A] [Algebra R A] [AddCommGro
   [SMulCommClass A Aᵐᵒᵖ M]
 
 omit [Module Aᵐᵒᵖ M] [IsScalarTower R Aᵐᵒᵖ M] [SMulCommClass A Aᵐᵒᵖ M] in
-/-- The contracting cochain `(a₁, …, aₙ) ↦ ∑ᵢ xᵢ ψ(yᵢ, a₁, …, aₙ)` of a finite family. -/
+/-- The contracting cochain $`(a_1, \ldots, a_n) \mapsto \sum_i x_i \psi(y_i, a_1, \ldots, a_n)` of
+a finite family. -/
 private def separabilityCochain {ι : Type*} (s : Finset ι) (x y : ι → A) {n : ℕ}
     (ψ : (Fin (n + 1) → A) →ₘₗ[R] M) : (Fin n → A) →ₘₗ[R] M :=
   ∑ i ∈ s, x i • ψ.curryLeft (y i)
@@ -90,7 +97,7 @@ private theorem separabilityCochain_apply {ι : Type*} (s : Finset ι) (x y : ι
   simp [separabilityCochain]
 
 omit [SMulCommClass A Aᵐᵒᵖ M] in
-/-- The cocycle identity at `(yᵢ, a₀, …, aₙ)`, in the form used by the contraction. -/
+/-- The cocycle identity at $`(y_i, a_0, \ldots, a_n)`, in the form used by the contraction. -/
 private theorem coboundary_cons_eq {n : ℕ} (ψ : (Fin (n + 1) → A) →ₘₗ[R] M) (z : A)
     (a : Fin (n + 1) → A) :
     hochschildBimoduleCoboundary R A M (n + 1) ψ (Fin.cons z a) =
@@ -105,9 +112,9 @@ private theorem coboundary_cons_eq {n : ℕ} (ψ : (Fin (n + 1) → A) →ₘₗ
   simp only [pow_succ, mul_neg_one, neg_zsmul, Finset.sum_neg_distrib]
   abel
 
-/-- For a finite family with `∑ᵢ xᵢ yᵢ = 1` and `∑ᵢ a xᵢ ⊗ yᵢ = ∑ᵢ xᵢ ⊗ yᵢ a` (tested against
-every bilinear map), the contracting cochain of a positive-degree cocycle has that cocycle as its
-coboundary. -/
+/-- For a finite family with $`\sum_i x_i y_i = 1` and
+$`\sum_i a x_i \otimes y_i = \sum_i x_i \otimes y_i a` (tested against every bilinear map), the
+contracting cochain of a positive-degree cocycle has that cocycle as its coboundary. -/
 private theorem hochschildBimoduleCoboundary_separabilityCochain {ι : Type*} (s : Finset ι)
     (x y : ι → A) (hxy : ∑ i ∈ s, x i * y i = 1)
     (hcomm : ∀ (a : A) (T : A →ₗ[R] A →ₗ[R] M),
@@ -139,9 +146,9 @@ private theorem hochschildBimoduleCoboundary_separabilityCochain {ι : Type*} (s
   linear_combination (norm := abel) -hsum
 
 variable (R A M) in
-/-- **Separable algebras have no Hochschild cohomology in positive degree.** For a separability
-idempotent `e`, every Hochschild cocycle of degree `n + 1` with coefficients in any bimodule is a
-coboundary. -/
+/-- *Separable algebras have no Hochschild cohomology in positive degree.* For a separability
+idempotent {lean}`e`, every Hochschild cocycle of degree $`n + 1` with coefficients in any bimodule
+is a coboundary. -/
 theorem IsSeparabilityIdempotent.hochschildBimoduleCocycles_succ_le_hochschildBimoduleCoboundaries
     {e : A ⊗[R] A} (he : IsSeparabilityIdempotent R A e) (n : ℕ) :
     hochschildBimoduleCocycles R A M (n + 1) ≤ hochschildBimoduleCoboundaries R A M (n + 1) := by
@@ -165,7 +172,8 @@ variable {R A M : Type*} [CommRing R] [Semiring A] [Algebra R A] [AddCommGroup M
   [SMulCommClass A Aᵐᵒᵖ M]
 
 variable (M) in
-/-- **`HHⁿ⁺¹(A, M) = 0` for a separable algebra `A`** and every `A`-bimodule `M`. -/
+/-- *$`\operatorname{HH}^{n+1}(A, M) = 0` for a separable algebra {lean}`A`* and every
+{lean}`A`-bimodule {lean}`M`. -/
 theorem subsingleton_succ_of_isSeparabilityIdempotent {e : A ⊗[R] A}
     (he : IsSeparabilityIdempotent R A e) (n : ℕ) :
     Subsingleton (hochschildBimoduleCohomology R A M (n + 1)) := by
@@ -183,9 +191,9 @@ variable {R A M : Type*} [CommSemiring R] [Semiring A] [Algebra R A] [AddCommGro
   [SMulCommClass A Aᵐᵒᵖ M]
 
 variable (M) in
-/-- **Every derivation of a separable algebra is inner.** For a separability idempotent, the
-degree-one Hochschild cocycles, the derivations `A → M`, are exactly the coboundaries of the
-degree-zero cochains, the inner derivations `a ↦ a • m - op a • m`. -/
+/-- *Every derivation of a separable algebra is inner.* For a separability idempotent, the
+degree-one Hochschild cocycles, the derivations $`A \to M`, are exactly the coboundaries of the
+degree-zero cochains, the inner derivations $`a \mapsto a \cdot m - op a \cdot m`. -/
 theorem IsSeparabilityIdempotent.hochschildBimoduleCocycles_one_eq_range {e : A ⊗[R] A}
     (he : IsSeparabilityIdempotent R A e) :
     hochschildBimoduleCocycles R A M 1 =
@@ -195,10 +203,10 @@ theorem IsSeparabilityIdempotent.hochschildBimoduleCocycles_one_eq_range {e : A 
     (hochschildBimoduleCoboundaries_le_hochschildBimoduleCocycles R A M 1)
 
 variable (M) in
-/-- **A separable algebra has no derivations into a symmetric bimodule.** If `A` has a
-separability idempotent and the two actions on `M` agree, `op a • m = a • m` (`IsCentralScalar`),
-then every derivation `A → M` (degree-one cocycle) is inner, and every inner derivation
-`a ↦ a • m - op a • m` is zero. -/
+/-- *A separable algebra has no derivations into a symmetric bimodule.* If {lean}`A` has a
+separability idempotent and the two actions on {lean}`M` agree, $`op a \cdot m = a \cdot m`
+({name}`IsCentralScalar`), then every derivation $`A \to M` (degree-one cocycle) is inner, and every
+inner derivation $`a \mapsto a \cdot m - op a \cdot m` is zero. -/
 theorem IsSeparabilityIdempotent.hochschildBimoduleCocycles_one_eq_bot {e : A ⊗[R] A}
     (he : IsSeparabilityIdempotent R A e) [IsCentralScalar A M] :
     hochschildBimoduleCocycles R A M 1 = ⊥ := by
@@ -220,10 +228,10 @@ variable {K A M : Type*} [Field K] [Semiring A] [Algebra K A] [AddCommGroup M]
   [SMulCommClass A Aᵐᵒᵖ M] [FiniteDimensional K M]
 
 variable (M) in
-/-- Over a field, for a separable algebra and a finite-dimensional bimodule `M`, the dimensions of
-the derivations `A → M` (the degree-one cocycles) and of the centre of `M` (the degree-zero
-cocycles) add up to the dimension of `M`: the derivations are the image of
-`m ↦ (a ↦ a • m - op a • m)`, whose kernel is the centre. -/
+/-- Over a field, for a separable algebra and a finite-dimensional bimodule {lean}`M`, the
+dimensions of the derivations $`A \to M` (the degree-one cocycles) and of the centre of {lean}`M`
+(the degree-zero cocycles) add up to the dimension of {lean}`M`: the derivations are the image of
+$`m \mapsto (a \mapsto a \cdot m - op a \cdot m)`, whose kernel is the centre. -/
 theorem IsSeparabilityIdempotent.finrank_hochschildBimoduleCocycles_one_add_finrank_zero
     {e : A ⊗[K] A} (he : IsSeparabilityIdempotent K A e) :
     Module.finrank K (hochschildBimoduleCocycles K A M 1) +
@@ -238,8 +246,8 @@ theorem IsSeparabilityIdempotent.finrank_hochschildBimoduleCocycles_one_add_finr
 
 end Finrank
 
-/-- A commutative ring `R` has no nonzero `R`-linear derivations `R → R`: its degree-one
-Hochschild cocycles vanish. -/
+/-- A commutative ring {lean}`R` has no nonzero {lean}`R`-linear derivations $`R \to R`: its
+degree-one Hochschild cocycles vanish. -/
 theorem hochschildBimoduleCocycles_one_self_eq_bot (R : Type*) [CommRing R] :
     hochschildBimoduleCocycles R R R 1 = ⊥ :=
   (isSeparabilityIdempotent_one_tmul_one R).hochschildBimoduleCocycles_one_eq_bot R

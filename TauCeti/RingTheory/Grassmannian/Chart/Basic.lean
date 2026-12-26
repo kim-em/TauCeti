@@ -15,67 +15,80 @@ public import TauCeti.RingTheory.Grassmannian.Basic
 public import TauCeti.RingTheory.Spectrum.Prime.FreeLocus
 
 import Mathlib.RingTheory.Flat.LocallyFree
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Standard affine charts of the Grassmannian
 
-Let `M` be a module over a commutative ring `R`. Mathlib's `Module.Grassmannian R M k`, written
-`G(k, M; R)`, is the set of submodules `N ≤ M` whose quotient `M ⧸ N` is finite projective of
-constant rank `k`, and `Module.Grassmannian.functor k` is the functor `A ↦ G(k, A ⊗[R] M; A)`
-on commutative `R`-algebras. This file constructs the standard affine charts of this functor and
-proves that each of them is represented by an explicit `R`-algebra.
+Let $`M` be a module over a commutative ring $`R`. Mathlib's {name}`Module.Grassmannian` of $`R`,
+$`M` and $`k`, written $`G(k, M; R)`, is the set of submodules $`N \le M` whose quotient $`M / N` is
+finite projective of constant rank $`k`, and {name}`Module.Grassmannian.functor` (at $`k`) is the
+functor $`A \mapsto G(k, A \otimes_{R} M; A)` on commutative $`R`-algebras. This file constructs the
+standard affine charts of this functor and proves that each of them is represented by an explicit
+$`R`-algebra.
 
-For a family `x : Fin k → M`, the chart `Module.Grassmannian.chart R x` consists of those
-`N ∈ G(k, M; R)` for which the images of the `x i` form a basis of `M ⧸ N`, that is, for which
-`R^k → M → M ⧸ N` is bijective. Such an `N` is the kernel of a unique linear map
-`φ : M → R^k` with `φ (x i) = eᵢ`, namely the inverse of `R^k ≃ M ⧸ N` composed with the
-projection; conversely the kernel of any such `φ` lies in the chart
-(`Module.Grassmannian.chartEquiv`). Over an `R`-algebra `A` the same applies to `A ⊗[R] M` and the
-family `1 ⊗ₜ x i`, and an `A`-linear map `A ⊗[R] M → A^k` is an `R`-linear map `M → A^k`. These
-are the `R`-algebra maps out of the quotient `Module.Grassmannian.ChartAlgebra R x` of the
-symmetric algebra on `M^k` by the relations `φ (x i) = eᵢ`. Base change along `A → B` of the
-kernel of `A ⊗[R] M → A^k` is the kernel of the base-changed map
-(`Module.Grassmannian.map_ofSurjective_liftBaseChange`), so the charts over all `A` form a
-subfunctor `Module.Grassmannian.chartFunctor R x` of the Grassmannian functor, corepresented by
-`ChartAlgebra R x` (`Module.Grassmannian.chartHomEquiv`, natural by
-`Module.Grassmannian.chartHomEquiv_comp`).
+For a family $`x : \operatorname{Fin} k \to M`, the chart {forward}`Module.Grassmannian.chart` (over
+$`R`, at $`x`) consists of those $`N \in G(k, M; R)` for which the images of the $`x(i)` form a
+basis of $`M / N`, that is, for which $`R^k \to M \to M / N` is bijective. Such an $`N` is the
+kernel of a unique linear map $`\varphi : M \to R^k` with $`\varphi(x(i)) = e_i`, namely the inverse
+of $`R^k \simeq M / N` composed with the projection; conversely the kernel of any such $`\varphi`
+lies in the chart ({forward}`Module.Grassmannian.chartEquiv`). Over an $`R`-algebra $`A` the same
+applies to $`A \otimes_{R} M` and the family $`1 \otimes x(i)`, and an $`A`-linear map
+$`A \otimes_{R} M \to A^k` is an $`R`-linear map $`M \to A^k`. These are the $`R`-algebra maps out
+of the quotient {forward}`Module.Grassmannian.ChartAlgebra` (of $`R` and $`x`) of the symmetric
+algebra on $`M^k` by the relations $`\varphi(x(i)) = e_i`. Base change along $`A \to B` of the
+kernel of $`A \otimes_{R} M \to A^k` is the kernel of the base-changed map
+({forward}`Module.Grassmannian.map_ofSurjective_liftBaseChange`), so the charts over all $`A` form a
+subfunctor {forward}`Module.Grassmannian.chartFunctor` (of $`R` and $`x`) of the Grassmannian
+functor, corepresented by
+{forward}`Module.Grassmannian.ChartAlgebra` (of $`R` and $`x`)
+({forward}`Module.Grassmannian.chartHomEquiv`, natural by
+{forward}`Module.Grassmannian.chartHomEquiv_comp`).
 
 These charts are the affine pieces from which the Grassmannian scheme is glued. That they are open
 subfunctors and cover the Grassmannian functor is proved in
-`TauCeti.RingTheory.Grassmannian.Chart.Locus`, and the transition maps between them are constructed
-in `TauCeti.RingTheory.Grassmannian.Chart.Transition`.
+{module -checked}`TauCeti.RingTheory.Grassmannian.Chart.Locus`, and the transition maps between them
+are constructed in {module -checked}`TauCeti.RingTheory.Grassmannian.Chart.Transition`.
 
 ## Main definitions
 
-* `Module.Grassmannian.chart R x`: the chart of `G(k, M; R)` at `x : Fin k → M`.
-* `Module.Grassmannian.chartEquiv R x`: the chart at `x` is in bijection with the linear maps
-  `φ : M → R^k` with `φ (x i) = eᵢ`.
-* `Module.Grassmannian.chartFunctor R x`: the chart at `x` as a subfunctor of
-  `Module.Grassmannian.functor k`.
-* `Module.Grassmannian.chartBasisEquiv`: the points of the chart at the last `k` vectors of a basis
-  are the `ι × k` matrices.
-* `Module.Grassmannian.ChartAlgebra R x`: the coordinate ring of the chart at `x`.
-* `Module.Grassmannian.chartHomEquiv R x A`: `R`-algebra maps `ChartAlgebra R x → A` are the
-  points of the chart over `A`.
+* {forward}`Module.Grassmannian.chart` (over $`R`, at $`x`): the chart of $`G(k, M; R)` at
+  $`x : \operatorname{Fin} k \to M`.
+* {forward}`Module.Grassmannian.chartEquiv` (of $`R` and $`x`): the chart at $`x` is in bijection
+  with the linear maps $`\varphi : M \to R^k` with $`\varphi(x(i)) = e_i`.
+* {forward}`Module.Grassmannian.chartFunctor` (of $`R` and $`x`): the chart at $`x` as a subfunctor
+  of {name}`Module.Grassmannian.functor` (at $`k`).
+* {forward}`Module.Grassmannian.chartBasisEquiv`: the points of the chart at the last $`k` vectors
+  of a basis are the $`\iota \times k` matrices.
+* {forward}`Module.Grassmannian.ChartAlgebra` (of $`R` and $`x`): the coordinate ring of the chart
+  at $`x`.
+* {forward}`Module.Grassmannian.chartHomEquiv` (of $`R`, $`x` and $`A`): $`R`-algebra maps
+  $`\operatorname{ChartAlgebra}(R, x) \to A` are the points of the chart over $`A`.
 
 ## Main results
 
-* `Module.Grassmannian.mem_chart_iff_sup_eq_top`: `N` lies in the chart at `x` exactly when the
-  images of the `x i` generate `M ⧸ N`.
-* `Module.Grassmannian.grassmannianCongr_mem_chart` and
-  `Module.Grassmannian.chartEquiv_grassmannianCongr_apply`: transport of charts and of their linear
-  forms along a linear equivalence.
-* `Module.Grassmannian.map_ofSurjective_liftBaseChange`: base change along `A → B` sends the
-  kernel of a surjection `A ⊗[R] M → A^k` to the kernel of its base change `B ⊗[R] M → B^k`.
-* `Module.Grassmannian.toSubmodule_chartBasisEquiv_symm`: the point of a basis chart with matrix
-  `Φ` is the graph of `-Φ`, spanned by the vectors `Module.Grassmannian.chartGraphVector`.
-* `Module.Grassmannian.chartHomEquiv_comp`: `chartHomEquiv` is natural in the algebra.
-* `Module.Grassmannian.chartCorepresentableBy`: the chart subfunctor, on `R`-algebras in the
-  universe of `ChartAlgebra R x`, is corepresented by `ChartAlgebra R x`.
+* {forward}`Module.Grassmannian.mem_chart_iff_sup_eq_top`: $`N` lies in the chart at $`x` exactly
+  when the images of the $`x(i)` generate $`M / N`.
+* {forward}`Module.Grassmannian.grassmannianCongr_mem_chart` and
+  {forward}`Module.Grassmannian.chartEquiv_grassmannianCongr_apply`: transport of charts and of
+  their linear forms along a linear equivalence.
+* {forward}`Module.Grassmannian.map_ofSurjective_liftBaseChange`: base change along $`A \to B` sends
+  the kernel of a surjection $`A \otimes_{R} M \to A^k` to the kernel of its base change
+  $`B \otimes_{R} M \to B^k`.
+* {forward}`Module.Grassmannian.toSubmodule_chartBasisEquiv_symm`: the point of a basis chart with
+  matrix $`\Phi` is the graph of $`-\Phi`, spanned by the vectors
+  {forward}`Module.Grassmannian.chartGraphVector`.
+* {forward}`Module.Grassmannian.chartHomEquiv_comp`:
+  {forward (full := Module.Grassmannian.chartHomEquiv)}`chartHomEquiv` is natural in the algebra.
+* {forward}`Module.Grassmannian.chartCorepresentableBy`: the chart subfunctor, on $`R`-algebras in
+  the universe of {forward}`Module.Grassmannian.ChartAlgebra` (of $`R` and $`x`), is corepresented
+  by {forward}`Module.Grassmannian.ChartAlgebra` (of $`R` and $`x`).
 
 ## References
 
-* A. Grothendieck, J. Dieudonné, *Éléments de géométrie algébrique I* (Springer, 1971), 9.7.
+* A. Grothendieck, J. Dieudonné, _Éléments de géométrie algébrique I_ (Springer, 1971), 9.7.
 * [The Stacks Project, Tag 089R](https://stacks.math.columbia.edu/tag/089R), for the Grassmannian
   functor.
 -/
@@ -93,8 +106,8 @@ variable {R : Type u} [CommRing R] {M : Type v} [AddCommGroup M] [Module R M] {k
 section Chart
 
 variable (R) in
-/-- The chart of `G(k, M; R)` at `x : Fin k → M`: the points `N` for which the images of the
-`x i` form a basis of `M ⧸ N`, that is, for which `R^k → M → M ⧸ N` is bijective. -/
+/-- The chart of {lean}`G(k, M; R)` at {lean}`x : Fin k → M`: the points $`N` for which the images
+of the $`x(i)` form a basis of $`M / N`, that is, for which $`R^k \to M \to M / N` is bijective. -/
 def chart (x : Fin k → M) : Set G(k, M; R) :=
   {N | Function.Bijective (N.toSubmodule.mkQ ∘ₗ Fintype.linearCombination R x)}
 
@@ -103,8 +116,8 @@ theorem mem_chart_iff {x : Fin k → M} {N : G(k, M; R)} :
     N ∈ chart R x ↔ Function.Bijective (N.toSubmodule.mkQ ∘ₗ Fintype.linearCombination R x) :=
   (Iff.rfl)
 
-/-- `N` lies in the chart at `x` exactly when `N` and the `x i` together span `M`, that is, when the
-images of the `x i` generate `M ⧸ N`. -/
+/-- {lean}`N` lies in the chart at {lean}`x` exactly when {lean}`N` and the $`x(i)` together span
+{lean}`M`, that is, when the images of the $`x(i)` generate $`M / N`. -/
 theorem mem_chart_iff_sup_eq_top {x : Fin k → M} {N : G(k, M; R)} :
     N ∈ chart R x ↔ N.toSubmodule ⊔ Submodule.span R (Set.range x) = ⊤ := by
   rw [mem_chart_iff, ← Submodule.map_mkQ_eq_top, ← Fintype.range_linearCombination,
@@ -112,7 +125,8 @@ theorem mem_chart_iff_sup_eq_top {x : Fin k → M} {N : G(k, M; R)} :
   exact ⟨Function.Bijective.surjective, fun h ↦ bijective_of_surjective_of_rankAtStalk_eq h
     fun m _ ↦ by rw [rankAtStalk_fin_fun, N.rankAtStalk_eq]⟩
 
-/-- The kernel of a linear map `φ : M → R^k` with `φ (x i) = eᵢ` lies in the chart at `x`. -/
+/-- The kernel of a linear map $`\varphi : M \to R^k` with $`\varphi(x(i)) = e_i` lies in the chart
+at {lean}`x`. -/
 theorem ofSurjective_mem_chart {x : Fin k → M} {φ : M →ₗ[R] Fin k → R}
     (hφ : ∀ i, φ (x i) = Pi.single i 1) :
     ofSurjective φ (TauCeti.leftInverse_fintypeLinearCombination hφ).surjective
@@ -125,7 +139,7 @@ theorem ofSurjective_mem_chart {x : Fin k → M} {φ : M →ₗ[R] Fin k → R}
   rw [mem_chart_iff, toSubmodule_ofSurjective, h]
   exact LinearEquiv.bijective _
 
-/-- The linear isomorphism `R^k ≃ M ⧸ N` for `N` in the chart at `x`. -/
+/-- The linear isomorphism $`R^k \simeq M / N` for {lean}`N` in the chart at {lean}`x`. -/
 noncomputable def chartQuotEquiv {x : Fin k → M} (N : chart R x) :
     (Fin k → R) ≃ₗ[R] M ⧸ N.val.toSubmodule :=
   LinearEquiv.ofBijective (N.val.toSubmodule.mkQ ∘ₗ Fintype.linearCombination R x) N.property
@@ -136,9 +150,9 @@ theorem chartQuotEquiv_apply {x : Fin k → M} (N : chart R x) (v : Fin k → R)
   (rfl)
 
 variable (R) in
-/-- The chart at `x` is in bijection with the linear maps `φ : M → R^k` with `φ (x i) = eᵢ`: a
-point `N` corresponds to the inverse of `R^k ≃ M ⧸ N` composed with the projection, and `φ`
-corresponds to its kernel. -/
+/-- The chart at {lean}`x` is in bijection with the linear maps $`\varphi : M \to R^k` with
+$`\varphi(x(i)) = e_i`: a point $`N` corresponds to the inverse of $`R^k \simeq M / N` composed with
+the projection, and $`\varphi` corresponds to its kernel. -/
 noncomputable def chartEquiv (x : Fin k → M) :
     chart R x ≃ {φ : M →ₗ[R] Fin k → R // ∀ i, φ (x i) = Pi.single i 1} where
   toFun N := ⟨(chartQuotEquiv N).symm.toLinearMap ∘ₗ N.val.toSubmodule.mkQ, fun i ↦ by
@@ -166,8 +180,8 @@ theorem chartEquiv_apply_apply_self (x : Fin k → M) (N : chart R x) (i : Fin k
     (chartEquiv R x N).val (x i) = Pi.single i 1 :=
   (chartEquiv R x N).property i
 
-/-- The linear map `M → R^k` attached to a point `N` of the chart at `x`, followed by
-`R^k ≃ M ⧸ N`, is the projection `M → M ⧸ N`. -/
+/-- The linear map $`M \to R^k` attached to a point {lean}`N` of the chart at {lean}`x`, followed by
+$`R^k \simeq M / N`, is the projection $`M \to M / N`. -/
 theorem chartQuotEquiv_chartEquiv_apply (x : Fin k → M) (N : chart R x) (m : M) :
     chartQuotEquiv N ((chartEquiv R x N).val m) = Submodule.Quotient.mk m := by
   simp [chartEquiv]
@@ -179,8 +193,8 @@ theorem ker_chartEquiv_apply (x : Fin k → M) (N : chart R x) :
 
 variable {M' : Type*} [AddCommGroup M'] [Module R M']
 
-/-- **Charts are transported along linear equivalences.** If `N` lies in the chart at `x`, then its
-image under a linear equivalence `e` lies in the chart at `e ∘ x`. -/
+/-- *Charts are transported along linear equivalences.* If {lean}`N` lies in the chart at {lean}`x`,
+then its image under a linear equivalence {lean}`e` lies in the chart at $`e \circ x`. -/
 theorem grassmannianCongr_mem_chart (e : M ≃ₗ[R] M') {x : Fin k → M} {N : G(k, M; R)}
     (hN : N ∈ chart R x) : e.grassmannianCongr N ∈ chart R (e ∘ x) := by
   rw [mem_chart_iff_sup_eq_top] at hN ⊢
@@ -190,9 +204,9 @@ theorem grassmannianCongr_mem_chart (e : M ≃ₗ[R] M') {x : Fin k → M} {N : 
       LinearEquiv.toSubmodule_grassmannianCongr_apply, LinearEquiv.coe_toLinearMap]
   rw [h, hN, Submodule.map_top, LinearEquiv.range]
 
-/-- **Transport of the linear form of a chart.** The linear map `M' → R^k` of the chart at `e ∘ x`
-attached to the image of `N` under a linear equivalence `e` is that of `N`, composed with
-`e⁻¹`. -/
+/-- *Transport of the linear form of a chart.* The linear map $`M' \to R^k` of the chart at
+$`e \circ x` attached to the image of {lean}`N` under a linear equivalence {lean}`e` is that of
+{lean}`N`, composed with $`e^{-1}`. -/
 theorem chartEquiv_grassmannianCongr_apply (e : M ≃ₗ[R] M') {x : Fin k → M} (N : chart R x)
     (m : M) :
     (chartEquiv R (e ∘ x) ⟨e.grassmannianCongr N.val, grassmannianCongr_mem_chart e N.property⟩).val
@@ -207,8 +221,8 @@ theorem chartEquiv_grassmannianCongr_apply (e : M ≃ₗ[R] M') {x : Fin k → M
   rw [h, Equiv.apply_symm_apply]
   simp
 
-/-- `Module.Grassmannian.chartEquiv_grassmannianCongr_apply` with the transported chart and point
-given by equations. -/
+/-- {name}`Module.Grassmannian.chartEquiv_grassmannianCongr_apply` with the transported chart and
+point given by equations. -/
 theorem chartEquiv_apply_eq_of_grassmannianCongr (e : M ≃ₗ[R] M') {x : Fin k → M}
     {y : Fin k → M'} (hxy : e ∘ x = y) {N : G(k, M; R)} {N' : G(k, M'; R)}
     (hNN' : e.grassmannianCongr N = N') (hN : N ∈ chart R x) (hN' : N' ∈ chart R y) (m : M) :
@@ -234,8 +248,9 @@ private lemma piScalarRight_comp_baseChangeMkQ [Algebra A B] [IsScalarTower R A 
   ext m i
   simp [Algebra.smul_def]
 
-/-- If the base change `A ⊗[R] M → A^k` of `ψ : M → A^k` is surjective, then so is the base change
-`B ⊗[R] M → B^k` of `f ∘ ψ`, for every algebra map `f : A → B`. -/
+/-- If the base change $`A \otimes_{R} M \to A^k` of $`\psi : M \to A^k` is surjective, then so is
+the base change $`B \otimes_{R} M \to B^k` of $`f \circ \psi`, for every algebra map $`f : A \to B`.
+-/
 theorem liftBaseChange_compLeft_surjective (f : A →ₐ[R] B) (ψ : M →ₗ[R] Fin k → A)
     (hψ : Function.Surjective (ψ.liftBaseChange A)) :
     Function.Surjective ((f.toLinearMap.compLeft (Fin k) ∘ₗ ψ).liftBaseChange B) := by
@@ -246,9 +261,9 @@ theorem liftBaseChange_compLeft_surjective (f : A →ₐ[R] B) (ψ : M →ₗ[R]
   rw [LinearMap.coe_comp, LinearEquiv.coe_toLinearMap]
   exact (LinearEquiv.surjective _).comp (baseChangeMkQ_surjective _)
 
-/-- Base change along an algebra map `f : A → B` sends the kernel of the surjection
-`A ⊗[R] M → A^k` induced by `ψ : M → A^k` to the kernel of the surjection `B ⊗[R] M → B^k` induced
-by `f ∘ ψ`. -/
+/-- Base change along an algebra map $`f : A \to B` sends the kernel of the surjection
+$`A \otimes_{R} M \to A^k` induced by $`\psi : M \to A^k` to the kernel of the surjection
+$`B \otimes_{R} M \to B^k` induced by $`f \circ \psi`. -/
 theorem map_ofSurjective_liftBaseChange (f : A →ₐ[R] B) (ψ : M →ₗ[R] Fin k → A)
     (hψ : Function.Surjective (ψ.liftBaseChange A)) :
     map f (ofSurjective (ψ.liftBaseChange A) hψ (rankAtStalk_fin_fun k)) =
@@ -268,9 +283,10 @@ section ChartFunctor
 
 variable (R) {A B : Type w} [CommRing A] [Algebra R A] [CommRing B] [Algebra R B]
 
-/-- Over an `R`-algebra `A`, the chart of `G(k, A ⊗[R] M; A)` at the family `1 ⊗ₜ x i` is in
-bijection with the `R`-linear maps `ψ : M → A^k` with `ψ (x i) = eᵢ`: the point attached to `ψ` is
-the kernel of `A ⊗[R] M → A^k`, `a ⊗ₜ m ↦ a • ψ m`. -/
+/-- Over an {lean}`R`-algebra {lean}`A`, the chart of {lean}`G(k, A ⊗[R] M; A)` at the family
+$`1 \otimes x(i)` is in bijection with the {lean}`R`-linear maps $`\psi : M \to A^k` with
+$`\psi(x(i)) = e_i`: the point attached to $`\psi` is the kernel of $`A \otimes_{R} M \to A^k`,
+$`a \otimes m \mapsto a \cdot \psi(m)`. -/
 noncomputable def chartBaseChangeEquiv (A : Type w) [CommRing A] [Algebra R A] (x : Fin k → M) :
     chart A (fun i ↦ (1 : A) ⊗ₜ[R] x i) ≃
       {ψ : M →ₗ[R] Fin k → A // ∀ i, ψ (x i) = Pi.single i 1} :=
@@ -292,8 +308,8 @@ theorem toSubmodule_chartBaseChangeEquiv_symm_apply (x : Fin k → M)
         :=
   toSubmodule_ofSurjective _ _ _
 
-/-- The chart points over `A` and `B` attached to `ψ : M → A^k` and to `f ∘ ψ : M → B^k` correspond
-under base change along `f : A → B`. -/
+/-- The chart points over {lean}`A` and {lean}`B` attached to $`\psi : M \to A^k` and to
+$`f \circ \psi : M \to B^k` correspond under base change along $`f : A \to B`. -/
 theorem map_chartBaseChangeEquiv_symm (f : A →ₐ[R] B) (x : Fin k → M)
     (ψ : {ψ : M →ₗ[R] Fin k → A // ∀ i, ψ (x i) = Pi.single i 1}) :
     map f ((chartBaseChangeEquiv R A x).symm ψ).val =
@@ -305,9 +321,9 @@ theorem map_chartBaseChangeEquiv_symm (f : A →ₐ[R] B) (x : Fin k → M)
       fun i ↦ by simp [ψ.property]).surjective
 
 variable (R) in
-/-- The chart at `x : Fin k → M` as a subfunctor of the Grassmannian functor
-`A ↦ G(k, A ⊗[R] M; A)`: over `A`, it is the chart of `G(k, A ⊗[R] M; A)` at the family
-`1 ⊗ₜ x i`. -/
+/-- The chart at {lean}`x : Fin k → M` as a subfunctor of the Grassmannian functor
+$`A \mapsto G(k, A \otimes_{R} M; A)`: over $`A`, it is the chart of $`G(k, A \otimes_{R} M; A)` at
+the family $`1 \otimes x(i)`. -/
 def chartFunctor (x : Fin k → M) : Subfunctor (functor.{u, v, w} (R := R) (M := M) k) where
   obj A := chart A (fun i ↦ (1 : A) ⊗ₜ[R] x i)
   map {A B} f N hN := by
@@ -332,9 +348,10 @@ section Basis
 
 variable {ι : Type*} (b : Basis (ι ⊕ Fin k) R M) (A : Type w) [CommRing A] [Algebra R A]
 
-/-- The chart at the last `k` vectors of a basis `b` of `M` is the affine space of `ι × k` matrices:
-a point over `A` corresponds to the matrix of the values `ψ (b (inl l)) j` of the linear map
-`ψ : M → A^k`, with `ψ (b (inr j)) = eⱼ`, whose base change it is the kernel of. -/
+/-- The chart at the last {lean}`k` vectors of a basis {lean}`b` of {lean}`M` is the affine space of
+$`\iota \times k` matrices: a point over {lean}`A` corresponds to the matrix of the values
+$`\psi(b(\operatorname{inl}(l)))(j)` of the linear map $`\psi : M \to A^k`, with
+$`\psi(b(\operatorname{inr}(j))) = e_j`, whose base change it is the kernel of. -/
 noncomputable def chartBasisEquiv :
     chart A (fun j ↦ (1 : A) ⊗ₜ[R] b (Sum.inr j)) ≃ Matrix ι (Fin k) A :=
   ((chartBaseChangeEquiv R A _).trans (b.constrSumInrEquiv fun j ↦ Pi.single j 1)).trans Matrix.of
@@ -347,25 +364,27 @@ private theorem chartBasisEquiv_symm_apply_eq (Φ : Matrix ι (Fin k) A) :
         ((b.constrSumInrEquiv fun j ↦ Pi.single j 1).symm (Matrix.of.symm Φ)) :=
   (rfl)
 
-/-- The entries of the matrix of a chart point are the values on `1 ⊗ b (inl l)` of the linear map
-`A ⊗[R] M → A^k` whose kernel it is. -/
+/-- The entries of the matrix of a chart point are the values on {lean}`(1 : A) ⊗ₜ[R] b (Sum.inl l)`
+of the linear map $`A \otimes_{R} M \to A^k` whose kernel it is. -/
 @[simp]
 theorem chartBasisEquiv_apply (N : chart A (fun j ↦ (1 : A) ⊗ₜ[R] b (Sum.inr j))) (l : ι) :
     chartBasisEquiv b A N l = (chartEquiv A _ N).val (1 ⊗ₜ b (Sum.inl l)) :=
   (b.constrSumInrEquiv_apply _ _ l).trans (chartBaseChangeEquiv_apply_apply _ N _)
 
-/-- The vector `1 ⊗ b (inl l) - ∑ⱼ Φ l j • (1 ⊗ b (inr j))` of `A ⊗[R] M`. These vectors span the
-point of the chart with matrix `Φ`: it is the graph of `-Φ`. -/
+/-- The vector
+$`1 \otimes b(\operatorname{inl}(l)) - \sum_j \Phi(l, j) \cdot (1 \otimes b(\operatorname{inr}(j)))`
+of $`A \otimes_{R} M`. These vectors span the point of the chart with matrix {lean}`Φ`: it is the
+graph of $`-\Phi`. -/
 noncomputable def chartGraphVector (Φ : Matrix ι (Fin k) A) (l : ι) : A ⊗[R] M :=
   (1 : A) ⊗ₜ b (Sum.inl l) - ∑ j, Φ l j • (1 : A) ⊗ₜ[R] b (Sum.inr j)
 
-/-- The defining formula of the graph vector `chartGraphVector b Φ l`. -/
+/-- The defining formula of the graph vector {lean}`chartGraphVector b Φ l`. -/
 theorem chartGraphVector_def (Φ : Matrix ι (Fin k) A) (l : ι) :
     chartGraphVector b Φ l =
       (1 : A) ⊗ₜ b (Sum.inl l) - ∑ j, Φ l j • (1 : A) ⊗ₜ[R] b (Sum.inr j) :=
   (rfl)
 
-/-- At the matrix `-1` the graph vectors are the sums of paired basis vectors. -/
+/-- At the matrix $`-1` the graph vectors are the sums of paired basis vectors. -/
 @[simp] theorem chartGraphVector_neg_one (b : Basis (Fin k ⊕ Fin k) R M) (i : Fin k) :
     chartGraphVector b (-1 : Matrix (Fin k) (Fin k) A) i =
       (1 : A) ⊗ₜ[R] b (.inl i) + (1 : A) ⊗ₜ[R] b (.inr i) := by
@@ -374,8 +393,10 @@ theorem chartGraphVector_def (Φ : Matrix ι (Fin k) A) (l : ι) :
   · intro j _ hj
     simp [Ne.symm hj]
 
-/-- **The point of the chart with matrix `Φ` is the graph of `-Φ`**: it is spanned by the graph
-vectors `1 ⊗ b (inl l) - ∑ⱼ Φ l j • (1 ⊗ b (inr j))`. -/
+/-- *The point of the chart with matrix {lean}`Φ` is the graph of $`-\Phi`*: it is spanned by the
+graph vectors
+$`1 \otimes b(\operatorname{inl}(l)) - \sum_j \Phi(l, j) \cdot (1 \otimes b(\operatorname{inr}(j)))`.
+-/
 theorem toSubmodule_chartBasisEquiv_symm (Φ : Matrix ι (Fin k) A) :
     ((chartBasisEquiv b A).symm Φ).val.toSubmodule =
       Submodule.span A (Set.range (chartGraphVector b Φ)) := by
@@ -411,7 +432,8 @@ theorem toSubmodule_chartBasisEquiv_symm (Φ : Matrix ι (Fin k) A) :
 
 variable {B : Type w} [CommRing B] [Algebra R B]
 
-/-- The chart coordinates are natural: base change along `f : A → B` applies `f` to the matrix. -/
+/-- The chart coordinates are natural: base change along $`f : A \to B` applies {lean}`f` to the
+matrix. -/
 theorem map_chartBasisEquiv_symm (f : A →ₐ[R] B) (Φ : Matrix ι (Fin k) A) :
     map f ((chartBasisEquiv b A).symm Φ).val = ((chartBasisEquiv b B).symm (Φ.map f)).val := by
   rw [chartBasisEquiv_symm_apply_eq, chartBasisEquiv_symm_apply_eq]
@@ -430,23 +452,26 @@ section ChartAlgebra
 
 variable (R)
 
-/-- The relations `ψ (x i) = eᵢ` defining the chart at `x`, as an ideal of the symmetric algebra on
-`M^k`: an `R`-algebra map `g` out of the symmetric algebra is an `R`-linear map `M^k → A`, that is,
-a family of `k` linear maps `ψⱼ : M → A`, and the relations say `ψⱼ (x i) = δᵢⱼ`. -/
+/-- The relations $`\psi(x(i)) = e_i` defining the chart at {lean}`x`, as an ideal of the symmetric
+algebra on $`M^k`: an {lean}`R`-algebra map $`g` out of the symmetric algebra is an {lean}`R`-linear
+map $`M^k \to A`, that is, a family of {lean}`k` linear maps $`\psi_j : M \to A`, and the relations
+say $`\psi_j(x(i)) = \delta_{ij}`. -/
 def chartIdeal (x : Fin k → M) : Ideal (SymmetricAlgebra R (Fin k → M)) :=
   Ideal.span <| Set.range fun ij : Fin k × Fin k ↦
     SymmetricAlgebra.ι R (Fin k → M) (Pi.single ij.2 (x ij.1)) -
       algebraMap R _ ((Pi.single ij.1 1 : Fin k → R) ij.2)
 
-/-- The coordinate ring of the chart at `x : Fin k → M`: the symmetric algebra on `M^k` modulo the
-relations `ψ (x i) = eᵢ` (`Module.Grassmannian.chartIdeal`). Its `R`-algebra maps to `A` are the
-points of the chart over `A` (`Module.Grassmannian.chartHomEquiv`). -/
+/-- The coordinate ring of the chart at {lean}`x : Fin k → M`: the symmetric algebra on $`M^k`
+modulo the relations $`\psi(x(i)) = e_i` ({name}`Module.Grassmannian.chartIdeal`). Its
+{lean}`R`-algebra maps to $`A` are the points of the chart over $`A`
+({forward}`Module.Grassmannian.chartHomEquiv`).
+-/
 abbrev ChartAlgebra (x : Fin k → M) : Type (max u v) :=
   SymmetricAlgebra R (Fin k → M) ⧸ chartIdeal R x
 
-/-- For a finitely presented module `M`, the coordinate ring of each chart is a finitely presented
-`R`-algebra: the symmetric algebra on `M^k` is finitely presented, and `chartIdeal R x` is
-generated by `k²` relations. -/
+/-- For a finitely presented module {lean}`M`, the coordinate ring of each chart is a finitely
+presented {lean}`R`-algebra: the symmetric algebra on $`M^k` is finitely presented, and
+{lean}`chartIdeal R x` is generated by $`k^2` relations. -/
 instance [Module.FinitePresentation R M] (x : Fin k → M) :
     Algebra.FinitePresentation R (ChartAlgebra R x) :=
   .quotient (Submodule.fg_span (Set.finite_range _))
@@ -455,8 +480,10 @@ namespace ChartAlgebra
 
 variable (x : Fin k → M)
 
-/-- The universal point of the chart at `x`: the linear map `M → (ChartAlgebra R x)^k` whose `j`-th
-component sends `m` to the class of the generator `Pi.single j m` of the symmetric algebra. -/
+/-- The universal point of the chart at {lean}`x`: the linear map
+$`M \to \operatorname{ChartAlgebra}(R, x)^k` whose $`j`-th component sends $`m` to the class of the
+generator {name}`Pi.single` applied to $`j` and $`m` of the symmetric algebra.
+-/
 noncomputable def universalLinearMap : M →ₗ[R] Fin k → ChartAlgebra R x :=
   LinearMap.pi fun j ↦ (Ideal.Quotient.mkₐ R (chartIdeal R x)).toLinearMap ∘ₗ
     SymmetricAlgebra.ι R (Fin k → M) ∘ₗ LinearMap.single R (fun _ ↦ M) j
@@ -471,8 +498,8 @@ theorem universalLinearMap_apply_self (i : Fin k) :
   rw [← Ideal.Quotient.mk_eq_mk_iff_sub_mem] at h
   simpa [universalLinearMap, Pi.single_apply, apply_ite (algebraMap R _)] using h
 
-/-- `R`-algebra maps out of `ChartAlgebra R x` are determined by their values on the universal
-point. The target need not be commutative. -/
+/-- {lean}`R`-algebra maps out of {lean}`ChartAlgebra R x` are determined by their values on the
+universal point. The target need not be commutative. -/
 theorem hom_ext {A : Type*} [Semiring A] [Algebra R A] {g g' : ChartAlgebra R x →ₐ[R] A}
     (h : ∀ m j, g (universalLinearMap R x m j) = g' (universalLinearMap R x m j)) : g = g' := by
   -- `SymmetricAlgebra.algHom_ext` needs a commutative target, so induct on the generators.
@@ -488,8 +515,8 @@ theorem hom_ext {A : Type*} [Semiring A] [Algebra R A] {g g' : ChartAlgebra R x 
 
 variable {A : Type w} [CommRing A] [Algebra R A]
 
-/-- `R`-algebra maps `ChartAlgebra R x → A` are the linear maps `ψ : M → A^k` with `ψ (x i) = eᵢ`,
-by composing with the universal point. -/
+/-- {lean}`R`-algebra maps {lean}`ChartAlgebra R x → A` are the linear maps $`\psi : M \to A^k` with
+$`\psi(x(i)) = e_i`, by composing with the universal point. -/
 noncomputable def homEquiv :
     (ChartAlgebra R x →ₐ[R] A) ≃ {ψ : M →ₗ[R] Fin k → A // ∀ i, ψ (x i) = Pi.single i 1} where
   toFun g := ⟨g.toLinearMap.compLeft (Fin k) ∘ₗ universalLinearMap R x, fun i ↦ by
@@ -530,8 +557,8 @@ theorem homEquiv_symm_apply_universalLinearMap
     (homEquiv R x).symm ψ (universalLinearMap R x m j) = ψ.val m j := by
   rw [← homEquiv_apply_apply, Equiv.apply_symm_apply]
 
-/-- An `R`-algebra map into `ChartAlgebra R x` whose range contains every coordinate of the
-universal point is surjective. -/
+/-- An {lean}`R`-algebra map into {lean}`ChartAlgebra R x` whose range contains every coordinate of
+the universal point is surjective. -/
 theorem surjective_of_forall_mem_range {B : Type*} [Semiring B] [Algebra R B]
     {f : B →ₐ[R] ChartAlgebra R x} (h : ∀ m j, universalLinearMap R x m j ∈ f.range) :
     Function.Surjective f := by
@@ -553,9 +580,10 @@ theorem surjective_of_forall_mem_range {B : Type*} [Semiring B] [Algebra R B]
 
 end ChartAlgebra
 
-/-- The `R`-algebra maps `ChartAlgebra R x → A` are the points of the chart at `x` over `A`: the
-point attached to `g` is the kernel of `A ⊗[R] M → A^k`, `a ⊗ₜ m ↦ a • g (ψ m)`, where `ψ` is the
-universal point `ChartAlgebra.universalLinearMap R x`. -/
+/-- The {lean}`R`-algebra maps {lean}`ChartAlgebra R x → A` are the points of the chart at {lean}`x`
+over {lean}`A`: the point attached to $`g` is the kernel of $`A \otimes_{R} M \to A^k`,
+$`a \otimes m \mapsto a \cdot g(\psi(m))`, where $`\psi` is the universal point
+{lean}`ChartAlgebra.universalLinearMap R x`. -/
 noncomputable def chartHomEquiv (x : Fin k → M) (A : Type w) [CommRing A] [Algebra R A] :
     (ChartAlgebra R x →ₐ[R] A) ≃ chart A (fun i ↦ (1 : A) ⊗ₜ[R] x i) :=
   (ChartAlgebra.homEquiv R x).trans (chartBaseChangeEquiv R A x).symm
@@ -577,9 +605,9 @@ theorem chartHomEquiv_symm_apply_universalLinearMap (x : Fin k → M) {A : Type 
       (chartEquiv A _ N).val (1 ⊗ₜ m) j := by
   simp [chartHomEquiv]
 
-/-- The linear map `A ⊗[R] M → A^k` attached to the point of the chart at `x` classified by
-`g : ChartAlgebra R x →ₐ[R] A` sends `1 ⊗ₜ m` to the image under `g` of the universal point at
-`m`. -/
+/-- The linear map $`A \otimes_{R} M \to A^k` attached to the point of the chart at {lean}`x`
+classified by {lean}`g : ChartAlgebra R x →ₐ[R] A` sends {lean}`(1 : A) ⊗ₜ[R] m` to the image under
+{lean}`g` of the universal point at {lean}`m`. -/
 @[simp]
 theorem chartEquiv_chartHomEquiv_apply_tmul (x : Fin k → M) {A : Type w} [CommRing A]
     [Algebra R A] (g : ChartAlgebra R x →ₐ[R] A) (m : M) (j : Fin k) :
@@ -587,8 +615,8 @@ theorem chartEquiv_chartHomEquiv_apply_tmul (x : Fin k → M) {A : Type w} [Comm
       g (ChartAlgebra.universalLinearMap R x m j) := by
   rw [← chartHomEquiv_symm_apply_universalLinearMap, Equiv.symm_apply_apply]
 
-/-- `chartHomEquiv` is natural: composing with `f : A → B` corresponds to base change of points
-along `f`. -/
+/-- {name}`chartHomEquiv` is natural: composing with $`f : A \to B` corresponds to base change of
+points along {lean}`f`. -/
 theorem chartHomEquiv_comp (x : Fin k → M) {A B : Type w} [CommRing A] [Algebra R A] [CommRing B]
     [Algebra R B] (f : A →ₐ[R] B) (g : ChartAlgebra R x →ₐ[R] A) :
     (chartHomEquiv R x B (f.comp g)).val = map f (chartHomEquiv R x A g).val := by
@@ -597,7 +625,7 @@ theorem chartHomEquiv_comp (x : Fin k → M) {A B : Type w} [CommRing A] [Algebr
   exact congrArg (fun ψ ↦ ((chartBaseChangeEquiv R B x).symm ψ).val) <|
     Subtype.ext <| LinearMap.ext fun m ↦ funext fun j ↦ by simp
 
-/-- The chart subfunctor at `x` is corepresented by `ChartAlgebra R x`. -/
+/-- The chart subfunctor at {lean}`x` is corepresented by {lean}`ChartAlgebra R x`. -/
 noncomputable def chartCorepresentableBy (x : Fin k → M) :
     (chartFunctor.{u, v, max u v} R x).toFunctor.CorepresentableBy
       (CommAlgCat.of R (ChartAlgebra R x)) where

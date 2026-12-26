@@ -8,45 +8,59 @@ module
 public import Mathlib.RingTheory.GradedAlgebra.AlgHom
 public import Mathlib.RingTheory.GradedAlgebra.HomogeneousLocalization
 public import TauCeti.RingTheory.GradedAlgebra.Homogeneous.Units
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # The grading of a localization away from a homogeneous element
 
-Let `A` be an `R`-algebra graded by an additive group `ι` (typically `ℤ`) through
-`𝒜 : ι → Submodule R A`, and let `f ∈ 𝒜 e`. Then `Localization.Away f` is again graded by `ι`:
-the fraction `a / f ^ n` with `a` homogeneous has degree `deg a - n • e`. Unlike Mathlib's
-`HomogeneousLocalization.Away 𝒜 f`, which only retains the elements of degree zero, this grading
-keeps every degree; for instance `1 / f` has degree `-e`, so for `k[t]` with `t` of degree `1` and
-`f = t` it is the grading of `k[t, t⁻¹]` with `t⁻¹` in degree `-1`.
+Let $`A` be an $`R`-algebra graded by an additive group $`\iota` (typically $`\mathbb{Z}`) through
+$`\mathcal{A} : \iota \to \operatorname{Submodule}(R, A)`, and let $`f \in \mathcal{A} e`. Then
+{name}`Localization.Away` of $`f` is again graded by $`\iota`: the fraction $`a / f^n` with $`a`
+homogeneous has degree $`\deg a - n \cdot e`. Unlike Mathlib's
+{name}`HomogeneousLocalization.Away` of $`\mathcal{A}` and $`f`, which only retains the elements
+of degree zero, this grading keeps every degree; for instance $`1 / f` has degree $`-e`, so for
+$`k[t]` with $`t` of degree $`1` and $`f = t` it is the grading of $`k[t, t^{-1}]` with
+$`t^{-1}` in degree $`-1`.
 
-Geometrically, a `ℤ`-grading of `A` is an action of the multiplicative group on `Spec A`, and
-`f ∈ 𝒜 e` cuts out an invariant open subscheme `D(f)`; the grading constructed here is the induced
-action on `D(f) = Spec A_f`.
+Geometrically, a $`\mathbb{Z}`-grading of $`A` is an action of the multiplicative group on
+$`\operatorname{Spec} A`, and $`f \in \mathcal{A} e` cuts out an invariant open subscheme $`D(f)`;
+the grading constructed here is the induced action on $`D(f) = \operatorname{Spec} A_f`.
 
 ## Main definitions
 
-* `TauCeti.GradedAlgebra.awayGrading 𝒜 hf`: for `hf : f ∈ 𝒜 e`, the submodules of
-  `Localization.Away f` whose degree-`d` member consists of the fractions `a / f ^ n` with
-  `a ∈ 𝒜 (d + n • e)`.
-* `TauCeti.GradedAlgebra.awayGradedAlgHom 𝒜 hf`: the localization map `A → A_f` as a graded
-  algebra homomorphism `𝒜 →ₐᵍ[R] awayGrading 𝒜 hf`.
-* `TauCeti.GradedAlgebra.awayGradingZeroEquiv 𝒜 hf`: the degree-zero part of `awayGrading 𝒜 hf`
-  is Mathlib's `HomogeneousLocalization.Away 𝒜 f`.
-* `TauCeti.GradedAlgebra.awayLift 𝒜 hf φ hφ`: the universal property of `awayGrading`; a graded
-  ring homomorphism `φ : 𝒜 →+*ᵍ ℬ` sending `f` to a unit extends to a graded ring homomorphism
-  `awayGrading 𝒜 hf →+*ᵍ ℬ`.
+* {forward}`TauCeti.GradedAlgebra.awayGrading` 𝒜 hf: for $`hf : f \in \mathcal{A} e`, the submodules
+  of {name}`Localization.Away` of $`f` whose degree-$`d`
+  member consists of the fractions $`a / f^n` with $`a \in \mathcal{A} (d + n \cdot e)`.
+* {forward}`TauCeti.GradedAlgebra.awayGradedAlgHom` 𝒜 hf: the localization map $`A \to A_f` as a
+  graded algebra homomorphism over $`R` from $`\mathcal{A}` (𝒜) to
+  {forward}`TauCeti.GradedAlgebra.awayGrading` 𝒜 hf.
+* {forward}`TauCeti.GradedAlgebra.awayGradingZeroEquiv` 𝒜 hf: the degree-zero part of
+  {forward}`TauCeti.GradedAlgebra.awayGrading` 𝒜 hf is Mathlib's
+  {name}`HomogeneousLocalization.Away` of $`\mathcal{A}` and $`f`.
+* {forward}`TauCeti.GradedAlgebra.awayLift` 𝒜 hf φ hφ: the universal property of
+  {forward (full := TauCeti.GradedAlgebra.awayGrading)}`awayGrading`; a graded ring homomorphism
+  $`\varphi` from $`\mathcal{A}` to $`\mathcal{B}` sending $`f` to a unit extends to a graded ring
+  homomorphism from {forward}`TauCeti.GradedAlgebra.awayGrading` 𝒜 hf to $`\mathcal{B}`.
 
 ## Main statements
 
-* The instance `GradedAlgebra (awayGrading 𝒜 hf)`, and `isInternal_awayGrading`.
-* `TauCeti.GradedAlgebra.coe_decompose_mk`: the degree-`d` component of `a / f ^ n` is
-  `a_{d + n • e} / f ^ n`.
-* `TauCeti.GradedAlgebra.awayLift_unique`: `awayLift` is the only graded extension of `φ`.
-* `TauCeti.GradedAlgebra.awayLift_bijective`: `awayLift` is bijective when `φ` exhibits `B` as
-  the localization of `A` away from `f`. Since an injective graded ring homomorphism reflects
-  degrees, the grading of any graded ring that is such a localization is the transport of
-  `awayGrading 𝒜 hf`; this identifies `awayGrading` with gradings of localizations constructed
-  by other means, such as rings of sections of graded quasicoherent algebras over basic opens.
+* The instance {name}`GradedAlgebra` on {forward}`TauCeti.GradedAlgebra.awayGrading` 𝒜 hf, and
+  {forward (full := TauCeti.GradedAlgebra.isInternal_awayGrading)}`isInternal_awayGrading`.
+* {forward}`TauCeti.GradedAlgebra.coe_decompose_mk`: the degree-$`d` component of $`a / f^n` is
+  $`a_{d + n \cdot e} / f^n`.
+* {forward}`TauCeti.GradedAlgebra.awayLift_unique`:
+  {forward (full := TauCeti.GradedAlgebra.awayLift)}`awayLift` is the only graded extension of
+  $`\varphi`.
+* {forward}`TauCeti.GradedAlgebra.awayLift_bijective`:
+  {forward (full := TauCeti.GradedAlgebra.awayLift)}`awayLift` is bijective when $`\varphi` exhibits
+  $`B` as the localization of $`A` away from $`f`. Since an injective graded ring homomorphism
+  reflects degrees, the grading of any graded ring that is such a localization is the transport of
+  {forward}`TauCeti.GradedAlgebra.awayGrading` 𝒜 hf; this identifies
+  {forward (full := TauCeti.GradedAlgebra.awayGrading)}`awayGrading` with gradings of localizations
+  constructed by other means, such as rings of sections of graded quasicoherent algebras over basic
+  opens.
 -/
 
 public section
@@ -66,8 +80,9 @@ section GradedMonoid
 
 variable [SetLike.GradedMonoid 𝒜]
 
-/-- For `f` homogeneous of degree `e`, the degree-`d` part of `Localization.Away f`: the fractions
-`a / f ^ n` with `a ∈ 𝒜 (d + n • e)`, so that `a / f ^ n` has degree `deg a - n • e`. -/
+/-- For {lean}`f` homogeneous of degree {lean}`e`, the degree-{lean}`d` part of
+{lean}`Localization.Away f`: the fractions $`a / f^n` with $`a \in \mathcal{A} (d + n \cdot e)`, so
+that $`a / f^n` has degree $`\deg a - n \cdot e`. -/
 def awayGrading (d : ι) : Submodule R (Localization.Away f) where
   carrier := {x | ∃ n : ℕ, ∃ a ∈ 𝒜 (d + n • e), x = Localization.mk a (Submonoid.pow f n)}
   zero_mem' := ⟨0, 0, zero_mem _, Localization.mk_zero _ |>.symm⟩
@@ -90,19 +105,19 @@ def awayGrading (d : ι) : Submodule R (Localization.Away f) where
 
 variable {𝒜 hf}
 
-/-- An element of `Localization.Away f` has degree `d` iff it is a fraction `a / f ^ n` with
-`a ∈ 𝒜 (d + n • e)`. -/
+/-- An element of {lean}`Localization.Away f` has degree {lean}`d` iff it is a fraction $`a / f^n`
+with $`a \in \mathcal{A} (d + n \cdot e)`. -/
 theorem mem_awayGrading_iff {d : ι} {x : Localization.Away f} :
     x ∈ awayGrading 𝒜 hf d ↔
       ∃ n : ℕ, ∃ a ∈ 𝒜 (d + n • e), x = Localization.mk a (Submonoid.pow f n) :=
   Iff.rfl
 
-/-- The fraction `a / f ^ n` has degree `d` when `a ∈ 𝒜 (d + n • e)`. -/
+/-- The fraction $`a / f^n` has degree {lean}`d` when {lean}`a ∈ 𝒜 (d + n • e)`. -/
 theorem mk_mem_awayGrading {d : ι} {n : ℕ} {a : A} (ha : a ∈ 𝒜 (d + n • e)) :
     Localization.mk a (Submonoid.pow f n) ∈ awayGrading 𝒜 hf d :=
   ⟨n, a, ha, rfl⟩
 
-/-- The localization map `A → Localization.Away f` preserves degrees. -/
+/-- The localization map {lean}`A → Localization.Away f` preserves degrees. -/
 theorem algebraMap_mem_awayGrading {d : ι} {a : A} (ha : a ∈ 𝒜 d) :
     algebraMap A (Localization.Away f) a ∈ awayGrading 𝒜 hf d := by
   refine ⟨0, a, by simpa using ha, ?_⟩
@@ -111,7 +126,7 @@ theorem algebraMap_mem_awayGrading {d : ι} {a : A} (ha : a ∈ 𝒜 d) :
   ext
   simp
 
-/-- The inverse `1 / f` of a homogeneous element `f` of degree `e` has degree `-e`. -/
+/-- The inverse $`1 / f` of a homogeneous element {lean}`f` of degree {lean}`e` has degree $`-e`. -/
 theorem invSelf_mem_awayGrading : IsLocalization.Away.invSelf f ∈ awayGrading 𝒜 hf (-e) := by
   refine ⟨1, 1, by simpa using SetLike.GradedOne.one_mem (A := 𝒜), ?_⟩
   rw [IsLocalization.Away.invSelf, Localization.mk_eq_mk'_apply]
@@ -142,13 +157,13 @@ section GradedAlgebra
 
 variable [DecidableEq ι] [GradedAlgebra 𝒜]
 
-/-- The localization map restricted to `𝒜 i`, with values in `awayGrading 𝒜 hf i`. -/
+/-- The localization map restricted to {lean}`𝒜 i`, with values in {lean}`awayGrading 𝒜 hf i`. -/
 private noncomputable def algebraMapGrade (i : ι) : 𝒜 i →+ awayGrading 𝒜 hf i where
   toFun x := ⟨algebraMap A _ x, algebraMap_mem_awayGrading x.property⟩
   map_zero' := Subtype.ext (map_zero _)
   map_add' _ _ := Subtype.ext (map_add _ _ _)
 
-/-- The ring homomorphism `A → ⨁ d, awayGrading 𝒜 hf d` sending `a` to `∑ i, aᵢ / 1`. -/
+/-- The ring homomorphism {lean}`A → ⨁ d, awayGrading 𝒜 hf d` sending $`a` to $`\sum_i a_i / 1`. -/
 private noncomputable def toDirectSum : A →+* ⨁ d, awayGrading 𝒜 hf d :=
   (toSemiring (fun i ↦ (of (fun d ↦ awayGrading 𝒜 hf d) i).comp (algebraMapGrade 𝒜 hf i))
     (by
@@ -180,8 +195,8 @@ private theorem isUnit_toDirectSum : IsUnit (toDirectSum 𝒜 hf f) := by
   exact of_eq_of_gradedMonoid_eq
     (Sigma.subtype_ext (add_neg_cancel e) (IsLocalization.Away.mul_invSelf f))
 
-/-- The inverse of `coeRingHom (awayGrading 𝒜 hf)`, obtained by inverting `f` in
-`toDirectSum 𝒜 hf : A →+* ⨁ d, awayGrading 𝒜 hf d`. -/
+/-- The inverse of {lean}`coeRingHom (awayGrading 𝒜 hf)`, obtained by inverting {lean}`f` in
+{lean}`toDirectSum 𝒜 hf : A →+* ⨁ d, awayGrading 𝒜 hf d`. -/
 private noncomputable def decomposeAux : Localization.Away f →+* ⨁ d, awayGrading 𝒜 hf d :=
   IsLocalization.Away.lift f (isUnit_toDirectSum 𝒜 hf)
 
@@ -211,7 +226,9 @@ private theorem decomposeAux_coe {i : ι} (x : awayGrading 𝒜 hf i) :
     of_mul_of]
   exact congrArg _ (Subtype.ext (by simpa [SetLike.coe_gMul] using hxa.symm))
 
-/-- `Localization.Away f` is the internal direct sum of the submodules `awayGrading 𝒜 hf d`. -/
+/-- {lean}`Localization.Away f` is the internal direct sum of the submodules
+{lean}`awayGrading 𝒜 hf` of each degree $`d`.
+-/
 theorem isInternal_awayGrading : IsInternal (awayGrading 𝒜 hf) := by
   refine ⟨Function.RightInverse.injective (g := decomposeAux 𝒜 hf) fun y ↦ ?_,
     Function.LeftInverse.surjective (coe_decomposeAux 𝒜 hf)⟩
@@ -220,13 +237,14 @@ theorem isInternal_awayGrading : IsInternal (awayGrading 𝒜 hf) := by
   | of i x => simpa using decomposeAux_coe 𝒜 hf x
   | add y z hy hz => rw [map_add, map_add, hy, hz]
 
-/-- `Localization.Away f` is a graded `R`-algebra, with `a / f ^ n` of degree `deg a - n • e`. -/
+/-- {lean}`Localization.Away f` is a graded {lean}`R`-algebra, with $`a / f^n` of degree
+$`\deg a - n \cdot e`. -/
 noncomputable instance : GradedAlgebra (awayGrading 𝒜 hf) :=
   { (inferInstance : SetLike.GradedMonoid (awayGrading 𝒜 hf)),
     (isInternal_awayGrading 𝒜 hf).chooseDecomposition with }
 
-/-- The localization map `A → Localization.Away f` as a homomorphism of graded `R`-algebras from
-`𝒜` to `awayGrading 𝒜 hf`. -/
+/-- The localization map {lean}`A → Localization.Away f` as a homomorphism of graded
+{lean}`R`-algebras from {lean}`𝒜` to {lean}`awayGrading 𝒜 hf`. -/
 noncomputable def awayGradedAlgHom : 𝒜 →ₐᵍ[R] awayGrading 𝒜 hf where
   toAlgHom := IsScalarTower.toAlgHom R A (Localization.Away f)
   map_mem := algebraMap_mem_awayGrading
@@ -236,14 +254,14 @@ theorem coe_awayGradedAlgHom :
     ⇑(awayGradedAlgHom 𝒜 hf) = algebraMap A (Localization.Away f) :=
   (rfl)
 
-/-- The homogeneous components of `a / 1` are the fractions `aᵢ / 1`. -/
+/-- The homogeneous components of $`a / 1` are the fractions $`a_i / 1`. -/
 @[simp]
 theorem coe_decompose_algebraMap (a : A) (d : ι) :
     (decompose (awayGrading 𝒜 hf) (algebraMap A _ a) d : Localization.Away f) =
       algebraMap A _ (decompose 𝒜 a d) := by
   simpa using (map_directSumDecompose 𝒜 (awayGrading 𝒜 hf) (awayGradedAlgHom 𝒜 hf)).symm
 
-/-- The degree-`d` component of `a / f ^ n` is `a_{d + n • e} / f ^ n`. -/
+/-- The degree-{lean}`d` component of $`a / f^n` is $`a_{d + n \cdot e} / f^n`. -/
 @[simp]
 theorem coe_decompose_mk (n : ℕ) (a : A) (d : ι) :
     (decompose (awayGrading 𝒜 hf) (Localization.mk a (Submonoid.pow f n)) d :
@@ -267,10 +285,12 @@ section GradedMonoid
 
 variable [SetLike.GradedMonoid 𝒜] (φ : 𝒜 →+*ᵍ ℬ) (hφ : IsUnit (φ f))
 
-/-- **Universal property of `awayGrading`.** A graded ring homomorphism `φ : 𝒜 →+*ᵍ ℬ` sending
-`f` to a unit extends to `Localization.Away f`, and the extension is graded for `awayGrading 𝒜 hf`:
-it sends `a / f ^ n` with `a` of degree `d + n • e` to `φ a * (φ f)⁻ⁿ`, of degree `d`. This is
-the graded form of Mathlib's `Localization.awayLift`. -/
+/-- *Universal property of {name}`awayGrading`.* A graded ring homomorphism {lean}`φ : 𝒜 →+*ᵍ ℬ`
+sending {lean}`f` to a unit extends to {lean}`Localization.Away f`, and the extension is graded for
+{lean}`awayGrading 𝒜 hf`: it sends $`a / f^n` with $`a` of degree $`d + n \cdot e` to
+$`\varphi(a) \cdot \varphi(f)^{-n}`, of degree $`d`. This is the graded form of Mathlib's
+{name}`Localization.awayLift`.
+-/
 noncomputable def awayLift : awayGrading 𝒜 hf →+*ᵍ ℬ where
   toRingHom := Localization.awayLift φ.toRingHom f hφ
   map_mem := by
@@ -282,31 +302,33 @@ noncomputable def awayLift : awayGrading 𝒜 hf →+*ᵍ ℬ where
     simpa using SetLike.mul_mem_graded (φ.map_mem ha)
       (SetLike.pow_mem_graded n (hφ.unit.val_inv_mem_graded (φ.map_mem hf)))
 
-/-- `awayLift` extends `φ` along the localization map. -/
+/-- {name}`awayLift` extends {lean}`φ` along the localization map. -/
 @[simp]
 theorem awayLift_algebraMap (a : A) :
     awayLift 𝒜 hf φ hφ (algebraMap A (Localization.Away f) a) = φ a :=
   IsLocalization.Away.lift_eq f hφ a
 
-/-- The underlying ring homomorphism of `awayLift` is Mathlib's `Localization.awayLift`. -/
+/-- The underlying ring homomorphism of {name}`awayLift` is Mathlib's {name}`Localization.awayLift`.
+-/
 theorem toRingHom_awayLift :
     (awayLift 𝒜 hf φ hφ).toRingHom = Localization.awayLift φ.toRingHom f hφ :=
   (rfl)
 
-/-- `awayLift` sends `a / f ^ n` to `φ a * (φ f)⁻ⁿ`. -/
+/-- {name}`awayLift` sends $`a / f^n` to $`\varphi(a) \cdot \varphi(f)^{-n}`. -/
 @[simp]
 theorem awayLift_mk (n : ℕ) (a : A) :
     awayLift 𝒜 hf φ hφ (Localization.mk a (Submonoid.pow f n)) = φ a * ↑hφ.unit⁻¹ ^ n :=
   Localization.awayLift_mk φ.toRingHom f a _ hφ.mul_val_inv n
 
-/-- `awayLift` is the unique graded extension of `φ` to `awayGrading 𝒜 hf`. -/
+/-- {name}`awayLift` is the unique graded extension of {lean}`φ` to {lean}`awayGrading 𝒜 hf`. -/
 theorem awayLift_unique (ψ : awayGrading 𝒜 hf →+*ᵍ ℬ)
     (h : ∀ a, ψ (algebraMap A (Localization.Away f) a) = φ a) :
     ψ = awayLift 𝒜 hf φ hφ :=
   GradedRingHom.toRingHom_injective <| IsLocalization.ringHom_ext (Submonoid.powers f) <|
     RingHom.ext fun a => (h a).trans (awayLift_algebraMap 𝒜 hf φ hφ a).symm
 
-/-- If `φ` exhibits `B` as the localization of `A` away from `f`, then `awayLift` is bijective. -/
+/-- If {lean}`φ` exhibits {lean}`B` as the localization of {lean}`A` away from {lean}`f`, then
+{name}`awayLift` is bijective. -/
 theorem awayLift_bijective (hloc : letI := φ.toRingHom.toAlgebra; IsLocalization.Away f B) :
     Function.Bijective (awayLift 𝒜 hf φ hφ) :=
   letI := φ.toRingHom.toAlgebra
@@ -325,8 +347,8 @@ section HomogeneousLocalization
 variable {R : Type*} [CommRing R] [CommRing A] [Algebra R A] [DecidableEq ι]
   (𝒜 : ι → Submodule R A) [GradedAlgebra 𝒜] (hf : f ∈ 𝒜 e)
 
-/-- The elements of degree zero of `awayGrading 𝒜 hf` are the elements of Mathlib's homogeneous
-localization `HomogeneousLocalization.Away 𝒜 f`. -/
+/-- The elements of degree zero of {lean}`awayGrading 𝒜 hf` are the elements of Mathlib's
+homogeneous localization {lean}`HomogeneousLocalization.Away 𝒜 f`. -/
 theorem range_val_eq_awayGrading_zero :
     Set.range (HomogeneousLocalization.val (𝒜 := 𝒜) (x := .powers f)) = awayGrading 𝒜 hf 0 := by
   ext x
@@ -339,8 +361,8 @@ theorem range_val_eq_awayGrading_zero :
     exact ⟨HomogeneousLocalization.Away.mk 𝒜 hf n a (by simpa using ha),
       HomogeneousLocalization.Away.val_mk ..⟩
 
-/-- Mathlib's homogeneous localization `HomogeneousLocalization.Away 𝒜 f` is isomorphic, through
-`HomogeneousLocalization.val`, to the degree-zero part of `awayGrading 𝒜 hf`. -/
+/-- Mathlib's homogeneous localization {lean}`HomogeneousLocalization.Away 𝒜 f` is isomorphic,
+through {name}`HomogeneousLocalization.val`, to the degree-zero part of {lean}`awayGrading 𝒜 hf`. -/
 noncomputable def awayGradingZeroEquiv :
     HomogeneousLocalization.Away 𝒜 f ≃+* awayGrading 𝒜 hf 0 :=
   have hmem (y : HomogeneousLocalization.Away 𝒜 f) : y.val ∈ awayGrading 𝒜 hf 0 := by

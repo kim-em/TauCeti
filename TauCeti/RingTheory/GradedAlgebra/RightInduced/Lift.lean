@@ -7,6 +7,8 @@ module
 
 public import TauCeti.RingTheory.GradedAlgebra.RightInduced.Cover
 
+set_option doc.verso true
+
 /-!
 # Lifting a graded map between induced presentations
 

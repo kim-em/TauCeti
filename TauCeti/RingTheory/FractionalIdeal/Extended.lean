@@ -10,6 +10,8 @@ public import TauCeti.RingTheory.DedekindDomain.Factorization
 public import TauCeti.RingTheory.DedekindDomain.PrimesAbove
 public import Mathlib.RingTheory.RamificationInertia.Ramification
 
+set_option doc.verso true
+
 /-!
 # Multiplicities in extended fractional ideals
 
@@ -19,7 +21,7 @@ completions, and permits comparison of ideal extension with extension of finite 
 
 ## References
 
-* J. Neukirch, *Algebraic Number Theory*, Chapter I, §8.
+* J. Neukirch, _Algebraic Number Theory_, Chapter I, §8.
 -/
 
 public section
@@ -62,7 +64,7 @@ theorem count_extended_prime (v : HeightOneSpectrum R) (w : HeightOneSpectrum B)
       hn (Ideal.le_of_dvd (UniqueFactorizationMonoid.dvd_of_mem_normalizedFactors hmem))
     simp [Multiset.count_eq_zero.mpr hnot]
 
-/-- **Extension multiplies prime multiplicities by the ramification index.** No Galois
+/-- *Extension multiplies prime multiplicities by the ramification index.* No Galois
 hypothesis is needed, and the formula also holds for the zero fractional ideal. -/
 @[simp]
 theorem count_extended (I : FractionalIdeal R⁰ K) (w : HeightOneSpectrum B) :

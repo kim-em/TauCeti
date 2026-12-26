@@ -9,23 +9,28 @@ public import TauCeti.RingTheory.HochschildCohomology.Separable
 import Mathlib.Algebra.Central.Basic
 import Mathlib.Algebra.Central.Matrix
 import TauCeti.LinearAlgebra.Matrix.Derivation
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Derivations and centre of a matrix algebra as Hochschild cocycles
 
-For a commutative ring `K`, the degree-one Hochschild cocycles of `Matrix ι ι K` with coefficients
-in itself are its derivations. The matrix algebra is separable, so they are all inner
-(`TauCeti.IsSeparabilityIdempotent.hochschildBimoduleCocycles_one_eq_range`), and
-`m ↦ (a ↦ a m - m a)` identifies them with the inner derivations `ad(Matrix ι ι K)`. The
-degree-zero cocycles are the centre, the scalar matrices
-(`TauCeti.finrank_hochschildBimoduleCocycles_zero_self_of_isCentral`).
+For a commutative ring $`K`, the degree-one Hochschild cocycles of {forward_lean}`Matrix ι ι K` with
+coefficients in itself are its derivations. The matrix algebra is separable, so they are all inner
+({name}`TauCeti.IsSeparabilityIdempotent.hochschildBimoduleCocycles_one_eq_range`), and
+$`m \mapsto (a \mapsto a m - m a)` identifies them with the inner derivations
+$`\operatorname{ad}(\operatorname{Matrix}(\iota, \iota, K))`. The degree-zero cocycles are the
+centre, the scalar matrices
+({name}`TauCeti.finrank_hochschildBimoduleCocycles_zero_self_of_isCentral`).
 
 ## Main results
 
-* `TauCeti.finrank_hochschildBimoduleCocycles_one_matrix`: over a nontrivial commutative ring
-  `K`, the derivations of `Matrix ι ι K` have dimension `card ι ^ 2 - 1`.
-* `TauCeti.finrank_hochschildBimoduleCocycles_zero_matrix`: for nonempty `ι`, the centre of
-  `Matrix ι ι K` has dimension `1`.
+* {forward}`TauCeti.finrank_hochschildBimoduleCocycles_one_matrix`: over a nontrivial commutative
+  ring $`K`, the derivations of {forward_lean}`Matrix ι ι K` have dimension
+  $`\operatorname{card} \iota^2 - 1`.
+* {forward}`TauCeti.finrank_hochschildBimoduleCocycles_zero_matrix`: for nonempty $`\iota`, the
+  centre of {forward_lean}`Matrix ι ι K` has dimension $`1`.
 -/
 
 public section
@@ -34,8 +39,8 @@ namespace TauCeti
 
 variable (K ι : Type*) [Fintype ι] [DecidableEq ι] [CommRing K]
 
-/-- The centre of `Matrix ι ι K` for nonempty `ι`, as the degree-zero Hochschild cocycles, is
-one-dimensional: the matrix algebra is central (`Algebra.IsCentral.matrix`). -/
+/-- The centre of {lean}`Matrix ι ι K` for nonempty {lean}`ι`, as the degree-zero Hochschild
+cocycles, is one-dimensional: the matrix algebra is central ({name}`Algebra.IsCentral.matrix`). -/
 theorem finrank_hochschildBimoduleCocycles_zero_matrix [Nonempty ι] :
     Module.finrank K (hochschildBimoduleCocycles K (Matrix ι ι K) (Matrix ι ι K) 0) = 1 :=
   have : FaithfulSMul K (Matrix ι ι K) := inferInstanceAs (FaithfulSMul K (ι → ι → K))
@@ -43,9 +48,10 @@ theorem finrank_hochschildBimoduleCocycles_zero_matrix [Nonempty ι] :
 
 variable [Nontrivial K]
 
-/-- **The derivations of `Matrix ι ι K` have dimension `card ι ^ 2 - 1`.** They are the
-degree-one Hochschild cocycles; they are all inner, and `m ↦ (a ↦ a m - m a)` identifies them
-with the inner derivations `ad(Matrix ι ι K)`. -/
+/-- *The derivations of {lean}`Matrix ι ι K` have dimension $`\operatorname{card} \iota^2 - 1`.*
+They are the degree-one Hochschild cocycles; they are all inner, and
+$`m \mapsto (a \mapsto a m - m a)` identifies them with the inner derivations
+$`\operatorname{ad}(\operatorname{Matrix}(\iota, \iota, K))`. -/
 theorem finrank_hochschildBimoduleCocycles_one_matrix :
     Module.finrank K (hochschildBimoduleCocycles K (Matrix ι ι K) (Matrix ι ι K) 1) =
       Fintype.card ι ^ 2 - 1 := by

@@ -7,20 +7,25 @@ module
 
 public import Mathlib.Algebra.Module.Submodule.LinearMap
 public import TauCeti.Algebra.GradedMonoid
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Multiplication by powers between homogeneous pieces
 
-For a multiplicative family of submodules and an element `ℓ` of degree one,
-`TauCeti.Lefschetz.powMul` maps degree `p` to degree `q ≥ p` by multiplying on the left
-by `ℓ ^ (q - p)`. These maps compose through intermediate degrees. Injectivity from
-degree `p` to degree `s` implies injectivity from `p` to every `q` with `p ≤ q ≤ s`.
+For a multiplicative family of submodules and an element $`\mathcal{l}` of degree one,
+{forward}`TauCeti.Lefschetz.powMul` maps degree $`p` to degree $`q \ge p` by multiplying on the left
+by $`\mathcal{l}^{q - p}`. These maps compose through intermediate degrees. Injectivity from
+degree $`p` to degree $`s` implies injectivity from $`p` to every $`q` with $`p \le q \le s`.
 
-`powMul_bijective_iff_bijOn` expresses bijectivity using the ambient product.
-For complementary degrees `q` and `r - q` with `2 * q ≤ r`, `coe_powMul_lefschetz`
-gives the exponent `r - 2 * q`. Below the middle degree,
-`powMul_succ_injective_of_powMul_injective` gives injectivity of multiplication by `ℓ`
-from injectivity of the map to the complementary degree.
+{forward (full := TauCeti.Lefschetz.powMul_bijective_iff_bijOn)}`powMul_bijective_iff_bijOn`
+expresses bijectivity using the ambient product. For complementary degrees $`q` and $`r - q` with
+$`2 \cdot q \le r`, {forward (full := TauCeti.Lefschetz.coe_powMul_lefschetz)}`coe_powMul_lefschetz`
+gives the exponent $`r - 2 \cdot q`. Below the middle degree,
+{forward (full := TauCeti.Lefschetz.powMul_succ_injective_of_powMul_injective)}`powMul_succ_injective_of_powMul_injective`
+gives injectivity of multiplication by $`\mathcal{l}` from injectivity of the map to the
+complementary degree.
 -/
 
 public noncomputable section
@@ -32,7 +37,8 @@ namespace TauCeti.Lefschetz
 variable {K R : Type*} [Semiring K] [Semiring R] [Module K R] [SMulCommClass K R R]
   {A : ℕ → Submodule K R} [SetLike.GradedMul A] (ℓ : A 1) {p q s : ℕ}
 
-/-- Multiplication from degree `p` to degree `q` by the corresponding power of `ℓ`. -/
+/-- Multiplication from degree {lean}`p` to degree {lean}`q` by the corresponding power of
+{lean}`ℓ`. -/
 def powMul (p q : ℕ) (h : p ≤ q) : A p →ₗ[K] A q :=
   (mulLeft K ((ℓ : R) ^ (q - p))).restrict
     (fun _ hx ↦ by simpa only [mulLeft_apply] using SetLike.pow_mul_mem_graded ℓ.property h hx)
@@ -67,7 +73,7 @@ theorem powMul_bijective_iff_bijOn (h : p ≤ q) :
     rw [coe_powMul, Set.MapsTo.val_restrict_apply]
   rw [he, Bijective, hm.restrict_inj, hm.restrict_surjective_iff, Set.BijOn, and_iff_right hm]
 
-/-- Multiplication by `ℓ ^ 0` from a degree to itself is the identity. -/
+/-- Multiplication by $`\mathcal{l}^0` from a degree to itself is the identity. -/
 @[simp] theorem powMul_refl (q : ℕ) : powMul ℓ q q (le_refl q) = LinearMap.id := by
   ext
   simp
@@ -91,8 +97,8 @@ theorem powMul_injective_of_powMul_injective (hp : p ≤ q) (hs : q ≤ s)
   rw [← powMul_comp_powMul ℓ hp hs, LinearMap.coe_comp] at hl
   exact hl.of_comp
 
-/-- Below the middle degree, injectivity of the power map from degree `q` to degree `r - q`
-implies injectivity of multiplication by `ℓ` from degree `q` to degree `q + 1`. -/
+/-- Below the middle degree, injectivity of the power map from degree {lean}`q` to degree $`r - q`
+implies injectivity of multiplication by {lean}`ℓ` from degree {lean}`q` to degree $`q + 1`. -/
 theorem powMul_succ_injective_of_powMul_injective {r : ℕ} (hq : 2 * q < r)
     (hl : Injective (powMul ℓ q (r - q) (by omega))) :
     Injective (powMul ℓ q (q + 1) (Nat.le_succ q)) :=

@@ -8,10 +8,12 @@ module
 public import Mathlib.Algebra.MonoidAlgebra.Grading
 public import TauCeti.RingTheory.GradedAlgebra.Koszul.Basic
 
+set_option doc.verso true
+
 /-!
 # The Laurent grading is outside the domain of right Koszulity
 
-The monomial of exponent `-1` is a nonzero element of a negative homogeneous piece.
+The monomial of exponent $`-1` is a nonzero element of a negative homogeneous piece.
 -/
 
 public section

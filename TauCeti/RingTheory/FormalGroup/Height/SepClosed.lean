@@ -7,37 +7,40 @@ module
 
 public import TauCeti.RingTheory.FormalGroup.Height.Basic
 public import Mathlib.FieldTheory.IsSepClosed
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Formal group laws of finite height over separably closed fields
 
-Let `F` be a commutative formal group law of finite height `h` over a field `K` of
-characteristic `p`, so that `[p]_F(T) = a T ^ (p ^ h) + ⋯` with `a ≠ 0`. The homothety `T ↦ u T`
-turns `a` into `1` whenever `u ^ (p ^ h - 1) = a`
-(`FormalGroup.coeff_nsmulSeries_homothety_smul_eq_one`). Since `p ^ h - 1` is `-1` in `K`, the
-polynomial `X ^ (p ^ h - 1) - a` is separable, so over a separably closed field such a `u`
-exists. This is the normalization in degree `p ^ h` in Lazard's classification of formal group
-laws over separably closed fields by their height.
+Let $`F` be a commutative formal group law of finite height $`h` over a field $`K` of characteristic
+$`p`, so that $`[p]_F(T) = a T^{p^h} + \cdots` with $`a \ne 0`. The homothety $`T \mapsto u T` turns
+$`a` into $`1` whenever $`u^{p^h - 1} = a`
+({name}`FormalGroup.coeff_nsmulSeries_homothety_smul_eq_one`). Since $`p^h - 1` is $`-1` in $`K`,
+the polynomial $`X^{p^h - 1} - a` is separable, so over a separably closed field such a $`u` exists.
+This is the normalization in degree $`p^h` in Lazard's classification of formal group laws over
+separably closed fields by their height.
 
 ## Main results
 
-* `FormalGroup.exists_coeff_nsmulSeries_homothety_smul_eq_one`: over a separably closed field, a
-  homothety makes the leading coefficient of the `p`-series equal to one.
+* {forward}`FormalGroup.exists_coeff_nsmulSeries_homothety_smul_eq_one`: over a separably closed
+  field, a homothety makes the leading coefficient of the $`p`-series equal to one.
 
 ## References
 
-* M. Lazard, *Sur les groupes de Lie formels à un paramètre*, Bull. Soc. Math. France 83 (1955).
-* A. Fröhlich, *Formal Groups*, Lecture Notes in Mathematics 74, Springer (1968), Chapter III.
+* M. Lazard, _Sur les groupes de Lie formels à un paramètre_, Bull. Soc. Math. France 83 (1955).
+* A. Fröhlich, _Formal Groups_, Lecture Notes in Mathematics 74, Springer (1968), Chapter III.
 -/
 
 public section
 
 namespace FormalGroup
 
-/-- **Normalizing the leading coefficient of the `p`-series over a separably closed field.** Over
-a separably closed field of characteristic `p`, a commutative formal group law `F` of finite
-height `h` becomes, after the homothety `T ↦ u T` by a suitable unit `u`, a formal group law
-whose `p`-series has leading term `T ^ (p ^ h)`. -/
+/-- *Normalizing the leading coefficient of the {lean}`p`-series over a separably closed field.*
+Over a separably closed field of characteristic {lean}`p`, a commutative formal group law {lean}`F`
+of finite height {lean}`h` becomes, after the homothety $`T \mapsto u T` by a suitable unit $`u`, a
+formal group law whose {lean}`p`-series has leading term $`T^{p^h}`. -/
 theorem exists_coeff_nsmulSeries_homothety_smul_eq_one {K : Type*} [Field K] [IsSepClosed K]
     {p : ℕ} [hp : Fact p.Prime] [CharP K p] (F : FormalGroup K) [F.IsComm] {h : ℕ}
     (hF : F.height p = h) :

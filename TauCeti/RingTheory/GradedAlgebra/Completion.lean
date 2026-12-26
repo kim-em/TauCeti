@@ -12,86 +12,96 @@ public import TauCeti.RingTheory.PowerSeries.Jet
 import TauCeti.Algebra.DirectSum.Internal
 import TauCeti.RingTheory.PowerSeries.Exp.Subst
 import TauCeti.RingTheory.PowerSeries.Substitution
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # The completion of a nonnegatively graded algebra along its grading
 
-Let `A = ⨁ₙ Aₙ` be an `ℕ`-graded algebra over a commutative semiring `R`, given internally by
-`𝒜 : ℕ → Submodule R A` with `GradedAlgebra 𝒜`.  Its **completion along the grading** is the
-algebra of formal series `∑ₙ aₙ` with `aₙ ∈ Aₙ`, multiplied by the Cauchy product.  It is the
-completion of `A` for the descending filtration `⨁_{m ≥ n} Aₘ`, for instance the length-adic
-completion of a path algebra with respect to its path-length grading.
+Let $`A = \bigoplus_n A_n` be an $`\mathbb{N}`-graded algebra over a commutative semiring $`R`,
+given internally by $`\mathcal{A} : \mathbb{N} \to \operatorname{Submodule}(R, A)` with
+{name}`GradedAlgebra` 𝒜. Its *completion along the grading* is the algebra of formal series
+$`\sum_n a_n` with $`a_n \in A_n`, multiplied by the Cauchy product. It is the completion of $`A`
+for the descending filtration $`\bigoplus_{m \ge n} A_m`, for instance the length-adic completion of
+a path algebra with respect to its path-length grading.
 
-This file realizes that completion as the subalgebra `TauCeti.gradedCompletion 𝒜` of the formal
-power series `PowerSeries A` whose coefficient of index `n` lies in `Aₙ`: the Cauchy product of
-power series is exactly the multiplication of such formal sums, so no separate ring structure has
-to be built.  The subalgebra itself only uses that the grading is multiplicative
-(`SetLike.GradedMonoid 𝒜`), not the decomposition of `A`.  The comparison map from `A` sends an
-element to the power series of its homogeneous components; it is injective, and its image consists
-of the series with finitely many nonzero coefficients. An element `g = Σₙ gₙ` of the completion
-has the truncations `g₀ + ⋯ + g_(N-1)` in `A`, and, when `A` is a commutative ring, `N`-jets, the
-`N`-jets of the underlying power series. The jets are ring homomorphisms that remember exactly the
-terms of degree less than `N`, and determine `g`: an identity in the completion may be checked on
-`N`-jets for every `N`, where the image of the truncation of `g` has the same jet as `g`.
+This file realizes that completion as the subalgebra {forward}`TauCeti.gradedCompletion` 𝒜 of the
+formal power series {forward_lean}`PowerSeries A` whose coefficient of index $`n` lies in $`A_n`:
+the Cauchy product of power series is exactly the multiplication of such formal sums, so no separate
+ring structure has to be built. The subalgebra itself only uses that the grading is multiplicative
+({name}`SetLike.GradedMonoid` 𝒜), not the decomposition of $`A`. The comparison map from $`A` sends
+an element to the power series of its homogeneous components; it is injective, and its image
+consists of the series with finitely many nonzero coefficients. An element $`g = \Sigma_n g_n` of
+the completion has the truncations $`g_0 + \cdots + g_{N-1}` in $`A`, and, when $`A` is a
+commutative ring, $`N`-jets, the $`N`-jets of the underlying power series. The jets are ring
+homomorphisms that remember exactly the terms of degree less than $`N`, and determine $`g`: an
+identity in the completion may be checked on $`N`-jets for every $`N`, where the image of the
+truncation of $`g` has the same jet as $`g`.
 
 Over commutative rings the completion is closed under substitution into power series with
-coefficients in `R`: for `g` in the completion with nilpotent constant coefficient, the coefficient
-of index `n` of `f (g) = ∑ₖ fₖ gᵏ` is a finite sum of the coefficients of index `n` of the powers
-`gᵏ`, each of degree `n`. Over a `ℚ`-algebra this gives the exponential `exp g = Σₖ gᵏ / k!` of
-such a `g`, which satisfies `exp (f + g) = exp f * exp g` and is computed degree by degree when `g`
-has no term of degree `0`. Then the `N`-jet of `exp g` is that of the truncated series
-`Σ_(k < N) gᵏ / k!`, so `exp` commutes with every algebra homomorphism of completions whose
-`N`-jets only depend on `N`-jets.
+coefficients in $`R`: for $`g` in the completion with nilpotent constant coefficient, the
+coefficient of index $`n` of $`f(g) = \sum_k f_k g^k` is a finite sum of the coefficients of index
+$`n` of the powers $`g^k`, each of degree $`n`. Over a $`\mathbb{Q}`-algebra this gives the
+exponential $`\exp g = \Sigma_k g^k / k!` of such a $`g`, which satisfies
+$`\exp (f + g) = \exp f \cdot \exp g` and is computed degree by degree when $`g` has no term of
+degree $`0`. Then the $`N`-jet of $`\exp g` is that of the truncated series
+$`\Sigma_{k < N} g^k / k!`, so {forward (full := TauCeti.gradedCompletion.exp)}`exp` commutes with
+every algebra homomorphism of completions whose $`N`-jets only depend on $`N`-jets.
 
 ## Main definitions
 
-* `TauCeti.gradedCompletion`: the completion of `A` along `𝒜`, as a subalgebra of `PowerSeries A`.
-* `TauCeti.gradedComponentSeries`: the power series of homogeneous components of an element of
-  `A`, an algebra homomorphism `A →ₐ[R] PowerSeries A`.
-* `TauCeti.toGradedCompletion`: the comparison map `A →ₐ[R] gradedCompletion 𝒜`.
-* `GradedRingHom.mapGradedCompletion`: the ring homomorphism of completions induced by a graded
-  ring homomorphism, applied to each coefficient.
-* `TauCeti.gradedCompletion.trunc`: the truncation `g₀ + ⋯ + g_(N-1)` of an element of the
-  completion, an `R`-linear map to `A`.
-* `TauCeti.gradedCompletion.jet`: for a commutative ring `A`, the `N`-jet of an element of the
-  completion, its class modulo `X ^ N`.
-* `TauCeti.gradedCompletion.exp`: over a `ℚ`-algebra, the exponential of an element of the
-  completion with nilpotent constant coefficient.
+* {forward}`TauCeti.gradedCompletion`: the completion of $`A` along $`\mathcal{A}`, as a subalgebra
+  of {forward_lean}`PowerSeries A`.
+* {forward}`TauCeti.gradedComponentSeries`: the power series of homogeneous components of an element
+  of $`A`, an $`R`-algebra homomorphism from $`A` to {forward_lean}`PowerSeries A`.
+* {forward}`TauCeti.toGradedCompletion`: the comparison map an $`R`-algebra homomorphism from $`A`
+  to {forward}`TauCeti.gradedCompletion` 𝒜.
+* {forward}`GradedRingHom.mapGradedCompletion`: the ring homomorphism of completions induced by a
+  graded ring homomorphism, applied to each coefficient.
+* {forward}`TauCeti.gradedCompletion.trunc`: the truncation $`g_0 + \cdots + g_{N-1}` of an element
+  of the completion, an $`R`-linear map to $`A`.
+* {forward}`TauCeti.gradedCompletion.jet`: for a commutative ring $`A`, the $`N`-jet of an element
+  of the completion, its class modulo $`X^N`.
+* {forward}`TauCeti.gradedCompletion.exp`: over a $`\mathbb{Q}`-algebra, the exponential of an
+  element of the completion with nilpotent constant coefficient.
 
 ## Main results
 
-* `TauCeti.mem_gradedCompletion_iff`: a power series lies in the completion exactly when its
-  `n`-th coefficient is homogeneous of degree `n`.
-* `TauCeti.coeff_gradedComponentSeries`: the `n`-th coefficient of the series of components is
-  the degree-`n` component.
-* `TauCeti.gradedComponentSeries_injective` and `TauCeti.toGradedCompletion_injective`: the
-  comparison map is injective.
-* `TauCeti.mem_range_gradedComponentSeries_iff` and `TauCeti.mem_range_toGradedCompletion_iff`:
-  **the image of `A` in its completion consists of the series with finitely many nonzero
-  coefficients.**
-* `TauCeti.coeff_toGradedCompletion`: the terms of the image of `a` in the completion are the
-  homogeneous components of `a`.
-* `TauCeti.gradedCompletion.coe_decompose_trunc`, `TauCeti.coeff_toGradedCompletion_trunc`: the
-  truncation `g₀ + ⋯ + g_(N-1)` has the terms of `g` of degree less than `N` and no others.
-* `TauCeti.gradedCompletion.jet_eq_jet_iff`, `TauCeti.gradedCompletion.eq_of_forall_jet_eq`: the
-  `N`-jet remembers exactly the terms of degree less than `N`, and an element of the completion is
-  determined by its jets.
-* `TauCeti.gradedCompletion.jet_toGradedCompletion_trunc`: the image of the truncation
-  `g₀ + ⋯ + g_(N-1)` has the same `N`-jet as `g`.
-* `TauCeti.subst_mem_gradedCompletion`: the completion is closed under substitution.
-* `TauCeti.gradedCompletion.exp_add`, `TauCeti.gradedCompletion.coeff_exp`: the functional
-  equation of the exponential, and its computation degree by degree.
-* `TauCeti.gradedCompletion.jet_exp`: the `N`-jet of `exp g` is that of `Σ_(k < N) gᵏ / k!`.
-* `TauCeti.gradedCompletion.map_exp_of_jet_congr`: an algebra homomorphism of completions whose
-  `N`-jets only depend on `N`-jets commutes with the exponential.
-* `GradedRingHom.mapGradedCompletion_exp`: the induced map of completions commutes with the
+* {forward}`TauCeti.mem_gradedCompletion_iff`: a power series lies in the completion exactly when
+  its $`n`-th coefficient is homogeneous of degree $`n`.
+* {forward}`TauCeti.coeff_gradedComponentSeries`: the $`n`-th coefficient of the series of
+  components is the degree-$`n` component.
+* {forward}`TauCeti.gradedComponentSeries_injective` and
+  {forward}`TauCeti.toGradedCompletion_injective`: the comparison map is injective.
+* {forward}`TauCeti.mem_range_gradedComponentSeries_iff` and
+  {forward}`TauCeti.mem_range_toGradedCompletion_iff`: *the image of $`A` in its completion consists
+  of the series with finitely many nonzero coefficients.*
+* {forward}`TauCeti.coeff_toGradedCompletion`: the terms of the image of $`a` in the completion are
+  the homogeneous components of $`a`.
+* {forward}`TauCeti.gradedCompletion.coe_decompose_trunc`,
+  {forward}`TauCeti.coeff_toGradedCompletion_trunc`: the truncation $`g_0 + \cdots + g_{N-1}` has
+  the terms of $`g` of degree less than $`N` and no others.
+* {forward}`TauCeti.gradedCompletion.jet_eq_jet_iff`,
+  {forward}`TauCeti.gradedCompletion.eq_of_forall_jet_eq`: the $`N`-jet remembers exactly the terms
+  of degree less than $`N`, and an element of the completion is determined by its jets.
+* {forward}`TauCeti.gradedCompletion.jet_toGradedCompletion_trunc`: the image of the truncation
+  $`g_0 + \cdots + g_{N-1}` has the same $`N`-jet as $`g`.
+* {forward}`TauCeti.subst_mem_gradedCompletion`: the completion is closed under substitution.
+* {forward}`TauCeti.gradedCompletion.exp_add`, {forward}`TauCeti.gradedCompletion.coeff_exp`: the
+  functional equation of the exponential, and its computation degree by degree.
+* {forward}`TauCeti.gradedCompletion.jet_exp`: the $`N`-jet of $`\exp g` is that of
+  $`\Sigma_{k < N} g^k / k!`.
+* {forward}`TauCeti.gradedCompletion.map_exp_of_jet_congr`: an algebra homomorphism of completions
+  whose $`N`-jets only depend on $`N`-jets commutes with the exponential.
+* {forward}`GradedRingHom.mapGradedCompletion_exp`: the induced map of completions commutes with the
   exponential.
-* `GradedRingHom.mapGradedCompletion_toGradedCompletion`: the induced map of completions extends
-  the graded ring homomorphism.
+* {forward}`GradedRingHom.mapGradedCompletion_toGradedCompletion`: the induced map of completions
+  extends the graded ring homomorphism.
 
 ## References
 
-* B. Keller, *Deformed Calabi--Yau completions*, Section 6, for the completion of a graded path
+* B. Keller, _Deformed Calabi--Yau completions_, Section 6, for the completion of a graded path
   algebra with respect to path length.
 * The truncations and jets were first formalized in
   [Tau Ceti PR #59279](https://github.com/TauCetiProject/TauCeti/pull/59279).
@@ -111,9 +121,10 @@ section GradedMonoid
 
 variable [SetLike.GradedMonoid 𝒜]
 
-/-- **The completion of a nonnegatively graded algebra along its grading**: the subalgebra of
-formal power series over `A` whose coefficient of index `n` is homogeneous of degree `n`.  Its
-elements are the formal sums `∑ₙ aₙ` with `aₙ ∈ 𝒜 n`, multiplied by the Cauchy product. -/
+/-- *The completion of a nonnegatively graded algebra along its grading*: the subalgebra of formal
+power series over {lean}`A` whose coefficient of index $`n` is homogeneous of degree $`n`. Its
+elements are the formal sums $`\sum_n a_n` with $`a_n \in \mathcal{A} n`, multiplied by the Cauchy
+product. -/
 def gradedCompletion : Subalgebra R (PowerSeries A) where
   carrier := {f | ∀ n, coeff n f ∈ 𝒜 n}
   mul_mem' {f g} hf hg n := by
@@ -130,20 +141,21 @@ def gradedCompletion : Subalgebra R (PowerSeries A) where
     · exact h ▸ SetLike.algebraMap_mem_graded 𝒜 r
     · exact zero_mem _
 
-/-- A power series lies in the completion exactly when its `n`-th coefficient is homogeneous of
-degree `n`. -/
+/-- A power series lies in the completion exactly when its $`n`-th coefficient is homogeneous of
+degree $`n`. -/
 @[simp]
 theorem mem_gradedCompletion_iff {f : PowerSeries A} :
     f ∈ gradedCompletion 𝒜 ↔ ∀ n, coeff n f ∈ 𝒜 n :=
   Iff.rfl
 
-/-- The truncation `g₀ + ⋯ + g_(N-1)` of an element `g = Σₙ gₙ` of the completion to its terms of
-degree less than `N`, an element of `A`, as an `R`-linear map. -/
+/-- The truncation $`g_0 + \cdots + g_{N-1}` of an element $`g = \Sigma_n g_n` of the completion to
+its terms of degree less than {lean}`N`, an element of {lean}`A`, as an {lean}`R`-linear map. -/
 noncomputable def gradedCompletion.trunc (N : ℕ) : gradedCompletion 𝒜 →ₗ[R] A :=
   ∑ n ∈ Finset.range N, (coeff n).restrictScalars R ∘ₗ (gradedCompletion 𝒜).val.toLinearMap
 
 variable {𝒜} in
-/-- The truncation `g₀ + ⋯ + g_(N-1)` is the sum of the terms of `g` of degree less than `N`. -/
+/-- The truncation $`g_0 + \cdots + g_{N-1}` is the sum of the terms of {lean}`g` of degree less
+than {lean}`N`. -/
 theorem gradedCompletion.trunc_apply (N : ℕ) (g : gradedCompletion 𝒜) :
     gradedCompletion.trunc 𝒜 N g = ∑ n ∈ Finset.range N, coeff n (g : PowerSeries A) := by
   simp [gradedCompletion.trunc]
@@ -154,8 +166,8 @@ end GradedMonoid
 
 variable [GradedAlgebra 𝒜]
 
-/-- The power series of homogeneous components of a homogeneous element of degree `i` is the
-monomial of that element in index `i`. -/
+/-- The power series of homogeneous components of a homogeneous element of degree {lean}`i` is the
+monomial of that element in index {lean}`i`. -/
 private theorem mk_decompose_of_mem {i : ℕ} {a : A} (ha : a ∈ 𝒜 i) :
     (PowerSeries.mk fun n => (decompose 𝒜 a n : A)) = monomial i a := by
   ext n
@@ -165,8 +177,8 @@ private theorem mk_decompose_of_mem {i : ℕ} {a : A} (ha : a ∈ 𝒜 i) :
   · exact decompose_of_mem_ne 𝒜 ha (Ne.symm h)
 
 /-- The power series of homogeneous components of an element of a nonnegatively graded algebra:
-the coefficient of index `n` is the degree-`n` component.  It is an algebra homomorphism, because
-the degree-`n` component of a product is the Cauchy product of the components of the factors. -/
+the coefficient of index $`n` is the degree-$`n` component.  It is an algebra homomorphism, because
+the degree-$`n` component of a product is the Cauchy product of the components of the factors. -/
 def gradedComponentSeries : A →ₐ[R] PowerSeries A where
   toFun a := PowerSeries.mk fun n => (decompose 𝒜 a n : A)
   map_one' := by
@@ -185,15 +197,15 @@ def gradedComponentSeries : A →ₐ[R] PowerSeries A where
     rw [mk_decompose_of_mem 𝒜 (SetLike.algebraMap_mem_graded 𝒜 r), monomial_zero_eq_C_apply,
       PowerSeries.algebraMap_apply]
 
-/-- The `n`-th coefficient of the series of homogeneous components is the degree-`n`
+/-- The {lean}`n`-th coefficient of the series of homogeneous components is the degree-{lean}`n`
 component. -/
 @[simp]
 theorem coeff_gradedComponentSeries (a : A) (n : ℕ) :
     coeff n (gradedComponentSeries 𝒜 a) = (decompose 𝒜 a n : A) :=
   coeff_mk n fun n => (decompose 𝒜 a n : A)
 
-/-- The series of components of a homogeneous element of degree `n` is the monomial of that
-element in index `n`. -/
+/-- The series of components of a homogeneous element of degree {lean}`n` is the monomial of that
+element in index {lean}`n`. -/
 theorem gradedComponentSeries_of_mem {n : ℕ} {a : A} (ha : a ∈ 𝒜 n) :
     gradedComponentSeries 𝒜 a = monomial n a :=
   mk_decompose_of_mem 𝒜 ha
@@ -204,8 +216,8 @@ theorem gradedComponentSeries_injective : Function.Injective (gradedComponentSer
   refine (decompose 𝒜).injective (DirectSum.ext fun n => Subtype.ext ?_)
   simpa only [coeff_gradedComponentSeries] using congrArg (coeff n) hab
 
-/-- **The series of homogeneous components of elements of `A` are exactly the series with
-homogeneous coefficients and finitely many nonzero coefficients.** -/
+/-- *The series of homogeneous components of elements of {lean}`A` are exactly the series with
+homogeneous coefficients and finitely many nonzero coefficients.* -/
 theorem mem_range_gradedComponentSeries_iff {f : PowerSeries A} :
     f ∈ (gradedComponentSeries 𝒜).range ↔
       (∀ n, coeff n f ∈ 𝒜 n) ∧ (Function.support fun n => coeff n f).Finite := by
@@ -228,7 +240,7 @@ theorem gradedComponentSeries_mem_gradedCompletion (a : A) :
     gradedComponentSeries 𝒜 a ∈ gradedCompletion 𝒜 :=
   (mem_gradedCompletion_iff 𝒜).2 fun n => by simp
 
-/-- **The comparison map from a nonnegatively graded algebra to its completion**, sending an
+/-- *The comparison map from a nonnegatively graded algebra to its completion*, sending an
 element to the series of its homogeneous components. -/
 noncomputable def toGradedCompletion : A →ₐ[R] gradedCompletion 𝒜 :=
   (gradedComponentSeries 𝒜).codRestrict (gradedCompletion 𝒜)
@@ -244,8 +256,8 @@ theorem coe_toGradedCompletion_apply (a : A) :
 theorem toGradedCompletion_injective : Function.Injective (toGradedCompletion 𝒜) :=
   (AlgHom.injective_codRestrict _ _ _).2 (gradedComponentSeries_injective 𝒜)
 
-/-- **The image of the comparison map consists of the series with finitely many nonzero
-coefficients.** -/
+/-- *The image of the comparison map consists of the series with finitely many nonzero
+coefficients.* -/
 theorem mem_range_toGradedCompletion_iff {f : gradedCompletion 𝒜} :
     f ∈ (toGradedCompletion 𝒜).range ↔
       (Function.support fun n => coeff n (f : PowerSeries A)).Finite := by
@@ -253,15 +265,15 @@ theorem mem_range_toGradedCompletion_iff {f : gradedCompletion 𝒜} :
     and_iff_right ((mem_gradedCompletion_iff 𝒜).1 f.property)
   simp only [AlgHom.mem_range, Subtype.ext_iff, coe_toGradedCompletion_apply]
 
-/-- The term of degree `n` of the image of `a` in the completion is the component of degree `n` of
-`a`. -/
+/-- The term of degree {lean}`n` of the image of {lean}`a` in the completion is the component of
+degree {lean}`n` of {lean}`a`. -/
 theorem coeff_toGradedCompletion (a : A) (n : ℕ) :
     coeff n (toGradedCompletion 𝒜 a : PowerSeries A) = (decompose 𝒜 a n : A) := by
   rw [coe_toGradedCompletion_apply, coeff_gradedComponentSeries]
 
 variable {𝒜} in
-/-- The image in the completion of an element homogeneous of degree `i` has no term of degree
-`n ≠ i`. -/
+/-- The image in the completion of an element homogeneous of degree {lean}`i` has no term of degree
+$`n \ne i`. -/
 theorem coeff_toGradedCompletion_of_mem_ne {a : A} {i n : ℕ} (ha : a ∈ 𝒜 i) (h : i ≠ n) :
     coeff n (toGradedCompletion 𝒜 a : PowerSeries A) = 0 := by
   rw [coeff_toGradedCompletion, decompose_of_mem_ne 𝒜 ha h]
@@ -269,8 +281,8 @@ theorem coeff_toGradedCompletion_of_mem_ne {a : A} {i n : ℕ} (ha : a ∈ 𝒜 
 /-! ### Truncations -/
 
 variable {𝒜} in
-/-- The component of degree `m` of the truncation `g₀ + ⋯ + g_(N-1)` is the term `g_m` of `g` when
-`m < N`, and vanishes otherwise. -/
+/-- The component of degree {lean}`m` of the truncation $`g_0 + \cdots + g_{N-1}` is the term $`g_m`
+of {lean}`g` when $`m < N`, and vanishes otherwise. -/
 @[simp]
 theorem gradedCompletion.coe_decompose_trunc (N m : ℕ) (g : gradedCompletion 𝒜) :
     (decompose 𝒜 (gradedCompletion.trunc 𝒜 N g) m : A) =
@@ -283,8 +295,8 @@ theorem gradedCompletion.coe_decompose_trunc (N m : ℕ) (g : gradedCompletion �
   · exact Finset.sum_eq_zero fun n hn =>
       decompose_of_mem_ne 𝒜 (hg n) fun h => hm (h ▸ Finset.mem_range.1 hn)
 
-/-- The terms of the image of the truncation `g₀ + ⋯ + g_(N-1)` are those of `g` in the degrees
-less than `N`, and vanish in the degrees at least `N`. -/
+/-- The terms of the image of the truncation $`g_0 + \cdots + g_{N-1}` are those of {lean}`g` in the
+degrees less than {lean}`N`, and vanish in the degrees at least {lean}`N`. -/
 theorem coeff_toGradedCompletion_trunc (N m : ℕ) (g : gradedCompletion 𝒜) :
     coeff m (toGradedCompletion 𝒜 (gradedCompletion.trunc 𝒜 N g) : PowerSeries A) =
       if m < N then coeff m (g : PowerSeries A) else 0 := by
@@ -304,10 +316,10 @@ section GradedMonoid
 
 variable [SetLike.GradedMonoid 𝒜]
 
-/-- The `N`-jet of an element of the completion: the `N`-jet `PowerSeries.jet` of the underlying
-power series, its class modulo `X ^ N`. It remembers exactly the terms of degree less than `N`
-(`TauCeti.gradedCompletion.jet_eq_jet_iff`), and an element is determined by its jets
-(`TauCeti.gradedCompletion.eq_of_forall_jet_eq`). -/
+/-- The {lean}`N`-jet of an element of the completion: the {lean}`N`-jet {name}`PowerSeries.jet` of
+the underlying power series, its class modulo $`X^N`. It remembers exactly the terms of degree less
+than {lean}`N` ({forward}`TauCeti.gradedCompletion.jet_eq_jet_iff`), and an element is determined by
+its jets ({forward}`TauCeti.gradedCompletion.eq_of_forall_jet_eq`). -/
 noncomputable def gradedCompletion.jet (N : ℕ) :
     gradedCompletion 𝒜 →+* AdjoinRoot (Polynomial.X ^ N : Polynomial A) :=
   (PowerSeries.jet A N : PowerSeries A →+* _).comp (gradedCompletion 𝒜).val.toRingHom
@@ -316,13 +328,13 @@ namespace gradedCompletion
 
 variable {𝒜}
 
-/-- The `N`-jet of `g` is the `N`-jet of the underlying power series. -/
+/-- The {lean}`N`-jet of {lean}`g` is the {lean}`N`-jet of the underlying power series. -/
 theorem jet_apply (N : ℕ) (g : gradedCompletion 𝒜) :
     jet 𝒜 N g = PowerSeries.jet A N (g : PowerSeries A) :=
   (rfl)
 
-/-- Two elements of the completion have the same `N`-jet exactly when their terms of degree less
-than `N` agree. -/
+/-- Two elements of the completion have the same {lean}`N`-jet exactly when their terms of degree
+less than {lean}`N` agree. -/
 theorem jet_eq_jet_iff {N : ℕ} {f g : gradedCompletion 𝒜} :
     jet 𝒜 N f = jet 𝒜 N g ↔ ∀ n < N, coeff n (f : PowerSeries A) = coeff n (g : PowerSeries A) := by
   rw [jet_apply, jet_apply, PowerSeries.jet_eq_jet_iff]
@@ -341,14 +353,15 @@ namespace gradedCompletion
 
 variable {𝒜} [GradedAlgebra 𝒜]
 
-/-- The images of `a` and `b` in the completion have the same `N`-jet exactly when their
-components of degree less than `N` agree. -/
+/-- The images of {lean}`a` and {lean}`b` in the completion have the same {lean}`N`-jet exactly when
+their components of degree less than {lean}`N` agree. -/
 theorem jet_toGradedCompletion_eq_iff {N : ℕ} {a b : A} :
     jet 𝒜 N (toGradedCompletion 𝒜 a) = jet 𝒜 N (toGradedCompletion 𝒜 b) ↔
       ∀ m < N, decompose 𝒜 a m = decompose 𝒜 b m := by
   simp only [jet_eq_jet_iff, coeff_toGradedCompletion, SetLike.coe_eq_coe]
 
-/-- The image of the truncation `g₀ + ⋯ + g_(N-1)` has the same `N`-jet as `g`. -/
+/-- The image of the truncation $`g_0 + \cdots + g_{N-1}` has the same {lean}`N`-jet as {lean}`g`.
+-/
 @[simp]
 theorem jet_toGradedCompletion_trunc (N : ℕ) (g : gradedCompletion 𝒜) :
     jet 𝒜 N (toGradedCompletion 𝒜 (trunc 𝒜 N g)) = jet 𝒜 N g :=
@@ -367,10 +380,11 @@ open PowerSeries
 variable {R A : Type*} [CommRing R] [CommRing A] [Algebra R A] {𝒜 : ℕ → Submodule R A}
   [SetLike.GradedMonoid 𝒜]
 
-/-- **The completion is closed under substitution**: if `g` lies in the completion and its constant
-coefficient is nilpotent, then `f (g) = ∑ₖ fₖ gᵏ` lies in the completion for every power series `f`
-with coefficients in `R`. Its coefficient of index `n` is the finite sum of the `fₖ` times the
-coefficients of index `n` of the powers `gᵏ`, which lie in `𝒜 n`. -/
+/-- *The completion is closed under substitution*: if {lean}`g` lies in the completion and its
+constant coefficient is nilpotent, then $`f(g) = \sum_k f_k g^k` lies in the completion for every
+power series {lean}`f` with coefficients in {lean}`R`. Its coefficient of index {lean}`n` is the
+finite sum of the $`f_k` times the coefficients of index {lean}`n` of the powers $`g^k`, which lie
+in {lean}`𝒜 n`. -/
 theorem subst_mem_gradedCompletion (f : R⟦X⟧) {g : PowerSeries A} (hg : g ∈ gradedCompletion 𝒜)
     (hg₀ : HasSubst g) : f.subst g ∈ gradedCompletion 𝒜 :=
   (mem_gradedCompletion_iff 𝒜).2 fun n => by
@@ -382,23 +396,24 @@ theorem subst_mem_gradedCompletion (f : R⟦X⟧) {g : PowerSeries A} (hg : g �
 
 variable [Algebra ℚ R]
 
-/-- **The exponential** `exp g = Σₖ gᵏ / k!` of an element `g` of the completion with nilpotent
-constant coefficient, over a `ℚ`-algebra: `PowerSeries.exp R` with `g` substituted
-(`TauCeti.gradedCompletion.coe_exp`). When `g` has no term of degree `0`, its term of degree `n`
-is the finite sum `Σ_(k ≤ n) (gᵏ)ₙ / k!` (`TauCeti.gradedCompletion.coeff_exp`). -/
+/-- *The exponential* $`\exp g = \Sigma_k g^k / k!` of an element {lean}`g` of the completion with
+nilpotent constant coefficient, over a $`\mathbb{Q}`-algebra: {lean}`PowerSeries.exp R` with
+{lean}`g` substituted ({forward}`TauCeti.gradedCompletion.coe_exp`). When {lean}`g` has no term of
+degree $`0`, its term of degree $`n` is the finite sum $`\Sigma_{k \le n} (g^k)_n / k!`
+({forward}`TauCeti.gradedCompletion.coeff_exp`). -/
 noncomputable def gradedCompletion.exp (g : gradedCompletion 𝒜) (hg : HasSubst (g : A⟦X⟧)) :
     gradedCompletion 𝒜 :=
   ⟨(PowerSeries.exp R).subst (g : A⟦X⟧), subst_mem_gradedCompletion _ g.property hg⟩
 
 namespace gradedCompletion
 
-/-- As a power series, `exp g` is the exponential series with `g` substituted. -/
+/-- As a power series, {lean}`exp g` is the exponential series with {lean}`g` substituted. -/
 theorem coe_exp (g : gradedCompletion 𝒜) (hg : HasSubst (g : A⟦X⟧)) :
     (exp g hg : A⟦X⟧) = (PowerSeries.exp R).subst (g : A⟦X⟧) :=
   (rfl)
 
-/-- **The exponential is computed degree by degree**: if `g` has no term of degree `0`, the term
-of degree `n` of `exp g` is `Σ_(k ≤ n) (gᵏ)ₙ / k!`. -/
+/-- *The exponential is computed degree by degree*: if {lean}`g` has no term of degree $`0`, the
+term of degree {lean}`n` of {lean}`exp g` is $`\Sigma_{k \le n} (g^k)_n / k!`. -/
 theorem coeff_exp (g : gradedCompletion 𝒜) (hg : HasSubst (g : A⟦X⟧))
     (hg₀ : coeff 0 (g : A⟦X⟧) = 0) (n : ℕ) :
     coeff n (exp g hg : A⟦X⟧) =
@@ -406,19 +421,19 @@ theorem coeff_exp (g : gradedCompletion 𝒜) (hg : HasSubst (g : A⟦X⟧))
   rw [coe_exp, coeff_subst_eq_sum_range _ (by rwa [← coeff_zero_eq_constantCoeff_apply])]
   simp only [PowerSeries.coeff_exp]
 
-/-- The exponential of an element without term of degree `0` has term `1` in degree `0`. -/
+/-- The exponential of an element without term of degree $`0` has term $`1` in degree $`0`. -/
 @[simp]
 theorem coeff_zero_exp (g : gradedCompletion 𝒜) (hg : HasSubst (g : A⟦X⟧))
     (hg₀ : coeff 0 (g : A⟦X⟧) = 0) : coeff 0 (exp g hg : A⟦X⟧) = 1 := by
   rw [coeff_zero_eq_constantCoeff_apply, coe_exp,
     constantCoeff_subst_exp (A := R) (by rwa [← coeff_zero_eq_constantCoeff_apply])]
 
-/-- **`exp 0 = 1`.** -/
+/-- *$`\exp 0 = 1`.* -/
 @[simp]
 theorem exp_zero : exp (0 : gradedCompletion 𝒜) HasSubst.zero' = 1 :=
   Subtype.ext <| by simp [coe_exp, PowerSeries.subst_zero_eq_C_constantCoeff]
 
-/-- **The functional equation of the exponential**: `exp (f + g) = exp f * exp g`. -/
+/-- *The functional equation of the exponential*: $`\exp (f + g) = \exp f \cdot \exp g`. -/
 theorem exp_add (f g : gradedCompletion 𝒜) (hf : HasSubst (f : A⟦X⟧))
     (hg : HasSubst (g : A⟦X⟧)) : exp (f + g) (hf.add hg) = exp f hf * exp g hg :=
   Subtype.ext <| by
@@ -427,19 +442,19 @@ theorem exp_add (f g : gradedCompletion 𝒜) (hf : HasSubst (f : A⟦X⟧))
       subst_exp_algebraMap (hf.add hg), subst_exp_algebraMap hf, subst_exp_algebraMap hg,
       subst_exp_add hf hg]
 
-/-- **`exp g · exp (-g) = 1`.** -/
+/-- *$`\exp g \cdot \exp (-g) = 1`.* -/
 theorem exp_mul_exp_neg (g : gradedCompletion 𝒜) (hg : HasSubst (g : A⟦X⟧)) :
     exp g hg * exp (-g) (by simpa [HasSubst] using hg) = 1 := by
   rw [← exp_add, ← exp_zero]
   congr 1
   exact add_neg_cancel g
 
-/-- **The exponential is a unit.** -/
+/-- *The exponential is a unit.* -/
 theorem isUnit_exp (g : gradedCompletion 𝒜) (hg : HasSubst (g : A⟦X⟧)) : IsUnit (exp g hg) :=
   .of_mul_eq_one _ (exp_mul_exp_neg g hg)
 
-/-- **The jets of the exponential**: if `g` has no term of degree `0`, then `exp g` has the same
-`N`-jet as the truncated exponential series `Σ_(k < N) gᵏ / k!`. -/
+/-- *The jets of the exponential*: if {lean}`g` has no term of degree $`0`, then {lean}`exp g` has
+the same {lean}`N`-jet as the truncated exponential series $`\Sigma_{k < N} g^k / k!`. -/
 theorem jet_exp (g : gradedCompletion 𝒜) (hg : HasSubst (g : A⟦X⟧))
     (hg₀ : coeff 0 (g : A⟦X⟧) = 0) (N : ℕ) :
     jet 𝒜 N (exp g hg) =
@@ -450,9 +465,9 @@ theorem jet_exp (g : gradedCompletion 𝒜) (hg : HasSubst (g : A⟦X⟧))
 
 variable {B : Type*} [CommRing B] [Algebra R B] {ℬ : ℕ → Submodule R B} [SetLike.GradedMonoid ℬ]
 
-/-- **Algebra homomorphisms of completions that respect jets commute with the exponential**: if
-the `N`-jet of `φ f` only depends on the `N`-jet of `f` for every `N`, then `φ (exp g) = exp (φ g)`
-for every `g` without term of degree `0`. -/
+/-- *Algebra homomorphisms of completions that respect jets commute with the exponential*: if the
+$`N`-jet of $`\varphi f` only depends on the $`N`-jet of $`f` for every $`N`, then
+$`\varphi(\exp g) = \exp(\varphi(g))` for every {lean}`g` without term of degree $`0`. -/
 theorem map_exp_of_jet_congr {φ : gradedCompletion 𝒜 →ₐ[R] gradedCompletion ℬ}
     (hφ : ∀ N f f', jet 𝒜 N f = jet 𝒜 N f' → jet ℬ N (φ f) = jet ℬ N (φ f'))
     (g : gradedCompletion 𝒜) (hg : HasSubst (g : A⟦X⟧)) (hg₀ : coeff 0 (g : A⟦X⟧) = 0)
@@ -486,9 +501,9 @@ section GradedMonoid
 
 variable [SetLike.GradedMonoid 𝒜] [SetLike.GradedMonoid ℬ] [SetLike.GradedMonoid 𝒞]
 
-/-- **The map of completions induced by a graded ring homomorphism** `f : 𝒜 →+*ᵍ ℬ`: it applies
-`f` to each term of a formal sum `∑ₙ aₙ`, which keeps the term of index `n` in degree `n`. As a map
-of power series it is `PowerSeries.map f`. -/
+/-- *The map of completions induced by a graded ring homomorphism* {lean}`f : 𝒜 →+*ᵍ ℬ`: it applies
+{lean}`f` to each term of a formal sum $`\sum_n a_n`, which keeps the term of index $`n` in degree
+$`n`. As a map of power series it is {lean}`PowerSeries.map (f : A →+* B)`. -/
 noncomputable def mapGradedCompletion (f : 𝒜 →+*ᵍ ℬ) :
     gradedCompletion 𝒜 →+* gradedCompletion ℬ :=
   (PowerSeries.map (f : A →+* B)).restrict (gradedCompletion 𝒜) (gradedCompletion ℬ)
@@ -496,7 +511,7 @@ noncomputable def mapGradedCompletion (f : 𝒜 →+*ᵍ ℬ) :
       rw [coeff_map]
       exact Graded.map_mem f ((mem_gradedCompletion_iff 𝒜).1 hg n)
 
-/-- As a power series, the image of a formal sum applies `f` to each coefficient. -/
+/-- As a power series, the image of a formal sum applies {lean}`f` to each coefficient. -/
 @[simp]
 theorem coe_mapGradedCompletion_apply (f : 𝒜 →+*ᵍ ℬ) (g : gradedCompletion 𝒜) :
     (f.mapGradedCompletion g : PowerSeries B) = PowerSeries.map (f : A →+* B) g :=
@@ -510,7 +525,7 @@ theorem mapGradedCompletion_id :
     simp only [coe_mapGradedCompletion_apply, coeff_map, toRingHom_eq_toRingHom, toRingHom_id,
       RingHom.id_apply]
 
-/-- **The induced maps of completions are functorial.** -/
+/-- *The induced maps of completions are functorial.* -/
 theorem mapGradedCompletion_comp (g : ℬ →+*ᵍ 𝒞) (f : 𝒜 →+*ᵍ ℬ) :
     (g.comp f).mapGradedCompletion = g.mapGradedCompletion.comp f.mapGradedCompletion :=
   RingHom.ext fun x => Subtype.ext <| PowerSeries.ext fun n => by
@@ -519,9 +534,10 @@ theorem mapGradedCompletion_comp (g : ℬ →+*ᵍ 𝒞) (f : 𝒜 →+*ᵍ ℬ)
 
 end GradedMonoid
 
-/-- **The map of completions extends the graded ring homomorphism**: on the series of homogeneous
-components of `a`, it gives the series of homogeneous components of `f a`, because `f` sends the
-component of `a` of degree `n` to the component of `f a` of degree `n`. -/
+/-- *The map of completions extends the graded ring homomorphism*: on the series of homogeneous
+components of {lean}`a`, it gives the series of homogeneous components of {lean}`f a`, because
+{lean}`f` sends the component of {lean}`a` of degree $`n` to the component of {lean}`f a` of degree
+$`n`. -/
 @[simp]
 theorem mapGradedCompletion_toGradedCompletion [GradedAlgebra 𝒜] [GradedAlgebra ℬ]
     (f : 𝒜 →+*ᵍ ℬ) (a : A) :
@@ -545,7 +561,7 @@ theorem hasSubst_mapGradedCompletion (f : 𝒜 →+*ᵍ ℬ) {g : gradedCompleti
 
 variable [Algebra ℚ R] [Algebra ℚ S]
 
-/-- **The map of completions commutes with the exponential.** -/
+/-- *The map of completions commutes with the exponential.* -/
 @[simp]
 theorem mapGradedCompletion_exp (f : 𝒜 →+*ᵍ ℬ) (g : gradedCompletion 𝒜)
     (hg : HasSubst (g : A⟦X⟧)) :

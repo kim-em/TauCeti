@@ -8,6 +8,8 @@ module
 public import TauCeti.RingTheory.Huber.AdicHom.Basic
 public import TauCeti.RingTheory.Huber.Completion.Basic
 
+set_option doc.verso true
+
 /-!
 # Adicness of the completion homomorphism
 

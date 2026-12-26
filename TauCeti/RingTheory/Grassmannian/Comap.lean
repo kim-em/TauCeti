@@ -9,16 +9,20 @@ public import TauCeti.RingTheory.Grassmannian.StableLocus
 public import TauCeti.LinearAlgebra.Submodule.Quotient
 
 import TauCeti.LinearAlgebra.Quotient.Basic
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Grassmannians of quotient modules
 
-A surjection `f : M →ₗ[R] P` embeds the quotient Grassmannian of `P` in that of `M` by inverse
-image of kernels. Its image consists exactly of the kernels containing `ker f`. This description
-commutes with arbitrary extension of scalars, including nonflat and nonreduced test algebras.
-It is the pointwise description of the closed incidence embedding of Grassmannian schemes.
-For endomorphisms intertwined by `f`, `stableLocus_comap` identifies the stability ideals
-before and after inverse image, retaining their full scheme structure.
+A surjection $`f` from $`M` to $`P`, $`R`-linear, embeds the quotient Grassmannian of $`P` in that
+of $`M` by inverse image of kernels. Its image consists exactly of the kernels containing $`\ker f`.
+This description commutes with arbitrary extension of scalars, including nonflat and nonreduced test
+algebras. It is the pointwise description of the closed incidence embedding of Grassmannian schemes.
+For endomorphisms intertwined by $`f`,
+{forward (full := Module.Grassmannian.stableLocus_comap)}`stableLocus_comap` identifies the
+stability ideals before and after inverse image, retaining their full scheme structure.
 
 ## References
 
@@ -59,7 +63,8 @@ theorem comap_injective (f : M →ₗ[R] P) (hf : Function.Surjective f) :
   apply Submodule.comap_injective_of_surjective hf
   simpa using congrArg toSubmodule h
 
-/-- A quotient of `M` whose kernel contains `ker f` descends along the surjection `f`. -/
+/-- A quotient of {lean}`M` whose kernel contains $`\ker f` descends along the surjection {lean}`f`.
+-/
 noncomputable def descend (N : G(k, M; R)) (f : M →ₗ[R] P) (hf : Function.Surjective f)
     (hN : LinearMap.ker f ≤ N.toSubmodule) : G(k, P; R) :=
   ofSurjective (f.liftOfSurjective hf
@@ -105,14 +110,17 @@ noncomputable def _root_.LinearMap.grassmannianComapEquiv (f : M →ₗ[R] P)
   left_inv N := descend_comap N f hf
   right_inv N := Subtype.ext (comap_descend N.val f hf N.property)
 
-/-- The forward direction of `grassmannianComapEquiv` is inverse image of the kernel. -/
+/-- The forward direction of
+{name (full := LinearMap.grassmannianComapEquiv)}`grassmannianComapEquiv` is inverse image of the
+kernel. -/
 @[simp]
 theorem _root_.LinearMap.grassmannianComapEquiv_apply_val (f : M →ₗ[R] P)
     (hf : Function.Surjective f) (N : G(k, P; R)) :
     (f.grassmannianComapEquiv hf N).val = N.comap f hf :=
   (rfl)
 
-/-- The inverse of `grassmannianComapEquiv` descends a quotient along the surjection. -/
+/-- The inverse of {name (full := LinearMap.grassmannianComapEquiv)}`grassmannianComapEquiv`
+descends a quotient along the surjection. -/
 @[simp]
 theorem _root_.LinearMap.grassmannianComapEquiv_symm_apply (f : M →ₗ[R] P)
     (hf : Function.Surjective f) (N : {N : G(k, M; R) // LinearMap.ker f ≤ N.toSubmodule}) :
@@ -124,7 +132,7 @@ section BaseChange
 variable {A B : Type w} [CommRing A] [Algebra R A] [CommRing B] [Algebra R B]
 
 /-- The base-changed surjection identifies the quotient by an inverse image with the original
-quotient; this is `LinearMap.quotientComapEquivOfSupEqTop` for a surjection. -/
+quotient; this is {name}`LinearMap.quotientComapEquivOfSupEqTop` for a surjection. -/
 private noncomputable def comapQuotientEquiv (N : G(k, A ⊗[R] P; A)) (f : M →ₗ[R] P)
     (hf : Function.Surjective f) :
     ((A ⊗[R] M) ⧸ (N.comap (f.baseChange A) (f.baseChange_surjective A hf)).toSubmodule) ≃ₗ[A]
@@ -133,7 +141,7 @@ private noncomputable def comapQuotientEquiv (N : G(k, A ⊗[R] P; A)) (f : M �
     (LinearMap.quotientComapEquivOfSupEqTop (f.baseChange A) N.toSubmodule
       (by rw [LinearMap.range_eq_top.mpr (f.baseChange_surjective A hf), top_sup_eq]))
 
-/-- `comapQuotientEquiv` sends the class of `x` to the class of its image. -/
+/-- {name}`comapQuotientEquiv` sends the class of {lean}`x` to the class of its image. -/
 private theorem comapQuotientEquiv_mkQ (N : G(k, A ⊗[R] P; A)) (f : M →ₗ[R] P)
     (hf : Function.Surjective f) (x : A ⊗[R] M) :
     comapQuotientEquiv N f hf

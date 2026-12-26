@@ -11,39 +11,48 @@ public import TauCeti.RingTheory.FormalGroup.Height.Ideal
 import TauCeti.RingTheory.FormalGroup.Hazewinkel.HeightIdeal
 import TauCeti.RingTheory.FormalGroup.Hazewinkel.NSMul
 import TauCeti.RingTheory.PowerSeries.Expand
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
-# Honda's formal group law of height `h`
+# Honda's formal group law of height $`h`
 
-Fix a prime `p` and `h : ℕ+`. **Honda's formal group law** of height `h`
-(`TauCeti.hondaFormalGroup p h R`) is the specialization of Hazewinkel's integral formal group law
-at `Pi.single h 1`. Over a `ℚ`-algebra `K`, its logarithm (`TauCeti.hondaLog p h K`) is
-`f_(p, h)(X) = ∑_{k ≥ 0} p⁻ᵏ X^(p^(k h))`, satisfying `f_(p, h)(X) - p⁻¹ f_(p, h)(X^(p^h)) = X`.
+Fix a prime $`p` and $`h : \mathbb{N}+`. *Honda's formal group law* of height $`h`
+({forward}`TauCeti.hondaFormalGroup` at $`p`, $`h`, $`R`) is the specialization of Hazewinkel's
+integral formal group law at {name}`Pi.single` $`h` $`1`.
+Over a $`\mathbb{Q}`-algebra $`K`, its logarithm
+({forward}`TauCeti.hondaLog` at $`p`, $`h`, $`K`) is
+$`f_{p, h}(X) = \sum_{k \ge 0} p^{-k} X^{p^{k h}}`, satisfying
+$`f_{p, h}(X) - p^{-1} f_{p, h}(X^{p^h}) = X`.
 
-Over any commutative ring `R`, `[p]_(H_h)(X) ≡ X^(p^h) (mod p R⟦X⟧)`. In characteristic `p`,
-`[p^k]_(H_h)(X) = X^(p^(k h))`, `X^(p^k)` defines the `k`-th iterated Frobenius endomorphism
-`TauCeti.hondaIterateFrobeniusEnd p h R k` (whose `h`-th iterate is `[p^k]`, and in particular
-`TauCeti.hondaFrobeniusEnd p h R` satisfies `S^h = [p]`), and over a field of characteristic `p`,
-`H_h` has height `h`, realizing every positive height (`FormalGroup.exists_height_eq`) and
-classifying height-`h` commutative formal group laws over separably closed fields
-(`FormalGroup.nonempty_formalGroupIso_hondaFormalGroup_iff`).
+Over any commutative ring $`R`, $`[p]_{H_h}(X) \equiv X^{p^h} \pmod{p R[\![X]\!]}`. In
+characteristic $`p`, $`[p^k]_{H_h}(X) = X^{p^{k h}}`, $`X^{p^k}` defines the $`k`-th iterated
+Frobenius endomorphism {forward}`TauCeti.hondaIterateFrobeniusEnd` at $`p`, $`h`, $`R`, $`k` (whose
+$`h`-th iterate is $`[p^k]`, and in particular {forward}`TauCeti.hondaFrobeniusEnd` at $`p`, $`h`,
+$`R` satisfies $`S^h = [p]`), and over a field of characteristic $`p`, $`H_h` has height $`h`,
+realizing every positive height ({forward}`FormalGroup.exists_height_eq`) and classifying
+height-$`h` commutative formal group laws over separably closed fields
+({forward}`FormalGroup.nonempty_formalGroupIso_hondaFormalGroup_iff`).
 
 ## Main definitions and results
 
-* `TauCeti.hondaLog`, `TauCeti.hondaLog_sub_inv_smul_expand`
-* `TauCeti.hondaFormalGroup`, `TauCeti.natCast_dvd_nsmulSeries_hondaFormalGroup_sub`,
-  `TauCeti.nsmulSeries_hondaFormalGroup_of_charP`,
-  `TauCeti.nsmulSeries_pow_hondaFormalGroup_of_charP`
-* `TauCeti.hondaIterateFrobeniusEnd`, `TauCeti.hondaFrobeniusEnd`,
-  `TauCeti.hondaIterateFrobeniusEnd_self`
-* `TauCeti.height_hondaFormalGroup`, `FormalGroup.exists_height_eq`,
-  `FormalGroup.nonempty_formalGroupIso_hondaFormalGroup_iff`
+* {forward}`TauCeti.hondaLog`, {forward}`TauCeti.hondaLog_sub_inv_smul_expand`
+* {forward}`TauCeti.hondaFormalGroup`,
+  {forward}`TauCeti.natCast_dvd_nsmulSeries_hondaFormalGroup_sub`,
+  {forward}`TauCeti.nsmulSeries_hondaFormalGroup_of_charP`,
+  {forward}`TauCeti.nsmulSeries_pow_hondaFormalGroup_of_charP`
+* {forward}`TauCeti.hondaIterateFrobeniusEnd`, {forward}`TauCeti.hondaFrobeniusEnd`,
+  {forward}`TauCeti.hondaIterateFrobeniusEnd_self`
+* {forward}`TauCeti.height_hondaFormalGroup`, {forward}`FormalGroup.exists_height_eq`,
+  {forward}`FormalGroup.nonempty_formalGroupIso_hondaFormalGroup_iff`
 
 ## References
 
-* T. Honda, *On the theory of commutative formal groups*, J. Math. Soc. Japan 22 (1970), 213–246.
-* [M. Hazewinkel, *Formal Groups and Applications*][hazewinkel1978], Chapter I, §5 and Chapter IV.
-* D. C. Ravenel, *Complex Cobordism and Stable Homotopy Groups of Spheres*, Appendix A2.2.
+* T. Honda, _On the theory of commutative formal groups_, J. Math. Soc. Japan 22 (1970), 213–246.
+* {cite "hazewinkel1978"}[M. Hazewinkel, _Formal Groups and Applications_], Chapter I, §5 and
+  Chapter IV.
+* D. C. Ravenel, _Complex Cobordism and Stable Homotopy Groups of Spheres_, Appendix A2.2.
 -/
 
 public section
@@ -58,17 +67,17 @@ section Logarithm
 
 variable {K L : Type*} [CommRing K] [Algebra ℚ K] [CommRing L] [Algebra ℚ L]
 
-/-- **Honda's logarithm** of height `h` over a `ℚ`-algebra `K`: Hazewinkel's logarithm specialized
-at `v_h = 1` and `v_i = 0` for `i ≠ h`. -/
+/-- *Honda's logarithm* of height {lean}`h` over a $`\mathbb{Q}`-algebra {lean}`K`: Hazewinkel's
+logarithm specialized at $`v_h = 1` and $`v_i = 0` for $`i \ne h`. -/
 def hondaLog (p : ℕ) (h : ℕ+) (K : Type*) [CommRing K] [Algebra ℚ K] : FormalCoordinate K :=
   hazewinkelLog p (Pi.single h (1 : K))
 
-/-- Honda's logarithm is Hazewinkel's logarithm at `Pi.single h 1`. -/
+/-- Honda's logarithm is Hazewinkel's logarithm at {lean}`(Pi.single h (1 : K) : ℕ+ → K)`. -/
 theorem hondaLog_def (p : ℕ) (h : ℕ+) (K : Type*) [CommRing K] [Algebra ℚ K] :
     hondaLog p h K = hazewinkelLog p (Pi.single h (1 : K)) :=
   (rfl)
 
-/-- Honda's logarithm is preserved by ring homomorphisms of `ℚ`-algebras. -/
+/-- Honda's logarithm is preserved by ring homomorphisms of $`\mathbb{Q}`-algebras. -/
 @[simp]
 theorem map_hondaLog (p : ℕ) (h : ℕ+) (φ : K →+* L) :
     FormalCoordinate.map φ (hondaLog p h K) = hondaLog p h L := by
@@ -96,8 +105,9 @@ private theorem sum_hazewinkelLogCoeff_single_mul_pow {p : ℕ} (hp : p ≠ 0) (
       have := congrArg PNat.val heq; rw [Nat.succPNat_coe] at this; omega,
       zero_pow (pow_ne_zero i hp), mul_zero]
 
-/-- Closed form for Hazewinkel's logarithm coefficients at `Pi.single h 1`: for `p ≠ 0`, `mₙ` is
-`p⁻ᵏ` when `n = k h`, and `0` otherwise. -/
+/-- Closed form for Hazewinkel's logarithm coefficients at
+{lean}`(Pi.single h (1 : K) : ℕ+ → K)`: for $`p \ne 0`, $`m_n` is $`p^{-k}`
+when $`n = k h`, and $`0` otherwise. -/
 theorem hazewinkelLogCoeff_single_eq {p : ℕ} (hp : p ≠ 0) (h : ℕ+) (m : ℕ) :
     hazewinkelLogCoeff p (Pi.single h (1 : K)) m =
       if (h : ℕ) ∣ m then ((p : ℚ) ^ (m / (h : ℕ)))⁻¹ • (1 : K) else 0 := by
@@ -121,29 +131,31 @@ theorem hazewinkelLogCoeff_single_eq {p : ℕ} (hp : p ≠ 0) (h : ℕ+) (m : �
             mul_inv_rev]
         · rw [ite_eq_right hdvd, ite_eq_right (mt hdvd_iff.mpr hdvd), smul_zero]
 
-/-- For `p ≠ 0`, the `(k h)`-th Hazewinkel logarithm coefficient of `Pi.single h 1` is `p⁻ᵏ`. -/
+/-- For $`p \ne 0`, the $`(k h)`-th Hazewinkel logarithm coefficient of {name}`Pi.single` at $`h`
+with value $`1` is $`p^{-k}`.
+-/
 @[simp]
 theorem hazewinkelLogCoeff_single_mul {p : ℕ} (hp : p ≠ 0) (h : ℕ+) (k : ℕ) :
     hazewinkelLogCoeff p (Pi.single h (1 : K)) (k * (h : ℕ)) = ((p : ℚ) ^ k)⁻¹ • (1 : K) := by
   rw [hazewinkelLogCoeff_single_eq hp, ite_eq_left (dvd_mul_left _ _),
     Nat.mul_div_cancel k h.pos]
 
-/-- For `p ≠ 0`, the `m`-th Hazewinkel logarithm coefficient of `Pi.single h 1` vanishes when
-`h ∤ m`. -/
+/-- For $`p \ne 0`, the {lean}`m`-th Hazewinkel logarithm coefficient of {name}`Pi.single` at $`h`
+with value $`1` vanishes when $`h \nmid m`. -/
 theorem hazewinkelLogCoeff_single_of_not_dvd {p : ℕ} (hp : p ≠ 0) (h : ℕ+) {m : ℕ}
     (hm : ¬ (h : ℕ) ∣ m) :
     hazewinkelLogCoeff p (Pi.single h (1 : K)) m = 0 := by
   rw [hazewinkelLogCoeff_single_eq hp, ite_eq_right hm]
 
-/-- For `p > 1`, the coefficient of `X^(p^(k h))` in Honda's logarithm is `p⁻ᵏ`. -/
+/-- For $`p > 1`, the coefficient of $`X^{p^{k h}}` in Honda's logarithm is $`p^{-k}`. -/
 @[simp]
 theorem coeff_hondaLog_pow_mul {p : ℕ} (hp : 1 < p) (h : ℕ+) (k : ℕ) :
     PowerSeries.coeff (p ^ (k * (h : ℕ))) (hondaLog p h K).toPowerSeries =
       ((p : ℚ) ^ k)⁻¹ • (1 : K) := by
   rw [hondaLog_def, coeff_hazewinkelLog_pow _ hp, hazewinkelLogCoeff_single_mul (by omega)]
 
-/-- For `p > 1`, the coefficient of `X^m` in Honda's logarithm vanishes unless `m = p^(k h)` for
-some `k`. -/
+/-- For $`p > 1`, the coefficient of $`X^m` in Honda's logarithm vanishes unless $`m = p^{k h}` for
+some $`k`. -/
 theorem coeff_hondaLog_eq_zero {p : ℕ} (hp : 1 < p) (h : ℕ+) {m : ℕ}
     (hm : ∀ k, p ^ (k * (h : ℕ)) ≠ m) :
     PowerSeries.coeff m (hondaLog p h K).toPowerSeries = 0 := by
@@ -156,8 +168,8 @@ theorem coeff_hondaLog_eq_zero {p : ℕ} (hp : 1 < p) (h : ℕ+) {m : ℕ}
   · push Not at hpow
     exact coeff_hazewinkelLog_eq_zero _ hpow
 
-/-- **Honda's functional equation**: for `p > 1`,
-`f_(p, h)(X) - p⁻¹ f_(p, h)(X^(p^h)) = X`. -/
+/-- *Honda's functional equation*: for $`p > 1`,
+$`f_{p, h}(X) - p^{-1} f_{p, h}(X^{p^h}) = X`. -/
 theorem hondaLog_sub_inv_smul_expand {p : ℕ} (hp : 1 < p) (h : ℕ+) :
     (hondaLog p h K).toPowerSeries -
         (p : ℚ)⁻¹ • PowerSeries.expand (p ^ (h : ℕ)) (pow_ne_zero _ (by omega))
@@ -190,12 +202,13 @@ section FormalGroup
 
 variable {R S : Type*} [CommRing R] [CommRing S] (p : ℕ) [hp : Fact p.Prime] (h : ℕ+)
 
-/-- **Honda's formal group law** of height `h` at `p` over a commutative ring `R`: the
-specialization of Hazewinkel's integral formal group law at `v_h = 1` and `v_i = 0` for `i ≠ h`. -/
+/-- *Honda's formal group law* of height {lean}`h` at {lean}`p` over a commutative ring {lean}`R`:
+the specialization of Hazewinkel's integral formal group law at $`v_h = 1` and $`v_i = 0` for
+$`i \ne h`. -/
 def hondaFormalGroup (R : Type*) [CommRing R] : FormalGroup R :=
   hazewinkelIntegralFormalGroup p (Pi.single h (1 : R))
 
-/-- Honda's formal group law is `hazewinkelIntegralFormalGroup p (Pi.single h 1)`. -/
+/-- Honda's formal group law is {lean}`hazewinkelIntegralFormalGroup p (Pi.single h (1 : R))`. -/
 theorem hondaFormalGroup_def (R : Type*) [CommRing R] :
     hondaFormalGroup p h R = hazewinkelIntegralFormalGroup p (Pi.single h (1 : R)) :=
   (rfl)
@@ -204,28 +217,29 @@ theorem hondaFormalGroup_def (R : Type*) [CommRing R] :
 instance : (hondaFormalGroup p h R).IsComm := by
   rw [hondaFormalGroup_def]; infer_instance
 
-/-- Honda's formal group law commutes with arbitrary ring homomorphisms; in particular, when `R = S`
-it is invariant under every ring endomorphism of `R`. -/
+/-- Honda's formal group law commutes with arbitrary ring homomorphisms; in particular, when
+$`R = S` it is invariant under every ring endomorphism of {lean}`R`. -/
 @[simp]
 theorem map_hondaFormalGroup (φ : R →+* S) :
     (hondaFormalGroup p h R).map φ = hondaFormalGroup p h S := by
   rw [hondaFormalGroup_def, hondaFormalGroup_def, map_hazewinkelIntegralFormalGroup]
   congr 1; ext i; simpa using Pi.apply_single (fun _ ↦ φ) (fun _ ↦ map_zero φ) h (1 : R) i
 
-/-- Over a `ℚ`-algebra, Honda's integral formal group law agrees with `hazewinkelFormalGroup` at
-`Pi.single h 1`. -/
+/-- Over a $`\mathbb{Q}`-algebra, Honda's integral formal group law agrees with
+{name}`hazewinkelFormalGroup` at {lean}`(Pi.single h (1 : K) : ℕ+ → K)`. -/
 theorem hondaFormalGroup_eq_hazewinkelFormalGroup {K : Type*} [CommRing K] [Algebra ℚ K] :
     hondaFormalGroup p h K = hazewinkelFormalGroup p (Pi.single h (1 : K)) := by
   rw [hondaFormalGroup_def, hazewinkelIntegralFormalGroup_eq_hazewinkelFormalGroup]
 
-/-- Over a `ℚ`-algebra, the logarithm of Honda's formal group law is `hondaLog p h K`. -/
+/-- Over a $`\mathbb{Q}`-algebra, the logarithm of Honda's formal group law is
+{lean}`hondaLog p h K`. -/
 @[simp]
 theorem log_hondaFormalGroup {K : Type*} [CommRing K] [Algebra ℚ K] :
     (hondaFormalGroup p h K).log = (hondaLog p h K).toPowerSeries := by
   rw [hondaFormalGroup_eq_hazewinkelFormalGroup, log_hazewinkelFormalGroup, ← hondaLog_def]
 
-/-- **The `[p]`-series of Honda's formal group law modulo `p`.** Over any commutative ring `R`,
-`p` divides `[p]_(H_h)(X) - X^(p^h)` in `R⟦X⟧`. -/
+/-- *The $`[p]`-series of Honda's formal group law modulo {lean}`p`.* Over any commutative ring
+{lean}`R`, {lean}`p` divides $`[p]_{H_h}(X) - X^{p^h}` in $`R[\![X]\!]`. -/
 theorem natCast_dvd_nsmulSeries_hondaFormalGroup_sub :
     ((p : ℕ) : PowerSeries R) ∣
       (hondaFormalGroup p h R).nsmulSeries p - PowerSeries.X ^ p ^ (h : ℕ) := by
@@ -234,8 +248,8 @@ theorem natCast_dvd_nsmulSeries_hondaFormalGroup_sub :
     natCast_dvd_nsmulSeries_hazewinkelIntegralFormalGroup_sub_of_support p (s := {h})
       (v := Pi.single h (1 : R)) fun _ hi ↦ Pi.single_eq_of_ne (Finset.notMem_singleton.mp hi) _
 
-/-- **The `[p]`-series of Honda's formal group law in characteristic `p`.** Over any commutative
-ring `R` of characteristic `p`, `[p]_(H_h)(X) = X^(p^h)`. -/
+/-- *The $`[p]`-series of Honda's formal group law in characteristic {lean}`p`.* Over any
+commutative ring {lean}`R` of characteristic {lean}`p`, $`[p]_{H_h}(X) = X^{p^h}`. -/
 @[simp]
 theorem nsmulSeries_hondaFormalGroup_of_charP [CharP R p] :
     (hondaFormalGroup p h R).nsmulSeries p = PowerSeries.X ^ p ^ (h : ℕ) := by
@@ -243,8 +257,8 @@ theorem nsmulSeries_hondaFormalGroup_of_charP [CharP R p] :
   rwa [← map_natCast PowerSeries.C, CharP.cast_eq_zero R p, map_zero, zero_dvd_iff,
     sub_eq_zero] at hdvd
 
-/-- Over any commutative ring `R` of characteristic `p`, `[p^k]_(H_h)(X) = X^(p^(k h))` for every
-`k : ℕ`. -/
+/-- Over any commutative ring {lean}`R` of characteristic {lean}`p`, $`[p^k]_{H_h}(X) = X^{p^{k h}}`
+for every $`k : \mathbb{N}`. -/
 @[simp]
 theorem nsmulSeries_pow_hondaFormalGroup_of_charP [CharP R p] (k : ℕ) :
     (hondaFormalGroup p h R).nsmulSeries (p ^ k) = PowerSeries.X ^ p ^ (k * (h : ℕ)) := by
@@ -257,8 +271,8 @@ theorem nsmulSeries_pow_hondaFormalGroup_of_charP [CharP R p] (k : ℕ) :
       nsmulSeries_hondaFormalGroup_of_charP, PowerSeries.subst_pow hXp, PowerSeries.subst_X hXp,
       ← pow_mul, ← pow_add, add_mul, one_mul, add_comm (h : ℕ)]
 
-/-- **Iterated Frobenius endomorphism of Honda's formal group law**: in characteristic `p`, the
-endomorphism of `hondaFormalGroup p h R` with underlying power series `X^(p^k)`. -/
+/-- *Iterated Frobenius endomorphism of Honda's formal group law*: in characteristic {lean}`p`, the
+endomorphism of {lean}`hondaFormalGroup p h R` with underlying power series $`X^{p^k}`. -/
 def hondaIterateFrobeniusEnd (R : Type*) [CommRing R] [CharP R p] (k : ℕ) :
     FormalGroupHom (hondaFormalGroup p h R) (hondaFormalGroup p h R) where
   toPowerSeries := PowerSeries.X ^ (p ^ k)
@@ -267,19 +281,21 @@ def hondaIterateFrobeniusEnd (R : Type*) [CommRing R] [CharP R p] (k : ℕ) :
     simpa [FormalGroup.iterateFrobeniusHom_toPowerSeries, map_hondaFormalGroup] using
       ((hondaFormalGroup p h R).iterateFrobeniusHom p k).hom
 
-/-- The underlying power series of `hondaIterateFrobeniusEnd p h R k` is `X^(p^k)`. -/
+/-- The underlying power series of {lean}`hondaIterateFrobeniusEnd p h R k` is $`X^{p^k}`. -/
 @[simp]
 theorem hondaIterateFrobeniusEnd_toPowerSeries [CharP R p] (k : ℕ) :
     (hondaIterateFrobeniusEnd p h R k).toPowerSeries = PowerSeries.X ^ (p ^ k) :=
   (rfl)
 
-/-- The `0`-th iterated Frobenius endomorphism of `hondaFormalGroup p h R` is the identity. -/
+/-- The $`0`-th iterated Frobenius endomorphism of {lean}`hondaFormalGroup p h R` is the identity.
+-/
 @[simp]
 theorem hondaIterateFrobeniusEnd_zero [CharP R p] :
     hondaIterateFrobeniusEnd p h R 0 = FormalGroupHom.id (hondaFormalGroup p h R) := by
   ext : 1; simp
 
-/-- Iterated Frobenius endomorphisms of `hondaFormalGroup p h R` compose by adding exponents. -/
+/-- Iterated Frobenius endomorphisms of {lean}`hondaFormalGroup p h R` compose by adding exponents.
+-/
 theorem hondaIterateFrobeniusEnd_add [CharP R p] (j k : ℕ) :
     hondaIterateFrobeniusEnd p h R (j + k) =
       (hondaIterateFrobeniusEnd p h R j).comp (hondaIterateFrobeniusEnd p h R k) := by
@@ -290,32 +306,33 @@ theorem hondaIterateFrobeniusEnd_add [CharP R p] (j k : ℕ) :
     hondaIterateFrobeniusEnd_toPowerSeries, hondaIterateFrobeniusEnd_toPowerSeries,
     PowerSeries.subst_pow hX, PowerSeries.subst_X hX, ← pow_mul, ← pow_add, add_comm]
 
-/-- **Frobenius endomorphism `S` of Honda's formal group law** in characteristic `p`, with
-underlying power series `X^p`. -/
+/-- *Frobenius endomorphism $`S` of Honda's formal group law* in characteristic {lean}`p`, with
+underlying power series $`X^p`. -/
 def hondaFrobeniusEnd (R : Type*) [CommRing R] [CharP R p] :
     FormalGroupHom (hondaFormalGroup p h R) (hondaFormalGroup p h R) :=
   hondaIterateFrobeniusEnd p h R 1
 
-/-- `hondaFrobeniusEnd` is the first iterated Frobenius endomorphism. -/
+/-- {name}`hondaFrobeniusEnd` is the first iterated Frobenius endomorphism. -/
 theorem hondaFrobeniusEnd_def (R : Type*) [CommRing R] [CharP R p] :
     hondaFrobeniusEnd p h R = hondaIterateFrobeniusEnd p h R 1 :=
   (rfl)
 
-/-- The underlying power series of `hondaFrobeniusEnd p h R` is `X^p`. -/
+/-- The underlying power series of {lean}`hondaFrobeniusEnd p h R` is $`X^p`. -/
 @[simp]
 theorem hondaFrobeniusEnd_toPowerSeries [CharP R p] :
     (hondaFrobeniusEnd p h R).toPowerSeries = PowerSeries.X ^ p := by
   rw [hondaFrobeniusEnd_def, hondaIterateFrobeniusEnd_toPowerSeries, pow_one]
 
-/-- In characteristic `p`, the `h`-fold Frobenius endomorphism `X^(p^h)` of `hondaFormalGroup p h R`
-equals multiplication by `p` (`S^h = [p]`). -/
+/-- In characteristic {lean}`p`, the {lean}`h`-fold Frobenius endomorphism $`X^{p^h}` of
+{lean}`hondaFormalGroup p h R` equals multiplication by {lean}`p` ($`S^h = [p]`). -/
 theorem hondaIterateFrobeniusEnd_self [CharP R p] :
     hondaIterateFrobeniusEnd p h R (h : ℕ) = (hondaFormalGroup p h R).nsmulHom p := by
   ext : 1; simp
 
 /-! ### Height ideals, height, and Lazard classification -/
 
-/-- For `1 ≤ n ≤ h`, the `n`-th height ideal of `hondaFormalGroup p h R` is `(p)`. -/
+/-- For $`1 \le n \le h`, the {lean}`n`-th height ideal of {lean}`hondaFormalGroup p h R` is $`(p)`.
+-/
 theorem heightIdeal_hondaFormalGroup_of_le {n : ℕ} (hn : 0 < n) (hnh : n ≤ (h : ℕ)) :
     (hondaFormalGroup p h R).heightIdeal p n = Ideal.span {(p : R)} := by
   have hbot : Ideal.span ((Pi.single h (1 : R) : ℕ+ → R) '' {i : ℕ+ | (i : ℕ) < n}) = ⊥ :=
@@ -323,7 +340,8 @@ theorem heightIdeal_hondaFormalGroup_of_le {n : ℕ} (hn : 0 < n) (hnh : n ≤ (
       (by rintro rfl; exact absurd hi (not_lt_of_ge hnh)) _
   rw [hondaFormalGroup_def, heightIdeal_hazewinkelIntegralFormalGroup p _ hn, hbot, sup_bot_eq]
 
-/-- For `h < n`, the `n`-th height ideal of `hondaFormalGroup p h R` is the unit ideal `⊤`. -/
+/-- For $`h < n`, the {lean}`n`-th height ideal of {lean}`hondaFormalGroup p h R` is the unit ideal
+{lean}`(⊤ : Ideal R)`. -/
 @[simp]
 theorem heightIdeal_hondaFormalGroup_of_lt {n : ℕ} (hhn : (h : ℕ) < n) :
     (hondaFormalGroup p h R).heightIdeal p n = ⊤ := by
@@ -331,8 +349,8 @@ theorem heightIdeal_hondaFormalGroup_of_lt {n : ℕ} (hhn : (h : ℕ) < n) :
     Ideal.eq_top_iff_one]
   exact Ideal.mem_sup_right (Ideal.subset_span ⟨h, hhn, by simp⟩)
 
-/-- **Height of Honda's formal group law.** Over any field `K` of characteristic `p`,
-`hondaFormalGroup p h K` has height `h`. -/
+/-- *Height of Honda's formal group law.* Over any field {lean}`K` of characteristic {lean}`p`,
+{lean}`hondaFormalGroup p h K` has height {lean}`h`. -/
 @[simp]
 theorem height_hondaFormalGroup {K : Type*} [Field K] [CharP K p] :
     (hondaFormalGroup p h K).height p = (h : ℕ) := by
@@ -345,9 +363,10 @@ end TauCeti
 
 namespace FormalGroup
 
-/-- **Every positive height is realized.** Over any field `K` of prime characteristic `p`, for
-every `h : ℕ∞` with `1 ≤ h` there exists a commutative formal group law over `K` of height `h`
-(namely `𝔾ₐ` for `h = ⊤` and `TauCeti.hondaFormalGroup p h K` for finite `h ≥ 1`). -/
+/-- *Every positive height is realized.* Over any field {lean}`K` of prime characteristic {lean}`p`,
+for every {lean}`h : ℕ∞` with $`1 \le h` there exists a commutative formal group law over {lean}`K`
+of height {lean}`h` (namely {name}`𝔾ₐ` for $`h = \top` and {name}`TauCeti.hondaFormalGroup` at $`p`,
+$`h`, $`K` for finite $`h \ge 1`). -/
 theorem exists_height_eq {K : Type*} [Field K] (p : ℕ) [Fact p.Prime] [CharP K p] {h : ℕ∞}
     (hh : 1 ≤ h) :
     ∃ F : FormalGroup K, ∃ (_ : F.IsComm), F.height p = h := by
@@ -358,9 +377,10 @@ theorem exists_height_eq {K : Type*} [Field K] (p : ℕ) [Fact p.Prime] [CharP K
     exact ⟨TauCeti.hondaFormalGroup p (m - 1).succPNat K, inferInstance,
       by rw [TauCeti.height_hondaFormalGroup, Nat.succPNat_coe]; congr; omega⟩
 
-/-- **Classification by Honda's formal group laws.** Over a separably closed field `K` of prime
-characteristic `p`, a commutative formal group law `F` has finite height `h : ℕ+` if and only if
-`F` is isomorphic to `TauCeti.hondaFormalGroup p h K`. -/
+/-- *Classification by Honda's formal group laws.* Over a separably closed field {lean}`K` of prime
+characteristic {lean}`p`, a commutative formal group law {lean}`F` has finite height
+$`h : \mathbb{N}+` if and only if {lean}`F` is isomorphic to {lean}`TauCeti.hondaFormalGroup p h K`.
+-/
 theorem nonempty_formalGroupIso_hondaFormalGroup_iff {K : Type*} [Field K] [IsSepClosed K]
     {p : ℕ} [Fact p.Prime] [CharP K p] (F : FormalGroup K) [F.IsComm] (h : ℕ+) :
     Nonempty (TauCeti.FormalGroupIso F (TauCeti.hondaFormalGroup p h K)) ↔

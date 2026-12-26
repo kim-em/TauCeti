@@ -10,6 +10,9 @@ public import Mathlib.RingTheory.GradedAlgebra.Homogeneous.Ideal
 public import Mathlib.RingTheory.Noetherian.Basic
 public import TauCeti.RingTheory.GradedAlgebra.Basic
 import Mathlib.LinearAlgebra.Finsupp.LinearCombination
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Noetherian homogeneous pieces over the degree-zero semiring
@@ -26,17 +29,17 @@ homogeneous ideals. No finite-generation assumption on the grading monoid is nee
 
 ## Main results
 
-* `TauCeti.GradedAlgebra.coe_mem_ideal_span_image_iff`: extension followed by contraction
+* {forward}`TauCeti.GradedAlgebra.coe_mem_ideal_span_image_iff`: extension followed by contraction
   recovers a submodule of a piece with add-right-regular degree.
-* `TauCeti.GradedAlgebra.spanIdealOrderEmbedding`: extension as an order embedding into the
+* {forward}`TauCeti.GradedAlgebra.spanIdealOrderEmbedding`: extension as an order embedding into the
   homogeneous ideals.
-* `TauCeti.GradedAlgebra.isNoetherian_gradeSubmodule`: ACC on homogeneous ideals makes
+* {forward}`TauCeti.GradedAlgebra.isNoetherian_gradeSubmodule`: ACC on homogeneous ideals makes
   every piece of a right-cancellative grading Noetherian over degree zero.
-* `TauCeti.GradedAlgebra.isNoetherianRing_gradeZero`: ACC on homogeneous ideals makes the
+* {forward}`TauCeti.GradedAlgebra.isNoetherianRing_gradeZero`: ACC on homogeneous ideals makes the
   degree-zero semiring Noetherian.
 
 These are the homogeneous-piece reductions in the proof of Lemma 2.4 of H. Brenner and
-S. Schröer, *Ample families, multihomogeneous spectra, and algebraization of formal schemes*,
+S. Schröer, _Ample families, multihomogeneous spectra, and algebraization of formal schemes_,
 [arXiv:math/0012082](https://arxiv.org/abs/math/0012082), extended here to commutative semirings.
 -/
 
@@ -143,8 +146,9 @@ end AddMonoid
 
 variable [AddRightCancelMonoid ι] [DecidableEq ι] (𝒜 : ι → σ) [GradedRing 𝒜]
 
-/-- For a right-cancellative grading with ACC on homogeneous ideals, each piece is Noetherian
-over degree zero. In particular, Mathlib's `IsNoetherian.finite` gives its finite generation. -/
+/-- For a right-cancellative grading with ACC on homogeneous ideals, each piece is Noetherian over
+degree zero. In particular, Mathlib's
+{name (full := Module.IsNoetherian.finite)}`IsNoetherian.finite` gives its finite generation. -/
 instance isNoetherian_gradeSubmodule [WellFoundedGT (HomogeneousIdeal 𝒜)] (i : ι) :
     IsNoetherian (𝒜 0) (gradeSubmodule 𝒜 i) :=
   isNoetherian_gradeSubmodule_of_isAddRightRegular 𝒜 i (fun _ _ h ↦ add_right_cancel h)

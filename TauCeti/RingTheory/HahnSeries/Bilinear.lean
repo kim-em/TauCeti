@@ -6,44 +6,50 @@ Authors: The Tau Ceti contributors
 module
 
 public import TauCeti.RingTheory.HahnSeries.Multiplication
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Coefficientwise extension of bilinear maps to Hahn series
 
-A biadditive map `Φ : V → W → M` extends to Hahn series with coefficients in `V` and `W` by
-convolution of coefficients,
+A biadditive map $`\Phi : V \to W \to M` extends to Hahn series with coefficients in $`V` and $`W`
+by convolution of coefficients,
 
-`Φ(x, y)_c = ∑_{a + b = c} Φ(x_a, y_b)`,
+$`\Phi(x, y)_c = \sum_{a + b = c} \Phi(x_a, y_b)`,
 
-with values in `M`-valued Hahn series. Each sum is finite, because the supports are partially
-well-ordered, and the support of `Φ(x, y)` lies in the sum of the supports. On monomials,
-`Φ(v tᵃ, w tᵇ) = Φ(v, w) tᵃ⁺ᵇ`, and if `Φ` is `R`-bilinear then so is its extension. For `Γ = ℤ`
-and a bilinear form on a module `V` over a field `K`, this pairs the `V`-valued Laurent series
-`V((t))` with themselves to the scalar Laurent series `K((t))`, and coefficients of the result give
-residue pairings.
+with values in $`M`-valued Hahn series. Each sum is finite, because the supports are partially
+well-ordered, and the support of $`\Phi(x, y)` lies in the sum of the supports. On monomials,
+$`\Phi(v t^a, w t^b) = \Phi(v, w) t^{a+b}`, and if $`\Phi` is $`R`-bilinear then so is its
+extension. For $`\Gamma = \mathbb{Z}` and a bilinear form on a module $`V` over a field $`K`, this
+pairs the $`V`-valued Laurent series $`V((t))` with themselves to the scalar Laurent series
+$`K((t))`, and coefficients of the result give residue pairings.
 
-The arguments are module-valued series `HahnModule Γ R V`, the carrier on which scalar series act,
-and the value is a Hahn series, so that a bilinear form produces a scalar series.
+The arguments are module-valued series $`\operatorname{HahnModule}(\Gamma, R, V)`, the carrier on
+which scalar series act, and the value is a Hahn series, so that a bilinear form produces a scalar
+series.
 
 ## Main definitions and results
 
-* `HahnModule.convolutionAddMonoidHom Γ R Φ`: the coefficientwise extension of a biadditive map
-  `Φ`, as a biadditive map.
-* `HahnModule.convolution Γ Φ`: the coefficientwise extension of an `R`-bilinear map `Φ`, as an
-  `R`-bilinear map.
-* `HahnModule.convolution_apply`: the extension of a bilinear map is the extension of the
+* {forward}`HahnModule.convolutionAddMonoidHom`: the coefficientwise extension of a biadditive map
+  $`\Phi`, as a biadditive map.
+* {forward}`HahnModule.convolution`: the coefficientwise extension of an $`R`-bilinear map
+  $`\Phi`, as an $`R`-bilinear map.
+* {forward}`HahnModule.convolution_apply`: the extension of a bilinear map is the extension of the
   underlying biadditive map.
-* `HahnModule.coeff_convolutionAddMonoidHom`, `HahnModule.coeff_convolution`: the coefficient
-  formula.
-* `HahnModule.support_convolutionAddMonoidHom_subset`, `HahnModule.support_convolution_subset`:
-  the support lies in the sum of the supports.
-* `HahnModule.convolutionAddMonoidHom_single_single`, `HahnModule.convolution_single_single`: the
-  extension on monomials.
-* `HahnModule.convolutionAddMonoidHom_map_map`, `HahnModule.map_convolutionAddMonoidHom`: the
-  extension is natural in the coefficients of the arguments and of the values.
+* {forward}`HahnModule.coeff_convolutionAddMonoidHom`, {forward}`HahnModule.coeff_convolution`: the
+  coefficient formula.
+* {forward}`HahnModule.support_convolutionAddMonoidHom_subset`,
+  {forward}`HahnModule.support_convolution_subset`: the support lies in the sum of the supports.
+* {forward}`HahnModule.convolutionAddMonoidHom_single_single`,
+  {forward}`HahnModule.convolution_single_single`: the extension on monomials.
+* {forward}`HahnModule.convolutionAddMonoidHom_map_map`,
+  {forward}`HahnModule.map_convolutionAddMonoidHom`: the extension is natural in the coefficients of
+  the arguments and of the values.
 
-The convolution bracket `HahnModule.instBracket` of Lie-valued series is the extension of the
-biadditive Lie bracket.
+The convolution bracket
+{name (scope := "TauCeti.Algebra.Lie.HahnModule.Basic")}`HahnModule.instBracket` of Lie-valued
+series is the extension of the biadditive Lie bracket.
 -/
 
 public section
@@ -62,7 +68,7 @@ section AddMonoidHom
 variable [SMul R V] [SMul R W]
 
 variable (Γ R) in
-/-- The function underlying `HahnModule.convolutionAddMonoidHom`. -/
+/-- The function underlying {forward}`HahnModule.convolutionAddMonoidHom`. -/
 private def convolutionFun (Φ : V →+ W →+ M) (x : HahnModule Γ R V)
     (y : HahnModule Γ R W) : HahnSeries Γ M where
   coeff c := ∑ ij ∈ antidiagonal ((of R).symm x).isPWO_support ((of R).symm y).isPWO_support c,
@@ -73,7 +79,7 @@ private def convolutionFun (Φ : V →+ W →+ M) (x : HahnModule Γ R V)
       rw [mem_antidiagonal] at hij
       exact ⟨ij.1, hij.1, ij.2, hij.2.1, hij.2.2⟩
 
-/-- The coefficients of `convolutionFun` may be computed over any partially well-ordered set
+/-- The coefficients of {name}`convolutionFun` may be computed over any partially well-ordered set
 containing the support of the first argument. -/
 private theorem coeff_convolutionFun_left {Φ : V →+ W →+ M} {x : HahnModule Γ R V}
     {y : HahnModule Γ R W} {c : Γ} {s : Set Γ} (hs : s.IsPWO)
@@ -87,7 +93,7 @@ private theorem coeff_convolutionFun_left {Φ : V →+ W →+ M} {x : HahnModule
   · rw [h, map_zero, AddMonoidHom.zero_apply]
   · exact (hij' (mem_antidiagonal.2 ⟨h, hij.2⟩)).elim
 
-/-- The coefficients of `convolutionFun` may be computed over any partially well-ordered set
+/-- The coefficients of {name}`convolutionFun` may be computed over any partially well-ordered set
 containing the support of the second argument. -/
 private theorem coeff_convolutionFun_right {Φ : V →+ W →+ M} {x : HahnModule Γ R V}
     {y : HahnModule Γ R W} {c : Γ} {s : Set Γ} (hs : s.IsPWO)
@@ -102,8 +108,9 @@ private theorem coeff_convolutionFun_right {Φ : V →+ W →+ M} {x : HahnModul
   · exact (hij' (mem_antidiagonal.2 ⟨hij.1, h, hij.2.2⟩)).elim
 
 variable (Γ R) in
-/-- The coefficientwise extension `Φ(x, y)_c = ∑_{a + b = c} Φ(x_a, y_b)` of a biadditive map
-`Φ : V → W → M` to Hahn series with coefficients in `V` and `W`, as a biadditive map. -/
+/-- The coefficientwise extension $`\Phi(x, y)_c = \sum_{a + b = c} \Phi(x_a, y_b)` of a biadditive
+map $`\Phi : V \to W \to M` to Hahn series with coefficients in {lean}`V` and {lean}`W`, as a
+biadditive map. -/
 def convolutionAddMonoidHom (Φ : V →+ W →+ M) :
     HahnModule Γ R V →+ HahnModule Γ R W →+ HahnSeries Γ M where
   toFun x :=
@@ -132,7 +139,7 @@ def convolutionAddMonoidHom (Φ : V →+ W →+ M) :
       coeff_convolutionFun_left hs Set.subset_union_right, ← sum_add_distrib]
     simp only [of_symm_add, HahnSeries.coeff_add, map_add, AddMonoidHom.add_apply]
 
-/-- The coefficient formula `Φ(x, y)_c = ∑_{a + b = c} Φ(x_a, y_b)`. -/
+/-- The coefficient formula $`\Phi(x, y)_c = \sum_{a + b = c} \Phi(x_a, y_b)`. -/
 theorem coeff_convolutionAddMonoidHom (Φ : V →+ W →+ M) (x : HahnModule Γ R V)
     (y : HahnModule Γ R W) (c : Γ) :
     (convolutionAddMonoidHom Γ R Φ x y).coeff c =
@@ -140,8 +147,8 @@ theorem coeff_convolutionAddMonoidHom (Φ : V →+ W →+ M) (x : HahnModule Γ 
         Φ (((of R).symm x).coeff ij.1) (((of R).symm y).coeff ij.2) :=
   (rfl)
 
-/-- The coefficients of `convolutionAddMonoidHom Γ R Φ x y` may be computed over any partially
-well-ordered set containing the support of `x`. -/
+/-- The coefficients of {lean}`convolutionAddMonoidHom Γ R Φ x y` may be computed over any partially
+well-ordered set containing the support of {lean}`x`. -/
 theorem coeff_convolutionAddMonoidHom_left' {Φ : V →+ W →+ M} {x : HahnModule Γ R V}
     {y : HahnModule Γ R W} {c : Γ} {s : Set Γ} (hs : s.IsPWO)
     (hxs : ((of R).symm x).support ⊆ s) :
@@ -150,8 +157,8 @@ theorem coeff_convolutionAddMonoidHom_left' {Φ : V →+ W →+ M} {x : HahnModu
         Φ (((of R).symm x).coeff ij.1) (((of R).symm y).coeff ij.2) :=
   coeff_convolutionFun_left hs hxs
 
-/-- The coefficients of `convolutionAddMonoidHom Γ R Φ x y` may be computed over any partially
-well-ordered set containing the support of `y`. -/
+/-- The coefficients of {lean}`convolutionAddMonoidHom Γ R Φ x y` may be computed over any partially
+well-ordered set containing the support of {lean}`y`. -/
 theorem coeff_convolutionAddMonoidHom_right' {Φ : V →+ W →+ M} {x : HahnModule Γ R V}
     {y : HahnModule Γ R W} {c : Γ} {s : Set Γ} (hs : s.IsPWO)
     (hys : ((of R).symm y).support ⊆ s) :
@@ -160,7 +167,7 @@ theorem coeff_convolutionAddMonoidHom_right' {Φ : V →+ W →+ M} {x : HahnMod
         Φ (((of R).symm x).coeff ij.1) (((of R).symm y).coeff ij.2) :=
   coeff_convolutionFun_right hs hys
 
-/-- The support of `Φ(x, y)` lies in the sum of the supports of `x` and `y`. -/
+/-- The support of $`\Phi(x, y)` lies in the sum of the supports of {lean}`x` and {lean}`y`. -/
 theorem support_convolutionAddMonoidHom_subset (Φ : V →+ W →+ M) (x : HahnModule Γ R V)
     (y : HahnModule Γ R W) :
     (convolutionAddMonoidHom Γ R Φ x y).support ⊆
@@ -170,7 +177,7 @@ theorem support_convolutionAddMonoidHom_subset (Φ : V →+ W →+ M) (x : HahnM
     rw [mem_antidiagonal] at hij
     exact ⟨ij.1, hij.1, ij.2, hij.2.1, hij.2.2⟩
 
-/-- The extension on monomials: `Φ(v tᵃ, w tᵇ) = Φ(v, w) tᵃ⁺ᵇ`. -/
+/-- The extension on monomials: $`\Phi(v t^a, w t^b) = \Phi(v, w) t^{a+b}`. -/
 @[simp]
 theorem convolutionAddMonoidHom_single_single (Φ : V →+ W →+ M) (a b : Γ) (v : V) (w : W) :
     convolutionAddMonoidHom Γ R Φ (of R (HahnSeries.single a v)) (of R (HahnSeries.single b w)) =
@@ -195,8 +202,8 @@ theorem convolutionAddMonoidHom_single_single (Φ : V →+ W →+ M) (a b : Γ) 
     rw [HahnSeries.eq_of_mem_support_single hi, HahnSeries.eq_of_mem_support_single hj] at hc
     exact (hc rfl).elim
 
-/-- Naturality in the arguments: applying additive maps `g` and `h` to the coefficients of the
-arguments and then extending `Φ` is extending `(v, w) ↦ Φ (g v) (h w)`. -/
+/-- Naturality in the arguments: applying additive maps {lean}`g` and {lean}`h` to the coefficients
+of the arguments and then extending {lean}`Φ` is extending {lean}`fun v w => Φ (g v) (h w)`. -/
 theorem convolutionAddMonoidHom_map_map {V' W' F G : Type*} [AddCommMonoid V'] [AddCommMonoid W']
     [SMul R V'] [SMul R W'] [FunLike F V V'] [AddMonoidHomClass F V V'] [FunLike G W W']
     [AddMonoidHomClass G W W'] (Φ : V' →+ W' →+ M) (g : F) (h : G) (x : HahnModule Γ R V)
@@ -218,8 +225,8 @@ theorem convolutionAddMonoidHom_map_map {V' W' F G : Type*} [AddCommMonoid V'] [
   · rw [hhj, map_zero]
   exact (hij' (mem_antidiagonal.2 ⟨hgi, hhj, hij.2.2⟩)).elim
 
-/-- Naturality in the values: applying an additive map `k` to the coefficients of the extension
-of `Φ` is extending `(v, w) ↦ k (Φ v w)`. -/
+/-- Naturality in the values: applying an additive map {lean}`k` to the coefficients of the
+extension of {lean}`Φ` is extending {lean}`fun v w => k (Φ v w)`. -/
 theorem map_convolutionAddMonoidHom {M' F : Type*} [AddCommMonoid M'] [FunLike F M M']
     [AddMonoidHomClass F M M'] (Φ : V →+ W →+ M) (k : F) (x : HahnModule Γ R V)
     (y : HahnModule Γ R W) :
@@ -235,9 +242,10 @@ section LinearMap
 variable [CommSemiring R] [Module R V] [Module R W] [Module R M]
 
 variable (Γ) in
-/-- The coefficientwise extension `Φ(x, y)_c = ∑_{a + b = c} Φ(x_a, y_b)` of an `R`-bilinear map
-`Φ : V → W → M` to Hahn series with coefficients in `V` and `W`. It is
-`HahnModule.convolutionAddMonoidHom` of `Φ`, which is moreover `R`-bilinear. -/
+/-- The coefficientwise extension $`\Phi(x, y)_c = \sum_{a + b = c} \Phi(x_a, y_b)` of an
+{lean}`R`-bilinear map $`\Phi : V \to W \to M` to Hahn series with coefficients in {lean}`V` and
+{lean}`W`. It is {name}`HahnModule.convolutionAddMonoidHom` of {lean}`Φ`, which is moreover
+{lean}`R`-bilinear. -/
 def convolution (Φ : V →ₗ[R] W →ₗ[R] M) :
     HahnModule Γ R V →ₗ[R] HahnModule Γ R W →ₗ[R] HahnSeries Γ M :=
   LinearMap.mk₂ R
@@ -257,14 +265,14 @@ def convolution (Φ : V →ₗ[R] W →ₗ[R] M) :
         coeff_convolutionAddMonoidHom, smul_sum]
       simp [of_symm_smul'])
 
-/-- The extension of an `R`-bilinear map is the extension `convolutionAddMonoidHom` of the
-underlying biadditive map. -/
+/-- The extension of an {lean}`R`-bilinear map is the extension {name}`convolutionAddMonoidHom` of
+the underlying biadditive map. -/
 theorem convolution_apply (Φ : V →ₗ[R] W →ₗ[R] M) (x : HahnModule Γ R V) (y : HahnModule Γ R W) :
     convolution Γ Φ x y =
       convolutionAddMonoidHom Γ R (LinearMap.toAddMonoidHom'.comp Φ.toAddMonoidHom) x y :=
   (rfl)
 
-/-- The coefficient formula `Φ(x, y)_c = ∑_{a + b = c} Φ(x_a, y_b)`. -/
+/-- The coefficient formula $`\Phi(x, y)_c = \sum_{a + b = c} \Phi(x_a, y_b)`. -/
 theorem coeff_convolution (Φ : V →ₗ[R] W →ₗ[R] M) (x : HahnModule Γ R V) (y : HahnModule Γ R W)
     (c : Γ) :
     (convolution Γ Φ x y).coeff c =
@@ -272,13 +280,13 @@ theorem coeff_convolution (Φ : V →ₗ[R] W →ₗ[R] M) (x : HahnModule Γ R 
         Φ (((of R).symm x).coeff ij.1) (((of R).symm y).coeff ij.2) :=
   (rfl)
 
-/-- The support of `Φ(x, y)` lies in the sum of the supports of `x` and `y`. -/
+/-- The support of $`\Phi(x, y)` lies in the sum of the supports of {lean}`x` and {lean}`y`. -/
 theorem support_convolution_subset (Φ : V →ₗ[R] W →ₗ[R] M) (x : HahnModule Γ R V)
     (y : HahnModule Γ R W) :
     (convolution Γ Φ x y).support ⊆ ((of R).symm x).support + ((of R).symm y).support :=
   support_convolutionAddMonoidHom_subset _ x y
 
-/-- The extension on monomials: `Φ(v tᵃ, w tᵇ) = Φ(v, w) tᵃ⁺ᵇ`. -/
+/-- The extension on monomials: $`\Phi(v t^a, w t^b) = \Phi(v, w) t^{a+b}`. -/
 @[simp]
 theorem convolution_single_single (Φ : V →ₗ[R] W →ₗ[R] M) (a b : Γ) (v : V) (w : W) :
     convolution Γ Φ (of R (HahnSeries.single a v)) (of R (HahnSeries.single b w)) =

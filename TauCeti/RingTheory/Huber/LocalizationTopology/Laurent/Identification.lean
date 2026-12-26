@@ -9,39 +9,46 @@ public import TauCeti.RingTheory.Huber.LocalizationTopology.Laurent.Presentation
 
 import TauCeti.RingTheory.Huber.ClosedSubmodule
 import TauCeti.RingTheory.Huber.WeightedRestrictedSeries.PairOfDefinition
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
-# Remark 7.55: the Laurent quotient *is* `A⟨T'/s⟩`
+# Remark 7.55: the Laurent quotient _is_ $`A\langle T'/s\rangle`
 
-`TauCeti.RingTheory.Huber.LocalizationTopology.Laurent.Presentation` constructs the two maps
-between the Laurent quotient `A⟨T/s⟩⟨X⟩ ⧸ (t/s - X)` and the enlarged rational localisation
-`A⟨T'/s⟩`. This file proves them mutually inverse, so that Wedhorn's Remark 7.55 is available as
-an isomorphism of topological rings.
+{module}`TauCeti.RingTheory.Huber.LocalizationTopology.Laurent.Presentation` constructs the two
+maps between the Laurent quotient $`A\langle T/s\rangle\langle X\rangle / (t/s - X)` and the
+enlarged rational localisation $`A\langle T'/s\rangle`. This file proves them mutually inverse, so
+that Wedhorn's Remark 7.55 is available as an isomorphism of topological rings.
 
-The identification holds under the same `hsplit` the second map needs — `T'` adjoins no numerator
-beyond `t` — together with closedness of the relation ideal. For a general enlargement no
-identification is expected, since `T'` may adjoin other numerators.
+The identification holds under the same splitting hypothesis the second map needs — $`T'` adjoins
+no numerator beyond $`t` — together with closedness of the relation ideal. For a general
+enlargement no identification is expected, since $`T'` may adjoin other numerators.
 
 A consumer transports a statement about one side to the other: Proposition 8.30 uses it to carry
-flatness of the Laurent quotient over `A⟨T/s⟩` across to `A⟨T'/s⟩`.
+flatness of the Laurent quotient over $`A\langle T/s\rangle` across to $`A\langle T'/s\rangle`.
 
 ## Main definitions
 
-* `TauCeti.Huber.PairOfDefinition.laurentQuotientRingEquiv` : the identification itself.
+* {forward}`TauCeti.Huber.PairOfDefinition.laurentQuotientRingEquiv` : the identification itself.
 
 ## Main results
 
-* `TauCeti.Huber.PairOfDefinition.laurentQuotientRestrictionRingHom_comp_laurentQuotientRingHom`
-  and `TauCeti.Huber.PairOfDefinition.laurentQuotientRingHom_comp_laurentQuotientRestrictionRingHom`
-  : the two composites, public in their own right.
-* `TauCeti.Huber.PairOfDefinition.laurentQuotientRingEquiv_coe` and its `symm`, `apply` and
-  `symm_apply` companions : the equivalence and its inverse are the two named maps.
-* `TauCeti.Huber.PairOfDefinition.continuous_laurentQuotientRingEquiv` and its `symm` : the
-  identification is one of *topological* rings.
+* The two composites, public in their own right:
+  {forward}`PairOfDefinition.laurentQuotientRestrictionRingHom_comp_laurentQuotientRingHom`
+  and {forward}`PairOfDefinition.laurentQuotientRingHom_comp_laurentQuotientRestrictionRingHom`.
+* {forward}`TauCeti.Huber.PairOfDefinition.laurentQuotientRingEquiv_coe` and its companions
+  {forward}`TauCeti.Huber.PairOfDefinition.laurentQuotientRingEquiv_symm_coe`,
+  {forward}`TauCeti.Huber.PairOfDefinition.laurentQuotientRingEquiv_apply` and
+  {forward}`TauCeti.Huber.PairOfDefinition.laurentQuotientRingEquiv_symm_apply` : the equivalence
+  and its inverse are the two named maps.
+* {forward}`TauCeti.Huber.PairOfDefinition.continuous_laurentQuotientRingEquiv` and
+  {forward}`TauCeti.Huber.PairOfDefinition.continuous_laurentQuotientRingEquiv_symm` : the
+  identification is one of _topological_ rings.
 
 ## References
 
-* [T. Wedhorn, *Adic Spaces*][wedhorn_adic] (arXiv:1910.05934v1), Remark 7.55.
+* {cite "wedhorn_adic"}[T. Wedhorn, _Adic Spaces_] (arXiv:1910.05934v1), Remark 7.55.
 -/
 
 public section
@@ -155,8 +162,8 @@ private theorem comp_restrictionRingHomOfSubset_eq (hcl : letI := locUniformSpac
     (laurentStructureHom P T s t S hden)
     (continuous_quotient_mk'.comp (continuous_weightedC isWeightFamily_one_weight)) rfl).symm
 
-/-- **The two maps of Remark 7.55 compose to the identity of `A⟨T'/s⟩`**: going into the Laurent
-quotient and back out again is the identity of the enlarged rational localisation. -/
+/-- *The two maps of Remark 7.55 compose to the identity of $`A\langle T'/s\rangle`*: going into the
+Laurent quotient and back out again is the identity of the enlarged rational localisation. -/
 @[simp]
 theorem laurentQuotientRestrictionRingHom_comp_laurentQuotientRingHom (ht : t ∈ T')
     (hsplit : ∀ u ∈ T', u ∈ T ∨ u = t)
@@ -195,8 +202,8 @@ theorem laurentQuotientRestrictionRingHom_comp_laurentQuotientRingHom (ht : t �
   exact RingHom.ext fun a ↦ (hψC _).trans <| DFunLike.congr_fun
     (restrictionRingHomOfSubset_comp_toCompletionLoc P T s S hden T' S' hden' hTT') a
 
-/-- **The two maps of Remark 7.55 compose to the identity of the Laurent quotient**: going out of
-`A⟨T/s⟩⟨X⟩ ⧸ (t/s - X)` and back in again is its identity. -/
+/-- *The two maps of Remark 7.55 compose to the identity of the Laurent quotient*: going out of
+$`A\langle T/s\rangle\langle X\rangle / (t/s - X)` and back in again is its identity. -/
 @[simp]
 theorem laurentQuotientRingHom_comp_laurentQuotientRestrictionRingHom (ht : t ∈ T')
     (hsplit : ∀ u ∈ T', u ∈ T ∨ u = t)
@@ -249,21 +256,21 @@ theorem laurentQuotientRingHom_comp_laurentQuotientRestrictionRingHom (ht : t �
     exact (congrArg g (hψX 0)).trans
       (apply_divBy_eq_quotientMk_weightedX P T s t S hden T' S' hden' _ hge)
 
-/-- **Wedhorn's Remark 7.55**: when the numerators of `T'` are those of `T` together with `t`, the
-Laurent quotient *is* `A⟨T'/s⟩`,
+/-- *Wedhorn's Remark 7.55*: when the numerators of {lean}`T'` are those of {lean}`T` together with
+{lean}`t`, the Laurent quotient _is_ $`A\langle T'/s\rangle`,
 
-```text
+```
 A⟨T/s⟩⟨X⟩ ⧸ (t/s - X)  ≃  A⟨T'/s⟩
 ```
 
 the two maps already constructed being mutually inverse. This is the identification Proposition
 8.30 consumes: it turns a statement about the Laurent quotient, such as its flatness over
-`A⟨T/s⟩`, into the same statement about `A⟨T'/s⟩`.
+$`A\langle T/s\rangle`, into the same statement about $`A\langle T'/s\rangle`.
 
-Use `TauCeti.Huber.PairOfDefinition.continuous_laurentQuotientRingEquiv` and its `symm` form for
-continuity, and the `@[simp]` lemmas below to compute: the equivalence is
-`TauCeti.Huber.PairOfDefinition.laurentQuotientRestrictionRingHom` and its inverse is
-`TauCeti.Huber.PairOfDefinition.laurentQuotientRingHom`. -/
+Use {forward}`TauCeti.Huber.PairOfDefinition.continuous_laurentQuotientRingEquiv` and its
+{name}`symm` form for continuity, and the {attr}`@[simp]` lemmas below to compute: the equivalence
+is {name}`TauCeti.Huber.PairOfDefinition.laurentQuotientRestrictionRingHom` and its inverse is
+{name}`TauCeti.Huber.PairOfDefinition.laurentQuotientRingHom`. -/
 noncomputable def laurentQuotientRingEquiv (ht : t ∈ T') (hsplit : ∀ u ∈ T', u ∈ T ∨ u = t)
     (hcl : letI := locUniformSpace P T s S hden
       letI := isUniformAddGroup_locUniformSpace P T s S hden
@@ -297,9 +304,9 @@ noncomputable def laurentQuotientRingEquiv (ht : t ∈ T') (hsplit : ∀ u ∈ T
     (laurentQuotientRingHom_comp_laurentQuotientRestrictionRingHom P T s t S hden T' S' hden'
       hTT' ht hsplit hcl)
 
-/-- **The identification is `laurentQuotientRestrictionRingHom`**, as a ring homomorphism: it
+/-- *The identification is {name}`laurentQuotientRestrictionRingHom`*, as a ring homomorphism: it
 packages that map together with the inverse supplied by
-`TauCeti.Huber.PairOfDefinition.laurentQuotientRingHom`, rather than introducing a new one. -/
+{name}`TauCeti.Huber.PairOfDefinition.laurentQuotientRingHom`, rather than introducing a new one. -/
 @[simp]
 theorem laurentQuotientRingEquiv_coe (ht : t ∈ T') (hsplit : ∀ u ∈ T', u ∈ T ∨ u = t)
     (hcl : letI := locUniformSpace P T s S hden
@@ -325,7 +332,7 @@ theorem laurentQuotientRingEquiv_coe (ht : t ∈ T') (hsplit : ∀ u ∈ T', u �
         laurentRelationIdeal P T s t S hden) →+* UniformSpace.Completion S')
       = laurentQuotientRestrictionRingHom P T s t S hden T' S' hden' hTT' ht := by
   simp only [laurentQuotientRingEquiv, RingEquiv.toRingHom_ofRingHom]
-/-- The pointwise form of `TauCeti.Huber.PairOfDefinition.laurentQuotientRingEquiv_coe`. -/
+/-- The pointwise form of {name}`TauCeti.Huber.PairOfDefinition.laurentQuotientRingEquiv_coe`. -/
 @[simp]
 theorem laurentQuotientRingEquiv_apply (ht : t ∈ T') (hsplit : ∀ u ∈ T', u ∈ T ∨ u = t)
     (hcl : letI := locUniformSpace P T s S hden
@@ -348,7 +355,8 @@ theorem laurentQuotientRingEquiv_apply (ht : t ∈ T') (hsplit : ∀ u ∈ T', u
     (laurentQuotientRingEquiv_coe P T s t S hden T' S' hden' hTT' ht hsplit hcl) x
 
 
-/-- **The inverse of the identification is `laurentQuotientRingHom`**, as a ring homomorphism. -/
+/-- *The inverse of the identification is {name}`laurentQuotientRingHom`*, as a ring homomorphism.
+-/
 @[simp]
 theorem laurentQuotientRingEquiv_symm_coe (ht : t ∈ T') (hsplit : ∀ u ∈ T', u ∈ T ∨ u = t)
     (hcl : letI := locUniformSpace P T s S hden
@@ -376,7 +384,7 @@ theorem laurentQuotientRingEquiv_symm_coe (ht : t ∈ T') (hsplit : ∀ u ∈ T'
   simp only [laurentQuotientRingEquiv, RingEquiv.ofRingHom_symm,
     RingEquiv.toRingHom_ofRingHom]
 /-- The pointwise form of
-`TauCeti.Huber.PairOfDefinition.laurentQuotientRingEquiv_symm_coe`. -/
+{name}`TauCeti.Huber.PairOfDefinition.laurentQuotientRingEquiv_symm_coe`. -/
 @[simp]
 theorem laurentQuotientRingEquiv_symm_apply (ht : t ∈ T') (hsplit : ∀ u ∈ T', u ∈ T ∨ u = t)
     (hcl : letI := locUniformSpace P T s S hden

@@ -9,6 +9,8 @@ public import TauCeti.RingTheory.GradedAlgebra.HomogeneousLocalization.Basic
 public import TauCeti.RingTheory.GradedAlgebra.Homogeneous.Maps
 public import TauCeti.RingTheory.Localization.TensorProduct
 
+set_option doc.verso true
+
 /-!
 # Base change of homogeneous affine charts
 
@@ -143,7 +145,7 @@ noncomputable def Away.baseChangeHom :
 theorem Away.baseChangeHom_tmul (s : S) (z : Away 𝒜 f) :
     Away.baseChangeHom 𝒜 S f (s ⊗ₜ[R] z) = s • Away.baseChangeMap 𝒜 S f z := (rfl)
 
-/-- The scalar-extended fraction `s ⊗ (a/fⁿ)` has numerator `s ⊗ a`. -/
+/-- The scalar-extended fraction $`s \otimes (a/f^n)` has numerator $`s \otimes a`. -/
 theorem Away.baseChangeHom_tmul_mk {d : ι} (hf : f ∈ 𝒜 d) (n : ℕ) (s : S) (a : A)
     (ha : a ∈ 𝒜 (n • d)) :
     Away.baseChangeHom 𝒜 S f (s ⊗ₜ[R] Away.mk 𝒜 hf n a ha) =

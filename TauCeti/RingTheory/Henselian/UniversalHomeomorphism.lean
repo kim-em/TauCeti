@@ -11,22 +11,27 @@ import TauCeti.AlgebraicGeometry.Morphisms.Thickening
 import TauCeti.RingTheory.Henselian.Integral
 import TauCeti.RingTheory.Ideal.Quotient.Defs
 import TauCeti.RingTheory.Spectrum.Prime.Idempotent
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Henselian pairs and universal homeomorphisms
 
-Let `B → R` be a ring map such that `Spec R → Spec B` is a universal homeomorphism, and let `I` be
-an ideal of `B`. Then `(B, I)` is a henselian pair if and only if `(R, IR)` is
-(`Ideal.henselianRing_map_iff_of_isUniversalHomeomorphism`). No finiteness hypothesis on `B → R`
-is needed. For instance, `(B, I)` is henselian if and only if `(B ⧸ N, I (B ⧸ N))` is, for every
-nil ideal `N` (`Ideal.henselianRing_map_quotient_iff_of_le_nilradical`).
+Let $`B \to R` be a ring map such that $`\operatorname{Spec} R \to \operatorname{Spec} B` is a
+universal homeomorphism, and let $`I` be an ideal of $`B`. Then $`(B, I)` is a henselian pair if and
+only if $`(R, IR)` is ({forward}`Ideal.henselianRing_map_iff_of_isUniversalHomeomorphism`). No
+finiteness hypothesis on $`B \to R` is needed. For instance, $`(B, I)` is henselian if and only if
+$`(B / N, I (B / N))` is, for every nil ideal $`N`
+({forward}`Ideal.henselianRing_map_quotient_iff_of_le_nilradical`).
 
-One direction holds for every integral ring map (`Ideal.henselianRing_map_of_isIntegral`). For the
-other, henselian pairs are characterised by lifting idempotents in finite algebras
-(`TauCeti.henselianRing_of_forall_exists_isIdempotentElem_adjoinRoot`). Idempotents correspond to
-clopen subsets of the prime spectrum, and for every `B`-algebra `C` the map
-`Spec (R ⊗[B] C) → Spec C` is a homeomorphism. Hence `C → R ⊗[B] C` is a bijection on
-idempotents, both for `C` and for `C ⧸ IC`, and an idempotent lifting over `R` descends to `C`.
+One direction holds for every integral ring map ({name}`Ideal.henselianRing_map_of_isIntegral`). For
+the other, henselian pairs are characterised by lifting idempotents in finite algebras
+({name}`TauCeti.henselianRing_of_forall_exists_isIdempotentElem_adjoinRoot`). Idempotents correspond
+to clopen subsets of the prime spectrum, and for every $`B`-algebra $`C` the map
+$`\operatorname{Spec} (R \otimes_{B} C) \to \operatorname{Spec} C` is a homeomorphism. Hence
+$`C \to R \otimes_{B} C` is a bijection on idempotents, both for $`C` and for $`C / IC`, and an
+idempotent lifting over $`R` descends to $`C`.
 
 ## References
 
@@ -34,8 +39,8 @@ idempotents, both for `C` and for `C ⧸ IC`, and an idempotent lifting over `R`
   integral maps inducing homeomorphisms on spectra.
 * [Stacks Project, Lemma 15.11.6](https://stacks.math.columbia.edu/tag/09XI), characterisation of
   henselian pairs by idempotents of finite algebras.
-* B. Bhatt, *Lecture notes for a class on perfectoid spaces*, proof of Lemma 7.2.3(3).
-* O. Gabber, L. Ramero, *Almost ring theory*, Remark 5.1.9(i).
+* B. Bhatt, _Lecture notes for a class on perfectoid spaces_, proof of Lemma 7.2.3(3).
+* O. Gabber, L. Ramero, _Almost ring theory_, Remark 5.1.9(i).
 -/
 
 public section
@@ -49,8 +54,9 @@ namespace Ideal
 
 variable {B R : Type u} [CommRing B] [CommRing R] [Algebra B R]
 
-/-- **Henselian pairs are invariant under universal homeomorphisms.** If `Spec R → Spec B` is a
-universal homeomorphism, then `(R, IR)` is a henselian pair if and only if `(B, I)` is. -/
+/-- *Henselian pairs are invariant under universal homeomorphisms.* If
+$`\operatorname{Spec} R \to \operatorname{Spec} B` is a universal homeomorphism, then $`(R, IR)` is
+a henselian pair if and only if $`(B, I)` is. -/
 @[stacks 09XK]
 theorem henselianRing_map_iff_of_isUniversalHomeomorphism
     [IsUniversalHomeomorphism (Spec.map (CommRingCat.ofHom (algebraMap B R)))] (I : Ideal B) :
@@ -98,8 +104,8 @@ theorem henselianRing_map_iff_of_isUniversalHomeomorphism
     have := hπK (hK ▸ hts)
     simpa only [RingHom.mem_ker, RingHom.coe_coe, map_sub, hπ, sub_eq_zero] using this
 
-/-- **Henselian pairs and nil ideals.** For a nil ideal `N` of `B`, the pair `(B, I)` is
-henselian if and only if `(B ⧸ N, I (B ⧸ N))` is. -/
+/-- *Henselian pairs and nil ideals.* For a nil ideal {lean}`N` of {lean}`B`, the pair $`(B, I)` is
+henselian if and only if $`(B / N, I (B / N))` is. -/
 theorem henselianRing_map_quotient_iff_of_le_nilradical {N : Ideal B} (hN : N ≤ nilradical B)
     (I : Ideal B) : HenselianRing (B ⧸ N) (I.map (Quotient.mk N)) ↔ HenselianRing B I := by
   have : IsThickening (Spec.map (CommRingCat.ofHom (algebraMap B (B ⧸ N)))) :=

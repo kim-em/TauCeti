@@ -6,55 +6,69 @@ Authors: The Tau Ceti contributors
 module
 
 public import TauCeti.RingTheory.GradedAlgebra.Homogeneous.Cocycle
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # The group of grading cocycles up to cohomology
 
-Let `A` be a commutative `R`-algebra graded by `ℤ` through `𝒜`, so that the multiplicative group
-`𝔾_m` acts on `Spec A` with coaction `ρ = decomposeLaurent 𝒜 : A → A[T;T⁻¹]`. A
-`𝔾_m`-linearisation of the trivial line bundle on `Spec A` is a grading cocycle
-`u ∈ A[T;T⁻¹]` (`TauCeti.GradedAlgebra.IsGradingCocycle`), and two of them give isomorphic
-linearised bundles exactly when they are cohomologous, `ρ(v) u' = v u` for a unit `v` of `A`.
-This file shows that these classes form an abelian group, the group law being the tensor product
-of linearisations, that is, the product of cocycles, and compares it with the shift classes.
+Let $`A` be a commutative $`R`-algebra graded by $`\mathbb{Z}` through $`\mathcal{A}`, so that the
+multiplicative group $`\mathbb{G}_m` acts on $`\operatorname{Spec} A` with coaction
+$`\rho = \operatorname{decomposeLaurent}(\mathcal{A}) : A \to A[T;T^{-1}]`. A
+$`\mathbb{G}_m`-linearisation of the trivial line bundle on $`\operatorname{Spec} A` is a grading
+cocycle $`u \in A[T;T^{-1}]` ({name}`TauCeti.GradedAlgebra.IsGradingCocycle`), and two of them give
+isomorphic linearised bundles exactly when they are cohomologous, $`\rho(v) u' = v u` for a unit
+$`v` of $`A`. This file shows that these classes form an abelian group, the group law being the
+tensor product of linearisations, that is, the product of cocycles, and compares it with the shift
+classes.
 
-Writing `s` for a second variable, the cocycle identity `u(s t) = ρₜ(u(s)) u(t)` holds in
-`A[t;t⁻¹][s;s⁻¹]`, where both sides are multiplicative in `u`. So the cocycles are a subgroup
-`gradingCocycles 𝒜` of the units of `A[T;T⁻¹]`, the coboundaries `v ρ(v)⁻¹` form the range of a
-homomorphism `gradingCoboundary 𝒜 : Aˣ →* gradingCocycles 𝒜`, and the quotient is
-`GradingCohomology 𝒜`, the group of `𝔾_m`-linearisations of the trivial line bundle on `Spec A`
-up to isomorphism. Two cocycles have the same class exactly when the gradings of the `A`-module
-`A` that they define are isomorphic (`GradingCohomology.mk_eq_mk_iff_exists_linearEquiv`).
+Writing $`s` for a second variable, the cocycle identity $`u(s t) = \rho_t(u(s)) u(t)` holds in
+$`A[t;t^{-1}][s;s^{-1}]`, where both sides are multiplicative in $`u`. So the cocycles are a
+subgroup {forward}`TauCeti.GradedAlgebra.gradingCocycles` of $`\mathcal{A}` of the units of
+$`A[T;T^{-1}]`, the coboundaries $`v \rho(v)^{-1}` form the range of a homomorphism
+{forward}`TauCeti.GradedAlgebra.gradingCoboundary` of $`\mathcal{A}` from $`A^\times` to the
+cocycles, and the quotient is {forward}`TauCeti.GradedAlgebra.GradingCohomology` of
+$`\mathcal{A}`, the group of $`\mathbb{G}_m`-linearisations of the trivial line bundle on
+$`\operatorname{Spec} A` up to isomorphism. Two cocycles have the same class exactly when the
+gradings of the $`A`-module $`A` that they define are isomorphic
+({forward (full := TauCeti.GradedAlgebra.GradingCohomology.mk_eq_mk_iff_exists_linearEquiv)}`GradingCohomology.mk_eq_mk_iff_exists_linearEquiv`).
 
-The shift `A(d)` is the grading defined by the cocycle `T (-d)` (`shiftCocycle 𝒜 d`). This gives
-an injective homomorphism `shiftClassToGradingCohomology 𝒜` from `ShiftClassGroup 𝒜`, and when
-`Spec A` is connected it is an isomorphism (`shiftClassGroupEquivGradingCohomology`): every
-linearisation of the trivial line bundle is then isomorphic to that of a character.
+The shift $`A(d)` is the grading defined by the cocycle $`T(-d)`
+({forward}`TauCeti.GradedAlgebra.shiftCocycle` of $`\mathcal{A}` and $`d`). This gives an
+injective homomorphism {forward}`TauCeti.GradedAlgebra.shiftClassToGradingCohomology` of
+$`\mathcal{A}` from {name}`TauCeti.ShiftClassGroup` of $`\mathcal{A}`, and when
+$`\operatorname{Spec} A` is connected it is an isomorphism
+({forward (full := TauCeti.GradedAlgebra.shiftClassGroupEquivGradingCohomology)}`shiftClassGroupEquivGradingCohomology`):
+every linearisation of the trivial line bundle is then isomorphic to that of a character.
 
 ## Main definitions
 
-* `TauCeti.GradedAlgebra.gradingCocycles 𝒜`: the grading cocycles, as a subgroup of the units of
-  `A[T;T⁻¹]`.
-* `TauCeti.GradedAlgebra.gradingCoboundary 𝒜`: the coboundary `v ↦ v ρ(v)⁻¹` of a unit of `A`.
-* `TauCeti.GradedAlgebra.GradingCohomology 𝒜`: grading cocycles modulo coboundaries.
-* `TauCeti.GradedAlgebra.shiftCocycle 𝒜 d`: the cocycle `T (-d)` of the shift `A(d)`.
-* `TauCeti.GradedAlgebra.shiftClassToGradingCohomology 𝒜`: the class of the shift `A(d)`, as a
-  homomorphism from `ShiftClassGroup 𝒜`.
+* {forward}`TauCeti.GradedAlgebra.gradingCocycles` of $`\mathcal{A}`: the grading cocycles, as a
+  subgroup of the units of $`A[T;T^{-1}]`.
+* {forward}`TauCeti.GradedAlgebra.gradingCoboundary` of $`\mathcal{A}`: the coboundary
+  $`v \mapsto v \rho(v)^{-1}` of a unit of $`A`.
+* {forward}`TauCeti.GradedAlgebra.GradingCohomology` of $`\mathcal{A}`: grading cocycles modulo
+  coboundaries.
+* {forward}`TauCeti.GradedAlgebra.shiftCocycle` of $`\mathcal{A}` and $`d`: the cocycle $`T(-d)` of
+  the shift $`A(d)`.
+* {forward}`TauCeti.GradedAlgebra.shiftClassToGradingCohomology` of $`\mathcal{A}`: the class of
+  the shift $`A(d)`, as a homomorphism from {name}`TauCeti.ShiftClassGroup` of $`\mathcal{A}`.
 
 ## Main results
 
-* `TauCeti.GradedAlgebra.GradingCohomology.mk_eq_mk_iff`: two cocycles have the same class iff
-  they are cohomologous.
-* `TauCeti.GradedAlgebra.GradingCohomology.mk_eq_mk_iff_exists_linearEquiv`: two cocycles have
-  the same class iff the gradings they define are isomorphic.
-* `TauCeti.GradedAlgebra.shiftClassToGradingCohomology_injective`: distinct shift classes give
-  non-isomorphic linearisations.
-* `TauCeti.GradedAlgebra.shiftClassGroupEquivGradingCohomology`: on a connected spectrum, the shift
-  class group is isomorphic to the group of linearisations of the trivial line bundle.
+* {forward}`TauCeti.GradedAlgebra.GradingCohomology.mk_eq_mk_iff`: two cocycles have the same class
+  iff they are cohomologous.
+* {forward}`TauCeti.GradedAlgebra.GradingCohomology.mk_eq_mk_iff_exists_linearEquiv`: two cocycles
+  have the same class iff the gradings they define are isomorphic.
+* {forward}`TauCeti.GradedAlgebra.shiftClassToGradingCohomology_injective`: distinct shift classes
+  give non-isomorphic linearisations.
+* {forward}`TauCeti.GradedAlgebra.shiftClassGroupEquivGradingCohomology`: on a connected spectrum,
+  the shift class group is isomorphic to the group of linearisations of the trivial line bundle.
 
 ## References
 
-* D. Mumford, J. Fogarty, F. Kirwan, *Geometric Invariant Theory*, 3rd ed., Springer (1994),
+* D. Mumford, J. Fogarty, F. Kirwan, _Geometric Invariant Theory_, 3rd ed., Springer (1994),
   Chapter 1, §3.
 -/
 
@@ -75,16 +89,16 @@ variable {R A : Type*} [CommSemiring R] [CommSemiring A] [Algebra R A]
 
 section TwoVariables
 
-/-- The coaction applied to the coefficients of `u`, times `u`, has the coefficient
-`ρ(uₑ) * u` at `sᵉ`. -/
+/-- The coaction applied to the coefficients of {lean}`u`, times {lean}`u`, has the coefficient
+$`\rho(u_e) \cdot u` at $`s^e`. -/
 private theorem coeff_mapRingHom_mul_C (u : A[T;T⁻¹]) (e : ℤ) :
     (AddMonoidAlgebra.mapRingHom ℤ (decomposeLaurentRingHom 𝒜) u * C u).coeff e =
       decomposeLaurent 𝒜 (u.coeff e) * u := by
   rw [mul_comm, coeff_C_mul, AddMonoidAlgebra.coeff_mapRingHom, coe_decomposeLaurentRingHom,
     mul_comm]
 
-/-- The cocycle identity `u(t s) = ρₜ(u(s)) u(t)` in `A[t;t⁻¹][s;s⁻¹]`, which is multiplicative
-in `u`. -/
+/-- The cocycle identity $`u(t s) = \rho_t(u(s)) u(t)` in $`A[t;t^{-1}][s;s^{-1}]`, which is
+multiplicative in {lean}`u`. -/
 private theorem isGradingCocycle_iff {u : A[T;T⁻¹]} :
     IsGradingCocycle 𝒜 u ↔
       AddMonoidAlgebra.mapRingHom ℤ (decomposeLaurentRingHom 𝒜) u * C u = comulRingHom A u ∧
@@ -98,9 +112,9 @@ end TwoVariables
 
 /-! ### Cocycles and coboundaries -/
 
-/-- The grading cocycles for `𝒜`, the `𝔾_m`-linearisations of the trivial line bundle on
-`Spec A`, as a subgroup of the units of `A[T;T⁻¹]`. The product of two cocycles is the cocycle
-of the tensor product of the linearisations. -/
+/-- The grading cocycles for {lean}`𝒜`, the $`\mathbb{G}_m`-linearisations of the trivial line
+bundle on $`\operatorname{Spec} A`, as a subgroup of the units of {lean}`A[T;T⁻¹]`. The product of
+two cocycles is the cocycle of the tensor product of the linearisations. -/
 def gradingCocycles : Subgroup A[T;T⁻¹]ˣ where
   carrier := {u | IsGradingCocycle 𝒜 u}
   mul_mem' {u v} hu hv := by
@@ -122,12 +136,13 @@ def gradingCocycles : Subgroup A[T;T⁻¹]ˣ where
     · simpa using congrArg (fun w ↦ ((w⁻¹ : Units _) : A[T;T⁻¹][T;T⁻¹])) h
     · simpa using congrArg (fun w ↦ ((w⁻¹ : Aˣ) : A)) h₁
 
-/-- A unit of `A[T;T⁻¹]` lies in `gradingCocycles 𝒜` exactly when it is a grading cocycle. -/
+/-- A unit of {lean}`A[T;T⁻¹]` lies in {lean}`gradingCocycles 𝒜` exactly when it is a grading
+cocycle. -/
 @[simp]
 theorem mem_gradingCocycles {u : A[T;T⁻¹]ˣ} : u ∈ gradingCocycles 𝒜 ↔ IsGradingCocycle 𝒜 u :=
   Iff.rfl
 
-/-- The coboundary `v ρ(v⁻¹)` of a unit of `A` is a cocycle. -/
+/-- The coboundary $`v \rho(v^{-1})` of a unit of {lean}`A` is a cocycle. -/
 private theorem isGradingCocycle_C_mul_decomposeLaurent_inv (v : Aˣ) :
     IsGradingCocycle 𝒜 (C (v : A) * decomposeLaurent 𝒜 ↑v⁻¹) := by
   have hρ := mapRingHom_decomposeLaurent 𝒜 ↑v⁻¹
@@ -141,7 +156,7 @@ private theorem isGradingCocycle_C_mul_decomposeLaurent_inv (v : Aˣ) :
       _ = _ := by rw [decomposeLaurent_mul_decomposeLaurent_inv, map_one, mul_one]
   · simp
 
-/-- The unit `v ρ(v⁻¹)` of `A[T;T⁻¹]`, before restricting to the cocycles. -/
+/-- The unit $`v \rho(v^{-1})` of {lean}`A[T;T⁻¹]`, before restricting to the cocycles. -/
 private theorem coe_map_C_mul_inv_map_decomposeLaurentRingHom (v : Aˣ) :
     (((Units.map (C : A →+* A[T;T⁻¹]).toMonoidHom *
         (Units.map (decomposeLaurentRingHom 𝒜).toMonoidHom)⁻¹) v : A[T;T⁻¹]ˣ) : A[T;T⁻¹]) =
@@ -149,30 +164,32 @@ private theorem coe_map_C_mul_inv_map_decomposeLaurentRingHom (v : Aˣ) :
   simp only [MonoidHom.mul_apply, MonoidHom.inv_apply, ← map_inv, Units.val_mul, Units.coe_map,
     RingHom.toMonoidHom_eq_coe, MonoidHom.coe_ofClass, coe_decomposeLaurentRingHom]
 
-/-- The coboundary `v ↦ v ρ(v)⁻¹` of a unit of `A`, with `ρ` the coaction. Multiplying a cocycle
-by a coboundary does not change the isomorphism class of the linearisation it defines. -/
+/-- The coboundary $`v \mapsto v \rho(v)^{-1}` of a unit of {lean}`A`, with $`\rho` the coaction.
+Multiplying a cocycle by a coboundary does not change the isomorphism class of the linearisation it
+defines. -/
 def gradingCoboundary : Aˣ →* gradingCocycles 𝒜 :=
   (Units.map (C : A →+* A[T;T⁻¹]).toMonoidHom *
       (Units.map (decomposeLaurentRingHom 𝒜).toMonoidHom)⁻¹).codRestrict _ fun v ↦ by
     rw [mem_gradingCocycles, coe_map_C_mul_inv_map_decomposeLaurentRingHom]
     exact isGradingCocycle_C_mul_decomposeLaurent_inv 𝒜 v
 
-/-- The coboundary of `v` is `v ρ(v⁻¹)`. -/
+/-- The coboundary of {lean}`v` is $`v \rho(v^{-1})`. -/
 @[simp]
 theorem coe_gradingCoboundary (v : Aˣ) :
     ((gradingCoboundary 𝒜 v : A[T;T⁻¹]ˣ) : A[T;T⁻¹]) = C (v : A) * decomposeLaurent 𝒜 ↑v⁻¹ := by
   rw [gradingCoboundary, MonoidHom.codRestrict_apply,
     coe_map_C_mul_inv_map_decomposeLaurentRingHom]
 
-/-- The group of grading cocycles modulo coboundaries: the `𝔾_m`-linearisations of the trivial
-line bundle on `Spec A` up to isomorphism, with the group law of the tensor product. -/
+/-- The group of grading cocycles modulo coboundaries: the $`\mathbb{G}_m`-linearisations of the
+trivial line bundle on $`\operatorname{Spec} A` up to isomorphism, with the group law of the tensor
+product. -/
 abbrev GradingCohomology : Type _ :=
   gradingCocycles 𝒜 ⧸ (gradingCoboundary 𝒜).range
 
 variable {𝒜}
 
-/-- Two cocycles have the same class exactly when they are cohomologous: `ρ(v) * u' = v * u` for
-a unit `v` of `A`. -/
+/-- Two cocycles have the same class exactly when they are cohomologous:
+$`\rho(v) \cdot u' = v \cdot u` for a unit $`v` of {lean}`A`. -/
 theorem GradingCohomology.mk_eq_mk_iff {u u' : gradingCocycles 𝒜} :
     (u : GradingCohomology 𝒜) = u' ↔
       ∃ v : Aˣ, decomposeLaurent 𝒜 (v : A) * ((u' : A[T;T⁻¹]ˣ) : A[T;T⁻¹]) =
@@ -193,8 +210,8 @@ theorem GradingCohomology.mk_eq_mk_iff {u u' : gradingCocycles 𝒜} :
       _ = _ := by
         rw [mul_comm (decomposeLaurent 𝒜 ↑v⁻¹), decomposeLaurent_mul_decomposeLaurent_inv, one_mul]
 
-/-- **Classes of cocycles are isomorphism classes of gradings.** Two cocycles have the same class
-exactly when the gradings of the `A`-module `A` that they define are isomorphic. -/
+/-- *Classes of cocycles are isomorphism classes of gradings.* Two cocycles have the same class
+exactly when the gradings of the {lean}`A`-module {lean}`A` that they define are isomorphic. -/
 theorem GradingCohomology.mk_eq_mk_iff_exists_linearEquiv {u u' : gradingCocycles 𝒜} :
     (u : GradingCohomology 𝒜) = u' ↔
       ∃ φ : A ≃ₗ[A] A, ∀ n x, φ x ∈ cocycleGrading 𝒜 ((u' : A[T;T⁻¹]ˣ) : A[T;T⁻¹]) n ↔
@@ -205,29 +222,30 @@ theorem GradingCohomology.mk_eq_mk_iff_exists_linearEquiv {u u' : gradingCocycle
 
 variable (𝒜)
 
-/-- The cocycle `T (-d)` of the shift `A(d)`, the grading whose degree-`n` piece is `𝒜 (n + d)`. -/
+/-- The cocycle $`T(-d)` of the shift $`A(d)`, the grading whose degree-$`n` piece is
+$`\mathcal{A} (n + d)`. -/
 def shiftCocycle (d : ℤ) : gradingCocycles 𝒜 :=
   ⟨genericUnit A ^ (-d), by
     rw [mem_gradingCocycles, genericUnit_zpow_val]
     exact isGradingCocycle_T 𝒜 (-d)⟩
 
-/-- The cocycle of the shift `A(d)` is the monomial `T (-d)`. -/
+/-- The cocycle of the shift $`A(d)` is the monomial $`T(-d)`. -/
 @[simp]
 theorem coe_shiftCocycle (d : ℤ) :
     ((shiftCocycle 𝒜 d : A[T;T⁻¹]ˣ) : A[T;T⁻¹]) = T (-d) :=
   genericUnit_zpow_val A (-d)
 
-/-- The grading defined by the cocycle of the shift `A(d)` is `A(d)`. -/
+/-- The grading defined by the cocycle of the shift $`A(d)` is $`A(d)`. -/
 theorem cocycleGrading_shiftCocycle (d n : ℤ) :
     cocycleGrading 𝒜 ((shiftCocycle 𝒜 d : A[T;T⁻¹]ˣ) : A[T;T⁻¹]) n = 𝒜 (n + d) := by
   rw [coe_shiftCocycle, cocycleGrading_T, sub_neg_eq_add]
 
-/-- The cocycle of the shift `A(0) = A` is the trivial cocycle. -/
+/-- The cocycle of the shift $`A(0) = A` is the trivial cocycle. -/
 @[simp]
 theorem shiftCocycle_zero : shiftCocycle 𝒜 0 = 1 :=
   Subtype.ext (by simp [shiftCocycle])
 
-/-- The cocycle of `A(d + e) = A(d) ⊗ A(e)` is the product of the cocycles. -/
+/-- The cocycle of $`A(d + e) = A(d) \otimes A(e)` is the product of the cocycles. -/
 @[simp]
 theorem shiftCocycle_add (d e : ℤ) :
     shiftCocycle 𝒜 (d + e) = shiftCocycle 𝒜 d * shiftCocycle 𝒜 e :=
@@ -241,17 +259,17 @@ theorem mk_shiftCocycle_eq_mk_shiftCocycle_iff {d e : ℤ} :
   rw [GradingCohomology.mk_eq_mk_iff, coe_shiftCocycle, coe_shiftCocycle, exists_mul_T_eq_iff,
     neg_sub_neg]
 
-/-- The cocycle of a shift `A(d)` is a coboundary exactly when `d` is the degree of a homogeneous
-unit. -/
+/-- The cocycle of a shift $`A(d)` is a coboundary exactly when {lean}`d` is the degree of a
+homogeneous unit. -/
 theorem mk_shiftCocycle_eq_one_iff {d : ℤ} :
     (shiftCocycle 𝒜 d : GradingCohomology 𝒜) = 1 ↔ d ∈ homogeneousUnitDegrees 𝒜 := by
   rw [← QuotientGroup.mk_one, ← shiftCocycle_zero, mk_shiftCocycle_eq_mk_shiftCocycle_iff,
     zero_sub, neg_mem_iff]
 
-/-- The class of the shift `A(d)` in the group of linearisations of the trivial line bundle, as a
+/-- The class of the shift $`A(d)` in the group of linearisations of the trivial line bundle, as a
 homomorphism from the shift class group. It is injective
-(`shiftClassToGradingCohomology_injective`), and bijective when `Spec A` is connected
-(`shiftClassGroupEquivGradingCohomology`). -/
+({forward}`shiftClassToGradingCohomology_injective`), and bijective when $`\operatorname{Spec} A` is
+connected ({forward}`shiftClassGroupEquivGradingCohomology`). -/
 def shiftClassToGradingCohomology : ShiftClassGroup 𝒜 →+ Additive (GradingCohomology 𝒜) :=
   QuotientAddGroup.lift _
     { toFun d := Additive.ofMul (shiftCocycle 𝒜 d : GradingCohomology 𝒜)
@@ -261,7 +279,7 @@ def shiftClassToGradingCohomology : ShiftClassGroup 𝒜 →+ Additive (GradingC
       rw [AddMonoidHom.mem_ker, AddMonoidHom.coe_mk, ZeroHom.coe_mk,
         (mk_shiftCocycle_eq_one_iff 𝒜).2 hd, ofMul_one]
 
-/-- The image of the class of `d` is the class of the cocycle of the shift `A(d)`. -/
+/-- The image of the class of {lean}`d` is the class of the cocycle of the shift $`A(d)`. -/
 @[simp]
 theorem shiftClassToGradingCohomology_mk (d : ℤ) :
     shiftClassToGradingCohomology 𝒜 (d : ShiftClassGroup 𝒜) =
@@ -297,15 +315,16 @@ theorem shiftClassToGradingCohomology_surjective :
     GradingCohomology.mk_eq_mk_iff]
   exact ⟨v, by rw [hv, coe_shiftCocycle, neg_neg]⟩
 
-/-- **Linearisations of the trivial line bundle on a connected spectrum.** When `Spec A` is
-connected, the shift class group is isomorphic to the group of `𝔾_m`-linearisations of the trivial
-line bundle on `Spec A` up to isomorphism, the class of `d` going to that of the shift `A(d)`. -/
+/-- *Linearisations of the trivial line bundle on a connected spectrum.* When
+$`\operatorname{Spec} A` is connected, the shift class group is isomorphic to the group of
+$`\mathbb{G}_m`-linearisations of the trivial line bundle on $`\operatorname{Spec} A` up to
+isomorphism, the class of $`d` going to that of the shift $`A(d)`. -/
 def shiftClassGroupEquivGradingCohomology :
     ShiftClassGroup 𝒜 ≃+ Additive (GradingCohomology 𝒜) :=
   AddEquiv.ofBijective (shiftClassToGradingCohomology 𝒜)
     ⟨shiftClassToGradingCohomology_injective 𝒜, shiftClassToGradingCohomology_surjective 𝒜⟩
 
-/-- The isomorphism is the class map `shiftClassToGradingCohomology`. -/
+/-- The isomorphism is the class map {name}`shiftClassToGradingCohomology`. -/
 @[simp]
 theorem shiftClassGroupEquivGradingCohomology_apply (x : ShiftClassGroup 𝒜) :
     shiftClassGroupEquivGradingCohomology 𝒜 x = shiftClassToGradingCohomology 𝒜 x :=

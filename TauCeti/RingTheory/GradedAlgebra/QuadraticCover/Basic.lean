@@ -11,18 +11,22 @@ module
 public import TauCeti.LinearAlgebra.TensorAlgebra.RelativeQuadratic.Basic
 public import TauCeti.RingTheory.GradedAlgebra.MultiplicationStrand
 public import TauCeti.RingTheory.GradedAlgebra.TensorPresentation
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # The canonical quadratic cover
 
-The kernel of multiplication on the balanced square of the degree-one bimodule gives the
-relations of the canonical quadratic cover. Its evaluation map to the original algebra
-defines the canonical equivalence `quadraticCoverEquiv` whenever it is bijective.
-For right Koszul gradings, `Koszul/Quadraticity` supplies this bijectivity.
+The kernel of multiplication on the balanced square of the degree-one bimodule gives the relations
+of the canonical quadratic cover. Its evaluation map to the original algebra defines the canonical
+equivalence {forward (full := TauCeti.InternalGrading.quadraticCoverEquiv)}`quadraticCoverEquiv`
+whenever it is bijective. For right Koszul gradings, the Koszul quadraticity file supplies this
+bijectivity.
 
 ## References
 
-* A. Beilinson, V. Ginzburg and W. Soergel, *Koszul duality patterns in representation theory*,
+* A. Beilinson, V. Ginzburg and W. Soergel, _Koszul duality patterns in representation theory_,
   J. Amer. Math. Soc. 9 (1996), 473–527, Corollary 2.3.3.
 -/
 

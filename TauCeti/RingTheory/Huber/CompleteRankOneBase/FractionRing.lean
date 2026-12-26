@@ -15,36 +15,44 @@ import TauCeti.RingTheory.KrullDimension.LocalRing
 import TauCeti.RingTheory.Valuation.AdicSeparated
 import TauCeti.RingTheory.Valuation.Integers
 import TauCeti.Topology.Algebra.Nonarchimedean.AdicTopology.Basic
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # The valued fraction field of a complete rank-one valuation base
 
-Let `O` be a valuation domain carrying the standing data `TauCeti.Huber.IsCompleteRankOneBase O ϖ`
-with pseudouniformiser `ϖ`, and let `K` be a fraction field of `O` with canonical valuation
-`v = ValuationRing.valuation O K`.
+Let $`O` be a valuation domain carrying the standing data
+{name}`TauCeti.Huber.IsCompleteRankOneBase` for $`O` and its pseudouniformiser $`\varpi`, and let
+$`K` be a fraction field of $`O` with canonical valuation $`v`, the valuation
+{name}`ValuationRing.valuation` of $`O` in $`K`.
 
-* Because `O` has Krull dimension one and `ϖ` is a nonzero nonunit, the radical of `(ϖ)` is the
-  maximal ideal of `O`, so every nonunit of `O` has a power divisible by `ϖ`
-  (`IsCompleteRankOneBase.exists_dvd_pow_of_not_isUnit`).
-* Because `O` is `ϖ`-adically separated, every nonzero element of `O` divides a power of `ϖ`, so
-  `K` is already the localisation `O[1/ϖ]` (`IsCompleteRankOneBase.isLocalization_away`).
-* Together these two divisibility properties make the value group of any valuation on `K` with
-  integer ring `O` archimedean and nontrivial, so `v` has rank one
-  (`IsCompleteRankOneBase.nonempty_rankOne_valuation`).
-* On the valued field `WithVal v`, the subgroups `ϖⁿ O` form a neighbourhood basis of zero, so
-  `WithVal v` is complete (`IsCompleteRankOneBase.completeSpace_withVal`) and `O` is isomorphic
-  as a topological ring to its valuation subring `(Valued.v).integer`
-  (`ValuationRing.equivIntegerWithVal`).
+* Because $`O` has Krull dimension one and $`\varpi` is a nonzero nonunit, the radical of
+  $`(\varpi)` is the maximal ideal of $`O`, so every nonunit of $`O` has a power divisible by
+  $`\varpi`
+  ({forward (full := TauCeti.Huber.IsCompleteRankOneBase.exists_dvd_pow_of_not_isUnit)}`IsCompleteRankOneBase.exists_dvd_pow_of_not_isUnit`).
+* Because $`O` is $`\varpi`-adically separated, every nonzero element of $`O` divides a power of
+  $`\varpi`, so $`K` is already the localisation $`O[1/\varpi]`
+  ({forward (full := TauCeti.Huber.IsCompleteRankOneBase.isLocalization_away)}`IsCompleteRankOneBase.isLocalization_away`).
+* Together these two divisibility properties make the value group of any valuation on $`K` with
+  integer ring $`O` archimedean and nontrivial, so $`v` has rank one
+  ({forward (full := TauCeti.Huber.IsCompleteRankOneBase.nonempty_rankOne_valuation)}`IsCompleteRankOneBase.nonempty_rankOne_valuation`).
+* On the valued field {name}`WithVal` of $`v`, the subgroups $`\varpi^n O` form a neighbourhood
+  basis of zero, so {name}`WithVal` of $`v` is complete
+  ({forward (full := TauCeti.Huber.IsCompleteRankOneBase.completeSpace_withVal)}`IsCompleteRankOneBase.completeSpace_withVal`)
+  and $`O` is isomorphic as a topological ring to its valuation subring {name}`Valuation.integer` of
+  {name}`Valued.v` ({name}`ValuationRing.equivIntegerWithVal`).
 
-Equipping `WithVal (ValuationRing.valuation O (FractionRing O))` with a `Valuation.RankOne`
-instance therefore realises `O` as the closed unit ball of a complete nontrivially normed
-ultrametric field, without placing non-canonical topological instances on `FractionRing O`.
+Equipping {name}`WithVal` of the valuation {name}`ValuationRing.valuation` of $`O` in
+{name}`FractionRing` $`O` with a {name}`Valuation.RankOne` instance therefore realises $`O` as the
+closed unit ball of a complete nontrivially normed ultrametric field, without placing non-canonical
+topological instances on {name}`FractionRing` $`O`.
 
 ## References
 
-* S. Bosch and W. Lütkebohmert, *Formal and rigid geometry. I. Rigid spaces*, Math. Ann. 295
+* S. Bosch and W. Lütkebohmert, _Formal and rigid geometry. I. Rigid spaces_, Math. Ann. 295
   (1993), §1.
-* B. Conrad, *Several approaches to non-archimedean geometry*, in *p-adic Geometry* (Arizona
+* B. Conrad, _Several approaches to non-archimedean geometry_, in _p-adic Geometry_ (Arizona
   Winter School 2007), §3.3.
 -/
 
@@ -62,7 +70,7 @@ variable {O : Type*} [CommRing O] [TopologicalSpace O] (ϖ : O) [IsCompleteRankO
 include ϖ
 
 /-- Every nonunit in a complete rank-one valuation base domain has a power divisible by the
-pseudouniformiser `ϖ`. -/
+pseudouniformiser {lean}`ϖ`. -/
 theorem exists_dvd_pow_of_not_isUnit [IsDomain O] [IsLocalRing O] {d : O} (hd : ¬ IsUnit d) :
     ∃ n : ℕ, ϖ ∣ d ^ n := by
   have hd_mem : d ∈ (Ideal.span {ϖ}).radical := by
@@ -73,22 +81,24 @@ theorem exists_dvd_pow_of_not_isUnit [IsDomain O] [IsLocalRing O] {d : O} (hd : 
   obtain ⟨n, hn⟩ := hd_mem
   exact ⟨n, Ideal.mem_span_singleton.mp hn⟩
 
-/-- Any fraction field of a complete rank-one valuation base `O` is the localisation `O[1/ϖ]`. -/
+/-- Any fraction field of a complete rank-one valuation base {lean}`O` is the localisation
+$`O[1/\varpi]`. -/
 theorem isLocalization_away [PreValuationRing O] (K : Type*) [CommRing K] [IsDomain K] [Algebra O K]
     [IsFractionRing O K] : IsLocalization.Away ϖ K := by
   have : IsDomain O := (IsFractionRing.injective O K).isDomain _
   exact TauCeti.PreValuationRing.isLocalization_away_of_isFractionRing (ne_zero (O := O) (ϖ := ϖ)) K
 
-/-- Any valuation on a field whose integer ring is a complete rank-one base `O`
- is nontrivial: `ϖ` has nonzero valuation strictly less than `1`. -/
+/-- Any valuation on a field whose integer ring is a complete rank-one base {lean}`O`
+ is nontrivial: {lean}`ϖ` has nonzero valuation strictly less than $`1`. -/
 theorem isNontrivial_of_integers {K : Type*} [Field K] [Algebra O K]
     {Γ₀ : Type*} [LinearOrderedCommGroupWithZero Γ₀] {v : Valuation K Γ₀} (hv : v.Integers O) :
     v.IsNontrivial :=
   hv.isNontrivial_of_ne_zero_of_not_isUnit (ne_zero (O := O) (ϖ := ϖ))
     (not_isUnit (O := O) (ϖ := ϖ))
 
-/-- For any valuation `v` on a fraction field `K` of a complete rank-one valuation base `O` with
-integer ring `O`, the restricted value group `v.ValueGroup₀` is archimedean. -/
+/-- For any valuation {lean}`v` on a fraction field {lean}`K` of a complete rank-one valuation base
+{lean}`O` with integer ring {lean}`O`, the restricted value group {lean}`v.ValueGroup₀` is
+archimedean. -/
 theorem mulArchimedean_valueGroup₀_of_integers {K : Type*} [Field K] [Algebra O K]
     {Γ₀ : Type*} [LinearOrderedCommGroupWithZero Γ₀] {v : Valuation K Γ₀}
     (hv : v.Integers O) :
@@ -143,8 +153,8 @@ nontrivial. -/
 theorem isNontrivial_valuation : (ValuationRing.valuation O K).IsNontrivial :=
   isNontrivial_of_integers ϖ (ValuationRing.integers O K)
 
-/-- The value group of `ValuationRing.valuation O K` over a complete rank-one valuation base is
-archimedean. -/
+/-- The value group of {lean}`ValuationRing.valuation O K` over a complete rank-one valuation base
+is archimedean. -/
 theorem mulArchimedean_valueGroup₀_valuation :
     MulArchimedean (ValuationRing.valuation O K).ValueGroup₀ :=
   mulArchimedean_valueGroup₀_of_integers ϖ (ValuationRing.integers O K)
@@ -156,7 +166,8 @@ theorem nonempty_rankOne_valuation : Nonempty (ValuationRing.valuation O K).Rank
   exact Valuation.nonempty_rankOne_iff_mulArchimedean.mpr
     (mulArchimedean_valueGroup₀_valuation ϖ K)
 
-/-- On `WithVal (ValuationRing.valuation O K)`, the valuation `Valued.v` has rank one. -/
+/-- On {lean}`WithVal (ValuationRing.valuation O K)`, the valuation {name}`Valued.v` has rank one.
+-/
 theorem nonempty_rankOne_withVal :
     Nonempty (Valued.v (R := WithVal (ValuationRing.valuation O K))).RankOne := by
   set v := ValuationRing.valuation O K
@@ -169,8 +180,8 @@ theorem nonempty_rankOne_withVal :
       (WithVal.strictMono_valueGroupOrderIso₀ v)
   exact Valuation.nonempty_rankOne_iff_mulArchimedean.mpr hma
 
-/-- The subgroups `ϖⁿ O` form a neighbourhood basis of zero in the valued fraction field
-`WithVal (ValuationRing.valuation O K)`. -/
+/-- The subgroups $`\varpi^n O` form a neighbourhood basis of zero in the valued fraction field
+{lean}`WithVal (ValuationRing.valuation O K)`. -/
 theorem hasBasis_nhds_zero_withVal :
     (𝓝 (0 : WithVal (ValuationRing.valuation O K))).HasBasis (fun _ : ℕ ↦ True)
       fun n ↦ (awayNhd ϖ (WithVal (ValuationRing.valuation O K)) n : Set _) := by
@@ -210,15 +221,15 @@ theorem hasBasis_nhds_zero_withVal :
       (hball n).symm.subset (le_trans (le_of_lt hx)
         (pow_le_pow_of_le_one hϖ0.le hϖ1.le n.le_succ))⟩
 
-/-- The valued fraction field `WithVal (ValuationRing.valuation O K)` of a complete rank-one
+/-- The valued fraction field {lean}`WithVal (ValuationRing.valuation O K)` of a complete rank-one
 valuation base is complete. -/
 theorem completeSpace_withVal : CompleteSpace (WithVal (ValuationRing.valuation O K)) := by
   have : IsLocalization.Away ϖ K := isLocalization_away ϖ K
   exact completeSpace_of_hasBasis (hasBasis_nhds_zero_withVal ϖ K)
     (mem_nonZeroDivisors_of_ne_zero (ne_zero (O := O) (ϖ := ϖ)))
 
-/-- `equivIntegerWithVal` is continuous from the `ϖ`-adic topology on `O` to the valuation
-topology on `(Valued.v).integer`. -/
+/-- {name}`equivIntegerWithVal` is continuous from the {lean}`ϖ`-adic topology on {lean}`O` to the
+valuation topology on {name}`Valuation.integer` of {name}`Valued.v`. -/
 theorem continuous_equivIntegerWithVal : Continuous (equivIntegerWithVal O K) := by
   have : NonarchimedeanRing O := nonarchimedeanRing ϖ
   refine continuous_of_continuousAt_zero (equivIntegerWithVal O K).toAddMonoidHom ?_
@@ -233,8 +244,8 @@ theorem continuous_equivIntegerWithVal : Continuous (equivIntegerWithVal O K) :=
   obtain ⟨b, rfl⟩ := ha
   exact mem_awayNhd.mpr ⟨b, rfl⟩
 
-/-- The inverse of `equivIntegerWithVal` is continuous from the valuation topology on
-`(Valued.v).integer` to the `ϖ`-adic topology on `O`. -/
+/-- The inverse of {name}`equivIntegerWithVal` is continuous from the valuation topology on
+{name}`Valuation.integer` of {name}`Valued.v` to the {lean}`ϖ`-adic topology on {lean}`O`. -/
 theorem continuous_equivIntegerWithVal_symm : Continuous (equivIntegerWithVal O K).symm := by
   have : NonarchimedeanRing O := nonarchimedeanRing ϖ
   refine continuous_of_continuousAt_zero (equivIntegerWithVal O K).symm.toAddMonoidHom ?_

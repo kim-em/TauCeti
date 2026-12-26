@@ -10,27 +10,31 @@ public import TauCeti.Topology.Algebra.Module.ModuleTopology
 import Mathlib.RingTheory.Etale.Basic
 import Mathlib.RingTheory.Smooth.StandardSmoothCotangent
 import TauCeti.RingTheory.RingHom.Etale
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Composition and infinitesimal lifting for finite étale morphisms of Huber pairs
 
-Finite étale morphisms of Huber pairs compose (`TauCeti.Huber.Pair.Hom.IsFiniteEtale.comp`), and any
-morphism into a subsingleton Huber pair is finite étale
-(`TauCeti.Huber.Pair.Hom.IsFiniteEtale.of_subsingleton`). Besides finiteness and étaleness of the
-ring maps, composition requires restriction of scalars for the natural module topology and
-transitivity of integrality on plus rings.
+Finite étale morphisms of Huber pairs compose
+({forward}`TauCeti.Huber.Pair.Hom.IsFiniteEtale.comp`), and any morphism into a subsingleton Huber
+pair is finite étale ({forward}`TauCeti.Huber.Pair.Hom.IsFiniteEtale.of_subsingleton`). Besides
+finiteness and étaleness of the ring maps, composition requires restriction of scalars for the
+natural module topology and transitivity of integrality on plus rings.
 
-Because the underlying ring map of a finite étale morphism `ψ : (A, A⁺) → (B, B⁺)` is formally
-étale and `ψ.exists_hom` upgrades every `A`-algebra lift out of `B` to a morphism of Huber pairs,
-finite étale morphisms of Huber pairs satisfy unique infinitesimal lifting along square-zero ideal
-quotients (`TauCeti.Huber.Pair.Hom.IsFiniteEtale.existsUnique_of_sqZero_quotient`). None of these
+Because the underlying ring map of a finite étale morphism $`\psi : (A, A^+) \to (B, B^+)` is
+formally étale and {name}`TauCeti.Huber.Pair.Hom.IsFiniteEtale.exists_hom` upgrades every
+$`A`-algebra lift out of $`B` to a morphism of Huber pairs, finite étale morphisms of Huber pairs
+satisfy unique infinitesimal lifting along square-zero ideal quotients
+({forward}`TauCeti.Huber.Pair.Hom.IsFiniteEtale.existsUnique_of_sqZero_quotient`). None of these
 results require completeness, separatedness, a Tate hypothesis, or sheafiness.
 
 ## References
 
-* K. S. Kedlaya and R. Liu, *Relative p-adic Hodge theory: foundations*, Astérisque 371 (2015),
+* K. S. Kedlaya and R. Liu, _Relative p-adic Hodge theory: foundations_, Astérisque 371 (2015),
   §8.2, Definition 8.2.16 and Lemma 8.2.17(c).
-* R. Huber, *Étale cohomology of rigid analytic varieties and adic spaces*, Aspects of Mathematics
+* R. Huber, _Étale cohomology of rigid analytic varieties and adic spaces_, Aspects of Mathematics
   E30 (1996), §1.6.
 -/
 
@@ -107,9 +111,9 @@ theorem Hom.IsFiniteEtale.comp {f : Hom S T} {g : Hom T U} (hg : g.IsFiniteEtale
 
 section SqZeroLifting
 
-/-- **Formal unramifiedness of finite étale morphisms of Huber pairs.** Two morphisms `(B, B⁺) →
-(C, C⁺)` under `(A, A⁺)` that agree after composing with `quotientHom U I` for a square-zero ideal
-`I` (`I ^ 2 = ⊥`) are equal. -/
+/-- *Formal unramifiedness of finite étale morphisms of Huber pairs.* Two morphisms
+$`(B, B^+) \to (C, C^+)` under $`(A, A^+)` that agree after composing with {lean}`quotientHom U I`
+for a square-zero ideal {lean}`I` ($`I^2 = \bot`) are equal. -/
 theorem Hom.IsFiniteEtale.eq_of_sqZero_quotient {ψ : Hom S T} (hψ : ψ.IsFiniteEtale)
     {I : Ideal C} (hI : I ^ 2 = ⊥) {σ₁ σ₂ : Hom T U}
     (hψ_eq : σ₁.comp ψ = σ₂.comp ψ)
@@ -130,8 +134,8 @@ theorem Hom.IsFiniteEtale.eq_of_sqZero_quotient {ψ : Hom S T} (hψ : ψ.IsFinit
   have hf : f₁ = f₂ := (Algebra.FormallyEtale.comp_bijective A B I hI).injective hmk
   exact Hom.ext (RingHom.ext fun b ↦ AlgHom.congr_fun hf b)
 
-/-- **Infinitesimal lifting (existence) for finite étale morphisms of Huber pairs** along a
-square-zero ideal quotient `(C, C⁺) → (C ⧸ I, (U.quotient I)⁺)`. -/
+/-- *Infinitesimal lifting (existence) for finite étale morphisms of Huber pairs* along a
+square-zero ideal quotient $`(C, C^+) \to (C / I, P^+)` with $`P` the pair {lean}`U.quotient I`. -/
 theorem Hom.IsFiniteEtale.exists_of_sqZero_quotient {ψ : Hom S T} (hψ : ψ.IsFiniteEtale)
     {I : Ideal C} (hI : I ^ 2 = ⊥) (α : Hom S U) (β₀ : Hom T (U.quotient I))
     (hcomm : β₀.comp ψ = (quotientHom U I).comp α) :
@@ -153,8 +157,8 @@ theorem Hom.IsFiniteEtale.exists_of_sqZero_quotient {ψ : Hom S T} (hψ : ψ.IsF
   simpa only [Hom.toRingHom_comp, Hom.toRingHom_quotientHom, hβ, RingHom.comp_apply,
     AlgHom.toRingHom_eq_coe, RingHom.coe_coe] using hb
 
-/-- **Unique infinitesimal lifting for finite étale morphisms of Huber pairs** along a square-zero
-ideal quotient `(C, C⁺) → (C ⧸ I, (U.quotient I)⁺)`. -/
+/-- *Unique infinitesimal lifting for finite étale morphisms of Huber pairs* along a square-zero
+ideal quotient $`(C, C^+) \to (C / I, P^+)` with $`P` the pair {lean}`U.quotient I`. -/
 theorem Hom.IsFiniteEtale.existsUnique_of_sqZero_quotient {ψ : Hom S T} (hψ : ψ.IsFiniteEtale)
     {I : Ideal C} (hI : I ^ 2 = ⊥) (α : Hom S U) (β₀ : Hom T (U.quotient I))
     (hcomm : β₀.comp ψ = (quotientHom U I).comp α) :

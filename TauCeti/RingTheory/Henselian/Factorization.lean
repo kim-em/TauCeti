@@ -12,34 +12,37 @@ import TauCeti.RingTheory.Henselian.Section
 import TauCeti.RingTheory.Jacobson.Basic
 import TauCeti.RingTheory.Polynomial.UniversalFactorizationRing
 import TauCeti.RingTheory.Polynomial.Resultant.Basic
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Lifting coprime factorizations along a Henselian pair
 
-Let `(R, I)` be a Henselian pair and let `p` be a monic polynomial over `R`. Every factorization
-`p ≡ g₀ h₀ (mod I)` into coprime monic polynomials over `R ⧸ I` lifts to a factorization
-`p = g h` into monic polynomials over `R` with `g ≡ g₀` and `h ≡ h₀`, and this lift is unique.
-Existence of such lifts, together with `I` lying in the Jacobson radical, is the definition of a
-Henselian pair in the Stacks Project; uniqueness is a consequence. Mathlib's `HenselianRing`
-instead asks for lifts of simple roots, which are the factorizations with `g₀` linear. The two
-agree (`TauCeti.henselianRing_iff_forall_exists_monic_mul_eq`).
+Let $`(R, I)` be a Henselian pair and let $`p` be a monic polynomial over $`R`. Every factorization
+$`p \equiv g_0(h_0, \operatorname{mod}(I))` into coprime monic polynomials over $`R / I` lifts to a
+factorization $`p = g h` into monic polynomials over $`R` with $`g \equiv g_0` and $`h \equiv h_0`,
+and this lift is unique. Existence of such lifts, together with $`I` lying in the Jacobson radical,
+is the definition of a Henselian pair in the Stacks Project; uniqueness is a consequence. Mathlib's
+{name}`HenselianRing` instead asks for lifts of simple roots, which are the factorizations with
+$`g_0` linear. The two agree ({forward}`TauCeti.henselianRing_iff_forall_exists_monic_mul_eq`).
 
 ## Main results
 
-* `Ideal.existsUnique_monic_mul_eq`: over a Henselian pair, a factorization into coprime monic
-  polynomials modulo `I` lifts uniquely to a factorization into monic polynomials.
-* `TauCeti.henselianRing_of_forall_exists_monic_mul_eq`: if `I` lies in the Jacobson radical and
-  coprime monic factorizations modulo `I` lift, then `(R, I)` is Henselian.
-* `TauCeti.henselianRing_iff_forall_exists_monic_mul_eq`: a pair `(R, I)` is Henselian if and only
-  if `I` lies in the Jacobson radical and coprime monic factorizations modulo `I` lift.
+* {forward}`Ideal.existsUnique_monic_mul_eq`: over a Henselian pair, a factorization into coprime
+  monic polynomials modulo $`I` lifts uniquely to a factorization into monic polynomials.
+* {forward}`TauCeti.henselianRing_of_forall_exists_monic_mul_eq`: if $`I` lies in the Jacobson
+  radical and coprime monic factorizations modulo $`I` lift, then $`(R, I)` is Henselian.
+* {forward}`TauCeti.henselianRing_iff_forall_exists_monic_mul_eq`: a pair $`(R, I)` is Henselian if
+  and only if $`I` lies in the Jacobson radical and coprime monic factorizations modulo $`I` lift.
 
 ## Implementation notes
 
-Factorizations of `p` into coprime monic factors of given degrees are the points of Mathlib's
-`Polynomial.UniversalCoprimeFactorizationRing` (Andrew Yang), an étale `R`-algebra. Sections of an
-étale algebra lift uniquely along a Henselian pair (`TauCeti.HenselianRing.comp_bijective`), and
-this is the lift of factorizations. Coprimality of the lifted factors comes from
-`Polynomial.isCoprime_of_isCoprime_map`.
+Factorizations of $`p` into coprime monic factors of given degrees are the points of Mathlib's
+{name}`Polynomial.UniversalCoprimeFactorizationRing` (Andrew Yang), an étale $`R`-algebra. Sections
+of an étale algebra lift uniquely along a Henselian pair
+({name}`TauCeti.HenselianRing.comp_bijective`), and this is the lift of factorizations. Coprimality
+of the lifted factors comes from {name}`Polynomial.isCoprime_of_isCoprime_map`.
 
 ## References
 
@@ -55,10 +58,10 @@ namespace Ideal
 
 variable {R : Type*} [CommRing R] (I : Ideal R) [HenselianRing R I]
 
-/-- **Coprime factorizations lift along a Henselian pair.** If `(R, I)` is Henselian and the
-reduction of a monic polynomial `p` modulo `I` is a product `g₀ h₀` of coprime monic polynomials,
-then there is exactly one pair of monic polynomials `g`, `h` over `R` with `p = g h`, `g ≡ g₀` and
-`h ≡ h₀` modulo `I`. -/
+/-- *Coprime factorizations lift along a Henselian pair.* If $`(R, I)` is Henselian and the
+reduction of a monic polynomial {lean}`p` modulo {lean}`I` is a product $`g_0 h_0` of coprime monic
+polynomials, then there is exactly one pair of monic polynomials $`g`, $`h` over {lean}`R` with
+$`p = g h`, $`g \equiv g_0` and $`h \equiv h_0` modulo {lean}`I`. -/
 @[stacks 09XE "the factorizations of Definition 15.11.1 lift, uniquely"]
 theorem existsUnique_monic_mul_eq {p : R[X]} (hp : p.Monic) {g₀ h₀ : (R ⧸ I)[X]}
     (hg₀ : g₀.Monic) (hh₀ : h₀.Monic) (hgh₀ : IsCoprime g₀ h₀)
@@ -115,8 +118,8 @@ theorem existsUnique_monic_mul_eq {p : R[X]} (hp : p.Monic) {g₀ h₀ : (R ⧸ 
     obtain ⟨φ', hφ', rfl⟩ := hpoint gh hg hh hgh hgmap hhmap
     rw [(TauCeti.HenselianRing.comp_bijective I (A := A)).1 (hφ'.trans hφ.symm)]
 
-/-- **Coprime factorizations lift along a Henselian pair.** The existence half of
-`Ideal.existsUnique_monic_mul_eq`, recording that the lifted factors are again
+/-- *Coprime factorizations lift along a Henselian pair.* The existence half of
+{name}`Ideal.existsUnique_monic_mul_eq`, recording that the lifted factors are again
 coprime. -/
 theorem exists_monic_mul_eq {p : R[X]} (hp : p.Monic) {g₀ h₀ : (R ⧸ I)[X]}
     (hg₀ : g₀.Monic) (hh₀ : h₀.Monic) (hgh₀ : IsCoprime g₀ h₀)
@@ -132,10 +135,11 @@ end Ideal
 
 namespace TauCeti
 
-/-- **Henselian pairs from lifted factorizations.** If `I` lies in the Jacobson radical of `R` and
-every factorization of a monic polynomial modulo `I` into coprime monic polynomials lifts to a
-factorization over `R`, then `(R, I)` is Henselian: a simple root `a₀` modulo `I` of `p` splits off
-the coprime factor `X - a₀`, whose lift is `X - a` for a root `a ≡ a₀` of `p`. -/
+/-- *Henselian pairs from lifted factorizations.* If {lean}`I` lies in the Jacobson radical of
+{lean}`R` and every factorization of a monic polynomial modulo {lean}`I` into coprime monic
+polynomials lifts to a factorization over {lean}`R`, then $`(R, I)` is Henselian: a simple root
+$`a_0` modulo {lean}`I` of $`p` splits off the coprime factor $`X - a_0`, whose lift is $`X - a` for
+a root $`a \equiv a_0` of $`p`. -/
 theorem henselianRing_of_forall_exists_monic_mul_eq {R : Type*} [CommRing R] {I : Ideal R}
     (hjac : I ≤ Ring.jacobson R)
     (H : ∀ p : R[X], p.Monic → ∀ g₀ h₀ : (R ⧸ I)[X], g₀.Monic → h₀.Monic → IsCoprime g₀ h₀ →
@@ -174,10 +178,10 @@ theorem henselianRing_of_forall_exists_monic_mul_eq {R : Type*} [CommRing R] {I 
       simp only [coeff_map, coeff_sub, coeff_X_zero, coeff_C_zero, zero_sub] at this
       rw [this, neg_neg]
 
-/-- **Henselian pairs lift coprime factorizations.** A pair `(R, I)` is Henselian if and only if
-`I` lies in the Jacobson radical and every factorization of a monic polynomial modulo `I` into
-coprime monic polynomials lifts to a factorization over `R`. The right-hand side is the definition
-of a Henselian pair in the Stacks Project. -/
+/-- *Henselian pairs lift coprime factorizations.* A pair $`(R, I)` is Henselian if and only if
+{lean}`I` lies in the Jacobson radical and every factorization of a monic polynomial modulo
+{lean}`I` into coprime monic polynomials lifts to a factorization over {lean}`R`. The right-hand
+side is the definition of a Henselian pair in the Stacks Project. -/
 @[stacks 09XE "agrees with Mathlib's `HenselianRing`"]
 theorem henselianRing_iff_forall_exists_monic_mul_eq {R : Type*} [CommRing R] {I : Ideal R} :
     HenselianRing R I ↔ I ≤ Ring.jacobson R ∧

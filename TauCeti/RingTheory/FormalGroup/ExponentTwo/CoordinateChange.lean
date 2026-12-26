@@ -14,42 +14,48 @@ set_option doc.verso true
 /-!
 # Strict coordinate changes of formal group laws of exponent two
 
-Write `MO = ExponentTwoLazardRing = 𝔽₂[aᵢ : i ≠ 2ᵏ - 1]` for the universal ring of commutative
-formal group laws $`F` with $`[2]_F = 0`. Changing the coordinate of such an $`F` by a strict
-coordinate `φ = X + ∑ bᵢ X^(i + 1)` gives again a law of exponent two,
-$`\varphi \cdot F = \varphi(F(\varphi^{-1}(X), \varphi^{-1}(Y)))`
+Write $`MO` = {name}`TauCeti.ExponentTwoLazardRing` = $`\mathbb{F}_2[a_i : i \ne 2^k - 1]` for the
+universal ring of commutative formal group laws $`F` with $`[2]_F = 0`. Changing the coordinate of
+such an $`F` by a strict coordinate $`\varphi = X + \sum b_i X^{i + 1}` gives again a law of
+exponent two, $`\varphi \cdot F = \varphi(F(\varphi^{-1}(X), \varphi^{-1}(Y)))`
 ({name}`FormalGroup.nsmulSeries_smul_eq_zero_iff`), and the coefficients $`b_i` of $`\varphi` are
 arbitrary ({name}`TauCeti.FormalCoordinate.strictLift`). Hence pairs $`(F, \varphi)` over $`R`, that
 is strict isomorphisms $`\varphi : F \to \varphi \cdot F` between formal group laws of exponent two,
 are the ring homomorphisms to $`R` from the polynomial ring
 
-  `MO[b₁, b₂, …] = MvPolynomial ℕ+ ExponentTwoLazardRing`.
+  $`MO[b_1, b_2, \ldots]` = {lean}`MvPolynomial ℕ+ TauCeti.ExponentTwoLazardRing`.
 
 All $`b_i` occur, including those with $`i = 2^k - 1`: the normalisation of the logarithm restricts
 the coefficients of a formal group law of exponent two, not those of an isomorphism between two of
 them.
 
 The source $`F` and the target $`\varphi \cdot F` are classified by the inclusion of constants
-`η_L = MvPolynomial.C` and by the *right unit* $`\eta_R`, which classifies the change of coordinate
-of the universal formal group law of exponent two by the universal strict coordinate. The *counit*
-$`\varepsilon`, classifying the identity coordinate, is a retraction of both. Through Quillen's
-identification of `MO` with the unoriented bordism ring `MO_*`, the ring `MO[b₁, b₂, …]` corresponds
-to the cooperations `MO_*MO`, with $`b_i` in degree $`i`; the grading is not treated here.
+$`\eta_L` = {name}`MvPolynomial.C` and by the *right unit* $`\eta_R`, which classifies the change of
+coordinate of the universal formal group law of exponent two by the universal strict coordinate. The
+*counit* $`\varepsilon`, classifying the identity coordinate, is a retraction of both. Through
+Quillen's identification of $`MO` with the unoriented bordism ring $`MO_*`, the ring
+$`MO[b_1, b_2, \ldots]` corresponds to the cooperations $`MO_*MO`, with $`b_i` in degree $`i`; the
+grading is not treated here.
 
 The construction follows the one for the Lazard ring in
 {module -checked}`TauCeti.RingTheory.FormalGroup.CoordinateChange.Lazard`
-(`TauCeti.LazardRing.coordinateChangeLift`, `TauCeti.LazardRing.rightUnit`,
-`TauCeti.LazardRing.counit` and their lemmas), with `LazardRing` replaced by
-{forward_lean (ns := TauCeti.ExponentTwoLazardRing)}`ExponentTwoLazardRing` and the condition
-$`[2]_F = 0` carried along.
+({name (scope := "TauCeti.RingTheory.FormalGroup.CoordinateChange.Lazard")}`TauCeti.LazardRing.coordinateChangeLift`,
+{name (scope := "TauCeti.RingTheory.FormalGroup.CoordinateChange.Lazard")}`TauCeti.LazardRing.rightUnit`,
+{name (scope := "TauCeti.RingTheory.FormalGroup.CoordinateChange.Lazard")}`TauCeti.LazardRing.counit`
+and their lemmas), with
+{name (scope := "TauCeti.RingTheory.FormalGroup.CoordinateChange.Lazard")}`TauCeti.LazardRing`
+replaced by {forward_lean (ns := TauCeti.ExponentTwoLazardRing)}`ExponentTwoLazardRing` and the
+condition $`[2]_F = 0` carried along.
 
 ## Main definitions
 
 * {forward}`TauCeti.ExponentTwoLazardRing.coordinateChangeLift`: the bijection between pairs of a
   commutative formal group law of exponent two and a strict coordinate over $`R` and ring
-  homomorphisms `MO[b₁, b₂, …] →+* R`.
-* {forward}`TauCeti.ExponentTwoLazardRing.rightUnit`: the right unit `η_R : MO →+* MO[b₁, b₂, …]`.
-* {forward}`TauCeti.ExponentTwoLazardRing.counit`: the counit `ε : MO[b₁, b₂, …] →+* MO`.
+  homomorphisms $`MO[b_1, b_2, \ldots] \to R`.
+* {forward}`TauCeti.ExponentTwoLazardRing.rightUnit`: the right unit $`\eta_R`, a ring homomorphism
+  from $`MO` to $`MO[b_1, b_2, \ldots]`.
+* {forward}`TauCeti.ExponentTwoLazardRing.counit`: the counit $`\varepsilon`, a ring homomorphism
+  from $`MO[b_1, b_2, \ldots]` to $`MO`.
 
 ## Main results
 
@@ -83,23 +89,24 @@ open FormalCoordinate (universalStrictCoordinate)
 
 /-- *Strict coordinate changes of formal group laws of exponent two are representable*: pairs of a
 commutative formal group law $`F` over {lean}`R` with $`[2]_F = 0` and a strict coordinate
-$`\varphi` over {lean}`R` correspond to ring homomorphisms `MO[b₁, b₂, …] →+* R`. The homomorphism
-attached to $`(F, \varphi)` restricts to the homomorphism `MO →+* R` classifying $`F` and sends
-$`b_i` to the coefficient of $`X^{i + 1}` in $`\varphi`. -/
+$`\varphi` over {lean}`R` correspond to ring homomorphisms $`MO[b_1, b_2, \ldots] \to R`. The
+homomorphism attached to $`(F, \varphi)` restricts to the homomorphism from $`MO` to $`R`
+classifying $`F` and sends $`b_i` to the coefficient of $`X^{i + 1}` in $`\varphi`. -/
 def coordinateChangeLift :
     {F : FormalGroup R // F.IsComm ∧ F.nsmulSeries 2 = 0} ×
         (FormalCoordinate.linearCoeff (R := R)).ker ≃
       (MvPolynomial ℕ+ ExponentTwoLazardRing →+* R) :=
   (lift.prodCongr (Equiv.refl _)).trans FormalCoordinate.strictLift
 
-/-- The formal group law classified by `f : MO[b₁, b₂, …] →+* R` is the one classified by its
-restriction along $`\eta_L = C`. -/
+/-- The formal group law classified by $`f`, a ring homomorphism from $`MO[b_1, b_2, \ldots]` to
+$`R`, is the one classified by its restriction along $`\eta_L = C`. -/
 @[simp]
 theorem coordinateChangeLift_symm_apply_fst (f : MvPolynomial ℕ+ ExponentTwoLazardRing →+* R) :
     (coordinateChangeLift.symm f).1 = lift.symm (f.comp C) := by
   simp [coordinateChangeLift]
 
-/-- The strict coordinate classified by `f : MO[b₁, b₂, …] →+* R` has coefficients $`f (b_i)`. -/
+/-- The strict coordinate classified by $`f`, a ring homomorphism from $`MO[b_1, b_2, \ldots]` to
+$`R`, has coefficients $`f (b_i)`. -/
 @[simp]
 theorem coordinateChangeLift_symm_apply_snd (f : MvPolynomial ℕ+ ExponentTwoLazardRing →+* R) :
     (coordinateChangeLift.symm f).2 = FormalCoordinate.strictCoeffsEquiv (f ∘ X) := by
@@ -143,9 +150,9 @@ theorem map_coordinateChangeLift_universalStrictCoordinate
     FormalCoordinate.map (coordinateChangeLift p) universalStrictCoordinate = p.2.val :=
   FormalCoordinate.map_strictLift_universalStrictCoordinate _
 
-/-- The *right unit* `η_R : MO →+* MO[b₁, b₂, …]`: the homomorphism classifying the change of
-coordinate of the universal formal group law of exponent two by the universal strict coordinate
-`X + ∑ bᵢ X^(i + 1)`. -/
+/-- The *right unit* $`\eta_R`, a ring homomorphism from $`MO` to $`MO[b_1, b_2, \ldots]`: the
+homomorphism classifying the change of coordinate of the universal formal group law of exponent two
+by the universal strict coordinate $`X + \sum b_i X^{i + 1}`. -/
 def rightUnit : ExponentTwoLazardRing →+* MvPolynomial ℕ+ ExponentTwoLazardRing :=
   lift ⟨universalStrictCoordinate (A := ExponentTwoLazardRing) • formalGroup.map C, inferInstance,
     by simp⟩
@@ -172,7 +179,7 @@ theorem coordinateChangeLift_comp_rightUnit
       map_coordinateChangeLift_universalStrictCoordinate, FormalGroup.map_comp,
       coordinateChangeLift_comp_C, map_lift, map_lift]
 
-/-- A ring homomorphism {lean}`f` out of `MO[b₁, b₂, …]` restricts along $`\eta_R` to the
+/-- A ring homomorphism {lean}`f` out of $`MO[b_1, b_2, \ldots]` restricts along $`\eta_R` to the
 homomorphism classifying the target of the strict isomorphism classified by {lean}`f`: the base
 change of the universal formal group law along $`f \circ \eta_R` is the base change of the universal
 strict coordinate along {lean}`f` acting on the base change along $`f \circ \eta_L`. -/
@@ -181,8 +188,9 @@ theorem map_comp_rightUnit (f : MvPolynomial ℕ+ ExponentTwoLazardRing →+* R)
       FormalCoordinate.map f universalStrictCoordinate • formalGroup.map (f.comp C) := by
   rw [← FormalGroup.map_comp, map_rightUnit, FormalGroup.map_smul, FormalGroup.map_comp]
 
-/-- The *counit* `ε : MO[b₁, b₂, …] →+* MO`, classifying the universal formal group law of
-exponent two with the identity coordinate. It sends every $`b_i` to $`0`. -/
+/-- The *counit* $`\varepsilon`, a ring homomorphism from $`MO[b_1, b_2, \ldots]` to $`MO`,
+classifying the universal formal group law of exponent two with the identity coordinate. It sends
+every $`b_i` to $`0`. -/
 def counit : MvPolynomial ℕ+ ExponentTwoLazardRing →+* ExponentTwoLazardRing :=
   FormalCoordinate.strictLift (RingHom.id _, 1)
 

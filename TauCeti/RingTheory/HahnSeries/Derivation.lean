@@ -8,39 +8,46 @@ module
 public import Mathlib.Algebra.Algebra.Rat
 public import Mathlib.RingTheory.Derivation.Basic
 public import Mathlib.RingTheory.HahnSeries.PowerSeries
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Derivations of Hahn series
 
-For an additive map `w : Γ →+ R`, scaling the coefficient of `t ^ g` by `w g` is an `R`-derivation
-`HahnSeries.weightDerivation w` of `HahnSeries Γ R`: exponents add under multiplication, so the
-additivity `w (g + h) = w g + w h` is exactly the Leibniz rule. For `Γ = ℤ` and `w` the integer
-cast it is the Euler operator `t d/dt` on Laurent series.
+For an additive map $`w` from $`\Gamma` to $`R`, scaling the coefficient of $`t^g` by $`w(g)` is an
+$`R`-derivation {forward}`HahnSeries.weightDerivation` $`w` of
+$`\operatorname{HahnSeries}(\Gamma, R)`: exponents add under multiplication, so the additivity
+$`w(g + h) = w(g) + w(h)` is exactly the Leibniz rule. For $`\Gamma = \mathbb{Z}` and $`w` the
+integer cast it is the Euler operator $`t \, d/dt` on Laurent series.
 
-Over a `ℚ`-algebra `R`, the Euler operator with the rational cast as weight, followed by
-multiplication by `t⁻¹`, is the derivative `d/dt` of rational-exponent Hahn series,
-`TauCeti.ratHahnSeriesDerivation R`, given by the coefficient rule `d/dt (t ^ q) = q t ^ (q - 1)`.
-It restricts to the derivative of Puiseux series.
+Over a $`\mathbb{Q}`-algebra $`R`, the Euler operator with the rational cast as weight, followed by
+multiplication by $`t^{-1}`, is the derivative $`d/dt` of rational-exponent Hahn series,
+{forward}`TauCeti.ratHahnSeriesDerivation` $`R`, given by the coefficient rule
+$`d/dt (t^q) = q t^{q - 1}`. It restricts to the derivative of Puiseux series.
 
-`HahnSeries.weightDerivation` is an `R`-derivation for the coefficientwise `R`-algebra structure
-`HahnSeries.instAlgebra`, the only one available for a general `Γ`. When `Γ` is an ordered
-semiring, such as `ℤ` or `ℚ`, instance search instead finds the structure inherited from `R⟦X⟧`
-through `HahnSeries.powerSeriesAlgebra`, which agrees with it only propositionally; the derivative
-`TauCeti.ratHahnSeriesDerivation R` is stated for the latter, so that it restricts to `K`-algebras
-of rational-exponent series such as the Puiseux field.
+{forward}`HahnSeries.weightDerivation` is an $`R`-derivation for the coefficientwise $`R`-algebra
+structure {name}`HahnSeries.instAlgebra`, the only one available for a general $`\Gamma`. When
+$`\Gamma` is an ordered semiring, such as $`\mathbb{Z}` or $`\mathbb{Q}`, instance search instead
+finds the structure inherited from $`R[[X]]` through {name}`HahnSeries.powerSeriesAlgebra`, which
+agrees with it only propositionally; the derivative {forward}`TauCeti.ratHahnSeriesDerivation` $`R`
+is stated for the latter, so that it restricts to $`K`-algebras of rational-exponent series such as
+the Puiseux field.
 
 ## Main definitions
 
-* `HahnSeries.weightDerivation w`: the derivation scaling the coefficient of `t ^ g` by `w g`.
-* `TauCeti.ratHahnSeriesDerivation R`: the derivative `d/dt` on `HahnSeries ℚ R`.
+* {forward}`HahnSeries.weightDerivation` $`w`: the derivation scaling the coefficient of $`t^g` by
+  $`w(g)`.
+* {forward}`TauCeti.ratHahnSeriesDerivation` $`R`: the derivative $`d/dt` on
+  $`\operatorname{HahnSeries}(\mathbb{Q}, R)`.
 
 ## Main results
 
-* `HahnSeries.coeff_weightDerivation`, `TauCeti.coeff_ratHahnSeriesDerivation`: the coefficient
-  formulas.
-* `TauCeti.orderTop_le_orderTop_ratHahnSeriesDerivation_add_one`: `d/dt` lowers the order by at
-  most one.
-* `TauCeti.ratHahnSeriesDerivation_eq_zero_iff`: the series with derivative zero are the
+* {forward}`HahnSeries.coeff_weightDerivation`, {forward}`TauCeti.coeff_ratHahnSeriesDerivation`:
+  the coefficient formulas.
+* {forward}`TauCeti.orderTop_le_orderTop_ratHahnSeriesDerivation_add_one`: $`d/dt` lowers the order
+  by at most one.
+* {forward}`TauCeti.ratHahnSeriesDerivation_eq_zero_iff`: the series with derivative zero are the
   constants.
 -/
 
@@ -50,8 +57,8 @@ namespace HahnSeries
 
 variable {Γ R : Type*} [AddCommMonoid Γ] [PartialOrder Γ] [CommSemiring R]
 
-/-- The `R`-linear map scaling the coefficient of `t ^ g` by `w g`, underlying
-`HahnSeries.weightDerivation w`. -/
+/-- The {lean}`R`-linear map scaling the coefficient of $`t^g` by $`w(g)`, underlying
+{forward}`HahnSeries.weightDerivation` $`w`. -/
 private noncomputable def weightLinearMap (w : Γ →+ R) :
     HahnSeries Γ R →ₗ[R] HahnSeries Γ R where
   toFun x :=
@@ -73,9 +80,9 @@ private theorem support_weightLinearMap_subset (w : Γ →+ R) (x : HahnSeries �
 
 variable [IsOrderedCancelAddMonoid Γ]
 
-/-- The **weight derivation** of Hahn series attached to an additive map `w : Γ →+ R`: it scales
-the coefficient of `t ^ g` by `w g`. For `Γ = ℤ` and the integer cast this is the Euler operator
-`t d/dt`. -/
+/-- The *weight derivation* of Hahn series attached to an additive map {lean}`w : Γ →+ R`: it scales
+the coefficient of $`t^g` by $`w(g)`. For $`\Gamma = \mathbb{Z}` and the integer cast this is the
+Euler operator $`t \, d/dt`. -/
 noncomputable def weightDerivation (w : Γ →+ R) :
     Derivation R (HahnSeries Γ R) (HahnSeries Γ R) where
   toLinearMap := weightLinearMap w
@@ -95,18 +102,19 @@ noncomputable def weightDerivation (w : Γ →+ R) :
       map_add]
     ring
 
-/-- The coefficient of `t ^ g` in `weightDerivation w x` is `w g` times that of `x`. -/
+/-- The coefficient of $`t^g` in {lean}`weightDerivation w x` is {lean}`w g` times that of
+{lean}`x`. -/
 @[simp]
 theorem coeff_weightDerivation (w : Γ →+ R) (x : HahnSeries Γ R) (g : Γ) :
     (weightDerivation w x).coeff g = w g * x.coeff g :=
   (rfl)
 
-/-- The support of `weightDerivation w x` is contained in that of `x`. -/
+/-- The support of {lean}`weightDerivation w x` is contained in that of {lean}`x`. -/
 theorem support_weightDerivation_subset (w : Γ →+ R) (x : HahnSeries Γ R) :
     (weightDerivation w x).support ⊆ x.support :=
   support_weightLinearMap_subset w x
 
-/-- The weight derivation sends the monomial `r t ^ g` to `w g r t ^ g`. -/
+/-- The weight derivation sends the monomial $`r t^g` to $`w g r t^g`. -/
 @[simp]
 theorem weightDerivation_single (w : Γ →+ R) (g : Γ) (r : R) :
     weightDerivation w (single g r) = single g (w g * r) := by
@@ -123,13 +131,14 @@ open HahnSeries
 
 variable (R : Type*) [CommRing R] [Algebra ℚ R]
 
-/-- The **derivative `d/dt` of Hahn series with rational exponents** over a `ℚ`-algebra `R`,
-given by `d/dt (t ^ q) = q t ^ (q - 1)`. It is `t⁻¹` times the weight derivation for the rational
-cast, the Euler operator `t d/dt`.
+/-- The *derivative $`d/dt` of Hahn series with rational exponents* over a $`\mathbb{Q}`-algebra
+{lean}`R`, given by $`d/dt (t^q) = q t^{q - 1}`. It is $`t^{-1}` times the weight derivation for the
+rational cast, the Euler operator $`t \, d/dt`.
 
-It is a derivation for the default `R`-algebra structure on `HahnSeries ℚ R`, the one inherited
-from `R⟦X⟧` through `HahnSeries.powerSeriesAlgebra`, which is only propositionally equal to the
-coefficientwise structure for which `HahnSeries.weightDerivation` is stated. -/
+It is a derivation for the default {lean}`R`-algebra structure on {lean}`HahnSeries ℚ R`, the one
+inherited from $`R[[X]]` through {name}`HahnSeries.powerSeriesAlgebra`, which is only
+propositionally equal to the coefficientwise structure for which {name}`HahnSeries.weightDerivation`
+is stated. -/
 noncomputable def ratHahnSeriesDerivation : Derivation R (HahnSeries ℚ R) (HahnSeries ℚ R) where
   toFun x := single (-1 : ℚ) (1 : R) * weightDerivation (algebraMap ℚ R : ℚ →+ R) x
   map_add' x y := by rw [map_add, mul_add]
@@ -151,21 +160,21 @@ private theorem ratHahnSeriesDerivation_apply (x : HahnSeries ℚ R) :
       single (-1 : ℚ) (1 : R) * weightDerivation (algebraMap ℚ R : ℚ →+ R) x :=
   (rfl)
 
-/-- The coefficient of `t ^ q` in the derivative of `x` is `q + 1` times the coefficient of
-`t ^ (q + 1)` in `x`. -/
+/-- The coefficient of $`t^q` in the derivative of {lean}`x` is $`q + 1` times the coefficient of
+$`t^{q + 1}` in {lean}`x`. -/
 @[simp]
 theorem coeff_ratHahnSeriesDerivation (x : HahnSeries ℚ R) (q : ℚ) :
     (ratHahnSeriesDerivation R x).coeff q = (q + 1) • x.coeff (q + 1) := by
   rw [ratHahnSeriesDerivation_apply, coeff_single_mul, one_mul, sub_neg_eq_add,
     coeff_weightDerivation, AddMonoidHom.coe_ofClass, Algebra.smul_def]
 
-/-- The coefficient of `t ^ (q - 1)` in the derivative of `x` is `q` times the coefficient of
-`t ^ q` in `x`. -/
+/-- The coefficient of $`t^{q - 1}` in the derivative of {lean}`x` is {lean}`q` times the
+coefficient of $`t^q` in {lean}`x`. -/
 theorem coeff_ratHahnSeriesDerivation_sub_one (x : HahnSeries ℚ R) (q : ℚ) :
     (ratHahnSeriesDerivation R x).coeff (q - 1) = q • x.coeff q := by
   rw [coeff_ratHahnSeriesDerivation, sub_add_cancel]
 
-/-- **Power rule**: the derivative of `r t ^ q` is `q r t ^ (q - 1)`. -/
+/-- *Power rule*: the derivative of $`r t^q` is $`q r t^{q - 1}`. -/
 @[simp]
 theorem ratHahnSeriesDerivation_single (q : ℚ) (r : R) :
     ratHahnSeriesDerivation R (single q r) = single (q - 1) (q • r) := by
@@ -175,7 +184,8 @@ theorem ratHahnSeriesDerivation_single (q : ℚ) (r : R) :
   · simp [hp]
   · rw [coeff_single_of_ne hp, coeff_single_of_ne (by rintro rfl; simp at hp), smul_zero]
 
-/-- **Differentiation lowers the order by at most one**: `ord x ≤ ord (dx/dt) + 1`. -/
+/-- *Differentiation lowers the order by at most one*:
+$`\operatorname{ord} x \le \operatorname{ord} (dx/dt) + 1`. -/
 theorem orderTop_le_orderTop_ratHahnSeriesDerivation_add_one (x : HahnSeries ℚ R) :
     x.orderTop ≤ (ratHahnSeriesDerivation R x).orderTop + 1 := by
   obtain h | h := eq_or_ne (ratHahnSeriesDerivation R x) 0
@@ -186,7 +196,7 @@ theorem orderTop_le_orderTop_ratHahnSeriesDerivation_add_one (x : HahnSeries ℚ
   rw [← hq, ← WithTop.coe_one, ← WithTop.coe_add]
   exact orderTop_le_of_coeff_ne_zero (right_ne_zero_of_smul hc)
 
-/-- **The kernel of `d/dt`**: the rational-exponent Hahn series with derivative zero are the
+/-- *The kernel of $`d/dt`*: the rational-exponent Hahn series with derivative zero are the
 constants. -/
 theorem ratHahnSeriesDerivation_eq_zero_iff {x : HahnSeries ℚ R} :
     ratHahnSeriesDerivation R x = 0 ↔ ∃ r : R, algebraMap R (HahnSeries ℚ R) r = x := by

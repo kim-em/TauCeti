@@ -8,14 +8,19 @@ module
 public import TauCeti.RingTheory.Henselization.Filtered
 public import TauCeti.RingTheory.Henselization.SmallModel
 public import TauCeti.Algebra.Category.CommAlgCat.SmallFilteredColimit
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # The underlying algebra of a henselization
 
-The henselization of a ring along an ideal is constructed as the filtered colimit of its
-étale neighbourhoods. This file defines the resulting algebra and provides the canonical map
-from every étale neighbourhood, together with the small-model diagram `diagram` and the
-isomorphism `algebraIsoColimitDiagram` identifying the algebra with its colimit.
+The henselization of a ring along an ideal is constructed as the filtered colimit of its étale
+neighbourhoods. This file defines the resulting algebra and provides the canonical map from every
+étale neighbourhood, together with the small-model diagram
+{forward (full := TauCeti.Henselization.diagram)}`diagram` and the isomorphism
+{forward (full := TauCeti.Henselization.algebraIsoColimitDiagram)}`algebraIsoColimitDiagram`
+identifying the algebra with its colimit.
 
 ## References
 
@@ -32,18 +37,19 @@ namespace TauCeti.Henselization
 
 variable {R : Type u} [CommRing R]
 
-/-- The restriction of the étale neighbourhoods of `(R, I)` to a small model of the neighbourhood
-category. Its colimit is identified with `algebra I` by `algebraIsoColimitDiagram`. -/
+/-- The restriction of the étale neighbourhoods of $`(R, I)` to a small model of the neighbourhood
+category. Its colimit is identified with {lean}`algebra I` by {forward}`algebraIsoColimitDiagram`.
+-/
 noncomputable abbrev diagram (I : Ideal R) :
     SmallModel (Neighbourhood.{u, u} I) ⥤ CommAlgCat.{u} R :=
   SmallFilteredAlgebraColimit.diagram (IsNeighbourhood I).ι
 
-/-- The henselization algebra of `(R, I)`, constructed as the filtered colimit of its étale
+/-- The henselization algebra of $`(R, I)`, constructed as the filtered colimit of its étale
 neighbourhoods. -/
 noncomputable def algebra (I : Ideal R) : CommAlgCat.{u} R :=
   SmallFilteredAlgebraColimit.algebra (IsNeighbourhood I).ι
 
-/-- The ideal of the henselization algebra extended from `I`. -/
+/-- The ideal of the henselization algebra extended from {lean}`I`. -/
 noncomputable abbrev extended (I : Ideal R) : Ideal (algebra I) :=
   I.map (algebraMap R (algebra I))
 
@@ -52,7 +58,8 @@ noncomputable def stage (I : Ideal R) (B : Neighbourhood.{u, u} I) :
     B.obj →ₐ[R] algebra I :=
   SmallFilteredAlgebraColimit.stage (IsNeighbourhood I).ι B
 
-/-- `stage` unfolds to `SmallFilteredAlgebraColimit.stage` for the neighbourhood functor. -/
+/-- {name}`stage` unfolds to {name}`SmallFilteredAlgebraColimit.stage` for the neighbourhood
+functor. -/
 private theorem stage_def (I : Ideal R) (B : Neighbourhood.{u, u} I) :
     stage I B = SmallFilteredAlgebraColimit.stage (IsNeighbourhood I).ι B :=
   (rfl)
@@ -89,7 +96,7 @@ noncomputable def desc (I : Ideal R) (s : Cocone ((IsNeighbourhood I).ι)) :
     algebra I →ₐ[R] s.pt :=
   SmallFilteredAlgebraColimit.desc (IsNeighbourhood I).ι s
 
-/-- `desc` unfolds to `SmallFilteredAlgebraColimit.desc`. -/
+/-- {name}`desc` unfolds to {name}`SmallFilteredAlgebraColimit.desc`. -/
 private theorem desc_def (I : Ideal R) (s : Cocone ((IsNeighbourhood I).ι)) :
     desc I s = SmallFilteredAlgebraColimit.desc (IsNeighbourhood I).ι s :=
   (rfl)
@@ -109,8 +116,8 @@ theorem desc_stage_apply (I : Ideal R) (s : Cocone ((IsNeighbourhood I).ι))
     desc I s (stage I B b) = (s.ι.app B).hom b :=
   SmallFilteredAlgebraColimit.desc_stage_apply (IsNeighbourhood I).ι s B b
 
-/-- A compatible family of `R`-algebra maps from the étale neighbourhoods of `(R, I)` to an
-`R`-algebra `S` in any universe descends to the henselization algebra. -/
+/-- A compatible family of {lean}`R`-algebra maps from the étale neighbourhoods of $`(R, I)` to an
+{lean}`R`-algebra {lean}`S` in any universe descends to the henselization algebra. -/
 noncomputable def descOfCompatible (I : Ideal R) {S : Type*} [CommRing S] [Algebra R S]
     (stageMap : ∀ B : Neighbourhood.{u, u} I, B.obj →ₐ[R] S)
     (hcompat : ∀ {B C : Neighbourhood.{u, u} I} (f : B ⟶ C),
@@ -118,7 +125,7 @@ noncomputable def descOfCompatible (I : Ideal R) {S : Type*} [CommRing S] [Algeb
     algebra I →ₐ[R] S :=
   SmallFilteredAlgebraColimit.descOfCompatible (IsNeighbourhood I).ι stageMap hcompat
 
-/-- `descOfCompatible` unfolds to `SmallFilteredAlgebraColimit.descOfCompatible` for the
+/-- {name}`descOfCompatible` unfolds to {name}`SmallFilteredAlgebraColimit.descOfCompatible` for the
 neighbourhood functor. -/
 private theorem descOfCompatible_def (I : Ideal R) {S : Type*} [CommRing S] [Algebra R S]
     (stageMap : ∀ B : Neighbourhood.{u, u} I, B.obj →ₐ[R] S)
@@ -139,7 +146,7 @@ theorem descOfCompatible_comp_stage (I : Ideal R) {S : Type*} [CommRing S] [Alge
   exact SmallFilteredAlgebraColimit.descOfCompatible_comp_stage (IsNeighbourhood I).ι stageMap
     hcompat B
 
-/-- Elementwise form of `descOfCompatible_comp_stage`. -/
+/-- Elementwise form of {name}`descOfCompatible_comp_stage`. -/
 @[simp]
 theorem descOfCompatible_stage_apply (I : Ideal R) {S : Type*} [CommRing S] [Algebra R S]
     (stageMap : ∀ B : Neighbourhood.{u, u} I, B.obj →ₐ[R] S)
@@ -176,8 +183,8 @@ theorem map_stage_map_algebraMap (I : Ideal R) (B : Neighbourhood.{u, u} I) :
   congr 1
   exact (stage I B).comp_algebraMap
 
-/-- Every `R`-algebra map out of the henselization carries the extended ideal onto the ideal
-generated by `I` in the target. -/
+/-- Every {lean}`R`-algebra map out of the henselization carries the extended ideal onto the ideal
+generated by {lean}`I` in the target. -/
 theorem map_extended (I : Ideal R) {S : Type*} [Semiring S] [Algebra R S]
     (f : algebra I →ₐ[R] S) : (extended I).map f = I.map (algebraMap R S) := by
   rw [extended, Ideal.map_map]

@@ -7,6 +7,8 @@ module
 
 public import TauCeti.RingTheory.GradedAlgebra.Koszul.Yoneda.One
 
+set_option doc.verso true
+
 /-!
 # Positive Yoneda products on the first two right syzygies
 

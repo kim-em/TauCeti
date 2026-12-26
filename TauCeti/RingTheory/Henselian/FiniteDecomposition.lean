@@ -12,6 +12,8 @@ import TauCeti.RingTheory.Henselian.Ideal
 import TauCeti.RingTheory.Idempotents.Jacobson
 import TauCeti.RingTheory.Ideal.Quotient.Radical
 
+set_option doc.verso true
+
 /-!
 # Finite algebras over henselian local rings
 
@@ -22,9 +24,10 @@ algebra the family of factors is empty.
 
 ## Main declarations
 
-* TauCeti.HenselianLocalRing.exists_algEquiv_pi_henselianLocalRing gives the product decomposition.
-* TauCeti.HenselianLocalRing.exists_algEquiv_pi_strictlyHenselianLocalRing gives the same
-  decomposition with strictly henselian factors over a strictly henselian base.
+* {forward}`TauCeti.HenselianLocalRing.exists_algEquiv_pi_henselianLocalRing` gives the
+  product decomposition.
+* {forward}`TauCeti.HenselianLocalRing.exists_algEquiv_pi_strictlyHenselianLocalRing` gives
+  the same decomposition with strictly henselian factors over a strictly henselian base.
 
 ## References
 

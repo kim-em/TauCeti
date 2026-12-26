@@ -8,12 +8,14 @@ module
 public import TauCeti.RingTheory.GradedAlgebra.TensorProduct
 import TauCeti.Algebra.Ring.NegOnePow
 
+set_option doc.verso true
+
 /-!
 # Supercommutativity of the graded tensor product
 
-The Koszul tensor product of two internally graded supercommutative algebras is supercommutative
-in total degree. The result uses Mathlib’s `GradedTensorProduct` multiplication with Tau Ceti’s
-`gradedTensorGrading`.
+The Koszul tensor product of two internally graded supercommutative algebras is supercommutative in
+total degree. The result uses Mathlib’s {name}`GradedTensorProduct` multiplication with Tau Ceti’s
+{name}`TauCeti.gradedTensorGrading`.
 -/
 
 public section

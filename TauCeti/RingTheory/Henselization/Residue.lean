@@ -7,22 +7,29 @@ module
 
 public import TauCeti.RingTheory.Henselization.Algebra
 public import TauCeti.RingTheory.Ideal.Quotient.Colimit
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # The closed fibre of a henselization
 
 The henselization of a pair has the same quotient by its extended ideal as the original ring
-(`quotientEquiv`), giving a canonical surjective `R`-algebra map `toQuotient` onto `R ⧸ I` with
-kernel `extended I`. This identifies the closed fibre before proving that the colimit pair is
-henselian, by applying `Ideal.quotientColimitEquiv` to the small-model neighbourhood diagram.
+({forward (full := TauCeti.Henselization.quotientEquiv)}`quotientEquiv`), giving a canonical
+surjective $`R`-algebra map {forward (full := TauCeti.Henselization.toQuotient)}`toQuotient` onto
+$`R / I` with kernel $`\operatorname{extended}(I)`. This identifies the closed fibre before proving
+that the colimit pair is henselian, by applying {name}`Ideal.quotientColimitEquiv` to the
+small-model neighbourhood diagram.
 
 ## Main declarations
 
-* `TauCeti.Henselization.quotientEquiv`: the canonical `R`-algebra isomorphism
-  `(R ⧸ I) ≃ₐ[R] (algebra I ⧸ extended I)`.
-* `TauCeti.Henselization.quotient_bijective`: bijectivity of `reducedMap I (algebra I)`.
-* `TauCeti.Henselization.toQuotient`: the canonical surjective `R`-algebra map
-  `algebra I →ₐ[R] R ⧸ I` with kernel `extended I`.
+* {forward}`TauCeti.Henselization.quotientEquiv`: the canonical $`R`-algebra isomorphism
+  {forward_lean (ns := TauCeti.Henselization)}`∀ {R : Type} [CommRing R] (I : Ideal R), Nonempty ((R ⧸ I) ≃ₐ[R] (algebra I ⧸ extended I))`.
+* {forward}`TauCeti.Henselization.quotient_bijective`: bijectivity of
+  $`\operatorname{reducedMap}(I, \operatorname{algebra}(I))`.
+* {forward}`TauCeti.Henselization.toQuotient`: the canonical surjective $`R`-algebra map
+  {forward_lean (ns := TauCeti.Henselization)}`∀ {R : Type} [CommRing R] (I : Ideal R), Nonempty (algebra I →ₐ[R] R ⧸ I)`
+  with kernel $`\operatorname{extended}(I)`.
 
 ## References
 
@@ -39,8 +46,8 @@ namespace TauCeti.Henselization
 
 variable {R : Type u} [CommRing R]
 
-/-- The canonical `R`-algebra isomorphism `(R ⧸ I) ≃ₐ[R] (algebra I ⧸ extended I)` induced by the
-structure map of the henselization. -/
+/-- The canonical {lean}`R`-algebra isomorphism {lean}`(R ⧸ I) ≃ₐ[R] (algebra I ⧸ extended I)`
+induced by the structure map of the henselization. -/
 noncomputable def quotientEquiv (I : Ideal R) :
     (R ⧸ I) ≃ₐ[R] (algebra I ⧸ extended I) :=
   (I.quotientColimitEquiv (diagram I) (fun B ↦ by
@@ -60,7 +67,8 @@ noncomputable def quotientEquiv (I : Ideal R) :
         rw [Ideal.map_map]
         exact congrArg (I.map ·) (algebraIsoColimitDiagram I).inv.hom.comp_algebraMap.symm))
 
-/-- `quotientEquiv I` sends the class of `r` to the class of `algebraMap R (algebra I) r`. -/
+/-- {lean}`quotientEquiv I` sends the class of {lean}`r` to the class of
+{lean}`algebraMap R (algebra I) r`. -/
 @[simp]
 theorem quotientEquiv_mk (I : Ideal R) (r : R) :
     quotientEquiv I (Ideal.Quotient.mk I r) =
@@ -79,30 +87,30 @@ theorem quotient_bijective (I : Ideal R) :
   rw [he]
   exact (quotientEquiv I).bijective
 
-/-- The canonical surjective `R`-algebra map `algebra I →ₐ[R] R ⧸ I` factoring the quotient map
-modulo `extended I` through `(quotientEquiv I).symm`. -/
+/-- The canonical surjective {lean}`R`-algebra map {lean}`algebra I →ₐ[R] R ⧸ I` factoring the
+quotient map modulo {lean}`extended I` through {lean}`(quotientEquiv I).symm`. -/
 noncomputable def toQuotient (I : Ideal R) : algebra I →ₐ[R] R ⧸ I :=
   (quotientEquiv I).symm.toAlgHom.comp (Ideal.Quotient.mkₐ R (extended I))
 
-/-- The inverse of `quotientEquiv I` sends the class modulo `extended I` of `x` to
-`toQuotient I x`. -/
+/-- The inverse of {lean}`quotientEquiv I` sends the class modulo {lean}`extended I` of {lean}`x` to
+{lean}`toQuotient I x`. -/
 @[simp]
 theorem quotientEquiv_symm_mk (I : Ideal R) (x : algebra I) :
     (quotientEquiv I).symm (Ideal.Quotient.mk (extended I) x) = toQuotient I x := by
   simp [toQuotient]
 
-/-- Composing `toQuotient I` with `quotientEquiv I` recovers the quotient map modulo
-`extended I`. -/
+/-- Composing {lean}`toQuotient I` with {lean}`quotientEquiv I` recovers the quotient map modulo
+{lean}`extended I`. -/
 @[simp]
 theorem quotientEquiv_toQuotient (I : Ideal R) (x : algebra I) :
     quotientEquiv I (toQuotient I x) = Ideal.Quotient.mk (extended I) x :=
   (quotientEquiv I).apply_symm_apply _
 
-/-- `toQuotient I` is surjective. -/
+/-- {lean}`toQuotient I` is surjective. -/
 theorem toQuotient_surjective (I : Ideal R) : Function.Surjective (toQuotient I) :=
   (quotientEquiv I).symm.surjective.comp Ideal.Quotient.mk_surjective
 
-/-- The kernel of `toQuotient I` is the extended ideal `extended I`. -/
+/-- The kernel of {lean}`toQuotient I` is the extended ideal {lean}`extended I`. -/
 @[simp]
 theorem ker_toQuotient (I : Ideal R) :
     RingHom.ker (toQuotient I : algebra I →+* R ⧸ I) = extended I := by
@@ -110,7 +118,7 @@ theorem ker_toQuotient (I : Ideal R) :
   rw [RingHom.mem_ker, ← (quotientEquiv I).map_eq_zero_iff]
   simp [Ideal.Quotient.eq_zero_iff_mem]
 
-/-- `toQuotient I` is the unique `R`-algebra map `algebra I →ₐ[R] R ⧸ I`. -/
+/-- {lean}`toQuotient I` is the unique {lean}`R`-algebra map {lean}`algebra I →ₐ[R] R ⧸ I`. -/
 theorem eq_toQuotient (I : Ideal R) (f : algebra I →ₐ[R] R ⧸ I) : f = toQuotient I :=
   hom_ext fun B ↦ B.property.algHom_ext (by simp [Ideal.Quotient.algebraMap_eq])
 
@@ -136,15 +144,15 @@ theorem mem_extended_iff_exists_stage (I : Ideal R) (x : algebra I) :
     rw [← map_stage_map_algebraMap I B]
     exact Ideal.mem_map_of_mem _ hb
 
-/-- An element of `R` maps into the extended ideal of the henselization exactly when it lies
-in `I`. -/
+/-- An element of {lean}`R` maps into the extended ideal of the henselization exactly when it lies
+in {lean}`I`. -/
 @[simp]
 theorem comap_extended (I : Ideal R) : (extended I).comap (algebraMap R (algebra I)) = I :=
   le_antisymm (fun _ hr ↦ mem_of_algebraMap_mem_map_of_reducedMap_injective I
     (quotient_bijective I).1 hr) Ideal.le_comap_map
 
 /-- The extension of a maximal ideal to the henselization is a maximal ideal: the quotient by
-it is the residue field `R ⧸ I`. -/
+it is the residue field $`R / I`. -/
 instance isMaximal_extended (I : Ideal R) [I.IsMaximal] : (extended I).IsMaximal := by
   rw [Ideal.Quotient.maximal_ideal_iff_isField_quotient]
   exact (RingEquiv.ofBijective _ (quotient_bijective I)).symm.toMulEquiv.isField

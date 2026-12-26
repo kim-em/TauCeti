@@ -10,68 +10,74 @@ public import TauCeti.Algebra.Homology.ModuleCat.Bilinear
 public import TauCeti.RingTheory.HochschildCohomology.Bimodule
 import Mathlib.Tactic.Module
 import TauCeti.Data.Fin.Tuple.Basic
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # The cup product on Hochschild cohomology
 
-Let `A` be an algebra over a commutative ring `R`, regarded as a bimodule over itself by left and
-right multiplication. The **cup product** of Hochschild cochains `f ∈ Cᵖ(A, A)` and
-`g ∈ C^q(A, A)` is the `(p + q)`-cochain
+Let $`A` be an algebra over a commutative ring $`R`, regarded as a bimodule over itself by left and
+right multiplication. The *cup product* of Hochschild cochains $`f \in C^p(A, A)` and
+$`g \in C^q(A, A)` is the $`(p + q)`-cochain
 
-`(f ∪ g)(a₁, …, a_{p+q}) = f(a₁, …, aₚ) g(a_{p+1}, …, a_{p+q})`,
+$`(f \cup g)(a_1, \ldots, a_{p+q}) = f(a_1, \ldots, a_p) g(a_{p+1}, \ldots, a_{p+q})`,
 
-which feeds the first `p` arguments to `f` and the last `q` to `g` and multiplies the values in
-`A`. It is `R`-bilinear and associative, the degree-zero cochain `1` is a two-sided unit, and a
-degree-zero cochain `x` acts by left or right multiplication by `x`. To avoid casts between
-`Fin (p + q)` and `Fin n`, the product is indexed by `p`, `q` and a proof of `p + q = n`.
+which feeds the first $`p` arguments to $`f` and the last $`q` to $`g` and multiplies the values in
+$`A`. It is $`R`-bilinear and associative, the degree-zero cochain $`1` is a two-sided unit, and a
+degree-zero cochain $`x` acts by left or right multiplication by $`x`. To avoid casts between
+{forward_lean}`Fin (p + q)` and {forward_lean}`Fin n`, the product is indexed by $`p`, $`q` and a
+proof of $`p + q = n`.
 
-The Hochschild coboundary `δ` is a derivation of degree one for the cup product: the **Leibniz
-rule**
+The Hochschild coboundary $`\delta` is a derivation of degree one for the cup product: the *Leibniz
+rule*
 
-`δ(f ∪ g) = δf ∪ g + (-1)ᵖ f ∪ δg`
+$`\delta(f \cup g) = \delta f \cup g + (-1)^p f \cup \delta g`
 
-holds for every `p`-cochain `f`. Hence the cup product of two cocycles is a cocycle, and the cup
+holds for every $`p`-cochain $`f`. Hence the cup product of two cocycles is a cocycle, and the cup
 product of a cocycle with a coboundary, in either order, is a coboundary. So the cup product
-descends to an associative, unital, `R`-bilinear product
-`HHᵖ(A, A) × HH^q(A, A) → HH^{p+q}(A, A)` on Hochschild cohomology, which computes the class of
-`f ∪ g` from the classes of the cocycles `f` and `g`; it is an instance of the general product on
-the cohomology of cochain complexes of modules,
-`TauCeti.CochainComplex.moduleCatHomologyMap₂`. For a commutative algebra, the classes of cup
-products `D₁ ∪ ⋯ ∪ Dₙ` of derivations are the images of polyvector fields under the
+descends to an associative, unital, $`R`-bilinear product
+$`HH^p(A, A) \times HH^q(A, A) \to HH^{p+q}(A, A)` on Hochschild cohomology, which computes the
+class of $`f \cup g` from the classes of the cocycles $`f` and $`g`; it is an instance of the
+general product on the cohomology of cochain complexes of modules,
+{name}`TauCeti.CochainComplex.moduleCatHomologyMap₂`. For a commutative algebra, the classes of cup
+products $`D_1 \cup \cdots \cup D_n` of derivations are the images of polyvector fields under the
 Hochschild–Kostant–Rosenberg map.
 
 ## Main definitions
 
-* `TauCeti.hochschildCupProduct`: the cup product of Hochschild cochains with coefficients in
-  `A`, as an `R`-bilinear map.
-* `TauCeti.hochschildBimoduleCohomology.cup`: the cup product on Hochschild cohomology.
-* `TauCeti.hochschildBimoduleCohomology.one`: the unit class, the class of the cocycle `1`.
+* {forward}`TauCeti.hochschildCupProduct`: the cup product of Hochschild cochains with coefficients
+  in $`A`, as an $`R`-bilinear map.
+* {forward}`TauCeti.hochschildBimoduleCohomology.cup`: the cup product on Hochschild cohomology.
+* {forward}`TauCeti.hochschildBimoduleCohomology.one`: the unit class, the class of the cocycle
+  $`1`.
 
 ## Main results
 
-* `TauCeti.hochschildCupProduct_apply`: the defining formula.
-* `TauCeti.hochschildCupProduct_assoc`: associativity of the cup product of cochains.
-* `TauCeti.hochschildCupProduct_constOfIsEmpty_left`,
-  `TauCeti.hochschildCupProduct_constOfIsEmpty_right`: the cup product with a degree-zero
-  cochain `x` is left or right multiplication of the values by `x`.
-* `TauCeti.hochschildBimoduleCoboundary_hochschildCupProduct`: the Leibniz rule.
-* `TauCeti.hochschildCupProduct_mem_hochschildBimoduleCocycles`: cocycles are closed under the
-  cup product.
-* `TauCeti.hochschildCupProduct_mem_hochschildBimoduleCoboundaries_of_left`,
-  `TauCeti.hochschildCupProduct_mem_hochschildBimoduleCoboundaries_of_right`: a coboundary times a
-  cocycle, in either order, is a coboundary.
-* `TauCeti.hochschildBimoduleCohomology.cup_mk_mk`: the cup product of the classes of two cocycles
-  is the class of their cup product.
-* `TauCeti.hochschildBimoduleCohomology.cup_assoc`, `TauCeti.hochschildBimoduleCohomology.one_cup`,
-  `TauCeti.hochschildBimoduleCohomology.cup_one`: the product on cohomology is associative and
-  unital.
+* {forward}`TauCeti.hochschildCupProduct_apply`: the defining formula.
+* {forward}`TauCeti.hochschildCupProduct_assoc`: associativity of the cup product of cochains.
+* {forward}`TauCeti.hochschildCupProduct_constOfIsEmpty_left`,
+  {forward}`TauCeti.hochschildCupProduct_constOfIsEmpty_right`: the cup product with a degree-zero
+  cochain $`x` is left or right multiplication of the values by $`x`.
+* {forward}`TauCeti.hochschildBimoduleCoboundary_hochschildCupProduct`: the Leibniz rule.
+* {forward}`TauCeti.hochschildCupProduct_mem_hochschildBimoduleCocycles`: cocycles are closed under
+  the cup product.
+* {forward}`TauCeti.hochschildCupProduct_mem_hochschildBimoduleCoboundaries_of_left`,
+  {forward}`TauCeti.hochschildCupProduct_mem_hochschildBimoduleCoboundaries_of_right`: a coboundary
+  times a cocycle, in either order, is a coboundary.
+* {forward}`TauCeti.hochschildBimoduleCohomology.cup_mk_mk`: the cup product of the classes of two
+  cocycles is the class of their cup product.
+* {forward}`TauCeti.hochschildBimoduleCohomology.cup_assoc`,
+  {forward}`TauCeti.hochschildBimoduleCohomology.one_cup`,
+  {forward}`TauCeti.hochschildBimoduleCohomology.cup_one`: the product on cohomology is associative
+  and unital.
 
 ## References
 
-* M. Gerstenhaber, *The cohomology structure of an associative ring*, Annals of Mathematics 78
+* M. Gerstenhaber, _The cohomology structure of an associative ring_, Annals of Mathematics 78
   (1963), 267--288, §7.
-* J.-L. Loday, *Cyclic Homology*, §1.5.
-* V. Ginzburg, *Lectures on noncommutative geometry*, arXiv:math/0506603, §6.6.
+* J.-L. Loday, _Cyclic Homology_, §1.5.
+* V. Ginzburg, _Lectures on noncommutative geometry_, arXiv:math/0506603, §6.6.
 -/
 
 public section
@@ -86,9 +92,10 @@ section Cochain
 
 variable (R A : Type*) [CommSemiring R] [Semiring A] [Algebra R A]
 
-/-- The **cup product** of Hochschild cochains with coefficients in `A`: for `p + q = n`, the
-`R`-bilinear map sending a `p`-cochain `f` and a `q`-cochain `g` to the `n`-cochain
-`(a₁, …, aₙ) ↦ f(a₁, …, aₚ) g(a_{p+1}, …, aₙ)` (`TauCeti.hochschildCupProduct_apply`). -/
+/-- The *cup product* of Hochschild cochains with coefficients in {lean}`A`: for $`p + q = n`, the
+{lean}`R`-bilinear map sending a {lean}`p`-cochain $`f` and a {lean}`q`-cochain $`g` to the
+{lean}`n`-cochain $`(a_1, \ldots, a_n) \mapsto f(a_1, \ldots, a_p) g(a_{p+1}, \ldots, a_n)`
+({forward}`TauCeti.hochschildCupProduct_apply`). -/
 def hochschildCupProduct (p q n : ℕ) (h : p + q = n) :
     ((Fin p → A) →ₘₗ[R] A) →ₗ[R] ((Fin q → A) →ₘₗ[R] A) →ₗ[R] ((Fin n → A) →ₘₗ[R] A) :=
   LinearMap.mk₂ R (fun f g ↦
@@ -101,8 +108,8 @@ def hochschildCupProduct (p q n : ℕ) (h : p + q = n) :
 
 variable {R A}
 
-/-- The cup product `f ∪ g` evaluates `f` on the first `p` arguments and `g` on the last `q`, and
-multiplies the values. -/
+/-- The cup product $`f \cup g` evaluates {lean}`f` on the first {lean}`p` arguments and {lean}`g`
+on the last {lean}`q`, and multiplies the values. -/
 @[simp]
 theorem hochschildCupProduct_apply {p q n : ℕ} (h : p + q = n) (f : (Fin p → A) →ₘₗ[R] A)
     (g : (Fin q → A) →ₘₗ[R] A) (a : Fin n → A) :
@@ -111,7 +118,8 @@ theorem hochschildCupProduct_apply {p q n : ℕ} (h : p + q = n) (f : (Fin p →
         g (fun j ↦ a (Fin.cast h (Fin.natAdd p j))) := by
   simp [hochschildCupProduct]
 
-/-- The cup product of Hochschild cochains is associative: `(f ∪ g) ∪ k = f ∪ (g ∪ k)`. -/
+/-- The cup product of Hochschild cochains is associative: $`(f \cup g) \cup k = f \cup (g \cup k)`.
+-/
 theorem hochschildCupProduct_assoc {p q r m l n : ℕ} (h₁ : p + q = m) (h₂ : m + r = n)
     (h₃ : q + r = l) (h₄ : p + l = n) (f : (Fin p → A) →ₘₗ[R] A) (g : (Fin q → A) →ₘₗ[R] A)
     (k : (Fin r → A) →ₘₗ[R] A) :
@@ -122,8 +130,8 @@ theorem hochschildCupProduct_assoc {p q r m l n : ℕ} (h₁ : p + q = m) (h₂ 
   refine congrArg₂ (· * ·) (congrArg f ?_) (congrArg₂ (· * ·) (congrArg g ?_) (congrArg k ?_)) <;>
     exact funext fun i ↦ congrArg a (Fin.ext (by grind))
 
-/-- The cup product with the degree-zero cochain `x` on the left multiplies the values by `x` on
-the left. -/
+/-- The cup product with the degree-zero cochain {lean}`x` on the left multiplies the values by
+{lean}`x` on the left. -/
 @[simp]
 theorem hochschildCupProduct_constOfIsEmpty_left {q : ℕ} (x : A) (g : (Fin q → A) →ₘₗ[R] A) :
     hochschildCupProduct R A 0 q q (zero_add q)
@@ -133,8 +141,8 @@ theorem hochschildCupProduct_constOfIsEmpty_left {q : ℕ} (x : A) (g : (Fin q �
     smul_apply, smul_eq_mul]
   exact congrArg (x * g ·) (funext fun j ↦ congrArg a (Fin.ext (by simp)))
 
-/-- The cup product with the degree-zero cochain `y` on the right multiplies the values by `y` on
-the right. -/
+/-- The cup product with the degree-zero cochain {lean}`y` on the right multiplies the values by
+{lean}`y` on the right. -/
 @[simp]
 theorem hochschildCupProduct_constOfIsEmpty_right {p : ℕ} (f : (Fin p → A) →ₘₗ[R] A) (y : A) :
     hochschildCupProduct R A p 0 p (add_zero p) f
@@ -150,8 +158,8 @@ section Leibniz
 
 variable {R A : Type*} [CommSemiring R] [Ring A] [Algebra R A]
 
-/-- **The Leibniz rule** for the cup product: `δ(f ∪ g) = δf ∪ g + (-1)ᵖ f ∪ δg` for a
-`p`-cochain `f`. -/
+/-- *The Leibniz rule* for the cup product:
+$`\delta(f \cup g) = \delta f \cup g + (-1)^p f \cup \delta g` for a {lean}`p`-cochain {lean}`f`. -/
 theorem hochschildBimoduleCoboundary_hochschildCupProduct {p q n : ℕ} (h : p + q = n)
     (f : (Fin p → A) →ₘₗ[R] A) (g : (Fin q → A) →ₘₗ[R] A) :
     hochschildBimoduleCoboundary R A A n (hochschildCupProduct R A p q n h f g) =
@@ -214,7 +222,7 @@ theorem hochschildCupProduct_mem_hochschildBimoduleCocycles {p q n : ℕ} (h : p
     map_zero, smul_zero, add_zero]
 
 /-- The cup product of a Hochschild coboundary with a cocycle is a coboundary:
-`δf ∪ g = δ(f ∪ g)` for a cocycle `g`. -/
+$`\delta f \cup g = \delta(f \cup g)` for a cocycle {lean}`g`. -/
 theorem hochschildCupProduct_mem_hochschildBimoduleCoboundaries_of_left {p q n : ℕ}
     (h : p + q = n) {f : (Fin p → A) →ₘₗ[R] A} {g : (Fin q → A) →ₘₗ[R] A}
     (hf : f ∈ hochschildBimoduleCoboundaries R A A p)
@@ -234,7 +242,7 @@ theorem hochschildCupProduct_mem_hochschildBimoduleCoboundaries_of_left {p q n :
     rw [hochschildBimoduleCoboundary_hochschildCupProduct, hg, map_zero, smul_zero, add_zero]
 
 /-- The cup product of a Hochschild cocycle with a coboundary is a coboundary:
-`f ∪ δg = (-1)ᵖ δ(f ∪ g)` for a `p`-cocycle `f`. -/
+$`f \cup \delta g = (-1)^p \delta(f \cup g)` for a {lean}`p`-cocycle {lean}`f`. -/
 theorem hochschildCupProduct_mem_hochschildBimoduleCoboundaries_of_right {p q n : ℕ}
     (h : p + q = n) {f : (Fin p → A) →ₘₗ[R] A} {g : (Fin q → A) →ₘₗ[R] A}
     (hf : f ∈ hochschildBimoduleCocycles R A A p)
@@ -264,7 +272,7 @@ open CategoryTheory HomologicalComplex
 variable (R A : Type*) [CommRing R] [Ring A] [Algebra R A]
 
 /-- The cup product on the terms of the Hochschild cochain complex, transported along the
-identifications `TauCeti.hochschildBimoduleCochainComplexXIso` of the terms with cochains. -/
+identifications {name}`TauCeti.hochschildBimoduleCochainComplexXIso` of the terms with cochains. -/
 private def cupComplex (p q n : ℕ) (h : p + q = n) :
     (hochschildBimoduleCochainComplex R A A).X p →ₗ[R]
       (hochschildBimoduleCochainComplex R A A).X q →ₗ[R]
@@ -341,15 +349,15 @@ private theorem cupComplex_oneComplex {p : ℕ}
 namespace hochschildBimoduleCohomology
 
 variable (R A) in
-/-- **The cup product on Hochschild cohomology** `HHᵖ(A, A) × HH^q(A, A) → HHⁿ(A, A)`, for
-`p + q = n`: the class of the cup product of representing cocycles
-(`TauCeti.hochschildBimoduleCohomology.cup_mk_mk`). -/
+/-- *The cup product on Hochschild cohomology* $`HH^p(A, A) \times HH^q(A, A) \to HH^n(A, A)`, for
+$`p + q = n`: the class of the cup product of representing cocycles
+({forward}`TauCeti.hochschildBimoduleCohomology.cup_mk_mk`). -/
 def cup (p q n : ℕ) (h : p + q = n) :
     hochschildBimoduleCohomology R A A p →ₗ[R] hochschildBimoduleCohomology R A A q →ₗ[R]
       hochschildBimoduleCohomology R A A n :=
   TauCeti.CochainComplex.moduleCatHomologyMap₂ (cupComplex R A) d_cupComplex p q n h
 
-/-- **The cup product on classes**: the cup product of the classes of two cocycles is the class of
+/-- *The cup product on classes*: the cup product of the classes of two cocycles is the class of
 their cup product. -/
 @[simp]
 theorem cup_mk_mk {p q n : ℕ} (h : p + q = n) (f : hochschildBimoduleCocycles R A A p)
@@ -374,7 +382,7 @@ theorem cup_mk_mk {p q n : ℕ} (h : p + q = n) (f : hochschildBimoduleCocycles 
       (n + 1) (by simp) hfg) (by rw [iCycles_moduleCatCyclesMk, cupComplex_apply]; simp)]
   exact TauCeti.CochainComplex.moduleCatHomologyMap₂_homologyπ_moduleCatCyclesMk (h := h) ..
 
-/-- **Associativity** of the cup product on Hochschild cohomology. -/
+/-- *Associativity* of the cup product on Hochschild cohomology. -/
 theorem cup_assoc {p q r m l n : ℕ} (h₁ : p + q = m) (h₂ : m + r = n) (h₃ : q + r = l)
     (h₄ : p + l = n) (α : hochschildBimoduleCohomology R A A p)
     (β : hochschildBimoduleCohomology R A A q) (γ : hochschildBimoduleCohomology R A A r) :
@@ -383,14 +391,14 @@ theorem cup_assoc {p q r m l n : ℕ} (h₁ : p + q = m) (h₂ : m + r = n) (h�
     (cupComplex_assoc h₁ h₂ h₃ h₄) α β γ
 
 variable (R A) in
-/-- The **unit class** of Hochschild cohomology: the class in `HH⁰(A, A)` of the degree-zero
-cocycle `1`, which is central. -/
+/-- The *unit class* of Hochschild cohomology: the class in $`HH^0(A, A)` of the degree-zero
+cocycle $`1`, which is central. -/
 def one : hochschildBimoduleCohomology R A A 0 :=
   ((hochschildBimoduleCochainComplex R A A).homologyπ 0).hom
     ((hochschildBimoduleCochainComplex R A A).moduleCatCyclesMk oneComplex 1 (by simp) d_oneComplex)
 
 variable (R A) in
-/-- The unit class is the class of the cocycle `1`. -/
+/-- The unit class is the class of the cocycle $`1`. -/
 theorem one_def : one R A = mk R A A 0 ⟨MultilinearMap.constOfIsEmpty (RingHom.id R)
     (fun _ : Fin 0 ↦ A) 1, (mem_hochschildBimoduleCocycles_zero_iff _).2 fun x ↦ by simp⟩ := by
   symm

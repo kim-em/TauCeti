@@ -10,6 +10,8 @@ public import TauCeti.RingTheory.Henselian.Idempotent
 public import TauCeti.RingTheory.Henselian.Quotient
 import TauCeti.RingTheory.Idempotents.Jacobson
 
+set_option doc.verso true
+
 /-!
 # Henselization along disjoint closed subsets
 
@@ -21,8 +23,8 @@ locality assumptions; the empty family and unit ideals are allowed.
 
 The proof lifts the coordinate idempotents of the Chinese remainder decomposition of the
 closed fibre, splits the henselization by those idempotents, and identifies each summand
-using the universal property. It uses Mathlib's `CompleteOrthogonalIdempotents.bijective_pi`
-and `Ideal.quotientInfRingEquivPiQuotient`, and Tau Ceti's henselization universal property
+using the universal property. It uses Mathlib's {name}`CompleteOrthogonalIdempotents.bijective_pi`
+and {name}`Ideal.quotientInfRingEquivPiQuotient`, and Tau Ceti's henselization universal property
 and unique lifting of complete orthogonal idempotents.
 
 ## References

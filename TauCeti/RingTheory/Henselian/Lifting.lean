@@ -10,6 +10,8 @@ public import Mathlib.RingTheory.Henselian
 import TauCeti.RingTheory.Henselian.Basic
 import TauCeti.RingTheory.Jacobson.Polynomial
 
+set_option doc.verso true
+
 /-!
 # Transporting simple-root lifts along ring maps
 
@@ -26,11 +28,12 @@ open Polynomial
 
 namespace TauCeti.HenselianRing
 
-/-- Transport a simple-root lift along a ring map `ι : R →+* S`, for an ideal `I` of `S` such
-that `R` is henselian along `I.comap ι`. The polynomial coefficients, the approximate root and an
-inverse of the derivative modulo `I` must lie in the image; the polynomial need not be monic, `S`
-need not be commutative or henselian, and `ι` need not be injective. The resulting root lies in
-`Set.range ι` and is unique in `Set.range ι` modulo `I`. -/
+/-- Transport a simple-root lift along a ring map {lean}`ι : R →+* S`, for an ideal {lean}`I` of
+{lean}`S` such that {lean}`R` is henselian along {lean}`I.comap ι`. The polynomial coefficients, the
+approximate root and an inverse of the derivative modulo {lean}`I` must lie in the image; the
+polynomial need not be monic, {lean}`S` need not be commutative or henselian, and {lean}`ι` need not
+be injective. The resulting root lies in {lean}`Set.range ι` and is unique in {lean}`Set.range ι`
+modulo {lean}`I`. -/
 theorem existsUnique_mem_range_isRoot_of_lifts {R S : Type*} [CommRing R] [Ring S] {ι : R →+* S}
     {I : Ideal S} [HenselianRing R (I.comap ι)] {f : S[X]} (hlift : f ∈ Polynomial.lifts ι)
     {a b : S} (hfa : f.eval a ∈ I) (hu : f.derivative.eval a * b - 1 ∈ I)

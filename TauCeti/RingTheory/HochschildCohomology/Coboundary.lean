@@ -16,81 +16,89 @@ import TauCeti.Algebra.BigOperators.AlternatingSum
 import Mathlib.Tactic.FinCases
 import TauCeti.Data.Fin.SuccAbove
 import TauCeti.Data.Fin.Tuple.Basic
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # The Hochschild coboundary with coefficients in a bimodule
 
-Let `A` be an algebra over a commutative semiring `R` and `M` an `A`-bimodule, written as a left
-`A`-module and a left `Aᵐᵒᵖ`-module whose actions commute, the right action of `x` being
-`op x • m`. A Hochschild `n`-cochain of `A` with coefficients in `M` is an `R`-multilinear map
-`ψ : Aⁿ → M`; the `0`-cochains are the constant maps, i.e. the elements of `M`. This file
-constructs the Hochschild coboundary `δ : Cⁿ(A, M) → Cⁿ⁺¹(A, M)`,
+Let $`A` be an algebra over a commutative semiring $`R` and $`M` an $`A`-bimodule, written as a left
+$`A`-module and a left $`A^{mop}`-module whose actions commute, the right action of $`x` being
+$`op x \cdot m`. A Hochschild $`n`-cochain of $`A` with coefficients in $`M` is an $`R`-multilinear
+map $`\psi : A^n \to M`; the $`0`-cochains are the constant maps, i.e. the elements of $`M`. This
+file constructs the Hochschild coboundary $`\delta : C^n(A, M) \to C^{n+1}(A, M)`,
 
-`(δψ)(a₀, …, aₙ) = a₀ ψ(a₁, …, aₙ) + ∑_{j < n} (-1)ʲ⁺¹ ψ(a₀, …, aⱼaⱼ₊₁, …, aₙ)`
-`  + (-1)ⁿ⁺¹ ψ(a₀, …, aₙ₋₁) aₙ`,
+$`(\delta\psi)(a_0, \ldots, a_n) = a_0 \psi(a_1, \ldots, a_n) + \sum_{j < n} (-1)^{j+1} \psi(a_0, \ldots, a_j a_{j+1}, \ldots, a_n)`
+$`+ (-1)^{n+1} \psi(a_0, \ldots, a_{n-1}) a_n`,
 
-as the alternating sum of its cofaces `∂ᵢ`, proves the cosimplicial identities between the
-cofaces, and deduces `δ ∘ δ = 0`. The degree-zero cocycles are the central elements of `M`, the
-coboundary of `m : M` is the inner derivation `a ↦ a m - m a`, and the degree-one cocycles are the
-derivations `A → M`. The codegeneracies `σⱼ : Cⁿ⁺¹(A, M) → Cⁿ(A, M)`, which insert the unit as the
-argument at position `j`, satisfy the remaining cosimplicial identities.
+as the alternating sum of its cofaces $`\partial_i`, proves the cosimplicial identities between the
+cofaces, and deduces $`\delta \circ \delta = 0`. The degree-zero cocycles are the central elements
+of $`M`, the coboundary of $`m : M` is the inner derivation $`a \mapsto a m - m a`, and the
+degree-one cocycles are the derivations $`A \to M`. The codegeneracies
+$`\sigma_j : C^{n+1}(A, M) \to C^n(A, M)`, which insert the unit as the argument at position $`j`,
+satisfy the remaining cosimplicial identities.
 
 The degree of a cochain here is its number of arguments. The scalar cochains of
-`TauCeti.RingTheory.CyclicCohomology.Cochain`, whose coboundary `b` closes with the cyclic face
-`(aₙ₊₁ a₀, a₁, …, aₙ)`, are instead indexed by one less than their number of arguments; they are
-the cochains with coefficients in the dual bimodule, see
-`TauCeti.RingTheory.HochschildCohomology.Dual`.
+{module}`TauCeti.RingTheory.CyclicCohomology.Cochain`, whose coboundary $`b` closes with the cyclic
+face $`(a_{n+1} a_0, a_1, \ldots, a_n)`, are instead indexed by one less than their number of
+arguments; they are the cochains with coefficients in the dual bimodule, see
+{module -checked}`TauCeti.RingTheory.HochschildCohomology.Dual`.
 
 ## Main definitions
 
-* `TauCeti.hochschildBimoduleCofaceFun`: the coface formulas on plain functions of tuples, for any
-  left and right actions of `A`.
-* `TauCeti.hochschildBimoduleCoface`: the cofaces `∂ᵢ`.
-* `TauCeti.hochschildBimoduleCoboundary`: the Hochschild coboundary `δ = ∑ᵢ (-1)ⁱ ∂ᵢ`.
-* `TauCeti.hochschildBimoduleCodegeneracy`: the codegeneracies `σⱼ`, inserting the unit as an
-  argument.
+* {forward}`TauCeti.hochschildBimoduleCofaceFun`: the coface formulas on plain functions of tuples,
+  for any left and right actions of $`A`.
+* {forward}`TauCeti.hochschildBimoduleCoface`: the cofaces $`\partial_i`.
+* {forward}`TauCeti.hochschildBimoduleCoboundary`: the Hochschild coboundary
+  $`\delta = \sum_i (-1)^i \partial_i`.
+* {forward}`TauCeti.hochschildBimoduleCodegeneracy`: the codegeneracies $`\sigma_j`, inserting the
+  unit as an argument.
 
 ## Main results
 
-* `TauCeti.hochschildBimoduleCofaceFun_hochschildBimoduleCofaceFun`: the cosimplicial identities
-  for the coface formulas, from the associativity and commutation laws of the actions; they give
-  both the algebraic cosimplicial identities here and the bounded ones of
-  `ContinuousLinearMap.hochschildBimoduleCoface_hochschildBimoduleCoface`.
-* `TauCeti.hochschildBimoduleCofaceFun_castSucc_insertNth_succ`,
-  `TauCeti.hochschildBimoduleCofaceFun_succ_insertNth_castSucc`,
-  `TauCeti.hochschildBimoduleCofaceFun_castSucc_of_apply_eq_one` and
-  `TauCeti.hochschildBimoduleCofaceFun_succ_of_apply_eq_one`: the coface formulas commute with
-  inserting an entry away from the entries they act on, and on a tuple with a unit entry the two
-  cofaces next to it remove that entry. These are the identities between cofaces and
+* {forward}`TauCeti.hochschildBimoduleCofaceFun_hochschildBimoduleCofaceFun`: the cosimplicial
+  identities for the coface formulas, from the associativity and commutation laws of the actions;
+  they give both the algebraic cosimplicial identities here and the bounded ones of
+  {name (scope := "TauCeti.Analysis.Normed.Algebra.HochschildCohomology.Coboundary")}`TauCeti.ContinuousLinearMap.hochschildBimoduleCoface_hochschildBimoduleCoface`.
+* {forward}`TauCeti.hochschildBimoduleCofaceFun_castSucc_insertNth_succ`,
+  {forward}`TauCeti.hochschildBimoduleCofaceFun_succ_insertNth_castSucc`,
+  {forward}`TauCeti.hochschildBimoduleCofaceFun_castSucc_of_apply_eq_one` and
+  {forward}`TauCeti.hochschildBimoduleCofaceFun_succ_of_apply_eq_one`: the coface formulas commute
+  with inserting an entry away from the entries they act on, and on a tuple with a unit entry the
+  two cofaces next to it remove that entry. These are the identities between cofaces and
   codegeneracies, and transposed, between faces and degeneracies of the Hochschild chains of
-  `TauCeti.RingTheory.HochschildHomology.Basic`.
-* `TauCeti.comp_hochschildBimoduleCofaceFun`: the coface formulas commute with maps intertwining
-  the actions.
-* `TauCeti.hochschildBimoduleCoface_hochschildBimoduleCoface`: the cosimplicial identities
-  `∂_{j+1} ∘ ∂ᵢ = ∂ᵢ ∘ ∂_j` for `i ≤ j`.
-* `TauCeti.hochschildBimoduleCodegeneracy_comp_hochschildBimoduleCodegeneracy` and the four
-  lemmas `TauCeti.hochschildBimoduleCodegeneracy_comp_hochschildBimoduleCoface_*`: the
+  {module -checked}`TauCeti.RingTheory.HochschildHomology.Basic`.
+* {forward}`TauCeti.comp_hochschildBimoduleCofaceFun`: the coface formulas commute with maps
+  intertwining the actions.
+* {forward}`TauCeti.hochschildBimoduleCoface_hochschildBimoduleCoface`: the cosimplicial identities
+  $`\partial_{j+1} \circ \partial_i = \partial_i \circ \partial_j` for $`i \le j`.
+* {forward}`TauCeti.hochschildBimoduleCodegeneracy_comp_hochschildBimoduleCodegeneracy` and the four
+  lemmas {lit}`TauCeti.hochschildBimoduleCodegeneracy_comp_hochschildBimoduleCoface_*`: the
   cosimplicial identities involving the codegeneracies. With the identities between cofaces they
-  make the cochains a cosimplicial module, `TauCeti.hochschildBimoduleCosimplicial`.
-* `TauCeti.hochschildBimoduleCoface_castSucc_apply_eq_succ_apply_of_apply_eq_one`: on a tuple
-  with `aⱼ = 1`, the cofaces `∂ⱼ` and `∂ⱼ₊₁` agree.
-* `TauCeti.hochschildBimoduleCoboundary_hochschildBimoduleCoboundary`: `δ (δ ψ) = 0`.
-* `TauCeti.hochschildBimoduleCoboundary_apply_eq_add_sum_add`: the explicit formula for `δ`, and
-  `TauCeti.hochschildBimoduleCoboundary_three_apply` in degree three.
-* `TauCeti.hochschildBimoduleCoboundary_constOfIsEmpty_eq_zero_iff`: the degree-zero cocycles
-  are the central elements.
-* `TauCeti.hochschildBimoduleCoboundary_ofSubsingleton_eq_zero_iff`: the degree-one cocycles
-  are the derivations.
-* `TauCeti.BimoduleDerivation.hochschildBimoduleCoboundary_ofSubsingleton_eq_zero`: a
-  `TauCeti.BimoduleDerivation` is a degree-one cocycle.
-* `TauCeti.hochschildBimoduleCoboundary_two_apply`: the explicit formula for `δ` in degree two.
-* `TauCeti.hochschildBimoduleCoboundary_eq_zero_of_update_mul`: with coefficients in a symmetric
-  bimodule, a cochain satisfying the Leibniz rule in each argument is a cocycle.
+  make the cochains a cosimplicial module,
+  {name (scope := "TauCeti.RingTheory.HochschildCohomology.Bimodule")}`TauCeti.hochschildBimoduleCosimplicial`.
+* {forward}`TauCeti.hochschildBimoduleCoface_castSucc_apply_eq_succ_apply_of_apply_eq_one`: on a
+  tuple with $`a_j = 1`, the cofaces $`\partial_j` and $`\partial_{j+1}` agree.
+* {forward}`TauCeti.hochschildBimoduleCoboundary_hochschildBimoduleCoboundary`:
+  $`\delta(\delta(\psi)) = 0`.
+* {forward}`TauCeti.hochschildBimoduleCoboundary_apply_eq_add_sum_add`: the explicit formula for
+  $`\delta`, and {forward}`TauCeti.hochschildBimoduleCoboundary_three_apply` in degree three.
+* {forward}`TauCeti.hochschildBimoduleCoboundary_constOfIsEmpty_eq_zero_iff`: the degree-zero
+  cocycles are the central elements.
+* {forward}`TauCeti.hochschildBimoduleCoboundary_ofSubsingleton_eq_zero_iff`: the degree-one
+  cocycles are the derivations.
+* {forward}`TauCeti.BimoduleDerivation.hochschildBimoduleCoboundary_ofSubsingleton_eq_zero`: a
+  {name}`TauCeti.BimoduleDerivation` is a degree-one cocycle.
+* {forward}`TauCeti.hochschildBimoduleCoboundary_two_apply`: the explicit formula for $`\delta` in
+  degree two.
+* {forward}`TauCeti.hochschildBimoduleCoboundary_eq_zero_of_update_mul`: with coefficients in a
+  symmetric bimodule, a cochain satisfying the Leibniz rule in each argument is a cocycle.
 
 ## References
 
-* G. Hochschild, *On the cohomology groups of an associative algebra*, Ann. of Math. 46 (1945).
-* J.-L. Loday, *Cyclic Homology*, §1.5.
+* G. Hochschild, _On the cohomology groups of an associative algebra_, Ann. of Math. 46 (1945).
+* J.-L. Loday, _Cyclic Homology_, §1.5.
 -/
 
 public section
@@ -103,11 +111,13 @@ section Tuple
 
 variable {A M : Type*} [Semigroup A] {n : ℕ}
 
-/-- The `i`-th Hochschild coface of a function `f` of `n` entries of `A`, valued in a type `M` with
-a left action `l` and a right action `r` of `A`: the zeroth coface is `l (a 0) (f (a₁, …, aₙ))`,
-the last coface is `r aₙ (f (a₀, …, aₙ₋₁))`, and the others multiply two adjacent entries. This
-is the formula shared by `TauCeti.hochschildBimoduleCoface` and its bounded analogue
-`ContinuousLinearMap.hochschildBimoduleCoface`; it needs no linear structure on `M`. -/
+/-- The {lean}`i`-th Hochschild coface of a function {lean}`f` of {lean}`n` entries of {lean}`A`,
+valued in a type {lean}`M` with a left action {lean}`l` and a right action {lean}`r` of {lean}`A`:
+the zeroth coface is $`l (a 0) (f (a_1, \ldots, a_n))`, the last coface is
+$`r a_n (f (a_0, \ldots, a_{n-1}))`, and the others multiply two adjacent entries. This is the
+formula shared by {forward}`TauCeti.hochschildBimoduleCoface` and its bounded analogue
+{name (scope := "TauCeti.Analysis.Normed.Algebra.HochschildCohomology.Coboundary")}`TauCeti.ContinuousLinearMap.hochschildBimoduleCoface`;
+it needs no linear structure on {lean}`M`. -/
 def hochschildBimoduleCofaceFun (l r : A → M → M) (f : (Fin n → A) → M) (i : Fin (n + 2))
     (a : Fin (n + 1) → A) : M :=
   Fin.cases (l (a 0) (f (Fin.tail a)))
@@ -136,16 +146,17 @@ theorem hochschildBimoduleCofaceFun_castSucc_succ (j : Fin n) :
       f (Fin.contractNth j.castSucc (· * ·) a) := by
   rw [hochschildBimoduleCofaceFun, Fin.cases_succ, Fin.lastCases_castSucc]
 
-/-- The inner cofaces multiply two adjacent entries, with the index written as `j.succ.castSucc`
-rather than `j.castSucc.succ`. -/
+/-- The inner cofaces multiply two adjacent entries, with the index written as
+{lean}`j.succ.castSucc` rather than {lean}`j.castSucc.succ`. -/
 theorem hochschildBimoduleCofaceFun_succ_castSucc (j : Fin n) :
     hochschildBimoduleCofaceFun l r f j.succ.castSucc a =
       f (Fin.contractNth j.castSucc (· * ·) a) := by
   rw [← Fin.succ_castSucc, hochschildBimoduleCofaceFun_castSucc_succ]
 
 variable {l r} in
-/-- The cosimplicial identity of `hochschildBimoduleCofaceFun_hochschildBimoduleCofaceFun` for
-`i = 0`, which only needs `l (a * b) = l a ∘ l b` and `l a ∘ r b = r b ∘ l a`. -/
+/-- The cosimplicial identity of {forward}`hochschildBimoduleCofaceFun_hochschildBimoduleCofaceFun`
+for $`i = 0`, which only needs $`l(a \cdot b) = l(a) \circ l(b)` and
+$`l a \circ r b = r b \circ l a`. -/
 private theorem cofaceFun_cofaceFun_zero
     (hl : ∀ a b x, l (a * b) x = l a (l b x)) (hlr : ∀ a b x, l a (r b x) = r b (l a x))
     (j : Fin (n + 2)) :
@@ -177,9 +188,10 @@ private theorem cofaceFun_cofaceFun_zero
         ← Fin.succ_castSucc, Fin.tail_contractNth_succ]
 
 variable {l r} in
-/-- The cosimplicial identity `∂_{j+1} ∘ ∂ᵢ = ∂ᵢ ∘ ∂_j` for `i ≤ j` between the coface formulas,
-for actions `l` and `r` satisfying `l (a * b) = l a ∘ l b`, `r (a * b) = r b ∘ r a` and
-`l a ∘ r b = r b ∘ l a`. -/
+/-- The cosimplicial identity $`\partial_{j+1} \circ \partial_i = \partial_i \circ \partial_j` for
+$`i \le j` between the coface formulas, for actions {lean}`l` and {lean}`r` satisfying
+$`l(a \cdot b) = l(a) \circ l(b)`, $`r(a \cdot b) = r(b) \circ r(a)` and
+$`l a \circ r b = r b \circ l a`. -/
 theorem hochschildBimoduleCofaceFun_hochschildBimoduleCofaceFun
     (hl : ∀ a b x, l (a * b) x = l a (l b x)) (hr : ∀ a b x, r (a * b) x = r b (r a x))
     (hlr : ∀ a b x, l a (r b x) = r b (l a x)) {i j : Fin (n + 2)} (hij : i ≤ j) :
@@ -242,9 +254,10 @@ theorem comp_hochschildBimoduleCofaceFun {N : Type*} {l r : A → M → M} {l' r
     | cast j => simp
 
 variable {l r} in
-/-- Inserting an entry after the entries that the coface `∂ᵢ` acts on commutes with `∂ᵢ`. This is
-the identity `σ_{j+1} ∘ ∂ᵢ = ∂ᵢ ∘ σ_j` for `i ≤ j` between cofaces and codegeneracies, the
-codegeneracy `σ_j` precomposing with the insertion of `x` at position `j`. -/
+/-- Inserting an entry after the entries that the coface $`\partial_i` acts on commutes with
+$`\partial_i`. This is the identity $`\sigma_{j+1} \circ \partial_i = \partial_i \circ \sigma_j` for
+$`i \le j` between cofaces and codegeneracies, the codegeneracy $`\sigma_j` precomposing with the
+insertion of {lean}`x` at position {lean}`j`. -/
 theorem hochschildBimoduleCofaceFun_castSucc_insertNth_succ (f : (Fin (n + 1) → A) → M) (x : A)
     {i : Fin (n + 2)} {j : Fin (n + 1)} (hij : i ≤ j.castSucc) (a : Fin (n + 1) → A) :
     hochschildBimoduleCofaceFun l r f i.castSucc (j.succ.insertNth x a) =
@@ -264,9 +277,11 @@ theorem hochschildBimoduleCofaceFun_castSucc_insertNth_succ (f : (Fin (n + 1) �
           simpa [Fin.le_def, Nat.succ_le_iff] using hij))]
 
 variable {l r} in
-/-- Inserting an entry before the entries that the coface `∂ᵢ` acts on commutes with `∂ᵢ`, up to
-the shift of `i`. This is the identity `σ_j ∘ ∂ᵢ₊₁ = ∂ᵢ ∘ σ_j` for `j < i` between cofaces and
-codegeneracies, the codegeneracy `σ_j` precomposing with the insertion of `x` at position `j`. -/
+/-- Inserting an entry before the entries that the coface $`\partial_i` acts on commutes with
+$`\partial_i`, up to the shift of {lean}`i`. This is the identity
+$`\sigma_j \circ \partial_{i+1} = \partial_i \circ \sigma_j` for $`j < i` between cofaces and
+codegeneracies, the codegeneracy $`\sigma_j` precomposing with the insertion of {lean}`x` at
+position {lean}`j`. -/
 theorem hochschildBimoduleCofaceFun_succ_insertNth_castSucc (f : (Fin (n + 1) → A) → M) (x : A)
     {i : Fin (n + 2)} {j : Fin (n + 1)} (hji : j.castSucc < i) (a : Fin (n + 1) → A) :
     hochschildBimoduleCofaceFun l r f i.succ (j.castSucc.insertNth x a) =
@@ -291,8 +306,8 @@ section TupleUnit
 
 variable {A M : Type*} [Monoid A] {n : ℕ} {l r : A → M → M} (f : (Fin n → A) → M)
 
-/-- If the left action of `1` is trivial, then on a tuple with `aⱼ = 1` the coface `∂ⱼ` evaluates
-`f` on the tuple with `aⱼ` removed. -/
+/-- If the left action of $`1` is trivial, then on a tuple with $`a_j = 1` the coface $`\partial_j`
+evaluates {lean}`f` on the tuple with $`a_j` removed. -/
 theorem hochschildBimoduleCofaceFun_castSucc_of_apply_eq_one (hl : ∀ x, l 1 x = x)
     {a : Fin (n + 1) → A} {j : Fin (n + 1)} (hj : a j = 1) :
     hochschildBimoduleCofaceFun l r f j.castSucc a = f (Fin.removeNth j a) := by
@@ -305,8 +320,8 @@ theorem hochschildBimoduleCofaceFun_castSucc_of_apply_eq_one (hl : ∀ x, l 1 x 
       rw [← Fin.succ_castSucc, hochschildBimoduleCofaceFun_castSucc_succ,
         Fin.contractNth_castSucc_eq_removeNth_succ_of_apply_succ_eq_one hj]
 
-/-- If the right action of `1` is trivial, then on a tuple with `aⱼ = 1` the coface `∂ⱼ₊₁`
-evaluates `f` on the tuple with `aⱼ` removed. -/
+/-- If the right action of $`1` is trivial, then on a tuple with $`a_j = 1` the coface
+$`\partial_{j+1}` evaluates {lean}`f` on the tuple with $`a_j` removed. -/
 theorem hochschildBimoduleCofaceFun_succ_of_apply_eq_one (hr : ∀ x, r 1 x = x)
     {a : Fin (n + 1) → A} {j : Fin (n + 1)} (hj : a j = 1) :
     hochschildBimoduleCofaceFun l r f j.succ a = f (Fin.removeNth j a) := by
@@ -327,13 +342,14 @@ variable (R A M : Type*) [CommSemiring R] [Semiring A] [Algebra R A] [AddCommGro
   [Module R M] [Module A M] [Module Aᵐᵒᵖ M] [IsScalarTower R A M] [IsScalarTower R Aᵐᵒᵖ M]
   {n : ℕ}
 
-/-- The zeroth coface `(∂₀ψ)(a₀, …, aₙ) = a₀ • ψ(a₁, …, aₙ)`. -/
+/-- The zeroth coface $`(\partial_0\psi)(a_0, \ldots, a_n) = a_0 \cdot \psi(a_1, \ldots, a_n)`. -/
 private def leftCoface :
     ((Fin n → A) →ₘₗ[R] M) →ₗ[R] ((Fin (n + 1) → A) →ₘₗ[R] M) :=
   (multilinearCurryFirstEquiv (RingHom.id R) (fun _ : Fin (n + 1) ↦ A) M).symm.toLinearMap ∘ₗ
     LinearMap.compMultilinearMapₗ R (Algebra.lsmul R R M).toLinearMap.flip
 
-/-- The last coface `(∂ₙ₊₁ψ)(a₀, …, aₙ) = ψ(a₀, …, aₙ₋₁) • aₙ`. -/
+/-- The last coface
+$`(\partial_{n+1}\psi)(a_0, \ldots, a_n) = \psi(a_0, \ldots, a_{n-1}) \cdot a_n`. -/
 private def rightCoface :
     ((Fin n → A) →ₘₗ[R] M) →ₗ[R] ((Fin (n + 1) → A) →ₘₗ[R] M) :=
   (multilinearCurryRightEquiv (RingHom.id R) (fun _ : Fin (n + 1) ↦ A) M).symm.toLinearMap ∘ₗ
@@ -346,10 +362,10 @@ private def innerCoface : ∀ {n : ℕ}, Fin n →
   | 0, j => j.elim0
   | _ + 1, j => hochschildCoface R A M j.castSucc
 
-/-- The `i`-th coface of a cochain with coefficients in a bimodule, sending a multilinear map
-`ψ` in `n` arguments to a multilinear map in `n + 1` arguments: the zeroth coface multiplies by
-the first entry on the left, the last coface multiplies by the last entry on the right, and the
-others multiply two adjacent entries. -/
+/-- The {lean}`i`-th coface of a cochain with coefficients in a bimodule, sending a multilinear map
+$`\psi` in {lean}`n` arguments to a multilinear map in $`n + 1` arguments: the zeroth coface
+multiplies by the first entry on the left, the last coface multiplies by the last entry on the
+right, and the others multiply two adjacent entries. -/
 def hochschildBimoduleCoface (i : Fin (n + 2)) :
     ((Fin n → A) →ₘₗ[R] M) →ₗ[R] ((Fin (n + 1) → A) →ₘₗ[R] M) :=
   Fin.cases (leftCoface R A M) (Fin.lastCases (rightCoface R A M) (innerCoface R A M)) i
@@ -382,15 +398,15 @@ theorem hochschildBimoduleCoface_castSucc_succ_apply (j : Fin n)
   | zero => exact j.elim0
   | succ n => simp [hochschildBimoduleCoface, innerCoface]
 
-/-- The inner cofaces multiply two adjacent entries, with the index written as `j.succ.castSucc`
-rather than `j.castSucc.succ`. -/
+/-- The inner cofaces multiply two adjacent entries, with the index written as
+{lean}`j.succ.castSucc` rather than {lean}`j.castSucc.succ`. -/
 theorem hochschildBimoduleCoface_succ_castSucc_apply (j : Fin n)
     (ψ : ((Fin n → A) →ₘₗ[R] M)) (a : Fin (n + 1) → A) :
     hochschildBimoduleCoface R A M j.succ.castSucc ψ a =
       ψ (Fin.contractNth j.castSucc (· * ·) a) := by
   rw [← Fin.succ_castSucc, hochschildBimoduleCoface_castSucc_succ_apply]
 
-/-- The cofaces evaluate by the coface formulas `TauCeti.hochschildBimoduleCofaceFun`. -/
+/-- The cofaces evaluate by the coface formulas {name}`TauCeti.hochschildBimoduleCofaceFun`. -/
 private theorem coe_hochschildBimoduleCoface (i : Fin (n + 2))
     (ψ : ((Fin n → A) →ₘₗ[R] M)) :
     ⇑(hochschildBimoduleCoface R A M i ψ) =
@@ -405,8 +421,8 @@ private theorem coe_hochschildBimoduleCoface (i : Fin (n + 2))
     | cast j =>
       rw [hochschildBimoduleCoface_castSucc_succ_apply, hochschildBimoduleCofaceFun_castSucc_succ]
 
-/-- On a tuple with `aⱼ = 1`, the cofaces `∂ⱼ` and `∂ⱼ₊₁` agree: both evaluate the cochain on the
-tuple with `aⱼ` removed. -/
+/-- On a tuple with $`a_j = 1`, the cofaces $`\partial_j` and $`\partial_{j+1}` agree: both evaluate
+the cochain on the tuple with $`a_j` removed. -/
 theorem hochschildBimoduleCoface_castSucc_apply_eq_succ_apply_of_apply_eq_one
     (ψ : (Fin n → A) →ₘₗ[R] M) {a : Fin (n + 1) → A} {j : Fin (n + 1)} (hj : a j = 1) :
     hochschildBimoduleCoface R A M j.castSucc ψ a = hochschildBimoduleCoface R A M j.succ ψ a := by
@@ -414,7 +430,8 @@ theorem hochschildBimoduleCoface_castSucc_apply_eq_succ_apply_of_apply_eq_one
     hochschildBimoduleCofaceFun_castSucc_of_apply_eq_one _ (one_smul A) hj,
     hochschildBimoduleCofaceFun_succ_of_apply_eq_one _ (fun m ↦ by rw [op_one, one_smul]) hj]
 
-/-- The cosimplicial identity `∂_{j+1} ∘ ∂ᵢ = ∂ᵢ ∘ ∂_j` for `i ≤ j`. -/
+/-- The cosimplicial identity $`\partial_{j+1} \circ \partial_i = \partial_i \circ \partial_j` for
+$`i \le j`. -/
 theorem hochschildBimoduleCoface_hochschildBimoduleCoface [SMulCommClass A Aᵐᵒᵖ M]
     {i j : Fin (n + 2)} (hij : i ≤ j) (ψ : ((Fin n → A) →ₘₗ[R] M)) :
     hochschildBimoduleCoface R A M j.succ (hochschildBimoduleCoface R A M i ψ) =
@@ -424,8 +441,8 @@ theorem hochschildBimoduleCoface_hochschildBimoduleCoface [SMulCommClass A Aᵐ�
     exact hochschildBimoduleCofaceFun_hochschildBimoduleCofaceFun _ mul_smul
       (fun a b m ↦ by rw [op_mul, mul_smul]) (fun _ _ _ ↦ smul_comm _ _ _) hij
 
-/-- The cosimplicial identity `∂_{j+1} ∘ ∂ᵢ = ∂ᵢ ∘ ∂_j` for `i ≤ j`, as a composite of linear
-maps. -/
+/-- The cosimplicial identity $`\partial_{j+1} \circ \partial_i = \partial_i \circ \partial_j` for
+$`i \le j`, as a composite of linear maps. -/
 theorem hochschildBimoduleCoface_comp_hochschildBimoduleCoface [SMulCommClass A Aᵐᵒᵖ M]
     {i j : Fin (n + 2)} (hij : i ≤ j) :
     hochschildBimoduleCoface R A M j.succ ∘ₗ hochschildBimoduleCoface R A M i =
@@ -439,29 +456,32 @@ section Codegeneracy
 variable (R A M : Type*) [CommSemiring R] [Semiring A] [Module R A] [AddCommMonoid M]
   [Module R M] {n : ℕ}
 
-/-- The `j`-th codegeneracy `σⱼ : Cⁿ⁺¹(A, M) → Cⁿ(A, M)` of the Hochschild cochains, inserting the
-unit as the argument at position `j`:
-`(σⱼψ)(a₀, …, aₙ₋₁) = ψ(a₀, …, aⱼ₋₁, 1, aⱼ, …, aₙ₋₁)`. -/
+/-- The {lean}`j`-th codegeneracy $`\sigma_j : C^{n+1}(A, M) \to C^n(A, M)` of the Hochschild
+cochains, inserting the unit as the argument at position {lean}`j`:
+$`(\sigma_j\psi)(a_0, \ldots, a_{n-1}) = \psi(a_0, \ldots, a_{j-1}, 1, a_j, \ldots, a_{n-1})`. -/
 def hochschildBimoduleCodegeneracy (n : ℕ) (j : Fin (n + 1)) :
     ((Fin (n + 1) → A) →ₘₗ[R] M) →ₗ[R] ((Fin n → A) →ₘₗ[R] M) :=
   MultilinearMap.compInsertNthLinearMap R j (1 : A)
 
 variable {R A M}
 
-/-- The codegeneracy `σⱼ` evaluates the cochain with the unit inserted at position `j`. -/
+/-- The codegeneracy $`\sigma_j` evaluates the cochain with the unit inserted at position {lean}`j`.
+-/
 @[simp]
 theorem hochschildBimoduleCodegeneracy_apply (j : Fin (n + 1)) (ψ : (Fin (n + 1) → A) →ₘₗ[R] M)
     (a : Fin n → A) :
     hochschildBimoduleCodegeneracy R A M n j ψ a = ψ (j.insertNth (α := fun _ ↦ A) 1 a) := by
   simp [hochschildBimoduleCodegeneracy]
 
-/-- The codegeneracy `σⱼ` precomposes the cochain with the insertion of the unit at position `j`. -/
+/-- The codegeneracy $`\sigma_j` precomposes the cochain with the insertion of the unit at position
+{lean}`j`. -/
 theorem coe_hochschildBimoduleCodegeneracy (j : Fin (n + 1)) (ψ : (Fin (n + 1) → A) →ₘₗ[R] M) :
     ⇑(hochschildBimoduleCodegeneracy R A M n j ψ) =
       fun a ↦ ψ (j.insertNth (α := fun _ ↦ A) 1 a) :=
   funext (hochschildBimoduleCodegeneracy_apply j ψ)
 
-/-- The cosimplicial identity `σ_j ∘ σ_i = σ_i ∘ σ_{j+1}` for `i ≤ j` between codegeneracies. -/
+/-- The cosimplicial identity $`\sigma_j \circ \sigma_i = \sigma_i \circ \sigma_{j+1}` for
+$`i \le j` between codegeneracies. -/
 theorem hochschildBimoduleCodegeneracy_comp_hochschildBimoduleCodegeneracy {i j : Fin (n + 1)}
     (hij : i ≤ j) :
     hochschildBimoduleCodegeneracy R A M n j ∘ₗ
@@ -482,8 +502,8 @@ variable {R A M : Type*} [CommSemiring R] [Semiring A] [Algebra R A] [AddCommGro
   [Module R M] [Module A M] [Module Aᵐᵒᵖ M] [IsScalarTower R A M] [IsScalarTower R Aᵐᵒᵖ M]
   {n : ℕ}
 
-/-- The cosimplicial identity `σ_{j+1} ∘ ∂ᵢ = ∂ᵢ ∘ σ_j` for `i ≤ j` between cofaces and
-codegeneracies. -/
+/-- The cosimplicial identity $`\sigma_{j+1} \circ \partial_i = \partial_i \circ \sigma_j` for
+$`i \le j` between cofaces and codegeneracies. -/
 theorem hochschildBimoduleCodegeneracy_comp_hochschildBimoduleCoface_of_le {i : Fin (n + 2)}
     {j : Fin (n + 1)} (hij : i ≤ j.castSucc) :
     hochschildBimoduleCodegeneracy R A M (n + 1) j.succ ∘ₗ
@@ -495,7 +515,8 @@ theorem hochschildBimoduleCodegeneracy_comp_hochschildBimoduleCoface_of_le {i : 
     coe_hochschildBimoduleCodegeneracy]
   exact hochschildBimoduleCofaceFun_castSucc_insertNth_succ _ _ hij a
 
-/-- The cosimplicial identity `σ_j ∘ ∂_j = id` between cofaces and codegeneracies. -/
+/-- The cosimplicial identity $`\sigma_j \circ \partial_j = \operatorname{id}` between cofaces and
+codegeneracies. -/
 theorem hochschildBimoduleCodegeneracy_comp_hochschildBimoduleCoface_castSucc (j : Fin (n + 1)) :
     hochschildBimoduleCodegeneracy R A M n j ∘ₗ hochschildBimoduleCoface R A M j.castSucc =
       LinearMap.id := by
@@ -504,7 +525,8 @@ theorem hochschildBimoduleCodegeneracy_comp_hochschildBimoduleCoface_castSucc (j
     hochschildBimoduleCofaceFun_castSucc_of_apply_eq_one _ (one_smul A)
       (Fin.insertNth_apply_same _ _ _), Fin.removeNth_insertNth, LinearMap.id_apply]
 
-/-- The cosimplicial identity `σ_j ∘ ∂_{j+1} = id` between cofaces and codegeneracies. -/
+/-- The cosimplicial identity $`\sigma_j \circ \partial_{j+1} = \operatorname{id}` between cofaces
+and codegeneracies. -/
 theorem hochschildBimoduleCodegeneracy_comp_hochschildBimoduleCoface_succ (j : Fin (n + 1)) :
     hochschildBimoduleCodegeneracy R A M n j ∘ₗ hochschildBimoduleCoface R A M j.succ =
       LinearMap.id := by
@@ -513,8 +535,8 @@ theorem hochschildBimoduleCodegeneracy_comp_hochschildBimoduleCoface_succ (j : F
     hochschildBimoduleCofaceFun_succ_of_apply_eq_one _ (fun m ↦ by rw [op_one, one_smul])
       (Fin.insertNth_apply_same _ _ _), Fin.removeNth_insertNth, LinearMap.id_apply]
 
-/-- The cosimplicial identity `σ_j ∘ ∂ᵢ₊₁ = ∂ᵢ ∘ σ_j` for `j < i` between cofaces and
-codegeneracies. -/
+/-- The cosimplicial identity $`\sigma_j \circ \partial_{i+1} = \partial_i \circ \sigma_j` for
+$`j < i` between cofaces and codegeneracies. -/
 theorem hochschildBimoduleCodegeneracy_comp_hochschildBimoduleCoface_of_gt {i : Fin (n + 2)}
     {j : Fin (n + 1)} (hji : j.castSucc < i) :
     hochschildBimoduleCodegeneracy R A M (n + 1) j.castSucc ∘ₗ
@@ -533,11 +555,11 @@ section Coboundary
 variable (R A M : Type*) [CommSemiring R] [Semiring A] [Algebra R A] [AddCommGroup M]
   [Module R M] [Module A M] [Module Aᵐᵒᵖ M] [IsScalarTower R A M] [IsScalarTower R Aᵐᵒᵖ M]
 
-/-- The Hochschild coboundary `δ` on cochains with coefficients in a bimodule `M`, the alternating
-sum `∑ᵢ (-1)ⁱ ∂ᵢ` of the cofaces. Explicitly
-(`hochschildBimoduleCoboundary_apply_eq_add_sum_add`),
-`(δψ)(a₀, …, aₙ) = a₀ ψ(a₁, …, aₙ) + ∑_{j < n} (-1)ʲ⁺¹ ψ(a₀, …, aⱼaⱼ₊₁, …, aₙ)
-  + (-1)ⁿ⁺¹ ψ(a₀, …, aₙ₋₁) aₙ`. -/
+/-- The Hochschild coboundary $`\delta` on cochains with coefficients in a bimodule {lean}`M`, the
+alternating sum $`\sum_i (-1)^i \partial_i` of the cofaces. Explicitly
+({forward}`hochschildBimoduleCoboundary_apply_eq_add_sum_add`),
+$`(\delta\psi)(a_0, \ldots, a_n) = a_0 \psi(a_1, \ldots, a_n) + \sum_{j < n} (-1)^{j+1} \psi(a_0, \ldots, a_j a_{j+1}, \ldots, a_n) + (-1)^{n+1} \psi(a_0, \ldots, a_{n-1}) a_n`.
+-/
 def hochschildBimoduleCoboundary (n : ℕ) :
     ((Fin n → A) →ₘₗ[R] M) →ₗ[R] ((Fin (n + 1) → A) →ₘₗ[R] M) :=
   ∑ i : Fin (n + 2), (-1 : ℤ) ^ (i : ℕ) • hochschildBimoduleCoface R A M i
@@ -568,8 +590,9 @@ theorem hochschildBimoduleCoboundary_apply_eq_add_sum_add
   rw [hochschildBimoduleCoboundary_apply, Fin.sum_univ_succ, Fin.sum_univ_castSucc]
   simp [add_assoc]
 
-/-- The coboundary of a degree-three cochain `χ`: `(δχ)(a, b, c, d)` is
-`a • χ(b, c, d) - χ(a b, c, d) + χ(a, b c, d) - χ(a, b, c d) + χ(a, b, c) • d`. -/
+/-- The coboundary of a degree-three cochain {lean}`χ`: $`(\delta\chi)(a, b, c, d)` is
+$`a \cdot \chi(b, c, d) - \chi(a b, c, d) + \chi(a, b c, d) - \chi(a, b, c d) + \chi(a, b, c) \cdot d`.
+-/
 theorem hochschildBimoduleCoboundary_three_apply (χ : (Fin 3 → A) →ₘₗ[R] M) (a b c d : A) :
     hochschildBimoduleCoboundary R A M 3 χ ![a, b, c, d] =
       a • χ ![b, c, d] - χ ![a * b, c, d] + χ ![a, b * c, d] - χ ![a, b, c * d] +
@@ -611,8 +634,8 @@ theorem hochschildBimoduleCoboundary_comp_hochschildBimoduleCoboundary [SMulComm
     hochschildBimoduleCoboundary R A M (n + 1) ∘ₗ hochschildBimoduleCoboundary R A M n = 0 :=
   LinearMap.ext hochschildBimoduleCoboundary_hochschildBimoduleCoboundary
 
-/-- The coboundary of the degree-zero cochain with value `m` is the inner derivation
-`a ↦ a • m - m • a`. -/
+/-- The coboundary of the degree-zero cochain with value {lean}`m` is the inner derivation
+$`a \mapsto a \cdot m - m \cdot a`. -/
 theorem hochschildBimoduleCoboundary_constOfIsEmpty (m : M) (a : Fin 1 → A) :
     hochschildBimoduleCoboundary R A M 0 (MultilinearMap.constOfIsEmpty (RingHom.id R) _ m) a =
       a 0 • m - op (a 0) • m := by
@@ -631,8 +654,8 @@ theorem hochschildBimoduleCoboundary_constOfIsEmpty_eq_zero_iff (m : M) :
   · ext a
     rw [hochschildBimoduleCoboundary_constOfIsEmpty, h, sub_self, zero_apply]
 
-/-- The coboundary of a degree-one cochain `f`:
-`(δf)(a₀, a₁) = a₀ • f a₁ - f (a₀ a₁) + f a₀ • a₁`. -/
+/-- The coboundary of a degree-one cochain {lean}`f`:
+$`(\delta f)(a_0, a_1) = a_0 \cdot f(a_1) - f(a_0 a_1) + f(a_0) \cdot a_1`. -/
 theorem hochschildBimoduleCoboundary_ofSubsingleton (f : A →ₗ[R] M) (a : Fin 2 → A) :
     hochschildBimoduleCoboundary R A M 1 (MultilinearMap.ofSubsingleton (RingHom.id R) A M 0 f) a =
       a 0 • f (a 1) - f (a 0 * a 1) + op (a 1) • f (a 0) := by
@@ -642,8 +665,8 @@ theorem hochschildBimoduleCoboundary_ofSubsingleton (f : A →ₗ[R] M) (a : Fin
   simp [sub_eq_add_neg]
 
 /-- A degree-one cochain is a cocycle exactly when it satisfies the Leibniz rule
-`f (x y) = x • f y + f x • y`, i.e. when it is a derivation into the bimodule in the sense of
-`TauCeti.BimoduleDerivation`. -/
+$`f(x y) = x \cdot f(y) + f(x) \cdot y`, i.e. when it is a derivation into the bimodule in the sense
+of {name}`TauCeti.BimoduleDerivation`. -/
 theorem hochschildBimoduleCoboundary_ofSubsingleton_eq_zero_iff (f : A →ₗ[R] M) :
     hochschildBimoduleCoboundary R A M 1
         (MultilinearMap.ofSubsingleton (RingHom.id R) A M 0 f) = 0 ↔
@@ -665,8 +688,8 @@ theorem BimoduleDerivation.hochschildBimoduleCoboundary_ofSubsingleton_eq_zero
         (MultilinearMap.ofSubsingleton (RingHom.id R) A M 0 D) = 0 :=
   (hochschildBimoduleCoboundary_ofSubsingleton_eq_zero_iff _).2 D.leibniz
 
-/-- The coboundary of a degree-two cochain `ψ`:
-`(δψ)(a, b, c) = a • ψ(b, c) - ψ(a b, c) + ψ(a, b c) - ψ(a, b) • c`. -/
+/-- The coboundary of a degree-two cochain {lean}`ψ`:
+$`(\delta\psi)(a, b, c) = a \cdot \psi(b, c) - \psi(a b, c) + \psi(a, b c) - \psi(a, b) \cdot c`. -/
 theorem hochschildBimoduleCoboundary_two_apply (ψ : (Fin 2 → A) →ₘₗ[R] M) (a b c : A) :
     hochschildBimoduleCoboundary R A M 2 ψ ![a, b, c] =
       a • ψ ![b, c] - ψ ![a * b, c] + ψ ![a, b * c] - op c • ψ ![a, b] := by

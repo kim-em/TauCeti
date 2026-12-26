@@ -8,71 +8,94 @@ module
 public import TauCeti.RingTheory.Huber.LocalizationTopology.CompleteSeparated.Restriction
 public import TauCeti.RingTheory.Huber.LocalizationTopology.Presentation
 public import Mathlib.CategoryTheory.Category.Preorder
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # The refinement category of presentations, and its functor to complete separated rings
 
-The refinement preorder on `Presentation` (`LocalizationTopology/Presentation.lean`) has an
-associated category; this file makes the assignment `p ↦ A⟨p.num / p.den⟩` a functor from it
-into `CompleteSeparatedTopCommRingCat`, with the restriction morphisms of
-`CompleteSeparated/Restriction.lean` as its action on arrows.
+The refinement preorder on
+{name (full := TauCeti.Huber.PairOfDefinition.Presentation)}`Presentation`
+({module}`TauCeti.RingTheory.Huber.LocalizationTopology.Presentation`) has an associated category;
+this file makes the assignment
+$`p \mapsto A\langle p.\mathrm{num} / p.\mathrm{den}\rangle` a functor from it into
+{forward_lean (ns := TauCeti.Huber.PairOfDefinition.Presentation)}`CompleteSeparatedTopCommRingCat`,
+with the restriction morphisms of
+{module}`TauCeti.RingTheory.Huber.LocalizationTopology.CompleteSeparated.Restriction` as its action
+on arrows.
 
-This preorder is *intended* to index the adic structure presheaf — `𝒪_X(V)` as a limit of this
-functor over the presentations whose rational subset lies in `V` — but no presheaf exists in
-this file's imports, and refinement is the cofactor relation on presentation data: sufficient
-for containment of the rational subsets, and not proved equivalent to it.
-`TauCeti.ValuationSpectrum.existsUnique_continuous_ringHom_of_rationalSubset_subset` produces the
-comparison map from a containment alone, when `A⁺` consists of power-bounded elements; refinement
+This preorder is _intended_ to index the adic structure presheaf — $`\mathcal{O}_X(V)` as a limit of
+this functor over the presentations whose rational subset lies in $`V` — but no presheaf exists in
+this file's imports, and refinement is the cofactor relation on presentation data: sufficient for
+containment of the rational subsets, and not proved equivalent to it.
+{name (scope := "TauCeti.AlgebraicGeometry.AdicSpace.Spa.Localization.PresentationIndependence")}`TauCeti.ValuationSpectrum.existsUnique_continuous_ringHom_of_rationalSubset_subset`
+produces the
+comparison map from a containment alone, when $`A^+` consists of power-bounded elements; refinement
 needs no such hypothesis.
 
 ## Main definitions
 
-* `TauCeti.Huber.PairOfDefinition.Presentation.completionLocObj` : the object `A⟨T/s⟩` of a
-  presentation.
-* `TauCeti.Huber.PairOfDefinition.Presentation.completionLocObjCommRingCatIso` : identifies
+* {forward}`TauCeti.Huber.PairOfDefinition.Presentation.completionLocObj` : the object
+  $`A\langle T/s\rangle` of a presentation.
+* {forward}`TauCeti.Huber.PairOfDefinition.Presentation.completionLocObjCommRingCatIso` : identifies
   its underlying ring with the completed localization.
-* `TauCeti.Huber.PairOfDefinition.Presentation.restrictionHom` : the restriction morphism of a
-  refinement, from an arbitrary choice of cofactor.
-* `TauCeti.Huber.PairOfDefinition.presentationFunctor` : the functor into
-  `CompleteSeparatedTopCommRingCat`.
+* {forward}`TauCeti.Huber.PairOfDefinition.Presentation.restrictionHom` : the restriction morphism
+  of a refinement, from an arbitrary choice of cofactor.
+* {forward}`TauCeti.Huber.PairOfDefinition.presentationFunctor` : the functor into
+  {forward_lean (ns := TauCeti.Huber.PairOfDefinition.Presentation)}`CompleteSeparatedTopCommRingCat`.
 
 ## Main results
 
-* `TauCeti.Huber.PairOfDefinition.Presentation.restrictionHom_eq` : cofactor-independence — the
-  morphism is computed by *any* cofactor witnessing the refinement.
-* `TauCeti.Huber.PairOfDefinition.Presentation.restrictionHom_refl` and
-  `…restrictionHom_comp` : the identity and composition laws, stated on `restrictionHom`
+* {forward}`TauCeti.Huber.PairOfDefinition.Presentation.restrictionHom_eq` : cofactor-independence —
+  the morphism is computed by _any_ cofactor witnessing the refinement.
+* {forward}`TauCeti.Huber.PairOfDefinition.Presentation.restrictionHom_refl` and
+  {forward}`TauCeti.Huber.PairOfDefinition.Presentation.restrictionHom_comp` : the identity and
+  composition laws, stated on
+  {forward (full := TauCeti.Huber.PairOfDefinition.Presentation.restrictionHom)}`restrictionHom`
   itself so that simp-normalised goals can still reach them.
 
 ## Why the cofactor must be quantified away
 
 A category whose arrows carried the cofactor would not be a preorder category, and the intended
-index has to be one: a limit over *the presentations inside `V`* is indexed by a condition on
+index has to be one: a limit over _the presentations inside $`V`_ is indexed by a condition on
 presentations, not by extra data. Quantifying the cofactor away is only legitimate because the
-restriction morphism does not depend on it — `restrictionObjHom_congr` — which is what lets the
-functor's action be defined by an arbitrary choice and still be functorial.
+restriction morphism does not depend on it —
+{name (full := TauCeti.Huber.PairOfDefinition.restrictionObjHom_congr)}`restrictionObjHom_congr` —
+which is what lets the functor's action be defined by an arbitrary choice and still be functorial.
 
-For the same reason the cofactor accessor and its two spec lemmas are `private` here rather than
-public in `LocalizationTopology/Presentation.lean`: they name a `choose` witness with no
-mathematical content, so exporting them would let a consumer depend on the choice. The public
-route from `p ≤ q` to a cofactor is `Presentation.le_def`, and the public statement about
-the morphism is
-`Presentation.restrictionHom_eq`, which holds for every cofactor.
+For the same reason the cofactor accessor and its two spec lemmas are private here rather than
+public in {module}`TauCeti.RingTheory.Huber.LocalizationTopology.Presentation`: they name a
+{tactic}`choose` witness with no mathematical content, so exporting them would let a consumer depend
+on the choice. The public route from $`p \le q` to a cofactor is
+{name (full := TauCeti.Huber.PairOfDefinition.Presentation.le_def)}`Presentation.le_def`, and the
+public statement about the morphism is
+{forward (full := TauCeti.Huber.PairOfDefinition.Presentation.restrictionHom_eq)}`Presentation.restrictionHom_eq`,
+which holds for every cofactor.
 
 ## Provenance
 
-Adapted from AINTLIB's `StructurePresheafLimit.lean` (see References): the idea of indexing the
-structure presheaf by presentation data rather than by rational subsets, and the refinement
-relation between presentations, are that file's. The bundling differs deliberately: AINTLIB
-threads `RationalLocData` records through explicit hypotheses, while here `Presentation` packs
-the data so that refinement is a `Preorder` and this assignment is a functor — the shape a
-categorical limit needs.
+Adapted from AINTLIB's
+[StructurePresheafLimit.lean](https://github.com/CBirkbeck/AINTLIB/blob/37bbdaeb9ad9e3bc9f0d660feadc2779e455a91c/projects/AdicSpaces/Adic%20spaces/StructurePresheafLimit.lean)
+(see References): the idea of indexing the structure presheaf by presentation data rather than by
+rational subsets, and the refinement relation between presentations, are that file's. The bundling
+differs deliberately: AINTLIB threads [RationalLocData][AINTLIB-RationalLocData] records through
+explicit hypotheses, while here
+{name (full := TauCeti.Huber.PairOfDefinition.Presentation)}`Presentation` packs the data so that
+refinement is a {name}`Preorder` and this assignment is a functor — the shape a categorical limit
+needs.
 
 ## References
 
-* [T. Wedhorn, *Adic Spaces*][wedhorn_adic] (arXiv:1910.05934v1), §8.1–§8.2.
-* [C. Birkbeck, *AINTLIB*](https://github.com/CBirkbeck/AINTLIB), branch `dev/adic-spaces`,
-  commit `37bbdaeb`, `projects/AdicSpaces/Adic spaces/StructurePresheafLimit.lean`.
+* {cite "wedhorn_adic"}[T. Wedhorn, _Adic Spaces_] (arXiv:1910.05934v1), §8.1–§8.2.
+* [C. Birkbeck, _AINTLIB_](https://github.com/CBirkbeck/AINTLIB), branch
+  [dev/adic-spaces](https://github.com/CBirkbeck/AINTLIB/tree/dev/adic-spaces),
+  commit [37bbdaeb][AINTLIB-37bbdae],
+  [projects/AdicSpaces/Adic spaces/StructurePresheafLimit.lean][AINTLIB-StructurePresheafLimit].
+
+[AINTLIB-37bbdae]: https://github.com/CBirkbeck/AINTLIB/tree/37bbdaeb9ad9e3bc9f0d660feadc2779e455a91c
+[AINTLIB-StructurePresheafLimit]: https://github.com/CBirkbeck/AINTLIB/blob/37bbdaeb9ad9e3bc9f0d660feadc2779e455a91c/projects/AdicSpaces/Adic%20spaces/StructurePresheafLimit.lean
+[AINTLIB-RationalLocData]: https://github.com/CBirkbeck/AINTLIB/blob/37bbdaeb9ad9e3bc9f0d660feadc2779e455a91c/projects/AdicSpaces/Adic%20spaces/Presheaf.lean#L137
 -/
 
 namespace TauCeti.Huber
@@ -89,16 +112,18 @@ namespace PairOfDefinition
 
 variable {P : PairOfDefinition A}
 
-/-- The completed rational localization `A⟨T/s⟩` attached to a presentation, as an object. -/
+/-- The completed rational localization $`A\langle T/s\rangle` attached to a presentation, as an
+object. -/
 noncomputable abbrev Presentation.completionLocObj (p : Presentation P) :
     CompleteSeparatedTopCommRingCat.{v} :=
   _root_.TauCeti.Huber.PairOfDefinition.completionLocObj P p.num p.den (Localization.Away p.den)
     p.hasDenominatorPower
 
-/-- The underlying commutative ring of `p.completionLocObj` is the completed rational localisation
-`A⟨p⟩ = UniformSpace.Completion (Localization.Away p.den)`: the transport along
-`completionLocObj_obj`, with its target stated as `CommRingCat.of` of the completion so that
-maps out of `A⟨p⟩` compose with it on the nose. -/
+/-- The underlying commutative ring of {lean}`p.completionLocObj` is the completed rational
+localisation $`A\langle p\rangle`, the {name}`UniformSpace.Completion` of
+{lean}`Localization.Away p.den`: the transport along {name}`completionLocObj_obj`, with its target
+stated as {name}`CommRingCat.of` of the completion so that maps out of
+$`A\langle p\rangle` compose with it on the nose. -/
 noncomputable def Presentation.completionLocObjCommRingCatIso (p : Presentation P) :
     letI := locUniformSpace P p.num p.den _ p.hasDenominatorPower
     letI := isUniformAddGroup_locUniformSpace P p.num p.den _ p.hasDenominatorPower
@@ -134,11 +159,11 @@ theorem Presentation.completionLocObjCommRingCatIso_inv (p : Presentation P) :
         (eqToHom (completionLocObj_obj P p.num p.den _ p.hasDenominatorPower).symm) :=
   by rw [Presentation.completionLocObjCommRingCatIso, Functor.mapIso_inv, eqToIso.inv]
 
-/-- **The chosen cofactor of a refinement**, an implementation detail of
-`Presentation.restrictionHom`. Extraction from `h : p ≤ q` crosses the `≤`-to-existential
-boundary through `Presentation.le_def`, here, once. The choice carries no mathematical content
-— `Presentation.restrictionHom_eq` computes the morphism from *any* cofactor — so it stays
-private and consumers go through that lemma. -/
+/-- *The chosen cofactor of a refinement*, an implementation detail of
+{forward}`Presentation.restrictionHom`. Extraction from $`h : p \le q` crosses the
+$`\le`-to-existential boundary through {name}`Presentation.le_def`, here, once. The choice carries
+no mathematical content — {forward}`Presentation.restrictionHom_eq` computes the morphism from _any_
+cofactor — so it stays private and consumers go through that lemma. -/
 private noncomputable def Presentation.cofactor {p q : Presentation P} (h : p ≤ q) : A :=
   (Presentation.le_def.mp h).choose
 
@@ -155,16 +180,16 @@ private theorem Presentation.mul_cofactor_mem {p q : Presentation P} (h : p ≤ 
   (Presentation.le_def.mp h).choose_spec.2 t ht
 
 /-- The restriction morphism attached to a refinement, taking the chosen cofactor. It does not
-depend on that choice — `Presentation.restrictionHom_eq` — and it is the preorder-category
-counterpart of `restrictionObjHom`, not Mathlib's arrow `LE.le.hom`. -/
+depend on that choice — {forward}`Presentation.restrictionHom_eq` — and it is the preorder-category
+counterpart of {name}`restrictionObjHom`, not Mathlib's arrow {name}`LE.le.hom`. -/
 noncomputable def Presentation.restrictionHom {p q : Presentation P} (h : p ≤ q) :
     p.completionLocObj ⟶ q.completionLocObj :=
   restrictionObjHom P p.num p.den _ p.hasDenominatorPower q.num q.den _ q.hasDenominatorPower
     (Presentation.cofactor h) (Presentation.den_eq_mul_cofactor h)
     fun _ ↦ Presentation.mul_cofactor_mem h
 
-/-- `Presentation.restrictionHom` is computed by *any* cofactor witnessing the refinement, not
-only the chosen one. This is `restrictionObjHom_congr` transported to the preorder. -/
+/-- {name}`Presentation.restrictionHom` is computed by _any_ cofactor witnessing the refinement, not
+only the chosen one. This is {name}`restrictionObjHom_congr` transported to the preorder. -/
 theorem Presentation.restrictionHom_eq {p q : Presentation P} (h : p ≤ q) (r : A)
     (hr : q.den = p.den * r) (hT : ∀ t ∈ p.num, t * r ∈ q.num) :
     Presentation.restrictionHom h =
@@ -196,16 +221,20 @@ theorem Presentation.restrictionHom_comp {p q w : Presentation P} (h₁ : p ≤ 
   exact restrictionObjHom_comp_restrictionObjHom P p.num p.den _ p.hasDenominatorPower q.num
     q.den _ q.hasDenominatorPower r hr hT w.num w.den _ w.hasDenominatorPower r₂ hr₂ hT₂
 
-/-- **The functor `p ↦ A⟨p.num / p.den⟩`** from the refinement category into
-`CompleteSeparatedTopCommRingCat`, with the restriction morphisms as its action on arrows.
-Functoriality is `restrictionHom_refl` and `restrictionHom_comp`.
+/-- *The functor $`p \mapsto A\langle \operatorname{num}(p) / \operatorname{den}(p)\rangle`* from
+the refinement category into {name}`CompleteSeparatedTopCommRingCat`, with the restriction morphisms
+as its action on arrows. Functoriality is
+{name (full := TauCeti.Huber.PairOfDefinition.Presentation.restrictionHom_refl)}`restrictionHom_refl`
+and
+{name (full := TauCeti.Huber.PairOfDefinition.Presentation.restrictionHom_comp)}`restrictionHom_comp`.
 
-`@[expose]` is load-bearing, for a narrower reason than exposure usually carries: with the body
-sealed, `presentationFunctor_map` below does not typecheck *as a statement*. Its two sides live
-in `(presentationFunctor P).obj p ⟶ (presentationFunctor P).obj q` and in
-`p.completionLocObj ⟶ q.completionLocObj`, and only unfolding the functor identifies those
-types. `presentationFunctor_obj` is statable either
-way; it is the `map` equation, and the definitional reindexing a limit over this category
+{attr}`@[expose]` is load-bearing, for a narrower reason than exposure usually carries: with the
+body sealed, {forward}`presentationFunctor_map` below does not typecheck _as a statement_. Its two
+sides live in
+{lean}`fun p q : Presentation P => (presentationFunctor P).obj p ⟶ (presentationFunctor P).obj q`
+and in {lean}`fun p q : Presentation P => p.completionLocObj ⟶ q.completionLocObj`, and only
+unfolding the functor identifies those types. {forward}`presentationFunctor_obj` is statable either
+way; it is the {name}`map` equation, and the definitional reindexing a limit over this category
 needs, that the exposure provides. -/
 @[expose]
 noncomputable def presentationFunctor (P : PairOfDefinition A) :

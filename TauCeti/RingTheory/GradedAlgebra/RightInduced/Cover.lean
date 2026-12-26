@@ -8,11 +8,13 @@ module
 public import TauCeti.RingTheory.GradedAlgebra.RightInduced.Projective
 public import TauCeti.Algebra.Category.GradedModuleCat.Abelian
 
+set_option doc.verso true
+
 /-!
 # The presentation induced by a homogeneous component
 
-For a graded right module `N` generated in degree `d`, the action map from the
-shifted induced module `N_d ⊗_{A₀} A` is surjective and injective in degree `d`.
+For a graded right module $`N` generated in degree $`d`, the action map from the
+shifted induced module $`N_d \otimes_{A_0} A` is surjective and injective in degree $`d`.
 These are the maps used to construct successive syzygies of the right augmentation.
 
 Adapted from an earlier unpublished formalization by The Tau Ceti contributors.
@@ -64,7 +66,7 @@ theorem cover_injOn :
   subst b
   exact congrArg Subtype.val (ha.symm.trans hb)
 
-/-- Generation in weight `d` gives surjectivity on the whole module. -/
+/-- Generation in weight {lean}`d` gives surjectivity on the whole module. -/
 theorem epi_cover (hg : N.grading.IsGeneratedInDegree Aᵐᵒᵖ d) : Epi (cover G N d) := by
   apply (GradedModuleCat.epi_iff_surjective _).2
   apply LinearMap.range_eq_top.1

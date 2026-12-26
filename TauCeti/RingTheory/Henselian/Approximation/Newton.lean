@@ -14,60 +14,77 @@ import Mathlib.Tactic.Ring
 import TauCeti.Algebra.MvPolynomial.Eval
 import TauCeti.Algebra.MvPolynomial.PDeriv
 import TauCeti.RingTheory.MvPolynomial.Ideal
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Newton approximation for Elkik's Jacobian ideal
 
-For a family of multivariate polynomials `f : σ → MvPolynomial ι R` (possibly rectangular or
-infinite), an element `t : R`, and an ideal `I : Ideal R`, Elkik's presentation Jacobian ideal
-`MvPolynomial.elkikJacobianIdeal f` controls damped Newton approximation in the `(t, I)`-adic
-filtration `filtrationIdeal t I n = (t) ^ n * I`. Unlike classical Hensel lifting for square
-systems with invertible Jacobian determinant, `f` may have redundant equations and its Jacobian
-minors need only divide a power `t ^ h` modulo the filtration on the smooth locus away from `t`.
+For a family of multivariate polynomials $`f : \sigma \to \operatorname{MvPolynomial}(\iota, R)`
+(possibly rectangular or infinite), an element $`t : R`, and an ideal
+$`I : \operatorname{Ideal}(R)`, Elkik's presentation Jacobian ideal
+{name}`MvPolynomial.elkikJacobianIdeal` $`f` controls damped Newton approximation in the
+$`(t, I)`-adic filtration $`\operatorname{filtrationIdeal}(t, I, n) = (t)^n \cdot I`. Unlike
+classical Hensel lifting for square systems with invertible Jacobian determinant, $`f` may have
+redundant equations and its Jacobian minors need only divide a power $`t^h` modulo the filtration on
+the smooth locus away from $`t`.
 
-When `h ≤ n`, `t ^ h` is left-regular in `R`, every `f r(a)` lies in `filtrationIdeal t I n`, and
-`t ^ h` lies in `(elkikJacobianIdeal f).map (eval a) ⊔ filtrationIdeal t I (n - h)`, one damped
-Newton step (`exists_approximateSolution_step`) produces `b : ι → R` modifying only finitely many
-coordinates of `a`, congruent to `a` modulo `filtrationIdeal t I (n - h)`, with every `f r(b)` in
-`filtrationIdeal t I (n - h) ^ 2 = filtrationIdeal t (I ^ 2) (2 * (n - h))`.
+When $`h \le n`, $`t^h` is left-regular in $`R`, every $`f_r(a)` lies in
+$`\operatorname{filtrationIdeal}(t, I, n)`, and $`t^h` lies in
+$`\operatorname{map}(\operatorname{eval}(a), \operatorname{elkikJacobianIdeal}(f)) \sqcup \operatorname{filtrationIdeal}(t, I, n - h)`,
+one damped Newton step
+({forward (full := TauCeti.HenselianApproximation.exists_approximateSolution_step)}`exists_approximateSolution_step`)
+produces $`b : \iota \to R` modifying only finitely many coordinates of $`a`, congruent to $`a`
+modulo $`\operatorname{filtrationIdeal}(t, I, n - h)`, with every $`f_r(b)` in
+$`\operatorname{filtrationIdeal}(t, I, n - h)^2 = \operatorname{filtrationIdeal}(t, I^2, 2 \cdot (n - h))`.
 
-Under the strict inequality `2 * h < n`, the exponent recurrence `m ↦ 2 * (m - h)` (`newtonStepExp`)
-grows exponentially, and iterating the single step yields a sequence of approximations over any
-commutative ring (`exists_approximateSolution_seq`). Passing to the limit gives two exact lifting
-theorems that preserve the Elkik Jacobian condition at the limit point:
+Under the strict inequality $`2 \cdot h < n`, the exponent recurrence $`m \mapsto 2 \cdot (m - h)`
+({forward (full := TauCeti.HenselianApproximation.newtonStepExp)}`newtonStepExp`) grows
+exponentially, and iterating the single step yields a sequence of approximations over any
+commutative ring
+({forward (full := TauCeti.HenselianApproximation.exists_approximateSolution_seq)}`exists_approximateSolution_seq`).
+Passing to the limit gives two exact lifting theorems that preserve the Elkik Jacobian condition at
+the limit point:
 
-* Over a `(t) * I`-adically complete ring `R`, `exists_eval_eq_zero_of_isAdicComplete` (together
-  with the ideal-inclusion variant `exists_span_le_ker_eval_of_isAdicComplete`, corresponding to
-  Gabber–Ramero, Lemma 5.4.8, and the principal-ideal specialisation
-  `exists_eval_eq_zero_of_isAdicComplete_span_singleton`) lifts `a` to an exact zero `b : ι → R`
-  congruent to `a` modulo `filtrationIdeal t I (n - h)`.
-* Over an arbitrary commutative ring `R`, `exists_eval_completion_eq_zero` lifts `a` to an exact
-  zero in the `(t, I)`-adic completion `completion t I` agreeing with `a` at residue level `n - h`.
+* Over a $`(t) \cdot I`-adically complete ring $`R`,
+  {forward (full := TauCeti.HenselianApproximation.exists_eval_eq_zero_of_isAdicComplete)}`exists_eval_eq_zero_of_isAdicComplete`
+  (together with the ideal-inclusion variant
+  {forward (full := TauCeti.HenselianApproximation.exists_span_le_ker_eval_of_isAdicComplete)}`exists_span_le_ker_eval_of_isAdicComplete`,
+  corresponding to Gabber–Ramero, Lemma 5.4.8, and the principal-ideal specialisation
+  {forward (full := TauCeti.HenselianApproximation.exists_eval_eq_zero_of_isAdicComplete_span_singleton)}`exists_eval_eq_zero_of_isAdicComplete_span_singleton`)
+  lifts $`a` to an exact zero $`b : \iota \to R` congruent to $`a` modulo
+  $`\operatorname{filtrationIdeal}(t, I, n - h)`.
+* Over an arbitrary commutative ring $`R`,
+  {forward (full := TauCeti.HenselianApproximation.exists_eval_completion_eq_zero)}`exists_eval_completion_eq_zero`
+  lifts $`a` to an exact zero in the $`(t, I)`-adic completion $`\operatorname{completion}(t, I)`
+  agreeing with $`a` at residue level $`n - h`.
 
-Both `2 * h < n` and `IsLeftRegular (t ^ h)` are necessary; boundary counterexamples are recorded in
-`TauCeti.Examples.RingTheory.Henselian.Approximation.Newton`.
+Both $`2 \cdot h < n` and {name}`IsLeftRegular` $`(t^h)` are necessary; boundary counterexamples are
+recorded in {module -checked}`TauCeti.Examples.RingTheory.Henselian.Approximation.Newton`.
 
 ## Main results
 
-* `TauCeti.HenselianApproximation.exists_approximateSolution_step`: a single damped Newton step for
-  Elkik's Jacobian ideal.
-* `TauCeti.HenselianApproximation.newtonStepExp`,
-  `TauCeti.HenselianApproximation.newtonStepExp_eq`,
-  `TauCeti.HenselianApproximation.strictMono_newtonStepExp`: the exponent sequence `m ↦ 2 * (m - h)`
-  and its closed form when `2 * h ≤ n`.
-* `TauCeti.HenselianApproximation.exists_approximateSolution_seq`: universal Newton iterates over an
-  arbitrary commutative ring when `2 * h < n`.
-* `TauCeti.HenselianApproximation.exists_eval_eq_zero_of_isAdicComplete`,
-  `TauCeti.HenselianApproximation.exists_span_le_ker_eval_of_isAdicComplete`,
-  `TauCeti.HenselianApproximation.exists_eval_eq_zero_of_isAdicComplete_span_singleton`: exact
-  lifting over `(t) * I`-adically and `(t)`-adically complete rings.
-* `TauCeti.HenselianApproximation.exists_eval_completion_eq_zero`: exact lifting in `completion t I`
-  without completeness or separatedness hypotheses on `R`.
+* {forward}`TauCeti.HenselianApproximation.exists_approximateSolution_step`: a single damped Newton
+  step for Elkik's Jacobian ideal.
+* {forward}`TauCeti.HenselianApproximation.newtonStepExp`,
+  {forward}`TauCeti.HenselianApproximation.newtonStepExp_eq`,
+  {forward}`TauCeti.HenselianApproximation.strictMono_newtonStepExp`: the exponent sequence
+  $`m \mapsto 2 \cdot (m - h)` and its closed form when $`2 \cdot h \le n`.
+* {forward}`TauCeti.HenselianApproximation.exists_approximateSolution_seq`: universal Newton
+  iterates over an arbitrary commutative ring when $`2 \cdot h < n`.
+* {forward}`TauCeti.HenselianApproximation.exists_eval_eq_zero_of_isAdicComplete`,
+  {forward}`TauCeti.HenselianApproximation.exists_span_le_ker_eval_of_isAdicComplete`,
+  {forward}`TauCeti.HenselianApproximation.exists_eval_eq_zero_of_isAdicComplete_span_singleton`:
+  exact lifting over $`(t) \cdot I`-adically and $`(t)`-adically complete rings.
+* {forward}`TauCeti.HenselianApproximation.exists_eval_completion_eq_zero`: exact lifting in
+  $`\operatorname{completion}(t, I)` without completeness or separatedness hypotheses on $`R`.
 
 ## References
 
-* [O. Gabber and L. Ramero, *Almost ring theory*], §5.4, Lemma 5.4.8 and Definitions 5.4.10–5.4.11.
-* [R. Elkik, *Solutions d'équations à coefficients dans un anneau hensélien*], §I, Lemme 1.
+* \[O. Gabber and L. Ramero, _Almost ring theory_\], §5.4, Lemma 5.4.8 and Definitions
+  5.4.10–5.4.11.
+* \[R. Elkik, _Solutions d'équations à coefficients dans un anneau hensélien_\], §I, Lemme 1.
 -/
 
 public section
@@ -80,8 +97,8 @@ open scoped Matrix
 
 variable {R σ ι : Type*} [CommRing R]
 
-/-- Auxiliary ideal of elements `e : R` that eliminate `f(a)` modulo `t ^ h * K ^ 2` via a
-finitely supported perturbation in `K := filtrationIdeal t I (n - h)`. -/
+/-- Auxiliary ideal of elements $`e : R` that eliminate $`f(a)` modulo $`t^h \cdot K^2` via a
+finitely supported perturbation in $`K :=` {lean}`filtrationIdeal t I (n - h)`. -/
 private noncomputable def newtonEliminatorIdeal (t : R) (I : Ideal R)
     (f : σ → MvPolynomial ι R) (a : ι → R) (h n : ℕ) : Ideal R where
   carrier := {e : R | ∃ v : ι →₀ R, (∀ k, v k ∈ filtrationIdeal t I (n - h)) ∧
@@ -143,9 +160,9 @@ private theorem filtrationIdeal_le_newtonEliminatorIdeal (t : R) (I : Ideal R)
   simpa only [Finsupp.sum_zero_index, mul_zero, sub_zero, ← hprod] using
     Ideal.mul_mem_mul he (ha r)
 
-/-- Differentiating a colon relation `∑ i : s, Q i * f i = g * f r` along selected columns `col`
-and contracting with an adjugate solution `u` identifies the directional derivative of `f r` up to
-terms quadratic in `(f(a), u)`. -/
+/-- Differentiating a colon relation {lean}`∑ i : s, Q i * f i = g * f r` along selected columns
+{lean}`col` and contracting with an adjugate solution {lean}`u` identifies the directional
+derivative of {lean}`f r` up to terms quadratic in $`(f(a), u)`. -/
 private theorem mul_sum_pderiv_colon_eq [DecidableEq σ] {t : R} {f : σ → MvPolynomial ι R}
     {a : ι → R} {h : ℕ} {s : Finset σ} {col : s → ι} {J : Matrix s s R}
     (hJ : ∀ i j : s, J i j = MvPolynomial.eval a (MvPolynomial.pderiv (col j) (f i)))
@@ -282,11 +299,12 @@ private theorem map_elkikJacobianIdeal_le_newtonEliminatorIdeal [DecidableEq σ]
     exact det_mul_colon_mem_newtonEliminatorIdeal t I f a hhn ha s col hg
   simpa only [Submodule.mem_colon_singleton, smul_eq_mul] using hp'
 
-/-- **Single damped Newton step for Elkik's Jacobian ideal.** If `a : ι → R` solves `f = 0` modulo
-`filtrationIdeal t I n`, `t ^ h` is left-regular with `h ≤ n`, and `t ^ h` lies in the evaluated
-Elkik Jacobian ideal modulo `filtrationIdeal t I (n - h)`, then there exists `b : ι → R` modifying
-only finitely many coordinates of `a`, congruent to `a` modulo `filtrationIdeal t I (n - h)`, such
-that every `f r(b)` lies in `filtrationIdeal t I (n - h) ^ 2`. -/
+/-- *Single damped Newton step for Elkik's Jacobian ideal.* If $`a : \iota \to R` solves $`f = 0`
+modulo {lean}`filtrationIdeal t I n`, $`t^h` is left-regular with $`h \le n`, and $`t^h` lies in the
+evaluated Elkik Jacobian ideal modulo {lean}`filtrationIdeal t I (n - h)`, then there exists
+$`b : \iota \to R` modifying only finitely many coordinates of {lean}`a`, congruent to {lean}`a`
+modulo {lean}`filtrationIdeal t I (n - h)`, such that every $`f_r(b)` lies in
+{lean}`filtrationIdeal t I (n - h) ^ 2`. -/
 theorem exists_approximateSolution_step [DecidableEq σ] (t : R) (I : Ideal R)
     (f : σ → MvPolynomial ι R) (a : ι → R) {h n : ℕ} (hhn : h ≤ n)
     (ht : IsLeftRegular (t ^ h))
@@ -339,24 +357,24 @@ section Iteration
 
 variable {R σ ι : Type*} [CommRing R]
 
-/-- Sequence of filtration exponents produced by repeated Newton steps: starting at `n`, each step
-replaces `m` by `2 * (m - h)`. -/
+/-- Sequence of filtration exponents produced by repeated Newton steps: starting at {lean}`n`, each
+step replaces $`m` by $`2 \cdot (m - h)`. -/
 def newtonStepExp (h n : ℕ) : ℕ → ℕ
   | 0 => n
   | k + 1 => 2 * (newtonStepExp h n k - h)
 
-/-- At step `0`, the Newton exponent sequence equals the initial precision `n`. -/
+/-- At step $`0`, the Newton exponent sequence equals the initial precision {lean}`n`. -/
 @[simp]
 theorem newtonStepExp_zero (h n : ℕ) : newtonStepExp h n 0 = n := by
   simp [newtonStepExp]
 
-/-- Each Newton step replaces the previous filtration exponent `m` by `2 * (m - h)`. -/
+/-- Each Newton step replaces the previous filtration exponent $`m` by $`2 \cdot (m - h)`. -/
 @[simp]
 theorem newtonStepExp_succ (h n k : ℕ) :
     newtonStepExp h n (k + 1) = 2 * (newtonStepExp h n k - h) := by
   simp [newtonStepExp]
 
-/-- Closed form for the Newton exponent sequence when `2 * h ≤ n`. -/
+/-- Closed form for the Newton exponent sequence when $`2 \cdot h \le n`. -/
 theorem newtonStepExp_eq {h n : ℕ} (hhn : 2 * h ≤ n) (k : ℕ) :
     newtonStepExp h n k = 2 ^ k * (n - 2 * h) + 2 * h := by
   induction k with
@@ -368,7 +386,7 @@ theorem newtonStepExp_eq {h n : ℕ} (hhn : 2 * h ≤ n) (k : ℕ) :
     have : 2 ^ (k + 1) * (n - 2 * h) = 2 * (2 ^ k * (n - 2 * h)) := by ring
     omega
 
-/-- When `2 * h < n`, the Newton exponent sequence is strictly increasing. -/
+/-- When $`2 \cdot h < n`, the Newton exponent sequence is strictly increasing. -/
 theorem strictMono_newtonStepExp {h n : ℕ} (hhn : 2 * h < n) :
     StrictMono (newtonStepExp h n) := by
   refine strictMono_nat_of_lt_succ fun k ↦ ?_
@@ -378,9 +396,10 @@ theorem strictMono_newtonStepExp {h n : ℕ} (hhn : 2 * h < n) :
   have hpow : 2 ^ (k + 1) * (n - 2 * h) = 2 * (2 ^ k * (n - 2 * h)) := by ring
   omega
 
-/-- If `t ^ h` lies in `H(a)` modulo `filtrationIdeal t I (n - h)` with `2 * h ≤ n` and
-`b ≡ a mod filtrationIdeal t I (n - h)`, then some `P ∈ H` evaluates at `b` to `t ^ h * (1 - z)`
-with `z ∈ filtrationIdeal t I (n - 2 * h)`. -/
+/-- If $`t^h` lies in $`H(a)` modulo {lean}`filtrationIdeal t I (n - h)` with $`2 \cdot h \le n` and
+$`b \equiv a \bmod \operatorname{filtrationIdeal}(t, I, n - h)`, then some $`P \in H` evaluates at
+{lean}`b` to $`t^h \cdot (1 - z)` with $`z \in \operatorname{filtrationIdeal}(t, I, n - 2 \cdot h)`.
+-/
 private theorem exists_eval_eq_pow_mul_one_sub {t : R} {I : Ideal R}
     {H : Ideal (MvPolynomial ι R)} {a b : ι → R} {h n : ℕ} (hhn : 2 * h ≤ n)
     (hjac : t ^ h ∈ H.map (MvPolynomial.eval a) ⊔ filtrationIdeal t I (n - h))
@@ -408,8 +427,8 @@ private theorem exists_eval_eq_pow_mul_one_sub {t : R} {I : Ideal R}
     _ = t ^ h - t ^ h * z := by rw [htz]
     _ = t ^ h * (1 - z) := by ring
 
-/-- Cubic truncation `(1 + z + z ^ 2) * (1 - z) = 1 - z ^ 3` propagates the Elkik Jacobian
-condition from `a` to `b` without any completeness or unit hypothesis. -/
+/-- Cubic truncation $`(1 + z + z^2) \cdot (1 - z) = 1 - z^3` propagates the Elkik Jacobian
+condition from {lean}`a` to {lean}`b` without any completeness or unit hypothesis. -/
 private theorem pow_mem_map_sup_filtrationIdeal_sq {t : R} {I : Ideal R}
     {H : Ideal (MvPolynomial ι R)} {a b : ι → R} {h n : ℕ} (hhn : 2 * h ≤ n)
     (hjac : t ^ h ∈ H.map (MvPolynomial.eval a) ⊔ filtrationIdeal t I (n - h))
@@ -439,11 +458,12 @@ private theorem pow_mem_map_sup_filtrationIdeal_sq {t : R} {I : Ideal R}
     rw [hQeval, sub_add_cancel]
   exact hsum ▸ Submodule.add_mem_sup (Ideal.mem_map_of_mem (MvPolynomial.eval b) hQH) htz3
 
-/-- **Universal Newton iterates over an arbitrary commutative ring.** When `2 * h < n` and
-`t ^ h` is left-regular, repeated damped Newton steps produce a sequence `u : ℕ → ι → R` starting
-at `a` whose `k`-th step changes only finitely many coordinates by elements of
-`filtrationIdeal t (I ^ 2 ^ k) (newtonStepExp h n k - h)` and reduces all equations modulo
-`filtrationIdeal t (I ^ 2 ^ k) (newtonStepExp h n k)`. -/
+/-- *Universal Newton iterates over an arbitrary commutative ring.* When $`2 \cdot h < n` and $`t^h`
+is left-regular, repeated damped Newton steps produce a sequence $`u : \mathbb{N} \to \iota \to R`
+starting at {lean}`a` whose $`k`-th step changes only finitely many coordinates by elements of
+$`\operatorname{filtrationIdeal}(t, I^{2^k}, \operatorname{newtonStepExp}(h, n, k) - h)` and reduces
+all equations modulo
+$`\operatorname{filtrationIdeal}(t, I^{2^k}, \operatorname{newtonStepExp}(h, n, k))`. -/
 theorem exists_approximateSolution_seq [DecidableEq σ] (t : R) (I : Ideal R)
     (f : σ → MvPolynomial ι R) (a : ι → R) {h n : ℕ} (hhn : 2 * h < n)
     (ht : IsLeftRegular (t ^ h))
@@ -523,13 +543,15 @@ private theorem sub_newtonIter_mem {t : R} {I : Ideal R} {u : ℕ → ι → R} 
     rw [← sub_add_sub_cancel (u (m + 1) i) (u m i) (u k i)]
     exact Ideal.add_mem _ hm_in_k ih
 
-/-- **Gabber–Ramero, Lemma 5.4.8 (point-evaluation form).** Over a ring `R` that is adically
-complete with respect to `(t) * I`, let `f : σ → MvPolynomial ι R` be a family of polynomial
-equations, `h` and `n` natural numbers with `2 * h < n`, and `t ^ h` left-regular in `R`. Every
-approximate solution `a : ι → R` with `f r(a) ∈ filtrationIdeal t I n` and
-`t ^ h ∈ (elkikJacobianIdeal f).map (eval a) ⊔ filtrationIdeal t I (n - h)` lifts to an exact
-solution `b : ι → R` congruent to `a` modulo `filtrationIdeal t I (n - h)` satisfying
-`t ^ h ∈ (elkikJacobianIdeal f).map (eval b)`. -/
+/-- *Gabber–Ramero, Lemma 5.4.8 (point-evaluation form).* Over a ring {lean}`R` that is adically
+complete with respect to $`(t) \cdot I`, let {lean}`f : σ → MvPolynomial ι R` be a family of
+polynomial equations, {lean}`h` and {lean}`n` natural numbers with $`2 \cdot h < n`, and $`t^h`
+left-regular in {lean}`R`. Every approximate solution $`a : \iota \to R` with
+{lean}`∀ r, MvPolynomial.eval a (f r) ∈ filtrationIdeal t I n` and
+{lean}`t ^ h ∈ (MvPolynomial.elkikJacobianIdeal f).map (MvPolynomial.eval a) ⊔ filtrationIdeal t I (n - h)`
+lifts to an exact solution $`b : \iota \to R` congruent to {lean}`a` modulo
+{lean}`filtrationIdeal t I (n - h)` satisfying
+$`t^h \in \operatorname{map}(\operatorname{eval}(b), \operatorname{elkikJacobianIdeal}(f))`. -/
 theorem exists_eval_eq_zero_of_isAdicComplete (t : R) (I : Ideal R)
     [IsAdicComplete (Ideal.span {t} * I) R]
     (f : σ → MvPolynomial ι R) (a : ι → R) {h n : ℕ} (hhn : 2 * h < n)
@@ -595,11 +617,15 @@ theorem exists_eval_eq_zero_of_isAdicComplete (t : R) (I : Ideal R)
       hunit).mp (hPb ▸ Ideal.mem_map_of_mem (MvPolynomial.eval b) hPH)
   exact ⟨b, hba, hfb, hjac_b⟩
 
-/-- **Gabber–Ramero, Lemma 5.4.8 (ideal-inclusion form).** Over a `(t) * I`-adically complete ring
-`R`, if `2 * h < n`, `t ^ h` is left-regular, `C (t ^ h) ∈ elkikJacobianIdeal f ⊔ ker (eval a)`
-and `span (range f) ≤ ker (eval a) ⊔ (filtrationIdeal t I n).map C`, then there exists `b : ι → R`
-congruent to `a` modulo `filtrationIdeal t I (n - h)` such that `span (range f) ≤ ker (eval b)` and
-`C (t ^ h) ∈ elkikJacobianIdeal f ⊔ ker (eval b)`. -/
+/-- *Gabber–Ramero, Lemma 5.4.8 (ideal-inclusion form).* Over a $`(t) \cdot I`-adically complete
+ring {lean}`R`, if $`2 \cdot h < n`, $`t^h` is left-regular,
+{lean}`MvPolynomial.C (t ^ h) ∈ MvPolynomial.elkikJacobianIdeal f ⊔ RingHom.ker (MvPolynomial.eval a)`
+and
+{lean}`Ideal.span (Set.range f) ≤ RingHom.ker (MvPolynomial.eval a) ⊔ (filtrationIdeal t I n).map MvPolynomial.C`,
+then there exists $`b : \iota \to R` congruent to {lean}`a` modulo
+{lean}`filtrationIdeal t I (n - h)` such that
+$`\operatorname{span}(\operatorname{range}(f)) \le \ker(\operatorname{eval}(b))` and
+$`C(t^h) \in \operatorname{elkikJacobianIdeal}(f) \sqcup \ker(\operatorname{eval}(b))`. -/
 theorem exists_span_le_ker_eval_of_isAdicComplete (t : R) (I : Ideal R)
     [IsAdicComplete (Ideal.span {t} * I) R]
     (f : σ → MvPolynomial ι R) (a : ι → R) {h n : ℕ} (hhn : 2 * h < n)
@@ -624,10 +650,11 @@ theorem exists_span_le_ker_eval_of_isAdicComplete (t : R) (I : Ideal R)
   rintro _ ⟨r, rfl⟩
   exact RingHom.mem_ker.mpr (hfb r)
 
-/-- Principal-ideal specialisation of `exists_eval_eq_zero_of_isAdicComplete` (`I = ⊤`): over a
-`(t)`-adically complete ring `R`, an approximate solution modulo `t ^ n` with `2 * h < n`,
-`IsLeftRegular (t ^ h)` and `t ^ h ∈ (elkikJacobianIdeal f).map (eval a) ⊔ span {t ^ (n - h)}`
-lifts to an exact zero congruent to `a` modulo `t ^ (n - h)`. -/
+/-- Principal-ideal specialisation of {name}`exists_eval_eq_zero_of_isAdicComplete` ($`I = \top`):
+over a $`(t)`-adically complete ring {lean}`R`, an approximate solution modulo $`t^n` with
+$`2 \cdot h < n`, {lean}`IsLeftRegular (t ^ h)` and
+{lean}`t ^ h ∈ (MvPolynomial.elkikJacobianIdeal f).map (MvPolynomial.eval a) ⊔ Ideal.span {t ^ (n - h)}`
+lifts to an exact zero congruent to {lean}`a` modulo $`t^{n - h}`. -/
 theorem exists_eval_eq_zero_of_isAdicComplete_span_singleton (t : R)
     [IsAdicComplete (Ideal.span {t}) R]
     (f : σ → MvPolynomial ι R) (a : ι → R) {h n : ℕ} (hhn : 2 * h < n)
@@ -651,8 +678,9 @@ theorem exists_eval_eq_zero_of_isAdicComplete_span_singleton (t : R)
   obtain ⟨b, hba, hfb, hjac_b⟩ := exists_eval_eq_zero_of_isAdicComplete t ⊤ f a hhn ht ha' hjac'
   refine ⟨b, fun i ↦ Ideal.mem_span_singleton.mp (htop (n - h) ▸ hba i), hfb, hjac_b⟩
 
-/-- Lifts the Elkik Jacobian membership `t ^ h ∈ H(a) + filtrationIdeal t I (n - h)` along a
-compatible Newton sequence `u` to the limit point `b : ι → completion t I`. -/
+/-- Lifts the Elkik Jacobian membership
+$`t^h \in H(a) + \operatorname{filtrationIdeal}(t, I, n - h)` along a compatible Newton sequence
+{lean}`u` to the limit point $`b : \iota \to \operatorname{completion}(t, I)`. -/
 private theorem completionMap_pow_mem_map_elkikJacobianIdeal {t : R} {I : Ideal R}
     {f : σ → MvPolynomial ι R} {a : ι → R} {u : ℕ → ι → R} {b : ι → completion t I}
     {h n : ℕ} (hhn : 2 * h < n) (ht : IsLeftRegular (t ^ h))
@@ -733,12 +761,13 @@ private theorem completionMap_pow_mem_map_elkikJacobianIdeal {t : R} {I : Ideal 
       (MvPolynomial.eval b)).mul_unit_mem_iff_mem hunit).mp
     (hPb_comp ▸ Ideal.mem_map_of_mem (MvPolynomial.eval b) hP_comp)
 
-/-- **Exact lifting into the `(t, I)`-adic completion over an arbitrary commutative ring.** Without
-assuming `R` complete or separated, any approximate solution `a : ι → R` with `2 * h < n`,
-`IsLeftRegular (t ^ h)`, `f r(a) ∈ filtrationIdeal t I n` and
-`t ^ h ∈ (elkikJacobianIdeal f).map (eval a) ⊔ filtrationIdeal t I (n - h)` lifts to an exact
-solution `b : ι → completion t I` matching `a` at residue level `n - h` and preserving the Elkik
-Jacobian condition over `completion t I`. -/
+/-- *Exact lifting into the $`(t, I)`-adic completion over an arbitrary commutative ring.* Without
+assuming {lean}`R` complete or separated, any approximate solution $`a : \iota \to R` with
+$`2 \cdot h < n`, {lean}`IsLeftRegular (t ^ h)`,
+{lean}`∀ r, MvPolynomial.eval a (f r) ∈ filtrationIdeal t I n` and
+{lean}`t ^ h ∈ (MvPolynomial.elkikJacobianIdeal f).map (MvPolynomial.eval a) ⊔ filtrationIdeal t I (n - h)`
+lifts to an exact solution $`b : \iota \to \operatorname{completion}(t, I)` matching {lean}`a` at
+residue level $`n - h` and preserving the Elkik Jacobian condition over {lean}`completion t I`. -/
 theorem exists_eval_completion_eq_zero (t : R) (I : Ideal R)
     (f : σ → MvPolynomial ι R) (a : ι → R) {h n : ℕ} (hhn : 2 * h < n)
     (ht : IsLeftRegular (t ^ h))

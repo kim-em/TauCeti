@@ -13,49 +13,53 @@ public import TauCeti.RingTheory.FormalGroup.SymmetricCocycle.Classification
 import TauCeti.RingTheory.FormalGroup.Basic
 import TauCeti.RingTheory.MvPolynomial.Symmetric.Defs
 import TauCeti.RingTheory.MvPowerSeries.Substitution
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Formal group laws with square-zero coefficients
 
-Write a formal group law over a commutative ring `A` as `F(X, Y) = X + Y + G(X, Y)`. If the
-coefficients of `G` pairwise multiply to zero — for instance, if they lie in an ideal of square
-zero — then substituting into `G` only sees the linear part `X + Y` of `F`, and associativity of
-`F` says exactly that `G` is an additive 2-cocycle:
+Write a formal group law over a commutative ring $`A` as $`F(X, Y) = X + Y + G(X, Y)`. If the
+coefficients of $`G` pairwise multiply to zero — for instance, if they lie in an ideal of square
+zero — then substituting into $`G` only sees the linear part $`X + Y` of $`F`, and associativity of
+$`F` says exactly that $`G` is an additive 2-cocycle:
 
-  `G(X, Y) + G(X + Y, Z) = G(X, Y + Z) + G(Y, Z)`.
+  $`G(X, Y) + G(X + Y, Z) = G(X, Y + Z) + G(Y, Z)`.
 
-When `F` is commutative, `G` is moreover symmetric. Conversely, a polynomial additive 2-cocycle
-`f` with no constant term and square-zero coefficients gives the formal group law `X + Y + f`, a
-first-order deformation of the additive formal group law, which is commutative when `f` is
+When $`F` is commutative, $`G` is moreover symmetric. Conversely, a polynomial additive 2-cocycle
+$`f` with no constant term and square-zero coefficients gives the formal group law $`X + Y + f`, a
+first-order deformation of the additive formal group law, which is commutative when $`f` is
 symmetric.
 
 This is how the symmetric 2-cocycle lemma computes the indecomposables of the Lazard ring: modulo
 the square of its augmentation ideal, the nonlinear part of the universal formal group law has
 square-zero coefficients, so they satisfy the symmetric cocycle equations
-(`FormalGroup.isSymmetricCocycleCoeff_coeff`) and `TauCeti.IsSymmetricCocycleCoeff.exists_eq_nsmul`
-applies to them.
+({forward}`FormalGroup.isSymmetricCocycleCoeff_coeff`) and
+{name}`TauCeti.IsSymmetricCocycleCoeff.exists_eq_nsmul` applies to them.
 
 ## Main definitions
 
-* `MvPolynomial.IsAddCocycle₂.formalGroup`: the formal group law `X + Y + f(X, Y)` attached to an
-  additive 2-cocycle `f` without constant term whose coefficients pairwise multiply to zero.
+* {forward}`MvPolynomial.IsAddCocycle₂.formalGroup`: the formal group law $`X + Y + f(X, Y)`
+  attached to an additive 2-cocycle $`f` without constant term whose coefficients pairwise multiply
+  to zero.
 
 ## Main results
 
-* `FormalGroup.subst_add_subst_eq`: if the coefficients of `G = F - X - Y` pairwise multiply to
-  zero, then `G` satisfies the additive 2-cocycle identity.
-* `FormalGroup.choose_mul_coeff_eq`: the cocycle identity at the coefficient of `XⁱYʲZᵏ` with
-  `i, k ≥ 1`, `(i + j).choose i * a_{i+j,k} = (j + k).choose j * a_{i,j+k}`.
-* `FormalGroup.isSymmetricCocycleCoeff_coeff`: for a commutative such `F`, the coefficients of
-  the monomials of each total degree `n` satisfy the coefficient equations of a symmetric additive
-  2-cocycle of degree `n`.
-* `MvPolynomial.IsAddCocycle₂.isComm_formalGroup`: the formal group law `X + Y + f(X, Y)` is
-  commutative when `f` is symmetric.
+* {forward}`FormalGroup.subst_add_subst_eq`: if the coefficients of $`G = F - X - Y` pairwise
+  multiply to zero, then $`G` satisfies the additive 2-cocycle identity.
+* {forward}`FormalGroup.choose_mul_coeff_eq`: the cocycle identity at the coefficient of
+  $`X^iY^jZ^k` with $`i, k \ge 1`, $`\binom{i+j}{i} a_{i+j,k} = \binom{j+k}{j} a_{i,j+k}`.
+* {forward}`FormalGroup.isSymmetricCocycleCoeff_coeff`: for a commutative such $`F`, the
+  coefficients of the monomials of each total degree $`n` satisfy the coefficient equations of a
+  symmetric additive 2-cocycle of degree $`n`.
+* {forward}`MvPolynomial.IsAddCocycle₂.isComm_formalGroup`: the formal group law $`X + Y + f(X, Y)`
+  is commutative when $`f` is symmetric.
 
 ## References
 
-* M. Lazard, *Sur les groupes de Lie formels à un paramètre*, Bull. Soc. Math. France 83 (1955).
-* D. C. Ravenel, *Complex Cobordism and Stable Homotopy Groups of Spheres*, Appendix A2.1.
+* M. Lazard, _Sur les groupes de Lie formels à un paramètre_, Bull. Soc. Math. France 83 (1955).
+* D. C. Ravenel, _Complex Cobordism and Stable Homotopy Groups of Spheres_, Appendix A2.1.
 -/
 
 public section
@@ -68,8 +72,8 @@ variable {A : Type*} [CommRing A]
 
 namespace TauCeti
 
-/-- For `F = X + Y + G` with the coefficients of `G` pairwise multiplying to zero,
-`F(F(X, Y), Z) = X + Y + Z + G(X, Y) + G(X + Y, Z)`. -/
+/-- For $`F = X + Y + G` with the coefficients of {lean}`G` pairwise multiplying to zero,
+$`F(F(X, Y), Z) = X + Y + Z + G(X, Y) + G(X + Y, Z)`. -/
 private theorem subst_subst_left {G : MvPowerSeries (Fin 2) A}
     (hG : ∀ d e, coeff d G * coeff e G = 0) :
     (X 0 + X 1 + G).subst ![(X 0 + X 1 + G).subst ![X 0, X 1], X 2] =
@@ -84,8 +88,8 @@ private theorem subst_subst_left {G : MvPowerSeries (Fin 2) A}
       (fun e ↦ by simpa using coeff_subst_mem_span h01 e) (by simp)]
   ring
 
-/-- For `F = X + Y + G` with the coefficients of `G` pairwise multiplying to zero,
-`F(X, F(Y, Z)) = X + Y + Z + G(Y, Z) + G(X, Y + Z)`. -/
+/-- For $`F = X + Y + G` with the coefficients of {lean}`G` pairwise multiplying to zero,
+$`F(X, F(Y, Z)) = X + Y + Z + G(Y, Z) + G(X, Y + Z)`. -/
 private theorem subst_subst_right {G : MvPowerSeries (Fin 2) A}
     (hG : ∀ d e, coeff d G * coeff e G = 0) :
     (X 0 + X 1 + G).subst ![X 0, (X 0 + X 1 + G).subst ![X 1, X 2]] =
@@ -104,9 +108,9 @@ end TauCeti
 
 namespace FormalGroup
 
-/-- **The nonlinear part of a formal group law with square-zero coefficients is an additive
-2-cocycle.** If the coefficients of `G = F(X, Y) - X - Y` pairwise multiply to zero, then
-`G(X, Y) + G(X + Y, Z) = G(X, Y + Z) + G(Y, Z)`. -/
+/-- *The nonlinear part of a formal group law with square-zero coefficients is an additive
+2-cocycle.* If the coefficients of $`G = F(X, Y) - X - Y` pairwise multiply to zero, then
+$`G(X, Y) + G(X + Y, Z) = G(X, Y + Z) + G(Y, Z)`. -/
 theorem subst_add_subst_eq (F : FormalGroup A)
     (hF : ∀ d e, coeff d (F.toPowerSeries - (X 0 + X 1)) *
       coeff e (F.toPowerSeries - (X 0 + X 1)) = 0) :
@@ -120,9 +124,9 @@ theorem subst_add_subst_eq (F : FormalGroup A)
   rw [add_comm (subst ![X 0, X 1 + X 2] _)]
   exact add_left_cancel h
 
-/-- The additive 2-cocycle identity for the nonlinear part of a formal group law with
-square-zero coefficients, at the coefficient of `XⁱYʲZᵏ` with `i, k ≥ 1`: writing `a_{i,j}` for
-the coefficient of `XⁱYʲ`, `(i + j).choose i * a_{i+j,k} = (j + k).choose j * a_{i,j+k}`. -/
+/-- The additive 2-cocycle identity for the nonlinear part of a formal group law with square-zero
+coefficients, at the coefficient of $`X^iY^jZ^k` with $`i, k \ge 1`: writing $`a_{i,j}` for the
+coefficient of $`X^iY^j`, $`\binom{i+j}{i} a_{i+j,k} = \binom{j+k}{j} a_{i,j+k}`. -/
 theorem choose_mul_coeff_eq (F : FormalGroup A)
     (hF : ∀ d e, coeff d (F.toPowerSeries - (X 0 + X 1)) *
       coeff e (F.toPowerSeries - (X 0 + X 1)) = 0) {i k : ℕ} (hi : i ≠ 0) (hk : k ≠ 0)
@@ -135,8 +139,8 @@ theorem choose_mul_coeff_eq (F : FormalGroup A)
   simpa [hi, hk, coeff_X, Finsupp.single_apply, Finsupp.ext_iff, Fin.forall_fin_two] using h
 
 /-- For a commutative formal group law whose nonlinear coefficients pairwise multiply to zero, the
-coefficients `bᵢ` of `XⁱYⁿ⁻ⁱ` satisfy the coefficient equations of a symmetric additive 2-cocycle
-of degree `n`. -/
+coefficients $`b_i` of $`X^iY^{n-i}` satisfy the coefficient equations of a symmetric additive
+2-cocycle of degree {lean}`n`. -/
 theorem isSymmetricCocycleCoeff_coeff (F : FormalGroup A) [F.IsComm]
     (hF : ∀ d e, coeff d (F.toPowerSeries - (X 0 + X 1)) *
       coeff e (F.toPowerSeries - (X 0 + X 1)) = 0) (n : ℕ) :
@@ -155,8 +159,8 @@ namespace MvPolynomial.IsAddCocycle₂
 
 variable {f : MvPolynomial (Fin 2) A}
 
-/-- The power series `X + Y + f(X, Y)` of a polynomial `f` without constant term which is an
-additive 2-cocycle has constant coefficient `0` and linear coefficients `1`. -/
+/-- The power series $`X + Y + f(X, Y)` of a polynomial {lean}`f` without constant term which is an
+additive 2-cocycle has constant coefficient $`0` and linear coefficients $`1`. -/
 private theorem coeff_X_add_X_add_coe (hf : f.IsAddCocycle₂) (h0 : constantCoeff f = 0) :
     MvPowerSeries.constantCoeff (MvPowerSeries.X 0 + MvPowerSeries.X 1 +
         (f : MvPowerSeries (Fin 2) A)) = 0 ∧
@@ -175,7 +179,7 @@ private theorem coeff_X_add_X_add_coe (hf : f.IsAddCocycle₂) (h0 : constantCoe
   · rw [map_add, map_add, MvPolynomial.coeff_coe, hf.coeff_single_one_eq_zero one_ne_zero]
     simp [MvPowerSeries.coeff_X, Finsupp.single_eq_single_iff]
 
-/-- The formal group law `X + Y + f(X, Y)` attached to an additive 2-cocycle `f` without
+/-- The formal group law $`X + Y + f(X, Y)` attached to an additive 2-cocycle {lean}`f` without
 constant term whose coefficients pairwise multiply to zero: a first-order deformation of the
 additive formal group law. -/
 def formalGroup (hf : f.IsAddCocycle₂) (h0 : constantCoeff f = 0)
@@ -193,7 +197,7 @@ def formalGroup (hf : f.IsAddCocycle₂) (h0 : constantCoeff f = 0)
     simp only [← coe_X, ← coe_add, subst_coe_pair_eq_coe_aeval]
     rw [isAddCocycle₂_iff.1 hf, add_comm (aeval ![X 0, X 1 + X 2] f)]
 
-/-- The underlying power series of `hf.formalGroup h0 hff` is `X + Y + f(X, Y)`. -/
+/-- The underlying power series of {lean}`hf.formalGroup h0 hff` is $`X + Y + f(X, Y)`. -/
 @[simp]
 theorem toPowerSeries_formalGroup (hf : f.IsAddCocycle₂) (h0 : constantCoeff f = 0)
     (hff : ∀ d e, f.coeff d * f.coeff e = 0) :
@@ -201,7 +205,7 @@ theorem toPowerSeries_formalGroup (hf : f.IsAddCocycle₂) (h0 : constantCoeff f
       MvPowerSeries.X 0 + MvPowerSeries.X 1 + (f : MvPowerSeries (Fin 2) A) :=
   (rfl)
 
-/-- The formal group law `X + Y + f(X, Y)` is commutative when `f` is symmetric. -/
+/-- The formal group law $`X + Y + f(X, Y)` is commutative when {lean}`f` is symmetric. -/
 theorem isComm_formalGroup (hf : f.IsAddCocycle₂) (h0 : constantCoeff f = 0)
     (hff : ∀ d e, f.coeff d * f.coeff e = 0) (hs : f.IsSymmetric) :
     (hf.formalGroup h0 hff).IsComm where

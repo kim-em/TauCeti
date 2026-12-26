@@ -6,43 +6,48 @@ Authors: The Tau Ceti contributors
 module
 
 public import TauCeti.RingTheory.Huber.Basic
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Finitely generated adic rings are Huber rings
 
-Let `A` be a commutative topological ring whose topology is `I`-adic.  If `I` is finitely
-generated, then `(A, I)` is a pair of definition: the ring of definition is all of `A`, and the
-ideal of definition is `I`, transported to the top subring.  Consequently `A` is a Huber ring.
-Such a ring is a Tate ring only in the degenerate case `I = ⊤`: a power of a topologically
-nilpotent element lies in `I`.
+Let $`A` be a commutative topological ring whose topology is $`I`-adic.  If $`I` is finitely
+generated, then $`(A, I)` is a pair of definition: the ring of definition is all of $`A`, and the
+ideal of definition is $`I`, transported to the top subring.  Consequently $`A` is a Huber ring.
+Such a ring is a Tate ring only in the degenerate case $`I = \top`: a power of a topologically
+nilpotent element lies in $`I`.
 
-This is the bridge from algebraic adic completeness to Huber theory.  In particular, Mathlib's
-`IsAdic.isAdicComplete_iff` can be applied to an adically complete ring equipped with its adic
-topology, while `isHuberRing_adicTopology` supplies its Huber structure.  The construction is used
-for Witt-vector rings with their `(p, [ϖ])`-adic topology.
+This is the bridge from algebraic adic completeness to Huber theory. In particular, Mathlib's
+{name}`IsAdic.isAdicComplete_iff` can be applied to an adically complete ring equipped with its adic
+topology, while {forward (full := TauCeti.Huber.isHuberRing_adicTopology)}`isHuberRing_adicTopology`
+supplies its Huber structure. The construction is used for Witt-vector rings with their
+$`(p, [\varpi])`-adic topology.
 
 ## Main definitions
 
-* `TauCeti.Huber.PairOfDefinition.adic`: the pair of definition `(A, I)` associated to a finitely
-  generated ideal defining the topology.
+* {forward}`TauCeti.Huber.PairOfDefinition.adic`: the pair of definition $`(A, I)` associated to a
+  finitely generated ideal defining the topology.
 
 ## Main results
 
-* `TauCeti.Huber.PairOfDefinition.adic_extendedIdealOfDefinition`: the ideal of definition of this
-  pair, extended to `A`, is `I`.
-* `TauCeti.Huber.PairOfDefinition.adic_idealImage`: the neighbourhood subgroup furnished by this
-  pair in degree `n` is exactly `I ^ n`.
-* `TauCeti.Huber.isHuberRing_of_isAdic`: a ring with a finitely generated ideal defining its
-  topology is Huber.
-* `TauCeti.Huber.isHuberRing_adicTopology`: a commutative ring equipped with the adic topology of
-  a finitely generated ideal is Huber.
-* `TauCeti.Huber.IsTateRing.eq_top_of_isAdic` and `TauCeti.Huber.isTateRing_iff_eq_top_of_isAdic`:
-  an adic ring is Tate only in the degenerate case `I = ⊤`, where the topology is indiscrete.
-  So `ℤ_[p]` and `W(𝒪_F)` with its `(p, [ϖ])`-adic topology are Huber rings that are not Tate.
+* {forward}`TauCeti.Huber.PairOfDefinition.adic_extendedIdealOfDefinition`: the ideal of definition
+  of this pair, extended to $`A`, is $`I`.
+* {forward}`TauCeti.Huber.PairOfDefinition.adic_idealImage`: the neighbourhood subgroup furnished by
+  this pair in degree $`n` is exactly $`I^n`.
+* {forward}`TauCeti.Huber.isHuberRing_of_isAdic`: a ring with a finitely generated ideal defining
+  its topology is Huber.
+* {forward}`TauCeti.Huber.isHuberRing_adicTopology`: a commutative ring equipped with the adic
+  topology of a finitely generated ideal is Huber.
+* {forward}`TauCeti.Huber.IsTateRing.eq_top_of_isAdic` and
+  {forward}`TauCeti.Huber.isTateRing_iff_eq_top_of_isAdic`: an adic ring is Tate only in the
+  degenerate case $`I = \top`, where the topology is indiscrete. So $`\mathbb{Z}_p` and
+  $`W(\mathcal{O}_F)` with its $`(p, [\varpi])`-adic topology are Huber rings that are not Tate.
 
 ## References
 
-* T. Wedhorn, *Adic Spaces*, the definition of an f-adic ring in §6.
+* T. Wedhorn, _Adic Spaces_, the definition of an f-adic ring in §6.
 -/
 
 public section
@@ -53,11 +58,11 @@ variable {A : Type*} [CommRing A] [TopologicalSpace A]
 
 namespace PairOfDefinition
 
-/-- The pair of definition `(A, I)` attached to a finitely generated ideal `I` defining the
-topology of `A`.
+/-- The pair of definition $`(A, I)` attached to a finitely generated ideal {lean}`I` defining the
+topology of {lean}`A`.
 
-The ideal is transported to the top subring because a `PairOfDefinition` stores its ideal in its
-ring of definition, even when that ring of definition is all of `A`. -/
+The ideal is transported to the top subring because a {name}`PairOfDefinition` stores its ideal in
+its ring of definition, even when that ring of definition is all of {lean}`A`. -/
 noncomputable def adic (I : Ideal A) (hI : IsAdic I) (hfg : I.FG) : PairOfDefinition A where
   ringOfDefinition := ⊤
   isOpen_ringOfDefinition := by simp
@@ -72,19 +77,20 @@ theorem adic_ringOfDefinition (I : Ideal A) (hI : IsAdic I) (hfg : I.FG) :
     (adic I hI hfg).ringOfDefinition = ⊤ :=
   (rfl)
 
-/-- Membership in the ideal of definition of `adic I hI hfg` is membership in `I`. -/
+/-- Membership in the ideal of definition of {lean}`adic I hI hfg` is membership in {lean}`I`. -/
 @[simp]
 theorem mem_adic_idealOfDefinition (I : Ideal A) (hI : IsAdic I) (hfg : I.FG)
     {x : (adic I hI hfg).ringOfDefinition} :
     x ∈ (adic I hI hfg).idealOfDefinition ↔ (x : A) ∈ I :=
   Ideal.mem_comap
 
-/-- The ring of definition of `adic I hI hfg` is all of `A`, so its inclusion is surjective. -/
+/-- The ring of definition of {lean}`adic I hI hfg` is all of {lean}`A`, so its inclusion is
+surjective. -/
 private theorem surjective_subtype_adic (I : Ideal A) (hI : IsAdic I) (hfg : I.FG) :
     Function.Surjective (adic I hI hfg).ringOfDefinition.subtype :=
   fun x ↦ ⟨⟨x, Subring.mem_top x⟩, rfl⟩
 
-/-- The ideal of definition of `adic I hI hfg`, extended to `A`, is `I`. -/
+/-- The ideal of definition of {lean}`adic I hI hfg`, extended to {lean}`A`, is {lean}`I`. -/
 @[simp]
 theorem adic_extendedIdealOfDefinition (I : Ideal A) (hI : IsAdic I) (hfg : I.FG) :
     (adic I hI hfg).extendedIdealOfDefinition = I := by
@@ -95,7 +101,7 @@ theorem adic_extendedIdealOfDefinition (I : Ideal A) (hI : IsAdic I) (hfg : I.FG
   rw [extendedIdealOfDefinition_def, hideal]
   exact Ideal.map_comap_of_surjective _ (surjective_subtype_adic I hI hfg) I
 
-/-- The `n`-th neighbourhood subgroup supplied by the adic pair is `I ^ n` itself. -/
+/-- The {lean}`n`-th neighbourhood subgroup supplied by the adic pair is $`I^n` itself. -/
 @[simp]
 theorem adic_idealImage (I : Ideal A) (hI : IsAdic I) (hfg : I.FG) (n : ℕ) :
     (adic I hI hfg).idealImage n = (I ^ n).toAddSubgroup := by
@@ -122,25 +128,25 @@ theorem isHuberRing_of_isAdic (I : Ideal A) (hI : IsAdic I) (hfg : I.FG) : IsHub
 
 /-- A commutative ring equipped with the adic topology of a finitely generated ideal is a Huber
 ring.  This form lets callers install the topology and Huber structure together without first
-naming the tautological proof `IsAdic I`. -/
+naming the tautological proof {name}`IsAdic` for $`I`. -/
 theorem isHuberRing_adicTopology {A : Type*} [CommRing A] (I : Ideal A) (hfg : I.FG) :
     letI := I.adicTopology
     IsHuberRing A := by
   let _ := I.adicTopology
   exact isHuberRing_of_isAdic I rfl hfg
 
-/-- **An adic ring is Tate only for the unit ideal.** If the topology of `A` is `I`-adic and `A`
-has a pseudouniformiser `a`, then some power of `a` lies in the open ideal `I`, and that power is a
-unit. -/
+/-- *An adic ring is Tate only for the unit ideal.* If the topology of {lean}`A` is {lean}`I`-adic
+and {lean}`A` has a pseudouniformiser $`a`, then some power of $`a` lies in the open ideal
+{lean}`I`, and that power is a unit. -/
 theorem IsTateRing.eq_top_of_isAdic [IsTateRing A] {I : Ideal A} (hI : IsAdic I) : I = ⊤ := by
   obtain ⟨a, ha⟩ := IsTateRing.exists_isPseudoUniformizer (A := A)
   rw [← Ideal.radical_eq_top]
   exact Ideal.eq_top_of_isUnit_mem _ (hI.isTopologicallyNilpotent_iff_mem_radical.mp
     ha.isTopologicallyNilpotent) ha.isUnit
 
-/-- **An adic ring is Tate exactly when its ideal is the unit ideal.** For `I = ⊤` the topology
-is indiscrete and `1` is a pseudouniformiser; otherwise
-`TauCeti.Huber.IsTateRing.eq_top_of_isAdic` applies. -/
+/-- *An adic ring is Tate exactly when its ideal is the unit ideal.* For $`I = \top` the topology
+is indiscrete and $`1` is a pseudouniformiser; otherwise
+{name}`TauCeti.Huber.IsTateRing.eq_top_of_isAdic` applies. -/
 theorem isTateRing_iff_eq_top_of_isAdic {I : Ideal A} (hI : IsAdic I) :
     IsTateRing A ↔ I = ⊤ := by
   refine ⟨fun _ ↦ IsTateRing.eq_top_of_isAdic hI, fun h ↦ ?_⟩

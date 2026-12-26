@@ -10,6 +10,8 @@ public import TauCeti.RingTheory.GradedAlgebra.Koszul.Yoneda.Restriction
 public import TauCeti.RingTheory.GradedAlgebra.Koszul.Yoneda.Pair
 public import TauCeti.LinearAlgebra.TensorAlgebra.RelativeQuadratic.Dual.Restriction
 
+set_option doc.verso true
+
 /-!
 # Diagonal right Ext in degree two
 
@@ -18,15 +20,16 @@ in degree one. Its second diagonal extension group is the right dual of the quad
 relations. A balanced tensor of right duals gives the class of its restriction to the
 relations.
 
-We keep the two successive internal shifts explicit. The pure tensor `ψ ⊗ φ` gives the
-class of `φ` followed by the shifted class of `ψ`. By linearity, a general tensor gives
-a finite sum of these products. The kernel of this map is the defining relation
-bimodule of the right quadratic dual.
+We keep the two successive internal shifts explicit. The pure tensor $`\psi \otimes \varphi` gives
+the class of $`\varphi` followed by the shifted class of $`\psi`. By linearity, a general tensor
+gives a finite sum of these products. The kernel of this map is the defining relation bimodule of
+the right quadratic dual.
 
-Adapted from an unpublished formalization by The Tau Ceti contributors. The comparison
-uses the ordered product in `degreeOne_comp_shift_degreeOne` and the right-module version
-of Beilinson, Ginzburg and Soergel, *Koszul duality patterns in representation theory*,
-Definition 2.8.1 and Theorem 2.10.1.
+Adapted from an unpublished formalization by The Tau Ceti contributors. The comparison uses the
+ordered product in
+{name (full := TauCeti.InternalGrading.degreeOne_comp_shift_degreeOne)}`degreeOne_comp_shift_degreeOne`
+and the right-module version of Beilinson, Ginzburg and Soergel, _Koszul duality patterns in
+representation theory_, Definition 2.8.1 and Theorem 2.10.1.
 -/
 
 public noncomputable section
@@ -90,7 +93,8 @@ of its ordered pairing to the quadratic relations. -/
   rw [rightYonedaSquare, LinearMap.comp_apply, LinearEquiv.coe_toLinearMap,
     LinearEquiv.symm_apply_apply]
 
-/-- The tensor `ψ ⊗ φ` first applies the class of `φ`, then the shifted class of `ψ`. -/
+/-- The tensor $`\psi \otimes \varphi` first applies the class of {lean}`φ`, then the shifted class
+of {lean}`ψ`. -/
 @[simp↓] theorem rightYonedaSquare_tmul (ψ φ : D₁) :
     G.rightYonedaSquare hn (BalancedTensorProduct.tmul k S₀ ψ φ) =
       (G.degreeOneRightDualEquivExt hn φ).comp

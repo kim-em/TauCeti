@@ -28,11 +28,11 @@ A commutative formal group law $`F` over a commutative ring $`R` with $`[2]_F = 
 logarithm $`g_F(X) = X + \sum_{i \ge 1} a_i X^{i + 1}` with $`a_{2^k - 1} = 0` for every $`k \ge 1`
 ({name}`FormalGroup.exponentTwoLog`), and $`F(X, Y) = g_F^{-1}(g_F(X) + g_F(Y))`
 ({name}`FormalGroup.inv_smul_𝔾ₐ_eq`). Conversely, if $`2 = 0` in $`R`, every strict coordinate
-`g = X + ∑ aᵢ X^(i + 1)` with $`a_{2^k - 1} = 0` is the normalised logarithm of the formal group law
-$`g^{-1}(g(X) + g(Y))`, which has exponent two because `2 X = 0`
+$`g = X + \sum a_i X^{i + 1}` with $`a_{2^k - 1} = 0` is the normalised logarithm of the formal
+group law $`g^{-1}(g(X) + g(Y))`, which has exponent two because $`2 X = 0`
 ({name}`FormalGroup.exponentTwoLog_inv_smul_𝔾ₐ`). So formal group laws of exponent two over $`R` are
-classified by the free families `(aᵢ)_{i ∉ {2ᵏ - 1}}`, and they are represented by the polynomial
-ring
+classified by the free families $`(a_i)_{i \notin \{2^k - 1\}}`, and they are represented by the
+polynomial ring
 
   $`\mathbb{F}_2[a_i : i \ge 1, i \ne 2^k - 1]`
 
@@ -40,19 +40,20 @@ ring
 ring for formal group laws of exponent two whose formal parameter has degree one, the grading of the
 formal group law of a real orientation in homological degrees: graded ring homomorphisms out of it
 correspond to the formal group laws whose coefficient of $`X^i Y^j` has degree $`i + j - 1`. Quillen
-identified this ring with the unoriented bordism ring `MO_*`, the formal group law being that of the
-canonical real orientation of `MO`.
+identified this ring with the unoriented bordism ring $`MO_*`, the formal group law being that of
+the canonical real orientation of $`MO`.
 
 ## Main definitions
 
 * {forward}`TauCeti.ExponentTwoLazardRing`: the polynomial ring
   $`\mathbb{F}_2[a_i : i \ge 1, i \ne 2^k - 1]`.
 * {forward}`TauCeti.ExponentTwoLazardRing.log`: the universal normalised logarithm
-  `X + ∑ aᵢ X^(i + 1)`, as a strict formal coordinate.
+  $`X + \sum a_i X^{i + 1}`, as a strict formal coordinate.
 * {forward}`TauCeti.ExponentTwoLazardRing.formalGroup`: the universal formal group law of exponent
   two, $`\log^{-1}(\log(X) + \log(Y))`.
 * {forward}`TauCeti.ExponentTwoLazardRing.lift`: the bijection between commutative formal group laws
-  of exponent two over $`R` and ring homomorphisms `ExponentTwoLazardRing →+* R`.
+  of exponent two over $`R` and ring homomorphisms from {forward}`TauCeti.ExponentTwoLazardRing` to
+  $`R`.
 * {forward}`TauCeti.ExponentTwoLazardRing.grading`: the grading with $`a_i` in degree $`i`.
 * {forward}`TauCeti.ExponentTwoLazardRing.gradedLift`: the graded version of
   {forward (full := TauCeti.ExponentTwoLazardRing.lift)}`lift`.
@@ -60,9 +61,10 @@ canonical real orientation of `MO`.
 ## Main results
 
 * {forward}`TauCeti.ExponentTwoLazardRing.map_lift`: the universal formal group law base-changes
-  along `lift F` to $`F`.
-* {forward}`TauCeti.ExponentTwoLazardRing.lift_mem_iff`: `lift F` is graded exactly when the
-  coefficient of $`X^i Y^j` in $`F` has degree $`i + j - 1`.
+  along {forward}`TauCeti.ExponentTwoLazardRing.lift` of $`F` to $`F`.
+* {forward}`TauCeti.ExponentTwoLazardRing.lift_mem_iff`:
+  {forward}`TauCeti.ExponentTwoLazardRing.lift` of $`F` is graded exactly when the coefficient of
+  $`X^i Y^j` in $`F` has degree $`i + j - 1`.
 * {forward}`TauCeti.ExponentTwoLazardRing.coeff_log_mem_grading`,
   {forward}`TauCeti.ExponentTwoLazardRing.coeff_formalGroup_mem_grading`: the coefficient of $`X^n`
   in the universal normalised logarithm has degree $`n - 1`, and that of $`X^i Y^j` in the universal
@@ -84,7 +86,7 @@ open TauCeti
 namespace TauCeti
 
 /-- The indices $`i \ge 1` with $`i + 1` not a power of two, those of the free coefficients $`a_i`
-of the normalised logarithm `X + ∑ aᵢ X^(i + 1)` of a formal group law of exponent two. -/
+of the normalised logarithm $`X + \sum a_i X^{i + 1}` of a formal group law of exponent two. -/
 abbrev ExponentTwoLazardRing.Index : Type :=
   {i : ℕ+ // ∀ k : ℕ, (i : ℕ) + 1 ≠ 2 ^ k}
 
@@ -108,8 +110,8 @@ and $`0` otherwise. -/
 private def logCoeffs (i : ℕ+) : ExponentTwoLazardRing :=
   if h : ∀ k : ℕ, (i : ℕ) + 1 ≠ 2 ^ k then X ⟨i, h⟩ else 0
 
-/-- The *universal normalised logarithm* `X + ∑ aᵢ X^(i + 1)` over {name}`ExponentTwoLazardRing`,
-with $`a_i = 0` when $`i + 1` is a power of two. -/
+/-- The *universal normalised logarithm* $`X + \sum a_i X^{i + 1}` over
+{name}`ExponentTwoLazardRing`, with $`a_i = 0` when $`i + 1` is a power of two. -/
 def log : FormalCoordinate ExponentTwoLazardRing :=
   FormalCoordinate.ofStrictCoeffs logCoeffs
 
@@ -328,7 +330,7 @@ theorem lift_mem_iff (F : {F : FormalGroup A // F.IsComm ∧ F.nsmulSeries 2 = 0
     · simpa using h ((i.val : ℕ) + 1)
 
 /-- The coefficient of $`X^{d 0} Y^{d 1}` in the universal formal group law has degree
-`d 0 + d 1 - 1`. -/
+$`d(0) + d(1) - 1`. -/
 theorem coeff_formalGroup_mem_grading (d : Fin 2 →₀ ℕ) :
     MvPowerSeries.coeff d formalGroup.toPowerSeries ∈ grading (d.degree - 1) := by
   -- The universal formal group law is classified by the identity, which is graded.

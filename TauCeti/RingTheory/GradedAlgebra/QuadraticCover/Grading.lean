@@ -9,6 +9,8 @@ public import TauCeti.LinearAlgebra.TensorAlgebra.RelativeQuadratic.GradedMaps
 public import TauCeti.RingTheory.GradedAlgebra.Coarsen
 public import TauCeti.RingTheory.GradedAlgebra.QuadraticCover.Basic
 
+set_option doc.verso true
+
 /-!
 # The graded quadratic approximation
 
@@ -17,14 +19,14 @@ An algebra homomorphism to a multiplicatively graded target preserves degrees if
 the base to degree zero and the generators to degree one. In particular evaluation is graded
 even when the algebra has negative pieces or is not generated in degrees zero and one.
 When evaluation is bijective, the graded inverse and the inverses on individual pieces
-both act by the inverse of `quadraticCoverEquiv`.
+both act by the inverse of {name}`TauCeti.InternalGrading.quadraticCoverEquiv`.
 
 ## References
 
-* L. Positselski, *Relative nonhomogeneous Koszul duality*, arXiv:1911.07402v10,
-  p. 13, Remark 1.4 and the ensuing construction of `qA`.
-  Here the quadratic approximation extends to integer gradings and, in
-  `QuadraticCover/Map`, to graded maps with arbitrary degree-zero components.
+* L. Positselski, _Relative nonhomogeneous Koszul duality_, arXiv:1911.07402v10, p. 13, Remark 1.4
+  and the ensuing construction of $`qA`. Here the quadratic approximation extends to integer
+  gradings and, in the companion file on graded maps of the quadratic cover, to graded maps with
+  arbitrary degree-zero components.
 -/
 
 public noncomputable section
@@ -124,7 +126,7 @@ theorem quadraticCoverEval_mem {p : ℤ} {x : G.quadraticCover}
     (fun s ↦ by rw [G.quadraticCoverEval_base]; exact s.prop)
     (fun v ↦ by rw [G.quadraticCoverEval_generator]; exact v.prop) hx
 
-/-- A word of length `n` evaluates in degree `n`. -/
+/-- A word of length {lean}`n` evaluates in degree {lean}`n`. -/
 theorem quadraticCoverEval_mem_of_mem_lengthPiece {n : ℕ} {x : G.quadraticCover}
     (hx : x ∈ lengthPiece G.degreeTwoRelations n) : G.quadraticCoverEval x ∈ G.piece (n : ℤ) :=
   G.quadraticCoverEval_mem (by rw [G.quadraticCoverLengthGrading_piece_natCast]; exact hx)

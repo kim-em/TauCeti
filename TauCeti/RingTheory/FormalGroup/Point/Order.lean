@@ -11,25 +11,31 @@ public import TauCeti.RingTheory.FormalGroup.AddInv
 import TauCeti.RingTheory.FormalGroup.Basic
 import TauCeti.RingTheory.MvPowerSeries.Order
 import TauCeti.RingTheory.MvPowerSeries.Substitution
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # The order filtration on the points of a formal group law
 
-Let `G` be a formal group law over a commutative ring `R`. The power-series points `G.Point σ`
-vanishing to order `N` form a subgroup, and when `N ≥ 1` the group law of `G` is ordinary addition
-on it up to terms of degree above `N`, since `G(X, Y) = X + Y` up to terms of degree two divisible
-by `X`. So the degree-`N` part is additive on the points vanishing to order `N`: this is how
-identities in the group `G.Point σ` pass to identities between leading terms.
+Let $`G` be a formal group law over a commutative ring $`R`. The power-series points
+$`G.\operatorname{Point}(\sigma)` vanishing to order $`N` form a subgroup, and when $`N \ge 1` the
+group law of $`G` is ordinary addition on it up to terms of degree above $`N`, since
+$`G(X, Y) = X + Y` up to terms of degree two divisible by $`X`. So the degree-$`N` part is additive
+on the points vanishing to order $`N`: this is how identities in the group
+$`G.\operatorname{Point}(\sigma)` pass to identities between leading terms.
 
 ## Main results
 
-* `FormalGroup.le_order_subst_sub_sub`: if `w` vanishes to order `N ≥ 1` and `v` has no constant
-  term, then `G(w, v) - w - v` vanishes to order `N + 1`.
-* `FormalGroup.le_order_val_add`, `FormalGroup.le_order_val_neg`, `FormalGroup.le_order_val_sub`,
-  `FormalGroup.le_order_val_sum`: the points vanishing to order `N` form a subgroup.
-* `FormalGroup.homogeneousComponent_val_add`, `FormalGroup.homogeneousComponent_val_sub`,
-  `FormalGroup.homogeneousComponent_val_sum`: on points vanishing to order `N ≥ 1`, the group law
-  of `G` agrees with ordinary addition in degree `N`.
+* {forward}`FormalGroup.le_order_subst_sub_sub`: if $`w` vanishes to order $`N \ge 1` and $`v` has
+  no constant term, then $`G(w, v) - w - v` vanishes to order $`N + 1`.
+* {forward}`FormalGroup.le_order_val_add`, {forward}`FormalGroup.le_order_val_neg`,
+  {forward}`FormalGroup.le_order_val_sub`, {forward}`FormalGroup.le_order_val_sum`: the points
+  vanishing to order $`N` form a subgroup.
+* {forward}`FormalGroup.homogeneousComponent_val_add`,
+  {forward}`FormalGroup.homogeneousComponent_val_sub`,
+  {forward}`FormalGroup.homogeneousComponent_val_sum`: on points vanishing to order $`N \ge 1`, the
+  group law of $`G` agrees with ordinary addition in degree $`N`.
 -/
 
 public section
@@ -40,9 +46,9 @@ namespace FormalGroup
 
 variable {R : Type*} [CommRing R] (G : FormalGroup R) {σ : Type*}
 
-/-- **A formal group law is additive to first order.** If `w` vanishes to order `N ≥ 1` and `v`
-has no constant term, then `G(w, v) - w - v` vanishes to order `N + 1`: the monomials of
-`G(X, Y) - X - Y` have degree at least two and are divisible by `X`, since `G(0, Y) = Y`. -/
+/-- *A formal group law is additive to first order.* If {lean}`w` vanishes to order $`N \ge 1` and
+{lean}`v` has no constant term, then $`G(w, v) - w - v` vanishes to order $`N + 1`: the monomials of
+$`G(X, Y) - X - Y` have degree at least two and are divisible by {name}`X`, since $`G(0, Y) = Y`. -/
 theorem le_order_subst_sub_sub {N : ℕ} (hN : N ≠ 0) {w v : MvPowerSeries σ R}
     (hw : (N : ℕ∞) ≤ w.order) (hv : constantCoeff v = 0) :
     ((N + 1 : ℕ) : ℕ∞) ≤ (G.toPowerSeries.subst ![w, v] - w - v).order := by
@@ -102,7 +108,7 @@ theorem constantCoeff_val_add {x y : G.Point σ}
   rw [add_apply, constantCoeff_subst_of_constantCoeff_zero (hasSubst_finTwo x.prop y.prop)
     (fun i ↦ by fin_cases i <;> assumption), G.zero_constantCoeff, map_zero]
 
-/-- The points of `G` vanishing to order `N` are closed under addition. -/
+/-- The points of {lean}`G` vanishing to order {lean}`N` are closed under addition. -/
 theorem le_order_val_add {N : ℕ∞} {x y : G.Point σ} (hx : N ≤ x.val.order)
     (hy : N ≤ y.val.order) : N ≤ (x + y).val.order := by
   rw [add_apply]
@@ -112,7 +118,7 @@ theorem le_order_val_add {N : ℕ∞} {x y : G.Point σ} (hx : N ≤ x.val.order
   calc N = N * 1 := (mul_one N).symm
     _ ≤ _ := mul_le_mul' (le_iInf fun i ↦ by fin_cases i <;> simpa) hG
 
-/-- The points of `G` vanishing to order `N` are closed under negation. -/
+/-- The points of {lean}`G` vanishing to order {lean}`N` are closed under negation. -/
 theorem le_order_val_neg {N : ℕ∞} {x : G.Point σ} (hx : N ≤ x.val.order) :
     N ≤ (-x).val.order := by
   rw [neg_apply]
@@ -123,14 +129,14 @@ theorem le_order_val_neg {N : ℕ∞} {x : G.Point σ} (hx : N ≤ x.val.order) 
   calc N = N * 1 := (mul_one N).symm
     _ ≤ _ := mul_le_mul' hx hi
 
-/-- The points of `G` vanishing to order `N` are closed under subtraction. -/
+/-- The points of {lean}`G` vanishing to order {lean}`N` are closed under subtraction. -/
 theorem le_order_val_sub {N : ℕ∞} {x y : G.Point σ} (hx : N ≤ x.val.order)
     (hy : N ≤ y.val.order) : N ≤ (x - y).val.order := by
   rw [sub_eq_add_neg]
   exact G.le_order_val_add hx (G.le_order_val_neg hy)
 
-/-- The points of a commutative formal group law vanishing to order `N` are closed under finite
-sums. -/
+/-- The points of a commutative formal group law vanishing to order {lean}`N` are closed under
+finite sums. -/
 theorem le_order_val_sum [G.IsComm] {N : ℕ∞} {ι : Type*} (s : Finset ι) (t : ι → G.Point σ)
     (ht : ∀ j ∈ s, N ≤ (t j).val.order) : N ≤ (∑ j ∈ s, t j).val.order := by
   classical
@@ -141,8 +147,9 @@ theorem le_order_val_sum [G.IsComm] {N : ℕ∞} {ι : Type*} (s : Finset ι) (t
     exact G.le_order_val_add (ht a (Finset.mem_insert_self a s))
       (ih fun j hj ↦ ht j (Finset.mem_insert_of_mem hj))
 
-/-- If `x - y` vanishes to order `N ≥ 1` in the points of `G` and `y` has no constant term, then
-subtraction in `G` agrees with ordinary subtraction up to degree `N + 1`. -/
+/-- If $`x - y` vanishes to order $`N \ge 1` in the points of {lean}`G` and {lean}`y` has no
+constant term, then subtraction in {lean}`G` agrees with ordinary subtraction up to degree $`N + 1`.
+-/
 theorem le_order_val_sub_val_sub {N : ℕ} (hN : N ≠ 0) {x y : G.Point σ}
     (hy : constantCoeff y.val = 0) (h : (N : ℕ∞) ≤ (x - y).val.order) :
     ((N + 1 : ℕ) : ℕ∞) ≤ (x.val - y.val - (x - y).val).order := by
@@ -153,8 +160,9 @@ theorem le_order_val_sub_val_sub {N : ℕ} (hN : N ≠ 0) {x y : G.Point σ}
   convert this using 2
   ring
 
-/-- If `y` has no constant term and the difference `x - y` in `G` vanishes to order `N ≥ 1`, the
-degree-`N` part of the difference in `G` is the degree-`N` part of the ordinary difference. -/
+/-- If {lean}`y` has no constant term and the difference $`x - y` in {lean}`G` vanishes to order
+$`N \ge 1`, the degree-{lean}`N` part of the difference in {lean}`G` is the degree-{lean}`N` part of
+the ordinary difference. -/
 theorem homogeneousComponent_val_sub {N : ℕ} (hN : N ≠ 0) {x y : G.Point σ}
     (hy : constantCoeff y.val = 0) (h : (N : ℕ∞) ≤ (x - y).val.order) :
     homogeneousComponent N (x - y).val = homogeneousComponent N (x.val - y.val) := by
@@ -168,8 +176,8 @@ theorem homogeneousComponent_val_sub {N : ℕ} (hN : N ≠ 0) {x y : G.Point σ}
     exact coeff_of_lt_order (hlt.trans_le (by rwa [← neg_sub, order_neg]))
   · rfl
 
-/-- If `x` vanishes to order `N ≥ 1` and `y` has no constant term, the degree-`N` part of the sum
-`x + y` in `G` is the sum of the degree-`N` parts. -/
+/-- If {lean}`x` vanishes to order $`N \ge 1` and {lean}`y` has no constant term, the
+degree-{lean}`N` part of the sum $`x + y` in {lean}`G` is the sum of the degree-{lean}`N` parts. -/
 theorem homogeneousComponent_val_add {N : ℕ} (hN : N ≠ 0) {x y : G.Point σ}
     (hx : (N : ℕ∞) ≤ x.val.order) (hy : constantCoeff y.val = 0) :
     homogeneousComponent N (x + y).val =
@@ -178,8 +186,8 @@ theorem homogeneousComponent_val_add {N : ℕ} (hN : N ≠ 0) {x y : G.Point σ}
   rw [add_sub_cancel_right, map_sub] at h
   rw [h, sub_add_cancel]
 
-/-- On points of a commutative formal group law vanishing to order `N ≥ 1`, the degree-`N` part
-of a finite sum in `G` is the sum of the degree-`N` parts. -/
+/-- On points of a commutative formal group law vanishing to order $`N \ge 1`, the degree-{lean}`N`
+part of a finite sum in {lean}`G` is the sum of the degree-{lean}`N` parts. -/
 theorem homogeneousComponent_val_sum [G.IsComm] {N : ℕ} (hN : N ≠ 0) {ι : Type*} (s : Finset ι)
     (t : ι → G.Point σ) (ht : ∀ j ∈ s, (N : ℕ∞) ≤ (t j).val.order) :
     homogeneousComponent N (∑ j ∈ s, t j).val = ∑ j ∈ s, homogeneousComponent N (t j).val := by
@@ -195,8 +203,9 @@ theorem homogeneousComponent_val_sum [G.IsComm] {N : ℕ} (hN : N ≠ 0) {ι : T
     rw [Finset.sum_insert ha, Finset.sum_insert ha,
       G.homogeneousComponent_val_add hN (ht a (Finset.mem_insert_self a s)) hs₀, ih hs]
 
-/-- If `x` and `y` have no constant term and `x - y` vanishes to order `N` as power series, then
-the difference `x - y` in the points of `G` vanishes to order `N` too. -/
+/-- If {lean}`x` and {lean}`y` have no constant term and $`x - y` vanishes to order {lean}`N` as
+power series, then the difference $`x - y` in the points of {lean}`G` vanishes to order {lean}`N`
+too. -/
 theorem le_order_val_sub_of_le_order_sub {N : ℕ} {x y : G.Point σ}
     (hx : constantCoeff x.val = 0) (hy : constantCoeff y.val = 0)
     (h : (N : ℕ∞) ≤ (x.val - y.val).order) : (N : ℕ∞) ≤ (x - y).val.order := by

@@ -10,18 +10,25 @@ public import TauCeti.RingTheory.Huber.Kaehler.FiniteType
 
 import TauCeti.RingTheory.Huber.Kaehler.FiniteTarget
 import TauCeti.RingTheory.Huber.TensorProduct.Derivation
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Completed base change for continuous differentials
 
-This file proves Huber (1996), Proposition 1.6.3(iii): for `A → B` topologically of finite type into
-complete Hausdorff Huber `B` of noetherian type and `A → A'` adic into Huber `A'` of noetherian
-type, `baseChangeEquiv` gives `Ωᶜ[(B ⊗̂_A A')⁄A'] ≃ₗ[B ⊗̂_A A'] (B ⊗̂_A A') ⊗[B] Ωᶜ[B⁄A]`,
-generalizing Mathlib's `KaehlerDifferential.tensorKaehlerEquiv`.
+This file proves Huber (1996), Proposition 1.6.3(iii): for $`A \to B` topologically of finite type
+into complete Hausdorff Huber $`B` of noetherian type and $`A \to A'` adic into Huber $`A'` of
+noetherian type,
+{forward (full := TauCeti.Huber.ContinuousKaehlerDifferential.baseChangeEquiv)}`baseChangeEquiv`
+gives the $`B \hat{\otimes}_A A'`-linear equivalence
+$`\Omega^{c}[(B \hat{\otimes}_A A')/A'] \simeq (B \hat{\otimes}_A A') \otimes_B \Omega^{c}[B/A]`,
+generalizing Mathlib's
+{name (scope := "Mathlib.RingTheory.Kaehler.TensorProduct")}`KaehlerDifferential.tensorKaehlerEquiv`.
 
 ## References
 
-* R. Huber, *Étale cohomology of rigid analytic varieties and adic spaces*, Aspects of
+* R. Huber, _Étale cohomology of rigid analytic varieties and adic spaces_, Aspects of
   Mathematics E30 (1996), §1.6, Proposition 1.6.3(iii).
 -/
 
@@ -128,11 +135,13 @@ private theorem baseChangeFromTensor_comp_toTensor
   rintro _ ⟨_, ⟨b, rfl⟩, rfl⟩
   simp [(baseChangeToTensorAux (A' := A') hAB).property, baseChangeFromTensor]
 
-/-- **Huber Proposition 1.6.3(iii) (Base change of continuous differentials)**: for `A → B`
-topologically of finite type into a complete Hausdorff Huber ring `B` of noetherian type and
-`A → A'` adic into a Huber ring `A'` of noetherian type, completed base change induces
-`Ωᶜ[(B ⊗̂_A A')⁄A'] ≃ₗ[B ⊗̂_A A'] (B ⊗̂_A A') ⊗[B] Ωᶜ[B⁄A]` (using `CompletedTensor.leftAlgebra`,
-`CompletedTensor.rightAlgebra`, and `CompletedTensor.isAdicHom_rightAlgebra`). -/
+/-- *Huber Proposition 1.6.3(iii) (Base change of continuous differentials)*: for $`A \to B`
+topologically of finite type into a complete Hausdorff Huber ring {lean}`B` of noetherian type and
+$`A \to A'` adic into a Huber ring {lean}`A'` of noetherian type, completed base change induces the
+$`B \hat{\otimes}_A A'`-linear equivalence
+$`\Omega^{c}[(B \hat{\otimes}_A A')/A'] \simeq (B \hat{\otimes}_A A') \otimes_B \Omega^{c}[B/A]`
+(using {name}`CompletedTensor.leftAlgebra`, {name}`CompletedTensor.rightAlgebra`, and
+{name}`CompletedTensor.isAdicHom_rightAlgebra`). -/
 noncomputable def baseChangeEquiv (A' : Type*) [CommRing A'] [Algebra A A']
     [TopologicalSpace A'] [IsTopologicalRing A'] [IsHuberRing A'] [IsNoetherianType A']
     [IsAdicHom (algebraMap A A')] (hAB : IsTopologicallyFiniteType (algebraMap A B)) :
@@ -142,8 +151,9 @@ noncomputable def baseChangeEquiv (A' : Type*) [CommRing A'] [Algebra A A']
     (baseChangeToTensor_comp_fromTensor (A' := A') hAB)
     (baseChangeFromTensor_comp_toTensor (A' := A') hAB)
 
-/-- The inverse of `baseChangeEquiv` evaluates on a pure tensor `b' ⊗ₜ ω` via the semilinear
-change-of-rings map along `A → A'` and `inl : B → B ⊗̂_A A'`. -/
+/-- The inverse of {name}`baseChangeEquiv` evaluates on a pure tensor {lean}`b' ⊗ₜ[B] ω` via the
+semilinear change-of-rings map along $`A \to A'` and {lean}`inl A B A'` :
+$`B \to B \hat{\otimes}_A A'`. -/
 @[simp] theorem baseChangeEquiv_symm_tmul (hAB : IsTopologicallyFiniteType (algebraMap A B))
     (b' : CompletedTensor A B A') (ω : ContinuousKaehlerDifferential A B) :
     (baseChangeEquiv A' hAB).symm (b' ⊗ₜ[B] ω) =
@@ -151,14 +161,15 @@ change-of-rings map along `A → A'` and `inl : B → B ⊗̂_A A'`. -/
         (by ext a; simp) (by rw [algebraMap_leftAlgebra]; exact continuous_inl A B A') ω :=
   map_tmul _ _ _ b' ω
 
-/-- The inverse of `baseChangeEquiv` sends `b' ⊗ₜ d b` to `b' • d (inl b)`. -/
+/-- The inverse of {name}`baseChangeEquiv` sends $`b' \otimes d(b)` to
+$`b' \cdot d(\operatorname{inl}(b))`. -/
 theorem baseChangeEquiv_symm_tmul_D (hAB : IsTopologicallyFiniteType (algebraMap A B))
     (b' : CompletedTensor A B A') (b : B) :
     (baseChangeEquiv A' hAB).symm (b' ⊗ₜ[B] D A B b) =
       b' • D A' (CompletedTensor A B A') (inl A B A' b) := by
   simp [baseChangeEquiv_symm_tmul]
 
-/-- `baseChangeEquiv` sends `d (inl b)` to `1 ⊗ₜ d b`. -/
+/-- {name}`baseChangeEquiv` sends $`d(\operatorname{inl}(b))` to $`1 \otimes d(b)`. -/
 @[simp] theorem baseChangeEquiv_D_inl (A' : Type*) [CommRing A'] [Algebra A A']
     [TopologicalSpace A'] [IsTopologicalRing A'] [IsHuberRing A'] [IsNoetherianType A']
     [IsAdicHom (algebraMap A A')] (hAB : IsTopologicallyFiniteType (algebraMap A B)) (b : B) :
@@ -166,12 +177,13 @@ theorem baseChangeEquiv_symm_tmul_D (hAB : IsTopologicallyFiniteType (algebraMap
       (1 : CompletedTensor A B A') ⊗ₜ[B] D A B b :=
   (baseChangeToTensorAux (A' := A') hAB).property b
 
-/-- `baseChangeEquiv` annihilates `d (inr a')`. -/
+/-- {name}`baseChangeEquiv` annihilates $`d(\operatorname{inr}(a'))`. -/
 @[simp] theorem baseChangeEquiv_D_inr (hAB : IsTopologicallyFiniteType (algebraMap A B)) (a' : A') :
     baseChangeEquiv A' hAB (D A' (CompletedTensor A B A') (inr A B A' a')) = 0 := by
   rw [← algebraMap_rightAlgebra, Derivation.map_algebraMap, map_zero]
 
-/-- `baseChangeEquiv` sends `d (toCompletion (b ⊗ₜ a'))` to `inr a' ⊗ₜ d b`. -/
+/-- {name}`baseChangeEquiv` sends $`d(\operatorname{toCompletion}(b \otimes a'))` to
+$`\operatorname{inr}(a') \otimes d(b)`. -/
 theorem baseChangeEquiv_D_toCompletion_tmul (hAB : IsTopologicallyFiniteType (algebraMap A B))
     (b : B) (a' : A') :
     baseChangeEquiv A' hAB (D A' (CompletedTensor A B A') (toCompletion A B A' (b ⊗ₜ[A] a'))) =

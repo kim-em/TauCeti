@@ -9,33 +9,38 @@ public import Mathlib.RingTheory.PiTensorProduct
 public import TauCeti.RingTheory.HochschildHomology.Basic
 import Mathlib.Algebra.Module.BigOperators
 import TauCeti.RingTheory.CyclicCohomology.Cochain
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Hochschild homology of the base ring
 
-For a commutative ring `k`, regarded as an algebra over itself with coefficients in itself, every
-Hochschild chain module `k ⊗[k] k^{⊗n}` is `k`, through `m ⊗ a₁ ⊗ ⋯ ⊗ aₙ ↦ m a₁ ⋯ aₙ`, and every
-face becomes the identity of `k`. The Hochschild boundary `b : Cₙ₊₁(k, k) → Cₙ(k, k)` is therefore
-multiplication by `∑_{i ≤ n + 1} (-1)ⁱ`, which is `0` for even `n` and `1` for odd `n`. Hence
-`HH₀(k, k) = k` and `HHₙ(k, k) = 0` for `n ≥ 1`. This is the basic sanity check on the faces of
-the Hochschild simplicial module: omitting the last face would make the boundary out of degree one
-the identity and kill `HH₀(k, k)`.
+For a commutative ring $`k`, regarded as an algebra over itself with coefficients in itself, every
+Hochschild chain module $`k \otimes_{k} k^{\otimes n}` is $`k`, through
+$`m \otimes a_1 \otimes \cdots \otimes a_n \mapsto m a_1 \cdots a_n`, and every face becomes the
+identity of $`k`. The Hochschild boundary $`b : C_{n+1}(k, k) \to C_n(k, k)` is therefore
+multiplication by $`\sum_{i \le n + 1} (-1)^i`, which is $`0` for even $`n` and $`1` for odd $`n`.
+Hence $`HH_0(k, k) = k` and $`HH_n(k, k) = 0` for $`n \ge 1`. This is the basic sanity check on the
+faces of the Hochschild simplicial module: omitting the last face would make the boundary out of
+degree one the identity and kill $`HH_0(k, k)`.
 
 ## Main definitions
 
-* `TauCeti.hochschildChainsBaseRingEquiv`: the identification `Cₙ(k, k) ≃ k`.
-* `TauCeti.hochschildHomologyBaseRingZeroIso`: `HH₀(k, k) ≅ k`.
+* {forward}`TauCeti.hochschildChainsBaseRingEquiv`: the identification $`C_n(k, k) \simeq k`.
+* {forward}`TauCeti.hochschildHomologyBaseRingZeroIso`: $`HH_0(k, k) \cong k`.
 
 ## Main results
 
-* `TauCeti.hochschildChainsBaseRingEquiv_hochschildChainFace`: every face is the identity of `k`.
-* `TauCeti.hochschildChainsBaseRingEquiv_hochschildBoundary`: the boundary is multiplication by
-  `∑_{i ≤ n + 1} (-1)ⁱ`.
-* `TauCeti.isZero_hochschildHomology_baseRing_succ`: `HHₙ₊₁(k, k) = 0`.
+* {forward}`TauCeti.hochschildChainsBaseRingEquiv_hochschildChainFace`: every face is the identity
+  of $`k`.
+* {forward}`TauCeti.hochschildChainsBaseRingEquiv_hochschildBoundary`: the boundary is
+  multiplication by $`\sum_{i \le n + 1} (-1)^i`.
+* {forward}`TauCeti.isZero_hochschildHomology_baseRing_succ`: $`HH_{n+1}(k, k) = 0`.
 
 ## References
 
-* J.-L. Loday, *Cyclic Homology*, §1.1.
+* J.-L. Loday, _Cyclic Homology_, §1.1.
 -/
 
 public section
@@ -50,19 +55,20 @@ universe u
 variable (k : Type u) [CommRing k]
 
 /-- The Hochschild chains of the base ring are the base ring:
-`Cₙ(k, k) = k ⊗[k] k^{⊗n} ≃ k`, `m ⊗ a₁ ⊗ ⋯ ⊗ aₙ ↦ m a₁ ⋯ aₙ`. -/
+$`C_n(k, k) = k \otimes_{k} k^{\otimes n} \simeq k`,
+$`m \otimes a_1 \otimes \cdots \otimes a_n \mapsto m a_1 \cdots a_n`. -/
 noncomputable def hochschildChainsBaseRingEquiv (n : ℕ) : hochschildChains k k k n ≃ₗ[k] k :=
   LinearEquiv.lTensor k (constantBaseRingEquiv (Fin n) k).toLinearEquiv ≪≫ₗ TensorProduct.lid k k
 
 variable {k}
 
-/-- The identification `Cₙ(k, k) ≃ k` multiplies the entries of a pure tensor. -/
+/-- The identification $`C_n(k, k) \simeq k` multiplies the entries of a pure tensor. -/
 @[simp]
 theorem hochschildChainsBaseRingEquiv_tmul_tprod {n : ℕ} (m : k) (a : Fin n → k) :
     hochschildChainsBaseRingEquiv k n (m ⊗ₜ tprod k a) = m * ∏ i, a i := by
   simp [hochschildChainsBaseRingEquiv]
 
-/-- Every face of the Hochschild simplicial module of the base ring is the identity of `k`. -/
+/-- Every face of the Hochschild simplicial module of the base ring is the identity of {lean}`k`. -/
 theorem hochschildChainsBaseRingEquiv_hochschildChainFace {n : ℕ} (i : Fin (n + 2))
     (x : hochschildChains k k k (n + 1)) :
     hochschildChainsBaseRingEquiv k n (hochschildChainFace k k k n i x) =
@@ -93,7 +99,7 @@ theorem hochschildChainsBaseRingEquiv_hochschildChainFace {n : ℕ} (i : Fin (n 
         rw [hochschildChainFace_castSucc_succ_tmul_tprod, hochschildChainsBaseRingEquiv_tmul_tprod,
           hochschildChainsBaseRingEquiv_tmul_tprod, ← hochschildFace_castSucc, prod_hochschildFace]
 
-/-- The Hochschild boundary of the base ring is multiplication by `∑_{i ≤ n + 1} (-1)ⁱ`. -/
+/-- The Hochschild boundary of the base ring is multiplication by $`\sum_{i \le n + 1} (-1)^i`. -/
 theorem hochschildChainsBaseRingEquiv_hochschildBoundary (n : ℕ)
     (x : hochschildChains k k k (n + 1)) :
     hochschildChainsBaseRingEquiv k n (hochschildBoundary k k k n x) =
@@ -101,14 +107,14 @@ theorem hochschildChainsBaseRingEquiv_hochschildBoundary (n : ℕ)
   rw [hochschildBoundary_apply, map_sum, Finset.sum_smul]
   simp_rw [map_zsmul, hochschildChainsBaseRingEquiv_hochschildChainFace]
 
-/-- For even `n`, the Hochschild boundary `Cₙ₊₁(k, k) → Cₙ(k, k)` vanishes. -/
+/-- For even {lean}`n`, the Hochschild boundary $`C_{n+1}(k, k) \to C_n(k, k)` vanishes. -/
 theorem hochschildBoundary_baseRing_eq_zero_of_even {n : ℕ} (hn : Even n) :
     hochschildBoundary k k k n = 0 := by
   refine LinearMap.ext fun x ↦ (hochschildChainsBaseRingEquiv k n).injective ?_
   rw [hochschildChainsBaseRingEquiv_hochschildBoundary, Fin.sum_neg_one_pow]
   simp [Nat.even_add_one, hn]
 
-/-- For odd `n`, the Hochschild boundary `Cₙ₊₁(k, k) → Cₙ(k, k)` is bijective. -/
+/-- For odd {lean}`n`, the Hochschild boundary $`C_{n+1}(k, k) \to C_n(k, k)` is bijective. -/
 theorem hochschildBoundary_baseRing_bijective_of_odd {n : ℕ} (hn : Odd n) :
     Function.Bijective (hochschildBoundary k k k n) := by
   have h : ⇑(hochschildBoundary k k k n) =
@@ -156,7 +162,7 @@ noncomputable def hochschildHomologyBaseRingZeroIso :
 
 variable {k}
 
-/-- The isomorphism `HH₀(k, k) ≅ k` sends the class of a cycle `m ⊗ ()` to `m`. -/
+/-- The isomorphism $`HH_0(k, k) \cong k` sends the class of a cycle $`m \otimes ()` to $`m`. -/
 @[simp]
 theorem hochschildHomologyBaseRingZeroIso_hom_homologyπ
     (z : (hochschildChainComplex k k k).cycles 0) :

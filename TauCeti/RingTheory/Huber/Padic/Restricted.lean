@@ -9,32 +9,40 @@ public import TauCeti.NumberTheory.Padics.RingHoms
 public import TauCeti.RingTheory.Huber.Padic.Basic
 public import TauCeti.RingTheory.Huber.Restricted.Comparison.Basic
 import TauCeti.NumberTheory.Padics.PadicInt.Basic
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
-# Restricted power series over `ℤ_[p]`
+# Restricted power series over $`\mathbb{Z}_p`
 
-The ring `ℤ_[p]⟨T₁, …, Tₙ⟩` of restricted power series over `ℤ_[p]` — realised either as
-`MvPowerSeries.IsRestricted.subring` at unit polyradius or as
-`TauCeti.Huber.restrictedMvPowerSeriesCompletion n ℤ_[p]` — is the coordinate ring of formal affine
-`n`-space over `Spf ℤ_[p]`. Unlike `ℚ_[p]⟨T₁, …, Tₙ⟩`, neither carrier is a Tate ring: their
-topology is `(p)`-adic, so both are complete noetherian adic rings of finite ideal type, and
-reducing modulo `p ^ m` gives `(ZMod (p ^ m))[T₁, …, Tₙ]` compatibly across the Gauss comparison.
+The ring $`\mathbb{Z}_p\langle T_1, \ldots, T_n\rangle` of restricted power series over
+$`\mathbb{Z}_p` — realised either as {name}`MvPowerSeries.IsRestricted.subring` at unit polyradius
+or as `TauCeti.Huber.restrictedMvPowerSeriesCompletion n ℤ_[p]` — is the coordinate ring of formal
+affine $`n`-space over `Spf ℤ_[p]`. Unlike $`\mathbb{Q}_p\langle T_1, \ldots, T_n\rangle`, neither
+carrier is a Tate ring: their topology is $`(p)`-adic, so both are complete noetherian adic rings of
+finite ideal type, and reducing modulo $`p^m` gives `(ZMod (p ^ m))[T₁, …, Tₙ]` compatibly across
+the Gauss comparison.
 
 ## Main definitions and results
 
-* `TauCeti.Huber.PadicInt.quotientSpanPowIsRestrictedEquivMvPolynomialZMod` and
-  `TauCeti.Huber.PadicInt.quotientSpanPowRestrictedCompletionEquivMvPolynomialZMod`: the ring
-  isomorphisms `ℤ_[p]⟨T₁, …, Tₙ⟩ ⧸ (p ^ m) ≃+* (ZMod (p ^ m))[T₁, …, Tₙ]` on both carriers.
-* `isAdic_span_p_isRestricted_subring`, `isAdic_span_p_restrictedMvPowerSeriesCompletion`,
-  `not_isTateRing_isRestricted_subring`, and `not_isTateRing_restrictedMvPowerSeriesCompletion`.
-* `coeff_quotientSpanPowIsRestrictedEquivMvPolynomialZMod_mk`,
-  `quotientSpanPowRestrictedCompletionEquivMvPolynomialZMod_mk`, and
-  `quotientSpanPowIsRestrictedEquivMvPolynomialZMod_quotientEquiv`.
+* {forward}`TauCeti.Huber.PadicInt.quotientSpanPowIsRestrictedEquivMvPolynomialZMod` and
+  {forward}`TauCeti.Huber.PadicInt.quotientSpanPowRestrictedCompletionEquivMvPolynomialZMod`: the
+  ring isomorphisms `ℤ_[p]⟨T₁, …, Tₙ⟩ ⧸ (p ^ m) ≃+* (ZMod (p ^ m))[T₁, …, Tₙ]` on both carriers.
+* {forward (full := TauCeti.Huber.PadicInt.isAdic_span_p_isRestricted_subring)}`isAdic_span_p_isRestricted_subring`,
+  {forward (full := TauCeti.Huber.PadicInt.isAdic_span_p_restrictedMvPowerSeriesCompletion)}`isAdic_span_p_restrictedMvPowerSeriesCompletion`,
+  {forward (full := TauCeti.Huber.PadicInt.not_isTateRing_isRestricted_subring)}`not_isTateRing_isRestricted_subring`,
+  and
+  {forward (full := TauCeti.Huber.PadicInt.not_isTateRing_restrictedMvPowerSeriesCompletion)}`not_isTateRing_restrictedMvPowerSeriesCompletion`.
+* {forward (full := TauCeti.Huber.PadicInt.coeff_quotientSpanPowIsRestrictedEquivMvPolynomialZMod_mk)}`coeff_quotientSpanPowIsRestrictedEquivMvPolynomialZMod_mk`,
+  {forward (full := TauCeti.Huber.PadicInt.quotientSpanPowRestrictedCompletionEquivMvPolynomialZMod_mk)}`quotientSpanPowRestrictedCompletionEquivMvPolynomialZMod_mk`,
+  and
+  {forward (full := TauCeti.Huber.PadicInt.quotientSpanPowIsRestrictedEquivMvPolynomialZMod_quotientEquiv)}`quotientSpanPowIsRestrictedEquivMvPolynomialZMod_quotientEquiv`.
 
 ## References
 
-* A. Grothendieck and J. Dieudonné, *Éléments de géométrie algébrique I*, Ch. 0, §7.5.1.
-* T. Wedhorn, *Adic Spaces*, §§5.6 and 6.
+* A. Grothendieck and J. Dieudonné, _Éléments de géométrie algébrique I_, Ch. 0, §7.5.1.
+* T. Wedhorn, _Adic Spaces_, §§5.6 and 6.
 -/
 
 public section
@@ -45,7 +53,8 @@ open IsLocalRing TauCeti.MvPowerSeries
 
 variable {p : ℕ} [Fact p.Prime]
 
-/-- The Gauss-normed restricted-series ring `ℤ_[p]⟨T₁, …, Tₙ⟩` carries the `(p)`-adic topology. -/
+/-- The Gauss-normed restricted-series ring $`\mathbb{Z}_p\langle T_1, \ldots, T_n\rangle` carries
+the $`(p)`-adic topology. -/
 theorem isAdic_span_p_isRestricted_subring (n : ℕ) :
     IsAdic (Ideal.span {(p : MvPowerSeries.IsRestricted.subring (R := ℤ_[p])
       (fun _ : Fin n ↦ 1))}) := by
@@ -53,19 +62,21 @@ theorem isAdic_span_p_isRestricted_subring (n : ℕ) :
   exact isAdic_map_algebraMap_isRestricted_subring (k := n) isAdic_maximalIdeal
     (maximalIdeal ℤ_[p]).fg_of_isNoetherianRing
 
-/-- The completed Huber restricted-series ring over `ℤ_[p]` carries the `(p)`-adic topology. -/
+/-- The completed Huber restricted-series ring over $`\mathbb{Z}_p` carries the $`(p)`-adic
+topology. -/
 theorem isAdic_span_p_restrictedMvPowerSeriesCompletion (n : ℕ) :
     IsAdic (Ideal.span {(p : restrictedMvPowerSeriesCompletion n ℤ_[p])}) := by
   rw [← _root_.PadicInt.map_maximalIdeal_eq_span_p (algebraMap ℤ_[p] _)]
   exact isAdic_map_algebraMap_restrictedMvPowerSeriesCompletion n isAdic_maximalIdeal
     (maximalIdeal ℤ_[p]).fg_of_isNoetherianRing
 
-/-- `ℤ_[p]⟨T₁, …, Tₙ⟩` is not a Tate ring: its topology is adic for the proper ideal `(p)`. -/
+/-- $`\mathbb{Z}_p\langle T_1, \ldots, T_n\rangle` is not a Tate ring: its topology is adic for the
+proper ideal $`(p)`. -/
 theorem not_isTateRing_isRestricted_subring (n : ℕ) :
     ¬ IsTateRing (MvPowerSeries.IsRestricted.subring (R := ℤ_[p]) (fun _ : Fin n ↦ 1)) :=
   IsAdicRing.not_isTateRing
 
-/-- The completed Huber restricted-series ring over `ℤ_[p]` is not a Tate ring. -/
+/-- The completed Huber restricted-series ring over $`\mathbb{Z}_p` is not a Tate ring. -/
 theorem not_isTateRing_restrictedMvPowerSeriesCompletion (n : ℕ) :
     ¬ IsTateRing (restrictedMvPowerSeriesCompletion n ℤ_[p]) :=
   have := (restrictedMvPowerSeriesCompletionGaussEquiv (n := n) (R := ℤ_[p])).toEquiv.nontrivial
@@ -77,8 +88,8 @@ private noncomputable def quotientMaximalIdealPowEquivZMod (m : ℕ) :
     (by rw [_root_.PadicInt.maximalIdeal_eq_span_p, Ideal.span_singleton_pow])).trans
     (_root_.PadicInt.quotientSpanPowEquivZMod m)
 
-/-- **Reduction of `ℤ_[p]⟨T₁, …, Tₙ⟩` modulo `p ^ m` is `(ZMod (p ^ m))[T₁, …, Tₙ]`** on the
-Gauss-normed carrier. -/
+/-- *Reduction of $`\mathbb{Z}_p\langle T_1, \ldots, T_n\rangle` modulo $`p^m` is
+`(ZMod (p ^ m))[T₁, …, Tₙ]`* on the Gauss-normed carrier. -/
 noncomputable def quotientSpanPowIsRestrictedEquivMvPolynomialZMod (n m : ℕ) :
     (MvPowerSeries.IsRestricted.subring (R := ℤ_[p]) (fun _ : Fin n ↦ 1) ⧸
       Ideal.span {(p : MvPowerSeries.IsRestricted.subring (R := ℤ_[p])
@@ -89,8 +100,8 @@ noncomputable def quotientSpanPowIsRestrictedEquivMvPolynomialZMod (n m : ℕ) :
       (maximalIdeal ℤ_[p]).fg_of_isNoetherianRing m).toRingEquiv).trans
     (MvPolynomial.mapEquiv (Fin n) (quotientMaximalIdealPowEquivZMod m))
 
-/-- Reducing `f ∈ ℤ_[p]⟨T₁, …, Tₙ⟩` modulo `p ^ m` applies `PadicInt.toZModPow m` to each
-coefficient. -/
+/-- Reducing $`f \in \mathbb{Z}_p\langle T_1, \ldots, T_n\rangle` modulo $`p^m` applies
+`PadicInt.toZModPow m` to each coefficient. -/
 @[simp]
 theorem coeff_quotientSpanPowIsRestrictedEquivMvPolynomialZMod_mk (n m : ℕ)
     (f : MvPowerSeries.IsRestricted.subring (R := ℤ_[p]) (fun _ : Fin n ↦ 1))
@@ -100,8 +111,8 @@ theorem coeff_quotientSpanPowIsRestrictedEquivMvPolynomialZMod_mk (n m : ℕ)
   simp [quotientSpanPowIsRestrictedEquivMvPolynomialZMod, quotientMaximalIdealPowEquivZMod,
     MvPolynomial.coeff_map]
 
-/-- **Reduction of `restrictedMvPowerSeriesCompletion n ℤ_[p]` modulo `p ^ m` is
-`(ZMod (p ^ m))[T₁, …, Tₙ]`.** -/
+/-- *Reduction of {lean}`restrictedMvPowerSeriesCompletion n ℤ_[p]` modulo $`p^m` is
+`(ZMod (p ^ m))[T₁, …, Tₙ]`.* -/
 noncomputable def quotientSpanPowRestrictedCompletionEquivMvPolynomialZMod (n m : ℕ) :
     (restrictedMvPowerSeriesCompletion n ℤ_[p] ⧸
       Ideal.span {(p : restrictedMvPowerSeriesCompletion n ℤ_[p]) ^ m}) ≃+*
@@ -112,8 +123,9 @@ noncomputable def quotientSpanPowRestrictedCompletionEquivMvPolynomialZMod (n m 
       (maximalIdeal ℤ_[p]).fg_of_isNoetherianRing m).toRingEquiv).trans
     (MvPolynomial.mapEquiv (Fin n) (quotientMaximalIdealPowEquivZMod m))
 
-/-- Reducing `x ∈ restrictedMvPowerSeriesCompletion n ℤ_[p]` modulo `p ^ m` applies
-`restrictedCompletionReduction` modulo `(p ^ m)` followed by `quotientSpanPowEquivZMod m`. -/
+/-- Reducing $`x \in \operatorname{restrictedMvPowerSeriesCompletion}(n, \mathbb{Z}_p)` modulo
+$`p^m` applies `restrictedCompletionReduction` modulo $`(p^m)` followed by
+$`\operatorname{quotientSpanPowEquivZMod}(m)`. -/
 @[simp]
 theorem quotientSpanPowRestrictedCompletionEquivMvPolynomialZMod_mk (n m : ℕ)
     (x : restrictedMvPowerSeriesCompletion n ℤ_[p]) :
@@ -133,8 +145,8 @@ theorem quotientSpanPowRestrictedCompletionEquivMvPolynomialZMod_mk (n m : ℕ)
     RingEquiv.toRingHom_eq_coe]
   exact congrArg _ (map_restrictedCompletionReduction _ _ _ _)
 
-/-- The `ZMod (p ^ m)`-polynomial quotient equivalences agree across `Ideal.quotientMap` of
-`restrictedMvPowerSeriesCompletionGaussEquiv`. -/
+/-- The {lean}`ZMod (p ^ m)`-polynomial quotient equivalences agree across {name}`Ideal.quotientMap`
+of {name}`restrictedMvPowerSeriesCompletionGaussEquiv`. -/
 @[simp]
 theorem quotientSpanPowIsRestrictedEquivMvPolynomialZMod_quotientMap (n m : ℕ)
     (h : Ideal.span {(p : restrictedMvPowerSeriesCompletion n ℤ_[p]) ^ m} ≤
@@ -151,8 +163,8 @@ theorem quotientSpanPowIsRestrictedEquivMvPolynomialZMod_quotientMap (n m : ℕ)
   simp [quotientSpanPowIsRestrictedEquivMvPolynomialZMod,
     quotientSpanPowRestrictedCompletionEquivMvPolynomialZMod]
 
-/-- The `ZMod (p ^ m)`-polynomial quotient equivalences agree across
-`restrictedMvPowerSeriesCompletionGaussEquiv`. -/
+/-- The {lean}`ZMod (p ^ m)`-polynomial quotient equivalences agree across
+{name}`restrictedMvPowerSeriesCompletionGaussEquiv`. -/
 theorem quotientSpanPowIsRestrictedEquivMvPolynomialZMod_quotientEquiv (n m : ℕ)
     (q : restrictedMvPowerSeriesCompletion n ℤ_[p] ⧸
       Ideal.span {(p : restrictedMvPowerSeriesCompletion n ℤ_[p]) ^ m}) :

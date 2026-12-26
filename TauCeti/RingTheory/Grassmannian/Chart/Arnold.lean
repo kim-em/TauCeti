@@ -6,14 +6,17 @@ Authors: The Tau Ceti contributors
 module
 
 public import TauCeti.RingTheory.Grassmannian.Chart.Basic
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # The diagonal in all coordinate charts
 
-For a basis indexed by two copies of `Fin d`, the graph of the identity is transverse
-to every coordinate submodule spanned by choosing one vector from each pair. The sign
-convention for `chartBasisEquiv` means this graph has matrix `-1` in the chart at the second
-half of the basis.
+For a basis indexed by two copies of {forward_lean}`Fin d`, the graph of the identity is transverse
+to every coordinate submodule spanned by choosing one vector from each pair. The sign convention for
+{name}`Module.Grassmannian.chartBasisEquiv` means this graph has matrix $`-1` in the chart at the
+second half of the basis.
 -/
 
 public section

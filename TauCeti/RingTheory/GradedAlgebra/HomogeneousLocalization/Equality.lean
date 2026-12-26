@@ -7,6 +7,8 @@ module
 
 public import TauCeti.RingTheory.GradedAlgebra.HomogeneousLocalization.Basic
 
+set_option doc.verso true
+
 /-!
 # Equality of degree-zero localization maps
 

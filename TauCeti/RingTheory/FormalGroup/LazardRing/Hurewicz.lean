@@ -13,67 +13,76 @@ public import TauCeti.RingTheory.FormalGroup.LazardRing.Indecomposable
 import Mathlib.Algebra.MvPolynomial.Monad
 import TauCeti.RingTheory.FormalGroup.Rescale.Basic
 import TauCeti.RingTheory.MvPolynomial.DualNumber
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # The Hurewicz homomorphism of the Lazard ring
 
-Let `f(X) = X + ∑_{i ≥ 1} bᵢ X^(i + 1)` be the universal strict coordinate over the polynomial ring
-`ℤ[b₁, b₂, …]`. Transporting the additive formal group law along `f` gives the commutative formal
-group law `f(f⁻¹(X) + f⁻¹(Y))`, whose exponential is `f`. The **Hurewicz homomorphism**
-`TauCeti.LazardRing.hurewicz : L →+* ℤ[b₁, b₂, …]` is the homomorphism classifying this law. It is
-the reduction `ℤ ⊗_L L[b₁, b₂, …]` of the right unit of the Hopf algebroid `(L, L[b₁, b₂, …])`
-along the augmentation (`TauCeti.LazardRing.map_augmentation_comp_rightUnit`). Through Quillen's
-theorem it corresponds to the Hurewicz homomorphism `MU_* → H_*(MU) = ℤ[b₁, b₂, …]`, and the
-coefficient of `bₙ` in the image of an element of `MU_{2n}` is, up to sign, its characteristic
-number `sₙ`.
+Let $`f(X) = X + \sum_{i \ge 1} b_i X^{i + 1}` be the universal strict coordinate over the
+polynomial ring $`\mathbb{Z}[b_1, b_2, \ldots]`. Transporting the additive formal group law along
+$`f` gives the commutative formal group law $`f(f^{-1}(X) + f^{-1}(Y))`, whose exponential is $`f`.
+The *Hurewicz homomorphism* {forward}`TauCeti.LazardRing.hurewicz`, a ring homomorphism
+$`L \to \mathbb{Z}[b_1, b_2, \ldots]`, is the homomorphism classifying this law.
+It is the reduction $`\mathbb{Z} \otimes_L L[b_1, b_2, \ldots]` of the right
+unit of the Hopf algebroid $`(L, L[b_1, b_2, \ldots])` along the augmentation
+({forward}`TauCeti.LazardRing.map_augmentation_comp_rightUnit`). Through Quillen's theorem it
+corresponds to the Hurewicz homomorphism $`MU_* \to H_*(MU) = \mathbb{Z}[b_1, b_2, \ldots]`, and the
+coefficient of $`b_n` in the image of an element of $`MU_{2n}` is, up to sign, its characteristic
+number $`s_n`.
 
-Giving `bᵢ` the degree `2i`, the Hurewicz homomorphism is graded
-(`TauCeti.LazardRing.isWeightedHomogeneous_hurewicz`): conjugating `f` by the homothety
-`X ↦ 2 X` multiplies `bᵢ` by `2ⁱ` and rescales the transported law by `2`
-(`FormalGroup.isWeightedHomogeneous_coeff_ofStrictCoeffs_X_smul_𝔾ₐ`).
+Giving $`b_i` the degree $`2i`, the Hurewicz homomorphism is graded
+({forward}`TauCeti.LazardRing.isWeightedHomogeneous_hurewicz`): conjugating $`f` by the homothety
+$`X \mapsto 2 X` multiplies $`b_i` by $`2^i` and rescales the transported law by $`2`
+({name}`FormalGroup.isWeightedHomogeneous_coeff_ofStrictCoeffs_X_smul_𝔾ₐ`).
 
-The linear coefficients of the Hurewicz homomorphism compute the indecomposables of `L`. The
-coefficient of `bₙ` kills the square of the augmentation ideal `I`; evaluating at `bₙ = ε`,
-`ε² = 0`, turns the transported law into `X + Y + ε ((X + Y)^(n + 1) - X^(n + 1) - Y^(n + 1))`,
-whose coefficient of `X Yⁿ` is `(n + 1) ε`, while `a_{1, n} ≡ ((n + 1) / d_{n+1}) • xₙ` modulo
-`I²`. Hence the coefficient of `bₙ` in the image of `y ∈ I` is `d_{n+1}` times the `n`-th
-coordinate of the class of `y` in the basis `(xₘ mod I²)ₘ` of `I ⧸ I²`
-(`TauCeti.LazardRing.coeff_single_hurewicz`). In particular it is divisible by `d_{n+1}` on all of
-`L`, and a homogeneous `y ∈ L₂ₙ` is congruent to `c • xₙ` modulo decomposables exactly when this
-coefficient is `c d_{n+1}`: the coefficient of `bₙ` detects the polynomial generators of `L` in
-degree `2n`.
+The linear coefficients of the Hurewicz homomorphism compute the indecomposables of $`L`. The
+coefficient of $`b_n` kills the square of the augmentation ideal $`I`; evaluating at
+$`b_n = \varepsilon`, $`\varepsilon^2 = 0`, turns the transported law into
+$`X + Y + \varepsilon ((X + Y)^{n + 1} - X^{n + 1} - Y^{n + 1})`, whose coefficient of $`X Y^n` is
+$`(n + 1) \varepsilon`, while $`a_{1, n} \equiv ((n + 1) / d_{n+1}) \cdot x_n` modulo $`I^2`. Hence
+the coefficient of $`b_n` in the image of $`y \in I` is $`d_{n+1}` times the $`n`-th coordinate of
+the class of $`y` in the basis $`(x_m \bmod I^2)_m` of $`I / I^2`
+({forward}`TauCeti.LazardRing.coeff_single_hurewicz`). In particular it is divisible by $`d_{n+1}`
+on all of $`L`, and a homogeneous $`y \in L_{2n}` is congruent to $`c \cdot x_n` modulo
+decomposables exactly when this coefficient is $`c d_{n+1}`: the coefficient of $`b_n` detects the
+polynomial generators of $`L` in degree $`2n`.
 
 ## Main definitions
 
-* `TauCeti.LazardRing.hurewicz`: the Hurewicz homomorphism `L →+* ℤ[b₁, b₂, …]`.
+* {forward}`TauCeti.LazardRing.hurewicz`: the Hurewicz ring homomorphism
+  $`L \to \mathbb{Z}[b_1, b_2, \ldots]`.
 
 ## Main results
 
-* `TauCeti.LazardRing.map_hurewicz`: it classifies the additive law transported along
-  `X + ∑ bᵢ X^(i + 1)`.
-* `TauCeti.LazardRing.map_augmentation_comp_rightUnit`: it is the reduction of the right unit
-  along the augmentation.
-* `TauCeti.LazardRing.isWeightedHomogeneous_hurewicz`: it maps `Lₙ` to polynomials of degree `n`
-  for `bᵢ` of degree `2i`.
-* `TauCeti.LazardRing.constantCoeff_hurewicz`: its constant coefficient is the augmentation.
-* `TauCeti.LazardRing.coeff_single_hurewicz`: on the augmentation ideal, the coefficient of `bₙ`
-  is `d_{n+1}` times the `n`-th coordinate in `I ⧸ I²`.
-* `TauCeti.LazardRing.coeff_single_hurewicz_generator`: the image of the generator `xₘ` has
-  coefficient `d_{n+1}` at `bₙ` when `m = n`, and `0` otherwise.
-* `TauCeti.LazardRing.lazardGcd_dvd_coeff_single_hurewicz`: the coefficient of `bₙ` is always
-  divisible by `d_{n+1}`.
-* `TauCeti.LazardRing.toCotangent_eq_smul_cotangentBasis_iff_coeff_hurewicz`: a homogeneous
-  `y ∈ L₂ₙ` is `c • xₙ` modulo decomposables exactly when the coefficient of `bₙ` in its image is
-  `c d_{n+1}`.
+* {forward}`TauCeti.LazardRing.map_hurewicz`: it classifies the additive law transported along
+  $`X + \sum b_i X^{i + 1}`.
+* {forward}`TauCeti.LazardRing.map_augmentation_comp_rightUnit`: it is the reduction of the right
+  unit along the augmentation.
+* {forward}`TauCeti.LazardRing.isWeightedHomogeneous_hurewicz`: it maps $`L_n` to polynomials of
+  degree $`n` for $`b_i` of degree $`2i`.
+* {forward}`TauCeti.LazardRing.constantCoeff_hurewicz`: its constant coefficient is the
+  augmentation.
+* {forward}`TauCeti.LazardRing.coeff_single_hurewicz`: on the augmentation ideal, the coefficient of
+  $`b_n` is $`d_{n+1}` times the $`n`-th coordinate in $`I / I^2`.
+* {forward}`TauCeti.LazardRing.coeff_single_hurewicz_generator`: the image of the generator $`x_m`
+  has coefficient $`d_{n+1}` at $`b_n` when $`m = n`, and $`0` otherwise.
+* {forward}`TauCeti.LazardRing.lazardGcd_dvd_coeff_single_hurewicz`: the coefficient of $`b_n` is
+  always divisible by $`d_{n+1}`.
+* {forward}`TauCeti.LazardRing.toCotangent_eq_smul_cotangentBasis_iff_coeff_hurewicz`: a homogeneous
+  $`y \in L_{2n}` is $`c \cdot x_n` modulo decomposables exactly when the coefficient of $`b_n` in
+  its image is $`c d_{n+1}`.
 
 The injectivity of the Hurewicz homomorphism is
-`TauCeti.LazardRing.hurewicz_injective`, in `TauCeti.RingTheory.FormalGroup.LazardRing.Polynomial`.
+{name (scope := "TauCeti.RingTheory.FormalGroup.LazardRing.Polynomial")}`TauCeti.LazardRing.hurewicz_injective`,
+in {module -checked}`TauCeti.RingTheory.FormalGroup.LazardRing.Polynomial`.
 
 ## References
 
-* D. C. Ravenel, *Complex Cobordism and Stable Homotopy Groups of Spheres*, Appendix A2.1 and
+* D. C. Ravenel, _Complex Cobordism and Stable Homotopy Groups of Spheres_, Appendix A2.1 and
   §3.1.
-* J. F. Adams, *Stable Homotopy and Generalised Homology*, Part II, §§6–7.
+* J. F. Adams, _Stable Homotopy and Generalised Homology_, Part II, §§6–7.
 -/
 
 public section
@@ -84,24 +93,25 @@ open MvPowerSeries Finsupp
 
 namespace TauCeti.LazardRing
 
-/-- The **Hurewicz homomorphism** `L →+* ℤ[b₁, b₂, …]` of the Lazard ring: the homomorphism
-classifying the commutative formal group law `f(f⁻¹(X) + f⁻¹(Y))`, the additive law transported
-along the strict coordinate `f(X) = X + ∑_{i ≥ 1} bᵢ X^(i + 1)`. Through Quillen's theorem it
-corresponds to the Hurewicz homomorphism `MU_* → H_*(MU)`. -/
+/-- The *Hurewicz homomorphism* {lean}`LazardRing →+* MvPolynomial ℕ+ ℤ`, i.e.
+$`L \to \mathbb{Z}[b_1, b_2, \ldots]`, of the Lazard ring: the homomorphism
+classifying the commutative formal group law $`f(f^{-1}(X) + f^{-1}(Y))`, the additive law
+transported along the strict coordinate $`f(X) = X + \sum_{i \ge 1} b_i X^{i + 1}`. Through
+Quillen's theorem it corresponds to the Hurewicz homomorphism $`MU_* \to H_*(MU)`. -/
 def hurewicz : LazardRing →+* MvPolynomial ℕ+ ℤ :=
   lift ⟨FormalCoordinate.ofStrictCoeffs (MvPolynomial.X : ℕ+ → MvPolynomial ℕ+ ℤ) • FormalGroup.𝔾ₐ,
     inferInstance⟩
 
 /-- The Hurewicz homomorphism classifies the additive formal group law transported along the
-strict coordinate `X + ∑ bᵢ X^(i + 1)`. -/
+strict coordinate $`X + \sum b_i X^{i + 1}`. -/
 @[simp]
 theorem map_hurewicz :
     formalGroup.map hurewicz =
       FormalCoordinate.ofStrictCoeffs (MvPolynomial.X : ℕ+ → MvPolynomial ℕ+ ℤ) • FormalGroup.𝔾ₐ :=
   map_lift _
 
-/-- The Hurewicz homomorphism is the reduction of the right unit `η_R : L → L[b₁, b₂, …]` along
-the augmentation `L → ℤ`. -/
+/-- The Hurewicz homomorphism is the reduction of the right unit
+$`\eta_R : L \to L[b_1, b_2, \ldots]` along the augmentation $`L \to \mathbb{Z}`. -/
 theorem map_augmentation_comp_rightUnit :
     (MvPolynomial.map augmentation).comp rightUnit = hurewicz :=
   hom_ext <| by
@@ -123,8 +133,8 @@ theorem constantCoeff_hurewicz (x : LazardRing) :
 
 /-! ### The Hurewicz homomorphism is graded -/
 
-/-- **The Hurewicz homomorphism is graded**: it maps the degree-`n` part `Lₙ` of the Lazard ring
-to polynomials that are homogeneous of degree `n`, for `bᵢ` of degree `2i`. -/
+/-- *The Hurewicz homomorphism is graded*: it maps the degree-{lean}`n` part $`L_n` of the Lazard
+ring to polynomials that are homogeneous of degree {lean}`n`, for $`b_i` of degree $`2i`. -/
 theorem isWeightedHomogeneous_hurewicz {n : ℕ} {x : LazardRing} (hx : x ∈ grading n) :
     (hurewicz x).IsWeightedHomogeneous (fun i : ℕ+ ↦ 2 * (i : ℕ)) n := by
   -- `lift_mem_iff` is stated for `lift`, so unfold `hurewicz` to the `lift` defining it.
@@ -141,8 +151,8 @@ theorem isWeightedHomogeneous_hurewicz {n : ℕ} {x : LazardRing} (hx : x ∈ gr
   rw [← hw, Finset.mul_sum]
   exact Finset.sum_congr rfl fun i _ ↦ by ring
 
-/-- The coefficient of `bₘ` in the image of a homogeneous element of degree `2n` vanishes for
-`m ≠ n`. -/
+/-- The coefficient of $`b_m` in the image of a homogeneous element of degree $`2n` vanishes for
+$`m \ne n`. -/
 private theorem coeff_single_hurewicz_eq_zero_of_mem_grading {m n : ℕ+} (hmn : m ≠ n)
     {y : LazardRing} (hy : y ∈ grading (2 * n)) : (hurewicz y).coeff (single m 1) = 0 := by
   by_contra h
@@ -152,20 +162,21 @@ private theorem coeff_single_hurewicz_eq_zero_of_mem_grading {m n : ℕ+} (hmn :
 
 /-! ### The linear coefficients -/
 
-/-- Evaluation at `bₙ = ε`, `bᵢ = 0` for `i ≠ n`, in the dual numbers `ℤ[ε]`. -/
+/-- Evaluation at $`b_n = \varepsilon`, $`b_i = 0` for $`i \ne n`, in the dual numbers
+$`\mathbb{Z}[\varepsilon]`. -/
 private abbrev evalEps (n : ℕ+) : MvPolynomial ℕ+ ℤ →ₐ[ℤ] DualNumber ℤ :=
   MvPolynomial.aeval (Pi.single n DualNumber.eps)
 
-/-- The `ε`-component of the evaluation at `bₙ = ε`, `bᵢ = 0` for `i ≠ n`, of the image of `y` is
-the coefficient of `bₙ`. -/
+/-- The $`\varepsilon`-component of the evaluation at $`b_n = \varepsilon`, $`b_i = 0` for
+$`i \ne n`, of the image of {lean}`y` is the coefficient of $`b_n`. -/
 theorem snd_aeval_single_eps_hurewicz (n : ℕ+) (y : LazardRing) :
     (MvPolynomial.aeval (Pi.single n (DualNumber.eps : DualNumber ℤ)) (hurewicz y)).snd =
       (hurewicz y).coeff (single n 1) := by
   rw [MvPolynomial.aeval_single_eps]
   simp
 
-/-- Evaluated at `bₙ = ε`, `bᵢ = 0` for `i ≠ n`, the image of the universal formal group law is
-the additive law transported along `X + ε X^(n + 1)`. -/
+/-- Evaluated at $`b_n = \varepsilon`, $`b_i = 0` for $`i \ne n`, the image of the universal formal
+group law is the additive law transported along $`X + \varepsilon X^{n + 1}`. -/
 theorem map_aeval_single_eps_comp_hurewicz (n : ℕ+) :
     formalGroup.map
         ((MvPolynomial.aeval (Pi.single n (DualNumber.eps : DualNumber ℤ))).toRingHom.comp
@@ -175,7 +186,7 @@ theorem map_aeval_single_eps_comp_hurewicz (n : ℕ+) :
   rw [← FormalGroup.map_comp, map_hurewicz, FormalGroup.map_ofStrictCoeffs_smul_𝔾ₐ]
   simp [Function.comp_def]
 
-/-- Evaluating the image at `bₙ = ε` kills the square of the augmentation ideal. -/
+/-- Evaluating the image at $`b_n = \varepsilon` kills the square of the augmentation ideal. -/
 private theorem evalEps_hurewicz_eq_zero_of_mem_sq (n : ℕ+) {y : LazardRing}
     (hy : y ∈ augmentationIdeal ^ 2) : evalEps n (hurewicz y) = 0 := by
   have hfst {z : LazardRing} (hz : z ∈ augmentationIdeal) : (evalEps n (hurewicz z)).fst = 0 := by
@@ -188,14 +199,14 @@ private theorem evalEps_hurewicz_eq_zero_of_mem_sq (n : ℕ+) {y : LazardRing}
   rw [map_mul, map_mul]
   ext <;> simp [hfst hz, hfst hw]
 
-/-- The coefficient of `bₙ` in the image vanishes on the square of the augmentation ideal. -/
+/-- The coefficient of $`b_n` in the image vanishes on the square of the augmentation ideal. -/
 private theorem coeff_single_hurewicz_eq_zero_of_mem_sq (n : ℕ+) {y : LazardRing}
     (hy : y ∈ augmentationIdeal ^ 2) : (hurewicz y).coeff (single n 1) = 0 := by
   rw [← snd_aeval_single_eps_hurewicz, evalEps_hurewicz_eq_zero_of_mem_sq n hy,
     TrivSqZeroExt.snd_zero]
 
-/-- The coefficient of `X Yⁿ` in the transported additive law, evaluated at `bₙ = ε`, is
-`(n + 1) ε`. -/
+/-- The coefficient of $`X Y^n` in the transported additive law, evaluated at $`b_n = \varepsilon`,
+is $`(n + 1) \varepsilon`. -/
 private theorem snd_evalEps_hurewicz_coeff (n : ℕ+) :
     (evalEps n (hurewicz (coeff (single 0 1 + single 1 (n : ℕ)) formalGroup.toPowerSeries))).snd =
       (n : ℤ) + 1 := by
@@ -220,7 +231,7 @@ private theorem snd_evalEps_hurewicz_coeff (n : ℕ+) :
     MvPolynomial.coeff_add_pow, coeff_X_pow, h0, h1, h2, h3, ↓reduceIte]
   simp [d, add_comm 1]
 
-/-- The image of the generator `xₙ` has coefficient `d_{n+1}` at `bₙ`. -/
+/-- The image of the generator $`x_n` has coefficient $`d_{n+1}` at $`b_n`. -/
 private theorem coeff_single_hurewicz_generator_self (n : ℕ+) :
     (hurewicz (generator n)).coeff (single n 1) = lazardGcd (n + 1) := by
   have hmem := coeff_formalGroup_sub_nsmul_generator_mem_sq n one_pos n.pos
@@ -241,9 +252,9 @@ private theorem coeff_single_hurewicz_generator_self (n : ℕ+) :
   rw [← h]
   exact_mod_cast hd.symm
 
-/-- **The image of a generator modulo decomposables**: the image of the generator `xₘ` under the
-Hurewicz homomorphism has coefficient `d_{n+1}` at `bₙ` when `m = n`, and `0` otherwise. That is,
-`xₙ ↦ d_{n+1} bₙ` modulo products of the `bᵢ`. -/
+/-- *The image of a generator modulo decomposables*: the image of the generator $`x_m` under the
+Hurewicz homomorphism has coefficient $`d_{n+1}` at $`b_n` when $`m = n`, and $`0` otherwise. That
+is, $`x_n \mapsto d_{n+1} b_n` modulo products of the $`b_i`. -/
 @[simp]
 theorem coeff_single_hurewicz_generator (m n : ℕ+) :
     (hurewicz (generator m)).coeff (single n 1) = if n = m then (lazardGcd (n + 1) : ℤ) else 0 := by
@@ -252,9 +263,10 @@ theorem coeff_single_hurewicz_generator (m n : ℕ+) :
     exact coeff_single_hurewicz_generator_self n
   · exact coeff_single_hurewicz_eq_zero_of_mem_grading h (generator_mem_grading m)
 
-/-- **The linear coefficients of the Hurewicz homomorphism compute the indecomposables**: for `y`
-in the augmentation ideal `I`, the coefficient of `bₙ` in the image of `y` is `d_{n+1}` times the
-`n`-th coordinate of the class of `y` in the basis `(xₘ mod I²)ₘ` of `I ⧸ I²`. -/
+/-- *The linear coefficients of the Hurewicz homomorphism compute the indecomposables*: for
+{lean}`y` in the augmentation ideal $`I`, the coefficient of $`b_n` in the image of {lean}`y` is
+$`d_{n+1}` times the {lean}`n`-th coordinate of the class of {lean}`y` in the basis
+$`(x_m \bmod I^2)_m` of $`I / I^2`. -/
 theorem coeff_single_hurewicz (n : ℕ+) {y : LazardRing} (hy : y ∈ augmentationIdeal) :
     (hurewicz y).coeff (single n 1) =
       lazardGcd (n + 1) * cotangentBasis.repr (augmentationIdeal.toCotangent ⟨y, hy⟩) n := by
@@ -270,8 +282,8 @@ theorem coeff_single_hurewicz (n : ℕ+) {y : LazardRing} (hy : y ∈ augmentati
   · ring
   · simp [not_not.1 h]
 
-/-- **Divisibility of the linear coefficients**: the coefficient of `bₙ` in the image of any
-element of the Lazard ring under the Hurewicz homomorphism is divisible by `d_{n+1}`. -/
+/-- *Divisibility of the linear coefficients*: the coefficient of $`b_n` in the image of any
+element of the Lazard ring under the Hurewicz homomorphism is divisible by $`d_{n+1}`. -/
 theorem lazardGcd_dvd_coeff_single_hurewicz (n : ℕ+) (y : LazardRing) :
     (lazardGcd (n + 1) : ℤ) ∣ (hurewicz y).coeff (single n 1) := by
   have hy : y - augmentation y ∈ augmentationIdeal := by simp
@@ -280,10 +292,10 @@ theorem lazardGcd_dvd_coeff_single_hurewicz (n : ℕ+) (y : LazardRing) :
     MvPolynomial.coeff_C, ite_eq_right (single_ne_zero.2 one_ne_zero), sub_zero] at h
   exact h ▸ dvd_mul_right _ _
 
-/-- **The Hurewicz homomorphism detects generators**: a homogeneous element `y ∈ L₂ₙ` is congruent
-to `c • xₙ` modulo the square of the augmentation ideal exactly when the coefficient of `bₙ` in
-its image under the Hurewicz homomorphism is `c d_{n+1}`. In particular `y` is congruent to `± xₙ`
-modulo decomposables exactly when that coefficient is `± d_{n+1}`. -/
+/-- *The Hurewicz homomorphism detects generators*: a homogeneous element $`y \in L_{2n}` is
+congruent to $`c \cdot x_n` modulo the square of the augmentation ideal exactly when the coefficient
+of $`b_n` in its image under the Hurewicz homomorphism is $`c d_{n+1}`. In particular {lean}`y` is
+congruent to $`\pm x_n` modulo decomposables exactly when that coefficient is $`\pm d_{n+1}`. -/
 theorem toCotangent_eq_smul_cotangentBasis_iff_coeff_hurewicz {n : ℕ+} {y : LazardRing}
     (hy : y ∈ grading (2 * n)) (hyI : y ∈ augmentationIdeal) (c : ℤ) :
     augmentationIdeal.toCotangent ⟨y, hyI⟩ = c • cotangentBasis n ↔

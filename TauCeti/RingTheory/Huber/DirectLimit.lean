@@ -9,56 +9,62 @@ public import TauCeti.Algebra.Colimit.CommonStage
 public import TauCeti.RingTheory.Huber.LocalizationTopology.Away
 public import TauCeti.RingTheory.Huber.Pair
 public import TauCeti.RingTheory.IntegralClosure.DirectLimit
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Directed colimits of Tate pairs
 
-Let `(Aᵢ, tᵢⱼ)` be a directed system of topological rings with continuous transition maps, and
-let `φᵢ : Aᵢ → L` be compatible ring homomorphisms exhibiting `L` as its colimit. Let `A₀ᵢ ⊆ Aᵢ`
-be open subrings (for instance compatible rings of definition), `L₀ ⊆ L` the union of their
-images, and `ϖ'` the image of a pseudouniformiser `ϖ` of some stage. This file makes `L` a Tate
-ring and the colimit of plus rings a ring of integral elements.
+Let $`(A_i, t_{ij})` be a directed system of topological rings with continuous transition maps, and
+let $`\varphi_i : A_i \to L` be compatible ring homomorphisms exhibiting $`L` as its colimit. Let
+$`A_{0i} \subseteq A_i` be open subrings (for instance compatible rings of definition),
+$`L_0 \subseteq L` the union of their images, and $`\varpi'` the image of a pseudouniformiser
+$`\varpi` of some stage. This file makes $`L` a Tate ring and the colimit of plus rings a ring of
+integral elements.
 
-* `L` is the localisation `L₀[1/ϖ']` (`TauCeti.Huber.DirectLimit.isLocalization_away`), so it
-  carries the `ϖ'`-adic topology `TauCeti.Huber.awayTopology`, whose neighbourhoods of zero have
-  basis `ϖ'ⁿ L₀`. For it `L` is a Tate ring (`TauCeti.Huber.isTateRing_of_hasBasis`) and
-  `(L₀, ϖ' L₀)` is a pair of definition (`TauCeti.Huber.PairOfDefinition.ofIsPseudoUniformizer`).
-* For every group topology on `L` with this basis the maps `φᵢ` are continuous
-  (`TauCeti.Huber.DirectLimit.continuous_of_hasBasis`), and the union `L⁺` of the images of plus
-  rings `Aᵢ⁺ ⊇ A₀ᵢ` is a ring of integral elements
-  (`TauCeti.Huber.DirectLimit.isRingOfIntegralElements_of_hasBasis`). So `(L, L⁺)` is a Huber
-  pair and the `φᵢ` are continuous ring homomorphisms carrying `Aᵢ⁺` into `L⁺`; when the stages
-  are Huber rings, they are morphisms of Huber pairs `(Aᵢ, Aᵢ⁺) → (L, L⁺)`.
-* An ideal of definition contained in `ϖ L₀` consists of images of topologically nilpotent
+* $`L` is the localisation $`L_0[1/\varpi']`
+  ({forward}`TauCeti.Huber.DirectLimit.isLocalization_away`), so it carries the $`\varpi'`-adic
+  topology {name}`TauCeti.Huber.awayTopology`, whose neighbourhoods of zero have basis
+  $`\varpi'^n L_0`. For it $`L` is a Tate ring ({name}`TauCeti.Huber.isTateRing_of_hasBasis`) and
+  $`(L_0, \varpi' L_0)` is a pair of definition
+  ({name}`TauCeti.Huber.PairOfDefinition.ofIsPseudoUniformizer`).
+* For every group topology on $`L` with this basis the maps $`\varphi_i` are continuous
+  ({forward}`TauCeti.Huber.DirectLimit.continuous_of_hasBasis`), and the union $`L^+` of the images
+  of plus rings $`A_i^+ \supseteq A_{0i}` is a ring of integral elements
+  ({forward}`TauCeti.Huber.DirectLimit.isRingOfIntegralElements_of_hasBasis`). So $`(L, L^+)` is a
+  Huber pair and the $`\varphi_i` are continuous ring homomorphisms carrying $`A_i^+` into $`L^+`;
+  when the stages are Huber rings, they are morphisms of Huber pairs $`(A_i, A_i^+) \to (L, L^+)`.
+* An ideal of definition contained in $`\varpi L_0` consists of images of topologically nilpotent
   elements of the stages
-  (`TauCeti.Huber.exists_isTopologicallyNilpotent_eq_of_mem_idealOfDefinition`): an element `ϖ c`
-  with `c` coming from `A₀ⱼ` is the image of a product of a power-bounded and a topologically
-  nilpotent element of a later stage.
+  ({forward}`TauCeti.Huber.exists_isTopologicallyNilpotent_eq_of_mem_idealOfDefinition`): an element
+  $`\varpi c` with $`c` coming from $`A_{0j}` is the image of a product of a power-bounded and a
+  topologically nilpotent element of a later stage.
 
-The last item is the condition under which continuity of a valuation on `L`, and hence membership
-in the adic spectrum of `L`, can be tested on the stages; see
-`TauCeti/AlgebraicGeometry/AdicSpace/Spa/DirectLimit.lean`, where these results identify the adic
-spectrum of a colimit of Tate pairs with the inverse limit of the adic spectra.
+The last item is the condition under which continuity of a valuation on $`L`, and hence membership
+in the adic spectrum of $`L`, can be tested on the stages; see
+{module -checked}`TauCeti.AlgebraicGeometry.AdicSpace.Spa.DirectLimit`, where these results identify
+the adic spectrum of a colimit of Tate pairs with the inverse limit of the adic spectra.
 
 ## Main results
 
-* `TauCeti.Huber.exists_isTopologicallyNilpotent_eq_of_mem_idealOfDefinition`: an ideal of
-  definition contained in `ϖ L₀` of a colimit of Tate rings consists of images of topologically
-  nilpotent elements of the stages.
-* `TauCeti.Huber.DirectLimit.isLocalization_away`: the colimit is `L₀[1/ϖ']`.
-* `TauCeti.Huber.DirectLimit.continuous_of_hasBasis`: the maps into the colimit are continuous for
-  the `ϖ'`-adic topology.
-* `TauCeti.Huber.DirectLimit.isRingOfIntegralElements_of_hasBasis`: the colimit of the plus rings
-  is a ring of integral elements.
-* `TauCeti.Huber.DirectLimit.isTateRing_of_hasBasis`: the colimit Tate-ring instance.
-* `TauCeti.Huber.DirectLimit.pair`, `TauCeti.Huber.DirectLimit.pairHom`: the bundled colimit
-  Huber pair and the morphisms into it from stage Huber pairs.
+* {forward}`TauCeti.Huber.exists_isTopologicallyNilpotent_eq_of_mem_idealOfDefinition`: an ideal of
+  definition contained in $`\varpi L_0` of a colimit of Tate rings consists of images of
+  topologically nilpotent elements of the stages.
+* {forward}`TauCeti.Huber.DirectLimit.isLocalization_away`: the colimit is $`L_0[1/\varpi']`.
+* {forward}`TauCeti.Huber.DirectLimit.continuous_of_hasBasis`: the maps into the colimit are
+  continuous for the $`\varpi'`-adic topology.
+* {forward}`TauCeti.Huber.DirectLimit.isRingOfIntegralElements_of_hasBasis`: the colimit of the plus
+  rings is a ring of integral elements.
+* {forward}`TauCeti.Huber.DirectLimit.isTateRing_of_hasBasis`: the colimit Tate-ring instance.
+* {forward}`TauCeti.Huber.DirectLimit.pair`, {forward}`TauCeti.Huber.DirectLimit.pairHom`: the
+  bundled colimit Huber pair and the morphisms into it from stage Huber pairs.
 
 ## References
 
-* K. S. Kedlaya, R. Liu, *Relative p-adic Hodge theory: foundations*, Astérisque 371 (2015),
+* K. S. Kedlaya, R. Liu, _Relative p-adic Hodge theory: foundations_, Astérisque 371 (2015),
   §2.6, Remark 2.6.3.
-* P. Scholze, *Perfectoid spaces*, Publ. Math. IHÉS 116 (2012), §6, proof of Lemma 6.13(ii).
+* P. Scholze, _Perfectoid spaces_, Publ. Math. IHÉS 116 (2012), §6, proof of Lemma 6.13(ii).
 -/
 
 public section
@@ -71,12 +77,12 @@ variable {ι : Type*} [Preorder ι] [IsDirectedOrder ι] {A : ι → Type*} [∀
   (hφt : ∀ i j (h : i ≤ j) a, φ j (t i j h a) = φ i a)
 
 include hφt in
-/-- **The ideal of definition of a colimit of Tate rings consists of images of topologically
-nilpotent elements.** Let `Qᵢ ⊆ Aᵢ` be subrings of power-bounded elements preserved by the
-transition maps (for instance compatible rings of definition `A_{i,0}`), and let `(L₀, I)` be a
-pair of definition of `L` with `L₀` contained in the union of the images of the `Qᵢ` and
-`I ⊆ ϖ L₀` for the image of a topologically nilpotent `ϖ ∈ A_{i₀}`. Then every element of `I` is
-the image of a topologically nilpotent element of some stage. -/
+/-- *The ideal of definition of a colimit of Tate rings consists of images of topologically
+nilpotent elements.* Let $`Q_i \subseteq A_i` be subrings of power-bounded elements preserved by the
+transition maps (for instance compatible rings of definition $`A_{i,0}`), and let $`(L_0, I)` be a
+pair of definition of {lean}`L` with $`L_0` contained in the union of the images of the $`Q_i` and
+$`I \subseteq \varpi L_0` for the image of a topologically nilpotent $`\varpi \in A_{i_0}`. Then
+every element of $`I` is the image of a topologically nilpotent element of some stage. -/
 theorem exists_isTopologicallyNilpotent_eq_of_mem_idealOfDefinition
     (ht : ∀ i j (h : i ≤ j), Continuous (t i j h)) (Q : ∀ i, Subring (A i))
     (hQ : ∀ i, ∀ c ∈ Q i, IsPowerBounded c)
@@ -101,9 +107,10 @@ open Topology
 
 /-! ### The colimit of Tate pairs
 
-Let `A₀ᵢ ⊆ Aᵢ` be open subrings, `L₀ ⊆ L` a subring containing their images and `ϖ` a
-pseudouniformiser of a stage `A_{i₀}`, with image `ϖ' ∈ L₀`. The topology on `L` is any group
-topology whose neighbourhoods of zero have basis `ϖ'ⁿ L₀`, such as `TauCeti.Huber.awayTopology`. -/
+Let $`A_{0i} \subseteq A_i` be open subrings, $`L_0 \subseteq L` a subring containing their images
+and $`\varpi` a pseudouniformiser of a stage $`A_{i_0}`, with image $`\varpi' \in L_0`. The topology
+on $`L` is any group topology whose neighbourhoods of zero have basis $`\varpi'^n L_0`, such as
+{name}`TauCeti.Huber.awayTopology`. -/
 
 section Tate
 
@@ -114,7 +121,8 @@ variable [∀ i, IsTopologicalRing (A i)] (ht : ∀ i j (h : i ≤ j), Continuou
 
 omit [TopologicalSpace L] in
 include hφt ht hA₀ hφA₀ hϖ hϖ' in
-/-- Every element of a stage `Aᵢ` is mapped into `L₀` after multiplication by a power of `ϖ'`. -/
+/-- Every element of a stage $`A_i` is mapped into {lean}`L₀` after multiplication by a power of
+{lean}`ϖ'`. -/
 private theorem exists_pow_mul_map_mem (i : ι) (a : A i) : ∃ n, (ϖ' : L) ^ n * φ i a ∈ L₀ := by
   -- at a stage `j` above `i` and `i₀`, the powers of the image of `ϖ` times the image of `a`
   -- tend to zero, so they eventually lie in the open subring `A₀ⱼ`
@@ -127,10 +135,10 @@ private theorem exists_pow_mul_map_mem (i : ι) (a : A i) : ∃ n, (ϖ' : L) ^ n
 
 omit [TopologicalSpace L] in
 include hφt ht hA₀ hφA₀ hϖ hϖ' in
-/-- **The colimit is `L₀[1/ϖ']`.** If every element of `L` comes from a stage, then `L` is the
-localisation of any subring `L₀` containing the images of the `A₀ᵢ` away from the image `ϖ'` of
-the pseudouniformiser `ϖ`. In particular `L` carries the `ϖ'`-adic topology
-`TauCeti.Huber.awayTopology ϖ' L`. -/
+/-- *The colimit is $`L_0[1/\varpi']`.* If every element of {lean}`L` comes from a stage, then
+{lean}`L` is the localisation of any subring {lean}`L₀` containing the images of the $`A_{0i}` away
+from the image {lean}`ϖ'` of the pseudouniformiser {lean}`ϖ`. In particular {lean}`L` carries the
+{lean}`ϖ'`-adic topology {name}`TauCeti.Huber.awayTopology` of {lean}`ϖ'` and {lean}`L`. -/
 theorem isLocalization_away (hcover : ∀ x : L, ∃ i a, φ i a = x) :
     IsLocalization.Away ϖ' L := by
   refine .mk ϖ' ?_ (fun x ↦ ?_) fun a b hab ↦ ⟨0, by simp [Subtype.ext hab]⟩
@@ -144,9 +152,10 @@ variable
   (h : (𝓝 (0 : L)).HasBasis (fun _ : ℕ ↦ True) fun n ↦ (awayNhd ϖ' L n : Set L))
 
 include hφt ht hA₀ hφA₀ hϖ hϖ' h in
-/-- **The maps into the colimit are continuous** for any group topology on `L` whose
-neighbourhoods of zero have basis `ϖ'ⁿ L₀`: a neighbourhood `ϖ'ⁿ L₀` pulls back, at a stage `j`
-above `i` and `i₀`, to the preimage of the open subgroup `ϖⁿ A₀ⱼ`. -/
+/-- *The maps into the colimit are continuous* for any group topology on {lean}`L` whose
+neighbourhoods of zero have basis $`\varpi'^n L_0`: a neighbourhood $`\varpi'^n L_0` pulls back, at
+a stage $`j` above {lean}`i` and {lean}`i₀`, to the preimage of the open subgroup
+$`\varpi^n A_{0j}`. -/
 theorem continuous_of_hasBasis [IsTopologicalAddGroup L] (i : ι) : Continuous (φ i) := by
   refine continuous_of_continuousAt_zero (φ i) ?_
   rw [ContinuousAt, map_zero, h.tendsto_right_iff]
@@ -163,8 +172,8 @@ theorem continuous_of_hasBasis [IsTopologicalAddGroup L] (i : ι) : Continuous (
     ← map_mul, Units.mul_inv_cancel_left, hφt]
 
 include hφt ht hA₀ hφA₀ hϖ hϖ' h in
-/-- The image of a power-bounded element of a stage above `i₀` is power-bounded: some power of
-`ϖ'` carries all its powers into the bounded subring `L₀`. -/
+/-- The image of a power-bounded element of a stage above {lean}`i₀` is power-bounded: some power of
+{lean}`ϖ'` carries all its powers into the bounded subring {lean}`L₀`. -/
 private theorem isPowerBounded_map [IsTopologicalRing L] {j : ι} (hi₀j : i₀ ≤ j) {a : A j}
     (ha : IsPowerBounded a) : IsPowerBounded (φ j a) := by
   have hU : φ j ⁻¹' L₀ ∈ 𝓝 (0 : A j) :=
@@ -181,13 +190,14 @@ private theorem isPowerBounded_map [IsTopologicalRing L] {j : ι} (hi₀j : i₀
   exact Set.mem_mul.mpr ⟨_, Set.mem_singleton _, _, hmem n, by simp⟩
 
 include hφt ht hA₀ hφA₀ hϖ hϖ' h in
-/-- **The colimit of plus rings is a ring of integral elements.** Let `Aᵢ⁺ ⊆ Aᵢ` be subrings
-integrally closed in `Aᵢ`, consisting of power-bounded elements, containing `A₀ᵢ` and preserved by
-the transition maps, and let `L⁺ ⊆ L` be the union of their images. If `L` is the colimit of the
-`Aᵢ` and `L₀` the union of the images of the `A₀ᵢ`, then `L⁺` is a ring of integral elements of
-`L` for the `ϖ'`-adic topology. So `(L, L⁺)` is a Huber pair, and the maps `φᵢ`, which are
-continuous by `continuous_of_hasBasis` and carry `Aᵢ⁺` into `L⁺`, are morphisms of Huber pairs
-`(Aᵢ, Aᵢ⁺) → (L, L⁺)` whenever the stages are Huber rings. -/
+/-- *The colimit of plus rings is a ring of integral elements.* Let $`A_i^+ \subseteq A_i` be
+subrings integrally closed in $`A_i`, consisting of power-bounded elements, containing $`A_{0i}` and
+preserved by the transition maps, and let $`L^+ \subseteq L` be the union of their images. If
+{lean}`L` is the colimit of the $`A_i` and {lean}`L₀` the union of the images of the $`A_{0i}`, then
+$`L^+` is a ring of integral elements of {lean}`L` for the {lean}`ϖ'`-adic topology. So $`(L, L^+)`
+is a Huber pair, and the maps $`\varphi_i`, which are continuous by {name}`continuous_of_hasBasis`
+and carry $`A_i^+` into $`L^+`, are morphisms of Huber pairs $`(A_i, A_i^+) \to (L, L^+)` whenever
+the stages are Huber rings. -/
 theorem isRingOfIntegralElements_of_hasBasis [NonarchimedeanRing L]
     (hcover : ∀ x : L, ∃ i a, φ i a = x)
     (hker : ∀ i (a b : A i), φ i a = φ i b → ∃ j, ∃ h : i ≤ j, t i j h a = t i j h b)
@@ -212,7 +222,7 @@ theorem isRingOfIntegralElements_of_hasBasis [NonarchimedeanRing L]
       (hAplus j _ (htplus i j hij a ha)))
 
 include hφt ht hA₀ hφA₀ hϖ hϖ' h in
-/-- The colimit is a Tate ring for the topology with basis `ϖ'ⁿ L₀`. This supplies the
+/-- The colimit is a Tate ring for the topology with basis $`\varpi'^n L_0`. This supplies the
 ambient instance for the bundled colimit pair and its morphisms. -/
 theorem isTateRing_of_hasBasis [IsTopologicalRing L] (hcover : ∀ x : L, ∃ i a, φ i a = x) :
     IsTateRing L := by
@@ -229,9 +239,9 @@ variable [IsTopologicalRing L] (hcover : ∀ x : L, ∃ i a, φ i a = x)
   {Lplus : Subring L} (hφplus : ∀ i, ∀ a ∈ Aplus i, φ i a ∈ Lplus)
   (hLplus : ∀ x ∈ Lplus, ∃ i, ∃ a ∈ Aplus i, φ i a = x)
 
-/-- The colimit Huber pair for the topology with basis `ϖ'ⁿ L₀`, with plus ring the union
+/-- The colimit Huber pair for the topology with basis $`\varpi'^n L_0`, with plus ring the union
 of the images of the stage plus rings. Its Huber structure is supplied by
-`isTateRing_of_hasBasis`. -/
+{name}`isTateRing_of_hasBasis`. -/
 def pair :
     letI := isTateRing_of_hasBasis hφt ht A₀ hA₀ hφA₀ hϖ hϖ' h hcover
     Pair L :=
@@ -240,7 +250,7 @@ def pair :
     isRingOfIntegralElements := isRingOfIntegralElements_of_hasBasis hφt ht A₀ hA₀ hφA₀ hϖ hϖ' h
       hcover hker hL₀ Aplus hAplus hA₀plus htplus hφplus hLplus }
 
-/-- The plus ring of the colimit pair is `Lplus`. -/
+/-- The plus ring of the colimit pair is {lean}`Lplus`. -/
 @[simp]
 theorem pair_plus :
     letI := isTateRing_of_hasBasis hφt ht A₀ hA₀ hφA₀ hϖ hϖ' h hcover
@@ -258,7 +268,7 @@ def pairHom (i : ι) [IsHuberRing (A i)] (S : Pair (A i)) (hS : S.plus ≤ Aplus
     continuous_toRingHom := continuous_of_hasBasis hφt ht A₀ hA₀ hφA₀ hϖ hϖ' h i
     map_mem_plus a ha := hφplus i a (hS ha) }
 
-/-- The underlying ring homomorphism of the stage morphism is `φ i`. -/
+/-- The underlying ring homomorphism of the stage morphism is {lean}`φ i`. -/
 @[simp]
 theorem pairHom_toRingHom (i : ι) [IsHuberRing (A i)] (S : Pair (A i)) (hS : S.plus ≤ Aplus i) :
     letI := isTateRing_of_hasBasis hφt ht A₀ hA₀ hφA₀ hϖ hϖ' h hcover

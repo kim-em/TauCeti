@@ -8,6 +8,8 @@ module
 public import TauCeti.RingTheory.GradedAlgebra.QuadraticPresentation.Components
 import TauCeti.LinearAlgebra.TensorAlgebra.RelativeQuadratic.GradedMaps
 
+set_option doc.verso true
+
 /-!
 # Comparing a chosen quadratic presentation with the canonical cover
 
@@ -19,7 +21,7 @@ even though we only require agreement with the target grading in degrees zero an
 
 ## References
 
-* L. Positselski, *Relative nonhomogeneous Koszul duality*, arXiv:1911.07402,
+* L. Positselski, _Relative nonhomogeneous Koszul duality_, arXiv:1911.07402,
   Remark 1.4 and the ensuing discussion of quadratic approximation.
 -/
 

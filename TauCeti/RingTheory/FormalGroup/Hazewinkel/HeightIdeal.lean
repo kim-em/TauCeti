@@ -13,47 +13,56 @@ import Mathlib.RingTheory.Ideal.Int
 import TauCeti.RingTheory.FormalGroup.Hazewinkel.NSMul
 import TauCeti.RingTheory.MvPolynomial.Ideal
 import TauCeti.RingTheory.MvPolynomial.RegularSequence
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Height ideals, primality, and regular sequences for Hazewinkel's formal group law
 
-Let `p` be a prime and let `F_v` (`TauCeti.hazewinkelIntegralFormalGroup p v`) be Hazewinkel's
-integral formal group law specialized at `v = (v₁, v₂, …)` in a commutative ring `R`. Because the
-nonlinear coefficients of `[p]_(F_v)(X)` below degree `pⁿ` lie in `(v₁, …, v_(n - 1))` and
-`coeff (pⁿ) [p]_(F_v) ≡ (1 - p^(pⁿ - 1)) vₙ` modulo `(v₁, …, v_(n - 1))`, Landweber's height ideals
-`I_n(F_v)` (`FormalGroup.heightIdeal`) satisfy `I_n(F_v) = (p, v₁, …, v_(n - 1))` for `n ≥ 1`,
-`coeff (pⁿ) [p]_(F_v) ≡ vₙ (mod I_n(F_v))`, and `⨆ n, I_n(F_v) = (p, v₁, v₂, …)`.
+Let $`p` be a prime and let $`F_v` ({name}`TauCeti.hazewinkelIntegralFormalGroup` applied to $`p`
+and $`v`) be Hazewinkel's integral formal group law specialized at $`v = (v_1, v_2, \ldots)` in a
+commutative ring $`R`. Because the nonlinear coefficients of $`[p]_{F_v}(X)` below degree $`p^n` lie
+in $`(v_1, \ldots, v_{n - 1})` and
+$`\operatorname{coeff}(p^n, [p]_{F_v}) \equiv (1 - p^{p^n - 1}) v_n` modulo
+$`(v_1, \ldots, v_{n - 1})`, Landweber's height ideals $`I_n(F_v)` ({name}`FormalGroup.heightIdeal`)
+satisfy $`I_n(F_v) = (p, v_1, \ldots, v_{n - 1})` for $`n \ge 1`,
+$`\operatorname{coeff}(p^n, [p]_{F_v}) \equiv v_n \pmod{I_n(F_v)}`, and
+$`\bigsqcup_n I_n(F_v) = (p, v_1, v_2, \ldots)`.
 
-Over a commutative ring of characteristic `p`, `I_n(F_v) = (v₁, …, v_(n - 1))`, and over a field
-of characteristic `p` this characterizes the height of `F_v` in terms of `v`. Over `R[v₁, v₂, …]`,
-each `I_n(F_X)` (`n ≥ 1`) and `⨆ n, I_n(F_X)` is prime when `(p)` is prime in `R`, both `vₙ` and
-`coeff (pⁿ) [p]_(F_X)` are regular on `R[v₁, v₂, …] ⧸ I_n(F_X)`, and
-`(p, coeff p [p]_(F_X), …, coeff (pⁿ) [p]_(F_X))` is a regular sequence when `p` is regular and
-non-unit on `R`. Pulling back to `TauCeti.LazardRing` shows that the universal height ideals are
-strictly increasing with proper union.
+Over a commutative ring of characteristic $`p`, $`I_n(F_v) = (v_1, \ldots, v_{n - 1})`, and over a
+field of characteristic $`p` this characterizes the height of $`F_v` in terms of $`v`. Over
+$`R[v_1, v_2, \ldots]`, each $`I_n(F_X)` ($`n \ge 1`) and $`\bigsqcup_n I_n(F_X)` is prime when
+$`(p)` is prime in $`R`, both $`v_n` and $`\operatorname{coeff}(p^n, [p]_{F_X})` are regular on
+$`R[v_1, v_2, \ldots] / I_n(F_X)`, and
+$`(p, \operatorname{coeff}(p, [p]_{F_X}), \ldots, \operatorname{coeff}(p^n, [p]_{F_X}))` is a
+regular sequence when $`p` is regular and non-unit on $`R`. Pulling back to
+{name}`TauCeti.LazardRing` shows that the universal height ideals are strictly increasing with
+proper union.
 
 ## Main results
 
-* `TauCeti.heightIdeal_hazewinkelIntegralFormalGroup`,
-  `TauCeti.heightIdeal_hazewinkelIntegralFormalGroup_of_charP`:
-  `I_n(F_v) = (p) ⊔ (v₁, …, v_(n - 1))` for `n ≥ 1`, and `(v₁, …, v_(n - 1))` in characteristic `p`.
-* `TauCeti.coeff_pow_nsmulSeries_hazewinkelIntegralFormalGroup_sub_mem_heightIdeal`:
-  `coeff (pⁿ) [p]_(F_v) - vₙ ∈ I_n(F_v)` for `n ≥ 1`.
-* `TauCeti.height_hazewinkelIntegralFormalGroup_eq_natCast_iff`,
-  `TauCeti.height_hazewinkelIntegralFormalGroup_eq_top_iff`
-* `TauCeti.isPrime_heightIdeal_hazewinkelIntegralFormalGroup_X`,
-  `TauCeti.isPrime_heightIdeal_universalHazewinkelIntegralFormalGroup`
-* `TauCeti.isSMulRegular_X_quotient_heightIdeal_hazewinkelIntegralFormalGroup_X`,
-  `TauCeti.isRegular_coeff_pow_nsmulSeries_hazewinkelIntegralFormalGroup_X`
-* `TauCeti.LazardRing.strictMono_heightIdeal_formalGroup`,
-  `TauCeti.LazardRing.iSup_heightIdeal_formalGroup_ne_top`
+* {forward}`TauCeti.heightIdeal_hazewinkelIntegralFormalGroup`,
+  {forward}`TauCeti.heightIdeal_hazewinkelIntegralFormalGroup_of_charP`:
+  $`I_n(F_v) = (p) \sqcup (v_1, \ldots, v_{n - 1})` for $`n \ge 1`, and $`(v_1, \ldots, v_{n - 1})`
+  in characteristic $`p`.
+* {forward}`TauCeti.coeff_pow_nsmulSeries_hazewinkelIntegralFormalGroup_sub_mem_heightIdeal`:
+  $`\operatorname{coeff}(p^n, [p]_{F_v}) - v_n \in I_n(F_v)` for $`n \ge 1`.
+* {forward}`TauCeti.height_hazewinkelIntegralFormalGroup_eq_natCast_iff`,
+  {forward}`TauCeti.height_hazewinkelIntegralFormalGroup_eq_top_iff`
+* {forward}`TauCeti.isPrime_heightIdeal_hazewinkelIntegralFormalGroup_X`,
+  {forward}`TauCeti.isPrime_heightIdeal_universalHazewinkelIntegralFormalGroup`
+* {forward}`TauCeti.isSMulRegular_X_quotient_heightIdeal_hazewinkelIntegralFormalGroup_X`,
+  {forward}`TauCeti.isRegular_coeff_pow_nsmulSeries_hazewinkelIntegralFormalGroup_X`
+* {forward}`TauCeti.LazardRing.strictMono_heightIdeal_formalGroup`,
+  {forward}`TauCeti.LazardRing.iSup_heightIdeal_formalGroup_ne_top`
 
 ## References
 
-* [M. Hazewinkel, *Formal Groups and Applications*][hazewinkel1978], Chapter I, §5.
-* P. S. Landweber, *Homological properties of comodules over `MU_*(MU)` and `BP_*(BP)`*,
+* {cite "hazewinkel1978"}[M. Hazewinkel, _Formal Groups and Applications_], Chapter I, §5.
+* P. S. Landweber, _Homological properties of comodules over $`MU_*(MU)` and $`BP_*(BP)`_,
   Amer. J. Math. 98 (1976), 591–610.
-* D. C. Ravenel, *Complex Cobordism and Stable Homotopy Groups of Spheres*, Chapter 4 and
+* D. C. Ravenel, _Complex Cobordism and Stable Homotopy Groups of Spheres_, Chapter 4 and
   Appendix A2.
 -/
 
@@ -79,8 +88,9 @@ private theorem coeff_pow_nsmulSeries_sub_mem_span_sup (v : ℕ+ → R) (n : ℕ
     rw [← mul_assoc, ← pow_succ']; congr 2; omega
   convert Ideal.sub_mem _ hsub hpow using 1; ring
 
-/-- **Generators of the height ideals of Hazewinkel's formal group law.** For `n ≥ 1`, the `n`-th
-height ideal of `hazewinkelIntegralFormalGroup p v` is `(p, v₁, …, v_(n - 1))`. -/
+/-- *Generators of the height ideals of Hazewinkel's formal group law.* For $`n \ge 1`, the
+{lean}`n`-th height ideal of {lean}`hazewinkelIntegralFormalGroup p v` is
+$`(p, v_1, \ldots, v_{n - 1})`. -/
 theorem heightIdeal_hazewinkelIntegralFormalGroup (v : ℕ+ → R) {n : ℕ} (hn : 0 < n) :
     (hazewinkelIntegralFormalGroup p v).heightIdeal p n =
       Ideal.span {(p : R)} ⊔ Ideal.span (v '' {i : ℕ+ | (i : ℕ) < n}) := by
@@ -105,8 +115,9 @@ theorem heightIdeal_hazewinkelIntegralFormalGroup (v : ℕ+ → R) {n : ℕ} (hn
         ih k.succ_pos, hset, Set.image_insert_eq, Ideal.span_insert, sup_assoc,
         sup_comm (Ideal.span {v k'})]
 
-/-- **Hazewinkel's generator `vₙ` modulo `I_n`.** For every `n ≥ 1`, the coefficient of `X^(pⁿ)` in
-`[p]_(F_v)(X)` agrees with `vₙ` modulo the `n`-th height ideal `I_n(F_v)`. -/
+/-- *Hazewinkel's generator $`v_n` modulo $`I_n`.* For every $`n \ge 1`, the coefficient of
+$`X^{p^n}` in $`[p]_{F_v}(X)` agrees with $`v_n` modulo the {lean}`n`-th height ideal $`I_n(F_v)`.
+-/
 theorem coeff_pow_nsmulSeries_hazewinkelIntegralFormalGroup_sub_mem_heightIdeal
     (v : ℕ+ → R) (n : ℕ+) :
     PowerSeries.coeff (p ^ (n : ℕ)) ((hazewinkelIntegralFormalGroup p v).nsmulSeries p) - v n ∈
@@ -114,7 +125,7 @@ theorem coeff_pow_nsmulSeries_hazewinkelIntegralFormalGroup_sub_mem_heightIdeal
   rw [heightIdeal_hazewinkelIntegralFormalGroup p v n.pos]
   exact coeff_pow_nsmulSeries_sub_mem_span_sup p v n
 
-/-- For `n ≥ 1`, adjoining `vₙ` to `I_n(F_v)` gives `I_(n + 1)(F_v)`. -/
+/-- For $`n \ge 1`, adjoining $`v_n` to $`I_n(F_v)` gives $`I_{n + 1}(F_v)`. -/
 theorem heightIdeal_hazewinkelIntegralFormalGroup_succ (v : ℕ+ → R) (n : ℕ+) :
     (hazewinkelIntegralFormalGroup p v).heightIdeal p ((n : ℕ) + 1) =
       (hazewinkelIntegralFormalGroup p v).heightIdeal p n ⊔ Ideal.span {v n} := by
@@ -122,7 +133,8 @@ theorem heightIdeal_hazewinkelIntegralFormalGroup_succ (v : ℕ+ → R) (n : ℕ
   rw [← neg_sub, Ideal.neg_mem_iff]
   exact coeff_pow_nsmulSeries_hazewinkelIntegralFormalGroup_sub_mem_heightIdeal p v n
 
-/-- The supremum of all height ideals of `hazewinkelIntegralFormalGroup p v` is `(p, v₁, v₂, …)`. -/
+/-- The supremum of all height ideals of {lean}`hazewinkelIntegralFormalGroup p v` is
+$`(p, v_1, v_2, \ldots)`. -/
 theorem iSup_heightIdeal_hazewinkelIntegralFormalGroup (v : ℕ+ → R) :
     ⨆ n, (hazewinkelIntegralFormalGroup p v).heightIdeal p n =
       Ideal.span {(p : R)} ⊔ Ideal.span (Set.range v) := by
@@ -139,23 +151,25 @@ theorem iSup_heightIdeal_hazewinkelIntegralFormalGroup (v : ℕ+ → R) :
     rw [heightIdeal_hazewinkelIntegralFormalGroup_succ p v i]
     exact Ideal.mem_sup_right (Ideal.mem_span_singleton_self _)
 
-/-- For `n ≥ 1`, the `n`-th height ideal of `universalHazewinkelIntegralFormalGroup p` over
-`ℤ[v₁, v₂, …]` is `(p, v₁, …, v_(n - 1))`. -/
+/-- For $`n \ge 1`, the {lean}`n`-th height ideal of
+{lean}`universalHazewinkelIntegralFormalGroup p` over $`\mathbb{Z}[v_1, v_2, \ldots]` is
+$`(p, v_1, \ldots, v_{n - 1})`. -/
 theorem heightIdeal_universalHazewinkelIntegralFormalGroup {n : ℕ} (hn : 0 < n) :
     (universalHazewinkelIntegralFormalGroup p).heightIdeal p n =
       Ideal.span {(p : MvPolynomial ℕ+ ℤ)} ⊔
         Ideal.span ((MvPolynomial.X : ℕ+ → MvPolynomial ℕ+ ℤ) '' {i : ℕ+ | (i : ℕ) < n}) := by
   rw [← hazewinkelIntegralFormalGroup_X, heightIdeal_hazewinkelIntegralFormalGroup p _ hn]
 
-/-- The supremum of the height ideals of `universalHazewinkelIntegralFormalGroup p` is the maximal
-graded ideal `(p, v₁, v₂, …)` of `ℤ[v₁, v₂, …]`. -/
+/-- The supremum of the height ideals of {lean}`universalHazewinkelIntegralFormalGroup p` is the
+maximal graded ideal $`(p, v_1, v_2, \ldots)` of $`\mathbb{Z}[v_1, v_2, \ldots]`. -/
 theorem iSup_heightIdeal_universalHazewinkelIntegralFormalGroup :
     ⨆ n, (universalHazewinkelIntegralFormalGroup p).heightIdeal p n =
       Ideal.span {(p : MvPolynomial ℕ+ ℤ)} ⊔
         Ideal.span (Set.range (MvPolynomial.X : ℕ+ → MvPolynomial ℕ+ ℤ)) := by
   rw [← hazewinkelIntegralFormalGroup_X, iSup_heightIdeal_hazewinkelIntegralFormalGroup]
 
-/-- Over `ℤ[v₁, v₂, …]`, the coefficient of `X^(pⁿ)` in `[p]` agrees with `vₙ` modulo `I_n`. -/
+/-- Over $`\mathbb{Z}[v_1, v_2, \ldots]`, the coefficient of $`X^{p^n}` in $`[p]` agrees with $`v_n`
+modulo $`I_n`. -/
 theorem coeff_pow_nsmulSeries_universalHazewinkelIntegralFormalGroup_sub_mem_heightIdeal (n : ℕ+) :
     PowerSeries.coeff (p ^ (n : ℕ)) ((universalHazewinkelIntegralFormalGroup p).nsmulSeries p) -
         MvPolynomial.X n ∈
@@ -163,8 +177,8 @@ theorem coeff_pow_nsmulSeries_universalHazewinkelIntegralFormalGroup_sub_mem_hei
   rw [← hazewinkelIntegralFormalGroup_X]
   exact coeff_pow_nsmulSeries_hazewinkelIntegralFormalGroup_sub_mem_heightIdeal p _ n
 
-/-- Over a commutative ring of characteristic `p`, the `n`-th height ideal of `F_v` is generated
-by `v₁, …, v_(n - 1)` for every `n : ℕ`. -/
+/-- Over a commutative ring of characteristic {lean}`p`, the {lean}`n`-th height ideal of $`F_v` is
+generated by $`v_1, \ldots, v_{n - 1}` for every $`n : \mathbb{N}`. -/
 theorem heightIdeal_hazewinkelIntegralFormalGroup_of_charP [CharP R p] (v : ℕ+ → R) (n : ℕ) :
     (hazewinkelIntegralFormalGroup p v).heightIdeal p n =
       Ideal.span (v '' {i : ℕ+ | (i : ℕ) < n}) := by
@@ -175,14 +189,14 @@ theorem heightIdeal_hazewinkelIntegralFormalGroup_of_charP [CharP R p] (v : ℕ+
 
 end Ring
 
-/-! ### Height over fields of characteristic `p` -/
+/-! ### Height over fields of characteristic $`p` -/
 
 section Field
 
 variable {K : Type*} [Field K] (p : ℕ) [Fact p.Prime] [CharP K p]
 
-/-- Over a field of characteristic `p`, `hazewinkelIntegralFormalGroup p v` has height at least `n`
-if and only if `vᵢ = 0` for all `1 ≤ i < n`. -/
+/-- Over a field of characteristic {lean}`p`, {lean}`hazewinkelIntegralFormalGroup p v` has height
+at least {lean}`n` if and only if $`v_i = 0` for all $`1 \le i < n`. -/
 theorem le_height_hazewinkelIntegralFormalGroup_iff (v : ℕ+ → K) {n : ℕ} :
     (n : ℕ∞) ≤ (hazewinkelIntegralFormalGroup p v).height p ↔
       ∀ i : ℕ+, (i : ℕ) < n → v i = 0 := by
@@ -190,8 +204,8 @@ theorem le_height_hazewinkelIntegralFormalGroup_iff (v : ℕ+ → K) {n : ℕ} :
     heightIdeal_hazewinkelIntegralFormalGroup_of_charP, Ideal.span_eq_bot]
   exact ⟨fun h i hi ↦ h (v i) ⟨i, hi, rfl⟩, by rintro h _ ⟨i, hi, rfl⟩; exact h i hi⟩
 
-/-- Over a field of characteristic `p`, `hazewinkelIntegralFormalGroup p v` has finite height
-`n ≥ 1` if and only if `v₁ = ⋯ = v_(n - 1) = 0` and `vₙ ≠ 0`. -/
+/-- Over a field of characteristic {lean}`p`, {lean}`hazewinkelIntegralFormalGroup p v` has finite
+height $`n \ge 1` if and only if $`v_1 = \cdots = v_{n - 1} = 0` and $`v_n \ne 0`. -/
 theorem height_hazewinkelIntegralFormalGroup_eq_natCast_iff (v : ℕ+ → K) (n : ℕ+) :
     (hazewinkelIntegralFormalGroup p v).height p = (n : ℕ) ↔
       (∀ i < n, v i = 0) ∧ v n ≠ 0 := by
@@ -215,8 +229,8 @@ theorem height_hazewinkelIntegralFormalGroup_eq_natCast_iff (v : ℕ+ → K) (n 
       rw [hh] at hle' hlt
       exact_mod_cast le_antisymm (Nat.lt_succ_iff.mp (Nat.cast_lt.mp hlt)) (Nat.cast_le.mp hle')
 
-/-- Over a field of characteristic `p`, `hazewinkelIntegralFormalGroup p v` has infinite height if
-and only if `v = 0`. -/
+/-- Over a field of characteristic {lean}`p`, {lean}`hazewinkelIntegralFormalGroup p v` has infinite
+height if and only if $`v = 0`. -/
 theorem height_hazewinkelIntegralFormalGroup_eq_top_iff (v : ℕ+ → K) :
     (hazewinkelIntegralFormalGroup p v).height p = ⊤ ↔ v = 0 := by
   rw [← top_le_iff, ← ENat.forall_natCast_le_iff_le]
@@ -232,9 +246,10 @@ section Polynomial
 
 variable (p : ℕ) [hp : Fact p.Prime]
 
-/-- If `(p)` is a prime ideal of `R` (for instance `R = ℤ` or `R = ℤ_(p)`), then for every `n ≥ 1`
-the `n`-th height ideal of `hazewinkelIntegralFormalGroup p MvPolynomial.X` over `R[v₁, v₂, …]` is
-prime. -/
+/-- If $`(p)` is a prime ideal of {lean}`R` (for instance $`R = \mathbb{Z}` or $`R = \mathbb{Z}_p`),
+then for every $`n \ge 1` the {lean}`n`-th height ideal of
+{lean}`hazewinkelIntegralFormalGroup p (MvPolynomial.X : ℕ+ → MvPolynomial ℕ+ R)` over
+$`R[v_1, v_2, \ldots]` is prime. -/
 theorem isPrime_heightIdeal_hazewinkelIntegralFormalGroup_X {R : Type*} [CommRing R]
     (hprime : (Ideal.span {(p : R)}).IsPrime) {n : ℕ} (hn : 0 < n) :
     ((hazewinkelIntegralFormalGroup p
@@ -245,8 +260,8 @@ theorem isPrime_heightIdeal_hazewinkelIntegralFormalGroup_X {R : Type*} [CommRin
     ← MvPolynomial.comap_map_quotient_mk_span_X_image]
   exact (MvPolynomial.span_X_image_isPrime _).comap _
 
-/-- If `(p)` is a prime ideal of `R`, then the union `⨆ n, I_n` of the height ideals over
-`R[v₁, v₂, …]` is prime. -/
+/-- If $`(p)` is a prime ideal of {lean}`R`, then the union $`\bigsqcup_n I_n` of the height ideals
+over $`R[v_1, v_2, \ldots]` is prime. -/
 theorem isPrime_iSup_heightIdeal_hazewinkelIntegralFormalGroup_X {R : Type*} [CommRing R]
     (hprime : (Ideal.span {(p : R)}).IsPrime) :
     (⨆ n, (hazewinkelIntegralFormalGroup p
@@ -257,24 +272,24 @@ theorem isPrime_iSup_heightIdeal_hazewinkelIntegralFormalGroup_X {R : Type*} [Co
     ← MvPolynomial.comap_map_quotient_mk_span_X_image]
   exact (MvPolynomial.span_X_image_isPrime _).comap _
 
-/-- For every `n ≥ 1`, the `n`-th height ideal `(p, v₁, …, v_(n - 1))` of
-`universalHazewinkelIntegralFormalGroup p` over `ℤ[v₁, v₂, …]` is prime. -/
+/-- For every $`n \ge 1`, the {lean}`n`-th height ideal $`(p, v_1, \ldots, v_{n - 1})` of
+{lean}`universalHazewinkelIntegralFormalGroup p` over $`\mathbb{Z}[v_1, v_2, \ldots]` is prime. -/
 theorem isPrime_heightIdeal_universalHazewinkelIntegralFormalGroup {n : ℕ} (hn : 0 < n) :
     ((universalHazewinkelIntegralFormalGroup p).heightIdeal p n).IsPrime := by
   rw [← hazewinkelIntegralFormalGroup_X]
   exact isPrime_heightIdeal_hazewinkelIntegralFormalGroup_X p
     (Int.ideal_span_isMaximal_of_prime p).isPrime hn
 
-/-- The supremum `⨆ n, I_n = (p, v₁, v₂, …)` of the height ideals of
-`universalHazewinkelIntegralFormalGroup p` over `ℤ[v₁, v₂, …]` is prime. -/
+/-- The supremum $`\bigsqcup_n I_n = (p, v_1, v_2, \ldots)` of the height ideals of
+{lean}`universalHazewinkelIntegralFormalGroup p` over $`\mathbb{Z}[v_1, v_2, \ldots]` is prime. -/
 theorem isPrime_iSup_heightIdeal_universalHazewinkelIntegralFormalGroup :
     (⨆ n, (universalHazewinkelIntegralFormalGroup p).heightIdeal p n).IsPrime := by
   rw [← hazewinkelIntegralFormalGroup_X]
   exact isPrime_iSup_heightIdeal_hazewinkelIntegralFormalGroup_X p
     (Int.ideal_span_isMaximal_of_prime p).isPrime
 
-/-- If `(p) ≠ ⊤` in `R`, then the supremum `⨆ n, I_n` of the height ideals over `R[v₁, v₂, …]` is a
-proper ideal. -/
+/-- If $`(p) \ne \top` in {lean}`R`, then the supremum $`\bigsqcup_n I_n` of the height ideals over
+$`R[v_1, v_2, \ldots]` is a proper ideal. -/
 theorem iSup_heightIdeal_hazewinkelIntegralFormalGroup_X_ne_top {R : Type*} [CommRing R]
     (hptop : Ideal.span {(p : R)} ≠ ⊤) :
     ⨆ n, (hazewinkelIntegralFormalGroup p
@@ -291,7 +306,8 @@ theorem iSup_heightIdeal_hazewinkelIntegralFormalGroup_X_ne_top {R : Type*} [Com
     rw [Ideal.span_le]; rintro _ ⟨i, -, rfl⟩; simp
   exact RingHom.ker_ne_top MvPolynomial.constantCoeff (top_le_iff.mp (htop ▸ hle))
 
-/-- If `(p) ≠ ⊤` in `R`, then every height ideal `I_n` over `R[v₁, v₂, …]` is a proper ideal. -/
+/-- If $`(p) \ne \top` in {lean}`R`, then every height ideal $`I_n` over $`R[v_1, v_2, \ldots]` is a
+proper ideal. -/
 theorem heightIdeal_hazewinkelIntegralFormalGroup_X_ne_top {R : Type*} [CommRing R]
     (hptop : Ideal.span {(p : R)} ≠ ⊤) (n : ℕ) :
     (hazewinkelIntegralFormalGroup p
@@ -300,8 +316,8 @@ theorem heightIdeal_hazewinkelIntegralFormalGroup_X_ne_top {R : Type*} [CommRing
     (le_iSup (fun m ↦ (hazewinkelIntegralFormalGroup p
       (MvPolynomial.X : ℕ+ → MvPolynomial ℕ+ R)).heightIdeal p m) n)
 
-/-- If `(p : R) ≠ 0` and `(p) ≠ ⊤` in `R`, then the height ideals `I₀ < I₁ < I₂ < ⋯` over
-`R[v₁, v₂, …]` are strictly increasing. -/
+/-- If $`(p : R) \ne 0` and $`(p) \ne \top` in {lean}`R`, then the height ideals
+$`I_0 < I_1 < I_2 < \cdots` over $`R[v_1, v_2, \ldots]` are strictly increasing. -/
 theorem strictMono_heightIdeal_hazewinkelIntegralFormalGroup_X {R : Type*} [CommRing R]
     (hp0 : (p : R) ≠ 0) (hptop : Ideal.span {(p : R)} ≠ ⊤) :
     StrictMono ((hazewinkelIntegralFormalGroup p
@@ -332,8 +348,9 @@ theorem strictMono_heightIdeal_hazewinkelIntegralFormalGroup_X {R : Type*} [Comm
       MvPolynomial.aeval_X] at hin
     simp [hm'] at hin
 
-/-- For every commutative ring `R` and `n : ℕ+`, the generator `X n` is regular on the quotient
-`R[v₁, v₂, …] ⧸ I_n`. -/
+/-- For every commutative ring {lean}`R` and $`n : \mathbb{N}+`, the generator
+{lean}`(MvPolynomial.X n : MvPolynomial ℕ+ R)` is regular on the quotient
+$`R[v_1, v_2, \ldots] / I_n`. -/
 theorem isSMulRegular_X_quotient_heightIdeal_hazewinkelIntegralFormalGroup_X
     (R : Type*) [CommRing R] (n : ℕ+) :
     IsSMulRegular
@@ -344,8 +361,8 @@ theorem isSMulRegular_X_quotient_heightIdeal_hazewinkelIntegralFormalGroup_X
     ← map_natCast (MvPolynomial.C (σ := ℕ+)), ← Set.image_singleton, ← Ideal.map_span]
   exact MvPolynomial.isSMulRegular_X_quotient_map_C_sup_span_X_image _ _ (by simp)
 
-/-- For every commutative ring `R` and `n : ℕ+`, the `pⁿ`-th coefficient of `[p]_(F_X)` is regular
-on the quotient `R[v₁, v₂, …] ⧸ I_n`. -/
+/-- For every commutative ring {lean}`R` and $`n : \mathbb{N}+`, the $`p^n`-th coefficient of
+$`[p]_{F_X}` is regular on the quotient $`R[v_1, v_2, \ldots] / I_n`. -/
 theorem isSMulRegular_coeff_nsmulSeries_quotient_heightIdeal_hazewinkelIntegralFormalGroup_X
     (R : Type*) [CommRing R] (n : ℕ+) :
     IsSMulRegular
@@ -363,9 +380,10 @@ theorem isSMulRegular_coeff_nsmulSeries_quotient_heightIdeal_hazewinkelIntegralF
   exact (isSMulRegular_quotient_iff_mem_of_smul_mem I (MvPolynomial.X n)).mp
     (isSMulRegular_X_quotient_heightIdeal_hazewinkelIntegralFormalGroup_X p R n) f hsub
 
-/-- **Landweber's regular sequence of `[p]`-series coefficients.** If `(p : R)` is regular on `R`
-and `(p) ≠ ⊤`, then `(p, coeff p [p]_(F_X), …, coeff (pⁿ) [p]_(F_X))` is a regular sequence on
-`R[v₁, v₂, …]`. -/
+/-- *Landweber's regular sequence of $`[p]`-series coefficients.* If $`(p : R)` is regular on
+{lean}`R` and $`(p) \ne \top`, then
+$`(p, \operatorname{coeff}(p, [p]_{F_X}), \ldots, \operatorname{coeff}(p^n, [p]_{F_X}))` is a
+regular sequence on $`R[v_1, v_2, \ldots]`. -/
 theorem isRegular_coeff_pow_nsmulSeries_hazewinkelIntegralFormalGroup_X {R : Type*} [CommRing R]
     (hpreg : IsSMulRegular R (p : R)) (hptop : Ideal.span {(p : R)} ≠ ⊤) (n : ℕ) :
     RingTheory.Sequence.IsRegular (MvPolynomial ℕ+ R)
@@ -400,9 +418,10 @@ theorem isRegular_coeff_pow_nsmulSeries_hazewinkelIntegralFormalGroup_X {R : Typ
       ← List.take_of_length_le (i := n + 1) (l := rs) (by simp [rs]), hspan (n + 1) le_rfl]
     exact heightIdeal_hazewinkelIntegralFormalGroup_X_ne_top p hptop (n + 1)
 
-/-- Over `ℤ[v₁, v₂, …]`, the `[p]`-series coefficients
-`(p, coeff p [p]_F, …, coeff (pⁿ) [p]_F)` of `universalHazewinkelIntegralFormalGroup p` form a
-regular sequence for every `n : ℕ`. -/
+/-- Over $`\mathbb{Z}[v_1, v_2, \ldots]`, the $`[p]`-series coefficients
+$`(p, \operatorname{coeff}(p, [p]_F), \ldots, \operatorname{coeff}(p^n, [p]_F))` of
+{lean}`universalHazewinkelIntegralFormalGroup p` form a regular sequence for every
+$`n : \mathbb{N}`. -/
 theorem isRegular_coeff_pow_nsmulSeries_universalHazewinkelIntegralFormalGroup (n : ℕ) :
     RingTheory.Sequence.IsRegular (MvPolynomial ℕ+ ℤ)
       ((List.range (n + 1)).map fun i ↦
@@ -419,8 +438,8 @@ namespace LazardRing
 
 variable (p : ℕ) [hp : Fact p.Prime]
 
-/-- The supremum `⨆ n, I_n` of the height ideals of the universal formal group law over
-`LazardRing` is a proper ideal. -/
+/-- The supremum $`\bigsqcup_n I_n` of the height ideals of the universal formal group law over
+{name}`LazardRing` is a proper ideal. -/
 theorem iSup_heightIdeal_formalGroup_ne_top :
     ⨆ n, formalGroup.heightIdeal p n ≠ ⊤ := by
   intro htop
@@ -432,14 +451,15 @@ theorem iSup_heightIdeal_formalGroup_ne_top :
   exact iSup_heightIdeal_hazewinkelIntegralFormalGroup_X_ne_top p
     (Int.ideal_span_isMaximal_of_prime p).ne_top hmap
 
-/-- Every height ideal `I_n` of the universal formal group law over `LazardRing` is proper. -/
+/-- Every height ideal $`I_n` of the universal formal group law over {name}`LazardRing` is proper.
+-/
 theorem heightIdeal_formalGroup_ne_top (n : ℕ) :
     formalGroup.heightIdeal p n ≠ ⊤ :=
   ne_top_of_le_ne_top (iSup_heightIdeal_formalGroup_ne_top p)
     (le_iSup (fun m ↦ formalGroup.heightIdeal p m) n)
 
-/-- The height ideals `I₀ < I₁ < I₂ < ⋯` of the universal formal group law over `LazardRing` are
-strictly increasing. -/
+/-- The height ideals $`I_0 < I_1 < I_2 < \cdots` of the universal formal group law over
+{name}`LazardRing` are strictly increasing. -/
 theorem strictMono_heightIdeal_formalGroup :
     StrictMono (formalGroup.heightIdeal p) := by
   have hstrict := strictMono_heightIdeal_hazewinkelIntegralFormalGroup_X p (R := ℤ)

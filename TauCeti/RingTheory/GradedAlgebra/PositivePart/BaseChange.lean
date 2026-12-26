@@ -10,49 +10,59 @@ public import TauCeti.RingTheory.GradedAlgebra.PositivePart
 import Mathlib.LinearAlgebra.TensorProduct.Lift
 import TauCeti.Algebra.DirectSum.Internal
 import TauCeti.LinearAlgebra.TensorProduct.Submodule
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # The indecomposables commute with extension of scalars
 
-Let `A = ⨁ₚ Aᵖ` be a `ℤ`-graded `R`-algebra and `S` a commutative `R`-algebra, and grade
-`S ⊗[R] A` by the extensions of scalars `S ⊗[R] Aᵖ` of the homogeneous components (Mathlib's
-`GradedAlgebra.baseChange`). The positive part and the decomposables of `S ⊗[R] A` are the
-extensions of scalars of those of `A`, and the indecomposables `Q(A) = A⁺ ⧸ A⁺ · A⁺` commute with
-extension of scalars: `s ⊗ [a] ↦ [s ⊗ a]` is an `S`-linear equivalence
-`S ⊗[R] Q(A) ≃ Q(S ⊗[R] A)`, which restricts to equivalences `S ⊗[R] Qᵖ(A) ≃ Qᵖ(S ⊗[R] A)` of the
-homogeneous components and is natural in linear maps inducing maps on indecomposables.
+Let $`A = \bigoplus_{p} A^p` be a $`\mathbb{Z}`-graded $`R`-algebra and $`S` a commutative
+$`R`-algebra, and grade $`S \otimes_{R} A` by the extensions of scalars $`S \otimes_{R} A^p` of the
+homogeneous components (Mathlib's {name}`GradedAlgebra.baseChange`). The positive part and the
+decomposables of $`S \otimes_{R} A` are the extensions of scalars of those of $`A`, and the
+indecomposables $`Q(A) = A^+ / A^+ \cdot A^+` commute with extension of scalars:
+$`s \otimes [a] \mapsto [s \otimes a]` is an $`S`-linear equivalence
+$`S \otimes_{R} Q(A) \simeq Q(S \otimes_{R} A)`, which restricts to equivalences
+$`S \otimes_{R} Q^p(A) \simeq Q^p(S \otimes_{R} A)` of the homogeneous components and is natural in
+linear maps inducing maps on indecomposables.
 
-No flatness of `S` is needed, unlike for Mathlib's comparison `Ideal.tensorCotangentHom` of the
-cotangent spaces of an ideal of a commutative ring: `A⁺` is a direct summand of `A`, and the inverse
-equivalence is induced by the `R`-linear map `TauCeti.Indecomposables.proj : A → Q(A)` that is the
-class map on `A⁺` and kills the homogeneous components of degree `≤ 0`.
+No flatness of $`S` is needed, unlike for Mathlib's comparison
+{name (scope := "Mathlib.RingTheory.Ideal.CotangentBaseChange")}`Ideal.tensorCotangentHom` of the
+cotangent spaces of an ideal of a commutative ring: $`A^+` is a direct summand of $`A`, and the
+inverse equivalence is induced by the $`R`-linear map {forward}`TauCeti.Indecomposables.proj`
+$`: A \to Q(A)` that is the class map on $`A^+` and kills the homogeneous components of degree
+$`\le 0`.
 
 For the rational cohomology algebra of a compact Lie group, of a compact dual symmetric space or of
-an arithmetic group, this identifies the real and complex degree-`p` indecomposables, on which
+an arithmetic group, this identifies the real and complex degree-$`p` indecomposables, on which
 Borel compares invariant forms, with the extensions of scalars of the rational ones, so that their
 determinant lines carry rational structures.
 
 ## Main definitions
 
-* `TauCeti.Indecomposables.baseChangeEquiv`: the equivalence `S ⊗[R] Q(A) ≃ₗ[S] Q(S ⊗[R] A)`.
-* `TauCeti.Indecomposables.homogeneousBaseChangeEquiv`: its restriction
-  `S ⊗[R] Qᵖ(A) ≃ₗ[S] Qᵖ(S ⊗[R] A)` to the degree-`p` indecomposables.
+* {forward}`TauCeti.Indecomposables.baseChangeEquiv`: the equivalence
+  $`S \otimes_{R} Q(A) \simeq Q(S \otimes_{R} A)` of $`S`-modules.
+* {forward}`TauCeti.Indecomposables.homogeneousBaseChangeEquiv`: its restriction
+  $`S \otimes_{R} Q^p(A) \simeq Q^p(S \otimes_{R} A)` of $`S`-modules to the degree-$`p`
+  indecomposables.
 
 ## Main results
 
-* `TauCeti.positivePart_baseChange`, `TauCeti.positivePart_mul_positivePart_baseChange`: the
-  positive part and the decomposables of `S ⊗[R] A` are the extensions of scalars of those of `A`.
-* `TauCeti.Indecomposables.map_baseChange_homogeneousSubmodule`: the equivalence carries the
-  extension of scalars of `Qᵖ(A)` onto `Qᵖ(S ⊗[R] A)`.
-* `TauCeti.map_baseChange_positivePart_le`,
-  `TauCeti.map_baseChange_positivePart_mul_positivePart_le`: the extension of scalars of a linear
-  map inducing a map on indecomposables induces one too.
-* `TauCeti.Indecomposables.baseChangeEquiv_comp_baseChange_map`: the equivalence is natural in
-  linear maps inducing maps on indecomposables.
+* {forward}`TauCeti.positivePart_baseChange`,
+  {forward}`TauCeti.positivePart_mul_positivePart_baseChange`: the positive part and the
+  decomposables of $`S \otimes_{R} A` are the extensions of scalars of those of $`A`.
+* {forward}`TauCeti.Indecomposables.map_baseChange_homogeneousSubmodule`: the equivalence carries
+  the extension of scalars of $`Q^p(A)` onto $`Q^p(S \otimes_{R} A)`.
+* {forward}`TauCeti.map_baseChange_positivePart_le`,
+  {forward}`TauCeti.map_baseChange_positivePart_mul_positivePart_le`: the extension of scalars of a
+  linear map inducing a map on indecomposables induces one too.
+* {forward}`TauCeti.Indecomposables.baseChangeEquiv_comp_baseChange_map`: the equivalence is natural
+  in linear maps inducing maps on indecomposables.
 
 ## References
 
-* A. Borel, *Cohomologie de SLₙ et valeurs de fonctions zêta aux points entiers*, Ann. Scuola
+* A. Borel, _Cohomologie de SLₙ et valeurs de fonctions zêta aux points entiers_, Ann. Scuola
   Norm. Sup. Pisa 4 (1977), §1.3, for the rational structure on the indecomposables of a real
   cohomology algebra.
 -/
@@ -70,7 +80,8 @@ section Semiring
 variable {R A : Type*} [CommSemiring R] [Semiring A] [Algebra R A] (𝒜 : ℤ → Submodule R A)
   (S : Type*) [CommSemiring S] [Algebra R S]
 
-/-- The positive part of `S ⊗[R] A` is the extension of scalars of the positive part of `A`. -/
+/-- The positive part of $`S \otimes_{R} A` is the extension of scalars of the positive part of
+{lean}`A`. -/
 theorem positivePart_baseChange :
     positivePart (fun p => (𝒜 p).baseChange S) = (positivePart 𝒜).baseChange S :=
   le_antisymm (positivePart_le_iff.2 fun _ hp =>
@@ -78,7 +89,8 @@ theorem positivePart_baseChange :
     (Submodule.baseChange_le_iff_le_comap.2 <| positivePart_le_iff.2 fun _ hp _ ha =>
       mem_positivePart_of_mem hp (Submodule.tmul_mem_baseChange_of_mem _ ha))
 
-/-- The decomposables of `S ⊗[R] A` are the extension of scalars of the decomposables of `A`. -/
+/-- The decomposables of $`S \otimes_{R} A` are the extension of scalars of the decomposables of
+{lean}`A`. -/
 theorem positivePart_mul_positivePart_baseChange :
     positivePart (fun p => (𝒜 p).baseChange S) * positivePart (fun p => (𝒜 p).baseChange S) =
       (positivePart 𝒜 * positivePart 𝒜).baseChange S := by
@@ -86,23 +98,23 @@ theorem positivePart_mul_positivePart_baseChange :
 
 variable {𝒜 S}
 
-/-- A tensor `s ⊗ a` with `a ∈ A⁺` lies in the positive part of `S ⊗[R] A`. -/
+/-- A tensor $`s \otimes a` with $`a \in A^+` lies in the positive part of $`S \otimes_{R} A`. -/
 theorem tmul_mem_positivePart_baseChange (s : S) {a : A} (ha : a ∈ positivePart 𝒜) :
     s ⊗ₜ[R] a ∈ positivePart (fun p => (𝒜 p).baseChange S) :=
   positivePart_baseChange 𝒜 S ▸ Submodule.tmul_mem_baseChange_of_mem s ha
 
 variable {B : Type*} [Semiring B] [Algebra R B] {ℬ : ℤ → Submodule R B} {f : A →ₗ[R] B}
 
-/-- If `f : A → B` carries `A⁺` into `B⁺`, then its extension of scalars carries `(S ⊗[R] A)⁺` into
-`(S ⊗[R] B)⁺`. -/
+/-- If $`f : A \to B` carries $`A^+` into $`B^+`, then its extension of scalars carries
+$`(S \otimes_{R} A)^+` into $`(S \otimes_{R} B)^+`. -/
 theorem map_baseChange_positivePart_le (hf : (positivePart 𝒜).map f ≤ positivePart ℬ) :
     (positivePart fun p => (𝒜 p).baseChange S).map (f.baseChange S) ≤
       positivePart fun p => (ℬ p).baseChange S := by
   rw [positivePart_baseChange, positivePart_baseChange, ← Submodule.baseChange_map]
   exact Submodule.baseChange_mono S hf
 
-/-- If `f : A → B` carries `A⁺ · A⁺` into `B⁺ · B⁺`, then its extension of scalars carries the
-decomposables of `S ⊗[R] A` into those of `S ⊗[R] B`. -/
+/-- If $`f : A \to B` carries $`A^+ \cdot A^+` into $`B^+ \cdot B^+`, then its extension of scalars
+carries the decomposables of $`S \otimes_{R} A` into those of $`S \otimes_{R} B`. -/
 theorem map_baseChange_positivePart_mul_positivePart_le
     (hf' : (positivePart 𝒜 * positivePart 𝒜).map f ≤ positivePart ℬ * positivePart ℬ) :
     (positivePart (fun p => (𝒜 p).baseChange S) * positivePart fun p => (𝒜 p).baseChange S).map
@@ -121,7 +133,7 @@ variable {R A : Type*} [CommRing R] [Ring A] [Algebra R A] {𝒜 : ℤ → Submo
 
 variable (S : Type*) [CommRing S] [Algebra R S]
 
-/-- The `R`-linear map `Q(A) → Q(S ⊗[R] A)`, `[a] ↦ [1 ⊗ a]`. -/
+/-- The {lean}`R`-linear map $`Q(A) \to Q(S \otimes_{R} A)`, $`[a] \mapsto [1 \otimes a]`. -/
 private def toBaseChange :
     Indecomposables 𝒜 →ₗ[R] Indecomposables (fun p => (𝒜 p).baseChange S) :=
   lift ((proj (fun p => (𝒜 p).baseChange S)).restrictScalars R ∘ₗ
@@ -148,7 +160,8 @@ private theorem smul_mk_one_tmul (s : S) (a : positivePart 𝒜) :
   ext
   simp [smul_tmul']
 
-/-- The `S`-linear map `Q(S ⊗[R] A) → S ⊗[R] Q(A)` induced by the extended class map. -/
+/-- The {lean}`S`-linear map $`Q(S \otimes_{R} A) \to S \otimes_{R} Q(A)` induced by the extended
+class map. -/
 private def ofBaseChange :
     Indecomposables (fun p => (𝒜 p).baseChange S) →ₗ[S] S ⊗[R] Indecomposables 𝒜 :=
   lift ((proj 𝒜).baseChange S) fun a ha b hb => by
@@ -163,7 +176,8 @@ private theorem ofBaseChange_mk (s : S) (a : positivePart 𝒜) :
       s ⊗ₜ[R] mk 𝒜 a := by
   simp [ofBaseChange]
 
-/-- The surjection `S ⊗[R] A⁺ → (S ⊗[R] A)⁺`, `s ⊗ a ↦ s ⊗ a`. -/
+/-- The surjection $`S \otimes_{R} A^+ \to (S \otimes_{R} A)^+`, $`s \otimes a \mapsto s \otimes a`.
+-/
 private def tensorPositivePart :
     S ⊗[R] positivePart 𝒜 →ₗ[S] positivePart (fun p => (𝒜 p).baseChange S) :=
   (LinearEquiv.ofEq _ _ (positivePart_baseChange 𝒜 S).symm).toLinearMap ∘ₗ
@@ -182,9 +196,11 @@ private theorem tensorPositivePart_tmul (s : S) (a : positivePart 𝒜) :
   ext
   simp [tensorPositivePart, Submodule.coe_toBaseChange_tmul]
 
-/-- **The indecomposables commute with extension of scalars**: for a `ℤ`-graded `R`-algebra `A`
-and a commutative `R`-algebra `S`, the map `s ⊗ [a] ↦ [s ⊗ a]` is an `S`-linear equivalence
-`S ⊗[R] Q(A) ≃ Q(S ⊗[R] A)`, where `S ⊗[R] A` is graded by the `S ⊗[R] Aᵖ`. -/
+/-- *The indecomposables commute with extension of scalars*: for a $`\mathbb{Z}`-graded
+{lean}`R`-algebra {lean}`A` and a commutative {lean}`R`-algebra {lean}`S`, the map
+$`s \otimes [a] \mapsto [s \otimes a]` is an {lean}`S`-linear equivalence
+$`S \otimes_{R} Q(A) \simeq Q(S \otimes_{R} A)`, where $`S \otimes_{R} A` is graded by the
+$`S \otimes_{R} A^p`. -/
 def baseChangeEquiv :
     S ⊗[R] Indecomposables 𝒜 ≃ₗ[S] Indecomposables (fun p => (𝒜 p).baseChange S) :=
   LinearEquiv.ofLinearMap ((toBaseChange S).liftBaseChange S) (ofBaseChange S)
@@ -198,14 +214,16 @@ def baseChangeEquiv :
       obtain ⟨a, rfl⟩ := mk_surjective q
       simp [toBaseChange_mk, ofBaseChange_mk, smul_tmul'])
 
-/-- The equivalence `S ⊗[R] Q(A) ≃ Q(S ⊗[R] A)` sends `s ⊗ [a]` to `[s ⊗ a]`. -/
+/-- The equivalence $`S \otimes_{R} Q(A) \simeq Q(S \otimes_{R} A)` sends $`s \otimes [a]` to
+$`[s \otimes a]`. -/
 @[simp]
 theorem baseChangeEquiv_tmul_mk (s : S) (a : positivePart 𝒜) :
     baseChangeEquiv S (s ⊗ₜ[R] mk 𝒜 a) =
       mk _ ⟨s ⊗ₜ[R] (a : A), tmul_mem_positivePart_baseChange s a.property⟩ := by
   simp [baseChangeEquiv, toBaseChange_mk, smul_mk_one_tmul]
 
-/-- The inverse of `S ⊗[R] Q(A) ≃ Q(S ⊗[R] A)` sends `[s ⊗ a]` to `s ⊗ [a]`. -/
+/-- The inverse of $`S \otimes_{R} Q(A) \simeq Q(S \otimes_{R} A)` sends $`[s \otimes a]` to
+$`s \otimes [a]`. -/
 @[simp]
 theorem baseChangeEquiv_symm_mk_tmul (s : S) (a : positivePart 𝒜) :
     (baseChangeEquiv S).symm
@@ -218,8 +236,9 @@ section Map
 variable {B : Type*} [Ring B] [Algebra R B] {ℬ : ℤ → Submodule R B} [GradedAlgebra ℬ]
   {f : A →ₗ[R] B}
 
-/-- **Naturality** of `S ⊗[R] Q(A) ≃ Q(S ⊗[R] A)`: it intertwines the extension of scalars of the
-map `Q(f)` induced by `f : A → B` with the map induced by the extension of scalars of `f`. -/
+/-- *Naturality* of $`S \otimes_{R} Q(A) \simeq Q(S \otimes_{R} A)`: it intertwines the extension of
+scalars of the map $`Q(f)` induced by $`f : A \to B` with the map induced by the extension of
+scalars of {lean}`f`. -/
 theorem baseChangeEquiv_comp_baseChange_map (hf : (positivePart 𝒜).map f ≤ positivePart ℬ)
     (hf' : (positivePart 𝒜 * positivePart 𝒜).map f ≤ positivePart ℬ * positivePart ℬ) :
     (baseChangeEquiv S).toLinearMap ∘ₗ (map f hf hf').baseChange S =
@@ -233,8 +252,9 @@ theorem baseChangeEquiv_comp_baseChange_map (hf : (positivePart 𝒜).map f ≤ 
 
 end Map
 
-/-- The equivalence `S ⊗[R] Q(A) ≃ Q(S ⊗[R] A)` carries the extension of scalars of the degree-`p`
-indecomposables of `A` onto the degree-`p` indecomposables of `S ⊗[R] A`. -/
+/-- The equivalence $`S \otimes_{R} Q(A) \simeq Q(S \otimes_{R} A)` carries the extension of scalars
+of the degree-{lean}`p` indecomposables of {lean}`A` onto the degree-{lean}`p` indecomposables of
+$`S \otimes_{R} A`. -/
 theorem map_baseChange_homogeneousSubmodule (p : ℤ) :
     ((homogeneousSubmodule 𝒜 p).baseChange S).map (baseChangeEquiv S).toLinearMap =
       homogeneousSubmodule (fun p => (𝒜 p).baseChange S) p := by
@@ -253,8 +273,9 @@ theorem map_baseChange_homogeneousSubmodule (p : ℤ) :
   obtain ⟨a, ha, rfl⟩ := mem_homogeneousSubmodule_iff.1 hx
   simpa using mk_mem_homogeneousSubmodule (Submodule.tmul_mem_baseChange_of_mem (1 : S) ha)
 
-/-- **The degree-`p` indecomposables commute with extension of scalars**: the restriction
-`S ⊗[R] Qᵖ(A) ≃ Qᵖ(S ⊗[R] A)` of `TauCeti.Indecomposables.baseChangeEquiv`. -/
+/-- *The degree-{lean}`p` indecomposables commute with extension of scalars*: the restriction
+$`S \otimes_{R} Q^p(A) \simeq Q^p(S \otimes_{R} A)` of
+{name}`TauCeti.Indecomposables.baseChangeEquiv`. -/
 def homogeneousBaseChangeEquiv (p : ℤ) :
     S ⊗[R] homogeneousSubmodule 𝒜 p ≃ₗ[S]
       homogeneousSubmodule (fun p => (𝒜 p).baseChange S) p :=
@@ -264,7 +285,7 @@ def homogeneousBaseChangeEquiv (p : ℤ) :
     ((baseChangeEquiv S).submoduleMap _).trans
       (LinearEquiv.ofEq _ _ (map_baseChange_homogeneousSubmodule S p))
 
-/-- The equivalence of degree-`p` indecomposables is the restriction of the equivalence of all
+/-- The equivalence of degree-{lean}`p` indecomposables is the restriction of the equivalence of all
 indecomposables. -/
 @[simp]
 theorem coe_homogeneousBaseChangeEquiv_tmul (p : ℤ) (s : S) (x : homogeneousSubmodule 𝒜 p) :

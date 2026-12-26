@@ -8,56 +8,61 @@ module
 public import TauCeti.RingTheory.Huber.ClosedSubmodule
 import TauCeti.RingTheory.Noetherian.LinearMap
 import TauCeti.Topology.Algebra.Module.Submodule
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Closedness and canonical topology of finite submodules via separating functionals
 
-Over a complete Hausdorff Tate ring `A`, `TauCeti.Huber.isClosed_of_isNoetherian` shows that every
-submodule of a complete Hausdorff first-countable Noetherian topological `A`-module `M` is closed.
-Infinite-dimensional function and sequence spaces such as `C₀(X, M)` or `ι → M` are not themselves
-Noetherian, nor need they be first-countable, yet they admit point-separating families of
-continuous `A`-linear maps into `M`.
+Over a complete Hausdorff Tate ring $`A`, {name}`TauCeti.Huber.isClosed_of_isNoetherian` shows that
+every submodule of a complete Hausdorff first-countable Noetherian topological $`A`-module $`M` is
+closed. Infinite-dimensional function and sequence spaces such as $`C_0(X, M)` or $`\iota \to M` are
+not themselves Noetherian, nor need they be first-countable, yet they admit point-separating
+families of continuous $`A`-linear maps into $`M`.
 
-This file shows that any module-finite submodule `P` of a topological `A`-module `V` on which a
-family `φ : ι → V →L[A] M` separates points inherits the canonical `A`-module topology
-(`Submodule.isModuleTopology_of_forall_apply_eq_zero`), is closed in `V` whenever `V` is
-Hausdorff (`Submodule.isClosed_of_forall_apply_eq_zero`), and is complete whenever `V` is a
-uniform additive group (`Submodule.completeSpace_of_forall_apply_eq_zero`), with no
-completeness or metrizability assumption on `V`.
+This file shows that any module-finite submodule $`P` of a topological $`A`-module $`V` on which a
+family $`\varphi`, indexed by $`\iota`, of continuous $`A`-linear maps from $`V` to $`M`, separates
+points inherits the canonical $`A`-module topology
+({forward}`Submodule.isModuleTopology_of_forall_apply_eq_zero`), is closed in $`V` whenever $`V` is
+Hausdorff ({forward}`Submodule.isClosed_of_forall_apply_eq_zero`), and is complete whenever $`V` is
+a uniform additive group ({forward}`Submodule.completeSpace_of_forall_apply_eq_zero`), with no
+completeness or metrizability assumption on $`V`.
 
-The proof follows Buzzard, *Eigenvarieties*, Lemma 2.3, extended to Banach–Tate rings as in
+The proof follows Buzzard, _Eigenvarieties_, Lemma 2.3, extended to Banach–Tate rings as in
 Johansson–Newton, §2.1:
 
-1. By `TauCeti.exists_finset_eq_zero_of_forall_apply_eq_zero` (Buzzard, Lemma 2.2), finitely many
-   functionals `φ i` (`i ∈ S`) already separate points of `P`, reducing to a single continuous
-   linear map `f : V →L[A] (S → M)` injective on `P`.
-2. In the finite product `S → M`, the image `Q` of `P` is closed by
-   `TauCeti.Huber.isClosed_of_isNoetherian`, hence complete, metrisable, and Baire, so `Q` carries
-   the canonical module topology by `TauCeti.Huber.IsTateRing.isModuleTopology`.
-3. Every `A`-linear map out of `Q` into a topological `A`-module is therefore continuous
-   (`IsModuleTopology.continuous_of_linearMap`). Applied to the algebraic inverse `Q →ₗ[A] P`, this
-   identifies `P` topologically with `Q` and exhibits `P` inside the closed preimage `f ⁻¹' Q` as
-   the fixed locus of a continuous retraction into the Hausdorff ambient space `V`.
+1. By {name}`TauCeti.exists_finset_eq_zero_of_forall_apply_eq_zero` (Buzzard, Lemma 2.2), finitely
+   many functionals $`\varphi i` ($`i \in S`) already separate points of $`P`, reducing to a single
+   continuous linear map $`f`, $`A`-linear from $`V` to $`S \to M`, injective on $`P`.
+2. In the finite product $`S \to M`, the image $`Q` of $`P` is closed by
+   {name}`TauCeti.Huber.isClosed_of_isNoetherian`, hence complete, metrisable, and Baire, so $`Q`
+   carries the canonical module topology by {name}`TauCeti.Huber.IsTateRing.isModuleTopology`.
+3. Every $`A`-linear map out of $`Q` into a topological $`A`-module is therefore continuous
+   ({name}`IsModuleTopology.continuous_of_linearMap`). Applied to the algebraic inverse (an
+   $`A`-linear map from $`Q` to $`P`), this identifies $`P` topologically with $`Q` and exhibits
+   $`P` inside the closed preimage {forward_lean}`f ⁻¹' Q` as the fixed locus of a continuous
+   retraction into the Hausdorff ambient space $`V`.
 
 ## Main results
 
-* `Submodule.isModuleTopology_of_apply_eq_zero`,
-  `Submodule.isClosed_of_apply_eq_zero`,
-  `Submodule.completeSpace_of_apply_eq_zero`: module topology, closedness, and completeness of
-  a module-finite submodule injected by a single continuous linear map into a complete Hausdorff
-  first-countable Noetherian `A`-module.
-* `Submodule.isModuleTopology_of_forall_apply_eq_zero`,
-  `Submodule.isClosed_of_forall_apply_eq_zero`,
-  `Submodule.completeSpace_of_forall_apply_eq_zero`: the corresponding statements for an
+* {forward}`Submodule.isModuleTopology_of_apply_eq_zero`,
+  {forward}`Submodule.isClosed_of_apply_eq_zero`,
+  {forward}`Submodule.completeSpace_of_apply_eq_zero`: module topology, closedness, and completeness
+  of a module-finite submodule injected by a single continuous linear map into a complete Hausdorff
+  first-countable Noetherian $`A`-module.
+* {forward}`Submodule.isModuleTopology_of_forall_apply_eq_zero`,
+  {forward}`Submodule.isClosed_of_forall_apply_eq_zero`,
+  {forward}`Submodule.completeSpace_of_forall_apply_eq_zero`: the corresponding statements for an
   arbitrary family of continuous linear maps separating points of the submodule.
 
 ## References
 
-* K. Buzzard, *Eigenvarieties*, in *L-functions and Galois representations*, London Math. Soc.
+* K. Buzzard, _Eigenvarieties_, in _L-functions and Galois representations_, London Math. Soc.
   Lecture Note Ser. 320 (2007), Lemmas 2.2–2.3.
-* C. Johansson and J. Newton, *Extended eigenvarieties for overconvergent cohomology*, Algebra
+* C. Johansson and J. Newton, _Extended eigenvarieties for overconvergent cohomology_, Algebra
   Number Theory 13 (2019), §2.1.
-* T. Wedhorn, *Adic Spaces*, Propositions 6.17–6.18.
+* T. Wedhorn, _Adic Spaces_, Propositions 6.17–6.18.
 -/
 
 public section
@@ -75,8 +80,8 @@ variable {A : Type*} [CommRing A] [UniformSpace A] [IsUniformAddGroup A] [Comple
   [FirstCountableTopology M] [T0Space M] [Module A M] [ContinuousSMul A M] [IsNoetherian A M]
   {V : Type*} [AddCommGroup V] [Module A V]
 
-/-- Restricting a continuous linear map `f : V →L[A] M` that is injective on a module-finite
-submodule `P` identifies `P` topologically with its image in `M`. -/
+/-- Restricting a continuous linear map {lean}`f : V →L[A] M` that is injective on a module-finite
+submodule {lean}`P` identifies {lean}`P` topologically with its image in {lean}`M`. -/
 private noncomputable def continuousLinearEquivRangeDomRestrict [TopologicalSpace V]
     [ContinuousAdd V] [ContinuousSMul A V] (P : Submodule A V) [Module.Finite A P]
     (f : V →L[A] M) (hf : ∀ p ∈ P, f p = 0 → p = 0) :
@@ -165,7 +170,7 @@ variable {A : Type*} [CommRing A] [UniformSpace A] [IsUniformAddGroup A] [Comple
   [FirstCountableTopology M] [T0Space M] [Module A M] [ContinuousSMul A M] [IsNoetherian A M]
   {V : Type*} [AddCommGroup V] [Module A V]
 
-/-- **Canonical module topology from separating functionals** (Buzzard, *Eigenvarieties*,
+/-- *Canonical module topology from separating functionals* (Buzzard, _Eigenvarieties_,
 Lemma 2.3): a module-finite submodule on which a family of continuous linear maps into a complete
 Hausdorff first-countable Noetherian module separates points carries the canonical module topology.
 -/
@@ -178,7 +183,7 @@ theorem isModuleTopology_of_forall_apply_eq_zero [TopologicalSpace V] [Continuou
   exact P.isModuleTopology_of_apply_eq_zero (ContinuousLinearMap.pi fun i : S ↦ φ i.val)
     fun p hp hpS ↦ congrArg Subtype.val <| hS ⟨p, hp⟩ fun i hi ↦ congrFun hpS ⟨i, hi⟩
 
-/-- **Closedness of finite submodules from separating functionals** (Buzzard, *Eigenvarieties*,
+/-- *Closedness of finite submodules from separating functionals* (Buzzard, _Eigenvarieties_,
 Lemma 2.3): in a Hausdorff topological module over a complete Hausdorff Tate ring, any
 module-finite submodule on which a family of continuous linear maps into a complete Hausdorff
 first-countable Noetherian module separates points is closed. -/
@@ -191,7 +196,7 @@ theorem isClosed_of_forall_apply_eq_zero [TopologicalSpace V] [ContinuousAdd V] 
   exact P.isClosed_of_apply_eq_zero (ContinuousLinearMap.pi fun i : S ↦ φ i.val)
     fun p hp hpS ↦ congrArg Subtype.val <| hS ⟨p, hp⟩ fun i hi ↦ congrFun hpS ⟨i, hi⟩
 
-/-- **Completeness of finite submodules from separating functionals**: in a uniform additive group
+/-- *Completeness of finite submodules from separating functionals*: in a uniform additive group
 module over a complete Hausdorff Tate ring, any module-finite submodule on which a family of
 continuous linear maps into a complete Hausdorff first-countable Noetherian module separates points
 is complete, without assuming completeness of the ambient module. -/

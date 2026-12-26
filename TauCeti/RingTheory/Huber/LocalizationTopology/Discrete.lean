@@ -7,45 +7,53 @@ module
 
 public import TauCeti.RingTheory.Huber.LocalizationTopology.Completion
 public import TauCeti.Topology.UniformSpace.DiscreteUniformity
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Completed localisations of a discrete ring
 
-Let `A` be a ring with the discrete topology and `P = (A₀, I)` any pair of definition of `A`.
-Since `{0}` is a neighbourhood of zero, it contains the image of some power `Iⁿ`, so `I` is
-nilpotent (`PairOfDefinition.exists_pow_idealOfDefinition_eq_bot`). Two consequences for the
-localisation `Aₛ` of `A` away from `s` follow.
+Let $`A` be a ring with the discrete topology and $`P = (A_0, I)` any pair of definition of $`A`.
+Since $`\{0\}` is a neighbourhood of zero, it contains the image of some power $`I^n`, so $`I` is
+nilpotent
+({name (full := TauCeti.Huber.PairOfDefinition.exists_pow_idealOfDefinition_eq_bot)}`PairOfDefinition.exists_pow_idealOfDefinition_eq_bot`).
+Two consequences for the localisation $`A_s` of $`A` away from $`s` follow.
 
-* Every presentation `(T, s)` satisfies the standing hypothesis `HasDenominatorPower`: the
-  fractions `b/s` with `b ∈ Iⁿ = 0` are zero.
-* The localisation topology on `Aₛ` is discrete: its basic neighbourhood `image(Jⁿ)`, where
-  `J = I · A₀[T/s]`, is the image of `Iⁿ · A₀[T/s] = 0`.
+* Every presentation $`(T, s)` satisfies the standing hypothesis
+  {name (full := TauCeti.Huber.PairOfDefinition.HasDenominatorPower)}`HasDenominatorPower`: the
+  fractions $`b/s` with $`b \in I^n = 0` are zero.
+* The localisation topology on $`A_s` is discrete: its basic neighbourhood
+  $`\operatorname{image}(J^n)`, where $`J = I \cdot A_0[T/s]`, is the image of
+  $`I^n \cdot A_0[T/s] = 0`.
 
-The uniformity of `Aₛ` is then discrete too, so `Aₛ` is complete and Hausdorff, and the completed
-localisation `A⟨T/s⟩` is `Aₛ` itself, again with the discrete topology. Thus, on a discrete
-Huber pair, the coordinate ring of the rational subset `R(T/s)` is the localisation `A_s`, and no
-completion occurs. This is the description of the coordinate rings used in Wedhorn's proof of
-Theorem 8.28 for discrete Huber pairs, where sheafiness of `Spa(A, A⁺)` is reduced to the exactness
-of the Čech complexes of localisations.
+The uniformity of $`A_s` is then discrete too, so $`A_s` is complete and Hausdorff, and the
+completed localisation $`A\langle T/s\rangle` is $`A_s` itself, again with the discrete topology.
+Thus, on a discrete Huber pair, the coordinate ring of the rational subset $`R(T/s)` is the
+localisation $`A_s`, and no completion occurs. This is the description of the coordinate rings used
+in Wedhorn's proof of Theorem 8.28 for discrete Huber pairs, where sheafiness of
+$`\operatorname{Spa}(A, A^+)` is reduced to the exactness of the Čech complexes of localisations.
 
 ## Main results
 
-* `TauCeti.Huber.PairOfDefinition.hasDenominatorPower_of_discreteTopology`: over a discrete ring
-  every presentation satisfies the standing hypothesis of the localisation topology.
-* `TauCeti.Huber.PairOfDefinition.discreteTopology_locTopology` and
-  `TauCeti.Huber.PairOfDefinition.discreteUniformity_locUniformSpace`: the localisation topology
-  and its uniformity are discrete.
-* `TauCeti.Huber.PairOfDefinition.discreteTopology_completion_locUniformSpace`: `A⟨T/s⟩` is
-  discrete.
-* `TauCeti.Huber.PairOfDefinition.completionLocEquivOfDiscreteTopology`: the canonical map
-  `Aₛ → A⟨T/s⟩` is a ring isomorphism.
-* `TauCeti.Huber.PairOfDefinition.ringHom_prop_toCompletionLoc_of_discreteTopology`: over a
-  discrete ring `A`, any ring-homomorphism property respecting isomorphisms and holding for
-  localisations away from an element holds for `toCompletionLoc : A →+* A⟨T/s⟩`.
+* {forward}`TauCeti.Huber.PairOfDefinition.hasDenominatorPower_of_discreteTopology`: over a discrete
+  ring every presentation satisfies the standing hypothesis of the localisation topology.
+* {forward}`TauCeti.Huber.PairOfDefinition.discreteTopology_locTopology` and
+  {forward}`TauCeti.Huber.PairOfDefinition.discreteUniformity_locUniformSpace`: the localisation
+  topology and its uniformity are discrete.
+* {forward}`TauCeti.Huber.PairOfDefinition.discreteTopology_completion_locUniformSpace`:
+  $`A\langle T/s\rangle` is discrete.
+* {forward}`TauCeti.Huber.PairOfDefinition.completionLocEquivOfDiscreteTopology`: the canonical map
+  $`A_s \to A\langle T/s\rangle` is a ring isomorphism.
+* {forward}`TauCeti.Huber.PairOfDefinition.ringHom_prop_toCompletionLoc_of_discreteTopology`: over a
+  discrete ring $`A`, any ring-homomorphism property respecting isomorphisms and holding for
+  localisations away from an element holds for
+  {name (full := TauCeti.Huber.PairOfDefinition.toCompletionLoc)}`toCompletionLoc`, a ring
+  homomorphism from $`A` to $`A\langle T/s\rangle`.
 
 ## References
 
-* [T. Wedhorn, *Adic Spaces*][wedhorn_adic] (arXiv:1910.05934v1), Proposition and
+* {cite "wedhorn_adic"}[T. Wedhorn, _Adic Spaces_] (arXiv:1910.05934v1), Proposition and
   Definition 5.51, and Theorem 8.28, case (c).
 -/
 
@@ -61,9 +69,9 @@ universe u
 
 variable {A : Type u} [CommRing A] [TopologicalSpace A] [DiscreteTopology A]
 
-/-- **Over a discrete ring every presentation is admissible for the localisation topology.** The
-ideal of definition is nilpotent, so the fractions `b/s` with `b` in a high enough power of it are
-zero, and lie in the candidate ring of definition `A₀[T/s]`. -/
+/-- *Over a discrete ring every presentation is admissible for the localisation topology.* The
+ideal of definition is nilpotent, so the fractions $`b/s` with $`b` in a high enough power of it are
+zero, and lie in the candidate ring of definition $`A_0[T/s]`. -/
 theorem hasDenominatorPower_of_discreteTopology (P : PairOfDefinition A) (T : Set A) (s : A)
     (S : Type*) [CommRing S] [Algebra A S] [IsLocalization.Away s S] :
     HasDenominatorPower P T s S := by
@@ -74,9 +82,9 @@ theorem hasDenominatorPower_of_discreteTopology (P : PairOfDefinition A) (T : Se
   rw [ZeroMemClass.coe_zero, Localization.divBy_zero]
   exact zero_mem _
 
-/-- **The localisation topology of a discrete ring is discrete**, for every pair of definition
-and every admissible presentation. If `Iⁿ = 0` then `Jⁿ = Iⁿ · A₀[T/s] = 0`, so `{0}` is a basic
-neighbourhood of zero in `Aₛ`. -/
+/-- *The localisation topology of a discrete ring is discrete*, for every pair of definition and
+every admissible presentation. If $`I^n = 0` then $`J^n = I^n \cdot A_0[T/s] = 0`, so $`\{0\}` is a
+basic neighbourhood of zero in $`A_s`. -/
 theorem discreteTopology_locTopology (P : PairOfDefinition A) (T : Set A) (s : A) (S : Type*)
     [CommRing S] [Algebra A S] [IsLocalization.Away s S] (hden : HasDenominatorPower P T s S) :
     @DiscreteTopology S (locTopology P T s S hden) := by
@@ -90,8 +98,8 @@ theorem discreteTopology_locTopology (P : PairOfDefinition A) (T : Set A) (s : A
   refine le_antisymm (le_pure_iff.mpr ?_) (pure_le_nhds 0)
   exact h0 ▸ (hasBasis_nhds_zero_locTopology P T s S hden).mem_of_mem trivial
 
-/-- **The uniformity of the localisation topology of a discrete ring is discrete.** It is the
-uniformity of an additive group whose topology is discrete. Consequently `Aₛ` is complete and
+/-- *The uniformity of the localisation topology of a discrete ring is discrete.* It is the
+uniformity of an additive group whose topology is discrete. Consequently $`A_s` is complete and
 Hausdorff for it. -/
 theorem discreteUniformity_locUniformSpace (P : PairOfDefinition A) (T : Set A) (s : A)
     (S : Type*) [CommRing S] [Algebra A S] [IsLocalization.Away s S]
@@ -104,9 +112,9 @@ theorem discreteUniformity_locUniformSpace (P : PairOfDefinition A) (T : Set A) 
     exact discreteTopology_locTopology P T s S hden
   exact IsRightUniformAddGroup.discreteUniformity
 
-/-- **The completed localisation `A⟨T/s⟩` of a discrete ring is discrete.** The uniformity of `Aₛ`
-is discrete, so this is an instance of
-`UniformSpace.Completion.discreteTopology_of_discreteUniformity`. -/
+/-- *The completed localisation $`A\langle T/s\rangle` of a discrete ring is discrete.* The
+uniformity of $`A_s` is discrete, so this is an instance of
+{name}`UniformSpace.Completion.discreteTopology_of_discreteUniformity`. -/
 theorem discreteTopology_completion_locUniformSpace (P : PairOfDefinition A) (T : Set A) (s : A)
     (S : Type*) [CommRing S] [Algebra A S] [IsLocalization.Away s S]
     (hden : HasDenominatorPower P T s S) :
@@ -116,10 +124,11 @@ theorem discreteTopology_completion_locUniformSpace (P : PairOfDefinition A) (T 
   have _ := discreteUniformity_locUniformSpace P T s S hden
   infer_instance
 
-/-- **`Aₛ ≃+* A⟨T/s⟩` over a discrete ring.** The localisation `Aₛ` is complete and Hausdorff for
-its discrete uniformity, so the canonical map into its completion `A⟨T/s⟩` is a ring isomorphism.
-It is a homeomorphism as well, both sides being discrete
-(`discreteTopology_locTopology`, `discreteTopology_completion_locUniformSpace`). -/
+/-- *$`A_s \simeq_{+*} A\langle T/s\rangle` over a discrete ring.* The localisation $`A_s` is
+complete and Hausdorff for its discrete uniformity, so the canonical map into its completion
+$`A\langle T/s\rangle` is a ring isomorphism. It is a homeomorphism as well, both sides being
+discrete ({name}`discreteTopology_locTopology`,
+{name}`discreteTopology_completion_locUniformSpace`). -/
 noncomputable def completionLocEquivOfDiscreteTopology (P : PairOfDefinition A) (T : Set A)
     (s : A) (S : Type*) [CommRing S] [Algebra A S] [IsLocalization.Away s S]
     (hden : HasDenominatorPower P T s S) :
@@ -133,7 +142,8 @@ noncomputable def completionLocEquivOfDiscreteTopology (P : PairOfDefinition A) 
   haveI := discreteUniformity_locUniformSpace P T s S hden
   (UniformSpace.Completion.completeRingEquivSelf S).symm
 
-/-- The isomorphism `Aₛ ≃+* A⟨T/s⟩` is the canonical map into the completion. -/
+/-- The isomorphism $`A_s \simeq_{+*} A\langle T/s\rangle` is the canonical map into the completion.
+-/
 @[simp]
 theorem completionLocEquivOfDiscreteTopology_apply (P : PairOfDefinition A) (T : Set A) (s : A)
     (S : Type*) [CommRing S] [Algebra A S] [IsLocalization.Away s S]
@@ -148,7 +158,8 @@ theorem completionLocEquivOfDiscreteTopology_apply (P : PairOfDefinition A) (T :
   have _ := discreteUniformity_locUniformSpace P T s S hden
   exact UniformSpace.Completion.completeRingEquivSelf_symm_apply S x
 
-/-- The inverse of the isomorphism `Aₛ ≃+* A⟨T/s⟩` sends the image of `x ∈ Aₛ` back to `x`. -/
+/-- The inverse of the isomorphism $`A_s \simeq_{+*} A\langle T/s\rangle` sends the image of
+$`x \in A_s` back to {lean}`x`. -/
 @[simp]
 theorem completionLocEquivOfDiscreteTopology_symm_coe (P : PairOfDefinition A) (T : Set A)
     (s : A) (S : Type*) [CommRing S] [Algebra A S] [IsLocalization.Away s S]
@@ -164,8 +175,9 @@ theorem completionLocEquivOfDiscreteTopology_symm_coe (P : PairOfDefinition A) (
   have _ := discreteUniformity_locUniformSpace P T s S hden
   exact UniformSpace.Completion.completeRingEquivSelf_coe S x
 
-/-- Under the isomorphism `Aₛ ≃+* A⟨T/s⟩` over a discrete ring, `toCompletionLoc` factors as
-`completionLocEquivOfDiscreteTopology ∘ algebraMap A Aₛ`. -/
+/-- Under the isomorphism $`A_s \simeq_{+*} A\langle T/s\rangle` over a discrete ring,
+{name}`toCompletionLoc` factors as
+$`\operatorname{completionLocEquivOfDiscreteTopology} \circ \operatorname{algebraMap}(A, A_s)`. -/
 theorem completionLocEquivOfDiscreteTopology_comp_algebraMap (P : PairOfDefinition A)
     (T : Set A) (s : A) (S : Type*) [CommRing S] [Algebra A S] [IsLocalization.Away s S]
     (hden : HasDenominatorPower P T s S) :
@@ -180,8 +192,9 @@ theorem completionLocEquivOfDiscreteTopology_comp_algebraMap (P : PairOfDefiniti
   ext a
   simp [toCompletionLoc_apply]
 
-/-- Composing `toCompletionLoc : A →+* A⟨T/s⟩` with the inverse of
-`completionLocEquivOfDiscreteTopology` recovers `algebraMap A Aₛ`. -/
+/-- Composing {name (full := TauCeti.Huber.PairOfDefinition.toCompletionLoc)}`toCompletionLoc`, a
+ring homomorphism from $`A` to $`A\langle T/s\rangle` with the inverse of
+{name}`completionLocEquivOfDiscreteTopology` recovers $`\operatorname{algebraMap}(A, A_s)`. -/
 theorem completionLocEquivOfDiscreteTopology_symm_comp_toCompletionLoc (P : PairOfDefinition A)
     (T : Set A) (s : A) (S : Type*) [CommRing S] [Algebra A S] [IsLocalization.Away s S]
     (hden : HasDenominatorPower P T s S) :
@@ -197,9 +210,10 @@ theorem completionLocEquivOfDiscreteTopology_symm_comp_toCompletionLoc (P : Pair
   rw [← completionLocEquivOfDiscreteTopology_comp_algebraMap P T s S hden,
     ← RingHom.comp_assoc, RingEquiv.symm_toRingHom_comp_toRingHom, RingHom.id_comp]
 
-/-- Over a discrete ring `A`, any ring-homomorphism property `R` that respects isomorphisms and
-holds for localisations away from an element holds for `toCompletionLoc P T s S hden`, since
-`Aₛ ≃+* A⟨T/s⟩` (`PairOfDefinition.completionLocEquivOfDiscreteTopology`). -/
+/-- Over a discrete ring {lean}`A`, any ring-homomorphism property $`R` that respects isomorphisms
+and holds for localisations away from an element holds for {lean}`toCompletionLoc P T s S hden`,
+since $`A_s \simeq_{+*} A\langle T/s\rangle`
+({name}`PairOfDefinition.completionLocEquivOfDiscreteTopology`). -/
 theorem ringHom_prop_toCompletionLoc_of_discreteTopology (P : PairOfDefinition A)
     {R : ∀ {X Y : Type u} [CommRing X] [CommRing Y], (X →+* Y) → Prop}
     (hiso : RingHom.RespectsIso @R) (hloc : RingHom.HoldsForLocalizationAway @R)

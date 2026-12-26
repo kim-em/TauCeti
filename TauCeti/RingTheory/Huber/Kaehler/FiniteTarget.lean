@@ -9,20 +9,24 @@ public import TauCeti.RingTheory.Huber.Kaehler.Lift
 public import TauCeti.RingTheory.Huber.NoetherianType.Basic
 
 import TauCeti.RingTheory.Huber.NoetherianType.ModuleTopology
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Universal lift into finite modules
 
-When `B` is a complete Hausdorff Huber ring of noetherian type and `A → B` is adic, every
-finite `B`-module `N` carrying its natural `B`-module topology is complete, Hausdorff, and
-nonarchimedean (`IsNoetherianType.complete_t2_nonarchimedean_of_isModuleTopology`). Specializing
-`Derivation.liftContinuousKaehlerDifferential` yields
-`Derivation.liftContinuousKaehlerDifferentialOfFinite`, lifting any continuous `A`-derivation
-`δ : B → N` to a `B`-linear map `Ωᶜ[B⁄A] →ₗ[B] N`.
+When $`B` is a complete Hausdorff Huber ring of noetherian type and $`A \to B` is adic, every finite
+$`B`-module $`N` carrying its natural $`B`-module topology is complete, Hausdorff, and
+nonarchimedean
+({name (full := TauCeti.Huber.IsNoetherianType.complete_t2_nonarchimedean_of_isModuleTopology)}`IsNoetherianType.complete_t2_nonarchimedean_of_isModuleTopology`).
+Specializing {name}`Derivation.liftContinuousKaehlerDifferential` yields
+{forward}`Derivation.liftContinuousKaehlerDifferentialOfFinite`, lifting any continuous
+$`A`-derivation $`\delta : B \to N` to a $`B`-linear map $`\Omega^{c}_{B/A} \to N`.
 
 ## References
 
-* R. Huber, *Étale cohomology of rigid analytic varieties and adic spaces*, Aspects of
+* R. Huber, _Étale cohomology of rigid analytic varieties and adic spaces_, Aspects of
   Mathematics E30 (1996), §1.6, Definition 1.6.1 and (1.6.2)(ii).
 -/
 
@@ -51,21 +55,24 @@ private noncomputable def liftContinuousKaehlerDifferentialOfFiniteAux
   exact ⟨(δ.liftContinuousKaehlerDifferential hδ).toLinearMap,
     δ.liftContinuousKaehlerDifferential_comp_D hδ⟩
 
-/-- **Universal lift into a finite `B`-module with its natural topology** (Huber 1996, §1.6,
-Definition 1.6.1 and (1.6.2)(ii)): any continuous `A`-derivation `δ : B → N` lifts to
-`Ωᶜ[B⁄A] →ₗ[B] N`. -/
+/-- *Universal lift into a finite {lean}`B`-module with its natural topology* (Huber 1996, §1.6,
+Definition 1.6.1 and (1.6.2)(ii)): any continuous {lean}`A`-derivation $`\delta : B \to N` lifts to
+$`\Omega^{c}_{B/A} \to N`. -/
 noncomputable def liftContinuousKaehlerDifferentialOfFinite
     (δ : Derivation A B N) (hδ : Continuous δ) :
     ContinuousKaehlerDifferential A B →ₗ[B] N :=
   (liftContinuousKaehlerDifferentialOfFiniteAux δ hδ).val
 
-/-- Evaluating `δ.liftContinuousKaehlerDifferentialOfFinite hδ` on `d b` recovers `δ b`. -/
+/-- Evaluating {lean}`δ.liftContinuousKaehlerDifferentialOfFinite hδ` on $`d(b)` ({lean}`D A B b`)
+recovers {lean}`δ b`.
+-/
 @[simp] theorem liftContinuousKaehlerDifferentialOfFinite_comp_D
     (δ : Derivation A B N) (hδ : Continuous δ) (b : B) :
     δ.liftContinuousKaehlerDifferentialOfFinite hδ (D A B b) = δ b :=
   (liftContinuousKaehlerDifferentialOfFiniteAux δ hδ).property b
 
-/-- Precomposing `δ.liftContinuousKaehlerDifferentialOfFinite hδ` with `D A B` recovers `δ`. -/
+/-- Precomposing {lean}`δ.liftContinuousKaehlerDifferentialOfFinite hδ` with {lean}`D A B` recovers
+{lean}`δ`. -/
 @[simp] theorem liftContinuousKaehlerDifferentialOfFinite_comp
     (δ : Derivation A B N) (hδ : Continuous δ) :
     (δ.liftContinuousKaehlerDifferentialOfFinite hδ).compDer (D A B) = δ := by

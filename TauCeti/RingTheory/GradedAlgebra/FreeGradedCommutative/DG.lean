@@ -9,6 +9,8 @@ public import TauCeti.RingTheory.GradedAlgebra.FreeGradedCommutative
 public import TauCeti.Algebra.Homology.DG.Algebra.Augmentation
 public import TauCeti.Algebra.Homology.DG.Algebra.Hom.Adjoin
 
+set_option doc.verso true
+
 /-!
 # DG augmentations of free graded-commutative algebras
 

@@ -10,30 +10,33 @@ public import TauCeti.RingTheory.GradedAlgebra.Cotangent
 import Mathlib.Algebra.Module.SpanRankOperations
 import TauCeti.RingTheory.GradedAlgebra.Homogeneous.Ideal
 import TauCeti.RingTheory.Ideal.Cotangent.Localization
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Connected graded algebras that are regular at the vertex
 
-Let `A` be an `ℕ`-graded algebra over a field `k` which is *connected*: its degree-zero part
-consists of the scalars. Write `A₊` for the irrelevant ideal, the vertex of `Spec A`. If the local
-ring `A_{A₊}` is regular of dimension `n`, then `A` is a polynomial algebra over `k` on `n`
-homogeneous elements of positive degree.
+Let $`A` be an $`\mathbb{N}`-graded algebra over a field $`k` which is _connected_: its degree-zero
+part consists of the scalars. Write $`A_+` for the irrelevant ideal, the vertex of
+$`\operatorname{Spec} A`. If the local ring $`A_{A_+}` is regular of dimension $`n`, then $`A` is a
+polynomial algebra over $`k` on $`n` homogeneous elements of positive degree.
 
-Every element of `A` is a scalar modulo `A₊`
-(`TauCeti.GradedAlgebra.exists_sub_algebraMap_mem_irrelevant`), so `A ⧸ A₊` is `k` and `A₊` is
-maximal (`TauCeti.GradedAlgebra.isMaximal_toIdeal_irrelevant`). Localization then identifies the
-cotangent space `A₊ ⧸ A₊²` with the cotangent space of `A_{A₊}`
-(`Ideal.cotangentLocalizationEquiv`), compatibly with the identification of `k` with the
-residue field. So whenever the maximal ideal of `A_{A₊}` is finitely generated, the cotangent space
-`A₊ ⧸ A₊²` is finite-dimensional, of dimension the minimal number of generators of that maximal
-ideal (`IsLocalRing.spanFinrank_maximalIdeal_eq_finrank_cotangentSpace_of_fg`). In the regular
-case this number is `n`, while `A` has Krull dimension at least `n`, the dimension of its
+Every element of $`A` is a scalar modulo $`A_+`
+({name}`TauCeti.GradedAlgebra.exists_sub_algebraMap_mem_irrelevant`), so $`A / A_+` is $`k` and
+$`A_+` is maximal ({name}`TauCeti.GradedAlgebra.isMaximal_toIdeal_irrelevant`). Localization then
+identifies the cotangent space $`A_+ / A_+^2` with the cotangent space of $`A_{A_+}`
+({name}`Ideal.cotangentLocalizationEquiv`), compatibly with the identification of $`k` with the
+residue field. So whenever the maximal ideal of $`A_{A_+}` is finitely generated, the cotangent
+space $`A_+ / A_+^2` is finite-dimensional, of dimension the minimal number of generators of that
+maximal ideal ({name}`IsLocalRing.spanFinrank_maximalIdeal_eq_finrank_cotangentSpace_of_fg`). In the
+regular case this number is $`n`, while $`A` has Krull dimension at least $`n`, the dimension of its
 localization, and at most the dimension of its cotangent space
-(`TauCeti.GradedAlgebra.ringKrullDim_le_finrank_cotangent`). So the cotangent space has dimension
-exactly `n`, and `A` is a polynomial algebra on `n` homogeneous
-generators (`TauCeti.GradedAlgebra.exists_bijective_aeval_of_finrank_cotangent_le`).
+({name}`TauCeti.GradedAlgebra.ringKrullDim_le_finrank_cotangent`). So the cotangent space has
+dimension exactly $`n`, and $`A` is a polynomial algebra on $`n` homogeneous generators
+({name}`TauCeti.GradedAlgebra.exists_bijective_aeval_of_finrank_cotangent_le`).
 
-No Noetherian hypothesis on `A` is needed: finite generation is a consequence.
+No Noetherian hypothesis on $`A` is needed: finite generation is a consequence.
 
 For the invariants of a finite linear group this gives the last step of the homological proof of
 the Chevalley–Shephard–Todd theorem: once the invariant ring is known to be regular at its
@@ -41,18 +44,18 @@ vertex, it is a polynomial algebra on homogeneous basic invariants.
 
 ## Main results
 
-* `TauCeti.GradedAlgebra.finite_cotangent_of_fg`: if the maximal ideal of `A_{A₊}` is finitely
-  generated, the cotangent space `A₊ ⧸ A₊²` is finite-dimensional over `k`.
-* `TauCeti.GradedAlgebra.finrank_cotangent_le_spanFinrank`: its dimension is then at most the
-  minimal number of generators of the maximal ideal of `A_{A₊}`.
-* `TauCeti.GradedAlgebra.exists_bijective_aeval_of_isRegularLocalRing`: a connected graded algebra
-  over a field whose localization at the irrelevant ideal is a regular local ring of dimension
-  `n` is a polynomial algebra on `n` homogeneous elements of positive degree.
+* {forward}`TauCeti.GradedAlgebra.finite_cotangent_of_fg`: if the maximal ideal of $`A_{A_+}` is
+  finitely generated, the cotangent space $`A_+ / A_+^2` is finite-dimensional over $`k`.
+* {forward}`TauCeti.GradedAlgebra.finrank_cotangent_le_spanFinrank`: its dimension is then at most
+  the minimal number of generators of the maximal ideal of $`A_{A_+}`.
+* {forward}`TauCeti.GradedAlgebra.exists_bijective_aeval_of_isRegularLocalRing`: a connected graded
+  algebra over a field whose localization at the irrelevant ideal is a regular local ring of
+  dimension $`n` is a polynomial algebra on $`n` homogeneous elements of positive degree.
 
 ## References
 
-* R. Kane, *Reflection Groups and Invariant Theory*, Springer (2001), § 18.
-* W. Bruns, J. Herzog, *Cohen–Macaulay Rings*, Cambridge University Press (1993), Sections 1.5
+* R. Kane, _Reflection Groups and Invariant Theory_, Springer (2001), § 18.
+* W. Bruns, J. Herzog, _Cohen–Macaulay Rings_, Cambridge University Press (1993), Sections 1.5
   and 2.2.
 -/
 
@@ -65,10 +68,10 @@ namespace TauCeti.GradedAlgebra
 variable {k A : Type*} [Field k] [CommRing A] [Algebra k A] (𝒜 : ℕ → Submodule k A)
   [GradedAlgebra 𝒜]
 
-/-- The cotangent space `A₊ ⧸ A₊²` over `k` has the same rank as the cotangent space of the
-localization `A_{A₊}` over its residue field: localization identifies the two cotangent spaces
-(`Ideal.cotangentLocalizationEquiv`), semilinearly for the identification of `k` with the residue
-field. -/
+/-- The cotangent space $`A_+ / A_+^2` over {lean}`k` has the same rank as the cotangent space of
+the localization $`A_{A_+}` over its residue field: localization identifies the two cotangent spaces
+({name}`Ideal.cotangentLocalizationEquiv`), semilinearly for the identification of {lean}`k` with
+the residue field. -/
 private theorem rank_cotangent_eq (h𝒜 : ∀ x ∈ 𝒜 0, x ∈ (⊥ : Subalgebra k A))
     (P : Ideal A) [P.IsPrime] (hP : P = (HomogeneousIdeal.irrelevant 𝒜).toIdeal) :
     Module.rank k (HomogeneousIdeal.irrelevant 𝒜).toIdeal.Cotangent =
@@ -90,7 +93,8 @@ private theorem rank_cotangent_eq (h𝒜 : ∀ x ∈ 𝒜 0, x ∈ (⊥ : Subalg
   exact Ideal.cotangentLocalizationEquiv_smul _ _ _ _
 
 /-- If the maximal ideal of the localization of a connected graded algebra at the irrelevant ideal
-`A₊` is finitely generated, then the cotangent space `A₊ ⧸ A₊²` is finite-dimensional over `k`. -/
+$`A_+` is finitely generated, then the cotangent space $`A_+ / A_+^2` is finite-dimensional over
+{lean}`k`. -/
 theorem finite_cotangent_of_fg (h𝒜 : ∀ x ∈ 𝒜 0, x ∈ (⊥ : Subalgebra k A))
     (P : Ideal A) [P.IsPrime] (hP : P = (HomogeneousIdeal.irrelevant 𝒜).toIdeal)
     (hfg : (maximalIdeal (Localization.AtPrime P)).FG) :
@@ -106,8 +110,8 @@ theorem finite_cotangent_of_fg (h𝒜 : ∀ x ∈ 𝒜 0, x ∈ (⊥ : Subalgebr
   exact Module.rank_lt_aleph0 _ _
 
 /-- If the maximal ideal of the localization of a connected graded algebra at the irrelevant ideal
-`A₊` is finitely generated, then the dimension of the cotangent space `A₊ ⧸ A₊²` over `k` is at
-most the minimal number of generators of that maximal ideal. -/
+$`A_+` is finitely generated, then the dimension of the cotangent space $`A_+ / A_+^2` over
+{lean}`k` is at most the minimal number of generators of that maximal ideal. -/
 theorem finrank_cotangent_le_spanFinrank (h𝒜 : ∀ x ∈ 𝒜 0, x ∈ (⊥ : Subalgebra k A))
     (P : Ideal A) [P.IsPrime] (hP : P = (HomogeneousIdeal.irrelevant 𝒜).toIdeal)
     (hfg : (maximalIdeal (Localization.AtPrime P)).FG) :
@@ -116,14 +120,14 @@ theorem finrank_cotangent_le_spanFinrank (h𝒜 : ∀ x ∈ 𝒜 0, x ∈ (⊥ :
   rw [spanFinrank_maximalIdeal_eq_finrank_cotangentSpace_of_fg hfg, Module.finrank,
     rank_cotangent_eq 𝒜 h𝒜 P hP, Module.finrank]
 
-/-- **A connected graded algebra regular at its vertex is a polynomial algebra.** Let `A` be an
-`ℕ`-graded algebra over a field `k` whose degree-zero part consists of the scalars. If its
-localization at the irrelevant ideal `A₊` is a regular local ring of dimension `n`, then there are
-`n` homogeneous elements of positive degree `f₁, …, fₙ` such that `k[X₁, …, Xₙ] → A`,
-`Xᵢ ↦ fᵢ`, is an isomorphism.
+/-- *A connected graded algebra regular at its vertex is a polynomial algebra.* Let {lean}`A` be an
+$`\mathbb{N}`-graded algebra over a field {lean}`k` whose degree-zero part consists of the scalars.
+If its localization at the irrelevant ideal $`A_+` is a regular local ring of dimension {lean}`n`,
+then there are {lean}`n` homogeneous elements of positive degree $`f_1, \ldots, f_n` such that
+$`k[X_1, \ldots, X_n] \to A`, $`X_i \mapsto f_i`, is an isomorphism.
 
-The prime `P` is any prime equal to `A₊`, so that the statement applies to an ideal presented in
-another form. -/
+The prime {lean}`P` is any prime equal to $`A_+`, so that the statement applies to an ideal
+presented in another form. -/
 theorem exists_bijective_aeval_of_isRegularLocalRing (h𝒜 : ∀ x ∈ 𝒜 0, x ∈ (⊥ : Subalgebra k A))
     (P : Ideal A) [P.IsPrime] (hP : P = (HomogeneousIdeal.irrelevant 𝒜).toIdeal)
     [IsRegularLocalRing (Localization.AtPrime P)] {n : ℕ}

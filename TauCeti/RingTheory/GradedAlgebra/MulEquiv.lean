@@ -8,31 +8,37 @@ module
 public import Mathlib.Algebra.GradedMonoid
 public import Mathlib.LinearAlgebra.TensorProduct.Submodule
 import Mathlib.Algebra.BigOperators.Ring.Finset
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Multiplication of the pieces of a graded algebra
 
-Let `A` be an algebra over `R`, graded by an additive type `G`, with graded pieces `𝒜 g`.
-Multiplication gives a linear map `𝒜 g ⊗[R] 𝒜 h → 𝒜 (g + h)`. Now let `G` be a group. Suppose
-that `𝒜 0` is contained in the image of `R`, and that `1 = ∑ j, e j * f j` for finitely many
-`e j ∈ 𝒜 g` and `f j ∈ 𝒜 (-g)`. Then the multiplication map is an isomorphism for every `h`, with
-inverse `z ↦ ∑ j, e j ⊗ₜ (f j * z)`.
+Let $`A` be an algebra over $`R`, graded by an additive type $`G`, with graded pieces
+$`\mathcal{A} g`. Multiplication gives a linear map
+$`\mathcal{A} g \otimes_{R} \mathcal{A} h \to \mathcal{A} (g + h)`. Now let $`G` be a group. Suppose
+that $`\mathcal{A} 0` is contained in the image of $`R`, and that $`1 = \sum_j e(j) \cdot f(j)` for
+finitely many $`e j \in \mathcal{A} g` and $`f j \in \mathcal{A} (-g)`. Then the multiplication map
+is an isomorphism for every $`h`, with inverse $`z \mapsto \sum_j e(j) \otimes (f(j) \cdot z)`.
 
 ## Main definitions
 
-* `TauCeti.gradedMulMap`: the multiplication map `𝒜 g ⊗[R] 𝒜 h → 𝒜 (g + h)`.
-* `TauCeti.gradedMulInv`: the map `z ↦ ∑ j, e j ⊗ₜ (f j * z)`.
-* `TauCeti.gradedTensorEquivMul`: the multiplication map as a linear equivalence.
+* {forward}`TauCeti.gradedMulMap`: the multiplication map
+  $`\mathcal{A} g \otimes_{R} \mathcal{A} h \to \mathcal{A} (g + h)`.
+* {forward}`TauCeti.gradedMulInv`: the map $`z \mapsto \sum_j e(j) \otimes (f(j) \cdot z)`.
+* {forward}`TauCeti.gradedTensorEquivMul`: the multiplication map as a linear equivalence.
 
 ## Main results
 
-* `TauCeti.mul_mem_graded_of_mem_neg_of_mem_add`:
-  multiplication by an element of degree `-g` sends the degree `g + h`
-  to the degree `h`.
-* `TauCeti.gradedMulMap_comp_gradedMulInv`: `gradedMulInv` is a section of the multiplication map,
-  without a hypothesis on `𝒜 0`.
-* `TauCeti.gradedMulInv_comp_gradedMulMap`: it is also a retraction if `𝒜 0` is contained in the
-  image of `R`.
+* {forward}`TauCeti.mul_mem_graded_of_mem_neg_of_mem_add`:
+  multiplication by an element of degree $`-g` sends the degree $`g + h`
+  to the degree $`h`.
+* {forward}`TauCeti.gradedMulMap_comp_gradedMulInv`:
+  {forward (full := TauCeti.gradedMulInv)}`gradedMulInv` is a section of the multiplication map,
+  without a hypothesis on $`\mathcal{A} 0`.
+* {forward}`TauCeti.gradedMulInv_comp_gradedMulMap`: it is also a retraction if $`\mathcal{A} 0` is
+  contained in the image of $`R`.
 -/
 
 public section
@@ -46,12 +52,12 @@ section Add
 variable {R A G : Type*} [CommSemiring R] [Semiring A] [Algebra R A] [Add G]
   (𝒜 : G → Submodule R A) [SetLike.GradedMul 𝒜]
 
-/-- The multiplication map `𝒜 g ⊗[R] 𝒜 h → 𝒜 (g + h)` of a graded algebra. -/
+/-- The multiplication map {lean}`𝒜 g ⊗[R] 𝒜 h → 𝒜 (g + h)` of a graded algebra. -/
 noncomputable def gradedMulMap (g h : G) : 𝒜 g ⊗[R] 𝒜 h →ₗ[R] 𝒜 (g + h) :=
   Submodule.inclusion (Submodule.mul_le.2 fun _ hx _ hy ↦ SetLike.mul_mem_graded hx hy) ∘ₗ
     Submodule.mulMap' (𝒜 g) (𝒜 h)
 
-/-- The multiplication map sends a pure tensor `x ⊗ₜ y` to the product `x * y`. -/
+/-- The multiplication map sends a pure tensor {lean}`x ⊗ₜ[R] y` to the product $`x \cdot y`. -/
 @[simp]
 theorem coe_gradedMulMap_tmul {g h : G} (x : 𝒜 g) (y : 𝒜 h) :
     (gradedMulMap 𝒜 g h (x ⊗ₜ[R] y) : A) = x * y := by
@@ -64,21 +70,22 @@ section AddGroup
 variable {R A G : Type*} [CommSemiring R] [Semiring A] [Algebra R A] [AddGroup G]
   (𝒜 : G → Submodule R A) [SetLike.GradedMul 𝒜]
 
-/-- Left multiplication by an element of degree `-g` sends the degree `g + h` to the degree `h`. -/
+/-- Left multiplication by an element of degree $`-g` sends the degree $`g + h` to the degree
+{lean}`h`. -/
 theorem mul_mem_graded_of_mem_neg_of_mem_add {g h : G} (x : 𝒜 (-g)) {z : A} (hz : z ∈ 𝒜 (g + h)) :
     (x : A) * z ∈ 𝒜 h := by
   simpa only [neg_add_cancel_left] using SetLike.mul_mem_graded x.property hz
 
 variable {κ : Type*} [Fintype κ] {g : G} (e : κ → 𝒜 g) (f : κ → 𝒜 (-g))
 
-/-- The map `z ↦ ∑ j, e j ⊗ₜ (f j * z)` from `𝒜 (g + h)` to `𝒜 g ⊗[R] 𝒜 h`, for elements `e j` of
-degree `g` and `f j` of degree `-g`. -/
+/-- The map $`z \mapsto \sum_j e(j) \otimes (f(j) \cdot z)` from {lean}`𝒜 (g + h)` to
+{lean}`𝒜 g ⊗[R] 𝒜 h`, for elements $`e(j)` of degree {lean}`g` and $`f(j)` of degree $`-g`. -/
 noncomputable def gradedMulInv (h : G) : 𝒜 (g + h) →ₗ[R] 𝒜 g ⊗[R] 𝒜 h :=
   ∑ j, TensorProduct.mk R (𝒜 g) (𝒜 h) (e j) ∘ₗ
     (LinearMap.mulLeft R (f j : A)).restrict fun _ hz ↦ by
       simpa only [LinearMap.mulLeft_apply] using mul_mem_graded_of_mem_neg_of_mem_add 𝒜 (f j) hz
 
-/-- The value of `TauCeti.gradedMulInv`. -/
+/-- The value of {name}`TauCeti.gradedMulInv`. -/
 @[simp]
 theorem gradedMulInv_apply {h : G} (z : 𝒜 (g + h)) :
     gradedMulInv 𝒜 e f h z =
@@ -89,15 +96,16 @@ theorem gradedMulInv_apply {h : G} (z : 𝒜 (g + h)) :
 
 variable {e f}
 
-/-- If `∑ j, e j * f j = 1`, then `gradedMulInv` is a section of the multiplication map. -/
+/-- If {lean}`∑ j, (e j : A) * f j = 1`, then {name}`gradedMulInv` is a section of the
+multiplication map. -/
 theorem gradedMulMap_comp_gradedMulInv (hef : ∑ j, (e j : A) * f j = 1) (h : G) :
     gradedMulMap 𝒜 g h ∘ₗ gradedMulInv 𝒜 e f h = .id := by
   refine LinearMap.ext fun z ↦ Subtype.ext ?_
   simp only [LinearMap.comp_apply, gradedMulInv_apply, map_sum, AddSubmonoidClass.coe_finsetSum,
     coe_gradedMulMap_tmul, LinearMap.id_apply, ← mul_assoc, ← Finset.sum_mul, hef, one_mul]
 
-/-- If `∑ j, e j * f j = 1` and `𝒜 0` is contained in the image of `R`, then `gradedMulInv` is a
-retraction of the multiplication map. -/
+/-- If {lean}`∑ j, (e j : A) * f j = 1` and {lean}`𝒜 0` is contained in the image of {lean}`R`, then
+{name}`gradedMulInv` is a retraction of the multiplication map. -/
 theorem gradedMulInv_comp_gradedMulMap (h₀ : 𝒜 0 ≤ 1) (hef : ∑ j, (e j : A) * f j = 1) (h : G) :
     gradedMulInv 𝒜 e f h ∘ₗ gradedMulMap 𝒜 g h = .id := by
   refine TensorProduct.ext' fun x y ↦ ?_
@@ -116,21 +124,22 @@ theorem gradedMulInv_comp_gradedMulMap (h₀ : 𝒜 0 ≤ 1) (hef : ∑ j, (e j 
   rw [TensorProduct.smul_tmul]
   exact congrArg _ <| Subtype.ext <| by simp [Algebra.smul_def, hr, mul_assoc]
 
-/-- If `∑ j, e j * f j = 1` for elements `e j` of degree `g` and `f j` of degree `-g`, and `𝒜 0` is
-contained in the image of `R`, then multiplication is an isomorphism from `𝒜 g ⊗[R] 𝒜 h` to
-`𝒜 (g + h)`. -/
+/-- If {lean}`∑ j, (e j : A) * f j = 1` for elements $`e(j)` of degree {lean}`g` and $`f(j)` of
+degree $`-g`, and {lean}`𝒜 0` is contained in the image of {lean}`R`, then multiplication is an
+isomorphism from {lean}`𝒜 g ⊗[R] 𝒜 h` to {lean}`𝒜 (g + h)`. -/
 noncomputable def gradedTensorEquivMul (h₀ : 𝒜 0 ≤ 1) (hef : ∑ j, (e j : A) * f j = 1) (h : G) :
     𝒜 g ⊗[R] 𝒜 h ≃ₗ[R] 𝒜 (g + h) :=
   .ofLinearMap (gradedMulMap 𝒜 g h) (gradedMulInv 𝒜 e f h) (gradedMulMap_comp_gradedMulInv 𝒜 hef h)
     (gradedMulInv_comp_gradedMulMap 𝒜 h₀ hef h)
 
-/-- The value of `TauCeti.gradedTensorEquivMul`. -/
+/-- The value of {name}`TauCeti.gradedTensorEquivMul`. -/
 @[simp]
 theorem gradedTensorEquivMul_apply (h₀ : 𝒜 0 ≤ 1) (hef : ∑ j, (e j : A) * f j = 1) {h : G}
     (t : 𝒜 g ⊗[R] 𝒜 h) : gradedTensorEquivMul 𝒜 h₀ hef h t = gradedMulMap 𝒜 g h t :=
   (rfl)
 
-/-- The inverse of `TauCeti.gradedTensorEquivMul` is `z ↦ ∑ j, e j ⊗ₜ (f j * z)`. -/
+/-- The inverse of {name}`TauCeti.gradedTensorEquivMul` is
+$`z \mapsto \sum_j e(j) \otimes (f(j) \cdot z)`. -/
 @[simp]
 theorem gradedTensorEquivMul_symm_apply (h₀ : 𝒜 0 ≤ 1) (hef : ∑ j, (e j : A) * f j = 1) {h : G}
     (z : 𝒜 (g + h)) : (gradedTensorEquivMul 𝒜 h₀ hef h).symm z = gradedMulInv 𝒜 e f h z :=

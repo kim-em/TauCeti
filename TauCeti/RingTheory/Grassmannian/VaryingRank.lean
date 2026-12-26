@@ -10,6 +10,9 @@ public import TauCeti.RingTheory.Grassmannian.Localization
 public import TauCeti.RingTheory.Spectrum.Prime.Rank.Fiber
 
 import TauCeti.RingTheory.Spectrum.Prime.LocallyConstant.BaseChange
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Quotient Grassmannian points on the clopen rank factors
@@ -23,7 +26,7 @@ stable Grassmannians, including for nonreduced coefficient algebras. Conversely,
 kernels with finite projective quotients on a standard Zariski cover glue uniquely, without
 requiring a common quotient rank. In particular, stable kernels on the clopen fibres of any
 locally constant function glue uniquely, even when some fibres are empty
-(`Module.Grassmannian.existsUnique_stable_quotient_of_fiberRing`).
+({forward}`Module.Grassmannian.existsUnique_stable_quotient_of_fiberRing`).
 
 ## References
 
@@ -49,8 +52,8 @@ section RankPoints
 variable (N : Submodule A (A ⊗[R] M)) [Module.Finite A ((A ⊗[R] M) ⧸ N)]
   [Module.Projective A ((A ⊗[R] M) ⧸ N)]
 
-/-- The fixed-rank quotient on the canonical rank-`r` factor. Its kernel is the scalar
-extension of `N`, defined using the native quotient map `baseChangeMkQ`. -/
+/-- The fixed-rank quotient on the canonical rank-{lean}`r` factor. Its kernel is the scalar
+extension of {lean}`N`, defined using the native quotient map {name}`baseChangeMkQ`. -/
 noncomputable def quotientRankPoint (r : ℕ) :
     G(r, Module.rankRing A ((A ⊗[R] M) ⧸ N) r ⊗[R] M; Module.rankRing A ((A ⊗[R] M) ⧸ N) r) :=
   ofSurjective (baseChangeMkQ (Module.rankRing A ((A ⊗[R] M) ⧸ N) r) N)
@@ -141,10 +144,10 @@ private theorem glueCompatible_fiberRing
       hyy (Subtype.ext ((hσ y).symm.trans ((congrArg _ h).trans (hσ y'))))
     exact Subsingleton.elim _ _
 
-/-- **Stable quotients glue along a clopen decomposition.** Let `f` be a locally constant
-function on `Spec A`. Stable kernels with finite projective quotients on its fibre rings glue
-uniquely to a stable kernel with finite projective quotient over `A`. The quotient ranks may
-differ between fibres, empty fibres are allowed, and `A` may be nonreduced. -/
+/-- *Stable quotients glue along a clopen decomposition.* Let {lean}`f` be a locally constant
+function on $`\operatorname{Spec} A`. Stable kernels with finite projective quotients on its fibre
+rings glue uniquely to a stable kernel with finite projective quotient over {lean}`A`. The quotient
+ranks may differ between fibres, empty fibres are allowed, and {lean}`A` may be nonreduced. -/
 theorem existsUnique_stable_quotient_of_fiberRing
     [∀ i, Module.Finite (f.fiberRing i) ((f.fiberRing i ⊗[R] M) ⧸ N i)]
     [∀ i, Module.Projective (f.fiberRing i) ((f.fiberRing i ⊗[R] M) ⧸ N i)]

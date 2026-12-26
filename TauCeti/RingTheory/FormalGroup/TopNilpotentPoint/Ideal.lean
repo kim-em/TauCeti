@@ -8,23 +8,26 @@ module
 public import TauCeti.RingTheory.FormalGroup.TopNilpotentPoint.Hom
 import TauCeti.RingTheory.MvPowerSeries.Evaluation.IdealBounds
 import TauCeti.RingTheory.PowerSeries.Evaluation
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Formal-group points in an ideal
 
-For a formal group law `F` over `R` and a complete Hausdorff linearly topologized
-`R`-algebra `A`, the points whose coordinates lie in an ideal `I` form the subgroup
-`FormalGroup.idealPointSubgroup`. Homomorphisms of formal groups preserve these subgroups
-and every power of `I`; an isomorphism preserves membership in each power in both directions.
+For a formal group law $`F` over $`R` and a complete Hausdorff linearly topologized
+$`R`-algebra $`A`, the points whose coordinates lie in an ideal $`I` form the subgroup
+{forward}`FormalGroup.idealPointSubgroup`. Homomorphisms of formal groups preserve these subgroups
+and every power of $`I`; an isomorphism preserves membership in each power in both directions.
 For the additive law on an ideal of topologically nilpotent elements, the coordinate
-identifies this subgroup with the ordinary additive group of `I`.
+identifies this subgroup with the ordinary additive group of $`I`.
 
 These restrictions allow integral formal coordinates, such as an integral logarithm, to
 identify groups on a specified ideal rather than just on all topologically nilpotent elements.
 
 ## References
 
-* [J. Silverman, *The Arithmetic of Elliptic Curves*][silverman2009], IV.3 and IV.6.
+* {cite "silverman2009"}[J. Silverman, _The Arithmetic of Elliptic Curves_], IV.3 and IV.6.
 -/
 
 public section
@@ -35,7 +38,7 @@ variable {R A : Type*} [CommRing R] [CommRing A] [Algebra R A]
   [UniformSpace A] [IsUniformAddGroup A] [CompleteSpace A] [T2Space A]
   [IsTopologicalRing A] [IsLinearTopology A A]
 
-/-- The points of a formal group whose coordinates belong to the ideal `I`. -/
+/-- The points of a formal group whose coordinates belong to the ideal {lean}`I`. -/
 noncomputable def idealPointSubgroup (F : FormalGroup R) (I : Ideal A) :
     AddSubgroup (F.TopNilpotentPoint A) where
   carrier := {x | x.val ∈ I}
@@ -52,8 +55,8 @@ noncomputable def idealPointSubgroup (F : FormalGroup R) (I : Ideal A) :
     rw [Set.mem_ofPred_eq, TopNilpotentPoint.val_neg_eq_eval₂, ← PowerSeries.coe_aeval x.hasEval]
     exact PowerSeries.aeval_mem_of_constantCoeff_eq_zero x.hasEval F.constantCoeff_addInvX hx
 
-/-- For any ideal `I`, a topologically nilpotent point lies in the ideal point subgroup
-exactly when its coordinate belongs to `I`. -/
+/-- For any ideal {lean}`I`, a topologically nilpotent point lies in the ideal point subgroup
+exactly when its coordinate belongs to {lean}`I`. -/
 @[simp]
 theorem mem_idealPointSubgroup (F : FormalGroup R) (I : Ideal A)
     (x : F.TopNilpotentPoint A) : x ∈ F.idealPointSubgroup I ↔ x.val ∈ I := Iff.rfl

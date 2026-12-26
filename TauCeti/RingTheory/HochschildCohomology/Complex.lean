@@ -9,55 +9,65 @@ public import TauCeti.RingTheory.CyclicCohomology.Cochain
 public import Mathlib.Algebra.Homology.ShortComplex.ModuleCat
 public import Mathlib.Algebra.Homology.ShortComplex.HomologicalComplex
 import TauCeti.Algebra.Homology.ModuleCat.Basic
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # The Hochschild cochain complex and its cohomology
 
-The `M`-valued multilinear cochains `Cⁿ(A; M)` of an algebra `A`, the maps `φ : Aⁿ⁺¹ → M`, form
-the Hochschild cochain complex `hochschildCochainComplex R A M` under the Hochschild coboundary
-`b`. Here `M` is only an `R`-module, and a degree-`n` cochain takes `n + 1` arguments. Currying the
-first argument identifies these cochains with the `Hom_R(A, M)`-valued cochains in `n` arguments,
-and `b` with the Hochschild coboundary of the bimodule `Hom_R(A, M)`, whose actions are
-`(x f y)(a) = f (y a x)` (`TauCeti.multilinearCurryFirstEquiv_hochschildCoboundary`). So for a
-unital algebra `A` the cohomology of this complex is, in Connes' cochain description, the
-Hochschild cohomology `HHⁿ(A, Hom_R(A, M))` of `A` with coefficients in `Hom_R(A, M)`, and not the
-Hochschild cohomology with coefficients in `M`. For `M = R` it is `HHⁿ(A, A*)`, the Hochschild
-cohomology of `A` with coefficients in its dual bimodule.
+The $`M`-valued multilinear cochains $`C^n(A; M)` of an algebra $`A`, the maps
+$`\varphi : A^{n+1} \to M`, form the Hochschild cochain complex
+{forward}`TauCeti.hochschildCochainComplex` $`R`, $`A`, $`M` under the Hochschild coboundary $`b`.
+Here $`M` is only an $`R`-module, and a degree-$`n` cochain takes $`n + 1` arguments. Currying the
+first argument identifies these cochains with the $`\operatorname{Hom}_R(A, M)`-valued cochains in
+$`n` arguments, and $`b` with the Hochschild coboundary of the bimodule
+$`\operatorname{Hom}_R(A, M)`, whose actions are $`(x f y)(a) = f(y a x)`
+({name (scope := "TauCeti.RingTheory.HochschildCohomology.Dual")}`TauCeti.multilinearCurryFirstEquiv_hochschildCoboundary`).
+So for a unital algebra $`A` the cohomology of this complex is, in Connes' cochain description, the
+Hochschild cohomology $`HH^n(A, \operatorname{Hom}_R(A, M))` of $`A` with coefficients in
+$`\operatorname{Hom}_R(A, M)`, and not the Hochschild cohomology with coefficients in $`M`. For
+$`M = R` it is $`HH^n(A, A^*)`, the Hochschild cohomology of $`A` with coefficients in its dual
+bimodule.
 
 The complex and its cohomology are defined for nonunital associative algebras. For a nonunital
 algebra this is the naive cochain complex, rather than the relative complex of its forced
 unitization.
 
-The concrete cocycles and coboundaries are defined over semirings when the `R`-action on `M`
+The concrete cocycles and coboundaries are defined over semirings when the $`R`-action on $`M`
 commutes with itself. The categorical complex and cohomology use a commutative ring.
 
-As for cyclic cohomology, `hochschildCohomology.mk` sends a Hochschild cocycle to its class; it
-is surjective and its kernel consists exactly of the coboundaries, so linear maps out of
-Hochschild cohomology are described by `hochschildCohomology.desc`. In degree zero there are no
-coboundaries and the cocycles are the traces.
+As for cyclic cohomology,
+{forward (full := TauCeti.hochschildCohomology.mk)}`hochschildCohomology.mk` sends a Hochschild
+cocycle to its class; it is surjective and its kernel consists exactly of the coboundaries, so
+linear maps out of Hochschild cohomology are described by
+{forward (full := TauCeti.hochschildCohomology.desc)}`hochschildCohomology.desc`. In degree zero
+there are no coboundaries and the cocycles are the traces.
 
 ## Main definitions
 
-* `TauCeti.hochschildCochainComplex`: the Hochschild cochain complex.
-* `TauCeti.hochschildCocycles`, `TauCeti.hochschildCoboundaries`: Hochschild cocycles and
-  coboundaries.
-* `TauCeti.hochschildCohomology`: the cohomology of the Hochschild cochain complex; for a unital
-  algebra it is the Hochschild cohomology `HHⁿ(A, Hom_R(A, M))`.
-* `TauCeti.hochschildCohomology.mk`: the class of a Hochschild cocycle.
-* `TauCeti.hochschildCohomology.desc`: the linear map out of Hochschild cohomology induced by a
-  linear map on Hochschild cocycles vanishing on Hochschild coboundaries.
-* `TauCeti.hochschildCohomology.map`: contravariant pullback along nonunital algebra homomorphisms.
+* {forward}`TauCeti.hochschildCochainComplex`: the Hochschild cochain complex.
+* {forward}`TauCeti.hochschildCocycles`, {forward}`TauCeti.hochschildCoboundaries`: Hochschild
+  cocycles and coboundaries.
+* {forward}`TauCeti.hochschildCohomology`: the cohomology of the Hochschild cochain complex; for a
+  unital algebra it is the Hochschild cohomology $`HH^n(A, \operatorname{Hom}_R(A, M))`.
+* {forward}`TauCeti.hochschildCohomology.mk`: the class of a Hochschild cocycle.
+* {forward}`TauCeti.hochschildCohomology.desc`: the linear map out of Hochschild cohomology induced
+  by a linear map on Hochschild cocycles vanishing on Hochschild coboundaries.
+* {forward}`TauCeti.hochschildCohomology.map`: contravariant pullback along nonunital algebra
+  homomorphisms.
 
 ## Main results
 
-* `TauCeti.hochschildCohomology.mk_surjective`, `TauCeti.hochschildCohomology.mk_eq_zero_iff`:
-  Hochschild cohomology is the quotient of the cocycles by the coboundaries.
-* `TauCeti.mem_hochschildCocycles_zero_iff`: the Hochschild `0`-cocycles are the traces.
+* {forward}`TauCeti.hochschildCohomology.mk_surjective`,
+  {forward}`TauCeti.hochschildCohomology.mk_eq_zero_iff`: Hochschild cohomology is the quotient of
+  the cocycles by the coboundaries.
+* {forward}`TauCeti.mem_hochschildCocycles_zero_iff`: the Hochschild $`0`-cocycles are the traces.
 
 ## References
 
-* A. Connes, *Noncommutative Geometry*, Chapter III, §1.
-* J.-L. Loday, *Cyclic Homology*, §2.2.
+* A. Connes, _Noncommutative Geometry_, Chapter III, §1.
+* J.-L. Loday, _Cyclic Homology_, §2.2.
 -/
 
 public section
@@ -76,7 +86,8 @@ variable (R : Type*) (A : Type u) (M : Type*) [Semiring R] [NonUnitalSemiring A]
   [IsScalarTower R A A] [SMulCommClass R A A] [AddCommGroup M] [Module R M]
   [SMulCommClass R R M]
 
-/-- The Hochschild `n`-cocycles: the `n`-cochains annihilated by the Hochschild coboundary. -/
+/-- The Hochschild {lean}`n`-cocycles: the {lean}`n`-cochains annihilated by the Hochschild
+coboundary. -/
 def hochschildCocycles (n : ℕ) : Submodule R (MultilinearMap (RingHom.id R) (fun _ : Fin (n + 1) ↦
     A) M) :=
   LinearMap.ker (hochschildCoboundary R A M n)
@@ -89,8 +100,8 @@ theorem mem_hochschildCocycles_iff {n : ℕ} {φ : MultilinearMap (RingHom.id R)
     φ ∈ hochschildCocycles R A M n ↔ hochschildCoboundary R A M n φ = 0 :=
   LinearMap.mem_ker
 
-/-- The Hochschild `n`-coboundaries: zero in degree zero, and the image of the Hochschild
-coboundary of `n`-cochains in degree `n + 1`. -/
+/-- The Hochschild {lean}`n`-coboundaries: zero in degree zero, and the image of the Hochschild
+coboundary of {lean}`n`-cochains in degree $`n + 1`. -/
 def hochschildCoboundaries :
     (n : ℕ) → Submodule R (MultilinearMap (RingHom.id R) (fun _ : Fin (n + 1) ↦ A) M)
   | 0 => ⊥
@@ -106,8 +117,8 @@ theorem hochschildCoboundaries_succ (n : ℕ) :
   (rfl)
 
 variable {R A M} in
-/-- An `(n + 1)`-cochain is a Hochschild coboundary exactly when it is the Hochschild coboundary
-of an `n`-cochain. -/
+/-- An $`(n + 1)`-cochain is a Hochschild coboundary exactly when it is the Hochschild coboundary
+of an {lean}`n`-cochain. -/
 @[simp]
 theorem mem_hochschildCoboundaries_succ_iff {n : ℕ}
     {φ : MultilinearMap (RingHom.id R) (fun _ : Fin (n + 2) ↦ A) M} :
@@ -123,7 +134,7 @@ theorem hochschildCoboundaries_le_hochschildCocycles (n : ℕ) :
     exact LinearMap.range_le_ker_iff.2 (hochschildCoboundary_comp_hochschildCoboundary R A M)
 
 variable {R A M} in
-/-- A `0`-cochain is a Hochschild cocycle exactly when it is a trace. -/
+/-- A $`0`-cochain is a Hochschild cocycle exactly when it is a trace. -/
 theorem mem_hochschildCocycles_zero_iff {φ : MultilinearMap (RingHom.id R) (fun _ : Fin 1 ↦ A) M} :
     φ ∈ hochschildCocycles R A M 0 ↔ ∀ x y : A, φ (fun _ ↦ x * y) = φ (fun _ ↦ y * x) := by
   rw [mem_hochschildCocycles_iff, hochschildCoboundary_zero_eq_zero_iff]
@@ -159,22 +170,24 @@ variable (R : Type*) (A : Type u) (M : Type*) [CommRing R] [NonUnitalSemiring A]
 
 section Complex
 
-/-- The Hochschild cochain complex `C⁰ → C¹ → ⋯`: in degree `n` the `M`-valued `n`-cochains on
-`A`, the multilinear maps in `n + 1` arguments, with the Hochschild coboundary as differential. -/
+/-- The Hochschild cochain complex $`C^0 \to C^1 \to \cdots`: in degree $`n` the {lean}`M`-valued
+$`n`-cochains on {lean}`A`, the multilinear maps in $`n + 1` arguments, with the Hochschild
+coboundary as differential. -/
 def hochschildCochainComplex : CochainComplex (ModuleCat R) ℕ :=
   CochainComplex.of (fun n ↦ ModuleCat.of R (MultilinearMap (RingHom.id R) (fun _ : Fin (n + 1) ↦
       A) M))
     (fun n ↦ ModuleCat.ofHom (hochschildCoboundary R A M n))
     fun _ ↦ ModuleCat.hom_ext (hochschildCoboundary_comp_hochschildCoboundary R A M)
 
-/-- The degree-`n` term of the Hochschild cochain complex is the module of `n`-cochains. -/
+/-- The degree-{lean}`n` term of the Hochschild cochain complex is the module of {lean}`n`-cochains.
+-/
 def hochschildCochainComplexXIso (n : ℕ) :
     (hochschildCochainComplex R A M).X n ≅
       ModuleCat.of R (MultilinearMap (RingHom.id R) (fun _ : Fin (n + 1) ↦ A) M) :=
   Iso.refl _
 
-/-- Under the identifications `hochschildCochainComplexXIso`, the differential of the Hochschild
-cochain complex is the Hochschild coboundary. -/
+/-- Under the identifications {name}`hochschildCochainComplexXIso`, the differential of the
+Hochschild cochain complex is the Hochschild coboundary. -/
 @[reassoc, elementwise]
 theorem hochschildCochainComplex_d (n : ℕ) :
     (hochschildCochainComplex R A M).d n (n + 1) ≫
@@ -187,10 +200,11 @@ end Complex
 
 section Cohomology
 
-/-- The cohomology of the Hochschild cochain complex of `A` with `M`-valued cochains in `n + 1`
-arguments. For a unital algebra `A`, in Connes' cochain description this is the Hochschild
-cohomology `HHⁿ(A, Hom_R(A, M))` of `A` with coefficients in the bimodule `Hom_R(A, M)`, not with
-coefficients in `M`; for `M = R` it is `HHⁿ(A, A*)`, with coefficients in the dual bimodule. -/
+/-- The cohomology of the Hochschild cochain complex of {lean}`A` with {lean}`M`-valued cochains in
+$`n + 1` arguments. For a unital algebra {lean}`A`, in Connes' cochain description this is the
+Hochschild cohomology $`HH^n(A, \operatorname{Hom}_R(A, M))` of {lean}`A` with coefficients in the
+bimodule $`\operatorname{Hom}_R(A, M)`, not with coefficients in {lean}`M`; for $`M = R` it is
+$`HH^n(A, A^*)`, with coefficients in the dual bimodule. -/
 abbrev hochschildCohomology (n : ℕ) : ModuleCat R :=
   (hochschildCochainComplex R A M).homology n
 
@@ -220,8 +234,8 @@ def mk (n : ℕ) : hochschildCocycles R A M n →ₗ[R] hochschildCohomology R A
     (fun n ↦ MultilinearMap (RingHom.id R) (fun _ : Fin (n + 1) ↦ A) M) (hochschildCocycles R A M)
     (hochschildCochainComplexXIso R A M) (mem_hochschildCocycles_iff_complex R A M) n
 
-/-- The class of a Hochschild cocycle `φ` is the homology class of any cycle of the Hochschild
-cochain complex whose underlying cochain is `φ`. -/
+/-- The class of a Hochschild cocycle {lean}`φ` is the homology class of any cycle of the Hochschild
+cochain complex whose underlying cochain is {lean}`φ`. -/
 theorem mk_eq_homologyπ {n : ℕ} (φ : hochschildCocycles R A M n)
     (z : (hochschildCochainComplex R A M).cycles n)
     (hz : (hochschildCochainComplexXIso R A M n).hom
@@ -320,7 +334,7 @@ def map (f : A →ₙₐ[R] B) (n : ℕ) :
       (f : A →ₗ[R] B)).restrict fun _ ↦ compLinearMap_mem_hochschildCocycles f)
     fun _ hφ ↦ (mk_eq_zero_iff R A M n _).2 (compLinearMap_mem_hochschildCoboundaries f hφ)
 
-/-- `map` sends `[φ]` to the class of its pullback along `f`. -/
+/-- {name}`map` sends $`[\varphi]` to the class of its pullback along {lean}`f`. -/
 @[simp] theorem map_mk (f : A →ₙₐ[R] B) {n : ℕ} (φ : hochschildCocycles R B M n) :
     map M f n (mk R B M n φ) = mk R A M n ⟨φ.val.compLinearMap fun _ ↦ (f : A →ₗ[R] B),
       compLinearMap_mem_hochschildCocycles f φ.property⟩ := desc_mk _ _ _ φ

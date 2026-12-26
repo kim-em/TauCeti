@@ -8,18 +8,22 @@ module
 public import TauCeti.Algebra.Homology.Ext.ProjectivePresentation.Map
 public import TauCeti.RingTheory.GradedAlgebra.RightInduced.Lift
 public import TauCeti.RingTheory.GradedAlgebra.Koszul.Yoneda.Tower
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Shifted Yoneda multiplication on syzygies
 
-The representative of the first class lifts along the tower by acting on the
-homogeneous generators and retaining the right suffix. The second representative
-evaluates the lifted map after `q` steps. Theorem `diagonalEquiv_comp_shift`
-expresses the product as a single representative in total weight `p + q`.
+The representative of the first class lifts along the tower by acting on the homogeneous generators
+and retaining the right suffix. The second representative evaluates the lifted map after $`q` steps.
+Theorem
+{forward (full := TauCeti.InternalGrading.RightInduced.diagonalEquiv_comp_shift)}`diagonalEquiv_comp_shift`
+expresses the product as a single representative in total weight $`p + q`.
 
 Adapted from an earlier unpublished formalization by The Tau Ceti contributors.
 The convention here uses right modules and composes in chronological order, as in
-the degree-two calculation in `Koszul.Yoneda.Comparison`.
+the degree-two calculation in the companion Yoneda comparison file.
 -/
 
 public noncomputable section
@@ -37,7 +41,7 @@ variable {k : Type v} {A : Type u} [CommRing k] [Ring A] [Algebra k A]
 local notation "C" => GradedModuleCat G.opposite.piece
 local notation "H" => G.rightAugmentationModule
 
-/-- Identify shifts first by `q` and then by `p` with the single shift by `p + q`. -/
+/-- Identify shifts first by {lean}`q` and then by {lean}`p` with the single shift by $`p + q`. -/
 def totalShift (p q : ℕ) : ((H).shiftObj q).shiftObj p ≅ (H).shiftObj (p + q : ℕ) :=
   ((shiftFunctorAddIso G.opposite.piece q p).app H) ≪≫
     eqToIso (congrArg (H).shiftObj (by omega : (q : ℤ) + p = ↑(p + q)))
@@ -55,7 +59,7 @@ variable (h : G.IsRightKoszul) [IsSemisimpleRing (G.piece 0)] (p : ℕ)
 local notation "T" => tower G h
 local notation "F" => shiftFunctor (𝒜 := G.opposite.piece) (p : ℤ)
 
-/-- The length-`q` tail of the tower starting at the `p`th syzygy. -/
+/-- The length-{lean}`q` tail of the tower starting at the {lean}`p`th syzygy. -/
 private def tail : (q : ℕ) → ProjectivePresentationChain C q (T p).obj (T (p + q)).obj
   | 0 => .nil _
   | q + 1 =>
@@ -78,7 +82,7 @@ private theorem append_tail (q : ℕ) :
     rw [ih]
     exact (tower_chain_succ G h (p + q)).symm
 
-/-- Lift a representative in degree `p` through `q` successive presentations. -/
+/-- Lift a representative in degree {lean}`p` through {lean}`q` successive presentations. -/
 def liftRepresentative (f : (T p).obj ⟶ (H).shiftObj p) :
     (q : ℕ) → (T (p + q)).obj ⟶ (F).obj (T q).obj
   | 0 => f
@@ -125,7 +129,7 @@ theorem boundary_comp_shift (f : (T p).obj ⟶ (H).shiftObj p) (q : ℕ)
   rw [mapExactFunctor_boundary, boundary_comp_of_ladder _ (liftRepresentative_ladder G h p f q),
     append_tail]
 
-/-- Under the diagonal equivalences, `f` acts first and `g` second. This includes
+/-- Under the diagonal equivalences, {lean}`f` acts first and {lean}`g` second. This includes
 degree zero in either argument and combines the two shifts into a single shift. -/
 theorem diagonalEquiv_comp_shift (f : (T p).obj ⟶ (H).shiftObj p)
     (q : ℕ) (g : (T q).obj ⟶ (H).shiftObj q) :

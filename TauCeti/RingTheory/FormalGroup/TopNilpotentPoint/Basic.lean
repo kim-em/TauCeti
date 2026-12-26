@@ -10,59 +10,69 @@ public import Mathlib.Topology.Algebra.Algebra
 public import TauCeti.RingTheory.FormalGroup.AddInv
 public import TauCeti.RingTheory.MvPowerSeries.Evaluation.Basic
 import TauCeti.RingTheory.MvPowerSeries.Substitution
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Points of a formal group law in topologically nilpotent elements
 
-Let `F(X, Y)` be a one-dimensional formal group law over a commutative ring `R`, and let `A` be a
-complete Hausdorff linearly topologised `R`-algebra. The power series `F` converges at every pair
-of topologically nilpotent elements of `A`, and its value is again topologically nilpotent. So the
-topologically nilpotent elements of `A` form a group under `x +_F y = F(x, y)`, with negation the
-value `i(x)` of the formal inverse. This is the group `F(A)` of `A`-valued points of `F`; for a
-complete local ring `A` with its `𝔪`-adic topology it is the maximal ideal `𝔪` with the law `F`.
+Let $`F(X, Y)` be a one-dimensional formal group law over a commutative ring $`R`, and let $`A` be a
+complete Hausdorff linearly topologised $`R`-algebra. The power series $`F` converges at every pair
+of topologically nilpotent elements of $`A`, and its value is again topologically nilpotent. So the
+topologically nilpotent elements of $`A` form a group under $`x +_F y = F(x, y)`, with negation the
+value $`i(x)` of the formal inverse. This is the group $`F(A)` of $`A`-valued points of $`F`; for a
+complete local ring $`A` with its $`\mathfrak{m}`-adic topology it is the maximal ideal
+$`\mathfrak{m}` with the law $`F`.
 
-The carrier `F.TopNilpotentPoint A` mirrors Mathlib's power-series carrier `F.Point σ` of series
-with nilpotent constant coefficient: a point is an element of `A` satisfying
-`PowerSeries.HasEval`, the condition that makes evaluation converge. Mathlib's carrier is the
-special case `A = R⟦σ⟧` with the product topology over discrete `R`
-(`FormalGroup.pointEquivTopNilpotentPoint`). Evaluation uses the discrete topology on `R`, so no
-topology on the coefficient ring is assumed. Characterising lemmas are stated as convergent sums,
-which mention no topology on `R` either.
+The carrier {forward}`FormalGroup.TopNilpotentPoint` applied to $`F` and $`A` mirrors Mathlib's
+power-series carrier {name}`FormalGroup.Point` applied to $`F` and $`\sigma`, of series with
+nilpotent constant coefficient: a point is an element of $`A` satisfying
+{name}`PowerSeries.HasEval`, the condition that makes evaluation converge. Mathlib's carrier is
+the special case $`A = R[\![\sigma]\!]` with the product topology over discrete $`R`
+({forward}`FormalGroup.pointEquivTopNilpotentPoint`). Evaluation uses the discrete topology on
+$`R`, so no topology on the coefficient ring is assumed. Characterising lemmas are stated
+as convergent sums, which mention no topology on $`R` either.
 
 ## Main definitions
 
-* `FormalGroup.TopNilpotentPoint F A`: the topologically nilpotent elements of `A`, carrying an
-  `AddGroup` structure, and an `AddCommGroup` structure when `F` is commutative.
-* `FormalGroup.TopNilpotentPoint.map`: a continuous `R`-algebra map `A → B` induces an additive
-  map `F(A) → F(B)`.
-* `FormalGroup.pointEquivTopNilpotentPoint`: the group `F.Point σ` of power-series points is the
-  group of points of `F` in `R⟦σ⟧`.
-* `FormalGroup.substPointHom`: substitution of a family of series into power-series points, as an
-  additive map `F.Point σ → F.Point τ`.
+* {forward}`FormalGroup.TopNilpotentPoint` applied to $`F` and $`A`: the topologically nilpotent
+  elements of $`A`, carrying an {name}`AddGroup` structure, and an {name}`AddCommGroup` structure
+  when $`F` is commutative.
+* {forward}`FormalGroup.TopNilpotentPoint.map`: a continuous $`R`-algebra map $`A \to B` induces an
+  additive map $`F(A) \to F(B)`.
+* {forward}`FormalGroup.pointEquivTopNilpotentPoint`: the group {name}`FormalGroup.Point` applied to
+  $`F` and $`\sigma` of power-series points is the group of points of $`F` in $`R[\![\sigma]\!]`.
+* {forward}`FormalGroup.substPointHom`: substitution of a family of series into power-series points,
+  as an additive map from {name}`FormalGroup.Point` applied to $`F` and $`\sigma` to
+  {name}`FormalGroup.Point` applied to $`F` and $`\tau`.
 
 ## Main results
 
-* `FormalGroup.TopNilpotentPoint.hasSum_val_add`: `x +_F y` is the sum of the convergent series
-  `∑ aᵢⱼ xⁱ yʲ`.
-* `FormalGroup.TopNilpotentPoint.hasSum_val_neg`: `-x` is the sum of the convergent series
-  `∑ cₙ xⁿ`, where `i(X) = ∑ cₙ Xⁿ` is the formal inverse.
-* `FormalGroup.TopNilpotentPoint.map_id`, `FormalGroup.TopNilpotentPoint.map_comp`: functoriality.
-* `FormalGroup.substPointHom_X`, `FormalGroup.substPointHom_comp`: functoriality of power-series
-  points along substitutions.
+* {forward}`FormalGroup.TopNilpotentPoint.hasSum_val_add`: $`x +_F y` is the sum of the convergent
+  series $`\sum a_{ij} x^i y^j`.
+* {forward}`FormalGroup.TopNilpotentPoint.hasSum_val_neg`: $`-x` is the sum of the convergent series
+  $`\sum c_n x^n`, where $`i(X) = \sum c_n X^n` is the formal inverse.
+* {forward}`FormalGroup.TopNilpotentPoint.map_id`,
+  {forward}`FormalGroup.TopNilpotentPoint.map_comp`: functoriality.
+* {forward}`FormalGroup.substPointHom_X`, {forward}`FormalGroup.substPointHom_comp`: functoriality
+  of power-series points along substitutions.
 
 ## Implementation notes
 
 The group laws are not proved by manipulating the convergent sums. Evaluation at a family of
-topologically nilpotent elements turns substitution into evaluation (`MvPowerSeries.eval₂_subst`),
-so each law in `F(A)` is the evaluation of the corresponding identity of power series:
-associativity of `F`, the unit laws `F(X, 0) = X = F(0, X)` and `F(i(X), X) = 0`.
+topologically nilpotent elements turns substitution into evaluation
+({name}`MvPowerSeries.eval₂_subst`), so each law in $`F(A)` is the evaluation of the corresponding
+identity of power series: associativity of $`F`, the unit laws $`F(X, 0) = X = F(0, X)` and
+$`F(i(X), X) = 0`.
 
-`WeierstrassCurve.FormalGroupPoint` is the same construction for the formal group law of a
-Weierstrass curve, which is not a `FormalGroup`, on an adic ideal.
+{name (scope := "TauCeti.AlgebraicGeometry.EllipticCurve.FormalGroup.AdicPoint")}`WeierstrassCurve.FormalGroupPoint`
+is the same construction for the formal group law of a Weierstrass curve, which is not a
+{name}`FormalGroup`, on an adic ideal.
 
 ## References
 
-* [J. Silverman, *The Arithmetic of Elliptic Curves*][silverman2009], IV.3.
+* {cite "silverman2009"}[J. Silverman, _The Arithmetic of Elliptic Curves_], IV.3.
 -/
 
 public section
@@ -73,14 +83,15 @@ namespace FormalGroup
 
 variable {R : Type*} [CommRing R] (F : FormalGroup R)
 
-/-- The **points of a formal group law `F` in `A`**: the elements of a topological ring `A`
-satisfying `PowerSeries.HasEval`, that is, the topologically nilpotent elements. Evaluation of
-power series over `R` at these elements converges when `A` is a complete, Hausdorff, linearly
-topologised `R`-algebra; under those assumptions they form a group under `x +_F y = F(x, y)`.
-This is the analogue for `A` of the power-series carrier `F.Point σ`.
+/-- The *points of a formal group law {lean}`F` in {lean}`A`*: the elements of a topological ring
+{lean}`A` satisfying {name}`PowerSeries.HasEval`, that is, the topologically nilpotent elements.
+Evaluation of power series over {lean}`R` at these elements converges when {lean}`A` is a complete,
+Hausdorff, linearly topologised {lean}`R`-algebra; under those assumptions they form a group under
+$`x +_F y = F(x, y)`. This is the analogue for {lean}`A` of the power-series carrier the
+power-series points of $`F` over $`\sigma`.
 
-This is a structure rather than a subtype of `A` so that its group law, which depends on `F`, is
-not confused with the ring operations of `A`. -/
+This is a structure rather than a subtype of {lean}`A` so that its group law, which depends on
+{lean}`F`, is not confused with the ring operations of {lean}`A`. -/
 @[ext]
 structure TopNilpotentPoint (F : FormalGroup R) (A : Type*) [CommRing A] [TopologicalSpace A] where
   /-- The coordinate of a point. -/
@@ -106,7 +117,7 @@ end Basic
 variable {A : Type*} [CommRing A] [Algebra R A] [UniformSpace A] [IsUniformAddGroup A]
   [CompleteSpace A] [T2Space A] [IsTopologicalRing A] [IsLinearTopology A A]
 
-/-- The sum `x +_F y = F(x, y)` of two points. -/
+/-- The sum $`x +_F y = F(x, y)` of two points. -/
 noncomputable instance : Add (F.TopNilpotentPoint A) where
   add x y := ⟨letI : UniformSpace R := ⊥
       eval₂ (algebraMap R A) ![x.val, y.val] F.toPowerSeries,
@@ -114,7 +125,7 @@ noncomputable instance : Add (F.TopNilpotentPoint A) where
     (isTopologicallyNilpotent_eval₂_iff continuous_of_discreteTopology
       (hasEval_finTwo x.hasEval y.hasEval) _).2 (by simpa [F.zero_constantCoeff] using .zero)⟩
 
-/-- The negation `-x = i(x)` of a point, the value of the formal inverse. -/
+/-- The negation $`-x = i(x)` of a point, the value of the formal inverse. -/
 noncomputable instance : Neg (F.TopNilpotentPoint A) where
   neg x := ⟨letI : UniformSpace R := ⊥
       PowerSeries.eval₂ (algebraMap R A) x.val F.addInvX,
@@ -123,20 +134,20 @@ noncomputable instance : Neg (F.TopNilpotentPoint A) where
       (PowerSeries.hasEval x.hasEval) _).2
       (F.hasSubst_addInvX.map (algebraMap R A)).isTopologicallyNilpotent⟩
 
-/-- The sum of two points as an evaluation, for any discrete uniform structure on `R`. -/
+/-- The sum of two points as an evaluation, for any discrete uniform structure on {lean}`R`. -/
 theorem val_add_eq_eval₂ [UniformSpace R] [DiscreteUniformity R] (x y : F.TopNilpotentPoint A) :
     (x + y).val = eval₂ (algebraMap R A) ![x.val, y.val] F.toPowerSeries := by
   rw [DiscreteUniformity.eq_bot (X := R)]
   rfl
 
-/-- The negation of a point as an evaluation, for any discrete uniform structure on `R`. -/
+/-- The negation of a point as an evaluation, for any discrete uniform structure on {lean}`R`. -/
 theorem val_neg_eq_eval₂ [UniformSpace R] [DiscreteUniformity R] (x : F.TopNilpotentPoint A) :
     (-x).val = PowerSeries.eval₂ (algebraMap R A) x.val F.addInvX := by
   rw [DiscreteUniformity.eq_bot (X := R)]
   rfl
 
-/-- **The sum of two points is a convergent series**: `x +_F y = ∑ aᵢⱼ xⁱ yʲ`, where
-`F(X, Y) = ∑ aᵢⱼ Xⁱ Yʲ`. -/
+/-- *The sum of two points is a convergent series*: $`x +_F y = \sum a_{ij} x^i y^j`, where
+$`F(X, Y) = \sum a_{ij} X^i Y^j`. -/
 theorem hasSum_val_add (x y : F.TopNilpotentPoint A) :
     HasSum (fun d : Fin 2 →₀ ℕ ↦ coeff d F.toPowerSeries • (x.val ^ d 0 * y.val ^ d 1))
       (x + y).val := by
@@ -146,8 +157,8 @@ theorem hasSum_val_add (x y : F.TopNilpotentPoint A) :
     F.toPowerSeries using 2 with d
   simp [Algebra.smul_def, Finsupp.prod_fintype, Fin.prod_univ_two]
 
-/-- **The negation of a point is a convergent series**: `-x = ∑ cₙ xⁿ`, where `i(X) = ∑ cₙ Xⁿ` is
-the formal inverse of `F`. -/
+/-- *The negation of a point is a convergent series*: $`-x = \sum c_n x^n`, where
+$`i(X) = \sum c_n X^n` is the formal inverse of {lean}`F`. -/
 theorem hasSum_val_neg (x : F.TopNilpotentPoint A) :
     HasSum (fun n ↦ PowerSeries.coeff n F.addInvX • x.val ^ n) (-x).val := by
   let _ : UniformSpace R := ⊥
@@ -155,18 +166,19 @@ theorem hasSum_val_neg (x : F.TopNilpotentPoint A) :
   simpa only [Algebra.smul_def] using
     PowerSeries.hasSum_eval₂ continuous_of_discreteTopology x.hasEval F.addInvX
 
-/-- The sum of two points is `∑ aᵢⱼ xⁱ yʲ`, where `F(X, Y) = ∑ aᵢⱼ Xⁱ Yʲ`. -/
+/-- The sum of two points is $`\sum a_{ij} x^i y^j`, where $`F(X, Y) = \sum a_{ij} X^i Y^j`. -/
 theorem val_add_eq_tsum (x y : F.TopNilpotentPoint A) :
     (x + y).val = ∑' d : Fin 2 →₀ ℕ, coeff d F.toPowerSeries • (x.val ^ d 0 * y.val ^ d 1) :=
   (hasSum_val_add F x y).tsum_eq.symm
 
-/-- The negation of a point is `∑ cₙ xⁿ`, where `i(X) = ∑ cₙ Xⁿ` is the formal inverse. -/
+/-- The negation of a point is $`\sum c_n x^n`, where $`i(X) = \sum c_n X^n` is the formal inverse.
+-/
 theorem val_neg_eq_tsum (x : F.TopNilpotentPoint A) :
     (-x).val = ∑' n, PowerSeries.coeff n F.addInvX • x.val ^ n :=
   (hasSum_val_neg F x).tsum_eq.symm
 
-/-- The points of `F` in `A` form a group under `x +_F y = F(x, y)`, with `-x = i(x)`. Each law
-is the evaluation of the corresponding identity of power series. -/
+/-- The points of {lean}`F` in {lean}`A` form a group under $`x +_F y = F(x, y)`, with $`-x = i(x)`.
+Each law is the evaluation of the corresponding identity of power series. -/
 noncomputable instance : AddGroup (F.TopNilpotentPoint A) :=
   { add_assoc x y z := by
       let _ : UniformSpace R := ⊥
@@ -232,8 +244,8 @@ variable {B C : Type*} [CommRing B] [Algebra R B] [UniformSpace B] [IsUniformAdd
   [CommRing C] [Algebra R C] [UniformSpace C] [IsUniformAddGroup C]
   [CompleteSpace C] [T2Space C] [IsTopologicalRing C] [IsLinearTopology C C]
 
-/-- A continuous `R`-algebra map `φ : A → B` maps points of `F` in `A` to points of `F` in `B`,
-additively: `φ(F(x, y)) = F(φ(x), φ(y))`. -/
+/-- A continuous {lean}`R`-algebra map $`\varphi : A \to B` maps points of {lean}`F` in {lean}`A` to
+points of {lean}`F` in {lean}`B`, additively: $`\varphi(F(x, y)) = F(\varphi(x), \varphi(y))`. -/
 noncomputable def map (φ : A →A[R] B) : F.TopNilpotentPoint A →+ F.TopNilpotentPoint B where
   toFun x := ⟨φ x.val, x.hasEval.map φ.cont⟩
   map_zero' := TopNilpotentPoint.ext (map_zero φ)
@@ -269,10 +281,11 @@ open scoped WithPiTopology
 
 variable [UniformSpace R] [DiscreteUniformity R] (σ : Type*)
 
-/-- **Power-series points are points in `R⟦σ⟧`.** The group `F.Point σ` of power series with
-nilpotent constant coefficient, under substitution into `F`, is the group of points of `F` in
-`R⟦σ⟧` with the product topology over discrete `R`: a power series is topologically nilpotent
-exactly when its constant coefficient is nilpotent, and substitution is evaluation. -/
+/-- *Power-series points are points in $`R[\![\sigma]\!]`.* The group {lean}`F.Point σ` of power
+series with nilpotent constant coefficient, under substitution into {lean}`F`, is the group of
+points of {lean}`F` in $`R[\![\sigma]\!]` with the product topology over discrete {lean}`R`: a power
+series is topologically nilpotent exactly when its constant coefficient is nilpotent, and
+substitution is evaluation. -/
 noncomputable def pointEquivTopNilpotentPoint :
     F.Point σ ≃+ F.TopNilpotentPoint (MvPowerSeries σ R) where
   toFun x := ⟨x.val, WithPiTopology.isTopologicallyNilpotent_of_constantCoeff_isNilpotent
@@ -301,11 +314,12 @@ open scoped WithPiTopology
 
 variable {σ τ υ : Type*}
 
-/-- **Power-series points are functorial along substitutions.** Substituting a family `a` of
-series into the power-series points of `F` is additive. It is the map of points
-(`FormalGroup.TopNilpotentPoint.map`) induced by the continuous `R`-algebra map
-`subst a : R⟦σ⟧ → R⟦τ⟧`, read through `FormalGroup.pointEquivTopNilpotentPoint`; the product
-topology over discrete `R` is used only in this construction. -/
+/-- *Power-series points are functorial along substitutions.* Substituting a family {lean}`a` of
+series into the power-series points of {lean}`F` is additive. It is the map of points
+({name}`FormalGroup.TopNilpotentPoint.map`) induced by the continuous {lean}`R`-algebra map
+{lean}`(subst a : MvPowerSeries σ R → MvPowerSeries τ R)`, read through
+{name}`FormalGroup.pointEquivTopNilpotentPoint`; the product topology over discrete {lean}`R` is
+used only in this construction. -/
 noncomputable def substPointHom {a : σ → MvPowerSeries τ R} (ha : HasSubst a) :
     F.Point σ →+ F.Point τ :=
   letI : UniformSpace R := ⊥
@@ -330,7 +344,7 @@ theorem substPointHom_X :
   AddMonoidHom.ext fun x ↦ Subtype.ext <| by
     rw [val_substPointHom, subst_self, id, AddMonoidHom.id_apply]
 
-/-- Substituting `a` and then `b` into points is substituting the composite family. -/
+/-- Substituting {lean}`a` and then {lean}`b` into points is substituting the composite family. -/
 theorem substPointHom_comp {a : σ → MvPowerSeries τ R} {b : τ → MvPowerSeries υ R}
     (ha : HasSubst a) (hb : HasSubst b) :
     (F.substPointHom hb).comp (F.substPointHom ha) = F.substPointHom (ha.comp hb) :=

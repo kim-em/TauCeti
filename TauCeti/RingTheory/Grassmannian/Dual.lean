@@ -11,51 +11,59 @@ public import TauCeti.RingTheory.Grassmannian.Basic
 
 import TauCeti.LinearAlgebra.Dual.Rank
 import TauCeti.Algebra.Module.Projective.Complement
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Duality of Grassmannians
 
-Let `P` be a finite projective module over a commutative ring `A`, of constant rank `k + l`. A
-point `N ∈ G(k, P; A)` is a submodule with finite projective quotient of rank `k`; it is a direct
-summand of `P`, finite projective of rank `l` (`Module.Grassmannian.rankAtStalk_toSubmodule`), so
-the rank-`k` quotients of `P` are the rank-`l` subbundles of `P`. Restriction of functionals
-`P^∨ → N^∨` is surjective with kernel the annihilator `N^⊥` of `N`, so `N^⊥` is a point of
-`G(l, P^∨; A)` (`Module.Grassmannian.dualAnnihilator`): the rank-`l` subbundles of `P` are the
-rank-`l` quotients of `P^∨`. Conversely the coannihilator of a point of `G(l, P^∨; A)` is a point
-of `G(k, P; A)` (`Module.Grassmannian.dualCoannihilator`), and the two constructions are inverse
-bijections `G(k, P; A) ≃ G(l, P^∨; A)` (`Module.Grassmannian.dualEquiv`).
+Let $`P` be a finite projective module over a commutative ring $`A`, of constant rank $`k + l`. A
+point $`N \in G(k, P; A)` is a submodule with finite projective quotient of rank $`k`; it is a
+direct summand of $`P`, finite projective of rank $`l`
+({name}`Module.Grassmannian.rankAtStalk_toSubmodule`), so the rank-$`k` quotients of $`P` are the
+rank-$`l` subbundles of $`P`. Restriction of functionals $`P^\vee \to N^\vee` is surjective with
+kernel the annihilator $`N^\perp` of $`N`, so $`N^\perp` is a point of $`G(l, P^\vee; A)`
+({forward}`Module.Grassmannian.dualAnnihilator`): the rank-$`l` subbundles of $`P` are the rank-$`l`
+quotients of $`P^\vee`. Conversely the coannihilator of a point of $`G(l, P^\vee; A)` is a point of
+$`G(k, P; A)` ({forward}`Module.Grassmannian.dualCoannihilator`), and the two constructions are
+inverse bijections $`G(k, P; A) \simeq G(l, P^\vee; A)` ({forward}`Module.Grassmannian.dualEquiv`).
 
-Both inverse laws come from `Module.Grassmannian.eq_of_le` in
-`TauCeti/RingTheory/Grassmannian/Basic.lean`: two points of the same Grassmannian, one contained in
-the other, are equal.
+Both inverse laws come from {name}`Module.Grassmannian.eq_of_le` in
+{module}`TauCeti.RingTheory.Grassmannian.Basic`: two points of the same Grassmannian, one contained
+in the other, are equal.
 
-For a finite projective `R`-module `M` of constant rank `k + l` and an `R`-algebra `A`, composing
-with the identification `A ⊗[R] M^∨ ≃ (A ⊗[R] M)^∨` gives a bijection
-`G(k, A ⊗[R] M; A) ≃ G(l, A ⊗[R] M^∨; A)` (`Module.Grassmannian.baseChangeDualEquiv`), natural in
-`A` (`Module.Grassmannian.baseChangeDualEquiv_map`). This is the isomorphism of Grassmannian
-functors underlying the isomorphism of Grassmannian schemes `G(k, M) ≅ G(l, M^∨)` in
-`TauCeti/AlgebraicGeometry/Grassmannian/Dual.lean`.
+For a finite projective $`R`-module $`M` of constant rank $`k + l` and an $`R`-algebra $`A`,
+composing with the identification $`A \otimes_{R} M^\vee \simeq (A \otimes_{R} M)^\vee` gives a
+bijection $`G(k, A \otimes_{R} M; A) \simeq G(l, A \otimes_{R} M^\vee; A)`
+({forward}`Module.Grassmannian.baseChangeDualEquiv`), natural in $`A`
+({forward}`Module.Grassmannian.baseChangeDualEquiv_map`). This is the isomorphism of Grassmannian
+functors underlying the isomorphism of Grassmannian schemes $`G(k, M) \cong G(l, M^\vee)` in
+{module -checked}`TauCeti.AlgebraicGeometry.Grassmannian.Dual`.
 
 ## Main definitions
 
-* `Module.Grassmannian.dualAnnihilator h N`: the annihilator of `N ∈ G(k, P; A)`, a point of
-  `G(l, P^∨; A)`.
-* `Module.Grassmannian.dualCoannihilator h K`: the coannihilator of `K ∈ G(l, P^∨; A)`, a point
-  of `G(k, P; A)`.
-* `Module.Grassmannian.dualEquiv h`: the bijection `G(k, P; A) ≃ G(l, P^∨; A)`.
-* `Module.Grassmannian.baseChangeDualEquiv h A`: the bijection
-  `G(k, A ⊗[R] M; A) ≃ G(l, A ⊗[R] M^∨; A)`.
+* {forward}`Module.Grassmannian.dualAnnihilator` applied to $`h` and $`N`: the annihilator of
+  $`N \in G(k, P; A)`, a point of $`G(l, P^\vee; A)`.
+* {forward}`Module.Grassmannian.dualCoannihilator` applied to $`h` and $`K`: the coannihilator of
+  $`K \in G(l, P^\vee; A)`, a point of $`G(k, P; A)`.
+* {forward}`Module.Grassmannian.dualEquiv` applied to $`h`: the bijection
+  $`G(k, P; A) \simeq G(l, P^\vee; A)`.
+* {forward}`Module.Grassmannian.baseChangeDualEquiv` applied to $`h` and $`A`: the bijection
+  $`G(k, A \otimes_{R} M; A) \simeq G(l, A \otimes_{R} M^\vee; A)`.
 
 ## Main results
 
-* `Module.Grassmannian.mem_baseChangeDualEquiv_iff` and
-  `Module.Grassmannian.mem_baseChangeDualEquiv_symm_iff`: `baseChangeDualEquiv` and its inverse on
-  points.
-* `Module.Grassmannian.baseChangeDualEquiv_map`: naturality of `baseChangeDualEquiv`.
+* {forward}`Module.Grassmannian.mem_baseChangeDualEquiv_iff` and
+  {forward}`Module.Grassmannian.mem_baseChangeDualEquiv_symm_iff`:
+  {forward (full := Module.Grassmannian.baseChangeDualEquiv)}`baseChangeDualEquiv` and its inverse
+  on points.
+* {forward}`Module.Grassmannian.baseChangeDualEquiv_map`: naturality of
+  {forward (full := Module.Grassmannian.baseChangeDualEquiv)}`baseChangeDualEquiv`.
 
 ## References
 
-* A. Grothendieck, J. Dieudonné, *Éléments de géométrie algébrique I* (Springer, 1971), 9.7.
+* A. Grothendieck, J. Dieudonné, _Éléments de géométrie algébrique I_ (Springer, 1971), 9.7.
 * [The Stacks Project, Tag 089R](https://stacks.math.columbia.edu/tag/089R), for the Grassmannian
   functor.
 -/
@@ -74,9 +82,10 @@ section Dual
 
 variable [Module.Finite A P] [Module.Projective A P]
 
-/-- **The annihilator of a point.** If `P` is finite projective of constant rank `k + l`, the
-annihilator `N^⊥ ⊆ P^∨` of `N ∈ G(k, P; A)` is a point of `G(l, P^∨; A)`: it is the kernel of the
-surjective restriction `P^∨ → N^∨` onto a finite projective module of rank `l`. -/
+/-- *The annihilator of a point.* If {lean}`P` is finite projective of constant rank $`k + l`, the
+annihilator $`N^\perp \subseteq P^\vee` of $`N \in G(k, P; A)` is a point of $`G(l, P^\vee; A)`: it
+is the kernel of the surjective restriction $`P^\vee \to N^\vee` onto a finite projective module of
+rank {lean}`l`. -/
 noncomputable def dualAnnihilator (h : ∀ p, rankAtStalk (R := A) P p = k + l) (N : G(k, P; A)) :
     G(l, Module.Dual A P; A) :=
   ofSurjective N.toSubmodule.dualRestrict Submodule.dualRestrict_surjective_of_projective_quotient
@@ -90,9 +99,11 @@ theorem toSubmodule_dualAnnihilator (h : ∀ p, rankAtStalk (R := A) P p = k + l
     (N.dualAnnihilator h).toSubmodule = N.toSubmodule.dualAnnihilator := by
   rw [dualAnnihilator, toSubmodule_ofSurjective, Submodule.dualRestrict_ker_eq_dualAnnihilator]
 
-/-- **The coannihilator of a point.** If `P` is finite projective of constant rank `k + l`, the
-coannihilator `K^⊥ ⊆ P` of `K ∈ G(l, P^∨; A)`, the vectors killed by every functional in `K`, is a
-point of `G(k, P; A)`: it corresponds to the annihilator of `K` under `P ≃ P^∨∨`. -/
+/-- *The coannihilator of a point.* If {lean}`P` is finite projective of constant rank $`k + l`, the
+coannihilator $`K^\perp \subseteq P` of $`K \in G(l, P^\vee; A)`, the vectors killed by every
+functional in {lean}`K`, is a point of {lean}`G(k, P; A)`: it corresponds to the annihilator of
+{lean}`K` under $`P \simeq P^{\vee\vee}`.
+-/
 noncomputable def dualCoannihilator (h : ∀ p, rankAtStalk (R := A) P p = k + l)
     (K : G(l, Module.Dual A P; A)) : G(k, P; A) :=
   (Module.evalEquiv A P).symm.grassmannianCongr <| K.dualAnnihilator fun p ↦ by
@@ -105,9 +116,9 @@ theorem toSubmodule_dualCoannihilator (h : ∀ p, rankAtStalk (R := A) P p = k +
   ext x
   simp [dualCoannihilator, Submodule.mem_map_equiv, Submodule.mem_dualCoannihilator]
 
-/-- **Duality of Grassmannians.** If `P` is finite projective of constant rank `k + l`, taking
-annihilators identifies the rank-`k` quotients of `P` with the rank-`l` quotients of its dual
-`P^∨`; the inverse takes coannihilators. -/
+/-- *Duality of Grassmannians.* If {lean}`P` is finite projective of constant rank $`k + l`, taking
+annihilators identifies the rank-{lean}`k` quotients of {lean}`P` with the rank-{lean}`l` quotients
+of its dual $`P^\vee`; the inverse takes coannihilators. -/
 noncomputable def dualEquiv (h : ∀ p, rankAtStalk (R := A) P p = k + l) :
     G(k, P; A) ≃ G(l, Module.Dual A P; A) where
   toFun N := N.dualAnnihilator h
@@ -140,20 +151,21 @@ open TauCeti.Module.Dual
 variable [Module.Finite R M] [Module.Projective R M]
 
 variable (A) in
-/-- **Duality of Grassmannian functors.** If `M` is finite projective of constant rank `k + l`
-over `R`, then for every `R`-algebra `A` the points of `G(k, M)` over `A` correspond to the
-points of `G(l, M^∨)` over `A`: a point `N` goes to its annihilator in
-`(A ⊗[R] M)^∨ ≃ A ⊗[R] M^∨` (`Module.Grassmannian.mem_baseChangeDualEquiv_iff`), and its inverse
-takes coannihilators (`Module.Grassmannian.mem_baseChangeDualEquiv_symm_iff`). The bijection is
-natural in `A` (`Module.Grassmannian.baseChangeDualEquiv_map`). -/
+/-- *Duality of Grassmannian functors.* If {lean}`M` is finite projective of constant rank $`k + l`
+over {lean}`R`, then for every {lean}`R`-algebra {lean}`A` the points of $`G(k, M)` over {lean}`A`
+correspond to the points of $`G(l, M^\vee)` over {lean}`A`: a point $`N` goes to its annihilator in
+$`(A \otimes_{R} M)^\vee \simeq A \otimes_{R} M^\vee`
+({forward}`Module.Grassmannian.mem_baseChangeDualEquiv_iff`), and its inverse takes coannihilators
+({forward}`Module.Grassmannian.mem_baseChangeDualEquiv_symm_iff`). The bijection is natural in
+{lean}`A` ({forward}`Module.Grassmannian.baseChangeDualEquiv_map`). -/
 noncomputable def baseChangeDualEquiv (h : ∀ p, rankAtStalk (R := R) M p = k + l) :
     G(k, A ⊗[R] M; A) ≃ G(l, A ⊗[R] Module.Dual R M; A) :=
   (dualEquiv fun p ↦ (rankAtStalk_baseChange p).trans (h _)).trans
     (baseChangeEvaluationEquiv (R := R) (A := A) (M := M)).symm.grassmannianCongr
 
-/-- **`baseChangeDualEquiv` on points.** An element `ξ` of `A ⊗[R] M^∨` lies in the point
-corresponding to `N` exactly when it kills `N` under the pairing of `A ⊗[R] M^∨` with
-`A ⊗[R] M`. -/
+/-- *{name}`baseChangeDualEquiv` on points.* An element {lean}`ξ` of $`A \otimes_{R} M^\vee` lies in
+the point corresponding to {lean}`N` exactly when it kills {lean}`N` under the pairing of
+$`A \otimes_{R} M^\vee` with $`A \otimes_{R} M`. -/
 @[simp]
 theorem mem_baseChangeDualEquiv_iff (h : ∀ p, rankAtStalk (R := R) M p = k + l)
     (N : G(k, A ⊗[R] M; A)) (ξ : A ⊗[R] Module.Dual R M) :
@@ -161,9 +173,9 @@ theorem mem_baseChangeDualEquiv_iff (h : ∀ p, rankAtStalk (R := R) M p = k + l
       ∀ x ∈ N.toSubmodule, baseChangeEvaluation (R := R) (M := M) (A := A) ξ x = 0 := by
   simp [baseChangeDualEquiv, Submodule.mem_map_equiv]
 
-/-- **The inverse of `baseChangeDualEquiv` on points.** An element `x` of `A ⊗[R] M` lies in the
-point corresponding to `K` exactly when every `ξ ∈ K` kills it under the pairing of `A ⊗[R] M^∨`
-with `A ⊗[R] M`. -/
+/-- *The inverse of {name}`baseChangeDualEquiv` on points.* An element {lean}`x` of
+$`A \otimes_{R} M` lies in the point corresponding to {lean}`K` exactly when every $`\xi \in K`
+kills it under the pairing of $`A \otimes_{R} M^\vee` with $`A \otimes_{R} M`. -/
 @[simp]
 theorem mem_baseChangeDualEquiv_symm_iff (h : ∀ p, rankAtStalk (R := R) M p = k + l)
     (K : G(l, A ⊗[R] Module.Dual R M; A)) (x : A ⊗[R] M) :
@@ -180,8 +192,8 @@ theorem mem_baseChangeDualEquiv_symm_iff (h : ∀ p, rankAtStalk (R := R) M p = 
   · have := H _ hφ
     rwa [← baseChangeEvaluationEquiv_apply, LinearEquiv.apply_symm_apply] at this
 
-/-- **Naturality of `baseChangeDualEquiv`.** For `f : A →ₐ[R] B`, the point corresponding to the
-base change of `N` is the base change of the point corresponding to `N`. -/
+/-- *Naturality of {name}`baseChangeDualEquiv`.* For {lean}`f : A →ₐ[R] B`, the point corresponding
+to the base change of {lean}`N` is the base change of the point corresponding to {lean}`N`. -/
 theorem baseChangeDualEquiv_map (h : ∀ p, rankAtStalk (R := R) M p = k + l) (f : A →ₐ[R] B)
     (N : G(k, A ⊗[R] M; A)) :
     baseChangeDualEquiv B h (map f N) = map f (baseChangeDualEquiv A h N) := by
@@ -196,7 +208,7 @@ theorem baseChangeDualEquiv_map (h : ∀ p, rankAtStalk (R := R) M p = k + l) (f
   rw [SetLike.mem_coe, LinearMap.mem_ker, AlgHom.baseChangeEvaluation_rTensor,
     (mem_baseChangeDualEquiv_iff h N ξ).1 hξ x hx, map_zero]
 
-/-- **Naturality of the inverse of `baseChangeDualEquiv`.** -/
+/-- *Naturality of the inverse of {name}`baseChangeDualEquiv`.* -/
 theorem baseChangeDualEquiv_symm_map (h : ∀ p, rankAtStalk (R := R) M p = k + l)
     (f : A →ₐ[R] B) (K : G(l, A ⊗[R] Module.Dual R M; A)) :
     (baseChangeDualEquiv B h).symm (map f K) = map f ((baseChangeDualEquiv A h).symm K) := by

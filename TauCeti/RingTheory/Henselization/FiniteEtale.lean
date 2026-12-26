@@ -14,40 +14,48 @@ import Mathlib.Algebra.Category.Ring.FinitePresentation
 import Mathlib.RingTheory.Finiteness.Small
 import Mathlib.RingTheory.TensorProduct.Quotient
 import TauCeti.RingTheory.Etale.NoetherianDescent
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Finite étale algebras over a henselization
 
-For a commutative ring `R` and an ideal `I`, the henselization `(algebra I, extended I)` is a
-Henselian pair (`TauCeti.Henselization.henselian`) whose quotient `algebra I ⧸ extended I` is
-canonically isomorphic to `R ⧸ I` (`TauCeti.Henselization.quotient_bijective`). Combining this
-identification with `CommAlgCat.FiniteEtale.isEquivalence_baseChange_quotient` yields an equivalence
-between the categories of finite étale `(algebra I)`-algebras and finite étale `(R ⧸ I)`-algebras,
-and in particular between finite étale algebras over the henselization of a local ring and finite
-étale algebras over its residue field.
+For a commutative ring $`R` and an ideal $`I`, the henselization
+$`(\operatorname{algebra}(I), \operatorname{extended}(I))` is a Henselian pair
+({name}`TauCeti.Henselization.henselian`) whose quotient
+$`\operatorname{algebra}(I) / \operatorname{extended}(I)` is canonically isomorphic to $`R / I`
+({name}`TauCeti.Henselization.quotient_bijective`). Combining this identification with
+{name}`CommAlgCat.FiniteEtale.isEquivalence_baseChange_quotient` yields an equivalence between the
+categories of finite étale $`(\operatorname{algebra}(I))`-algebras and finite étale
+$`(R / I)`-algebras, and in particular between finite étale algebras over the henselization of a
+local ring and finite étale algebras over its residue field.
 
-Because `algebra I` is the filtered colimit of the étale neighbourhoods of `(R, I)`, every finite
-étale `(algebra I)`-algebra descends to a finite étale algebra over some étale neighbourhood
-`N : Neighbourhood I`. Together with the Henselian lifting theorem over `(algebra I, extended I)`,
-every finite étale `(R ⧸ I)`-algebra lifts to a finite étale algebra over an étale neighbourhood of
-`(R, I)` (Stacks Project, Lemma 15.13.1, Tag 0D4A).
+Because $`\operatorname{algebra}(I)` is the filtered colimit of the étale neighbourhoods of
+$`(R, I)`, every finite étale $`(\operatorname{algebra}(I))`-algebra descends to a finite étale
+algebra over some étale neighbourhood $`N` in {name}`TauCeti.Henselization.Neighbourhood` of $`I`.
+Together with the Henselian lifting theorem over
+$`(\operatorname{algebra}(I), \operatorname{extended}(I))`, every finite étale $`(R / I)`-algebra
+lifts to a finite étale algebra over an étale neighbourhood of $`(R, I)` (Stacks Project, Lemma
+15.13.1, Tag 0D4A).
 
 ## Main results
 
-* `TauCeti.Henselization.exists_neighbourhood_ringHom_comp_eq_of_finitePresentation`: every ring
-  homomorphism from a finitely presented `ℤ`-algebra into `algebra I` factors through some étale
-  neighbourhood of `(R, I)`.
-* `TauCeti.Henselization.exists_neighbourhood_etale_and_finite_and_algEquiv`: every finite étale
-  `(algebra I)`-algebra is the base change of a finite étale algebra over some étale neighbourhood
-  of `(R, I)`.
-* `TauCeti.Henselization.exists_neighbourhood_etale_and_finite_and_tensorProduct_algEquiv`: every
-  finite étale `(R ⧸ I)`-algebra lifts to a finite étale algebra over some étale neighbourhood of
-  `(R, I)`.
-* `TauCeti.Henselization.finiteEtaleEquivQuotient`: the equivalence of categories
-  `CommAlgCat.FiniteEtale (algebra I) ≌ CommAlgCat.FiniteEtale (R ⧸ I)`.
-* `TauCeti.Henselization.finiteEtaleEquivResidueField`: for a local ring `R`, the equivalence of
-  categories between finite étale algebras over the henselization `algebra (maximalIdeal R)` and
-  finite étale algebras over `IsLocalRing.ResidueField R`.
+* {forward}`TauCeti.Henselization.exists_neighbourhood_ringHom_comp_eq_of_finitePresentation`: every
+  ring homomorphism from a finitely presented $`\mathbb{Z}`-algebra into
+  $`\operatorname{algebra}(I)` factors through some étale neighbourhood of $`(R, I)`.
+* {forward}`TauCeti.Henselization.exists_neighbourhood_etale_and_finite_and_algEquiv`: every finite
+  étale $`(\operatorname{algebra}(I))`-algebra is the base change of a finite étale algebra over
+  some étale neighbourhood of $`(R, I)`.
+* {forward}`TauCeti.Henselization.exists_neighbourhood_etale_and_finite_and_tensorProduct_algEquiv`:
+  every finite étale $`(R / I)`-algebra lifts to a finite étale algebra over some étale
+  neighbourhood of $`(R, I)`.
+* {forward}`TauCeti.Henselization.finiteEtaleEquivQuotient`: the equivalence of categories
+  $`\operatorname{FiniteEtale}(\operatorname{algebra}(I)) \simeq \operatorname{FiniteEtale}(R / I)`.
+* {forward}`TauCeti.Henselization.finiteEtaleEquivResidueField`: for a local ring $`R`, the
+  equivalence of categories between finite étale algebras over the henselization
+  $`\operatorname{algebra}(\operatorname{maximalIdeal}(R))` and finite étale algebras over
+  {name}`IsLocalRing.ResidueField` of $`R`.
 
 ## References
 
@@ -65,8 +73,8 @@ namespace TauCeti.Henselization
 
 variable {R : Type u} [CommRing R]
 
-/-- The forgetful functor to `CommRingCat` carries the colimit cocone of `diagram I` to a colimit
-cocone of commutative rings. -/
+/-- The forgetful functor to {name}`CommRingCat` carries the colimit cocone of {lean}`diagram I` to
+a colimit cocone of commutative rings. -/
 private noncomputable def diagramForget₂IsColimit (I : Ideal R) :
     IsColimit ((forget₂ (CommAlgCat.{u} R) CommRingCat.{u}).mapCocone
       (colimit.cocone (diagram I))) := by
@@ -79,8 +87,8 @@ private noncomputable def diagramForget₂IsColimit (I : Ideal R) :
     preservesColimitsOfShape_of_reflects_of_preserves _ (forget CommRingCat.{u})
   exact isColimitOfPreserves _ (colimit.isColimit (diagram I))
 
-/-- Every ring homomorphism from a finitely presented `ℤ`-algebra into the henselization `algebra I`
-factors through some étale neighbourhood of `(R, I)`. -/
+/-- Every ring homomorphism from a finitely presented $`\mathbb{Z}`-algebra into the henselization
+{lean}`algebra I` factors through some étale neighbourhood of $`(R, I)`. -/
 theorem exists_neighbourhood_ringHom_comp_eq_of_finitePresentation (I : Ideal R)
     {A : Type*} [CommRing A] [Algebra.FinitePresentation ℤ A] (g : A →+* algebra I) :
     ∃ (N : Neighbourhood.{u, u} I) (g' : A →+* N.obj),
@@ -124,8 +132,8 @@ theorem exists_neighbourhood_ringHom_comp_eq_of_finitePresentation (I : Ideal R)
       AlgHom.comp_apply, CommAlgCat.hom_id, AlgHom.id_apply] using h
   simpa using hstage.symm.trans (hcomp.trans hiso)
 
-/-- Every finite étale algebra over the henselization `algebra I` is the base change of a finite
-étale algebra over some étale neighbourhood of `(R, I)`. -/
+/-- Every finite étale algebra over the henselization {lean}`algebra I` is the base change of a
+finite étale algebra over some étale neighbourhood of $`(R, I)`. -/
 theorem exists_neighbourhood_etale_and_finite_and_algEquiv (I : Ideal R)
     (S : Type*) [CommRing S] [Algebra (algebra I) S]
     [Algebra.Etale (algebra I) S] [Module.Finite (algebra I) S] :
@@ -156,8 +164,9 @@ private theorem algebraMap_quotient_extended_bijective (I : Ideal R) :
       simp [reducedMap_mk, Ideal.Quotient.algebraMap_quotient_map_quotient])
   exact he ▸ quotient_bijective I
 
-/-- Assemble the `(R ⧸ I)`-algebra equivalence `(R ⧸ I) ⊗[R] B' ≃ₐ[R ⧸ I] B₀` for a stage model
-`B'` over `A` of an `H`-algebra `S` lifting `(H ⧸ IH) ⊗[R ⧸ I] B₀` in a scalar tower `R → A → H`. -/
+/-- Assemble the $`(R / I)`-algebra equivalence {lean}`(R ⧸ I) ⊗[R] B' ≃ₐ[R ⧸ I] B₀` for a stage
+model {lean}`B'` over {lean}`A` of an {lean}`H`-algebra {lean}`S` lifting
+$`(H / IH) \otimes_{R / I} B_0` in a scalar tower $`R \to A \to H`. -/
 private noncomputable def stageFiberAlgEquiv (I : Ideal R) {B₀ : Type*} [CommRing B₀]
     [Algebra (R ⧸ I) B₀] {A H B' S : Type u} [CommRing A] [Algebra R A]
     [CommRing H] [Algebra R H] [Algebra A H] [IsScalarTower R A H]
@@ -197,11 +206,12 @@ private noncomputable def stageFiberAlgEquiv (I : Ideal R) {B₀ : Type*} [CommR
   exact ((eQuot.trans (eStage.restrictScalars R)).extendScalarsOfSurjective
     Ideal.Quotient.mk_surjective).trans eB₀
 
-/-- **Lifting finite étale algebras to an étale neighbourhood.** Given a commutative ring `R`, an
-ideal `I`, and a finite étale `(R ⧸ I)`-algebra `B₀`, there exist an étale neighbourhood `N` of
-`(R, I)` and a finite étale `N.obj`-algebra `B'` (equipped with the composite `R`-algebra structure
-`IsScalarTower R N.obj B'`, hence étale over `R`) whose base change to `R ⧸ I` is `(R ⧸ I)`-algebra
-isomorphic to `B₀`. -/
+/-- *Lifting finite étale algebras to an étale neighbourhood.* Given a commutative ring {lean}`R`,
+an ideal {lean}`I`, and a finite étale $`(R / I)`-algebra {lean}`B₀`, there exist an étale
+neighbourhood $`N` of $`(R, I)` and a finite étale $`N`-algebra $`B'` (equipped with the
+composite {lean}`R`-algebra structure, so that {name}`IsScalarTower` holds for $`R`, $`N`,
+$`B'`, hence étale over {lean}`R`) whose base change to $`R / I` is $`(R / I)`-algebra isomorphic
+to {lean}`B₀`. -/
 @[stacks 0D4A]
 theorem exists_neighbourhood_etale_and_finite_and_tensorProduct_algEquiv (I : Ideal R)
     (B₀ : Type*) [CommRing B₀] [Algebra (R ⧸ I) B₀]
@@ -225,25 +235,25 @@ theorem exists_neighbourhood_etale_and_finite_and_tensorProduct_algEquiv (I : Id
     inferInstance, ⟨stageFiberAlgEquiv I (map_le_comap_stage_extended I N)
       (quotientMap_stage_bijective I N) (algebraMap_quotient_extended_bijective I) eN eS⟩⟩
 
-/-- Base change of finite étale algebras along `R ⧸ I → algebra I ⧸ extended I` is an equivalence
-of categories. -/
+/-- Base change of finite étale algebras along {lean}`R ⧸ I → algebra I ⧸ extended I` is an
+equivalence of categories. -/
 instance isEquivalence_baseChange_reducedMap (I : Ideal R) :
     (CommAlgCat.FiniteEtale.baseChange.{u} (R ⧸ I) (algebra I ⧸ extended I)).IsEquivalence :=
   CommAlgCat.FiniteEtale.isEquivalence_baseChange_of_bijective
     (algebraMap_quotient_extended_bijective I)
 
-/-- **Equivalence of finite étale algebras over a henselization.** For any pair `(R, I)`, the
-category of finite étale algebras over the henselization `algebra I` is equivalent to the category
-of finite étale algebras over `R ⧸ I`. -/
+/-- *Equivalence of finite étale algebras over a henselization.* For any pair $`(R, I)`, the
+category of finite étale algebras over the henselization {lean}`algebra I` is equivalent to the
+category of finite étale algebras over $`R / I`. -/
 @[stacks 0D4A]
 noncomputable def finiteEtaleEquivQuotient (I : Ideal R) :
     CommAlgCat.FiniteEtale.{u} (algebra I) ≌ CommAlgCat.FiniteEtale.{u} (R ⧸ I) :=
   (CommAlgCat.FiniteEtale.baseChange.{u} (algebra I) (algebra I ⧸ extended I)).asEquivalence.trans
     (CommAlgCat.FiniteEtale.baseChange.{u} (R ⧸ I) (algebra I ⧸ extended I)).asEquivalence.symm
 
-/-- Composing `(finiteEtaleEquivQuotient I).functor` with base change along
-`R ⧸ I → algebra I ⧸ extended I` is naturally isomorphic to base change along
-`algebra I → algebra I ⧸ extended I`. -/
+/-- Composing {lean}`(finiteEtaleEquivQuotient I).functor` with base change along
+{lean}`R ⧸ I → algebra I ⧸ extended I` is naturally isomorphic to base change along
+{lean}`algebra I → algebra I ⧸ extended I`. -/
 noncomputable def finiteEtaleEquivQuotientFunctorIso (I : Ideal R) :
     (finiteEtaleEquivQuotient I).functor ⋙
         CommAlgCat.FiniteEtale.baseChange.{u} (R ⧸ I) (algebra I ⧸ extended I) ≅
@@ -254,9 +264,9 @@ noncomputable def finiteEtaleEquivQuotientFunctorIso (I : Ideal R) :
         (algebra I ⧸ extended I)).asEquivalence.counitIso ≪≫
     Functor.rightUnitor _
 
-/-- Composing `(finiteEtaleEquivQuotient I).inverse` with base change along
-`algebra I → algebra I ⧸ extended I` is naturally isomorphic to base change along
-`R ⧸ I → algebra I ⧸ extended I`. -/
+/-- Composing {lean}`(finiteEtaleEquivQuotient I).inverse` with base change along
+{lean}`algebra I → algebra I ⧸ extended I` is naturally isomorphic to base change along
+{lean}`R ⧸ I → algebra I ⧸ extended I`. -/
 noncomputable def finiteEtaleEquivQuotientInverseIso (I : Ideal R) :
     (finiteEtaleEquivQuotient I).inverse ⋙
         CommAlgCat.FiniteEtale.baseChange.{u} (algebra I) (algebra I ⧸ extended I) ≅
@@ -272,15 +282,16 @@ section IsLocalRing
 variable (R) [IsLocalRing R]
 
 /-- Base change of finite étale algebras along the residue-field map
-`ResidueField R → ResidueField (algebra (maximalIdeal R))` is an equivalence of categories. -/
+{lean}`IsLocalRing.ResidueField R → IsLocalRing.ResidueField (algebra (IsLocalRing.maximalIdeal R))`
+is an equivalence of categories. -/
 instance isEquivalence_baseChange_residueField :
     (CommAlgCat.FiniteEtale.baseChange.{u} (IsLocalRing.ResidueField R)
       (IsLocalRing.ResidueField (algebra (IsLocalRing.maximalIdeal R)))).IsEquivalence :=
   CommAlgCat.FiniteEtale.isEquivalence_baseChange_of_bijective (residueField_map_bijective R)
 
-/-- **Equivalence of finite étale algebras over the henselization of a local ring.** Finite étale
-algebras over the henselization `algebra (maximalIdeal R)` of a local ring `R` are equivalent to
-finite étale algebras over `IsLocalRing.ResidueField R`. -/
+/-- *Equivalence of finite étale algebras over the henselization of a local ring.* Finite étale
+algebras over the henselization $`\operatorname{algebra}(\operatorname{maximalIdeal}(R))` of a local
+ring {lean}`R` are equivalent to finite étale algebras over {lean}`IsLocalRing.ResidueField R`. -/
 noncomputable def finiteEtaleEquivResidueField :
     CommAlgCat.FiniteEtale.{u} (algebra (IsLocalRing.maximalIdeal R)) ≌
       CommAlgCat.FiniteEtale.{u} (IsLocalRing.ResidueField R) :=

@@ -9,25 +9,27 @@ public import TauCeti.RingTheory.FormalGroup.BaseChange
 public import TauCeti.RingTheory.FormalGroup.Hazewinkel.FunctionalEquation
 public import TauCeti.RingTheory.MvPolynomial.Expand
 
+set_option doc.verso true
+
 /-!
 # Hazewinkel's integral polynomial law
 
-The rational law with logarithm `∑ mₙ X^(pⁿ)` descends to a commutative formal group
-law over `ℤ[v₁, v₂, …]`. Its specialization defines `hazewinkelIntegralFormalGroup p v`
-for a family `v` in any commutative ring, including rings with torsion. Over a
-`ℚ`-algebra this recovers `hazewinkelFormalGroup p v`, and hence its logarithm
-and Hazewinkel recursion.
+The rational law with logarithm $`\sum m_n X^{p^n}` descends to a commutative formal group law over
+$`\mathbb{Z}[v_1, v_2, \ldots]`. Its specialization defines {forward}`hazewinkelIntegralFormalGroup`
+applied to $`p` and $`v` for a family $`v` in any commutative ring, including rings with torsion.
+Over a $`\mathbb{Q}`-algebra this recovers $`\operatorname{hazewinkelFormalGroup}(p, v)`, and hence
+its logarithm and Hazewinkel recursion.
 
 Integrality follows from the functional equation with coefficient endomorphism
-`vᵢ ↦ vᵢ^p`: expansion of an integer polynomial lifts Frobenius modulo `p`.
-In particular one may extend the integral law to `ℤ_(p)[v₁, v₂, …]`; no
+$`v_i \mapsto v_i^p`: expansion of an integer polynomial lifts Frobenius modulo $`p`.
+In particular one may extend the integral law to $`\mathbb{Z}_p[v_1, v_2, \ldots]`; no
 classification of p-typical laws over rings with torsion is asserted here.
 
 ## References
 
-* M. Hazewinkel, *Constructing formal groups. I. The local one dimensional case*,
+* M. Hazewinkel, _Constructing formal groups. I. The local one dimensional case_,
   J. Pure Appl. Algebra 9 (1977), 131–149.
-* [M. Hazewinkel, *Formal Groups and Applications*][hazewinkel1978], Chapter I, §2.
+* {cite "hazewinkel1978"}[M. Hazewinkel, _Formal Groups and Applications_], Chapter I, §2.
 -/
 
 public section
@@ -69,7 +71,7 @@ private theorem map_integralSeries :
   exact (coeff_hazewinkelFormalGroup_X_mem_range p d).choose_spec
 
 /-- Hazewinkel's commutative formal group law over the integer polynomial ring
-on the generators `v₁, v₂, …`. -/
+on the generators $`v_1, v_2, \ldots`. -/
 def universalHazewinkelIntegralFormalGroup : FormalGroup (MvPolynomial ℕ+ ℤ) :=
   FormalGroup.ofMap (MvPolynomial.map (Int.castRingHom ℚ))
     (MvPolynomial.map_injective (Int.castRingHom ℚ) Int.cast_injective)

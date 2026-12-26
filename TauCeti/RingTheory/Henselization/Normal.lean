@@ -9,22 +9,25 @@ public import TauCeti.RingTheory.Etale.IndEtale.Normal
 public import TauCeti.RingTheory.Henselization.IndEtale
 public import TauCeti.RingTheory.Henselization.Local
 import TauCeti.RingTheory.Localization.Normal
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Henselizations of normal domains
 
-For an integrally closed domain `R` and a maximal ideal `I` of `R`, the henselization of the pair
-`(R, I)` is an integrally closed domain (Stacks, Lemma 10.156.6 (06DI)). In particular the
+For an integrally closed domain $`R` and a maximal ideal $`I` of $`R`, the henselization of the pair
+$`(R, I)` is an integrally closed domain (Stacks, Lemma 10.156.6 (06DI)). In particular the
 henselization of a local ring that is an integrally closed domain is again one. The henselization
-along a maximal ideal is a local ring, ind-étale over `R`, and a local ring ind-étale over a normal
-domain is a normal domain (`TauCeti.Algebra.IndEtale.isIntegrallyClosed_of_isLocalRing`). Neither
-locality of `R` nor any Noetherian hypothesis is needed.
+along a maximal ideal is a local ring, ind-étale over $`R`, and a local ring ind-étale over a normal
+domain is a normal domain ({name}`TauCeti.Algebra.IndEtale.isIntegrallyClosed_of_isLocalRing`).
+Neither locality of $`R` nor any Noetherian hypothesis is needed.
 
 ## Main results
 
-* `TauCeti.Henselization.isDomain_algebra`: the henselization of a normal domain along a maximal
-  ideal is a domain.
-* `TauCeti.Henselization.isIntegrallyClosed_algebra`: it is integrally closed.
+* {forward}`TauCeti.Henselization.isDomain_algebra`: the henselization of a normal domain along a
+  maximal ideal is a domain.
+* {forward}`TauCeti.Henselization.isIntegrallyClosed_algebra`: it is integrally closed.
 
 ## References
 
@@ -41,15 +44,15 @@ namespace TauCeti.Henselization
 
 variable {R : Type u} [CommRing R] [IsDomain R] [IsIntegrallyClosed R] (I : Ideal R) [I.IsMaximal]
 
-/-- **The henselization of a normal domain is a domain.** For an integrally closed domain `R` and
-a maximal ideal `I`, the henselization of the pair `(R, I)` is a domain. -/
+/-- *The henselization of a normal domain is a domain.* For an integrally closed domain {lean}`R`
+and a maximal ideal {lean}`I`, the henselization of the pair $`(R, I)` is a domain. -/
 @[stacks 06DI "henselization, domain part"]
 instance isDomain_algebra : IsDomain (algebra I) :=
   Algebra.IndEtale.isDomain_of_isLocalRing R (algebra I)
 
-/-- **The henselization of a normal domain is integrally closed.** For an integrally closed domain
-`R` and a maximal ideal `I`, the henselization of the pair `(R, I)` is an integrally closed
-domain. -/
+/-- *The henselization of a normal domain is integrally closed.* For an integrally closed domain
+{lean}`R` and a maximal ideal {lean}`I`, the henselization of the pair $`(R, I)` is an integrally
+closed domain. -/
 @[stacks 06DI "henselization"]
 instance isIntegrallyClosed_algebra : IsIntegrallyClosed (algebra I) :=
   Algebra.IndEtale.isIntegrallyClosed_of_isLocalRing R (algebra I)

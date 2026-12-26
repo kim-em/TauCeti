@@ -9,36 +9,43 @@ public import TauCeti.RingTheory.GradedAlgebra.CoeffSubalgebra.Basic
 public import TauCeti.Algebra.Polynomial.Laurent.TensorProduct
 public import Mathlib.RingTheory.Localization.BaseChange
 public import Mathlib.RingTheory.Localization.Finiteness
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Inverting the parameter of a filtered coefficient algebra
 
-For a multiplicative family `M` of submodules of an associative `R`-algebra `B` with
-`1 ∈ M 1`, the coefficient subalgebra `coeffSubalgebra M ⊆ B[X]` is an algebra over the
-parameter ring `R[X]`. This file shows that inverting the parameter forgets the filtration: if
-the family is exhaustive, the scalar extension along `R[X] → R[T;T⁻¹]` is the constant family
-`R[T;T⁻¹] ⊗[R] B`. The comparison sends `f ⊗ p` to `f` times the image
-`TauCeti.toLaurentTensor p`: for `p = ∑ bₙ Xⁿ` this is `f * ∑ Tⁿ ⊗ bₙ`, so a monomial
-`b Xⁿ` with `b ∈ M n` goes to `Tⁿ ⊗ b`. The algebra `B` need not be commutative.
+For a multiplicative family $`M` of submodules of an associative $`R`-algebra $`B` with
+$`1 \in M 1`, the coefficient subalgebra $`\operatorname{coeffSubalgebra}(M) \subseteq B[X]` is an
+algebra over the parameter ring $`R[X]`. This file shows that inverting the parameter forgets the
+filtration: if the family is exhaustive, the scalar extension along $`R[X] \to R[T;T^{-1}]` is the
+constant family $`R[T;T^{-1}] \otimes_R B`. The comparison sends $`f \otimes p` to $`f` times the
+image {forward_lean}`TauCeti.toLaurentTensor p`: for $`p = \sum b_n X^n` this is
+$`f \cdot \sum T^n \otimes b_n`, so a monomial $`b X^n` with $`b \in M n` goes to $`T^n \otimes b`.
+The algebra $`B` need not be commutative.
 
-The proof identifies `toLaurentTensor : coeffSubalgebra M → R[T;T⁻¹] ⊗[R] B` as the
-localization of `coeffSubalgebra M` at the powers of the parameter, and uses that localization
-of modules is base change to the localized ring.
+The proof identifies
+$`\operatorname{toLaurentTensor} : \operatorname{coeffSubalgebra}(M) \to R[T;T^{-1}] \otimes_R B` as
+the localization of $`\operatorname{coeffSubalgebra}(M)` at the powers of the parameter, and uses
+that localization of modules is base change to the localized ring.
 
 This is the Rees construction with the parameter inverted; see J. Dixmier, *Enveloping
 Algebras*, for filtered enveloping algebras and their Rees algebras.
 
 ## Main definitions
 
-* `TauCeti.coeffSubalgebra.baseChangeLaurentEquiv`: for an exhaustive family, the
-  `R[T;T⁻¹]`-algebra isomorphism `R[T;T⁻¹] ⊗[R[X]] coeffSubalgebra M ≃ R[T;T⁻¹] ⊗[R] B`.
+* {forward}`TauCeti.coeffSubalgebra.baseChangeLaurentEquiv`: for an exhaustive family, the
+  $`R[T;T^{-1}]`-algebra isomorphism
+  $`R[T;T^{-1}] \otimes_{R[X]} \operatorname{coeffSubalgebra}(M) \simeq R[T;T^{-1}] \otimes_R B`.
 
 ## Main results
 
-* `TauCeti.coeffSubalgebra.baseChangeLaurentEquiv_tmul`: the comparison multiplies the
-  image of the second factor under `toLaurentTensor` by the first factor.
-* `TauCeti.coeffSubalgebra.baseChangeLaurentEquiv_symm_tmul_of_mem`: the inverse comparison
-  sends `f ⊗ b`, for `b ∈ M n`, to `f T⁻ⁿ ⊗ b Xⁿ`.
+* {forward}`TauCeti.coeffSubalgebra.baseChangeLaurentEquiv_tmul`: the comparison multiplies the
+  image of the second factor under {forward_lean (ns := TauCeti.coeffSubalgebra)}`toLaurentTensor`
+  by the first factor.
+* {forward}`TauCeti.coeffSubalgebra.baseChangeLaurentEquiv_symm_tmul_of_mem`: the inverse comparison
+  sends $`f \otimes b`, for $`b \in M n`, to $`f T^{-n} \otimes b X^n`.
 -/
 
 public section
@@ -52,7 +59,7 @@ variable {R B : Type*} [CommSemiring R] [Semiring B] [Algebra R B]
 
 variable (M : ℕ → Submodule R B) [SetLike.GradedMonoid M] (h1 : (1 : B) ∈ M 1)
 
-/-- `toLaurentTensor` on the coefficient subalgebra, as a map of algebras over the
+/-- {name}`toLaurentTensor` on the coefficient subalgebra, as a map of algebras over the
 parameter ring. -/
 private noncomputable def laurentParamAlgHom :
     letI := algebra M h1
@@ -68,8 +75,8 @@ private theorem laurentParamAlgHom_apply (p : coeffSubalgebra M) :
   rfl
 
 include h1 in
-/-- Some power of `T` carries every element of the constant family into the image of
-`coeffSubalgebra M` under `toLaurentTensor`, when the family is exhaustive. -/
+/-- Some power of {name}`T` carries every element of the constant family into the image of
+{lean}`coeffSubalgebra M` under {name}`toLaurentTensor`, when the family is exhaustive. -/
 private theorem exists_T_pow_smul_eq_toLaurentTensor (hex : (⨆ n, M n) = ⊤)
     (y : R[T;T⁻¹] ⊗[R] B) :
     ∃ (k : ℕ) (p : coeffSubalgebra M), (T k : R[T;T⁻¹]) • y = toLaurentTensor R B p := by
@@ -99,7 +106,7 @@ private theorem exists_T_pow_smul_eq_toLaurentTensor (hex : (⨆ n, M n) = ⊤)
   rw [← algebraMap_X_pow, algebraMap_smul]
   exact hp.symm
 
-/-- `toLaurentTensor` on `coeffSubalgebra M` is its localization at the powers of the
+/-- {name}`toLaurentTensor` on {lean}`coeffSubalgebra M` is its localization at the powers of the
 parameter, when the family is exhaustive. -/
 private theorem isLocalizedModule_laurentParamAlgHom (hex : (⨆ n, M n) = ⊤) :
     letI := algebra M h1
@@ -135,15 +142,16 @@ private theorem liftEquiv_laurentParamAlgHom_bijective (hex : (⨆ n, M n) = ⊤
     | add x y hx hy => simp only [map_add, hx, hy]
   exact he ▸ e.bijective
 
-/-- **Inverting the parameter forgets the filtration.** For an exhaustive multiplicative family
-`M` of submodules of `B` with `1 ∈ M 1`, the scalar extension of `coeffSubalgebra M` along
-`R[X] → R[T;T⁻¹]` is the constant family `R[T;T⁻¹] ⊗[R] B`, via `toLaurentTensor`. -/
+/-- *Inverting the parameter forgets the filtration.* For an exhaustive multiplicative family
+{lean}`M` of submodules of {lean}`B` with {lean}`1 ∈ M 1`, the scalar extension of
+{lean}`coeffSubalgebra M` along {lean}`R[X] → R[T;T⁻¹]` is the constant family
+{lean}`R[T;T⁻¹] ⊗[R] B`, via {name}`toLaurentTensor`. -/
 noncomputable def baseChangeLaurentEquiv (hex : (⨆ n, M n) = ⊤) :
     letI := algebra M h1
     (R[T;T⁻¹] ⊗[R[X]] coeffSubalgebra M) ≃ₐ[R[T;T⁻¹]] R[T;T⁻¹] ⊗[R] B :=
   AlgEquiv.ofBijective _ (liftEquiv_laurentParamAlgHom_bijective M h1 hex)
 
-/-- The comparison multiplies the image of the second factor under `toLaurentTensor` by the
+/-- The comparison multiplies the image of the second factor under {name}`toLaurentTensor` by the
 first. -/
 @[simp]
 theorem baseChangeLaurentEquiv_tmul (hex : (⨆ n, M n) = ⊤) (f : R[T;T⁻¹])
@@ -154,7 +162,7 @@ theorem baseChangeLaurentEquiv_tmul (hex : (⨆ n, M n) = ⊤) (f : R[T;T⁻¹])
   rw [baseChangeLaurentEquiv, AlgEquiv.ofBijective_apply, AlgHom.liftEquiv_tmul,
     laurentParamAlgHom_apply]
 
-/-- The inverse comparison sends the image `toLaurentTensor p` to `1 ⊗ p`. -/
+/-- The inverse comparison sends the image {forward_lean}`toLaurentTensor p` to $`1 \otimes p`. -/
 @[simp]
 theorem baseChangeLaurentEquiv_symm_toLaurentTensor (hex : (⨆ n, M n) = ⊤)
     (p : coeffSubalgebra M) :
@@ -163,7 +171,8 @@ theorem baseChangeLaurentEquiv_symm_toLaurentTensor (hex : (⨆ n, M n) = ⊤)
   let := algebra M h1
   rw [AlgEquiv.symm_apply_eq, baseChangeLaurentEquiv_tmul, one_smul]
 
-/-- The inverse comparison sends `f ⊗ b`, for `b ∈ M n`, to `f T⁻ⁿ ⊗ b Xⁿ`. -/
+/-- The inverse comparison sends $`f \otimes b`, for {lean}`b ∈ M n`, to $`f T^{-n} \otimes b X^n`.
+-/
 theorem baseChangeLaurentEquiv_symm_tmul_of_mem (hex : (⨆ n, M n) = ⊤) (f : R[T;T⁻¹])
     {n : ℕ} {b : B} (hb : b ∈ M n) :
     letI := algebra M h1

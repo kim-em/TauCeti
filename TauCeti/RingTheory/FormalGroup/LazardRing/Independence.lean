@@ -11,38 +11,44 @@ public import TauCeti.RingTheory.FormalGroup.LazardRing.Hurewicz
 import Mathlib.Algebra.MvPolynomial.Coeff
 import Mathlib.RingTheory.AlgebraicIndependent.Basic
 import TauCeti.RingTheory.MvPolynomial.MonomialOrder
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # The generators of the Lazard ring are algebraically independent
 
-The generators `xₙ ∈ L₂ₙ` of the indecomposables of the Lazard ring `L`
-(`TauCeti.LazardRing.generator`) are algebraically independent over `ℤ`: the homomorphism
-`ℤ[x₁, x₂, …] → L` sending `xₙ` to the generator `xₙ` is injective. This is the integral
-independence half of Lazard's theorem that `L` is the polynomial ring `ℤ[x₁, x₂, …]`.
+The generators $`x_n \in L_{2n}` of the indecomposables of the Lazard ring $`L`
+({name}`TauCeti.LazardRing.generator`) are algebraically independent over $`\mathbb{Z}`: the
+homomorphism $`\mathbb{Z}[x_1, x_2, \ldots] \to L` sending $`x_n` to the generator $`x_n` is
+injective. This is the integral independence half of Lazard's theorem that $`L` is the polynomial
+ring $`\mathbb{Z}[x_1, x_2, \ldots]`.
 
-The proof maps `L` to `ℤ[b₁, b₂, …]` by the Hurewicz homomorphism `TauCeti.LazardRing.hurewicz`,
-which classifies the additive formal group law transported along the strict coordinate
-`X + ∑ bᵢ X^(i + 1)`. Giving `bᵢ` the degree `2i`, it is graded, and the image of `xₙ` has
-coefficient `d_{n+1} ≠ 0` at `bₙ` (`TauCeti.LazardRing.coeff_single_hurewicz_generator`).
+The proof maps $`L` to $`\mathbb{Z}[b_1, b_2, \ldots]` by the Hurewicz homomorphism
+{name}`TauCeti.LazardRing.hurewicz`, which classifies the additive formal group law transported
+along the strict coordinate $`X + \sum b_i X^{i + 1}`. Giving $`b_i` the degree $`2i`, it is graded,
+and the image of $`x_n` has coefficient $`d_{n+1} \ne 0` at $`b_n`
+({name}`TauCeti.LazardRing.coeff_single_hurewicz_generator`).
 
-A polynomial of degree `2n` is a combination of `bₙ` and of monomials in `b₁, …, bₙ₋₁`, so for the
-lexicographic order in which variables of larger index are more significant the leading monomial
-of the image of `xₙ` is `bₙ`. Polynomials with distinct leading variables are algebraically
-independent (`MonomialOrder.algebraicIndependent_of_degree_eq_single`), hence so are the images of
-the `xₙ`, and the `xₙ` themselves.
+A polynomial of degree $`2n` is a combination of $`b_n` and of monomials in $`b_1, \ldots, b_{n-1}`,
+so for the lexicographic order in which variables of larger index are more significant the leading
+monomial of the image of $`x_n` is $`b_n`. Polynomials with distinct leading variables are
+algebraically independent ({name}`MonomialOrder.algebraicIndependent_of_degree_eq_single`), hence so
+are the images of the $`x_n`, and the $`x_n` themselves.
 
 ## Main results
 
-* `TauCeti.LazardRing.algebraicIndependent_hurewicz_generator`: the images of the generators `xₙ`
-  under the Hurewicz homomorphism are algebraically independent over `ℤ`.
-* `TauCeti.LazardRing.algebraicIndependent_generator`: the generators `xₙ` of the Lazard ring are
-  algebraically independent over `ℤ`.
+* {forward}`TauCeti.LazardRing.algebraicIndependent_hurewicz_generator`: the images of the
+  generators $`x_n` under the Hurewicz homomorphism are algebraically independent over
+  $`\mathbb{Z}`.
+* {forward}`TauCeti.LazardRing.algebraicIndependent_generator`: the generators $`x_n` of the Lazard
+  ring are algebraically independent over $`\mathbb{Z}`.
 
 ## References
 
-* M. Lazard, *Sur les groupes de Lie formels à un paramètre*, Bull. Soc. Math. France 83 (1955).
-* J. F. Adams, *Stable Homotopy and Generalised Homology*, Part II, §7.
-* D. C. Ravenel, *Complex Cobordism and Stable Homotopy Groups of Spheres*, Appendix A2.1
+* M. Lazard, _Sur les groupes de Lie formels à un paramètre_, Bull. Soc. Math. France 83 (1955).
+* J. F. Adams, _Stable Homotopy and Generalised Homology_, Part II, §7.
+* D. C. Ravenel, _Complex Cobordism and Stable Homotopy Groups of Spheres_, Appendix A2.1
   (Lazard's theorem A2.1.8).
 -/
 
@@ -54,18 +60,19 @@ open Finsupp OrderDual
 
 namespace TauCeti.LazardRing
 
-/-- The Hurewicz homomorphism `L →+* ℤ[b₁, b₂, …]` with its variables indexed by `ℕ+ᵒᵈ`, so that
-the lexicographic monomial order makes the variables of larger index more significant. -/
+/-- The Hurewicz homomorphism from $`L` to $`\mathbb{Z}[b_1, b_2, \ldots]` with its variables
+indexed by {lean}`ℕ+ᵒᵈ`, so that the lexicographic monomial order makes the variables of larger
+index more significant. -/
 private abbrev ρ : LazardRing →+* MvPolynomial ℕ+ᵒᵈ ℤ :=
   (MvPolynomial.rename toDual).toRingHom.comp hurewicz
 
-/-- The degree `2i` of the variable `bᵢ`. -/
+/-- The degree $`2i` of the variable $`b_i`. -/
 private abbrev weight : ℕ+ᵒᵈ → ℕ := fun i ↦ 2 * ((ofDual i : ℕ+) : ℕ)
 
-/-! ### The leading monomial of `ρ(xₙ)` -/
+/-! ### The leading monomial of $`\rho(x_n)` -/
 
-/-- A monomial of degree `2n` is `bₙ` or lexicographically smaller than `bₙ`: it only involves
-the variables `bᵢ` with `i ≤ n`, and `bₙ` only as the monomial `bₙ` itself. -/
+/-- A monomial of degree $`2n` is $`b_n` or lexicographically smaller than $`b_n`: it only involves
+the variables $`b_i` with $`i \le n`, and $`b_n` only as the monomial $`b_n` itself. -/
 private theorem toLex_le_single_of_weight_eq {n : ℕ+} {d : ℕ+ᵒᵈ →₀ ℕ}
     (hd : Finsupp.weight weight d = 2 * n) : toLex d ≤ toLex (single (toDual n) 1) := by
   by_cases hn : d (toDual n) = 0
@@ -92,7 +99,7 @@ private theorem toLex_le_single_of_weight_eq {n : ℕ+} {d : ℕ+ᵒᵈ →₀ �
       omega
     rw [← sub_add_single_one_cancel hn, hsub, zero_add]
 
-/-- The leading monomial of `ρ(xₙ)` is `bₙ`. -/
+/-- The leading monomial of $`\rho(x_n)` is $`b_n`. -/
 private theorem degree_ρ_generator (n : ℕ+) :
     MonomialOrder.lex.degree (ρ (generator n)) = single (toDual n) 1 := by
   classical
@@ -116,8 +123,8 @@ private theorem degree_ρ_generator (n : ℕ+) :
     simp [weight]
   · exact MonomialOrder.lex.le_degree (MvPolynomial.mem_support_iff.2 hc)
 
-/-- The images `hurewicz xₙ ∈ ℤ[b₁, b₂, …]` of the generators of the Lazard ring are algebraically
-independent over `ℤ`. -/
+/-- The images $`\operatorname{hurewicz}(x_n) \in \mathbb{Z}[b_1, b_2, \ldots]` of the generators of
+the Lazard ring are algebraically independent over $`\mathbb{Z}`. -/
 theorem algebraicIndependent_hurewicz_generator :
     AlgebraicIndependent ℤ (hurewicz ∘ generator) := by
   have h : AlgebraicIndependent ℤ fun i : ℕ+ᵒᵈ ↦ ρ (generator (ofDual i)) :=
@@ -132,9 +139,10 @@ theorem algebraicIndependent_hurewicz_generator :
   rw [hcomp] at h'
   exact (algebraicIndependent_equiv ofDual).1 h'
 
-/-- **Lazard's theorem, integral independence**: the generators `xₙ ∈ L₂ₙ` of the Lazard ring are
-algebraically independent over `ℤ`, that is, the homomorphism `ℤ[x₁, x₂, …] → L` sending `xₙ` to
-`TauCeti.LazardRing.generator n` is injective. -/
+/-- *Lazard's theorem, integral independence*: the generators $`x_n \in L_{2n}` of the Lazard ring
+are algebraically independent over $`\mathbb{Z}`, that is, the homomorphism
+$`\mathbb{Z}[x_1, x_2, \ldots] \to L` sending $`x_n` to
+{forward_lean}`TauCeti.LazardRing.generator n` is injective. -/
 theorem algebraicIndependent_generator : AlgebraicIndependent ℤ generator :=
   algebraicIndependent_hurewicz_generator.of_comp hurewicz.toIntAlgHom
 

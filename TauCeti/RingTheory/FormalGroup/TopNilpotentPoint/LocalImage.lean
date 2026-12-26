@@ -8,12 +8,15 @@ module
 public import TauCeti.RingTheory.FormalGroup.TopNilpotentPoint.Hom
 public import TauCeti.RingTheory.PowerSeries.InverseFunction
 
+set_option doc.verso true
+
 /-!
 # Exact images of small formal neighbourhoods
 
-For a homomorphism `f : F → G` of integral formal groups over a complete discrete valuation
-ring, write `(f'(0)) = 𝔪 ^ e`. Evaluation of `f` maps the points with coordinate in `𝔪 ^ k`
-bijectively onto the points with coordinate in `𝔪 ^ (k + e)`, for `k > e`.
+For a homomorphism $`f : F \to G` of integral formal groups over a complete discrete valuation ring,
+write $`(f'(0)) = \mathfrak{m}^e`. Evaluation of $`f` maps the points with coordinate in
+$`\mathfrak{m}^k` bijectively onto the points with coordinate in $`\mathfrak{m}^{k + e}`, for
+$`k > e`.
 
 This supplies both the absence of a kernel on a sufficiently small neighbourhood and its
 exact image. These are the analytic inputs for computing local isogeny indices from the
@@ -21,8 +24,8 @@ linear coefficient, rather than only bounding those indices by the degree.
 
 ## References
 
-* J. Silverman, *The Arithmetic of Elliptic Curves*, IV.4 and IV.6.
-* E. F. Schaefer, *Class groups and Selmer groups*, J. Number Theory 56 (1996), Lemma 3.8.
+* J. Silverman, _The Arithmetic of Elliptic Curves_, IV.4 and IV.6.
+* E. F. Schaefer, _Class groups and Selmer groups_, J. Number Theory 56 (1996), Lemma 3.8.
 -/
 
 public section
@@ -34,8 +37,8 @@ variable {R : Type*} [CommRing R] [IsDomain R] [IsDiscreteValuationRing R]
   [IsTopologicalRing R] [IsLinearTopology R R]
   [Fact (IsAdic (IsLocalRing.maximalIdeal R))] {F G : FormalGroup R}
 
-/-- An integral formal-group homomorphism whose linear coefficient has valuation `e` maps
-the depth-`k` points bijectively onto the depth-`k + e` points whenever `e < k`. -/
+/-- An integral formal-group homomorphism whose linear coefficient has valuation {lean}`e` maps
+the depth-{lean}`k` points bijectively onto the depth-$`k + e` points whenever $`e < k`. -/
 theorem bijOn_toTopNilpotentPointHom_maximalIdeal_pow (f : FormalGroupHom F G) {e k : ℕ}
     (ha : Ideal.span {PowerSeries.coeff 1 f.toPowerSeries} = IsLocalRing.maximalIdeal R ^ e)
     (hek : e < k) :

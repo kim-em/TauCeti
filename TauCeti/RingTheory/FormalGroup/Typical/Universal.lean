@@ -9,51 +9,58 @@ public import TauCeti.RingTheory.FormalGroup.Hazewinkel.LeadingDifference
 public import TauCeti.RingTheory.FormalGroup.LeadingDifference
 public import TauCeti.RingTheory.FormalGroup.Typical.Lazard
 import TauCeti.RingTheory.FormalGroup.LazardRing.Polynomial
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
-# Hazewinkel's law is the universal `p`-typical formal group law
+# Hazewinkel's law is the universal $`p`-typical formal group law
 
-Let `p` be a prime. Hazewinkel's integral formal group law `F_v`
-(`TauCeti.hazewinkelIntegralFormalGroup p v`) over `ℤ[v₁, v₂, …]` is `p`-typical
-(`TauCeti.isPTypical_hazewinkelIntegralFormalGroup`). This file proves that it is the universal
-`p`-typical law over `ℤ_(p)`-algebras: if every prime `q ≠ p` is invertible in a commutative ring
-`R`, then every commutative `p`-typical formal group law over `R` is `F_v` for a unique family
-`v : ℕ+ → R` (`FormalGroup.IsPTypical.existsUnique_eq_hazewinkelIntegralFormalGroup`). Equivalently,
-commutative `p`-typical laws over `R` correspond bijectively to ring homomorphisms
-`ℤ[v₁, v₂, …] →+* R` (`TauCeti.hazewinkelLift`), which are the ring homomorphisms out of
-`V = ℤ_(p)[v₁, v₂, …]`. This is the universal property of the ring `V` in Hazewinkel's generators
-(Ravenel, Theorem A2.1.25).
+Let $`p` be a prime. Hazewinkel's integral formal group law $`F_v`
+({name}`TauCeti.hazewinkelIntegralFormalGroup` applied to $`p` and $`v`) over
+$`\mathbb{Z}[v_1, v_2, \ldots]` is $`p`-typical
+({name}`TauCeti.isPTypical_hazewinkelIntegralFormalGroup`). This file proves that it is the
+universal $`p`-typical law over $`\mathbb{Z}_p`-algebras: if every prime $`q \ne p` is invertible in
+a commutative ring $`R`, then every commutative $`p`-typical formal group law over $`R` is $`F_v`
+for a unique family $`v : \mathbb{N}+ \to R`
+({forward}`FormalGroup.IsPTypical.existsUnique_eq_hazewinkelIntegralFormalGroup`). Equivalently,
+commutative $`p`-typical laws over $`R` correspond bijectively to ring homomorphisms from
+$`\mathbb{Z}[v_1, v_2, \ldots]` to $`R` ({forward}`TauCeti.hazewinkelLift`), which are the ring
+homomorphisms out of $`V = \mathbb{Z}_p[v_1, v_2, \ldots]`. This is the universal property of the
+ring $`V` in Hazewinkel's generators (Ravenel, Theorem A2.1.25).
 
-Uniqueness holds over every commutative ring (`TauCeti.hazewinkelIntegralFormalGroup_injective`).
-Existence is proved first when `R` embeds in a `ℚ`-algebra `K`
-(`FormalGroup.IsPTypical.exists_eq_hazewinkelIntegralFormalGroup_of_injective`). Over `K` the law
-is Hazewinkel's for a unique `w : ℕ+ → K`, by the rational classification of `p`-typical laws
-(`FormalGroup.IsPTypical.existsUnique_eq_hazewinkelFormalGroup`), and `wₙ` lies in `R` by induction
-on `n`. If `w₁, …, w_(n - 1)` come from `u₁, …, u_(n - 1)` in `R`, the law agrees below degree `pⁿ`
-with `F_u` for `u = (u₁, …, u_(n - 1), 0, 0, …)`, so its degree-`pⁿ` difference from `F_u` is
-`c C_(pⁿ)` for some `c ∈ R` by Lazard's symmetric 2-cocycle lemma. Over `K` the same difference is
-`-wₙ C_(pⁿ)` (`TauCeti.homogeneousComponent_hazewinkelFormalGroup_sub`), so `wₙ` is the image of
-`-c`. For a general `ℤ_(p)`-algebra, the law is classified by a ring homomorphism out of the ring of
-Quillen's universal `p`-typical law (`TauCeti.LazardRing.typicalLocalizedLift`), a subring of a
-localization of the Lazard ring, which is a domain of characteristic zero and so embeds in its
-field of fractions.
+Uniqueness holds over every commutative ring
+({name}`TauCeti.hazewinkelIntegralFormalGroup_injective`). Existence is proved first when $`R`
+embeds in a $`\mathbb{Q}`-algebra $`K`
+({forward}`FormalGroup.IsPTypical.exists_eq_hazewinkelIntegralFormalGroup_of_injective`). Over $`K`
+the law is Hazewinkel's for a unique $`w : \mathbb{N}+ \to K`, by the rational classification of
+$`p`-typical laws ({name}`FormalGroup.IsPTypical.existsUnique_eq_hazewinkelFormalGroup`), and $`w_n`
+lies in $`R` by induction on $`n`. If $`w_1, \ldots, w_{n - 1}` come from $`u_1, \ldots, u_{n - 1}`
+in $`R`, the law agrees below degree $`p^n` with $`F_u` for
+$`u = (u_1, \ldots, u_{n - 1}, 0, 0, \ldots)`, so its degree-$`p^n` difference from $`F_u` is
+$`c C_{p^n}` for some $`c \in R` by Lazard's symmetric 2-cocycle lemma. Over $`K` the same
+difference is $`-w_n C_{p^n}` ({name}`TauCeti.homogeneousComponent_hazewinkelFormalGroup_sub`), so
+$`w_n` is the image of $`-c`. For a general $`\mathbb{Z}_p`-algebra, the law is classified by a ring
+homomorphism out of the ring of Quillen's universal $`p`-typical law
+({name}`TauCeti.LazardRing.typicalLocalizedLift`), a subring of a localization of the Lazard ring,
+which is a domain of characteristic zero and so embeds in its field of fractions.
 
 ## Main results
 
-* `FormalGroup.IsPTypical.exists_eq_hazewinkelIntegralFormalGroup_of_injective`: a `p`-typical law
-  over a ring embedding in a `ℚ`-algebra is Hazewinkel's.
-* `FormalGroup.IsPTypical.existsUnique_eq_hazewinkelIntegralFormalGroup`: over a ring in which
-  every prime `q ≠ p` is invertible, a `p`-typical law is `F_v` for a unique `v`.
-* `FormalGroup.isPTypical_iff_exists_eq_hazewinkelIntegralFormalGroup`: over such a ring, the
-  `p`-typical laws are exactly Hazewinkel's.
-* `TauCeti.hazewinkelLift`: the bijection between `p`-typical laws over such a ring `R` and ring
-  homomorphisms `ℤ[v₁, v₂, …] →+* R`.
+* {forward}`FormalGroup.IsPTypical.exists_eq_hazewinkelIntegralFormalGroup_of_injective`: a
+  $`p`-typical law over a ring embedding in a $`\mathbb{Q}`-algebra is Hazewinkel's.
+* {forward}`FormalGroup.IsPTypical.existsUnique_eq_hazewinkelIntegralFormalGroup`: over a ring in
+  which every prime $`q \ne p` is invertible, a $`p`-typical law is $`F_v` for a unique $`v`.
+* {forward}`FormalGroup.isPTypical_iff_exists_eq_hazewinkelIntegralFormalGroup`: over such a ring,
+  the $`p`-typical laws are exactly Hazewinkel's.
+* {forward}`TauCeti.hazewinkelLift`: the bijection between $`p`-typical laws over such a ring $`R`
+  and ring homomorphisms from $`\mathbb{Z}[v_1, v_2, \ldots]` to $`R`.
 
 ## References
 
-* D. C. Ravenel, *Complex Cobordism and Stable Homotopy Groups of Spheres* (1986),
+* D. C. Ravenel, _Complex Cobordism and Stable Homotopy Groups of Spheres_ (1986),
   Theorem A2.1.25.
-* [M. Hazewinkel, *Formal Groups and Applications*][hazewinkel1978], Chapter I, §§2–5, and
+* {cite "hazewinkel1978"}[M. Hazewinkel, _Formal Groups and Applications_], Chapter I, §§2–5, and
   Chapter III, §16.
 -/
 
@@ -67,8 +74,9 @@ namespace FormalGroup
 
 variable {R : Type*} [CommRing R] {p : ℕ} [hp : Fact p.Prime]
 
-/-- The inductive step: if a law over `R` becomes Hazewinkel's law `F_w` over a `ℚ`-algebra `K`
-containing `R`, and `w₁, …, w_(n - 1)` lie in `R`, then so does `wₙ`. -/
+/-- The inductive step: if a law over {lean}`R` becomes Hazewinkel's law $`F_w` over a
+$`\mathbb{Q}`-algebra {lean}`K` containing {lean}`R`, and $`w_1, \ldots, w_{n - 1}` lie in
+{lean}`R`, then so does $`w_n`. -/
 private theorem exists_eq_of_map_eq_hazewinkelFormalGroup {K : Type*} [CommRing K] [Algebra ℚ K]
     {ι : R →+* K} (hι : Function.Injective ι) {F : FormalGroup R} [F.IsComm] {w : ℕ+ → K}
     (hw : F.map ι = TauCeti.hazewinkelFormalGroup p w) {u : ℕ+ → R} (n : ℕ+)
@@ -116,9 +124,10 @@ private theorem exists_eq_of_map_eq_hazewinkelFormalGroup {K : Type*} [CommRing 
     (hp.out.two_le.trans (Nat.le_self_pow n.ne_zero p))] at h0
   exact ⟨-c, by rw [map_neg, neg_eq_iff_add_eq_zero, h0]⟩
 
-/-- **`p`-typical laws over a ring embedding in a `ℚ`-algebra are Hazewinkel's.** If `R` embeds in
-a `ℚ`-algebra, every commutative `p`-typical formal group law over `R` is
-`TauCeti.hazewinkelIntegralFormalGroup p v` for some `v : ℕ+ → R`. -/
+/-- *{lean}`p`-typical laws over a ring embedding in a $`\mathbb{Q}`-algebra are Hazewinkel's.* If
+{lean}`R` embeds in a $`\mathbb{Q}`-algebra, every commutative {lean}`p`-typical formal group law
+over {lean}`R` is {name}`TauCeti.hazewinkelIntegralFormalGroup` applied to $`p` and $`v` for some
+$`v : \mathbb{N}+ \to R`. -/
 theorem IsPTypical.exists_eq_hazewinkelIntegralFormalGroup_of_injective {K : Type*} [CommRing K]
     [Algebra ℚ K] {ι : R →+* K} (hι : Function.Injective ι) {F : FormalGroup R} [F.IsComm]
     (hF : F.IsPTypical p) : ∃ v : ℕ+ → R, F = TauCeti.hazewinkelIntegralFormalGroup p v := by
@@ -138,9 +147,10 @@ theorem IsPTypical.exists_eq_hazewinkelIntegralFormalGroup_of_injective {K : Typ
   funext n
   exact (hv n).symm
 
-/-- **`p`-typical laws over `ℤ_(p)`-algebras are Hazewinkel's.** If every prime `q ≠ p` is
-invertible in `R`, every commutative `p`-typical formal group law over `R` is
-`TauCeti.hazewinkelIntegralFormalGroup p v` for some `v : ℕ+ → R`. -/
+/-- *{lean}`p`-typical laws over $`\mathbb{Z}_p`-algebras are Hazewinkel's.* If every prime
+$`q \ne p` is invertible in {lean}`R`, every commutative {lean}`p`-typical formal group law over
+{lean}`R` is {name}`TauCeti.hazewinkelIntegralFormalGroup` applied to $`p` and $`v` for some
+$`v : \mathbb{N}+ \to R`. -/
 theorem IsPTypical.exists_eq_hazewinkelIntegralFormalGroup
     (hunit : ∀ q : ℕ, q.Prime → q ≠ p → IsUnit (q : R)) {F : FormalGroup R} [F.IsComm]
     (hF : F.IsPTypical p) : ∃ v : ℕ+ → R, F = TauCeti.hazewinkelIntegralFormalGroup p v := by
@@ -167,17 +177,20 @@ theorem IsPTypical.exists_eq_hazewinkelIntegralFormalGroup
   rw [← TauCeti.map_hazewinkelIntegralFormalGroup, ← hv,
     TauCeti.LazardRing.map_typicalLocalizedLift]
 
-/-- **Hazewinkel's law is the universal `p`-typical law over `ℤ_(p)`-algebras.** If every prime
-`q ≠ p` is invertible in `R`, every commutative `p`-typical formal group law over `R` is
-`TauCeti.hazewinkelIntegralFormalGroup p v` for a unique `v : ℕ+ → R`. -/
+/-- *Hazewinkel's law is the universal {lean}`p`-typical law over $`\mathbb{Z}_p`-algebras.* If
+every prime $`q \ne p` is invertible in {lean}`R`, every commutative {lean}`p`-typical formal group
+law over {lean}`R` is {name}`TauCeti.hazewinkelIntegralFormalGroup` applied to $`p` and $`v` for a
+unique $`v : \mathbb{N}+ \to R`. -/
 theorem IsPTypical.existsUnique_eq_hazewinkelIntegralFormalGroup
     (hunit : ∀ q : ℕ, q.Prime → q ≠ p → IsUnit (q : R)) {F : FormalGroup R} [F.IsComm]
     (hF : F.IsPTypical p) : ∃! v : ℕ+ → R, F = TauCeti.hazewinkelIntegralFormalGroup p v :=
   let ⟨v, hv⟩ := hF.exists_eq_hazewinkelIntegralFormalGroup hunit
   ⟨v, hv, fun _ hw ↦ TauCeti.hazewinkelIntegralFormalGroup_injective p (hw.symm.trans hv)⟩
 
-/-- If every prime `q ≠ p` is invertible in `R`, the commutative `p`-typical formal group laws over
-`R` are exactly Hazewinkel's laws `TauCeti.hazewinkelIntegralFormalGroup p v`. -/
+/-- If every prime $`q \ne p` is invertible in {lean}`R`, the commutative {lean}`p`-typical formal
+group laws over {lean}`R` are exactly Hazewinkel's laws
+{name}`TauCeti.hazewinkelIntegralFormalGroup` applied to $`p` and $`v`.
+-/
 theorem isPTypical_iff_exists_eq_hazewinkelIntegralFormalGroup
     (hunit : ∀ q : ℕ, q.Prime → q ≠ p → IsUnit (q : R)) (F : FormalGroup R) [F.IsComm] :
     F.IsPTypical p ↔ ∃ v : ℕ+ → R, F = TauCeti.hazewinkelIntegralFormalGroup p v :=
@@ -192,10 +205,11 @@ namespace TauCeti
 variable {R : Type*} [CommRing R] (p : ℕ) [Fact p.Prime]
   (hunit : ∀ q : ℕ, q.Prime → q ≠ p → IsUnit (q : R))
 
-/-- **Universal property of `ℤ[v₁, v₂, …]` for `p`-typical laws.** If every prime `q ≠ p` is
-invertible in `R`, commutative `p`-typical formal group laws over `R` correspond bijectively to ring
-homomorphisms `ℤ[v₁, v₂, …] →+* R`, the inverse sending `f` to the base change of
-`universalHazewinkelIntegralFormalGroup p` along `f`. -/
+/-- *Universal property of $`\mathbb{Z}[v_1, v_2, \ldots]` for {lean}`p`-typical laws.* If every
+prime $`q \ne p` is invertible in {lean}`R`, commutative {lean}`p`-typical formal group laws over
+{lean}`R` correspond bijectively to ring homomorphisms from $`\mathbb{Z}[v_1, v_2, \ldots]` to $`R`,
+the inverse sending $`f` to the base change of {lean}`universalHazewinkelIntegralFormalGroup p`
+along $`f`. -/
 def hazewinkelLift :
     {F : FormalGroup R // ∃ (_ : F.IsComm), F.IsPTypical p} ≃ (MvPolynomial ℕ+ ℤ →+* R) :=
   (Equiv.ofBijective
@@ -211,21 +225,23 @@ def hazewinkelLift :
       exact ⟨MvPolynomial.eval₂Hom (Int.castRingHom R) v,
         Subtype.ext ((hazewinkelIntegralFormalGroup_def p v).symm.trans hv.symm)⟩⟩).symm
 
-/-- The `p`-typical law classified by `f` is Hazewinkel's law at the images `f(vᵢ)` of the
-generators, the base change of `universalHazewinkelIntegralFormalGroup p` along `f`. -/
+/-- The {lean}`p`-typical law classified by {lean}`f` is Hazewinkel's law at the images $`f(v_i)` of
+the generators, the base change of {lean}`universalHazewinkelIntegralFormalGroup p` along {lean}`f`.
+-/
 @[simp]
 theorem coe_hazewinkelLift_symm (f : MvPolynomial ℕ+ ℤ →+* R) :
     ((hazewinkelLift p hunit).symm f).val = hazewinkelIntegralFormalGroup p (f ∘ MvPolynomial.X) :=
   map_universalHazewinkelIntegralFormalGroup p f
 
-/-- Hazewinkel's law at the images of the generators under the classifying map of `F` is `F`. -/
+/-- Hazewinkel's law at the images of the generators under the classifying map of {lean}`F` is
+{lean}`F`. -/
 @[simp]
 theorem hazewinkelIntegralFormalGroup_hazewinkelLift_comp_X
     (F : {F : FormalGroup R // ∃ (_ : F.IsComm), F.IsPTypical p}) :
     hazewinkelIntegralFormalGroup p (hazewinkelLift p hunit F ∘ MvPolynomial.X) = F.val := by
   rw [← coe_hazewinkelLift_symm p hunit, Equiv.symm_apply_apply]
 
-/-- Hazewinkel's law at `v` is classified by evaluation at `v`. -/
+/-- Hazewinkel's law at {lean}`v` is classified by evaluation at {lean}`v`. -/
 @[simp]
 theorem hazewinkelLift_hazewinkelIntegralFormalGroup (v : ℕ+ → R) :
     hazewinkelLift p hunit ⟨hazewinkelIntegralFormalGroup p v, inferInstance,

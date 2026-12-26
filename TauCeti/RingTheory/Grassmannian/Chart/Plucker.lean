@@ -9,47 +9,57 @@ public import TauCeti.RingTheory.Grassmannian.Chart.Basic
 public import TauCeti.RingTheory.Grassmannian.Plucker
 
 import TauCeti.LinearAlgebra.Determinant.Basic
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # The Plücker map on the standard charts
 
-Let `M` be a module over a commutative ring `R`, `k` a natural number and `x : Fin k → M`. This file
-describes the Plücker map `G(k, M) → G(1, ⋀ᵏ M)` (`Module.Grassmannian.pluckerBaseChange`) on the
-standard charts: it sends the chart at `x` into the chart at the wedge `x₁ ∧ ⋯ ∧ xₖ`, through an
-explicit map of coordinate rings.
+Let $`M` be a module over a commutative ring $`R`, $`k` a natural number and
+$`x : \operatorname{Fin}(k) \to M`. This file describes the Plücker map
+$`G(k, M) \to G(1, \bigwedge^k M)` ({name}`Module.Grassmannian.pluckerBaseChange`) on the standard
+charts: it sends the chart at $`x` into the chart at the wedge $`x_1 \land \cdots \land x_k`,
+through an explicit map of coordinate rings.
 
-Write `C_x` for `Module.Grassmannian.ChartAlgebra R x` and `u_x : M → C_x^k` for its universal point
-(`Module.Grassmannian.ChartAlgebra.universalLinearMap`). The **Plücker form**
-`Module.Grassmannian.ChartAlgebra.pluckerForm R x : ⋀ᵏ M → C_x` sends `m₁ ∧ ⋯ ∧ mₖ` to the
-determinant of the matrix with rows `u_x(m₁), …, u_x(mₖ)`
-(`Module.Grassmannian.ChartAlgebra.pluckerForm_ιMulti`); it takes the value `1` at
-`x₁ ∧ ⋯ ∧ xₖ`, so it classifies an `R`-algebra map
-`Module.Grassmannian.ChartAlgebra.pluckerChartHom R x : C_{x₁ ∧ ⋯ ∧ xₖ} → C_x`.
+Write $`C_x` for {name}`Module.Grassmannian.ChartAlgebra` applied to $`R` and $`x`, and
+$`u_x : M \to C_x^k` for its universal point
+({name}`Module.Grassmannian.ChartAlgebra.universalLinearMap`). The *Plücker form*
+{forward}`Module.Grassmannian.ChartAlgebra.pluckerForm` applied to $`R` and $`x`, a map
+$`\bigwedge^k M \to C_x`, sends $`m_1 \land \cdots \land m_k` to the determinant of the matrix with
+rows $`u_x(m_1), \ldots, u_x(m_k)`
+({forward}`Module.Grassmannian.ChartAlgebra.pluckerForm_ιMulti`); it takes the value $`1` at
+$`x_1 \land \cdots \land x_k`, so it classifies an $`R`-algebra map
+{forward}`Module.Grassmannian.ChartAlgebra.pluckerChartHom` applied to $`R` and $`x`, from
+$`C_{x_1 \land \cdots \land x_k}` to $`C_x`.
 
 ## Main definitions
 
-* `Module.Grassmannian.ChartAlgebra.pluckerForm R x`: the Plücker form `⋀ᵏ M → C_x`.
-* `Module.Grassmannian.ChartAlgebra.pluckerChartHom R x`: the Plücker map on charts
-  `C_{x₁ ∧ ⋯ ∧ xₖ} → C_x`.
+* {forward}`Module.Grassmannian.ChartAlgebra.pluckerForm` applied to $`R` and $`x`: the Plücker form
+  $`\bigwedge^k M \to C_x`.
+* {forward}`Module.Grassmannian.ChartAlgebra.pluckerChartHom` applied to $`R` and $`x`: the Plücker
+  map on charts $`C_{x_1 \land \cdots \land x_k} \to C_x`.
 
 ## Main results
 
-* `Module.Grassmannian.ChartAlgebra.pluckerForm_update`: the coordinate `u_x(m)ᵢ` is the Plücker
-  form of `x` with `xᵢ` replaced by `m`.
-* `Module.Grassmannian.ChartAlgebra.pluckerChartHom_surjective`: the Plücker map on charts is
-  surjective.
-* `Module.Grassmannian.pluckerBaseChange_chartHomEquiv_id`: the Plücker point of the universal
-  point of the chart at `x` is the point classified by `pluckerChartHom R x`.
-* `Module.Grassmannian.pluckerBaseChange_mem_chart_iff`: over a field, the Plücker point of `N`
-  lies in the chart at `x₁ ∧ ⋯ ∧ xₖ` exactly when `N` lies in the chart at `x`.
+* {forward}`Module.Grassmannian.ChartAlgebra.pluckerForm_update`: the coordinate $`u_x(m)_i` is the
+  Plücker form of $`x` with $`x_i` replaced by $`m`.
+* {forward}`Module.Grassmannian.ChartAlgebra.pluckerChartHom_surjective`: the Plücker map on charts
+  is surjective.
+* {forward}`Module.Grassmannian.pluckerBaseChange_chartHomEquiv_id`: the Plücker point of the
+  universal point of the chart at $`x` is the point classified by
+  {forward}`Module.Grassmannian.ChartAlgebra.pluckerChartHom` applied to $`R` and $`x`.
+* {forward}`Module.Grassmannian.pluckerBaseChange_mem_chart_iff`: over a field, the Plücker point of
+  $`N` lies in the chart at $`x_1 \land \cdots \land x_k` exactly when $`N` lies in the chart at
+  $`x`.
 
 ## References
 
-* A. Grothendieck, J. Dieudonné, *Éléments de géométrie algébrique I* (Springer, 1971), 9.7, for
+* A. Grothendieck, J. Dieudonné, _Éléments de géométrie algébrique I_ (Springer, 1971), 9.7, for
   the Grassmannian and its Plücker embedding.
 * [The Stacks Project, Tag 089R](https://stacks.math.columbia.edu/tag/089R), for the Grassmannian
   functor.
-* U. Görtz, T. Wedhorn, *Algebraic Geometry I* (Vieweg+Teubner, 2010), Chapter 8, for the
+* U. Görtz, T. Wedhorn, _Algebraic Geometry I_ (Vieweg+Teubner, 2010), Chapter 8, for the
   standard charts of the Grassmannian and the Plücker embedding.
 -/
 
@@ -65,9 +75,9 @@ variable (R : Type u) [CommRing R] {M : Type v} [AddCommGroup M] [Module R M] {k
 
 namespace ChartAlgebra
 
-/-- **The Plücker form** of the chart at `x`: the linear map `⋀ᵏ M → C_x` sending
-`m₁ ∧ ⋯ ∧ mₖ` to the determinant of the matrix with rows `u_x(m₁), …, u_x(mₖ)`, where `u_x` is the
-universal point of the chart. -/
+/-- *The Plücker form* of the chart at {lean}`x`: the linear map $`\bigwedge^k M \to C_x` sending
+$`m_1 \land \cdots \land m_k` to the determinant of the matrix with rows
+$`u_x(m_1), \ldots, u_x(m_k)`, where $`u_x` is the universal point of the chart. -/
 noncomputable def pluckerForm (x : Fin k → M) : ⋀[R]^k M →ₗ[R] ChartAlgebra R x :=
   exteriorPower.alternatingMapLinearEquiv
     { toMultilinearMap :=
@@ -77,14 +87,16 @@ noncomputable def pluckerForm (x : Fin k → M) : ⋀[R]^k M →ₗ[R] ChartAlge
         Matrix.detRowAlternating.map_eq_zero_of_eq (fun l ↦ universalLinearMap R x (v l))
           (by simp [hv]) hij }
 
-/-- The Plücker form of `m₁ ∧ ⋯ ∧ mₖ` is the determinant of the matrix with rows `u_x(mⱼ)`. -/
+/-- The Plücker form of $`m_1 \land \cdots \land m_k` is the determinant of the matrix with rows
+$`u_x(m_j)`. -/
 theorem pluckerForm_ιMulti (x m : Fin k → M) :
     pluckerForm R x (exteriorPower.ιMulti R k m) =
       (Matrix.of fun j i ↦ universalLinearMap R x (m j) i).det := by
   rw [pluckerForm, exteriorPower.alternatingMapLinearEquiv_apply_ιMulti]
   exact Matrix.detRowAlternating_apply fun j ↦ universalLinearMap R x (m j)
 
-/-- The Plücker form of the chart at `x` takes the value `1` at `x₁ ∧ ⋯ ∧ xₖ`. -/
+/-- The Plücker form of the chart at {lean}`x` takes the value $`1` at
+$`x_1 \land \cdots \land x_k`. -/
 @[simp]
 theorem pluckerForm_self (x : Fin k → M) :
     pluckerForm R x (exteriorPower.ιMulti R k x) = 1 := by
@@ -93,9 +105,9 @@ theorem pluckerForm_self (x : Fin k → M) :
   ext j i
   simp [Matrix.one_apply, Pi.single_apply, eq_comm]
 
-/-- **The Plücker map on charts**: the `R`-algebra map from the coordinate ring of the chart of
-`G(1, ⋀ᵏ M)` at `x₁ ∧ ⋯ ∧ xₖ` to the coordinate ring of the chart of `G(k, M)` at `x` classified by
-the Plücker form. -/
+/-- *The Plücker map on charts*: the {lean}`R`-algebra map from the coordinate ring of the chart of
+$`G(1, \bigwedge^k M)` at $`x_1 \land \cdots \land x_k` to the coordinate ring of the chart of
+$`G(k, M)` at {lean}`x` classified by the Plücker form. -/
 noncomputable def pluckerChartHom (x : Fin k → M) :
     ChartAlgebra R (fun _ : Fin 1 ↦ exteriorPower.ιMulti R k x) →ₐ[R] ChartAlgebra R x :=
   (homEquiv R _).symm ⟨LinearMap.pi fun _ ↦ pluckerForm R x, fun i ↦ by
@@ -103,7 +115,7 @@ noncomputable def pluckerChartHom (x : Fin k → M) :
     rw [Subsingleton.elim i 0, Subsingleton.elim j 0]
     simp⟩
 
-/-- `pluckerChartHom R x` sends the universal linear form of the rank-one chart to the Plücker
+/-- {lean}`pluckerChartHom R x` sends the universal linear form of the rank-one chart to the Plücker
 form. -/
 @[simp]
 theorem pluckerChartHom_universalLinearMap (x : Fin k → M) (w : ⋀[R]^k M) (j : Fin 1) :
@@ -111,8 +123,8 @@ theorem pluckerChartHom_universalLinearMap (x : Fin k → M) (w : ⋀[R]^k M) (j
       pluckerForm R x w := by
   simp [pluckerChartHom]
 
-/-- **Coordinates are Plücker coordinates.** The coordinate `u_x(m)ᵢ` of the chart at `x` is the
-Plücker form of `x` with `xᵢ` replaced by `m`. -/
+/-- *Coordinates are Plücker coordinates.* The coordinate $`u_x(m)_i` of the chart at {lean}`x` is
+the Plücker form of {lean}`x` with $`x_i` replaced by {lean}`m`. -/
 @[simp]
 theorem pluckerForm_update (x : Fin k → M) (i : Fin k) (m : M) :
     pluckerForm R x (exteriorPower.ιMulti R k (Function.update x i m)) =
@@ -133,8 +145,8 @@ theorem pluckerForm_update (x : Fin k → M) (i : Fin k) (m : M) :
   rw [hsum, Matrix.det_one, smul_eq_mul, mul_one] at this
   rw [pluckerForm_ιMulti, hrow, this]
 
-/-- **The Plücker map on charts is surjective**: every coordinate `u_x(m)ᵢ` is a Plücker
-coordinate (`Module.Grassmannian.ChartAlgebra.pluckerForm_update`). -/
+/-- *The Plücker map on charts is surjective*: every coordinate $`u_x(m)_i` is a Plücker
+coordinate ({name}`Module.Grassmannian.ChartAlgebra.pluckerForm_update`). -/
 theorem pluckerChartHom_surjective (x : Fin k → M) :
     Function.Surjective (pluckerChartHom R x) :=
   surjective_of_forall_mem_range R x fun m i ↦
@@ -145,8 +157,8 @@ end ChartAlgebra
 
 open ChartAlgebra
 
-/-- The base change to `C_x` of the Plücker form, read on `⋀ᵏ (C_x ⊗ M)`, is the determinant of the
-universal surjection `C_x ⊗ M → C_x^k`. -/
+/-- The base change to $`C_x` of the Plücker form, read on $`\bigwedge^k (C_x \otimes M)`, is the
+determinant of the universal surjection $`C_x \otimes M \to C_x^k`. -/
 private theorem liftBaseChange_pluckerChartHom_comp_baseChangeEquiv_symm (x : Fin k → M) :
     ((pluckerChartHom R x).toLinearMap.compLeft (Fin 1) ∘ₗ
         universalLinearMap R (fun _ : Fin 1 ↦ exteriorPower.ιMulti R k x)).liftBaseChange
@@ -173,9 +185,9 @@ private theorem liftBaseChange_pluckerChartHom_comp_baseChangeEquiv_symm (x : Fi
   simp [hA, hid, pluckerForm_ιMulti, exteriorPower.alternatingMapLinearEquiv_apply_ιMulti,
     Matrix.detRowAlternating_apply, Function.comp_def]
 
-/-- **The Plücker map on the universal point of a chart.** The Plücker point of the universal point
-of the chart of `G(k, M)` at `x` is the point of the chart of `G(1, ⋀ᵏ M)` at `x₁ ∧ ⋯ ∧ xₖ`
-classified by `pluckerChartHom R x`. -/
+/-- *The Plücker map on the universal point of a chart.* The Plücker point of the universal point of
+the chart of $`G(k, M)` at {lean}`x` is the point of the chart of $`G(1, \bigwedge^k M)` at
+$`x_1 \land \cdots \land x_k` classified by {lean}`pluckerChartHom R x`. -/
 theorem pluckerBaseChange_chartHomEquiv_id (x : Fin k → M) :
     pluckerBaseChange (chartHomEquiv R x (ChartAlgebra R x) (AlgHom.id R _)).val =
       (chartHomEquiv R (fun _ : Fin 1 ↦ exteriorPower.ιMulti R k x) (ChartAlgebra R x)
@@ -216,10 +228,11 @@ namespace Module.Grassmannian
 variable {R : Type u} [CommRing R] {M : Type v} [AddCommGroup M] [Module R M] {k : ℕ}
   {K : Type*} [Field K] [Algebra R K]
 
-/-- **The Plücker point and the charts, over a field.** For a point `N` of `G(k, K ⊗[R] M; K)` over
-a field `K` and `x : Fin k → M`, the Plücker point of `N` lies in the chart of `G(1, ⋀ᵏ M)` at the
-wedge `x₁ ∧ ⋯ ∧ xₖ` exactly when `N` lies in the chart at `x`: the images of the `xᵢ` span the
-quotient exactly when their wedge spans its top exterior power. -/
+/-- *The Plücker point and the charts, over a field.* For a point {lean}`N` of
+{lean}`G(k, K ⊗[R] M; K)` over a field {lean}`K` and {lean}`x : Fin k → M`, the Plücker point of
+{lean}`N` lies in the chart of $`G(1, \bigwedge^k M)` at the wedge $`x_1 \land \cdots \land x_k`
+exactly when {lean}`N` lies in the chart at {lean}`x`: the images of the $`x_i` span the quotient
+exactly when their wedge spans its top exterior power. -/
 theorem pluckerBaseChange_mem_chart_iff (N : G(k, K ⊗[R] M; K)) (x : Fin k → M) :
     pluckerBaseChange N ∈
         chart K (fun _ : Fin 1 ↦ (1 : K) ⊗ₜ[R] _root_.exteriorPower.ιMulti R k x) ↔

@@ -10,37 +10,44 @@ public import Mathlib.RingTheory.GradedAlgebra.Basic
 public import Mathlib.RingTheory.GradedAlgebra.RingHom
 public import TauCeti.Algebra.Module.GradedModule.Coarsen
 import TauCeti.Data.ZMod.IntUnitsPower
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Coarsening the grading of a graded algebra
 
-If `𝒜 : ι → Submodule R A` grades an `R`-algebra `A` and `f : ι →+ κ` is an additive
-homomorphism of index monoids, the coarsened family `TauCeti.coarsenGrading 𝒜 f`, whose
-degree-`k` piece is the sum of the pieces `𝒜 i` with `f i = k`, again grades `A`.  In particular
-an integer-graded algebra is a `ZMod 2`-graded (super) algebra through its parity grading
-`TauCeti.parityGrading 𝒜`.
+If $`\mathcal{A} : \iota \to \operatorname{Submodule}(R, A)` grades an $`R`-algebra $`A` and $`f`,
+an additive homomorphism from $`\iota` to $`\kappa`, is an additive homomorphism of index monoids,
+the coarsened family $`\operatorname{coarsenGrading}(\mathcal{A}, f)`, whose degree-$`k` piece is
+the sum of the pieces $`\mathcal{A} i` with $`f(i) = k`, again grades $`A`. In particular an
+integer-graded algebra is a {lean}`ZMod 2`-graded (super) algebra through its parity grading
+$`\operatorname{parityGrading}(\mathcal{A})`.
 
-Graded commutativity with Koszul signs `(-1) ^ (p * q)` and the graded Leibniz rule with signs
-`(-1) ^ p` both pass to any coarsening along any function `f : ι → κ` that preserves `(-1) ^ ·`.
-In particular, integer graded commutativity and signed derivations pass to the parity grading, with
-the signs `(-1) ^ (i * j)` and `(-1) ^ i` for parities `i j : ZMod 2`, written with Mathlib's power
-of a unit of `ℤ` by an element of `ZMod 2`.
+Graded commutativity with Koszul signs $`(-1)^{p \cdot q}` and the graded Leibniz rule with signs
+$`(-1)^p` both pass to any coarsening along any function $`f : \iota \to \kappa` that preserves
+$`(-1)^{\cdot}`. In particular, integer graded commutativity and signed derivations pass to the
+parity grading, with the signs $`(-1)^{i \cdot j}` and $`(-1)^i` for parities $`i`, $`j` in
+{lean}`ZMod 2`, written with Mathlib's power of a unit of $`\mathbb{Z}` by an element of
+{lean}`ZMod 2`.
 
 ## Main results
 
-* `TauCeti.coarsenGrading_mul_le`: the product of coarsened pieces of degrees `k` and `l` lies in
-  the coarsened piece of degree `k + l`.
-* The instances `SetLike.GradedMul (coarsenGrading 𝒜 f)`, over a nonunital algebra,
-  `SetLike.GradedMonoid (coarsenGrading 𝒜 f)` and `GradedAlgebra (coarsenGrading 𝒜 f)`, which
-  apply in particular to `parityGrading 𝒜`.
-* `GradedRingHom.coarsenGrading`: a graded ring homomorphism is graded for the coarsened
+* {forward}`TauCeti.coarsenGrading_mul_le`: the product of coarsened pieces of degrees $`k` and $`l`
+  lies in the coarsened piece of degree $`k + l`.
+* The instances {name}`SetLike.GradedMul` of {forward_lean (ns := TauCeti)}`coarsenGrading 𝒜 f`,
+  over a nonunital algebra, {name}`SetLike.GradedMonoid` of
+  {forward_lean (ns := TauCeti)}`coarsenGrading 𝒜 f` and {name}`GradedAlgebra` of
+  {forward_lean (ns := TauCeti)}`coarsenGrading 𝒜 f`, which apply in particular to
+  $`\operatorname{parityGrading}(\mathcal{A})`.
+* {forward}`GradedRingHom.coarsenGrading`: a graded ring homomorphism is graded for the coarsened
   gradings.
-* `TauCeti.mul_eq_uzpow_smul_mul_of_mem_coarsenGrading` and
-  `TauCeti.mul_eq_uzpow_smul_mul_of_mem_parityGrading`: Koszul graded commutativity passes to
+* {forward}`TauCeti.mul_eq_uzpow_smul_mul_of_mem_coarsenGrading` and
+  {forward}`TauCeti.mul_eq_uzpow_smul_mul_of_mem_parityGrading`: Koszul graded commutativity passes
+  to sign-preserving coarsenings, and in particular from integer degree to parity.
+* {forward}`TauCeti.leibniz_coarsenGrading_of_leibniz` and
+  {forward}`TauCeti.leibniz_parityGrading_of_leibniz`: the graded Leibniz rule passes to
   sign-preserving coarsenings, and in particular from integer degree to parity.
-* `TauCeti.leibniz_coarsenGrading_of_leibniz` and `TauCeti.leibniz_parityGrading_of_leibniz`:
-  the graded Leibniz rule passes to sign-preserving coarsenings, and in particular from integer
-  degree to parity.
 -/
 
 public section
@@ -71,8 +78,8 @@ instance [SetLike.GradedMul 𝒜] (f : F) : SetLike.GradedMul (coarsenGrading �
 
 end GradedMul
 
-/-- The product of the coarsened pieces of degrees `k` and `l` of a graded multiplication lies
-in the coarsened piece of degree `k + l`. -/
+/-- The product of the coarsened pieces of degrees {lean}`k` and {lean}`l` of a graded
+multiplication lies in the coarsened piece of degree $`k + l`. -/
 theorem coarsenGrading_mul_le {R : Type uR} {A : Type uA} {ι : Type uι} {κ : Type uκ} {F : Type*}
     [Semiring R] [Semiring A] [Module R A] [IsScalarTower R A A] [Add ι] [Add κ]
     [FunLike F ι κ] [AddHomClass F ι κ] (𝒜 : ι → Submodule R A) [SetLike.GradedMul 𝒜] (f : F)
@@ -116,10 +123,10 @@ variable {R : Type uR} {A : Type uA} {ι : Type uι} {κ : Type uκ}
   [CommSemiring ι] [Module ι (Additive ℤˣ)] [CommSemiring κ] [Module κ (Additive ℤˣ)]
   {𝒜 : ι → Submodule R A}
 
-/-- **Koszul graded commutativity passes to any sign-preserving coarsening.** If homogeneous
-elements of degrees `p` and `q` commute up to the Koszul sign `(-1) ^ (p * q)` and `f : ι → κ`
-preserves `(-1) ^ ·`, then elements of coarsened degrees `i` and `j` commute up to
-`(-1) ^ (i * j)`. -/
+/-- *Koszul graded commutativity passes to any sign-preserving coarsening.* If homogeneous elements
+of degrees $`p` and $`q` commute up to the Koszul sign $`(-1)^{p \cdot q}` and
+$`f : \iota \to \kappa` preserves $`(-1)^{\cdot}`, then elements of coarsened degrees {lean}`i` and
+{lean}`j` commute up to $`(-1)^{i \cdot j}`. -/
 theorem mul_eq_uzpow_smul_mul_of_mem_coarsenGrading {f : ι → κ}
     (hf : ∀ p : ι, (-1 : ℤˣ) ^ f p = (-1 : ℤˣ) ^ p)
     (hcomm : ∀ {p q : ι} {a b : A}, a ∈ 𝒜 p → b ∈ 𝒜 q →
@@ -133,10 +140,10 @@ theorem mul_eq_uzpow_smul_mul_of_mem_coarsenGrading {f : ι → κ}
     (fun q hq b hb ↦ ?_) (by simp) fun x y hx hy ↦ by rw [mul_add, add_mul, hx, hy, smul_add]
   rw [hcomm ha hb, ← hp, ← hq, uzpow_mul_eq_of_forall_uzpow_eq hf]
 
-/-- **The graded Leibniz rule passes to any sign-preserving coarsening.** If `d` satisfies the
-graded Leibniz rule with the sign `(-1) ^ p` on a left factor of degree `p` and `f : ι → κ`
-preserves `(-1) ^ ·`, then `d` satisfies the graded Leibniz rule with the sign `(-1) ^ i` on a
-left factor in the coarsened piece of degree `i`. -/
+/-- *The graded Leibniz rule passes to any sign-preserving coarsening.* If {lean}`d` satisfies the
+graded Leibniz rule with the sign $`(-1)^p` on a left factor of degree $`p` and
+$`f : \iota \to \kappa` preserves $`(-1)^{\cdot}`, then {lean}`d` satisfies the graded Leibniz rule
+with the sign $`(-1)^i` on a left factor in the coarsened piece of degree {lean}`i`. -/
 theorem leibniz_coarsenGrading_of_leibniz {d : A →ₗ[R] A} {f : ι → κ}
     (hf : ∀ p : ι, (-1 : ℤˣ) ^ f p = (-1 : ℤˣ) ^ p)
     (hl : ∀ {p : ι} {a : A}, a ∈ 𝒜 p → ∀ b : A,
@@ -158,9 +165,9 @@ section ParityComm
 variable {R : Type uR} {A : Type uA} [Semiring R] [NonUnitalNonAssocRing A] [Module R A]
   {𝒜 : ℤ → Submodule R A}
 
-/-- **Integer graded commutativity implies parity graded commutativity.** If homogeneous
-elements of degrees `p` and `q` commute up to the Koszul sign `(-1) ^ (p * q)`, then elements of
-parities `i` and `j` commute up to the sign `(-1) ^ (i * j)`. -/
+/-- *Integer graded commutativity implies parity graded commutativity.* If homogeneous elements of
+degrees $`p` and $`q` commute up to the Koszul sign $`(-1)^{p \cdot q}`, then elements of parities
+{lean}`i` and {lean}`j` commute up to the sign $`(-1)^{i \cdot j}`. -/
 theorem mul_eq_uzpow_smul_mul_of_mem_parityGrading
     (hcomm : ∀ {p q : ℤ} {a b : A}, a ∈ 𝒜 p → b ∈ 𝒜 q → a * b = (p * q).negOnePow • (b * a))
     {i j : ZMod 2} {a b : A} (ha : a ∈ parityGrading 𝒜 i) (hb : b ∈ parityGrading 𝒜 j) :
@@ -168,9 +175,9 @@ theorem mul_eq_uzpow_smul_mul_of_mem_parityGrading
   mul_eq_uzpow_smul_mul_of_mem_coarsenGrading (f := Int.castAddHom (ZMod 2))
     (fun p ↦ by rw [Int.coe_castAddHom]; exact uzpow_intCast (-1) p) hcomm ha hb
 
-/-- **The integer Leibniz rule implies the parity Leibniz rule.** If `d` satisfies the graded
-Leibniz rule with the sign `(-1) ^ p` on a left factor of degree `p`, it satisfies the graded
-Leibniz rule with the sign `(-1) ^ i` on a left factor of parity `i`. -/
+/-- *The integer Leibniz rule implies the parity Leibniz rule.* If {lean}`d` satisfies the graded
+Leibniz rule with the sign $`(-1)^p` on a left factor of degree $`p`, it satisfies the graded
+Leibniz rule with the sign $`(-1)^i` on a left factor of parity {lean}`i`. -/
 theorem leibniz_parityGrading_of_leibniz {d : A →ₗ[R] A}
     (hl : ∀ {p : ℤ} {a : A}, a ∈ 𝒜 p → ∀ b : A, d (a * b) = d a * b + p.negOnePow • (a * d b))
     {i : ZMod 2} {a : A} (ha : a ∈ parityGrading 𝒜 i) (b : A) :
@@ -189,8 +196,8 @@ open TauCeti
 variable {R S A B ι κ : Type*} [Semiring R] [Semiring S] [Semiring A] [Semiring B] [Module R A]
   [Module S B] {𝒜 : ι → Submodule R A} {ℬ : ι → Submodule S B}
 
-/-- A graded ring homomorphism `φ : 𝒜 →+*ᵍ ℬ` is graded for the gradings coarsened along any map
-`f` of index types. -/
+/-- A graded ring homomorphism {lean}`φ : 𝒜 →+*ᵍ ℬ` is graded for the gradings coarsened along any
+map {lean}`f` of index types. -/
 def coarsenGrading (φ : 𝒜 →+*ᵍ ℬ) (f : ι → κ) :
     TauCeti.coarsenGrading 𝒜 f →+*ᵍ TauCeti.coarsenGrading ℬ f where
   __ := φ.toRingHom

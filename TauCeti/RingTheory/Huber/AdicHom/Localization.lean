@@ -8,25 +8,27 @@ module
 public import TauCeti.RingTheory.Huber.AdicHom.Basic
 public import TauCeti.RingTheory.Huber.LocalizationTopology.Completion
 
+set_option doc.verso true
+
 /-!
 # Adicness of the structure map of a completed localisation
 
-The structure map `A → A⟨T/s⟩` of a completed localisation of a Huber ring is adic: it is
-continuous, and the ideal it generates from an open ideal of `A` is open. This is what makes a
-completed rational localisation an adic algebra over its base, as completed tensor products along
-adic homomorphisms require. Conversely, any continuous homomorphism out of `A⟨T/s⟩` whose composite
-with `A → A⟨T/s⟩` is adic is itself adic.
+The structure map $`A \to A\langle T/s\rangle` of a completed localisation of a Huber ring is adic:
+it is continuous, and the ideal it generates from an open ideal of $`A` is open. This is what makes
+a completed rational localisation an adic algebra over its base, as completed tensor products along
+adic homomorphisms require. Conversely, any continuous homomorphism out of $`A\langle T/s\rangle`
+whose composite with $`A \to A\langle T/s\rangle` is adic is itself adic.
 
 ## References
 
-* T. Wedhorn, *Adic Spaces*, arXiv:1910.05934v1, Definition 6.23 and Proposition 6.25.
+* T. Wedhorn, _Adic Spaces_, arXiv:1910.05934v1, Definition 6.23 and Proposition 6.25.
 -/
 
 public section
 
 namespace TauCeti.Huber.PairOfDefinition
 
-/-- The structure map `A → A⟨T/s⟩` of a completed localisation is adic. -/
+/-- The structure map $`A \to A\langle T/s\rangle` of a completed localisation is adic. -/
 theorem isAdicHom_toCompletionLoc {A : Type*} [CommRing A] [TopologicalSpace A]
     [IsTopologicalRing A] (P : PairOfDefinition A) (T : Set A) (s : A) (S : Type*) [CommRing S]
     [Algebra A S] [IsLocalization.Away s S] (hden : HasDenominatorPower P T s S) :
@@ -42,8 +44,8 @@ theorem isAdicHom_toCompletionLoc {A : Type*} [CommRing A] [TopologicalSpace A]
   exact IsAdicHom.of_continuous_isOpen_map (continuous_toCompletionLoc P T s S hden)
     fun _ hJ ↦ isOpen_map_toCompletionLoc P T s S hden hJ
 
-/-- A continuous ring homomorphism out of a completed localisation `A⟨T/s⟩` whose composite with
-the structure map `A → A⟨T/s⟩` is adic is itself adic. -/
+/-- A continuous ring homomorphism out of a completed localisation $`A\langle T/s\rangle` whose
+composite with the structure map $`A \to A\langle T/s\rangle` is adic is itself adic. -/
 theorem isAdicHom_of_comp_toCompletionLoc {A : Type*} [CommRing A] [TopologicalSpace A]
     [IsTopologicalRing A] (P : PairOfDefinition A) (T : Set A) (s : A) (S : Type*)
     [CommRing S] [Algebra A S] [IsLocalization.Away s S]

@@ -9,6 +9,9 @@ public import TauCeti.RingTheory.HochschildCohomology.Normalized
 public import Mathlib.LinearAlgebra.Matrix.Determinant.Basic
 public import Mathlib.RingTheory.Derivation.Basic
 import TauCeti.Algebra.Homology.ModuleCat.Basic
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Determinant cocycles in normalized Hochschild cohomology
@@ -19,23 +22,23 @@ alternating and multilinear over the coefficient algebra in the derivations.
 
 ## Main declarations
 
-* `TauCeti.detCochain` is the determinant cochain.
-* `TauCeti.detCochainAlternating` is the alternating map in the tuple of derivations.
-* `TauCeti.normalizedDetCocycle` is the corresponding cycle in the normalized complex.
+* {forward}`TauCeti.detCochain` is the determinant cochain.
+* {forward}`TauCeti.detCochainAlternating` is the alternating map in the tuple of derivations.
+* {forward}`TauCeti.normalizedDetCocycle` is the corresponding cycle in the normalized complex.
 
 ## Main results
 
-* `TauCeti.detCochain_mem_cocycles`: the determinant cochain is a Hochschild cocycle with
-  coefficients in `A`.
-* `TauCeti.detCochain_mem_normalized`: the determinant cochain is normalized, i.e. it vanishes
-  whenever one of its arguments is `1`.
-* `TauCeti.normalizedDetCocycle_apply`: the underlying cochain of the normalized determinant
-  cycle evaluates to the determinant of the derivation evaluations.
+* {forward}`TauCeti.detCochain_mem_cocycles`: the determinant cochain is a Hochschild cocycle with
+  coefficients in $`A`.
+* {forward}`TauCeti.detCochain_mem_normalized`: the determinant cochain is normalized, i.e. it
+  vanishes whenever one of its arguments is $`1`.
+* {forward}`TauCeti.normalizedDetCocycle_apply`: the underlying cochain of the normalized
+  determinant cycle evaluates to the determinant of the derivation evaluations.
 
 ## References
 
-* V. Ginzburg, *Lectures on noncommutative geometry*, arXiv:math/0506603, §9.2.
-* G. Hochschild, B. Kostant and A. Rosenberg, *Differential forms on regular affine algebras*,
+* V. Ginzburg, _Lectures on noncommutative geometry_, arXiv:math/0506603, §9.2.
+* G. Hochschild, B. Kostant and A. Rosenberg, _Differential forms on regular affine algebras_,
   Trans. Amer. Math. Soc. 102 (1962), §5.
 -/
 
@@ -137,7 +140,7 @@ lemma detCochain_mem_normalized (D : Fin n → Derivation k A A) :
   exact Matrix.det_eq_zero_of_row_eq_zero i (fun j ↦ by simp [hi])
 
 /-- The determinant cochain of a tuple of derivations is a Hochschild cocycle with coefficients
-in `A`. -/
+in {lean}`A`. -/
 lemma detCochain_mem_cocycles (D : Fin n → Derivation k A A) :
     detCochain D ∈ hochschildBimoduleCocycles k A A n :=
   mem_hochschildBimoduleCocycles_iff.mpr <|

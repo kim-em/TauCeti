@@ -25,59 +25,65 @@ import TauCeti.RingTheory.PowerSeries.Coordinate.Lifting
 import TauCeti.RingTheory.PowerSeries.Derivative
 import TauCeti.RingTheory.PowerSeries.Ideal
 import TauCeti.RingTheory.PowerSeries.Substitution
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Rigidity of homomorphisms of formal group laws
 
-Let `A` be a commutative ring, Hausdorff for the `I`-adic topology of an ideal `I`, and let `F`
-and `G` be formal group laws over `A`. Let `φ` and `ψ` be endomorphisms of `F` and `G` such that
-the linear coefficient of `ψ` lies in `I` and, modulo `I`, the series `φ` is a formal coordinate
-`u` composed with `X ↦ X ^ q`:
+Let $`A` be a commutative ring, Hausdorff for the $`I`-adic topology of an ideal $`I`, and let $`F`
+and $`G` be formal group laws over $`A`. Let $`\varphi` and $`\psi` be endomorphisms of $`F` and
+$`G` such that the linear coefficient of $`\psi` lies in $`I` and, modulo $`I`, the series
+$`\varphi` is a formal coordinate $`u` composed with $`X \mapsto X^q`:
 
-  `φ(X) ≡ u(X ^ q) mod I`.
+  $`\varphi(X) \equiv u(X^q) \bmod I`.
 
-Then a homomorphism from `F` to `G` intertwining `φ` with `ψ` is determined by its reduction
-modulo `I`: two such homomorphisms `f` and `g` that agree modulo `I` are equal. Over an
-`𝔪`-adically Hausdorff local ring whose residue field has characteristic `p`, the hypothesis on
-`φ` holds as soon as the reduction of `φ` is nonzero, by the Frobenius factorization of
-homomorphisms over a field of characteristic `p`.
+Then a homomorphism from $`F` to $`G` intertwining $`\varphi` with $`\psi` is determined by its
+reduction modulo $`I`: two such homomorphisms $`f` and $`g` that agree modulo $`I` are equal. Over
+an $`\mathfrak{m}`-adically Hausdorff local ring whose residue field has characteristic $`p`, the
+hypothesis on $`\varphi` holds as soon as the reduction of $`\varphi` is nonzero, by the Frobenius
+factorization of homomorphisms over a field of characteristic $`p`.
 
-The standard case is `φ = [p]_F` and `ψ = [p]_G`, with `F` commutative of finite height `h`
-modulo `𝔪` and `q = p ^ h`; this is the rigidity on which Lubin–Tate deformation theory rests. It
-shows that a ⋆-isomorphism between two deformations of a formal group law of finite height, an
-isomorphism reducing to the identity, is unique when it exists, so that deformations form a
-set-valued functor rather than a groupoid. For formal modules over a discrete valuation ring `O`
-one takes `φ` and `ψ` to be the actions of a uniformizer `π`; this also covers fraction fields of
-characteristic `p`, where `[p] = 0`.
+The standard case is $`\varphi = [p]_F` and $`\psi = [p]_G`, with $`F` commutative of finite height
+$`h` modulo $`\mathfrak{m}` and $`q = p^h`; this is the rigidity on which Lubin–Tate deformation
+theory rests. It shows that a ⋆-isomorphism between two deformations of a formal group law of finite
+height, an isomorphism reducing to the identity, is unique when it exists, so that deformations form
+a set-valued functor rather than a groupoid. For formal modules over a discrete valuation ring $`O`
+one takes $`\varphi` and $`\psi` to be the actions of a uniformizer $`\pi`; this also covers
+fraction fields of characteristic $`p`, where $`[p] = 0`.
 
-The proof shows that if `f ≡ g` modulo an ideal `J ⊆ I`, then `f ≡ g` modulo `I J`, and
-iterates from `J = I`. Work over `B = A ⧸ I J`, where `d = f - g` has coefficients killed by `I`,
-hence `d ^ 2 = 0`. Since `f` and `g` intertwine `φ` with `ψ`,
+The proof shows that if $`f \equiv g` modulo an ideal $`J \subseteq I`, then $`f \equiv g` modulo
+$`I J`, and iterates from $`J = I`. Work over $`B = A / I J`, where $`d = f - g` has coefficients
+killed by $`I`, hence $`d^2 = 0`. Since $`f` and $`g` intertwine $`\varphi` with $`\psi`,
 
-  `d ∘ φ = ψ ∘ (g + d) - ψ ∘ g`.
+  $`d \circ \varphi = \psi \circ (g + d) - \psi \circ g`.
 
-By the first-order Taylor formula the right side is `d · ψ'(g)`, which vanishes because the linear
-coefficient `c ∈ I` of `ψ` divides its derivative and `c d = 0`. On the left, the coefficients of
-`d` are killed by `I`, so `φ` may be replaced by `u(X ^ q)`. Thus `(d ∘ u)(X ^ q) = 0`, hence
-`d ∘ u = 0`, and `d = 0` because `u` has a compositional inverse.
+By the first-order Taylor formula the right side is $`d \cdot \psi'(g)`, which vanishes because the
+linear coefficient $`c \in I` of $`\psi` divides its derivative and $`c d = 0`. On the left, the
+coefficients of $`d` are killed by $`I`, so $`\varphi` may be replaced by $`u(X^q)`. Thus
+$`(d \circ u)(X^q) = 0`, hence $`d \circ u = 0`, and $`d = 0` because $`u` has a compositional
+inverse.
 
 ## Main results
 
-* `TauCeti.FormalGroupHom.eq_of_map_mk_eq`: homomorphisms intertwining `φ` with `ψ` that agree
-  modulo `I` are equal, when `φ ≡ u(X ^ q)` modulo `I` and the linear coefficient of `ψ` lies in
-  `I`.
-* `TauCeti.FormalGroupHom.eq_of_comp_eq_comp_of_map_residue_eq`: over an `𝔪`-adically Hausdorff
-  local ring whose residue field has characteristic `p`, homomorphisms intertwining `φ` with `ψ`
-  are determined by their reductions when `φ` is nonzero modulo `𝔪` and the linear coefficient of
-  `ψ` lies in `𝔪`.
-* `TauCeti.FormalGroupHom.eq_of_map_residue_eq`: in the same situation, homomorphisms out of a
-  commutative formal group law of finite height modulo `𝔪` are determined by their reductions.
-* `TauCeti.FormalGroupIso.eq_of_map_residue_eq`: in the same situation, isomorphisms with the
-  same reduction are equal; in particular ⋆-isomorphisms are unique.
+* {forward}`TauCeti.FormalGroupHom.eq_of_map_mk_eq`: homomorphisms intertwining $`\varphi` with
+  $`\psi` that agree modulo $`I` are equal, when $`\varphi \equiv u(X^q)` modulo $`I` and the linear
+  coefficient of $`\psi` lies in $`I`.
+* {forward}`TauCeti.FormalGroupHom.eq_of_comp_eq_comp_of_map_residue_eq`: over an
+  $`\mathfrak{m}`-adically Hausdorff local ring whose residue field has characteristic $`p`,
+  homomorphisms intertwining $`\varphi` with $`\psi` are determined by their reductions when
+  $`\varphi` is nonzero modulo $`\mathfrak{m}` and the linear coefficient of $`\psi` lies in
+  $`\mathfrak{m}`.
+* {forward}`TauCeti.FormalGroupHom.eq_of_map_residue_eq`: in the same situation, homomorphisms out
+  of a commutative formal group law of finite height modulo $`\mathfrak{m}` are determined by their
+  reductions.
+* {forward}`TauCeti.FormalGroupIso.eq_of_map_residue_eq`: in the same situation, isomorphisms with
+  the same reduction are equal; in particular ⋆-isomorphisms are unique.
 
 ## References
 
-* J. Lubin and J. Tate, *Formal moduli for one-parameter formal Lie groups*, Bull. Soc. Math.
+* J. Lubin and J. Tate, _Formal moduli for one-parameter formal Lie groups_, Bull. Soc. Math.
   France 94 (1966).
 -/
 
@@ -91,8 +97,8 @@ namespace FormalGroupHom
 
 variable {A : Type*} [CommRing A] {F G : FormalGroup A}
 
-/-- Reduce modulo `I J` a series `D` whose coefficients lie in `J`: the coefficients of the
-reduction are killed by the image of `I`. -/
+/-- Reduce modulo $`I J` a series {lean}`D` whose coefficients lie in {lean}`J`: the coefficients of
+the reduction are killed by the image of {lean}`I`. -/
 private theorem coeff_map_mul_eq_zero {D : A⟦X⟧} {I J : Ideal A} (hD : ∀ k, coeff k D ∈ J) (e : ℕ)
     {x : A ⧸ I * J} (hx : x ∈ I.map (Ideal.Quotient.mk (I * J))) :
     coeff e (D.map (Ideal.Quotient.mk (I * J))) * x = 0 := by
@@ -100,7 +106,8 @@ private theorem coeff_map_mul_eq_zero {D : A⟦X⟧} {I J : Ideal A} (hD : ∀ k
   rw [coeff_map, ← map_mul, Ideal.Quotient.eq_zero_iff_mem]
   exact Ideal.mul_mem_mul_rev hy (hD e)
 
-/-- One step of the rigidity argument: if `f ≡ g` modulo `J ⊆ I`, then `f ≡ g` modulo `I J`. -/
+/-- One step of the rigidity argument: if $`f \equiv g` modulo $`J \subseteq I`, then $`f \equiv g`
+modulo $`I J`. -/
 private theorem coeff_sub_mem_mul (f g : FormalGroupHom F G) {I J : Ideal A} (hJI : J ≤ I)
     (φ : FormalGroupHom F F) (ψ : FormalGroupHom G G) (hψ : coeff 1 ψ.toPowerSeries ∈ I)
     (hf : f.comp φ = ψ.comp f) (hg : g.comp φ = ψ.comp g) {q : ℕ} (hq : q ≠ 0)
@@ -153,10 +160,11 @@ private theorem coeff_sub_mem_mul (f g : FormalGroupHom F G) {I J : Ideal A} (hJ
     ((FormalCoordinate.map π u).eq_zero_of_subst_eq_zero hq (φ.hasSubst.map π) hφπ
       (fun e _ hx ↦ coeff_map_mul_eq_zero hfg e hx) hsubπ)
 
-/-- **Rigidity of homomorphisms of formal group laws.** Let `A` be `I`-adically Hausdorff, and let
-`φ` and `ψ` be endomorphisms of `F` and `G` such that the linear coefficient of `ψ` lies in `I` and
-`φ ≡ u(X ^ q)` modulo `I` for a formal coordinate `u`. Then two homomorphisms from `F` to `G` that
-intertwine `φ` with `ψ` and agree modulo `I` are equal. -/
+/-- *Rigidity of homomorphisms of formal group laws.* Let {lean}`A` be {lean}`I`-adically Hausdorff,
+and let {lean}`φ` and {lean}`ψ` be endomorphisms of {lean}`F` and {lean}`G` such that the linear
+coefficient of {lean}`ψ` lies in {lean}`I` and $`\varphi \equiv u(X^q)` modulo {lean}`I` for a
+formal coordinate {lean}`u`. Then two homomorphisms from {lean}`F` to {lean}`G` that intertwine
+{lean}`φ` with {lean}`ψ` and agree modulo {lean}`I` are equal. -/
 theorem eq_of_map_mk_eq (f g : FormalGroupHom F G) {I : Ideal A} [IsHausdorff I A]
     (φ : FormalGroupHom F F) (ψ : FormalGroupHom G G) (hψ : coeff 1 ψ.toPowerSeries ∈ I)
     (hf : f.comp φ = ψ.comp f) (hg : g.comp φ = ψ.comp g) {q : ℕ} (hq : q ≠ 0)
@@ -187,10 +195,11 @@ open IsLocalRing
 
 variable [IsLocalRing A] [IsHausdorff (maximalIdeal A) A]
 
-/-- **Rigidity over a local ring.** Let `A` be an `𝔪`-adically Hausdorff local ring whose residue
-field has characteristic `p`, and let `φ` and `ψ` be endomorphisms of `F` and `G` such that `φ` is
-nonzero modulo `𝔪` and the linear coefficient of `ψ` lies in `𝔪`. Then a homomorphism from `F` to
-`G` intertwining `φ` with `ψ` is determined by its reduction to the residue field. -/
+/-- *Rigidity over a local ring.* Let {lean}`A` be an $`\mathfrak{m}`-adically Hausdorff local ring
+whose residue field has characteristic {lean}`p`, and let {lean}`φ` and {lean}`ψ` be endomorphisms
+of {lean}`F` and {lean}`G` such that {lean}`φ` is nonzero modulo $`\mathfrak{m}` and the linear
+coefficient of {lean}`ψ` lies in $`\mathfrak{m}`. Then a homomorphism from {lean}`F` to {lean}`G`
+intertwining {lean}`φ` with {lean}`ψ` is determined by its reduction to the residue field. -/
 theorem eq_of_comp_eq_comp_of_map_residue_eq (p : ℕ) [hp : Fact p.Prime]
     [CharP (ResidueField A) p] (f g : FormalGroupHom F G) (φ : FormalGroupHom F F)
     (ψ : FormalGroupHom G G) (hφ : φ.toPowerSeries.map (residue A) ≠ 0)
@@ -210,10 +219,10 @@ theorem eq_of_comp_eq_comp_of_map_residue_eq (p : ℕ) [hp : Fact p.Prime]
     FormalGroupIso.toFormalCoordinate_toPowerSeries, ← comp_iterateFrobeniusHom_toPowerSeries, he,
     map_toPowerSeries]
 
-/-- **Lubin–Tate rigidity.** Let `A` be an `𝔪`-adically Hausdorff local ring whose residue field
-has characteristic `p`, and let `F` and `G` be commutative formal group laws over `A` such that
-the reduction of `F` has finite height. Then a homomorphism from `F` to `G` is determined by its
-reduction to the residue field. -/
+/-- *Lubin–Tate rigidity.* Let {lean}`A` be an $`\mathfrak{m}`-adically Hausdorff local ring whose
+residue field has characteristic {lean}`p`, and let {lean}`F` and {lean}`G` be commutative formal
+group laws over {lean}`A` such that the reduction of {lean}`F` has finite height. Then a
+homomorphism from {lean}`F` to {lean}`G` is determined by its reduction to the residue field. -/
 theorem eq_of_map_residue_eq {p : ℕ} [Fact p.Prime] [CharP (ResidueField A) p] [F.IsComm]
     [G.IsComm] (f g : FormalGroupHom F G) {h : ℕ}
     (hF : (F.map (residue A)).height p = h)
@@ -234,10 +243,10 @@ open IsLocalRing
 variable {A : Type*} [CommRing A] [IsLocalRing A] [IsHausdorff (maximalIdeal A) A]
   {F G : FormalGroup A} [F.IsComm] [G.IsComm] {p : ℕ} [Fact p.Prime] [CharP (ResidueField A) p]
 
-/-- **Uniqueness of ⋆-isomorphisms.** Over an `𝔪`-adically Hausdorff local ring whose residue
-field has characteristic `p`, two isomorphisms between commutative formal group laws that have
-the same reduction to the residue field are equal, provided the reduction of the source has
-finite height. -/
+/-- *Uniqueness of ⋆-isomorphisms.* Over an $`\mathfrak{m}`-adically Hausdorff local ring whose
+residue field has characteristic {lean}`p`, two isomorphisms between commutative formal group laws
+that have the same reduction to the residue field are equal, provided the reduction of the source
+has finite height. -/
 theorem eq_of_map_residue_eq (e₁ e₂ : FormalGroupIso F G) {h : ℕ}
     (hF : (F.map (residue A)).height p = h)
     (he : e₁.toHom.toPowerSeries.map (residue A) = e₂.toHom.toPowerSeries.map (residue A)) :

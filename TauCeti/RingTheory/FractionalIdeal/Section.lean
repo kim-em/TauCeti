@@ -13,6 +13,8 @@ import Mathlib.LinearAlgebra.FiniteDimensional.Basic
 import Mathlib.RingTheory.Finiteness.Basic
 import TauCeti.Algebra.Module.Torsion.Localization
 
+set_option doc.verso true
+
 /-!
 # Fractional ideal of a generic section
 
@@ -46,14 +48,15 @@ private theorem sectionCoordinates_smul (hM : Module.finrank K (K ⊗[R] M) = 1)
 
 variable [IsFractionRing R K] [Module.Finite R M]
 
-/-- The fractional ideal of scalars `a` for which `a • t` lies in the image of the integral
-module `M`, where `t` is a nonzero section of its rank-one generic fibre. -/
+/-- The fractional ideal of scalars $`a` for which $`a \cdot t` lies in the image of the integral
+module {lean}`M`, where {lean}`t` is a nonzero section of its rank-one generic fibre. -/
 def ofSection (hM : Module.finrank K (K ⊗[R] M) = 1) {t : K ⊗[R] M} (ht : t ≠ 0) :
     FractionalIdeal R⁰ K :=
   ⟨LinearMap.range (sectionCoordinates hM ht),
     isFractional_of_fg (Submodule.fg_range _)⟩
 
-/-- A scalar is in the fractional ideal of `t` exactly when its multiple of `t` is integral. -/
+/-- A scalar is in the fractional ideal of {lean}`t` exactly when its multiple of {lean}`t` is
+integral. -/
 theorem mem_ofSection_iff (hM : Module.finrank K (K ⊗[R] M) = 1) {t : K ⊗[R] M}
     (ht : t ≠ 0) {a : K} :
     a ∈ ofSection hM ht ↔ ∃ x : M, a • t = 1 ⊗ₜ[R] x := by

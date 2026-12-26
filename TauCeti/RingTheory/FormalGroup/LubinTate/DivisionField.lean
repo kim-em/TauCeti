@@ -15,78 +15,85 @@ import Mathlib.FieldTheory.IntermediateField.Adjoin.Algebra
 import Mathlib.RingTheory.Polynomial.Eisenstein.Basic
 import Mathlib.RingTheory.Polynomial.GaussLemma
 import TauCeti.Algebra.Polynomial.Degree.Map
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Lubin–Tate division fields
 
-Let `O` be a discrete valuation ring with fraction field `K`, residue field of cardinality `q`
-and uniformizer `π`, and let `f` be a Lubin–Tate polynomial for `π`: monic of degree `q`, with
-zero constant coefficient, linear coefficient `π` and reduction `X ^ q`. Write `f^{∘m}` for its
-`m`-th iterate. Let `t` be a root of `f^{∘m}` in an extension of `K` that is not a root of
-`f^{∘(m-1)}`. Then:
+Let $`O` be a discrete valuation ring with fraction field $`K`, residue field of cardinality $`q`
+and uniformizer $`\pi`, and let $`f` be a Lubin–Tate polynomial for $`\pi`: monic of degree $`q`,
+with zero constant coefficient, linear coefficient $`\pi` and reduction $`X^q`. Write $`f^{\circ m}`
+for its $`m`-th iterate. Let $`t` be a root of $`f^{\circ m}` in an extension of $`K` that is not a
+root of $`f^{\circ(m-1)}`. Then:
 
-* `K(t)` has degree `(q - 1) q ^ (m - 1)` over `K`
-  (`TauCeti.IsLubinTatePolynomial.finrank_adjoin_eq`). Writing `f = X h`, the point
-  `f^{∘(m-1)}(t)` is a nonzero root of `f`, so `t` is a root of `h(f^{∘(m-1)})`, which is
-  Eisenstein of that degree: it reduces to a power of `X` and has constant coefficient `π`.
-* When `O` is complete, every root of `f^{∘m}` is a polynomial in `t` with coefficients in `O`
-  (`TauCeti.IsLubinTatePolynomial.mem_adjoin_of_aeval_iterate_eq_zero`), so `K(t)` contains all
-  of them. The roots of `f^{∘m}` are the `π ^ m`-torsion of the Lubin–Tate formal module `F_f`,
-  on which `a ∈ O` acts by evaluating its endomorphism `[a]_f`. Since `f^{∘m}` is distinguished,
-  power series over `O` can be evaluated at its roots
-  (`Polynomial.IsDistinguishedAt.aevalRoot`), and `a ↦ [a]_f(t)` is a map from `O` to the roots
-  of `f^{∘m}`. It is injective modulo `π ^ m`: since `F_f(X, Y) - Y` is `X` times a unit,
-  `[a]_f(t) - [b]_f(t)` is a unit multiple of `[a - b]_f(t)`, and `[π ^ k u]_f(t)` with `u` a unit
-  and `k < m` is nonzero because `[π ^ k]_f(t) = f^{∘k}(t)` is. As `O ⧸ (π ^ m)` has `q ^ m`
-  elements and `f^{∘m}` has at most `q ^ m` roots, every root is some `[a]_f(t)`, and these are
-  polynomials in `t`.
-* Conversely `[a]_f(s)` depends only on `a` modulo `π ^ m`. The count also shows that `f^{∘m}`
-  has `q ^ m` distinct roots in any domain containing a primitive root, so it splits there with
-  simple roots. Since every root of the Eisenstein factor `h(f^{∘(m-1)})` is primitive, a
-  primitive root exists in an algebraic closure, and `f^{∘m}` is separable over `K`, in every
-  characteristic.
+* $`K(t)` has degree $`(q - 1) q^{m - 1}` over $`K`
+  ({forward}`TauCeti.IsLubinTatePolynomial.finrank_adjoin_eq`). Writing $`f = X h`, the point
+  $`f^{\circ(m-1)}(t)` is a nonzero root of $`f`, so $`t` is a root of $`h(f^{\circ(m-1)})`, which
+  is Eisenstein of that degree: it reduces to a power of $`X` and has constant coefficient $`\pi`.
+* When $`O` is complete, every root of $`f^{\circ m}` is a polynomial in $`t` with coefficients in
+  $`O` ({forward}`TauCeti.IsLubinTatePolynomial.mem_adjoin_of_aeval_iterate_eq_zero`), so $`K(t)`
+  contains all of them. The roots of $`f^{\circ m}` are the $`\pi^m`-torsion of the Lubin–Tate
+  formal module $`F_f`, on which $`a \in O` acts by evaluating its endomorphism $`[a]_f`. Since
+  $`f^{\circ m}` is distinguished, power series over $`O` can be evaluated at its roots
+  ({name}`Polynomial.IsDistinguishedAt.aevalRoot`), and $`a \mapsto [a]_f(t)` is a map from $`O` to
+  the roots of $`f^{\circ m}`. It is injective modulo $`\pi^m`: since $`F_f(X, Y) - Y` is $`X` times
+  a unit, $`[a]_f(t) - [b]_f(t)` is a unit multiple of $`[a - b]_f(t)`, and $`[\pi^k u]_f(t)` with
+  $`u` a unit and $`k < m` is nonzero because $`[\pi^k]_f(t) = f^{\circ k}(t)` is. As $`O / (\pi^m)`
+  has $`q^m` elements and $`f^{\circ m}` has at most $`q^m` roots, every root is some $`[a]_f(t)`,
+  and these are polynomials in $`t`.
+* Conversely $`[a]_f(s)` depends only on $`a` modulo $`\pi^m`. The count also shows that
+  $`f^{\circ m}` has $`q^m` distinct roots in any domain containing a primitive root, so it splits
+  there with simple roots. Since every root of the Eisenstein factor $`h(f^{\circ(m-1)})` is
+  primitive, a primitive root exists in an algebraic closure, and $`f^{\circ m}` is separable over
+  $`K`, in every characteristic.
 
-For a nonarchimedean local field `K` these give `finrank_adjoin_primitive_lubinTate_root`, the
-degree and splitting statement of Lubin and Tate's Theorem 2. For `K = ℚ_p` and
-`f = (1 + X) ^ p - 1` it is the irreducibility of the `p ^ m`-th cyclotomic polynomial over `ℚ_p`.
+For a nonarchimedean local field $`K` these give
+{forward (full := TauCeti.finrank_adjoin_primitive_lubinTate_root)}`finrank_adjoin_primitive_lubinTate_root`,
+the degree and splitting statement of Lubin and Tate's Theorem 2. For $`K = \mathbb{Q}_p` and
+$`f = (1 + X)^p - 1` it is the irreducibility of the $`p^m`-th cyclotomic polynomial over
+$`\mathbb{Q}_p`.
 
 ## Main results
 
-* `TauCeti.IsLubinTatePolynomial.exists_isEisensteinAt_aeval_eq_zero`: a primitive root is a root
-  of a monic Eisenstein polynomial of degree `(q - 1) q ^ (m - 1)` with constant coefficient `π`;
-  `TauCeti.IsLubinTatePolynomial.exists_minpoly_eq_map`: its minimal polynomial over `K` is the
-  image of such a polynomial.
-* `TauCeti.IsLubinTatePolynomial.finrank_adjoin_eq`: the degree of a primitive root.
-* `TauCeti.IsLubinTatePolynomial.aeval_aevalRoot_formalModule_act`,
-  `TauCeti.IsLubinTatePolynomial.aevalRoot_formalModule_act_mul`: `[a]_f` maps roots of the
-  `m`-th iterate to roots, and `[a b]_f(s) = [a]_f([b]_f(s))`.
-* `TauCeti.IsLubinTatePolynomial.sub_mem_of_aevalRoot_formalModule_act_eq`: for a primitive
-  root `t`, `[a]_f(t)` determines `a` modulo `π ^ m`.
-* `TauCeti.IsLubinTatePolynomial.formalModuleOrbitMap`: evaluation of quotient classes at a
-  root; `formalModuleOrbitMap_bijective` identifies these classes with all roots at a
-  primitive root.
-* `TauCeti.IsLubinTatePolynomial.exists_aevalRoot_formalModule_act_eq`: every root of the
-  iterate is `[a]_f(t)` for a primitive root `t` and some `a ∈ O`.
-* `TauCeti.IsLubinTatePolynomial.mem_adjoin_of_aeval_iterate_eq_zero`,
-  `TauCeti.IsLubinTatePolynomial.mem_adjoin_simple_of_aeval_iterate_eq_zero`: a primitive root
-  generates all roots of the iterate.
-* `TauCeti.IsLubinTatePolynomial.aevalRoot_formalModule_act_eq_of_sub_mem`: `[a]_f(s)` depends
-  only on `a` modulo `π ^ m`.
-* `TauCeti.IsLubinTatePolynomial.exists_aeval_iterate_succ_eq_zero_and_ne_zero`: primitive roots
-  exist in an algebraically closed field.
-* `TauCeti.IsLubinTatePolynomial.card_roots_toFinset_map_iterate`,
-  `TauCeti.IsLubinTatePolynomial.splits_map_iterate`,
-  `TauCeti.IsLubinTatePolynomial.nodup_roots_map_iterate`: in a domain containing a primitive
-  root, the iterate has `q ^ m` simple roots and splits.
-* `TauCeti.IsLubinTatePolynomial.separable_map_iterate`: the iterates are separable over `K`.
-* `TauCeti.finrank_adjoin_primitive_lubinTate_root`: both statements over a nonarchimedean local
-  field, inside an algebraic closure.
+* {forward}`TauCeti.IsLubinTatePolynomial.exists_isEisensteinAt_aeval_eq_zero`: a primitive root is
+  a root of a monic Eisenstein polynomial of degree $`(q - 1) q^{m - 1}` with constant coefficient
+  $`\pi`; {forward}`TauCeti.IsLubinTatePolynomial.exists_minpoly_eq_map`: its minimal polynomial
+  over $`K` is the image of such a polynomial.
+* {forward}`TauCeti.IsLubinTatePolynomial.finrank_adjoin_eq`: the degree of a primitive root.
+* {forward}`TauCeti.IsLubinTatePolynomial.aeval_aevalRoot_formalModule_act`,
+  {forward}`TauCeti.IsLubinTatePolynomial.aevalRoot_formalModule_act_mul`: $`[a]_f` maps roots of
+  the $`m`-th iterate to roots, and $`[a b]_f(s) = [a]_f([b]_f(s))`.
+* {forward}`TauCeti.IsLubinTatePolynomial.sub_mem_of_aevalRoot_formalModule_act_eq`: for a primitive
+  root $`t`, $`[a]_f(t)` determines $`a` modulo $`\pi^m`.
+* {forward}`TauCeti.IsLubinTatePolynomial.formalModuleOrbitMap`: evaluation of quotient classes at a
+  root;
+  {forward (full := TauCeti.IsLubinTatePolynomial.formalModuleOrbitMap_bijective)}`formalModuleOrbitMap_bijective`
+  identifies these classes with all roots at a primitive root.
+* {forward}`TauCeti.IsLubinTatePolynomial.exists_aevalRoot_formalModule_act_eq`: every root of the
+  iterate is $`[a]_f(t)` for a primitive root $`t` and some $`a \in O`.
+* {forward}`TauCeti.IsLubinTatePolynomial.mem_adjoin_of_aeval_iterate_eq_zero`,
+  {forward}`TauCeti.IsLubinTatePolynomial.mem_adjoin_simple_of_aeval_iterate_eq_zero`: a primitive
+  root generates all roots of the iterate.
+* {forward}`TauCeti.IsLubinTatePolynomial.aevalRoot_formalModule_act_eq_of_sub_mem`: $`[a]_f(s)`
+  depends only on $`a` modulo $`\pi^m`.
+* {forward}`TauCeti.IsLubinTatePolynomial.exists_aeval_iterate_succ_eq_zero_and_ne_zero`: primitive
+  roots exist in an algebraically closed field.
+* {forward}`TauCeti.IsLubinTatePolynomial.card_roots_toFinset_map_iterate`,
+  {forward}`TauCeti.IsLubinTatePolynomial.splits_map_iterate`,
+  {forward}`TauCeti.IsLubinTatePolynomial.nodup_roots_map_iterate`: in a domain containing a
+  primitive root, the iterate has $`q^m` simple roots and splits.
+* {forward}`TauCeti.IsLubinTatePolynomial.separable_map_iterate`: the iterates are separable over
+  $`K`.
+* {forward}`TauCeti.finrank_adjoin_primitive_lubinTate_root`: both statements over a nonarchimedean
+  local field, inside an algebraic closure.
 
 ## References
 
-* J. Lubin and J. Tate, *Formal complex multiplication in local fields*, Ann. of Math. 81
+* J. Lubin and J. Tate, _Formal complex multiplication in local fields_, Ann. of Math. 81
   (1965), 380–387, Theorem 2 and its proof.
-* T. Yoshida, *Local class field theory via Lubin–Tate theory*, Ann. Fac. Sci. Toulouse Math.
+* T. Yoshida, _Local class field theory via Lubin–Tate theory_, Ann. Fac. Sci. Toulouse Math.
   (6) 17 (2008), 411–438, Lemma 3.4.
 -/
 
@@ -108,9 +115,9 @@ section Degree
 variable {O : Type*} [CommRing O] [IsDomain O] [IsDiscreteValuationRing O] {π : O} {q : ℕ}
   {f : O[X]}
 
-/-- The primitive factor: the level-`m + 1` iterate is the level-`m` iterate times an Eisenstein
-polynomial of degree `(q - 1) q ^ m` with constant coefficient `π`, of the form `h ∘ f^{∘m}` with
-`h(0) = π`. -/
+/-- The primitive factor: the level-$`m + 1` iterate is the level-{lean}`m` iterate times an
+Eisenstein polynomial of degree $`(q - 1) q^m` with constant coefficient {lean}`π`, of the form
+$`h \circ f^{\circ m}` with $`h(0) = \pi`. -/
 private theorem exists_isEisensteinAt_factor (hπ : Irreducible π)
     (hf : IsLubinTatePolynomial π q f) (m : ℕ) :
     ∃ g : O[X], g.IsMonicOfDegree ((q - 1) * q ^ m) ∧ g.IsEisensteinAt (maximalIdeal O) ∧
@@ -142,10 +149,10 @@ private theorem exists_isEisensteinAt_factor (hπ : Irreducible π)
     (hg₀ ▸ hπ.notMem_maximalIdeal_sq), hg₀, ?_, h, h₀, rfl⟩
   rw [Function.iterate_succ_apply', hfh, mul_comp, X_comp]
 
-/-- **A primitive Lubin–Tate root is Eisenstein.** If `t` is a root of the `m`-th iterate of a
-Lubin–Tate polynomial for a uniformizer `π` in a domain, but not of the `(m - 1)`-st, then `t` is a
-root of a monic Eisenstein polynomial over `O` of degree `(q - 1) q ^ (m - 1)` with constant
-coefficient `π`. -/
+/-- *A primitive Lubin–Tate root is Eisenstein.* If {lean}`t` is a root of the {lean}`m`-th iterate
+of a Lubin–Tate polynomial for a uniformizer {lean}`π` in a domain, but not of the $`(m - 1)`-st,
+then {lean}`t` is a root of a monic Eisenstein polynomial over {lean}`O` of degree
+$`(q - 1) q^{m - 1}` with constant coefficient {lean}`π`. -/
 theorem exists_isEisensteinAt_aeval_eq_zero {B : Type*} [CommRing B] [IsDomain B] [Algebra O B]
     (hπ : Irreducible π) (hf : IsLubinTatePolynomial π q f) {m : ℕ} {t : B}
     (ht : aeval t (f.comp^[m] X) = 0) (ht' : aeval t (f.comp^[m - 1] X) ≠ 0) :
@@ -158,10 +165,11 @@ theorem exists_isEisensteinAt_aeval_eq_zero {B : Type*} [CommRing B] [IsDomain B
   rw [hfg, map_mul] at ht
   exact (mul_eq_zero.mp ht).resolve_left (by simpa using ht')
 
-/-- **The minimal polynomial of a primitive Lubin–Tate root.** If `t` is a root of the `m`-th
-iterate of a Lubin–Tate polynomial for a uniformizer `π`, but not of the `(m - 1)`-st, then its
-minimal polynomial over the fraction field `K` of `O` is the image of a monic Eisenstein
-polynomial over `O` of degree `(q - 1) q ^ (m - 1)` with constant coefficient `π`. -/
+/-- *The minimal polynomial of a primitive Lubin–Tate root.* If {lean}`t` is a root of the
+{lean}`m`-th iterate of a Lubin–Tate polynomial for a uniformizer {lean}`π`, but not of the
+$`(m - 1)`-st, then its minimal polynomial over the fraction field {lean}`K` of {lean}`O` is the
+image of a monic Eisenstein polynomial over {lean}`O` of degree $`(q - 1) q^{m - 1}` with constant
+coefficient {lean}`π`. -/
 theorem exists_minpoly_eq_map {K L : Type*} [Field K] [Algebra O K] [IsFractionRing O K]
     [Field L] [Algebra O L] [Algebra K L] [IsScalarTower O K L] (hπ : Irreducible π)
     (hf : IsLubinTatePolynomial π q f) {m : ℕ} {t : L} (ht : aeval t (f.comp^[m] X) = 0)
@@ -177,9 +185,9 @@ theorem exists_minpoly_eq_map {K L : Type*} [Field K] [Algebra O K] [IsFractionR
   refine ⟨g, hg, hgE, hg₀, (minpoly.eq_of_irreducible_of_monic hirr ?_ (hg.monic.map _)).symm⟩
   rwa [aeval_map_algebraMap]
 
-/-- **The degree of a primitive Lubin–Tate root.** If `t` is a root of the `m`-th iterate of a
-Lubin–Tate polynomial for a uniformizer `π`, but not of the `(m - 1)`-st, then `K(t)` has degree
-`(q - 1) q ^ (m - 1)` over the fraction field `K` of `O`. -/
+/-- *The degree of a primitive Lubin–Tate root.* If {lean}`t` is a root of the {lean}`m`-th iterate
+of a Lubin–Tate polynomial for a uniformizer {lean}`π`, but not of the $`(m - 1)`-st, then $`K(t)`
+has degree $`(q - 1) q^{m - 1}` over the fraction field {lean}`K` of {lean}`O`. -/
 theorem finrank_adjoin_eq {K L : Type*} [Field K] [Algebra O K] [IsFractionRing O K] [Field L]
     [Algebra O L] [Algebra K L] [IsScalarTower O K L] (hπ : Irreducible π)
     (hf : IsLubinTatePolynomial π q f) {m : ℕ} {t : L} (ht : aeval t (f.comp^[m] X) = 0)
@@ -190,9 +198,10 @@ theorem finrank_adjoin_eq {K L : Type*} [Field K] [Algebra O K] [IsFractionRing 
   rw [IntermediateField.adjoin.finrank ⟨_, hg.monic.map _, by rwa [← aeval_def]⟩, hmin,
     hg.monic.natDegree_map, hg.natDegree_eq]
 
-/-- **Primitive Lubin–Tate roots exist.** If `f` is a Lubin–Tate polynomial for a uniformizer `π`
-and `L` is an algebraically closed field containing `O`, then the `(m + 1)`-st iterate of `f` has a
-root in `L` which is not a root of the `m`-th iterate. -/
+/-- *Primitive Lubin–Tate roots exist.* If {lean}`f` is a Lubin–Tate polynomial for a uniformizer
+{lean}`π` and {lean}`L` is an algebraically closed field containing {lean}`O`, then the
+$`(m + 1)`-st iterate of {lean}`f` has a root in {lean}`L` which is not a root of the {lean}`m`-th
+iterate. -/
 theorem exists_aeval_iterate_succ_eq_zero_and_ne_zero {L : Type*} [Field L] [Algebra O L]
     [FaithfulSMul O L] [IsAlgClosed L] (hπ : Irreducible π) (hf : IsLubinTatePolynomial π q f)
     (m : ℕ) : ∃ t : L, aeval t (f.comp^[m + 1] X) = 0 ∧ aeval t (f.comp^[m] X) ≠ 0 := by
@@ -219,7 +228,7 @@ include hπ hf
 
 variable [IsAdicComplete (maximalIdeal O) O] {m : ℕ}
 
-/-- `[a]_f` maps roots of the `m`-th iterate to roots of the `m`-th iterate. -/
+/-- $`[a]_f` maps roots of the {lean}`m`-th iterate to roots of the {lean}`m`-th iterate. -/
 theorem aeval_aevalRoot_formalModule_act {s : B} (hs : aeval s (f.comp^[m] X) = 0) (a : O) :
     aeval ((hf.isDistinguishedAt_iterate m).aevalRoot hs
       ((hf.isLubinTateSeries.formalModule hπ).act a).toPowerSeries) (f.comp^[m] X) = 0 := by
@@ -235,7 +244,8 @@ theorem aeval_aevalRoot_formalModule_act {s : B} (hs : aeval s (f.comp^[m] X) = 
       hs])
     (ρ.act a).zero_constantCoeff
 
-/-- Evaluating `[a b]_f` at a root `s` of the `m`-th iterate is evaluating `[a]_f` at `[b]_f(s)`.
+/-- Evaluating $`[a b]_f` at a root {lean}`s` of the {lean}`m`-th iterate is evaluating $`[a]_f` at
+$`[b]_f(s)`.
 -/
 theorem aevalRoot_formalModule_act_mul {s : B} (hs : aeval s (f.comp^[m] X) = 0) (a b : O) :
     (hf.isDistinguishedAt_iterate m).aevalRoot hs
@@ -245,8 +255,8 @@ theorem aevalRoot_formalModule_act_mul {s : B} (hs : aeval s (f.comp^[m] X) = 0)
   rw [FormalModule.act_mul_toPowerSeries, Polynomial.IsDistinguishedAt.aevalRoot_subst _ _
     ((hf.isLubinTateSeries.formalModule hπ).act b).hasSubst]
 
-/-- If `t` is a root of the `m`-th iterate but not of the `(m - 1)`-st, then `[a]_f(t)` determines
-`a` modulo `π ^ m`. -/
+/-- If {lean}`t` is a root of the {lean}`m`-th iterate but not of the $`(m - 1)`-st, then
+$`[a]_f(t)` determines {lean}`a` modulo $`\pi^m`. -/
 theorem sub_mem_of_aevalRoot_formalModule_act_eq [IsDomain B] {t : B}
     (ht : aeval t (f.comp^[m] X) = 0) (ht' : aeval t (f.comp^[m - 1] X) ≠ 0) {a b : O}
     (hab : (hf.isDistinguishedAt_iterate m).aevalRoot ht
@@ -275,7 +285,8 @@ theorem sub_mem_of_aevalRoot_formalModule_act_eq [IsDomain B] {t : B}
     exact H.aevalRoot_eq_zero _ h₀ (ρ.act _).zero_constantCoeff
   exact ht' (hf.aeval_iterate_eq_zero_of_le (by omega) hπk)
 
-/-- `[a]_f(s)` depends only on `a` modulo `π ^ m`, for a root `s` of the `m`-th iterate. -/
+/-- $`[a]_f(s)` depends only on {lean}`a` modulo $`\pi^m`, for a root {lean}`s` of the {lean}`m`-th
+iterate. -/
 theorem aevalRoot_formalModule_act_eq_of_sub_mem {s : B} (hs : aeval s (f.comp^[m] X) = 0)
     {a b : O} (hab : a - b ∈ Ideal.span {π ^ m}) :
     (hf.isDistinguishedAt_iterate m).aevalRoot hs
@@ -292,7 +303,7 @@ theorem aevalRoot_formalModule_act_eq_of_sub_mem {s : B} (hs : aeval s (f.comp^[
     H.aevalRoot_eq_zero _ h₀ (ρ.act c).zero_constantCoeff, zero_mul]
 
 omit hπ [IsAdicComplete (maximalIdeal O) O] in
-/-- The `m`-th iterate has at most `q ^ m` roots in a domain. -/
+/-- The {lean}`m`-th iterate has at most $`q^m` roots in a domain. -/
 private theorem card_roots_toFinset_le [IsDomain B] [DecidableEq B] :
     ((f.comp^[m] X).map (algebraMap O B)).roots.toFinset.card ≤
       Nat.card (ResidueField O) ^ m :=
@@ -302,22 +313,22 @@ private theorem card_roots_toFinset_le [IsDomain B] [DecidableEq B] :
     _ = _ := (hf.isMonicOfDegree_iterate m).natDegree_eq
 
 omit hπ [IsAdicComplete (maximalIdeal O) O] in
-/-- In a domain, the finite set of roots of the `m`-th iterate consists of its roots. -/
+/-- In a domain, the finite set of roots of the {lean}`m`-th iterate consists of its roots. -/
 private theorem mem_roots_toFinset_iff_aeval_eq_zero [IsDomain B] [DecidableEq B] {s : B} :
     s ∈ ((f.comp^[m] X).map (algebraMap O B)).roots.toFinset ↔
       aeval s (f.comp^[m] X) = 0 := by
   rw [Multiset.mem_toFinset, mem_roots ((hf.isMonicOfDegree_iterate m).monic.map _).ne_zero,
     IsRoot.def, eval_map_algebraMap]
 
-/-- Evaluation of the formal-module action at a root `s`, descended to `O ⧸ (π ^ m)`.
-Its values are roots of the `m`-th iterate. -/
+/-- Evaluation of the formal-module action at a root {lean}`s`, descended to $`O / (\pi^m)`.
+Its values are roots of the {lean}`m`-th iterate. -/
 def formalModuleOrbitMap {s : B} (hs : aeval s (f.comp^[m] X) = 0)
     (x : O ⧸ Ideal.span {π ^ m}) : {s : B // aeval s (f.comp^[m] X) = 0} :=
   ⟨(hf.isDistinguishedAt_iterate m).aevalRoot hs ((hf.isLubinTateSeries.formalModule hπ).act
     (Function.surjInv Ideal.Quotient.mk_surjective x)).toPowerSeries,
     aeval_aevalRoot_formalModule_act hπ hf hs _⟩
 
-/-- On the class of `a`, the orbit map is evaluation of `[a]_f`. -/
+/-- On the class of {lean}`a`, the orbit map is evaluation of $`[a]_f`. -/
 @[simp]
 theorem formalModuleOrbitMap_mk {s : B} (hs : aeval s (f.comp^[m] X) = 0) (a : O) :
     (formalModuleOrbitMap hπ hf hs (Ideal.Quotient.mk _ a) : B) =
@@ -335,9 +346,9 @@ theorem formalModuleOrbitMap_injective [IsDomain B] {t : B}
   exact Ideal.Quotient.eq.mpr
     (sub_mem_of_aevalRoot_formalModule_act_eq hπ hf ht ht' (congrArg Subtype.val hxy))
 
-/-- **The number of roots of the iterate.** If the `m`-th iterate of `f` has a root `t` in a
-domain `B` which is not a root of the `(m - 1)`-st, then it has exactly `q ^ m` distinct roots
-in `B`, the values `[a]_f(t)` for `a` in `O ⧸ (π ^ m)`. -/
+/-- *The number of roots of the iterate.* If the {lean}`m`-th iterate of {lean}`f` has a root
+{lean}`t` in a domain {lean}`B` which is not a root of the $`(m - 1)`-st, then it has exactly $`q^m`
+distinct roots in {lean}`B`, the values $`[a]_f(t)` for $`a` in $`O / (\pi^m)`. -/
 theorem card_roots_toFinset_map_iterate [IsDomain B] [DecidableEq B] {t : B}
     (ht : aeval t (f.comp^[m] X) = 0) (ht' : aeval t (f.comp^[m - 1] X) ≠ 0) :
     ((f.comp^[m] X).map (algebraMap O B)).roots.toFinset.card = Nat.card (ResidueField O) ^ m := by
@@ -354,7 +365,7 @@ theorem card_roots_toFinset_map_iterate [IsDomain B] [DecidableEq B] {t : B}
     fun x y hxy ↦ formalModuleOrbitMap_injective hπ hf ht ht' (Subtype.ext (Subtype.mk.inj hxy))
 
 /-- At a primitive root, evaluation of quotient classes is a bijection onto all roots of the
-`m`-th iterate. -/
+{lean}`m`-th iterate. -/
 theorem formalModuleOrbitMap_bijective [IsDomain B] {t : B}
     (ht : aeval t (f.comp^[m] X) = 0) (ht' : aeval t (f.comp^[m - 1] X) ≠ 0) :
     Function.Bijective (formalModuleOrbitMap hπ hf ht) := by
@@ -367,11 +378,11 @@ theorem formalModuleOrbitMap_bijective [IsDomain B] {t : B}
   rw [Nat.card_congr e, Nat.card_eq_finsetCard, card_roots_toFinset_map_iterate hπ hf ht ht',
     ← Submodule.cardQuot_apply, TauCeti.IsDiscreteValuationRing.cardQuot_span_pow hπ]
 
-/-- **Every root of the iterate is in the orbit of a primitive root.** Let `O` be a complete
-discrete valuation ring with uniformizer `π` and residue field of cardinality `q`, and `f` a
-Lubin–Tate polynomial for `π`. If `t` is a root of the `m`-th iterate of `f` in a domain `B`, but
-not of the `(m - 1)`-st, then every root `s` of the `m`-th iterate in `B` is `[a]_f(t)` for some
-`a ∈ O`. -/
+/-- *Every root of the iterate is in the orbit of a primitive root.* Let {lean}`O` be a complete
+discrete valuation ring with uniformizer {lean}`π` and residue field of cardinality $`q`, and
+{lean}`f` a Lubin–Tate polynomial for {lean}`π`. If {lean}`t` is a root of the {lean}`m`-th iterate
+of {lean}`f` in a domain {lean}`B`, but not of the $`(m - 1)`-st, then every root {lean}`s` of the
+{lean}`m`-th iterate in {lean}`B` is $`[a]_f(t)` for some $`a \in O`. -/
 theorem exists_aevalRoot_formalModule_act_eq [IsDomain B] {t : B}
     (ht : aeval t (f.comp^[m] X) = 0) (ht' : aeval t (f.comp^[m - 1] X) ≠ 0) {s : B}
     (hs : aeval s (f.comp^[m] X) = 0) :
@@ -381,8 +392,8 @@ theorem exists_aevalRoot_formalModule_act_eq [IsDomain B] {t : B}
   obtain ⟨a, rfl⟩ := Ideal.Quotient.mk_surjective x
   exact ⟨a, (formalModuleOrbitMap_mk hπ hf ht a).symm.trans (congrArg Subtype.val hx)⟩
 
-/-- If the `m`-th iterate of `f` has a root in a domain `B` which is not a root of the
-`(m - 1)`-st, then it splits over `B`. -/
+/-- If the {lean}`m`-th iterate of {lean}`f` has a root in a domain {lean}`B` which is not a root of
+the $`(m - 1)`-st, then it splits over {lean}`B`. -/
 theorem splits_map_iterate [IsDomain B] {t : B} (ht : aeval t (f.comp^[m] X) = 0)
     (ht' : aeval t (f.comp^[m - 1] X) ≠ 0) :
     ((f.comp^[m] X).map (algebraMap O B)).Splits := by
@@ -392,8 +403,8 @@ theorem splits_map_iterate [IsDomain B] {t : B} (ht : aeval t (f.comp^[m] X) = 0
     (hf.isMonicOfDegree_iterate m).natDegree_eq, ← card_roots_toFinset_map_iterate hπ hf ht ht']
   exact Multiset.toFinset_card_le _
 
-/-- If the `m`-th iterate of `f` has a root in a domain `B` which is not a root of the
-`(m - 1)`-st, then its roots in `B` are simple. -/
+/-- If the {lean}`m`-th iterate of {lean}`f` has a root in a domain {lean}`B` which is not a root of
+the $`(m - 1)`-st, then its roots in {lean}`B` are simple. -/
 theorem nodup_roots_map_iterate [IsDomain B] {t : B} (ht : aeval t (f.comp^[m] X) = 0)
     (ht' : aeval t (f.comp^[m - 1] X) ≠ 0) :
     ((f.comp^[m] X).map (algebraMap O B)).roots.Nodup := by
@@ -403,11 +414,11 @@ theorem nodup_roots_map_iterate [IsDomain B] {t : B} (ht : aeval t (f.comp^[m] X
     ← ((hf.isMonicOfDegree_iterate m).monic.natDegree_map (algebraMap O B))]
   exact card_roots' _
 
-/-- **A primitive Lubin–Tate root generates all roots of the iterate.** Let `O` be a complete
-discrete valuation ring with uniformizer `π` and residue field of cardinality `q`, and `f` a
-Lubin–Tate polynomial for `π`. If `t` is a root of the `m`-th iterate of `f` in a domain `B`, but
-not of the `(m - 1)`-st, then every root of the `m`-th iterate in `B` is a polynomial in `t` with
-coefficients in `O`. -/
+/-- *A primitive Lubin–Tate root generates all roots of the iterate.* Let {lean}`O` be a complete
+discrete valuation ring with uniformizer {lean}`π` and residue field of cardinality $`q`, and
+{lean}`f` a Lubin–Tate polynomial for {lean}`π`. If {lean}`t` is a root of the {lean}`m`-th iterate
+of {lean}`f` in a domain {lean}`B`, but not of the $`(m - 1)`-st, then every root of the
+{lean}`m`-th iterate in {lean}`B` is a polynomial in {lean}`t` with coefficients in {lean}`O`. -/
 theorem mem_adjoin_of_aeval_iterate_eq_zero [IsDomain B] {t : B}
     (ht : aeval t (f.comp^[m] X) = 0) (ht' : aeval t (f.comp^[m - 1] X) ≠ 0) {s : B}
     (hs : aeval s (f.comp^[m] X) = 0) : s ∈ Algebra.adjoin O {t} := by
@@ -417,10 +428,11 @@ theorem mem_adjoin_of_aeval_iterate_eq_zero [IsDomain B] {t : B}
   rw [hp]
   exact aeval_mem_adjoin_singleton O t
 
-/-- **The iterates of a Lubin–Tate polynomial are separable.** Let `O` be a complete discrete
-valuation ring with uniformizer `π` and residue field of cardinality `q`, `f` a Lubin–Tate
-polynomial for `π`, and `K` a field containing `O`, such as its fraction field. Then every iterate
-`f^{∘m}` is separable over `K`, in every characteristic. -/
+/-- *The iterates of a Lubin–Tate polynomial are separable.* Let {lean}`O` be a complete discrete
+valuation ring with uniformizer {lean}`π` and residue field of cardinality $`q`, {lean}`f` a
+Lubin–Tate polynomial for {lean}`π`, and {lean}`K` a field containing {lean}`O`, such as its
+fraction field. Then every iterate $`f^{\circ m}` is separable over {lean}`K`, in every
+characteristic. -/
 theorem separable_map_iterate (K : Type*) [Field K] [Algebra O K] [FaithfulSMul O K] :
     ((f.comp^[m] X).map (algebraMap O K)).Separable := by
   obtain _ | m := m
@@ -443,10 +455,11 @@ variable {O : Type*} [CommRing O] [IsDomain O] [IsDiscreteValuationRing O]
   [IsAdicComplete (maximalIdeal O) O] {π : O} {f : O[X]} {K L : Type*} [Field K] [Algebra O K]
   [Field L] [Algebra O L] [Algebra K L] [IsScalarTower O K L]
 
-/-- **A primitive Lubin–Tate root generates the division field.** Let `O` be a complete discrete
-valuation ring with uniformizer `π` and residue field of cardinality `q`, and `f` a Lubin–Tate
-polynomial for `π`. If `t` is a root of the `m`-th iterate of `f` in a field `L` containing `K`,
-but not of the `(m - 1)`-st, then every root of the `m`-th iterate in `L` lies in `K(t)`. -/
+/-- *A primitive Lubin–Tate root generates the division field.* Let {lean}`O` be a complete discrete
+valuation ring with uniformizer {lean}`π` and residue field of cardinality $`q`, and {lean}`f` a
+Lubin–Tate polynomial for {lean}`π`. If {lean}`t` is a root of the {lean}`m`-th iterate of {lean}`f`
+in a field {lean}`L` containing {lean}`K`, but not of the $`(m - 1)`-st, then every root of the
+{lean}`m`-th iterate in {lean}`L` lies in $`K(t)`. -/
 theorem mem_adjoin_simple_of_aeval_iterate_eq_zero (hπ : Irreducible π)
     (hf : IsLubinTatePolynomial π (Nat.card (ResidueField O)) f) {m : ℕ} {t : L}
     (ht : aeval t (f.comp^[m] X) = 0) (ht' : aeval t (f.comp^[m - 1] X) ≠ 0) {s : L}
@@ -462,10 +475,11 @@ end IsLubinTatePolynomial
 
 open ValuativeRel
 
-/-- **Lubin–Tate division fields** (LT65, Theorem 2). Let `K` be a nonarchimedean local field with
-residue field of cardinality `q`, `π` a uniformizer and `f` a Lubin–Tate polynomial for `π`. If
-`t` is a root of the `m`-th iterate of `f` but not of the `(m - 1)`-st, then `K(t)` has degree
-`(q - 1) q ^ (m - 1)` over `K` and contains every root of the `m`-th iterate. -/
+/-- *Lubin–Tate division fields* (LT65, Theorem 2). Let {lean}`K` be a nonarchimedean local field
+with residue field of cardinality $`q`, {lean}`π` a uniformizer and {lean}`f` a Lubin–Tate
+polynomial for {lean}`π`. If {lean}`t` is a root of the {lean}`m`-th iterate of {lean}`f` but not of
+the $`(m - 1)`-st, then $`K(t)` has degree $`(q - 1) q^{m - 1}` over {lean}`K` and contains every
+root of the {lean}`m`-th iterate. -/
 theorem finrank_adjoin_primitive_lubinTate_root {K : Type*} [Field K] [ValuativeRel K]
     [TopologicalSpace K] [IsNonarchimedeanLocalField K] {π : 𝒪[K]} (hπ : Irreducible π)
     {f : 𝒪[K][X]} (hf : IsLubinTatePolynomial π (Nat.card 𝓀[K]) f) {m : ℕ}

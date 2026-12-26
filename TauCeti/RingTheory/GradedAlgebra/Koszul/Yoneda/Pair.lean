@@ -9,11 +9,13 @@ public import TauCeti.RingTheory.GradedAlgebra.Koszul.Yoneda.Quadratic
 public import TauCeti.RingTheory.GradedAlgebra.Koszul.Yoneda.RightDual
 public import TauCeti.Algebra.Homology.Ext.ProjectivePresentation.Map
 
+set_option doc.verso true
+
 /-!
 # The product of two diagonal right degree-one classes
 
-The regular lift sends a letter with suffix `a` to the coefficient of the letter
-times `a`. On a quadratic relation this is contraction of the first letter. The
+The regular lift sends a letter with suffix $`a` to the coefficient of the letter
+times $`a`. On a quadratic relation this is contraction of the first letter. The
 second functional evaluates the remaining letter. Naturality of extension classes
 identifies this ordered evaluation with actual shifted Yoneda composition. The product
 formula assumes that the letters generate the positive ideal, expressed
@@ -23,12 +25,14 @@ This module is adapted from an earlier unpublished formalization by The Tau Ceti
 
 ## References
 
-Beilinson, Ginzburg, and Soergel, *Koszul duality patterns in representation theory*,
-Section 2: Definition 2.8.1 gives the annihilator relations for quadratic duals, and
-Theorem 2.10.1 identifies the Ext algebra with the opposite quadratic dual for left modules:
-<https://pages.uoregon.edu/njp/bgs.pdf>. The calculation here uses right modules and the
-canonical reversed pairing `BimoduleRightDual.tensorMap`; it proves the degree-one product
-formula under the hypotheses stated below, without asserting an all-degree comparison.
+Beilinson, Ginzburg, and Soergel, _Koszul duality patterns in representation theory_, Section 2:
+Definition 2.8.1 gives the annihilator relations for quadratic duals, and Theorem 2.10.1 identifies
+the Ext algebra with the opposite quadratic dual for left modules:
+{url}`https://pages.uoregon.edu/njp/bgs.pdf`. The calculation here uses right modules and the
+canonical reversed pairing
+{name (full := TauCeti.BimoduleRightDual.tensorMap)}`BimoduleRightDual.tensorMap`; it proves the
+degree-one product formula under the hypotheses stated below, without asserting an all-degree
+comparison.
 -/
 
 public noncomputable section
@@ -216,7 +220,7 @@ def pairRepresentative (φ ψ : D₁) :
 variable [HasExt.{w} (GradedModuleCat.{u} G.opposite.piece)] [Epi G.firstPresentationMap]
 
 /-- Actual shifted Yoneda composition of two degree-one classes is the second boundary
-of the explicit representative. The left factor in the algebra product is `ψ`. -/
+of the explicit representative. The left factor in the algebra product is {lean}`ψ`. -/
 theorem degreeOne_comp_shift_degreeOne (φ ψ : D₁) :
     (G.degreeOneRightDualEquivExt hn φ).comp
       ((G.degreeOneRightDualEquivExt hn ψ).mapExactFunctor F) rfl =

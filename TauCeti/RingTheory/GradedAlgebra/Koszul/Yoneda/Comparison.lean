@@ -9,16 +9,19 @@ public import TauCeti.RingTheory.GradedAlgebra.Koszul.Yoneda.Two
 public import TauCeti.LinearAlgebra.TensorAlgebra.RelativeQuadratic.Square
 import Mathlib.LinearAlgebra.Isomorphisms
 
+set_option doc.verso true
+
 /-!
 # The degree-two component of the right quadratic dual
 
-Suppose the grading is nonnegative and the letters generate the positive right ideal.
-Whenever Yoneda multiplication is surjective, the balanced square modulo the quadratic
-orthogonal identifies the second length component of the right quadratic dual with the
-second diagonal graded Ext group. The theorem `rightYonedaSquare_surjective` supplies
-this hypothesis for finite projective right modules of letters over a right self-injective
-degree-zero algebra. We transport the target by the canonical isomorphism from two
-successive internal shifts to a single shift by two.
+Suppose the grading is nonnegative and the letters generate the positive right ideal. Whenever
+Yoneda multiplication is surjective, the balanced square modulo the quadratic orthogonal identifies
+the second length component of the right quadratic dual with the second diagonal graded Ext group.
+The theorem
+{name (full := TauCeti.InternalGrading.rightYonedaSquare_surjective)}`rightYonedaSquare_surjective`
+supplies this hypothesis for finite projective right modules of letters over a right self-injective
+degree-zero algebra. We transport the target by the canonical isomorphism from two successive
+internal shifts to a single shift by two.
 
 Adapted from an unpublished formalization by The Tau Ceti contributors, following the
 degree-two part of Beilinson, Ginzburg and Soergel, *Koszul duality patterns in
@@ -96,8 +99,8 @@ along the canonical isomorphism of shifts. -/
     Iso.refl_inv, Ext.mk₀_id_comp]
   rfl
 
-/-- The product of the dual letters `ψ` and `φ` gives the class of `φ` followed by the
-shifted class of `ψ`, with the two successive shifts identified with a shift by two. -/
+/-- The product of the dual letters {lean}`ψ` and {lean}`φ` gives the class of {lean}`φ` followed by
+the shifted class of {lean}`ψ`, with the two successive shifts identified with a shift by two. -/
 @[simp] theorem rightQuadraticDualTwoEquivExt_mul (ψ φ : D₁)
     (h : ι P ψ * ι P φ ∈ lengthPiece P 2) :
     G.rightQuadraticDualTwoEquivExt hn hs ⟨ι P ψ * ι P φ, h⟩ =

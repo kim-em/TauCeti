@@ -7,65 +7,94 @@ module
 
 public import TauCeti.RingTheory.Huber.BanachModule.ProductSeminorm
 import Mathlib.Analysis.Normed.Group.Completion
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # The completed nonarchimedean product seminorm and norm
 
-Whenever the nonarchimedean product seminorm `TauCeti.Huber.BanachModule.productSeminorm A V W`
-from `TauCeti.RingTheory.Huber.BanachModule.ProductSeminorm` is uniformly continuous for
-`banachTensorUniformSpace A V W`, extending it across `CompletedTensor.toCompletion` yields the
-additive group seminorm
-`TauCeti.Huber.BanachModule.CompletedTensor.productSeminormOfUniformContinuous`, specialised under
-a contractive scalar action on `V` to
-`TauCeti.Huber.BanachModule.CompletedTensor.productSeminorm A V W`.
+Whenever the nonarchimedean product seminorm {name}`TauCeti.Huber.BanachModule.productSeminorm`
+applied to $`A`, $`V`, $`W` from {module}`TauCeti.RingTheory.Huber.BanachModule.ProductSeminorm` is
+uniformly continuous for $`\operatorname{banachTensorUniformSpace}(A, V, W)`, extending it across
+{name (full := TauCeti.Huber.BanachModule.CompletedTensor.toCompletion)}`CompletedTensor.toCompletion`
+yields the additive group seminorm
+{forward}`TauCeti.Huber.BanachModule.CompletedTensor.productSeminormOfUniformContinuous`,
+specialised under a contractive scalar action on $`V` to
+{forward}`TauCeti.Huber.BanachModule.CompletedTensor.productSeminorm` applied to $`A`, $`V`, $`W`.
 
-When `A` is Tate (`TauCeti.NormedRing.IsTate A`) and both scalar actions are bounded, this
-extension separates points (`productSeminorm_eq_zero_iff`), its positive-radius balls form a
-neighbourhood basis of `0` on `V ⊗̂_A W` (`hasBasis_nhds_zero_productSeminorm`), and `productNorm`
-/ `productNormedAddCommGroup` (together with `productNormOfNormSmulLe` /
-`productNormedAddCommGroupOfNormSmulLe` for non-contractive bounded actions) bundle it as a
-compatible `AddGroupNorm` and `NormedAddCommGroup` retaining the completion uniformity
-definitionally (following the pattern of `TauCeti.Huber.tateNorm`, `TauCeti.Huber.tateRingNorm`
-and `TauCeti.Huber.tateNormedCommRing`).
+When $`A` is Tate ({name}`TauCeti.NormedRing.IsTate` of $`A`) and both scalar actions are bounded,
+this extension separates points
+({forward (full := TauCeti.Huber.BanachModule.CompletedTensor.productSeminorm_eq_zero_iff)}`productSeminorm_eq_zero_iff`),
+its positive-radius balls form a neighbourhood basis of $`0` on $`V \hat{\otimes}_A W`
+({forward (full := TauCeti.Huber.BanachModule.CompletedTensor.hasBasis_nhds_zero_productSeminorm)}`hasBasis_nhds_zero_productSeminorm`),
+and {forward (full := TauCeti.Huber.BanachModule.CompletedTensor.productNorm)}`productNorm` /
+{forward (full := TauCeti.Huber.BanachModule.CompletedTensor.productNormedAddCommGroup)}`productNormedAddCommGroup`
+(together with
+{forward (full := TauCeti.Huber.BanachModule.CompletedTensor.productNormOfNormSmulLe)}`productNormOfNormSmulLe`
+/
+{forward (full := TauCeti.Huber.BanachModule.CompletedTensor.productNormedAddCommGroupOfNormSmulLe)}`productNormedAddCommGroupOfNormSmulLe`
+for non-contractive bounded actions) bundle it as a compatible {name}`AddGroupNorm` and
+{name}`NormedAddCommGroup` retaining the completion uniformity definitionally (following the pattern
+of {name (scope := "TauCeti.RingTheory.Huber.TateGauge.NormDatum")}`TauCeti.Huber.tateNorm`,
+{name (scope := "TauCeti.RingTheory.Huber.TateGauge.Normed")}`TauCeti.Huber.tateRingNorm` and
+{name (scope := "TauCeti.RingTheory.Huber.TateGauge.Normed")}`TauCeti.Huber.tateNormedCommRing`).
 
-Over a complete nontrivially normed field `L`, for ultrametric normed `L`-spaces `V` and `W`,
-definiteness of `BanachModule.productSeminorm L V W` implies that
-`toCompletion L V W : V ⊗[L] W → V ⊗̂_L W` is injective (`CompletedTensor.toCompletion_injective`),
-`CompletedTensor.productNorm L V W` is a cross norm on elementary tensors
-(`CompletedTensor.productNorm_tmul`), and tensoring with a unit vector `w` preserves distances
-(`CompletedTensor.productNorm_unitVector`).
+Over a complete nontrivially normed field $`L`, for ultrametric normed $`L`-spaces $`V` and $`W`,
+definiteness of
+{name (full := TauCeti.Huber.BanachModule.productSeminorm)}`BanachModule.productSeminorm` applied to
+$`L`, $`V`, $`W` implies that
+{name (full := TauCeti.Huber.BanachModule.CompletedTensor.toCompletion)}`toCompletion` $`L`, $`V`,
+$`W` $`: V \otimes_L W \to V \hat{\otimes}_L W` is injective
+({forward (full := TauCeti.Huber.BanachModule.CompletedTensor.toCompletion_injective)}`CompletedTensor.toCompletion_injective`),
+{forward (full := TauCeti.Huber.BanachModule.CompletedTensor.productNorm)}`CompletedTensor.productNorm`
+applied to $`L`, $`V`, $`W` is a cross norm on elementary tensors
+({forward (full := TauCeti.Huber.BanachModule.CompletedTensor.productNorm_tmul)}`CompletedTensor.productNorm_tmul`),
+and tensoring with a unit vector $`w` preserves distances
+({forward (full := TauCeti.Huber.BanachModule.CompletedTensor.productNorm_unitVector)}`CompletedTensor.productNorm_unitVector`).
 
 ## Main definitions
 
-* `TauCeti.Huber.BanachModule.CompletedTensor.productSeminormOfUniformContinuous`: the continuous
-  extension of `productSeminorm A V W` to `CompletedTensor A V W` from uniform continuity, as an
-  `AddGroupSeminorm`.
-* `TauCeti.Huber.BanachModule.CompletedTensor.productSeminorm A V W`:
-  `productSeminormOfUniformContinuous` for a contractive scalar action on `V`, as an
-  `AddGroupSeminorm`.
-* `TauCeti.Huber.BanachModule.CompletedTensor.productNormOfNormSmulLe` and `productNorm`: the
-  completed product norm bundled as a definite `AddGroupNorm` over a Tate ring with bounded scalar
-  actions.
-* `TauCeti.Huber.BanachModule.CompletedTensor.productNormedAddCommGroupOfNormSmulLe` and
-  `productNormedAddCommGroup`: the compatible `NormedAddCommGroup` structure on
-  `CompletedTensor A V W` retaining its uniformity definitionally.
+* {forward}`TauCeti.Huber.BanachModule.CompletedTensor.productSeminormOfUniformContinuous`: the
+  continuous extension of $`\operatorname{productSeminorm}(A, V, W)` to
+  {name (full := TauCeti.Huber.BanachModule.CompletedTensor)}`CompletedTensor` applied to $`A`,
+  $`V`, $`W` from uniform continuity, as an {name}`AddGroupSeminorm`.
+* {forward}`TauCeti.Huber.BanachModule.CompletedTensor.productSeminorm` applied to $`A`, $`V`, $`W`:
+  {forward (full := TauCeti.Huber.BanachModule.CompletedTensor.productSeminormOfUniformContinuous)}`productSeminormOfUniformContinuous`
+  for a contractive scalar action on $`V`, as an {name}`AddGroupSeminorm`.
+* {forward}`TauCeti.Huber.BanachModule.CompletedTensor.productNormOfNormSmulLe` and
+  {forward (full := TauCeti.Huber.BanachModule.CompletedTensor.productNorm)}`productNorm`: the
+  completed product norm bundled as a definite {name}`AddGroupNorm` over a Tate ring with bounded
+  scalar actions.
+* {forward}`TauCeti.Huber.BanachModule.CompletedTensor.productNormedAddCommGroupOfNormSmulLe` and
+  {forward (full := TauCeti.Huber.BanachModule.CompletedTensor.productNormedAddCommGroup)}`productNormedAddCommGroup`:
+  the compatible {name}`NormedAddCommGroup` structure on
+  {name (full := TauCeti.Huber.BanachModule.CompletedTensor)}`CompletedTensor` applied to $`A`,
+  $`V`, $`W` retaining its uniformity definitionally.
 
 ## Main results
 
-* `TauCeti.Huber.BanachModule.CompletedTensor.productSeminormOfUniformContinuous_toCompletion`,
-  `productSeminorm_toCompletion`, `productSeminorm_add_le_max`, `productSeminorm_smul`,
-  `hasBasis_nhds_zero_productSeminorm`, `productSeminorm_eq_zero_iff`,
-  `hasBasis_nhds_zero_productNorm`: structure of the completed product seminorm and norm.
-* `TauCeti.Huber.BanachModule.CompletedTensor.toCompletion_injective`, `productSeminorm_tmul`,
-  `productNorm_tmul`, `productNorm_unitVector`: injectivity of `toCompletion` and cross-norm
-  property over a complete nontrivially normed field.
+* {forward}`TauCeti.Huber.BanachModule.CompletedTensor.productSeminormOfUniformContinuous_toCompletion`,
+  {forward (full := TauCeti.Huber.BanachModule.CompletedTensor.productSeminorm_toCompletion)}`productSeminorm_toCompletion`,
+  {forward (full := TauCeti.Huber.BanachModule.CompletedTensor.productSeminorm_add_le_max)}`productSeminorm_add_le_max`,
+  {forward (full := TauCeti.Huber.BanachModule.CompletedTensor.productSeminorm_smul)}`productSeminorm_smul`,
+  {forward (full := TauCeti.Huber.BanachModule.CompletedTensor.hasBasis_nhds_zero_productSeminorm)}`hasBasis_nhds_zero_productSeminorm`,
+  {forward (full := TauCeti.Huber.BanachModule.CompletedTensor.productSeminorm_eq_zero_iff)}`productSeminorm_eq_zero_iff`,
+  {forward (full := TauCeti.Huber.BanachModule.CompletedTensor.hasBasis_nhds_zero_productNorm)}`hasBasis_nhds_zero_productNorm`:
+  structure of the completed product seminorm and norm.
+* {forward}`TauCeti.Huber.BanachModule.CompletedTensor.toCompletion_injective`,
+  {forward (full := TauCeti.Huber.BanachModule.CompletedTensor.productSeminorm_tmul)}`productSeminorm_tmul`,
+  {forward (full := TauCeti.Huber.BanachModule.CompletedTensor.productNorm_tmul)}`productNorm_tmul`,
+  {forward (full := TauCeti.Huber.BanachModule.CompletedTensor.productNorm_unitVector)}`productNorm_unitVector`:
+  injectivity of {forward_lean (ns := TauCeti.Huber.BanachModule.CompletedTensor)}`toCompletion` and
+  cross-norm property over a complete nontrivially normed field.
 
 ## References
 
-* K. S. Kedlaya and R. Liu, *Relative p-adic Hodge theory: Foundations*, Astérisque 371 (2015),
+* K. S. Kedlaya and R. Liu, _Relative p-adic Hodge theory: Foundations_, Astérisque 371 (2015),
   Definitions 2.1.10 and 2.2.7, and Lemma 2.2.9(a).
-* S. Bosch, U. Güntzer and R. Remmert, *Non-Archimedean Analysis*, Springer, 1984, §2.1.7.
-* C. Perez-Garcia and W. H. Schikhof, *Locally Convex Spaces over Non-Archimedean Valued Fields*,
+* S. Bosch, U. Güntzer and R. Remmert, _Non-Archimedean Analysis_, Springer, 1984, §2.1.7.
+* C. Perez-Garcia and W. H. Schikhof, _Locally Convex Spaces over Non-Archimedean Valued Fields_,
   Cambridge University Press, 2010, §10.1.
 -/
 
@@ -174,9 +203,12 @@ section OfUniformContinuous
 variable (h : UniformContinuous[banachTensorUniformSpace A V W, inferInstance]
   (productSeminorm A V W))
 
-/-- **The completed product seminorm from uniform continuity**: when `productSeminorm A V W` is
-uniformly continuous for `banachTensorUniformSpace A V W`, its continuous extension across
-`CompletedTensor.toCompletion` is an additive group seminorm on `CompletedTensor A V W`. -/
+/-- *The completed product seminorm from uniform continuity*: when
+{name (full := TauCeti.Huber.BanachModule.productSeminorm)}`productSeminorm` applied to $`A`, $`V`,
+$`W` is uniformly continuous for {lean}`banachTensorUniformSpace A V W`, its continuous extension
+across {name}`CompletedTensor.toCompletion` is an additive group seminorm on
+{lean}`CompletedTensor A V W`.
+-/
 noncomputable def productSeminormOfUniformContinuous :
     AddGroupSeminorm (CompletedTensor A V W) where
   toFun := Completion.extension (productSeminorm A V W) ∘ equivCompletion A V W
@@ -185,58 +217,59 @@ noncomputable def productSeminormOfUniformContinuous :
     max_le_add_of_nonneg (extension_nonneg h z₁) (extension_nonneg h z₂)
   neg' := extension_neg h
 
-/-- Evaluation of `productSeminormOfUniformContinuous h` via `UniformSpace.Completion.extension`
-and `CompletedTensor.equivCompletion`. -/
+/-- Evaluation of {lean}`productSeminormOfUniformContinuous h` via
+{name}`UniformSpace.Completion.extension` and {name}`CompletedTensor.equivCompletion`. -/
 theorem productSeminormOfUniformContinuous_apply (z : CompletedTensor A V W) :
     productSeminormOfUniformContinuous h z =
       @Completion.extension (V ⊗[A] W) (banachTensorUniformSpace A V W) ℝ _
         (productSeminorm A V W) (equivCompletion A V W z) := (rfl)
 
-/-- `productSeminormOfUniformContinuous h` extends `productSeminorm A V W` across
-`toCompletion`. -/
+/-- {lean}`productSeminormOfUniformContinuous h` extends
+{name (full := TauCeti.Huber.BanachModule.productSeminorm)}`productSeminorm` applied to $`A`, $`V`,
+$`W` across {name}`toCompletion`. -/
 @[simp]
 theorem productSeminormOfUniformContinuous_toCompletion (u : V ⊗[A] W) :
     productSeminormOfUniformContinuous h (toCompletion A V W u) = productSeminorm A V W u :=
   extension_toCompletion h u
 
-/-- `productSeminormOfUniformContinuous h` is uniformly continuous. -/
+/-- {lean}`productSeminormOfUniformContinuous h` is uniformly continuous. -/
 theorem uniformContinuous_productSeminormOfUniformContinuous :
     UniformContinuous (productSeminormOfUniformContinuous h) :=
   Completion.uniformContinuous_extension.comp
     (equivCompletion A V W).toContinuousLinearMap.uniformContinuous
 
-/-- `productSeminormOfUniformContinuous h` is continuous. -/
+/-- {lean}`productSeminormOfUniformContinuous h` is continuous. -/
 theorem continuous_productSeminormOfUniformContinuous :
     Continuous (productSeminormOfUniformContinuous h) :=
   (uniformContinuous_productSeminormOfUniformContinuous h).continuous
 
-/-- **Ultrametric inequality** for `productSeminormOfUniformContinuous`. -/
+/-- *Ultrametric inequality* for {name}`productSeminormOfUniformContinuous`. -/
 theorem productSeminormOfUniformContinuous_add_le_max (z₁ z₂ : CompletedTensor A V W) :
     productSeminormOfUniformContinuous h (z₁ + z₂) ≤
       max (productSeminormOfUniformContinuous h z₁) (productSeminormOfUniformContinuous h z₂) :=
   extension_add_le_max h z₁ z₂
 
-/-- `productSeminormOfUniformContinuous h` is a nonarchimedean additive group seminorm. -/
+/-- {lean}`productSeminormOfUniformContinuous h` is a nonarchimedean additive group seminorm. -/
 theorem isNonarchimedean_productSeminormOfUniformContinuous :
     IsNonarchimedean (productSeminormOfUniformContinuous h) :=
   productSeminormOfUniformContinuous_add_le_max h
 
-/-- Ultrametric bound for differences under `productSeminormOfUniformContinuous`. -/
+/-- Ultrametric bound for differences under {name}`productSeminormOfUniformContinuous`. -/
 theorem productSeminormOfUniformContinuous_sub_le_max (z₁ z₂ : CompletedTensor A V W) :
     productSeminormOfUniformContinuous h (z₁ - z₂) ≤
       max (productSeminormOfUniformContinuous h z₁) (productSeminormOfUniformContinuous h z₂) := by
   simpa [sub_eq_add_neg] using productSeminormOfUniformContinuous_add_le_max h z₁ (-z₂)
 
-/-- Elementary-tensor bound for `productSeminormOfUniformContinuous`. -/
+/-- Elementary-tensor bound for {name}`productSeminormOfUniformContinuous`. -/
 theorem productSeminormOfUniformContinuous_tmul_le (v : V) (w : W) :
     productSeminormOfUniformContinuous h (tmul A V W v w) ≤ ‖v‖ * ‖w‖ := by
   rw [← toCompletion_tmul, productSeminormOfUniformContinuous_toCompletion]
   exact productSeminorm_tmul_le v w
 
-/-- **Universal bound on the completion.** For an `A`-bilinear map `β : V →ₗ[A] W →ₗ[A] M` into a
-complete ultrametric normed `A`-module with continuous action, bounded by `C * ‖v‖ * ‖w‖`
-(`0 ≤ C`), the induced map `lift β` satisfies
-`‖lift β _ z‖ ≤ C * productSeminormOfUniformContinuous h z`. -/
+/-- *Universal bound on the completion.* For an {lean}`A`-bilinear map {lean}`β : V →ₗ[A] W →ₗ[A] M`
+into a complete ultrametric normed {lean}`A`-module with continuous action, bounded by
+$`C \cdot \|v\| \cdot \|w\|` ($`0 \le C`), the induced map {lean}`lift β` satisfies
+{lean}`‖lift β _ z‖ ≤ C * productSeminormOfUniformContinuous h z`. -/
 theorem norm_lift_le_mul_productSeminormOfUniformContinuous
     {M : Type*} [NormedAddCommGroup M] [IsUltrametricDist M] [CompleteSpace M]
     [Module A M] [ContinuousSMul A M] (β : V →ₗ[A] W →ₗ[A] M)
@@ -251,8 +284,8 @@ theorem norm_lift_le_mul_productSeminormOfUniformContinuous
 
 end OfUniformContinuous
 
-/-- Functoriality bound for `productSeminormOfUniformContinuous` under bounded continuous
-`A`-linear maps. -/
+/-- Functoriality bound for {name}`productSeminormOfUniformContinuous` under bounded continuous
+{lean}`A`-linear maps. -/
 theorem productSeminormOfUniformContinuous_map_le [IsTopologicalRing A] {V' W' : Type*}
     [SeminormedAddCommGroup V'] [Module A V'] [SeminormedAddCommGroup W'] [Module A W']
     (h : UniformContinuous[banachTensorUniformSpace A V W, inferInstance] (productSeminorm A V W))
@@ -270,9 +303,10 @@ theorem productSeminormOfUniformContinuous_map_le [IsTopologicalRing A] {V' W' :
         productSeminormOfUniformContinuous_toCompletion]
       exact productSeminorm_map_le f.toLinearMap g.toLinearMap hC₁ hf hC₂ hg u
 
-/-- Whenever `banachTensorUniformSpace A V W` coincides with the uniformity of
-`productSeminorm A V W`, the positive-radius open balls of `productSeminormOfUniformContinuous h`
-form a neighbourhood basis of `0` in `CompletedTensor A V W`. -/
+/-- Whenever {lean}`banachTensorUniformSpace A V W` coincides with the uniformity of
+{name (full := TauCeti.Huber.BanachModule.productSeminorm)}`productSeminorm` applied to $`A`, $`V`,
+$`W`, the positive-radius open balls of {lean}`productSeminormOfUniformContinuous h` form a
+neighbourhood basis of $`0` in {lean}`CompletedTensor A V W`. -/
 theorem hasBasis_nhds_zero_productSeminormOfUniformContinuous
     (hu : banachTensorUniformSpace A V W =
       (productSeminorm A V W).toSeminormedAddCommGroup.toUniformSpace)
@@ -296,8 +330,9 @@ theorem hasBasis_nhds_zero_productSeminormOfUniformContinuous
   rw [heq]
   exact hb.comap (equivCompletion A V W)
 
-/-- Whenever `banachTensorUniformSpace A V W` coincides with the uniformity of
-`productSeminorm A V W`, `productSeminormOfUniformContinuous h` vanishes only at `0`. -/
+/-- Whenever {lean}`banachTensorUniformSpace A V W` coincides with the uniformity of
+{name (full := TauCeti.Huber.BanachModule.productSeminorm)}`productSeminorm` applied to $`A`, $`V`,
+$`W`, {lean}`productSeminormOfUniformContinuous h` vanishes only at $`0`. -/
 theorem productSeminormOfUniformContinuous_eq_zero_iff
     (hu : banachTensorUniformSpace A V W =
       (productSeminorm A V W).toSeminormedAddCommGroup.toUniformSpace)
@@ -327,8 +362,8 @@ variable {A V W : Type*} [SeminormedCommRing A]
   [SeminormedAddCommGroup V] [Module A V]
   [SeminormedAddCommGroup W] [Module A W]
 
-/-- Scalar-action bound for `productSeminormOfUniformContinuous` under
-`‖a • v‖ ≤ C * ‖a‖ * ‖v‖`. -/
+/-- Scalar-action bound for {name}`productSeminormOfUniformContinuous` under
+$`\|a \cdot v\| \le C \cdot \|a\| \cdot \|v\|`. -/
 theorem productSeminormOfUniformContinuous_smul_le_of_norm_smul_le {C : ℝ≥0}
     (hV : ∀ (a : A) (v : V), ‖a • v‖ ≤ C * ‖a‖ * ‖v‖)
     {h : UniformContinuous[banachTensorUniformSpace A V W, inferInstance]
@@ -344,59 +379,59 @@ theorem productSeminormOfUniformContinuous_smul_le_of_norm_smul_le {C : ℝ≥0}
       exact BanachModule.productSeminorm_smul_le_of_norm_smul_le hV a u
 
 variable (A V W) in
-/-- **The completed product seminorm** on `V ⊗̂_A W` under a contractive scalar action on `V`: the
-continuous extension of `BanachModule.productSeminorm A V W` across `CompletedTensor.toCompletion`,
-as an additive group seminorm. -/
+/-- *The completed product seminorm* on $`V \hat{\otimes}_A W` under a contractive scalar action on
+{lean}`V`: the continuous extension of {lean}`BanachModule.productSeminorm A V W` across
+{name}`CompletedTensor.toCompletion`, as an additive group seminorm. -/
 noncomputable def productSeminorm [IsBoundedSMul A V] :
     AddGroupSeminorm (CompletedTensor A V W) :=
   productSeminormOfUniformContinuous Huber.uniformContinuous_productSeminorm
 
-/-- `CompletedTensor.productSeminorm A V W` agrees with `productSeminormOfUniformContinuous h` for
-any uniform-continuity witness `h`. -/
+/-- {lean}`CompletedTensor.productSeminorm A V W` agrees with
+{lean}`productSeminormOfUniformContinuous h` for any uniform-continuity witness {lean}`h`. -/
 theorem productSeminorm_eq_productSeminormOfUniformContinuous [IsBoundedSMul A V]
     (h : UniformContinuous[banachTensorUniformSpace A V W, inferInstance]
       (BanachModule.productSeminorm A V W)) :
     productSeminorm A V W = productSeminormOfUniformContinuous h :=
   (rfl)
 
-/-- On the image of `V ⊗[A] W`, `CompletedTensor.productSeminorm` agrees with
-`BanachModule.productSeminorm`. -/
+/-- On the image of $`V \otimes_{A} W`, {name}`CompletedTensor.productSeminorm` agrees with
+{name}`BanachModule.productSeminorm`. -/
 @[simp]
 theorem productSeminorm_toCompletion [IsBoundedSMul A V] (u : V ⊗[A] W) :
     productSeminorm A V W (toCompletion A V W u) = BanachModule.productSeminorm A V W u :=
   productSeminormOfUniformContinuous_toCompletion _ u
 
-/-- `CompletedTensor.productSeminorm A V W` is uniformly continuous. -/
+/-- {lean}`CompletedTensor.productSeminorm A V W` is uniformly continuous. -/
 theorem uniformContinuous_productSeminorm [IsBoundedSMul A V] :
     UniformContinuous (productSeminorm A V W) :=
   uniformContinuous_productSeminormOfUniformContinuous _
 
-/-- `CompletedTensor.productSeminorm A V W` is continuous. -/
+/-- {lean}`CompletedTensor.productSeminorm A V W` is continuous. -/
 theorem continuous_productSeminorm [IsBoundedSMul A V] : Continuous (productSeminorm A V W) :=
   continuous_productSeminormOfUniformContinuous _
 
-/-- **Ultrametric inequality** for `CompletedTensor.productSeminorm`. -/
+/-- *Ultrametric inequality* for {name}`CompletedTensor.productSeminorm`. -/
 theorem productSeminorm_add_le_max [IsBoundedSMul A V] (z₁ z₂ : CompletedTensor A V W) :
     productSeminorm A V W (z₁ + z₂) ≤ max (productSeminorm A V W z₁) (productSeminorm A V W z₂) :=
   productSeminormOfUniformContinuous_add_le_max _ z₁ z₂
 
-/-- `CompletedTensor.productSeminorm A V W` is a nonarchimedean additive group seminorm. -/
+/-- {lean}`CompletedTensor.productSeminorm A V W` is a nonarchimedean additive group seminorm. -/
 theorem isNonarchimedean_productSeminorm [IsBoundedSMul A V] :
     IsNonarchimedean (productSeminorm A V W) :=
   isNonarchimedean_productSeminormOfUniformContinuous _
 
-/-- Ultrametric bound for differences under `CompletedTensor.productSeminorm`. -/
+/-- Ultrametric bound for differences under {name}`CompletedTensor.productSeminorm`. -/
 theorem productSeminorm_sub_le_max [IsBoundedSMul A V] (z₁ z₂ : CompletedTensor A V W) :
     productSeminorm A V W (z₁ - z₂) ≤ max (productSeminorm A V W z₁) (productSeminorm A V W z₂) :=
   productSeminormOfUniformContinuous_sub_le_max _ z₁ z₂
 
-/-- Elementary-tensor bound for `CompletedTensor.productSeminorm`. -/
+/-- Elementary-tensor bound for {name}`CompletedTensor.productSeminorm`. -/
 theorem productSeminorm_tmul_le [IsBoundedSMul A V] (v : V) (w : W) :
     productSeminorm A V W (tmul A V W v w) ≤ ‖v‖ * ‖w‖ :=
   productSeminormOfUniformContinuous_tmul_le _ v w
 
-/-- Scalar-action bound for `CompletedTensor.productSeminorm` under a contractive scalar action on
-`V`. -/
+/-- Scalar-action bound for {name}`CompletedTensor.productSeminorm` under a contractive scalar
+action on {lean}`V`. -/
 theorem productSeminorm_smul_le [IsBoundedSMul A V] (a : A) (z : CompletedTensor A V W) :
     productSeminorm A V W (a • z) ≤ ‖a‖ * productSeminorm A V W z := by
   simpa [productSeminorm] using
@@ -404,7 +439,7 @@ theorem productSeminorm_smul_le [IsBoundedSMul A V] (a : A) (z : CompletedTensor
       (h := Huber.uniformContinuous_productSeminorm)
       (fun r v ↦ by simpa using norm_smul_le r v) a z
 
-/-- **Universal bound on the completion** under a contractive scalar action on `V`. -/
+/-- *Universal bound on the completion* under a contractive scalar action on {lean}`V`. -/
 theorem norm_lift_le_mul_productSeminorm [IsBoundedSMul A V]
     {M : Type*} [NormedAddCommGroup M] [IsUltrametricDist M] [CompleteSpace M]
     [Module A M] [ContinuousSMul A M] (β : V →ₗ[A] W →ₗ[A] M)
@@ -413,8 +448,8 @@ theorem norm_lift_le_mul_productSeminorm [IsBoundedSMul A V]
     ‖lift β hβ z‖ ≤ C * productSeminorm A V W z :=
   norm_lift_le_mul_productSeminormOfUniformContinuous _ β hβ hC h z
 
-/-- Functoriality bound for `CompletedTensor.productSeminorm` under contractive scalar actions on
-`V` and `V'`. -/
+/-- Functoriality bound for {name}`CompletedTensor.productSeminorm` under contractive scalar actions
+on {lean}`V` and {lean}`V'`. -/
 theorem productSeminorm_map_le {V' W' : Type*}
     [SeminormedAddCommGroup V'] [Module A V'] [IsBoundedSMul A V']
     [SeminormedAddCommGroup W'] [Module A W'] [IsBoundedSMul A V]
@@ -424,8 +459,9 @@ theorem productSeminorm_map_le {V' W' : Type*}
     productSeminorm A V' W' (map f g z) ≤ C₁ * C₂ * productSeminorm A V W z :=
   productSeminormOfUniformContinuous_map_le _ _ f g hC₁ hf hC₂ hg z
 
-/-- On `A ⊗̂_A M` with `‖1‖ = 1` and complete ultrametric normed `M` with contractive `A`-action,
-`CompletedTensor.productSeminorm` is the norm of the image under `CompletedTensor.lid A M`. -/
+/-- On $`A \hat{\otimes}_A M` with $`\|1\| = 1` and complete ultrametric normed {lean}`M` with
+contractive {lean}`A`-action, {name}`CompletedTensor.productSeminorm` is the norm of the image under
+{lean}`CompletedTensor.lid A M`. -/
 @[simp]
 theorem productSeminorm_eq_norm_lid [NormOneClass A] [IsBoundedSMul A A]
     {M : Type*} [NormedAddCommGroup M] [IsUltrametricDist M] [CompleteSpace M]
@@ -443,7 +479,7 @@ variable {L V W : Type*} [NormedField L]
   [SeminormedAddCommGroup V] [NormedSpace L V]
   [SeminormedAddCommGroup W] [NormedSpace L W]
 
-/-- Over a normed field, `CompletedTensor.productSeminorm` is homogeneous under scalar
+/-- Over a normed field, {name}`CompletedTensor.productSeminorm` is homogeneous under scalar
 multiplication. -/
 @[simp]
 theorem productSeminorm_smul (a : L) (z : CompletedTensor L V W) :
@@ -466,10 +502,10 @@ variable {A V W : Type*} [SeminormedCommRing A] [NormedRing.IsTate A]
   [SeminormedAddCommGroup V] [Module A V]
   [SeminormedAddCommGroup W] [Module A W]
 
-/-- **Neighbourhood basis on the completion.** Over a Tate seminormed commutative ring `A` with
-contractive action on `V` and bounded action on `W`, the positive-radius open balls of
-`CompletedTensor.productSeminorm A V W` form a neighbourhood basis of `0` in
-`CompletedTensor A V W`. -/
+/-- *Neighbourhood basis on the completion.* Over a Tate seminormed commutative ring {lean}`A` with
+contractive action on {lean}`V` and bounded action on {lean}`W`, the positive-radius open balls of
+{lean}`CompletedTensor.productSeminorm A V W` form a neighbourhood basis of $`0` in
+{lean}`CompletedTensor A V W`. -/
 theorem hasBasis_nhds_zero_productSeminorm_of_norm_smul_le [IsBoundedSMul A V]
     (hW : ∃ C : ℝ≥0, ∀ (a : A) (w : W), ‖a • w‖ ≤ C * ‖a‖ * ‖w‖) :
     (𝓝 (0 : CompletedTensor A V W)).HasBasis (0 < ·)
@@ -479,7 +515,7 @@ theorem hasBasis_nhds_zero_productSeminorm_of_norm_smul_le [IsBoundedSMul A V]
       ⟨1, fun a v ↦ by simpa using norm_smul_le a v⟩ hW)
 
 variable (A V W) in
-/-- **Neighbourhood basis on the completion** for `CompletedTensor.productSeminorm` under
+/-- *Neighbourhood basis on the completion* for {name}`CompletedTensor.productSeminorm` under
 contractive scalar actions. -/
 theorem hasBasis_nhds_zero_productSeminorm [IsBoundedSMul A V] [IsBoundedSMul A W] :
     (𝓝 (0 : CompletedTensor A V W)).HasBasis (0 < ·)
@@ -487,8 +523,8 @@ theorem hasBasis_nhds_zero_productSeminorm [IsBoundedSMul A V] [IsBoundedSMul A 
   hasBasis_nhds_zero_productSeminorm_of_norm_smul_le
     ⟨1, fun a w ↦ by simpa using norm_smul_le a w⟩
 
-/-- **Definiteness of `CompletedTensor.productSeminorm`** over a Tate seminormed commutative ring
-with contractive action on `V` and bounded action on `W`. -/
+/-- *Definiteness of {name}`CompletedTensor.productSeminorm`* over a Tate seminormed commutative
+ring with contractive action on {lean}`V` and bounded action on {lean}`W`. -/
 theorem productSeminorm_eq_zero_iff_of_norm_smul_le [IsBoundedSMul A V]
     (hW : ∃ C : ℝ≥0, ∀ (a : A) (w : W), ‖a • w‖ ≤ C * ‖a‖ * ‖w‖)
     {z : CompletedTensor A V W} :
@@ -497,7 +533,7 @@ theorem productSeminorm_eq_zero_iff_of_norm_smul_le [IsBoundedSMul A V]
     (banachTensorUniformSpace_eq_productSeminorm_of_norm_smul_le
       ⟨1, fun a v ↦ by simpa using norm_smul_le a v⟩ hW)
 
-/-- **Definiteness of `CompletedTensor.productSeminorm`** under contractive scalar actions. -/
+/-- *Definiteness of {name}`CompletedTensor.productSeminorm`* under contractive scalar actions. -/
 @[simp]
 theorem productSeminorm_eq_zero_iff [IsBoundedSMul A V] [IsBoundedSMul A W]
     {z : CompletedTensor A V W} :
@@ -509,23 +545,23 @@ section Bounded
 variable (hV : ∃ C : ℝ≥0, ∀ (a : A) (v : V), ‖a • v‖ ≤ C * ‖a‖ * ‖v‖)
   (hW : ∃ C : ℝ≥0, ∀ (a : A) (w : W), ‖a • w‖ ≤ C * ‖a‖ * ‖w‖)
 
-/-- **The completed product norm** bundled as an `AddGroupNorm` under bounded scalar actions over a
-Tate seminormed commutative ring. -/
+/-- *The completed product norm* bundled as an {name}`AddGroupNorm` under bounded scalar actions
+over a Tate seminormed commutative ring. -/
 noncomputable def productNormOfNormSmulLe : AddGroupNorm (CompletedTensor A V W) :=
   { productSeminormOfUniformContinuous (uniformContinuous_productSeminorm_of_norm_smul_le hV) with
     eq_zero_of_map_eq_zero' := fun _ hz ↦
       (productSeminormOfUniformContinuous_eq_zero_iff
         (banachTensorUniformSpace_eq_productSeminorm_of_norm_smul_le hV hW)).mp hz }
 
-/-- Evaluation of `productNormOfNormSmulLe`. -/
+/-- Evaluation of {name}`productNormOfNormSmulLe`. -/
 @[simp]
 theorem productNormOfNormSmulLe_apply (z : CompletedTensor A V W) :
     productNormOfNormSmulLe hV hW z =
       productSeminormOfUniformContinuous
         (uniformContinuous_productSeminorm_of_norm_smul_le hV) z := (rfl)
 
-/-- The uniformity of `CompletedTensor A V W` coincides with that induced by
-`productNormOfNormSmulLe`. -/
+/-- The uniformity of {lean}`CompletedTensor A V W` coincides with that induced by
+{name}`productNormOfNormSmulLe`. -/
 theorem uniformity_eq_productNormOfNormSmulLe :
     𝓤 (CompletedTensor A V W) =
       @uniformity _
@@ -543,8 +579,8 @@ theorem uniformity_eq_productNormOfNormSmulLe :
       (hb₁.eq_of_same_basis NormedAddGroup.nhds_zero_basis_norm_lt)
   exact congrArg (fun u ↦ @uniformity _ u) hu
 
-/-- Compatible `NormedAddCommGroup` structure on `CompletedTensor A V W` under bounded scalar
-actions, retaining its additive group, uniformity and topology definitionally. -/
+/-- Compatible {name}`NormedAddCommGroup` structure on {lean}`CompletedTensor A V W` under bounded
+scalar actions, retaining its additive group, uniformity and topology definitionally. -/
 noncomputable abbrev productNormedAddCommGroupOfNormSmulLe :
     NormedAddCommGroup (CompletedTensor A V W) :=
   let N := productNormOfNormSmulLe hV hW
@@ -552,21 +588,21 @@ noncomputable abbrev productNormedAddCommGroupOfNormSmulLe :
     toMetricSpace := N.toNormedAddCommGroup.toMetricSpace.replaceUniformity
       (uniformity_eq_productNormOfNormSmulLe hV hW) }
 
-/-- The norm of `productNormedAddCommGroupOfNormSmulLe` is
-`productSeminormOfUniformContinuous`. -/
+/-- The norm of {name}`productNormedAddCommGroupOfNormSmulLe` is
+{name}`productSeminormOfUniformContinuous`. -/
 @[simp]
 theorem norm_productNormedAddCommGroupOfNormSmulLe (z : CompletedTensor A V W) :
     @norm _ (productNormedAddCommGroupOfNormSmulLe hV hW).toNorm z =
       productSeminormOfUniformContinuous
         (uniformContinuous_productSeminorm_of_norm_smul_le hV) z := (rfl)
 
-/-- `productNormedAddCommGroupOfNormSmulLe` retains the completion uniformity. -/
+/-- {name}`productNormedAddCommGroupOfNormSmulLe` retains the completion uniformity. -/
 @[simp]
 theorem uniformSpace_productNormedAddCommGroupOfNormSmulLe :
     (productNormedAddCommGroupOfNormSmulLe hV hW).toUniformSpace =
       (inferInstance : UniformSpace (CompletedTensor A V W)) := (rfl)
 
-/-- `productNormedAddCommGroupOfNormSmulLe` defines an ultrametric distance. -/
+/-- {name}`productNormedAddCommGroupOfNormSmulLe` defines an ultrametric distance. -/
 theorem isUltrametricDist_productNormedAddCommGroupOfNormSmulLe :
     letI := productNormedAddCommGroupOfNormSmulLe hV hW
     IsUltrametricDist (CompletedTensor A V W) := by
@@ -582,20 +618,20 @@ section Contractive
 variable [IsBoundedSMul A V] [IsBoundedSMul A W]
 
 variable (A V W) in
-/-- **The completed product norm** on `V ⊗̂_A W` bundled as an `AddGroupNorm` under contractive
-scalar actions over a Tate seminormed commutative ring. -/
+/-- *The completed product norm* on $`V \hat{\otimes}_A W` bundled as an {name}`AddGroupNorm` under
+contractive scalar actions over a Tate seminormed commutative ring. -/
 noncomputable def productNorm : AddGroupNorm (CompletedTensor A V W) :=
   productNormOfNormSmulLe
     ⟨1, fun a v ↦ by simpa using norm_smul_le a v⟩
     ⟨1, fun a w ↦ by simpa using norm_smul_le a w⟩
 
-/-- Evaluation of `productNorm`. -/
+/-- Evaluation of {name}`productNorm`. -/
 @[simp]
 theorem productNorm_apply (z : CompletedTensor A V W) :
     productNorm A V W z = productSeminorm A V W z := (rfl)
 
 variable (A V W) in
-/-- **Neighbourhood basis on the completion** for `productNorm` under contractive scalar
+/-- *Neighbourhood basis on the completion* for {name}`productNorm` under contractive scalar
 actions. -/
 theorem hasBasis_nhds_zero_productNorm :
     (𝓝 (0 : CompletedTensor A V W)).HasBasis (0 < ·)
@@ -603,8 +639,8 @@ theorem hasBasis_nhds_zero_productNorm :
   hasBasis_nhds_zero_productSeminorm A V W
 
 variable (A V W) in
-/-- The uniformity of `CompletedTensor A V W` coincides with that induced by `productNorm` under
-contractive scalar actions. -/
+/-- The uniformity of {lean}`CompletedTensor A V W` coincides with that induced by
+{name}`productNorm` under contractive scalar actions. -/
 theorem uniformity_eq_productNorm :
     𝓤 (CompletedTensor A V W) =
       @uniformity _ (productNorm A V W).toNormedAddCommGroup.toUniformSpace :=
@@ -613,8 +649,8 @@ theorem uniformity_eq_productNorm :
     ⟨1, fun a w ↦ by simpa using norm_smul_le a w⟩
 
 variable (A V W) in
-/-- Compatible `NormedAddCommGroup` structure on `CompletedTensor A V W` under contractive scalar
-actions, retaining its additive group, uniformity and topology definitionally. -/
+/-- Compatible {name}`NormedAddCommGroup` structure on {lean}`CompletedTensor A V W` under
+contractive scalar actions, retaining its additive group, uniformity and topology definitionally. -/
 noncomputable abbrev productNormedAddCommGroup :
     NormedAddCommGroup (CompletedTensor A V W) :=
   let N := productNorm A V W
@@ -622,18 +658,19 @@ noncomputable abbrev productNormedAddCommGroup :
     toMetricSpace := N.toNormedAddCommGroup.toMetricSpace.replaceUniformity
       (uniformity_eq_productNorm A V W) }
 
-/-- The norm of `productNormedAddCommGroup` is `CompletedTensor.productSeminorm A V W`. -/
+/-- The norm of {name}`productNormedAddCommGroup` is {lean}`CompletedTensor.productSeminorm A V W`.
+-/
 @[simp]
 theorem norm_productNormedAddCommGroup (z : CompletedTensor A V W) :
     @norm _ (productNormedAddCommGroup A V W).toNorm z = productSeminorm A V W z := (rfl)
 
-/-- `productNormedAddCommGroup` retains the completion uniformity. -/
+/-- {name}`productNormedAddCommGroup` retains the completion uniformity. -/
 @[simp]
 theorem uniformSpace_productNormedAddCommGroup :
     (productNormedAddCommGroup A V W).toUniformSpace =
       (inferInstance : UniformSpace (CompletedTensor A V W)) := (rfl)
 
-/-- `productNormedAddCommGroup` defines an ultrametric distance. -/
+/-- {name}`productNormedAddCommGroup` defines an ultrametric distance. -/
 theorem isUltrametricDist_productNormedAddCommGroup :
     letI := productNormedAddCommGroup A V W
     IsUltrametricDist (CompletedTensor A V W) := by
@@ -641,7 +678,7 @@ theorem isUltrametricDist_productNormedAddCommGroup :
   let := productNormedAddCommGroup A V W
   exact IsUltrametricDist.isUltrametricDist_of_isNonarchimedean_norm h
 
-/-- Under `productNormedAddCommGroup`, the scalar action of `A` is contractive. -/
+/-- Under {name}`productNormedAddCommGroup`, the scalar action of {lean}`A` is contractive. -/
 theorem isBoundedSMul_productNormedAddCommGroup :
     letI := productNormedAddCommGroup A V W
     IsBoundedSMul A (CompletedTensor A V W) := by
@@ -659,53 +696,54 @@ variable {L V W : Type*} [NontriviallyNormedField L] [CompleteSpace L]
   [NormedAddCommGroup W] [IsUltrametricDist W] [NormedSpace L W]
 
 variable (L V W) in
-/-- **Injectivity of `toCompletion` over a complete nonarchimedean field** (Kedlaya–Liu Lemma
-2.2.9(a)): for ultrametric normed `L`-spaces `V` and `W`, the canonical map
-`V ⊗[L] W → V ⊗̂_L W` is injective. -/
+/-- *Injectivity of {name}`toCompletion` over a complete nonarchimedean field* (Kedlaya–Liu Lemma
+2.2.9(a)): for ultrametric normed {lean}`L`-spaces {lean}`V` and {lean}`W`, the canonical map
+$`V \otimes_L W \to V \hat{\otimes}_L W` is injective. -/
 theorem toCompletion_injective : Function.Injective (toCompletion L V W) :=
   (injective_iff_map_eq_zero (toCompletion L V W)).mpr fun u hu ↦ by
     have h0 : BanachModule.productSeminorm L V W u = 0 := by
       rw [← productSeminorm_toCompletion, hu, map_zero]
     exact BanachModule.productSeminorm_eq_zero_iff.mp h0
 
-/-- Equality after `toCompletion L V W` over a complete nonarchimedean field reduces to equality in
-`V ⊗[L] W`. -/
+/-- Equality after {lean}`toCompletion L V W` over a complete nonarchimedean field reduces to
+equality in $`V \otimes_{L} W`. -/
 @[simp]
 theorem toCompletion_inj {u u' : V ⊗[L] W} :
     toCompletion L V W u = toCompletion L V W u' ↔ u = u' :=
   (toCompletion_injective L V W).eq_iff
 
-/-- Over a complete nonarchimedean field, `toCompletion L V W u = 0` iff `u = 0`. -/
+/-- Over a complete nonarchimedean field, {lean}`toCompletion L V W u = 0` iff $`u = 0`. -/
 @[simp]
 theorem toCompletion_eq_zero {u : V ⊗[L] W} :
     toCompletion L V W u = 0 ↔ u = 0 :=
   map_eq_zero_iff _ (toCompletion_injective L V W)
 
-/-- **Cross-norm theorem for `CompletedTensor.productSeminorm`.** Over a complete nontrivially
-normed field, on ultrametric normed `L`-spaces `V` and `W`, the completed product seminorm of
-`v ⊗ w` is `‖v‖ * ‖w‖`. -/
+/-- *Cross-norm theorem for {name}`CompletedTensor.productSeminorm`.* Over a complete nontrivially
+normed field, on ultrametric normed {lean}`L`-spaces {lean}`V` and {lean}`W`, the completed product
+seminorm of $`v \otimes w` is $`\|v\| \cdot \|w\|`. -/
 @[simp]
 theorem productSeminorm_tmul (v : V) (w : W) :
     productSeminorm L V W (tmul L V W v w) = ‖v‖ * ‖w‖ := by
   rw [← toCompletion_tmul, productSeminorm_toCompletion, BanachModule.productSeminorm_tmul]
 
-/-- **Cross-norm theorem for `productNorm`.** Over a complete nontrivially normed field, on
-ultrametric normed `L`-spaces `V` and `W`, the completed product norm of `v ⊗ w` is `‖v‖ * ‖w‖`. -/
+/-- *Cross-norm theorem for {name}`productNorm`.* Over a complete nontrivially normed field, on
+ultrametric normed {lean}`L`-spaces {lean}`V` and {lean}`W`, the completed product norm of
+$`v \otimes w` is $`\|v\| \cdot \|w\|`. -/
 theorem productNorm_tmul (v : V) (w : W) :
     productNorm L V W (tmul L V W v w) = ‖v‖ * ‖w‖ :=
   productSeminorm_tmul v w
 
-/-- Distance between elementary tensors sharing the second factor under `productNorm`. -/
+/-- Distance between elementary tensors sharing the second factor under {name}`productNorm`. -/
 theorem productNorm_tmul_sub_tmul_right (v v' : V) (w : W) :
     productNorm L V W (tmul L V W v w - tmul L V W v' w) = ‖v - v'‖ * ‖w‖ := by
   rw [← LinearMap.map_sub₂, productNorm_tmul]
 
-/-- Distance between elementary tensors sharing the first factor under `productNorm`. -/
+/-- Distance between elementary tensors sharing the first factor under {name}`productNorm`. -/
 theorem productNorm_tmul_sub_tmul_left (v : V) (w w' : W) :
     productNorm L V W (tmul L V W v w - tmul L V W v w') = ‖v‖ * ‖w - w'‖ := by
   rw [← map_sub, productNorm_tmul]
 
-/-- Tensoring on the right with a unit vector is isometric for `productNorm`. -/
+/-- Tensoring on the right with a unit vector is isometric for {name}`productNorm`. -/
 theorem productNorm_unitVector (v v' : V) {w : W} (hw : ‖w‖ = 1) :
     productNorm L V W (tmul L V W v w - tmul L V W v' w) = ‖v - v'‖ := by
   rw [productNorm_tmul_sub_tmul_right, hw, mul_one]

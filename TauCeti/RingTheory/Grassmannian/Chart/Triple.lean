@@ -6,61 +6,73 @@ Authors: The Tau Ceti contributors
 module
 
 public import TauCeti.RingTheory.Grassmannian.Chart.Transition
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Triple overlaps of the standard charts of the Grassmannian
 
-Let `M` be a module over a commutative ring `R` and let `x y z : Fin k → M`. Inside the chart of
-`G(k, M; R)` at `x`, the overlap with the chart at `y` is the basic open set of the determinant
-`transitionDet R x y`, with coordinate ring `OverlapAlgebra R x y`
-(`TauCeti.RingTheory.Grassmannian.Chart.Transition`). The triple overlap with the charts at `y`
-and at `z` is the basic open set of `transitionDet R x z` inside it: its coordinate ring
-`Module.Grassmannian.TripleAlgebra R x y z` is the localization of `OverlapAlgebra R x y` away
-from the image of `transitionDet R x z`. Its `R`-algebra maps to `A` are the points of
-`G(k, A ⊗[R] M; A)` lying in the three charts (`Module.Grassmannian.tripleHomEquiv`).
+Let $`M` be a module over a commutative ring $`R` and let
+$`x, y, z \colon \operatorname{Fin}(k) \to M`. Inside the chart of $`G(k, M; R)` at $`x`, the
+overlap with the chart at $`y` is the basic open set of the determinant
+$`\operatorname{transitionDet}(R, x, y)`, with coordinate ring
+{name}`Module.Grassmannian.OverlapAlgebra` of $`R`, $`x`, $`y`
+({module}`TauCeti.RingTheory.Grassmannian.Chart.Transition`). The triple overlap with the charts at
+$`y` and at $`z` is the basic open set of $`\operatorname{transitionDet}(R, x, z)` inside it: its
+coordinate ring {forward}`Module.Grassmannian.TripleAlgebra` of $`R`, $`x`, $`y`, $`z` is the
+localization of $`\operatorname{OverlapAlgebra}(R, x, y)` away from the image of
+$`\operatorname{transitionDet}(R, x, z)`. Its $`R`-algebra maps to $`A` are the points of
+$`G(k, A \otimes_R M; A)` lying in the three charts ({forward}`Module.Grassmannian.tripleHomEquiv`).
 
-Read in the chart at `x`, the triple overlap is the intersection of the overlaps with the charts at
-`y` and at `z`. The universal point of the triple overlap lies in the charts at `x` and `z`, which
-gives a map `Module.Grassmannian.TripleAlgebra.inr` from `OverlapAlgebra R x z`, and with the two
-maps from `OverlapAlgebra R x y` and `OverlapAlgebra R x z`, `TripleAlgebra R x y z` is a pushout
-of commutative rings over `ChartAlgebra R x` (`Module.Grassmannian.TripleAlgebra.isPushout`). Under
-`Spec`, this identifies the triple overlap with the fibre product of the two overlaps over the chart
-at `x`.
+Read in the chart at $`x`, the triple overlap is the intersection of the overlaps with the charts at
+$`y` and at $`z`. The universal point of the triple overlap lies in the charts at $`x` and $`z`,
+which gives a map {forward}`Module.Grassmannian.TripleAlgebra.inr` from
+{name}`Module.Grassmannian.OverlapAlgebra` of $`R`, $`x`, $`z`, and with the two maps from
+{name}`Module.Grassmannian.OverlapAlgebra` of $`R`, $`x`, $`y` and
+{name}`Module.Grassmannian.OverlapAlgebra` of $`R`, $`x`, $`z`,
+{forward}`Module.Grassmannian.TripleAlgebra` of $`R`, $`x`, $`y`, $`z` is a pushout of commutative
+rings over {name}`Module.Grassmannian.ChartAlgebra` of $`R`, $`x`
+({forward}`Module.Grassmannian.TripleAlgebra.isPushout`). Under $`\operatorname{Spec}`, this
+identifies the triple overlap with the fibre product of the two overlaps over the chart at $`x`.
 
 The three charts can be listed in any order, and the triple overlaps for the cyclic orders
-`(x, y, z)` and `(y, z, x)` corepresent the same points. The **cyclic map**
-`Module.Grassmannian.TripleAlgebra.cycle R x y z`, from `TripleAlgebra R y z x` to
-`TripleAlgebra R x y z`, is the map compatible with the points
-(`Module.Grassmannian.TripleAlgebra.tripleHomEquiv_comp_cycle`). Going round the three cyclic
-orders gives the identity (`Module.Grassmannian.TripleAlgebra.cycle_cycle`), so the cyclic maps are
-isomorphisms (`Module.Grassmannian.TripleAlgebra.cycleAlgEquiv`), and the cyclic map is compatible
-with the transition isomorphism from the chart at `x` to the chart at `y`
-(`Module.Grassmannian.TripleAlgebra.cycle_comp_inr`). These are the cocycle
+$`(x, y, z)` and $`(y, z, x)` corepresent the same points. The *cyclic map*
+{forward}`Module.Grassmannian.TripleAlgebra.cycle` of $`R`, $`x`, $`y`, $`z`, from
+{forward}`Module.Grassmannian.TripleAlgebra` of $`R`, $`y`, $`z`, $`x` to
+{forward}`Module.Grassmannian.TripleAlgebra` of $`R`, $`x`, $`y`, $`z`, is the map compatible with
+the points ({forward}`Module.Grassmannian.TripleAlgebra.tripleHomEquiv_comp_cycle`). Going round the
+three cyclic orders gives the identity ({forward}`Module.Grassmannian.TripleAlgebra.cycle_cycle`),
+so the cyclic maps are isomorphisms ({forward}`Module.Grassmannian.TripleAlgebra.cycleAlgEquiv`),
+and the cyclic map is compatible with the transition isomorphism from the chart at $`x` to the chart
+at $`y` ({forward}`Module.Grassmannian.TripleAlgebra.cycle_comp_inr`). These are the cocycle
 conditions under which the charts glue to the Grassmannian scheme.
 
 ## Main definitions
 
-* `Module.Grassmannian.TripleAlgebra R x y z`: the coordinate ring of the overlap of the charts at
-  `x`, `y` and `z`, read in the chart at `x`.
-* `Module.Grassmannian.tripleHomEquiv R x y z A`: `R`-algebra maps `TripleAlgebra R x y z → A` are
-  the points over `A` lying in the three charts.
-* `Module.Grassmannian.TripleAlgebra.inr R x y z`: the map
-  `OverlapAlgebra R x z → TripleAlgebra R x y z`.
-* `Module.Grassmannian.TripleAlgebra.cycle R x y z`: the cyclic map
-  `TripleAlgebra R y z x → TripleAlgebra R x y z`.
-* `Module.Grassmannian.TripleAlgebra.cycleAlgEquiv R x y z`: the cyclic map as an isomorphism.
+* {forward}`Module.Grassmannian.TripleAlgebra` of $`R`, $`x`, $`y`, $`z`: the coordinate ring of the
+  overlap of the charts at $`x`, $`y` and $`z`, read in the chart at $`x`.
+* {forward}`Module.Grassmannian.tripleHomEquiv` of $`R`, $`x`, $`y`, $`z`, $`A`: $`R`-algebra maps
+  $`\operatorname{TripleAlgebra}(R, x, y, z) \to A` are the points over $`A` lying in the three
+  charts.
+* {forward}`Module.Grassmannian.TripleAlgebra.inr` of $`R`, $`x`, $`y`, $`z`: the map
+  $`\operatorname{OverlapAlgebra}(R, x, z) \to \operatorname{TripleAlgebra}(R, x, y, z)`.
+* {forward}`Module.Grassmannian.TripleAlgebra.cycle` of $`R`, $`x`, $`y`, $`z`: the cyclic map
+  $`\operatorname{TripleAlgebra}(R, y, z, x) \to \operatorname{TripleAlgebra}(R, x, y, z)`.
+* {forward}`Module.Grassmannian.TripleAlgebra.cycleAlgEquiv` of $`R`, $`x`, $`y`, $`z`: the cyclic
+  map as an isomorphism.
 
 ## Main results
 
-* `Module.Grassmannian.TripleAlgebra.isPushout`: the triple overlap is the pushout of the two
-  overlaps over the chart.
-* `Module.Grassmannian.TripleAlgebra.cycle_cycle`: the cocycle condition.
-* `Module.Grassmannian.TripleAlgebra.cycle_comp_inr`: compatibility of the cyclic map with
+* {forward}`Module.Grassmannian.TripleAlgebra.isPushout`: the triple overlap is the pushout of the
+  two overlaps over the chart.
+* {forward}`Module.Grassmannian.TripleAlgebra.cycle_cycle`: the cocycle condition.
+* {forward}`Module.Grassmannian.TripleAlgebra.cycle_comp_inr`: compatibility of the cyclic map with
   the transition isomorphism.
 
 ## References
 
-* A. Grothendieck, J. Dieudonné, *Éléments de géométrie algébrique I* (Springer, 1971), 9.7.
+* A. Grothendieck, J. Dieudonné, _Éléments de géométrie algébrique I_ (Springer, 1971), 9.7.
 * [The Stacks Project, Tag 089R](https://stacks.math.columbia.edu/tag/089R), for the Grassmannian
   functor.
 -/
@@ -81,10 +93,10 @@ section Triple
 
 variable (R)
 
-/-- The coordinate ring of the overlap of the charts at `x`, `y` and `z`, read in the chart at
-`x`: the localization of `OverlapAlgebra R x y` away from the image of `transitionDet R x z`. Its
-`R`-algebra maps to `A` are the points over `A` lying in the three charts
-(`Module.Grassmannian.tripleHomEquiv`). -/
+/-- The coordinate ring of the overlap of the charts at {lean}`x`, {lean}`y` and {lean}`z`, read in
+the chart at {lean}`x`: the localization of {lean}`OverlapAlgebra R x y` away from the image of
+{lean}`transitionDet R x z`. Its {lean}`R`-algebra maps to $`A` are the points over $`A` lying in
+the three charts ({forward}`Module.Grassmannian.tripleHomEquiv`). -/
 abbrev TripleAlgebra (x y z : Fin k → M) : Type (max u v) :=
   Localization.Away (algebraMap (ChartAlgebra R x) (OverlapAlgebra R x y) (transitionDet R x z))
 
@@ -115,9 +127,10 @@ private lemma tripleLift_comp (x y z : Fin k → M)
       (overlapHomEquiv R x y A).symm ⟨N.val, N.property.1⟩ :=
   AlgHom.ext fun a ↦ by simp [tripleLift]
 
-/-- `R`-algebra maps `TripleAlgebra R x y z → A` are the points of `G(k, A ⊗[R] M; A)` lying in the
-charts at `x`, `y` and `z`: the point attached to `g` is the point of the overlap of the charts at
-`x` and `y` classified by the restriction of `g` to `OverlapAlgebra R x y`. -/
+/-- {lean}`R`-algebra maps {lean}`TripleAlgebra R x y z → A` are the points of
+{lean}`G(k, A ⊗[R] M; A)` lying in the charts at {lean}`x`, {lean}`y` and {lean}`z`: the point
+attached to $`g` is the point of the overlap of the charts at {lean}`x` and {lean}`y` classified by
+the restriction of $`g` to {lean}`OverlapAlgebra R x y`. -/
 noncomputable def tripleHomEquiv (x y z : Fin k → M) (A : Type w) [CommRing A] [Algebra R A] :
     (TripleAlgebra R x y z →ₐ[R] A) ≃
       ↥(chart A (fun i ↦ (1 : A) ⊗ₜ[R] x i) ∩ chart A (fun i ↦ (1 : A) ⊗ₜ[R] y i) ∩
@@ -142,14 +155,15 @@ theorem coe_tripleHomEquiv_apply (x y z : Fin k → M) (g : TripleAlgebra R x y 
       (overlapHomEquiv R x y A (g.comp (IsScalarTower.toAlgHom R _ _))).val :=
   (rfl)
 
-/-- `tripleHomEquiv` is natural: composing with `f : A → B` corresponds to base change of points
-along `f`. -/
+/-- {name}`tripleHomEquiv` is natural: composing with $`f : A \to B` corresponds to base change of
+points along {lean}`f`. -/
 theorem tripleHomEquiv_comp (x y z : Fin k → M) {B : Type w} [CommRing B] [Algebra R B]
     (f : A →ₐ[R] B) (g : TripleAlgebra R x y z →ₐ[R] A) :
     (tripleHomEquiv R x y z B (f.comp g)).val = map f (tripleHomEquiv R x y z A g).val := by
   simpa [AlgHom.comp_assoc] using overlapHomEquiv_comp x y f (g.comp (IsScalarTower.toAlgHom R _ _))
 
-/-- `R`-algebra maps out of `TripleAlgebra R x y z` are determined by the points they classify. -/
+/-- {lean}`R`-algebra maps out of {lean}`TripleAlgebra R x y z` are determined by the points they
+classify. -/
 theorem TripleAlgebra.hom_ext {x y z : Fin k → M} {g g' : TripleAlgebra R x y z →ₐ[R] A}
     (h : (tripleHomEquiv R x y z A g).val = (tripleHomEquiv R x y z A g').val) : g = g' :=
   (tripleHomEquiv R x y z A).injective (Subtype.ext h)
@@ -158,9 +172,10 @@ namespace TripleAlgebra
 
 variable (R)
 
-/-- The map from the coordinate ring of the overlap of the charts at `x` and `z` to the
-coordinate ring of the triple overlap of the charts at `x`, `y` and `z`: the map classifying the
-universal point of the triple overlap, which lies in the charts at `x` and `z`. -/
+/-- The map from the coordinate ring of the overlap of the charts at {lean}`x` and {lean}`z` to the
+coordinate ring of the triple overlap of the charts at {lean}`x`, {lean}`y` and {lean}`z`: the map
+classifying the universal point of the triple overlap, which lies in the charts at {lean}`x` and
+{lean}`z`. -/
 noncomputable def inr (x y z : Fin k → M) : OverlapAlgebra R x z →ₐ[R] TripleAlgebra R x y z :=
   (overlapHomEquiv R x z _).symm
     ⟨(tripleHomEquiv R x y z _ (AlgHom.id R _)).val, (tripleHomEquiv R x y z _ _).property.1.1,
@@ -168,8 +183,9 @@ noncomputable def inr (x y z : Fin k → M) : OverlapAlgebra R x z →ₐ[R] Tri
 
 variable {R}
 
-/-- The two maps from the coordinate ring of the chart at `x` to `TripleAlgebra R x y z`, through
-the overlaps with the charts at `y` and at `z`, agree. -/
+/-- The two maps from the coordinate ring of the chart at {lean}`x` to
+{lean}`TripleAlgebra R x y z`, through the overlaps with the charts at {lean}`y` and at {lean}`z`,
+agree. -/
 theorem inr_comp_toAlgHom (x y z : Fin k → M) :
     (inr R x y z).comp (IsScalarTower.toAlgHom R (ChartAlgebra R x) (OverlapAlgebra R x z)) =
       (IsScalarTower.toAlgHom R (OverlapAlgebra R x y) (TripleAlgebra R x y z)).comp
@@ -185,16 +201,18 @@ theorem inr_comp_toAlgHom (x y z : Fin k → M) :
   rw [← this]
   exact overlapHomEquiv_symm_apply_algebraMap x z _ a
 
-/-- The point classified by the restriction of `g` along `inr` is the point classified by `g`. -/
+/-- The point classified by the restriction of {lean}`g` along {name}`inr` is the point classified
+by {lean}`g`. -/
 theorem overlapHomEquiv_comp_inr (x y z : Fin k → M) (g : TripleAlgebra R x y z →ₐ[R] A) :
     (overlapHomEquiv R x z A (g.comp (inr R x y z))).val = (tripleHomEquiv R x y z A g).val := by
   rw [coe_overlapHomEquiv_apply, coe_tripleHomEquiv_apply, coe_overlapHomEquiv_apply,
     AlgHom.comp_assoc, inr_comp_toAlgHom, AlgHom.comp_assoc]
 
-/-- **The triple overlap is the pushout of the two overlaps over the chart.** In the chart at `x`,
-the coordinate ring of the triple overlap with the charts at `y` and `z` is the pushout of the
-coordinate rings of the overlaps with the charts at `y` and at `z`. Under `Spec`, the triple overlap
-is the fibre product of the two overlaps over the chart. -/
+/-- *The triple overlap is the pushout of the two overlaps over the chart.* In the chart at
+{lean}`x`, the coordinate ring of the triple overlap with the charts at {lean}`y` and {lean}`z` is
+the pushout of the coordinate rings of the overlaps with the charts at {lean}`y` and at {lean}`z`.
+Under $`\operatorname{Spec}`, the triple overlap is the fibre product of the two overlaps over the
+chart. -/
 theorem isPushout (x y z : Fin k → M) :
     IsPushout (CommRingCat.ofHom (algebraMap (ChartAlgebra R x) (OverlapAlgebra R x y)))
       (CommRingCat.ofHom (algebraMap (ChartAlgebra R x) (OverlapAlgebra R x z)))
@@ -210,13 +228,14 @@ theorem isPushout (x y z : Fin k → M) :
 
 variable (R)
 
-/-- The **cyclic map** between the coordinate rings of the triple overlap of the charts at `x`, `y`
-and `z`, read in the charts at `y` and at `x`: the map classifying the universal point of
-`TripleAlgebra R x y z`, which lies in the charts at `y`, `z` and `x`. It is compatible with the
-points (`Module.Grassmannian.TripleAlgebra.tripleHomEquiv_comp_cycle`), and it is an isomorphism,
+/-- The *cyclic map* between the coordinate rings of the triple overlap of the charts at {lean}`x`,
+{lean}`y` and {lean}`z`, read in the charts at {lean}`y` and at {lean}`x`: the map classifying the
+universal point of {lean}`TripleAlgebra R x y z`, which lies in the charts at {lean}`y`, {lean}`z`
+and {lean}`x`. It is compatible with the points
+({forward}`Module.Grassmannian.TripleAlgebra.tripleHomEquiv_comp_cycle`), and it is an isomorphism,
 with inverse the composite of the cyclic maps for the other two cyclic orders
-(`Module.Grassmannian.TripleAlgebra.cycle_cycle`), bundled as
-`Module.Grassmannian.TripleAlgebra.cycleAlgEquiv`. -/
+({forward}`Module.Grassmannian.TripleAlgebra.cycle_cycle`), bundled as
+{forward}`Module.Grassmannian.TripleAlgebra.cycleAlgEquiv`. -/
 noncomputable def cycle (x y z : Fin k → M) : TripleAlgebra R y z x →ₐ[R] TripleAlgebra R x y z :=
   (tripleHomEquiv R y z x _).symm
     ⟨(tripleHomEquiv R x y z _ (AlgHom.id R _)).val, ⟨(tripleHomEquiv R x y z _ _).property.1.2,
@@ -225,8 +244,8 @@ noncomputable def cycle (x y z : Fin k → M) : TripleAlgebra R y z x →ₐ[R] 
 variable {R}
 
 /-- The cyclic map is compatible with the points: precomposing
-`g : TripleAlgebra R x y z →ₐ[R] A` with it gives the map classifying the same point, now read in
-the chart at `y`. -/
+{lean}`g : TripleAlgebra R x y z →ₐ[R] A` with it gives the map classifying the same point, now read
+in the chart at {lean}`y`. -/
 -- `A` lies in the universe of the coordinate rings, where base change of points along `g`
 -- (`Module.Grassmannian.map`) is defined.
 theorem tripleHomEquiv_comp_cycle {A : Type (max u v)} [CommRing A] [Algebra R A]
@@ -234,8 +253,8 @@ theorem tripleHomEquiv_comp_cycle {A : Type (max u v)} [CommRing A] [Algebra R A
     (tripleHomEquiv R y z x A (g.comp (cycle R x y z))).val = (tripleHomEquiv R x y z A g).val := by
   rw [tripleHomEquiv_comp, cycle, Equiv.apply_symm_apply, ← tripleHomEquiv_comp, AlgHom.comp_id]
 
-/-- **The cocycle condition.** Going round the three cyclic orders of the charts at `x`, `y` and
-`z` gives the identity of `TripleAlgebra R x y z`. -/
+/-- *The cocycle condition.* Going round the three cyclic orders of the charts at {lean}`x`,
+{lean}`y` and {lean}`z` gives the identity of {lean}`TripleAlgebra R x y z`. -/
 theorem cycle_cycle (x y z : Fin k → M) :
     (cycle R x y z).comp ((cycle R y z x).comp (cycle R z x y)) = AlgHom.id R _ :=
   hom_ext <| by
@@ -243,8 +262,8 @@ theorem cycle_cycle (x y z : Fin k → M) :
       ← AlgHom.id_comp (cycle R x y z), tripleHomEquiv_comp_cycle]
 
 variable (R) in
-/-- The cyclic map `TripleAlgebra R y z x → TripleAlgebra R x y z` as an isomorphism. Its inverse is
-the composite of the cyclic maps for the other two cyclic orders. -/
+/-- The cyclic map {lean}`TripleAlgebra R y z x → TripleAlgebra R x y z` as an isomorphism. Its
+inverse is the composite of the cyclic maps for the other two cyclic orders. -/
 noncomputable def cycleAlgEquiv (x y z : Fin k → M) :
     TripleAlgebra R y z x ≃ₐ[R] TripleAlgebra R x y z :=
   AlgEquiv.ofAlgHom (cycle R x y z) ((cycle R y z x).comp (cycle R z x y)) (cycle_cycle x y z)
@@ -265,9 +284,9 @@ theorem toAlgHom_cycleAlgEquiv_symm (x y z : Fin k → M) :
       (cycle R y z x).comp (cycle R z x y) :=
   (rfl)
 
-/-- The cyclic map is compatible with the transition isomorphism from the chart at `x` to
-the chart at `y`: on the coordinate ring of the overlap of the charts at `y` and `x`, both send the
-universal point to the universal point of the triple overlap. -/
+/-- The cyclic map is compatible with the transition isomorphism from the chart at {lean}`x` to the
+chart at {lean}`y`: on the coordinate ring of the overlap of the charts at {lean}`y` and {lean}`x`,
+both send the universal point to the universal point of the triple overlap. -/
 theorem cycle_comp_inr (x y z : Fin k → M) :
     (cycle R x y z).comp (inr R y z x) =
       (IsScalarTower.toAlgHom R (OverlapAlgebra R x y) (TripleAlgebra R x y z)).comp

@@ -17,51 +17,56 @@ import TauCeti.RingTheory.FormalGroup.TopNilpotentPoint.Basic
 import TauCeti.RingTheory.MvPowerSeries.Order
 import TauCeti.RingTheory.MvPowerSeries.Symmetric
 import TauCeti.RingTheory.MvPowerSeries.Substitution
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # The obstruction to extending a homomorphism of formal group laws
 
-Let `F` and `G` be commutative formal group laws over a commutative ring `R`, and let `f` be a
-power series without constant term which is a homomorphism from `F` to `G` up to degree `n`: the
-**homomorphism defect** `f(F(X, Y)) - G(f(X), f(Y))` (`FormalGroup.homDefect`) vanishes below
-degree `n`. Its degree-`n` part is the obstruction to improving `f` to a homomorphism up to degree
-`n + 1`. This file shows that the obstruction is a multiple `c C_n` of the Lazard cocycle
-`C_n = ((X + Y)ⁿ - Xⁿ - Yⁿ) / d_n`, and that when `n = pᵏ` and `p = 0` in `R`, the scalar `c` is the
-coefficient of `Xⁿ` in `[p]_G(f(X)) - f([p]_F(X))`. Since `d_n` is a unit in `R` unless `n` is a
-power of `p`, only the degrees `pᵏ` carry a genuine obstruction, and it is read off the
-`p`-series: this is the degree-by-degree mechanism behind Lazard's classification of formal group
-laws over separably closed fields by their height.
+Let $`F` and $`G` be commutative formal group laws over a commutative ring $`R`, and let $`f` be a
+power series without constant term which is a homomorphism from $`F` to $`G` up to degree $`n`: the
+*homomorphism defect* $`f(F(X, Y)) - G(f(X), f(Y))` ({name}`FormalGroup.homDefect`) vanishes below
+degree $`n`. Its degree-$`n` part is the obstruction to improving $`f` to a homomorphism up to
+degree $`n + 1`. This file shows that the obstruction is a multiple $`c C_n` of the Lazard cocycle
+$`C_n = ((X + Y)^n - X^n - Y^n) / d_n`, and that when $`n = p^k` and $`p = 0` in $`R`, the scalar
+$`c` is the coefficient of $`X^n` in $`[p]_G(f(X)) - f([p]_F(X))`. Since $`d_n` is a unit in $`R`
+unless $`n` is a power of $`p`, only the degrees $`p^k` carry a genuine obstruction, and it is read
+off the $`p`-series: this is the degree-by-degree mechanism behind Lazard's classification of formal
+group laws over separably closed fields by their height.
 
-The argument takes place in the group `G.Point σ` of power-series points of `G`. The defect
-`δ(x, y) = f(x + y) - f(x) - f(y)`, computed there, satisfies the cocycle identity, the symmetry
-and the telescoping `f(p x) - p f(x) = ∑_{j < p} δ(j x, x)` exactly, as identities in an abelian
-group. The points vanishing to order `N ≥ 1` form a subgroup on which the degree-`N` part is
-additive (`FormalGroup.homogeneousComponent_val_sub`, from `FormalGroup.le_order_subst_sub_sub`:
-`G(w, v) = w + v` up to degree `N + 1` when `w` vanishes to order `N`), and the defect at any pair
-of points is obtained from the defect at the coordinate points by substitution
-(`FormalGroup.substPointHom`), so these identities pass to the degree-`n` part of the defect,
-which is then a symmetric additive 2-cocycle, hence a multiple of `C_n` by the symmetric 2-cocycle
-lemma `TauCeti.exists_eq_smul_lazardCocycle`; its value in degree `pᵏ` comes from the identity
-`∑_{j < p} C_{pᵏ}(j, 1) = -1` in characteristic `p`.
+The argument takes place in the group {name}`FormalGroup.Point` of power-series points of $`G`
+in variables $`\sigma`. The defect
+$`\delta(x, y) = f(x + y) - f(x) - f(y)`, computed there, satisfies the cocycle identity, the
+symmetry and the telescoping $`f(p x) - p f(x) = \sum_{j < p} \delta(j x, x)` exactly, as identities
+in an abelian group. The points vanishing to order $`N \ge 1` form a subgroup on which the
+degree-$`N` part is additive ({name}`FormalGroup.homogeneousComponent_val_sub`, from
+{name}`FormalGroup.le_order_subst_sub_sub`: $`G(w, v) = w + v` up to degree $`N + 1` when $`w`
+vanishes to order $`N`), and the defect at any pair of points is obtained from the defect at the
+coordinate points by substitution ({name}`FormalGroup.substPointHom`), so these identities pass to
+the degree-$`n` part of the defect, which is then a symmetric additive 2-cocycle, hence a multiple
+of $`C_n` by the symmetric 2-cocycle lemma {name}`TauCeti.exists_eq_smul_lazardCocycle`; its value
+in degree $`p^k` comes from the identity $`\sum_{j < p} C_{p^k}(j, 1) = -1` in characteristic $`p`.
 
 The homomorphism defect itself and its basic API are in
-`TauCeti.RingTheory.FormalGroup.Hom.Basic`.
+{module}`TauCeti.RingTheory.FormalGroup.Hom.Basic`.
 
 ## Main results
 
-* `FormalGroup.exists_homogeneousComponent_eq_smul_lazardCocycle`: the leading term of a symmetric
-  series satisfying the 2-cocycle identity along a formal group law up to higher-order terms is a
-  multiple of the Lazard cocycle.
-* `FormalGroup.exists_homogeneousComponent_homDefect_eq_smul_lazardCocycle`: the leading term of
-  the homomorphism defect is a multiple `c C_n` of the Lazard cocycle.
-* `FormalGroup.homogeneousComponent_homDefect_eq_smul_lazardCocycle`: in degree `pᵏ` and
-  characteristic `p`, the multiple is the coefficient of `X^(pᵏ)` in `[p]_G ∘ f - f ∘ [p]_F`.
+* {forward}`FormalGroup.exists_homogeneousComponent_eq_smul_lazardCocycle`: the leading term of a
+  symmetric series satisfying the 2-cocycle identity along a formal group law up to higher-order
+  terms is a multiple of the Lazard cocycle.
+* {forward}`FormalGroup.exists_homogeneousComponent_homDefect_eq_smul_lazardCocycle`: the leading
+  term of the homomorphism defect is a multiple $`c C_n` of the Lazard cocycle.
+* {forward}`FormalGroup.homogeneousComponent_homDefect_eq_smul_lazardCocycle`: in degree $`p^k` and
+  characteristic $`p`, the multiple is the coefficient of $`X^{p^k}` in
+  $`[p]_G \circ f - f \circ [p]_F`.
 
 ## References
 
-* M. Lazard, *Sur les groupes de Lie formels à un paramètre*, Bull. Soc. Math. France 83 (1955).
-* A. Fröhlich, *Formal Groups*, Lecture Notes in Mathematics 74, Springer (1968), Chapter III.
-* J. Lurie, *Chromatic Homotopy Theory* (Harvard lecture notes, 2010), Lecture 13.
+* M. Lazard, _Sur les groupes de Lie formels à un paramètre_, Bull. Soc. Math. France 83 (1955).
+* A. Fröhlich, _Formal Groups_, Lecture Notes in Mathematics 74, Springer (1968), Chapter III.
+* J. Lurie, _Chromatic Homotopy Theory_ (Harvard lecture notes, 2010), Lecture 13.
 -/
 
 public section
@@ -73,8 +78,8 @@ variable {R : Type*} [CommRing R]
 
 section Cocycle
 
-/-- The degree-`n` part of a series `Φ` vanishing below degree `n` that satisfies the 2-cocycle
-identity up to terms of degree above `n` is an additive 2-cocycle polynomial. -/
+/-- The degree-{lean}`n` part of a series {lean}`Φ` vanishing below degree {lean}`n` that satisfies
+the 2-cocycle identity up to terms of degree above {lean}`n` is an additive 2-cocycle polynomial. -/
 private theorem isAddCocycle₂_homogeneousComponentPolynomial (F : FormalGroup R) {n : ℕ}
     {Φ : MvPowerSeries (Fin 2) R} (hΦ : n ≤ Φ.order)
     (hcocycle : ((n + 1 : ℕ) : ℕ∞) ≤ (Φ.subst ![X 0, X 1] +
@@ -116,10 +121,11 @@ private theorem isAddCocycle₂_homogeneousComponentPolynomial (F : FormalGroup 
   rw [MvPolynomial.coe_add, MvPolynomial.coe_add]
   linear_combination h
 
-/-- **Leading terms of symmetric 2-cocycles.** Let `F` be a formal group law and let
-`Φ(X, Y)` be a symmetric series vanishing below degree `n ≠ 0` that satisfies the 2-cocycle
-identity `Φ(X, Y) + Φ(F(X, Y), Z) = Φ(X, F(Y, Z)) + Φ(Y, Z)` up to terms of degree above `n`.
-Then the degree-`n` part of `Φ` is a multiple of the Lazard cocycle `C_n`. -/
+/-- *Leading terms of symmetric 2-cocycles.* Let {lean}`F` be a formal group law and let
+$`\Phi(X, Y)` be a symmetric series vanishing below degree $`n \ne 0` that satisfies the 2-cocycle
+identity $`\Phi(X, Y) + \Phi(F(X, Y), Z) = \Phi(X, F(Y, Z)) + \Phi(Y, Z)` up to terms of degree
+above {lean}`n`. Then the degree-{lean}`n` part of {lean}`Φ` is a multiple of the Lazard cocycle
+$`C_n`. -/
 theorem exists_homogeneousComponent_eq_smul_lazardCocycle (F : FormalGroup R) {n : ℕ}
     (hn : n ≠ 0) {Φ : MvPowerSeries (Fin 2) R} (hΦ : n ≤ Φ.order)
     (hsymm : Φ.subst ![X 1, X 0] = Φ)
@@ -147,7 +153,8 @@ section Defect
 
 variable {F G : FormalGroup R} {f : PowerSeries R} {σ : Type*}
 
-/-- The point `f(x)` of `G`, for a series `f` without constant term and a point `x` of `F`. -/
+/-- The point $`f(x)` of {lean}`G`, for a series {lean}`f` without constant term and a point
+{lean}`x` of {lean}`F`. -/
 private noncomputable def evalPoint (G : FormalGroup R) (hf : PowerSeries.constantCoeff f = 0)
     (x : F.Point σ) : G.Point σ :=
   ⟨PowerSeries.subst x.val f, by
@@ -157,16 +164,16 @@ private noncomputable def evalPoint (G : FormalGroup R) (hf : PowerSeries.consta
 private theorem val_evalPoint (G : FormalGroup R) (hf : PowerSeries.constantCoeff f = 0)
     (x : F.Point σ) : (evalPoint G hf x).val = PowerSeries.subst x.val f := (rfl)
 
-/-- The defect `f(x + y) - f(x) - f(y)` in the points of `G`. -/
+/-- The defect $`f(x + y) - f(x) - f(y)` in the points of {lean}`G`. -/
 private noncomputable def defectPoint (G : FormalGroup R) (hf : PowerSeries.constantCoeff f = 0)
     (x y : F.Point σ) : G.Point σ :=
   evalPoint G hf (x + y) - evalPoint G hf x - evalPoint G hf y
 
-/-- The coordinate point `X i` of `F`. -/
+/-- The coordinate point {lean}`(MvPowerSeries.X i : MvPowerSeries σ R)` of {lean}`F`. -/
 private noncomputable def coordPoint (F : FormalGroup R) (i : σ) : F.Point σ :=
   ⟨X i, PowerSeries.HasSubst.X i⟩
 
-/-- The defect at the coordinate points `X` and `Y` of `F`. -/
+/-- The defect at the coordinate points {name}`X` and $`Y` of {lean}`F`. -/
 private noncomputable def coordDefect (F G : FormalGroup R)
     (hf : PowerSeries.constantCoeff f = 0) : G.Point (Fin 2) :=
   defectPoint G hf (coordPoint F 0) (coordPoint F 1)
@@ -196,7 +203,7 @@ private theorem defectPoint_eq_substPointHom (hf : PowerSeries.constantCoeff f =
     Subtype.ext ((val_substPointHom _ _ _).trans (subst_X (hasSubst_finTwo x.prop y.prop) 1))
   simp only [coordDefect, defectPoint, map_sub, substPointHom_evalPoint, map_add, h0, h1]
 
-/-- The defect is a 2-cocycle, by associativity of `F`. -/
+/-- The defect is a 2-cocycle, by associativity of {lean}`F`. -/
 private theorem defectPoint_add_defectPoint [G.IsComm] (hf : PowerSeries.constantCoeff f = 0)
     (x y z : F.Point σ) :
     defectPoint G hf x y + defectPoint G hf (x + y) z =
@@ -204,14 +211,14 @@ private theorem defectPoint_add_defectPoint [G.IsComm] (hf : PowerSeries.constan
   simp only [defectPoint, add_assoc]
   abel
 
-/-- The defect is symmetric when `F` and `G` are commutative. -/
+/-- The defect is symmetric when {lean}`F` and {lean}`G` are commutative. -/
 private theorem defectPoint_comm [F.IsComm] [G.IsComm] (hf : PowerSeries.constantCoeff f = 0)
     (x y : F.Point σ) : defectPoint G hf y x = defectPoint G hf x y := by
   simp only [defectPoint, add_comm y x]
   abel
 
-/-- **The defect along multiples**: `f(m x) - m f(x)` telescopes to the sum of the defects
-`f(j x + x) - f(j x) - f(x)` over `j < m`. -/
+/-- *The defect along multiples*: $`f(m x) - m f(x)` telescopes to the sum of the defects
+$`f(j x + x) - f(j x) - f(x)` over $`j < m`. -/
 private theorem evalPoint_nsmul_sub_nsmul [G.IsComm] (hf : PowerSeries.constantCoeff f = 0)
     (x : F.Point σ) (m : ℕ) :
     evalPoint G hf (m • x) - m • evalPoint G hf x =
@@ -239,8 +246,8 @@ private theorem constantCoeff_coordPoint (i : σ) :
 private theorem coordDefect_eq (hf : PowerSeries.constantCoeff f = 0) :
     coordDefect F G hf = defectPoint G hf (coordPoint F 0) (coordPoint F 1) := (rfl)
 
-/-- The homomorphism defect `f(X +_F Y) - (f(X) +_G f(Y))` is the ordinary difference of the
-values at the coordinate points of the point `f(X +_F Y)` and the sum `f(X) +_G f(Y)` in `G`. -/
+/-- The homomorphism defect $`f(X +_F Y) - (f(X) +_G f(Y))` is the ordinary difference of the values
+at the coordinate points of the point $`f(X +_F Y)` and the sum $`f(X) +_G f(Y)` in {lean}`G`. -/
 private theorem homDefect_eq_val_sub (hf : PowerSeries.constantCoeff f = 0) :
     F.homDefect G f = (evalPoint G hf (coordPoint F (0 : Fin 2) + coordPoint F 1)).val -
       (evalPoint G hf (coordPoint F (0 : Fin 2)) + evalPoint G hf (coordPoint F 1)).val := by
@@ -257,8 +264,8 @@ private theorem constantCoeff_evalPoint_add_evalPoint (hf : PowerSeries.constant
   have h (i : Fin 2) := constantCoeff_evalPoint (G := G) hf (constantCoeff_coordPoint (F := F) i)
   exact G.constantCoeff_val_add (h 0) (h 1)
 
-/-- If the defect at the coordinate points vanishes below degree `n`, so does the defect at any
-pair of points without constant term. -/
+/-- If the defect at the coordinate points vanishes below degree {lean}`n`, so does the defect at
+any pair of points without constant term. -/
 private theorem le_order_defectPoint (hf : PowerSeries.constantCoeff f = 0) {n : ℕ}
     (hΨ : (n : ℕ∞) ≤ (coordDefect F G hf).val.order)
     {x y : F.Point σ} (hx : constantCoeff x.val = 0) (hy : constantCoeff y.val = 0) :
@@ -271,9 +278,9 @@ private theorem le_order_defectPoint (hf : PowerSeries.constantCoeff f = 0) {n :
   calc (n : ℕ∞) = 1 * n := (one_mul _).symm
     _ ≤ _ := mul_le_mul' h1 hΨ
 
-/-- If the degree-`n` part of the defect at the coordinate points is `c C_n`, then the degree-`n`
-part of the defect `f(j X + X) - f(j X) - f(X)` at multiples of the tautological point is
-`c C_n(j X, X)`, since the linear part of `[j]_F(X)` is `j X`. -/
+/-- If the degree-{lean}`n` part of the defect at the coordinate points is $`c C_n`, then the
+degree-{lean}`n` part of the defect $`f(j X + X) - f(j X) - f(X)` at multiples of the tautological
+point is $`c C_n(j X, X)`, since the linear part of $`[j]_F(X)` is $`j X`. -/
 private theorem homogeneousComponent_defectPoint_nsmul (hf : PowerSeries.constantCoeff f = 0)
     {n : ℕ} (hΨ : (n : ℕ∞) ≤ (coordDefect F G hf).val.order) {c : R}
     (hc : homogeneousComponent n (coordDefect F G hf).val = ↑(c • TauCeti.lazardCocycle n R))
@@ -313,8 +320,8 @@ private theorem defectPoint_coord_eq_sub (hf : PowerSeries.constantCoeff f = 0) 
         (evalPoint G hf (coordPoint F (0 : Fin 2)) + evalPoint G hf (coordPoint F 1)) := by
   rw [coordDefect, defectPoint, sub_sub]
 
-/-- The defect at the coordinate points vanishes below degree `n` when the homomorphism defect
-does, and their degree-`n` parts agree. -/
+/-- The defect at the coordinate points vanishes below degree {lean}`n` when the homomorphism defect
+does, and their degree-{lean}`n` parts agree. -/
 private theorem le_order_defectPoint_coord (hf : PowerSeries.constantCoeff f = 0) {n : ℕ}
     (hn : n ≠ 0) (h : (n : ℕ∞) ≤ (F.homDefect G f).order) :
     (n : ℕ∞) ≤ (coordDefect F G hf).val.order ∧
@@ -332,7 +339,7 @@ private theorem le_order_defectPoint_coord (hf : PowerSeries.constantCoeff f = 0
 
 variable [F.IsComm]
 
-/-- The leading term of the defect at the coordinate points is a multiple of `C_n`. -/
+/-- The leading term of the defect at the coordinate points is a multiple of $`C_n`. -/
 private theorem exists_homogeneousComponent_defectPoint (hf : PowerSeries.constantCoeff f = 0)
     {n : ℕ} (hn : n ≠ 0)
     (hΨ : (n : ℕ∞) ≤ (coordDefect F G hf).val.order) :
@@ -374,11 +381,11 @@ private theorem exists_homogeneousComponent_defectPoint (hf : PowerSeries.consta
     convert this using 2
     ring
 
-/-- **The leading defect of an approximate homomorphism is a multiple of the Lazard cocycle.**
-Let `F` and `G` be commutative formal group laws and let `f` be a power series without constant
-term which is a homomorphism from `F` to `G` up to degree `n ≠ 0`: the homomorphism defect
-`f(F(X, Y)) - G(f(X), f(Y))` vanishes below degree `n`. Then its degree-`n` part is `c C_n` for
-some `c`, where `C_n` is the Lazard cocycle. -/
+/-- *The leading defect of an approximate homomorphism is a multiple of the Lazard cocycle.* Let
+{lean}`F` and {lean}`G` be commutative formal group laws and let {lean}`f` be a power series without
+constant term which is a homomorphism from {lean}`F` to {lean}`G` up to degree $`n \ne 0`: the
+homomorphism defect $`f(F(X, Y)) - G(f(X), f(Y))` vanishes below degree {lean}`n`. Then its
+degree-{lean}`n` part is $`c C_n` for some $`c`, where $`C_n` is the Lazard cocycle. -/
 theorem exists_homogeneousComponent_homDefect_eq_smul_lazardCocycle
     (hf : PowerSeries.constantCoeff f = 0) {n : ℕ} (hn : n ≠ 0)
     (h : (n : ℕ∞) ≤ (F.homDefect G f).order) :
@@ -387,12 +394,13 @@ theorem exists_homogeneousComponent_homDefect_eq_smul_lazardCocycle
   obtain ⟨c, hc⟩ := exists_homogeneousComponent_defectPoint hf hn hΨ
   exact ⟨c, he ▸ hc⟩
 
-/-- **The obstruction in degree `pᵏ` is read off the `p`-series.** Let `p` be a prime with
-`p = 0` in `R`, let `F` and `G` be commutative formal group laws over `R`, and let `f` be a power
-series without constant term whose homomorphism defect `f(F(X, Y)) - G(f(X), f(Y))` vanishes below
-degree `n = pᵏ`. Then the degree-`n` part of the defect is `c C_n`, where `c` is the
-coefficient of `Xⁿ` in `[p]_G(f(X)) - f([p]_F(X))`. In particular the defect vanishes in degree
-`n` exactly when `f` commutes with multiplication by `p` up to degree `n`. -/
+/-- *The obstruction in degree $`p^k` is read off the {lean}`p`-series.* Let {lean}`p` be a prime
+with $`p = 0` in {lean}`R`, let {lean}`F` and {lean}`G` be commutative formal group laws over
+{lean}`R`, and let {lean}`f` be a power series without constant term whose homomorphism defect
+$`f(F(X, Y)) - G(f(X), f(Y))` vanishes below degree $`n = p^k`. Then the degree-$`n` part of the
+defect is $`c C_n`, where $`c` is the coefficient of $`X^n` in $`[p]_G(f(X)) - f([p]_F(X))`. In
+particular the defect vanishes in degree $`n` exactly when {lean}`f` commutes with multiplication by
+{lean}`p` up to degree $`n`. -/
 theorem homogeneousComponent_homDefect_eq_smul_lazardCocycle
     (hf : PowerSeries.constantCoeff f = 0) {p : ℕ} (hp : p.Prime) (hpR : (p : R) = 0) {k : ℕ}
     (h : ((p ^ k : ℕ) : ℕ∞) ≤ (F.homDefect G f).order) :

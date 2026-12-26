@@ -9,23 +9,28 @@ public import Mathlib.Algebra.MvPolynomial.Basic
 public import Mathlib.RingTheory.GradedAlgebra.Basic
 import TauCeti.RingTheory.GradedAlgebra.Basic
 import TauCeti.RingTheory.GradedAlgebra.Polynomial
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Twisting an algebra map by the degree
 
-Let `B` be an `ℕ`-graded algebra over `R` and `φ : B →ₐ[R] A` an algebra map to a commutative
-algebra. For `a : A`, the **twist of `φ` by `a`** (`AlgHom.twistByDegree`) multiplies the value of
-`φ` in degree `n` by `a ^ n`:
+Let $`B` be an $`\mathbb{N}`-graded algebra over $`R` and $`\varphi : B \to A` (over $`R`) an
+algebra map to a commutative algebra. For $`a : A`, the *twist of $`\varphi` by $`a`*
+({forward}`AlgHom.twistByDegree`) multiplies the value of $`\varphi` in degree $`n` by $`a^n`:
 
-`b ↦ ∑ₙ φ(bₙ) aⁿ`, where `bₙ` is the component of `b` of degree `n`.
+$`b \mapsto \sum_n \varphi(b_n) a^n`, where $`b_n` is the component of $`b` of degree $`n`.
 
-Since degrees add under multiplication, this is again an algebra map. At `a = 1` it is `φ`, at
-`a = 0` it is `φ` on the component of degree `0`, and it is natural in the target. For the universal
-choice, `a` a variable of a polynomial ring, it records all the values `φ(bₙ)` separately, as the
-coefficients at the powers of that variable (`AlgHom.coeff_twistByDegree_X`).
+Since degrees add under multiplication, this is again an algebra map. At $`a = 1` it is $`\varphi`,
+at $`a = 0` it is $`\varphi` on the component of degree $`0`, and it is natural in the target. For
+the universal choice, $`a` a variable of a polynomial ring, it records all the values
+$`\varphi(b_n)` separately, as the coefficients at the powers of that variable
+({forward}`AlgHom.coeff_twistByDegree_X`).
 
-Where `TauCeti.GradedAlgebra.rescale` rescales the graded algebra itself by scalars of `R`, the
-twist takes place in the target, so that `a` may be any element of `A`.
+Where {name (scope := "TauCeti.RingTheory.GradedAlgebra.Rescale")}`TauCeti.GradedAlgebra.rescale`
+rescales the graded algebra itself by scalars of $`R`, the twist takes place in the target, so that
+$`a` may be any element of $`A`.
 -/
 
 public section
@@ -37,9 +42,9 @@ namespace AlgHom
 variable {R B A A' : Type*} [CommSemiring R] [Semiring B] [Algebra R B]
   [CommSemiring A] [Algebra R A] [CommSemiring A'] [Algebra R A']
 
-/-- The **twist of an algebra map by the degree**: for `φ : B →ₐ[R] A` on an algebra graded by
-`𝒜 : ℕ → Submodule R B` and `a : A`, the algebra map `b ↦ ∑ₙ φ(bₙ) aⁿ`, with value `φ b * a ^ n` at
-an element `b` of degree `n`. -/
+/-- The *twist of an algebra map by the degree*: for {lean}`φ : B →ₐ[R] A` on an algebra graded by
+{lean}`𝒜 : ℕ → Submodule R B` and $`a : A`, the algebra map $`b \mapsto \sum_n \varphi(b_n) a^n`,
+with value $`\varphi(b) \cdot a^n` at an element $`b` of degree $`n`. -/
 noncomputable def twistByDegree (φ : B →ₐ[R] A) (𝒜 : ℕ → Submodule R B) [GradedAlgebra 𝒜] (a : A) :
     B →ₐ[R] A where
   toRingHom := (eval₂RingHom (φ : B →+* A) a).comp (TauCeti.GradedAlgebra.toPolynomial 𝒜)
@@ -49,12 +54,12 @@ noncomputable def twistByDegree (φ : B →ₐ[R] A) (𝒜 : ℕ → Submodule R
 variable (φ : B →ₐ[R] A) (𝒜 : ℕ → Submodule R B) [GradedAlgebra 𝒜] (a : A)
 
 variable {𝒜} in
-/-- On an element of degree `n` the twist by `a` is multiplication by `a ^ n`. -/
+/-- On an element of degree {lean}`n` the twist by {lean}`a` is multiplication by $`a^n`. -/
 theorem twistByDegree_of_mem {b : B} {n : ℕ} (hb : b ∈ 𝒜 n) :
     φ.twistByDegree 𝒜 a b = φ b * a ^ n := by
   simp [twistByDegree, TauCeti.GradedAlgebra.toPolynomial_of_mem hb]
 
-/-- The twist by `1` is the original map. -/
+/-- The twist by $`1` is the original map. -/
 @[simp]
 theorem twistByDegree_one : φ.twistByDegree 𝒜 1 = φ := by
   ext b
@@ -63,7 +68,7 @@ theorem twistByDegree_one : φ.twistByDegree 𝒜 1 = φ := by
   | homogeneous b => simp [φ.twistByDegree_of_mem 1 b.property]
   | add b c hb hc => rw [map_add, map_add, hb, hc]
 
-/-- The twist by `0` applies the original map to the component of degree `0`. -/
+/-- The twist by $`0` applies the original map to the component of degree $`0`. -/
 @[simp]
 theorem twistByDegree_zero_apply (b : B) : φ.twistByDegree 𝒜 0 b = φ (decompose 𝒜 b 0) := by
   induction b using Decomposition.inductionOn 𝒜 with
@@ -75,7 +80,7 @@ theorem twistByDegree_zero_apply (b : B) : φ.twistByDegree 𝒜 0 b = φ (decom
     · rw [zero_pow hn, mul_zero, decompose_of_mem_ne 𝒜 b.property hn, map_zero]
   | add b c hb hc => simp [hb, hc]
 
-/-- **The twist is natural in the target.** -/
+/-- *The twist is natural in the target.* -/
 theorem comp_twistByDegree (f : A →ₐ[R] A') :
     f.comp (φ.twistByDegree 𝒜 a) = (f.comp φ).twistByDegree 𝒜 (f a) := by
   ext b
@@ -85,9 +90,10 @@ theorem comp_twistByDegree (f : A →ₐ[R] A') :
     simp [φ.twistByDegree_of_mem a b.property, (f.comp φ).twistByDegree_of_mem (f a) b.property]
   | add b c hb hc => rw [map_add, map_add, hb, hc]
 
-/-- **The coefficients of the twist by a variable**: over the polynomial ring `A[x_i : i ∈ σ]`, the
-twist of `φ` by the variable `x_i` sends `b` to `∑ₙ φ(bₙ) x_iⁿ`, so that its coefficient at an
-exponent vector `t` is `φ(bₙ)` if `t` is the exponent vector of `x_iⁿ`, and `0` if `t` involves
+/-- *The coefficients of the twist by a variable*: over the polynomial ring
+$`A[x_i : i \in \sigma]`, the twist of {lean}`φ` by the variable $`x_i` sends {lean}`b` to
+$`\sum_n \varphi(b_n) x_i^n`, so that its coefficient at an exponent vector {lean}`t` is
+$`\varphi(b_n)` if {lean}`t` is the exponent vector of $`x_i^n`, and $`0` if {lean}`t` involves
 another variable. -/
 theorem coeff_twistByDegree_X {σ : Type*} [DecidableEq σ] (i : σ) (t : σ →₀ ℕ) (b : B) :
     (((IsScalarTower.toAlgHom R A (MvPolynomial σ A)).comp φ).twistByDegree 𝒜

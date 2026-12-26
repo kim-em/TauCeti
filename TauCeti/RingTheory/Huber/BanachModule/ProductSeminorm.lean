@@ -10,67 +10,89 @@ public import TauCeti.Analysis.Normed.Ring.PseudoUniformizer
 public import TauCeti.RingTheory.Huber.BanachModule.CompletedTensor
 import Mathlib.LinearAlgebra.TensorProduct.Finiteness
 import TauCeti.Analysis.Normed.Operator.BoundedLinearMaps
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # The nonarchimedean product seminorm on tensor products
 
-For seminormed `A`-modules `V` and `W` over a commutative ring `A`, the *nonarchimedean product
-seminorm* `TauCeti.Huber.BanachModule.productSeminorm A V W` of `u : V ⊗[A] W` is the infimum of
-`maxᵢ ‖v i‖ * ‖w i‖` over all finite presentations `u = ∑ i : Fin n, v i ⊗ₜ[A] w i`, with maximum
-`0` on the empty presentation (`n = 0`). Concatenating two presentations shows that
-`productSeminorm A V W` satisfies the ultrametric inequality without any ultrametricity hypothesis
-on `A`, `V` or `W`; it is the largest ultrametric additive group seminorm on `V ⊗[A] W` bounded by
-`‖v‖ * ‖w‖` on elementary tensors (`TauCeti.Huber.BanachModule.le_productSeminorm`). The
-finite-presentation `sInf` setup parallels `TensorProduct.projectiveSeminorm` in
-`TauCeti.Analysis.Normed.Module.TensorProduct.ProjectiveSeminorm`, with `Finset.sup` in `ℝ≥0`
-replacing `Finset.sum`.
+For seminormed $`A`-modules $`V` and $`W` over a commutative ring $`A`, the *nonarchimedean product
+seminorm* {forward}`TauCeti.Huber.BanachModule.productSeminorm` applied to $`A`, $`V`, $`W` of
+$`u : V \otimes_{A} W` is the infimum of $`\max_i \|v(i)\| \cdot \|w(i)\|` over all finite
+presentations $`u = \sum_{i \in \operatorname{Fin}(n)} v(i) \otimes_{A} w(i)`, with maximum $`0` on
+the empty presentation ($`n = 0`). Concatenating two presentations shows that
+{forward}`TauCeti.Huber.BanachModule.productSeminorm` applied to $`A`, $`V`, $`W` satisfies the
+ultrametric inequality without any ultrametricity hypothesis on $`A`, $`V` or $`W`; it is the
+largest ultrametric additive group seminorm on $`V \otimes_{A} W` bounded by $`\|v\| \cdot \|w\|` on
+elementary tensors ({forward}`TauCeti.Huber.BanachModule.le_productSeminorm`). The
+finite-presentation {name}`sInf` setup parallels
+{name (scope := "TauCeti.Analysis.Normed.Module.TensorProduct.ProjectiveSeminorm")}`TensorProduct.projectiveSeminorm`
+in {module -checked}`TauCeti.Analysis.Normed.Module.TensorProduct.ProjectiveSeminorm`, with
+{name}`Finset.sup` in $`\mathbb{R}\ge0` replacing {name}`Finset.sum`.
 
-When `A` is a seminormed commutative ring whose action on `V` is bounded
-(`‖a • v‖ ≤ C * ‖a‖ * ‖v‖`), the topology of `productSeminorm A V W` makes `A` act continuously
-and `(v, w) ↦ v ⊗ₜ w` continuous, so `banachTensorTopology A V W` is finer than it and
-`productSeminorm A V W` is uniformly continuous for `banachTensorUniformSpace A V W`. When `A` is
-Tate (`TauCeti.NormedRing.IsTate A`) and both scalar actions are bounded, rescaling elementary
+When $`A` is a seminormed commutative ring whose action on $`V` is bounded
+($`\|a \cdot v\| \le C \cdot \|a\| \cdot \|v\|`), the topology of
+{forward}`TauCeti.Huber.BanachModule.productSeminorm` applied to $`A`, $`V`, $`W` makes $`A` act
+continuously and $`(v, w) \mapsto v \otimes w` continuous, so
+$`\operatorname{banachTensorTopology}(A, V, W)` is finer than it and
+{forward}`TauCeti.Huber.BanachModule.productSeminorm` applied to $`A`, $`V`, $`W` is uniformly
+continuous for $`\operatorname{banachTensorUniformSpace}(A, V, W)`. When $`A` is Tate
+({name}`TauCeti.NormedRing.IsTate` $`A`) and both scalar actions are bounded, rescaling elementary
 tensors by integer powers of a multiplicative pseudo-uniformiser reverses the comparison: the open
-balls `{u | productSeminorm A V W u < r}` (`r > 0`) form a neighbourhood basis of `0` for
-`banachTensorTopology A V W` (`TauCeti.Huber.hasBasis_banachTensorTopology`), and the two
-uniformities coincide.
+balls $`\{u \mid \operatorname{productSeminorm}(A, V, W)(u) < r\}` ($`r > 0`) form a neighbourhood
+basis of $`0` for $`\operatorname{banachTensorTopology}(A, V, W)`
+({forward}`TauCeti.Huber.hasBasis_banachTensorTopology`), and the two uniformities coincide.
 
-Over a complete nontrivially normed field `L`, for ultrametric normed `L`-spaces `V` and `W`
-(neither completeness of `V`, `W` nor spherical completeness of `L` is needed), bounded linear
+Over a complete nontrivially normed field $`L`, for ultrametric normed $`L`-spaces $`V` and $`W`
+(neither completeness of $`V`, $`W` nor spherical completeness of $`L` is needed), bounded linear
 extensions on finite-dimensional enlargements
-(`Submodule.exists_linearMap_comp_subtype_eq_norm_le`) bound contractions with continuous
-functionals on closed subspaces `E₀ ≤ V` (`norm_lid_map_le_productSeminorm`). Combined with
-almost-norming functionals, this shows that `productSeminorm L V W` is a cross norm
-(`productSeminorm_tmul`) and is definite (`productSeminorm_eq_zero_iff`). The continuous extension
-to `CompletedTensor A V W` and the resulting definite completed product norm are developed in
-`TauCeti.RingTheory.Huber.BanachModule.ProductNorm`.
+({name}`Submodule.exists_linearMap_comp_subtype_eq_norm_le`) bound contractions with continuous
+functionals on closed subspaces $`E_0 \le V`
+({forward (full := TauCeti.Huber.BanachModule.norm_lid_map_le_productSeminorm)}`norm_lid_map_le_productSeminorm`).
+Combined with almost-norming functionals, this shows that
+{forward}`TauCeti.Huber.BanachModule.productSeminorm` applied to $`L`, $`V`, $`W` is a cross norm
+({forward (full := TauCeti.Huber.BanachModule.productSeminorm_tmul)}`productSeminorm_tmul`) and is
+definite
+({forward (full := TauCeti.Huber.BanachModule.productSeminorm_eq_zero_iff)}`productSeminorm_eq_zero_iff`).
+The continuous extension to $`\operatorname{CompletedTensor}(A, V, W)` and the resulting definite
+completed product norm are developed in
+{module -checked}`TauCeti.RingTheory.Huber.BanachModule.ProductNorm`.
 
 ## Main definitions
 
-* `TauCeti.Huber.BanachModule.productSeminorm A V W`: the nonarchimedean product seminorm on
-  `V ⊗[A] W`.
+* {forward}`TauCeti.Huber.BanachModule.productSeminorm` applied to $`A`, $`V`, $`W`: the
+  nonarchimedean product seminorm on $`V \otimes_{A} W`.
 
 ## Main results
 
-* `TauCeti.Huber.BanachModule.productSeminorm_add_le_max`, `productSeminorm_tmul_le`,
-  `productSeminorm_lt_iff`, `exists_sum_tmul_eq_of_productSeminorm_lt`,
-  `apply_le_mul_productSeminorm`: ultrametricity, finite-presentation characterisation and
-  universal bound for `productSeminorm`.
-* `TauCeti.Huber.BanachModule.productSeminorm_eq_norm_lid` and `productSeminorm_eq_norm_rid`:
-  compatibility with the algebraic unit maps `A ⊗[A] W ≃ W` and `W ⊗[A] A ≃ W`.
-* `TauCeti.Huber.hasBasis_banachTensorTopology_of_norm_smul_le` and
-  `TauCeti.Huber.hasBasis_banachTensorTopology`: positive-radius balls of `productSeminorm` form a
-  neighbourhood basis of `0` in `banachTensorTopology A V W` over a Tate seminormed ring.
-* `TauCeti.Huber.BanachModule.norm_lid_map_le_productSeminorm`, `productSeminorm_tmul`,
-  `productSeminorm_eq_zero_iff`: contraction bound, cross-norm property and definiteness over a
-  complete nontrivially normed field.
+* {forward}`TauCeti.Huber.BanachModule.productSeminorm_add_le_max`,
+  {forward (full := TauCeti.Huber.BanachModule.productSeminorm_tmul_le)}`productSeminorm_tmul_le`,
+  {forward (full := TauCeti.Huber.BanachModule.productSeminorm_lt_iff)}`productSeminorm_lt_iff`,
+  {forward (full := TauCeti.Huber.BanachModule.exists_sum_tmul_eq_of_productSeminorm_lt)}`exists_sum_tmul_eq_of_productSeminorm_lt`,
+  {forward (full := TauCeti.Huber.BanachModule.apply_le_mul_productSeminorm)}`apply_le_mul_productSeminorm`:
+  ultrametricity, finite-presentation characterisation and universal bound for
+  {forward (full := TauCeti.Huber.BanachModule.productSeminorm)}`productSeminorm`.
+* {forward}`TauCeti.Huber.BanachModule.productSeminorm_eq_norm_lid` and
+  {forward (full := TauCeti.Huber.BanachModule.productSeminorm_eq_norm_rid)}`productSeminorm_eq_norm_rid`:
+  compatibility with the algebraic unit maps $`A \otimes_{A} W \simeq W` and
+  $`W \otimes_{A} A \simeq W`.
+* {forward}`TauCeti.Huber.hasBasis_banachTensorTopology_of_norm_smul_le` and
+  {forward}`TauCeti.Huber.hasBasis_banachTensorTopology`: positive-radius balls of
+  {forward (full := TauCeti.Huber.BanachModule.productSeminorm)}`productSeminorm` form a
+  neighbourhood basis of $`0` in $`\operatorname{banachTensorTopology}(A, V, W)` over a Tate
+  seminormed ring.
+* {forward}`TauCeti.Huber.BanachModule.norm_lid_map_le_productSeminorm`,
+  {forward (full := TauCeti.Huber.BanachModule.productSeminorm_tmul)}`productSeminorm_tmul`,
+  {forward (full := TauCeti.Huber.BanachModule.productSeminorm_eq_zero_iff)}`productSeminorm_eq_zero_iff`:
+  contraction bound, cross-norm property and definiteness over a complete nontrivially normed field.
 
 ## References
 
-* K. S. Kedlaya and R. Liu, *Relative p-adic Hodge theory: Foundations*, Astérisque 371 (2015),
+* K. S. Kedlaya and R. Liu, _Relative p-adic Hodge theory: Foundations_, Astérisque 371 (2015),
   Definitions 2.1.10 and 2.2.7, and Lemma 2.2.9(a).
-* S. Bosch, U. Güntzer and R. Remmert, *Non-Archimedean Analysis*, Springer, 1984, §2.1.7.
-* C. Perez-Garcia and W. H. Schikhof, *Locally Convex Spaces over Non-Archimedean Valued Fields*,
+* S. Bosch, U. Güntzer and R. Remmert, _Non-Archimedean Analysis_, Springer, 1984, §2.1.7.
+* C. Perez-Garcia and W. H. Schikhof, _Locally Convex Spaces over Non-Archimedean Valued Fields_,
   Cambridge University Press, 2010, §10.1.
 -/
 
@@ -89,8 +111,9 @@ variable (A V W : Type*) [CommRing A]
   [SeminormedAddCommGroup V] [Module A V]
   [SeminormedAddCommGroup W] [Module A W]
 
-/-- The presentation costs `maxᵢ ‖v i‖ * ‖w i‖` of finite decompositions `u = ∑ i, v i ⊗ₜ w i`,
-computed via `Finset.sup` in `ℝ≥0` so the empty presentation has cost `0`. -/
+/-- The presentation costs $`\max_i \|v(i)\| \cdot \|w(i)\|` of finite decompositions
+$`u = \sum_i v(i) \otimes w(i)`, computed via {name}`Finset.sup` in $`\mathbb{R}\ge0` so the empty
+presentation has cost $`0`. -/
 private def costs (u : V ⊗[A] W) : Set ℝ :=
   {c | ∃ (n : ℕ) (v : Fin n → V) (w : Fin n → W),
     ∑ i, v i ⊗ₜ[A] w i = u ∧
@@ -162,9 +185,10 @@ private theorem sInf_costs_add_le_max (u₁ u₂ : V ⊗[A] W) :
           (sInf (costs A V W (∑ j, v' j ⊗ₜ[A] w' j))) + ε := max_add_add_right _ _ ε
 
 variable (A V W) in
-/-- **The nonarchimedean product seminorm** on `V ⊗[A] W`: the infimum of `maxᵢ ‖v i‖ * ‖w i‖` over
-all finite presentations `u = ∑ i : Fin n, v i ⊗ₜ[A] w i`, where the empty presentation has maximum
-`0`. -/
+/-- *The nonarchimedean product seminorm* on $`V \otimes_{A} W`: the infimum of
+$`\max_i \|v(i)\| \cdot \|w(i)\|` over all finite presentations
+$`u = \sum_{i \in \operatorname{Fin}(n)} v(i) \otimes_{A} w(i)`, where the empty presentation has
+maximum $`0`. -/
 noncomputable def productSeminorm : AddGroupSeminorm (V ⊗[A] W) where
   toFun u := sInf (costs A V W u)
   map_zero' := sInf_costs_zero
@@ -176,7 +200,7 @@ private theorem productSeminorm_apply (u : V ⊗[A] W) :
     productSeminorm A V W u = sInf (costs A V W u) :=
   rfl
 
-/-- **Ultrametric inequality** for the product seminorm on `V ⊗[A] W`. -/
+/-- *Ultrametric inequality* for the product seminorm on $`V \otimes_{A} W`. -/
 theorem productSeminorm_add_le_max (u₁ u₂ : V ⊗[A] W) :
     productSeminorm A V W (u₁ + u₂) ≤
       max (productSeminorm A V W u₁) (productSeminorm A V W u₂) :=
@@ -209,8 +233,8 @@ theorem productSeminorm_sum_tmul_le {ι : Type*} (s : Finset ι) (v : ι → V) 
   simpa using Finset.le_sup (f := fun j ↦ ‖v (e.symm j)‖₊ * ‖w (e.symm j)‖₊)
     (Finset.mem_univ (e ⟨i, hi⟩))
 
-/-- If `0 ≤ b` bounds `‖v i‖ * ‖w i‖` for every `i ∈ s`, then `b` bounds the product seminorm of
-`∑ i ∈ s, v i ⊗ₜ[A] w i`. -/
+/-- If $`0 \le b` bounds $`\|v(i)\| \cdot \|w(i)\|` for every $`i \in s`, then {lean}`b` bounds the
+product seminorm of {lean}`∑ i ∈ s, v i ⊗ₜ[A] w i`. -/
 theorem productSeminorm_sum_tmul_le_of_le {ι : Type*} (s : Finset ι) (v : ι → V) (w : ι → W)
     {b : ℝ} (hb : 0 ≤ b) (h : ∀ i ∈ s, ‖v i‖ * ‖w i‖ ≤ b) :
     productSeminorm A V W (∑ i ∈ s, v i ⊗ₜ[A] w i) ≤ b := by
@@ -218,8 +242,9 @@ theorem productSeminorm_sum_tmul_le_of_le {ι : Type*} (s : Finset ι) (v : ι �
   lift b to ℝ≥0 using hb
   exact_mod_cast Finset.sup_le fun i hi ↦ by exact_mod_cast h i hi
 
-/-- A strict upper bound on `productSeminorm A V W u` is witnessed by some finite presentation
-`u = ∑ i : Fin n, v i ⊗ₜ[A] w i` whose maximum term product is strictly below the bound. -/
+/-- A strict upper bound on {lean}`productSeminorm A V W u` is witnessed by some finite presentation
+$`u = \sum_{i \in \operatorname{Fin}(n)} v(i) \otimes_{A} w(i)` whose maximum term product is
+strictly below the bound. -/
 theorem exists_sum_tmul_eq_of_productSeminorm_lt {u : V ⊗[A] W} {c : ℝ}
     (h : productSeminorm A V W u < c) :
     ∃ (n : ℕ) (v : Fin n → V) (w : Fin n → W),
@@ -234,9 +259,10 @@ theorem exists_sum_tmul_eq_of_productSeminorm_lt {u : V ⊗[A] W} {c : ℝ}
     exact_mod_cast hi
   exact hi'.trans_lt hc
 
-/-- **Finite-presentation characterisation of `productSeminorm`**: `productSeminorm A V W u < c`
-holds if and only if `u` admits a finite presentation `u = ∑ i : Fin n, v i ⊗ₜ[A] w i` whose
-maximum term product is strictly below `c`. -/
+/-- *Finite-presentation characterisation of {name}`productSeminorm`*:
+{lean}`productSeminorm A V W u < c` holds if and only if {lean}`u` admits a finite presentation
+$`u = \sum_{i \in \operatorname{Fin}(n)} v(i) \otimes_{A} w(i)` whose maximum term product is
+strictly below {lean}`c`. -/
 theorem productSeminorm_lt_iff {u : V ⊗[A] W} {c : ℝ} :
     productSeminorm A V W u < c ↔
       ∃ (n : ℕ) (v : Fin n → V) (w : Fin n → W),
@@ -254,9 +280,9 @@ theorem productSeminorm_tmul_le (v : V) (w : W) :
   simpa using productSeminorm_sum_tmul_le_of_le (A := A) {()} (fun _ ↦ v) (fun _ ↦ w)
     (mul_nonneg (norm_nonneg v) (norm_nonneg w)) (by simp)
 
-/-- **Universal bound for ultrametric seminorms.** A nonarchimedean additive group seminorm bounded
-on images of elementary tensors by `C * (‖v‖ * ‖w‖)` (with `0 ≤ C`) is bounded on every tensor by
-`C` times `productSeminorm A V W`. -/
+/-- *Universal bound for ultrametric seminorms.* A nonarchimedean additive group seminorm bounded on
+images of elementary tensors by $`C \cdot (\|v\| \cdot \|w\|)` (with $`0 \le C`) is bounded on every
+tensor by {lean}`C` times {lean}`productSeminorm A V W`. -/
 theorem apply_le_mul_productSeminorm {G : Type*} [AddCommGroup G]
     {p : AddGroupSeminorm G} (hp : IsNonarchimedean p) {f : V ⊗[A] W →+ G} {C : ℝ} (hC : 0 ≤ C)
     (h : ∀ v w, p (f (v ⊗ₜ[A] w)) ≤ C * (‖v‖ * ‖w‖)) (u : V ⊗[A] W) :
@@ -278,16 +304,16 @@ theorem apply_le_mul_productSeminorm {G : Type*} [AddCommGroup G]
     rw [Finset.sum_insert hj]
     exact (hp _ _).trans (max_le (hb j) ih)
 
-/-- `productSeminorm A V W` is the largest nonarchimedean additive group seminorm on `V ⊗[A] W`
-bounded on elementary tensors by `‖v‖ * ‖w‖`. -/
+/-- {lean}`productSeminorm A V W` is the largest nonarchimedean additive group seminorm on
+$`V \otimes_{A} W` bounded on elementary tensors by $`\|v\| \cdot \|w\|`. -/
 theorem le_productSeminorm {p : AddGroupSeminorm (V ⊗[A] W)} (hp : IsNonarchimedean p)
     (h : ∀ v w, p (v ⊗ₜ[A] w) ≤ ‖v‖ * ‖w‖) : p ≤ productSeminorm A V W := fun u ↦ by
   simpa using apply_le_mul_productSeminorm hp (f := AddMonoidHom.id _) zero_le_one
     (by simpa using h) u
 
-/-- A linear map induced by an `A`-bilinear map `β : V →ₗ[A] W →ₗ[A] M` into an ultrametric
-seminormed `A`-module, bounded by `C * ‖v‖ * ‖w‖` (`0 ≤ C`), has norm at most
-`C * productSeminorm A V W u`. -/
+/-- A linear map induced by an {lean}`A`-bilinear map {lean}`β : V →ₗ[A] W →ₗ[A] M` into an
+ultrametric seminormed {lean}`A`-module, bounded by $`C \cdot \|v\| \cdot \|w\|` ($`0 \le C`), has
+norm at most {lean}`C * productSeminorm A V W u`. -/
 theorem norm_lift_le_mul_productSeminorm {M : Type*} [SeminormedAddCommGroup M]
     [IsUltrametricDist M] [Module A M] (β : V →ₗ[A] W →ₗ[A] M) {C : ℝ} (hC : 0 ≤ C)
     (h : ∀ v w, ‖β v w‖ ≤ C * ‖v‖ * ‖w‖) (u : V ⊗[A] W) :
@@ -296,7 +322,7 @@ theorem norm_lift_le_mul_productSeminorm {M : Type*} [SeminormedAddCommGroup M]
     (f := (TensorProduct.lift β).toAddMonoidHom) hC
     (fun v w ↦ by simpa [mul_assoc] using h v w) u
 
-/-- Functoriality bound for `productSeminorm` under bounded `A`-linear maps. -/
+/-- Functoriality bound for {name}`productSeminorm` under bounded {lean}`A`-linear maps. -/
 theorem productSeminorm_map_le {V' W' : Type*} [SeminormedAddCommGroup V'] [Module A V']
     [SeminormedAddCommGroup W'] [Module A W'] (f : V →ₗ[A] V') (g : W →ₗ[A] W') {C₁ C₂ : ℝ}
     (hC₁ : 0 ≤ C₁) (hf : ∀ v, ‖f v‖ ≤ C₁ * ‖v‖) (hC₂ : 0 ≤ C₂) (hg : ∀ w, ‖g w‖ ≤ C₂ * ‖w‖)
@@ -317,15 +343,16 @@ private theorem productSeminorm_comm_le (u : V ⊗[A] W) :
     (f := (TensorProduct.comm A V W).toLinearMap.toAddMonoidHom) zero_le_one
     (fun v w ↦ by simpa [mul_comm ‖v‖] using productSeminorm_tmul_le (A := A) w v) u
 
-/-- Swapping the tensor factors preserves `productSeminorm`. -/
+/-- Swapping the tensor factors preserves {name}`productSeminorm`. -/
 @[simp]
 theorem productSeminorm_comm (u : V ⊗[A] W) :
     productSeminorm A W V (TensorProduct.comm A V W u) = productSeminorm A V W u :=
   (productSeminorm_comm_le u).antisymm <| by
     simpa using productSeminorm_comm_le (TensorProduct.comm A V W u)
 
-/-- Under a commuting scalar-action bound `‖s • v‖ ≤ C * ‖s‖ * ‖v‖` on `V`, `productSeminorm`
-satisfies `productSeminorm A V W (s • u) ≤ C * ‖s‖ * productSeminorm A V W u`. -/
+/-- Under a commuting scalar-action bound $`\|s \cdot v\| \le C \cdot \|s\| \cdot \|v\|` on
+{lean}`V`, {name}`productSeminorm` satisfies
+{lean}`productSeminorm A V W (s • u) ≤ C * ‖s‖ * productSeminorm A V W u`. -/
 theorem productSeminorm_smul_le_of_norm_smul_le {S : Type*} [SeminormedRing S]
     [Module S V] [SMulCommClass A S V] {C : ℝ≥0}
     (hV : ∀ (s : S) (v : V), ‖s • v‖ ≤ C * ‖s‖ * ‖v‖) (s : S) (u : V ⊗[A] W) :
@@ -339,8 +366,8 @@ theorem productSeminorm_smul_le_of_norm_smul_le {S : Type*} [SeminormedRing S]
             mul_le_mul_of_nonneg_right (hV s v) (norm_nonneg w)
         _ = C * ‖s‖ * (‖v‖ * ‖w‖) := by ring) u
 
-/-- Under a commuting contractive scalar action on `V`, `productSeminorm` is submultiplicative for
-scalar multiplication. -/
+/-- Under a commuting contractive scalar action on {lean}`V`, {name}`productSeminorm` is
+submultiplicative for scalar multiplication. -/
 theorem productSeminorm_smul_le {S : Type*} [SeminormedRing S]
     [Module S V] [SMulCommClass A S V] [IsBoundedSMul S V] (s : S) (u : V ⊗[A] W) :
     productSeminorm A V W (s • u) ≤ ‖s‖ * productSeminorm A V W u := by
@@ -355,8 +382,9 @@ variable {A V W : Type*} [SeminormedCommRing A]
   [SeminormedAddCommGroup V] [Module A V]
   [SeminormedAddCommGroup W] [Module A W]
 
-/-- On `A ⊗[A] W` with `‖1‖ = 1` and ultrametric `W` with contractive `A`-action, the product
-seminorm is the norm of the image under `TensorProduct.lid A W`. -/
+/-- On $`A \otimes_{A} W` with $`\|1\| = 1` and ultrametric {lean}`W` with contractive
+{lean}`A`-action, the product seminorm is the norm of the image under {lean}`TensorProduct.lid A W`.
+-/
 @[simp]
 theorem productSeminorm_eq_norm_lid [NormOneClass A] [IsUltrametricDist W] [IsBoundedSMul A W]
     (u : A ⊗[A] W) :
@@ -373,8 +401,9 @@ theorem productSeminorm_eq_norm_lid [NormOneClass A] [IsUltrametricDist W] [IsBo
       (fun a w ↦ by simpa using norm_smul_le a w) u
     simpa using h
 
-/-- On `W ⊗[A] A` with `‖1‖ = 1` and ultrametric `W` with contractive `A`-action, the product
-seminorm is the norm of the image under `TensorProduct.rid A W`. -/
+/-- On $`W \otimes_{A} A` with $`\|1\| = 1` and ultrametric {lean}`W` with contractive
+{lean}`A`-action, the product seminorm is the norm of the image under {lean}`TensorProduct.rid A W`.
+-/
 @[simp]
 theorem productSeminorm_eq_norm_rid [NormOneClass A] [IsUltrametricDist W] [IsBoundedSMul A W]
     (u : W ⊗[A] A) :
@@ -390,7 +419,7 @@ variable {L V W : Type*} [NormedField L]
   [SeminormedAddCommGroup V] [NormedSpace L V]
   [SeminormedAddCommGroup W] [NormedSpace L W]
 
-/-- Over a normed field, `productSeminorm` is homogeneous under scalar multiplication. -/
+/-- Over a normed field, {name}`productSeminorm` is homogeneous under scalar multiplication. -/
 @[simp]
 theorem productSeminorm_smul (a : L) (u : V ⊗[L] W) :
     productSeminorm L V W (a • u) = ‖a‖ * productSeminorm L V W u := by
@@ -414,8 +443,10 @@ variable {A V W : Type*} [SeminormedCommRing A]
   [SeminormedAddCommGroup V] [Module A V]
   [SeminormedAddCommGroup W] [Module A W]
 
-/-- When the scalar action of `A` on `V` is bounded (`‖a • v‖ ≤ C * ‖a‖ * ‖v‖`), the tensor
-topology on `V ⊗[A] W` is finer than the topology of `productSeminorm A V W`. -/
+/-- When the scalar action of {lean}`A` on {lean}`V` is bounded
+($`\|a \cdot v\| \le C \cdot \|a\| \cdot \|v\|`), the tensor topology on $`V \otimes_{A} W` is finer
+than the topology of {forward}`TauCeti.Huber.BanachModule.productSeminorm` applied to $`A`, $`V`,
+$`W`. -/
 theorem banachTensorTopology_le_productSeminorm_of_norm_smul_le
     (hV : ∃ C : ℝ≥0, ∀ (a : A) (v : V), ‖a • v‖ ≤ C * ‖a‖ * ‖v‖) :
     banachTensorTopology A V W ≤ @UniformSpace.toTopologicalSpace _
@@ -435,8 +466,9 @@ theorem banachTensorTopology_le_productSeminorm_of_norm_smul_le
       exact BanachModule.productSeminorm_tmul_le v w
   exact banachTensorTopology_le inferInstance inferInstance htmul
 
-/-- Under a bounded scalar action on `V`, `productSeminorm A V W` is continuous for
-`banachTensorTopology A V W`. -/
+/-- Under a bounded scalar action on {lean}`V`,
+{forward}`TauCeti.Huber.BanachModule.productSeminorm` applied to $`A`, $`V`, $`W` is continuous for
+{lean}`banachTensorTopology A V W`. -/
 theorem continuous_productSeminorm_of_norm_smul_le
     (hV : ∃ C : ℝ≥0, ∀ (a : A) (v : V), ‖a • v‖ ≤ C * ‖a‖ * ‖v‖) :
     Continuous[banachTensorTopology A V W, _] (BanachModule.productSeminorm A V W) := by
@@ -446,14 +478,16 @@ theorem continuous_productSeminorm_of_norm_smul_le
     (banachTensorTopology_le_productSeminorm_of_norm_smul_le hV).trans
       (continuous_iff_le_induced.mp continuous_norm)
 
-/-- Under a contractive scalar action on `V`, `productSeminorm A V W` is continuous for
-`banachTensorTopology A V W`. -/
+/-- Under a contractive scalar action on {lean}`V`,
+{forward}`TauCeti.Huber.BanachModule.productSeminorm` applied to $`A`, $`V`, $`W` is continuous for
+{lean}`banachTensorTopology A V W`. -/
 theorem continuous_productSeminorm [IsBoundedSMul A V] :
     Continuous[banachTensorTopology A V W, _] (BanachModule.productSeminorm A V W) :=
   continuous_productSeminorm_of_norm_smul_le ⟨1, fun a v ↦ by simpa using norm_smul_le a v⟩
 
-/-- Under a bounded scalar action on `V`, `banachTensorUniformSpace A V W` is finer than the
-uniformity of `productSeminorm A V W`. -/
+/-- Under a bounded scalar action on {lean}`V`, {lean}`banachTensorUniformSpace A V W` is finer than
+the uniformity of {forward}`TauCeti.Huber.BanachModule.productSeminorm` applied to $`A`, $`V`, $`W`.
+-/
 theorem banachTensorUniformSpace_le_productSeminorm_of_norm_smul_le
     (hV : ∃ C : ℝ≥0, ∀ (a : A) (v : V), ‖a • v‖ ≤ C * ‖a‖ * ‖v‖) :
     banachTensorUniformSpace A V W ≤
@@ -471,8 +505,9 @@ theorem banachTensorUniformSpace_le_productSeminorm_of_norm_smul_le
   exact Filter.comap_mono
     (nhds_mono (banachTensorTopology_le_productSeminorm_of_norm_smul_le hV))
 
-/-- Under a bounded scalar action on `V`, `productSeminorm A V W` is uniformly continuous for
-`banachTensorUniformSpace A V W`. -/
+/-- Under a bounded scalar action on {lean}`V`,
+{forward}`TauCeti.Huber.BanachModule.productSeminorm` applied to $`A`, $`V`, $`W` is uniformly
+continuous for {lean}`banachTensorUniformSpace A V W`. -/
 theorem uniformContinuous_productSeminorm_of_norm_smul_le
     (hV : ∃ C : ℝ≥0, ∀ (a : A) (v : V), ‖a • v‖ ≤ C * ‖a‖ * ‖v‖) :
     UniformContinuous[banachTensorUniformSpace A V W, inferInstance]
@@ -483,15 +518,16 @@ theorem uniformContinuous_productSeminorm_of_norm_smul_le
     (banachTensorUniformSpace_le_productSeminorm_of_norm_smul_le hV).trans
       (uniformContinuous_iff_le_comap.mp uniformContinuous_norm)
 
-/-- Under a contractive scalar action on `V`, `productSeminorm A V W` is uniformly continuous for
-`banachTensorUniformSpace A V W`. -/
+/-- Under a contractive scalar action on {lean}`V`,
+{forward}`TauCeti.Huber.BanachModule.productSeminorm` applied to $`A`, $`V`, $`W` is uniformly
+continuous for {lean}`banachTensorUniformSpace A V W`. -/
 theorem uniformContinuous_productSeminorm [IsBoundedSMul A V] :
     UniformContinuous[banachTensorUniformSpace A V W, inferInstance]
       (BanachModule.productSeminorm A V W) :=
   uniformContinuous_productSeminorm_of_norm_smul_le
     ⟨1, fun a v ↦ by simpa using norm_smul_le a v⟩
 
-/-- Auxiliary rescaling lemma assuming strictly positive scalar-action constants `M₁, M₂ > 0`. -/
+/-- Auxiliary rescaling lemma assuming strictly positive scalar-action constants $`M_1, M_2 > 0`. -/
 private theorem exists_tmul_eq_norm_lt_of_pos [NormedRing.IsTate A] {M₁ M₂ : ℝ}
     (hM₁ : 0 < M₁) (hM₂ : 0 < M₂)
     (hC₁' : ∀ (a : A) (v : V), ‖a • v‖ ≤ M₁ * ‖a‖ * ‖v‖)
@@ -539,9 +575,9 @@ private theorem exists_tmul_eq_norm_lt_of_pos [NormedRing.IsTate A] {M₁ M₂ :
             mul_lt_mul_of_pos_right hvw (div_pos hM₂ hqk)
         _ = δ := by field_simp
 
-/-- Key rescaling step over a Tate ring: an elementary tensor `v ⊗ₜ w` with small `‖v‖ * ‖w‖` can
-be balanced by an integer power of a multiplicative pseudo-uniformiser so both factors lie in a
-given ball around `0`. -/
+/-- Key rescaling step over a Tate ring: an elementary tensor $`v \otimes w` with small
+$`\|v\| \cdot \|w\|` can be balanced by an integer power of a multiplicative pseudo-uniformiser so
+both factors lie in a given ball around $`0`. -/
 private theorem exists_tmul_eq_norm_lt [NormedRing.IsTate A] {C₁ C₂ : ℝ≥0}
     (hC₁ : ∀ (a : A) (v : V), ‖a • v‖ ≤ C₁ * ‖a‖ * ‖v‖)
     (hC₂ : ∀ (a : A) (w : W), ‖a • w‖ ≤ C₂ * ‖a‖ * ‖w‖)
@@ -556,8 +592,9 @@ private theorem exists_tmul_eq_norm_lt [NormedRing.IsTate A] {C₁ C₂ : ℝ≥
       (mul_le_mul_of_nonneg_right (le_max_left _ _) (norm_nonneg a)) (norm_nonneg w)))
     hδ
 
-/-- Over a Tate seminormed commutative ring `A` with bounded scalar actions on `V` and `W`,
-`banachTensorTopology A V W` coincides with the topology of `BanachModule.productSeminorm A V W`. -/
+/-- Over a Tate seminormed commutative ring {lean}`A` with bounded scalar actions on {lean}`V` and
+{lean}`W`, {lean}`banachTensorTopology A V W` coincides with the topology of
+{lean}`BanachModule.productSeminorm A V W`. -/
 theorem banachTensorTopology_eq_productSeminorm_of_norm_smul_le [NormedRing.IsTate A]
     (hV : ∃ C : ℝ≥0, ∀ (a : A) (v : V), ‖a • v‖ ≤ C * ‖a‖ * ‖v‖)
     (hW : ∃ C : ℝ≥0, ∀ (a : A) (w : W), ‖a • w‖ ≤ C * ‖a‖ * ‖w‖) :
@@ -594,8 +631,8 @@ theorem banachTensorTopology_eq_productSeminorm_of_norm_smul_le [NormedRing.IsTa
     hB₂ (by simpa using hw'.trans_le (min_le_right _ _))⟩
 
 variable (A V W) in
-/-- Over a Tate seminormed commutative ring with contractive scalar actions, `banachTensorTopology`
-coincides with the topology of `BanachModule.productSeminorm`. -/
+/-- Over a Tate seminormed commutative ring with contractive scalar actions,
+{name}`banachTensorTopology` coincides with the topology of {name}`BanachModule.productSeminorm`. -/
 theorem banachTensorTopology_eq_productSeminorm [NormedRing.IsTate A]
     [IsBoundedSMul A V] [IsBoundedSMul A W] :
     banachTensorTopology A V W = @UniformSpace.toTopologicalSpace _
@@ -604,9 +641,9 @@ theorem banachTensorTopology_eq_productSeminorm [NormedRing.IsTate A]
     ⟨1, fun a v ↦ by simpa using norm_smul_le a v⟩
     ⟨1, fun a w ↦ by simpa using norm_smul_le a w⟩
 
-/-- Over a Tate seminormed commutative ring `A` with bounded scalar actions on `V` and `W`,
-`banachTensorUniformSpace A V W` coincides with the uniformity of
-`BanachModule.productSeminorm A V W`. -/
+/-- Over a Tate seminormed commutative ring {lean}`A` with bounded scalar actions on {lean}`V` and
+{lean}`W`, {lean}`banachTensorUniformSpace A V W` coincides with the uniformity of
+{lean}`BanachModule.productSeminorm A V W`. -/
 theorem banachTensorUniformSpace_eq_productSeminorm_of_norm_smul_le [NormedRing.IsTate A]
     (hV : ∃ C : ℝ≥0, ∀ (a : A) (v : V), ‖a • v‖ ≤ C * ‖a‖ * ‖v‖)
     (hW : ∃ C : ℝ≥0, ∀ (a : A) (w : W), ‖a • w‖ ≤ C * ‖a‖ * ‖w‖) :
@@ -620,7 +657,8 @@ theorem banachTensorUniformSpace_eq_productSeminorm_of_norm_smul_le [NormedRing.
 
 variable (A V W) in
 /-- Over a Tate seminormed commutative ring with contractive scalar actions,
-`banachTensorUniformSpace` coincides with the uniformity of `BanachModule.productSeminorm`. -/
+{name}`banachTensorUniformSpace` coincides with the uniformity of
+{name}`BanachModule.productSeminorm`. -/
 theorem banachTensorUniformSpace_eq_productSeminorm [NormedRing.IsTate A]
     [IsBoundedSMul A V] [IsBoundedSMul A W] :
     banachTensorUniformSpace A V W =
@@ -629,10 +667,10 @@ theorem banachTensorUniformSpace_eq_productSeminorm [NormedRing.IsTate A]
     ⟨1, fun a v ↦ by simpa using norm_smul_le a v⟩
     ⟨1, fun a w ↦ by simpa using norm_smul_le a w⟩
 
-/-- **Neighbourhood basis of the tensor topology.** Over a Tate seminormed commutative ring `A`
-with bounded scalar actions on `V` and `W`, the positive-radius open balls of
-`BanachModule.productSeminorm A V W` form a neighbourhood basis of `0` in
-`banachTensorTopology A V W`. -/
+/-- *Neighbourhood basis of the tensor topology.* Over a Tate seminormed commutative ring {lean}`A`
+with bounded scalar actions on {lean}`V` and {lean}`W`, the positive-radius open balls of
+{lean}`BanachModule.productSeminorm A V W` form a neighbourhood basis of $`0` in
+{lean}`banachTensorTopology A V W`. -/
 theorem hasBasis_banachTensorTopology_of_norm_smul_le [NormedRing.IsTate A]
     (hV : ∃ C : ℝ≥0, ∀ (a : A) (v : V), ‖a • v‖ ≤ C * ‖a‖ * ‖v‖)
     (hW : ∃ C : ℝ≥0, ∀ (a : A) (w : W), ‖a • w‖ ≤ C * ‖a‖ * ‖w‖) :
@@ -644,7 +682,7 @@ theorem hasBasis_banachTensorTopology_of_norm_smul_le [NormedRing.IsTate A]
   exact @NormedAddGroup.nhds_zero_basis_norm_lt (V ⊗[A] W) inst.toSeminormedAddGroup
 
 variable (A V W) in
-/-- **Neighbourhood basis of the tensor topology** under contractive scalar actions. -/
+/-- *Neighbourhood basis of the tensor topology* under contractive scalar actions. -/
 theorem hasBasis_banachTensorTopology [NormedRing.IsTate A]
     [IsBoundedSMul A V] [IsBoundedSMul A W] :
     (@nhds (V ⊗[A] W) (banachTensorTopology A V W) 0).HasBasis (0 < ·)
@@ -694,9 +732,9 @@ private theorem norm_lid_map_le_mul_productSeminorm_of_one_lt (E₀ : Submodule 
     _ = c * ‖φ₀‖ * (‖v j‖ * ‖w j‖) := by ring
     _ ≤ c * ‖φ₀‖ * b := mul_le_mul_of_nonneg_left hvw_le hmul0
 
-/-- Contracting a tensor in `E₀ ⊗[L] W` (`E₀ ≤ V` closed) with a continuous linear functional
-`φ₀ : StrongDual L E₀` has norm at most `‖φ₀‖` times the `V ⊗[L] W`-product seminorm of its
-image. -/
+/-- Contracting a tensor in $`E_0 \otimes_{L} W` ($`E_0 \le V` closed) with a continuous linear
+functional {lean}`φ₀ : StrongDual L E₀` has norm at most $`\|\varphi_0\|` times the
+$`V \otimes_{L} W`-product seminorm of its image. -/
 theorem norm_lid_map_le_productSeminorm (E₀ : Submodule L V) (hE₀ : IsClosed (E₀ : Set V))
     (φ₀ : StrongDual L E₀) (u₀ : E₀ ⊗[L] W) :
     ‖TensorProduct.lid L W (TensorProduct.map φ₀.toLinearMap LinearMap.id u₀)‖ ≤
@@ -714,9 +752,9 @@ theorem norm_lid_map_le_productSeminorm (E₀ : Submodule L V) (hE₀ : IsClosed
     _ < B + ε * 1 := by gcongr; exact (div_lt_one hB1).mpr (lt_add_one B)
     _ = B + ε := by ring
 
-/-- **Cross-norm theorem for `productSeminorm`.** Over a complete nontrivially normed field, on
-ultrametric normed spaces `V` and `W`, the product seminorm of an elementary tensor `v ⊗ₜ w` is
-`‖v‖ * ‖w‖`. -/
+/-- *Cross-norm theorem for {name}`productSeminorm`.* Over a complete nontrivially normed field, on
+ultrametric normed spaces {lean}`V` and {lean}`W`, the product seminorm of an elementary tensor
+$`v \otimes w` is $`\|v\| \cdot \|w\|`. -/
 @[simp]
 theorem productSeminorm_tmul (v : V) (w : W) :
     productSeminorm L V W (v ⊗ₜ[L] w) = ‖v‖ * ‖w‖ := by
@@ -748,8 +786,9 @@ theorem productSeminorm_tmul (v : V) (w : W) :
     _ < P + ε * 1 := by gcongr; exact (div_lt_one hP1).mpr (lt_add_one P)
     _ = P + ε := by ring
 
-/-- **Definiteness of `productSeminorm`.** Over a complete nontrivially normed field, on
-ultrametric normed spaces `V` and `W`, `productSeminorm L V W` vanishes only at `0`. -/
+/-- *Definiteness of {name}`productSeminorm`.* Over a complete nontrivially normed field, on
+ultrametric normed spaces {lean}`V` and {lean}`W`, {lean}`productSeminorm L V W` vanishes only at
+$`0`. -/
 @[simp]
 theorem productSeminorm_eq_zero_iff {u : V ⊗[L] W} :
     productSeminorm L V W u = 0 ↔ u = 0 := by

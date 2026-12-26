@@ -8,13 +8,15 @@ module
 public import TauCeti.RingTheory.FormalGroup.Rescale.Basic
 import TauCeti.RingTheory.MvPowerSeries.Equiv
 
+set_option doc.verso true
+
 /-!
 # Rescaling homomorphisms of formal group laws
 
-For a homomorphism `f : F → G`, rescaling both formal groups by `s` gives the
-homomorphism with coefficients `s ^ (n - 1) * fₙ`. Its linear coefficient is unchanged,
-and it satisfies `s fˢ(T) = f(s T)`. This construction works over any commutative ring,
-even when `s` is a zero divisor: prove the homomorphism equation with an indeterminate
+For a homomorphism $`f : F \to G`, rescaling both formal groups by $`s` gives the
+homomorphism with coefficients $`s^{n - 1} \cdot f_n`. Its linear coefficient is unchanged,
+and it satisfies $`s f^s(T) = f(s T)`. This construction works over any commutative ring,
+even when $`s` is a zero divisor: prove the homomorphism equation with an indeterminate
 scale and specialize it.
 
 Rescaling allows homomorphisms to be studied on small formal neighbourhoods without
@@ -23,8 +25,8 @@ coefficient that controls local indices after linearisation by a formal logarith
 
 ## References
 
-* J. Silverman, *The Arithmetic of Elliptic Curves*, IV.2 and IV.6.
-* M. Hazewinkel, *Formal Groups and Applications*, Chapter I, §1.
+* J. Silverman, _The Arithmetic of Elliptic Curves_, IV.2 and IV.6.
+* M. Hazewinkel, _Formal Groups and Applications_, Chapter I, §1.
 -/
 
 public section
@@ -115,7 +117,7 @@ private theorem scaledSeries_hom (f : FormalGroupHom F G) (s : R) :
   simpa only [eval_scaledSeries, hlaw, PowerSeries.map_toMvPowerSeries] using h
 
 /-- Rescale a formal group homomorphism together with its source and target. Its coefficient
-of degree `n` is multiplied by `s ^ (n - 1)`, so its linear coefficient does not change. -/
+of degree $`n` is multiplied by $`s^{n - 1}`, so its linear coefficient does not change. -/
 def rescale (f : FormalGroupHom F G) (s : R) :
     FormalGroupHom (F.rescale s) (G.rescale s) where
   toPowerSeries := scaledSeries f s
@@ -129,13 +131,13 @@ theorem coeff_rescale (f : FormalGroupHom F G) (s : R) (n : ℕ) :
       s ^ (n - 1) * PowerSeries.coeff n f.toPowerSeries :=
   coeff_scaledSeries f s n
 
-/-- Multiplying the rescaled homomorphism by the scale recovers `f(s T)`. -/
+/-- Multiplying the rescaled homomorphism by the scale recovers $`f(s T)`. -/
 theorem smul_rescale (f : FormalGroupHom F G) (s : R) :
     s • (f.rescale s).toPowerSeries = PowerSeries.rescale s f.toPowerSeries :=
   smul_scaledSeries f s
 
 /-- Rescaling commutes with base change, expressed on the series to avoid transports of
-source and target along `FormalGroup.map_rescale`. -/
+source and target along {name}`FormalGroup.map_rescale`. -/
 @[simp]
 theorem map_rescale_toPowerSeries (f : FormalGroupHom F G) (s : R) (φ : R →+* S) :
     (f.rescale s).toPowerSeries.map φ = ((f.map φ).rescale (φ s)).toPowerSeries := by
@@ -202,8 +204,9 @@ namespace FormalGroup
 
 variable {R : Type*} [CommRing R]
 
-/-- Multiplication of the coordinate by `s` maps the rescaled formal group `Fˢ` to `F`.
-Unlike a change of coordinates, this homomorphism does not require `s` to be a unit. -/
+/-- Multiplication of the coordinate by {lean}`s` maps the rescaled formal group $`F^s` to
+{lean}`F`. Unlike a change of coordinates, this homomorphism does not require {lean}`s` to be a
+unit. -/
 noncomputable def rescaleHom (F : FormalGroup R) (s : R) :
     TauCeti.FormalGroupHom (F.rescale s) F where
   toPowerSeries := s • PowerSeries.X

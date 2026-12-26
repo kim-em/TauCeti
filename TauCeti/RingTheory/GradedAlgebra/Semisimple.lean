@@ -9,19 +9,22 @@ public import Mathlib.LinearAlgebra.Finsupp.LinearCombination
 public import Mathlib.RingTheory.GradedAlgebra.Basic
 public import Mathlib.RingTheory.Idempotents
 public import Mathlib.RingTheory.SimpleModule.Basic
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Semisimple degree-zero parts of graded algebras
 
 This file gives a criterion for the degree-zero part of a graded algebra to be semisimple. If it
-is spanned over a commutative semisimple ring `k` (for instance a field) by a complete family of
-orthogonal idempotents, it is a quotient of a finite product of copies of `k` and hence is
+is spanned over a commutative semisimple ring $`k` (for instance a field) by a complete family of
+orthogonal idempotents, it is a quotient of a finite product of copies of $`k` and hence is
 semisimple.
 
 ## Main results
 
-* `TauCeti.isSemisimpleRing_gradeZero_of_completeOrthogonalIdempotents`: a degree-zero piece
-  spanned by a complete family of orthogonal idempotents is a semisimple ring.
+* {forward}`TauCeti.isSemisimpleRing_gradeZero_of_completeOrthogonalIdempotents`: a degree-zero
+  piece spanned by a complete family of orthogonal idempotents is a semisimple ring.
 -/
 
 public section
@@ -37,9 +40,10 @@ variable {ι : Type uι} [AddMonoid ι] {k : Type uk} [CommRing k] [IsSemisimple
   (hspan : 𝒜 0 ≤ Submodule.span k (Set.range e))
 
 include hcomplete he₀ hspan in
-/-- A degree-zero piece spanned by a complete family of orthogonal idempotents is a semisimple
-ring: `c ↦ ∑ cᵢ eᵢ` is a surjective ring homomorphism from `I → k` onto `𝒜 0`. Thus split
-degree-zero parts satisfy the semisimplicity hypothesis of minimal graded resolution theory. -/
+/-- A degree-zero piece spanned by a complete family of orthogonal idempotents is a semisimple ring:
+$`c \mapsto \sum_i c_i e_i` is a surjective ring homomorphism from $`I \to k` onto {lean}`𝒜 0`. Thus
+split degree-zero parts satisfy the semisimplicity hypothesis of minimal graded resolution theory.
+-/
 theorem isSemisimpleRing_gradeZero_of_completeOrthogonalIdempotents [SetLike.GradedMonoid 𝒜] :
     IsSemisimpleRing (𝒜 0) := by
   let f : (I → k) →+* 𝒜 0 :=

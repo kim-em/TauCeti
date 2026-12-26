@@ -7,24 +7,28 @@ module
 
 public import Mathlib.LinearAlgebra.Matrix.GeneralLinearGroup.Defs
 public import Mathlib.RingTheory.DedekindDomain.Ideal.Basic
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Fractional ideals spanned by the coordinates of a vector
 
-Let `A` be a domain with fraction field `K`. A vector `v ∈ K^ι` spans the fractional ideal
-`spanFinset A univ v = ∑ᵢ A vᵢ`. Rescaling `v` by `t ∈ K` multiplies this ideal by the principal
-ideal `(t)`, a matrix with entries in `A` can only shrink it, and so an element of `GL(ι, A)` does
-not change it. Over a Dedekind domain, the ideal `𝔟` spanned by a nonzero `v ∈ K²` is invertible,
-which gives a Bézout identity `1 = a₀ v₀ + a₁ v₁` with coefficients in `𝔟⁻¹`.
+Let $`A` be a domain with fraction field $`K`. A vector $`v \in K^{\iota}` spans the fractional
+ideal $`\operatorname{spanFinset}(A, \operatorname{univ}, v) = \sum_i A v_i`. Rescaling $`v` by
+$`t \in K` multiplies this ideal by the principal ideal $`(t)`, a matrix with entries in $`A` can
+only shrink it, and so an element of $`\operatorname{GL}(\iota, A)` does not change it. Over a
+Dedekind domain, the ideal $`\mathfrak{b}` spanned by a nonzero $`v \in K^2` is invertible, which
+gives a Bézout identity $`1 = a_0 v_0 + a_1 v_1` with coefficients in $`\mathfrak{b}^{-1}`.
 
 ## Main results
 
-* `FractionalIdeal.spanFinset_smul`: rescaling a family of generators rescales the fractional
-  ideal they span.
-* `FractionalIdeal.spanFinset_univ_map_smul`: an element of `GL(ι, A)` does not change the
-  fractional ideal spanned by the coordinates of a vector.
-* `FractionalIdeal.exists_mem_inv_mul_add_mul_eq_one`: the Bézout identity over the fractional
-  ideal spanned by a nonzero vector of `K²`.
+* {forward}`FractionalIdeal.spanFinset_smul`: rescaling a family of generators rescales the
+  fractional ideal they span.
+* {forward}`FractionalIdeal.spanFinset_univ_map_smul`: an element of $`\operatorname{GL}(\iota, A)`
+  does not change the fractional ideal spanned by the coordinates of a vector.
+* {forward}`FractionalIdeal.exists_mem_inv_mul_add_mul_eq_one`: the Bézout identity over the
+  fractional ideal spanned by a nonzero vector of $`K^2`.
 -/
 
 public section
@@ -55,7 +59,8 @@ theorem spanFinset_univ_ne_zero {ι : Type*} [Fintype ι] {v : ι → K} (hv : v
     spanFinset A Finset.univ v ≠ 0 :=
   spanFinset_ne_zero.2 <| by simpa using Function.ne_iff.1 hv
 
-/-- An `A`-integral matrix sends a vector into the fractional ideal spanned by its coordinates. -/
+/-- An {lean}`A`-integral matrix sends a vector into the fractional ideal spanned by its
+coordinates. -/
 theorem spanFinset_univ_mulVec_le {ι : Type*} [Fintype ι] (M : Matrix ι ι A)
     (v : ι → K) : spanFinset A Finset.univ (M.map (algebraMap A K) *ᵥ v) ≤
       spanFinset A Finset.univ v := by
@@ -66,8 +71,8 @@ theorem spanFinset_univ_mulVec_le {ι : Type*} [Fintype ι] (M : Matrix ι ι A)
   exact Submodule.sum_mem _ fun j _ ↦
     Submodule.smul_mem _ _ (mem_spanFinset_of_mem v (Finset.mem_univ j))
 
-/-- An element of `GL(ι, A)` does not change the fractional ideal spanned by the coordinates of
-a vector. -/
+/-- An element of $`\operatorname{GL}(\iota, A)` does not change the fractional ideal spanned by the
+coordinates of a vector. -/
 @[simp]
 theorem spanFinset_univ_map_smul {ι : Type*} [Fintype ι] [DecidableEq ι] (g : GL ι A)
     (v : ι → K) :
@@ -85,8 +90,9 @@ theorem spanFinset_univ_map_smul {ι : Type*} [Fintype ι] [DecidableEq ι] (g :
         rw [smul_smul, ← map_mul, inv_mul_cancel, map_one, one_smul]
     _ ≤ _ := key _ _
 
-/-- **Bézout over a fractional ideal.** If `v ∈ K²` is nonzero and `𝔟` is the fractional ideal
-spanned by its coordinates, then `1 = a₀ v₀ + a₁ v₁` for some `a₀, a₁ ∈ 𝔟⁻¹`. -/
+/-- *Bézout over a fractional ideal.* If $`v \in K^2` is nonzero and $`\mathfrak{b}` is the
+fractional ideal spanned by its coordinates, then $`1 = a_0 v_0 + a_1 v_1` for some
+$`a_0, a_1 \in \mathfrak{b}^{-1}`. -/
 theorem exists_mem_inv_mul_add_mul_eq_one [IsDedekindDomain A] {v : Fin 2 → K} (hv : v ≠ 0) :
     ∃ a : Fin 2 → K, (∀ i, a i ∈ (spanFinset A Finset.univ v)⁻¹) ∧
       a 0 * v 0 + a 1 * v 1 = 1 := by

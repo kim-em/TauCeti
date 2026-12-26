@@ -8,6 +8,8 @@ module
 public import TauCeti.RingTheory.GradedAlgebra.Koszul.FirstLetter
 public import TauCeti.Algebra.Homology.Ext.ProjectivePresentation.Basic
 
+set_option doc.verso true
+
 /-!
 # Degree-one right Yoneda classes
 

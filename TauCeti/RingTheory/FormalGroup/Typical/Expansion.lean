@@ -9,76 +9,82 @@ public import TauCeti.RingTheory.FormalGroup.Curve.Expansion
 public import TauCeti.RingTheory.FormalGroup.Typical
 import Mathlib.RingTheory.Flat.TorsionFree
 import TauCeti.Algebra.Algebra.NatCast
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
-# Expansions of curves in the degrees `p ^ i`
+# Expansions of curves in the degrees $`p^i`
 
-Let `F` be a formal group law over a commutative ring `R` and `p ≠ 0`. Every curve `γ` on `F`
-has **`p`-typical expansion coefficients** `t_i = γ.pTypicalCoeff hp i`
-(`FormalGroup.Curve.pTypicalCoeff`): `t_i` is the coefficient of `X ^ (p ^ i)` in the residual
-`γ -_F ∑^F_{j < i} t_j X ^ (p ^ j)`, the differences and sums being taken in `F` (the finite sums
-need `F` commutative). For the `p`-series `[p]_F(X)` these are the Araki coefficients
-`FormalGroup.arakiCoeff`.
+Let $`F` be a formal group law over a commutative ring $`R` and $`p \ne 0`. Every curve $`\gamma` on
+$`F` has *$`p`-typical expansion coefficients* $`t_i = \operatorname{pTypicalCoeff}(\gamma, hp, i)`
+({forward}`FormalGroup.Curve.pTypicalCoeff`): $`t_i` is the coefficient of $`X^{p^i}` in the
+residual $`\gamma -_F \sum^F_{j < i} t_j X^{p^j}`, the differences and sums being taken in $`F` (the
+finite sums need $`F` commutative). For the $`p`-series $`[p]_F(X)` these are the Araki coefficients
+{name (scope := "TauCeti.RingTheory.FormalGroup.Araki")}`FormalGroup.arakiCoeff`.
 
-For `p` prime, `F` `p`-typical and every prime `q ≠ p` invertible in `R`, a curve `γ` on `F` is
-`p`-typical exactly when it is the formal-group sum `γ = ∑^F_{i ≥ 0} t_i X ^ (p ^ i)` for some
-family `t`, and then `t` is its family of `p`-typical expansion coefficients. The infinite sum is
-stated coefficientwise: `γ` agrees with `∑^F_{i < n} t_i X ^ (p ^ i)` below degree `p ^ n` for
-every `n`. Applied to the inverse series of an isomorphism `f : F ≅ G` out of a `p`-typical law,
-this is Ravenel's Lemma A2.1.26: `G` is `p`-typical exactly when
-`f⁻¹(X) = ∑^F_{i ≥ 0} t_i X ^ (p ^ i)` with `t_0` a unit, and `t_0 = 1` when the isomorphism is
-strict. Ravenel uses these expansions to parametrize strict isomorphisms of `p`-typical laws.
+For $`p` prime, $`F` $`p`-typical and every prime $`q \ne p` invertible in $`R`, a curve $`\gamma`
+on $`F` is $`p`-typical exactly when it is the formal-group sum
+$`\gamma = \sum^F_{i \ge 0} t_i X^{p^i}` for some family $`t`, and then $`t` is its family of
+$`p`-typical expansion coefficients. The infinite sum is stated coefficientwise: $`\gamma` agrees
+with $`\sum^F_{i < n} t_i X^{p^i}` below degree $`p^n` for every $`n`. Applied to the inverse series
+of an isomorphism $`f : F \cong G` out of a $`p`-typical law, this is Ravenel's Lemma A2.1.26: $`G`
+is $`p`-typical exactly when $`f^{-1}(X) = \sum^F_{i \ge 0} t_i X^{p^i}` with $`t_0` a unit, and
+$`t_0 = 1` when the isomorphism is strict. Ravenel uses these expansions to parametrize strict
+isomorphisms of $`p`-typical laws.
 
-In terms of the full formal-group expansion `γ = ∑^F_{n ≥ 1} c_n X ^ n`
-(`FormalGroup.Curve.expansionCoeff`), the same hypotheses make `γ` `p`-typical exactly when
-`c_n = 0` for every `n` that is not a power of `p`, and then `t_i = c_(p ^ i)`. This is the
+In terms of the full formal-group expansion $`\gamma = \sum^F_{n \ge 1} c_n X^n`
+({name}`FormalGroup.Curve.expansionCoeff`), the same hypotheses make $`\gamma` $`p`-typical exactly
+when $`c_n = 0` for every $`n` that is not a power of $`p`, and then $`t_i = c_{p^i}`. This is the
 form in which Ravenel proves Lemma A2.1.26.
 
-If `p` is nonzero and not prime, the typicality tests include every prime. Over an additively
-torsion-free ring, a `p`-typical curve on a commutative `p`-typical law then equals its first
+If $`p` is nonzero and not prime, the typicality tests include every prime. Over an additively
+torsion-free ring, a $`p`-typical curve on a commutative $`p`-typical law then equals its first
 monomial.
 
-For `p ≠ 0` over a `ℚ`-algebra, write `ℓ_n(F)` for the coefficient of `X ^ (p ^ n)` in `log_F`.
-If `e : F ≅ G` is a strict isomorphism of commutative `p`-typical laws and `t_j` are the expansion
-coefficients of `e⁻¹` in `F`, then `t_0 = 1` and
-`ℓ_n(G) = ∑_{j = 0}^n ℓ_(n-j)(F) t_j ^ (p ^ (n-j))`. In particular, `ℓ_1(G) = ℓ_1(F) + t_1`.
-For prime `p` this is Ravenel's right-unit formula evaluated on a strict isomorphism.
+For $`p \ne 0` over a $`\mathbb{Q}`-algebra, write $`\mathcal{l}_n(F)` for the coefficient of
+$`X^{p^n}` in $`\log_F`. If $`e : F \cong G` is a strict isomorphism of commutative $`p`-typical
+laws and $`t_j` are the expansion coefficients of $`e^{-1}` in $`F`, then $`t_0 = 1` and
+$`\mathcal{l}_n(G) = \sum_{j = 0}^n \mathcal{l}_{n-j}(F) t_j^{p^{n-j}}`. In particular,
+$`\mathcal{l}_1(G) = \mathcal{l}_1(F) + t_1`. For prime $`p` this is Ravenel's right-unit formula
+evaluated on a strict isomorphism.
 
 ## Main definitions
 
-* `FormalGroup.Curve.pTypicalCoeff`: the `p`-typical expansion coefficients of a curve.
+* {forward}`FormalGroup.Curve.pTypicalCoeff`: the $`p`-typical expansion coefficients of a curve.
 
 ## Main results
 
-* `FormalGroup.Curve.pTypicalCoeff_eq_coeff_sub_sum`: the defining recursion.
-* `FormalGroup.Curve.eq_pTypicalCoeff_of_coeff_eq_coeff_sum`: uniqueness of `p`-typical
+* {forward}`FormalGroup.Curve.pTypicalCoeff_eq_coeff_sub_sum`: the defining recursion.
+* {forward}`FormalGroup.Curve.eq_pTypicalCoeff_of_coeff_eq_coeff_sum`: uniqueness of $`p`-typical
   expansions.
-* `FormalGroup.Curve.IsPTypical.coeff_eq_coeff_sum_pTypicalCoeff`,
-  `FormalGroup.Curve.isPTypical_of_coeff_eq_coeff_sum` and
-  `FormalGroup.Curve.isPTypical_iff_exists_coeff_eq_coeff_sum`: a curve on a `p`-typical law is
-  `p`-typical exactly when it has a `p`-typical expansion.
-* `FormalGroup.Curve.IsPTypical.eq_sum_pTypicalCoeff_of_not_prime`: in the nonprime case above,
-  every nonempty partial sum equals the curve.
-* `TauCeti.FormalGroupIso.isPTypical_iff_exists_coeff_invHom_eq_coeff_sum` and
-  `TauCeti.FormalGroupIso.isPTypical_iff_exists_coeff_invHom_eq_coeff_sum_of_isStrict`:
-  Ravenel's Lemma A2.1.26 for isomorphisms out of a `p`-typical law.
-* `FormalGroup.Curve.isPTypical_iff_forall_expansionCoeff_eq_zero`,
-  `FormalGroup.Curve.IsPTypical.pTypicalCoeff_eq_expansionCoeff` and
-  `TauCeti.FormalGroupIso.isPTypical_iff_forall_expansionCoeff_eq_zero`: the same through the
-  full formal-group expansion.
-* `FormalGroup.Curve.IsPTypical.coeff_subst_log_eq_sum_pTypicalCoeff` computes the degree-`p ^ n`
-  coefficient of `log_F(γ(X))` for a `p`-typical curve on a commutative `p`-typical law over a
-  `ℚ`-algebra for `p ≠ 0`.
-* `TauCeti.FormalGroupHom.coeff_one_mul_coeff_log_eq_sum_pTypicalCoeff` applies this formula to
-  homomorphisms of such laws. `TauCeti.FormalGroupIso.coeff_log_eq_sum_pTypicalCoeff` gives the
-  strict isomorphism formula above.
+* {forward}`FormalGroup.Curve.IsPTypical.coeff_eq_coeff_sum_pTypicalCoeff`,
+  {forward}`FormalGroup.Curve.isPTypical_of_coeff_eq_coeff_sum` and
+  {forward}`FormalGroup.Curve.isPTypical_iff_exists_coeff_eq_coeff_sum`: a curve on a $`p`-typical
+  law is $`p`-typical exactly when it has a $`p`-typical expansion.
+* {forward}`FormalGroup.Curve.IsPTypical.eq_sum_pTypicalCoeff_of_not_prime`: in the nonprime case
+  above, every nonempty partial sum equals the curve.
+* {forward}`TauCeti.FormalGroupIso.isPTypical_iff_exists_coeff_invHom_eq_coeff_sum` and
+  {forward}`TauCeti.FormalGroupIso.isPTypical_iff_exists_coeff_invHom_eq_coeff_sum_of_isStrict`:
+  Ravenel's Lemma A2.1.26 for isomorphisms out of a $`p`-typical law.
+* {forward}`FormalGroup.Curve.isPTypical_iff_forall_expansionCoeff_eq_zero`,
+  {forward}`FormalGroup.Curve.IsPTypical.pTypicalCoeff_eq_expansionCoeff` and
+  {forward}`TauCeti.FormalGroupIso.isPTypical_iff_forall_expansionCoeff_eq_zero`: the same through
+  the full formal-group expansion.
+* {forward}`FormalGroup.Curve.IsPTypical.coeff_subst_log_eq_sum_pTypicalCoeff` computes the
+  degree-$`p^n` coefficient of $`\log_F(\gamma(X))` for a $`p`-typical curve on a commutative
+  $`p`-typical law over a $`\mathbb{Q}`-algebra for $`p \ne 0`.
+* {forward}`TauCeti.FormalGroupHom.coeff_one_mul_coeff_log_eq_sum_pTypicalCoeff` applies this
+  formula to homomorphisms of such laws.
+  {forward}`TauCeti.FormalGroupIso.coeff_log_eq_sum_pTypicalCoeff` gives the strict isomorphism
+  formula above.
 
 ## References
 
-* P. Cartier, *Modules associés à un groupe formel commutatif. Courbes typiques*, C. R. Acad. Sci.
+* P. Cartier, _Modules associés à un groupe formel commutatif. Courbes typiques_, C. R. Acad. Sci.
   Paris Sér. A-B 265 (1967), A129–A132.
-* [M. Hazewinkel, *Formal Groups and Applications*][hazewinkel1978], Chapter III, §16.
-* D. C. Ravenel, *Complex Cobordism and Stable Homotopy Groups of Spheres*, Academic Press (1986),
+* {cite "hazewinkel1978"}[M. Hazewinkel, _Formal Groups and Applications_], Chapter III, §16.
+* D. C. Ravenel, _Complex Cobordism and Stable Homotopy Groups of Spheres_, Academic Press (1986),
   Appendix A2, Lemma A2.1.26 and its proof, Theorem A2.1.27(iv) (right unit).
 -/
 
@@ -95,21 +101,23 @@ namespace Curve
 
 variable {F : FormalGroup R} {p : ℕ}
 
-/-- The `p`-typical expansion coefficients of a curve `γ` on `F`: `γ.pTypicalCoeff hp n` is the
-coefficient of `X ^ (p ^ n)` in `γ -_F ∑^F_{j < n} t_j X ^ (p ^ j)`, where `t_j` are the previous
-coefficients; these are the expansion coefficients along the degrees `p ^ n`. On a `p`-typical law
-with every prime `q ≠ p` invertible, a `p`-typical curve is the formal-group sum
-`∑^F_{j ≥ 0} t_j X ^ (p ^ j)` (`FormalGroup.Curve.IsPTypical.coeff_eq_coeff_sum_pTypicalCoeff`). -/
+/-- The {lean}`p`-typical expansion coefficients of a curve {lean}`γ` on {lean}`F`:
+{lean}`γ.pTypicalCoeff hp n` is the coefficient of $`X^{p^n}` in
+$`\gamma -_F \sum^F_{j < n} t_j X^{p^j}`, where $`t_j` are the previous coefficients; these are the
+expansion coefficients along the degrees $`p^n`. On a {lean}`p`-typical law with every prime
+$`q \ne p` invertible, a {lean}`p`-typical curve is the formal-group sum
+$`\sum^F_{j \ge 0} t_j X^{p^j}`
+({forward}`FormalGroup.Curve.IsPTypical.coeff_eq_coeff_sum_pTypicalCoeff`). -/
 noncomputable def pTypicalCoeff (γ : F.Curve) (hp : p ≠ 0) (n : ℕ) : R :=
   γ.expansionCoeffAlong (p ^ ·) (fun j ↦ pow_ne_zero j hp) n
 
-/-- The first `p`-typical expansion coefficient of a curve is its linear coefficient. -/
+/-- The first {lean}`p`-typical expansion coefficient of a curve is its linear coefficient. -/
 @[simp]
 theorem pTypicalCoeff_zero (γ : F.Curve) (hp : p ≠ 0) :
     γ.pTypicalCoeff hp 0 = coeff 1 γ.toPowerSeries := by
   simp [pTypicalCoeff]
 
-/-- The `p`-typical expansion coefficients of a curve commute with base change. -/
+/-- The {lean}`p`-typical expansion coefficients of a curve commute with base change. -/
 @[simp]
 theorem map_pTypicalCoeff (γ : F.Curve) (hp : p ≠ 0) (φ : R →+* S) (n : ℕ) :
     φ (γ.pTypicalCoeff hp n) = (Curve.map φ γ).pTypicalCoeff hp n := by
@@ -117,8 +125,8 @@ theorem map_pTypicalCoeff (γ : F.Curve) (hp : p ≠ 0) (φ : R →+* S) (n : �
 
 variable [F.IsComm]
 
-/-- The defining recursion of the `p`-typical expansion coefficients: `t_n` is the coefficient of
-`X ^ (p ^ n)` in `γ -_F ∑^F_{j < n} t_j X ^ (p ^ j)`. -/
+/-- The defining recursion of the {lean}`p`-typical expansion coefficients: $`t_n` is the
+coefficient of $`X^{p^n}` in $`\gamma -_F \sum^F_{j < n} t_j X^{p^j}`. -/
 theorem pTypicalCoeff_eq_coeff_sub_sum (γ : F.Curve) (hp : p ≠ 0) (n : ℕ) :
     γ.pTypicalCoeff hp n = coeff (p ^ n)
       (γ - ∑ j ∈ range n, F.monomialCurve (p ^ j) (pow_ne_zero j hp)
@@ -126,9 +134,9 @@ theorem pTypicalCoeff_eq_coeff_sub_sum (γ : F.Curve) (hp : p ≠ 0) (n : ℕ) :
   simp only [pTypicalCoeff]
   exact γ.expansionCoeffAlong_eq_coeff_sub_sum _ _ n
 
-/-- **Uniqueness of `p`-typical expansions.** If `γ` agrees with `∑^F_{j < n} t_j X ^ (p ^ j)`
-below degree `p ^ n` for every `n`, then `t` is the family of `p`-typical expansion coefficients
-of `γ`. -/
+/-- *Uniqueness of {lean}`p`-typical expansions.* If {lean}`γ` agrees with
+$`\sum^F_{j < n} t_j X^{p^j}` below degree $`p^n` for every $`n`, then {lean}`t` is the family of
+{lean}`p`-typical expansion coefficients of {lean}`γ`. -/
 theorem eq_pTypicalCoeff_of_coeff_eq_coeff_sum (γ : F.Curve) (hp : 1 < p) {t : ℕ → R}
     (h : ∀ n k, k < p ^ n → coeff k γ.toPowerSeries = coeff k
       (∑ j ∈ range n, F.monomialCurve (p ^ j) (pow_ne_zero j (Nat.ne_zero_of_lt hp))
@@ -173,9 +181,10 @@ private theorem coeff_sub_expansionPartialSumAlong_pow_eq_zero (hF : F.IsPTypica
           (by simpa using isPTypical_expansionPartialSumAlong_pow hF hp γ (n + 1)))
         hunit hpower fun i hi ↦ ihk i hi (hi.trans hk)
 
-/-- **`p`-typical curves are sums of `p`-power monomials.** On a `p`-typical law over a ring in
-which every prime `q ≠ p` is invertible, a `p`-typical curve `γ` agrees below degree `p ^ n` with
-`∑^F_{j < n} t_j X ^ (p ^ j)`, where `t` are its `p`-typical expansion coefficients. -/
+/-- *{lean}`p`-typical curves are sums of {lean}`p`-power monomials.* On a {lean}`p`-typical law
+over a ring in which every prime $`q \ne p` is invertible, a {lean}`p`-typical curve {lean}`γ`
+agrees below degree $`p^n` with $`\sum^F_{j < n} t_j X^{p^j}`, where $`t` are its {lean}`p`-typical
+expansion coefficients. -/
 theorem IsPTypical.coeff_eq_coeff_sum_pTypicalCoeff (hF : F.IsPTypical p) (hp : p.Prime)
     (hunit : ∀ q : ℕ, q.Prime → q ≠ p → IsUnit (q : R)) {γ : F.Curve} (hγ : γ.IsPTypical p)
     {n k : ℕ} (hk : k < p ^ n) :
@@ -186,9 +195,9 @@ theorem IsPTypical.coeff_eq_coeff_sum_pTypicalCoeff (hF : F.IsPTypical p) (hp : 
   exact coeff_eq_coeff_sum_expansionCoeffAlong (d := (p ^ ·))
     (coeff_sub_expansionPartialSumAlong_pow_eq_zero hF hp hunit hγ n) hk
 
-/-- For nonzero nonprime `p` over an additively torsion-free ring, a `p`-typical curve on a
-commutative `p`-typical law equals every nonempty partial sum of its `p`-typical expansion,
-even for `p = 1`. -/
+/-- For nonzero nonprime {lean}`p` over an additively torsion-free ring, a {lean}`p`-typical curve
+on a commutative {lean}`p`-typical law equals every nonempty partial sum of its {lean}`p`-typical
+expansion, even for $`p = 1`. -/
 theorem IsPTypical.eq_sum_pTypicalCoeff_of_not_prime [HasUniqueDiv R] {γ : F.Curve}
     (hγ : γ.IsPTypical p) (hF : F.IsPTypical p) (hp : p ≠ 0) (hprime : ¬ p.Prime) (n : ℕ) :
     γ = ∑ j ∈ range (n + 1), F.monomialCurve (p ^ j) (pow_ne_zero j hp)
@@ -217,9 +226,10 @@ theorem IsPTypical.eq_sum_pTypicalCoeff_of_not_prime [HasUniqueDiv R] {γ : F.Cu
     simp
 
 open TauCeti in
-/-- For `p ≠ 0` and a `p`-typical curve `γ` on a commutative `p`-typical law `F` over a
-`ℚ`-algebra, the term `t_j X ^ (p ^ j)` of the expansion of `γ` contributes
-`ℓ_(n-j)(F) t_j ^ (p ^ (n-j))` to the degree-`p ^ n` coefficient of `log_F(γ(X))` for `j ≤ n`. -/
+/-- For $`p \ne 0` and a {lean}`p`-typical curve {lean}`γ` on a commutative {lean}`p`-typical law
+{lean}`F` over a $`\mathbb{Q}`-algebra, the term $`t_j X^{p^j}` of the expansion of {lean}`γ`
+contributes $`\mathcal{l}_{n-j}(F) t_j^{p^{n-j}}` to the degree-$`p^n` coefficient of
+$`\log_F(\gamma(X))` for $`j \le n`. -/
 theorem IsPTypical.coeff_subst_log_eq_sum_pTypicalCoeff [Algebra ℚ R] {γ : F.Curve}
     (hγ : γ.IsPTypical p) (hF : F.IsPTypical p) (hp : p ≠ 0) (n : ℕ) :
     coeff (p ^ n) (PowerSeries.subst γ.toPowerSeries F.log) =
@@ -248,8 +258,9 @@ theorem IsPTypical.coeff_subst_log_eq_sum_pTypicalCoeff [Algebra ℚ R] {γ : F.
   rw [← pow_mul_pow_sub p (Nat.lt_succ_iff.mp (mem_range.mp hj))]
   simp [PowerSeries.coeff_rescale, mul_comm]
 
-/-- **Sums of `p`-power monomials are `p`-typical.** On a `p`-typical law, a curve that agrees
-below degree `p ^ n` with `∑^F_{j < n} t_j X ^ (p ^ j)` for every `n` is `p`-typical. -/
+/-- *Sums of {lean}`p`-power monomials are {lean}`p`-typical.* On a {lean}`p`-typical law, a curve
+that agrees below degree $`p^n` with $`\sum^F_{j < n} t_j X^{p^j}` for every $`n` is
+{lean}`p`-typical. -/
 theorem isPTypical_of_coeff_eq_coeff_sum (hF : F.IsPTypical p) (hp : p.Prime) {γ : F.Curve}
     (t : ℕ → R)
     (h : ∀ n k, k < p ^ n → coeff k γ.toPowerSeries = coeff k
@@ -261,10 +272,11 @@ theorem isPTypical_of_coeff_eq_coeff_sum (hF : F.IsPTypical p) (hp : p.Prime) {�
       fun i hi ↦ h (k * q) i (hi.trans_lt (Nat.lt_pow_self hp.one_lt)),
     (hF.sum_monomialCurve_pow hp (range (k * q)) t).frobeniusCurve_eq_zero hq hqp]
 
-/-- **Ravenel's Lemma A2.1.26, curve form.** On a `p`-typical law over a ring in which every
-prime `q ≠ p` is invertible, a curve `γ` is `p`-typical if and only if it is a formal-group sum
-`∑^F_{j ≥ 0} t_j X ^ (p ^ j)`, that is, it agrees with `∑^F_{j < n} t_j X ^ (p ^ j)` below degree
-`p ^ n` for every `n`. The family `t` is then unique (`eq_pTypicalCoeff_of_coeff_eq_coeff_sum`). -/
+/-- *Ravenel's Lemma A2.1.26, curve form.* On a {lean}`p`-typical law over a ring in which every
+prime $`q \ne p` is invertible, a curve {lean}`γ` is {lean}`p`-typical if and only if it is a
+formal-group sum $`\sum^F_{j \ge 0} t_j X^{p^j}`, that is, it agrees with
+$`\sum^F_{j < n} t_j X^{p^j}` below degree $`p^n` for every $`n`. The family $`t` is then unique
+({name}`eq_pTypicalCoeff_of_coeff_eq_coeff_sum`). -/
 theorem isPTypical_iff_exists_coeff_eq_coeff_sum (hF : F.IsPTypical p) (hp : p.Prime)
     (hunit : ∀ q : ℕ, q.Prime → q ≠ p → IsUnit (q : R)) (γ : F.Curve) :
     γ.IsPTypical p ↔ ∃ t : ℕ → R, ∀ n k, k < p ^ n → coeff k γ.toPowerSeries = coeff k
@@ -273,10 +285,10 @@ theorem isPTypical_iff_exists_coeff_eq_coeff_sum (hF : F.IsPTypical p) (hp : p.P
       hγ.coeff_eq_coeff_sum_pTypicalCoeff hF hp hunit hk⟩,
     fun ⟨t, h⟩ ↦ isPTypical_of_coeff_eq_coeff_sum hF hp t h⟩
 
-/-! ### `p`-typical curves through their full formal-group expansion -/
+/-! ### $`p`-typical curves through their full formal-group expansion -/
 
-/-- A finite formal-group sum of monomial curves on a `p`-typical law is `p`-typical when its
-terms outside the degrees `p ^ i` vanish. -/
+/-- A finite formal-group sum of monomial curves on a {lean}`p`-typical law is {lean}`p`-typical
+when its terms outside the degrees $`p^i` vanish. -/
 private theorem isPTypical_sum_monomialCurve (hF : F.IsPTypical p) (hp : p.Prime) (c : ℕ → R)
     (N : ℕ) (hc : ∀ j < N, (∀ k, j + 1 ≠ p ^ k) → c (j + 1) = 0) :
     (∑ j ∈ range N, F.monomialCurve (j + 1) j.succ_ne_zero (c (j + 1))).IsPTypical p := by
@@ -292,8 +304,8 @@ private theorem isPTypical_sum_monomialCurve (hF : F.IsPTypical p) (hp : p.Prime
   · rw [hc j (mem_range.mp hj) fun k hk ↦ hpow ⟨k, hk⟩, monomialCurve_zero]
     exact zero_mem _
 
-/-- Below degree `p ^ N`, a finite formal-group sum of monomial curves whose terms outside the
-degrees `p ^ i` vanish is the formal-group sum of its terms in the degrees `p ^ i`, `i < N`. -/
+/-- Below degree $`p^N`, a finite formal-group sum of monomial curves whose terms outside the
+degrees $`p^i` vanish is the formal-group sum of its terms in the degrees $`p^i`, $`i < N`. -/
 private theorem sum_range_monomialCurve_eq_sum_pow (hp : p.Prime) (c : ℕ → R)
     (hc : ∀ n, (∀ k, n ≠ p ^ k) → c n = 0) (N : ℕ) :
     ∑ j ∈ range (p ^ N - 1), F.monomialCurve (j + 1) j.succ_ne_zero (c (j + 1)) =
@@ -320,16 +332,16 @@ private theorem sum_range_monomialCurve_eq_sum_pow (hp : p.Prime) (c : ℕ → R
         ((Nat.pow_lt_pow_iff_right hp.one_lt).mp (mem_range.mp hd))))
     simp [g, hc d hpow]
 
-/-- On a `p`-typical law, a curve whose formal-group expansion `∑^F_{n ≥ 1} c_n X ^ n` has no
-terms outside the degrees `p ^ i` is `p`-typical. -/
+/-- On a {lean}`p`-typical law, a curve whose formal-group expansion $`\sum^F_{n \ge 1} c_n X^n` has
+no terms outside the degrees $`p^i` is {lean}`p`-typical. -/
 theorem isPTypical_of_forall_expansionCoeff_eq_zero (hF : F.IsPTypical p) (hp : p.Prime)
     {γ : F.Curve} (h : ∀ n, (∀ k, n ≠ p ^ k) → γ.expansionCoeff n = 0) : γ.IsPTypical p :=
   isPTypical_of_coeff_eq_coeff_sum hF hp (fun i ↦ γ.expansionCoeff (p ^ i)) fun n k hk ↦ by
     rw [← γ.coeff_sum_expansionCoeff (N := p ^ n - 1) (by omega),
       sum_range_monomialCurve_eq_sum_pow hp _ h]
 
-/-- On a `p`-typical law over a ring in which every prime `q ≠ p` is invertible, the formal-group
-expansion of a `p`-typical curve has no terms outside the degrees `p ^ i`. -/
+/-- On a {lean}`p`-typical law over a ring in which every prime $`q \ne p` is invertible, the
+formal-group expansion of a {lean}`p`-typical curve has no terms outside the degrees $`p^i`. -/
 theorem IsPTypical.expansionCoeff_eq_zero (hF : F.IsPTypical p) (hp : p.Prime)
     (hunit : ∀ q : ℕ, q.Prime → q ≠ p → IsUnit (q : R)) {γ : F.Curve} (hγ : γ.IsPTypical p)
     {n : ℕ} (hn : ∀ k, n ≠ p ^ k) : γ.expansionCoeff n = 0 := by
@@ -346,18 +358,18 @@ theorem IsPTypical.expansionCoeff_eq_zero (hF : F.IsPTypical p) (hp : p.Prime)
         (γ.coeff_sum_expansionCoeff (hj.trans (Nat.lt_succ_iff.mp hi))).symm) (fun _ _ ↦ rfl),
       sub_self, toPowerSeries_zero, map_zero]
 
-/-- **`p`-typical curves through their expansion.** On a `p`-typical law over a ring in which
-every prime `q ≠ p` is invertible, a curve is `p`-typical if and only if its formal-group
-expansion `∑^F_{n ≥ 1} c_n X ^ n` has no terms outside the degrees `p ^ i`. -/
+/-- *{lean}`p`-typical curves through their expansion.* On a {lean}`p`-typical law over a ring in
+which every prime $`q \ne p` is invertible, a curve is {lean}`p`-typical if and only if its
+formal-group expansion $`\sum^F_{n \ge 1} c_n X^n` has no terms outside the degrees $`p^i`. -/
 theorem isPTypical_iff_forall_expansionCoeff_eq_zero (hF : F.IsPTypical p) (hp : p.Prime)
     (hunit : ∀ q : ℕ, q.Prime → q ≠ p → IsUnit (q : R)) (γ : F.Curve) :
     γ.IsPTypical p ↔ ∀ n, (∀ k, n ≠ p ^ k) → γ.expansionCoeff n = 0 :=
   ⟨fun hγ _ ↦ hγ.expansionCoeff_eq_zero hF hp hunit,
     isPTypical_of_forall_expansionCoeff_eq_zero hF hp⟩
 
-/-- On a `p`-typical law over a ring in which every prime `q ≠ p` is invertible, the `p`-typical
-expansion coefficients of a `p`-typical curve are its formal-group expansion coefficients in the
-degrees `p ^ i`. -/
+/-- On a {lean}`p`-typical law over a ring in which every prime $`q \ne p` is invertible, the
+{lean}`p`-typical expansion coefficients of a {lean}`p`-typical curve are its formal-group expansion
+coefficients in the degrees $`p^i`. -/
 theorem IsPTypical.pTypicalCoeff_eq_expansionCoeff (hF : F.IsPTypical p) (hp : p.Prime)
     (hunit : ∀ q : ℕ, q.Prime → q ≠ p → IsUnit (q : R)) {γ : F.Curve} (hγ : γ.IsPTypical p)
     (i : ℕ) : γ.pTypicalCoeff hp.ne_zero i = γ.expansionCoeff (p ^ i) := by
@@ -376,9 +388,9 @@ open FormalGroup
 
 variable {R : Type*} [CommRing R] {F G : FormalGroup R} [F.IsComm] [G.IsComm] {p : ℕ}
 
-/-- For a homomorphism `f : F → G` of commutative `p`-typical laws over a `ℚ`-algebra with
-`p ≠ 0`, the expansion coefficients of `f` in `G` express `f'(0) ℓ_n(F)` in terms of the
-logarithm coefficients of `G`. -/
+/-- For a homomorphism $`f : F \to G` of commutative {lean}`p`-typical laws over a
+$`\mathbb{Q}`-algebra with $`p \ne 0`, the expansion coefficients of {lean}`f` in {lean}`G` express
+$`f'(0) \mathcal{l}_n(F)` in terms of the logarithm coefficients of {lean}`G`. -/
 theorem FormalGroupHom.coeff_one_mul_coeff_log_eq_sum_pTypicalCoeff [Algebra ℚ R]
     (f : FormalGroupHom F G) (hp : p ≠ 0) (hF : F.IsPTypical p) (hG : G.IsPTypical p) (n : ℕ) :
     coeff 1 f.toPowerSeries * coeff (p ^ n) F.log =
@@ -390,11 +402,11 @@ theorem FormalGroupHom.coeff_one_mul_coeff_log_eq_sum_pTypicalCoeff [Algebra ℚ
 
 namespace FormalGroupIso
 
-/-- **Ravenel's Lemma A2.1.26.** Let `e : F ≅ G` be an isomorphism out of a `p`-typical law `F`
-over a ring in which every prime `q ≠ p` is invertible. Then `G` is `p`-typical if and only if
-the inverse series is a formal-group sum `e⁻¹(X) = ∑^F_{j ≥ 0} t_j X ^ (p ^ j)` with `t_0` a
-unit, that is, `e⁻¹(X)` agrees with `∑^F_{j < n} t_j X ^ (p ^ j)` below degree `p ^ n` for
-every `n`. -/
+/-- *Ravenel's Lemma A2.1.26.* Let $`e : F \cong G` be an isomorphism out of a {lean}`p`-typical law
+{lean}`F` over a ring in which every prime $`q \ne p` is invertible. Then {lean}`G` is
+{lean}`p`-typical if and only if the inverse series is a formal-group sum
+$`e^{-1}(X) = \sum^F_{j \ge 0} t_j X^{p^j}` with $`t_0` a unit, that is, $`e^{-1}(X)` agrees with
+$`\sum^F_{j < n} t_j X^{p^j}` below degree $`p^n` for every $`n`. -/
 theorem isPTypical_iff_exists_coeff_invHom_eq_coeff_sum (e : FormalGroupIso F G)
     (hF : F.IsPTypical p) (hp : p.Prime) (hunit : ∀ q : ℕ, q.Prime → q ≠ p → IsUnit (q : R)) :
     G.IsPTypical p ↔ ∃ t : ℕ → R, IsUnit (t 0) ∧ ∀ n k, k < p ^ n →
@@ -408,9 +420,10 @@ theorem isPTypical_iff_exists_coeff_invHom_eq_coeff_sum (e : FormalGroupIso F G)
   rw [Curve.eq_pTypicalCoeff_of_coeff_eq_coeff_sum _ hp.one_lt h, Curve.pTypicalCoeff_zero]
   simpa using e.symm.isUnit_coeff_one
 
-/-- **Ravenel's Lemma A2.1.26, strict form.** Let `e : F ≅ G` be a strict isomorphism out of a
-`p`-typical law `F` over a ring in which every prime `q ≠ p` is invertible. Then `G` is
-`p`-typical if and only if `e⁻¹(X) = ∑^F_{j ≥ 0} t_j X ^ (p ^ j)` with `t_0 = 1`. -/
+/-- *Ravenel's Lemma A2.1.26, strict form.* Let $`e : F \cong G` be a strict isomorphism out of a
+{lean}`p`-typical law {lean}`F` over a ring in which every prime $`q \ne p` is invertible. Then
+{lean}`G` is {lean}`p`-typical if and only if $`e^{-1}(X) = \sum^F_{j \ge 0} t_j X^{p^j}` with
+$`t_0 = 1`. -/
 theorem isPTypical_iff_exists_coeff_invHom_eq_coeff_sum_of_isStrict (e : FormalGroupIso F G)
     [e.IsStrict] (hF : F.IsPTypical p) (hp : p.Prime)
     (hunit : ∀ q : ℕ, q.Prime → q ≠ p → IsUnit (q : R)) :
@@ -424,10 +437,10 @@ theorem isPTypical_iff_exists_coeff_invHom_eq_coeff_sum_of_isStrict (e : FormalG
   rw [γ.eq_pTypicalCoeff_of_coeff_eq_coeff_sum hp.one_lt h, Curve.pTypicalCoeff_zero]
   simpa [γ] using IsStrict.coeff_one (f := e.symm)
 
-/-- For `p ≠ 0` and a strict isomorphism `e : F ≅ G` of commutative `p`-typical laws over a
-`ℚ`-algebra, the degree-`p ^ n` coefficient of `log_G` is the sum of
-`ℓ_(n-j)(F) t_j ^ (p ^ (n-j))` over `j ≤ n`, where `t_j` are the expansion coefficients of
-`e⁻¹` in the law `F`. -/
+/-- For $`p \ne 0` and a strict isomorphism $`e : F \cong G` of commutative {lean}`p`-typical laws
+over a $`\mathbb{Q}`-algebra, the degree-$`p^n` coefficient of $`\log_G` is the sum of
+$`\mathcal{l}_{n-j}(F) t_j^{p^{n-j}}` over $`j \le n`, where $`t_j` are the expansion coefficients
+of $`e^{-1}` in the law {lean}`F`. -/
 theorem coeff_log_eq_sum_pTypicalCoeff [Algebra ℚ R]
     (e : FormalGroupIso F G) [e.IsStrict] (hp : p ≠ 0)
     (hF : F.IsPTypical p) (hG : G.IsPTypical p) (n : ℕ) :
@@ -439,10 +452,11 @@ theorem coeff_log_eq_sum_pTypicalCoeff [Algebra ℚ R]
   simpa only [hinv, one_mul] using
     e.invHom.coeff_one_mul_coeff_log_eq_sum_pTypicalCoeff hp hG hF n
 
-/-- **Ravenel's Lemma A2.1.26, expansion form.** Let `e : F ≅ G` be an isomorphism out of a
-`p`-typical law `F` over a ring in which every prime `q ≠ p` is invertible. Then `G` is
-`p`-typical if and only if the formal-group expansion `e⁻¹(X) = ∑^F_{n ≥ 1} c_n X ^ n` of the
-inverse series on `F` has no terms outside the degrees `p ^ i`. -/
+/-- *Ravenel's Lemma A2.1.26, expansion form.* Let $`e : F \cong G` be an isomorphism out of a
+{lean}`p`-typical law {lean}`F` over a ring in which every prime $`q \ne p` is invertible. Then
+{lean}`G` is {lean}`p`-typical if and only if the formal-group expansion
+$`e^{-1}(X) = \sum^F_{n \ge 1} c_n X^n` of the inverse series on {lean}`F` has no terms outside the
+degrees $`p^i`. -/
 theorem isPTypical_iff_forall_expansionCoeff_eq_zero (e : FormalGroupIso F G)
     (hF : F.IsPTypical p) (hp : p.Prime) (hunit : ∀ q : ℕ, q.Prime → q ≠ p → IsUnit (q : R)) :
     G.IsPTypical p ↔ ∀ n, (∀ k, n ≠ p ^ k) →

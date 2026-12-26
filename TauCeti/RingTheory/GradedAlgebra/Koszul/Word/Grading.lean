@@ -11,12 +11,14 @@ module
 public import TauCeti.RingTheory.GradedAlgebra.Koszul.Quadraticity
 public import TauCeti.RingTheory.GradedAlgebra.QuadraticCover.Grading
 
+set_option doc.verso true
+
 /-!
 # Word length in the canonical quadratic presentation
 
 For a right Koszul algebra, the recursive word lift preserves length. The general length
 equivalence and graded inverse apply with the bijectivity of evaluation proved in
-`Koszul/Quadraticity`.
+{module}`TauCeti.RingTheory.GradedAlgebra.Koszul.Quadraticity`.
 -/
 
 public noncomputable section

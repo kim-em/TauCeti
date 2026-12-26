@@ -10,12 +10,14 @@ import TauCeti.Algebra.Algebra.Subalgebra.Lattice
 import TauCeti.Algebra.MvPolynomial.Eval
 import TauCeti.RingTheory.MvPolynomial.WeightedHomogeneous
 
+set_option doc.verso true
+
 /-!
 # Degree-one generators of homogeneous localization
 
 If the degree-one part generates the graded algebra over the coefficients, then on
-the standard chart for a degree-one denominator `t`, the fractions `r / t` with
-`r` of degree one generate the chart ring. Algebra maps from this ring can thus be
+the standard chart for a degree-one denominator $`t`, the fractions $`r / t` with
+$`r` of degree one generate the chart ring. Algebra maps from this ring can thus be
 compared on those normalized fractions.
 -/
 

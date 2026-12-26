@@ -8,28 +8,32 @@ module
 public import Mathlib.RingTheory.Henselian
 public import TauCeti.Algebra.Colimit.Ring.Ideal
 public import TauCeti.Algebra.Colimit.Ring.Polynomial
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Henselian pairs under directed colimits
 
-Let `(G i, I i)` be a directed system of pairs of a commutative ring and an ideal, indexed by a
-directed preorder, whose transition maps `f i j` carry `I i` into `I j`. The main
-result, `Ring.DirectLimit.henselianRing`, is that if every `(G i, I i)` is Henselian, then
-`Ring.DirectLimit G f` is Henselian along the colimit ideal `⨆ i, (I i).map (of G f i)`.
+Let $`(G(i), I(i))` be a directed system of pairs of a commutative ring and an ideal, indexed by a
+directed preorder, whose transition maps $`f(i, j)` carry $`I(i)` into $`I(j)`. The main result,
+{forward}`Ring.DirectLimit.henselianRing`, is that if every $`(G(i), I(i))` is Henselian, then
+{name}`Ring.DirectLimit` of $`G` and $`f` is Henselian along the colimit ideal
+$`\sup_i \operatorname{map}(\operatorname{of}(G, f, i), I(i))`.
 
-For a nonempty index type, a monic polynomial over the colimit with a simple root modulo the
-colimit ideal comes, together with its approximate root and the witnesses for both conditions,
-from a single stage (using the monic lift of `TauCeti.Algebra.Colimit.Ring.Polynomial` and the
-descent lemmas of `TauCeti.Algebra.Colimit.Ring.Ideal`); the root found there maps to the required
-root in the colimit. For an empty index type the colimit ideal is `⊥`, and every ring is Henselian
-along `⊥`. This is the filtered-colimit case of the permanence properties of Henselian pairs.
-Directedness is essential: the coproduct of two copies of `(ℤ_[p], (p))`, which is not a directed
-colimit, is not Henselian along `p`.
+For a nonempty index type, a monic polynomial over the colimit with a simple root modulo the colimit
+ideal comes, together with its approximate root and the witnesses for both conditions, from a single
+stage (using the monic lift of {module}`TauCeti.Algebra.Colimit.Ring.Polynomial` and the descent
+lemmas of {module}`TauCeti.Algebra.Colimit.Ring.Ideal`); the root found there maps to the required
+root in the colimit. For an empty index type the colimit ideal is $`\bot`, and every ring is
+Henselian along $`\bot`. This is the filtered-colimit case of the permanence properties of Henselian
+pairs. Directedness is essential: the coproduct of two copies of $`(\mathbb{Z}_p, (p))`, which is
+not a directed colimit, is not Henselian along $`p`.
 
 ## Main results
 
-* `Ring.DirectLimit.henselianRing`: a directed colimit of Henselian pairs is Henselian along the
-  colimit ideal.
+* {forward}`Ring.DirectLimit.henselianRing`: a directed colimit of Henselian pairs is Henselian
+  along the colimit ideal.
 
 ## References
 
@@ -47,7 +51,7 @@ namespace Ring.DirectLimit
 variable {ι : Type*} [Preorder ι] {G : ι → Type*} [∀ i, CommRing (G i)]
   {f : ∀ i j, i ≤ j → G i →+* G j} {I : ∀ i, Ideal (G i)}
 
-/-- The nonempty case of `henselianRing`. -/
+/-- The nonempty case of {forward}`henselianRing`. -/
 private theorem henselianRing_of_nonempty [Nonempty ι] [IsDirectedOrder ι]
     [DirectedSystem G (f · · ·)]
     [∀ i, HenselianRing (G i) (I i)]
@@ -84,9 +88,10 @@ private theorem henselianRing_of_nonempty [Nonempty ι] [IsDirectedOrder ι]
     refine ⟨of G (f · · ·) l a, by simpa [Polynomial.map_map] using ha.map (of G (f · · ·) l), ?_⟩
     simpa using (TauCeti.Ring.DirectLimit.mem_iSup_map_of_iff hI).2 ⟨l, _, hab, rfl⟩
 
-/-- **Henselian pairs are stable under directed colimits.** If every `(G i, I i)` is a
-Henselian pair and the transition maps carry `I i` into `I j`, then the directed colimit
-`Ring.DirectLimit G f` is Henselian along the colimit ideal `⨆ i, (I i).map (of G f i)`. -/
+/-- *Henselian pairs are stable under directed colimits.* If every $`(G(i), I(i))` is a Henselian
+pair and the transition maps carry $`I(i)` into $`I(j)`, then the directed colimit
+{name}`Ring.DirectLimit` of $`G` and $`f` is Henselian along the colimit ideal
+$`\sup_i \operatorname{map}(\operatorname{of}(G, f, i), I(i))`. -/
 theorem henselianRing [IsDirectedOrder ι] [DirectedSystem G (f · · ·)]
     [∀ i, HenselianRing (G i) (I i)]
     (hI : ∀ i j (hij : i ≤ j), I i ≤ (I j).comap (f i j hij)) :

@@ -7,40 +7,48 @@ module
 
 public import Mathlib.RingTheory.HahnSeries.Multiplication
 public import TauCeti.Algebra.Algebra.Equiv
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Twisting Hahn series by a character of the exponent monoid
 
-Let `χ : Multiplicative Γ →* R` be a character of the exponent monoid `Γ` with values in a
-commutative semiring `R`, and let `A` be an `R`-algebra. Multiplying the coefficient of `t ^ g` by
-`χ g` is an `R`-algebra endomorphism of `HahnSeries Γ A`, the **twist** by `χ`: it can only shrink
-supports, and it is multiplicative because `χ (g + h) = χ g * χ h` for every pair of exponents
-`(g, h)` contributing to a coefficient of a product, while scalars from `R` commute with the
-coefficients in `A`. Twisting by a product of characters is the composite of the twists, so
-unit-valued characters give `R`-algebra automorphisms. Taking the coefficients in an arbitrary
-`R`-algebra `A`, rather than in `R` itself, follows the convention of Mathlib's
-`HahnSeries.embDomainAlgHom`.
+Let $`\chi`, a monoid homomorphism from $`\operatorname{Multiplicative}(\Gamma)` to $`R`, be a
+character of the exponent monoid $`\Gamma` with values in a commutative semiring $`R`, and let $`A`
+be an $`R`-algebra. Multiplying the coefficient of $`t^g` by $`\chi g` is an $`R`-algebra
+endomorphism of $`\operatorname{HahnSeries}(\Gamma, A)`, the *twist* by $`\chi`: it can only shrink
+supports, and it is multiplicative because $`\chi(g + h) = \chi(g) \cdot \chi(h)` for every pair of
+exponents $`(g, h)` contributing to a coefficient of a product, while scalars from $`R` commute with
+the coefficients in $`A`. Twisting by a product of characters is the composite of the twists, so
+unit-valued characters give $`R`-algebra automorphisms. Taking the coefficients in an arbitrary
+$`R`-algebra $`A`, rather than in $`R` itself, follows the convention of Mathlib's
+{name}`HahnSeries.embDomainAlgHom`.
 
-For Laurent series and `χ k = a ^ k` this is the rescaling `f (X) ↦ f (a X)`. For rational
-exponents, a character of `ℚ` trivial on `ℤ` built from a compatible system of roots of unity
-gives the coefficientwise Galois action on Puiseux series, `t ^ (k / n) ↦ ζₙ ^ k t ^ (k / n)`.
+For Laurent series and $`\chi k = a^k` this is the rescaling $`f(X) \mapsto f(aX)`. For rational
+exponents, a character of $`\mathbb{Q}` trivial on $`\mathbb{Z}` built from a compatible system of
+roots of unity gives the coefficientwise Galois action on Puiseux series,
+$`t^{k / n} \mapsto \zeta_n^k t^{k / n}`.
 
 ## Main definitions
 
-* `HahnSeries.twist χ`: the `R`-algebra endomorphism of `HahnSeries Γ A` multiplying the
-  coefficient of `t ^ g` by `χ g`.
-* `HahnSeries.twistEquiv`: the twists by unit-valued characters, as a homomorphism to the
-  `R`-algebra automorphisms of `HahnSeries Γ A`.
+* {forward}`HahnSeries.twist` χ: the $`R`-algebra endomorphism of
+  $`\operatorname{HahnSeries}(\Gamma, A)` multiplying the coefficient of $`t^g` by $`\chi g`.
+* {forward}`HahnSeries.twistEquiv`: the twists by unit-valued characters, as a homomorphism to the
+  $`R`-algebra automorphisms of $`\operatorname{HahnSeries}(\Gamma, A)`.
 
 ## Main results
 
-* `HahnSeries.coeff_twist`, `HahnSeries.coeff_twistEquiv`, `HahnSeries.coeff_twistEquiv_symm`:
-  the twisted coefficients.
-* `HahnSeries.twistEquiv_symm`: the inverse of the twist by `χ` is the twist by `χ⁻¹`.
-* `HahnSeries.twist_one`, `HahnSeries.twist_mul`: twisting is a monoid action of the characters.
-* `HahnSeries.twist_single`, `HahnSeries.twistEquiv_single`: the twist of a monomial.
-* `HahnSeries.support_twistEquiv`, `HahnSeries.orderTop_twistEquiv`: twisting by a unit-valued
-  character preserves supports and orders.
+* {forward}`HahnSeries.coeff_twist`, {forward}`HahnSeries.coeff_twistEquiv`,
+  {forward}`HahnSeries.coeff_twistEquiv_symm`: the twisted coefficients.
+* {forward}`HahnSeries.twistEquiv_symm`: the inverse of the twist by $`\chi` is the twist by
+  $`\chi^{-1}`.
+* {forward}`HahnSeries.twist_one`, {forward}`HahnSeries.twist_mul`: twisting is a monoid action of
+  the characters.
+* {forward}`HahnSeries.twist_single`, {forward}`HahnSeries.twistEquiv_single`: the twist of a
+  monomial.
+* {forward}`HahnSeries.support_twistEquiv`, {forward}`HahnSeries.orderTop_twistEquiv`: twisting by a
+  unit-valued character preserves supports and orders.
 -/
 
 public section
@@ -52,25 +60,27 @@ namespace HahnSeries
 variable {Γ R A : Type*} [AddCommMonoid Γ] [PartialOrder Γ] [CommSemiring R] [Semiring A]
   [Algebra R A]
 
-/-- The coefficientwise twist of a Hahn series by `χ`, before bundling: its coefficient of `t ^ g`
-is `χ g` times that of `x`. -/
+/-- The coefficientwise twist of a Hahn series by {lean}`χ`, before bundling: its coefficient of
+$`t^g` is $`\chi g` times that of {lean}`x`. -/
 private def twistFun (χ : Multiplicative Γ →* R) (x : HahnSeries Γ A) : HahnSeries Γ A where
   coeff g := χ (.ofAdd g) • x.coeff g
   isPWO_support' :=
     x.isPWO_support.mono (Function.support_smul_subset_right (fun g ↦ χ (.ofAdd g)) x.coeff)
 
-/-- The coefficient equation of `twistFun`, from which `HahnSeries.coeff_twist` is derived. -/
+/-- The coefficient equation of {name}`twistFun`, from which {forward}`HahnSeries.coeff_twist` is
+derived. -/
 private theorem coeff_twistFun (χ : Multiplicative Γ →* R) (x : HahnSeries Γ A) (g : Γ) :
     (twistFun χ x).coeff g = χ (.ofAdd g) • x.coeff g :=
   rfl
 
-/-- The support inclusion for `twistFun`, from which `HahnSeries.support_twist_subset` is
-derived. -/
+/-- The support inclusion for {name}`twistFun`, from which
+{forward}`HahnSeries.support_twist_subset` is derived. -/
 private theorem support_twistFun_subset (χ : Multiplicative Γ →* R) (x : HahnSeries Γ A) :
     (twistFun χ x).support ⊆ x.support := fun g hg ↦
   (mem_support x g).2 fun h ↦ (mem_support _ g).1 hg (by rw [coeff_twistFun, h, smul_zero])
 
-/-- The monomial rule for `twistFun`, from which `HahnSeries.twist_single` is derived. -/
+/-- The monomial rule for {name}`twistFun`, from which {forward}`HahnSeries.twist_single` is
+derived. -/
 private theorem twistFun_single (χ : Multiplicative Γ →* R) (g : Γ) (a : A) :
     twistFun χ (single g a) = single g (χ (.ofAdd g) • a) := by
   classical
@@ -80,8 +90,8 @@ private theorem twistFun_single (χ : Multiplicative Γ →* R) (g : Γ) (a : A)
 
 variable [IsOrderedCancelAddMonoid Γ]
 
-/-- The **twist** of Hahn series by a character `χ` of the exponent monoid: the `R`-algebra
-endomorphism multiplying the coefficient of `t ^ g` by `χ g`. -/
+/-- The *twist* of Hahn series by a character {lean}`χ` of the exponent monoid: the
+{lean}`R`-algebra endomorphism multiplying the coefficient of $`t^g` by $`\chi g`. -/
 noncomputable def twist (χ : Multiplicative Γ →* R) : HahnSeries Γ A →ₐ[R] HahnSeries Γ A where
   toFun := twistFun χ
   map_one' := by
@@ -108,7 +118,7 @@ noncomputable def twist (χ : Multiplicative Γ →* R) : HahnSeries Γ A →ₐ
   commutes' r := by
     rw [algebraMap_apply, C_apply, twistFun_single, ofAdd_zero, map_one, one_smul]
 
-/-- The twist by `χ` multiplies the coefficient of `t ^ g` by `χ g`. -/
+/-- The twist by {lean}`χ` multiplies the coefficient of $`t^g` by {lean}`χ g`. -/
 @[simp]
 theorem coeff_twist (χ : Multiplicative Γ →* R) (x : HahnSeries Γ A) (g : Γ) :
     (twist χ x).coeff g = χ (.ofAdd g) • x.coeff g :=
@@ -119,7 +129,7 @@ theorem support_twist_subset (χ : Multiplicative Γ →* R) (x : HahnSeries Γ 
     (twist χ x).support ⊆ x.support :=
   support_twistFun_subset χ x
 
-/-- The twist of the monomial `a t ^ g` by `χ` is `χ g a t ^ g`. -/
+/-- The twist of the monomial $`a t^g` by {lean}`χ` is $`\chi g a t^g`. -/
 @[simp]
 theorem twist_single (χ : Multiplicative Γ →* R) (g : Γ) (a : A) :
     twist χ (single g a) = single g (χ (.ofAdd g) • a) :=
@@ -137,9 +147,9 @@ theorem twist_mul (χ ψ : Multiplicative Γ →* R) :
   ext x g
   rw [coeff_twist, AlgHom.comp_apply, coeff_twist, coeff_twist, MonoidHom.mul_apply, mul_smul]
 
-/-- The twists by unit-valued characters, as a homomorphism to the `R`-algebra automorphisms of
-`HahnSeries Γ A`: the automorphism attached to `χ` multiplies the coefficient of `t ^ g` by
-`χ g`, and its inverse twists by `χ⁻¹` (`HahnSeries.twistEquiv_symm`). -/
+/-- The twists by unit-valued characters, as a homomorphism to the {lean}`R`-algebra automorphisms
+of {lean}`HahnSeries Γ A`: the automorphism attached to $`\chi` multiplies the coefficient of $`t^g`
+by $`\chi g`, and its inverse twists by $`\chi^{-1}` ({forward}`HahnSeries.twistEquiv_symm`). -/
 noncomputable def twistEquiv :
     (Multiplicative Γ →* Rˣ) →* (HahnSeries Γ A ≃ₐ[R] HahnSeries Γ A) :=
   (AlgEquiv.algHomUnitsEquiv R (HahnSeries Γ A)).toMonoidHom.comp
@@ -149,34 +159,34 @@ noncomputable def twistEquiv :
       (Multiplicative Γ →* R) →* (HahnSeries Γ A →ₐ[R] HahnSeries Γ A)).comp
         (MonoidHom.compHom (Units.coeHom R))).toHomUnits
 
-/-- The automorphism attached to a unit-valued character `χ` is the twist by `χ`. -/
+/-- The automorphism attached to a unit-valued character {lean}`χ` is the twist by {lean}`χ`. -/
 theorem twistEquiv_apply (χ : Multiplicative Γ →* Rˣ) (x : HahnSeries Γ A) :
     twistEquiv χ x = twist ((Units.coeHom R).comp χ) x := by
   rw [twistEquiv, AlgEquiv.algHomUnitsEquiv_comp_toHomUnits_apply, MonoidHom.comp_apply,
     MonoidHom.compHom_apply_apply, MonoidHom.coe_mk, OneHom.coe_mk]
 
-/-- The automorphism attached to a unit-valued character `χ` multiplies the coefficient of `t ^ g`
-by `χ g`. -/
+/-- The automorphism attached to a unit-valued character {lean}`χ` multiplies the coefficient of
+$`t^g` by {lean}`χ g`. -/
 @[simp]
 theorem coeff_twistEquiv (χ : Multiplicative Γ →* Rˣ) (x : HahnSeries Γ A) (g : Γ) :
     (twistEquiv χ x).coeff g = (χ (.ofAdd g) : R) • x.coeff g := by
   rw [twistEquiv_apply, coeff_twist, MonoidHom.comp_apply, Units.coeHom_apply]
 
-/-- The automorphism attached to a unit-valued character `χ` sends the monomial `a t ^ g` to
-`χ g a t ^ g`. -/
+/-- The automorphism attached to a unit-valued character {lean}`χ` sends the monomial $`a t^g` to
+$`\chi g a t^g`. -/
 @[simp]
 theorem twistEquiv_single (χ : Multiplicative Γ →* Rˣ) (g : Γ) (a : A) :
     twistEquiv χ (single g a) = single g ((χ (.ofAdd g) : R) • a) := by
   rw [twistEquiv_apply, twist_single, MonoidHom.comp_apply, Units.coeHom_apply]
 
-/-- The inverse of the automorphism attached to a unit-valued character `χ` is the automorphism
-attached to `χ⁻¹`. -/
+/-- The inverse of the automorphism attached to a unit-valued character {lean}`χ` is the
+automorphism attached to $`\chi^{-1}`. -/
 theorem twistEquiv_symm (χ : Multiplicative Γ →* Rˣ) :
     (twistEquiv χ).symm = (twistEquiv χ⁻¹ : HahnSeries Γ A ≃ₐ[R] HahnSeries Γ A) := by
   rw [← AlgEquiv.aut_inv, ← map_inv]
 
-/-- The inverse of the automorphism attached to a unit-valued character `χ` multiplies the
-coefficient of `t ^ g` by the inverse of `χ g`. -/
+/-- The inverse of the automorphism attached to a unit-valued character {lean}`χ` multiplies the
+coefficient of $`t^g` by the inverse of {lean}`χ g`. -/
 @[simp]
 theorem coeff_twistEquiv_symm (χ : Multiplicative Γ →* Rˣ) (x : HahnSeries Γ A) (g : Γ) :
     ((twistEquiv χ).symm x).coeff g = (((χ (.ofAdd g))⁻¹ : Rˣ) : R) • x.coeff g := by

@@ -14,131 +14,142 @@ import TauCeti.RingTheory.Huber.ClosedSubmodule
 import TauCeti.RingTheory.Huber.LocalizationTopology.Iterated
 import TauCeti.RingTheory.Huber.LocalizationTopology.Laurent.StronglyNoetherian
 import TauCeti.RingTheory.Huber.WeightedRestrictedSeries.PairOfDefinition
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Flatness of the Laurent quotient, and of rational restriction maps
 
-Restriction maps between rational localisations are flat, at the ring level. For a fixed
-denominator the statements below run in increasing generality:
+Restriction maps between rational localisations are flat, at the ring level. For a fixed denominator
+the statements below run in increasing generality:
 
-* the Laurent quotient `A⟨T/s⟩⟨X⟩ ⧸ (t/s - X)` is a flat `A⟨T/s⟩`-module when that base is a
-  complete noetherian Tate ring;
-* **Wedhorn's Proposition 8.30, elementary case**: the restriction map `A⟨T/s⟩ → A⟨T'/s⟩` is flat
-  when `T'` is `T` with one numerator `t` adjoined. It asks the hypotheses above of `A⟨T/s⟩`,
-  together with closedness of the Laurent relation ideal, **only when `t ∉ T`**;
-* the restriction map of an arbitrary enlargement `T ⊆ T'` is flat, assuming `s` topologically
-  nilpotent and `A⟨U/s⟩` strongly noetherian for every `U` with `T ⊆ U ⊂ T'`. On its own this is
-  **not** Wedhorn's Proposition 8.30, which assumes strong noetherianity of the base alone; see
-  *The three chain results, and which to use*;
-* the same conclusion asking strong noetherianity only at `T`, the per-intermediate hypothesis
+* the Laurent quotient $`A\langle T/s\rangle\langle X\rangle / (t/s - X)` is a flat
+  $`A\langle T/s\rangle`-module when that base is a complete noetherian Tate ring;
+* *Wedhorn's Proposition 8.30, elementary case*: the restriction map
+  $`A\langle T/s\rangle \to A\langle T'/s\rangle` is flat when $`T'` is $`T` with one numerator $`t`
+  adjoined. It asks the hypotheses above of $`A\langle T/s\rangle`, together with closedness of the
+  Laurent relation ideal, *only when $`t \notin T`*;
+* the restriction map of an arbitrary enlargement $`T \subseteq T'` is flat, assuming $`s`
+  topologically nilpotent and $`A\langle U/s\rangle` strongly noetherian for every $`U` with
+  $`T \subseteq U \subsetneq T'`. On its own this is *not* Wedhorn's Proposition 8.30, which assumes
+  strong noetherianity of the base alone; see _The three chain results, and which to use_;
+* the same conclusion asking strong noetherianity only at $`T`, the per-intermediate hypothesis
   being derived rather than assumed;
-* the same conclusion asking strong noetherianity of `A` alone, for a presentation whose
-  numerators generate the unit ideal together with `s` — Wedhorn's Proposition 8.30 for a numerator
+* the same conclusion asking strong noetherianity of $`A` alone, for a presentation whose numerators
+  generate the unit ideal together with $`s` — Wedhorn's Proposition 8.30 for a numerator
   enlargement.
 
-Two further cases of Proposition 8.30 change the denominator. The structure map `A → A⟨T/s⟩` of
-any presentation over a complete separated strongly noetherian Tate ring is flat, which is the case
-where the larger rational subset is all of `Spa A`. And over a strongly noetherian Tate ring the
-restriction map `A⟨T/s⟩ → A⟨T''/s''⟩` of any refinement — `s'' = s * r`, with each `t * r` a
-numerator of `T''` — is flat when `T` together with `s` generates the unit ideal. By Remark 8.4 it
-is a structure map over `A⟨T/s⟩`, to which the previous case applies.
+Two further cases of Proposition 8.30 change the denominator. The structure map
+$`A \to A\langle T/s\rangle` of any presentation over a complete separated strongly noetherian Tate
+ring is flat, which is the case where the larger rational subset is all of $`\operatorname{Spa} A`.
+And over a strongly noetherian Tate ring the restriction map
+$`A\langle T/s\rangle \to A\langle T''/s''\rangle` of any refinement — $`s'' = s r`, with each
+$`t r` a numerator of $`T''` — is flat when $`T` together with $`s` generates the unit ideal. By
+Remark 8.4 it is a structure map over $`A\langle T/s\rangle`, to which the previous case applies.
 
 Changing the localisation that carries a presentation is flat with no hypotheses at all.
 
-Each `..._of_isStronglyNoetherian` variant states the analytic hypotheses in the form they are met
-in: `s` topologically nilpotent over a strongly noetherian base.
+The variants {forward}`PairOfDefinition.flat_quotient_laurentRelationIdeal_of_isStronglyNoetherian`
+and {forward}`PairOfDefinition.flat_restrictionRingHomOfSubset_of_isStronglyNoetherian` state the
+analytic hypotheses in the form they are met in: $`s` topologically nilpotent over a strongly
+noetherian base.
 
 ## Main results
 
-* `TauCeti.Huber.PairOfDefinition.flat_quotient_laurentRelationIdeal` : flatness over a base that
-  is a noetherian Tate ring.
-* `TauCeti.Huber.PairOfDefinition.flat_quotient_laurentRelationIdeal_of_isStronglyNoetherian` :
-  flatness for a topologically nilpotent denominator over a strongly noetherian base, the form in
-  which the hypotheses are met in practice.
-* `TauCeti.Huber.flat_quotient_rationalRelationIdeal_one` : **Lemma 8.31(2) in the weighted
-  presentation** — `A⟨X⟩ ⧸ (1 - f X)` is a flat `A`-module over a complete noetherian Tate ring.
-* `TauCeti.Huber.PairOfDefinition.flat_restrictionRingHomOfSubset` : **Proposition 8.30's
-  elementary case** — the restriction map `A⟨T/s⟩ → A⟨T'/s⟩` is flat when `T'` adds the single
-  numerator `t`, its analytic hypotheses being asked only for `t ∉ T`; the
-  `..._of_isStronglyNoetherian` variant takes them in their usual form, and asks them equally only
-  for `t ∉ T`.
-* `TauCeti.Huber.PairOfDefinition.flat_restrictionRingHomOfSubset_self` : the identity
-  enlargement — two presentations with the same numerator set, on possibly different localisations,
-  are compared by a flat map. This one is hypothesis-free.
-* `TauCeti.Huber.PairOfDefinition.flat_restrictionRingHomOfSubset_of_forall_isStronglyNoetherian`
-  : the chain form — the restriction map of an arbitrary enlargement `T ⊆ T'` is flat, **assuming
-  `A⟨U/s⟩` strongly noetherian for every `U` with `T ⊆ U ⊂ T'`**. That family hypothesis is what
-  separates this from Wedhorn's Proposition 8.30, which assumes it of `A` alone; see *The three
-  chain results, and which to use*.
-* `TauCeti.Huber.PairOfDefinition.flat_restrictionRingHomOfSubset_of_isStronglyNoetherian_base` :
-  the same conclusion asking strong noetherianity only at `T`, the family hypothesis above being
+* {forward}`PairOfDefinition.flat_quotient_laurentRelationIdeal` : flatness over a base that is a
+  noetherian Tate ring.
+* {forward}`PairOfDefinition.flat_quotient_laurentRelationIdeal_of_isStronglyNoetherian` : flatness
+  for a topologically nilpotent denominator over a strongly noetherian base, the form in which the
+  hypotheses are met in practice.
+* {forward}`TauCeti.Huber.flat_quotient_rationalRelationIdeal_one` : *Lemma 8.31(2) in the weighted
+  presentation* — $`A\langle X\rangle / (1 - fX)` is a flat $`A`-module over a complete noetherian
+  Tate ring.
+* {forward}`PairOfDefinition.flat_restrictionRingHomOfSubset` : *Proposition 8.30's elementary case*
+  — the restriction map $`A\langle T/s\rangle \to A\langle T'/s\rangle` is flat when $`T'` adds the
+  single numerator $`t`, its analytic hypotheses being asked only for $`t \notin T`; the variant
+  {forward}`PairOfDefinition.flat_restrictionRingHomOfSubset_of_isStronglyNoetherian` takes them in
+  their usual form, and asks them equally only for $`t \notin T`.
+* {forward}`PairOfDefinition.flat_restrictionRingHomOfSubset_self` : the identity enlargement — two
+  presentations with the same numerator set, on possibly different localisations, are compared by a
+  flat map. This one is hypothesis-free.
+* {forward}`PairOfDefinition.flat_restrictionRingHomOfSubset_of_forall_isStronglyNoetherian` : the
+  chain form — the restriction map of an arbitrary enlargement $`T \subseteq T'` is flat, *assuming
+  $`A\langle U/s\rangle` strongly noetherian for every $`U` with $`T \subseteq U \subsetneq T'`*.
+  That family hypothesis is what separates this from Wedhorn's Proposition 8.30, which assumes it of
+  $`A` alone; see *The three chain results, and which to use*.
+* {forward}`PairOfDefinition.flat_restrictionRingHomOfSubset_of_isStronglyNoetherian_base` : the
+  same conclusion asking strong noetherianity only at $`T`, the family hypothesis above being
   derived from it rather than assumed.
-* `PairOfDefinition.flat_restrictionRingHomOfSubset_of_span_eq_top` : **Wedhorn's Proposition
-  8.30 for a numerator enlargement**. Strong noetherianity is asked of `A`, as Wedhorn asks it, and
-  the unit-ideal condition on `(T, s)` is the algebraic form of rationality over a Tate ring. No
-  condition is imposed on the denominator itself.
-* `TauCeti.Huber.PairOfDefinition.flat_toCompletionLoc` : the structure map `A → A⟨T/s⟩` is flat for
-  every presentation of a complete separated strongly noetherian Tate ring, with no unit-ideal
-  condition on `(T, s)`. After rescaling by a unit, `1` can be adjoined as a numerator without
-  changing `A⟨T/s⟩`; the denominator change then goes through `A⟨X⟩ ⧸ (1 - f X) ≃ A⟨{1}/f⟩`
-  (`TauCeti.Huber.PairOfDefinition.rationalQuotientRingEquiv` at the single numerator `1`) and
-  Lemma 8.31(2), and the other
-  numerators are adjoined by Proposition 8.30.
-* `TauCeti.Huber.PairOfDefinition.flat_restrictionRingHom_of_isStronglyNoetherian_base` : the same
-  statement asking the Tate condition and strong noetherianity of `A⟨T/s⟩` rather than of `A`, and
-  no unit-ideal condition. It is the general form; the next item is its corollary.
-* `TauCeti.Huber.PairOfDefinition.flat_restrictionRingHom` : **Wedhorn's Proposition 8.30 for a
-  refinement**, whose denominator may change — the restriction map `A⟨T/s⟩ → A⟨T''/s''⟩` is flat
-  over a strongly noetherian Tate ring when `T` together with `s` generates the unit ideal. It is
-  the structure map of a rational localisation of `A⟨T/s⟩`
-  (`TauCeti.Huber.PairOfDefinition.iteratedLocalizationRingEquiv`), so the previous item applies
-  over `A⟨T/s⟩`.
+* {forward}`PairOfDefinition.flat_restrictionRingHomOfSubset_of_span_eq_top` : *Wedhorn's
+  Proposition 8.30 for a numerator enlargement*. Strong noetherianity is asked of $`A`, as Wedhorn
+  asks it, and the unit-ideal condition on $`(T, s)` is the algebraic form of rationality over a
+  Tate ring. No condition is imposed on the denominator itself.
+* {forward}`PairOfDefinition.flat_toCompletionLoc` : the structure map $`A \to A\langle T/s\rangle`
+  is flat for every presentation of a complete separated strongly noetherian Tate ring, with no
+  unit-ideal condition on $`(T, s)`. After rescaling by a unit, $`1` can be adjoined as a numerator
+  without changing $`A\langle T/s\rangle`; the denominator change then goes through
+  $`A\langle X\rangle / (1 - fX) \simeq_{+*} A\langle \{1\}/f\rangle`
+  ({name}`TauCeti.Huber.PairOfDefinition.rationalQuotientRingEquiv` at the single numerator $`1`)
+  and Lemma 8.31(2), and the other numerators are adjoined by Proposition 8.30.
+* {forward}`PairOfDefinition.flat_restrictionRingHom_of_isStronglyNoetherian_base` : the same
+  statement asking the Tate condition and strong noetherianity of $`A\langle T/s\rangle` rather than
+  of $`A`, and no unit-ideal condition. It is the general form; the next item is its corollary.
+* {forward}`PairOfDefinition.flat_restrictionRingHom` : *Wedhorn's Proposition 8.30 for a
+  refinement*, whose denominator may change — the restriction map
+  $`A\langle T/s\rangle \to A\langle T''/s''\rangle` is flat over a strongly noetherian Tate ring
+  when $`T` together with $`s` generates the unit ideal. It is the structure map of a rational
+  localisation of $`A\langle T/s\rangle`
+  ({name}`TauCeti.Huber.PairOfDefinition.iteratedLocalizationRingEquiv`), so the previous item
+  applies over $`A\langle T/s\rangle`.
 
 ## The three chain results, and which to use
 
 Where strong noetherianity is assumed is the primary distinction, and each is the right one for a
 different caller. It is not the only one: the third asks the Tate condition, strong noetherianity,
-and the unit-ideal condition on `(T, s)` — all three **only of a proper enlargement**, as explicit
-hypotheses rather than instances. Its one unconditional assumption is `[IsHuberRing A]`.
+and the unit-ideal condition on $`(T, s)` — all three *only of a proper enlargement*, as explicit
+hypotheses rather than instances. Its one unconditional assumption is
+{name}`TauCeti.Huber.IsHuberRing` of $`A`.
 
-`TauCeti.Huber.PairOfDefinition.flat_restrictionRingHomOfSubset_of_forall_isStronglyNoetherian`
-asks it of `A⟨U/s⟩` for *every* `U` with `T ⊆ U ⊂ T'` — a family of hypotheses, carried rather
-than derived, and the theorem is named for what it assumes. It is the one to use when strong
-noetherianity is known only at the intermediate presentations.
+{forward}`PairOfDefinition.flat_restrictionRingHomOfSubset_of_forall_isStronglyNoetherian` asks it
+of $`A\langle U/s\rangle` for _every_ $`U` with $`T \subseteq U \subsetneq T'` — a family of
+hypotheses, carried rather than derived, and the theorem is named for what it assumes. It is the one
+to use when strong noetherianity is known only at the intermediate presentations.
 
-`TauCeti.Huber.PairOfDefinition.flat_restrictionRingHomOfSubset_of_isStronglyNoetherian_base`
-asks it only at `T`, deriving the rest by
-`TauCeti.Huber.PairOfDefinition.isStronglyNoetherian_completion_of_subset`. It is the one to use
-when the localisation is known to be strongly noetherian but `A` is not, or when `(T, s)` is not
-known to cut out a rational subset.
+{forward}`PairOfDefinition.flat_restrictionRingHomOfSubset_of_isStronglyNoetherian_base` asks it
+only at $`T`, deriving the rest by
+{name}`TauCeti.Huber.PairOfDefinition.isStronglyNoetherian_completion_of_subset`. It is the one to
+use when the localisation is known to be strongly noetherian but $`A` is not, or when $`(T, s)` is
+not known to cut out a rational subset.
 
-`PairOfDefinition.flat_restrictionRingHomOfSubset_of_span_eq_top` asks it of `A`, which is
-Wedhorn's own hypothesis. It costs three explicit hypotheses, each asked only when `T ⊂ T'`:
-`IsTateRing A`, `IsStronglyNoetherian A`, and the unit-ideal condition on `(T, s)`. All three are
-free in the intended use — restriction between rational subsets of `Spa(A, A⁺)` of a strongly
-noetherian Tate ring — where the first two hold by hypothesis and the third follows from
-rationality, since an open ideal of a Tate ring is `⊤`
-(`TauCeti.Huber.IsTateRing.isOpen_iff_eq_top`). A caller there passes
-`fun _ ↦ inferInstance` for the first two.
+{forward}`PairOfDefinition.flat_restrictionRingHomOfSubset_of_span_eq_top` asks it of $`A`, which is
+Wedhorn's own hypothesis. It costs three explicit hypotheses, each asked only when
+$`T \subsetneq T'`: {name}`TauCeti.Huber.IsTateRing` of $`A`,
+{name}`TauCeti.Huber.IsStronglyNoetherian` of $`A`, and the unit-ideal condition on $`(T, s)`. All
+three are free in the intended use — restriction between rational subsets of
+$`\operatorname{Spa}(A, A^+)` of a strongly noetherian Tate ring — where the first two hold by
+hypothesis and the third follows from rationality, since an open ideal of a Tate ring is $`\top`
+({name}`TauCeti.Huber.IsTateRing.isOpen_iff_eq_top`). A caller there passes {name}`inferInstance`,
+under a binder for the proper-enlargement hypothesis, for the first two.
 
-Only `[IsHuberRing A]` remains an instance binder, because stating `IsStronglyNoetherian A` needs
-the nonarchimedean structure it carries.
+Only {name}`TauCeti.Huber.IsHuberRing` of $`A` remains an instance binder, because stating
+{name}`TauCeti.Huber.IsStronglyNoetherian` of $`A` needs the nonarchimedean structure it carries.
 
 The elementary case is unaffected: it needs strong noetherianity only at its own base, which is
 where Lemma 8.31 needs it too.
 
 The refinement results are the same distinction one layer up.
-`TauCeti.Huber.PairOfDefinition.flat_restrictionRingHom_of_isStronglyNoetherian_base` asks the Tate
-condition and strong noetherianity of `A⟨T/s⟩`, and nothing of `A` or of `(T, s)`;
-`TauCeti.Huber.PairOfDefinition.flat_restrictionRingHom` asks it of `A` together with the
-unit-ideal condition, and derives the other by
-`TauCeti.Huber.PairOfDefinition.isStronglyNoetherian_completion`. Use the first when only the
+{forward}`PairOfDefinition.flat_restrictionRingHom_of_isStronglyNoetherian_base` asks the Tate
+condition and strong noetherianity of $`A\langle T/s\rangle`, and nothing of $`A` or of $`(T, s)`;
+{forward}`PairOfDefinition.flat_restrictionRingHom` asks it of $`A` together with the unit-ideal
+condition, and derives the other by
+{name}`TauCeti.Huber.PairOfDefinition.isStronglyNoetherian_completion`. Use the first when only the
 localisation is known to be strongly noetherian, the second for Wedhorn's own hypotheses.
 
 ## References
 
-* [T. Wedhorn, *Adic Spaces*][wedhorn_adic] (arXiv:1910.05934v1), Lemma 8.31, Proposition 8.30
-  and Remark 8.4.
+* {cite "wedhorn_adic"}[T. Wedhorn, _Adic Spaces_] (arXiv:1910.05934v1), Lemma 8.31, Proposition
+  8.30 and Remark 8.4.
 -/
 public section
 
@@ -157,12 +168,12 @@ variable {A : Type*} [CommRing A] [TopologicalSpace A] [IsTopologicalRing A]
   (T' : Finset A) (S' : Type*) [CommRing S'] [Algebra A S'] [IsLocalization.Away s S']
   (hden' : HasDenominatorPower P T' s S') (hTT' : ∀ u ∈ T, u ∈ T')
 
-/-- **The Laurent quotient is flat over `A⟨T/s⟩`**: `A⟨T/s⟩⟨X⟩ ⧸ (t/s - X)` is a flat
-`A⟨T/s⟩`-module.
+/-- *The Laurent quotient is flat over $`A\langle T/s\rangle`*:
+$`A\langle T/s\rangle\langle X\rangle / (t/s - X)` is a flat $`A\langle T/s\rangle`-module.
 
-This is Wedhorn's Lemma 8.31(2) over the base `A⟨T/s⟩`, whose remaining standing hypotheses —
-completeness, separation, non-archimedeanness and countable generation of the uniformity — hold
-of `A⟨T/s⟩` unconditionally. -/
+This is Wedhorn's Lemma 8.31(2) over the base $`A\langle T/s\rangle`, whose remaining standing
+hypotheses — completeness, separation, non-archimedeanness and countable generation of the
+uniformity — hold of $`A\langle T/s\rangle` unconditionally. -/
 theorem flat_quotient_laurentRelationIdeal
     (hTate : letI := locUniformSpace P T s S hden
       letI := isUniformAddGroup_locUniformSpace P T s S hden
@@ -209,12 +220,12 @@ theorem flat_quotient_laurentRelationIdeal
   exact Module.Flat.of_linearEquiv
     (Ideal.quotientEquivAlg _ _ e hmap).toLinearEquiv
 
-/-- **The Laurent quotient is flat over `A⟨T/s⟩`**, for a topologically nilpotent denominator over
-a strongly noetherian base.
+/-- *The Laurent quotient is flat over $`A\langle T/s\rangle`*, for a topologically nilpotent
+denominator over a strongly noetherian base.
 
-A topologically nilpotent `s` makes `A⟨T/s⟩` a Tate ring, and a strongly noetherian `A⟨T/s⟩` is in
-particular noetherian, so this is
-`TauCeti.Huber.PairOfDefinition.flat_quotient_laurentRelationIdeal` with its two hypotheses
+A topologically nilpotent {lean}`s` makes $`A\langle T/s\rangle` a Tate ring, and a strongly
+noetherian $`A\langle T/s\rangle` is in particular noetherian, so this is
+{name}`TauCeti.Huber.PairOfDefinition.flat_quotient_laurentRelationIdeal` with its two hypotheses
 discharged. -/
 theorem flat_quotient_laurentRelationIdeal_of_isStronglyNoetherian
     (hnil : IsTopologicallyNilpotent s)
@@ -240,12 +251,12 @@ theorem flat_quotient_laurentRelationIdeal_of_isStronglyNoetherian
     (isNoetherianRing_of_isStronglyNoetherian
       (by rw [IsUniformAddGroup.rightUniformSpace_eq]; infer_instance))
 
-/-- **Changing the localisation that carries a presentation is flat.** For two presentations with
-the same numerator set, carried by different localisations of `A` at `s`, the restriction map
-between them is flat.
+/-- *Changing the localisation that carries a presentation is flat.* For two presentations with the
+same numerator set, carried by different localisations of {lean}`A` at {lean}`s`, the restriction
+map between them is flat.
 
 This is the identity enlargement, and it assumes nothing: no nilpotence, no noetherianity. It is
-what lets the chain below end at an arbitrary localisation of `T'` rather than the one its
+what lets the chain below end at an arbitrary localisation of $`T'` rather than the one its
 induction runs on. -/
 theorem flat_restrictionRingHomOfSubset_self (P : PairOfDefinition A) (T : Finset A)
     (s : A) (S : Type*) [CommRing S] [Algebra A S] [IsLocalization.Away s S]
@@ -276,13 +287,15 @@ theorem flat_restrictionRingHomOfSubset_self (P : PairOfDefinition A) (T : Finse
   · simpa only [RingHom.comp_apply, RingHom.id_apply] using DFunLike.congr_fun h x
   · simpa only [RingHom.comp_apply, RingHom.id_apply] using DFunLike.congr_fun h' x
 
-/-- **Proposition 8.30, the elementary case**: the restriction map `A⟨T/s⟩ → A⟨T'/s⟩` of a
-one-numerator enlargement is flat.
+/-- *Proposition 8.30, the elementary case*: the restriction map
+$`A\langle T/s\rangle \to A\langle T'/s\rangle` of a one-numerator enlargement is flat.
 
-`hsplit` says that `T'` is the numerators of `T` together with the single `t`; `hTate` and
-`hnoeth` are Lemma 8.31's hypotheses on the base `A⟨T/s⟩`, and `hcl` asks the Laurent relation
-ideal to be closed. All three are asked only for `t ∉ T`. The `..._of_isStronglyNoetherian`
-variant below takes them in the form they are met in. -/
+{lean}`hsplit` says that {lean}`T'` is the numerators of {lean}`T` together with the single
+{lean}`t`; {lean}`hTate` and {lean}`hnoeth` are Lemma 8.31's hypotheses on the base
+$`A\langle T/s\rangle`, and {lean}`hcl` asks the Laurent relation ideal to be closed. All three are
+asked only for $`t \notin T`. The variant
+{forward}`TauCeti.Huber.PairOfDefinition.flat_restrictionRingHomOfSubset_of_isStronglyNoetherian`
+below takes them in the form they are met in. -/
 theorem flat_restrictionRingHomOfSubset (ht : t ∈ T') (hsplit : ∀ u ∈ T', u ∈ T ∨ u = t)
     (hTate : t ∉ T → letI := locUniformSpace P T s S hden
       letI := isUniformAddGroup_locUniformSpace P T s S hden
@@ -344,10 +357,10 @@ theorem flat_restrictionRingHomOfSubset (ht : t ∈ T') (hsplit : ∀ u ∈ T', 
     (flat_quotient_laurentRelationIdeal P T s t S hden (hTate htT) (hnoeth htT))).comp
       (RingHom.Flat.of_bijective e.bijective)
 
-/-- **Proposition 8.30, the elementary case**, for a topologically nilpotent denominator over a
+/-- *Proposition 8.30, the elementary case*, for a topologically nilpotent denominator over a
 strongly noetherian base: the hypotheses of
-`TauCeti.Huber.PairOfDefinition.flat_restrictionRingHomOfSubset` in the form they are met in, and
-asked — as there — only for `t ∉ T`. -/
+{name}`TauCeti.Huber.PairOfDefinition.flat_restrictionRingHomOfSubset` in the form they are met in,
+and asked — as there — only for $`t \notin T`. -/
 theorem flat_restrictionRingHomOfSubset_of_isStronglyNoetherian (ht : t ∈ T')
     (hsplit : ∀ u ∈ T', u ∈ T ∨ u = t) (hnil : t ∉ T → IsTopologicallyNilpotent s)
     (hSN : t ∉ T → letI := locUniformSpace P T s S hden
@@ -381,9 +394,9 @@ theorem flat_restrictionRingHomOfSubset_of_isStronglyNoetherian (ht : t ∈ T')
   exact isNoetherianRing_of_isStronglyNoetherian
     (by rw [IsUniformAddGroup.rightUniformSpace_eq]; infer_instance)
 
-/-- **Flatness composes along `T ⊆ U ⊆ V`**: if the restriction maps of `T ⊆ U` and of `U ⊆ V` are
-flat then so is the one of `T ⊆ V`. The far end may be carried by a different localisation of `A`
-from the first two. -/
+/-- *Flatness composes along $`T \subseteq U \subseteq V`*: if the restriction maps of
+$`T \subseteq U` and of $`U \subseteq V` are flat then so is the one of $`T \subseteq V`. The far
+end may be carried by a different localisation of {lean}`A` from the first two. -/
 private theorem flat_comp_restrictionRingHomOfSubset (P : PairOfDefinition A) (T : Finset A)
     (s : A) (S : Type*) [CommRing S] [Algebra A S] [IsLocalization.Away s S]
     (hden : HasDenominatorPower P T s S) (U : Finset A) (hTU : T ⊆ U) (V : Finset A)
@@ -484,31 +497,32 @@ private theorem flat_restrictionRingHomOfSubset_union [DecidableEq A]
         (fun u hu ↦ (Finset.mem_insert.mp hu).symm.imp id id)
         (fun _ ↦ hnil ⟨hTT', fun h ↦ ha.2 (h ha.1)⟩) fun _ ↦ hSN (T ∪ W) hTU hlt)
 
-/-- **The chain form of Proposition 8.30, with strong noetherianity assumed at every proper
-intermediate presentation**: the restriction map `A⟨T/s⟩ → A⟨T'/s⟩` of an arbitrary enlargement is
-flat.
+/-- *The chain form of Proposition 8.30, with strong noetherianity assumed at every proper
+intermediate presentation*: the restriction map $`A\langle T/s\rangle \to A\langle T'/s\rangle` of
+an arbitrary enlargement is flat.
 
-**This is not Wedhorn's Proposition 8.30, and should not be cited as it.** He assumes strong
-noetherianity of `A` alone; `hSN` here asks it of `A⟨U/s⟩` for every `U` with `T ⊆ U ⊂ T'`. What
-separates the two is the standing hypothesis of his §8.2 — that rational localisations of a
-strongly noetherian ring are again strongly noetherian — which `hSN` assumes case by case rather
-than deriving.
+*This is not Wedhorn's Proposition 8.30, and should not be cited as it.* He assumes strong
+noetherianity of {lean}`A` alone; {lean}`hSN` here asks it of $`A\langle U/s\rangle` for every $`U`
+with $`T \subseteq U \subset T'`. What separates the two is the standing hypothesis of his §8.2 —
+that rational localisations of a strongly noetherian ring are again strongly noetherian — which
+{lean}`hSN` assumes case by case rather than deriving.
 
-`TauCeti.Huber.PairOfDefinition.flat_restrictionRingHomOfSubset_of_isStronglyNoetherian_base`
-supplies that derivation, reducing the family hypothesis to strong noetherianity of `A⟨T/s⟩`
-alone. The passage from `A` to `A⟨T/s⟩` is supplied in turn by
-`flat_restrictionRingHomOfSubset_of_span_eq_top`, which reaches Wedhorn's own hypothesis at the
-cost of the unit-ideal condition on `(T, s)`. This form remains the one to use when strong
-noetherianity is known only at the intermediate presentations.
+{forward}`TauCeti.Huber.PairOfDefinition.flat_restrictionRingHomOfSubset_of_isStronglyNoetherian_base`
+supplies that derivation, reducing the family hypothesis to strong noetherianity of
+$`A\langle T/s\rangle` alone. The passage from {lean}`A` to $`A\langle T/s\rangle` is supplied in
+turn by {forward}`flat_restrictionRingHomOfSubset_of_span_eq_top`, which reaches Wedhorn's own
+hypothesis at the cost of the unit-ideal condition on $`(T, s)`. This form remains the one to use
+when strong noetherianity is known only at the intermediate presentations.
 
-The enlargement is arbitrary and so is the localisation `S'` carrying the target, matching
-`TauCeti.Huber.PairOfDefinition.flat_restrictionRingHomOfSubset` and the rest of the restriction
-API.
+The enlargement is arbitrary and so is the localisation {lean}`S'` carrying the target, matching
+{name}`TauCeti.Huber.PairOfDefinition.flat_restrictionRingHomOfSubset` and the rest of the
+restriction API.
 
-Both hypotheses are asked only of a *proper* enlargement, and for the same reason: the identity
-enlargement is `TauCeti.Huber.PairOfDefinition.flat_restrictionRingHomOfSubset_self`, which assumes
-nothing. Strong noetherianity is then asked at every `U` with `T ⊆ U ⊂ T'`, not only at `T`, because
-the elementary step needs it at its own base and it does not descend along an enlargement. -/
+Both hypotheses are asked only of a _proper_ enlargement, and for the same reason: the identity
+enlargement is {name}`TauCeti.Huber.PairOfDefinition.flat_restrictionRingHomOfSubset_self`, which
+assumes nothing. Strong noetherianity is then asked at every $`U` with $`T \subseteq U \subset T'`,
+not only at {lean}`T`, because the elementary step needs it at its own base and it does not descend
+along an enlargement. -/
 theorem flat_restrictionRingHomOfSubset_of_forall_isStronglyNoetherian
     (hnil : T ⊂ T' → IsTopologicallyNilpotent s)
     (hSN : ∀ (U : Finset A) (hU : T ⊆ U), U ⊂ T' →
@@ -537,17 +551,17 @@ theorem flat_restrictionRingHomOfSubset_of_forall_isStronglyNoetherian
     (flat_restrictionRingHomOfSubset_self P T' s S (hden.mono hTT') S' hden')
 
 
-/-- **The chain form of Proposition 8.30 asking strong noetherianity only at `T`**: if the
-completed localisation carrying the `T`-topology is strongly noetherian, the restriction map of
-any numerator enlargement is flat.
+/-- *The chain form of Proposition 8.30 asking strong noetherianity only at {lean}`T`*: if the
+completed localisation carrying the {lean}`T`-topology is strongly noetherian, the restriction map
+of any numerator enlargement is flat.
 
-**It is not Wedhorn's Proposition 8.30 as he states it.** He assumes strong noetherianity
-of `A`; this asks it of `A⟨T/s⟩`. The passage between the two is
-`TauCeti.Huber.PairOfDefinition.isStronglyNoetherian_completion`, applied in
-`flat_restrictionRingHomOfSubset_of_span_eq_top` below, which asks `A` alone but adds the
-unit-ideal condition on `(T, s)`. Both hypotheses here are asked only of a *proper* enlargement:
-for `T' = T` the map is flat outright, by
-`TauCeti.Huber.PairOfDefinition.flat_restrictionRingHomOfSubset_self`. -/
+*It is not Wedhorn's Proposition 8.30 as he states it.* He assumes strong noetherianity of
+{lean}`A`; this asks it of $`A\langle T/s\rangle`. The passage between the two is
+{name}`TauCeti.Huber.PairOfDefinition.isStronglyNoetherian_completion`, applied in
+{forward}`flat_restrictionRingHomOfSubset_of_span_eq_top` below, which asks {lean}`A` alone but adds
+the unit-ideal condition on $`(T, s)`. Both hypotheses here are asked only of a _proper_
+enlargement: for $`T' = T` the map is flat outright, by
+{name}`TauCeti.Huber.PairOfDefinition.flat_restrictionRingHomOfSubset_self`. -/
 theorem flat_restrictionRingHomOfSubset_of_isStronglyNoetherian_base
     (hnil : T ⊂ T' → IsTopologicallyNilpotent s)
     (hSN : T ⊂ T' →
@@ -587,15 +601,15 @@ private theorem flat_restrictionRingHomOfSubset_of_isTopologicallyNilpotent_of_s
       have : IsStronglyNoetherian A := hSN hproper
       isStronglyNoetherian_completion P T s S hden (hspan hproper)
 
-/-- **Wedhorn's Proposition 8.30.** Over a strongly noetherian Tate ring, the restriction map
-`A⟨T/s⟩ → A⟨T'/s⟩` attached to a numerator enlargement is flat when `T` together with `s`
-generates the unit ideal.
+/-- *Wedhorn's Proposition 8.30.* Over a strongly noetherian Tate ring, the restriction map
+$`A\langle T/s\rangle \to A\langle T'/s\rangle` attached to a numerator enlargement is flat when
+{lean}`T` together with {lean}`s` generates the unit ideal.
 
-No topological-nilpotence condition is imposed on `s`. The three hypotheses are conditional on
-`T ⊂ T'`. Thus the identity enlargement remains
+No topological-nilpotence condition is imposed on {lean}`s`. The three hypotheses are conditional on
+$`T \subset T'`. Thus the identity enlargement remains
 hypothesis-free, while in the intended application to rational subsets of a strongly noetherian
 Tate ring they are supplied by the ambient instances and by
-`TauCeti.Huber.IsTateRing.isOpen_iff_eq_top`. -/
+{name}`TauCeti.Huber.IsTateRing.isOpen_iff_eq_top`. -/
 theorem flat_restrictionRingHomOfSubset_of_span_eq_top [IsHuberRing A]
     (hTate : T ⊂ T' → IsTateRing A) (hSN : T ⊂ T' → IsStronglyNoetherian A)
     (hspan : T ⊂ T' → Ideal.span (insert s (T : Set A)) = ⊤) :
@@ -655,17 +669,17 @@ variable {A : Type*} [CommRing A] [UniformSpace A] [IsUniformAddGroup A] [Comple
   [(𝓤 A).IsCountablyGenerated] [T0Space A] [NonarchimedeanRing A] [IsTateRing A]
   [IsNoetherianRing A]
 
-/-- **Lemma 8.31(2) in the weighted presentation**: over a complete noetherian Tate ring `A`, the
-quotient `A⟨X⟩ ⧸ (1 - f X)` by `TauCeti.Huber.rationalRelationIdeal` at the single numerator `1`
-over the denominator `f` is a flat `A`-module. Here `A⟨X⟩` is the weighted restricted series ring
-with weight `{1}`, the presentation in which
-`TauCeti.Huber.PairOfDefinition.rationalQuotientRingEquiv` identifies the quotient with
-`A⟨{1}/f⟩`. The hypotheses are those of
-`TauCeti.Huber.flat_quotient_one_sub_algebraMap_mul_restrictedX`, the same statement for the
+/-- *Lemma 8.31(2) in the weighted presentation*: over a complete noetherian Tate ring {lean}`A`,
+the quotient $`A\langle X\rangle / (1 - f X)` by {name}`TauCeti.Huber.rationalRelationIdeal` at the
+single numerator $`1` over the denominator {lean}`f` is a flat {lean}`A`-module. Here
+$`A\langle X\rangle` is the weighted restricted series ring with weight {lean}`({1} : Set A)`, the
+presentation in which {name}`TauCeti.Huber.PairOfDefinition.rationalQuotientRingEquiv` identifies
+the quotient with $`A\langle \{1\}/f\rangle`. The hypotheses are those of
+{name}`TauCeti.Huber.flat_quotient_one_sub_algebraMap_mul_restrictedX`, the same statement for the
 restricted power series ring.
 
-Compare `TauCeti.Huber.PairOfDefinition.flat_quotient_laurentRelationIdeal`, the flatness over
-`A⟨T/s⟩` of the quotient by `(t/s - X)`. -/
+Compare {name}`TauCeti.Huber.PairOfDefinition.flat_quotient_laurentRelationIdeal`, the flatness over
+$`A\langle T/s\rangle` of the quotient by $`(t/s - X)`. -/
 theorem flat_quotient_rationalRelationIdeal_one (f : A) : Module.Flat A
     (weightedRestrictedSubring (fun _ : Fin 1 ↦ ({1} : Set A)) isWeightFamily_one_weight ⧸
       rationalRelationIdeal (fun _ : Fin 1 ↦ (1 : A)) f) := by
@@ -776,14 +790,16 @@ private theorem flat_toCompletionLoc_of_locSubring_eq_of_one_mem (P : PairOfDefi
     (toCompletionLoc_heq P T U s f S hden hdenU h)
     (flat_toCompletionLoc_of_one_mem P hU f S hdenU)
 
-/-- **The structure map `A → A⟨T/s⟩` is flat** for every presentation `(T, s)` of a complete
-separated strongly noetherian Tate ring: Wedhorn's Proposition 8.30 for the restriction from all of
-`Spa A`, whose ring of sections is `A` itself because `A` is complete and separated.
+/-- *The structure map $`A \to A\langle T/s\rangle` is flat* for every presentation $`(T, s)` of a
+complete separated strongly noetherian Tate ring: Wedhorn's Proposition 8.30 for the restriction
+from all of $`\operatorname{Spa} A`, whose ring of sections is {lean}`A` itself because {lean}`A` is
+complete and separated.
 
-Nothing is asked of `(T, s)` beyond the standing hypothesis `HasDenominatorPower`. This is what
-separates it from `TauCeti.Huber.PairOfDefinition.flat_restrictionRingHomOfSubset_of_span_eq_top`,
-which keeps the denominator `s` fixed and, for a proper enlargement, asks the unit-ideal condition
-on `(T, s)`; here the source is `A` and the denominator is arbitrary. -/
+Nothing is asked of $`(T, s)` beyond the standing hypothesis {name}`HasDenominatorPower`. This is
+what separates it from
+{name}`TauCeti.Huber.PairOfDefinition.flat_restrictionRingHomOfSubset_of_span_eq_top`, which keeps
+the denominator {lean}`s` fixed and, for a proper enlargement, asks the unit-ideal condition on
+$`(T, s)`; here the source is {lean}`A` and the denominator is arbitrary. -/
 theorem flat_toCompletionLoc (P : PairOfDefinition A) (T : Finset A) (s : A) (S : Type*)
     [CommRing S] [Algebra A S] [IsLocalization.Away s S] (hden : HasDenominatorPower P T s S) :
     letI := locUniformSpace P T s S hden
@@ -810,17 +826,19 @@ section Refinement
 
 variable {A : Type*} [CommRing A] [TopologicalSpace A] [IsTopologicalRing A]
 
-/-- **Wedhorn's Proposition 8.30 for a refinement, asking everything of `A⟨T/s⟩`.** The restriction
-map `A⟨T/s⟩ → A⟨T''/s''⟩` of a refinement is flat as soon as `B = A⟨T/s⟩` is Tate and strongly
-noetherian: up to an isomorphism it is the structure map of a rational localisation of `B`.
+/-- *Wedhorn's Proposition 8.30 for a refinement, asking everything of $`A\langle T/s\rangle`.* The
+restriction map $`A\langle T/s\rangle \to A\langle T''/s''\rangle` of a refinement is flat as soon
+as $`B = A\langle T/s\rangle` is Tate and strongly noetherian: up to an isomorphism it is the
+structure map of a rational localisation of $`B`.
 
-Nothing is asked of `A` beyond the standing hypotheses — in particular `A` need not be Tate, so
-this covers a Tate localisation of a non-Tate base. This is the form to use when the localisation,
-rather than `A`, is what is known.
-When `A` itself is strongly noetherian and `T` together with `s` generates the unit ideal, use
-`TauCeti.Huber.PairOfDefinition.flat_restrictionRingHom`, which derives `hSN` from those. The pair
-mirrors `…OfSubset_of_isStronglyNoetherian_base` and `…OfSubset_of_span_eq_top` for a numerator
-enlargement. -/
+Nothing is asked of {lean}`A` beyond the standing hypotheses — in particular {lean}`A` need not be
+Tate, so this covers a Tate localisation of a non-Tate base. This is the form to use when the
+localisation, rather than {lean}`A`, is what is known. When {lean}`A` itself is strongly noetherian
+and {lean}`T` together with {lean}`s` generates the unit ideal, use
+{forward}`TauCeti.Huber.PairOfDefinition.flat_restrictionRingHom`, which derives {lean}`hSN` from
+those. The pair mirrors
+{name}`flat_restrictionRingHomOfSubset_of_isStronglyNoetherian_base` and
+{name}`flat_restrictionRingHomOfSubset_of_span_eq_top` for a numerator enlargement. -/
 theorem flat_restrictionRingHom_of_isStronglyNoetherian_base
     (P : PairOfDefinition A) (T : Finset A) (s : A) (S : Type*) [CommRing S] [Algebra A S]
     [IsLocalization.Away s S] (hden : HasDenominatorPower P T s S) (T'' : Finset A) (s'' : A)
@@ -866,17 +884,18 @@ theorem flat_restrictionRingHom_of_isStronglyNoetherian_base
     hden'' SB TB Finset.coe_image r hs'' hT ▸
       (flat_toCompletionLoc _ _ _ SB hB).comp (.of_bijective (RingEquiv.bijective _))
 
-/-- **Wedhorn's Proposition 8.30 for a refinement.** Over a strongly noetherian Tate ring `A`, the
-restriction map `A⟨T/s⟩ → A⟨T''/s''⟩` is flat whenever `(T'', s'')` refines `(T, s)` — that is,
-`s'' = s * r` and every `t * r`, for `t ∈ T`, lies in `T''` — and `T` together with `s` generates
-the unit ideal. The denominator may change, and nothing is asked of `(T'', s'')` beyond the
-standing hypothesis.
+/-- *Wedhorn's Proposition 8.30 for a refinement.* Over a strongly noetherian Tate ring {lean}`A`,
+the restriction map $`A\langle T/s\rangle \to A\langle T''/s''\rangle` is flat whenever
+$`(T'', s'')` refines $`(T, s)` — that is, $`s'' = s \cdot r` and every $`t \cdot r`, for
+$`t \in T`, lies in {lean}`T''` — and {lean}`T` together with {lean}`s` generates the unit ideal.
+The denominator may change, and nothing is asked of $`(T'', s'')` beyond the standing hypothesis.
 
 When the denominator is unchanged, use
-`PairOfDefinition.flat_restrictionRingHomOfSubset_of_span_eq_top` instead: it is stated for
-`TauCeti.Huber.PairOfDefinition.restrictionRingHomOfSubset`, and asks the Tate condition, strong
-noetherianity and the unit-ideal condition only of a proper numerator enlargement. The restriction
-from all of `Spa A` is `TauCeti.Huber.PairOfDefinition.flat_toCompletionLoc`. -/
+{name}`PairOfDefinition.flat_restrictionRingHomOfSubset_of_span_eq_top` instead: it is stated for
+{name}`TauCeti.Huber.PairOfDefinition.restrictionRingHomOfSubset`, and asks the Tate condition,
+strong noetherianity and the unit-ideal condition only of a proper numerator enlargement. The
+restriction from all of $`\operatorname{Spa} A` is
+{name}`TauCeti.Huber.PairOfDefinition.flat_toCompletionLoc`. -/
 theorem flat_restrictionRingHom [IsTateRing A] [IsStronglyNoetherian A] (P : PairOfDefinition A)
     (T : Finset A) (s : A) (S : Type*) [CommRing S] [Algebra A S] [IsLocalization.Away s S]
     (hden : HasDenominatorPower P T s S) (T'' : Finset A) (s'' : A) (S'' : Type*) [CommRing S'']

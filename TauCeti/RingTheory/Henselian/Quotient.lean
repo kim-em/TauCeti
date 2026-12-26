@@ -6,16 +6,20 @@ Authors: The Tau Ceti contributors
 module
 
 public import TauCeti.RingTheory.Henselian.Basic
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Quotients of henselian pairs
 
-If `(R, I)` is henselian and `φ : R →+* S` is surjective, then `(S, I.map φ)` is
-henselian. In particular, one can quotient by any ideal, not only an ideal contained
-in `I`. This permanence result is used when changing the ambient ring of a henselian pair.
-The local form `RingHom.henselianLocalRing_of_surjective` passes from a henselian local ring
-to any nontrivial quotient (`Ideal.henselianLocalRing_quotient`), and `RingEquiv.henselianLocalRing`
-transports `HenselianLocalRing` along ring isomorphisms.
+If $`(R, I)` is henselian and the ring homomorphism $`\varphi` from $`R` to $`S` is surjective, then
+$`(S, \varphi(I))` is henselian. In particular, one can quotient by any ideal, not only an ideal
+contained in $`I`. This permanence result is used when changing the ambient ring of a henselian
+pair. The local form {forward}`RingHom.henselianLocalRing_of_surjective` passes from a henselian
+local ring to any nontrivial quotient ({forward}`Ideal.henselianLocalRing_quotient`), and
+{forward}`RingEquiv.henselianLocalRing` transports {name}`HenselianLocalRing` along ring
+isomorphisms.
 
 ## References
 
@@ -91,8 +95,8 @@ end RingHom
 
 namespace Ideal
 
-/-- Quotienting a henselian pair `(R, I)` by any ideal `J` gives a henselian pair
-`(R/J, I(R/J))`, even when `J` is not contained in `I`. -/
+/-- Quotienting a henselian pair $`(R, I)` by any ideal {lean}`J` gives a henselian pair
+$`(R/J, I(R/J))`, even when {lean}`J` is not contained in {lean}`I`. -/
 instance henselianRing_quotient {R : Type*} [CommRing R] (I J : Ideal R)
     [HenselianRing R I] : HenselianRing (R ⧸ J) (I.map (Ideal.Quotient.mk J)) :=
   (Ideal.Quotient.mk J).henselianRing_of_surjective Ideal.Quotient.mk_surjective I
@@ -109,12 +113,12 @@ namespace RingEquiv
 
 variable {R S : Type*} [CommRing R] [CommRing S]
 
-/-- A ring isomorphism carries a henselian pair `(R, I)` to `(S, I.map e)`. -/
+/-- A ring isomorphism carries a henselian pair $`(R, I)` to $`(S, e(I))`. -/
 protected theorem henselianRing (I : Ideal R) [HenselianRing R I] (e : R ≃+* S) :
     HenselianRing S (I.map e) :=
   (e : R →+* S).henselianRing_of_surjective e.surjective I
 
-/-- A ring isomorphism transports `HenselianLocalRing`. -/
+/-- A ring isomorphism transports {name}`HenselianLocalRing`. -/
 protected theorem henselianLocalRing [HenselianLocalRing R] (e : R ≃+* S) :
     HenselianLocalRing S :=
   have := e.symm.toEquiv.nontrivial

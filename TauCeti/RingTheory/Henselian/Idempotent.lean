@@ -15,23 +15,26 @@ import TauCeti.LinearAlgebra.Matrix.Charpoly.LinearMap
 import TauCeti.RingTheory.Ideal.GoingUp
 import TauCeti.RingTheory.Ideal.Quotient.Defs
 import TauCeti.RingTheory.Idempotents.Jacobson
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Idempotents and locality in Henselian rings
 
-A commutative ring that is Henselian along an ideal `J` lifts idempotents from `S ⧸ J`: an
-idempotent is a root of `X² - X`, and every root of `X² - X` modulo `J` is simple, since
-`(2a - 1)² = 4(a² - a) + 1`. Consequently, when `S ⧸ J` is Artinian, the idempotents of `S`
-control whether `S` is local. An Artinian ring with only the trivial idempotents is local, and a
+A commutative ring that is Henselian along an ideal $`J` lifts idempotents from $`S / J`: an
+idempotent is a root of $`X^2 - X`, and every root of $`X^2 - X` modulo $`J` is simple, since
+$`(2a - 1)^2 = 4(a^2 - a) + 1`. Consequently, when $`S / J` is Artinian, the idempotents of $`S`
+control whether $`S` is local. An Artinian ring with only the trivial idempotents is local, and a
 ring whose quotient by an ideal in its Jacobson radical is local is itself local.
 
 Commuting idempotents congruent modulo the Jacobson radical are equal
-(`IsIdempotentElem.eq_of_commute_of_sub_mem_jacobson`), so in a commutative ring lifts of
+({name}`IsIdempotentElem.eq_of_commute_of_sub_mem_jacobson`), so in a commutative ring lifts of
 idempotents are unique modulo any ideal in the Jacobson radical. Along an integral ring map the
 extension of an ideal in the Jacobson radical stays in the Jacobson radical
-(`Ideal.map_le_ringJacobson_of_isIntegral`). Since a Henselian ideal lies in the Jacobson radical,
-lifts are unique over a Henselian pair and in every commutative integral, in particular every
-commutative finite, algebra over it.
+({name}`Ideal.map_le_ringJacobson_of_isIntegral`). Since a Henselian ideal lies in the Jacobson
+radical, lifts are unique over a Henselian pair and in every commutative integral, in particular
+every commutative finite, algebra over it.
 
 The typical example is a finite algebra over a complete Noetherian local ring, Henselian along the
 extension of the maximal ideal: such an algebra with no nontrivial idempotents is local. This is
@@ -40,43 +43,50 @@ local rings.
 
 ## Main results
 
-* `TauCeti.IsArtinianRing.isLocalRing_of_forall_isIdempotentElem`: a nontrivial commutative
-  Artinian ring whose only idempotents are `0` and `1` is local.
-* `TauCeti.HenselianRing.exists_isIdempotentElem_sub_mem`: idempotents lift modulo an ideal along
-  which the ring is Henselian.
-* `TauCeti.HenselianRing.bijOn_quotient_mk_isIdempotentElem`: for a Henselian pair `(S, J)`, the
-  quotient map `S → S ⧸ J` is a bijection on idempotents (Stacks, Lemma 15.11.6 (09XI), condition
-  (3) for the algebra `S` itself).
-* `TauCeti.HenselianRing.bijOn_isIdempotentElem_of_surjective`: the same along any surjective ring
-  homomorphism whose kernel is such an ideal.
-* `CompleteOrthogonalIdempotents.existsUnique_lift_of_henselianRing`: a finite complete family
-  of orthogonal idempotents of `S ⧸ J` lifts uniquely to such a family in `S` for a Henselian
-  pair `(S, J)`.
-* `TauCeti.HenselianRing.injOn_quotient_mk_map_isIdempotentElem`: for a Henselian pair `(S, J)`
-  and a commutative integral `S`-algebra `T`, the quotient map `T → T ⧸ JT` is injective on
-  idempotents (the injectivity half of conditions (3) and (4) of 09XI).
-* `TauCeti.HenselianRing.exists_isIdempotentElem_sub_mem_map`: for a Henselian pair `(S, J)` and
-  a finite `S`-algebra `T`, an idempotent of `T ⧸ JT` cutting out a summand that is cyclic over
-  `S ⧸ J` lifts to an idempotent of `T`.
-* `TauCeti.HenselianRing.isLocalRing_of_forall_isIdempotentElem`: a nontrivial commutative ring,
-  Henselian along an ideal with Artinian quotient, whose only idempotents are `0` and `1`, is
-  local.
+* {forward}`TauCeti.IsArtinianRing.isLocalRing_of_forall_isIdempotentElem`: a nontrivial commutative
+  Artinian ring whose only idempotents are $`0` and $`1` is local.
+* {forward}`TauCeti.HenselianRing.exists_isIdempotentElem_sub_mem`: idempotents lift modulo an ideal
+  along which the ring is Henselian.
+* {forward}`TauCeti.HenselianRing.bijOn_quotient_mk_isIdempotentElem`: for a Henselian pair
+  $`(S, J)`, the quotient map $`S \to S / J` is a bijection on idempotents (Stacks, Lemma 15.11.6
+  (09XI), condition (3) for the algebra $`S` itself).
+* {forward}`TauCeti.HenselianRing.bijOn_isIdempotentElem_of_surjective`: the same along any
+  surjective ring homomorphism whose kernel is such an ideal.
+* {forward}`CompleteOrthogonalIdempotents.existsUnique_lift_of_henselianRing`: a finite complete
+  family of orthogonal idempotents of $`S / J` lifts uniquely to such a family in $`S` for a
+  Henselian pair $`(S, J)`.
+* {forward}`TauCeti.HenselianRing.injOn_quotient_mk_map_isIdempotentElem`: for a Henselian pair
+  $`(S, J)` and a commutative integral $`S`-algebra $`T`, the quotient map $`T \to T / JT` is
+  injective on idempotents (the injectivity half of conditions (3) and (4) of 09XI).
+* {forward}`TauCeti.HenselianRing.exists_isIdempotentElem_sub_mem_map`: for a Henselian pair
+  $`(S, J)` and a finite $`S`-algebra $`T`, an idempotent of $`T / JT` cutting out a summand that is
+  cyclic over $`S / J` lifts to an idempotent of $`T`.
+* {forward}`TauCeti.HenselianRing.isLocalRing_of_forall_isIdempotentElem`: a nontrivial commutative
+  ring, Henselian along an ideal with Artinian quotient, whose only idempotents are $`0` and $`1`,
+  is local.
 
 ## References
 
-* C. W. Curtis, I. Reiner, *Methods of Representation Theory, Vol. I*, §6.
-* T. Y. Lam, *A First Course in Noncommutative Rings*, §21 and §23.
+* C. W. Curtis, I. Reiner, _Methods of Representation Theory, Vol. I_, §6.
+* T. Y. Lam, _A First Course in Noncommutative Rings_, §21 and §23.
 * [Stacks Project, Lemma 15.11.6](https://stacks.math.columbia.edu/tag/09XI).
 * The uniqueness of lifts is ported from T. Dupuy, T. Tucker and Z. Wang,
   [pcfawd-formalization](https://github.com/tdupu/pcfawd-formalization) at commit
-  `a39c3781b9850b9f3d5cbc9920322a3b8e365ef2` (Apache-2.0). From
-  `lean/Pcf/Stacks/Purity/HenselianIdempotents.lean`: `existsUnique_isIdempotentElem_mk_eq` is its
-  `Pcf.Stacks.existsUnique_isIdempotentElem_lift_of_henselian`, and
-  `bijOn_quotient_mk_isIdempotentElem` restates as `Set.BijOn` its
-  `Pcf.Stacks.bijective_idempotentQuotientMap_of_henselian`. From
-  `lean/Pcf/Stacks/Purity/FiniteAlgebraIdempotents.lean`: `injOn_quotient_mk_map_isIdempotentElem`
-  restates as `Set.InjOn` its `Pcf.Stacks.injective_idempotentQuotientMap_of_isIntegral`, which
-  subsumes its `Pcf.Stacks.injective_idempotentQuotientMap_of_finite_henselian`.
+  [a39c3781b9850b9f3d5cbc9920322a3b8e365ef2][pcfawdformalization-a39c378] (Apache-2.0). From
+  [lean/Pcf/Stacks/Purity/HenselianIdempotents.lean][HenselianIdempotents]:
+  {forward (full := TauCeti.HenselianRing.existsUnique_isIdempotentElem_mk_eq)}`existsUnique_isIdempotentElem_mk_eq`
+  is its uniqueness lemma for lifts of idempotents along a Henselian ideal, and
+  {forward (full := TauCeti.HenselianRing.bijOn_quotient_mk_isIdempotentElem)}`bijOn_quotient_mk_isIdempotentElem`
+  restates as {name}`Set.BijOn` its bijectivity lemma for the quotient map on idempotents of a
+  Henselian pair. From
+  [lean/Pcf/Stacks/Purity/FiniteAlgebraIdempotents.lean][FiniteAlgebraIdempotents]:
+  {forward (full := TauCeti.HenselianRing.injOn_quotient_mk_map_isIdempotentElem)}`injOn_quotient_mk_map_isIdempotentElem`
+  restates as {name}`Set.InjOn` its injectivity lemma for the quotient map on idempotents of an
+  integral algebra, which subsumes its injectivity lemma for finite algebras over a Henselian pair.
+
+[pcfawdformalization-a39c378]: https://github.com/tdupu/pcfawd-formalization/tree/a39c3781b9850b9f3d5cbc9920322a3b8e365ef2
+[HenselianIdempotents]: https://github.com/tdupu/pcfawd-formalization/blob/a39c3781b9850b9f3d5cbc9920322a3b8e365ef2/lean/Pcf/Stacks/Purity/HenselianIdempotents.lean
+[FiniteAlgebraIdempotents]: https://github.com/tdupu/pcfawd-formalization/blob/a39c3781b9850b9f3d5cbc9920322a3b8e365ef2/lean/Pcf/Stacks/Purity/FiniteAlgebraIdempotents.lean
 -/
 
 public section
@@ -87,8 +97,8 @@ open Polynomial
 
 variable {S : Type*} [CommRing S]
 
-/-- **A connected Artinian ring is local.** A nontrivial commutative Artinian ring whose only
-idempotents are `0` and `1` is local. -/
+/-- *A connected Artinian ring is local.* A nontrivial commutative Artinian ring whose only
+idempotents are $`0` and $`1` is local. -/
 theorem IsArtinianRing.isLocalRing_of_forall_isIdempotentElem [IsArtinianRing S] [Nontrivial S]
     (h : ∀ e : S, IsIdempotentElem e → e = 0 ∨ e = 1) : IsLocalRing S := by
   refine IsLocalRing.of_isUnit_or_isUnit_one_sub_self fun s ↦ ?_
@@ -112,8 +122,9 @@ theorem IsArtinianRing.isLocalRing_of_forall_isIdempotentElem [IsArtinianRing S]
 
 namespace HenselianRing
 
-/-- **Idempotents lift along a Henselian pair.** If `S` is Henselian along `J` and `a` is
-idempotent modulo `J`, then some idempotent of `S` is congruent to `a` modulo `J`. -/
+/-- *Idempotents lift along a Henselian pair.* If {lean}`S` is Henselian along {lean}`J` and
+{lean}`a` is idempotent modulo {lean}`J`, then some idempotent of {lean}`S` is congruent to
+{lean}`a` modulo {lean}`J`. -/
 theorem exists_isIdempotentElem_sub_mem (J : Ideal S) [HenselianRing S J] {a : S}
     (ha : a * a - a ∈ J) : ∃ e : S, IsIdempotentElem e ∧ e - a ∈ J := by
   have hmonic : (X ^ 2 - X : S[X]).Monic := Polynomial.monic_X_pow_sub
@@ -131,8 +142,8 @@ theorem exists_isIdempotentElem_sub_mem (J : Ideal S) [HenselianRing S J] {a : S
   rw [IsIdempotentElem, ← sub_eq_zero]
   simpa [IsRoot, sq] using he
 
-/-- **Idempotents lift uniquely along a Henselian pair.** If `S` is Henselian along `J`, every
-idempotent of `S ⧸ J` is the image of exactly one idempotent of `S`. -/
+/-- *Idempotents lift uniquely along a Henselian pair.* If {lean}`S` is Henselian along {lean}`J`,
+every idempotent of $`S / J` is the image of exactly one idempotent of {lean}`S`. -/
 theorem existsUnique_isIdempotentElem_mk_eq (J : Ideal S) [HenselianRing S J] {t : S ⧸ J}
     (ht : IsIdempotentElem t) : ∃! e : S, IsIdempotentElem e ∧ Ideal.Quotient.mk J e = t := by
   obtain ⟨a, rfl⟩ := Ideal.Quotient.mk_surjective t
@@ -157,8 +168,8 @@ theorem _root_.CompleteOrthogonalIdempotents.existsUnique_lift_of_henselianRing
   · rintro g ⟨hg, hge⟩
     exact funext fun i ↦ hinj (hg.idem i) (hf i) ((hge i).trans (hfe i).symm)
 
-/-- **Locality from the idempotents.** A nontrivial commutative ring that is Henselian along an
-ideal `J` with `S ⧸ J` Artinian, and whose only idempotents are `0` and `1`, is local. -/
+/-- *Locality from the idempotents.* A nontrivial commutative ring that is Henselian along an
+ideal {lean}`J` with $`S / J` Artinian, and whose only idempotents are $`0` and $`1`, is local. -/
 theorem isLocalRing_of_forall_isIdempotentElem [Nontrivial S] (J : Ideal S) [HenselianRing S J]
     [IsArtinianRing (S ⧸ J)] (h : ∀ e : S, IsIdempotentElem e → e = 0 ∨ e = 1) :
     IsLocalRing S := by
@@ -174,18 +185,20 @@ theorem isLocalRing_of_forall_isIdempotentElem [Nontrivial S] (J : Ideal S) [Hen
     · exact Or.inr (map_one _)
   exact RingHom.domain_isLocalRing (Ideal.Quotient.mk J)
 
-/-- **Idempotents of a Henselian pair.** If `S` is Henselian along `J`, the quotient map
-`S → S ⧸ J` restricts to a bijection between the idempotents of `S` and those of `S ⧸ J`. -/
+/-- *Idempotents of a Henselian pair.* If {lean}`S` is Henselian along {lean}`J`, the quotient map
+$`S \to S / J` restricts to a bijection between the idempotents of {lean}`S` and those of $`S / J`.
+-/
 @[stacks 09XI "(1) ⇒ (3), for the finite algebra `B = A` only"]
 theorem bijOn_quotient_mk_isIdempotentElem (J : Ideal S) [HenselianRing S J] :
     Set.BijOn (Ideal.Quotient.mk J) {e | IsIdempotentElem e} {t | IsIdempotentElem t} :=
   ⟨fun _ he ↦ he.map _, Ideal.injOn_quotient_mk_isIdempotentElem HenselianRing.jac,
     fun _ ht ↦ (existsUnique_isIdempotentElem_mk_eq J ht).exists⟩
 
-/-- **Idempotents along a surjection with Henselian kernel.** If `f : S →+* T` is surjective and
-`S` is Henselian along `ker f`, then `f` restricts to a bijection between the idempotents of `S`
-and those of `T`. This is `TauCeti.HenselianRing.bijOn_quotient_mk_isIdempotentElem` read through
-the isomorphism `S ⧸ ker f ≃+* T`. -/
+/-- *Idempotents along a surjection with Henselian kernel.* If {lean}`f : S →+* T` is surjective and
+{lean}`S` is Henselian along $`\ker f`, then {lean}`f` restricts to a bijection between the
+idempotents of {lean}`S` and those of {lean}`T`. This is
+{name}`TauCeti.HenselianRing.bijOn_quotient_mk_isIdempotentElem` read through the isomorphism
+$`S / \ker f \simeq_{+*} T`. -/
 theorem bijOn_isIdempotentElem_of_surjective {T : Type*} [Ring T] (f : S →+* T)
     (hf : Function.Surjective f) (J : Ideal S) [HenselianRing S J] (hJ : RingHom.ker f = J) :
     Set.BijOn f {e | IsIdempotentElem e} {t | IsIdempotentElem t} := by
@@ -198,9 +211,9 @@ theorem bijOn_isIdempotentElem_of_surjective {T : Type*} [Ring T] (f : S →+* T
     rw [← hJ, RingHom.mem_ker, map_sub, map_mul, ht.eq, sub_self])
   exact ⟨e, he, (hmk e a).mpr (Ideal.Quotient.eq.mpr hea)⟩
 
-/-- **Uniqueness of idempotent lifts in integral algebras.** If `S` is Henselian along `J` and `T`
-is a commutative integral `S`-algebra, for instance a commutative finite one, then idempotents of
-`T` congruent modulo `JT` are equal. -/
+/-- *Uniqueness of idempotent lifts in integral algebras.* If {lean}`S` is Henselian along {lean}`J`
+and {lean}`T` is a commutative integral {lean}`S`-algebra, for instance a commutative finite one,
+then idempotents of {lean}`T` congruent modulo $`JT` are equal. -/
 @[stacks 09XI "(1) ⇒ (3) and (4), injectivity on idempotents only"]
 theorem injOn_quotient_mk_map_isIdempotentElem {T : Type*} [CommRing T] [Algebra S T]
     [Algebra.IsIntegral S T] (J : Ideal S) [HenselianRing S J] :
@@ -208,11 +221,12 @@ theorem injOn_quotient_mk_map_isIdempotentElem {T : Type*} [CommRing T] [Algebra
   Ideal.injOn_quotient_mk_isIdempotentElem <|
     Ideal.map_le_ringJacobson_of_isIntegral (HenselianRing.jac (I := J))
 
-/-- Under the hypotheses of `exists_isIdempotentElem_sub_mem_map`, `γ` is a root of a monic
-polynomial congruent to `(X - 1) Xⁿ` modulo `J`. Take generators `gⱼ` of `T` and `sⱼ` with
-`γ gⱼ ≡ sⱼ γ` modulo `JT`; on the generators `γ`, `(1 - γ) gⱼ` and `γ gⱼ - sⱼ γ` of `T`,
-multiplication by `γ` is represented by a matrix congruent to `diag(1, 0, …, 0)` modulo `J`, and
-its characteristic polynomial works. No hypothesis on `J` is needed. -/
+/-- Under the hypotheses of {forward}`exists_isIdempotentElem_sub_mem_map`, {lean}`γ` is a root of a
+monic polynomial congruent to $`(X - 1) X^n` modulo {lean}`J`. Take generators $`g_j` of {lean}`T`
+and $`s_j` with $`\gamma g_j \equiv s_j \gamma` modulo $`JT`; on the generators {lean}`γ`,
+$`(1 - \gamma) g_j` and $`\gamma g_j - s_j \gamma` of {lean}`T`, multiplication by {lean}`γ` is
+represented by a matrix congruent to $`\operatorname{diag}(1, 0, \ldots, 0)` modulo {lean}`J`, and
+its characteristic polynomial works. No hypothesis on {lean}`J` is needed. -/
 private theorem exists_monic_aeval_eq_zero_map_eq {J : Ideal S}
     {T : Type*} [CommRing T] [Algebra S T] [Module.Finite S T] {γ : T}
     (hγ : γ * γ - γ ∈ J.map (algebraMap S T))
@@ -267,9 +281,9 @@ private theorem exists_monic_aeval_eq_zero_map_eq {J : Ideal S}
     rw [← Matrix.charpoly_map, hA, Matrix.charpoly_diagonal, Fintype.prod_option]
     simp [d]
 
-/-- A root `α ≡ 1` of `p` with `p'(α)` a unit turns a root `γ` of `p` that is idempotent modulo
-`JT` into an idempotent: writing `p = (X - α) q`, the element `q(α)⁻¹ q(γ)` is idempotent and
-congruent to `γ` modulo `JT`. -/
+/-- A root $`\alpha \equiv 1` of {lean}`p` with $`p'(\alpha)` a unit turns a root {lean}`γ` of
+{lean}`p` that is idempotent modulo $`JT` into an idempotent: writing $`p = (X - \alpha) q`, the
+element $`q(\alpha)^{-1} q(\gamma)` is idempotent and congruent to {lean}`γ` modulo $`JT`. -/
 private theorem exists_isIdempotentElem_sub_mem_of_isRoot {J : Ideal S}
     {T : Type*} [CommRing T] [Algebra S T] {γ : T}
     (hγ : γ * γ - γ ∈ J.map (algebraMap S T)) {p : S[X]} (hpγ : aeval γ p = 0) {α : S}
@@ -314,10 +328,11 @@ private theorem exists_isIdempotentElem_sub_mem_of_isRoot {J : Ideal S}
     refine Ideal.add_mem _ (neg_mem (Ideal.mul_mem_right _ _ hα'))
       (Ideal.mul_mem_left _ _ (Ideal.sub_mem _ hγ (Ideal.mul_mem_left _ _ hα')))
 
-/-- **Lifting rank-one idempotents along a finite algebra.** Let `S` be Henselian along `J` and
-let `T` be a finite `S`-algebra. If `γ : T` is idempotent modulo `JT` and `γ T ⊆ S γ + JT`, that
-is, the summand of `T ⧸ JT` cut out by `γ` is generated by `γ` over `S ⧸ J`, then some idempotent
-of `T` is congruent to `γ` modulo `JT`. -/
+/-- *Lifting rank-one idempotents along a finite algebra.* Let {lean}`S` be Henselian along
+{lean}`J` and let {lean}`T` be a finite {lean}`S`-algebra. If $`\gamma : T` is idempotent modulo
+$`JT` and $`\gamma T \subseteq S \gamma + JT`, that is, the summand of $`T / JT` cut out by
+{lean}`γ` is generated by {lean}`γ` over $`S / J`, then some idempotent of {lean}`T` is congruent to
+{lean}`γ` modulo $`JT`. -/
 @[stacks 09XI "(1) ⇒ (3), for an idempotent cutting out a cyclic summand"]
 theorem exists_isIdempotentElem_sub_mem_map (J : Ideal S) [HenselianRing S J]
     {T : Type*} [CommRing T] [Algebra S T] [Module.Finite S T] {γ : T}

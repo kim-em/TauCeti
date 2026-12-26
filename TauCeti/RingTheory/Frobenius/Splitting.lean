@@ -8,20 +8,22 @@ module
 public import Mathlib.FieldTheory.Perfect
 public import Mathlib.RingTheory.Ideal.Quotient.Nilpotent
 
+set_option doc.verso true
+
 /-!
 # Frobenius splittings and compatible ideals
 
-For a prime `p`, a Frobenius splitting of a commutative ring of characteristic `p` is an
-additive map `σ`
-with `σ(a ^ p * b) = a * σ(b)` and `σ(1) = 1`. The scalar identity expresses linearity
-from the Frobenius pushforward: its underlying additive group is the ring, with scalar
-multiplication `a • b = a ^ p * b`. The equation `(p : R) = 0` is stored rather than
-an exact-characteristic instance, so the zero ring and quotients by the unit ideal are included.
+For a prime $`p`, a Frobenius splitting of a commutative ring of characteristic $`p` is an additive
+map $`\sigma` with $`\sigma(a^p \cdot b) = a \cdot \sigma(b)` and $`\sigma(1) = 1`. The scalar
+identity expresses linearity from the Frobenius pushforward: its underlying additive group is the
+ring, with scalar multiplication $`a \cdot b = a^p \cdot b`. The equation $`(p : R) = 0` is stored
+rather than an exact-characteristic instance, so the zero ring and quotients by the unit ideal are
+included.
 
-An ideal is compatible with a specified splitting when `σ(I) ⊆ I`. Compatible ideals are
-closed under sums and intersections and are radical. Thus the scheme-theoretic intersection
-and union of two compatibly split affine closed subschemes are reduced. Compatibility is
-with one fixed splitting; radical ideals alone need not have radical sums.
+An ideal is compatible with a specified splitting when $`\sigma(I) \subseteq I`. Compatible ideals
+are closed under sums and intersections and are radical. Thus the scheme-theoretic intersection and
+union of two compatibly split affine closed subschemes are reduced. Compatibility is with one fixed
+splitting; radical ideals alone need not have radical sums.
 
 The splitting descends to every compatible quotient. Perfect rings supply examples by
 inverse Frobenius; no perfection, finiteness or Noetherian hypothesis is used in the ideal
@@ -29,7 +31,7 @@ theorems.
 
 ## References
 
-* M. Brion and S. Kumar, *Frobenius splitting methods in geometry and representation theory*,
+* M. Brion and S. Kumar, _Frobenius splitting methods in geometry and representation theory_,
   Birkhäuser (2005), §1.1.
 -/
 
@@ -42,7 +44,7 @@ variable (R : Type*) [CommRing R] (p : ℕ)
 /-- A retraction of Frobenius that is linear for the Frobenius-twisted scalar action
 on its source. -/
 structure FrobeniusSplitting (R : Type*) [CommRing R] (p : ℕ) [Fact p.Prime] where
-  /-- The ring has characteristic dividing `p`, including the zero ring. -/
+  /-- The ring has characteristic dividing {lean}`p`, including the zero ring. -/
   char_eq_zero : (p : R) = 0
   /-- The additive map underlying the splitting. -/
   toAddMonoidHom : R →+ R
@@ -83,7 +85,7 @@ variable (σ : FrobeniusSplitting R p)
 @[simp]
 theorem map_pow_mul (a b : R) : σ (a ^ p * b) = a * σ b := σ.map_pow_mul' a b
 
-/-- A Frobenius splitting retracts the `p`-th power map. -/
+/-- A Frobenius splitting retracts the {lean}`p`-th power map. -/
 @[simp]
 theorem apply_pow (a : R) : σ (a ^ p) = a := by
   have h := σ.map_pow_mul a 1
@@ -101,7 +103,7 @@ include σ in
 theorem frobenius_injective : Function.Injective (frobenius R p) :=
   (leftInverse_frobenius σ).injective
 
-/-- An ideal is compatible with `σ` if the splitting preserves it. -/
+/-- An ideal is compatible with {lean}`σ` if the splitting preserves it. -/
 def IsCompatible (I : Ideal R) : Prop := ∀ a ∈ I, σ a ∈ I
 
 /-- Compatibility means preservation of ideal membership by the splitting. -/
@@ -143,7 +145,7 @@ theorem iInf {ι : Sort*} {I : ι → Ideal R} (hI : ∀ i, σ.IsCompatible (I i
   simp only [Ideal.mem_iInf] at ha ⊢
   exact fun i ↦ hI i a (ha i)
 
-/-- A compatible ideal is closed under taking `p`-th roots. -/
+/-- A compatible ideal is closed under taking {lean}`p`-th roots. -/
 theorem mem_of_pow_mem (hI : σ.IsCompatible I) {a : R} (ha : a ^ p ∈ I) : a ∈ I := by
   simpa only [σ.apply_pow] using hI (a ^ p) ha
 

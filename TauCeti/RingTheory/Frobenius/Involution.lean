@@ -8,39 +8,44 @@ module
 public import Mathlib.RingTheory.Frobenius
 import TauCeti.FieldTheory.Finite.Frobenius
 import TauCeti.FieldTheory.Finite.FrobeniusFixed
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # The involution of a quadratic extension is a Frobenius at the primes it fixes
 
-Let `S` be an `R`-algebra and `σ` an `R`-algebra involution of `S` whose fixed elements all come
-from `R`, as for the nontrivial automorphism of a quadratic extension. Every `x ∈ S` is then a
-root of the polynomial `X ^ 2 - (x + σ x) X + x σ x`, whose coefficients come from `R`. Let `Q` be
-a prime of `S` with `σ Q ⊆ Q` and finite residue ring `R ⧸ Q ∩ R` of cardinality `q`. If `x`
-comes from `R ⧸ Q ∩ R` modulo `Q`, then `x ^ q ≡ x` and `σ` fixes `x` modulo `Q` too. Otherwise
-the `q`-power map of `S ⧸ Q`, which fixes the coefficients of the reduction of that polynomial,
-sends its root `x` to the other root `σ x`
-(`TauCeti.FiniteField.pow_card_eq_neg_sub_of_notMem_range_algebraMap`).
-So `σ x ≡ x ^ q` modulo `Q`: `σ` is an arithmetic Frobenius at `Q`
-(`AlgHom.IsArithFrobAt.of_involutive`). No hypothesis on the ramification of `Q` is needed: at a
-ramified prime both sides are `x` modulo `Q`.
+Let $`S` be an $`R`-algebra and $`\sigma` an $`R`-algebra involution of $`S` whose fixed elements
+all come from $`R`, as for the nontrivial automorphism of a quadratic extension. Every $`x \in S` is
+then a root of the polynomial $`X^2 - (x + \sigma x) X + x \sigma x`, whose coefficients come from
+$`R`. Let $`Q` be a prime of $`S` with $`\sigma Q \subseteq Q` and finite residue ring
+$`R / Q \cap R` of cardinality $`q`. If $`x` comes from $`R / Q \cap R` modulo $`Q`, then
+$`x^q \equiv x` and $`\sigma` fixes $`x` modulo $`Q` too. Otherwise the $`q`-power map of $`S / Q`,
+which fixes the coefficients of the reduction of that polynomial, sends its root $`x` to the other
+root $`\sigma x` ({name}`TauCeti.FiniteField.pow_card_eq_neg_sub_of_notMem_range_algebraMap`). So
+$`\sigma x \equiv x^q` modulo $`Q`: $`\sigma` is an arithmetic Frobenius at $`Q`
+({forward}`AlgHom.IsArithFrobAt.of_involutive`). No hypothesis on the ramification of $`Q` is
+needed: at a ramified prime both sides are $`x` modulo $`Q`.
 
-When an involution is a Frobenius at `Q` and does not act trivially on `S ⧸ Q`, the map it induces
-on `S ⧸ Q` (`AlgHom.IsArithFrobAt.restrict`), which is the `q`-power map, is an automorphism of
-order two of the finite field `S ⧸ Q` over `R ⧸ Q ∩ R`, so `S ⧸ Q` has `q ^ 2`
-elements (`AlgHom.IsArithFrobAt.natCard_quotient_eq_sq`). For the complex conjugation of a CM
-field this says that the residue field of a prime fixed by conjugation, at which conjugation acts
-nontrivially, has square cardinality, and that conjugation acts on it as the `q`-power Frobenius.
+When an involution is a Frobenius at $`Q` and does not act trivially on $`S / Q`, the map it induces
+on $`S / Q` ({name}`AlgHom.IsArithFrobAt.restrict`), which is the $`q`-power map, is an automorphism
+of order two of the finite field $`S / Q` over $`R / Q \cap R`, so $`S / Q` has $`q^2` elements
+({forward}`AlgHom.IsArithFrobAt.natCard_quotient_eq_sq`). For the complex conjugation of a CM field
+this says that the residue field of a prime fixed by conjugation, at which conjugation acts
+nontrivially, has square cardinality, and that conjugation acts on it as the $`q`-power Frobenius.
 
 ## Main results
 
-* `AlgHom.IsArithFrobAt.of_involutive`: an `R`-algebra involution of `S` whose fixed elements come
-  from `R` is an arithmetic Frobenius at every prime `Q` with `σ Q ⊆ Q` and `R ⧸ Q ∩ R` finite.
-* `AlgHom.IsArithFrobAt.natCard_quotient_eq_sq`: if an involution is an arithmetic Frobenius at a
-  prime `Q` and acts nontrivially modulo `Q`, then `#(S ⧸ Q) = #(R ⧸ Q ∩ R) ^ 2`.
+* {forward}`AlgHom.IsArithFrobAt.of_involutive`: an $`R`-algebra involution of $`S` whose fixed
+  elements come from $`R` is an arithmetic Frobenius at every prime $`Q` with
+  $`\sigma Q \subseteq Q` and $`R / Q \cap R` finite.
+* {forward}`AlgHom.IsArithFrobAt.natCard_quotient_eq_sq`: if an involution is an arithmetic
+  Frobenius at a prime $`Q` and acts nontrivially modulo $`Q`, then
+  $`\#(S / Q) = \#(R / Q \cap R)^2`.
 
 ## References
 
-* J. Neukirch, *Algebraic Number Theory*, Chapter I, §9 (decomposition and inertia groups, the
+* J. Neukirch, _Algebraic Number Theory_, Chapter I, §9 (decomposition and inertia groups, the
   Frobenius automorphism).
 -/
 
@@ -50,10 +55,10 @@ namespace AlgHom.IsArithFrobAt
 
 variable {R S : Type*} [CommRing R] [CommRing S] [Algebra R S] {σ : S →ₐ[R] S} {Q : Ideal S}
 
-/-- **The involution of a quadratic extension is a Frobenius at the primes it fixes.** Let `σ` be
-an `R`-algebra involution of `S` whose fixed elements all come from `R`, and `Q` a prime of `S`
-with `σ Q ⊆ Q` and `R ⧸ Q ∩ R` finite. Then `σ x ≡ x ^ #(R ⧸ Q ∩ R)` modulo `Q` for every
-`x ∈ S`. -/
+/-- *The involution of a quadratic extension is a Frobenius at the primes it fixes.* Let {lean}`σ`
+be an {lean}`R`-algebra involution of {lean}`S` whose fixed elements all come from {lean}`R`, and
+{lean}`Q` a prime of {lean}`S` with $`\sigma Q \subseteq Q` and $`R / Q \cap R` finite. Then
+$`\sigma(x) \equiv x^{\#(R / Q \cap R)}` modulo {lean}`Q` for every $`x \in S`. -/
 theorem of_involutive [Q.IsPrime] [_root_.Finite (R ⧸ Q.under R)] (hσ : Function.Involutive σ)
     (hfix : ∀ x, σ x = x → x ∈ Set.range (algebraMap R S)) (hQ : Q ≤ Q.comap σ) :
     σ.IsArithFrobAt Q := by
@@ -85,10 +90,10 @@ theorem of_involutive [Q.IsPrime] [_root_.Finite (R ⧸ Q.under R)] (hσ : Funct
     · simp only [map_neg, Ideal.Quotient.algebraMap_mk_of_liesOver, ha, hb, map_add, map_mul, θ]
       ring
 
-/-- **The residue field at which an involutive Frobenius acts nontrivially has square order.** If
-an involution `σ` of `S` is an arithmetic Frobenius at a prime `Q` and `σ x ≢ x` modulo `Q` for
-some `x`, then `S ⧸ Q` is a quadratic extension of the finite field `R ⧸ Q ∩ R`, so
-`#(S ⧸ Q) = #(R ⧸ Q ∩ R) ^ 2`. -/
+/-- *The residue field at which an involutive Frobenius acts nontrivially has square order.* If an
+involution {lean}`σ` of {lean}`S` is an arithmetic Frobenius at a prime {lean}`Q` and
+$`\sigma(x) \not\equiv x` modulo {lean}`Q` for some $`x`, then $`S / Q` is a quadratic extension of
+the finite field $`R / Q \cap R`, so {lean}`Nat.card (S ⧸ Q) = Nat.card (R ⧸ Q.under R) ^ 2`. -/
 theorem natCard_quotient_eq_sq [Q.IsPrime] (H : σ.IsArithFrobAt Q) (hσ : Function.Involutive σ)
     (hne : ∃ x, σ x - x ∉ Q) : Nat.card (S ⧸ Q) = Nat.card (R ⧸ Q.under R) ^ 2 := by
   set P := Q.under R

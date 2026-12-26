@@ -11,31 +11,35 @@ import Mathlib.Algebra.Polynomial.Taylor
 import Mathlib.RingTheory.Jacobson.Ideal
 import Mathlib.Tactic.IntervalCases
 import Mathlib.Tactic.LinearCombination
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Newton's lemma in Henselian rings
 
-Hensel's lemma (`HenselianRing.exists_isRoot`) lifts a root of `f` modulo `J` at which the
-derivative is a unit modulo `J`. *Newton's lemma* allows the derivative to be small as well, as
-long as the value of `f` is smaller than the square of the derivative: if `f(a) = f'(a)² c` with
-`c ∈ J`, then `f` has a root `a + f'(a) c s` for some unit `s`. For a henselian valuation ring
-this is the familiar form: when `|f(a)| < |f'(a)|²`, there is a root `b` with
-`|b - a| ≤ |f(a)| / |f'(a)|`.
+Hensel's lemma ({name}`HenselianRing.exists_isRoot`) lifts a root of $`f` modulo $`J` at which the
+derivative is a unit modulo $`J`. _Newton's lemma_ allows the derivative to be small as well, as
+long as the value of $`f` is smaller than the square of the derivative: if $`f(a) = f'(a)^2 c` with
+$`c \in J`, then $`f` has a root $`a + f'(a) c s` for some unit $`s`. For a henselian valuation ring
+this is the familiar form: when $`|f(a)| < |f'(a)|^2`, there is a root $`b` with
+$`|b - a| \le |f(a)| / |f'(a)|`.
 
-The proof substitutes `X = a + f'(a) Y`. By Taylor's formula
-`f(a + d Y) = f(a) + d² Y + d² Y² H(Y)` for `d = f'(a)` and some polynomial `H`, so it is `d²`
-times `c + Y + Y² H(Y)`, a polynomial with the simple root `0` modulo `J`. Hensel's lemma gives a
-root `t ∈ J`, and `t (1 + t H(t)) = -c` with `1 + t H(t)` a unit, because `J` lies in the Jacobson
-radical; so `t` is a unit multiple of `c`.
+The proof substitutes $`X = a + f'(a) Y`. By Taylor's formula
+$`f(a + d Y) = f(a) + d^2 Y + d^2 Y^2 H(Y)` for $`d = f'(a)` and some polynomial $`H`, so it is
+$`d^2` times $`c + Y + Y^2 H(Y)`, a polynomial with the simple root $`0` modulo $`J`. Hensel's lemma
+gives a root $`t \in J`, and $`t (1 + t H(t)) = -c` with $`1 + t H(t)` a unit, because $`J` lies in
+the Jacobson radical; so $`t` is a unit multiple of $`c`.
 
 ## Main results
 
-* `TauCeti.HenselianRing.exists_isRoot_add_mul_of_eval_eq_mul`: Newton's lemma: if
-  `f(a) = f'(a) ^ 2 * c` with `c ∈ J`, then `f` has a root `a + f'(a) * c * s` for some unit `s`.
+* {forward}`TauCeti.HenselianRing.exists_isRoot_add_mul_of_eval_eq_mul`: Newton's lemma: if
+  $`f(a) = f'(a)^2 \cdot c` with $`c \in J`, then $`f` has a root $`a + f'(a) \cdot c \cdot s` for
+  some unit $`s`.
 
 ## References
 
-* A. J. Engler and A. Prestel, *Valued Fields*, Springer Monographs in Mathematics, 2005, §4.1
+* A. J. Engler and A. Prestel, _Valued Fields_, Springer Monographs in Mathematics, 2005, §4.1
   (Newton's lemma among the characterizations of henselian valued fields).
 -/
 
@@ -47,8 +51,8 @@ namespace TauCeti.HenselianRing
 
 variable {R : Type*} [CommRing R] {J : Ideal R} [HenselianRing R J]
 
-/-- **Newton's lemma.** In a ring Henselian at `J`, if `f(a) = f'(a) ^ 2 * c` with `c ∈ J`, then
-`f` has a root `a + f'(a) * c * s` for some unit `s`. -/
+/-- *Newton's lemma.* In a ring Henselian at {lean}`J`, if $`f(a) = f'(a)^2 \cdot c` with
+$`c \in J`, then {lean}`f` has a root $`a + f'(a) \cdot c \cdot s` for some unit $`s`. -/
 theorem exists_isRoot_add_mul_of_eval_eq_mul {f : R[X]} {a c : R} (hc : c ∈ J)
     (hf : f.eval a = f.derivative.eval a ^ 2 * c) :
     ∃ s : R, IsUnit s ∧ f.IsRoot (a + f.derivative.eval a * c * s) := by

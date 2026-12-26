@@ -7,6 +7,8 @@ module
 
 public import TauCeti.RingTheory.GradedAlgebra.Koszul.Yoneda.Syzygy
 
+set_option doc.verso true
+
 /-!
 # The quadratic syzygy strand in degree-two Yoneda classes
 

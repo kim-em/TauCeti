@@ -10,17 +10,19 @@ public import TauCeti.FieldTheory.IntermediateField.FilteredColimit
 public import TauCeti.RingTheory.Huber.Normed
 import TauCeti.CategoryTheory.Limits.ConcreteCategory.Basic
 
+set_option doc.verso true
+
 /-!
 # Integer rings in algebraic extensions of ultrametric fields
 
-For an ultrametric field `L`, the plus ring of the Huber pair `(L, L°)` is the closed unit
-ball `powerBoundedSubring L`. An isometric field embedding restricts to these rings and
-reflects divisibility, so a congruence modulo a power of a pseudouniformiser can be tested
+For an ultrametric field $`L`, the plus ring of the Huber pair $`(L, L^{\circ})` is the closed unit
+ball $`\operatorname{powerBoundedSubring}(L)`. An isometric field embedding restricts to these rings
+and reflects divisibility, so a congruence modulo a power of a pseudouniformiser can be tested
 before or after the embedding.
 
-For an algebraic extension `L/K`, the integer rings of the finite intermediate fields have
-colimit `L°` in commutative rings. The diagram uses the same indexing category as
-`TauCeti.IntermediateField.finiteSubextensionDiagram`. If `L` sits densely in another
+For an algebraic extension $`L/K`, the integer rings of the finite intermediate fields have
+colimit $`L^{\circ}` in commutative rings. The diagram uses the same indexing category as
+{name}`TauCeti.IntermediateField.finiteSubextensionDiagram`. If $`L` sits densely in another
 ultrametric field, any finite family of integers there can be represented modulo any
 nonzero principal ideal at a single finite stage.
 -/
@@ -37,14 +39,14 @@ namespace TauCeti.IntermediateField
 
 variable (K L : Type*) [Field K] [NormedField L] [Algebra K L] [IsUltrametricDist L]
 
-/-- The integer rings of the finite subextensions of `L/K`, with inclusion maps. -/
+/-- The integer rings of the finite subextensions of $`L/K`, with inclusion maps. -/
 def finiteSubextensionPowerBoundedDiagram : FiniteSubextension K L ⥤ CommRingCat where
   obj E := .of (powerBoundedSubring E.val)
   map f := CommRingCat.ofHom
     ((_root_.IntermediateField.inclusion (leOfHom f)).toRingHom.powerBoundedRestrict
       (_root_.IntermediateField.isometry_inclusion (leOfHom f)))
 
-/-- The cocone of inclusions of the integer rings of finite subextensions into `L°`. -/
+/-- The cocone of inclusions of the integer rings of finite subextensions into $`L^{\circ}`. -/
 def finiteSubextensionPowerBoundedCocone : Cocone (finiteSubextensionPowerBoundedDiagram K L) where
   pt := .of (powerBoundedSubring L)
   ι.app E := CommRingCat.ofHom
@@ -146,7 +148,7 @@ def isColimitFiniteSubextensionPowerBoundedCocone [Algebra.IsAlgebraic K L] :
 
 variable {L} {M : Type*} [NormedField M] [IsUltrametricDist M]
 
-/-- In a field containing a dense algebraic extension of `K`, a finite family of integers can
+/-- In a field containing a dense algebraic extension of {lean}`K`, a finite family of integers can
 be lifted modulo any nonzero integer from a single finite subextension. -/
 theorem exists_finiteSubextension_dvd_sub [Algebra.IsAlgebraic K L] (f : L →+* M)
     (hf : Isometry f) (hd : DenseRange f) {ι : Type*} [Finite ι]

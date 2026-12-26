@@ -9,18 +9,20 @@ public import TauCeti.Algebra.Polynomial.Eval.Pi
 public import TauCeti.RingTheory.Henselian.Basic
 import Mathlib.Algebra.Group.Pi.Units
 
+set_option doc.verso true
+
 /-!
 # Products of henselian pairs
 
-A product of pairs `(Rᵢ, Iᵢ)` is henselian if and only if every factor is henselian.
-The ideal in the product is Mathlib's `Ideal.pi I`. The index set need not be finite,
-and may be empty. Thus the theorem applies both to finite disconnected bases and to
-infinite products without Noetherian or completeness assumptions.
+A product of pairs $`(R_i, I_i)` is henselian if and only if every factor is henselian. The ideal in
+the product is Mathlib's {name}`Ideal.pi` applied to $`I`. The index set need not be finite, and may
+be empty. Thus the theorem applies both to finite disconnected bases and to infinite products
+without Noetherian or completeness assumptions.
 
 The forward construction lifts a simple root coordinatewise. For the converse, a
-polynomial in one factor is extended to a polynomial in the product which is `X`
+polynomial in one factor is extended to a polynomial in the product which is $`X`
 in every other factor. This polynomial need not be monic, so the converse uses
-`HenselianRing.exists_isRoot`, the nonmonic form of Hensel's lemma.
+{name}`HenselianRing.exists_isRoot`, the nonmonic form of Hensel's lemma.
 
 ## References
 
@@ -62,7 +64,7 @@ instance henselianRing_pi [∀ i, HenselianRing (R i) (I i)] :
     simpa only [IsRoot, eval_map_evalRingHom, Pi.zero_apply] using hroot i
 
 /-- Each factor of a henselian product pair is henselian. This is not an instance,
-since the converse instance `henselianRing_pi` would create an instance-search loop. -/
+since the converse instance {name}`henselianRing_pi` would create an instance-search loop. -/
 theorem henselianRing_of_pi [HenselianRing (∀ i, R i) (pi I)] (i : ι) :
     HenselianRing (R i) (I i) := by
   classical

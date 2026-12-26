@@ -6,26 +6,33 @@ Authors: The Tau Ceti contributors
 module
 
 public import Mathlib.RingTheory.HahnSeries.Basic
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
-# Support, range and composition of `HahnSeries.embDomain`
+# Support, range and composition of {name}`HahnSeries.embDomain`
 
-Extending the domain of a Hahn series along an order embedding `f : Γ ↪o Γ'` moves each
-coefficient from `g` to `f g`. Mathlib records that the support of `embDomain f x` is contained in
-the image of the support of `x`. This file records that it is equal to that image, that a Hahn
-series on `Γ'` lies in the range of `embDomain f` exactly when its support lies in the range of
-`f`, and that extending along two embeddings in turn is extending along their composite.
+Extending the domain of a Hahn series along an order embedding
+$`f : \Gamma \hookrightarrow o \Gamma'` moves each coefficient from $`g` to $`f(g)`. Mathlib records
+that the support of $`\operatorname{embDomain}(f, x)` is contained in the image of the support of
+$`x`. This file records that it is equal to that image, that a Hahn series on $`\Gamma'` lies in the
+range of $`\operatorname{embDomain}(f)` exactly when its support lies in the range of $`f`, and that
+extending along two embeddings in turn is extending along their composite.
 
-These are the facts used to identify the image of a Laurent series under a change of exponent
-group, such as `X ↦ X ^ d` on `ℤ`, or `ℤ → ℚ, k ↦ k / n` into rational exponents. The range
-characterization has the shape of the `HahnSeries.mem_range_embDomain_iff` proposed for Mathlib in
-mathlib4 PR #42313.
+These are the facts used to identify the image of a Laurent series under a change of exponent group,
+such as $`X \mapsto X^d` on $`\mathbb{Z}`, or $`\mathbb{Z} \to \mathbb{Q}, k \mapsto k / n` into
+rational exponents. The range characterization has the shape of the
+{forward}`HahnSeries.mem_range_embDomain_iff` proposed for Mathlib in mathlib4 PR #42313.
 
 ## Main results
 
-* `HahnSeries.support_embDomain`: `(embDomain f x).support = f '' x.support`.
-* `HahnSeries.mem_range_embDomain_iff`: `x ∈ Set.range (embDomain f) ↔ x.support ⊆ Set.range f`.
-* `HahnSeries.embDomain_embDomain`: `embDomain g (embDomain f x) = embDomain (f.trans g) x`.
+* {forward}`HahnSeries.support_embDomain`:
+  $`\operatorname{support}(\operatorname{embDomain}(f, x)) = f(\operatorname{support}(x))`.
+* {forward}`HahnSeries.mem_range_embDomain_iff`:
+  $`x \in \operatorname{range}(\operatorname{embDomain}(f)) \iff \operatorname{support}(x) \subseteq \operatorname{range}(f)`.
+* {forward}`HahnSeries.embDomain_embDomain`:
+  $`\operatorname{embDomain}(g, \operatorname{embDomain}(f, x)) = \operatorname{embDomain}(g \circ f, x)`.
 -/
 
 public section
@@ -34,7 +41,7 @@ namespace HahnSeries
 
 variable {Γ Γ' Γ'' R : Type*} [PartialOrder Γ] [PartialOrder Γ'] [PartialOrder Γ''] [Zero R]
 
-/-- The support of `embDomain f x` is the image of the support of `x`. -/
+/-- The support of {lean}`embDomain f x` is the image of the support of {lean}`x`. -/
 @[simp]
 theorem support_embDomain (f : Γ ↪o Γ') (x : HahnSeries Γ R) :
     (embDomain f x).support = f '' x.support := by
@@ -42,8 +49,8 @@ theorem support_embDomain (f : Γ ↪o Γ') (x : HahnSeries Γ R) :
   rintro _ ⟨g, hg, rfl⟩
   simpa using hg
 
-/-- A Hahn series lies in the range of `embDomain f` exactly when its support lies in the range
-of `f`. -/
+/-- A Hahn series lies in the range of $`\operatorname{embDomain}(f)` exactly when its support lies
+in the range of {lean}`f`. -/
 theorem mem_range_embDomain_iff {f : Γ ↪o Γ'} {x : HahnSeries Γ' R} :
     x ∈ Set.range (embDomain f) ↔ x.support ⊆ Set.range f := by
   refine ⟨?_, fun hx ↦ ?_⟩
@@ -64,7 +71,8 @@ theorem mem_range_embDomain_iff {f : Γ ↪o Γ'} {x : HahnSeries Γ' R} :
     by_contra h
     exact hb (hx (Ne.symm h))
 
-/-- Extending the domain along `f` and then along `g` is extending it along `f.trans g`. -/
+/-- Extending the domain along {lean}`f` and then along {lean}`g` is extending it along
+{lean}`f.trans g`. -/
 theorem embDomain_embDomain (f : Γ ↪o Γ') (g : Γ' ↪o Γ'') (x : HahnSeries Γ R) :
     embDomain g (embDomain f x) = embDomain (f.trans g) x := by
   ext c

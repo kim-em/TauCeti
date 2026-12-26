@@ -8,6 +8,8 @@ module
 public import Mathlib.Algebra.Category.CommAlgCat.FiniteType
 public import TauCeti.RingTheory.Henselization.Neighbourhood
 
+set_option doc.verso true
+
 /-!
 # A small model for étale neighbourhoods
 
@@ -15,10 +17,11 @@ The category of étale neighbourhoods of a ring and ideal is essentially small. 
 forming its filtered colimit in the category of algebras when constructing the henselization of
 the pair.
 
-The small model is not built here: it comes from Mathlib's category `FGAlgCat` of finite-type
-algebras and its essential-smallness instance in `Mathlib.Algebra.Category.CommAlgCat.FiniteType`.
-Étale algebras are finitely presented, hence of finite type, so the neighbourhoods embed fully
-faithfully into `FGAlgCat`, and essential smallness transfers along this embedding.
+The small model is not built here: it comes from Mathlib's category {name}`FGAlgCat` of finite-type
+algebras and its essential-smallness instance in
+{module}`Mathlib.Algebra.Category.CommAlgCat.FiniteType`. Étale algebras are finitely presented,
+hence of finite type, so the neighbourhoods embed fully faithfully into {name}`FGAlgCat`, and
+essential smallness transfers along this embedding.
 -/
 
 public section
@@ -31,7 +34,7 @@ namespace TauCeti.Henselization
 
 variable {R : Type u} [CommRing R]
 
-/-- The category of étale neighbourhoods of `(R, I)` is essentially small. -/
+/-- The category of étale neighbourhoods of $`(R, I)` is essentially small. -/
 theorem neighbourhood_essentiallySmall (I : Ideal R) :
     EssentiallySmall.{u} (Neighbourhood.{u, v} I) := by
   apply essentiallySmall_of_fully_faithful

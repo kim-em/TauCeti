@@ -11,6 +11,9 @@ import TauCeti.Algebra.Category.CommAlgCat.Basic
 import TauCeti.CategoryTheory.Yoneda
 import TauCeti.LinearAlgebra.BilinearForm.SymplecticBasis.Swap
 import TauCeti.LinearAlgebra.SymplecticGroup
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Coordinate algebras of isotropic charts
@@ -22,24 +25,24 @@ objects identifies the quotient with that polynomial algebra.
 
 ## Main results
 
-* `Module.Grassmannian.isotropicChartQuotientCorepresentableBy` identifies the quotient with
-  a coordinate algebra of the isotropic chart.
-* `Module.Grassmannian.isotropicChartQuotientEquivMvPolynomial` presents a standard chart as
-  a polynomial algebra over the base.
-* `Module.Grassmannian.isotropicChartQuotientEquivMvPolynomial_homEquiv` identifies the
+* {forward}`Module.Grassmannian.isotropicChartQuotientCorepresentableBy` identifies the quotient
+  with a coordinate algebra of the isotropic chart.
+* {forward}`Module.Grassmannian.isotropicChartQuotientEquivMvPolynomial` presents a standard chart
+  as a polynomial algebra over the base.
+* {forward}`Module.Grassmannian.isotropicChartQuotientEquivMvPolynomial_homEquiv` identifies the
   isotropic points classified by the polynomial and quotient presentations.
-* `Module.Grassmannian.piecewiseLagrangianChartQuotientEquivMvPolynomial` specializes to
+* {forward}`Module.Grassmannian.piecewiseLagrangianChartQuotientEquivMvPolynomial` specializes to
   arbitrary choices of one vector in each symplectic pair.
-* `Module.Grassmannian.piecewiseLagrangianChartQuotientEquivMvPolynomial_symm_X` sends the
+* {forward}`Module.Grassmannian.piecewiseLagrangianChartQuotientEquivMvPolynomial_symm_X` sends the
   variable for an unordered pair to the corresponding signed entry of the universal matrix.
 
 ## References
 
-* B. Lawrence and A. Venkatesh, *Diophantine problems and p-adic period mappings*, Invent. Math.
+* B. Lawrence and A. Venkatesh, _Diophantine problems and p-adic period mappings_, Invent. Math.
   (2020), §6, proofs of Lemmas 6.2 and 6.4 (dimension and explicit Lagrangian subspaces).
 * B. van Geemen and A. Marrani, *Lagrangian Grassmannians and Spinor Varieties in Characteristic
   Two*, SIGMA 15 (2019), 064, §4.2 (symmetric-matrix coordinates over a field).
-* J. S. Milne, *Algebraic Groups* (2017), 2.10(c) (symplectic forms and their standard bases).
+* J. S. Milne, _Algebraic Groups_ (2017), 2.10(c) (symplectic forms and their standard bases).
 -/
 
 public section
@@ -53,7 +56,7 @@ namespace Module.Grassmannian
 variable {R : Type u} [CommRing R] {M : Type v} [AddCommGroup M] [Module R M] {k : ℕ}
   (ω : LinearMap.BilinForm R M) (x : Fin k → M)
 
-/-- The ideal cutting out the isotropic locus inside the chart at `x`, obtained by evaluating
+/-- The ideal cutting out the isotropic locus inside the chart at {lean}`x`, obtained by evaluating
 the form at the universal point of the chart. -/
 noncomputable def isotropicChartIdeal : Ideal (ChartAlgebra R x) :=
   (chartHomEquiv R x _ (AlgHom.id R _)).val.isotropicLocus ω
@@ -74,8 +77,8 @@ theorem map_isotropicChartIdeal {A : Type max u v} [CommRing A] [Algebra R A]
   rw [AlgHom.comp_id] at h
   rw [h, isotropicLocus_map, isotropicChartIdeal_def]
 
-/-- The isotropic points of the chart at `x` over `A` correspond to algebra homomorphisms
-out of the chart algebra modulo the isotropy equations. -/
+/-- The isotropic points of the chart at {lean}`x` over {lean}`A` correspond to algebra
+homomorphisms out of the chart algebra modulo the isotropy equations. -/
 noncomputable def isotropicChartQuotientHomEquiv (A : Type max u v) [CommRing A] [Algebra R A] :
     (ChartAlgebra R x ⧸ isotropicChartIdeal ω x →ₐ[R] A) ≃
       {N : chart A (fun i ↦ (1 : A) ⊗ₜ[R] x i) // N.val.isotropicLocus ω = ⊥} where
@@ -117,7 +120,7 @@ theorem isotropicChartQuotientHomEquiv_symm_apply_mk {A : Type max u v} [CommRin
   rfl
 
 /-- The quotient by the isotropy equations corepresents the isotropic chart subfunctor
-for any family of vectors `x`. -/
+for any family of vectors {lean}`x`. -/
 noncomputable def isotropicChartQuotientCorepresentableBy :
     (isotropicChartFunctor.{u, v, max u v} R ω x).toFunctor.CorepresentableBy
       (CommAlgCat.of R (ChartAlgebra R x ⧸ isotropicChartIdeal ω x)) where
@@ -260,9 +263,9 @@ private theorem lagrangianChartBasis_vectors (b : Basis (Fin k ⊕ Fin k) R M) :
   simp [lagrangianChartBasis, lagrangianIndex]
 
 variable {ω} in
-/-- **Lagrangian chart algebra.** In quotient rank half the symplectic rank, the free
+/-- *Lagrangian chart algebra.* In quotient rank half the symplectic rank, the free
 block disappears. There is one coordinate per unordered pair, including the diagonal.
-No assumption on `2` is needed. -/
+No assumption on $`2` is needed. -/
 noncomputable def lagrangianChartQuotientEquivMvPolynomial
     (b : Basis (Fin k ⊕ Fin k) R M) (hb : ω.toMatrix b = Matrix.J (Fin k) R) :
     (ChartAlgebra R (b ∘ Sum.inr) ⧸ isotropicChartIdeal ω (b ∘ Sum.inr)) ≃ₐ[R]
@@ -274,9 +277,10 @@ noncomputable def lagrangianChartQuotientEquivMvPolynomial
 
 variable {ω} (b : Basis (Fin k ⊕ Fin k) R M) (hb : ω.toMatrix b = Matrix.J (Fin k) R)
 
-/-- The `(i, j)` entry of the normalized universal quotient map is `MvPolynomial.X s(i, j)`.
-The corresponding coefficient in the graph vectors of `chartGraphVector` is
-`-MvPolynomial.X s(i, j)`. -/
+/-- The $`(i, j)` entry of the normalized universal quotient map is
+{lean}`(MvPolynomial.X s(i, j) : MvPolynomial (Sym2 (Fin k)) R)`. The corresponding coefficient in
+the graph vectors of {name}`chartGraphVector` is
+{lean}`(-MvPolynomial.X s(i, j) : MvPolynomial (Sym2 (Fin k)) R)`. -/
 @[simp]
 theorem lagrangianChartQuotientEquivMvPolynomial_apply_mk_universalLinearMap (i j : Fin k) :
     lagrangianChartQuotientEquivMvPolynomial b hb

@@ -7,15 +7,18 @@ module
 
 public import TauCeti.RingTheory.FormalGroup.TopNilpotentPoint.Basic
 public import TauCeti.Topology.Algebra.Nonarchimedean.AdicTopology.Basic
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Points of the multiplicative formal group
 
-Using `FormalGroup.TopNilpotentPoint.val_add_eq_eval₂`, evaluation gives the law
-`x + y + xy` on topologically nilpotent coordinates.
-For the `I`-adic topology, `FormalGroup.TopNilpotentPoint.multiplicativeFormalGroupPointEquiv`
-identifies this law with multiplication of the units congruent to `1` modulo `I.radical`,
-using `IsAdic.isTopologicallyNilpotent_sub_one_iff`.
+Using {name}`FormalGroup.TopNilpotentPoint.val_add_eq_eval₂`, evaluation gives the law $`x + y + xy`
+on topologically nilpotent coordinates. For the $`I`-adic topology,
+{forward}`FormalGroup.TopNilpotentPoint.multiplicativeFormalGroupPointEquiv` identifies this law
+with multiplication of the units congruent to $`1` modulo {name}`Ideal.radical` of $`I`, using
+{name}`IsAdic.isTopologicallyNilpotent_sub_one_iff`.
 -/
 
 public section
@@ -26,7 +29,7 @@ variable {R A : Type*} [CommRing R] [CommRing A] [Algebra R A]
   [UniformSpace A] [IsUniformAddGroup A] [CompleteSpace A] [T2Space A]
   [IsTopologicalRing A] [IsLinearTopology A A]
 
-/-- Evaluating the multiplicative formal group law gives `x + y + xy`. -/
+/-- Evaluating the multiplicative formal group law gives $`x + y + xy`. -/
 @[simp]
 theorem val_add_𝔾ₘ (x y : (𝔾ₘ (R := R)).TopNilpotentPoint A) :
     (x + y).val = x.val + y.val + x.val * y.val := by
@@ -38,8 +41,8 @@ theorem val_add_𝔾ₘ (x y : (𝔾ₘ (R := R)).TopNilpotentPoint A) :
   simp only [map_add, map_mul, MvPowerSeries.coe_eval₂Hom, MvPowerSeries.eval₂_X,
     Matrix.cons_val_zero, Matrix.cons_val_one, Matrix.cons_val_fin_one]
 
-/-- With the `I`-adic topology, translation by `1` identifies multiplicative formal group
-points with the kernel of reduction on units modulo `I.radical`. -/
+/-- With the {lean}`I`-adic topology, translation by $`1` identifies multiplicative formal group
+points with the kernel of reduction on units modulo {lean}`I.radical`. -/
 noncomputable def multiplicativeFormalGroupPointEquiv {I : Ideal A} (hI : IsAdic I) :
     Multiplicative ((𝔾ₘ (R := R)).TopNilpotentPoint A) ≃*
       (Units.map (Ideal.Quotient.mk I.radical : A →* A ⧸ I.radical)).ker :=
@@ -69,15 +72,15 @@ noncomputable def multiplicativeFormalGroupPointEquiv {I : Ideal A} (hI : IsAdic
       ((hf _).trans (add_sub_cancel 1 (u.val : A))))
     map_mul' := f.map_mul }
 
-/-- The unit corresponding to a multiplicative formal group point `x` has value `1 + x`,
-by definition of `multiplicativeFormalGroupPointEquiv`. -/
+/-- The unit corresponding to a multiplicative formal group point {lean}`x` has value $`1 + x`,
+by definition of {name}`multiplicativeFormalGroupPointEquiv`. -/
 @[simp]
 theorem multiplicativeFormalGroupPointEquiv_apply_coe {I : Ideal A} (hI : IsAdic I)
     (x : Multiplicative ((𝔾ₘ (R := R)).TopNilpotentPoint A)) :
     ((multiplicativeFormalGroupPointEquiv hI x).val : A) = 1 + x.toAdd.val := by rfl
 
-/-- The point corresponding to a principal unit `u` has coordinate `u - 1`,
-by definition of the inverse of `multiplicativeFormalGroupPointEquiv`. -/
+/-- The point corresponding to a principal unit {lean}`u` has coordinate $`u - 1`,
+by definition of the inverse of {name}`multiplicativeFormalGroupPointEquiv`. -/
 @[simp]
 theorem multiplicativeFormalGroupPointEquiv_symm_apply_val {I : Ideal A} (hI : IsAdic I)
     (u : (Units.map (Ideal.Quotient.mk I.radical : A →* A ⧸ I.radical)).ker) :

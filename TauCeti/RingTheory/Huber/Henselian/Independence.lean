@@ -15,58 +15,67 @@ import TauCeti.RingTheory.Henselian.UniversalHomeomorphism
 import TauCeti.RingTheory.Huber.OpenIdeal
 import TauCeti.RingTheory.Huber.RingOfDefinition
 import TauCeti.Topology.Algebra.TopologicallyNilpotent.Basic
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Henselian data of a nonarchimedean ring
 
-Let `A` be a nonarchimedean commutative topological ring, `A°` its power-bounded subring and
-`A°° ⊆ A°` the ideal of topologically nilpotent elements. Huber calls a pair `(B, I)` with `B ⊆ A°`
-an open subring and `I` an open ideal of `B` contained in `A°°` a henselian datum of `A`. Whether
-`(B, I)` is a henselian pair does not depend on the datum: it holds exactly when `(A°, A°°)` is a
-henselian pair, that is, when `A` is henselian (`TauCeti.Huber.IsHenselian`). Hence one henselian
-datum is a henselian pair if and only if all of them are.
+Let $`A` be a nonarchimedean commutative topological ring, $`A^\circ` its power-bounded subring and
+$`A^{\circ\circ} \subseteq A^\circ` the ideal of topologically nilpotent elements. Huber calls a
+pair $`(B, I)` with $`B \subseteq A^\circ` an open subring and $`I` an open ideal of $`B` contained
+in $`A^{\circ\circ}` a henselian datum of $`A`. Whether $`(B, I)` is a henselian pair does not
+depend on the datum: it holds exactly when $`(A^\circ, A^{\circ\circ})` is a henselian pair, that
+is, when $`A` is henselian ({name}`TauCeti.Huber.IsHenselian`). Hence one henselian datum is a
+henselian pair if and only if all of them are.
 
-Consequently a henselian ring has henselian data in a strong sense: every open subring `B ⊆ A°` is
-henselian along every ideal of topologically nilpotent elements, open or not, since henselian
-pairs pass to smaller ideals. This applies to rings of integral elements `A⁺` and to rings of
-definition. Conversely `A` is henselian as soon as one ring of definition is henselian along its
-ideal of definition, which for a Tate ring means that `(A₀, ϖ A₀)` is a henselian pair.
+Consequently a henselian ring has henselian data in a strong sense: every open subring
+$`B \subseteq A^\circ` is henselian along every ideal of topologically nilpotent elements, open or
+not, since henselian pairs pass to smaller ideals. This applies to rings of integral elements $`A^+`
+and to rings of definition. Conversely $`A` is henselian as soon as one ring of definition is
+henselian along its ideal of definition, which for a Tate ring means that $`(A_0, \varpi A_0)` is a
+henselian pair.
 
-The comparison runs in three steps. First, the radical of `I` is `B ∩ A°°`, and henselianity
-depends only on the radical. Second, every topologically nilpotent element has all large powers in
-the open subring `B`. So `B → B + A°°` is integral and injective, and two maps from `B + A°°` to a
-field that agree on `B` are equal; hence it induces a universal homeomorphism of spectra, along
-which henselian pairs descend. Third, `A°°` is an ideal of both `B + A°°` and `A°`, and a
-henselian pair depends only on its ideal as a non-unital ring. No completeness, noetherian or Tate
-hypothesis is used, and `A°` may be unbounded.
+The comparison runs in three steps. First, the radical of $`I` is $`B \cap A^{\circ\circ}`, and
+henselianity depends only on the radical. Second, every topologically nilpotent element has all
+large powers in the open subring $`B`. So $`B \to B + A^{\circ\circ}` is integral and injective, and
+two maps from $`B + A^{\circ\circ}` to a field that agree on $`B` are equal; hence it induces a
+universal homeomorphism of spectra, along which henselian pairs descend. Third, $`A^{\circ\circ}` is
+an ideal of both $`B + A^{\circ\circ}` and $`A^\circ`, and a henselian pair depends only on its
+ideal as a non-unital ring. No completeness, noetherian or Tate hypothesis is used, and $`A^\circ`
+may be unbounded.
 
-For a Huber ring `A`, the open radical ideals of `B` are exactly those containing `B ∩ A°°`
-(`TauCeti.Huber.isOpen_iff_setOf_isTopologicallyNilpotent_coe_subset_of_isRadical`). Consequently
-`Spec B` is henselian along the closed set of its open prime ideals exactly when `A` is
-henselian. These are the four equivalent conditions with which Huber opens §3.1.
+For a Huber ring $`A`, the open radical ideals of $`B` are exactly those containing
+$`B \cap A^{\circ\circ}`
+({name}`TauCeti.Huber.isOpen_iff_setOf_isTopologicallyNilpotent_coe_subset_of_isRadical`).
+Consequently $`\operatorname{Spec} B` is henselian along the closed set of its open prime ideals
+exactly when $`A` is henselian. These are the four equivalent conditions with which Huber opens
+§3.1.
 
 ## Main results
 
-* `TauCeti.Huber.radical_eq_comap_topologicallyNilpotentIdeal`: the radical of an open ideal
-  `I ⊆ A°°` of a subring `B ⊆ A°` is `B ∩ A°°`.
-* `TauCeti.Huber.henselianRing_comap_topologicallyNilpotentIdeal_iff`: for an open subring
-  `B ⊆ A°`, `(B, B ∩ A°°)` is henselian if and only if `A` is.
-* `TauCeti.Huber.henselianRing_iff_isHenselian`: a henselian datum `(B, I)` is a henselian pair if
-  and only if `A` is henselian.
-* `TauCeti.Huber.henselianRing_of_isOpen_subring`: if `A` is henselian, every open subring of `A°`
-  is henselian along every ideal of topologically nilpotent elements.
-* `TauCeti.Huber.PairOfDefinition.henselianRing_iff_isHenselian`: `A` is henselian if and only if
-  a ring of definition is henselian along its ideal of definition.
-* `TauCeti.Huber.henselianRing_span_singleton_iff_isHenselian`: for an open bounded subring `A₀`
-  containing a pseudouniformizer `ϖ`, `A` is henselian if and only if `(A₀, ϖ A₀)` is a henselian
-  pair.
-* `TauCeti.Huber.henselianRing_iff_of_forall_isPrime`: `B` is henselian along any ideal cutting
-  out its open prime ideals if and only if `A` is henselian.
+* {forward}`TauCeti.Huber.radical_eq_comap_topologicallyNilpotentIdeal`: the radical of an open
+  ideal $`I \subseteq A^{\circ\circ}` of a subring $`B \subseteq A^\circ` is
+  $`B \cap A^{\circ\circ}`.
+* {forward}`TauCeti.Huber.henselianRing_comap_topologicallyNilpotentIdeal_iff`: for an open subring
+  $`B \subseteq A^\circ`, $`(B, B \cap A^{\circ\circ})` is henselian if and only if $`A` is.
+* {forward}`TauCeti.Huber.henselianRing_iff_isHenselian`: a henselian datum $`(B, I)` is a henselian
+  pair if and only if $`A` is henselian.
+* {forward}`TauCeti.Huber.henselianRing_of_isOpen_subring`: if $`A` is henselian, every open subring
+  of $`A^\circ` is henselian along every ideal of topologically nilpotent elements.
+* {forward}`TauCeti.Huber.PairOfDefinition.henselianRing_iff_isHenselian`: $`A` is henselian if and
+  only if a ring of definition is henselian along its ideal of definition.
+* {forward}`TauCeti.Huber.henselianRing_span_singleton_iff_isHenselian`: for an open bounded subring
+  $`A_0` containing a pseudouniformizer $`\varpi`, $`A` is henselian if and only if
+  $`(A_0, \varpi A_0)` is a henselian pair.
+* {forward}`TauCeti.Huber.henselianRing_iff_of_forall_isPrime`: $`B` is henselian along any ideal
+  cutting out its open prime ideals if and only if $`A` is henselian.
 
 ## References
 
-* R. Huber, *Étale cohomology of rigid analytic varieties and adic spaces*, §3.1, opening, p. 163.
-* B. Bhatt, *Lecture notes for a class on perfectoid spaces*, Lemma 7.2.3 and its proof.
+* R. Huber, _Étale cohomology of rigid analytic varieties and adic spaces_, §3.1, opening, p. 163.
+* B. Bhatt, _Lecture notes for a class on perfectoid spaces_, Lemma 7.2.3 and its proof.
 * Stacks Project, Tag 0DYD, henselian pairs and smaller ideals.
 * Stacks Project, Tag 09XK, henselian pairs and universal homeomorphisms.
 -/
@@ -79,9 +88,9 @@ namespace TauCeti.Huber
 
 variable {A : Type*} [CommRing A] [TopologicalSpace A] [NonarchimedeanRing A]
 
-/-- The radical of an open ideal `I` of a subring `B ⊆ A°` consisting of topologically nilpotent
-elements is the ideal `B ∩ A°°` of elements of `B` that are topologically nilpotent. Here `B`
-carries the subspace topology and need not be open. -/
+/-- The radical of an open ideal {lean}`I` of a subring $`B \subseteq A^\circ` consisting of
+topologically nilpotent elements is the ideal $`B \cap A^{\circ\circ}` of elements of {lean}`B` that
+are topologically nilpotent. Here {lean}`B` carries the subspace topology and need not be open. -/
 theorem radical_eq_comap_topologicallyNilpotentIdeal {B : Subring A}
     (hle : B ≤ powerBoundedSubring A) {I : Ideal B} (hIo : IsOpen (I : Set B))
     (hI : ∀ x ∈ I, IsTopologicallyNilpotent (x : A)) :
@@ -99,14 +108,14 @@ theorem radical_eq_comap_topologicallyNilpotentIdeal {B : Subring A}
     have hx' : IsTopologicallyNilpotent x := isTopologicallyNilpotent_mk x.property hx
     exact hx'.exists_pow_mem_of_mem_nhds (hIo.mem_nhds I.zero_mem)
 
-/-! ### The subring `B + A°°` -/
+/-! ### The subring $`B + A^{\circ\circ}` -/
 
 section AddTopologicallyNilpotent
 
 variable {B : Subring A}
 
-/-- The subring `B + A°°` of `A`, for a subring `B ⊆ A°`: the elements differing from an element
-of `B` by a topologically nilpotent element. -/
+/-- The subring $`B + A^{\circ\circ}` of {lean}`A`, for a subring $`B \subseteq A^\circ`: the
+elements differing from an element of {lean}`B` by a topologically nilpotent element. -/
 private def addTopologicallyNilpotent (hle : B ≤ powerBoundedSubring A) : Subring A where
   carrier := {a | ∃ b ∈ B, IsTopologicallyNilpotent (a - b)}
   mul_mem' := by
@@ -146,8 +155,8 @@ private theorem mem_addTopologicallyNilpotent (hle : B ≤ powerBoundedSubring A
     a ∈ addTopologicallyNilpotent hle :=
   ⟨0, B.zero_mem, by simpa using ha⟩
 
-/-- Every element of `B + A°°` is the sum of an element of `B` and a topologically nilpotent
-element of `B + A°°`. -/
+/-- Every element of $`B + A^{\circ\circ}` is the sum of an element of {lean}`B` and a topologically
+nilpotent element of $`B + A^{\circ\circ}`. -/
 private theorem exists_eq_inclusion_add (hle : B ≤ powerBoundedSubring A)
     (s : addTopologicallyNilpotent hle) : ∃ b : B, ∃ t : addTopologicallyNilpotent hle,
       IsTopologicallyNilpotent (t : A) ∧
@@ -155,8 +164,8 @@ private theorem exists_eq_inclusion_add (hle : B ≤ powerBoundedSubring A)
   obtain ⟨b, hb, hs⟩ := s.property
   exact ⟨⟨b, hb⟩, ⟨_, mem_addTopologicallyNilpotent hle hs⟩, hs, Subtype.ext (by simp)⟩
 
-/-- If `B` is open, all large powers of a topologically nilpotent element of `B + A°°` lie in
-`B`. -/
+/-- If {lean}`B` is open, all large powers of a topologically nilpotent element of
+$`B + A^{\circ\circ}` lie in {lean}`B`. -/
 private theorem exists_forall_pow_eq_inclusion (hB : IsOpen (B : Set A))
     (hle : B ≤ powerBoundedSubring A) {t : addTopologicallyNilpotent hle}
     (ht : IsTopologicallyNilpotent (t : A)) :
@@ -164,8 +173,9 @@ private theorem exists_forall_pow_eq_inclusion (hB : IsOpen (B : Set A))
   obtain ⟨N, hN⟩ := (ht.eventually_mem (hB.mem_nhds B.zero_mem)).exists_forall_of_atTop
   exact ⟨N, fun n hn ↦ ⟨⟨_, hN n hn⟩, Subtype.ext (by simp)⟩⟩
 
-/-- If `B` is open, the inclusion `B → B + A°°` induces a universal homeomorphism of prime
-spectra: it is integral and injective, and two maps to a field agreeing on `B` agree. -/
+/-- If {lean}`B` is open, the inclusion $`B \to B + A^{\circ\circ}` induces a universal
+homeomorphism of prime spectra: it is integral and injective, and two maps to a field agreeing on
+{lean}`B` agree. -/
 private theorem isUniversalHomeomorphism_inclusion (hB : IsOpen (B : Set A))
     (hle : B ≤ powerBoundedSubring A) : IsUniversalHomeomorphism
       (Spec.map (CommRingCat.ofHom (Subring.inclusion (le_addTopologicallyNilpotent hle)))) := by
@@ -193,9 +203,9 @@ private theorem isUniversalHomeomorphism_inclusion (hB : IsOpen (B : Set A))
 
 end AddTopologicallyNilpotent
 
-/-- **Independence of the henselian datum.** For an open subring `B` of the power-bounded
-elements, the pair `(B, B ∩ A°°)` is henselian if and only if `A` is henselian, that is, if and
-only if `(A°, A°°)` is a henselian pair. -/
+/-- *Independence of the henselian datum.* For an open subring {lean}`B` of the power-bounded
+elements, the pair $`(B, B \cap A^{\circ\circ})` is henselian if and only if {lean}`A` is henselian,
+that is, if and only if $`(A^\circ, A^{\circ\circ})` is a henselian pair. -/
 theorem henselianRing_comap_topologicallyNilpotentIdeal_iff {B : Subring A}
     (hB : IsOpen (B : Set A)) (hle : B ≤ powerBoundedSubring A) :
     HenselianRing B ((topologicallyNilpotentIdeal A).comap (Subring.inclusion hle)) ↔
@@ -231,9 +241,10 @@ theorem henselianRing_comap_topologicallyNilpotentIdeal_iff {B : Subring A}
   have hy' : IsTopologicallyNilpotent (y : A) := by simpa using hy
   exact ⟨⟨y, mem_addTopologicallyNilpotent hle hy'⟩, by simpa [J] using hy', rfl⟩
 
-/-- **Henselian data.** Let `B ⊆ A°` be an open subring and `I` an open ideal of `B` consisting of
-topologically nilpotent elements. Then `(B, I)` is a henselian pair if and only if `A` is
-henselian. In particular one such datum is a henselian pair if and only if all of them are. -/
+/-- *Henselian data.* Let $`B \subseteq A^\circ` be an open subring and {lean}`I` an open ideal of
+{lean}`B` consisting of topologically nilpotent elements. Then $`(B, I)` is a henselian pair if and
+only if {lean}`A` is henselian. In particular one such datum is a henselian pair if and only if all
+of them are. -/
 theorem henselianRing_iff_isHenselian {B : Subring A}
     (hB : IsOpen (B : Set A)) (hle : B ≤ powerBoundedSubring A) {I : Ideal B}
     (hIo : IsOpen (I : Set B)) (hI : ∀ x ∈ I, IsTopologicallyNilpotent (x : A)) :
@@ -243,9 +254,9 @@ theorem henselianRing_iff_isHenselian {B : Subring A}
 
 /-! ### Henselian data of a henselian ring -/
 
-/-- **Henselian rings have henselian data.** If `A` is henselian, then every open subring
-`B ⊆ A°` is henselian along every ideal whose elements are topologically nilpotent in `A`. The
-ideal need not be open. -/
+/-- *Henselian rings have henselian data.* If {lean}`A` is henselian, then every open subring
+$`B \subseteq A^\circ` is henselian along every ideal whose elements are topologically nilpotent in
+{lean}`A`. The ideal need not be open. -/
 theorem henselianRing_of_isOpen_subring [IsHenselian A] {B : Subring A}
     (hB : IsOpen (B : Set A)) (hle : B ≤ powerBoundedSubring A) {I : Ideal B}
     (hI : ∀ x ∈ I, IsTopologicallyNilpotent (x : A)) : HenselianRing B I :=
@@ -264,18 +275,18 @@ theorem henselianRing_span_singleton_of_isOpen_subring [IsHenselian A] {B : Subr
   obtain ⟨c, rfl⟩ := Ideal.mem_span_singleton'.mp hx
   exact (mem_powerBoundedSubring.mp (hle c.property)).isTopologicallyNilpotent_mul hϖ
 
-/-- A ring of integral elements `A⁺` of a henselian ring is henselian along every ideal whose
-elements are topologically nilpotent in the ambient ring, for instance `A⁺ ∩ A°°`. The ring of
-integral elements plays no role in whether a Huber pair `(A, A⁺)` is henselian. -/
+/-- A ring of integral elements $`A^+` of a henselian ring is henselian along every ideal whose
+elements are topologically nilpotent in the ambient ring, for instance $`A^+ \cap A^{\circ\circ}`.
+The ring of integral elements plays no role in whether a Huber pair $`(A, A^+)` is henselian. -/
 theorem IsRingOfIntegralElements.henselianRing [IsHenselian A] {Aplus : Subring A}
     (h : IsRingOfIntegralElements Aplus) {I : Ideal Aplus}
     (hI : ∀ x ∈ I, IsTopologicallyNilpotent (x : A)) :
     HenselianRing Aplus I :=
   henselianRing_of_isOpen_subring h.isOpen h.le_powerBoundedSubring hI
 
-/-- **Henselianity via a pair of definition.** A ring `A` is henselian exactly when a ring of
-definition `A₀` is henselian along its ideal of definition `J`. Henselianity only sees the radical
-`√J = A₀ ∩ A°°`. -/
+/-- *Henselianity via a pair of definition.* A ring {lean}`A` is henselian exactly when a ring of
+definition $`A_0` is henselian along its ideal of definition $`J`. Henselianity only sees the
+radical $`\sqrt{J} = A_0 \cap A^{\circ\circ}`. -/
 theorem PairOfDefinition.henselianRing_iff_isHenselian (P : PairOfDefinition A) :
     HenselianRing P.ringOfDefinition P.idealOfDefinition ↔ IsHenselian A := by
   have hrad : P.idealOfDefinition.radical =
@@ -285,8 +296,9 @@ theorem PairOfDefinition.henselianRing_iff_isHenselian (P : PairOfDefinition A) 
   rw [← Ideal.henselianRing_radical_iff, hrad,
     henselianRing_comap_topologicallyNilpotentIdeal_iff P.isOpen_ringOfDefinition]
 
-/-- **The Tate case.** Let `A₀` be an open bounded subring of `A` containing a pseudouniformizer
-`ϖ`. Then `A` is henselian exactly when `(A₀, ϖ A₀)` is a henselian pair. -/
+/-- *The Tate case.* Let {lean}`A₀` be an open bounded subring of {lean}`A` containing a
+pseudouniformizer {lean}`ϖ`. Then {lean}`A` is henselian exactly when $`(A_0, \varpi A_0)` is a
+henselian pair. -/
 theorem henselianRing_span_singleton_iff_isHenselian {A₀ : Subring A}
     (hA₀ : IsOpen (A₀ : Set A)) (hb : IsBounded (A₀ : Set A)) {ϖ : A}
     (hϖ : IsPseudoUniformizer ϖ) (hϖA₀ : ϖ ∈ A₀) :
@@ -306,9 +318,9 @@ section IsHuberRing
 
 variable [IsHuberRing A]
 
-/-- **Henselian along the open primes.** Let `B ⊆ A°` be an open subring of a Huber ring and `J`
-an ideal of `B` whose zero locus is the set of open prime ideals. Then `(B, J)` is a henselian pair
-if and only if `A` is henselian. -/
+/-- *Henselian along the open primes.* Let $`B \subseteq A^\circ` be an open subring of a Huber ring
+and {lean}`J` an ideal of {lean}`B` whose zero locus is the set of open prime ideals. Then $`(B, J)`
+is a henselian pair if and only if {lean}`A` is henselian. -/
 theorem henselianRing_iff_of_forall_isPrime {B : Subring A} (hB : IsOpen (B : Set A))
     (hle : B ≤ powerBoundedSubring A) {J : Ideal B}
     (hJ : ∀ p : Ideal B, p.IsPrime → (J ≤ p ↔ IsOpen (p : Set B))) :

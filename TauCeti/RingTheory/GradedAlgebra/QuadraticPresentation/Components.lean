@@ -9,6 +9,8 @@ public import TauCeti.LinearAlgebra.TensorAlgebra.RelativeQuadratic.Embedding
 public import TauCeti.LinearAlgebra.TensorAlgebra.RelativeQuadratic.Square
 public import TauCeti.RingTheory.GradedAlgebra.QuadraticCover.Basic
 
+set_option doc.verso true
+
 /-!
 # Recovering the data of a relative quadratic presentation
 
@@ -23,7 +25,7 @@ The comparison uses neither a splitting of the relations nor projectivity.
 
 ## References
 
-* L. Positselski, *Relative nonhomogeneous Koszul duality*, arXiv:1911.07402,
+* L. Positselski, _Relative nonhomogeneous Koszul duality_, arXiv:1911.07402,
   Remark 1.4 and the subsequent construction of the quadratic approximation.
 -/
 

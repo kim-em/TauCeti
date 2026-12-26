@@ -11,14 +11,16 @@ import TauCeti.LinearAlgebra.BilinearForm.SemisimpleRank
 import TauCeti.LinearAlgebra.Dimension.RestrictScalarsQuotient
 import TauCeti.RingTheory.Etale.Discriminant
 
+set_option doc.verso true
+
 /-!
 # Component ranks for isotropic submodules over an étale algebra
 
-An `E`-submodule of a free `E`-module of even rank may have half the total dimension
+An $`E`-submodule of a free $`E`-module of even rank may have half the total dimension
 over the ground field without having half rank on every component. For an isotropic
 submodule, half the total dimension gives equality with the orthogonal for the trace
 pairing. This is also the orthogonal for the original pairing. The submodule therefore
-has half rank on every component and is free over `E`.
+has half rank on every component and is free over $`E`.
 -/
 
 public section
@@ -32,7 +34,7 @@ variable {K E M : Type*} [Field K] [CommRing E] [Algebra K E] [Algebra.Etale K E
   {B : LinearMap.BilinForm E M} {d k : ℕ}
 
 /-- An isotropic field point with the prescribed total codimension equals its orthogonal
-and has a basis of size `d` over the étale algebra, even for a product of fields. -/
+and has a basis of size {lean}`d` over the étale algebra, even for a product of fields. -/
 theorem eq_orthogonal_and_nonempty_linearEquiv_pi_of_restrictScalars_eq (hB : B.Nondegenerate)
     (e : M ≃ₗ[E] (Fin (2 * d) → E)) (hk : k = d * finrank K E) (N : G(k, M; K))
     {W : Submodule E M} (hN : W.restrictScalars K = N.toSubmodule) (hW : W ≤ B.orthogonal W) :

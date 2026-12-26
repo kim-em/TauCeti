@@ -10,13 +10,15 @@ public import TauCeti.RingTheory.KoszulComplex.LinearResolution
 public import TauCeti.RingTheory.GradedAlgebra.Koszul.Basic
 public import TauCeti.LinearAlgebra.SymmetricAlgebra.RegularSequence
 
+set_option doc.verso true
+
 /-!
 # A linear resolution of the symmetric algebra's right augmentation
 
 Given a finite basis of a module over a commutative ring, the Koszul complex on its linear
 generators resolves the regular augmentation module of the symmetric algebra. We construct
-the right resolution over the ordinary opposite algebra. In homological degree `n`, the
-exterior basis has internal weight `n`, so the resolution witnesses right Koszulity.
+the right resolution over the ordinary opposite algebra. In homological degree $`n`, the
+exterior basis has internal weight $`n`, so the resolution witnesses right Koszulity.
 
 The construction uses the right augmentation directly over the ordinary opposite algebra.
 It applies over an arbitrary commutative coefficient ring.
@@ -71,7 +73,8 @@ theorem rightResolution_π_coordinates (z : (rightResolution b).X 0) :
       (GradedKoszul.scalarCoordinates (G).opposite.piece d z) :=
   GradedKoszul.resolution_π_coordinates _ _ _ _ _ z
 
-/-- The `n`th term of the right Koszul resolution is generated in internal degree `n`. -/
+/-- The {lean}`n`th term of the right Koszul resolution is generated in internal degree {lean}`n`.
+-/
 theorem rightResolution_isLinear : (rightResolution b).IsLinear :=
   GradedKoszul.resolution_isLinear _ _ _ _ _
 

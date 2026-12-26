@@ -10,6 +10,8 @@ public import TauCeti.RingTheory.AdicCompletion.AlgHom
 import Mathlib.RingTheory.LocalRing.Quotient
 import TauCeti.RingTheory.AdicCompletion.Nilpotent
 
+set_option doc.verso true
+
 /-!
 # Infinitesimal neighbourhoods of a henselization
 
@@ -19,11 +21,12 @@ quotient that is an Artinian ring. The canonical isomorphisms commute with reduc
 powers, and therefore identify the adic completions. No Noetherianity or finite generation
 hypothesis on the ideal is needed.
 
-The quotient comparison is the infinitesimal-neighbourhood assertion of Stacks Project,
-Lemma 15.12.2 (Tag 0AGU). Its inverse uses `Henselization.lift`, the universal property of
-henselization: the image of `I` in `R ⧸ I ^ n` is nilpotent, so this quotient is a henselian
-pair. `AdicCompletion.mapₐ` supplies the forward completion map, and Mathlib's
-`AdicCompletion.liftAlgHom` assembles its inverse from the compatible finite-level maps.
+The quotient comparison is the infinitesimal-neighbourhood assertion of Stacks Project, Lemma
+15.12.2 (Tag 0AGU). Its inverse uses
+{name (full := TauCeti.Henselization.lift)}`Henselization.lift`, the universal property of
+henselization: the image of $`I` in $`R / I^n` is nilpotent, so this quotient is a henselian pair.
+{name}`AdicCompletion.mapₐ` supplies the forward completion map, and Mathlib's
+{name}`AdicCompletion.liftAlgHom` assembles its inverse from the compatible finite-level maps.
 -/
 
 public section
@@ -34,8 +37,8 @@ namespace TauCeti.Henselization
 
 variable {R : Type u} [CommRing R] (I : Ideal R)
 
-/-- The canonical map from `R ⧸ I ^ n` to the corresponding quotient of its henselization
-is bijective, including at `n = 0`. -/
+/-- The canonical map from $`R / I^n` to the corresponding quotient of its henselization
+is bijective, including at $`n = 0`. -/
 @[stacks 0AGU "the quotient assertion"]
 theorem quotient_pow_bijective (n : ℕ) :
     Function.Bijective (reducedMap (I ^ n) (algebra I)) := by
@@ -166,7 +169,7 @@ private theorem evalₐ_completionBackward (n : ℕ)
       (quotientPowEquiv I n).symm (_root_.AdicCompletion.evalₐ (extended I) n x) :=
   _root_.AdicCompletion.evalₐ_liftAlgHom _ _ (completionBackward_compatible I) n x
 
-/-- The `I`-adic completion of `R` agrees with the completion of its henselization
+/-- The {lean}`I`-adic completion of {lean}`R` agrees with the completion of its henselization
 along the extended ideal. -/
 noncomputable def completionEquiv :
     AdicCompletion I R ≃ₐ[R] AdicCompletion (extended I) (algebra I) :=

@@ -6,26 +6,39 @@ Authors: Tau Ceti contributors
 module
 
 public import TauCeti.RingTheory.FormalGroup.Lie.AddInv
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Homomorphisms of formal Lie groups
 
-A `FormalLieGroup.Hom` is an origin-preserving tuple of series compatible with the
-laws of two `FormalLieGroup`s. The coordinate variables give `FormalLieGroup.Hom.id`,
-and `MvPowerSeries.subst` gives `FormalLieGroup.Hom.comp`. Use `FormalLieGroup.Hom.ext`
-to compare maps coordinatewise. `FormalLieGroup.Hom.instAddCommMonoid` uses substitution
-into the codomain law for pointwise addition and the all-zero tuple for zero.
-Composition preserves both in each argument, as shown by `FormalLieGroup.Hom.add_comp`,
-`FormalLieGroup.Hom.comp_add`, `FormalLieGroup.Hom.zero_comp`, and
-`FormalLieGroup.Hom.comp_zero`. Substitution into the formal inverse
-`FormalLieGroup.addInvX` of the codomain negates homomorphisms, and
-`FormalLieGroup.Hom.instAddCommGroup` makes `Hom F G` an additive commutative group;
-composition commutes with negation in each argument (`FormalLieGroup.Hom.neg_comp`,
-`FormalLieGroup.Hom.comp_neg`).
+A {forward (full := TauCeti.FormalLieGroup.Hom)}`FormalLieGroup.Hom` is an origin-preserving tuple
+of series compatible with the laws of two
+{forward_lean (ns := TauCeti.FormalLieGroup.Hom)}`FormalLieGroup`s. The coordinate variables give
+{forward (full := TauCeti.FormalLieGroup.Hom.id)}`FormalLieGroup.Hom.id`, and
+{name}`MvPowerSeries.subst` gives
+{forward (full := TauCeti.FormalLieGroup.Hom.comp)}`FormalLieGroup.Hom.comp`. Use
+{forward (full := TauCeti.FormalLieGroup.Hom.ext)}`FormalLieGroup.Hom.ext` to compare maps
+coordinatewise.
+{forward (full := TauCeti.FormalLieGroup.Hom.instAddCommMonoid)}`FormalLieGroup.Hom.instAddCommMonoid`
+uses substitution into the codomain law for pointwise addition and the all-zero tuple for zero.
+Composition preserves both in each argument, as shown by
+{forward (full := TauCeti.FormalLieGroup.Hom.add_comp)}`FormalLieGroup.Hom.add_comp`,
+{forward (full := TauCeti.FormalLieGroup.Hom.comp_add)}`FormalLieGroup.Hom.comp_add`,
+{forward (full := TauCeti.FormalLieGroup.Hom.zero_comp)}`FormalLieGroup.Hom.zero_comp`, and
+{forward (full := TauCeti.FormalLieGroup.Hom.comp_zero)}`FormalLieGroup.Hom.comp_zero`. Substitution
+into the formal inverse {name (full := TauCeti.FormalLieGroup.addInvX)}`FormalLieGroup.addInvX` of
+the codomain negates homomorphisms, and
+{forward (full := TauCeti.FormalLieGroup.Hom.instAddCommGroup)}`FormalLieGroup.Hom.instAddCommGroup`
+makes {forward (full := TauCeti.FormalLieGroup.Hom)}`Hom` from $`F` to $`G` an additive commutative
+group; composition commutes with negation in each argument
+({forward (full := TauCeti.FormalLieGroup.Hom.neg_comp)}`FormalLieGroup.Hom.neg_comp`,
+{forward (full := TauCeti.FormalLieGroup.Hom.comp_neg)}`FormalLieGroup.Hom.comp_neg`).
 
 ## References
 
-* J. Stix, *A course on finite flat group schemes and p-divisible groups* (2012), §10.2.2.
+* J. Stix, _A course on finite flat group schemes and p-divisible groups_ (2012), §10.2.2.
 -/
 
 public section
@@ -36,14 +49,14 @@ namespace TauCeti.FormalLieGroup
 
 variable {R : Type*} [CommRing R]
 
-/-- A homomorphism of formal Lie groups over `R` is a tuple of series with zero
-constant term satisfying `f(F(X, Y)) = G(f(X), f(Y))` coordinatewise. -/
+/-- A homomorphism of formal Lie groups over {lean}`R` is a tuple of series with zero
+constant term satisfying $`f(F(X, Y)) = G(f(X), f(Y))` coordinatewise. -/
 structure Hom (F G : FormalLieGroup R) where
   /-- One series in the source variables for each target coordinate. -/
   toPowerSeries : Fin G.dimension → MvPowerSeries (Fin F.dimension) R
   /-- Each coordinate of the map sends the origin to zero. -/
   constantCoeff_eq_zero (i : Fin G.dimension) : (toPowerSeries i).constantCoeff = 0
-  /-- The coordinate equation `f(F(X, Y)) = G(f(X), f(Y))`. -/
+  /-- The coordinate equation $`f(F(X, Y)) = G(f(X), f(Y))`. -/
   map_law (i : Fin G.dimension) :
     (toPowerSeries i).subst F.law =
       (G.law i).subst
@@ -72,7 +85,7 @@ theorem hasSubst_sumElim_rename (f : Hom F G) :
       (fun j ↦ rename Sum.inr (f.toPowerSeries j))) :=
   (f.hasSubst.rename Sum.inl).sumElim (f.hasSubst.rename Sum.inr)
 
-/-- The homomorphism equation after substituting an admissible family `a`
+/-- The homomorphism equation after substituting an admissible family {lean}`a`
 for both blocks of source variables. -/
 theorem map_law_subst (f : Hom F G) {σ : Type*}
     {a : Fin F.dimension ⊕ Fin F.dimension → MvPowerSeries σ R} (ha : HasSubst a)
@@ -93,7 +106,7 @@ theorem map_law_subst (f : Hom F G) {σ : Type*}
   simpa only [subst_comp_subst_apply F.hasSubst_law ha, subst_comp_subst_apply hb ha, hright]
     using h
 
-/-- The identity on `F` has the corresponding variable as each coordinate series. -/
+/-- The identity on {lean}`F` has the corresponding variable as each coordinate series. -/
 noncomputable def id (F : FormalLieGroup R) : Hom F F where
   toPowerSeries := X
   constantCoeff_eq_zero := constantCoeff_X
@@ -106,12 +119,13 @@ noncomputable def id (F : FormalLieGroup R) : Hom F F where
         (Sum.elim_comp_inl_inr (X : Fin F.dimension ⊕ Fin F.dimension → _))
     rw [subst_X F.hasSubst_law, hX, subst_self, Function.id_def]
 
-/-- The coordinate series of `Hom.id` is the corresponding variable. -/
+/-- The coordinate series of {name}`Hom.id` is the corresponding variable. -/
 @[simp]
 theorem id_toPowerSeries (F : FormalLieGroup R) :
     (id F).toPowerSeries = X := by rfl
 
-/-- Composition `g.comp f` substitutes the series of `f` into each coordinate of `g`. -/
+/-- Composition {lean}`g.comp f` substitutes the series of {lean}`f` into each coordinate of
+{lean}`g`. -/
 noncomputable def comp (g : Hom G H) (f : Hom F G) : Hom F H where
   toPowerSeries i := (g.toPowerSeries i).subst f.toPowerSeries
   constantCoeff_eq_zero i :=
@@ -125,7 +139,7 @@ noncomputable def comp (g : Hom G H) (f : Hom F G) : Hom F H where
     simpa only [a, Sum.elim_comp_inl, Sum.elim_comp_inr, rename_subst _ _ f.hasSubst]
       using g.map_law_subst ha i
 
-/-- The coordinate series of `g.comp f` is obtained by substitution. -/
+/-- The coordinate series of {lean}`g.comp f` is obtained by substitution. -/
 @[simp]
 theorem comp_toPowerSeries (g : Hom G H) (f : Hom F G) :
     (g.comp f).toPowerSeries = fun i ↦ (g.toPowerSeries i).subst f.toPowerSeries := by rfl
@@ -152,7 +166,7 @@ theorem comp_assoc {K : FormalLieGroup R} (h : Hom H K) (g : Hom G H)
   simp only [comp_toPowerSeries]
   exact subst_comp_subst_apply g.hasSubst f.hasSubst (h.toPowerSeries i)
 
-/-- The homomorphism from `F` to `G` that is zero in every coordinate. -/
+/-- The homomorphism from {lean}`F` to {lean}`G` that is zero in every coordinate. -/
 noncomputable instance : Zero (Hom F G) where
   zero := {
     toPowerSeries _ := 0
@@ -162,7 +176,7 @@ noncomputable instance : Zero (Hom F G) where
       exact (G.law_zero_left' HasSubst.zero i).symm
   }
 
-/-- The pointwise sum of `f` and `g` under the codomain law. -/
+/-- The pointwise sum of $`f` and $`g` under the codomain law. -/
 noncomputable instance : Add (Hom F G) where
   add f g :=
     let inputs := Sum.elim f.toPowerSeries g.toPowerSeries
@@ -205,7 +219,7 @@ theorem toPowerSeries_add (f g : Hom F G) :
       fun i ↦ (G.law i).subst (Sum.elim f.toPowerSeries g.toPowerSeries) :=
   by rfl
 
-/-- The codomain law makes `Hom F G` an additive monoid under pointwise addition. -/
+/-- The codomain law makes {lean}`Hom F G` an additive monoid under pointwise addition. -/
 noncomputable instance instAddCommMonoid : AddCommMonoid (Hom F G) where
   add_assoc f g h := ext fun i ↦ by
     simpa only [toPowerSeries_add] using G.law_assoc' f.hasSubst g.hasSubst h.hasSubst i
@@ -254,9 +268,9 @@ theorem comp_zero {F G H : FormalLieGroup R} (h : Hom G H) : h.comp (0 : Hom F G
   simp only [comp_toPowerSeries, toPowerSeries_zero, ← Pi.zero_def]
   exact subst_zero_of_constantCoeff_zero (h.constantCoeff_eq_zero i)
 
-/-- The negation of `f`, obtained by substituting `f` into the formal inverse of the codomain.
+/-- The negation of $`f`, obtained by substituting $`f` into the formal inverse of the codomain.
 It is a homomorphism because the formal inverse is additive
-(`FormalLieGroup.subst_addInvX_law_subst`). -/
+({name}`FormalLieGroup.subst_addInvX_law_subst`). -/
 noncomputable instance : Neg (Hom F G) where
   neg f := {
     toPowerSeries i := (G.addInvX i).subst f.toPowerSeries
@@ -268,7 +282,7 @@ noncomputable instance : Neg (Hom F G) where
       rw [G.subst_addInvX_law_subst (f.hasSubst.rename Sum.inl) (f.hasSubst.rename Sum.inr)]
       simp only [rename_subst _ _ f.hasSubst] }
 
-/-- The coordinates of `-f` are obtained by substituting `f` into the formal inverse. -/
+/-- The coordinates of $`-f` are obtained by substituting {lean}`f` into the formal inverse. -/
 @[simp]
 theorem toPowerSeries_neg (f : Hom F G) :
     (-f).toPowerSeries = fun i ↦ (G.addInvX i).subst f.toPowerSeries :=
@@ -278,7 +292,7 @@ theorem toPowerSeries_neg (f : Hom F G) :
 theorem toPowerSeries_neg_id (F : FormalLieGroup R) : (-id F).toPowerSeries = F.addInvX := by
   simp only [toPowerSeries_neg, id_toPowerSeries, subst_self, id_eq]
 
-/-- The codomain law and its formal inverse make `Hom F G` an additive commutative group. -/
+/-- The codomain law and its formal inverse make {lean}`Hom F G` an additive commutative group. -/
 noncomputable instance instAddCommGroup : AddCommGroup (Hom F G) where
   __ := instAddCommMonoid
   neg_add_cancel f := ext fun i ↦ by
@@ -286,7 +300,8 @@ noncomputable instance instAddCommGroup : AddCommGroup (Hom F G) where
       G.subst_addInvX_self_eq_zero f.hasSubst i
   zsmul := zsmulRec
 
-/-- The coordinates of `f - g` substitute `f` and the negation of `g` into the codomain law. -/
+/-- The coordinates of $`f - g` substitute {lean}`f` and the negation of {lean}`g` into the codomain
+law. -/
 @[simp]
 theorem toPowerSeries_sub (f g : Hom F G) :
     (f - g).toPowerSeries = fun i ↦

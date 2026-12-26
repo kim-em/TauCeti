@@ -12,63 +12,72 @@ public import TauCeti.RingTheory.VonNeumannRegular
 
 import TauCeti.RingTheory.Flat.Balanced.Closure
 import TauCeti.RingTheory.Idempotents.Primitive.Basic
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Weak global dimension of a ring
 
-Let `A` be a ring that is small in a universe `v`. Its weak global dimension
-`TauCeti.weakGlobalDimension A : WithBot ℕ∞` is the supremum of the flat dimensions
-`TauCeti.flatDimension M` of the left `A`-modules `M` in `ModuleCat.{v} A`. It is at most `n`
-exactly when `Tor_{n+1}^A(N, M)` vanishes for every right module `N` and every left module `M`
-(`TauCeti.weakGlobalDimension_le_iff_forall_isZero_balancedTor`), at most `0` exactly when every
-left module is flat (`TauCeti.weakGlobalDimension_le_zero_iff`), and `⊥` exactly when `A` is the
-zero ring (`TauCeti.weakGlobalDimension_eq_bot_iff`).
+Let $`A` be a ring that is small in a universe $`v`. Its weak global dimension
+{forward}`TauCeti.weakGlobalDimension` $`A`, an element of {lean}`WithBot ℕ∞` is the supremum of the
+flat dimensions {name}`TauCeti.flatDimension` $`M` of the left $`A`-modules $`M` in
+{name}`ModuleCat` $`A` at universe $`v`. It is at most $`n` exactly when
+$`\operatorname{Tor}_{n+1}^A(N, M)` vanishes for every right module $`N` and every left module $`M`
+({forward}`TauCeti.weakGlobalDimension_le_iff_forall_isZero_balancedTor`), at most $`0` exactly when
+every left module is flat ({forward}`TauCeti.weakGlobalDimension_le_zero_iff`), and
+{lean}`(⊥ : WithBot ℕ∞)` exactly when $`A` is the zero ring
+({forward}`TauCeti.weakGlobalDimension_eq_bot_iff`).
 
-Left `A`-modules in `v` are the modules over the small model in `v` of the one-object category
-`SingleObj Aᵐᵒᵖ` (`TauCeti.moduleCatEquivModCatSmallModel`), and the flat dimension is preserved
-by this equivalence (`TauCeti.flatDimension_eq_smallModel`). Hence the weak global dimension of `A`
-is the weak global dimension of that category (`TauCeti.weakGlobalDimension_eq_smallModel`, and
-`TauCeti.weakGlobalDimension_eq_singleObj` for modules in the universe of `A`), and the main
-results are deduced from the theory over preadditive categories:
+Left $`A`-modules in $`v` are the modules over the small model in $`v` of the one-object category
+{forward_lean (ns := TauCeti)}`CategoryTheory.SingleObj Aᵐᵒᵖ`
+({name}`TauCeti.moduleCatEquivModCatSmallModel`), and the flat dimension is preserved by this
+equivalence ({name}`TauCeti.flatDimension_eq_smallModel`). Hence the weak global dimension of $`A`
+is the weak global dimension of that category ({forward}`TauCeti.weakGlobalDimension_eq_smallModel`,
+and {forward}`TauCeti.weakGlobalDimension_eq_singleObj` for modules in the universe of $`A`), and
+the main results are deduced from the theory over preadditive categories:
 
-* `TauCeti.weakGlobalDimension_mulOpposite`: **the weak global dimension makes no distinction
-  between left and right modules**, `wgldim Aᵐᵒᵖ = wgldim A`. The small model of
-  `SingleObj Aᵐᵒᵖᵐᵒᵖ` is equivalent to the opposite of the small model of `SingleObj Aᵐᵒᵖ`
-  (through `CategoryTheory.SingleObj.mulOppositeEquiv`), so this is the invariance of the weak
-  global dimension of a preadditive category under passing to the opposite category
-  (`TauCeti.ModCat.weakGlobalDimension_op`) and under additive equivalences
-  (`CategoryTheory.Equivalence.weakGlobalDimension_eq`).
-* `TauCeti.weakGlobalDimension_le_tfae`: the weak global dimension is at most `n` iff every
-  cyclic right module `A ⧸ I`, with `I` a finitely generated right ideal, has flat dimension
-  `≤ n`, iff every finitely presented right module has flat dimension `≤ n`. This uses the `Tor`
-  test for the flat dimension of right modules
-  (`TauCeti.hasFlatDimensionLE_iff_forall_isZero_balancedTor_obj`).
-* `TauCeti.weakGlobalDimension_le_globalDimension` and
-  `TauCeti.weakGlobalDimension_le_globalDimension_mulOpposite`: the weak global dimension is
-  bounded by both the left and the right global dimension.
-* `TauCeti.weakGlobalDimension_le_zero_of_isSemisimpleRing` and
-  `TauCeti.weakGlobalDimension_eq_zero_of_isSemisimpleRing`: a semisimple ring has weak global
-  dimension at most `0`, and exactly `0` when it is nonzero.
-* `TauCeti.isVonNeumannRegularRing_tfae`: **characterizations of von Neumann regular rings.** A
-  ring is von Neumann regular iff its weak global dimension is at most `0`, iff every left module
+* {forward}`TauCeti.weakGlobalDimension_mulOpposite`: *the weak global dimension makes no
+  distinction between left and right modules*,
+  $`\operatorname{wgldim}(A^{mop}) = \operatorname{wgldim}(A)`. The small model of
+  {forward_lean (ns := TauCeti)}`CategoryTheory.SingleObj Aᵐᵒᵖᵐᵒᵖ` is equivalent to the opposite of
+  the small model of {forward_lean (ns := TauCeti)}`CategoryTheory.SingleObj Aᵐᵒᵖ` (through
+  {name}`CategoryTheory.SingleObj.mulOppositeEquiv`), so this is the invariance of the weak global
+  dimension of a preadditive category under passing to the opposite category
+  ({name}`TauCeti.ModCat.weakGlobalDimension_op`) and under additive equivalences
+  ({name}`CategoryTheory.Equivalence.weakGlobalDimension_eq`).
+* {forward}`TauCeti.weakGlobalDimension_le_tfae`: the weak global dimension is at most $`n` iff
+  every cyclic right module $`A / I`, with $`I` a finitely generated right ideal, has flat dimension
+  $`\le n`, iff every finitely presented right module has flat dimension $`\le n`. This uses the
+  $`\operatorname{Tor}` test for the flat dimension of right modules
+  ({name}`TauCeti.hasFlatDimensionLE_iff_forall_isZero_balancedTor_obj`).
+* {forward}`TauCeti.weakGlobalDimension_le_globalDimension` and
+  {forward}`TauCeti.weakGlobalDimension_le_globalDimension_mulOpposite`: the weak global dimension
+  is bounded by both the left and the right global dimension.
+* {forward}`TauCeti.weakGlobalDimension_le_zero_of_isSemisimpleRing` and
+  {forward}`TauCeti.weakGlobalDimension_eq_zero_of_isSemisimpleRing`: a semisimple ring has weak
+  global dimension at most $`0`, and exactly $`0` when it is nonzero.
+* {forward}`TauCeti.isVonNeumannRegularRing_tfae`: *characterizations of von Neumann regular rings.*
+  A ring is von Neumann regular iff its weak global dimension is at most $`0`, iff every left module
   is flat, iff every right module is flat, iff every finitely presented left module is projective,
   iff every principal (equivalently, every finitely generated) left ideal is generated by an
   idempotent, iff every principal left ideal is a direct summand. The homological conditions are
-  those of the category `SingleObj Aᵐᵒᵖ` (`TauCeti.isVonNeumannRegularCategory_tfae`); in
-  particular every left module over a von Neumann regular ring, in any universe, is flat
-  (`TauCeti.IsVonNeumannRegularRing.balancedFlat`).
+  those of the category {forward_lean (ns := TauCeti)}`CategoryTheory.SingleObj Aᵐᵒᵖ`
+  ({name}`TauCeti.isVonNeumannRegularCategory_tfae`); in particular every left module over a von
+  Neumann regular ring, in any universe, is flat
+  ({forward}`TauCeti.IsVonNeumannRegularRing.balancedFlat`).
 
 ## References
 
-* M. Auslander, *On the dimension of modules and algebras (III)*, Nagoya Math. J. 9 (1955),
-  67–77, §2, p. 70, for the weak global dimension of a ring through `Tor` and its left-right
-  symmetry.
-* T. Y. Lam, *Lectures on modules and rings*, Graduate Texts in Mathematics 189, Springer, 1999,
+* M. Auslander, _On the dimension of modules and algebras (III)_, Nagoya Math. J. 9 (1955), 67–77,
+  §2, p. 70, for the weak global dimension of a ring through $`\operatorname{Tor}` and its
+  left-right symmetry.
+* T. Y. Lam, _Lectures on modules and rings_, Graduate Texts in Mathematics 189, Springer, 1999,
   §5D: Theorem (5.58), p. 184, for the bound by the left and right global dimensions, Example
-  (5.62a), p. 185, for weak global dimension `0`, Theorem (5.63), p. 185, for the left-right
+  (5.62a), p. 185, for weak global dimension $`0`, Theorem (5.63), p. 185, for the left-right
   symmetry, and Theorem (5.69), p. 187, for the test on cyclic right modules; §4B, Theorem
   (4.21), p. 128, for von Neumann regular rings as the rings over which every module is flat.
-* T. Y. Lam, *A first course in noncommutative rings*, Graduate Texts in Mathematics 131,
+* T. Y. Lam, _A first course in noncommutative rings_, Graduate Texts in Mathematics 131,
   Springer, 1991, Theorem (4.23), p. 65, for the characterizations of von Neumann regular rings
   by principal and finitely generated left ideals.
 -/
@@ -89,8 +98,8 @@ section
 
 variable (A : Type u) [Ring A] [Small.{v} A]
 
-/-- The weak global dimension of a ring `A`: the supremum of the flat dimensions of the left
-`A`-modules in `ModuleCat.{v} A`. -/
+/-- The weak global dimension of a ring {lean}`A`: the supremum of the flat dimensions of the left
+{lean}`A`-modules in {lean}`ModuleCat.{v} A`. -/
 def weakGlobalDimension : WithBot ℕ∞ :=
   ⨆ M : ModuleCat.{v} A, flatDimension M
 
@@ -106,7 +115,7 @@ theorem flatDimension_le_weakGlobalDimension (M : ModuleCat.{v} A) :
   le_iSup (fun M : ModuleCat.{v} A ↦ flatDimension M) M
 
 /-- The weak global dimension of a ring is the weak global dimension of the small model of the
-one-object category `SingleObj Aᵐᵒᵖ`. -/
+one-object category {lean}`SingleObj Aᵐᵒᵖ`. -/
 theorem weakGlobalDimension_eq_smallModel :
     weakGlobalDimension.{v} A = ModCat.weakGlobalDimension (SmallModel.{v} (SingleObj Aᵐᵒᵖ)) := by
   let E := moduleCatEquivModCatSmallModel.{v} A
@@ -117,19 +126,20 @@ theorem weakGlobalDimension_eq_smallModel :
     rw [Functor.comp_obj, ← flatDimension_eq_smallModel, Functor.id_obj] at h
     exact h ▸ flatDimension_le_weakGlobalDimension _
 
-/-- The weak global dimension is at most `d` iff every left module has flat dimension at
-most `d`. -/
+/-- The weak global dimension is at most {lean}`d` iff every left module has flat dimension at
+most {lean}`d`. -/
 theorem weakGlobalDimension_le_iff (d : WithBot ℕ∞) :
     weakGlobalDimension.{v} A ≤ d ↔ ∀ M : ModuleCat.{v} A, flatDimension M ≤ d :=
   iSup_le_iff
 
-/-- The weak global dimension is at most `n` iff every left module has flat dimension `≤ n`. -/
+/-- The weak global dimension is at most {lean}`n` iff every left module has flat dimension
+$`\le n`. -/
 theorem weakGlobalDimension_le_iff_hasFlatDimensionLE (n : ℕ) :
     weakGlobalDimension.{v} A ≤ n ↔ ∀ M : ModuleCat.{v} A, HasFlatDimensionLE M n := by
   simp only [weakGlobalDimension_le_iff, flatDimension_le_iff]
 
-/-- The weak global dimension is at most `n` iff `Tor_{n+1}^A(N, M)` vanishes for every right
-module `N` and every left module `M`. -/
+/-- The weak global dimension is at most {lean}`n` iff $`\operatorname{Tor}_{n+1}^A(N, M)` vanishes
+for every right module $`N` and every left module $`M`. -/
 theorem weakGlobalDimension_le_iff_forall_isZero_balancedTor (R : Type t) [CommRing R]
     [Algebra R A] (n : ℕ) :
     weakGlobalDimension.{v} A ≤ n ↔
@@ -138,12 +148,12 @@ theorem weakGlobalDimension_le_iff_forall_isZero_balancedTor (R : Type t) [CommR
   simp only [weakGlobalDimension_le_iff_hasFlatDimensionLE, hasFlatDimensionLE_iff R]
   exact forall_comm
 
-/-- The weak global dimension is at most `0` iff every left module is flat. -/
+/-- The weak global dimension is at most $`0` iff every left module is flat. -/
 theorem weakGlobalDimension_le_zero_iff :
     weakGlobalDimension.{v} A ≤ 0 ↔ ∀ M : ModuleCat.{v} A, Module.BalancedFlat A M := by
   simp only [weakGlobalDimension_le_iff, flatDimension_le_zero_iff]
 
-/-- The weak global dimension is `⊥` exactly for the zero ring. -/
+/-- The weak global dimension is {lean}`(⊥ : WithBot ℕ∞)` exactly for the zero ring. -/
 @[simp]
 theorem weakGlobalDimension_eq_bot_iff : weakGlobalDimension.{v} A = ⊥ ↔ Subsingleton A := by
   simp only [weakGlobalDimension, iSup_eq_bot, flatDimension_eq_bot_iff,
@@ -151,8 +161,8 @@ theorem weakGlobalDimension_eq_bot_iff : weakGlobalDimension.{v} A = ⊥ ↔ Sub
   exact ⟨fun h ↦ (equivShrink.{v} A).subsingleton_congr.mpr (h (ModuleCat.of A (Shrink.{v} A))),
     fun _ M ↦ Module.subsingleton A M⟩
 
-/-- **The weak global dimension of a ring makes no distinction between left and right modules**:
-`A` and `Aᵐᵒᵖ` have the same weak global dimension. -/
+/-- *The weak global dimension of a ring makes no distinction between left and right modules*:
+{lean}`A` and $`A^{mop}` have the same weak global dimension. -/
 @[simp]
 theorem weakGlobalDimension_mulOpposite :
     weakGlobalDimension.{v} Aᵐᵒᵖ = weakGlobalDimension.{v} A := by
@@ -168,10 +178,10 @@ theorem weakGlobalDimension_mulOpposite :
     e.weakGlobalDimension_eq, ModCat.weakGlobalDimension_op]
 
 /-- Tests for the weak global dimension on right modules:
-1. the weak global dimension of `A` is at most `n`;
-2. every cyclic right module `A ⧸ I`, with `I` a finitely generated right ideal, has flat
-   dimension `≤ n`;
-3. every finitely presented right module has flat dimension `≤ n`. -/
+1. the weak global dimension of {lean}`A` is at most {lean}`n`;
+2. every cyclic right module $`A / I`, with $`I` a finitely generated right ideal, has flat
+   dimension $`\le n`;
+3. every finitely presented right module has flat dimension $`\le n`. -/
 theorem weakGlobalDimension_le_tfae (n : ℕ) :
     List.TFAE
       [weakGlobalDimension.{v} A ≤ n,
@@ -207,7 +217,7 @@ theorem weakGlobalDimension_le_globalDimension_mulOpposite :
     weakGlobalDimension.{v} A ≤ globalDimension.{v} Aᵐᵒᵖ :=
   weakGlobalDimension_mulOpposite A ▸ weakGlobalDimension_le_globalDimension Aᵐᵒᵖ
 
-/-- The weak global dimension of a semisimple ring is at most `0`. -/
+/-- The weak global dimension of a semisimple ring is at most $`0`. -/
 theorem weakGlobalDimension_le_zero_of_isSemisimpleRing [IsSemisimpleRing A] :
     weakGlobalDimension.{v} A ≤ 0 :=
   (weakGlobalDimension_le_iff A _).2 fun M ↦
@@ -227,8 +237,8 @@ theorem weakGlobalDimension_eq_zero_of_isSemisimpleRing [IsSemisimpleRing A] [No
 
 end
 
-/-- For modules in the universe of the ring, the weak global dimension of `A` is the weak global
-dimension of the one-object category `SingleObj Aᵐᵒᵖ`. -/
+/-- For modules in the universe of the ring, the weak global dimension of {lean}`A` is the weak
+global dimension of the one-object category {lean}`SingleObj Aᵐᵒᵖ`. -/
 theorem weakGlobalDimension_eq_singleObj (A : Type u) [Ring A] :
     weakGlobalDimension.{u} A = ModCat.weakGlobalDimension (SingleObj Aᵐᵒᵖ) := by
   rw [weakGlobalDimension_eq_smallModel,
@@ -240,7 +250,7 @@ section VonNeumannRegular
 
 variable (A : Type u) [Ring A]
 
-/-- A ring is von Neumann regular exactly when its weak global dimension is at most `0`. -/
+/-- A ring is von Neumann regular exactly when its weak global dimension is at most $`0`. -/
 theorem isVonNeumannRegularRing_iff_weakGlobalDimension_le_zero [Small.{v} A] :
     IsVonNeumannRegularRing A ↔ weakGlobalDimension.{v} A ≤ 0 := by
   let e := equivSmallModel.{v} (SingleObj Aᵐᵒᵖ)
@@ -264,15 +274,15 @@ instance IsVonNeumannRegularRing.balancedFlat [IsVonNeumannRegularRing A] (M : T
   Module.BalancedFlat.ulift_iff.mp <|
     (isVonNeumannRegularRing_iff_forall_balancedFlat.{max u t} A).mp inferInstance (ULift.{u} M)
 
-/-- **Characterizations of von Neumann regular rings**:
-1. `A` is von Neumann regular;
-2. the weak global dimension of `A` is at most `0`;
+/-- *Characterizations of von Neumann regular rings*:
+1. {lean}`A` is von Neumann regular;
+2. the weak global dimension of {lean}`A` is at most $`0`;
 3. every left module is flat;
 4. every finitely presented left module is projective;
 5. every principal left ideal is generated by an idempotent;
 6. every right module is flat;
 7. every finitely generated left ideal is generated by an idempotent;
-8. every principal left ideal is a direct summand of `A`. -/
+8. every principal left ideal is a direct summand of {lean}`A`. -/
 theorem isVonNeumannRegularRing_tfae :
     List.TFAE
       [IsVonNeumannRegularRing A,

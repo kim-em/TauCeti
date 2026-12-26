@@ -9,36 +9,44 @@ public import Mathlib.Data.ZMod.IntUnitsPower
 public import Mathlib.RingTheory.GradedAlgebra.Basic
 public import TauCeti.LinearAlgebra.Graded.LinearMap
 import TauCeti.Algebra.DirectSum.Internal
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # The grade involution of a parity-graded algebra
 
-On an internally `ZMod 2`-graded algebra `A`, the linear map `proj 0 - proj 1` fixes the even piece
-`𝒜 0` and negates the odd piece `𝒜 1`, so on any homogeneous element `a ∈ 𝒜 i` it acts by the
-sign `(-1 : ℤˣ) ^ i`. Because multiplication adds parities and `1 ∈ 𝒜 0`, this map is an
-involutive `R`-algebra automorphism `TauCeti.gradeInvolution 𝒜 : A ≃ₐ[R] A`.
+On an internally {lean}`ZMod 2`-graded algebra $`A`, the linear map
+$`\operatorname{proj}(0) - \operatorname{proj}(1)` fixes the even piece $`\mathcal{A} 0` and negates
+the odd piece $`\mathcal{A} 1`, so on any homogeneous element $`a \in \mathcal{A} i` it acts by the
+sign $`(-1 : \mathbb{Z}^x)^i`. Because multiplication adds parities and $`1 \in \mathcal{A} 0`, this
+map is an involutive $`R`-algebra automorphism
+{forward}`TauCeti.gradeInvolution` of $`\mathcal{A}`, of type $`A \simeq_{a}[R] A`.
 
-No invertibility of `2` is needed: the projections come from the internal direct-sum decomposition
-rather than from `±1`-eigenspaces, and in characteristic `2` the involution reduces to the identity.
-This supplies the parity automorphism behind the Koszul-signed Leibniz rule on parity-graded
-algebras without choosing an integer lift of the grading.
+No invertibility of $`2` is needed: the projections come from the internal direct-sum decomposition
+rather than from $`\pm1`-eigenspaces, and in characteristic $`2` the involution reduces to the
+identity. This supplies the parity automorphism behind the Koszul-signed Leibniz rule on
+parity-graded algebras without choosing an integer lift of the grading.
 
 ## Main definitions
 
-* `TauCeti.gradeInvolution 𝒜`: the grade involution `A ≃ₐ[R] A` of a `ZMod 2`-graded algebra.
+* {forward}`TauCeti.gradeInvolution` of $`\mathcal{A}`: the grade involution $`A \simeq_{a}[R] A`,
+  an $`R`-algebra automorphism, of a {lean}`ZMod 2`-graded algebra.
 
 ## Main results
 
-* `TauCeti.gradeInvolution_apply`: `gradeInvolution 𝒜 a = proj 𝒜 0 a - proj 𝒜 1 a`.
-* `TauCeti.gradeInvolution_apply_of_mem`: on `a ∈ 𝒜 i`, `gradeInvolution 𝒜 a = ((-1 : ℤˣ) ^ i) • a`.
-* `TauCeti.gradeInvolution_apply_of_mem_zero` and `TauCeti.gradeInvolution_apply_of_mem_one`:
-  the action on the even and odd pieces.
-* `TauCeti.gradeInvolution_mem_iff`, `TauCeti.isHomogeneous_gradeInvolution`, and
-  `TauCeti.decompose_gradeInvolution`: piece invariance and homogeneous component action.
-* `LinearMap.IsHomogeneous.gradeInvolution_apply`: parity-homogeneous linear maps
+* {forward}`TauCeti.gradeInvolution_apply`:
+  $`\operatorname{gradeInvolution}(\mathcal{A})(a) = \operatorname{proj}(\mathcal{A}, 0)(a) - \operatorname{proj}(\mathcal{A}, 1)(a)`.
+* {forward}`TauCeti.gradeInvolution_apply_of_mem`: on $`a \in \mathcal{A} i`,
+  $`\operatorname{gradeInvolution}(\mathcal{A})(a) = (-1 : \mathbb{Z}^\times)^i \cdot a`.
+* {forward}`TauCeti.gradeInvolution_apply_of_mem_zero` and
+  {forward}`TauCeti.gradeInvolution_apply_of_mem_one`: the action on the even and odd pieces.
+* {forward}`TauCeti.gradeInvolution_mem_iff`, {forward}`TauCeti.isHomogeneous_gradeInvolution`, and
+  {forward}`TauCeti.decompose_gradeInvolution`: piece invariance and homogeneous component action.
+* {forward}`LinearMap.IsHomogeneous.gradeInvolution_apply`: parity-homogeneous linear maps
   intertwine grade involutions up to sign.
-* `TauCeti.gradeInvolution_gradeInvolution`, `TauCeti.gradeInvolution_symm`, and
-  `TauCeti.gradeInvolution_trans_self`: involutivity and self-composition identities.
+* {forward}`TauCeti.gradeInvolution_gradeInvolution`, {forward}`TauCeti.gradeInvolution_symm`, and
+  {forward}`TauCeti.gradeInvolution_trans_self`: involutivity and self-composition identities.
 -/
 
 public section
@@ -48,7 +56,8 @@ namespace TauCeti
 variable {R A : Type*} [CommSemiring R] [Ring A] [Algebra R A]
   (𝒜 : ZMod 2 → Submodule R A) [GradedAlgebra 𝒜]
 
-/-- The linear endomorphism `proj 0 - proj 1` underlying `gradeInvolution 𝒜`. -/
+/-- The linear endomorphism $`\operatorname{proj}(0) - \operatorname{proj}(1)` underlying
+{lean}`gradeInvolution 𝒜`. -/
 private def gradeInvolutionLinear : A →ₗ[R] A :=
   GradedAlgebra.proj 𝒜 0 - GradedAlgebra.proj 𝒜 1
 
@@ -98,8 +107,8 @@ private theorem gradeInvolutionLinear_involutive (a : A) :
     simp
   | add x y hx hy => simp [hx, hy]
 
-/-- The **grade involution** of an internally `ZMod 2`-graded algebra, fixing `𝒜 0` and negating
-`𝒜 1`. -/
+/-- The *grade involution* of an internally {lean}`ZMod 2`-graded algebra, fixing {lean}`𝒜 0` and
+negating {lean}`𝒜 1`. -/
 def gradeInvolution : A ≃ₐ[R] A :=
   AlgEquiv.ofAlgHom
     (AlgHom.ofLinearMap (gradeInvolutionLinear 𝒜)
@@ -114,7 +123,7 @@ theorem gradeInvolution_apply (a : A) :
     gradeInvolution 𝒜 a = GradedAlgebra.proj 𝒜 0 a - GradedAlgebra.proj 𝒜 1 a := (rfl)
 
 variable {𝒜} in
-/-- On an element of parity `i`, the grade involution acts by the sign `(-1) ^ i`. -/
+/-- On an element of parity {lean}`i`, the grade involution acts by the sign $`(-1)^i`. -/
 theorem gradeInvolution_apply_of_mem {i : ZMod 2} {a : A} (ha : a ∈ 𝒜 i) :
     gradeInvolution 𝒜 a = ((-1 : ℤˣ) ^ i) • a :=
   gradeInvolutionLinear_of_mem 𝒜 ha
@@ -132,8 +141,8 @@ theorem gradeInvolution_apply_of_mem_one {a : A} (ha : a ∈ 𝒜 1) :
   simpa using gradeInvolution_apply_of_mem ha
 
 variable {𝒜} in
-/-- The `n`-th power of the grade involution acts on an element of parity `i` by the sign
-`(-1) ^ (i * n)`. -/
+/-- The {lean}`n`-th power of the grade involution acts on an element of parity {lean}`i` by the
+sign $`(-1)^{i \cdot n}`. -/
 theorem gradeInvolution_pow_apply_of_mem {i : ZMod 2} {a : A} (ha : a ∈ 𝒜 i) (n : ℕ) :
     ((gradeInvolution 𝒜 : A →ₐ[R] A) ^ n) a = ((-1 : ℤˣ) ^ (i * n)) • a := by
   induction n with
@@ -155,21 +164,22 @@ theorem gradeInvolution_gradeInvolution (a : A) :
 @[simp]
 theorem gradeInvolution_symm : (gradeInvolution 𝒜).symm = gradeInvolution 𝒜 := (rfl)
 
-/-- Self-composition of `gradeInvolution 𝒜` as an algebra equivalence is the identity. -/
+/-- Self-composition of {lean}`gradeInvolution 𝒜` as an algebra equivalence is the identity. -/
 @[simp]
 theorem gradeInvolution_trans_self :
     (gradeInvolution 𝒜).trans (gradeInvolution 𝒜) = AlgEquiv.refl := by
   ext a
   simp
 
-/-- Self-composition of `gradeInvolution 𝒜` as an algebra homomorphism is the identity. -/
+/-- Self-composition of {lean}`gradeInvolution 𝒜` as an algebra homomorphism is the identity. -/
 @[simp]
 theorem gradeInvolution_comp_self :
     (gradeInvolution 𝒜 : A →ₐ[R] A).comp (gradeInvolution 𝒜) = AlgHom.id R A := by
   ext a
   simp
 
-/-- Self-composition of `(gradeInvolution 𝒜).toLinearEquiv` is the identity linear equivalence. -/
+/-- Self-composition of {lean}`(gradeInvolution 𝒜).toLinearEquiv` is the identity linear
+equivalence. -/
 @[simp]
 theorem gradeInvolution_toLinearEquiv_trans_self :
     (gradeInvolution 𝒜).toLinearEquiv.trans (gradeInvolution 𝒜).toLinearEquiv =
@@ -180,7 +190,7 @@ theorem gradeInvolution_toLinearEquiv_trans_self :
 -- Not `@[simp]`: `LinearEquiv.comp_coe` rewrites the LHS to
 -- `↑((gradeInvolution 𝒜).toLinearEquiv.trans (gradeInvolution 𝒜).toLinearEquiv)`, which `simp`
 -- then closes via `gradeInvolution_toLinearEquiv_trans_self`.
-/-- Self-composition of `gradeInvolution 𝒜` as a linear map is the identity. -/
+/-- Self-composition of {lean}`gradeInvolution 𝒜` as a linear map is the identity. -/
 theorem gradeInvolution_toLinearMap_comp_self :
     (gradeInvolution 𝒜).toLinearMap ∘ₗ (gradeInvolution 𝒜).toLinearMap = LinearMap.id := by
   simp
@@ -205,7 +215,7 @@ theorem isHomogeneous_gradeInvolution :
   LinearMap.isHomogeneous_def.2 fun _ _ ha ↦ by
     simpa only [add_zero, AlgEquiv.toLinearMap_apply] using gradeInvolution_mem ha
 
-/-- On the parity-`i` component of `a`, the grade involution scales by `(-1) ^ i`. -/
+/-- On the parity-{lean}`i` component of {lean}`a`, the grade involution scales by $`(-1)^i`. -/
 @[simp]
 theorem decompose_gradeInvolution (a : A) (i : ZMod 2) :
     (DirectSum.decompose 𝒜 (gradeInvolution 𝒜 a) i : A) =
@@ -219,12 +229,13 @@ theorem decompose_gradeInvolution (a : A) (i : ZMod 2) :
 
 -- Not `@[simp]`: `GradedAlgebra.proj_apply` is `@[simp]`, so `simp` normalizes the LHS via
 -- `decompose_gradeInvolution`.
-/-- The parity-`i` projection of `gradeInvolution 𝒜 a` is `(-1) ^ i` times `proj 𝒜 i a`. -/
+/-- The parity-{lean}`i` projection of {lean}`gradeInvolution 𝒜 a` is $`(-1)^i` times
+$`\operatorname{proj}(\mathcal{A}, i, a)`. -/
 theorem proj_gradeInvolution (i : ZMod 2) (a : A) :
     GradedAlgebra.proj 𝒜 i (gradeInvolution 𝒜 a) = ((-1 : ℤˣ) ^ i) • GradedAlgebra.proj 𝒜 i a := by
   simp
 
-/-- Composing the parity-`i` projection with `gradeInvolution 𝒜` scales by `(-1) ^ i`. -/
+/-- Composing the parity-{lean}`i` projection with {lean}`gradeInvolution 𝒜` scales by $`(-1)^i`. -/
 @[simp]
 theorem proj_comp_gradeInvolution (i : ZMod 2) :
     GradedAlgebra.proj 𝒜 i ∘ₗ (gradeInvolution 𝒜).toLinearMap =
@@ -232,7 +243,7 @@ theorem proj_comp_gradeInvolution (i : ZMod 2) :
   ext a
   simp [Units.smul_def]
 
-/-- Composing `gradeInvolution 𝒜` with the parity-`i` projection scales by `(-1) ^ i`. -/
+/-- Composing {lean}`gradeInvolution 𝒜` with the parity-{lean}`i` projection scales by $`(-1)^i`. -/
 @[simp]
 theorem gradeInvolution_comp_proj (i : ZMod 2) :
     (gradeInvolution 𝒜).toLinearMap ∘ₗ GradedAlgebra.proj 𝒜 i =
@@ -240,8 +251,8 @@ theorem gradeInvolution_comp_proj (i : ZMod 2) :
   ext a
   simp [gradeInvolution_apply_of_mem (DirectSum.decompose 𝒜 a i).property, Units.smul_def]
 
-/-- A parity-homogeneous linear map of degree `j` intertwines the grade involutions up to the sign
-`(-1) ^ j`. -/
+/-- A parity-homogeneous linear map of degree {lean}`j` intertwines the grade involutions up to the
+sign $`(-1)^j`. -/
 theorem _root_.LinearMap.IsHomogeneous.gradeInvolution_apply
     {R₁ R₂ S A B : Type*} [CommSemiring R₁] [CommSemiring R₂] [Semiring S]
     [Ring A] [Ring B] [Algebra R₁ A] [Algebra R₂ B] [Module S A] [Module S B]

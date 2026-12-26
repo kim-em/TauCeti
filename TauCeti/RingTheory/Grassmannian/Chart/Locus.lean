@@ -11,55 +11,66 @@ public import TauCeti.RingTheory.Grassmannian.Chart.Basic
 import TauCeti.LinearAlgebra.TensorProduct.Quotient
 import TauCeti.RingTheory.FittingIdeal.BaseChange
 import TauCeti.RingTheory.Flat.Generators
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # The standard charts of the Grassmannian are open and cover it
 
-Let `M` be a module over a commutative ring `R`, and let `Module.Grassmannian.functor k` be the
-Grassmannian functor `A ↦ G(k, A ⊗[R] M; A)` on commutative `R`-algebras. For `x : Fin k → M`, the
-chart subfunctor `Module.Grassmannian.chartFunctor R x` consists over `A` of the points `N` for
-which the images of the `1 ⊗ₜ x i` form a basis of `(A ⊗[R] M) ⧸ N`. This file proves the two
-properties of these charts from which the Grassmannian scheme is glued: each chart is an open
-subfunctor, and the charts cover the Grassmannian functor in the Zariski topology.
+Let $`M` be a module over a commutative ring $`R`, and let {name}`Module.Grassmannian.functor` $`k`
+be the Grassmannian functor $`A \mapsto G(k, A \otimes_{R} M; A)` on commutative $`R`-algebras. For
+{forward_lean}`(x : Fin k → M)`, the chart subfunctor {name}`Module.Grassmannian.chartFunctor` $`R`
+$`x` consists over $`A` of the points $`N` for which the images of the $`1 \otimes x_i` form a basis
+of $`(A \otimes_{R} M) / N`. This file proves the two properties of these charts from which the
+Grassmannian scheme is glued: each chart is an open subfunctor, and the charts cover the
+Grassmannian functor in the Zariski topology.
 
-Openness is stated through an ideal. For a point `N ∈ G(k, P; A)` of an `A`-module `P` and a family
-`y : Fin k → P`, the *chart locus* `Module.Grassmannian.chartLocus N y` is the zeroth Fitting ideal
-of the cokernel of `A^k → P ⧸ N`, `v ↦ ∑ vᵢ yᵢ`. Over `Spec A`, its open `D(chartLocus N y)`
-is the open subscheme over which the images of the `yᵢ` form a basis of `P ⧸ N`. Precisely, for a
-point `N ∈ G(k, A ⊗[R] M; A)` and an algebra map `f : A → B`, the base change `map f N` lies in the
-chart at `x` exactly when `chartLocus N (1 ⊗ₜ x)` extends to the unit ideal of `B`
-(`Module.Grassmannian.map_mem_chart_iff`), that is, exactly when `Spec B ⟶ Spec A` factors through
-`D(chartLocus N (1 ⊗ₜ x))`. This holds because the cokernel is finitely generated, its Fitting
-ideals commute with base change, and its zeroth Fitting ideal is the unit ideal exactly when it
-vanishes. Here `D(I)` denotes the union of the basic opens `D(f)` for `f ∈ I`.
+Openness is stated through an ideal. For a point $`N \in G(k, P; A)` of an $`A`-module $`P` and a
+family {forward_lean}`(y : Fin k → P)`, the _chart locus_ {forward}`Module.Grassmannian.chartLocus`
+$`N` $`y` is the zeroth Fitting ideal of the cokernel of $`A^k \to P / N`,
+$`v \mapsto \sum_i v_i y_i`. Over $`\operatorname{Spec} A`, its open
+$`D(\operatorname{chartLocus}(N, y))` is the open subscheme over which the images of the $`y_i` form
+a basis of $`P / N`. Precisely, for a point $`N \in G(k, A \otimes_{R} M; A)` and an algebra map
+$`f : A \to B`, the base change {name}`Module.Grassmannian.map` $`f` $`N` lies in the chart at $`x`
+exactly when $`\operatorname{chartLocus}(N, 1 \otimes x)` extends to the unit ideal of $`B`
+({forward}`Module.Grassmannian.map_mem_chart_iff`), that is, exactly when
+$`\operatorname{Spec} B \longrightarrow \operatorname{Spec} A` factors through
+$`D(\operatorname{chartLocus}(N, 1 \otimes x))`. This holds because the cokernel is finitely
+generated, its Fitting ideals commute with base change, and its zeroth Fitting ideal is the unit
+ideal exactly when it vanishes. Here $`D(I)` denotes the union of the basic opens $`D(f)` for
+$`f \in I`.
 
-The charts cover: for every point `N ∈ G(k, A ⊗[R] M; A)`, the chart loci `chartLocus N (1 ⊗ₜ x)`
-over all `x : Fin k → M` generate the unit ideal of `A`
-(`Module.Grassmannian.iSup_chartLocus_tmul_eq_top`), so the opens `D(chartLocus N (1 ⊗ₜ x))` cover
-`Spec A`. At a maximal ideal `m` of `A`, the fibre `κ(m) ⊗[A] ((A ⊗[R] M) ⧸ N)` is a
-`k`-dimensional vector space spanned by the images of the `1 ⊗ₜ m'`, so `k` of them form a basis,
-and the cokernel at the corresponding family vanishes at `m`.
+The charts cover: for every point $`N \in G(k, A \otimes_{R} M; A)`, the chart loci
+$`\operatorname{chartLocus}(N, 1 \otimes x)` over all {forward_lean}`(x : Fin k → M)` generate the
+unit ideal of $`A` ({forward}`Module.Grassmannian.iSup_chartLocus_tmul_eq_top`), so the opens
+$`D(\operatorname{chartLocus}(N, 1 \otimes x))` cover $`\operatorname{Spec} A`. At a maximal ideal
+$`m` of $`A`, the fibre $`\kappa(m) \otimes_{A} ((A \otimes_{R} M) / N)` is a $`k`-dimensional
+vector space spanned by the images of the $`1 \otimes m'`, so $`k` of them form a basis, and the
+cokernel at the corresponding family vanishes at $`m`.
 
 ## Main definitions
 
-* `Module.Grassmannian.chartLocus N y`: the zeroth Fitting ideal of the cokernel of
-  `A^k → P ⧸ N`, `v ↦ ∑ vᵢ yᵢ`.
+* {forward}`Module.Grassmannian.chartLocus` $`N` $`y`: the zeroth Fitting ideal of the cokernel of
+  $`A^k \to P / N`, $`v \mapsto \sum_i v_i y_i`.
 
 ## Main results
 
-* `Module.Grassmannian.chartLocus_eq_top_iff`: the chart locus is the unit ideal exactly when `N`
-  lies in the chart at `y`.
-* `Module.Grassmannian.map_mem_chart_iff_rTensor`, `Module.Grassmannian.map_mem_chart_iff`:
-  **the charts are open**; the base change of `N` along `f : A → B` lies in the chart at a family
-  exactly when the chart locus extends to the unit ideal of `B`.
-* `Module.Grassmannian.iSup_chartLocus_eq_top`: the chart loci at the `k`-element subfamilies of a
-  family generating `P ⧸ N` generate the unit ideal.
-* `Module.Grassmannian.iSup_chartLocus_tmul_eq_top`: **the charts cover**; for every
-  `N ∈ G(k, A ⊗[R] M; A)` the chart loci at all `x : Fin k → M` generate the unit ideal of `A`.
+* {forward}`Module.Grassmannian.chartLocus_eq_top_iff`: the chart locus is the unit ideal exactly
+  when $`N` lies in the chart at $`y`.
+* {forward}`Module.Grassmannian.map_mem_chart_iff_rTensor`,
+  {forward}`Module.Grassmannian.map_mem_chart_iff`: *the charts are open*; the base change of $`N`
+  along $`f : A \to B` lies in the chart at a family exactly when the chart locus extends to the
+  unit ideal of $`B`.
+* {forward}`Module.Grassmannian.iSup_chartLocus_eq_top`: the chart loci at the $`k`-element
+  subfamilies of a family generating $`P / N` generate the unit ideal.
+* {forward}`Module.Grassmannian.iSup_chartLocus_tmul_eq_top`: *the charts cover*; for every
+  $`N \in G(k, A \otimes_{R} M; A)` the chart loci at all {forward_lean}`(x : Fin k → M)` generate
+  the unit ideal of $`A`.
 
 ## References
 
-* A. Grothendieck, J. Dieudonné, *Éléments de géométrie algébrique I* (Springer, 1971), 9.7.
+* A. Grothendieck, J. Dieudonné, _Éléments de géométrie algébrique I_ (Springer, 1971), 9.7.
 * [The Stacks Project, Tag 089R](https://stacks.math.columbia.edu/tag/089R), for the Grassmannian
   functor, and [Tag 07ZA](https://stacks.math.columbia.edu/tag/07ZA) for Fitting ideals.
 -/
@@ -76,10 +87,11 @@ section ChartLocus
 
 variable {A : Type*} [CommRing A] {P : Type*} [AddCommGroup P] [Module A P] {k : ℕ}
 
-/-- The **chart locus** of `N ∈ G(k, P; A)` at `y : Fin k → P`: the zeroth Fitting ideal of the
-cokernel of `A^k → P ⧸ N`, `v ↦ ∑ vᵢ yᵢ`. Its open in `Spec A` is the locus over which the
-images of the `yᵢ` form a basis of `P ⧸ N` (`Module.Grassmannian.chartLocus_eq_top_iff`,
-`Module.Grassmannian.map_mem_chart_iff`). -/
+/-- The *chart locus* of $`N \in G(k, P; A)` at {lean}`y : Fin k → P`: the zeroth Fitting ideal of
+the cokernel of $`A^k \to P / N`, $`v \mapsto \sum_i v_i y_i`. Its open in $`\operatorname{Spec} A`
+is the locus over which the images of the $`y_i` form a basis of $`P / N`
+({forward}`Module.Grassmannian.chartLocus_eq_top_iff`,
+{forward}`Module.Grassmannian.map_mem_chart_iff`). -/
 noncomputable def chartLocus (N : G(k, P; A)) (y : Fin k → P) : Ideal A :=
   TauCeti.fittingIdeal A
     ((P ⧸ N.toSubmodule) ⧸ Submodule.span A (Set.range (N.toSubmodule.mkQ ∘ y))) 0
@@ -89,16 +101,18 @@ theorem chartLocus_def (N : G(k, P; A)) (y : Fin k → P) :
       ((P ⧸ N.toSubmodule) ⧸ Submodule.span A (Set.range (N.toSubmodule.mkQ ∘ y))) 0 :=
   (rfl)
 
-/-- The chart locus of `N` at `y` is the unit ideal exactly when `N` lies in the chart at `y`. -/
+/-- The chart locus of {lean}`N` at {lean}`y` is the unit ideal exactly when {lean}`N` lies in the
+chart at {lean}`y`. -/
 @[simp]
 theorem chartLocus_eq_top_iff {N : G(k, P; A)} {y : Fin k → P} :
     chartLocus N y = ⊤ ↔ N ∈ chart A y := by
   rw [chartLocus_def, TauCeti.fittingIdeal_zero_eq_top_iff, Submodule.Quotient.subsingleton_iff,
     Set.range_comp, ← Submodule.map_span, Submodule.map_mkQ_eq_top, mem_chart_iff_sup_eq_top]
 
-/-- Let `v : ι → P` be a family whose images generate `P ⧸ N`. Then the chart loci of `N` at the
-families `v ∘ y`, `y : Fin k → ι`, generate the unit ideal of `A`: every point of `Spec A` has a
-neighbourhood over which the images of `k` of the `v i` form a basis of `P ⧸ N`. -/
+/-- Let $`v : \iota \to P` be a family whose images generate $`P / N`. Then the chart loci of
+{lean}`N` at the families $`v \circ y`, $`y : \operatorname{Fin}(k) \to \iota`, generate the unit
+ideal of {lean}`A`: every point of $`\operatorname{Spec} A` has a neighbourhood over which the
+images of {lean}`k` of the $`v(i)` form a basis of $`P / N`. -/
 theorem iSup_chartLocus_eq_top (N : G(k, P; A)) {ι : Type*} (v : ι → P)
     (hv : N.toSubmodule ⊔ Submodule.span A (Set.range v) = ⊤) :
     ⨆ y : Fin k → ι, chartLocus N (v ∘ y) = ⊤ := by
@@ -122,10 +136,12 @@ section BaseChange
 variable {R : Type*} [CommRing R] {M : Type*} [AddCommGroup M] [Module R M] {k : ℕ}
   {A B : Type w} [CommRing A] [Algebra R A] [CommRing B] [Algebra R B]
 
-/-- **The charts of the Grassmannian are open.** Let `N ∈ G(k, A ⊗[R] M; A)`, `y : Fin k → A ⊗[R] M`
-and `f : A → B` an algebra map. The base change `map f N` lies in the chart at the image of `y`
-exactly when the chart locus of `N` at `y` extends to the unit ideal of `B`, that is, exactly when
-`Spec B ⟶ Spec A` factors through the open `D(chartLocus N y)`. -/
+/-- *The charts of the Grassmannian are open.* Let $`N \in G(k, A \otimes_{R} M; A)`,
+{lean}`y : Fin k → A ⊗[R] M` and $`f : A \to B` an algebra map. The base change {lean}`map f N` lies
+in the chart at the image of {lean}`y` exactly when the chart locus of {lean}`N` at {lean}`y`
+extends to the unit ideal of {lean}`B`, that is, exactly when
+$`\operatorname{Spec} B \longrightarrow \operatorname{Spec} A` factors through the open
+$`D(\operatorname{chartLocus}(N, y))`. -/
 theorem map_mem_chart_iff_rTensor (f : A →ₐ[R] B) (N : G(k, A ⊗[R] M; A))
     (y : Fin k → A ⊗[R] M) :
     map f N ∈ chart B (fun i ↦ f.toLinearMap.rTensor M (y i)) ↔
@@ -148,17 +164,18 @@ theorem map_mem_chart_iff_rTensor (f : A →ₐ[R] B) (N : G(k, A ⊗[R] M; A))
   rw [hspan, Submodule.baseChange_eq_top_iff_subsingleton, chartLocus_def]
   exact (TauCeti.fittingIdeal_zero_map_eq_top_iff B).symm
 
-/-- **The charts of the Grassmannian are open**, at families of pure tensors. The base change
-`map f N` lies in the chart at `x : Fin k → M` exactly when the chart locus of `N` at `1 ⊗ₜ x`
-extends to the unit ideal of `B`. -/
+/-- *The charts of the Grassmannian are open*, at families of pure tensors. The base change
+{lean}`map f N` lies in the chart at {lean}`x : Fin k → M` exactly when the chart locus of {lean}`N`
+at $`1 \otimes x` extends to the unit ideal of {lean}`B`. -/
 theorem map_mem_chart_iff (f : A →ₐ[R] B) (N : G(k, A ⊗[R] M; A)) (x : Fin k → M) :
     map f N ∈ chart B (fun i ↦ (1 : B) ⊗ₜ[R] x i) ↔
       (chartLocus N (fun i ↦ (1 : A) ⊗ₜ[R] x i)).map (f : A →+* B) = ⊤ := by
   simpa using map_mem_chart_iff_rTensor f N fun i ↦ (1 : A) ⊗ₜ[R] x i
 
-/-- **The charts of the Grassmannian cover it.** For every `N ∈ G(k, A ⊗[R] M; A)`, the chart loci
-of `N` at the families `1 ⊗ₜ x`, `x : Fin k → M`, generate the unit ideal of `A`, so the opens
-`D(chartLocus N (1 ⊗ₜ x))` cover `Spec A`. -/
+/-- *The charts of the Grassmannian cover it.* For every $`N \in G(k, A \otimes_{R} M; A)`, the
+chart loci of {lean}`N` at the families $`1 \otimes x`, {forward_lean}`(x : Fin k → M)`, generate
+the unit ideal of {lean}`A`, so the opens $`D(\operatorname{chartLocus}(N, 1 \otimes x))` cover
+$`\operatorname{Spec} A`. -/
 theorem iSup_chartLocus_tmul_eq_top (N : G(k, A ⊗[R] M; A)) :
     ⨆ x : Fin k → M, chartLocus N (fun i ↦ (1 : A) ⊗ₜ[R] x i) = ⊤ := by
   refine iSup_chartLocus_eq_top N (fun m : M ↦ (1 : A) ⊗ₜ[R] m) (eq_top_iff.mpr ?_)

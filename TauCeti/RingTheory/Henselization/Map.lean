@@ -7,26 +7,31 @@ module
 
 public import TauCeti.RingTheory.Henselization.Henselian
 public import TauCeti.RingTheory.Henselization.Lift
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Functoriality of the henselization of a pair
 
-A map of pairs `f : (R, I) → (S, J)`, that is a ring map `f : R → S` with `f(I) ⊆ J`, induces a
-ring map `Henselization.map f hf` from the henselization of `(R, I)` to the henselization of
-`(S, J)`. It is obtained from the universal property of the henselization of `(R, I)`, applied
-to the henselian pair `(algebra J, extended J)`, and it is the unique ring map compatible with
-`f` and the structure maps. Consequently the construction is functorial, carries the extended
+A map of pairs $`f : (R, I) \to (S, J)`, that is a ring map $`f : R \to S` with $`f(I) \subseteq J`,
+induces a ring map {forward}`TauCeti.Henselization.map` applied to $`f` and the hypothesis $`hf`
+from the henselization of $`(R, I)` to the henselization of $`(S, J)`. It is obtained from the
+universal property of the henselization of $`(R, I)`, applied to the henselian pair
+$`(\operatorname{algebra}(J), \operatorname{extended}(J))`, and it is the unique ring map compatible
+with $`f` and the structure maps. Consequently the construction is functorial, carries the extended
 ideal into the extended ideal, and is compatible with the identification of the closed fibres
-`R ⧸ I ≅ algebra I ⧸ extended I`.
+$`R / I \cong \operatorname{algebra}(I) / \operatorname{extended}(I)`.
 
 ## Main results
 
-* `TauCeti.Henselization.map`: the ring map of henselizations induced by a map of pairs.
-* `TauCeti.Henselization.map_unique`: `map f hf` is the unique ring map compatible with `f`.
-* `TauCeti.Henselization.map_id`, `TauCeti.Henselization.map_comp`,
-  `TauCeti.Henselization.map_map`: functoriality.
-* `TauCeti.Henselization.quotientMap_comp_reducedMap`: the identification of the closed fibres is
-  natural.
+* {forward}`TauCeti.Henselization.map`: the ring map of henselizations induced by a map of pairs.
+* {forward}`TauCeti.Henselization.map_unique`: {forward}`TauCeti.Henselization.map` applied to $`f`
+  and the hypothesis $`hf` is the unique ring map compatible with $`f`.
+* {forward}`TauCeti.Henselization.map_id`, {forward}`TauCeti.Henselization.map_comp`,
+  {forward}`TauCeti.Henselization.map_map`: functoriality.
+* {forward}`TauCeti.Henselization.quotientMap_comp_reducedMap`: the identification of the closed
+  fibres is natural.
 
 ## References
 
@@ -44,9 +49,9 @@ variable {R : Type u} [CommRing R] {I : Ideal R}
 
 variable {S : Type v} [CommRing S] {J : Ideal S}
 
-/-- The ring map from the henselization of `(R, I)` to the henselization of `(S, J)` induced by
-a map of pairs, that is a ring map `f : R → S` with `f(I) ⊆ J`. It is the unique ring map
-compatible with `f` and the structure maps (`map_unique`). -/
+/-- The ring map from the henselization of $`(R, I)` to the henselization of $`(S, J)` induced by a
+map of pairs, that is a ring map $`f : R \to S` with $`f(I) \subseteq J`. It is the unique ring map
+compatible with {lean}`f` and the structure maps ({forward}`map_unique`). -/
 noncomputable def map (f : R →+* S) (hf : I.map f ≤ J) : algebra I →+* algebra J :=
   letI : Algebra R (algebra J) := ((algebraMap S (algebra J)).comp f).toAlgebra
   (lift (I := I) (J := extended J) (by
@@ -67,15 +72,15 @@ theorem map_comp_algebraMap (f : R →+* S) (hf : I.map f ≤ J) :
     (map f hf).comp (algebraMap R (algebra I)) = (algebraMap S (algebra J)).comp f :=
   RingHom.ext (map_algebraMap f hf)
 
-/-- The map of henselizations carries the extended ideal of `(R, I)` into the extended ideal of
-`(S, J)`. -/
+/-- The map of henselizations carries the extended ideal of $`(R, I)` into the extended ideal of
+$`(S, J)`. -/
 theorem map_extended_le (f : R →+* S) (hf : I.map f ≤ J) :
     (extended I).map (map f hf) ≤ extended J := by
   rw [extended, Ideal.map_map, map_comp_algebraMap, ← Ideal.map_map]
   exact Ideal.map_mono hf
 
-/-- **Uniqueness of the map of henselizations.** A ring map between henselizations compatible
-with a map of pairs `f` and the structure maps is `map f hf`. -/
+/-- *Uniqueness of the map of henselizations.* A ring map between henselizations compatible
+with a map of pairs {lean}`f` and the structure maps is {lean}`map f hf`. -/
 theorem map_unique (f : R →+* S) (hf : I.map f ≤ J) (g : algebra I →+* algebra J)
     (hg : g.comp (algebraMap R (algebra I)) = (algebraMap S (algebra J)).comp f) :
     g = map f hf :=
@@ -105,9 +110,9 @@ theorem map_map {T : Type w} [CommRing T] {K : Ideal T} (g : S →+* T) (f : R �
       map (g.comp f) ((Ideal.map_map f g).symm.trans_le ((Ideal.map_mono hf).trans hg)) x := by
   rw [map_comp, RingHom.comp_apply]
 
-/-- **Naturality of the closed fibre.** The identifications `R ⧸ I ≅ algebra I ⧸ extended I` of
-`quotient_bijective` are compatible with the maps induced by a map of pairs `f` on the quotients
-and on the henselizations. -/
+/-- *Naturality of the closed fibre.* The identifications {lean}`R ⧸ I ≅ algebra I ⧸ extended I` of
+{name}`quotient_bijective` are compatible with the maps induced by a map of pairs {lean}`f` on the
+quotients and on the henselizations. -/
 theorem quotientMap_comp_reducedMap (f : R →+* S) (hf : I.map f ≤ J) :
     (Ideal.quotientMap (extended J) (map f hf)
         (Ideal.map_le_iff_le_comap.mp (map_extended_le f hf))).comp (reducedMap I (algebra I)) =

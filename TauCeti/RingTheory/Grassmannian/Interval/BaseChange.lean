@@ -10,37 +10,45 @@ public import TauCeti.RingTheory.Grassmannian.Interval.Basic
 
 import TauCeti.Algebra.Module.LinearMap.CompHom
 import TauCeti.RingTheory.Spectrum.Prime.Rank.BaseChange
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Intervals of a flag under a change of chart
 
-Let `A → B` be a ring map. Consider nested Grassmannian kernels `U ≤ V` in an `A`-module `M`
-and `U' ≤ V'` in a `B`-module `N`. The four ambient quotients are finite projective of constant
-rank. Any `A`-linear map `f : M → N` with `f(U) ⊆ U'` and `f(V) ⊆ V'` induces
-`flagIntervalRestrict : V ⧸ U → V' ⧸ U'`, even for intervals of different ranks.
+Let $`A \to B` be a ring map. Consider nested Grassmannian kernels $`U \le V` in an $`A`-module $`M`
+and $`U' \le V'` in a $`B`-module $`N`. The four ambient quotients are finite projective of constant
+rank. Any $`A`-linear map $`f : M \to N` with $`f(U) \subseteq U'` and $`f(V) \subseteq V'` induces
+{forward}`Module.Grassmannian.flagIntervalRestrict` $`: V / U \to V' / U'`, even for intervals of
+different ranks.
 
-If `V ⧸ U` and `V' ⧸ U'` both have rank `e`, the induced map is a base change exactly when
-`U'` and `f(V)` together span `V'` (`isBaseChange_flagIntervalRestrict_iff`). In particular it
-is a base change when `f(V)` spans `V'` (`isBaseChange_flagIntervalRestrict`), as happens for
-`f = m ↦ 1 ⊗ m` and the extended kernels (`toSubmodule_baseChange_eq_span`).
-No flatness of `B` is needed. The inverse comparison takes the class of `f x` to `1 ⊗ [x]`
-(`IsBaseChange.equiv_symm_flagIntervalRestrict_mk`), and cancellation takes `p ⊗ [f x]` to
-`p ⊗ [x]` (`IsBaseChange.cancelBaseChange_tmul_flagIntervalRestrict_mk`). For the tensor chart the
-same rules apply directly to the class represented by `1 ⊗ x`.
+If $`V / U` and $`V' / U'` both have rank $`e`, the induced map is a base change exactly when $`U'`
+and $`f(V)` together span $`V'`
+({forward (full := Module.Grassmannian.isBaseChange_flagIntervalRestrict_iff)}`isBaseChange_flagIntervalRestrict_iff`).
+In particular it is a base change when $`f(V)` spans $`V'`
+({forward (full := Module.Grassmannian.isBaseChange_flagIntervalRestrict)}`isBaseChange_flagIntervalRestrict`),
+as happens for $`f = m \mapsto 1 \otimes m` and the extended kernels
+({name (full := Module.Grassmannian.toSubmodule_baseChange_eq_span)}`toSubmodule_baseChange_eq_span`).
+No flatness of $`B` is needed. The inverse comparison takes the class of $`f(x)` to $`1 \otimes [x]`
+({forward}`IsBaseChange.equiv_symm_flagIntervalRestrict_mk`), and cancellation takes
+$`p \otimes [f x]` to $`p \otimes [x]`
+({forward}`IsBaseChange.cancelBaseChange_tmul_flagIntervalRestrict_mk`). For the tensor chart the
+same rules apply directly to the class represented by $`1 \otimes x`.
 
-Now suppose `f` is a base change, `M ⧸ U` and `N ⧸ U'` have rank `e + d`, and `M ⧸ V` and
-`N ⧸ V'` have rank `d`. Then the two inclusions already force `f(U)` and `f(V)` to span
-`U'` and `V'`, respectively.
-Over a further `B`-algebra `C`, `flagIntervalEquiv` classifies intermediate kernels of corank
-`r + d` by finite projective quotients of constant rank `r` of the extended interval module.
-Transporting such a quotient of `C ⊗[B] (V' ⧸ U')` along the base change `V ⧸ U → V' ⧸ U'`
-and refining over `M` gives the same kernel as refining over `N` and cancelling `f`
-(`IsBaseChange.grassmannianEquiv_flagIntervalEquiv`).
+Now suppose $`f` is a base change, $`M / U` and $`N / U'` have rank $`e + d`, and $`M / V` and
+$`N / V'` have rank $`d`. Then the two inclusions already force $`f(U)` and $`f(V)` to span $`U'`
+and $`V'`, respectively. Over a further $`B`-algebra $`C`,
+{name (full := Module.Grassmannian.flagIntervalEquiv)}`flagIntervalEquiv` classifies intermediate
+kernels of corank $`r + d` by finite projective quotients of constant rank $`r` of the extended
+interval module. Transporting such a quotient of $`C \otimes_{B} (V' / U')` along the base change
+$`V / U \to V' / U'` and refining over $`M` gives the same kernel as refining over $`N` and
+cancelling $`f` ({forward}`IsBaseChange.grassmannianEquiv_flagIntervalEquiv`).
 
 ## Source
 
 The interval map, its base-change property and the naturality theorem are
-adapted from `IntervalBaseChange` and `IntervalNaturality` in Richard Eager's unpublished Lean
+adapted from IntervalBaseChange and IntervalNaturality in Richard Eager's unpublished Lean
 formalization of Grassmannians.
 -/
 
@@ -60,8 +68,8 @@ section Restrict
 variable {d' e' : ℕ} (U' : G(e' + d', N; B)) (V' : G(d', N; B))
   (h' : U'.toSubmodule ≤ V'.toSubmodule) (f : M →ₗ[A] N)
 
-/-- The map `V ⧸ U → V' ⧸ U'` induced by `f`, when the `B`-span of `f(U)` lies in `U'` and
-the `B`-span of `f(V)` lies in `V'`. -/
+/-- The map $`V / U \to V' / U'` induced by {lean}`f`, when the {lean}`B`-span of $`f(U)` lies in
+{lean}`U'` and the {lean}`B`-span of $`f(V)` lies in {lean}`V'`. -/
 noncomputable def flagIntervalRestrict
     (hU : Submodule.span B (f '' U.toSubmodule) ≤ U'.toSubmodule)
     (hV : Submodule.span B (f '' V.toSubmodule) ≤ V'.toSubmodule) :
@@ -81,7 +89,7 @@ noncomputable def flagIntervalRestrict
 
 variable {U V h U' V' h' f}
 
-/-- On the class of `x ∈ V`, `flagIntervalRestrict` is the class of `f x ∈ V'`. -/
+/-- On the class of $`x \in V`, {name}`flagIntervalRestrict` is the class of $`f x \in V'`. -/
 @[simp]
 theorem flagIntervalRestrict_mk (hU : Submodule.span B (f '' U.toSubmodule) ≤ U'.toSubmodule)
     (hV : Submodule.span B (f '' V.toSubmodule) ≤ V'.toSubmodule) (x : V.toSubmodule) :
@@ -97,8 +105,8 @@ variable {hU : Submodule.span B (f '' U.toSubmodule) ≤ U'.toSubmodule}
   {hV : Submodule.span B (f '' V.toSubmodule) ≤ V'.toSubmodule}
   (hq : IsBaseChange B (flagIntervalRestrict U V h U' V' h' f hU hV))
 
-/-- The inverse comparison sends the class of `f x` to the tensor of `1` with the class of
-`x`. This also applies after `flagIntervalRestrict_mk` has simplified the class. -/
+/-- The inverse comparison sends the class of {lean}`f x` to the tensor of $`1` with the class of
+{lean}`x`. This also applies after {name}`flagIntervalRestrict_mk` has simplified the class. -/
 @[simp]
 theorem _root_.IsBaseChange.equiv_symm_flagIntervalRestrict_mk (x : V.toSubmodule) :
     hq.equiv.symm (Submodule.Quotient.mk
@@ -106,8 +114,8 @@ theorem _root_.IsBaseChange.equiv_symm_flagIntervalRestrict_mk (x : V.toSubmodul
       (1 : B) ⊗ₜ[A] Submodule.Quotient.mk x := by
   rw [← flagIntervalRestrict_mk (h := h) (h' := h') hU hV, hq.equiv_symm_apply]
 
-/-- Cancelling the interval base change replaces the class of `f x` in a pure tensor by the
-class of `x`, with the left factor unchanged. -/
+/-- Cancelling the interval base change replaces the class of {lean}`f x` in a pure tensor by the
+class of {lean}`x`, with the left factor unchanged. -/
 @[simp]
 theorem _root_.IsBaseChange.cancelBaseChange_tmul_flagIntervalRestrict_mk
     (C : Type*) [Semiring C] [Algebra A C] [Algebra B C]
@@ -131,7 +139,8 @@ variable {U' : G(e' + d', B ⊗[A] M; B)} {V' : G(d', B ⊗[A] M; B)}
     (flagIntervalRestrict U V h U' V' h' (TensorProduct.mk A B M 1) hU hV))
 
 -- `TensorProduct.mk_apply` simplifies the representative before the inverse rules above fire.
-/-- In the tensor chart the inverse comparison sends the class of `1 ⊗ x` to `1 ⊗ [x]`. -/
+/-- In the tensor chart the inverse comparison sends the class of $`1 \otimes x` to
+$`1 \otimes [x]`. -/
 @[simp]
 theorem _root_.IsBaseChange.equiv_symm_flagIntervalRestrict_mk_tmul (x : V.toSubmodule) :
     hq.equiv.symm (Submodule.Quotient.mk
@@ -139,7 +148,7 @@ theorem _root_.IsBaseChange.equiv_symm_flagIntervalRestrict_mk_tmul (x : V.toSub
       (1 : B) ⊗ₜ[A] Submodule.Quotient.mk x := by
   simpa only [TensorProduct.mk_apply] using hq.equiv_symm_flagIntervalRestrict_mk x
 
-/-- In the tensor chart cancellation sends `p ⊗ [1 ⊗ x]` to `p ⊗ [x]`. -/
+/-- In the tensor chart cancellation sends $`p \otimes [1 \otimes x]` to $`p \otimes [x]`. -/
 @[simp]
 theorem _root_.IsBaseChange.cancelBaseChange_tmul_flagIntervalRestrict_mk_tmul
     (C : Type*) [Semiring C] [Algebra A C] [Algebra B C]
@@ -153,8 +162,8 @@ theorem _root_.IsBaseChange.cancelBaseChange_tmul_flagIntervalRestrict_mk_tmul
 
 end TensorChart
 
-/-- For any restriction `g : V → V'` of `f`, projecting after `g` agrees with applying
-`flagIntervalRestrict` after projecting. -/
+/-- For any restriction $`g : V \to V'` of {lean}`f`, projecting after {lean}`g` agrees with
+applying {name}`flagIntervalRestrict` after projecting. -/
 theorem flagIntervalRestrict_comp_mkQ
     (hU : Submodule.span B (f '' U.toSubmodule) ≤ U'.toSubmodule)
     (g : V.toSubmodule →ₗ[A] V'.toSubmodule) (hg : ∀ x, (g x : N) = f x) :
@@ -172,8 +181,9 @@ end Restrict
 variable {U V h} {f : M →ₗ[A] N}
 
 variable (h) in
-/-- Between intervals of the same rank, the map induced by `f` is a base change exactly when
-the image of `V` spans `V'` modulo `U'`. The coranks of `V` and `V'` may differ. -/
+/-- Between intervals of the same rank, the map induced by {lean}`f` is a base change exactly when
+the image of {lean}`V` spans {lean}`V'` modulo {lean}`U'`. The coranks of {lean}`V` and {lean}`V'`
+may differ. -/
 theorem isBaseChange_flagIntervalRestrict_iff {d' : ℕ} {U' : G(e + d', N; B)} {V' : G(d', N; B)}
     (h' : U'.toSubmodule ≤ V'.toSubmodule)
     (hU : Submodule.span B (f '' U.toSubmodule) ≤ U'.toSubmodule)
@@ -205,7 +215,8 @@ theorem isBaseChange_flagIntervalRestrict_iff {d' : ℕ} {U' : G(e + d', N; B)} 
     eq_comm]
 
 variable (h) in
-/-- When `f(V)` spans `V'`, the induced map between intervals of the same rank is a base change. -/
+/-- When $`f(V)` spans {lean}`V'`, the induced map between intervals of the same rank is a base
+change. -/
 theorem isBaseChange_flagIntervalRestrict {d' : ℕ} {U' : G(e + d', N; B)} {V' : G(d', N; B)}
     (h' : U'.toSubmodule ≤ V'.toSubmodule)
     (hU : Submodule.span B (f '' U.toSubmodule) ≤ U'.toSubmodule)
@@ -219,11 +230,12 @@ variable {U' : G(e + d, N; B)} {V' : G(d, N; B)} {h' : U'.toSubmodule ≤ V'.toS
   {C : Type*} [CommRing C] [Algebra A C] [Algebra B C] [IsScalarTower A B C]
 
 variable (h) in
-/-- **Refinement of an interval is compatible with a change of chart.** Let `f : M → N` be a
-base change along `A → B` with `f(U) ⊆ U'` and `f(V) ⊆ V'` and matching quotient ranks.
-Over a `B`-algebra `C`, let `S` be a finite projective quotient of `C ⊗[B] (V' ⧸ U')` of constant
-rank `r`. Cancelling `f` takes the intermediate kernel of corank `r + d` defined by `S` in
-`C ⊗[B] N` to the one in `C ⊗[A] M` defined by transporting `S` along `V ⧸ U → V' ⧸ U'`. -/
+/-- *Refinement of an interval is compatible with a change of chart.* Let $`f : M \to N` be a base
+change along $`A \to B` with $`f(U) \subseteq U'` and $`f(V) \subseteq V'` and matching quotient
+ranks. Over a {lean}`B`-algebra {lean}`C`, let {lean}`S` be a finite projective quotient of
+$`C \otimes_{B} (V' / U')` of constant rank {lean}`r`. Cancelling {lean}`f` takes the intermediate
+kernel of corank $`r + d` defined by {lean}`S` in $`C \otimes_{B} N` to the one in
+$`C \otimes_{A} M` defined by transporting {lean}`S` along $`V / U \to V' / U'`. -/
 theorem _root_.IsBaseChange.grassmannianEquiv_flagIntervalEquiv (hf : IsBaseChange B f)
     (hU : Submodule.span B (f '' U.toSubmodule) ≤ U'.toSubmodule)
     (hV : Submodule.span B (f '' V.toSubmodule) ≤ V'.toSubmodule) {r : ℕ}

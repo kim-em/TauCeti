@@ -9,34 +9,49 @@ public import TauCeti.RingTheory.Grassmannian.Map
 public import TauCeti.RingTheory.Grassmannian.Comap
 
 import TauCeti.Algebra.Module.Projective.Complement
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Refining an interval of a flag over an affine base
 
-Fix two nested quotient kernels `U ≤ V` of an ambient module. Over every coefficient algebra
-`B`, rank-`r` quotients of `B ⊗ (V / U)` identify with intermediate kernels of the prescribed
-corank. The identification commutes with arbitrary algebra maps. This uses the projective
+Fix two nested quotient kernels $`U \le V` of an ambient module. Over every coefficient algebra
+$`B`, rank-$`r` quotients of $`B \otimes (V / U)` identify with intermediate kernels of the
+prescribed corank. The identification commutes with arbitrary algebra maps. This uses the projective
 quotients in the Grassmannian data and requires no flatness assumption on the algebra maps.
 
-For a tower `R → A → B`, `flagIntervalMapEquiv` treats the case where the two kernels
-are given in `A ⊗[R] M` and the intermediate step is sought in `B ⊗[R] M`.
+For a tower $`R \to A \to B`,
+{forward (full := Module.Grassmannian.flagIntervalMapEquiv)}`flagIntervalMapEquiv` treats the case
+where the two kernels are given in $`A \otimes_{R} M` and the intermediate step is sought in
+$`B \otimes_{R} M`.
 
-Both `flagIntervalEquiv` and `flagIntervalMapEquiv` preserve and reflect containment of
-kernels across different quotient ranks (`toSubmodule_flagIntervalEquiv_le_iff` and
-`toSubmodule_flagIntervalMapEquiv_le_iff`, with inverse forms
-`toSubmodule_flagIntervalEquiv_symm_le_iff` and `toSubmodule_flagIntervalMapEquiv_symm_le_iff`).
-Thus a family of steps in the interval quotient is nested exactly when the corresponding family
-in the ambient module is nested. The same comparisons hold for arbitrary submodules of
-`B ⊗[A] (V / U)`, written as the images of inverse images that
-`toSubmodule_flagIntervalEquiv_apply` and `toSubmodule_flagIntervalMapEquiv_apply` produce.
-These forms are simp lemmas. The direct one holds for the quotient of `V` by any submodule
-(`map_baseChange_subtype_comap_baseChange_mkQ_le_iff`).
+Both {forward (full := Module.Grassmannian.flagIntervalEquiv)}`flagIntervalEquiv` and
+{forward (full := Module.Grassmannian.flagIntervalMapEquiv)}`flagIntervalMapEquiv` preserve and
+reflect containment of kernels across different quotient ranks
+({forward (full := Module.Grassmannian.toSubmodule_flagIntervalEquiv_le_iff)}`toSubmodule_flagIntervalEquiv_le_iff`
+and
+{forward (full := Module.Grassmannian.toSubmodule_flagIntervalMapEquiv_le_iff)}`toSubmodule_flagIntervalMapEquiv_le_iff`,
+with inverse forms
+{forward (full := Module.Grassmannian.toSubmodule_flagIntervalEquiv_symm_le_iff)}`toSubmodule_flagIntervalEquiv_symm_le_iff`
+and
+{forward (full := Module.Grassmannian.toSubmodule_flagIntervalMapEquiv_symm_le_iff)}`toSubmodule_flagIntervalMapEquiv_symm_le_iff`).
+Thus a family of steps in the interval quotient is nested exactly when the corresponding family in
+the ambient module is nested. The same comparisons hold for arbitrary submodules of
+$`B \otimes_{A} (V / U)`, written as the images of inverse images that
+{forward (full := Module.Grassmannian.toSubmodule_flagIntervalEquiv_apply)}`toSubmodule_flagIntervalEquiv_apply`
+and
+{forward (full := Module.Grassmannian.toSubmodule_flagIntervalMapEquiv_apply)}`toSubmodule_flagIntervalMapEquiv_apply`
+produce. These forms are simp lemmas. The direct one holds for the quotient of $`V` by any submodule
+({forward (full := Module.Grassmannian.map_baseChange_subtype_comap_baseChange_mkQ_le_iff)}`map_baseChange_subtype_comap_baseChange_mkQ_le_iff`).
 
 ## Source
 
-`toSubmodule_flagIntervalEquiv_le_iff` and `toSubmodule_flagIntervalMapEquiv_le_iff` are
-adapted from `flagIntervalEquiv_le_iff` and `flagIntervalMapEquiv_le_iff` in Richard Eager's
-unpublished Lean formalization of Grassmannians.
+{forward (full := Module.Grassmannian.toSubmodule_flagIntervalEquiv_le_iff)}`toSubmodule_flagIntervalEquiv_le_iff`
+and
+{forward (full := Module.Grassmannian.toSubmodule_flagIntervalMapEquiv_le_iff)}`toSubmodule_flagIntervalMapEquiv_le_iff`
+are adapted from the source's lemma on flag interval equivalences and the source's lemma on flag
+interval map equivalences in Richard Eager's unpublished Lean formalization of Grassmannians.
 -/
 
 public section
@@ -53,12 +68,12 @@ variable {A : Type u} {M : Type*} [CommRing A] [AddCommGroup M] [Module A M]
   {d e : ℕ} (U : G(e + d, M; A)) (V : G(d, M; A))
   (h : U.toSubmodule ≤ V.toSubmodule)
 
-/-- The rank-`e` quotient of `V` with kernel `U`. -/
+/-- The rank-{lean}`e` quotient of {lean}`V` with kernel {lean}`U`. -/
 noncomputable def flagInterval : G(e, V.toSubmodule; A) :=
   U.comapOfInjective V.toSubmodule.subtype V.toSubmodule.subtype_injective V
     V.toSubmodule.range_subtype.symm h
 
-/-- The kernel inside `V` is the inverse image of `U` under the inclusion. -/
+/-- The kernel inside {lean}`V` is the inverse image of {lean}`U` under the inclusion. -/
 @[simp]
 theorem toSubmodule_flagInterval :
     (flagInterval U V h).toSubmodule = U.toSubmodule.comap V.toSubmodule.subtype := by
@@ -67,8 +82,8 @@ theorem toSubmodule_flagInterval :
 /-- The quotient module of two nested kernels. -/
 noncomputable abbrev flagIntervalModule := V.toSubmodule ⧸ (flagInterval U V h).toSubmodule
 
-/-- A kernel in `B ⊗[A] V` contains the kernel of the projection to `B ⊗[A] (V / U)`
-exactly when its image in the ambient module contains the extension of `U`. -/
+/-- A kernel in $`B \otimes_{A} V` contains the kernel of the projection to $`B \otimes_{A} (V / U)`
+exactly when its image in the ambient module contains the extension of {lean}`U`. -/
 theorem ker_baseChange_mkQ_flagInterval_le_iff {B : Type*} [CommRing B] [Algebra A B]
     {r : ℕ} (W : G(r, B ⊗[A] V.toSubmodule; B)) :
     LinearMap.ker ((flagInterval U V h).toSubmodule.mkQ.baseChange B) ≤ W.toSubmodule ↔
@@ -88,8 +103,8 @@ theorem ker_baseChange_mkQ_flagInterval_le_iff {B : Type*} [CommRing B] [Algebra
       (V.toSubmodule.baseChange_subtype_injective_of_isComplemented
         V.toSubmodule.isComplemented_of_projective_quotient)]
 
-/-- Rank-`r` quotients of `B ⊗[A] (V / U)` classify intermediate kernels of corank
-`r + d` between the two base-changed steps. -/
+/-- Rank-{lean}`r` quotients of $`B \otimes_{A} (V / U)` classify intermediate kernels of corank
+$`r + d` between the two base-changed steps. -/
 noncomputable def flagIntervalEquiv (r : ℕ) (B : Type*) [CommRing B] [Algebra A B] :
     G(r, B ⊗[A] flagIntervalModule U V h; B) ≃
       {W : G(r + d, B ⊗[A] M; B) // W.toSubmodule ≤ (V.baseChange B).toSubmodule ∧
@@ -118,8 +133,8 @@ theorem flagIntervalEquiv_apply_val {B : Type*} [CommRing B] [Algebra A B] {r : 
     Equiv.subtypeSubtypeEquivSubtypeInter_apply_coe, LinearMap.grassmannianComapEquiv_apply_val,
     mapEquivOfInjectiveBaseChange_apply_val]
 
-/-- Pull the kernel of `S` back along the quotient projection to `B ⊗[A] V`,
-then take its image under the inclusion into `B ⊗[A] M`. -/
+/-- Pull the kernel of {lean}`S` back along the quotient projection to $`B \otimes_{A} V`,
+then take its image under the inclusion into $`B \otimes_{A} M`. -/
 @[simp]
 theorem toSubmodule_flagIntervalEquiv_apply {B : Type*} [CommRing B] [Algebra A B] {r : ℕ}
     (S : G(r, B ⊗[A] flagIntervalModule U V h; B)) :
@@ -128,7 +143,7 @@ theorem toSubmodule_flagIntervalEquiv_apply {B : Type*} [CommRing B] [Algebra A 
         (V.toSubmodule.subtype.baseChange B) := by
   rw [flagIntervalEquiv_apply_val, toSubmodule_mapOfInjectiveBaseChange, toSubmodule_comap]
 
-/-- Recover the kernel in the interval by pulling back along the inclusion of `V`,
+/-- Recover the kernel in the interval by pulling back along the inclusion of {lean}`V`,
 then taking the image along the quotient projection. -/
 @[simp]
 theorem toSubmodule_flagIntervalEquiv_symm_apply {B : Type*} [CommRing B] [Algebra A B]
@@ -142,9 +157,9 @@ theorem toSubmodule_flagIntervalEquiv_symm_apply {B : Type*} [CommRing B] [Algeb
     toSubmodule_mapEquivOfInjectiveBaseChange_symm_apply,
     Equiv.subtypeSubtypeEquivSubtypeInter_symm_apply_coe_coe]
 
-/-- For a submodule `W` of the kernel of `V`, pulling back to `B ⊗[A] V` along the projection to
-`B ⊗[A] (V / W)` and then taking the image in `B ⊗[A] M` preserves and reflects containment
-of submodules of `B ⊗[A] (V / W)`. -/
+/-- For a submodule {lean}`W` of the kernel of {lean}`V`, pulling back to $`B \otimes_{A} V` along
+the projection to $`B \otimes_{A} (V / W)` and then taking the image in $`B \otimes_{A} M` preserves
+and reflects containment of submodules of $`B \otimes_{A} (V / W)`. -/
 @[simp]
 theorem map_baseChange_subtype_comap_baseChange_mkQ_le_iff (W : Submodule A V.toSubmodule)
     {B : Type*} [CommRing B] [Algebra A B] {X Y : Submodule B (B ⊗[A] (V.toSubmodule ⧸ W))} :
@@ -165,7 +180,7 @@ theorem toSubmodule_flagIntervalEquiv_le_iff {B : Type*} [CommRing B] [Algebra A
   rw [toSubmodule_flagIntervalEquiv_apply, toSubmodule_flagIntervalEquiv_apply,
     map_baseChange_subtype_comap_baseChange_mkQ_le_iff]
 
-/-- The inverse form of `toSubmodule_flagIntervalEquiv_le_iff`: two intermediate kernels are
+/-- The inverse form of {name}`toSubmodule_flagIntervalEquiv_le_iff`: two intermediate kernels are
 nested exactly when the corresponding kernels in the interval quotient are nested. -/
 theorem toSubmodule_flagIntervalEquiv_symm_le_iff {B : Type*} [CommRing B] [Algebra A B]
     {r s : ℕ} (W : {W : G(r + d, B ⊗[A] M; B) // W.toSubmodule ≤ (V.baseChange B).toSubmodule ∧
@@ -206,7 +221,7 @@ private theorem flagInterval_baseChangeEquiv_iff {r : ℕ} (W : G(r + d, B ⊗[A
   rw [← baseChangeEquiv_baseChange, ← baseChangeEquiv_baseChange,
     toSubmodule_baseChangeEquiv_le_iff, toSubmodule_baseChangeEquiv_le_iff]
 
-/-- For two steps in `A ⊗[R] M`, classify intermediate kernels in `B ⊗[R] M` between
+/-- For two steps in $`A \otimes_{R} M`, classify intermediate kernels in $`B \otimes_{R} M` between
 their images under the Grassmannian functor. -/
 noncomputable def flagIntervalMapEquiv (r : ℕ) :
     G(r, B ⊗[A] flagIntervalModule U V h; B) ≃
@@ -225,7 +240,7 @@ theorem flagIntervalMapEquiv_apply_val {r : ℕ}
       baseChangeEquiv A (flagIntervalEquiv U V h r B S).val := by
   simp only [flagIntervalMapEquiv, Equiv.trans_apply, Equiv.subtypeEquiv_apply]
 
-/-- In the tower, the image map for the inserted kernel is the inclusion of `V`
+/-- In the tower, the image map for the inserted kernel is the inclusion of {lean}`V`
 followed by tensor cancellation. -/
 @[simp]
 theorem toSubmodule_flagIntervalMapEquiv_apply {r : ℕ}
@@ -238,8 +253,8 @@ theorem toSubmodule_flagIntervalMapEquiv_apply {r : ℕ}
   simp only [flagIntervalMapEquiv_apply_val, toSubmodule_baseChangeEquiv,
     toSubmodule_flagIntervalEquiv_apply, Submodule.map_comp]
 
-/-- Over a tower, pull the intermediate kernel back to `B ⊗[A] V` along the inclusion
-followed by tensor cancellation, then project to `B ⊗[A] (V / U)`. -/
+/-- Over a tower, pull the intermediate kernel back to $`B \otimes_{A} V` along the inclusion
+followed by tensor cancellation, then project to $`B \otimes_{A} (V / U)`. -/
 @[simp]
 theorem toSubmodule_flagIntervalMapEquiv_symm_apply {r : ℕ}
     (W : {W : G(r + d, B ⊗[R] M; B) //
@@ -258,7 +273,7 @@ theorem toSubmodule_flagIntervalMapEquiv_symm_apply {r : ℕ}
       (TensorProduct.AlgebraTensorModule.cancelBaseChange R A B B M).injective]
 
 /-- Over a tower, containment in the interval quotient is equivalent to containment
-of the corresponding kernels in `B ⊗[R] M`. -/
+of the corresponding kernels in $`B \otimes_{R} M`. -/
 theorem toSubmodule_flagIntervalMapEquiv_le_iff {r s : ℕ}
     (S : G(r, B ⊗[A] flagIntervalModule U V h; B))
     (T : G(s, B ⊗[A] flagIntervalModule U V h; B)) :
@@ -267,8 +282,8 @@ theorem toSubmodule_flagIntervalMapEquiv_le_iff {r s : ℕ}
   rw [flagIntervalMapEquiv_apply_val, flagIntervalMapEquiv_apply_val,
     toSubmodule_baseChangeEquiv_le_iff, toSubmodule_flagIntervalEquiv_le_iff]
 
-/-- The inverse form of `toSubmodule_flagIntervalMapEquiv_le_iff`: over a tower, two
-intermediate kernels in `B ⊗[R] M` are nested exactly when the corresponding kernels in the
+/-- The inverse form of {name}`toSubmodule_flagIntervalMapEquiv_le_iff`: over a tower, two
+intermediate kernels in $`B \otimes_{R} M` are nested exactly when the corresponding kernels in the
 interval quotient are nested. -/
 theorem toSubmodule_flagIntervalMapEquiv_symm_le_iff {r s : ℕ}
     (W : {W : G(r + d, B ⊗[R] M; B) //
@@ -282,8 +297,9 @@ theorem toSubmodule_flagIntervalMapEquiv_symm_le_iff {r s : ℕ}
         W.val.toSubmodule ≤ Z.val.toSubmodule := by
   rw [← toSubmodule_flagIntervalMapEquiv_le_iff, Equiv.apply_symm_apply, Equiv.apply_symm_apply]
 
-/-- Over a tower, pulling back to `B ⊗[A] V` along the projection and then taking the image
-in `B ⊗[R] M` preserves and reflects containment of submodules of `B ⊗[A] (V / U)`. -/
+/-- Over a tower, pulling back to $`B \otimes_{A} V` along the projection and then taking the image
+in $`B \otimes_{R} M` preserves and reflects containment of submodules of $`B \otimes_{A} (V / U)`.
+-/
 @[simp]
 theorem map_cancelBaseChange_comp_baseChange_subtype_comap_baseChange_mkQ_flagInterval_le_iff
     {X Y : Submodule B (B ⊗[A] flagIntervalModule U V h)} :

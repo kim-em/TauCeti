@@ -16,63 +16,81 @@ public import Mathlib.RingTheory.Finiteness.Basic
 import Mathlib.LinearAlgebra.Finsupp.VectorSpace
 import Mathlib.Algebra.Order.BigOperators.Group.List
 import TauCeti.LinearAlgebra.LinearIndependent.NonnegCombination
+import scripts.DocRoles
+
+set_option doc.verso true
 
 
 /-!
 # Homogeneous words in algebra generators
 
-For an arbitrary map of generators `e : S → A` equipped with degrees `deg : S → Γ` in an
-additive monoid `Γ`, `TauCeti.GradedAlgebra.wordSpan R e deg n` is the `R`-submodule spanned by
-products of generators whose degrees sum to `n`. These spans form a `SetLike.GradedMonoid`
-whose supremum over all degrees is `(Algebra.adjoin R (Set.range e)).toSubmodule`. Given any
-target family `ℬ : Γ' → S'` whose pieces are closed under addition, `R`-scalar multiplication,
-and graded multiplication (`AddSubmonoidClass`, `SMulMemClass`, `SetLike.GradedMonoid`), an
-`R`-algebra homomorphism carrying each generator of degree `d` into degree `σ d` for an additive
-degree map `σ : Γ →+ Γ'` carries `wordSpan R e deg c` into `ℬ (σ c)`.
+For an arbitrary map of generators $`e : S \to A` equipped with degrees $`\deg : S \to \Gamma` in an
+additive monoid $`\Gamma`, {forward}`TauCeti.GradedAlgebra.wordSpan` $`R`, $`e`, $`\deg`, $`n` is
+the $`R`-submodule spanned by products of generators whose degrees sum to $`n`. These spans form a
+{name}`SetLike.GradedMonoid` whose supremum over all degrees is the submodule underlying
+{name}`Algebra.adjoin` $`R` applied to the range $`\operatorname{range}(e)`. Given any target family
+$`\mathcal{B} : \Gamma' \to S'` whose pieces are closed under addition, $`R`-scalar multiplication,
+and graded multiplication ({name}`AddSubmonoidClass`, {name}`SMulMemClass`,
+{name}`SetLike.GradedMonoid`), an $`R`-algebra homomorphism carrying each generator of degree $`d`
+into degree $`\sigma d` for an additive degree map $`\sigma`, an additive monoid homomorphism from
+$`\Gamma` to $`\Gamma'` carries $`\operatorname{wordSpan}(R, e, \deg, c)` into
+$`\mathcal{B}(\sigma(c))`.
 
 If a family of homogeneous elements generates a graded algebra, each graded piece is spanned by
 the words in that family whose total degree is exactly the degree of the piece. No basis,
 commutativity of the algebra, or positivity of the grading is required.
 
-This reduces questions about a graded piece to words of a prescribed total degree; in
-particular, when an additive numerical degree on `Γ` is bounded below by a positive constant on
-the generators, fixed total degree bounds word length. Moreover, an algebra map out of such an
-algebra is graded as soon as it sends each generator into the piece of the generator's degree.
+This reduces questions about a graded piece to words of a prescribed total degree; in particular,
+when an additive numerical degree on $`\Gamma` is bounded below by a positive constant on the
+generators, fixed total degree bounds word length. Moreover, an algebra map out of such an algebra
+is graded as soon as it sends each generator into the piece of the generator's degree.
 
 ## Main definitions and results
 
-* `TauCeti.GradedAlgebra.wordSpan`: the `R`-submodule spanned by generator words of a given total
-  degree, with `wordSpan_gradedMonoid`, `iSup_wordSpan`, `map_mem_of_mem_wordSpan`, and
-  `algHom_apply_of_mem_wordSpan`; `unop_map_mem_of_mem_wordSpan` is the version for algebra
-  anti-homomorphisms, which reverse words.
-* `AlgHom.apply_eq_smul_of_mem_wordSpan`: a generator scaling given by a character of the degrees
-  acts on each word span by the character of its total degree.
-* `TauCeti.GradedAlgebra.isInternal_wordSpan_of_algHom`: the word spans form an internal direct sum
-  as soon as an algebra map to their direct sum places each generator in its summand.
-* `TauCeti.GradedAlgebra.wordSpan_zero_eq_span_one`: for canonically ordered degrees, when every
-  degree-zero generator vanishes, the degree-zero word span is `R ∙ 1`.
-* `TauCeti.GradedAlgebra.finite_wordSpan_single`, `wordSpan_single_zero`: for the multidegree
-  grading `deg i = Finsupp.single i 1`, each word span is finitely generated, and degree `0` gives
-  `R ∙ 1`.
-* `TauCeti.GradedAlgebra.grade_eq_wordSpan`: a homogeneous generating family spans each graded piece
-  by `wordSpan`, i.e., words of that total degree.
-* `TauCeti.GradedAlgebra.grade_le_of_adjoin_eq_top` and
-  `TauCeti.GradedAlgebra.grade_le_of_adjoin_range_eq_top`: graded induction from algebra generators
-  for any family of submodules `ℬ : Γ → Submodule R A` closed under `1` and graded multiplication.
-* `AlgHom.map_mem_of_adjoin_range_eq_top`: an algebra map preserving the degrees of a homogeneous
-  generating family preserves the degree of every homogeneous element.
-* `GradedAlgHom.ofAdjoinRangeEqTop`: such an algebra map, as a graded algebra map.
+* {forward}`TauCeti.GradedAlgebra.wordSpan`: the $`R`-submodule spanned by generator words of a
+  given total degree, with
+  {forward (full := TauCeti.GradedAlgebra.wordSpan_gradedMonoid)}`wordSpan_gradedMonoid`,
+  {forward (full := TauCeti.GradedAlgebra.iSup_wordSpan)}`iSup_wordSpan`,
+  {forward (full := TauCeti.GradedAlgebra.map_mem_of_mem_wordSpan)}`map_mem_of_mem_wordSpan`, and
+  {forward (full := TauCeti.GradedAlgebra.algHom_apply_of_mem_wordSpan)}`algHom_apply_of_mem_wordSpan`;
+  {forward (full := TauCeti.GradedAlgebra.unop_map_mem_of_mem_wordSpan)}`unop_map_mem_of_mem_wordSpan`
+  is the version for algebra anti-homomorphisms, which reverse words.
+* {forward}`AlgHom.apply_eq_smul_of_mem_wordSpan`: a generator scaling given by a character of the
+  degrees acts on each word span by the character of its total degree.
+* {forward}`TauCeti.GradedAlgebra.isInternal_wordSpan_of_algHom`: the word spans form an internal
+  direct sum as soon as an algebra map to their direct sum places each generator in its summand.
+* {forward}`TauCeti.GradedAlgebra.wordSpan_zero_eq_span_one`: for canonically ordered degrees, when
+  every degree-zero generator vanishes, the degree-zero word span is $`R \cdot 1`.
+* {forward}`TauCeti.GradedAlgebra.finite_wordSpan_single`,
+  {forward (full := TauCeti.GradedAlgebra.wordSpan_single_zero)}`wordSpan_single_zero`: for the
+  multidegree grading $`\deg(i) = \operatorname{single}(i, 1)`, each word span is finitely
+  generated, and degree $`0` gives $`R \cdot 1`.
+* {forward}`TauCeti.GradedAlgebra.grade_eq_wordSpan`: a homogeneous generating family spans each
+  graded piece by {forward (full := TauCeti.GradedAlgebra.wordSpan)}`wordSpan`, i.e., words of that
+  total degree.
+* {forward}`TauCeti.GradedAlgebra.grade_le_of_adjoin_eq_top` and
+  {forward}`TauCeti.GradedAlgebra.grade_le_of_adjoin_range_eq_top`: graded induction from algebra
+  generators for any family of submodules $`\mathcal{B} : \Gamma \to \operatorname{Submodule}(R, A)`
+  closed under $`1` and graded multiplication.
+* {forward}`AlgHom.map_mem_of_adjoin_range_eq_top`: an algebra map preserving the degrees of a
+  homogeneous generating family preserves the degree of every homogeneous element.
+* {forward}`GradedAlgHom.ofAdjoinRangeEqTop`: such an algebra map, as a graded algebra map.
 
 ## Attribution
 
-`TauCeti.GradedAlgebra.grade_eq_wordSpan` is adapted from
-`Mei/RingTheory/GradedAlgebra/Generators.lean` in
-[yuma-mizuno-lean/Mei](https://github.com/yuma-mizuno-lean/Mei), commit
-`9cf969cdee9748087aae45dbf4888a130890655c` (Apache 2.0). Original copyright and author credit
-are retained. The generic `wordSpan` construction and lemmas are generalized from
-`TauCeti.UniversalEnvelopingAlgebra.homogeneousSubmodule` (itself adapted from
-`Mei/Algebra/Lie/UniversalEnveloping/Grading.lean`, commit
-`68536122a97fed8e87bc6870b9427151971b9ab2`).
+{forward}`TauCeti.GradedAlgebra.grade_eq_wordSpan` is adapted from
+[Mei/RingTheory/GradedAlgebra/Generators.lean](https://github.com/yuma-mizuno-lean/Mei/blob/9cf969cdee9748087aae45dbf4888a130890655c/Mei/RingTheory/GradedAlgebra/Generators.lean)
+in [yuma-mizuno-lean/Mei](https://github.com/yuma-mizuno-lean/Mei), commit
+[9cf969cdee9748087aae45dbf4888a130890655c][Mei-9cf969c] (Apache 2.0). Original copyright and author
+credit are retained. The generic {forward (full := TauCeti.GradedAlgebra.wordSpan)}`wordSpan`
+construction and lemmas are generalized from
+{name (scope := "TauCeti.Algebra.Lie.UniversalEnveloping.Grading")}`TauCeti.UniversalEnvelopingAlgebra.homogeneousSubmodule`
+(itself adapted from
+[Mei/Algebra/Lie/UniversalEnveloping/Grading.lean](https://github.com/yuma-mizuno-lean/Mei/blob/68536122a97fed8e87bc6870b9427151971b9ab2/Mei/Algebra/Lie/UniversalEnveloping/Grading.lean),
+commit [68536122a97fed8e87bc6870b9427151971b9ab2][Mei-6853612]).
+
+[Mei-9cf969c]: https://github.com/yuma-mizuno-lean/Mei/tree/9cf969cdee9748087aae45dbf4888a130890655c
+[Mei-6853612]: https://github.com/yuma-mizuno-lean/Mei/tree/68536122a97fed8e87bc6870b9427151971b9ab2
 -/
 
 public section
@@ -88,12 +106,12 @@ section WordSpan
 variable (R : Type*) {A S Γ : Type*} [AddMonoid Γ]
   [CommSemiring R] [Semiring A] [Algebra R A]
 
-/-- The `R`-submodule spanned by products of generators `e : S → A` whose degrees under
-`deg : S → Γ` sum to `n`. -/
+/-- The {lean}`R`-submodule spanned by products of generators $`e : S \to A` whose degrees under
+$`\deg : S \to \Gamma` sum to {lean}`n`. -/
 def wordSpan (e : S → A) (deg : S → Γ) (n : Γ) : Submodule R A :=
   Submodule.span R {a | ∃ l : List S, (l.map deg).sum = n ∧ (l.map e).prod = a}
 
-/-- The defining word-span formula for `wordSpan R e deg n`. -/
+/-- The defining word-span formula for {lean}`wordSpan R e deg n`. -/
 theorem wordSpan_def (e : S → A) (deg : S → Γ) (n : Γ) :
     wordSpan R e deg n =
       Submodule.span R {a | ∃ l : List S, (l.map deg).sum = n ∧ (l.map e).prod = a} :=
@@ -101,7 +119,8 @@ theorem wordSpan_def (e : S → A) (deg : S → Γ) (n : Γ) :
 
 variable {R}
 
-/-- A submodule contains `wordSpan R e deg n` exactly when it contains every word of degree `n`. -/
+/-- A submodule contains {lean}`wordSpan R e deg n` exactly when it contains every word of degree
+{lean}`n`. -/
 theorem wordSpan_le_iff {e : S → A} {deg : S → Γ} (n : Γ) (p : Submodule R A) :
     wordSpan R e deg n ≤ p ↔
       ∀ l : List S, (l.map deg).sum = n → (l.map e).prod ∈ p := by
@@ -119,18 +138,20 @@ theorem _root_.AlgHom.eq_zero_of_mem_wordSpan {B : Type*} [Semiring B] [Algebra 
   | nil => exact (hn (by simpa using hw.symm)).elim
   | cons i w => simp [hf]
 
-/-- A word in `e` lies in the `wordSpan` piece indexed by its total `deg`-degree. -/
+/-- A word in {lean}`e` lies in the {name}`wordSpan` piece indexed by its total {lean}`deg`-degree.
+-/
 theorem prod_mem_wordSpan (e : S → A) (deg : S → Γ) (l : List S) :
     (l.map e).prod ∈ wordSpan R e deg (l.map deg).sum :=
   Submodule.subset_span ⟨l, rfl, rfl⟩
 
-/-- A word in `e` whose `deg`-degrees sum to `n` lies in `wordSpan R e deg n`. -/
+/-- A word in {lean}`e` whose {lean}`deg`-degrees sum to {lean}`n` lies in
+{lean}`wordSpan R e deg n`. -/
 theorem prod_mem_wordSpan_of_eq {e : S → A} {deg : S → Γ} {n : Γ} {l : List S}
     (hl : (l.map deg).sum = n) : (l.map e).prod ∈ wordSpan R e deg n :=
   hl ▸ prod_mem_wordSpan e deg l
 
-/-- Structural induction on `wordSpan R e deg n` from generator words of degree `n` under zero,
-addition, and `R`-scalar multiplication. -/
+/-- Structural induction on {lean}`wordSpan R e deg n` from generator words of degree {lean}`n`
+under zero, addition, and {lean}`R`-scalar multiplication. -/
 @[elab_as_elim]
 theorem wordSpan_induction {e : S → A} {deg : S → Γ} {n : Γ} {x : A}
     {P : (x : A) → x ∈ wordSpan R e deg n → Prop} (hx : x ∈ wordSpan R e deg n)
@@ -141,7 +162,7 @@ theorem wordSpan_induction {e : S → A} {deg : S → Γ} {n : Γ} {x : A}
     (smul : ∀ (r : R) x hx, P x hx → P (r • x) (Submodule.smul_mem _ r hx)) : P x hx :=
   Submodule.span_induction (by rintro _ ⟨l, hl, rfl⟩; exact word l hl) zero add smul hx
 
-/-- Each generator `e s` lies in `wordSpan R e deg (deg s)`. -/
+/-- Each generator {lean}`e s` lies in {lean}`wordSpan R e deg (deg s)`. -/
 theorem mem_wordSpan_self (e : S → A) (deg : S → Γ) (s : S) :
     e s ∈ wordSpan R e deg (deg s) := by
   simpa using prod_mem_wordSpan e deg [s]
@@ -177,7 +198,8 @@ theorem _root_.AlgHom.apply_eq_smul_of_mem_wordSpan (f : A →ₐ[R] A) (ψ : Ad
   | add x y _ _ hx hy => simp only [map_add, smul_add, hx, hy]
   | smul r x _ hx => rw [map_smul, hx, smul_comm r]
 
-/-- The supremum of `wordSpan R e deg` over all degrees is the `R`-subalgebra generated by `e`. -/
+/-- The supremum of {lean}`wordSpan R e deg` over all degrees is the {lean}`R`-subalgebra generated
+by {lean}`e`. -/
 theorem iSup_wordSpan (e : S → A) (deg : S → Γ) :
     ⨆ n, wordSpan R e deg n = (Algebra.adjoin R (Set.range e)).toSubmodule := by
   have hclosure : (Submonoid.closure (Set.range e) : Set A) =
@@ -189,7 +211,7 @@ theorem iSup_wordSpan (e : S → A) (deg : S → Γ) :
   simp only [Set.mem_iUnion, Set.mem_ofPred_eq, Set.mem_range]
   exact ⟨fun ⟨_, l, _, hl⟩ => ⟨l, hl⟩, fun ⟨l, hl⟩ => ⟨(l.map deg).sum, l, rfl, hl⟩⟩
 
-/-- Multiplication maps `wordSpan` pieces into the piece of the sum of their degrees. -/
+/-- Multiplication maps {name}`wordSpan` pieces into the piece of the sum of their degrees. -/
 instance wordSpan_gradedMonoid (e : S → A) (deg : S → Γ) :
     SetLike.GradedMonoid (wordSpan R e deg) where
   one_mem := Submodule.subset_span ⟨[], by simp, rfl⟩
@@ -201,8 +223,8 @@ instance wordSpan_gradedMonoid (e : S → A) (deg : S → Γ) :
       simpa [hl, ht] using prod_mem_wordSpan e deg (l ++ t)
     exact hmul (Submodule.mul_mem_mul ha hb)
 
-/-- An `R`-algebra homomorphism carrying each generator `e s` into `ℬ (σ (deg s))` carries
-`wordSpan R e deg c` into `ℬ (σ c)`. -/
+/-- An {lean}`R`-algebra homomorphism carrying each generator $`e(s)` into
+$`\mathcal{B}(\sigma(\deg s))` carries {lean}`wordSpan R e deg c` into {lean}`ℬ (σ c)`. -/
 theorem map_mem_of_mem_wordSpan {B S' Γ' F : Type*} [Semiring B] [Algebra R B]
     [AddMonoid Γ'] [SetLike S' B] [AddSubmonoidClass S' B] [SMulMemClass S' R B]
     {ℬ : Γ' → S'} [SetLike.GradedMonoid ℬ] [FunLike F A B] [AlgHomClass F R A B]
@@ -221,10 +243,10 @@ theorem map_mem_of_mem_wordSpan {B S' Γ' F : Type*} [Semiring B] [Algebra R B]
   | add _ _ _ _ ha hb => simpa only [map_add] using add_mem ha hb
   | smul r _ _ ha => simpa only [map_smul] using SMulMemClass.smul_mem r ha
 
-/-- An `R`-algebra anti-homomorphism, written as a homomorphism `f` into the opposite algebra,
-carrying each generator `e s` into `ℬ (σ (deg s))` carries `wordSpan R e deg c` into
-`ℬ (σ c)`. The degree monoid of `ℬ` is commutative, since `f` reverses the order of the
-generators in each word. -/
+/-- An {lean}`R`-algebra anti-homomorphism, written as a homomorphism {lean}`f` into the opposite
+algebra, carrying each generator $`e(s)` into $`\mathcal{B}(\sigma(\deg s))` carries
+{lean}`wordSpan R e deg c` into {lean}`ℬ (σ c)`. The degree monoid of {lean}`ℬ` is commutative,
+since {lean}`f` reverses the order of the generators in each word. -/
 theorem unop_map_mem_of_mem_wordSpan {B S' Γ' F : Type*} [Semiring B] [Algebra R B]
     [AddCommMonoid Γ'] [SetLike S' B] [AddSubmonoidClass S' B] [SMulMemClass S' R B]
     {ℬ : Γ' → S'} [SetLike.GradedMonoid ℬ] [FunLike F A Bᵐᵒᵖ] [AlgHomClass F R A Bᵐᵒᵖ]
@@ -244,9 +266,10 @@ theorem unop_map_mem_of_mem_wordSpan {B S' Γ' F : Type*} [Semiring B] [Algebra 
   | add _ _ _ _ ha hb => simpa only [map_add, MulOpposite.unop_add] using add_mem ha hb
   | smul r _ _ ha => simpa only [map_smul, MulOpposite.unop_smul] using SMulMemClass.smul_mem r ha
 
-/-- An `R`-algebra homomorphism to `⨁ n, wordSpan R e deg n` with `DirectSum.coeAlgHom` as a left
-inverse that places each generator `e s` in its `(deg s)`-th summand sends every element of
-`wordSpan R e deg c` to its canonical summand injection. -/
+/-- An {lean}`R`-algebra homomorphism to {lean}`⨁ n, wordSpan R e deg n` with
+{name}`DirectSum.coeAlgHom` as a left inverse that places each generator $`e(s)` in its
+$`(\deg s)`-th summand sends every element of {lean}`wordSpan R e deg c` to its canonical summand
+injection. -/
 theorem algHom_apply_of_mem_wordSpan {F : Type*} [DecidableEq Γ]
     {e : S → A} {deg : S → Γ}
     [FunLike F A (⨁ n, wordSpan R e deg n)] [AlgHomClass F R A (⨁ n, wordSpan R e deg n)]
@@ -259,9 +282,9 @@ theorem algHom_apply_of_mem_wordSpan {F : Type*} [DecidableEq Γ]
       f (AddMonoidHom.id Γ) hf hx)
     (hcoe x)
 
-/-- If an algebra map `f : A → ⨁ n, wordSpan R e deg n` places each generator `e s` in its
-`(deg s)`-th summand and is split by `DirectSum.coeAlgHom`, then the word spans form an internal
-direct sum: the grading by `deg` descends to `A`. -/
+/-- If an algebra map {lean}`f : A → ⨁ n, wordSpan R e deg n` places each generator $`e(s)` in its
+$`(\deg s)`-th summand and is split by {name}`DirectSum.coeAlgHom`, then the word spans form an
+internal direct sum: the grading by {lean}`deg` descends to {lean}`A`. -/
 theorem isInternal_wordSpan_of_algHom [DecidableEq Γ] (e : S → A) (deg : S → Γ)
     (f : A →ₐ[R] ⨁ n, wordSpan R e deg n)
     (hcoe : (DirectSum.coeAlgHom (wordSpan R e deg)).comp f = AlgHom.id R A)
@@ -329,7 +352,7 @@ section Multidegree
 
 variable {I : Type*}
 
-/-- Lists of letters with multidegree `ν`, counting each letter separately. -/
+/-- Lists of letters with multidegree {lean}`ν`, counting each letter separately. -/
 abbrev MultidegreeWords (ν : I →₀ ℕ) :=
   {w : List I // (w.map fun i => Finsupp.single i 1).sum = ν}
 
@@ -338,7 +361,7 @@ instance (ν : I →₀ ℕ) : Finite (MultidegreeWords ν) :=
 
 variable (R : Type*) {A : Type*} [CommSemiring R] [Semiring A] [Algebra R A]
 
-/-- The multidegree word span is spanned by the products indexed by `MultidegreeWords`. -/
+/-- The multidegree word span is spanned by the products indexed by {name}`MultidegreeWords`. -/
 theorem wordSpan_single_eq_span_range (e : I → A) (ν : I →₀ ℕ) :
     wordSpan R e (fun i => Finsupp.single i 1) ν =
       Submodule.span R (Set.range fun w : MultidegreeWords ν => (w.val.map e).prod) := by
@@ -353,7 +376,7 @@ theorem finite_wordSpan_single (e : I → A) (ν : I →₀ ℕ) :
   rw [wordSpan_single_eq_span_range]
   exact Module.Finite.span_of_finite R (Set.finite_range _)
 
-/-- For the multidegree grading, the word span of degree `0` is the line `R ∙ 1`. -/
+/-- For the multidegree grading, the word span of degree $`0` is the line $`R \cdot 1`. -/
 theorem wordSpan_single_zero (e : I → A) :
     wordSpan R e (fun i => Finsupp.single i 1) 0 = R ∙ 1 := by
   exact wordSpan_zero_eq_span_one R e _ fun i hi => by
@@ -379,7 +402,7 @@ variable {Γ R A S : Type*} [AddMonoid Γ] [DecidableEq Γ]
   (𝒜 : Γ → Submodule R A) [_root_.GradedAlgebra 𝒜]
 
 /-- A homogeneous generating family spans each graded piece by its words of exactly that total
-degree (`wordSpan R e deg n`). -/
+degree ({lean}`wordSpan R e deg n`). -/
 theorem grade_eq_wordSpan (e : S → A) (deg : S → Γ)
     (he : Algebra.adjoin R (Set.range e) = ⊤) (hhom : ∀ s, e s ∈ 𝒜 (deg s)) (n : Γ) :
     𝒜 n = wordSpan R e deg n := by
@@ -409,9 +432,10 @@ variable {Γ R A : Type*} [AddMonoid Γ] [DecidableEq Γ]
   [CommSemiring R] [Semiring A] [Algebra R A]
   (𝒜 : Γ → Submodule R A) [_root_.GradedAlgebra 𝒜]
 
-/-- **Graded induction from algebra generators.** If a family of submodules `ℬ : Γ → Submodule R A`
-contains `1` in degree `0`, is closed under products of homogeneous elements, and an
-algebra-generating set `S` lies in `⨆ i, 𝒜 i ⊓ ℬ i`, then `𝒜 n ≤ ℬ n` for every `n`. -/
+/-- *Graded induction from algebra generators.* If a family of submodules
+{lean}`ℬ : Γ → Submodule R A` contains $`1` in degree $`0`, is closed under products of homogeneous
+elements, and an algebra-generating set {lean}`S` lies in {lean}`⨆ i, 𝒜 i ⊓ ℬ i`, then
+{lean}`𝒜 n ≤ ℬ n` for every {lean}`n`. -/
 theorem grade_le_of_adjoin_eq_top {ℬ : Γ → Submodule R A}
     (h1 : (1 : A) ∈ ℬ 0)
     (hmul : ∀ {i j : Γ} {a b : A},
@@ -440,9 +464,10 @@ theorem grade_le_of_adjoin_eq_top {ℬ : Γ → Submodule R A}
   have haP : a ∈ P := Submodule.mem_toSubalgebra.1 (htop Algebra.mem_top)
   simpa only [Submodule.mem_comap, proj_apply, DirectSum.decompose_of_mem_same 𝒜 ha] using hproj haP
 
-/-- If a linear map `g : V →ₗ[R] A` has algebra-generating image, `𝒱` spans `V`, and `g` maps
-each `𝒱 i` into `𝒜 i ⊓ ℬ i`, then under the closure hypotheses of
-`TauCeti.GradedAlgebra.grade_le_of_adjoin_eq_top`, `𝒜 n ≤ ℬ n` for every `n`. -/
+/-- If a linear map {lean}`g : V →ₗ[R] A` has algebra-generating image, {lean}`𝒱` spans {lean}`V`,
+and {lean}`g` maps each $`\mathcal{V} i` into $`\mathcal{A} i \sqcap \mathcal{B} i`, then under the
+closure hypotheses of {name}`TauCeti.GradedAlgebra.grade_le_of_adjoin_eq_top`, {lean}`𝒜 n ≤ ℬ n` for
+every {lean}`n`. -/
 theorem grade_le_of_adjoin_range_eq_top {V : Type*} [AddCommMonoid V] [Module R V]
     {𝒱 : Γ → Submodule R V} {ℬ : Γ → Submodule R A}
     (h1 : (1 : A) ∈ ℬ 0)
@@ -470,9 +495,9 @@ variable {Γ R A B S : Type*} [AddMonoid Γ] [DecidableEq Γ]
   [CommSemiring R] [Semiring A] [Algebra R A] [Semiring B] [Algebra R B]
   {𝒜 : Γ → Submodule R A} [GradedAlgebra 𝒜] {e : S → A} {deg : S → Γ}
 
-/-- An algebra map out of a graded algebra generated by homogeneous elements `e s` of degrees
-`deg s` sends every element of degree `n` to an element of degree `n`, provided it sends each
-`e s` to an element of degree `deg s`. -/
+/-- An algebra map out of a graded algebra generated by homogeneous elements $`e(s)` of degrees
+$`\deg s` sends every element of degree {lean}`n` to an element of degree {lean}`n`, provided it
+sends each $`e(s)` to an element of degree $`\deg s`. -/
 theorem AlgHom.map_mem_of_adjoin_range_eq_top {ℬ : Γ → Submodule R B}
     [SetLike.GradedMonoid ℬ] (φ : A →ₐ[R] B) (he : Algebra.adjoin R (Set.range e) = ⊤)
     (hhom : ∀ s, e s ∈ 𝒜 (deg s)) (hφ : ∀ s, φ (e s) ∈ ℬ (deg s)) {n : Γ} {a : A}
@@ -480,8 +505,8 @@ theorem AlgHom.map_mem_of_adjoin_range_eq_top {ℬ : Γ → Submodule R B}
   rw [TauCeti.GradedAlgebra.grade_eq_wordSpan 𝒜 e deg he hhom n] at ha
   exact TauCeti.GradedAlgebra.map_mem_of_mem_wordSpan φ (AddMonoidHom.id Γ) hφ ha
 
-/-- An algebra map out of a graded algebra generated by homogeneous elements `e s` of degrees
-`deg s`, sending each `e s` to an element of degree `deg s`, as a graded algebra map. -/
+/-- An algebra map out of a graded algebra generated by homogeneous elements $`e(s)` of degrees
+$`\deg s`, sending each $`e(s)` to an element of degree $`\deg s`, as a graded algebra map. -/
 def GradedAlgHom.ofAdjoinRangeEqTop {ℬ : Γ → Submodule R B} [GradedAlgebra ℬ]
     (φ : A →ₐ[R] B) (he : Algebra.adjoin R (Set.range e) = ⊤) (hhom : ∀ s, e s ∈ 𝒜 (deg s))
     (hφ : ∀ s, φ (e s) ∈ ℬ (deg s)) : 𝒜 →ₐᵍ[R] ℬ where

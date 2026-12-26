@@ -10,49 +10,60 @@ public import Mathlib.RingTheory.GradedAlgebra.TensorProduct
 public import Mathlib.RingTheory.IsTensorProduct
 public import TauCeti.Algebra.GradedFunLike
 public import TauCeti.RingTheory.TensorProduct.IsBaseChange
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Graded coefficient inclusion and images of the irrelevant ideal
 
-For a graded ring homomorphism `f : 𝒜 →+*ᵍ ℬ` whose image contains every homogeneous element
-of positive degree, in particular for a surjective one, the irrelevant ideal `ℬ₊` is contained
-in the image `𝒜₊.map f` of the irrelevant ideal `𝒜₊`. This containment is the hypothesis under
-which `f` induces `AlgebraicGeometry.Proj.map f : Proj ℬ ⟶ Proj 𝒜`. Nothing is required in
-degree zero. Since an injective graded additive map reflects homogeneity
-(`Graded.map_mem_iff_of_injective`), the inverse of a bijective graded ring homomorphism is again
-graded and the two induce mutually inverse morphisms of `Proj`.
+For a graded ring homomorphism $`f` from $`\mathcal{A}` to $`\mathcal{B}` whose image contains every
+homogeneous element of positive degree, in particular for a surjective one, the irrelevant ideal
+$`\mathcal{B}_+` is contained in the image $`\operatorname{map}(f, \mathcal{A}_+)` of the irrelevant
+ideal $`\mathcal{A}_+`. This containment is the hypothesis under which $`f` induces
+{name (scope := "Mathlib.AlgebraicGeometry.ProjectiveSpectrum.Functor")}`AlgebraicGeometry.Proj.map`
+$`f \colon \operatorname{Proj} \mathcal{B} \to \operatorname{Proj} \mathcal{A}`. Nothing is
+required in degree zero. Since an injective graded additive map reflects homogeneity
+({name}`Graded.map_mem_iff_of_injective`), the inverse of a bijective graded ring homomorphism is
+again graded and the two induce mutually inverse morphisms of $`\operatorname{Proj}`.
 
 Rescaling the images of homogeneous elements of positive degree by units does not change the
 image of the irrelevant ideal. In particular it preserves the condition that a coordinate map
 sends the irrelevant ideal to the unit ideal, allowing the rescaled coordinates to define
-a morphism to `Proj` as well.
+a morphism to $`\operatorname{Proj}` as well.
 
 Coefficient inclusion also satisfies this containment, although it need not be surjective.
-`TauCeti.GradedAlgebra.baseChangeMap` uses the same ring inclusion as Mathlib's
-`GradedAlgHom.includeRight`, with the target grading over the extended coefficient ring.
+{forward}`TauCeti.GradedAlgebra.baseChangeMap` uses the same ring inclusion as Mathlib's
+{name}`GradedAlgHom.includeRight`, with the target grading over the extended coefficient ring.
 This is the form needed for homogeneous localizations and projective coefficient projections.
 
-More generally, a graded ring homomorphism `f : 𝒜 →+*ᵍ ℬ` over a coefficient extension `R → S`
-induces the graded comparison `TauCeti.GradedAlgebra.baseChangeLift f : S ⊗[R] A → B`. When `f`
-exhibits `B` as the base change of `A` (`IsBaseChange S f`), the comparison is bijective and its
-inverse `TauCeti.GradedAlgebra.baseChangeLiftInv` is graded as well, and `f` exhibits each graded
-piece `ℬᵢ` as the base change `S ⊗[R] 𝒜ᵢ`.
+More generally, a graded ring homomorphism $`f` from $`\mathcal{A}` to $`\mathcal{B}` over a
+coefficient extension $`R \to S` induces the graded comparison
+{forward}`TauCeti.GradedAlgebra.baseChangeLift` $`f \colon S \otimes_{R} A \to B`. When $`f`
+exhibits $`B` as the base change of $`A` ({name}`IsBaseChange` with $`S` and $`f`), the comparison
+is bijective and its inverse {forward}`TauCeti.GradedAlgebra.baseChangeLiftInv` is graded as well,
+and $`f` exhibits each graded piece $`\mathcal{B}_i` as the base change
+$`S \otimes_{R} \mathcal{A}_i`.
 
 ## Main results
 
-* `HomogeneousIdeal.irrelevant_le_map_of_grade_subset_range`: `ℬ₊ ≤ 𝒜₊.map f` when the image of
-  `f` contains every homogeneous element of positive degree.
-* `HomogeneousIdeal.irrelevant_le_map_of_surjective`: `ℬ₊ ≤ 𝒜₊.map f` for a surjective `f`.
-* `HomogeneousIdeal.map_irrelevant_eq_of_unit_rescaling`: rescaling the images of homogeneous
-  elements of positive degree by units does not change the image of the irrelevant ideal.
-* `HomogeneousIdeal.irrelevant_le_map_baseChangeMap`: the same containment for extension
+* {forward}`HomogeneousIdeal.irrelevant_le_map_of_grade_subset_range`:
+  $`\mathcal{B}_+ \le \operatorname{map}(f, \mathcal{A}_+)` when the image of $`f` contains every
+  homogeneous element of positive degree.
+* {forward}`HomogeneousIdeal.irrelevant_le_map_of_surjective`:
+  $`\mathcal{B}_+ \le \operatorname{map}(f, \mathcal{A}_+)` for a surjective $`f`.
+* {forward}`HomogeneousIdeal.map_irrelevant_eq_of_unit_rescaling`: rescaling the images of
+  homogeneous elements of positive degree by units does not change the image of the irrelevant
+  ideal.
+* {forward}`HomogeneousIdeal.irrelevant_le_map_baseChangeMap`: the same containment for extension
   of the coefficient ring.
-* `HomogeneousIdeal.irrelevant_le_map_of_isBaseChange`: the same containment for a graded ring
-  homomorphism exhibiting its target as a base change.
-* `TauCeti.GradedAlgebra.bijective_baseChangeLift`: the graded comparison `S ⊗[R] A → B` of a
-  graded ring homomorphism exhibiting `B` as the base change of `A` is bijective.
-* `TauCeti.GradedAlgebra.isBaseChange_component`: such a graded ring homomorphism exhibits each
-  graded piece `ℬᵢ` as the base change of `𝒜ᵢ`.
+* {forward}`HomogeneousIdeal.irrelevant_le_map_of_isBaseChange`: the same containment for a graded
+  ring homomorphism exhibiting its target as a base change.
+* {forward}`TauCeti.GradedAlgebra.bijective_baseChangeLift`: the graded comparison
+  $`S \otimes_{R} A \to B` of a graded ring homomorphism exhibiting $`B` as the base change of $`A`
+  is bijective.
+* {forward}`TauCeti.GradedAlgebra.isBaseChange_component`: such a graded ring homomorphism exhibits
+  each graded piece $`\mathcal{B}_i` as the base change of $`\mathcal{A}_i`.
 -/
 
 public section
@@ -65,9 +76,9 @@ variable {ι A B σ τ : Type*} [Semiring A] [Semiring B] [SetLike σ A] [SetLik
   [AddSubmonoidClass σ A] [AddSubmonoidClass τ B] [DecidableEq ι] [AddCommMonoid ι]
   [PartialOrder ι] [CanonicallyOrderedAdd ι] {𝒜 : ι → σ} {ℬ : ι → τ} [GradedRing 𝒜] [GradedRing ℬ]
 
-/-- If the image of a graded ring homomorphism `f : 𝒜 →+*ᵍ ℬ` contains every homogeneous element
-of positive degree, then the irrelevant ideal `ℬ₊` is contained in the image `𝒜₊.map f` of the
-irrelevant ideal `𝒜₊`. -/
+/-- If the image of a graded ring homomorphism {lean}`f : 𝒜 →+*ᵍ ℬ` contains every homogeneous
+element of positive degree, then the irrelevant ideal $`\mathcal{B}_+` is contained in the image
+{lean}`𝒜₊.map f` of the irrelevant ideal $`\mathcal{A}_+`. -/
 theorem irrelevant_le_map_of_grade_subset_range (f : 𝒜 →+*ᵍ ℬ)
     (hf : ∀ i, 0 < i → (ℬ i : Set B) ⊆ Set.range f) :
     irrelevant ℬ ≤ (irrelevant 𝒜).map f := by
@@ -77,8 +88,9 @@ theorem irrelevant_le_map_of_grade_subset_range (f : 𝒜 →+*ᵍ ℬ)
   rw [← DirectSum.decompose_of_mem_same ℬ (hb : f a ∈ ℬ i), ← f.map_directSumDecompose]
   exact Ideal.mem_map_of_mem _ (mem_irrelevant_of_mem _ hi (SetLike.coe_mem _))
 
-/-- For a surjective graded ring homomorphism `f : 𝒜 →+*ᵍ ℬ`, the irrelevant ideal `ℬ₊` is
-contained in the image `𝒜₊.map f` of the irrelevant ideal `𝒜₊`. -/
+/-- For a surjective graded ring homomorphism {lean}`f : 𝒜 →+*ᵍ ℬ`, the irrelevant ideal
+$`\mathcal{B}_+` is contained in the image {lean}`𝒜₊.map f` of the irrelevant ideal
+$`\mathcal{A}_+`. -/
 theorem irrelevant_le_map_of_surjective (f : 𝒜 →+*ᵍ ℬ) (hf : Function.Surjective f) :
     irrelevant ℬ ≤ (irrelevant 𝒜).map f :=
   irrelevant_le_map_of_grade_subset_range f fun _ _ ↦ hf.range_eq ▸ Set.subset_univ _
@@ -91,10 +103,11 @@ variable {ι A B σ : Type*} [Semiring A] [Semiring B] [SetLike σ A] [AddSubmon
   [DecidableEq ι] [AddCommMonoid ι] [PartialOrder ι] [CanonicallyOrderedAdd ι]
   (𝒜 : ι → σ) [GradedRing 𝒜]
 
-/-- Rescaling the images of the homogeneous elements of positive degree by units does not change
-the image of the irrelevant ideal: if every homogeneous `a` of positive degree has
-`g a = u * f a` for some unit `u`, then `𝒜₊` generates the same ideal under `f` and `g`. In
-particular one of them sends `𝒜₊` to the unit ideal exactly when the other does. -/
+/-- Rescaling the images of the homogeneous elements of positive degree by units does not change the
+image of the irrelevant ideal: if every homogeneous $`a` of positive degree has
+$`g(a) = u \cdot f(a)` for some unit $`u`, then $`\mathcal{A}_+` generates the same ideal under
+{lean}`f` and {lean}`g`. In particular one of them sends $`\mathcal{A}_+` to the unit ideal exactly
+when the other does. -/
 theorem map_irrelevant_eq_of_unit_rescaling (f g : A →+* B)
     (h : ∀ i, 0 < i → ∀ a ∈ 𝒜 i, ∃ u : Bˣ, g a = u * f a) :
     (irrelevant 𝒜).toIdeal.map g = (irrelevant 𝒜).toIdeal.map f := by
@@ -146,29 +159,30 @@ variable {S} {B : Type*} [Semiring B] [Algebra R B] [Algebra S B] [IsScalarTower
   [DecidableEq ι] [AddMonoid ι] [GradedAlgebra 𝒜] {ℬ : ι → Submodule S B} [GradedAlgebra ℬ]
   (f : 𝒜 →+*ᵍ ℬ) (hfR : ∀ r : R, f (algebraMap R A r) = algebraMap R B r)
 
-/-- The graded comparison map `S ⊗[R] A → B`, `s ⊗ a ↦ s • f a`, of a graded ring homomorphism
-`f` over the coefficient extension `R → S`. It is the graded ring homomorphism underlying
-`GradedAlgHom.liftEquiv`, applied to `f` as a graded `R`-algebra homomorphism. -/
+/-- The graded comparison map $`S \otimes_{R} A \to B`, $`s \otimes a \mapsto s \cdot f a`, of a
+graded ring homomorphism {lean}`f` over the coefficient extension $`R \to S`. It is the graded ring
+homomorphism underlying {name}`GradedAlgHom.liftEquiv`, applied to {lean}`f` as a graded
+{lean}`R`-algebra homomorphism. -/
 noncomputable def baseChangeLift : (fun n ↦ (𝒜 n).baseChange S) →+*ᵍ ℬ :=
   (GradedAlgHom.liftEquiv 𝒜 ℬ
     ⟨{ toRingHom := f.toRingHom, commutes' := hfR }, f.map_mem⟩).toGradedRingHom
 
-/-- The graded comparison map sends a pure tensor `s ⊗ a` to `s • f a`
-(`GradedAlgHom.liftEquiv_tmul`). -/
+/-- The graded comparison map sends a pure tensor $`s \otimes a` to {lean}`s • f a`
+({name}`GradedAlgHom.liftEquiv_tmul`). -/
 @[simp]
 theorem baseChangeLift_tmul (s : S) (a : A) :
     baseChangeLift 𝒜 f hfR (s ⊗ₜ[R] a) = s • f a :=
   GradedAlgHom.liftEquiv_tmul _ s a
 
-/-- The graded comparison map restricts to `f` along the coefficient inclusion. -/
+/-- The graded comparison map restricts to {lean}`f` along the coefficient inclusion. -/
 @[simp]
 theorem baseChangeLift_comp_baseChangeMap :
     (baseChangeLift 𝒜 f hfR).comp (baseChangeMap S 𝒜) = f :=
   GradedRingHom.ext fun a ↦ by simp
 
 variable {𝒜 f hfR} in
-/-- If `f` exhibits `B` as the base change of `A`, the graded comparison map `S ⊗[R] A → B` is
-bijective. -/
+/-- If {lean}`f` exhibits {lean}`B` as the base change of {lean}`A`, the graded comparison map
+$`S \otimes_{R} A \to B` is bijective. -/
 theorem bijective_baseChangeLift
     (hf : IsBaseChange S ({ toRingHom := f.toRingHom, commutes' := hfR } : A →ₐ[R] B).toLinearMap) :
     Function.Bijective (baseChangeLift 𝒜 f hfR) := by
@@ -183,29 +197,30 @@ theorem bijective_baseChangeLift
 variable
   (hf : IsBaseChange S ({ toRingHom := f.toRingHom, commutes' := hfR } : A →ₐ[R] B).toLinearMap)
 
-/-- The inverse of the graded comparison map `S ⊗[R] A → B` of a graded ring homomorphism
-exhibiting `B` as the base change of `A`, which is graded as well. -/
+/-- The inverse of the graded comparison map $`S \otimes_{R} A \to B` of a graded ring homomorphism
+exhibiting {lean}`B` as the base change of {lean}`A`, which is graded as well. -/
 noncomputable def baseChangeLiftInv : ℬ →+*ᵍ (fun n ↦ (𝒜 n).baseChange S) where
   __ := (RingEquiv.ofBijective _ (bijective_baseChangeLift hf)).symm.toRingHom
   map_mem {n b} hb := (Graded.map_mem_iff_of_injective (baseChangeLift 𝒜 f hfR)
     (bijective_baseChangeLift hf).injective).1 (by
       simpa [← RingEquiv.ofBijective_apply _ (bijective_baseChangeLift hf)] using hb)
 
-/-- `baseChangeLiftInv` is a right inverse of the graded comparison map. -/
+/-- {name}`baseChangeLiftInv` is a right inverse of the graded comparison map. -/
 theorem baseChangeLift_baseChangeLiftInv :
     Function.RightInverse (baseChangeLiftInv 𝒜 f hfR hf) (baseChangeLift 𝒜 f hfR) :=
   (RingEquiv.ofBijective _ (bijective_baseChangeLift hf)).apply_symm_apply
 
-/-- `baseChangeLiftInv` is a left inverse of the graded comparison map. -/
+/-- {name}`baseChangeLiftInv` is a left inverse of the graded comparison map. -/
 theorem baseChangeLiftInv_baseChangeLift :
     Function.LeftInverse (baseChangeLiftInv 𝒜 f hfR hf) (baseChangeLift 𝒜 f hfR) :=
   (RingEquiv.ofBijective _ (bijective_baseChangeLift hf)).symm_apply_apply
 
 include hf in
 variable {𝒜 f hfR} in
-/-- **A graded base change is a base change in every degree.** If a graded ring homomorphism `f`
-exhibits `B` as the base change `S ⊗[R] A`, then its restriction `φ : 𝒜ᵢ → ℬᵢ` to the degree-`i`
-pieces exhibits `ℬᵢ` as the base change `S ⊗[R] 𝒜ᵢ`. -/
+/-- *A graded base change is a base change in every degree.* If a graded ring homomorphism {lean}`f`
+exhibits {lean}`B` as the base change $`S \otimes_{R} A`, then its restriction
+$`\varphi : \mathcal{A}_i \to \mathcal{B}_i` to the degree-{lean}`i` pieces exhibits
+$`\mathcal{B}_i` as the base change $`S \otimes_{R} \mathcal{A}_i`. -/
 theorem isBaseChange_component {i : ι} (φ : 𝒜 i →ₗ[R] ℬ i) (hφ : ∀ x, (φ x : B) = f x) :
     IsBaseChange S φ := by
   rw [IsBaseChange.iff_liftBaseChange_bijective]
@@ -243,7 +258,7 @@ variable {ι R A : Type*} [DecidableEq ι] [AddCommMonoid ι] [PartialOrder ι]
 
 /-- The irrelevant ideal after scalar extension lies in the ideal generated by the images
 of the original positive-degree elements. In particular, coefficient extension defines a morphism
-of `Proj`. -/
+of $`\operatorname{Proj}`. -/
 theorem irrelevant_le_map_baseChangeMap :
     irrelevant (fun n ↦ (𝒜 n).baseChange S) ≤ (irrelevant 𝒜).map (baseChangeMap S 𝒜) := by
   refine (irrelevant_le _).mpr fun n hn x hx ↦ ?_
@@ -269,8 +284,9 @@ variable {S} {B : Type*} [Semiring B] [Algebra R B] [Algebra S B] [IsScalarTower
   {ℬ : ι → Submodule S B} [GradedAlgebra ℬ] (f : 𝒜 →+*ᵍ ℬ)
   (hfR : ∀ r : R, f (algebraMap R A r) = algebraMap R B r)
 
-/-- If a graded ring homomorphism `f : 𝒜 →+*ᵍ ℬ` over `R → S` exhibits `B` as the base change
-`S ⊗[R] A`, then `ℬ₊ ≤ 𝒜₊.map f`, so that `f` induces a morphism `Proj ℬ ⟶ Proj 𝒜`. -/
+/-- If a graded ring homomorphism {lean}`f : 𝒜 →+*ᵍ ℬ` over $`R \to S` exhibits {lean}`B` as the
+base change $`S \otimes_{R} A`, then {lean}`ℬ₊ ≤ 𝒜₊.map f`, so that {lean}`f` induces a morphism
+$`\operatorname{Proj} \mathcal{B} \longrightarrow \operatorname{Proj} \mathcal{A}`. -/
 theorem irrelevant_le_map_of_isBaseChange
     (hf : IsBaseChange S ({ toRingHom := f.toRingHom, commutes' := hfR } : A →ₐ[R] B).toLinearMap) :
     irrelevant ℬ ≤ (irrelevant 𝒜).map f := by

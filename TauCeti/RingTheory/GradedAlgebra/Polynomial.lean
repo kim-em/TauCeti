@@ -8,34 +8,39 @@ module
 public import Mathlib.Algebra.Polynomial.Coeff
 public import Mathlib.RingTheory.GradedAlgebra.RingHom
 public import Mathlib.RingTheory.PowerSeries.Basic
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
-# The homogeneous components of an `ℕ`-graded ring as a polynomial
+# The homogeneous components of an $`\mathbb{N}`-graded ring as a polynomial
 
-Let `A` be a ring graded by `𝒜 : ℕ → σ`. Recording the homogeneous components `aₙ` of `a ∈ A` as
-the coefficients of a polynomial gives a ring homomorphism
+Let $`A` be a ring graded by $`\mathcal{A} : \mathbb{N} \to \sigma`. Recording the homogeneous
+components $`a_n` of $`a \in A` as the coefficients of a polynomial gives a ring homomorphism
 
-  `A →+* A[X]`, `a ↦ ∑ₙ aₙ Xⁿ`.
+  a ring homomorphism from $`A` to $`A[X]`, $`a \mapsto \sum_n a_n X^n`.
 
-An element `a` is homogeneous of degree `n` exactly when it is sent to the monomial `a Xⁿ`. This
+An element $`a` is homogeneous of degree $`n` exactly when it is sent to the monomial $`a X^n`. This
 turns homogeneity into an equation in a ring, so that it can be transported along constructions
-which commute with ring homomorphisms. Under it, a family of elements `a_d` with `a_d ∈ 𝒜 (w d)`
-becomes the family `a_d X^(w d)`: the grading is the action of a polynomial variable.
+which commute with ring homomorphisms. Under it, a family of elements $`a_d` with
+$`a_d \in \mathcal{A}(w(d))` becomes the family $`a_d X^{w d}`: the grading is the action of a
+polynomial variable.
 
 ## Main definitions
 
-* `TauCeti.GradedAlgebra.toPolynomial`: the ring homomorphism `a ↦ ∑ₙ aₙ Xⁿ`.
+* {forward}`TauCeti.GradedAlgebra.toPolynomial`: the ring homomorphism $`a \mapsto \sum_n a_n X^n`.
 
 ## Main results
 
-* `TauCeti.GradedAlgebra.coeff_toPolynomial`: the coefficient of `Xⁿ` is the component of
-  degree `n`.
-* `TauCeti.GradedAlgebra.toPolynomial_eq_monomial_iff`: `a` is sent to `a Xⁿ` exactly when `a` is
-  homogeneous of degree `n`.
-* `RingHom.map_toPolynomial_eq_iff`: a ring homomorphism preserves the grading exactly when it
-  intertwines these polynomial-valued maps.
-* `PowerSeries.map_toPolynomial_eq_mk_iff`: a power series has its coefficient of `Yⁿ` in degree
-  `n - 1` exactly when its base change along `a ↦ ∑ₙ aₙ Xⁿ` is `∑ₙ Xⁿ⁻¹ aₙ Yⁿ`.
+* {forward}`TauCeti.GradedAlgebra.coeff_toPolynomial`: the coefficient of $`X^n` is the component of
+  degree $`n`.
+* {forward}`TauCeti.GradedAlgebra.toPolynomial_eq_monomial_iff`: $`a` is sent to $`a X^n` exactly
+  when $`a` is homogeneous of degree $`n`.
+* {forward}`RingHom.map_toPolynomial_eq_iff`: a ring homomorphism preserves the grading exactly when
+  it intertwines these polynomial-valued maps.
+* {forward}`PowerSeries.map_toPolynomial_eq_mk_iff`: a power series has its coefficient of $`Y^n` in
+  degree $`n - 1` exactly when its base change along $`a \mapsto \sum_n a_n X^n` is
+  $`\sum_n X^{n-1} a_n Y^n`.
 -/
 
 public section
@@ -49,8 +54,8 @@ open DirectSum Polynomial
 variable {A σ : Type*} [Semiring A] [SetLike σ A] [AddSubmonoidClass σ A] (𝒜 : ℕ → σ)
   [GradedRing 𝒜]
 
-/-- The ring homomorphism `A →+* A[X]` sending an element `a` of an `ℕ`-graded ring to the
-polynomial `∑ₙ aₙ Xⁿ` whose coefficients are its homogeneous components. -/
+/-- The ring homomorphism {lean}`A →+* A[X]` sending an element $`a` of an $`\mathbb{N}`-graded ring
+to the polynomial $`\sum_n a_n X^n` whose coefficients are its homogeneous components. -/
 def toPolynomial : A →+* A[X] where
   toFun a := toSemiring (fun n ↦ (monomial n).toAddMonoidHom.comp (AddSubmonoidClass.subtype (𝒜 n)))
     (by simp) (fun ai aj ↦ by simp [monomial_mul_monomial]) (decompose 𝒜 a)
@@ -61,15 +66,15 @@ def toPolynomial : A →+* A[X] where
 
 variable {𝒜}
 
-/-- A homogeneous element `a` of degree `n` is sent to the monomial `a Xⁿ`. -/
+/-- A homogeneous element {lean}`a` of degree {lean}`n` is sent to the monomial $`a X^n`. -/
 theorem toPolynomial_of_mem {a : A} {n : ℕ} (ha : a ∈ 𝒜 n) : toPolynomial 𝒜 a = monomial n a := by
   simp only [toPolynomial, RingHom.coe_mk, MonoidHom.coe_mk, OneHom.coe_mk, decompose_of_mem 𝒜 ha]
   exact toSemiring_of (A := fun i ↦ 𝒜 i) _ _ _ n ⟨a, ha⟩
 
 variable (𝒜)
 
-/-- The coefficient of `Xⁿ` in the image of `a` is the homogeneous component of `a` of degree
-`n`. -/
+/-- The coefficient of $`X^n` in the image of {lean}`a` is the homogeneous component of {lean}`a` of
+degree {lean}`n`. -/
 @[simp]
 theorem coeff_toPolynomial (a : A) (n : ℕ) : (toPolynomial 𝒜 a).coeff n = decompose 𝒜 a n := by
   induction a using Decomposition.inductionOn 𝒜 with
@@ -85,8 +90,8 @@ theorem coeff_toPolynomial (a : A) (n : ℕ) : (toPolynomial 𝒜 a).coeff n = d
 
 variable {𝒜}
 
-/-- **Homogeneity as an equation**: `a` is sent to the monomial `a Xⁿ` exactly when it is
-homogeneous of degree `n`. -/
+/-- *Homogeneity as an equation*: {lean}`a` is sent to the monomial $`a X^n` exactly when it is
+homogeneous of degree {lean}`n`. -/
 theorem toPolynomial_eq_monomial_iff {a : A} {n : ℕ} :
     toPolynomial 𝒜 a = monomial n a ↔ a ∈ 𝒜 n := by
   refine ⟨fun h ↦ ?_, toPolynomial_of_mem⟩
@@ -124,7 +129,7 @@ variable {A B σ τ : Type*} [Semiring A] [Semiring B]
   {𝒜 : ℕ → σ} {ℬ : ℕ → τ} [GradedRing 𝒜] [GradedRing ℬ]
 
 /-- A ring homomorphism preserves the grading exactly when it intertwines the universal scalar
-actions recorded by `toPolynomial`. The scalar is an indeterminate, not just an element of the
+actions recorded by {name}`toPolynomial`. The scalar is an indeterminate, not just an element of the
 coefficient ring. -/
 theorem map_toPolynomial_eq_iff (f : A →+* B) :
     (∀ a, Polynomial.map f (toPolynomial 𝒜 a) = toPolynomial ℬ (f a)) ↔
@@ -146,8 +151,8 @@ open TauCeti.GradedAlgebra
 variable {A σ : Type*} [Semiring A] [SetLike σ A] [AddSubmonoidClass σ A] {𝒜 : ℕ → σ}
   [GradedRing 𝒜]
 
-/-- A power series has its coefficient of `Yⁿ` in degree `n - 1` exactly when its base change
-along `a ↦ ∑ₙ aₙ Xⁿ` is the series `∑ₙ Xⁿ⁻¹ aₙ Yⁿ`. -/
+/-- A power series has its coefficient of $`Y^n` in degree $`n - 1` exactly when its base change
+along $`a \mapsto \sum_n a_n X^n` is the series $`\sum_n X^{n-1} a_n Y^n`. -/
 theorem map_toPolynomial_eq_mk_iff (g : PowerSeries A) :
     g.map (toPolynomial 𝒜) =
         mk (fun n ↦ Polynomial.X ^ (n - 1) * coeff n (g.map Polynomial.C)) ↔

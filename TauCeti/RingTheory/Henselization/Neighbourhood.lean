@@ -15,15 +15,17 @@ import TauCeti.RingTheory.Ideal.Quotient.Operations
 import TauCeti.RingTheory.Localization.Ideal
 import TauCeti.RingTheory.Unramified.Diagonal
 
+set_option doc.verso true
+
 /-!
 # Étale neighbourhoods of a pair
 
-An étale neighbourhood of a ring and ideal `(R, I)` is an étale `R`-algebra whose quotient by
-`I` is canonically isomorphic to `R ⧸ I`. These algebras form the stages in the construction of
+An étale neighbourhood of a ring and ideal $`(R, I)` is an étale $`R`-algebra whose quotient by
+$`I` is canonically isomorphic to $`R / I`. These algebras form the stages in the construction of
 the henselization of the pair. This file defines their full subcategory and proves closure under
 localization at an element invertible modulo the ideal, under tensor products, and under base
-change along maps of pairs. It also shows that two `R`-algebra maps out of an étale
-neighbourhood agree once `I` generates an ideal of the target inside its Jacobson radical.
+change along maps of pairs. It also shows that two $`R`-algebra maps out of an étale
+neighbourhood agree once $`I` generates an ideal of the target inside its Jacobson radical.
 
 ## References
 
@@ -52,11 +54,11 @@ theorem reducedMap_mk (B : Type v) [CommRing B] [Algebra R B] (r : R) :
       Ideal.Quotient.mk (I.map (algebraMap R B)) (algebraMap R B r) :=
   (rfl)
 
-/-- An étale neighbourhood induces an isomorphism on the closed subscheme defined by `I`. -/
+/-- An étale neighbourhood induces an isomorphism on the closed subscheme defined by {lean}`I`. -/
 def IsNeighbourhood : ObjectProperty (CommAlgCat.{v} R) :=
   fun B ↦ Algebra.Etale R B ∧ Function.Bijective (reducedMap I B)
 
-/-- The category of étale neighbourhoods of the pair `(R, I)`. -/
+/-- The category of étale neighbourhoods of the pair $`(R, I)`. -/
 abbrev Neighbourhood := (IsNeighbourhood.{u, v} I).FullSubcategory
 
 /-- The two conditions defining an étale neighbourhood. -/
@@ -92,8 +94,8 @@ theorem isNeighbourhood_of_algEquiv {B : Type v} [CommRing B] [Algebra R B]
 theorem isNeighbourhood_self : IsNeighbourhood I (CommAlgCat.of R R) :=
   isNeighbourhood_of_algEquiv I AlgEquiv.refl
 
-/-- If the reduced map is injective, an element of `R` whose image lies in the extended ideal
-already lies in `I`. -/
+/-- If the reduced map is injective, an element of {lean}`R` whose image lies in the extended ideal
+already lies in {lean}`I`. -/
 theorem mem_of_algebraMap_mem_map_of_reducedMap_injective {B : Type v} [CommRing B] [Algebra R B]
     (hB : Function.Injective (reducedMap I B)) {r : R}
     (hr : algebraMap R B r ∈ I.map (algebraMap R B)) : r ∈ I := by
@@ -102,7 +104,7 @@ theorem mem_of_algebraMap_mem_map_of_reducedMap_injective {B : Type v} [CommRing
   rwa [reducedMap_mk, map_zero, Ideal.Quotient.eq_zero_iff_mem]
 
 /-- If the reduced map is surjective, every element of the algebra is congruent to the image of
-an element of `R` modulo the extended ideal. -/
+an element of {lean}`R` modulo the extended ideal. -/
 theorem exists_sub_algebraMap_mem_map_of_reducedMap_surjective {B : Type v} [CommRing B]
     [Algebra R B] (hB : Function.Surjective (reducedMap I B)) (b : B) :
     ∃ r : R, b - algebraMap R B r ∈ I.map (algebraMap R B) :=
@@ -123,7 +125,7 @@ theorem quotient_mk_eq_of_reducedMap_surjective {B : Type v} {C : Type*} [CommRi
     ((Ideal.Quotient.mkₐ R _).comp f) ((Ideal.Quotient.mkₐ R _).comp g)) b
 
 variable {I} in
-/-- Two `R`-algebra maps out of an étale neighbourhood of `(R, I)` agree as soon as `I`
+/-- Two {lean}`R`-algebra maps out of an étale neighbourhood of $`(R, I)` agree as soon as {lean}`I`
 generates an ideal of the target inside its Jacobson radical. -/
 theorem IsNeighbourhood.algHom_ext {B : CommAlgCat.{v} R} (hB : IsNeighbourhood I B)
     {S : Type*} [CommRing S] [Algebra R S] (hI : I.map (algebraMap R S) ≤ Ring.jacobson S)
@@ -134,7 +136,8 @@ theorem IsNeighbourhood.algHom_ext {B : CommAlgCat.{v} R} (hB : IsNeighbourhood 
   simpa only [AlgHom.comp_apply, Ideal.Quotient.mkₐ_eq_mk] using
     quotient_mk_eq_of_reducedMap_surjective I hBij.2 f g b
 
-/-- Localization at elements which are units modulo `I` preserves the quotient by `I`. -/
+/-- Localization at elements which are units modulo {lean}`I` preserves the quotient by {lean}`I`.
+-/
 theorem reducedMap_bijective_of_isLocalization (M : Submonoid R)
     (B : Type v) [CommRing B] [Algebra R B] [IsLocalization M B]
     (hM : M.map (Ideal.Quotient.mk I) ≤ IsUnit.submonoid (R ⧸ I)) :
@@ -239,7 +242,8 @@ theorem reducedMap_bijective_baseChange (S : Type*) [CommRing S] [Algebra R S]
   rw [he]
   exact e.bijective
 
-/-- The tensor product of two algebras inducing isomorphisms modulo `I` has the same property. -/
+/-- The tensor product of two algebras inducing isomorphisms modulo {lean}`I` has the same property.
+-/
 theorem reducedMap_bijective_tensor (B C : Type v) [CommRing B] [CommRing C]
     [Algebra R B] [Algebra R C] (hB : Function.Bijective (reducedMap I B))
     (hC : Function.Bijective (reducedMap I C)) :
@@ -256,9 +260,9 @@ theorem isNeighbourhood_tensor (B C : CommAlgCat.{v} R)
   let := hCEtale
   exact ⟨Algebra.Etale.comp R B (B ⊗[R] C), reducedMap_bijective_tensor I B C hBBij hCBij⟩
 
-/-- Base change along a map of pairs `(R, I) → (S, J)`, that is an `R`-algebra `S` with an ideal
-`J` containing the image of `I`, carries étale neighbourhoods of `(R, I)` to étale neighbourhoods
-of `(S, J)`. -/
+/-- Base change along a map of pairs $`(R, I) \to (S, J)`, that is an {lean}`R`-algebra {lean}`S`
+with an ideal {lean}`J` containing the image of {lean}`I`, carries étale neighbourhoods of $`(R, I)`
+to étale neighbourhoods of $`(S, J)`. -/
 theorem isNeighbourhood_baseChange {S : Type v} [CommRing S] [Algebra R S] {J : Ideal S}
     (hIJ : I.map (algebraMap R S) ≤ J) (B : CommAlgCat.{v} R) (hB : IsNeighbourhood I B) :
     IsNeighbourhood J (CommAlgCat.of S (S ⊗[R] B)) := by

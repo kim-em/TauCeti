@@ -6,111 +6,140 @@ Authors: Chris Birkbeck
 module
 
 public import TauCeti.RingTheory.Huber.LocalizationTopology.Completion
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Restriction maps for a refined presentation
 
-The structure presheaf of an adic space sends a rational subset `R(T/s)` to `A⟨T/s⟩` and a
-containment `R(T'/s') ⊆ R(T/s)` to a restriction map `A⟨T/s⟩ → A⟨T'/s'⟩` (*Adic Spaces*,
-arXiv:1910.05934v1, §8.1–§8.2). This file builds such a map whenever the target presentation
-**refines** the source one in the elementary sense that its denominator is a multiple
-`s'' = s * r` of the source denominator, and each `t * r`, for `t ∈ T`, is one of its numerators.
+The structure presheaf of an adic space sends a rational subset $`R(T/s)` to $`A\langle T/s\rangle`
+and a containment $`R(T'/s') \subseteq R(T/s)` to a restriction map
+$`A\langle T/s\rangle \to A\langle T'/s'\rangle` (_Adic Spaces_, arXiv:1910.05934v1, §8.1–§8.2).
+This file builds such a map whenever the target presentation *refines* the source one in the
+elementary sense that its denominator is a multiple $`s'' = s \cdot r` of the source denominator,
+and each $`t \cdot r`, for $`t \in T`, is one of its numerators.
 
-Under those hypotheses both conditions of the universal property of `A⟨T/s⟩` hold outright. The
-denominator condition exhibits `s` as a factor of an inverted element, so `s` becomes a unit in
-`A⟨T''/s''⟩` with the cofactor `r/s''` as an *explicit* inverse; the numerator condition
-identifies `t/s` with the distinguished fraction `(t * r)/s''`, which is power-bounded because
-every distinguished fraction is. So the map comes from
-`existsUnique_continuous_ringHom_completion_locTopology`, and it is the unique continuous ring
-homomorphism compatible with the structure maps from `A`.
+Under those hypotheses both conditions of the universal property of $`A\langle T/s\rangle` hold
+outright. The denominator condition exhibits $`s` as a factor of an inverted element, so $`s`
+becomes a unit in $`A\langle T''/s''\rangle` with the cofactor $`r/s''` as an _explicit_ inverse;
+the numerator condition identifies $`t/s` with the distinguished fraction $`(t \cdot r)/s''`, which
+is power-bounded because every distinguished fraction is. So the map comes from
+{name (full := TauCeti.Huber.PairOfDefinition.existsUnique_continuous_ringHom_completion_locTopology)}`existsUnique_continuous_ringHom_completion_locTopology`,
+and it is the unique continuous ring homomorphism compatible with the structure maps from $`A`.
 
-Refinement is the shape the intersection of two rational subsets produces: `R(T₁/s₁) ∩ R(T₂/s₂)`
-is presented with denominator `s₁ * s₂`, a multiple of each. That is why this elementary notion is
-enough to compare presentations, and it is what keeps a valuative criterion for integrality out
-of the construction — see the Provenance section.
+Refinement is the shape the intersection of two rational subsets produces:
+$`R(T_1/s_1) \cap R(T_2/s_2)` is presented with denominator $`s_1 \cdot s_2`, a multiple of each.
+That is why this elementary notion is enough to compare presentations, and it is what keeps a
+valuative criterion for integrality out of the construction — see the Provenance section.
 
-The statements below repeat the uniformity preamble of `locUniformSpace`,
-`isUniformAddGroup_locUniformSpace` and `isTopologicalRing_locUniformSpace`, once per presentation,
-because `locTopology` is deliberately not an instance; this is the same preamble the sibling module
-`LocalizationTopology.Presentation` carries.
+The statements below repeat the uniformity preamble of
+{name (full := TauCeti.Huber.PairOfDefinition.locUniformSpace)}`locUniformSpace`,
+{name (full := TauCeti.Huber.PairOfDefinition.isUniformAddGroup_locUniformSpace)}`isUniformAddGroup_locUniformSpace`
+and
+{name (full := TauCeti.Huber.PairOfDefinition.isTopologicalRing_locUniformSpace)}`isTopologicalRing_locUniformSpace`,
+once per presentation, because
+{name (full := TauCeti.Huber.PairOfDefinition.locTopology)}`locTopology` is deliberately not an
+instance; this is the same preamble the sibling module LocalizationTopology.Presentation carries.
 
 ## Main definitions
 
-* `TauCeti.Huber.PairOfDefinition.restrictionRingHom` : the restriction map
-  `A⟨T/s⟩ →+* A⟨T''/s''⟩` attached to a refinement.
+* {forward}`TauCeti.Huber.PairOfDefinition.restrictionRingHom` : the restriction map (a ring
+  homomorphism from $`A\langle T/s\rangle` to $`A\langle T''/s''\rangle`) attached to a refinement.
 
 ## Main results
 
-* `TauCeti.Huber.PairOfDefinition.isUnit_toCompletionLoc_of_dvd` : a factor of the denominator is
-  a unit in `A⟨T/s⟩`.
-* `TauCeti.Huber.PairOfDefinition.toCompletionLoc_unit_inv_eq` : its inverse is the cofactor
-  fraction, so it can be computed with.
-* `TauCeti.Huber.PairOfDefinition.isPowerBounded_toCompletionLoc_mul_unit_inv` : the fractions
-  `t/s` are power-bounded in a refining presentation.
-* `TauCeti.Huber.PairOfDefinition.existsUnique_continuous_ringHom_of_refines` : exactly one
-  continuous ring homomorphism `A⟨T/s⟩ → A⟨T''/s''⟩` is compatible with the structure maps.
-* `TauCeti.Huber.PairOfDefinition.continuous_restrictionRingHom` and
-  `…restrictionRingHom_comp_toCompletionLoc` : the two properties that determine it.
-* `TauCeti.Huber.PairOfDefinition.eq_restrictionRingHom` : anything with those two properties is
-  it.
-* `TauCeti.Huber.PairOfDefinition.restrictionRingHom_coe` and
-  `…restrictionRingHom_mem_completionIdealImage` : on the image of `Aₛ` it is the map of
-  localisations, and it carries the closure of each basic neighbourhood `locIdealImage` into the
-  corresponding closure.
-* `TauCeti.Huber.PairOfDefinition.restrictionRingHomOfSubset_heq` : changing the source and target
-  presentations without changing their candidate rings of definition leaves the restriction map
-  unchanged.
-* `TauCeti.Huber.PairOfDefinition.restrictionRingHom_self` and
-  `…restrictionRingHom_comp_restrictionRingHom` : the identity and composition laws — a
-  presentation refines itself with cofactor `1` and gives the identity map, and refinements compose
-  with cofactor `r * r₂`, the restriction map of the composite being the composite of the
-  restriction maps. Together these are the functoriality of the assignment.
+* {forward}`TauCeti.Huber.PairOfDefinition.isUnit_toCompletionLoc_of_dvd` : a factor of the
+  denominator is a unit in $`A\langle T/s\rangle`.
+* {forward}`TauCeti.Huber.PairOfDefinition.toCompletionLoc_unit_inv_eq` : its inverse is the
+  cofactor fraction, so it can be computed with.
+* {forward}`TauCeti.Huber.PairOfDefinition.isPowerBounded_toCompletionLoc_mul_unit_inv` : the
+  fractions $`t/s` are power-bounded in a refining presentation.
+* {forward}`TauCeti.Huber.PairOfDefinition.existsUnique_continuous_ringHom_of_refines` : exactly one
+  continuous ring homomorphism $`A\langle T/s\rangle \to A\langle T''/s''\rangle` is compatible with
+  the structure maps.
+* {forward}`TauCeti.Huber.PairOfDefinition.continuous_restrictionRingHom` and
+  {forward}`TauCeti.Huber.PairOfDefinition.restrictionRingHom_comp_toCompletionLoc` : the two
+  properties that determine it.
+* {forward}`TauCeti.Huber.PairOfDefinition.eq_restrictionRingHom` : anything with those two
+  properties is it.
+* {forward}`TauCeti.Huber.PairOfDefinition.restrictionRingHom_coe` and
+  {forward}`TauCeti.Huber.PairOfDefinition.restrictionRingHom_mem_completionIdealImage` : on the
+  image of $`A_s` it is the map of localisations, and it carries the closure of each basic
+  neighbourhood {name (full := TauCeti.Huber.PairOfDefinition.locIdealImage)}`locIdealImage` into
+  the corresponding closure.
+* {forward}`TauCeti.Huber.PairOfDefinition.restrictionRingHomOfSubset_heq` : changing the source and
+  target presentations without changing their candidate rings of definition leaves the restriction
+  map unchanged.
+* {forward}`TauCeti.Huber.PairOfDefinition.restrictionRingHom_self` and
+  {forward}`TauCeti.Huber.PairOfDefinition.restrictionRingHom_comp_restrictionRingHom` : the
+  identity and composition laws — a presentation refines itself with cofactor $`1` and gives the
+  identity map, and refinements compose with cofactor $`r \cdot r_2`, the restriction map of the
+  composite being the composite of the restriction maps. Together these are the functoriality of the
+  assignment.
 
 ## What this file does not do
 
-It does not derive the refinement hypotheses from a containment `R(T'/s') ⊆ R(T/s)` of rational
-subsets. Doing that means re-presenting the smaller subset as the intersection, which
-`rationalSubset_inter` does at the level of sets, and then supplying `HasDenominatorPower` for that
-presentation — a separate obligation, left to a consumer, since nothing here mentions `Spa`.
+It does not derive the refinement hypotheses from a containment $`R(T'/s') \subseteq R(T/s)` of
+rational subsets. Doing that means re-presenting the smaller subset as the intersection, which
+{name (scope := "TauCeti.AlgebraicGeometry.AdicSpace.Spa.RationalSubset.Basic")}`rationalSubset_inter`
+does at the level of sets, and then supplying
+{name (full := TauCeti.Huber.PairOfDefinition.HasDenominatorPower)}`HasDenominatorPower` for that
+presentation — a separate obligation, left to a consumer, since nothing here mentions
+$`\operatorname{Spa}`.
 
 Nor is there a presheaf yet. Both functoriality laws are proved, but the indexing of the values by
-rational *subsets* rather than by presentations, and the assignment itself, are later work: that
-needs presentation-independence, whose conditional half is `Presentation.presentationRingEquiv`.
+rational _subsets_ rather than by presentations, and the assignment itself, are later work: that
+needs presentation-independence, whose conditional half is
+{name (scope := "TauCeti.RingTheory.Huber.LocalizationTopology.Presentation")}`TauCeti.Huber.PairOfDefinition.Presentation.presentationRingEquiv`.
 
 ## Provenance
 
-AINTLIB constructs restriction maps in `projects/AdicSpaces/Adic spaces/Presheaf.lean` (branch
-`dev/adic-spaces`, commit `37bbdaeb`) from a containment of rational subsets rather than from a
-refinement, and the comparison is instructive. Its unit condition, `isUnit_algebraMap_s_of_huber`,
-is proved: `s` lies in the radical of the ideal generated by `s'`, hence divides a power of it,
-the same factor-of-an-inverted-element argument Mathlib packages as
-`IsLocalization.Away.isUnit_of_dvd`, which `isUnit_toCompletionLoc_of_dvd` below simply carries
-across the completion. Its
-power-boundedness condition is *not* proved — it is carried as the field
-`HasLocLiftPowerBounded.locLift_divByS_isPowerBounded` of a hypothesis class, because from a bare
-containment it needs a valuative criterion for integrality. Wedhorn's is Proposition 7.18, whose
-own proof is the bare citation [Hu2] Lemma 3.3; he applies it in Lemma 8.1 through Proposition
-7.52(1), a reformulation of 7.18(1). AINTLIB instead reduces to height one, pairing 7.18 with
-Proposition 7.41, which bounds a height-one continuous valuation by `1` on `A°`; it calls that
-combination an *adic Nullstellensatz*, a name Wedhorn does not use, and records it as an open
-ticket. Restricting
-attention to a refining presentation is what removes that dependency: the fraction in question is
-then a distinguished one, and `isPowerBounded_divBy` already covers it.
-So the construction here is unconditional where AINTLIB's rests on an assumed class.
+AINTLIB constructs restriction maps in [projects/AdicSpaces/Adic
+spaces/Presheaf.lean](https://github.com/CBirkbeck/AINTLIB/blob/dev/adic-spaces/projects/AdicSpaces/Adic%20spaces/Presheaf.lean)
+(branch [dev/adic-spaces](https://github.com/CBirkbeck/AINTLIB/tree/dev/adic-spaces), commit
+[37bbdaeb][AINTLIB-37bbdae]) from a containment of rational subsets rather than from a refinement,
+and the comparison is instructive. Its unit condition, the source's unit lemma, is proved: $`s` lies
+in the radical of the ideal generated by $`s'`, hence divides a power of it, the same
+factor-of-an-inverted-element argument Mathlib packages as
+{name}`IsLocalization.Away.isUnit_of_dvd`, which
+{forward (full := TauCeti.Huber.PairOfDefinition.isUnit_toCompletionLoc_of_dvd)}`isUnit_toCompletionLoc_of_dvd`
+below simply carries across the completion. Its power-boundedness condition is _not_ proved — it is
+carried as the field
+[HasLocLiftPowerBounded.locLift\_divByS\_isPowerBounded][AINTLIB-1590] of a hypothesis class,
+because from a bare containment it needs a valuative criterion for integrality. Wedhorn's is
+Proposition 7.18, whose own proof is the bare citation \[Hu2\] Lemma 3.3; he applies it in Lemma 8.1
+through Proposition 7.52(1), a reformulation of 7.18(1). AINTLIB instead reduces to height one,
+pairing 7.18 with Proposition 7.41, which bounds a height-one continuous valuation by $`1` on
+$`A^\circ`; it calls that combination an _adic Nullstellensatz_, a name Wedhorn does not use, and
+records it as an open ticket. Restricting attention to a refining presentation is what removes that
+dependency: the fraction in question is then a distinguished one, and
+{name (full := TauCeti.Huber.PairOfDefinition.isPowerBounded_divBy)}`isPowerBounded_divBy` already
+covers it. So the construction here is unconditional where AINTLIB's rests on an assumed class.
 
 ## References
 
-* [T. Wedhorn, *Adic Spaces*][wedhorn_adic] (arXiv:1910.05934v1), §8.1–§8.2 for the structure
+* {cite "wedhorn_adic"}[T. Wedhorn, _Adic Spaces_] (arXiv:1910.05934v1), §8.1–§8.2 for the structure
   presheaf and its restriction maps, and Proposition 8.2 for the containment form. Proposition
   7.18 is the criterion it needs, reached in Lemma 8.1 via Proposition 7.52(1); Proposition 7.41
   belongs to AINTLIB's height-one reduction rather than to Wedhorn's route. Definition 7.14, which
   names rings of integral elements, is a different result and does not supply it.
-* [C. Birkbeck, *AINTLIB*](https://github.com/CBirkbeck/AINTLIB), branch `dev/adic-spaces`,
-  commit `37bbdaeb9`, under `projects/AdicSpaces/`:
-  * `Adic spaces/Presheaf.lean` — the restriction maps built from a containment.
-  * `Adic spaces/PresheafIdentification.lean` — the decomposition into Propositions 7.18 and 7.41.
-  * `docs/TICKETS-axiom-clean.md` — records that combination as an open ticket, under the *adic
-    Nullstellensatz* name used above.
+* [C. Birkbeck, _AINTLIB_](https://github.com/CBirkbeck/AINTLIB), branch
+  [dev/adic-spaces](https://github.com/CBirkbeck/AINTLIB/tree/dev/adic-spaces), commit
+  [37bbdaeb9][AINTLIB-37bbdae], under
+  [projects/AdicSpaces/](https://github.com/CBirkbeck/AINTLIB/tree/dev/adic-spaces/projects/AdicSpaces):
+  * [Adic
+    spaces/Presheaf.lean](https://github.com/CBirkbeck/AINTLIB/blob/dev/adic-spaces/projects/AdicSpaces/Adic%20spaces/Presheaf.lean)
+    — the restriction maps built from a containment.
+  * [Adic
+    spaces/PresheafIdentification.lean](https://github.com/CBirkbeck/AINTLIB/blob/dev/adic-spaces/projects/AdicSpaces/Adic%20spaces/PresheafIdentification.lean)
+    — the decomposition into Propositions 7.18 and 7.41.
+  * [docs/TICKETS-axiom-clean.md][TICKETSaxiomclean] — records that combination as an open ticket,
+    under the *adic Nullstellensatz* name used above.
+
+[AINTLIB-37bbdae]: https://github.com/CBirkbeck/AINTLIB/tree/37bbdaeb9ad9e3bc9f0d660feadc2779e455a91c
+[AINTLIB-1590]: https://github.com/CBirkbeck/AINTLIB/blob/37bbdaeb9ad9e3bc9f0d660feadc2779e455a91c/projects/AdicSpaces/Adic%20spaces/Presheaf.lean#L1590
+[TICKETSaxiomclean]: https://github.com/CBirkbeck/AINTLIB/blob/37bbdaeb9ad9e3bc9f0d660feadc2779e455a91c/projects/AdicSpaces/docs/TICKETS-axiom-clean.md
 -/
 
 namespace TauCeti.Huber
@@ -128,8 +157,8 @@ variable [IsTopologicalRing A] (P : PairOfDefinition A) (T : Set A) (s : A) (S :
 
 /-! ### A factor of the denominator, and its inverse -/
 
-/-- **A factor of the denominator is a unit in `A⟨T/s⟩`.** The localisation inverts `s`, hence
-every factor of it, and the completion map carries units to units. -/
+/-- *A factor of the denominator is a unit in $`A\langle T/s\rangle`.* The localisation inverts
+{lean}`s`, hence every factor of it, and the completion map carries units to units. -/
 theorem isUnit_toCompletionLoc_of_dvd {a : A} (h : a ∣ s) :
     letI := locUniformSpace P T s S hden
     letI := isUniformAddGroup_locUniformSpace P T s S hden
@@ -141,8 +170,8 @@ theorem isUnit_toCompletionLoc_of_dvd {a : A} (h : a ∣ s) :
   rw [toCompletionLoc_apply]
   exact (IsLocalization.Away.isUnit_of_dvd s h).map UniformSpace.Completion.coeRingHom
 
-/-- **The inverse of that unit is the cofactor fraction.** If `s = a * r` then the inverse of the
-image of `a` in `A⟨T/s⟩` is the image of `r/s`.
+/-- *The inverse of that unit is the cofactor fraction.* If $`s = a \cdot r` then the inverse of the
+image of {lean}`a` in $`A\langle T/s\rangle` is the image of $`r/s`.
 
 The hypothesis is unitness rather than divisibility, so the statement applies to whichever proof of
 it a caller already holds. -/
@@ -163,8 +192,8 @@ theorem toCompletionLoc_unit_inv_eq {a r : A} (h : s = a * r)
   rw [hu.unit_spec, toCompletionLoc_apply, ← UniformSpace.Completion.coe_mul, ← divBy_mul, ← h,
     divBy_self, UniformSpace.Completion.coe_one]
 
-/-- Multiplying the image of `t` by the inverse of the image of the denominator gives the
-distinguished fraction `t/s` in `A⟨T/s⟩`. -/
+/-- Multiplying the image of {lean}`t` by the inverse of the image of the denominator gives the
+distinguished fraction $`t/s` in $`A\langle T/s\rangle`. -/
 theorem toCompletionLoc_mul_unit_inv_eq_divBy (t : A)
     (hu : letI := locUniformSpace P T s S hden
       letI := isUniformAddGroup_locUniformSpace P T s S hden
@@ -181,12 +210,12 @@ theorem toCompletionLoc_mul_unit_inv_eq_divBy (t : A)
   rw [toCompletionLoc_unit_inv_eq P T s S hden (mul_one s).symm hu, toCompletionLoc_apply,
     ← UniformSpace.Completion.coe_mul, divBy_one, algebraMap_mul_invSelf]
 
-/-- **`t/a` is power-bounded when `t * r` is a numerator.** If the denominator factors as
-`s = a * r` and `t * r` lies in `T`, then `t/a` is the distinguished fraction `(t * r)/s`, which is
-power-bounded.
+/-- *$`t/a` is power-bounded when $`t \cdot r` is a numerator.* If the denominator factors as
+$`s = a \cdot r` and $`t \cdot r` lies in {lean}`T`, then $`t/a` is the distinguished fraction
+$`(t \cdot r)/s`, which is power-bounded.
 
-This is the remaining hypothesis of the universal property of `A⟨T'/a⟩`, stated for whichever
-proof `hu` of unitness the caller will pass to it. -/
+This is the remaining hypothesis of the universal property of $`A\langle T'/a\rangle`, stated for
+whichever proof {lean}`hu` of unitness the caller will pass to it. -/
 theorem isPowerBounded_toCompletionLoc_mul_unit_inv {a r : A} (h : s = a * r)
     (hu : letI := locUniformSpace P T s S hden
       letI := isUniformAddGroup_locUniformSpace P T s S hden
@@ -212,9 +241,10 @@ variable (T'' : Set A) (s'' : A) (S'' : Type*) [CommRing S''] [Algebra A S'']
   (hs'' : s'' = s * r) (hT : ∀ t ∈ T, t * r ∈ T'')
 
 include r hs'' hT in
-/-- **The universal property applied to a refinement.** If `s'' = s * r` and every `t * r`, for
-`t ∈ T`, is a numerator of the second presentation, then exactly one continuous ring homomorphism
-`A⟨T/s⟩ → A⟨T''/s''⟩` is compatible with the structure maps from `A`.
+/-- *The universal property applied to a refinement.* If $`s'' = s \cdot r` and every $`t \cdot r`,
+for $`t \in T`, is a numerator of the second presentation, then exactly one continuous ring
+homomorphism $`A\langle T/s\rangle \to A\langle T''/s''\rangle` is compatible with the structure
+maps from {lean}`A`.
 
 Nothing is assumed beyond the refinement: the invertibility and power-boundedness the universal
 property asks for are consequences of it. -/
@@ -253,12 +283,12 @@ theorem existsUnique_continuous_ringHom_of_refines :
   exact ⟨divBy (t * r) s'', divBy_mem_locSubring P T'' s'' S'' (hT t ht), h.symm⟩
 
 include r hs'' hT in
-/-- **The restriction map of a refinement**, `A⟨T/s⟩ → A⟨T''/s''⟩`: the unique continuous ring
-homomorphism compatible with the structure maps from `A`.
+/-- *The restriction map of a refinement*, $`A\langle T/s\rangle \to A\langle T''/s''\rangle`: the
+unique continuous ring homomorphism compatible with the structure maps from {lean}`A`.
 
-Its two defining properties are `continuous_restrictionRingHom` and
-`restrictionRingHom_comp_toCompletionLoc`, and `eq_restrictionRingHom` says they determine it. Those
-three are the interface to use. -/
+Its two defining properties are {forward}`continuous_restrictionRingHom` and
+{forward}`restrictionRingHom_comp_toCompletionLoc`, and {forward}`eq_restrictionRingHom` says they
+determine it. Those three are the interface to use. -/
 noncomputable def restrictionRingHom :
     letI := locUniformSpace P T s S hden
     letI := isUniformAddGroup_locUniformSpace P T s S hden
@@ -281,8 +311,8 @@ theorem continuous_restrictionRingHom :
   (existsUnique_continuous_ringHom_of_refines P T s S hden T'' s'' S'' hden''
     r hs'' hT).choose_spec.1.1
 
-/-- **The restriction map is compatible with the structure maps from `A`.** This is the equation
-that characterises it, and the reason it is a map of `A`-algebras. -/
+/-- *The restriction map is compatible with the structure maps from {lean}`A`.* This is the equation
+that characterises it, and the reason it is a map of {lean}`A`-algebras. -/
 @[simp]
 theorem restrictionRingHom_comp_toCompletionLoc :
     letI := locUniformSpace P T s S hden
@@ -296,8 +326,8 @@ theorem restrictionRingHom_comp_toCompletionLoc :
   (existsUnique_continuous_ringHom_of_refines P T s S hden T'' s'' S'' hden''
     r hs'' hT).choose_spec.1.2
 
-/-- **The two properties determine the restriction map.** Any continuous ring homomorphism
-compatible with the structure maps from `A` is it. -/
+/-- *The two properties determine the restriction map.* Any continuous ring homomorphism
+compatible with the structure maps from {lean}`A` is it. -/
 theorem eq_restrictionRingHom :
     letI := locUniformSpace P T s S hden
     letI := isUniformAddGroup_locUniformSpace P T s S hden
@@ -317,12 +347,14 @@ theorem eq_restrictionRingHom :
   exact fun g hgc hge ↦ (existsUnique_continuous_ringHom_of_refines P T s S hden T'' s'' S''
     hden'' r hs'' hT).choose_spec.2 g ⟨hgc, hge⟩
 
-/-- **On the image of `Aₛ`, the restriction map is the map of localisations.** The restriction map
-of a refinement sends the image of `x ∈ Aₛ` in `A⟨T/s⟩` to the image in `A⟨T''/s''⟩` of the
-element of `A_{s''}` that `IsLocalization.Away.lift` assigns to `x`. That comparison map
-`Aₛ → A_{s''}` sends `a/s` to `(a * r)/s''` (`TauCeti.Localization.awayLift_divBy`).
+/-- *On the image of $`A_s`, the restriction map is the map of localisations.* The restriction map
+of a refinement sends the image of $`x \in A_s` in $`A\langle T/s\rangle` to the image in
+$`A\langle T''/s''\rangle` of the element of $`A_{s''}` that {name}`IsLocalization.Away.lift`
+assigns to {lean}`x`. That comparison map $`A_s \to A_{s''}` sends $`a/s` to $`(a \cdot r)/s''`
+({name}`TauCeti.Localization.awayLift_divBy`).
 
-On the image of `A` this is `restrictionRingHom_comp_toCompletionLoc`, evaluated at a point. -/
+On the image of {lean}`A` this is {name}`restrictionRingHom_comp_toCompletionLoc`, evaluated at a
+point. -/
 @[simp]
 theorem restrictionRingHom_coe (x : S) :
     letI := locUniformSpace P T s S hden
@@ -350,11 +382,12 @@ theorem restrictionRingHom_coe (x : S) :
       (restrictionRingHom_comp_toCompletionLoc P T s S hden T'' s'' S'' hden'' r hs'' hT) a
   exact RingHom.congr_fun h x
 
-/-- **The restriction map carries each basic neighbourhood of zero into the corresponding one.**
-For a refinement, `restrictionRingHom` maps `completionIdealImage n` of `A⟨T/s⟩`, the closure of
-the image of `locIdealImage P T s S n` (by `localizationUniform_idealImage`), into
-`completionIdealImage n` of `A⟨T''/s''⟩`, at the same index `n`. This is the completed form of
-`awayLift_mem_locIdealImage`. -/
+/-- *The restriction map carries each basic neighbourhood of zero into the corresponding one.* For a
+refinement, {name}`restrictionRingHom` maps $`\operatorname{completionIdealImage}(n)` of
+$`A\langle T/s\rangle`, the closure of the image of {lean}`locIdealImage P T s S n` (by
+{name}`localizationUniform_idealImage`), into $`\operatorname{completionIdealImage}(n)` of
+$`A\langle T''/s''\rangle`, at the same index {lean}`n`. This is the completed form of
+{name}`awayLift_mem_locIdealImage`. -/
 theorem restrictionRingHom_mem_completionIdealImage (n : ℕ) :
     letI := locUniformSpace P T s S hden
     letI := isUniformAddGroup_locUniformSpace P T s S hden
@@ -378,7 +411,7 @@ theorem restrictionRingHom_mem_completionIdealImage (n : ℕ) :
   exact ⟨_, awayLift_mem_locIdealImage P T s S T'' s'' S'' r hs'' hT n hy,
     (restrictionRingHom_coe P T s S hden T'' s'' S'' hden'' r hs'' hT y).symm⟩
 
-/-- **The identity law.** A presentation refines itself with cofactor `1`, and the restriction map
+/-- *The identity law.* A presentation refines itself with cofactor $`1`, and the restriction map
 that gives is the identity — the unit axiom for this family of maps. -/
 @[simp]
 theorem restrictionRingHom_self :
@@ -393,10 +426,10 @@ theorem restrictionRingHom_self :
   exact (eq_restrictionRingHom P T s S hden T s S hden 1 (mul_one s).symm
     (fun t ht ↦ by rwa [mul_one]) (RingHom.id _) continuous_id (RingHom.id_comp _)).symm
 
-/-- **The composition law.** Refinements compose — a refinement with cofactor `r` followed by one
-with cofactor `r₂` is a refinement with cofactor `r * r₂` — and the restriction map of the
-composite is the composite of the restriction maps. This is the cocycle axiom for this family of
-maps, and with `restrictionRingHom_self` it is what makes the assignment functorial.
+/-- *The composition law.* Refinements compose — a refinement with cofactor {lean}`r` followed by
+one with cofactor {lean}`r₂` is a refinement with cofactor $`r \cdot r_2` — and the restriction map
+of the composite is the composite of the restriction maps. This is the cocycle axiom for this family
+of maps, and with {name}`restrictionRingHom_self` it is what makes the assignment functorial.
 
 The composite refinement is derived here rather than assumed: its denominator and numerator
 conditions follow from the two given refinements by associativity. -/
@@ -444,11 +477,12 @@ section Subset
 variable (T' : Set A) (S' : Type*) [CommRing S'] [Algebra A S'] [IsLocalization.Away s S']
   (hden' : HasDenominatorPower P T' s S') (hTT' : ∀ u ∈ T, u ∈ T')
 
-/-- **The restriction map of a numerator enlargement.** A presentation `(T', s)` whose numerators
-contain those of `(T, s)` refines it with cofactor `1`, so
-`TauCeti.Huber.PairOfDefinition.restrictionRingHom` applies; this names the resulting map and
-discharges its side conditions. Adjoining a single numerator, `T' = insert t T`, is the case
-Wedhorn's Remark 7.55 chains; keeping `T'` abstract keeps `DecidableEq A` out of the API. -/
+/-- *The restriction map of a numerator enlargement.* A presentation $`(T', s)` whose numerators
+contain those of $`(T, s)` refines it with cofactor $`1`, so
+{name}`TauCeti.Huber.PairOfDefinition.restrictionRingHom` applies; this names the resulting map and
+discharges its side conditions. Adjoining a single numerator, $`T' = \operatorname{insert}(t, T)`,
+is the case Wedhorn's Remark 7.55 chains; keeping {lean}`T'` abstract keeps {lean}`DecidableEq A`
+out of the API. -/
 noncomputable def restrictionRingHomOfSubset :
     letI := locUniformSpace P T s S hden
     letI := isUniformAddGroup_locUniformSpace P T s S hden
@@ -472,7 +506,7 @@ theorem continuous_restrictionRingHomOfSubset :
   continuous_restrictionRingHom P T s S hden T' s S' hden' 1 (mul_one s).symm
     fun u hu ↦ by simpa using hTT' u hu
 
-/-- **The enlargement restriction map commutes with the structure maps from `A`.** -/
+/-- *The enlargement restriction map commutes with the structure maps from {lean}`A`.* -/
 @[simp]
 theorem restrictionRingHomOfSubset_comp_toCompletionLoc :
     letI := locUniformSpace P T s S hden
@@ -486,8 +520,8 @@ theorem restrictionRingHomOfSubset_comp_toCompletionLoc :
   restrictionRingHom_comp_toCompletionLoc P T s S hden T' s S' hden' 1 (mul_one s).symm
     fun u hu ↦ by simpa using hTT' u hu
 
-/-- **The two properties determine the enlargement restriction map**, the specialisation of
-`TauCeti.Huber.PairOfDefinition.eq_restrictionRingHom`. -/
+/-- *The two properties determine the enlargement restriction map*, the specialisation of
+{name}`TauCeti.Huber.PairOfDefinition.eq_restrictionRingHom`. -/
 theorem eq_restrictionRingHomOfSubset :
     letI := locUniformSpace P T s S hden
     letI := isUniformAddGroup_locUniformSpace P T s S hden
@@ -501,13 +535,13 @@ theorem eq_restrictionRingHomOfSubset :
   eq_restrictionRingHom P T s S hden T' s S' hden' 1 (mul_one s).symm
     fun u hu ↦ by simpa using hTT' u hu
 
-/-- **Restriction maps are independent of a simultaneous change of presentation.** Suppose two
-source presentations give the same candidate ring of definition inside `S`, and two target
-presentations do likewise inside `S'`. Then the corresponding numerator-enlargement restriction
-maps are heterogeneously equal.
+/-- *Restriction maps are independent of a simultaneous change of presentation.* Suppose two source
+presentations give the same candidate ring of definition inside {lean}`S`, and two target
+presentations do likewise inside {lean}`S'`. Then the corresponding numerator-enlargement
+restriction maps are heterogeneously equal.
 
-The conclusion is `HEq` because changing a presentation changes the uniformity used to form each
-completion. -/
+The conclusion is {name}`HEq` because changing a presentation changes the uniformity used to form
+each completion. -/
 theorem restrictionRingHomOfSubset_heq
     (P : PairOfDefinition A)
     (T₁ T₁' : Set A) (s₁ : A) (S : Type*) [CommRing S] [Algebra A S]
@@ -543,13 +577,13 @@ theorem restrictionRingHomOfSubset_heq
       hden₂' hT₂T₂')
     (eq_restrictionRingHomOfSubset P T₁ s₁ S hden₁ T₁' S' hden₁' hT₁T₁')
 
-/-- **The restriction map carries `t/s` to `t/s`**, for every `t`. This is the fact the Laurent
-presentation of a refinement rests on; the numerator condition `t ∈ T'` is not needed here, only
-where power-boundedness of `t/s` is.
+/-- *The restriction map carries $`t/s` to $`t/s`*, for every {lean}`t`. This is the fact the
+Laurent presentation of a refinement rests on; the numerator condition $`t \in T'` is not needed
+here, only where power-boundedness of $`t/s` is.
 
-Both structure maps from `A` commute with restriction, so `t` goes to `t` and `s` goes to `s`. The
-image of `s⁻¹` is then forced: `Units.map` carries the unit upstairs to the unit downstairs, and a
-unit determines its inverse. -/
+Both structure maps from {lean}`A` commute with restriction, so {lean}`t` goes to {lean}`t` and
+{lean}`s` goes to {lean}`s`. The image of $`s^{-1}` is then forced: {name}`Units.map` carries the
+unit upstairs to the unit downstairs, and a unit determines its inverse. -/
 @[simp]
 theorem restrictionRingHomOfSubset_coe_divBy (t : A) :
     letI := locUniformSpace P T s S hden
@@ -585,7 +619,7 @@ theorem restrictionRingHomOfSubset_coe_divBy (t : A) :
     ← toCompletionLoc_mul_unit_inv_eq_divBy P T' s S' hden' t hu',
     map_mul, hcomp t, hinv]
 
-/-- **The identity law.** A presentation enlarges itself, and the map that gives is the identity. -/
+/-- *The identity law.* A presentation enlarges itself, and the map that gives is the identity. -/
 @[simp]
 theorem restrictionRingHomOfSubset_self :
     letI := locUniformSpace P T s S hden
@@ -595,8 +629,8 @@ theorem restrictionRingHomOfSubset_self :
       = RingHom.id (UniformSpace.Completion S) :=
   restrictionRingHom_self P T s S hden
 
-/-- **The composition law.** Enlargements compose, and the map of the composite is the composite of
-the maps. With `TauCeti.Huber.PairOfDefinition.restrictionRingHomOfSubset_self` this makes the
+/-- *The composition law.* Enlargements compose, and the map of the composite is the composite of
+the maps. With {name}`TauCeti.Huber.PairOfDefinition.restrictionRingHomOfSubset_self` this makes the
 assignment functorial along a chain of enlargements — the shape Wedhorn's Remark 7.55 produces. -/
 @[simp]
 theorem restrictionRingHomOfSubset_comp_restrictionRingHomOfSubset (T'' : Set A) (S'' : Type*)
@@ -631,12 +665,13 @@ theorem restrictionRingHomOfSubset_comp_restrictionRingHomOfSubset (T'' : Set A)
   · rw [RingHom.comp_assoc, restrictionRingHomOfSubset_comp_toCompletionLoc,
       restrictionRingHomOfSubset_comp_toCompletionLoc]
 
-/-- **A homomorphism that agrees with another after the structure maps sends `t/s` to `t/s`.**
-Given `g` out of `A⟨T'/s⟩` and `φ` out of `A⟨T/s⟩` into a common ring, agreeing after the two
-structure maps from `A`, the distinguished fractions correspond. Both `s`-inverses are inverses of
-the same element of the target, and inverses in a monoid are unique.
+/-- *A homomorphism that agrees with another after the structure maps sends $`t/s` to $`t/s`.* Given
+{lean}`g` out of $`A\langle T'/s\rangle` and {lean}`φ` out of $`A\langle T/s\rangle` into a common
+ring, agreeing after the two structure maps from {lean}`A`, the distinguished fractions correspond.
+Both {lean}`s`-inverses are inverses of the same element of the target, and inverses in a monoid are
+unique.
 
-This is the transport that identifies the fraction `t/s` across a numerator enlargement, and it
+This is the transport that identifies the fraction $`t/s` across a numerator enlargement, and it
 needs nothing of the target beyond its ring structure. -/
 theorem map_divBy_of_comp_toCompletionLoc_eq (t : A) {B : Type*} [Semiring B] :
     letI := locUniformSpace P T s S hden

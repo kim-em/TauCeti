@@ -16,57 +16,66 @@ import TauCeti.CategoryTheory.Functor.RingEquivEnd
 import TauCeti.CategoryTheory.Preadditive.Projectivization.Basic
 import TauCeti.RingTheory.GlobalDimension.MulOpposite
 import TauCeti.RingTheory.Morita.GlobalDimension
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Global dimension of the endomorphism ring of an additive generator
 
-Let `C` be a preadditive category with finite biproducts and kernels, `M` an additive generator of
-`C` and `Γ = End M`. Then every finitely presented right `Γ`-module has projective dimension at most
-two, so the right global dimension of `Γ` is at most two when `Γ` is right Noetherian.
+Let $`C` be a preadditive category with finite biproducts and kernels, $`M` an additive generator of
+$`C` and $`\Gamma = \operatorname{End} M`. Then every finitely presented right $`\Gamma`-module has
+projective dimension at most two, so the right global dimension of $`\Gamma` is at most two when
+$`\Gamma` is right Noetherian.
 
-When `C` is linear over a commutative Noetherian ring `R` and `End M` is a finite `R`-module, `Γ` is
-Noetherian on both sides, and the left global dimension is bounded by the right one
-(`TauCeti.globalDimension_le_globalDimension_mulOpposite`), so `TauCeti.globalDimension Γ ≤ 2`. For
-an additive generator `M` of `mod A = FGModuleCat A`, where `A` is a finite algebra over a
+When $`C` is linear over a commutative Noetherian ring $`R` and $`\operatorname{End} M` is a finite
+$`R`-module, $`\Gamma` is Noetherian on both sides, and the left global dimension is bounded by the
+right one ({name}`TauCeti.globalDimension_le_globalDimension_mulOpposite`), so
+$`\operatorname{globalDimension}(\Gamma) \le 2`. For an additive generator $`M` of
+$`\operatorname{mod}(A) = \operatorname{FGModuleCat}(A)`, where $`A` is a finite algebra over a
 commutative Noetherian ring, for instance an Artin algebra, this gives
-`TauCeti.globalDimension (Module.End A M) ≤ 2`: the global dimension half of the statement that
-`Module.End A M` is an Auslander algebra.
+{name}`TauCeti.globalDimension` ({name}`Module.End` $`A` $`M`) $`\le 2`: the global dimension half
+of the statement that {name}`Module.End` $`A` $`M` is an Auslander algebra.
 
-The left bound also holds when `Γ` is only left Noetherian. Since every finitely presented right
-`Γ`-module has projective dimension at most two, the weak global dimension of `Γ` is at most two,
-and for a left Noetherian ring the left global dimension equals the weak global dimension
-(Auslander, Theorem 4). This form needs `Tor` over noncommutative rings and is not proved here.
+The left bound also holds when $`\Gamma` is only left Noetherian. Since every finitely presented
+right $`\Gamma`-module has projective dimension at most two, the weak global dimension of $`\Gamma`
+is at most two, and for a left Noetherian ring the left global dimension equals the weak global
+dimension (Auslander, Theorem 4). This form needs $`\operatorname{Tor}` over noncommutative rings
+and is not proved here.
 
 ## Main results
 
-* `TauCeti.IsAdditiveGenerator.hasProjectiveDimensionLE_two`: every finitely presented right
-  `End M`-module has projective dimension at most two.
-* `TauCeti.IsAdditiveGenerator.globalDimension_mulOpposite_end_le_two`: the right global dimension
-  of a right Noetherian `End M` is at most two.
-* `TauCeti.IsAdditiveGenerator.globalDimension_end_le_two`: in an `R`-linear category over a
-  commutative Noetherian ring `R` with `End M` finite over `R`, the global dimension of `End M` is
-  at most two.
-* `TauCeti.IsAdditiveGenerator.globalDimension_moduleEnd_le_two`: for an additive generator `M` of
-  `mod A` over a finite algebra `A` over a commutative Noetherian ring,
-  `TauCeti.globalDimension (Module.End A M) ≤ 2`.
+* {forward}`TauCeti.IsAdditiveGenerator.hasProjectiveDimensionLE_two`: every finitely presented
+  right $`\operatorname{End} M`-module has projective dimension at most two.
+* {forward}`TauCeti.IsAdditiveGenerator.globalDimension_mulOpposite_end_le_two`: the right global
+  dimension of a right Noetherian $`\operatorname{End} M` is at most two.
+* {forward}`TauCeti.IsAdditiveGenerator.globalDimension_end_le_two`: in an $`R`-linear category over
+  a commutative Noetherian ring $`R` with $`\operatorname{End} M` finite over $`R`, the global
+  dimension of $`\operatorname{End} M` is at most two.
+* {forward}`TauCeti.IsAdditiveGenerator.globalDimension_moduleEnd_le_two`: for an additive generator
+  $`M` of $`\operatorname{mod}(A)` over a finite algebra $`A` over a commutative Noetherian ring,
+  {name}`TauCeti.globalDimension` ({name}`Module.End` $`A` $`M`) $`\le 2`.
 
 ## Implementation notes
 
-A finitely presented right `Γ`-module `N` is the cokernel of a map between free modules of finite
-rank. By projectivization (`TauCeti.preadditiveCoyonedaObjBiproductIso`,
-`TauCeti.preadditiveCoyonedaObj_map_bijective`) this map is `Hom(M, φ)` for some `φ : Mᵐ ⟶ Mⁿ`, and
-`0 ⟶ Hom(M, ker φ) ⟶ Hom(M, Mᵐ) ⟶ Hom(M, Mⁿ) ⟶ N ⟶ 0` is a projective resolution, as in
-`TauCeti.hasProjectiveDimensionLE_two_of_hasKernels` for `mod C`. We work with modules directly
-rather than transporting projective dimension from `mod C`. The resolution lives in the universe
-`v` of the morphisms of `C`; a finitely presented module in another universe `w` is linearly
-equivalent to a quotient of a free module of finite rank in universe `v`, and projective dimension
-is invariant under such equivalences.
+A finitely presented right $`\Gamma`-module $`N` is the cokernel of a map between free modules of
+finite rank. By projectivization ({name}`TauCeti.preadditiveCoyonedaObjBiproductIso`,
+{name}`TauCeti.preadditiveCoyonedaObj_map_bijective`) this map is $`\operatorname{Hom}(M, \varphi)`
+for some $`\varphi : M^m \longrightarrow M^n`, and
+$`0 \longrightarrow \operatorname{Hom}(M, \ker \varphi) \longrightarrow \operatorname{Hom}(M, M^m) \longrightarrow \operatorname{Hom}(M, M^n) \longrightarrow N \longrightarrow 0`
+is a projective resolution, as in
+{name (scope := "TauCeti.CategoryTheory.FinitelyPresentedFunctor.ProjectiveDimension")}`TauCeti.hasProjectiveDimensionLE_two_of_hasKernels`
+for $`\operatorname{mod}(C)`. We work with modules directly rather than transporting projective
+dimension from $`\operatorname{mod}(C)`. The resolution lives in the universe $`v` of the morphisms
+of $`C`; a finitely presented module in another universe $`w` is linearly equivalent to a quotient
+of a free module of finite rank in universe $`v`, and projective dimension is invariant under such
+equivalences.
 
 ## References
 
-* M. Auslander, *On the dimension of modules and algebras III: global dimension*, Nagoya Math. J.
+* M. Auslander, _On the dimension of modules and algebras III: global dimension_, Nagoya Math. J.
   9 (1955), 67–77, Theorem 4.
-* M. Auslander, I. Reiten, S. O. Smalø, *Representation Theory of Artin Algebras*, Cambridge
+* M. Auslander, I. Reiten, S. O. Smalø, _Representation Theory of Artin Algebras_, Cambridge
   University Press (1995), Proposition VI.5.4(a).
 -/
 
@@ -85,8 +94,8 @@ section Category
 variable {C : Type u} [Category.{v} C] [Preadditive C] [HasFiniteBiproducts C] [HasKernels C]
   {M : C}
 
-/-- The case of `TauCeti.IsAdditiveGenerator.hasProjectiveDimensionLE_two` where the module lives
-in the universe of the morphisms. -/
+/-- The case of {forward}`TauCeti.IsAdditiveGenerator.hasProjectiveDimensionLE_two` where the module
+lives in the universe of the morphisms. -/
 private theorem hasProjectiveDimensionLE_two_aux (hM : IsAdditiveGenerator M)
     (N : ModuleCat.{v} (End M)ᵐᵒᵖ) [Module.FinitePresentation (End M)ᵐᵒᵖ N] :
     HasProjectiveDimensionLE N 2 := by
@@ -112,8 +121,8 @@ private theorem hasProjectiveDimensionLE_two_aux (hM : IsAdditiveGenerator M)
   exact hasProjectiveDimensionLT_of_iso (X := cokernel S.f)
     ((cokernelIsCokernel S.f).coconePointUniqueUpToIso hS.gIsCokernel) 3
 
-/-- If `M` is an additive generator of a preadditive category with kernels, every finitely
-presented right `End M`-module has projective dimension at most two. -/
+/-- If {lean}`M` is an additive generator of a preadditive category with kernels, every finitely
+presented right {lean}`End M`-module has projective dimension at most two. -/
 theorem hasProjectiveDimensionLE_two [Small.{w} (End M)] (hM : IsAdditiveGenerator M)
     (N : ModuleCat.{w} (End M)ᵐᵒᵖ) [Module.FinitePresentation (End M)ᵐᵒᵖ N] :
     HasProjectiveDimensionLE N 2 := by
@@ -124,8 +133,8 @@ theorem hasProjectiveDimensionLE_two [Small.{w} (End M)] (hM : IsAdditiveGenerat
   have := hM.hasProjectiveDimensionLE_two_aux N'
   exact ModuleCat.hasProjectiveDimensionLE_of_linearEquiv.{v, w} (M := N') e.symm 2
 
-/-- If `M` is an additive generator of a preadditive category with kernels and `End M` is right
-Noetherian, then the right global dimension of `End M` is at most two. -/
+/-- If {lean}`M` is an additive generator of a preadditive category with kernels and {lean}`End M`
+is right Noetherian, then the right global dimension of {lean}`End M` is at most two. -/
 theorem globalDimension_mulOpposite_end_le_two [Small.{w} (End M)] (hM : IsAdditiveGenerator M)
     [IsNoetherianRing (End M)ᵐᵒᵖ] : globalDimension.{w} (End M)ᵐᵒᵖ ≤ 2 := by
   have : Small.{w} (End M)ᵐᵒᵖ := small_of_injective MulOpposite.unop_injective
@@ -133,9 +142,9 @@ theorem globalDimension_mulOpposite_end_le_two [Small.{w} (End M)] (hM : IsAddit
   have := Module.finitePresentation_of_finite (End M)ᵐᵒᵖ N (h := hN)
   exact hM.hasProjectiveDimensionLE_two N
 
-/-- If `M` is an additive generator of a category that is linear over a commutative Noetherian ring
-`R`, has kernels, and `End M` is a finite `R`-module, then `End M` has global dimension at most
-two. -/
+/-- If {lean}`M` is an additive generator of a category that is linear over a commutative Noetherian
+ring {lean}`R`, has kernels, and {lean}`End M` is a finite {lean}`R`-module, then {lean}`End M` has
+global dimension at most two. -/
 theorem globalDimension_end_le_two (R : Type*) [CommRing R] [IsNoetherianRing R] [Linear R C]
     [Module.Finite R (M ⟶ M)] [Small.{w} (End M)] (hM : IsAdditiveGenerator M) :
     globalDimension.{w} (End M) ≤ 2 := by
@@ -148,9 +157,10 @@ theorem globalDimension_end_le_two (R : Type*) [CommRing R] [IsNoetherianRing R]
 
 end Category
 
-/-- **The global dimension of an Auslander algebra.** If `M` is an additive generator of
-`mod A = FGModuleCat A`, for a finite algebra `A` over a commutative Noetherian ring `R`, for
-instance an Artin algebra, then `Module.End A M` has global dimension at most two. -/
+/-- *The global dimension of an Auslander algebra.* If {lean}`M` is an additive generator of
+$`\operatorname{mod}(A) = \operatorname{FGModuleCat}(A)`, for a finite algebra {lean}`A` over a
+commutative Noetherian ring {lean}`R`, for instance an Artin algebra, then {lean}`Module.End A M`
+has global dimension at most two. -/
 theorem globalDimension_moduleEnd_le_two (R : Type*) [CommRing R] [IsNoetherianRing R]
     {A : Type u} [Ring A] [Algebra R A] [Module.Finite R A] {M : FGModuleCat.{v} A}
     [Small.{w} (Module.End A M.obj)] (hM : IsAdditiveGenerator M) :

@@ -7,27 +7,36 @@ module
 
 public import Mathlib.RingTheory.FormalGroup.Basic
 public import TauCeti.RingTheory.MvPowerSeries.Rename
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Commutative formal Lie groups
 
-`FormalLieGroup` bundles the dimension and coordinate series of a commutative
-formal group law over a commutative ring. The axioms use `MvPowerSeries.subst`
-for composition and `MvPowerSeries.rename` to place the inner laws in the
-appropriate variable blocks for associativity. Use `FormalLieGroup.hasSubst_law`,
-`FormalLieGroup.hasSubst_law_subst` and `FormalLieGroup.law_assoc'` to compose laws,
-`FormalLieGroup.law_law_law_comm'` to interchange two pairs of inputs, and
-`FormalLieGroup.coeff_single_inl_law` and `FormalLieGroup.coeff_single_inr_law` to read off the
-linear part `X + Y`.
+{forward (full := TauCeti.FormalLieGroup)}`FormalLieGroup` bundles the dimension and coordinate
+series of a commutative formal group law over a commutative ring. The axioms use
+{name}`MvPowerSeries.subst` for composition and {name}`MvPowerSeries.rename` to place the inner laws
+in the appropriate variable blocks for associativity. Use
+{forward (full := TauCeti.FormalLieGroup.hasSubst_law)}`FormalLieGroup.hasSubst_law`,
+{forward (full := TauCeti.FormalLieGroup.hasSubst_law_subst)}`FormalLieGroup.hasSubst_law_subst` and
+{forward (full := TauCeti.FormalLieGroup.law_assoc')}`FormalLieGroup.law_assoc'` to compose laws,
+{forward (full := TauCeti.FormalLieGroup.law_law_law_comm')}`FormalLieGroup.law_law_law_comm'` to
+interchange two pairs of inputs, and
+{forward (full := TauCeti.FormalLieGroup.coeff_single_inl_law)}`FormalLieGroup.coeff_single_inl_law`
+and
+{forward (full := TauCeti.FormalLieGroup.coeff_single_inr_law)}`FormalLieGroup.coeff_single_inr_law`
+to read off the linear part $`X + Y`.
 
-The comparison `FormalGroup.toFormalLieGroup` turns a commutative Mathlib `FormalGroup`
-into a formal Lie group of dimension one, and `FormalGroup.toFormalLieGroup_law_subst` computes
-substitution in its coordinate law. The substituted laws extend the one-dimensional API:
-`FormalGroup.comm'`, `FormalGroup.assoc'`, `FormalGroup.zero_add`, and `FormalGroup.add_zero`.
+The comparison {forward}`FormalGroup.toFormalLieGroup` turns a commutative Mathlib
+{name}`FormalGroup` into a formal Lie group of dimension one, and
+{forward}`FormalGroup.toFormalLieGroup_law_subst` computes substitution in its coordinate law. The
+substituted laws extend the one-dimensional API: {name}`FormalGroup.comm'`,
+{name}`FormalGroup.assoc'`, {name}`FormalGroup.zero_add`, and {name}`FormalGroup.add_zero`.
 
 ## References
 
-* J. Stix, *A course on finite flat group schemes and p-divisible groups* (2012), §10.2.2, p. 59.
+* J. Stix, _A course on finite flat group schemes and p-divisible groups_ (2012), §10.2.2, p. 59.
 -/
 
 public section
@@ -36,7 +45,7 @@ open MvPowerSeries
 
 namespace TauCeti
 
-/-- A commutative formal Lie group in coordinates over `R`. The two blocks of
+/-- A commutative formal Lie group in coordinates over {lean}`R`. The two blocks of
 variables of each coordinate series represent the two inputs to the group law. -/
 @[ext]
 structure FormalLieGroup (R : Type*) [CommRing R] where
@@ -44,16 +53,16 @@ structure FormalLieGroup (R : Type*) [CommRing R] where
   dimension : ℕ
   /-- The coordinate series of the group law in its two blocks of variables. -/
   law : Fin dimension → MvPowerSeries (Fin dimension ⊕ Fin dimension) R
-  /-- The identity `F(0, Y) = Y` in each coordinate. -/
+  /-- The identity $`F(0, Y) = Y` in each coordinate. -/
   law_zero_left (i : Fin dimension) :
     (law i).subst (Sum.elim (fun _ ↦ 0) X) = X (R := R) i
-  /-- The identity `F(F(X, Y), Z) = F(X, F(Y, Z))` in three blocks of variables. -/
+  /-- The identity $`F(F(X, Y), Z) = F(X, F(Y, Z))` in three blocks of variables. -/
   law_assoc (i : Fin dimension) :
     (law i).subst
         (Sum.elim (fun j ↦ rename (Sum.elim Sum.inl (Sum.inr ∘ Sum.inl)) (law j))
           (X ∘ Sum.inr ∘ Sum.inr)) =
       (law i).subst (Sum.elim (X ∘ Sum.inl) (fun j ↦ rename Sum.inr (law j)))
-  /-- The identity `F(Y, X) = F(X, Y)` in each coordinate. -/
+  /-- The identity $`F(Y, X) = F(X, Y)` in each coordinate. -/
   law_comm (i : Fin dimension) :
     (law i).subst (X ∘ Sum.swap) = law i
 
@@ -84,7 +93,7 @@ private theorem hasSubst_rename_formalGroup (F : FormalGroup R) :
       rename (finSumFinEquiv : Fin 1 ⊕ Fin 1 ≃ Fin 2).symm F.toPowerSeries) :=
   hasSubst_of_constantCoeff_zero fun _ ↦ (constantCoeff_rename _ _).trans F.zero_constantCoeff
 
-/-- The dimension-one formal Lie group of a commutative formal group law `F`,
+/-- The dimension-one formal Lie group of a commutative formal group law {lean}`F`,
 with its two variables placed in the left and right input blocks (Stix, §10.2.2). -/
 noncomputable def _root_.FormalGroup.toFormalLieGroup (F : FormalGroup R) [F.IsComm] :
     FormalLieGroup R where
@@ -111,14 +120,15 @@ noncomputable def _root_.FormalGroup.toFormalLieGroup (F : FormalGroup R) [F.IsC
         (PowerSeries.HasSubst.X _) (PowerSeries.HasSubst.X _)).trans
         (rename_formalGroup_eq_subst F id).symm
 
-/-- The formal Lie group built from a commutative formal group law has dimension `1`. -/
+/-- The formal Lie group built from a commutative formal group law has dimension $`1`. -/
 @[simp]
 theorem _root_.FormalGroup.toFormalLieGroup_dimension (F : FormalGroup R) [F.IsComm] :
     F.toFormalLieGroup.dimension = 1 := by
   rw [FormalGroup.toFormalLieGroup]
 
-/-- The sole coordinate law of `toFormalLieGroup F` is the relabelled series of `F`.
-The two singleton variable blocks are identified using `toFormalLieGroup_dimension`. -/
+/-- The sole coordinate law of {lean}`FormalGroup.toFormalLieGroup F` is the relabelled series of
+{lean}`F`. The two singleton variable blocks are identified using
+{name (full := FormalGroup.toFormalLieGroup_dimension)}`toFormalLieGroup_dimension`. -/
 @[simp]
 theorem _root_.FormalGroup.toFormalLieGroup_law (F : FormalGroup R) [F.IsComm]
     (i : Fin F.toFormalLieGroup.dimension) :
@@ -138,8 +148,8 @@ theorem _root_.FormalGroup.toFormalLieGroup_law (F : FormalGroup R) [F.IsComm]
   -- The law on the left is the renamed series by definition.
   exact congrArg (fun e : Fin 2 ≃ Fin 1 ⊕ Fin 1 ↦ rename e F.toPowerSeries) he.symm
 
-/-- Substituting into the law of `toFormalLieGroup F` evaluates `F` at the two singleton
-block values. The family `g` must be admissible for substitution. -/
+/-- Substituting into the law of {lean}`FormalGroup.toFormalLieGroup F` evaluates {lean}`F` at the
+two singleton block values. The family {lean}`g` must be admissible for substitution. -/
 @[simp↓]
 theorem _root_.FormalGroup.toFormalLieGroup_law_subst (F : FormalGroup R) [F.IsComm]
     (i : Fin F.toFormalLieGroup.dimension) {τ : Type*}
@@ -197,7 +207,8 @@ theorem constantCoeff_law (i : Fin F.dimension) : (F.law i).constantCoeff = 0 :=
 theorem hasSubst_law : HasSubst F.law :=
   hasSubst_of_constantCoeff_zero F.constantCoeff_law
 
-/-- The value `F(f, g)` of the law at substitutable families `f` and `g` is substitutable. -/
+/-- The value $`F(f, g)` of the law at substitutable families {lean}`f` and {lean}`g` is
+substitutable. -/
 theorem hasSubst_law_subst {f g : Fin F.dimension → MvPowerSeries σ R}
     (hf : HasSubst f) (hg : HasSubst g) :
     HasSubst fun j ↦ (F.law j).subst (Sum.elim f g) := by
@@ -213,12 +224,14 @@ theorem hasSubst_law_subst {f g : Fin F.dimension → MvPowerSeries σ R}
     killCompl Function.Embedding.inr (F.law i) = X i := by
   simpa only [subst_sumElim_zero_X] using F.law_zero_left i
 
-/-- A pure first-block coefficient of the law equals the corresponding coefficient of `X i`. -/
+/-- A pure first-block coefficient of the law equals the corresponding coefficient of
+{lean}`(X i : MvPowerSeries (Fin F.dimension) R)`. -/
 theorem coeff_embDomain_inl_law (i : Fin F.dimension) (n : Fin F.dimension →₀ ℕ) :
     coeff (n.embDomain Function.Embedding.inl) (F.law i) = coeff n (X i) := by
   rw [← coeff_killCompl, F.killCompl_inl_law]
 
-/-- A pure second-block coefficient of the law equals the corresponding coefficient of `X i`. -/
+/-- A pure second-block coefficient of the law equals the corresponding coefficient of
+{lean}`(X i : MvPowerSeries (Fin F.dimension) R)`. -/
 theorem coeff_embDomain_inr_law (i : Fin F.dimension) (n : Fin F.dimension →₀ ℕ) :
     coeff (n.embDomain Function.Embedding.inr) (F.law i) = coeff n (X i) := by
   rw [← coeff_killCompl, F.killCompl_inr_law]
@@ -266,7 +279,7 @@ theorem law_assoc' {f g h : Fin F.dimension → MvPowerSeries σ R}
   simpa only [subst_comp_subst_apply hl ha, subst_comp_subst_apply hr ha, hleft, hright]
     using congrArg (subst a) hassoc
 
-/-- The interchange identity for `F.law` on four inputs satisfying `HasSubst`. -/
+/-- The interchange identity for {lean}`F.law` on four inputs satisfying {name}`HasSubst`. -/
 theorem law_law_law_comm' {f g h k : Fin F.dimension → MvPowerSeries σ R}
     (hf : HasSubst f) (hg : HasSubst g) (hh : HasSubst h) (hk : HasSubst k)
     (i : Fin F.dimension) :

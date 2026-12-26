@@ -7,19 +7,22 @@ module
 
 public import TauCeti.RingTheory.FormalGroup.BaseChange
 public import TauCeti.RingTheory.FormalGroup.NSMul.Basic
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Base change for multiplication series of formal groups
 
-The multiplication series `[n]_F` of a formal group law is natural in its coefficient ring:
+The multiplication series $`[n]_F` of a formal group law is natural in its coefficient ring:
 applying a ring homomorphism to its coefficients gives the multiplication series of the
 base-changed formal group.
 
 ## Main results
 
-* `FormalGroup.map_nsmulSeries`: `[n]_F` commutes with base change.
-* `FormalGroup.coeff_nsmulSeries_map`: coefficientwise form of the base-change identity.
-* `FormalGroup.map_nsmulHom`: the bundled endomorphism `[n]` commutes with base change.
+* {forward}`FormalGroup.map_nsmulSeries`: $`[n]_F` commutes with base change.
+* {forward}`FormalGroup.coeff_nsmulSeries_map`: coefficientwise form of the base-change identity.
+* {forward}`FormalGroup.map_nsmulHom`: the bundled endomorphism $`[n]` commutes with base change.
 -/
 
 public section
@@ -30,7 +33,7 @@ namespace FormalGroup
 
 variable {R S : Type*} [CommRing R] [CommRing S]
 
-/-- Multiplication by `n` commutes with base change of the coefficient ring. -/
+/-- Multiplication by {lean}`n` commutes with base change of the coefficient ring. -/
 @[simp]
 theorem map_nsmulSeries (F : FormalGroup R) (f : R →+* S) (n : ℕ) :
     PowerSeries.map f (F.nsmulSeries n) = (F.map f).nsmulSeries n := by
@@ -56,7 +59,7 @@ theorem coeff_nsmulSeries_map (F : FormalGroup R) (f : R →+* S) (n k : ℕ) :
     PowerSeries.coeff k ((F.map f).nsmulSeries n) = f (PowerSeries.coeff k (F.nsmulSeries n)) := by
   rw [← F.map_nsmulSeries f n, PowerSeries.coeff_map]
 
-/-- Multiplication by `n` commutes with base change as a bundled endomorphism. -/
+/-- Multiplication by {lean}`n` commutes with base change as a bundled endomorphism. -/
 @[simp]
 theorem map_nsmulHom (F : FormalGroup R) [F.IsComm] (f : R →+* S) (n : ℕ) :
     (F.nsmulHom n).map f = (F.map f).nsmulHom n := by

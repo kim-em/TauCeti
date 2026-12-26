@@ -8,31 +8,39 @@ module
 public import Mathlib.Algebra.BigOperators.Fin
 public import TauCeti.GroupTheory.Perm.Shuffle
 import TauCeti.Algebra.BigOperators.Fin
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Permuting the factors of a product of homogeneous elements
 
-Let `A` be a ring with homogeneous pieces `ℬ : ι → S` over a Koszul-signed degree semiring `ι`,
-in which homogeneous elements supercommute: `a * b = ((-1 : ℤˣ) ^ (p * q)) • (b * a)` for
-`a ∈ ℬ p` and `b ∈ ℬ q`. This file computes the effect of reordering a product of homogeneous
-elements: listing the factors `a 0, …, a (n - 1)` in the order of a permutation `σ` multiplies the
-product by the Koszul sign `σ.koszulSign d` (`Equiv.Perm.koszulSign`) of their degrees `d`. Only
-the commutation rule is used: no decomposition of `A` into its pieces is required.
+Let $`A` be a ring with homogeneous pieces $`\mathcal{B} : \iota \to S` over a Koszul-signed degree
+semiring $`\iota`, in which homogeneous elements supercommute:
+$`a \cdot b = ((-1 : \mathbb{Z}^x)^{p \cdot q}) \cdot (b \cdot a)` for $`a \in \mathcal{B} p` and
+$`b \in \mathcal{B} q`. This file computes the effect of reordering a product of homogeneous
+elements: listing the factors $`a 0, \ldots, a (n - 1)` in the order of a permutation $`\sigma`
+multiplies the product by the Koszul sign $`\operatorname{koszulSign}_{\sigma}(d)`
+({name}`Equiv.Perm.koszulSign`) of their degrees $`d`. Only the commutation rule is used: no
+decomposition of $`A` into its pieces is required.
 
 ## Main results
 
-* `TauCeti.mul_list_prod_ofFn_succAbove_of_mul_eq_uzpow_smul_mul`: inserting the factor `a k` at
-  its position `k` from the front of a word costs the sign `∏ i ∈ Iio k, (-1) ^ (d k * d i)`.
-* `TauCeti.list_prod_ofFn_comp_perm_of_mul_eq_uzpow_smul_mul`: the product of the factors listed
-  in the order of `σ` is `σ.koszulSign d` times their product in the natural order.
-* `TauCeti.list_prod_ofFn_comp_orderEmbOfFin_mul_of_mul_eq_uzpow_smul_mul`: the product of the
-  factors at a set `s` of positions followed by the product of the others, each in their natural
-  order, is the Koszul sign of the shuffle permutation `s.shufflePerm` times the product of all
-  the factors.
+* {forward}`TauCeti.mul_list_prod_ofFn_succAbove_of_mul_eq_uzpow_smul_mul`: inserting the factor
+  $`a(k)` at its position $`k` from the front of a word costs the sign
+  $`\prod_{i \in \operatorname{Iio}(k)} (-1)^{d(k) \cdot d(i)}`.
+* {forward}`TauCeti.list_prod_ofFn_comp_perm_of_mul_eq_uzpow_smul_mul`: the product of the factors
+  listed in the order of $`\sigma` is $`\operatorname{koszulSign}_{\sigma}(d)` times their product
+  in the natural order.
+* {forward}`TauCeti.list_prod_ofFn_comp_orderEmbOfFin_mul_of_mul_eq_uzpow_smul_mul`: the product of
+  the factors at a set $`s` of positions followed by the product of the others, each in their
+  natural order, is the Koszul sign of the shuffle permutation
+  {name (scope := "TauCeti.GroupTheory.Perm.Shuffle")}`Finset.shufflePerm` of $`s` times the product
+  of all the factors.
 
 ## References
 
-* J. Pardon, *Contact homology and virtual fundamental cycles*, equation (1.1), for the Koszul
+* J. Pardon, _Contact homology and virtual fundamental cycles_, equation (1.1), for the Koszul
   commutation rule in free supercommutative algebras.
 -/
 
@@ -45,9 +53,9 @@ namespace TauCeti
 variable {A ι S : Type*} [Ring A] [CommSemiring ι] [Module ι (Additive ℤˣ)] [SetLike S A]
   {ℬ : ι → S}
 
-/-- Under Koszul graded commutativity, inserting the factor `a k` of a word of homogeneous elements
-at its position `k` from the front costs the signs `(-1) ^ (d k * d i)` of moving it past the
-factors `a i` with `i < k`. -/
+/-- Under Koszul graded commutativity, inserting the factor {lean}`a k` of a word of homogeneous
+elements at its position {lean}`k` from the front costs the signs $`(-1)^{d(k) \cdot d(i)}` of
+moving it past the factors $`a(i)` with $`i < k`. -/
 theorem mul_list_prod_ofFn_succAbove_of_mul_eq_uzpow_smul_mul
     (hcomm : ∀ {p q : ι} {a b : A},
       a ∈ ℬ p → b ∈ ℬ q → a * b = ((-1 : ℤˣ) ^ (p * q)) • (b * a))
@@ -85,9 +93,9 @@ theorem mul_list_prod_ofFn_succAbove_of_mul_eq_uzpow_smul_mul
         _ = (∏ i ∈ Iio k.succ, (-1 : ℤˣ) ^ (d k.succ * d i)) • (List.ofFn a).prod := by
             rw [Fin.prod_Iio_succ, List.ofFn_succ (f := a), List.prod_cons, Function.comp_def]
 
-/-- **Permuting the factors of a product.** Under Koszul graded commutativity, listing homogeneous
-factors `a i` of degrees `d i` in the order of a permutation `σ` multiplies their product by the
-Koszul sign `σ.koszulSign d`. -/
+/-- *Permuting the factors of a product.* Under Koszul graded commutativity, listing homogeneous
+factors $`a(i)` of degrees $`d(i)` in the order of a permutation {lean}`σ` multiplies their product
+by the Koszul sign {lean}`σ.koszulSign d`. -/
 theorem list_prod_ofFn_comp_perm_of_mul_eq_uzpow_smul_mul
     (hcomm : ∀ {p q : ι} {a b : A},
       a ∈ ℬ p → b ∈ ℬ q → a * b = ((-1 : ℤˣ) ^ (p * q)) • (b * a))
@@ -113,10 +121,10 @@ theorem list_prod_ofFn_comp_perm_of_mul_eq_uzpow_smul_mul
           rw [Equiv.Perm.consFinEquiv_apply, Equiv.Perm.koszulSign_consFin,
             mul_comm (π.koszulSign _)]
 
-/-- **Splitting a product along a set of positions.** Under Koszul graded commutativity, the
-product of the homogeneous factors at the positions of `s`, followed by the product of the factors
-at the positions of `sᶜ`, each in increasing order of position, is the Koszul sign of the shuffle
-permutation `s.shufflePerm` times the product of all the factors in their natural order. -/
+/-- *Splitting a product along a set of positions.* Under Koszul graded commutativity, the product
+of the homogeneous factors at the positions of {lean}`s`, followed by the product of the factors at
+the positions of $`s^c`, each in increasing order of position, is the Koszul sign of the shuffle
+permutation {lean}`s.shufflePerm` times the product of all the factors in their natural order. -/
 theorem list_prod_ofFn_comp_orderEmbOfFin_mul_of_mul_eq_uzpow_smul_mul
     (hcomm : ∀ {p q : ι} {a b : A},
       a ∈ ℬ p → b ∈ ℬ q → a * b = ((-1 : ℤˣ) ^ (p * q)) • (b * a))

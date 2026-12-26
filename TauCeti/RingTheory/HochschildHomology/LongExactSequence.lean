@@ -9,54 +9,63 @@ public import Mathlib.Algebra.Homology.HomologySequenceLemmas
 public import TauCeti.RingTheory.HochschildHomology.Functoriality
 public import TauCeti.LinearAlgebra.PiTensorProduct.Flat
 import Mathlib.Algebra.Homology.ShortComplex.ModuleCat
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # The long exact sequence of Hochschild homology in the coefficients
 
-Let `A` be an algebra over a commutative ring `k` and `0 → M₁ → M₂ → M₃ → 0` a short exact sequence
-of `A`-bimodules, given by bimodule homomorphisms `f : M₁ →ₗ[k] M₂` and `g : M₂ →ₗ[k] M₃`. In
-degree `n` the induced sequence of Hochschild chains is
+Let $`A` be an algebra over a commutative ring $`k` and $`0 \to M_1 \to M_2 \to M_3 \to 0` a short
+exact sequence of $`A`-bimodules, given by bimodule homomorphisms $`f`, a $`k`-linear map from
+$`M_1` to $`M_2` and $`g`, a $`k`-linear map from $`M_2` to $`M_3`. In degree $`n` the induced
+sequence of Hochschild chains is
 
-`0 → M₁ ⊗[k] A^{⊗n} → M₂ ⊗[k] A^{⊗n} → M₃ ⊗[k] A^{⊗n} → 0`,
+$`0 \to M_1 \otimes_{k} A^{\otimes n} \to M_2 \otimes_{k} A^{\otimes n} \to M_3 \otimes_{k} A^{\otimes n} \to 0`,
 
-the given sequence tensored on the right with `A^{⊗n}`. It is always exact at the middle and on
-the right, by right exactness of the tensor product, and it is exact on the left when `A` is flat
-over `k` (then so is `A^{⊗n}`, `Module.Flat.piTensorProduct`) or when the sequence of coefficients
-splits `k`-linearly. Under either hypothesis the sequence of Hochschild chain complexes
-`0 → C•(A, M₁) → C•(A, M₂) → C•(A, M₃) → 0` is short exact, and the homology sequence of a short
-exact sequence of complexes gives the long exact sequence
+the given sequence tensored on the right with $`A^{\otimes n}`. It is always exact at the middle and
+on the right, by right exactness of the tensor product, and it is exact on the left when $`A` is
+flat over $`k` (then so is $`A^{\otimes n}`, {name}`Module.Flat.piTensorProduct`) or when the
+sequence of coefficients splits $`k`-linearly. Under either hypothesis the sequence of Hochschild
+chain complexes $`0 \to C\cdot(A, M_1) \to C\cdot(A, M_2) \to C\cdot(A, M_3) \to 0` is short exact,
+and the homology sequence of a short exact sequence of complexes gives the long exact sequence
 
-`⋯ → HHₙ₊₁(A, M₃) → HHₙ(A, M₁) → HHₙ(A, M₂) → HHₙ(A, M₃) → HHₙ₋₁(A, M₁) → ⋯`,
+$`\cdots \to \operatorname{HH}_{n+1}(A, M_3) \to \operatorname{HH}_n(A, M_1) \to \operatorname{HH}_n(A, M_2) \to \operatorname{HH}_n(A, M_3) \to \operatorname{HH}_{n-1}(A, M_1) \to \cdots`,
 
 whose connecting maps are natural in morphisms of short exact sequences of bimodules.
 
-Without either hypothesis the conclusion fails: over `k = ℤ`, for the non-flat algebra
-`A = ℤ[ε]/(ε², 2ε)` and the sequence `0 → ℤ → ℤ → ℤ/2 → 0` (multiplication by `2`, with `ε` acting
-by zero), the map `C₁(A, ℤ) → C₁(A, ℤ)` sends `1 ⊗ ε ≠ 0` to `1 ⊗ 2ε = 0`.
+Without either hypothesis the conclusion fails: over $`k = \mathbb{Z}`, for the non-flat algebra
+$`A = \mathbb{Z}[\varepsilon]/(\varepsilon^2, 2\varepsilon)` and the sequence
+$`0 \to \mathbb{Z} \to \mathbb{Z} \to \mathbb{Z}/2 \to 0` (multiplication by $`2`, with
+$`\varepsilon` acting by zero), the map $`C_1(A, \mathbb{Z}) \to C_1(A, \mathbb{Z})` sends
+$`1 \otimes \varepsilon \ne 0` to $`1 \otimes 2\varepsilon = 0`.
 
 ## Main definitions
 
-* `TauCeti.hochschildChainComplexShortComplex`: the short complex
-  `C•(A, M₁) ⟶ C•(A, M₂) ⟶ C•(A, M₃)` of Hochschild chain complexes.
-* `TauCeti.hochschildHomologyδ`: the connecting map `HHₙ₊₁(A, M₃) → HHₙ(A, M₁)`.
+* {forward}`TauCeti.hochschildChainComplexShortComplex`: the short complex
+  $`C\cdot(A, M_1) \longrightarrow C\cdot(A, M_2) \longrightarrow C\cdot(A, M_3)` of Hochschild
+  chain complexes.
+* {forward}`TauCeti.hochschildHomologyδ`: the connecting map
+  $`\operatorname{HH}_{n+1}(A, M_3) \to \operatorname{HH}_n(A, M_1)`.
 
 ## Main results
 
-* `TauCeti.hochschildChainComplexShortComplex_shortExact_of_flat`,
-  `TauCeti.hochschildChainComplexShortComplex_shortExact_of_comp_eq_id`: the sequence of chain
-  complexes is short exact when `A` is flat over `k`, or when `f` has a `k`-linear retraction.
-* `TauCeti.exact_hochschildHomologyMap_hochschildHomologyMap`,
-  `TauCeti.exact_hochschildHomologyMap_hochschildHomologyδ`,
-  `TauCeti.exact_hochschildHomologyδ_hochschildHomologyMap`: exactness of the long exact sequence
-  at its three kinds of terms.
-* `TauCeti.hochschildHomologyδ_naturality`: naturality of the connecting maps.
-* `TauCeti.hochschildHomologyδ_def`: the connecting map is that of the homology sequence of the
-  short exact sequence of chain complexes, so Mathlib's description of it applies.
+* {forward}`TauCeti.hochschildChainComplexShortComplex_shortExact_of_flat`,
+  {forward}`TauCeti.hochschildChainComplexShortComplex_shortExact_of_comp_eq_id`: the sequence of
+  chain complexes is short exact when $`A` is flat over $`k`, or when $`f` has a $`k`-linear
+  retraction.
+* {forward}`TauCeti.exact_hochschildHomologyMap_hochschildHomologyMap`,
+  {forward}`TauCeti.exact_hochschildHomologyMap_hochschildHomologyδ`,
+  {forward}`TauCeti.exact_hochschildHomologyδ_hochschildHomologyMap`: exactness of the long exact
+  sequence at its three kinds of terms.
+* {forward}`TauCeti.hochschildHomologyδ_naturality`: naturality of the connecting maps.
+* {forward}`TauCeti.hochschildHomologyδ_def`: the connecting map is that of the homology sequence of
+  the short exact sequence of chain complexes, so Mathlib's description of it applies.
 
 ## References
 
-* H. Cartan and S. Eilenberg, *Homological Algebra*, Chapter IX.
-* C. A. Weibel, *An Introduction to Homological Algebra*, §9.1.
+* H. Cartan and S. Eilenberg, _Homological Algebra_, Chapter IX.
+* C. A. Weibel, _An Introduction to Homological Algebra_, §9.1.
 -/
 
 public section
@@ -86,8 +95,10 @@ variable (f : M₁ →ₗ[k] M₂) (g : M₂ →ₗ[k] M₃)
   (hlg : ∀ (a : A) (m : M₂), g (a • m) = a • g m)
   (hrg : ∀ (a : A) (m : M₂), g (op a • m) = op a • g m)
 
-/-- The short complex `C•(A, M₁) ⟶ C•(A, M₂) ⟶ C•(A, M₃)` of Hochschild chain complexes induced
-by bimodule homomorphisms `f : M₁ →ₗ[k] M₂` and `g : M₂ →ₗ[k] M₃` with `g ∘ f = 0`. -/
+/-- The short complex
+$`C\cdot(A, M_1) \longrightarrow C\cdot(A, M_2) \longrightarrow C\cdot(A, M_3)` of Hochschild chain
+complexes induced by bimodule homomorphisms {lean}`f : M₁ →ₗ[k] M₂` and {lean}`g : M₂ →ₗ[k] M₃` with
+$`g \circ f = 0`. -/
 -- Exposed so that the statements below can identify its terms and maps with the Hochschild chain
 -- complexes and chain maps, which `simps` records as `rfl` lemmas.
 @[expose, simps] noncomputable def hochschildChainComplexShortComplex (hfg : g ∘ₗ f = 0) :
@@ -106,8 +117,8 @@ by bimodule homomorphisms `f : M₁ →ₗ[k] M₂` and `g : M₂ →ₗ[k] M₃
 
 variable {f g}
 
-/-- The sequence of chain complexes is short exact as soon as `f ⊗ A^{⊗n}` is injective for every
-`n`: right exactness of the tensor product gives the rest. -/
+/-- The sequence of chain complexes is short exact as soon as $`f \otimes A^{\otimes n}` is
+injective for every $`n`: right exactness of the tensor product gives the rest. -/
 private theorem hochschildChainComplexShortComplex_shortExact_of_injective
     (hfg : Function.Exact f g) (hg : Function.Surjective g)
     (hf : ∀ n : ℕ, Function.Injective (f.rTensor (⨂[k]^n A))) :
@@ -122,8 +133,10 @@ private theorem hochschildChainComplexShortComplex_shortExact_of_injective
       simp only [hochschildChainComplexMap_id_f_hom]
     exacts [rTensor_exact (⨂[k]^n A) hfg hg, hf n, LinearMap.rTensor_surjective (⨂[k]^n A) hg]
 
-/-- If `A` is flat over `k`, a short exact sequence `0 → M₁ → M₂ → M₃ → 0` of bimodules induces a
-short exact sequence `0 → C•(A, M₁) → C•(A, M₂) → C•(A, M₃) → 0` of Hochschild chain complexes. -/
+/-- If {lean}`A` is flat over {lean}`k`, a short exact sequence $`0 \to M_1 \to M_2 \to M_3 \to 0`
+of bimodules induces a short exact sequence
+$`0 \to C\cdot(A, M_1) \to C\cdot(A, M_2) \to C\cdot(A, M_3) \to 0` of Hochschild chain complexes.
+-/
 theorem hochschildChainComplexShortComplex_shortExact_of_flat [Module.Flat k A]
     (hf : Function.Injective f) (hfg : Function.Exact f g) (hg : Function.Surjective g) :
     (hochschildChainComplexShortComplex f g hlf hrf hlg hrg
@@ -131,9 +144,10 @@ theorem hochschildChainComplexShortComplex_shortExact_of_flat [Module.Flat k A]
   hochschildChainComplexShortComplex_shortExact_of_injective hlf hrf hlg hrg hfg hg fun _ ↦
     Module.Flat.rTensor_preserves_injective_linearMap f hf
 
-/-- A short exact sequence `0 → M₁ → M₂ → M₃ → 0` of bimodules that splits `k`-linearly, `f` having
-a `k`-linear retraction `s`, induces a short exact sequence
-`0 → C•(A, M₁) → C•(A, M₂) → C•(A, M₃) → 0` of Hochschild chain complexes, whatever `A` is. -/
+/-- A short exact sequence $`0 \to M_1 \to M_2 \to M_3 \to 0` of bimodules that splits
+{lean}`k`-linearly, {lean}`f` having a {lean}`k`-linear retraction {lean}`s`, induces a short exact
+sequence $`0 \to C\cdot(A, M_1) \to C\cdot(A, M_2) \to C\cdot(A, M_3) \to 0` of Hochschild chain
+complexes, whatever {lean}`A` is. -/
 theorem hochschildChainComplexShortComplex_shortExact_of_comp_eq_id (s : M₂ →ₗ[k] M₁)
     (hs : s ∘ₗ f = LinearMap.id) (hfg : Function.Exact f g) (hg : Function.Surjective g) :
     (hochschildChainComplexShortComplex f g hlf hrf hlg hrg
@@ -155,9 +169,10 @@ variable {f : M₁ →ₗ[k] M₂} {g : M₂ →ₗ[k] M₃}
   {hrg : ∀ (a : A) (m : M₂), g (op a • m) = op a • g m} {hfg : g ∘ₗ f = 0}
   (hS : (hochschildChainComplexShortComplex f g hlf hrf hlg hrg hfg).ShortExact)
 
-/-- The connecting map `HHₙ₊₁(A, M₃) → HHₙ(A, M₁)` of the long exact sequence of Hochschild
-homology attached to a short exact sequence `0 → M₁ → M₂ → M₃ → 0` of bimodules whose sequence of
-Hochschild chain complexes is short exact. -/
+/-- The connecting map $`\operatorname{HH}_{n+1}(A, M_3) \to \operatorname{HH}_n(A, M_1)` of the
+long exact sequence of Hochschild homology attached to a short exact sequence
+$`0 \to M_1 \to M_2 \to M_3 \to 0` of bimodules whose sequence of Hochschild chain complexes is
+short exact. -/
 noncomputable def hochschildHomologyδ (n : ℕ) :
     hochschildHomology k A M₃ (n + 1) →ₗ[k] hochschildHomology k A M₁ n :=
   (hS.δ (n + 1) n rfl).hom
@@ -168,7 +183,8 @@ theorem hochschildHomologyδ_def (n : ℕ) : hochschildHomologyδ hS n = (hS.δ 
   (rfl)
 
 include hS in
-/-- Exactness of `HHₙ(A, M₁) → HHₙ(A, M₂) → HHₙ(A, M₃)`. -/
+/-- Exactness of
+$`\operatorname{HH}_n(A, M_1) \to \operatorname{HH}_n(A, M_2) \to \operatorname{HH}_n(A, M_3)`. -/
 theorem exact_hochschildHomologyMap_hochschildHomologyMap (n : ℕ) :
     Function.Exact (hochschildHomologyMap (AlgHom.id k A) f hlf hrf n)
       (hochschildHomologyMap (AlgHom.id k A) g hlg hrg n) := by
@@ -176,7 +192,9 @@ theorem exact_hochschildHomologyMap_hochschildHomologyMap (n : ℕ) :
     hochschildHomologyMap_def (AlgHom.id k A) g hlg hrg n]
   exact (ShortComplex.ShortExact.moduleCat_exact_iff_function_exact _).mp (hS.homology_exact₂ n)
 
-/-- Exactness of `HHₙ₊₁(A, M₂) → HHₙ₊₁(A, M₃) → HHₙ(A, M₁)`. -/
+/-- Exactness of
+$`\operatorname{HH}_{n+1}(A, M_2) \to \operatorname{HH}_{n+1}(A, M_3) \to \operatorname{HH}_n(A, M_1)`.
+-/
 theorem exact_hochschildHomologyMap_hochschildHomologyδ (n : ℕ) :
     Function.Exact (hochschildHomologyMap (AlgHom.id k A) g hlg hrg (n + 1))
       (hochschildHomologyδ hS n) := by
@@ -184,7 +202,9 @@ theorem exact_hochschildHomologyMap_hochschildHomologyδ (n : ℕ) :
   exact (ShortComplex.ShortExact.moduleCat_exact_iff_function_exact _).mp
     (hS.homology_exact₃ (n + 1) n rfl)
 
-/-- Exactness of `HHₙ₊₁(A, M₃) → HHₙ(A, M₁) → HHₙ(A, M₂)`. -/
+/-- Exactness of
+$`\operatorname{HH}_{n+1}(A, M_3) \to \operatorname{HH}_n(A, M_1) \to \operatorname{HH}_n(A, M_2)`.
+-/
 theorem exact_hochschildHomologyδ_hochschildHomologyMap (n : ℕ) :
     Function.Exact (hochschildHomologyδ hS n)
       (hochschildHomologyMap (AlgHom.id k A) f hlf hrf n) := by
@@ -206,9 +226,9 @@ variable {N₁ N₂ N₃ : Type u}
   {hrg' : ∀ (a : A) (m : N₂), g' (op a • m) = op a • g' m} {hfg' : g' ∘ₗ f' = 0}
   (hS' : (hochschildChainComplexShortComplex f' g' hlf' hrf' hlg' hrg' hfg').ShortExact)
 
-/-- The connecting maps are natural: a morphism `(α₁, α₂, α₃)` from the short exact sequence
-`0 → M₁ → M₂ → M₃ → 0` to `0 → N₁ → N₂ → N₃ → 0` of bimodules gives
-`HH(α₁) ∘ δ = δ' ∘ HH(α₃)`. -/
+/-- The connecting maps are natural: a morphism $`(\alpha_1, \alpha_2, \alpha_3)` from the short
+exact sequence $`0 \to M_1 \to M_2 \to M_3 \to 0` to $`0 \to N_1 \to N_2 \to N_3 \to 0` of bimodules
+gives $`\operatorname{HH}(\alpha_1) \circ \delta = \delta' \circ \operatorname{HH}(\alpha_3)`. -/
 theorem hochschildHomologyδ_naturality (α₁ : M₁ →ₗ[k] N₁) (α₂ : M₂ →ₗ[k] N₂)
     (α₃ : M₃ →ₗ[k] N₃) (hl₁ : ∀ (a : A) (m : M₁), α₁ (a • m) = a • α₁ m)
     (hr₁ : ∀ (a : A) (m : M₁), α₁ (op a • m) = op a • α₁ m)

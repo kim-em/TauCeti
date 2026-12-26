@@ -8,6 +8,8 @@ module
 public import TauCeti.RingTheory.GradedAlgebra.BraidedTensorProduct.Augmentation
 public import TauCeti.RingTheory.GradedAlgebra.BraidedTensorProduct.Grading
 
+set_option doc.verso true
+
 /-!
 # Braided coproduct identities
 

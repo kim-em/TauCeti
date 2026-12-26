@@ -9,33 +9,38 @@ public import Mathlib.RingTheory.LocalRing.ResidueField.Basic
 public import TauCeti.RingTheory.Etale.IndEtale
 public import TauCeti.RingTheory.Henselian.Section
 import TauCeti.Algebra.Category.CommAlgCat.SmallFilteredColimit
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Sections of ind-étale algebras over Henselian pairs and Henselian local rings
 
-Over a Henselian pair `(S, J)`, an `R`-algebra map from an étale `R`-algebra to `S ⧸ J` lifts
-uniquely to `S` (`TauCeti.HenselianRing.comp_bijective_of_algebra`). Since an ind-étale algebra
-is a filtered colimit of étale algebras, and maps out of a colimit into a target in any universe
-are compatible families of maps out of its stages (`TauCeti.SmallFilteredAlgebraColimit`), the
-unique lifts on the stages assemble into a unique lift on the colimit. Reduction modulo `J` is
-therefore a bijection on `R`-algebra maps out of an ind-étale `R`-algebra.
+Over a Henselian pair $`(S, J)`, an $`R`-algebra map from an étale $`R`-algebra to $`S / J` lifts
+uniquely to $`S` ({name}`TauCeti.HenselianRing.comp_bijective_of_algebra`). Since an ind-étale
+algebra is a filtered colimit of étale algebras, and maps out of a colimit into a target in any
+universe are compatible families of maps out of its stages
+({forward}`TauCeti.SmallFilteredAlgebraColimit`), the unique lifts on the stages assemble into a
+unique lift on the colimit. Reduction modulo $`J` is therefore a bijection on $`R`-algebra maps out
+of an ind-étale $`R`-algebra.
 
-Specialising to a Henselian local `R`-algebra `S` and a surjective `R`-algebra map `χ : S → L`
-onto a field `L`, the kernel of `χ` is the maximal ideal of `S`, so post-composition with `χ` is a
-bijection from `R`-algebra maps `A → S` to `R`-algebra maps `A → L` (Stacks, Lemma 10.154.6
-(08HR)). Taking `χ` to be the residue map `S → κ(S)` recovers unique lifting of residue-field
-points out of any ind-étale algebra.
+Specialising to a Henselian local $`R`-algebra $`S` and a surjective $`R`-algebra map
+$`\chi : S \to L` onto a field $`L`, the kernel of $`\chi` is the maximal ideal of $`S`, so
+post-composition with $`\chi` is a bijection from $`R`-algebra maps $`A \to S` to $`R`-algebra maps
+$`A \to L` (Stacks, Lemma 10.154.6 (08HR)). Taking $`\chi` to be the residue map $`S \to \kappa(S)`
+recovers unique lifting of residue-field points out of any ind-étale algebra.
 
 ## Main results
 
-* `TauCeti.HenselianRing.comp_bijective_of_indEtale`: for a Henselian pair `(S, J)` with `S` an
-  `R`-algebra and an ind-étale `R`-algebra `A`, reduction modulo `J` is a bijection from
-  `R`-algebra maps `A → S` to `R`-algebra maps `A → S ⧸ J`.
-* `TauCeti.HenselianLocalRing.comp_bijective_of_surjective`: for a Henselian local `R`-algebra `S`,
-  a surjective `R`-algebra map `χ : S → L` to a field, and an ind-étale `R`-algebra `A`,
-  post-composition with `χ` is a bijection `(A →ₐ[R] S) → (A →ₐ[R] L)`.
-* `TauCeti.HenselianLocalRing.comp_bijective_of_indEtale`: the case `L = κ(S)` of residue-field
-  points.
+* {forward}`TauCeti.HenselianRing.comp_bijective_of_indEtale`: for a Henselian pair $`(S, J)` with
+  $`S` an $`R`-algebra and an ind-étale $`R`-algebra $`A`, reduction modulo $`J` is a bijection from
+  $`R`-algebra maps $`A \to S` to $`R`-algebra maps $`A \to S / J`.
+* {forward}`TauCeti.HenselianLocalRing.comp_bijective_of_surjective`: for a Henselian local
+  $`R`-algebra $`S`, a surjective $`R`-algebra map $`\chi : S \to L` to a field, and an ind-étale
+  $`R`-algebra $`A`, post-composition with $`\chi` is a bijection from $`R`-algebra maps $`A \to S`
+  to $`R`-algebra maps $`A \to L`.
+* {forward}`TauCeti.HenselianLocalRing.comp_bijective_of_indEtale`: the case $`L = \kappa(S)` of
+  residue-field points.
 
 ## References
 
@@ -60,10 +65,10 @@ namespace HenselianRing
 variable {R : Type u} [CommRing R] {S : Type v} [CommRing S] [Algebra R S] (J : Ideal S)
   [HenselianRing S J] {A : Type u} [CommRing A] [Algebra R A] [Algebra.IndEtale R A]
 
-/-- **Sections of ind-étale algebras over a Henselian pair.** For a Henselian pair `(S, J)` with
-`S` an `R`-algebra in any universe and an ind-étale `R`-algebra `A`, reduction modulo `J` is a
-bijection from `R`-algebra maps `A → S` to `R`-algebra maps `A → S ⧸ J`. The étale case is
-`comp_bijective_of_algebra`. -/
+/-- *Sections of ind-étale algebras over a Henselian pair.* For a Henselian pair $`(S, J)` with
+{lean}`S` an {lean}`R`-algebra in any universe and an ind-étale {lean}`R`-algebra {lean}`A`,
+reduction modulo {lean}`J` is a bijection from {lean}`R`-algebra maps $`A \to S` to
+{lean}`R`-algebra maps $`A \to S / J`. The étale case is {name}`comp_bijective_of_algebra`. -/
 theorem comp_bijective_of_indEtale :
     Function.Bijective ((Ideal.Quotient.mkₐ R J).comp : (A →ₐ[R] S) → A →ₐ[R] S ⧸ J) := by
   obtain ⟨ι, _, _, pres, hD⟩ := Algebra.IndEtale.ind_etale (R := R) (S := A)
@@ -92,10 +97,10 @@ namespace HenselianLocalRing
 variable {R A : Type u} [CommRing R] [CommRing A] [Algebra R A] [Algebra.IndEtale R A]
   {S : Type v} [CommRing S] [Algebra R S] [HenselianLocalRing S]
 
-/-- **Maps out of an ind-étale algebra into a Henselian local ring.** For an ind-étale `R`-algebra
-`A`, a Henselian local `R`-algebra `S`, and a surjective `R`-algebra map `χ : S → L` onto a field
-`L`, post-composition with `χ` is a bijection from `R`-algebra maps `A → S` to `R`-algebra maps
-`A → L`. -/
+/-- *Maps out of an ind-étale algebra into a Henselian local ring.* For an ind-étale
+{lean}`R`-algebra {lean}`A`, a Henselian local {lean}`R`-algebra {lean}`S`, and a surjective
+{lean}`R`-algebra map $`\chi : S \to L` onto a field {lean}`L`, post-composition with {lean}`χ` is a
+bijection from {lean}`R`-algebra maps $`A \to S` to {lean}`R`-algebra maps $`A \to L`. -/
 @[stacks 08HR "bijection on algebra maps out of an ind-étale algebra"]
 theorem comp_bijective_of_surjective {L : Type w} [Field L] [Algebra R L] (χ : S →ₐ[R] L)
     (hχ : Function.Surjective χ) :
@@ -118,9 +123,9 @@ theorem comp_bijective_of_surjective {L : Type w} [Field L] [Algebra R L] (χ : 
   · ext a
     exact e.apply_symm_apply (ψ a)
 
-/-- For an ind-étale `R`-algebra `A` and a Henselian local `R`-algebra `S`, reduction modulo the
-maximal ideal of `S` is a bijection from `R`-algebra maps `A → S` to `R`-algebra maps
-`A → κ(S)`. -/
+/-- For an ind-étale {lean}`R`-algebra {lean}`A` and a Henselian local {lean}`R`-algebra {lean}`S`,
+reduction modulo the maximal ideal of {lean}`S` is a bijection from {lean}`R`-algebra maps
+$`A \to S` to {lean}`R`-algebra maps $`A \to \kappa(S)`. -/
 theorem comp_bijective_of_indEtale :
     Function.Bijective
       ((IsScalarTower.toAlgHom R S (ResidueField S)).comp :

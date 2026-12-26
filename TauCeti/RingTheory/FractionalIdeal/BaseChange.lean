@@ -11,13 +11,15 @@ public import Mathlib.RingTheory.IsTensorProduct
 import Mathlib.RingTheory.Localization.BaseChange
 import TauCeti.Algebra.Module.LocalizedModule.Submodule
 
+set_option doc.verso true
+
 /-!
 # A nonzero fractional ideal is a lattice in the fraction field
 
-A nonzero fractional ideal `I` of a domain `R` spans its fraction field `K`, so the inclusion
-`I → K` identifies `K ⊗[R] I` with `K`. Composing with a further scalar extension, this computes
-the scalar extension of `I` along any ring homomorphism out of `K`, for instance the complex
-fibres of a fractional ideal of a number field at its complex embeddings.
+A nonzero fractional ideal $`I` of a domain $`R` spans its fraction field $`K`, so the inclusion
+$`I \to K` identifies $`K \otimes_{R} I` with $`K`. Composing with a further scalar extension, this
+computes the scalar extension of $`I` along any ring homomorphism out of $`K`, for instance the
+complex fibres of a fractional ideal of a number field at its complex embeddings.
 -/
 
 public section
@@ -29,7 +31,7 @@ namespace FractionalIdeal
 variable {R K : Type*} [CommRing R] [Field K] [Algebra R K] [IsFractionRing R K]
 
 /-- The inclusion of a nonzero fractional ideal into the fraction field is a scalar extension to
-the fraction field: `K ⊗[R] I ≅ K`. -/
+the fraction field: $`K \otimes_{R} I \cong K`. -/
 theorem isBaseChange_subtype {I : FractionalIdeal R⁰ K} (hI : I ≠ 0) :
     IsBaseChange K (I : Submodule R K).subtype := by
   refine (isLocalizedModule_iff_isBaseChange R⁰ K _).mp

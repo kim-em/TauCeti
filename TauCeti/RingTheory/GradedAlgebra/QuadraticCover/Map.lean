@@ -8,6 +8,8 @@ module
 public import TauCeti.RingTheory.GradedAlgebra.QuadraticCover.Grading
 public import TauCeti.RingTheory.GradedAlgebra.QuadraticCover.LowDegree
 
+set_option doc.verso true
+
 /-!
 # Functoriality of the quadratic cover
 
@@ -16,9 +18,10 @@ The degree-zero algebra can change. To descend the map, evaluate each source rel
 the target cover. This gives a word of length two whose evaluation vanishes in the target
 algebra. Injectivity in length two suffices, even if neither algebra is quadratic.
 
-The induced graded homomorphisms preserve identities and composition, and the canonical
-evaluations form a natural transformation. This extends Positselski’s quadratic approximation
-(see `QuadraticCover/Grading`) to integer gradings and maps with arbitrary degree-zero components.
+The induced graded homomorphisms preserve identities and composition, and the canonical evaluations
+form a natural transformation. This extends Positselski’s quadratic approximation (see
+{module}`TauCeti.RingTheory.GradedAlgebra.QuadraticCover.Grading`) to integer gradings and maps with
+arbitrary degree-zero components.
 -/
 
 public noncomputable section

@@ -10,29 +10,39 @@ public import TauCeti.RingTheory.Huber.TensorProduct.Map.Basic
 public import Mathlib.LinearAlgebra.TensorProduct.Lift
 
 import TauCeti.RingTheory.Huber.TensorProduct.Quotient.Basic
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Change of rings for continuous differentials
 
-A commuting square of adic coefficient maps, whose map on the upper rings is continuous,
-induces a semilinear map on the completed-diagonal modules of differentials. Extending scalars
-gives the linear map `B' ⊗[B] Ωᶜ[B⁄A] → Ωᶜ[B'⁄A']`. These maps preserve identities and
-composition on every differential, including classes not known to lie in the span of `d(B)`.
-No noetherian or finite-type hypothesis is needed for this construction.
+A commuting square of adic coefficient maps, whose map on the upper rings is continuous, induces a
+semilinear map on the completed-diagonal modules of differentials. Extending scalars gives the
+linear map $`B' \otimes_B \Omega^{c}[B/A] \to \Omega^{c}[B'/A']`. These maps preserve identities and
+composition on every differential, including classes not known to lie in the span of $`d(B)`. No
+noetherian or finite-type hypothesis is needed for this construction.
 
-The construction uses Mathlib's `Ideal.mapCotangent` on the map of completed diagonals;
-the scalar extension uses `LinearMap.liftBaseChange`. The caller's algebra structures remain
+The construction uses Mathlib's {name}`Ideal.mapCotangent` on the map of completed diagonals;
+the scalar extension uses {name}`LinearMap.liftBaseChange`. The caller's algebra structures remain
 parameters in the scalar-extended map. Continuity of the map on the coefficient rings is not
 needed: that map only supplies the commuting square.
 
-This file also provides the tower specialization `mapTower : Ωᶜ[C⁄A] →ₗ[C] Ωᶜ[C⁄B]` and
-base-change specialization `mapBaseChange : C ⊗[B] Ωᶜ[B⁄A] →ₗ[C] Ωᶜ[C⁄A]` together with their
-functoriality (`mapTower_mapTower`, `mapTower_mapBaseChange`) and surjectivity of `mapTower`
-(`mapTower_surjective`).
+This file also provides the tower specialization
+{forward (full := TauCeti.Huber.ContinuousKaehlerDifferential.mapTower)}`mapTower`, a
+$`C`-linear map $`\Omega^{c}[C/A] \to \Omega^{c}[C/B]`, and the base-change specialization
+{forward (full := TauCeti.Huber.ContinuousKaehlerDifferential.mapBaseChange)}`mapBaseChange`, a
+$`C`-linear map $`C \otimes_B \Omega^{c}[B/A] \to \Omega^{c}[C/A]`, together with their
+functoriality
+({forward (full := TauCeti.Huber.ContinuousKaehlerDifferential.mapTower_mapTower)}`mapTower_mapTower`,
+{forward (full := TauCeti.Huber.ContinuousKaehlerDifferential.mapTower_mapBaseChange)}`mapTower_mapBaseChange`)
+and surjectivity of
+{forward (full := TauCeti.Huber.ContinuousKaehlerDifferential.mapTower)}`mapTower`
+({forward (full := TauCeti.Huber.ContinuousKaehlerDifferential.mapTower_surjective)}`mapTower_surjective`).
 
 ## References
 
-* R. Huber, *Étale cohomology of rigid analytic varieties and adic spaces*, Aspects of
+* R. Huber, _Étale cohomology of rigid analytic varieties and adic spaces_, Aspects of
   Mathematics E30 (1996), §1.6, Definition 1.6.1, (1.6.2), and Proposition 1.6.3(i)–(ii).
 -/
 
@@ -105,7 +115,7 @@ noncomputable def mapSemilinear :
         ideal_le_comap_map α φ hφ hφc x.property⟩ :=
   mapCotangent_fromIdeal α φ hφ hφc x
 
-/-- Change of rings carries `d b` to `d (φ b)`. -/
+/-- Change of rings carries $`d(b)` to $`d(\varphi(b))`. -/
 @[simp] theorem mapSemilinear_D (b : B) :
     mapSemilinear α φ hφ hφc (D A B b) = D A' B' (φ b) := by
   simp only [D_apply, mapSemilinear_fromIdeal]
@@ -138,8 +148,8 @@ section ScalarExtension
 
 variable [Algebra B B']
 
-/-- The scalar-extended change-of-rings map. The tensor product uses the caller's `B`-algebra
-structure on `B'`; only the intermediate restricted action on the target differential module
+/-- The scalar-extended change-of-rings map. The tensor product uses the caller's {lean}`B`-algebra
+structure on {lean}`B'`; only the intermediate restricted action on the target differential module
 is installed locally. -/
 noncomputable def map
     (h : (algebraMap B B').comp (algebraMap A B) = (algebraMap A' B').comp α)
@@ -203,7 +213,7 @@ theorem map_comp (b'' : B'') (b' : B') (ω : ContinuousKaehlerDifferential A B) 
 
 end Composition
 
-/-! ### Maps in a tower `A → B → C` -/
+/-! ### Maps in a tower $`A \to B \to C` -/
 
 section MapTower
 
@@ -213,19 +223,21 @@ variable (A B C : Type*) [CommRing A] [CommRing B] [CommRing C]
   [UniformSpace C] [IsUniformAddGroup C] [NonarchimedeanRing C] [CompleteSpace C] [T0Space C]
   [IsAdicHom (algebraMap A C)] [IsAdicHom (algebraMap B C)]
 
-/-- The relative projection `Ωᶜ[C⁄A] →ₗ[C] Ωᶜ[C⁄B]` in a tower `A → B → C`. -/
+/-- The relative projection $`C`-linear map from $`\Omega^{c}[C/A]` to $`\Omega^{c}[C/B]` in a tower
+$`A \to B \to C`. -/
 noncomputable def mapTower :
     ContinuousKaehlerDifferential A C →ₗ[C] ContinuousKaehlerDifferential B C :=
   mapSemilinear (algebraMap A B) (RingHom.id C)
     (by ext a; exact IsScalarTower.algebraMap_apply A B C a) continuous_id
 
-/-- `mapTower` agrees with the semilinear change-of-rings map along `A → B` and `id_C`. -/
+/-- {name}`mapTower` agrees with the semilinear change-of-rings map along $`A \to B` and $`id_C`. -/
 theorem mapTower_eq_mapSemilinear :
     mapTower A B C =
       mapSemilinear (algebraMap A B) (RingHom.id C)
         (by ext a; exact IsScalarTower.algebraMap_apply A B C a) continuous_id := (rfl)
 
-/-- `mapTower` sends a diagonal class in `ideal A C` to the class of its image in `ideal B C`. -/
+/-- {name}`mapTower` sends a diagonal class in {lean}`ideal A C` to the class of its image in
+{lean}`ideal B C`. -/
 @[simp] theorem mapTower_fromIdeal (x : ideal A C) :
     mapTower A B C (fromIdeal A C x) =
       fromIdeal B C
@@ -236,13 +248,15 @@ theorem mapTower_eq_mapSemilinear :
           ideal_le_comap_map (algebraMap A B) (RingHom.id C) _ continuous_id x.property⟩ :=
   mapSemilinear_fromIdeal _ _ _ continuous_id x
 
-/-- `mapTower` carries `d_A c` to `d_B c`. -/
+/-- {name}`mapTower` carries $`d_A c` to $`d_B c`. -/
 @[simp] theorem mapTower_D (c : C) : mapTower A B C (D A C c) = D B C c :=
   mapSemilinear_D _ _ _ continuous_id c
 
-/-- **Surjectivity in the first fundamental sequence** (Huber 1996, Proposition 1.6.3(i)): in a
-tower `A → B → C` with `A → C` and `B → C` adic into complete Hausdorff nonarchimedean `C`,
-`Ωᶜ[C⁄A] → Ωᶜ[C⁄B]` is surjective, with no finite-type, noetherian, or Huber hypotheses. -/
+/-- *Surjectivity in the first fundamental sequence* (Huber 1996, Proposition 1.6.3(i)): in a tower
+$`A \to B \to C` with $`A \to C` and $`B \to C` adic into complete Hausdorff nonarchimedean
+{lean}`C`, $`\Omega^{c}[C/A] \to \Omega^{c}[C/B]` is surjective, with no finite-type, noetherian, or
+Huber hypotheses.
+-/
 theorem mapTower_surjective : Function.Surjective (mapTower A B C) := by
   have h : (RingHom.id C).comp (algebraMap A C) = (algebraMap B C).comp (algebraMap A B) := by
     ext a; exact IsScalarTower.algebraMap_apply A B C a
@@ -269,8 +283,8 @@ variable (A B C E : Type*) [CommRing A] [CommRing B] [CommRing C] [CommRing E]
   [UniformSpace E] [IsUniformAddGroup E] [NonarchimedeanRing E] [CompleteSpace E] [T0Space E]
   [IsAdicHom (algebraMap A E)] [IsAdicHom (algebraMap B E)] [IsAdicHom (algebraMap C E)]
 
-/-- Applying two consecutive relative projections in a tower `A → B → C → E` equals the single
-projection `Ωᶜ[E⁄A] → Ωᶜ[E⁄C]`. -/
+/-- Applying two consecutive relative projections in a tower $`A \to B \to C \to E` equals the
+single projection $`\Omega^{c}[E/A] \to \Omega^{c}[E/C]`. -/
 @[simp] theorem mapTower_mapTower (ω : ContinuousKaehlerDifferential A E) :
     mapTower B C E (mapTower A B E ω) = mapTower A C E ω := by
   rw [mapTower_eq_mapSemilinear, mapTower_eq_mapSemilinear, mapTower_eq_mapSemilinear,
@@ -281,7 +295,8 @@ projection `Ωᶜ[E⁄A] → Ωᶜ[E⁄C]`. -/
     CompletedTensor.hom_ext (CompletedTensor.continuous_map ..)
       (CompletedTensor.continuous_map ..) (by ext e; simp) (by ext e; simp)
 
-/-- Composing relative projections in a tower `A → B → C → E` equals `mapTower A C E`. -/
+/-- Composing relative projections in a tower $`A \to B \to C \to E` equals {lean}`mapTower A C E`.
+-/
 @[simp] theorem mapTower_comp_mapTower : (mapTower B C E).comp (mapTower A B E) = mapTower A C E :=
   LinearMap.ext (mapTower_mapTower A B C E)
 
@@ -295,20 +310,22 @@ variable (A B C : Type*) [CommRing A] [CommRing B] [CommRing C]
   [UniformSpace B] [IsUniformAddGroup B] [NonarchimedeanRing B] [CompleteSpace B] [T0Space B]
   [UniformSpace C] [IsUniformAddGroup C] [NonarchimedeanRing C] [CompleteSpace C] [T0Space C]
 
-/-- The scalar-extended map `C ⊗[B] Ωᶜ[B⁄A] →ₗ[C] Ωᶜ[C⁄A]` in a tower `A → B → C`. -/
+/-- The scalar-extended $`C`-linear map $`C \otimes_B \Omega^{c}[B/A] \to \Omega^{c}[C/A]` in a
+tower $`A \to B \to C`. -/
 noncomputable def mapBaseChange [IsAdicHom (algebraMap A B)] [IsAdicHom (algebraMap A C)]
     (hc : Continuous (algebraMap B C)) :
     C ⊗[B] ContinuousKaehlerDifferential A B →ₗ[C] ContinuousKaehlerDifferential A C :=
   map (RingHom.id A) (by ext a; exact (IsScalarTower.algebraMap_apply A B C a).symm) hc
 
-/-- `mapBaseChange` is the scalar-extended change-of-rings map along `id_A` and `B → C`. -/
+/-- {name}`mapBaseChange` is the scalar-extended change-of-rings map along $`id_A` and $`B \to C`.
+-/
 theorem mapBaseChange_eq_map [IsAdicHom (algebraMap A B)] [IsAdicHom (algebraMap A C)]
     (hc : Continuous (algebraMap B C)) :
     mapBaseChange A B C hc =
       map (RingHom.id A) (by ext a; exact (IsScalarTower.algebraMap_apply A B C a).symm) hc :=
   (rfl)
 
-/-- Evaluating `mapBaseChange` on a pure tensor `c ⊗ₜ ω`. -/
+/-- Evaluating {name}`mapBaseChange` on a pure tensor {lean}`c ⊗ₜ[B] ω`. -/
 @[simp] theorem mapBaseChange_tmul [IsAdicHom (algebraMap A B)] [IsAdicHom (algebraMap A C)]
     (hc : Continuous (algebraMap B C)) (c : C) (ω : ContinuousKaehlerDifferential A B) :
     mapBaseChange A B C hc (c ⊗ₜ[B] ω) =
@@ -316,14 +333,15 @@ theorem mapBaseChange_eq_map [IsAdicHom (algebraMap A B)] [IsAdicHom (algebraMap
         (by ext a; exact (IsScalarTower.algebraMap_apply A B C a).symm) hc ω :=
   map_tmul _ _ hc c ω
 
-/-- Evaluating `mapBaseChange` on `c ⊗ₜ d b` yields `c • d (algebraMap B C b)`. -/
+/-- Evaluating {name}`mapBaseChange` on $`c \otimes d(b)` yields
+$`c \cdot d(\operatorname{algebraMap}_{B \to C}(b))`. -/
 theorem mapBaseChange_tmul_D [IsAdicHom (algebraMap A B)] [IsAdicHom (algebraMap A C)]
     (hc : Continuous (algebraMap B C)) (c : C) (b : B) :
     mapBaseChange A B C hc (c ⊗ₜ[B] D A B b) = c • D A C (algebraMap B C b) := by
   rw [mapBaseChange_tmul, mapSemilinear_D]
 
-/-- The composite `C ⊗[B] Ωᶜ[B⁄A] → Ωᶜ[C⁄A] → Ωᶜ[C⁄B]` is zero on every class, without any
-noetherian or finite-type hypotheses. -/
+/-- The composite $`C \otimes_B \Omega^{c}[B/A] \to \Omega^{c}[C/A] \to \Omega^{c}[C/B]` is zero on
+every class, without any noetherian or finite-type hypotheses. -/
 @[simp] theorem mapTower_mapBaseChange [IsAdicHom (algebraMap A B)] [IsAdicHom (algebraMap B C)]
     [IsAdicHom (algebraMap A C)] (hc : Continuous (algebraMap B C))
     (z : C ⊗[B] ContinuousKaehlerDifferential A B) :

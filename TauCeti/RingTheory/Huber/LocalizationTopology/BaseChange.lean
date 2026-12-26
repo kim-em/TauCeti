@@ -7,81 +7,97 @@ module
 
 public import TauCeti.RingTheory.Huber.LocalizationTopology.Pair
 public import TauCeti.RingTheory.Huber.LocalizationTopology.Restriction
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Base change of rational localisations along a ring homomorphism
 
-Let `f : A → B` be a continuous homomorphism of topological rings with pairs of definition `P` and
-`P'`, let `(T, s)` present a rational localisation `A⟨T/s⟩` of `A`, and let `(T', f(s))` present
-one of `B` whose numerators contain `f(T)`. The universal property of `A⟨T/s⟩` (Wedhorn,
-Proposition and Definition 5.51) extends `f` uniquely to a continuous ring homomorphism
+Let $`f : A \to B` be a continuous homomorphism of topological rings with pairs of definition $`P`
+and $`P'`, let $`(T, s)` present a rational localisation $`A\langle T/s\rangle` of $`A`, and let
+$`(T', f(s))` present one of $`B` whose numerators contain $`f(T)`. The universal property of
+$`A\langle T/s\rangle` (Wedhorn, Proposition and Definition 5.51) extends $`f` uniquely to a
+continuous ring homomorphism
 
-```text
+```
 A⟨T/s⟩ → B⟨T'/f(s)⟩
 ```
 
-compatible with the structure maps (`completionLocMap`). On the image of `A[1/s]` it is the map of
-localisations `A[1/s] → B[1/f(s)]`, so it carries `A⁺[T/s]` into `B⁺[T'/f(s)]` whenever `f` carries
-`A⁺` into `B⁺`. Passing to integral closures and closures, it carries the plus ring `A_U⁺` into
-`B_V⁺`, which makes it a morphism of rational localisation pairs (`completionLocPairMap`).
+compatible with the structure maps
+({forward (full := TauCeti.Huber.PairOfDefinition.completionLocMap)}`completionLocMap`). On the
+image of $`A[1/s]` it is the map of localisations $`A[1/s] \to B[1/f(s)]`, so it carries $`A^+[T/s]`
+into $`B^+[T'/f(s)]` whenever $`f` carries $`A^+` into $`B^+`. Passing to integral closures and
+closures, it carries the plus ring $`A_U^+` into $`B_V^+`, which makes it a morphism of rational
+localisation pairs
+({forward (full := TauCeti.Huber.PairOfDefinition.completionLocPairMap)}`completionLocPairMap`).
 
-The target is localised at any `s'` together with a proof of `f(s) = s'`, rather than at the term
-`f(s)` itself. The identity and composition laws then hold as stated, without needing
-`id(s)` or `(g ∘ f)(s)` to reduce definitionally to `s` or `g(f(s))`.
+The target is localised at any $`s'` together with a proof of $`f(s) = s'`, rather than at the term
+$`f(s)` itself. The identity and composition laws then hold as stated, without needing
+$`\operatorname{id}(s)` or $`(g \circ f)(s)` to reduce definitionally to $`s` or $`g(f(s))`.
 
-For `T'` with underlying set `f(T)`, the rational subset `R(T'/f(s))` of `Spa(B, B⁺)` is the
-preimage of `R(T/s) ⊆ Spa(A, A⁺)` (Wedhorn, Lemma 7.46(3)), so this is the map between the
-coordinate rings of a rational open and of its preimage. Over a Huber base it preserves topological
-finite type: `TauCeti.Huber.PairOfDefinition.isTopologicallyFiniteType_completionLocPairMap` in
-`TauCeti.RingTheory.Huber.LocalizationTopology.FiniteType`.
+For $`T'` with underlying set $`f(T)`, the rational subset $`R(T'/f(s))` of
+$`\operatorname{Spa}(B, B^+)` is the preimage of $`R(T/s) \subseteq \operatorname{Spa}(A, A^+)`
+(Wedhorn, Lemma 7.46(3)), so this is the map between the coordinate rings of a rational open and of
+its preimage. Over a Huber base it preserves topological finite type:
+{name (scope := "TauCeti.RingTheory.Huber.LocalizationTopology.FiniteType")}`TauCeti.Huber.PairOfDefinition.isTopologicallyFiniteType_completionLocPairMap`
+in {module -checked}`TauCeti.RingTheory.Huber.LocalizationTopology.FiniteType`.
 
-For the concrete localisations `Localization.Away s` of presentations, the universal property
-here also underlies `TauCeti.Huber.PairOfDefinition.Presentation.mapHom`, the same map as a
-morphism of complete separated topological rings, used for the structure presheaf. Here the
-localisations `S` and `S'` are arbitrary, as for
-`TauCeti.Huber.PairOfDefinition.rationalLocalizationPair`, and the map carries the plus rings.
+For the concrete localisations {name}`Localization.Away` $`s` of presentations,
+the universal property here also underlies
+{name (scope := "TauCeti.AlgebraicGeometry.AdicSpace.Spa.StructurePresheaf.BaseChange")}`TauCeti.Huber.PairOfDefinition.Presentation.mapHom`,
+the same map as a morphism of complete separated topological rings, used for the structure presheaf.
+Here the localisations $`S` and $`S'` are arbitrary, as for
+{name}`TauCeti.Huber.PairOfDefinition.rationalLocalizationPair`, and the map carries the plus rings.
 
-Along the completion map `A → Â` the base change is an isomorphism of topological rings
-`A⟨T/s⟩ ≃+* Â⟨T'/s⟩` when the numerators `T'` of `Â` are exactly the images of those of `A`: the
-universal property of `Â⟨T'/s⟩` extends the structure map `A → A⟨T/s⟩`, continued across `Â`, to a
-continuous inverse. So a rational localisation of `A` depends only on the completion of `A`.
+Along the completion map {forward_lean}`A → Â` the base change is an isomorphism of topological
+rings $`A\langle T/s\rangle \simeq_{+*} \hat{A}\langle T'/s\rangle` when the numerators $`T'` of
+{forward_lean}`Â` are exactly the images of those of $`A`: the universal property of
+$`\hat{A}\langle T'/s\rangle` extends the structure map $`A \to A\langle T/s\rangle`, continued
+across {forward_lean}`Â`, to a continuous inverse. So a rational localisation of $`A` depends only
+on the completion of $`A`.
 
 ## Main definitions
 
-* `TauCeti.Huber.PairOfDefinition.completionLocMap`: the base change `A⟨T/s⟩ →+* B⟨T'/f(s)⟩`.
-* `TauCeti.Huber.PairOfDefinition.completionLocPairMap`: the base change as a morphism of rational
-  localisation pairs `(A⟨T/s⟩, A_U⁺) → (B⟨T'/f(s)⟩, B_V⁺)`.
-* `TauCeti.Huber.PairOfDefinition.completionLocCompletionEquiv`: the isomorphism
-  `A⟨T/s⟩ ≃+* Â⟨T'/s⟩` given by the base change along the completion map, continuous in both
-  directions.
+* {forward}`TauCeti.Huber.PairOfDefinition.completionLocMap`: the base change
+  a ring homomorphism $`A\langle T/s\rangle \to B\langle T'/f(s)\rangle`.
+* {forward}`TauCeti.Huber.PairOfDefinition.completionLocPairMap`: the base change as a morphism of
+  rational localisation pairs $`(A\langle T/s\rangle, A_U^+) \to (B\langle T'/f(s)\rangle, B_V^+)`.
+* {forward}`TauCeti.Huber.PairOfDefinition.completionLocCompletionEquiv`: the isomorphism
+  $`A\langle T/s\rangle \simeq_{+*} \hat{A}\langle T'/s\rangle` given by the base change along the
+  completion map, continuous in both directions.
 
 ## Main results
 
-* `TauCeti.Huber.PairOfDefinition.existsUnique_continuous_ringHom_comp_toCompletionLoc_eq`: the
-  universal property of `A⟨T/s⟩` applied to `A → B → B⟨T'/f(s)⟩`.
-* `TauCeti.Huber.PairOfDefinition.completionLocMap_comp_toCompletionLoc` and
-  `TauCeti.Huber.PairOfDefinition.eq_completionLocMap`: the base change is compatible with the
-  structure maps, and continuity and this compatibility determine it.
-* `TauCeti.Huber.PairOfDefinition.completionLocMap_coe`: on the image of `A[1/s]` it is the map of
-  localisations.
-* `TauCeti.Huber.PairOfDefinition.isOpen_map_completionLocMap`: if `f` carries open ideals to ideals
-  generating open ideals, so does the base change, so that preimages of rational subsets under the
-  induced map of adic spectra are rational.
-* `TauCeti.Huber.PairOfDefinition.completionLocPairMap_comp_toCompletionLocHom`: the morphism of
-  pairs is compatible with the structure morphisms.
-* `existsUnique_continuous_ringHom_comp_toCompletionLoc_eq_extensionHom` (in
-  `TauCeti.Huber.PairOfDefinition`): the extension `Â → A⟨T/s⟩` of the structure map extends
-  uniquely and continuously to `Â⟨T'/s⟩ → A⟨T/s⟩` when the numerators of `Â` come from those of
-  `A`.
-* `TauCeti.Huber.PairOfDefinition.completionLocMap_id`,
-  `TauCeti.Huber.PairOfDefinition.completionLocMap_comp_completionLocMap` and their analogues
-  `completionLocPairMap_id`, `completionLocPairMap_comp_completionLocPairMap` for morphisms of
-  pairs: the base change is functorial.
+* {forward}`TauCeti.Huber.PairOfDefinition.existsUnique_continuous_ringHom_comp_toCompletionLoc_eq`:
+  the universal property of $`A\langle T/s\rangle` applied to
+  $`A \to B \to B\langle T'/f(s)\rangle`.
+* {forward}`TauCeti.Huber.PairOfDefinition.completionLocMap_comp_toCompletionLoc` and
+  {forward}`TauCeti.Huber.PairOfDefinition.eq_completionLocMap`: the base change is compatible with
+  the structure maps, and continuity and this compatibility determine it.
+* {forward}`TauCeti.Huber.PairOfDefinition.completionLocMap_coe`: on the image of $`A[1/s]` it is
+  the map of localisations.
+* {forward}`TauCeti.Huber.PairOfDefinition.isOpen_map_completionLocMap`: if $`f` carries open ideals
+  to ideals generating open ideals, so does the base change, so that preimages of rational subsets
+  under the induced map of adic spectra are rational.
+* {forward}`TauCeti.Huber.PairOfDefinition.completionLocPairMap_comp_toCompletionLocHom`: the
+  morphism of pairs is compatible with the structure morphisms.
+* {forward (full := TauCeti.Huber.PairOfDefinition.existsUnique_continuous_ringHom_comp_toCompletionLoc_eq_extensionHom)}`existsUnique_continuous_ringHom_comp_toCompletionLoc_eq_extensionHom`
+  (in {name}`TauCeti.Huber.PairOfDefinition`): the extension $`\hat{A} \to A\langle T/s\rangle` of
+  the structure map extends uniquely and continuously to
+  $`\hat{A}\langle T'/s\rangle \to A\langle T/s\rangle` when the numerators of {forward_lean}`Â`
+  come from those of $`A`.
+* {forward}`TauCeti.Huber.PairOfDefinition.completionLocMap_id`,
+  {forward}`TauCeti.Huber.PairOfDefinition.completionLocMap_comp_completionLocMap` and their
+  analogues
+  {forward (full := TauCeti.Huber.PairOfDefinition.completionLocPairMap_id)}`completionLocPairMap_id`,
+  {forward (full := TauCeti.Huber.PairOfDefinition.completionLocPairMap_comp_completionLocPairMap)}`completionLocPairMap_comp_completionLocPairMap`
+  for morphisms of pairs: the base change is functorial.
 
 ## References
 
-* [T. Wedhorn, *Adic Spaces*][wedhorn_adic] (arXiv:1910.05934v1), Proposition and Definition 5.51,
-  Lemma 7.46 and §8.1.
+* {cite "wedhorn_adic"}[T. Wedhorn, _Adic Spaces_] (arXiv:1910.05934v1), Proposition and Definition
+  5.51, Lemma 7.46 and §8.1.
 -/
 
 public section
@@ -104,10 +120,12 @@ variable (P : PairOfDefinition A) (T : Finset A) (s : A) (S : Type*) [CommRing S
   (hden' : HasDenominatorPower P' T' s' S') (hs : f s = s') (hT : ∀ t ∈ T, f t ∈ T')
 
 include hf hs hT in
-/-- **The universal property of `A⟨T/s⟩` applied to `A → B → B⟨T'/f(s)⟩`**: exactly one continuous
-ring homomorphism `A⟨T/s⟩ → B⟨T'/f(s)⟩` carries the structure map of `A` to that of `B` after `f`.
-Beyond continuity of `f` at `0`, only `f(T) ⊆ T'` is assumed: `f(s)` is a unit of `B⟨T'/f(s)⟩`, and
-each `f(t)/f(s)`, for `t ∈ T`, is power-bounded there because `f(t)` is a numerator. -/
+/-- *The universal property of $`A\langle T/s\rangle` applied to
+$`A \to B \to B\langle T'/f(s)\rangle`*: exactly one continuous ring homomorphism
+$`A\langle T/s\rangle \to B\langle T'/f(s)\rangle` carries the structure map of {lean}`A` to that of
+{lean}`B` after {lean}`f`. Beyond continuity of {lean}`f` at $`0`, only $`f(T) \subseteq T'` is
+assumed: $`f(s)` is a unit of $`B\langle T'/f(s)\rangle`, and each $`f(t)/f(s)`, for $`t \in T`, is
+power-bounded there because $`f(t)` is a numerator. -/
 theorem existsUnique_continuous_ringHom_comp_toCompletionLoc_eq :
     letI := locUniformSpace P T s S hden
     letI := isUniformAddGroup_locUniformSpace P T s S hden
@@ -134,11 +152,13 @@ theorem existsUnique_continuous_ringHom_comp_toCompletionLoc_eq :
       ((mul_one (f t)).symm ▸ hT t ht)
 
 include hf hs hT in
-/-- **The base change `A⟨T/s⟩ → B⟨T'/f(s)⟩` of `f`**: the unique continuous ring homomorphism
-carrying the structure map of `A` to that of `B` after `f`.
+/-- *The base change $`A\langle T/s\rangle \to B\langle T'/f(s)\rangle` of {lean}`f`*: the unique
+continuous ring homomorphism carrying the structure map of {lean}`A` to that of {lean}`B` after
+{lean}`f`.
 
-Its two defining properties are `continuous_completionLocMap` and
-`completionLocMap_comp_toCompletionLoc`, and `eq_completionLocMap` says they determine it. -/
+Its two defining properties are {forward}`continuous_completionLocMap` and
+{forward}`completionLocMap_comp_toCompletionLoc`, and {forward}`eq_completionLocMap` says they
+determine it. -/
 noncomputable def completionLocMap :
     letI := locUniformSpace P T s S hden
     letI := isUniformAddGroup_locUniformSpace P T s S hden
@@ -162,8 +182,8 @@ theorem continuous_completionLocMap :
   (existsUnique_continuous_ringHom_comp_toCompletionLoc_eq P T s S hden P' f hf T' s' S' hden'
     hs hT).choose_spec.1.1
 
-/-- **The base change is compatible with the structure maps**: `A → A⟨T/s⟩` followed by it is
-`A → B → B⟨T'/f(s)⟩`. -/
+/-- *The base change is compatible with the structure maps*: $`A \to A\langle T/s\rangle` followed
+by it is $`A \to B \to B\langle T'/f(s)\rangle`. -/
 @[simp]
 theorem completionLocMap_comp_toCompletionLoc :
     letI := locUniformSpace P T s S hden
@@ -178,9 +198,9 @@ theorem completionLocMap_comp_toCompletionLoc :
   (existsUnique_continuous_ringHom_comp_toCompletionLoc_eq P T s S hden P' f hf T' s' S' hden'
     hs hT).choose_spec.1.2
 
-/-- **The two properties determine the base change**: a continuous ring homomorphism
-`A⟨T/s⟩ → B⟨T'/f(s)⟩` carrying the structure map of `A` to that of `B` after `f` is
-`completionLocMap`. -/
+/-- *The two properties determine the base change*: a continuous ring homomorphism
+$`A\langle T/s\rangle \to B\langle T'/f(s)\rangle` carrying the structure map of {lean}`A` to that
+of {lean}`B` after {lean}`f` is {name}`completionLocMap`. -/
 theorem eq_completionLocMap :
     letI := locUniformSpace P T s S hden
     letI := isUniformAddGroup_locUniformSpace P T s S hden
@@ -201,9 +221,9 @@ theorem eq_completionLocMap :
     (existsUnique_continuous_ringHom_comp_toCompletionLoc_eq P T s S hden P' f hf T' s' S' hden'
       hs hT).choose_spec.2 g ⟨hgc, hge⟩
 
-/-- **On the image of `A[1/s]`, the base change is the map of localisations**
-`A[1/s] → B[1/f(s)]` induced by `f`, which sends `a/s` to `f(a)/f(s)`
-(`RingHom.awayMap_divBy`). -/
+/-- *On the image of $`A[1/s]`, the base change is the map of localisations*
+$`A[1/s] \to B[1/f(s)]` induced by {lean}`f`, which sends $`a/s` to $`f(a)/f(s)`
+({name}`RingHom.awayMap_divBy`). -/
 @[simp]
 theorem completionLocMap_coe (x : S) :
     letI := locUniformSpace P T s S hden
@@ -235,11 +255,12 @@ theorem completionLocMap_coe (x : S) :
         (completionLocMap_comp_toCompletionLoc P T s S hden P' f hf T' s' S' hden' hs hT) a
   exact RingHom.congr_fun h x
 
-/-- **The base change carries open ideals to ideals generating open ideals** as soon as `f` does.
-An open ideal `J` of `A⟨T/s⟩` contains the image of the open ideal `J ∩ A` of `A`, so the ideal
-generated by its image in `B⟨T'/f(s)⟩` contains the image of `f(J ∩ A) · B`, which is open
-(`TauCeti.Huber.PairOfDefinition.isOpen_map_toCompletionLoc`). Under this condition preimages of
-rational subsets under the induced map of adic spectra are rational. -/
+/-- *The base change carries open ideals to ideals generating open ideals* as soon as {lean}`f`
+does. An open ideal {lean}`J` of $`A\langle T/s\rangle` contains the image of the open ideal
+$`J \cap A` of {lean}`A`, so the ideal generated by its image in $`B\langle T'/f(s)\rangle` contains
+the image of $`f(J \cap A) \cdot B`, which is open
+({name}`TauCeti.Huber.PairOfDefinition.isOpen_map_toCompletionLoc`). Under this condition preimages
+of rational subsets under the induced map of adic spectra are rational. -/
 theorem isOpen_map_completionLocMap
     (hopen : ∀ ⦃J : Ideal A⦄, IsOpen (J : Set A) → IsOpen (J.map f : Set B)) :
     letI := locUniformSpace P T s S hden
@@ -275,10 +296,10 @@ theorem isOpen_map_completionLocMap
 
 variable {Aplus : Subring A} {Bplus : Subring B}
 
-/-- The base change carries the plus ring `A_U⁺` of `A⟨T/s⟩` built from `A⁺` into the plus ring
-`B_V⁺` of `B⟨T'/f(s)⟩` built from `B⁺`, as soon as `f` carries `A⁺` into `B⁺`. The preimage of
-`B_V⁺` is a closed subring, so it suffices that it contain the image of the integral closure of
-`A⁺[T/s]`. -/
+/-- The base change carries the plus ring $`A_U^+` of $`A\langle T/s\rangle` built from $`A^+` into
+the plus ring $`B_V^+` of $`B\langle T'/f(s)\rangle` built from $`B^+`, as soon as {lean}`f` carries
+$`A^+` into $`B^+`. The preimage of $`B_V^+` is a closed subring, so it suffices that it contain the
+image of the integral closure of $`A^+[T/s]`. -/
 private theorem completionLocMap_mem_completedPlusSubring (hplus : ∀ a ∈ Aplus, f a ∈ Bplus) :
     letI := locUniformSpace P T s S hden
     letI := isUniformAddGroup_locUniformSpace P T s S hden
@@ -315,7 +336,7 @@ section Functoriality
 variable (P : PairOfDefinition A) (T : Finset A) (s : A) (S : Type*) [CommRing S] [Algebra A S]
   [IsLocalization.Away s S] (hden : HasDenominatorPower P T s S)
 
-/-- **The base change of the identity is the identity.** -/
+/-- *The base change of the identity is the identity.* -/
 @[simp]
 theorem completionLocMap_id :
     letI := locUniformSpace P T s S hden
@@ -337,7 +358,7 @@ variable {C : Type*} [CommRing C] [TopologicalSpace C] [IsTopologicalRing C]
   (S'' : Type*) [CommRing S''] [Algebra C S''] [IsLocalization.Away s'' S'']
   (hden'' : HasDenominatorPower P'' T'' s'' S'') (hs' : g s' = s'') (hT' : ∀ t ∈ T', g t ∈ T'')
 
-/-- **The base change of a composite is the composite of the base changes.** -/
+/-- *The base change of a composite is the composite of the base changes.* -/
 @[simp]
 theorem completionLocMap_comp_completionLocMap :
     letI := locUniformSpace P T s S hden
@@ -384,10 +405,10 @@ variable [IsHuberRing A] [IsHuberRing B]
   [IsLocalization.Away s' S'] (hden' : HasDenominatorPower P' T' s' S')
   (hs : f.toRingHom s = s') (hT : ∀ t ∈ T, f.toRingHom t ∈ T')
 
-/-- **The base change as a morphism of Huber pairs**
-`(A⟨T/s⟩, A_U⁺) → (B⟨T'/f(s)⟩, B_V⁺)`, between the rational localisation pairs of `(A, A⁺)` and of
-`(B, B⁺)`, for a morphism of Huber pairs `f : (A, A⁺) → (B, B⁺)`. Its underlying ring
-homomorphism is `completionLocMap`. -/
+/-- *The base change as a morphism of Huber pairs*
+$`(A\langle T/s\rangle, A_U^+) \to (B\langle T'/f(s)\rangle, B_V^+)`, between the rational
+localisation pairs of $`(A, A^+)` and of $`(B, B^+)`, for a morphism of Huber pairs
+$`f : (A, A^+) \to (B, B^+)`. Its underlying ring homomorphism is {name}`completionLocMap`. -/
 noncomputable def completionLocPairMap :
     letI := locUniformSpace P T s S hden
     letI := isUniformAddGroup_locUniformSpace P T s S hden
@@ -416,7 +437,7 @@ noncomputable def completionLocPairMap :
       exact completionLocMap_mem_completedPlusSubring P T s S hden P' f.toRingHom
         f.continuous_toRingHom.continuousAt T' s' S' hden' hs hT f.map_mem_plus }
 
-/-- The underlying ring homomorphism of `completionLocPairMap` is `completionLocMap`. -/
+/-- The underlying ring homomorphism of {name}`completionLocPairMap` is {name}`completionLocMap`. -/
 @[simp]
 theorem toRingHom_completionLocPairMap :
     letI := locUniformSpace P T s S hden
@@ -432,9 +453,9 @@ theorem toRingHom_completionLocPairMap :
         T' s' S' hden' hs hT :=
   (rfl)
 
-/-- **`completionLocPairMap` is compatible with the structure morphisms**: the structure morphism
-`(A, A⁺) → (A⟨T/s⟩, A_U⁺)` followed by it is `f` followed by the structure morphism
-`(B, B⁺) → (B⟨T'/f(s)⟩, B_V⁺)`. -/
+/-- *{name}`completionLocPairMap` is compatible with the structure morphisms*: the structure
+morphism $`(A, A^+) \to (A\langle T/s\rangle, A_U^+)` followed by it is {lean}`f` followed by the
+structure morphism $`(B, B^+) \to (B\langle T'/f(s)\rangle, B_V^+)`. -/
 @[simp]
 theorem completionLocPairMap_comp_toCompletionLocHom :
     letI := locUniformSpace P T s S hden
@@ -462,7 +483,7 @@ theorem completionLocPairMap_comp_toCompletionLocHom :
   exact completionLocMap_comp_toCompletionLoc P T s S hden P' f.toRingHom
     f.continuous_toRingHom.continuousAt T' s' S' hden' hs hT
 
-/-- **The base change of the identity morphism of Huber pairs is the identity.** -/
+/-- *The base change of the identity morphism of Huber pairs is the identity.* -/
 @[simp]
 theorem completionLocPairMap_id :
     letI := locUniformSpace P T s S hden
@@ -489,8 +510,8 @@ variable {C : Type*} [CommRing C] [TopologicalSpace C] [IsTopologicalRing C] [Is
   [IsLocalization.Away s'' S''] (hden'' : HasDenominatorPower P'' T'' s'' S'')
   (hs' : g.toRingHom s' = s'') (hT' : ∀ t ∈ T', g.toRingHom t ∈ T'')
 
-/-- **The base change of a composite morphism of Huber pairs is the composite of the base
-changes.** -/
+/-- *The base change of a composite morphism of Huber pairs is the composite of the base
+changes.* -/
 @[simp]
 theorem completionLocPairMap_comp_completionLocPairMap :
     letI := locUniformSpace P T s S hden
@@ -554,11 +575,12 @@ variable {A : Type*} [CommRing A] [UniformSpace A] [IsUniformAddGroup A] [IsTopo
   (hden' : HasDenominatorPower P' T' s' S') (hs : (s : Completion A) = s')
 
 include hs in
-/-- **Descent of `Â⟨T'/s⟩` to `A⟨T/s⟩`.** Let `Â` be the completion of `A`, and let the
-numerators `T'` of a rational localisation of `Â` be images of numerators in `T`. The extension
-`Â → A⟨T/s⟩` of the structure map of `A⟨T/s⟩` extends in exactly one continuous way along the
-structure map `Â → Â⟨T'/s⟩`. The pairs of definition `P` of `A` and `P'` of `Â` are
-arbitrary. -/
+/-- *Descent of $`\hat{A}\langle T'/s\rangle` to $`A\langle T/s\rangle`.* Let {forward_lean}`Â` be
+the completion of {lean}`A`, and let the numerators {lean}`T'` of a rational localisation of
+{forward_lean}`Â` be images of numerators in {lean}`T`. The extension
+$`\hat{A} \to A\langle T/s\rangle` of the structure map of $`A\langle T/s\rangle` extends in exactly
+one continuous way along the structure map $`\hat{A} \to \hat{A}\langle T'/s\rangle`. The pairs of
+definition {lean}`P` of {lean}`A` and {lean}`P'` of {forward_lean}`Â` are arbitrary. -/
 theorem existsUnique_continuous_ringHom_comp_toCompletionLoc_eq_extensionHom
     (hT' : ∀ t ∈ T', ∃ t₀ ∈ T, (t₀ : Completion A) = t) :
     letI := locUniformSpace P T s S hden
@@ -592,8 +614,8 @@ theorem existsUnique_continuous_ringHom_comp_toCompletionLoc_eq_extensionHom
   exact isPowerBounded_toCompletionLoc_mul_unit_inv P T s S hden (mul_one s).symm hu
     ((mul_one t₀).symm ▸ ht₀)
 
-/-- The descent map `Â⟨T'/s⟩ → A⟨T/s⟩` of
-`existsUnique_continuous_ringHom_comp_toCompletionLoc_eq_extensionHom`. -/
+/-- The descent map $`\hat{A}\langle T'/s\rangle \to A\langle T/s\rangle` of
+{name}`existsUnique_continuous_ringHom_comp_toCompletionLoc_eq_extensionHom`. -/
 private noncomputable def completionLocDescent
     (hT' : ∀ t ∈ T', ∃ t₀ ∈ T, (t₀ : Completion A) = t) :
     letI := locUniformSpace P T s S hden
@@ -671,14 +693,17 @@ private theorem completionLocMap_comp_completionLocDescent :
   simp only [RingHom.coe_comp, Function.comp_apply] at h₁ h₂ ⊢
   exact (congrArg _ (h₂.trans (Completion.extensionHom_coe _ _ a))).trans h₁
 
-/-- **The completion identifies rational localisations: `A⟨T/s⟩ ≃+* Â⟨T'/s⟩`.** Let `A` be a
-topological ring with its uniform structure and `Â` its completion. If the numerators `T'` of a
-rational localisation of `Â` are exactly the images of the numerators `T` of `A`, the base change
-`A⟨T/s⟩ → Â⟨T'/s⟩` of the completion map (`completionLocMap`) is a ring isomorphism. It is a
-homeomorphism (`continuous_completionLocCompletionEquiv`,
-`continuous_completionLocCompletionEquiv_symm`), and its inverse extends the structure map of
-`A⟨T/s⟩` across `Â` (`completionLocCompletionEquiv_symm_comp_toCompletionLoc`). The pairs of
-definition `P` of `A` and `P'` of `Â` are arbitrary. -/
+/-- *The completion identifies rational localisations:
+$`A\langle T/s\rangle \simeq_{+*} \hat{A}\langle T'/s\rangle`.* Let {lean}`A` be a topological ring
+with its uniform structure and {forward_lean}`Â` its completion. If the numerators {lean}`T'` of a
+rational localisation of {forward_lean}`Â` are exactly the images of the numerators {lean}`T` of
+{lean}`A`, the base change $`A\langle T/s\rangle \to \hat{A}\langle T'/s\rangle` of the completion
+map ({name}`completionLocMap`) is a ring isomorphism. It is a homeomorphism
+({forward}`continuous_completionLocCompletionEquiv`,
+{forward}`continuous_completionLocCompletionEquiv_symm`), and its inverse extends the structure map
+of $`A\langle T/s\rangle` across {forward_lean}`Â`
+({forward}`completionLocCompletionEquiv_symm_comp_toCompletionLoc`). The pairs of definition
+{lean}`P` of {lean}`A` and {lean}`P'` of {forward_lean}`Â` are arbitrary. -/
 noncomputable def completionLocCompletionEquiv :
     letI := locUniformSpace P T s S hden
     letI := isUniformAddGroup_locUniformSpace P T s S hden
@@ -699,7 +724,8 @@ noncomputable def completionLocCompletionEquiv :
     (completionLocMap_comp_completionLocDescent P T s S hden P' T' s' S' hden' hs hT hT')
     (completionLocDescent_comp_completionLocMap P T s S hden P' T' s' S' hden' hs hT hT')
 
-/-- The isomorphism `A⟨T/s⟩ ≃+* Â⟨T'/s⟩` is the base change of the completion map. -/
+/-- The isomorphism $`A\langle T/s\rangle \simeq_{+*} \hat{A}\langle T'/s\rangle` is the base change
+of the completion map. -/
 @[simp]
 theorem completionLocCompletionEquiv_apply :
     letI := locUniformSpace P T s S hden
@@ -713,7 +739,7 @@ theorem completionLocCompletionEquiv_apply :
         Completion.continuous_coeRingHom.continuousAt T' s' S' hden' hs hT x :=
   fun _ ↦ (rfl)
 
-/-- The isomorphism `A⟨T/s⟩ ≃+* Â⟨T'/s⟩` is continuous. -/
+/-- The isomorphism $`A\langle T/s\rangle \simeq_{+*} \hat{A}\langle T'/s\rangle` is continuous. -/
 theorem continuous_completionLocCompletionEquiv :
     letI := locUniformSpace P T s S hden
     letI := isUniformAddGroup_locUniformSpace P T s S hden
@@ -724,7 +750,8 @@ theorem continuous_completionLocCompletionEquiv :
     Continuous (completionLocCompletionEquiv P T s S hden P' T' s' S' hden' hs hT hT') :=
   continuous_completionLocMap ..
 
-/-- The inverse of the isomorphism `A⟨T/s⟩ ≃+* Â⟨T'/s⟩` is continuous. -/
+/-- The inverse of the isomorphism $`A\langle T/s\rangle \simeq_{+*} \hat{A}\langle T'/s\rangle` is
+continuous. -/
 theorem continuous_completionLocCompletionEquiv_symm :
     letI := locUniformSpace P T s S hden
     letI := isUniformAddGroup_locUniformSpace P T s S hden
@@ -736,8 +763,9 @@ theorem continuous_completionLocCompletionEquiv_symm :
   (existsUnique_continuous_ringHom_comp_toCompletionLoc_eq_extensionHom P T s S hden P' T' s' S'
     hden' hs hT').choose_spec.1.1
 
-/-- The inverse of the isomorphism `A⟨T/s⟩ ≃+* Â⟨T'/s⟩` carries the structure map of `Â⟨T'/s⟩`
-to the extension across `Â` of the structure map of `A⟨T/s⟩`. -/
+/-- The inverse of the isomorphism $`A\langle T/s\rangle \simeq_{+*} \hat{A}\langle T'/s\rangle`
+carries the structure map of $`\hat{A}\langle T'/s\rangle` to the extension across {forward_lean}`Â`
+of the structure map of $`A\langle T/s\rangle`. -/
 @[simp]
 theorem completionLocCompletionEquiv_symm_comp_toCompletionLoc :
     letI := locUniformSpace P T s S hden
@@ -752,10 +780,11 @@ theorem completionLocCompletionEquiv_symm_comp_toCompletionLoc :
   (existsUnique_continuous_ringHom_comp_toCompletionLoc_eq_extensionHom P T s S hden P' T' s' S'
     hden' hs hT').choose_spec.1.2
 
-/-- **The inverse of `A⟨T/s⟩ ≃+* Â⟨T'/s⟩` on the image of `Â`**: it sends the image of `a ∈ Â` to
-the extension across `Â` of the structure map of `A⟨T/s⟩`, evaluated at `a`. This is the pointwise
-form of `completionLocCompletionEquiv_symm_comp_toCompletionLoc`, stated through `algebraMap`
-since `simp` rewrites `toCompletionLoc` that way (`toCompletionLoc_apply`). -/
+/-- *The inverse of $`A\langle T/s\rangle \simeq_{+*} \hat{A}\langle T'/s\rangle` on the image of
+{forward_lean}`Â`*: it sends the image of $`a \in \hat{A}` to the extension across {forward_lean}`Â`
+of the structure map of $`A\langle T/s\rangle`, evaluated at {lean}`a`. This is the pointwise form
+of {name}`completionLocCompletionEquiv_symm_comp_toCompletionLoc`, stated through {name}`algebraMap`
+since {tactic}`simp` rewrites {name}`toCompletionLoc` that way ({name}`toCompletionLoc_apply`). -/
 @[simp]
 theorem completionLocCompletionEquiv_symm_algebraMap (a : Completion A) :
     letI := locUniformSpace P T s S hden

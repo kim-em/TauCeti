@@ -12,6 +12,8 @@ import Mathlib.RingTheory.SimpleModule.InjectiveProjective
 import Mathlib.RingTheory.SimpleModule.WedderburnArtin
 import TauCeti.Algebra.Category.GradedModuleCat.Concentrated
 
+set_option doc.verso true
+
 /-!
 # Canonical right Koszul syzygies and their diagonal Ext groups
 
@@ -23,7 +25,7 @@ uniquely, including in degree zero.
 
 Adapted from an earlier unpublished formalization by The Tau Ceti contributors.
 For the role of the linear resolution in the comparison with the quadratic dual, see
-Beilinson, Ginzburg and Soergel, *Koszul duality patterns in representation theory*,
+Beilinson, Ginzburg and Soergel, _Koszul duality patterns in representation theory_,
 Theorem 2.10.1. We work with right modules.
 -/
 
@@ -41,13 +43,13 @@ variable {k : Type v} {A : Type u} [CommRing k] [Ring A] [Algebra k A]
 local notation "C" => GradedModuleCat G.opposite.piece
 local notation "H" => G.rightAugmentationModule
 
-/-- The first `n` projective presentations and the generating weight of the last syzygy. -/
+/-- The first {lean}`n` projective presentations and the generating weight of the last syzygy. -/
 structure Stage (n : ℕ) where
   /-- The last syzygy, with the augmentation module itself in degree zero. -/
   obj : GradedModuleCat.{u} G.opposite.piece
   /-- The successive presentations starting from the augmentation module. -/
   chain : ProjectivePresentationChain C n H obj
-  /-- The syzygy is generated in degree `n`. -/
+  /-- The syzygy is generated in degree {lean}`n`. -/
   generated : obj.grading.IsGeneratedInDegree Aᵐᵒᵖ n
 
 variable (h : G.IsRightKoszul)
@@ -56,7 +58,7 @@ namespace Stage
 
 variable {n : ℕ} (T : Stage G n)
 
-/-- The component generating the `n`th syzygy, as a right module over degree zero. -/
+/-- The component generating the {lean}`n`th syzygy, as a right module over degree zero. -/
 abbrev generators := rightPiece G T.obj n
 
 /-- Induce from the generating weight of the syzygy. -/
@@ -67,7 +69,7 @@ abbrev cover := RightInduced.cover G T.obj n
 
 instance cover_epi : Epi (T.cover G) := epi_cover G _ _ T.generated
 
-/-- The induced presentation at every stage is short exact by generation in degree `n`. -/
+/-- The induced presentation at every stage is short exact by generation in degree {lean}`n`. -/
 theorem shortExact : (presentation G T.obj n).ShortExact :=
   shortExact_kernelι (T.cover G) ((GradedModuleCat.epi_iff_surjective _).1 inferInstance)
 
@@ -126,7 +128,8 @@ variable [HasExt.{w} (GradedModuleCat.{u} G.opposite.piece)]
 
 local notation "T" => tower G h
 
-/-- A target missing weight `n` computes Ext in degree `n + 1` by maps from the next syzygy. -/
+/-- A target missing weight {lean}`n` computes Ext in degree $`n + 1` by maps from the next syzygy.
+-/
 def syzygyEquivExt (n : ℕ) (Y : C) (hY : Y.grading.piece n = ⊥) :
     ((tower G h (n + 1)).obj ⟶ Y) ≃ₗ[k] Ext.{w} H Y (n + 1) :=
   haveI := induced_hom_subsingleton G h n Y hY

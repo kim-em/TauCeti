@@ -7,25 +7,36 @@ module
 
 public import Mathlib.Algebra.Polynomial.AlgebraMap
 public import TauCeti.RingTheory.Huber.BanachModule.SplitExact
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Symmetry and scalar extension for completed tensor products
 
-For a commutative topological ring `A` and topological `A`-modules `V`, `W`, this file equips
-`V ⊗̂_A W` (`TauCeti.Huber.BanachModule.CompletedTensor A V W`) with:
+For a commutative topological ring $`A` and topological $`A`-modules $`V`, $`W`, this file equips
+$`V \widehat{\otimes}_A W` ({name}`TauCeti.Huber.BanachModule.CompletedTensor` applied to $`A`,
+$`V`, $`W`) with:
 
-* symmetry `V ⊗̂_A W ≃L[A] W ⊗̂_A V` (`comm`), congruence (`congr`), and right unit
-  `M ⊗̂_A A ≃L[A] M` (`rid`);
-* functorial `S`-linear scalar extension `f ↦ 1_S ⊗̂ f : S ⊗̂_A M →L[S] S ⊗̂_A N` along a
-  commutative topological `A`-algebra `S` (`baseChange`, `baseChangeCongr`), preserving ring
-  operations, polynomial evaluation, retracts, and continuously split exact sequences
-  (`exact_baseChange_of_split`);
-* the algebraic-to-completed isomorphism `S ⊗[A] P ≃ₗ[S] S ⊗̂_A P` for a finite projective
-  `A`-module `P` (`finiteProjectiveBaseChangeEquiv`).
+* symmetry $`V \widehat{\otimes}_A W \simeq W \widehat{\otimes}_A V` (a continuous $`A`-linear
+  equivalence) ({name}`comm`), congruence ({name}`congr`), and right unit
+  $`M \widehat{\otimes}_A A \simeq M` (a continuous $`A`-linear equivalence)
+  ({forward (full := TauCeti.Huber.BanachModule.CompletedTensor.rid)}`rid`);
+* functorial $`S`-linear scalar extension $`f \mapsto 1_S \widehat{\otimes} f`, a continuous
+  $`S`-linear map from $`S \widehat{\otimes}_A M` to $`S \widehat{\otimes}_A N` along a commutative
+  topological $`A`-algebra $`S`
+  ({forward (full := TauCeti.Huber.BanachModule.CompletedTensor.baseChange)}`baseChange`,
+  {forward (full := TauCeti.Huber.BanachModule.CompletedTensor.baseChangeCongr)}`baseChangeCongr`),
+  preserving ring operations, polynomial evaluation, retracts, and continuously split exact
+  sequences
+  ({forward (full := TauCeti.Huber.BanachModule.CompletedTensor.exact_baseChange_of_split)}`exact_baseChange_of_split`);
+* the algebraic-to-completed isomorphism $`S \otimes_A P \simeq S \widehat{\otimes}_A P` (an
+  $`S`-linear equivalence) for a finite projective $`A`-module $`P`
+  ({forward (full := TauCeti.Huber.BanachModule.CompletedTensor.finiteProjectiveBaseChangeEquiv)}`finiteProjectiveBaseChangeEquiv`).
 
 ## References
 
-* K. S. Kedlaya and R. Liu, *Relative p-adic Hodge theory: Foundations*, Astérisque 371 (2015),
+* K. S. Kedlaya and R. Liu, _Relative p-adic Hodge theory: Foundations_, Astérisque 371 (2015),
   §2.1–2.2.
 -/
 
@@ -43,27 +54,29 @@ variable (A : Type*) [CommRing A] [TopologicalSpace A] [IsTopologicalRing A]
   (V : Type*) [AddCommGroup V] [Module A V] [TopologicalSpace V]
   (W : Type*) [AddCommGroup W] [Module A W] [TopologicalSpace W]
 
-/-- The continuous `A`-linear swap map `V ⊗̂_A W →L[A] W ⊗̂_A V`. -/
+/-- The continuous {lean}`A`-linear swap map from $`V \widehat{\otimes}_A W` to
+$`W \widehat{\otimes}_A V`. -/
 private noncomputable def commHom : (V ⊗̂[A] W) →L[A] (W ⊗̂[A] V) :=
   lift (tmul A W V).flip (((continuous_tmul A W V).comp continuous_swap).congr fun _ ↦ rfl)
 
 private theorem commHom_tmul (v : V) (w : W) :
     commHom A V W (tmul A V W v w) = tmul A W V w v := by simp [commHom]
 
-/-- **Symmetry of the completed tensor product**: `V ⊗̂_A W ≃L[A] W ⊗̂_A V`, sending `v ⊗ w` to
-`w ⊗ v` (`comm_tmul`). -/
+/-- *Symmetry of the completed tensor product*:
+$`V \widehat{\otimes}_A W \simeq W \widehat{\otimes}_A V` (a continuous $`A`-linear equivalence),
+sending $`v \otimes w` to $`w \otimes v` ({forward}`comm_tmul`). -/
 noncomputable def comm : (V ⊗̂[A] W) ≃L[A] (W ⊗̂[A] V) :=
   .ofContinuousLinearMap (commHom A V W) (commHom A W V)
     (ext fun _ _ ↦ by simp [commHom_tmul]) (ext fun _ _ ↦ by simp [commHom_tmul])
 
 variable {A V W}
 
-/-- `comm` swaps the factors of an elementary tensor. -/
+/-- {name}`comm` swaps the factors of an elementary tensor. -/
 @[simp]
 theorem comm_tmul (v : V) (w : W) : comm A V W (tmul A V W v w) = tmul A W V w v :=
   commHom_tmul A V W v w
 
-/-- `comm` extends `TensorProduct.comm` from the algebraic tensor product. -/
+/-- {name}`comm` extends {name}`TensorProduct.comm` from the algebraic tensor product. -/
 @[simp]
 theorem comm_toCompletion (x : V ⊗[A] W) :
     comm A V W (toCompletion A V W x) = toCompletion A W V (TensorProduct.comm A V W x) := by
@@ -71,11 +84,11 @@ theorem comm_toCompletion (x : V ⊗[A] W) :
   | tmul v w => simp
   | add x y hx hy => simp only [map_add, hx, hy]
 
-/-- The inverse of `comm` is `comm` with the factors swapped. -/
+/-- The inverse of {name}`comm` is {name}`comm` with the factors swapped. -/
 @[simp]
 theorem comm_symm : (comm A V W).symm = comm A W V := (rfl)
 
-/-- Applying `comm` twice is the identity. -/
+/-- Applying {name}`comm` twice is the identity. -/
 @[simp]
 theorem comm_comm (z : V ⊗̂[A] W) : comm A W V (comm A V W z) = z := (comm A V W).symm_apply_apply z
 
@@ -84,32 +97,34 @@ section Congr
 variable {V' : Type*} [AddCommGroup V'] [Module A V'] [TopologicalSpace V']
   {W' : Type*} [AddCommGroup W'] [Module A W'] [TopologicalSpace W']
 
-/-- `comm` intertwines `map f g` with `map g f`. -/
+/-- {name}`comm` intertwines {lean}`map f g` with {lean}`map g f`. -/
 theorem comm_map (f : V →L[A] V') (g : W →L[A] W') :
     (comm A V' W' : (V' ⊗̂[A] W') →L[A] (W' ⊗̂[A] V')).comp (map f g) =
       (map g f).comp (comm A V W : (V ⊗̂[A] W) →L[A] (W ⊗̂[A] V)) := ext fun _ _ ↦ by simp
 
-/-- Applying `comm` after `map f g` equals applying `map g f` after `comm`. -/
+/-- Applying {name}`comm` after {lean}`map f g` equals applying {lean}`map g f` after {name}`comm`.
+-/
 theorem comm_map_apply (f : V →L[A] V') (g : W →L[A] W') (z : V ⊗̂[A] W) :
     comm A V' W' (map f g z) = map g f (comm A V W z) := DFunLike.congr_fun (comm_map f g) z
 
-/-- **Congruence of completed tensor products** along continuous linear equivalences of the
+/-- *Congruence of completed tensor products* along continuous linear equivalences of the
 factors. -/
 noncomputable def congr (eV : V ≃L[A] V') (eW : W ≃L[A] W') : (V ⊗̂[A] W) ≃L[A] (V' ⊗̂[A] W') :=
   .ofContinuousLinearMap (map (eV : V →L[A] V') (eW : W →L[A] W'))
     (map (eV.symm : V' →L[A] V) (eW.symm : W' →L[A] W))
     (ext fun _ _ ↦ by simp) (ext fun _ _ ↦ by simp)
 
-/-- `congr eV eW` is `map eV eW`. -/
+/-- {lean}`congr eV eW` is {lean}`map (eV : V →L[A] V') (eW : W →L[A] W')`. -/
 theorem congr_apply (eV : V ≃L[A] V') (eW : W ≃L[A] W') (z : V ⊗̂[A] W) :
     congr eV eW z = map (eV : V →L[A] V') (eW : W →L[A] W') z := (rfl)
 
-/-- `congr eV eW` sends `v ⊗ w` to `eV v ⊗ eW w`. -/
+/-- {lean}`congr eV eW` sends $`v \otimes w` to
+$`\operatorname{eV}(v) \otimes \operatorname{eW}(w)`. -/
 @[simp]
 theorem congr_tmul (eV : V ≃L[A] V') (eW : W ≃L[A] W') (v : V) (w : W) :
     congr eV eW (tmul A V W v w) = tmul A V' W' (eV v) (eW w) := by simp [congr_apply]
 
-/-- The inverse of `congr eV eW` is `congr eV.symm eW.symm`. -/
+/-- The inverse of {lean}`congr eV eW` is {lean}`congr eV.symm eW.symm`. -/
 @[simp]
 theorem congr_symm (eV : V ≃L[A] V') (eW : W ≃L[A] W') :
     (congr eV eW).symm = congr eV.symm eW.symm := (rfl)
@@ -122,23 +137,25 @@ variable (A)
   (M : Type*) [AddCommGroup M] [Module A M] [UniformSpace M] [IsUniformAddGroup M]
   [NonarchimedeanAddGroup M] [ContinuousSMul A M] [CompleteSpace M] [T0Space M]
 
-/-- **The right unit isomorphism** `M ⊗̂_A A ≃L[A] M` of a complete Hausdorff nonarchimedean
-topological `A`-module `M` with continuous action: it sends `m ⊗ a` to `a • m` (`rid_tmul`), and
-its inverse sends `m` to `m ⊗ 1` (`rid_symm_apply`). -/
+/-- *The right unit isomorphism* $`M \widehat{\otimes}_A A \simeq M` (a continuous $`A`-linear
+equivalence) of a complete Hausdorff nonarchimedean topological {lean}`A`-module {lean}`M` with
+continuous action: it sends $`m \otimes a` to $`a \cdot m` ({forward}`rid_tmul`), and its inverse
+sends $`m` to $`m \otimes 1` ({forward}`rid_symm_apply`). -/
 noncomputable def rid : (M ⊗̂[A] A) ≃L[A] M := (comm A M A).trans (lid A M)
 
-/-- The right unit isomorphism is `comm` followed by `lid`. -/
+/-- The right unit isomorphism is {name}`comm` followed by {name}`lid`. -/
 theorem rid_eq_comm_trans_lid : rid A M = (comm A M A).trans (lid A M) := (rfl)
 
-/-- The right unit isomorphism sends `m ⊗ a` to `a • m`. -/
+/-- The right unit isomorphism sends $`m \otimes a` to $`a \cdot m`. -/
 @[simp]
 theorem rid_tmul (m : M) (a : A) : rid A M (tmul A M A m a) = a • m := by simp [rid]
 
-/-- The inverse of the right unit isomorphism sends `m` to `m ⊗ 1`. -/
+/-- The inverse of the right unit isomorphism sends {lean}`m` to $`m \otimes 1`. -/
 @[simp]
 theorem rid_symm_apply (m : M) : (rid A M).symm m = tmul A M A m 1 := by simp [rid]
 
-/-- The right unit isomorphism extends Mathlib's algebraic right unit map `M ⊗[A] A ≃ M`. -/
+/-- The right unit isomorphism extends Mathlib's algebraic right unit map
+$`M \otimes_{A} A \simeq M`. -/
 @[simp]
 theorem rid_toCompletion (x : M ⊗[A] A) :
     rid A M (toCompletion A M A x) = TensorProduct.rid A M x := by
@@ -159,17 +176,19 @@ variable {A : Type*} [CommRing A] [TopologicalSpace A] [IsTopologicalRing A]
   {P : Type*} [AddCommGroup P] [Module A P] [TopologicalSpace P]
 
 omit [IsTopologicalRing A] in
-/-- Two continuous `S`-linear maps out of `S ⊗̂_A M` into a Hausdorff `S`-module agree as soon as
-they agree on all unit elementary tensors `1 ⊗ m`. -/
+/-- Two continuous {lean}`S`-linear maps out of $`S \widehat{\otimes}_A M` into a Hausdorff
+{lean}`S`-module agree as soon as they agree on all unit elementary tensors $`1 \otimes m`. -/
 theorem ext_baseChange {E : Type*} [AddCommGroup E] [Module S E] [TopologicalSpace E] [T2Space E]
     {f g : (S ⊗̂[A] M) →L[S] E} (h : ∀ m, f (tmul A S M 1 m) = g (tmul A S M 1 m)) : f = g :=
   ext_left fun s m ↦ by
     have hs : tmul A S M s m = s • tmul A S M 1 m := by simp
     rw [hs, f.map_smul, g.map_smul, h m]
 
-/-- **Completed scalar extension of continuous linear maps.** Along a commutative topological
-`A`-algebra `S`, a continuous `A`-linear map `f : M →L[A] N` extends to the continuous `S`-linear
-map `1_S ⊗̂ f : S ⊗̂_A M →L[S] S ⊗̂_A N` sending `s ⊗ m` to `s ⊗ f m` (`baseChange_tmul`). -/
+/-- *Completed scalar extension of continuous linear maps.* Along a commutative topological
+{lean}`A`-algebra {lean}`S`, a continuous {lean}`A`-linear map {lean}`f : M →L[A] N` extends to the
+continuous {lean}`S`-linear map $`1_S \widehat{\otimes} f` from $`S \widehat{\otimes}_A M` to
+$`S \widehat{\otimes}_A N` sending $`s \otimes m` to $`s \otimes f m` ({forward}`baseChange_tmul`).
+-/
 noncomputable def baseChange (f : M →L[A] N) : (S ⊗̂[A] M) →L[S] (S ⊗̂[A] N) where
   toFun := map (.id A S) f
   map_add' := map_add (map (.id A S) f)
@@ -182,11 +201,11 @@ noncomputable def baseChange (f : M →L[A] N) : (S ⊗̂[A] M) →L[S] (S ⊗̂
     | add x y hx hy => simp only [map_add, smul_add, RingHom.id_apply] at hx hy ⊢; rw [hx, hy]
   cont := (map (.id A S) f).continuous
 
-/-- Applying `baseChange S f` coincides with applying `map (.id A S) f`. -/
+/-- Applying {lean}`baseChange S f` coincides with applying {lean}`map (.id A S) f`. -/
 theorem baseChange_apply (f : M →L[A] N) (z : S ⊗̂[A] M) :
     baseChange S f z = map (.id A S) f z := (rfl)
 
-/-- `baseChange S f` sends `s ⊗ m` to `s ⊗ f m`. -/
+/-- {lean}`baseChange S f` sends $`s \otimes m` to $`s \otimes f m`. -/
 @[simp]
 theorem baseChange_tmul (f : M →L[A] N) (s : S) (m : M) :
     baseChange S f (tmul A S M s m) = tmul A S N s (f m) := by simp [baseChange_apply]
@@ -201,7 +220,7 @@ theorem baseChange_comp (g : N →L[A] P) (f : M →L[A] N) :
     baseChange S (g.comp f) = (baseChange S g).comp (baseChange S f) :=
   ext_baseChange S fun _ ↦ by simp
 
-/-- Completed scalar extension sends `0` to `0`. -/
+/-- Completed scalar extension sends $`0` to $`0`. -/
 @[simp]
 theorem baseChange_zero : baseChange S (0 : M →L[A] N) = 0 := ext_baseChange S fun _ ↦ by simp
 
@@ -220,7 +239,7 @@ theorem baseChange_neg [IsTopologicalAddGroup N] (f : M →L[A] N) :
 theorem baseChange_sub [IsTopologicalAddGroup N] (f g : M →L[A] N) :
     baseChange S (f - g) = baseChange S f - baseChange S g := ext_baseChange S fun _ ↦ by simp
 
-/-- Completed scalar extension is `A`-semilinear along `algebraMap A S`. -/
+/-- Completed scalar extension is {lean}`A`-semilinear along {lean}`algebraMap A S`. -/
 @[simp]
 theorem baseChange_smul [ContinuousConstSMul A N] (a : A) (f : M →L[A] N) :
     baseChange S (a • f) = algebraMap A S a • baseChange S f :=
@@ -228,7 +247,7 @@ theorem baseChange_smul [ContinuousConstSMul A N] (a : A) (f : M →L[A] N) :
     rw [smul_apply, baseChange_tmul, smul_apply, baseChange_tmul, smul_tmul',
       algebraMap_smul, ← toCompletion_tmul, ← toCompletion_tmul, TensorProduct.smul_tmul]
 
-/-- Completed scalar extension preserves `1` in the endomorphism ring. -/
+/-- Completed scalar extension preserves $`1` in the endomorphism ring. -/
 @[simp]
 theorem baseChange_one : baseChange S (1 : M →L[A] M) = 1 := baseChange_id S
 
@@ -243,7 +262,7 @@ theorem baseChange_pow (f : M →L[A] M) (n : ℕ) : baseChange S (f ^ n) = base
   | zero => simp
   | succ n ih => rw [pow_succ, pow_succ, baseChange_mul, ih]
 
-/-- Completed scalar extension intertwines polynomial evaluation along `algebraMap A S`. -/
+/-- Completed scalar extension intertwines polynomial evaluation along {lean}`algebraMap A S`. -/
 theorem aeval_baseChange [IsTopologicalAddGroup M] [ContinuousConstSMul A M]
     (f : M →L[A] M) (p : Polynomial A) :
     Polynomial.aeval (baseChange S f) (Polynomial.map (algebraMap A S) p) =
@@ -254,25 +273,25 @@ theorem aeval_baseChange [IsTopologicalAddGroup M] [ContinuousConstSMul A M]
     simp only [Polynomial.map_monomial, Polynomial.aeval_monomial, ← Algebra.smul_def,
       baseChange_smul, baseChange_pow]
 
-/-- **Completed scalar extension of continuous linear equivalences**: `e : M ≃L[A] N` induces
-`S ⊗̂_A M ≃L[S] S ⊗̂_A N`. -/
+/-- *Completed scalar extension of continuous linear equivalences*: {lean}`e : M ≃L[A] N` induces
+$`S \widehat{\otimes}_A M \simeq S \widehat{\otimes}_A N`, a continuous $`S`-linear equivalence. -/
 noncomputable def baseChangeCongr (e : M ≃L[A] N) : (S ⊗̂[A] M) ≃L[S] (S ⊗̂[A] N) :=
   .ofContinuousLinearMap (baseChange S (e : M →L[A] N)) (baseChange S (e.symm : N →L[A] M))
     (by rw [← baseChange_comp, e.coe_comp_coe_symm, baseChange_id])
     (by rw [← baseChange_comp, e.coe_symm_comp_coe, baseChange_id])
 
-/-- `baseChangeCongr S e` acts as `baseChange S e`. -/
+/-- {lean}`baseChangeCongr S e` acts as {lean}`baseChange S (e : M →L[A] N)`. -/
 @[simp]
 theorem baseChangeCongr_apply (e : M ≃L[A] N) (z : S ⊗̂[A] M) :
     baseChangeCongr S e z = baseChange S (e : M →L[A] N) z := (rfl)
 
-/-- The inverse of `baseChangeCongr S e` is `baseChangeCongr S e.symm`. -/
+/-- The inverse of {lean}`baseChangeCongr S e` is {lean}`baseChangeCongr S e.symm`. -/
 @[simp]
 theorem baseChangeCongr_symm (e : M ≃L[A] N) :
     (baseChangeCongr S e).symm = baseChangeCongr S e.symm := (rfl)
 
-/-- **Identity base change.** Along `S = A`, the unit equivalences `lid A M` and `lid A N`
-intertwine `baseChange A f` with `f`. -/
+/-- *Identity base change.* Along $`S = A`, the unit equivalences {lean}`lid A M` and
+{lean}`lid A N` intertwine {lean}`baseChange A f` with {lean}`f`. -/
 theorem lid_baseChange_apply
     {M : Type*} [AddCommGroup M] [Module A M] [UniformSpace M] [IsUniformAddGroup M]
     [NonarchimedeanAddGroup M] [ContinuousSMul A M] [CompleteSpace M] [T0Space M]
@@ -291,9 +310,10 @@ theorem baseChange_comp_eq_id_of_retract {i : M →L[A] N} {r : N →L[A] M}
     (hri : r.comp i = .id A M) : (baseChange S r).comp (baseChange S i) = .id S (S ⊗̂[A] M) := by
   rw [← baseChange_comp, hri, baseChange_id]
 
-/-- **Split exactness of completed scalar extension.** If `i : U →L[A] V` and `p : V →L[A] Q`
-satisfy `p ∘ i = 0` and admit continuous linear splitting maps `r`, `s` with `i ∘ r + s ∘ p = id`,
-then `(baseChange S i, baseChange S p)` is exact. -/
+/-- *Split exactness of completed scalar extension.* If {lean}`i : U →L[A] V` and
+{lean}`p : V →L[A] Q` satisfy $`p \circ i = 0` and admit continuous linear splitting maps {lean}`r`,
+{lean}`s` with $`i \circ r + s \circ p = id`, then {lean}`(baseChange S i, baseChange S p)` is
+exact. -/
 theorem exact_baseChange_of_split
     {U : Type*} [AddCommGroup U] [Module A U] [TopologicalSpace U]
     {V : Type*} [AddCommGroup V] [Module A V] [TopologicalSpace V]
@@ -321,9 +341,9 @@ variable {A : Type*} [CommRing A] [TopologicalSpace A] [IsTopologicalRing A]
 
 omit [IsTopologicalRing S] in
 variable (A) in
-/-- For a finite projective `A`-module `P` with its module topology and a complete Hausdorff
-nonarchimedean topological `A`-algebra `S` with continuous `A`-action, the map
-`S ⊗[A] P → S ⊗̂_A P` is bijective. -/
+/-- For a finite projective {lean}`A`-module {lean}`P` with its module topology and a complete
+Hausdorff nonarchimedean topological {lean}`A`-algebra {lean}`S` with continuous {lean}`A`-action,
+the map $`S \otimes_A P \to S \widehat{\otimes}_A P` is bijective. -/
 theorem toCompletion_bijective_of_finite_projective_right :
     Function.Bijective (toCompletion A S P) := by
   have hcomm : (toCompletion A S P : S ⊗[A] P → S ⊗̂[A] P) =
@@ -335,19 +355,22 @@ theorem toCompletion_bijective_of_finite_projective_right :
 
 omit [IsTopologicalRing S] in
 variable (A) in
-/-- **Completed scalar extension of a finite projective module**: for a finite projective
-`A`-module `P` with its module topology, `S ⊗[A] P ≃ₗ[S] S ⊗̂_A P`. -/
+/-- *Completed scalar extension of a finite projective module*: for a finite projective
+{lean}`A`-module {lean}`P` with its module topology, $`S \otimes_A P \simeq S \widehat{\otimes}_A P`
+(an $`S`-linear equivalence). -/
 noncomputable def finiteProjectiveBaseChangeEquiv : S ⊗[A] P ≃ₗ[S] (S ⊗̂[A] P) :=
   LinearEquiv.ofBijective
     { toFun := toCompletion A S P, map_add' := map_add _, map_smul' := toCompletion_smul }
     (toCompletion_bijective_of_finite_projective_right A S P)
 
-/-- `finiteProjectiveBaseChangeEquiv` sends `s ⊗ₜ p` to `tmul A S P s p`. -/
+/-- {name}`finiteProjectiveBaseChangeEquiv` sends {lean}`s ⊗ₜ[A] p` to {lean}`tmul A S P s p`. -/
 @[simp]
 theorem finiteProjectiveBaseChangeEquiv_tmul (s : S) (p : P) :
     finiteProjectiveBaseChangeEquiv A S P (s ⊗ₜ[A] p) = tmul A S P s p := toCompletion_tmul ..
 
-/-- The inverse of `finiteProjectiveBaseChangeEquiv` sends `tmul A S P s p` to `s ⊗ₜ p`. -/
+/-- The inverse of {name}`finiteProjectiveBaseChangeEquiv` sends {lean}`tmul A S P s p` to
+{lean}`s ⊗ₜ[A] p`.
+-/
 @[simp]
 theorem finiteProjectiveBaseChangeEquiv_symm_tmul (s : S) (p : P) :
     (finiteProjectiveBaseChangeEquiv A S P).symm (tmul A S P s p) = s ⊗ₜ[A] p :=

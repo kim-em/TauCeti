@@ -6,85 +6,108 @@ Authors: The Tau Ceti contributors
 module
 
 public import Mathlib.RingTheory.GradedAlgebra.HomogeneousLocalization
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Coefficients, lifts and kernels for homogeneous localizations
 
-For a graded ring `A`, an element `f : A` and a ring homomorphism `φ : A →+* R` with `φ f` a unit,
-`HomogeneousLocalization.Away.lift 𝒜 φ hf` is the ring homomorphism `A_{(f)} →+* R` sending
-`a / fⁿ` to `φ a / (φ f)ⁿ`: the restriction to the degree-zero part `A_{(f)}` of the lift
-`A_f →+* R` of `φ`. Geometrically, when `A` is `ℕ`-graded and `f` is homogeneous of positive
-degree, `Spec A_{(f)}` is the standard affine chart `D₊(f)` of `Proj A`, and `Spec` of `lift` is
-the morphism `Spec R ⟶ D₊(f) ⊆ Proj A` given by the "homogeneous coordinates" `φ`.
+For a graded ring $`A`, an element $`f : A` and a ring homomorphism $`\varphi` from $`A` to $`R`
+with $`\varphi f` a unit, {forward}`HomogeneousLocalization.Away.lift` is the ring homomorphism
+from $`A_{(f)}` to $`R` sending $`a / f^n` to $`\varphi a / (\varphi f)^n`: the restriction to the
+degree-zero part $`A_{(f)}` of the lift from $`A_f` to $`R` of $`\varphi`. Geometrically, when $`A`
+is $`\mathbb{N}`-graded and $`f` is homogeneous of positive degree, $`\operatorname{Spec} A_{(f)}`
+is the standard affine chart $`D_+(f)` of $`\operatorname{Proj} A`, and $`\operatorname{Spec}` of
+{forward (full := HomogeneousLocalization.Away.lift)}`lift` is the morphism
+$`\operatorname{Spec} R \longrightarrow D_+(f) \subseteq \operatorname{Proj} A` given by the
+"homogeneous coordinates" $`\varphi`.
 
 For a graded algebra over a coefficient ring, homogeneous localization inherits the
 coefficient algebra structure, and fractions with a fixed homogeneous denominator depend
 linearly on their numerator. This permits scalar extension of the homogeneous affine charts.
 
-For a graded ring homomorphism `F` and an element `s` homogeneous of degree `d`, the kernel of
-the induced map `A_{(s)} →+* B_{(F s)}` consists of the fractions `x / sⁿ` with `n > 0`,
-`x` of degree `n • d` and `F x = 0`.
-Indeed, if `F x / (F s)ⁿ` vanishes, some power `(F s)ᵏ` kills `F x`. Multiplying numerator and
-denominator of `x / sⁿ` by `sᵏ⁺¹` gives such a representative even when `n = k = 0`.
+For a graded ring homomorphism $`F` and an element $`s` homogeneous of degree $`d`, the kernel of
+the induced map from $`A_{(s)}` to $`B_{(F(s))}` consists of the fractions $`x / s^n` with $`n > 0`,
+$`x` of degree $`n \cdot d` and $`F(x) = 0`.
+Indeed, if $`F x / (F s)^n` vanishes, some power $`(F s)^k` kills $`F(x)`. Multiplying numerator and
+denominator of $`x / s^n` by $`s^{k+1}` gives such a representative even when $`n = k = 0`.
 
-The file also records that the restriction map `A_{(f)} →+* A_{(fg)}` is injective when `g` is a
-nonzerodivisor of `A`, and that a homogeneous localization is reduced whenever the corresponding
-localization is.
+The file also records that the restriction map from $`A_{(f)}` to $`A_{(fg)}` is injective when $`g`
+is a nonzerodivisor of $`A`, and that a homogeneous localization is reduced whenever the
+corresponding localization is.
 
 ## Main definitions
 
-* `HomogeneousLocalization.Away.mkLinearMap`: the linear numerator map for a fixed denominator.
-* `HomogeneousLocalization.Away.promoteNumerator`: raising a numerator to a larger power of the
+* {forward}`HomogeneousLocalization.Away.mkLinearMap`: the linear numerator map for a fixed
   denominator.
-* `HomogeneousLocalization.Away.lift`: the ring homomorphism `A_{(f)} →+* R` induced by `φ`.
-* `HomogeneousLocalization.Away.equivOfEq`: the identification `A_{(f)} ≃ₐ[R] A_{(g)}` along an
-  equation `f = g`.
+* {forward}`HomogeneousLocalization.Away.promoteNumerator`: raising a numerator to a larger power of
+  the denominator.
+* {forward}`HomogeneousLocalization.Away.lift`: the ring homomorphism from $`A_{(f)}` to $`R`
+  induced by $`\varphi`.
+* {forward}`HomogeneousLocalization.Away.equivOfEq`: the identification of $`A_{(f)}` with
+  $`A_{(g)}` as $`R`-algebras along an equation $`f = g`.
 
 ## Main results
 
-* `HomogeneousLocalization.Away.mk_self`: the homogeneous fraction `f / f` is one.
-* `HomogeneousLocalization.Away.mk_mul_pow_cancel`: multiplying numerator and denominator of a
-  homogeneous fraction `a / fⁿ` by `fᵏ` does not change it.
-* `HomogeneousLocalization.Away.mk_eq_zero_iff` characterizes vanishing of a homogeneous
-  fraction `x / sⁿ` by the existence of a power of `s` annihilating `x`.
-* `HomogeneousLocalization.Away.lift_mk`: `lift` sends `a / fⁿ` to `φ a * ((φ f)ⁿ)⁻¹`.
-* `HomogeneousLocalization.Away.lift_algebraMap`: `lift` restricts to `φ` on the degree-zero
-  part `𝒜 0`.
-* `HomogeneousLocalization.Away.lift_comp_awayMap`: `lift` is compatible with the restriction
-  `awayMap` from `A_{(f)}` to `A_{(fg)}`.
-* `HomogeneousLocalization.val_map`, `HomogeneousLocalization.Away.val_map`: the maps induced by a
-  graded ring homomorphism restrict the ordinary localization maps.
-* `HomogeneousLocalization.Away.lift_comp_map`: `lift` is compatible with the map induced by a
-  graded ring homomorphism.
-* `HomogeneousLocalization.Away.mem_ker_map_iff` describes the kernel of
-  `Away.map F s` for homogeneous `s` by representatives `x / sⁿ` with `n > 0` and `F x = 0`.
-* `HomogeneousLocalization.Away.ker_map_le_ker_iff` says that a ring homomorphism
+* {forward}`HomogeneousLocalization.Away.mk_self`: the homogeneous fraction $`f / f` is one.
+* {forward}`HomogeneousLocalization.Away.mk_mul_pow_cancel`: multiplying numerator and denominator
+  of a homogeneous fraction $`a / f^n` by $`f^k` does not change it.
+* {forward}`HomogeneousLocalization.Away.mk_eq_zero_iff` characterizes vanishing of a homogeneous
+  fraction $`x / s^n` by the existence of a power of $`s` annihilating $`x`.
+* {forward}`HomogeneousLocalization.Away.lift_mk`:
+  {forward (full := HomogeneousLocalization.Away.lift)}`lift` sends $`a / f^n` to
+  $`\varphi(a) \cdot ((\varphi(f))^n)^{-1}`.
+* {forward}`HomogeneousLocalization.Away.lift_algebraMap`:
+  {forward (full := HomogeneousLocalization.Away.lift)}`lift` restricts to $`\varphi` on the
+  degree-zero part $`\mathcal{A} 0`.
+* {forward}`HomogeneousLocalization.Away.lift_comp_awayMap`:
+  {forward (full := HomogeneousLocalization.Away.lift)}`lift` is compatible with the restriction
+  {name (full := HomogeneousLocalization.awayMap)}`awayMap` from $`A_{(f)}` to $`A_{(fg)}`.
+* {forward}`HomogeneousLocalization.val_map`, {forward}`HomogeneousLocalization.Away.val_map`: the
+  maps induced by a graded ring homomorphism restrict the ordinary localization maps.
+* {forward}`HomogeneousLocalization.Away.lift_comp_map`:
+  {forward (full := HomogeneousLocalization.Away.lift)}`lift` is compatible with the map induced by
+  a graded ring homomorphism.
+* {forward}`HomogeneousLocalization.Away.mem_ker_map_iff` describes the kernel of
+  {name}`HomogeneousLocalization.Away.map` of $`F` and $`s` for homogeneous $`s` by representatives
+  $`x / s^n` with $`n > 0` and $`F(x) = 0`.
+* {forward}`HomogeneousLocalization.Away.ker_map_le_ker_iff` says that a ring homomorphism
   kills this kernel exactly when it kills each such representative.
-* `HomogeneousLocalization.Away.map_surjective`: a surjective graded ring homomorphism induces
-  surjections of homogeneous localizations at homogeneous elements.
-* `HomogeneousLocalization.Away.map_surjective_of_grade_subset_range`: for `ℕ`-graded rings,
-  surjectivity onto the elements of positive degree suffices at homogeneous elements of positive
-  degree.
-* `HomogeneousLocalization.Away.lift_eq_of_forall_mem`: rescaling the homogeneous coordinates,
-  so that `ψ a = cⁿ φ a` on the degree-`n` part, does not change `lift`.
-* `HomogeneousLocalization.awayMap_injective`: the restriction `awayMap` from `A_{(f)}` to
-  `A_{(fg)}` is injective when `g` is a nonzerodivisor of `A`.
-* `HomogeneousLocalization.isReduced`: a homogeneous localization is reduced whenever the
+* {forward}`HomogeneousLocalization.Away.map_surjective`: a surjective graded ring homomorphism
+  induces surjections of homogeneous localizations at homogeneous elements.
+* {forward}`HomogeneousLocalization.Away.map_surjective_of_grade_subset_range`: for
+  $`\mathbb{N}`-graded rings, surjectivity onto the elements of positive degree suffices at
+  homogeneous elements of positive degree.
+* {forward}`HomogeneousLocalization.Away.lift_eq_of_forall_mem`: rescaling the homogeneous
+  coordinates, so that $`\psi a = c^n \varphi a` on the degree-$`n` part, does not change
+  {forward (full := HomogeneousLocalization.Away.lift)}`lift`.
+* {forward}`HomogeneousLocalization.awayMap_injective`: the restriction
+  {name (full := HomogeneousLocalization.awayMap)}`awayMap` from $`A_{(f)}` to $`A_{(fg)}` is
+  injective when $`g` is a nonzerodivisor of $`A`.
+* {forward}`HomogeneousLocalization.isReduced`: a homogeneous localization is reduced whenever the
   corresponding localization is, in particular for any reduced graded ring.
-* `HomogeneousLocalization.awayMap_algebraMap`: the restriction `awayMap` respects the
-  coefficients of a graded algebra.
-* `HomogeneousLocalization.Away.algHom_ext`: algebra homomorphisms out of `A_{(f)}` are
-  determined by their values on the homogeneous fractions `a / fⁿ`.
-* `HomogeneousLocalization.Away.mkLinearMap_promoteNumerator`: multiplying numerator and
-  denominator by the same power of `f` preserves the fraction given by the linear numerator map.
+* {forward}`HomogeneousLocalization.awayMap_algebraMap`: the restriction
+  {name (full := HomogeneousLocalization.awayMap)}`awayMap` respects the coefficients of a graded
+  algebra.
+* {forward}`HomogeneousLocalization.Away.algHom_ext`: algebra homomorphisms out of $`A_{(f)}` are
+  determined by their values on the homogeneous fractions $`a / f^n`.
+* {forward}`HomogeneousLocalization.Away.mkLinearMap_promoteNumerator`: multiplying numerator and
+  denominator by the same power of $`f` preserves the fraction given by the linear numerator map.
 
 ## Provenance
 
-`HomogeneousLocalization.isReduced` is adapted from AINTLIB (`github.com/CBirkbeck/AINTLIB`,
-Apache-2.0) at commit `c3415f32a313e19ace43e05479aeaa0d56ca287a`, file
-`projects/ModularCurves/ModularCurves/ForMathlib/ProjIntegral.lean`, declaration
-`AlgebraicGeometry.Proj.isReduced_away`, which treats `Away 𝒜 f` for an `ℕ`-graded domain; here
-the localization is at any submonoid and only its reducedness is assumed.
+{forward}`HomogeneousLocalization.isReduced` is adapted from AINTLIB
+([github.com/CBirkbeck/AINTLIB][AINTLIB], Apache-2.0) at commit
+[c3415f32a313e19ace43e05479aeaa0d56ca287a][AINTLIB-c3415f3], file
+[projects/ModularCurves/ModularCurves/ForMathlib/ProjIntegral.lean][ProjIntegral], declaration of
+the source on the reducedness of the affine charts of $`\operatorname{Proj}`, which treats
+{name}`HomogeneousLocalization.Away` of 𝒜 and f for an $`\mathbb{N}`-graded domain; here the
+localization is at any submonoid and only its reducedness is assumed.
+
+[AINTLIB]: https://github.com/CBirkbeck/AINTLIB
+[AINTLIB-c3415f3]: https://github.com/CBirkbeck/AINTLIB/tree/c3415f32a313e19ace43e05479aeaa0d56ca287a
+[ProjIntegral]: https://github.com/CBirkbeck/AINTLIB/blob/c3415f32a313e19ace43e05479aeaa0d56ca287a/projects/ModularCurves/ModularCurves/ForMathlib/ProjIntegral.lean
 -/
 
 public section
@@ -95,7 +118,7 @@ variable {ι A B R σ τ : Type*} [CommRing A] [CommRing B] [CommRing R] [SetLik
   [AddSubgroupClass σ A] [SetLike τ B] [AddSubgroupClass τ B] [AddCommMonoid ι] [DecidableEq ι]
   {𝒜 : ι → σ} {ℬ : ι → τ} [GradedRing 𝒜] [GradedRing ℬ]
 
-/-- The homogeneous fraction `f / f` is one. -/
+/-- The homogeneous fraction $`f / f` is one. -/
 @[simp]
 theorem Away.mk_self {f : A} {d : ι} (hf : f ∈ 𝒜 d) (h : f ∈ 𝒜 (1 • d)) :
     Away.mk 𝒜 hf 1 f h = 1 := by
@@ -103,8 +126,8 @@ theorem Away.mk_self {f : A} {d : ι} (hf : f ∈ 𝒜 d) (h : f ∈ 𝒜 (1 •
   rw [Away.val_mk, val_one]
   simpa only [pow_one] using Localization.mk_self (⟨f ^ 1, 1, rfl⟩ : Submonoid.powers f)
 
-/-- Multiplying the numerator and the denominator of a homogeneous fraction `a / fⁿ` by `fᵏ` does
-not change it. -/
+/-- Multiplying the numerator and the denominator of a homogeneous fraction $`a / f^n` by $`f^k`
+does not change it. -/
 theorem Away.mk_mul_pow_cancel {f : A} {d : ι} (hf : f ∈ 𝒜 d) (n k : ℕ) {a : A}
     (ha : a ∈ 𝒜 (n • d)) (hak : a * f ^ k ∈ 𝒜 ((n + k) • d)) :
     Away.mk 𝒜 hf (n + k) (a * f ^ k) hak = Away.mk 𝒜 hf n a ha := by
@@ -115,7 +138,8 @@ theorem Away.mk_mul_pow_cancel {f : A} {d : ι} (hf : f ∈ 𝒜 d) (n k : ℕ) 
   rw [Away.val_mk, Away.val_mk, Localization.mk_eq_mk'_apply, Localization.mk_eq_mk'_apply, hden]
   exact IsLocalization.mk'_cancel (S := Localization (Submonoid.powers f)) a _ _
 
-/-- A homogeneous fraction `x / sⁿ` vanishes exactly when some power of `s` annihilates `x`. -/
+/-- A homogeneous fraction $`x / s^n` vanishes exactly when some power of {lean}`s` annihilates
+{lean}`x`. -/
 theorem Away.mk_eq_zero_iff {s : A} {d : ι} (hs : s ∈ 𝒜 d) {n : ℕ} {x : A}
     (hx : x ∈ 𝒜 (n • d)) :
     Away.mk 𝒜 hs n x hx = 0 ↔ ∃ k : ℕ, s ^ k * x = 0 := by
@@ -123,9 +147,9 @@ theorem Away.mk_eq_zero_iff {s : A} {d : ι} (hs : s ∈ 𝒜 d) {n : ℕ} {x : 
   simp [Localization.mk_eq_mk', IsLocalization.mk'_eq_zero_iff, Submonoid.mem_powers_iff]
 
 variable (𝒜) in
-/-- The ring homomorphism `A_{(f)} →+* R`, `a / fⁿ ↦ φ a / (φ f)ⁿ`, induced by a ring
-homomorphism `φ : A →+* R` inverting `f`: the restriction of the lift `A_f →+* R` of `φ` to the
-degree-zero part `A_{(f)}` of the localization. -/
+/-- The ring homomorphism from $`A_{(f)}` to $`R`, $`a / f^n \mapsto \varphi a / (\varphi f)^n`,
+induced by a ring homomorphism {lean}`φ : A →+* R` inverting {lean}`f`: the restriction of the lift
+from $`A_f` to $`R` of {lean}`φ` to the degree-zero part $`A_{(f)}` of the localization. -/
 noncomputable def Away.lift (φ : A →+* R) {f : A} (hf : IsUnit (φ f)) : Away 𝒜 f →+* R :=
   (IsLocalization.Away.lift f hf).comp (algebraMap (Away 𝒜 f) (Localization.Away f))
 
@@ -133,7 +157,7 @@ private theorem Away.lift_apply (φ : A →+* R) {f : A} (hf : IsUnit (φ f)) (z
     Away.lift 𝒜 φ hf z = IsLocalization.Away.lift f hf z.val :=
   (rfl)
 
-/-- `Away.lift` sends `a / fⁿ` to `φ a / (φ f)ⁿ`. -/
+/-- {name}`Away.lift` sends $`a / f^n` to $`\varphi a / (\varphi f)^n`. -/
 @[simp]
 theorem Away.lift_mk (φ : A →+* R) {f : A} (hf : IsUnit (φ f)) {d : ι} (hfd : f ∈ 𝒜 d) (n : ℕ)
     (a : A) (ha : a ∈ 𝒜 (n • d)) :
@@ -143,7 +167,7 @@ theorem Away.lift_mk (φ : A →+* R) {f : A} (hf : IsUnit (φ f)) {d : ι} (hfd
   rw [Away.lift_apply, Away.val_mk, Localization.mk_eq_mk', IsLocalization.Away.lift,
     IsLocalization.lift_mk'_spec, mul_left_comm, hfn, Units.mul_inv, mul_one]
 
-/-- `Away.lift` restricts to `φ` on the degree-zero part `𝒜 0`. -/
+/-- {name}`Away.lift` restricts to {lean}`φ` on the degree-zero part {lean}`𝒜 0`. -/
 @[simp]
 theorem Away.lift_algebraMap (φ : A →+* R) {f : A} (hf : IsUnit (φ f)) (a : 𝒜 0) :
     Away.lift 𝒜 φ hf (algebraMap (𝒜 0) (Away 𝒜 f) a) = φ a := by
@@ -164,7 +188,8 @@ theorem _root_.RingHom.comp_homogeneousLocalizationAwayLift {S : Type*} [CommRin
   ext a
   simp [IsLocalization.Away.lift_eq]
 
-/-- `Away.lift` is compatible with the restriction `awayMap : A_{(f)} →+* A_{(fg)}`. -/
+/-- {name}`Away.lift` is compatible with the restriction
+{name (full := HomogeneousLocalization.awayMap)}`awayMap` from $`A_{(f)}` to $`A_{(fg)}`. -/
 theorem Away.lift_comp_awayMap (φ : A →+* R) {e : ι} {f g x : A} (hg : g ∈ 𝒜 e)
     (hx : x = f * g) (hφx : IsUnit (φ x)) (hφf : IsUnit (φ f)) :
     (Away.lift 𝒜 φ hφx).comp (awayMap 𝒜 hg hx) = Away.lift 𝒜 φ hφf := by
@@ -185,16 +210,16 @@ theorem val_map (g : 𝒜 →+*ᵍ ℬ) {P : Submonoid A} {Q : Submonoid B} (h :
   exact (IsLocalization.map_mk' (S := Localization P) (Q := Localization Q) (g := g.toRingHom)
     (M := P) (T := Q) h (c.num : A) ⟨c.den, c.den_mem⟩).symm
 
-/-- The map `A_{(s)} →+* B_{(F s)}` induced by a graded ring homomorphism `F` is the restriction
-of the ordinary localization map `A_s →+* B_{F s}`. -/
+/-- The map from $`A_{(s)}` to $`B_{(F(s))}` induced by a graded ring homomorphism {lean}`F` is the
+restriction of the ordinary localization map from $`A_s` to $`B_{F(s)}`. -/
 @[simp]
 theorem Away.val_map (F : 𝒜 →+*ᵍ ℬ) (s : A) (z : Away 𝒜 s) :
     (Away.map F s z).val = Localization.awayMap F.toRingHom s z.val :=
   -- `Away.map` and `Localization.awayMap` are by definition `map` and `IsLocalization.map`
   HomogeneousLocalization.val_map F _ z
 
-/-- `Away.lift` is compatible with the map `A_{(s)} →+* B_{(F s)}` induced by a graded ring
-homomorphism `F`. -/
+/-- {name}`Away.lift` is compatible with the map from $`A_{(s)}` to $`B_{(F(s))}` induced by a
+graded ring homomorphism {lean}`F`. -/
 @[simp]
 theorem Away.lift_comp_map (φ : B →+* R) (F : 𝒜 →+*ᵍ ℬ) {s : A} (hs : IsUnit (φ (F s))) :
     (Away.lift ℬ φ hs).comp (Away.map F s) = Away.lift 𝒜 (φ.comp F.toRingHom) (f := s) hs := by
@@ -204,8 +229,9 @@ theorem Away.lift_comp_map (φ : B →+* R) (F : 𝒜 →+*ᵍ ℬ) {s : A} (hs 
   refine IsLocalization.ringHom_ext (Submonoid.powers s) (RingHom.ext fun a ↦ ?_)
   simp [IsLocalization.Away.lift_eq, IsLocalization.Away.map]
 
-/-- For `s` homogeneous of degree `d`, an element belongs to the kernel of `Away.map φ s`
-exactly when it has a representative `x / sⁿ` with `n > 0`, `x` of degree `n • d` and `φ x = 0`. -/
+/-- For {lean}`s` homogeneous of degree {lean}`d`, an element belongs to the kernel of
+{lean}`Away.map φ s` exactly when it has a representative $`x / s^n` with $`n > 0`, $`x` of degree
+$`n \cdot d` and $`\varphi x = 0`. -/
 theorem Away.mem_ker_map_iff (φ : 𝒜 →+*ᵍ ℬ) {s : A} {d : ι} (hs : s ∈ 𝒜 d) {z : Away 𝒜 s} :
     z ∈ RingHom.ker (Away.map φ s) ↔
       ∃ n : ℕ, 0 < n ∧ ∃ (x : A) (hx : x ∈ 𝒜 (n • d)), φ x = 0 ∧ z = Away.mk 𝒜 hs n x hx := by
@@ -225,8 +251,9 @@ theorem Away.mem_ker_map_iff (φ : 𝒜 →+*ᵍ ℬ) {s : A} {d : ι} (hs : s �
   · rintro ⟨n, _, x, hx, hφ, rfl⟩
     simp [Away.mk_eq_zero_iff, hφ]
 
-/-- For `s` homogeneous of degree `d`, the kernel of `Away.map φ s` lies in the kernel of `g`
-exactly when `g` kills every fraction `x / sⁿ` with `n > 0`, `x` of degree `n • d` and `φ x = 0`. -/
+/-- For {lean}`s` homogeneous of degree {lean}`d`, the kernel of {lean}`Away.map φ s` lies in the
+kernel of {lean}`g` exactly when {lean}`g` kills every fraction $`x / s^n` with $`n > 0`, $`x` of
+degree $`n \cdot d` and $`\varphi x = 0`. -/
 theorem Away.ker_map_le_ker_iff {D : Type*} [Semiring D] (φ : 𝒜 →+*ᵍ ℬ) {s : A} {d : ι}
     (hs : s ∈ 𝒜 d) (g : Away 𝒜 s →+* D) :
     RingHom.ker (Away.map φ s) ≤ RingHom.ker g ↔
@@ -239,9 +266,11 @@ theorem Away.ker_map_le_ker_iff {D : Type*} [Semiring D] (φ : 𝒜 →+*ᵍ ℬ
     obtain ⟨n, hn, x, hx, hφ, rfl⟩ := (Away.mem_ker_map_iff φ hs).mp hz
     exact RingHom.mem_ker.mpr (h n hn x hx hφ)
 
-/-- A surjective graded ring homomorphism `F` induces a surjection `A_{(s)} →+* B_{(F s)}` for
-every homogeneous `s`: a fraction `b / F(s)ⁿ` with `b` of degree `n • d` is the image of
-`a / sⁿ`, where `a` is the degree-`n • d` component of any preimage of `b`. -/
+/-- A surjective graded ring homomorphism {lean}`F` induces a surjection from $`A_{(s)}` to
+$`B_{(F(s))}` for every homogeneous {lean}`s`: a fraction $`b / F(s)^n` with {lean}`b` of degree
+$`n \cdot d` is the image of $`a / s^n`, where $`a` is the degree-$`n \cdot d` component of any
+preimage of {lean}`b`.
+-/
 theorem Away.map_surjective {F : 𝒜 →+*ᵍ ℬ} (hF : Function.Surjective F) {s : A} {d : ι}
     (hs : s ∈ 𝒜 d) : Function.Surjective (Away.map F s) := by
   intro z
@@ -252,10 +281,12 @@ theorem Away.map_surjective {F : 𝒜 →+*ᵍ ℬ} (hF : Function.Surjective F)
   congr 1
   rw [GradedRingHom.map_directSumDecompose, DirectSum.decompose_of_mem_same ℬ hb]
 
-/-- A graded ring homomorphism `F` of `ℕ`-graded rings whose image contains every homogeneous
-element of positive degree induces a surjection `A_{(s)} →+* B_{(F s)}` for every `s` homogeneous
-of positive degree. The degree-zero part of `B` need not lie in the image: a fraction
-`b / F(s)ⁿ` is also `b F(s) / F(s)ⁿ⁺¹`, whose numerator has positive degree. -/
+/-- A graded ring homomorphism {lean}`F` of $`\mathbb{N}`-graded rings whose image contains every
+homogeneous element of positive degree induces a surjection from $`A_{(s)}` to $`B_{(F(s))}` for
+every {lean}`s` homogeneous of positive degree. The degree-zero part of {lean}`B` need not lie in
+the image: a fraction $`b / F(s)^n` is also $`b F(s) / F(s)^{n+1}`, whose numerator has positive
+degree.
+-/
 theorem Away.map_surjective_of_grade_subset_range {𝒜 : ℕ → σ} {ℬ : ℕ → τ} [GradedRing 𝒜]
     [GradedRing ℬ] {F : 𝒜 →+*ᵍ ℬ} (hF : ∀ i, 0 < i → (ℬ i : Set B) ⊆ Set.range F) {s : A}
     {d : ℕ} (hs : s ∈ 𝒜 d) (hd : 0 < d) : Function.Surjective (Away.map F s) := by
@@ -275,8 +306,9 @@ theorem Away.map_surjective_of_grade_subset_range {𝒜 : ℕ → σ} {ℬ : ℕ
   congr 1
   rw [GradedRingHom.map_directSumDecompose, ha, DirectSum.decompose_of_mem_same ℬ hb']
 
-/-- Rescaling homogeneous coordinates does not change `Away.lift`: if `ψ a = cⁿ φ a` for every
-`a` of degree `n`, then `φ` and `ψ` induce the same homomorphism `A_{(f)} →+* R`. -/
+/-- Rescaling homogeneous coordinates does not change {name}`Away.lift`: if
+$`\psi a = c^n \varphi a` for every $`a` of degree $`n`, then {lean}`φ` and {lean}`ψ` induce the
+same homomorphism from $`A_{(f)}` to $`R`. -/
 theorem Away.lift_eq_of_forall_mem {𝒜 : ℕ → σ} [GradedRing 𝒜] (φ ψ : A →+* R) (c : Rˣ)
     (h : ∀ n, ∀ a ∈ 𝒜 n, ψ a = c ^ n * φ a) {f : A} {d : ℕ} (hfd : f ∈ 𝒜 d)
     (hψ : IsUnit (ψ f)) (hφ : IsUnit (φ f)) :
@@ -288,8 +320,9 @@ theorem Away.lift_eq_of_forall_mem {𝒜 : ℕ → σ} [GradedRing 𝒜] (φ ψ 
   simp only [Units.val_pow_eq_pow_val, IsUnit.unit_spec, h _ _ ha, h _ _ hfd, smul_eq_mul]
   ring
 
-/-- The restriction `awayMap : A_{(f)} →+* A_{(fg)}`, `a / fⁿ ↦ a gⁿ / (fg)ⁿ`, is injective when
-`g` is a nonzerodivisor of `A`. -/
+/-- The restriction {name (full := HomogeneousLocalization.awayMap)}`awayMap` from $`A_{(f)}` to
+$`A_{(fg)}`, $`a / f^n \mapsto a g^n / (fg)^n`, is injective when {lean}`g` is a nonzerodivisor of
+{lean}`A`. -/
 theorem awayMap_injective {e : ι} {f g x : A} (hg : g ∈ 𝒜 e) (hx : x = f * g)
     (h : g ∈ nonZeroDivisors A) : Function.Injective (awayMap 𝒜 hg hx) := by
   intro z w hzw
@@ -307,14 +340,14 @@ theorem awayMap_injective {e : ι} {f g x : A} (hg : g ∈ 𝒜 e) (hx : x = f *
     ⟨⟨f ^ k, pow_mem (Submonoid.mem_powers f) k⟩, hk⟩
 
 variable (𝒜) in
-/-- A homogeneous localization at `x` is reduced whenever the localization at `x` is reduced; in
-particular, it is reduced whenever the graded ring is. -/
+/-- A homogeneous localization at {lean}`x` is reduced whenever the localization at {lean}`x` is
+reduced; in particular, it is reduced whenever the graded ring is. -/
 instance isReduced (x : Submonoid A) [IsReduced (Localization x)] :
     IsReduced (HomogeneousLocalization 𝒜 x) :=
   isReduced_of_injective (algebraMap _ (Localization x)) (val_injective x)
 
 variable (𝒜) in
-/-- The degree-zero coefficient map sends `a` to the ordinary fraction `a/1`. -/
+/-- The degree-zero coefficient map sends {lean}`a` to the ordinary fraction $`a/1`. -/
 @[simp]
 theorem val_fromZeroRingHom (P : Submonoid A) (a : 𝒜 0) :
     (fromZeroRingHom 𝒜 P a).val = algebraMap A (Localization P) a := by
@@ -359,13 +392,13 @@ instance isScalarTower :
 
 variable {𝒜}
 
-/-- The restriction `awayMap` from `A_{(f)}` to `A_{(fg)}` respects coefficients. -/
+/-- The restriction {name}`awayMap` from $`A_{(f)}` to $`A_{(fg)}` respects coefficients. -/
 @[simp]
 theorem awayMap_algebraMap {e : ι} {f g x : A} (hg : g ∈ 𝒜 e) (hx : x = f * g) (r : R) :
     awayMap 𝒜 hg hx (algebraMap R (Away 𝒜 f) r) = algebraMap R (Away 𝒜 x) r := by
   simp only [algebraMap_eq_comp, RingHom.comp_apply, awayMap_fromZeroRingHom]
 
-/-- A coefficient `r` is the fraction `r / f⁰` with exponent zero. -/
+/-- A coefficient {lean}`r` is the fraction $`r / f^0` with exponent zero. -/
 @[simp]
 theorem Away.mk_zero_eq_algebraMap {f : A} {d : ι} (hf : f ∈ 𝒜 d) (r : R) :
     Away.mk 𝒜 hf 0 (algebraMap R A r) (by simpa using SetLike.algebraMap_mem_graded 𝒜 r) =
@@ -393,8 +426,8 @@ noncomputable def Away.mkLinearMap {f : A} {d : ι} (hf : f ∈ 𝒜 d) (n : ℕ
 theorem Away.mkLinearMap_apply {f : A} {d : ι} (hf : f ∈ 𝒜 d) (n : ℕ)
     (a : 𝒜 (n • d)) : Away.mkLinearMap (𝒜 := 𝒜) hf n a = Away.mk 𝒜 hf n a a.property := (rfl)
 
-/-- Two algebra homomorphisms out of `A_{(f)}` agree once they agree on every homogeneous
-fraction `a / fⁿ`. -/
+/-- Two algebra homomorphisms out of $`A_{(f)}` agree once they agree on every homogeneous
+fraction $`a / f^n`. -/
 theorem Away.algHom_ext {B : Type*} [Semiring B] [Algebra R B] {f : A} {d : ι} (hf : f ∈ 𝒜 d)
     {g₁ g₂ : Away 𝒜 f →ₐ[R] B}
     (h : ∀ (n : ℕ) (a : A) (ha : a ∈ 𝒜 (n • d)),
@@ -405,12 +438,12 @@ theorem Away.algHom_ext {B : Type*} [Semiring B] [Algebra R B] {f : A} {d : ι} 
     exact h n a ha
 
 variable (𝒜) in
-/-- Homogeneous localizations away from equal elements agree: the transport of `A_{(f)}` along
-an equation `f = g`. -/
+/-- Homogeneous localizations away from equal elements agree: the transport of $`A_{(f)}` along
+an equation $`f = g`. -/
 def Away.equivOfEq {f g : A} (h : f = g) : Away 𝒜 f ≃ₐ[R] Away 𝒜 g :=
   h ▸ AlgEquiv.refl
 
-/-- Transport along `f = g` keeps the homogeneous fraction `a / fⁿ` unchanged. -/
+/-- Transport along $`f = g` keeps the homogeneous fraction $`a / f^n` unchanged. -/
 @[simp]
 theorem Away.equivOfEq_mk {f g : A} (h : f = g) {d : ι} (hf : f ∈ 𝒜 d) (n : ℕ) {a : A}
     (ha : a ∈ 𝒜 (n • d)) :
@@ -418,7 +451,7 @@ theorem Away.equivOfEq_mk {f g : A} (h : f = g) {d : ι} (hf : f ∈ 𝒜 d) (n 
   subst h
   rfl
 
-/-- The inverse of the transport along `f = g` is the transport along `g = f`. -/
+/-- The inverse of the transport along $`f = g` is the transport along $`g = f`. -/
 @[simp]
 theorem Away.equivOfEq_symm {f g : A} (h : f = g) :
     (Away.equivOfEq 𝒜 h).symm = Away.equivOfEq 𝒜 h.symm := by

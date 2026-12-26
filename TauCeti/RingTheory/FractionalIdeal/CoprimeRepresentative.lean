@@ -7,41 +7,47 @@ module
 
 public import Mathlib.RingTheory.FractionalIdeal.Operations
 import Mathlib.RingTheory.Ideal.Quotient.Operations
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Coprime integral multiples of invertible fractional ideals
 
-Let `R` be a nontrivial commutative ring with total fraction ring `K`, and let `𝔞` be an ideal of
-`R` contained in only finitely many maximal ideals, for instance an ideal with finite quotient ring
-(`Ideal.finite_setOfPred_isMaximal_and_le`). Every invertible fractional ideal `J` of `R` then has
-a nonzero multiple `a J` which is an integral ideal of `R` coprime to `𝔞`.
+Let $`R` be a nontrivial commutative ring with total fraction ring $`K`, and let $`\mathfrak{a}` be
+an ideal of $`R` contained in only finitely many maximal ideals, for instance an ideal with finite
+quotient ring
+({name (scope := "TauCeti.RingTheory.Ideal.Quotient.Semilocal")}`Ideal.finite_setOfPred_isMaximal_and_le`).
+Every invertible fractional ideal $`J` of $`R` then has a nonzero multiple $`a J` which is an
+integral ideal of $`R` coprime to $`\mathfrak{a}`.
 
 No domain or Dedekind hypothesis is made, and non-invertible ideals play no role. The motivating
-case is a non-maximal order `O` in a number field and the conductor of `O`.
+case is a non-maximal order $`O` in a number field and the conductor of $`O`.
 
-The element `a` is built by the Chinese remainder theorem. At each maximal ideal `P ⊇ 𝔞`, the
-equation `J⁻¹ J = R` provides `y_P ∈ J⁻¹` and `x_P ∈ J` with `y_P x_P ∉ P`. Choosing `e_P ∈ R`
-congruent to `1` modulo `P` and to `0` modulo the other maximal ideals containing `𝔞`, the element
-`a = ∑ e_P y_P` of `J⁻¹` satisfies `a x_P ≡ y_P x_P` modulo `P`, so `a J` lies in none of them.
+The element $`a` is built by the Chinese remainder theorem. At each maximal ideal
+$`P \supseteq \mathfrak{a}`, the equation $`J^{-1} J = R` provides $`y_P \in J^{-1}` and
+$`x_P \in J` with $`y_P x_P \notin P`. Choosing $`e_P \in R` congruent to $`1` modulo $`P` and to
+$`0` modulo the other maximal ideals containing $`\mathfrak{a}`, the element $`a = \sum_P e_P y_P`
+of $`J^{-1}` satisfies $`a x_P \equiv y_P x_P` modulo $`P`, so $`a J` lies in none of them.
 
 ## Main results
 
-* `FractionalIdeal.exists_mem_inv_exists_mem_mul_notMem`: for an invertible fractional ideal `J`
-  and a proper ideal `P`, some product `y * x` with `y ∈ J⁻¹`, `x ∈ J` is an element of `R`
-  outside `P`.
-* `FractionalIdeal.exists_mem_inv_forall_exists_mem_mul_notMem`: for a finite set `S` of maximal
-  ideals, a single `a ∈ J⁻¹` has, for each `P ∈ S`, some `a * x` with `x ∈ J` that is an element
-  of `R` outside `P`.
-* `FractionalIdeal.exists_coeIdeal_eq_spanSingleton_mul_and_sup_eq_top`: an invertible fractional
-  ideal has a nonzero multiple which is an integral ideal coprime to `𝔞`.
+* {forward}`FractionalIdeal.exists_mem_inv_exists_mem_mul_notMem`: for an invertible fractional
+  ideal $`J` and a proper ideal $`P`, some product $`y \cdot x` with $`y \in J^{-1}`, $`x \in J` is
+  an element of $`R` outside $`P`.
+* {forward}`FractionalIdeal.exists_mem_inv_forall_exists_mem_mul_notMem`: for a finite set $`S` of
+  maximal ideals, a single $`a \in J^{-1}` has, for each $`P \in S`, some $`a \cdot x` with
+  $`x \in J` that is an element of $`R` outside $`P`.
+* {forward}`FractionalIdeal.exists_coeIdeal_eq_spanSingleton_mul_and_sup_eq_top`: an invertible
+  fractional ideal has a nonzero multiple which is an integral ideal coprime to $`\mathfrak{a}`.
 
-The first two results hold for any `R`-algebra `K`; only the last one uses that `K` is the total
-fraction ring of `R`.
+The first two results hold for any $`R`-algebra $`K`; only the last one uses that $`K` is the total
+fraction ring of $`R`.
 
 ## References
 
-* D. A. Cox, *Primes of the Form x² + ny²*, §7, Corollary 7.17 (orders in quadratic fields).
-* G. S. Kopp and J. C. Lagarias, *Class Field Theory for Orders of Number Fields*, §2.
+* D. A. Cox, _Primes of the Form x² + ny²_, §7, Corollary 7.17 (orders in quadratic fields).
+* G. S. Kopp and J. C. Lagarias, _Class Field Theory for Orders of Number Fields_, §2.
 -/
 
 open scoped nonZeroDivisors
@@ -52,8 +58,8 @@ namespace FractionalIdeal
 
 variable {R K : Type*} [CommRing R] [CommRing K] [Algebra R K]
 
-/-- For an invertible fractional ideal `J`, some product `y * x` with `y ∈ J⁻¹` and `x ∈ J` is
-an element of `R` outside a given proper ideal `P`. -/
+/-- For an invertible fractional ideal {lean}`J`, some product $`y \cdot x` with $`y \in J^{-1}` and
+$`x \in J` is an element of {lean}`R` outside a given proper ideal {lean}`P`. -/
 theorem exists_mem_inv_exists_mem_mul_notMem (J : (FractionalIdeal R⁰ K)ˣ)
     {P : Ideal R} (hP : P ≠ ⊤) :
     ∃ y ∈ (↑J⁻¹ : FractionalIdeal R⁰ K), ∃ x ∈ (J : FractionalIdeal R⁰ K),
@@ -69,9 +75,9 @@ theorem exists_mem_inv_exists_mem_mul_notMem (J : (FractionalIdeal R⁰ K)ˣ)
   have hker : 1 - p ∈ P := h 0 (zero_mem _) 0 (zero_mem _) _ (by simp [hp1])
   exact hP ((Ideal.eq_top_iff_one P).mpr (by simpa using P.add_mem hker hp))
 
-/-- For an invertible fractional ideal `J` and a finite set `S` of maximal ideals, a single
-`a ∈ J⁻¹` has, for each `P ∈ S`, a product `a * x` with `x ∈ J` that is an element of `R` outside
-`P`. -/
+/-- For an invertible fractional ideal {lean}`J` and a finite set {lean}`S` of maximal ideals, a
+single $`a \in J^{-1}` has, for each $`P \in S`, a product $`a \cdot x` with $`x \in J` that is an
+element of {lean}`R` outside $`P`. -/
 theorem exists_mem_inv_forall_exists_mem_mul_notMem (J : (FractionalIdeal R⁰ K)ˣ)
     {S : Set (Ideal R)} (hS : S.Finite) (hmax : ∀ P ∈ S, P.IsMaximal) :
     ∃ a ∈ (↑J⁻¹ : FractionalIdeal R⁰ K), ∀ P ∈ S, ∃ x ∈ (J : FractionalIdeal R⁰ K),
@@ -109,9 +115,10 @@ theorem exists_mem_inv_forall_exists_mem_mul_notMem (J : (FractionalIdeal R⁰ K
 
 variable [IsFractionRing R K] [Nontrivial R]
 
-/-- **Coprime representatives.** Let `J` be an invertible fractional ideal of a nontrivial ring
-`R`, and let `𝔞` be an ideal of `R` contained in only finitely many maximal ideals. Then `J` has a
-nonzero multiple `a J` which is an integral ideal of `R` coprime to `𝔞`. -/
+/-- *Coprime representatives.* Let {lean}`J` be an invertible fractional ideal of a nontrivial ring
+{lean}`R`, and let {lean}`𝔞` be an ideal of {lean}`R` contained in only finitely many maximal
+ideals. Then {lean}`J` has a nonzero multiple $`a J` which is an integral ideal of {lean}`R` coprime
+to {lean}`𝔞`. -/
 theorem exists_coeIdeal_eq_spanSingleton_mul_and_sup_eq_top (J : (FractionalIdeal R⁰ K)ˣ)
     {𝔞 : Ideal R} (h𝔞 : {P : Ideal R | P.IsMaximal ∧ 𝔞 ≤ P}.Finite) :
     ∃ a : K, a ≠ 0 ∧ ∃ I : Ideal R,

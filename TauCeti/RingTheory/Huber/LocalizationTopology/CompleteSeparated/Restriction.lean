@@ -7,44 +7,53 @@ module
 
 public import TauCeti.RingTheory.Huber.LocalizationTopology.CompleteSeparated.Basic
 public import TauCeti.RingTheory.Huber.LocalizationTopology.Restriction
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Restriction maps as morphisms of complete separated rings
 
-`LocalizationTopology.Restriction` builds the restriction map `A⟨T/s⟩ → A⟨T''/s''⟩` of a
-refinement as a continuous ring homomorphism, and `LocalizationTopology.CompleteSeparated.Basic`
-exhibits `A⟨T/s⟩` as an object of `CompleteSeparatedTopCommRingCat`. This module joins the two:
-the restriction map becomes a *morphism* of that category, and the identity and composition laws
-of the ring homomorphisms become the identity and composition laws of the morphisms.
+{module}`TauCeti.RingTheory.Huber.LocalizationTopology.Restriction` builds the restriction map
+$`A\langle T/s\rangle \to A\langle T''/s''\rangle` of a refinement as a continuous ring
+homomorphism, and {module}`TauCeti.RingTheory.Huber.LocalizationTopology.CompleteSeparated.Basic`
+exhibits $`A\langle T/s\rangle` as an object of
+{forward_lean (ns := TauCeti.Huber.PairOfDefinition)}`CompleteSeparatedTopCommRingCat`. This module
+joins the two: the restriction map becomes a _morphism_ of that category, and the identity and
+composition laws of the ring homomorphisms become the identity and composition laws of the
+morphisms.
 
 ## Main definitions
 
-* `TauCeti.Huber.PairOfDefinition.restrictionObjHom` : the restriction map of a refinement, as a
-  morphism `completionLocObj … ⟶ completionLocObj …`.
+* {forward}`TauCeti.Huber.PairOfDefinition.restrictionObjHom` : the restriction map of a refinement,
+  as a morphism {name (full := TauCeti.Huber.PairOfDefinition.completionLocObj)}`completionLocObj` …
+  ⟶ {name (full := TauCeti.Huber.PairOfDefinition.completionLocObj)}`completionLocObj` ….
 
 ## Main results
 
-* `TauCeti.Huber.PairOfDefinition.restrictionObjHom_congr` : the morphism does not depend on the
-  cofactor witnessing the refinement.
-* `TauCeti.Huber.PairOfDefinition.restrictionObjHom_self` : a presentation refines itself and
-  gives the identity morphism.
-* `TauCeti.Huber.PairOfDefinition.restrictionObjHom_comp_restrictionObjHom` : refinements
+* {forward}`TauCeti.Huber.PairOfDefinition.restrictionObjHom_congr` : the morphism does not depend
+  on the cofactor witnessing the refinement.
+* {forward}`TauCeti.Huber.PairOfDefinition.restrictionObjHom_self` : a presentation refines itself
+  and gives the identity morphism.
+* {forward}`TauCeti.Huber.PairOfDefinition.restrictionObjHom_comp_restrictionObjHom` : refinements
   compose, and the morphism of the composite is the composite of the morphisms.
 
 ## Why the cofactor drops out
 
-`restrictionRingHom` is indexed by a cofactor `r` with `s'' = s * r`, and a refinement can be
-witnessed by more than one. `restrictionObjHom_congr` says the morphism is nonetheless a function
-of the two presentations alone: the underlying ring homomorphism is characterised by continuity
-and compatibility with the structure maps from `A` (`eq_restrictionRingHom`), and neither mentions
-`r`. That is what makes the assignment a diagram over a *preorder* of presentations — the
-refinement relation, with the cofactor existentially quantified — rather than over a category
-whose morphisms carry data, and so what lets `𝒪_X` be formed as a limit.
+{name (full := TauCeti.Huber.PairOfDefinition.restrictionRingHom)}`restrictionRingHom` is indexed by
+a cofactor $`r` with $`s'' = s \cdot r`, and a refinement can be witnessed by more than one.
+{forward (full := TauCeti.Huber.PairOfDefinition.restrictionObjHom_congr)}`restrictionObjHom_congr`
+says the morphism is nonetheless a function of the two presentations alone: the underlying ring
+homomorphism is characterised by continuity and compatibility with the structure maps from $`A`
+({name (full := TauCeti.Huber.PairOfDefinition.eq_restrictionRingHom)}`eq_restrictionRingHom`), and
+neither mentions $`r`. That is what makes the assignment a diagram over a _preorder_ of
+presentations — the refinement relation, with the cofactor existentially quantified — rather than
+over a category whose morphisms carry data, and so what lets $`\mathcal{O}_X` be formed as a limit.
 
 ## References
 
-* [T. Wedhorn, *Adic Spaces*][wedhorn_adic] (arXiv:1910.05934v1), §8.1–§8.2, for the structure
-  presheaf and its restriction maps.
+* {cite "wedhorn_adic"}[T. Wedhorn, _Adic Spaces_] (arXiv:1910.05934v1), §8.1–§8.2, for the
+  structure presheaf and its restriction maps.
 -/
 
 namespace TauCeti.Huber
@@ -68,9 +77,9 @@ variable [IsTopologicalRing A] (P : PairOfDefinition A) (T : Finset A) (s : A) (
 /-! ### The restriction morphism -/
 
 include r hs'' hT in
-/-- **The restriction map of a refinement, as a morphism of `CompleteSeparatedTopCommRingCat`.**
-The cofactor `r` and the two refinement conditions determine the morphism but do not appear in its
-type; `restrictionObjHom_congr` shows they do not affect it either. -/
+/-- *The restriction map of a refinement, as a morphism of {name}`CompleteSeparatedTopCommRingCat`.*
+The cofactor {lean}`r` and the two refinement conditions determine the morphism but do not appear in
+its type; {forward}`restrictionObjHom_congr` shows they do not affect it either. -/
 noncomputable def restrictionObjHom :
     completionLocObj P T s S hden ⟶ completionLocObj P T'' s'' S'' hden'' :=
   completionLocObjHom P T s S hden T'' s'' S'' hden''
@@ -78,8 +87,9 @@ noncomputable def restrictionObjHom :
     (continuous_restrictionRingHom P T s S hden T'' s'' S'' hden'' r hs'' hT)
 
 /-- The restriction morphism is the comparison morphism of the restriction ring homomorphism. The
-body of `restrictionObjHom` is not exported, so this is how a consumer compares it with other
-comparison morphisms through `completionLocObjHom_eq_comp` and `completionLocObjHom_eq_id`. -/
+body of {name}`restrictionObjHom` is not exported, so this is how a consumer compares it with other
+comparison morphisms through {name}`completionLocObjHom_eq_comp` and
+{name}`completionLocObjHom_eq_id`. -/
 theorem restrictionObjHom_eq_completionLocObjHom :
     restrictionObjHom P T s S hden T'' s'' S'' hden'' r hs'' hT =
       completionLocObjHom P T s S hden T'' s'' S'' hden''
@@ -87,9 +97,9 @@ theorem restrictionObjHom_eq_completionLocObjHom :
         (continuous_restrictionRingHom P T s S hden T'' s'' S'' hden'' r hs'' hT) :=
   (rfl)
 
-/-- **The morphism does not depend on the cofactor.** Two cofactors witnessing the same refinement
+/-- *The morphism does not depend on the cofactor.* Two cofactors witnessing the same refinement
 give the same morphism, because the underlying ring homomorphism is determined by continuity and
-compatibility with the structure maps from `A`. -/
+compatibility with the structure maps from {lean}`A`. -/
 theorem restrictionObjHom_congr (r₁ r₂ : A) (hs₁ : s'' = s * r₁) (hT₁ : ∀ t ∈ T, t * r₁ ∈ T'')
     (hs₂ : s'' = s * r₂) (hT₂ : ∀ t ∈ T, t * r₂ ∈ T'') :
     restrictionObjHom P T s S hden T'' s'' S'' hden'' r₁ hs₁ hT₁ =
@@ -104,8 +114,8 @@ theorem restrictionObjHom_congr (r₁ r₂ : A) (hs₁ : s'' = s * r₁) (hT₁ 
   unfold restrictionObjHom
   congr 1
 
-/-- **The identity law.** A presentation refines itself with cofactor `1`, and the morphism that
-gives is the identity of `completionLocObj`. -/
+/-- *The identity law.* A presentation refines itself with cofactor $`1`, and the morphism that
+gives is the identity of {name}`completionLocObj`. -/
 @[simp]
 theorem restrictionObjHom_self :
     restrictionObjHom P T s S hden T s S hden 1 (mul_one s).symm (fun t ht ↦ by rwa [mul_one]) =
@@ -114,9 +124,9 @@ theorem restrictionObjHom_self :
     (restrictionRingHom_comp_toCompletionLoc P T s S hden T s S hden 1 (mul_one s).symm
       (fun t ht ↦ by rwa [mul_one]))
 
-/-- **The composition law.** A refinement with cofactor `r` followed by one with cofactor `r₂` is a
-refinement with cofactor `r * r₂`, and its morphism is the composite. With `restrictionObjHom_self`
-this is the functoriality of the assignment. -/
+/-- *The composition law.* A refinement with cofactor {lean}`r` followed by one with cofactor
+{lean}`r₂` is a refinement with cofactor $`r \cdot r_2`, and its morphism is the composite. With
+{name}`restrictionObjHom_self` this is the functoriality of the assignment. -/
 @[simp]
 theorem restrictionObjHom_comp_restrictionObjHom (T''' : Finset A) (s''' : A) (S''' : Type u)
     [CommRing S'''] [Algebra A S'''] [IsLocalization.Away s''' S''']

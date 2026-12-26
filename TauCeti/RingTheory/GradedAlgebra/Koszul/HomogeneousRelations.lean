@@ -12,15 +12,17 @@ public import TauCeti.RingTheory.GradedAlgebra.Koszul.FirstPresentation
 public import TauCeti.RingTheory.GradedAlgebra.QuadraticCover.Basic
 public import TauCeti.Algebra.DirectSum.Component
 
+set_option doc.verso true
+
 /-!
 # Homogeneous reduction of the first-letter syzygies
 
-For a right Koszul grading, the multiplication kernel in suffix degree `p + 1` is spanned
-over the ground ring by quadratic relations followed by degree-`p` suffixes.
+For a right Koszul grading, the multiplication kernel in suffix degree $`p + 1` is spanned
+over the ground ring by quadratic relations followed by degree-$`p` suffixes.
 
 ## References
 
-* A. Beilinson, V. Ginzburg and W. Soergel, *Koszul duality patterns in representation theory*,
+* A. Beilinson, V. Ginzburg and W. Soergel, _Koszul duality patterns in representation theory_,
   J. Amer. Math. Soc. 9 (1996), 473–527, Corollary 2.3.3.
 -/
 

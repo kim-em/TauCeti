@@ -23,61 +23,67 @@ import TauCeti.CategoryTheory.Preadditive.ModCat.Grothendieck
 import TauCeti.RingTheory.FractionalIdeal.Projective
 import TauCeti.RingTheory.Regular.ProjectiveDimension
 import TauCeti.RingTheory.SimpleModule.InjectiveProjective
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # The global dimension of a ring
 
-The (left) global dimension of a ring `R` is the supremum of the projective dimensions of all
-`R`-modules (Stacks, Definition 10.109.10 (00O6)). It is the invariant through which Serre's
+The (left) global dimension of a ring $`R` is the supremum of the projective dimensions of all
+$`R`-modules (Stacks, Definition 10.109.10 (00O6)). It is the invariant through which Serre's
 theorem characterizes regular local rings: a Noetherian local ring is regular iff its global
 dimension is finite, and then it equals the Krull dimension.
 
 ## Main definitions
 
-* `TauCeti.globalDimension R`: the supremum of `CategoryTheory.projectiveDimension M` over all
-  `M : ModuleCat.{v} R`, via `CategoryTheory.Abelian.globalDimension`. It is `⊥` exactly for
-  the zero ring.
+* {forward}`TauCeti.globalDimension` of $`R`: the supremum of
+  {name}`CategoryTheory.projectiveDimension` of $`M` over all $`M` in {name}`ModuleCat` of $`R`
+  (in universe $`v`), via {name}`CategoryTheory.Abelian.globalDimension`. It is
+  {lean}`(⊥ : WithBot ℕ∞)` exactly for the zero ring.
 
 ## Main results
 
-* `ModuleCat.hasProjectiveDimensionLE_of_quotients`: if the cyclic modules `R ⧸ I`, for all left
-  ideals `I`, have projective dimension at most `n` in a module universe `v` in which `R` is small,
-  then so does every `R`-module in that universe. This specializes
-  `TauCeti.ModCat.globalDimension_le_iff_cyclic` to the one-object category of the opposite ring.
-* `TauCeti.globalDimension_le_tfae`: it suffices to bound the projective dimensions of the finite
-  modules, or only of the cyclic modules `R ⧸ I` (Stacks, Lemma 10.109.12 (065T)).
-* `TauCeti.globalDimension_eq_iSup_cyclic`, `TauCeti.globalDimension_eq_iSup_finite`:
-  **Auslander's theorem**, the global dimension is the supremum of the projective dimensions of
-  the cyclic modules `R ⧸ I`, and also of the finite modules.
-* `Submonoid.globalDimension_localization_le`: localization does not increase the global dimension
-  (Stacks, Lemma 10.109.13 (00O8)).
-* `TauCeti.globalDimension_le_of_faithfullyFlat`: a noetherian ring has global dimension at most
-  that of any faithfully flat algebra over it.
-* `TauCeti.globalDimension_eq_zero_iff`: a ring has global dimension zero exactly when it is a
-  nonzero semisimple ring, for instance a field.
-* `TauCeti.globalDimension_eq_globalDimension`: the global dimension does not depend on the
+* {forward}`ModuleCat.hasProjectiveDimensionLE_of_quotients`: if the cyclic modules $`R / I`, for
+  all left ideals $`I`, have projective dimension at most $`n` in a module universe $`v` in which
+  $`R` is small, then so does every $`R`-module in that universe. This specializes
+  {name}`TauCeti.ModCat.globalDimension_le_iff_cyclic` to the one-object category of the opposite
+  ring.
+* {forward}`TauCeti.globalDimension_le_tfae`: it suffices to bound the projective dimensions of the
+  finite modules, or only of the cyclic modules $`R / I` (Stacks, Lemma 10.109.12 (065T)).
+* {forward}`TauCeti.globalDimension_eq_iSup_cyclic`,
+  {forward}`TauCeti.globalDimension_eq_iSup_finite`: *Auslander's theorem*, the global dimension is
+  the supremum of the projective dimensions of the cyclic modules $`R / I`, and also of the finite
+  modules.
+* {forward}`Submonoid.globalDimension_localization_le`: localization does not increase the global
+  dimension (Stacks, Lemma 10.109.13 (00O8)).
+* {forward}`TauCeti.globalDimension_le_of_faithfullyFlat`: a noetherian ring has global dimension at
+  most that of any faithfully flat algebra over it.
+* {forward}`TauCeti.globalDimension_eq_zero_iff`: a ring has global dimension zero exactly when it
+  is a nonzero semisimple ring, for instance a field.
+* {forward}`TauCeti.globalDimension_eq_globalDimension`: the global dimension does not depend on the
   universe of the modules.
-* `TauCeti.globalDimension_le_one_iff_forall_projective`: a ring has global dimension at most one
-  exactly when its left ideals are projective modules.
-* `TauCeti.globalDimension_le_one_of_isDedekindDomain`,
-  `TauCeti.globalDimension_eq_one_of_isDedekindDomain`: a Dedekind domain has global dimension at
-  most one, and exactly one when it is not a field, for instance `ℤ` or the ring of integers of a
-  number field.
-* `TauCeti.Module.IsFPD.of_globalDimension_le`: over a coherent ring of global dimension at most
-  `d`, every finitely presented module has a resolution of length at most `d` by finitely
+* {forward}`TauCeti.globalDimension_le_one_iff_forall_projective`: a ring has global dimension at
+  most one exactly when its left ideals are projective modules.
+* {forward}`TauCeti.globalDimension_le_one_of_isDedekindDomain`,
+  {forward}`TauCeti.globalDimension_eq_one_of_isDedekindDomain`: a Dedekind domain has global
+  dimension at most one, and exactly one when it is not a field, for instance $`\mathbb{Z}` or the
+  ring of integers of a number field.
+* {forward}`TauCeti.Module.IsFPD.of_globalDimension_le`: over a coherent ring of global dimension at
+  most $`d`, every finitely presented module has a resolution of length at most $`d` by finitely
   generated projective modules.
 
 ## Implementation notes
 
 The definition follows the supremum form of Nailin Guan's Mathlib pull request
 [mathlib4#29558](https://github.com/leanprover-community/mathlib4/pull/29558), including its
-universe parameter `v` for the category of modules.
+universe parameter $`v` for the category of modules.
 
 ## References
 
 * [Stacks Project, Section 10.109](https://stacks.math.columbia.edu/tag/00O6), Projective
   dimension: Definition 10.109.10 (00O6) and Lemmas 10.109.12 (065T) and 10.109.13 (00O8).
-* M. Auslander, *On the dimension of modules and algebras III. Global dimension*, Nagoya Math. J.
+* M. Auslander, _On the dimension of modules and algebras III. Global dimension_, Nagoya Math. J.
   9 (1955), 67–77, Theorem 1.
 -/
 
@@ -93,13 +99,13 @@ section Ring
 
 variable (R : Type u) [Ring R]
 
-/-- The **global dimension** of a ring `R`: the supremum of the projective dimensions of all
-`R`-modules in `ModuleCat.{v} R`. Stacks, Definition 10.109.10 (00O6). -/
+/-- The *global dimension* of a ring {lean}`R`: the supremum of the projective dimensions of all
+{lean}`R`-modules in {lean}`ModuleCat.{v} R`. Stacks, Definition 10.109.10 (00O6). -/
 @[stacks 00O6]
 noncomputable abbrev globalDimension : WithBot ℕ∞ :=
   Abelian.globalDimension (ModuleCat.{v} R)
 
-/-- Only the zero ring has global dimension `⊥`. -/
+/-- Only the zero ring has global dimension {lean}`(⊥ : WithBot ℕ∞)`. -/
 @[simp]
 theorem globalDimension_eq_bot_iff [Small.{v} R] :
     globalDimension.{v} R = ⊥ ↔ Subsingleton R := by
@@ -108,9 +114,9 @@ theorem globalDimension_eq_bot_iff [Small.{v} R] :
   exact ⟨fun h ↦ (equivShrink.{v} R).subsingleton_congr.mpr (h (ModuleCat.of R (Shrink.{v} R))),
     fun _ M ↦ Module.subsingleton R M⟩
 
-/-- **Auslander's theorem: the global dimension is the supremum over cyclic modules.** The global
-dimension of `R` is the supremum of the projective dimensions of the cyclic modules `R ⧸ I`, for
-`I` a left ideal. M. Auslander, *On the dimension of modules and algebras III*, Theorem 1. -/
+/-- *Auslander's theorem: the global dimension is the supremum over cyclic modules.* The global
+dimension of {lean}`R` is the supremum of the projective dimensions of the cyclic modules $`R / I`,
+for $`I` a left ideal. M. Auslander, _On the dimension of modules and algebras III_, Theorem 1. -/
 theorem globalDimension_eq_iSup_cyclic [Small.{v} R] :
     globalDimension.{v} R =
       ⨆ I : Ideal R, projectiveDimension (ModuleCat.of R (Shrink.{v} (R ⧸ I))) := by
@@ -148,11 +154,11 @@ theorem globalDimension_eq_iSup_cyclic [Small.{v} R] :
       (ModuleCat.of R (Shrink.{v} (R ⧸ I)))) J
 
 variable {R} in
-/-- **Global dimension is detected by cyclic modules.** Let `v` be a module universe in which `R`
-is small. If for every left ideal `I` the cyclic module `R ⧸ I` has projective dimension at most
-`n`, then every `R`-module in `ModuleCat.{v} R` has projective dimension at most `n`. This
-specializes `TauCeti.ModCat.globalDimension_le_iff_cyclic` to the one-object category of the
-opposite ring. Stacks, Lemma 10.109.12 (065T). -/
+/-- *Global dimension is detected by cyclic modules.* Let $`v` be a module universe in which
+{lean}`R` is small. If for every left ideal $`I` the cyclic module $`R / I` has projective dimension
+at most {lean}`n`, then every {lean}`R`-module in {lean}`ModuleCat.{v} R` has projective dimension
+at most {lean}`n`. This specializes {name}`TauCeti.ModCat.globalDimension_le_iff_cyclic` to the
+one-object category of the opposite ring. Stacks, Lemma 10.109.12 (065T). -/
 theorem _root_.ModuleCat.hasProjectiveDimensionLE_of_quotients [Small.{v} R] (n : ℕ)
     (h : ∀ I : Ideal R, HasProjectiveDimensionLE (ModuleCat.of R (Shrink.{v} (R ⧸ I))) n)
     (M : ModuleCat.{v} R) : HasProjectiveDimensionLE M n := by
@@ -163,10 +169,10 @@ theorem _root_.ModuleCat.hasProjectiveDimensionLE_of_quotients [Small.{v} R] (n 
       globalDimension_eq_iSup_cyclic R
     _ ≤ n := iSup_le fun I ↦ (projectiveDimension_le_iff _ n).2 (h I)
 
-/-- **The global dimension is detected on finite and on cyclic modules.** For a natural number
-`n`, the following are equivalent: the global dimension of `R` is at most `n`; every finite
-`R`-module has projective dimension at most `n`; every cyclic module `R ⧸ I` has projective
-dimension at most `n`. Stacks, Lemma 10.109.12 (065T). -/
+/-- *The global dimension is detected on finite and on cyclic modules.* For a natural number
+{lean}`n`, the following are equivalent: the global dimension of {lean}`R` is at most {lean}`n`;
+every finite {lean}`R`-module has projective dimension at most {lean}`n`; every cyclic module
+$`R / I` has projective dimension at most {lean}`n`. Stacks, Lemma 10.109.12 (065T). -/
 @[stacks 065T]
 theorem globalDimension_le_tfae [Small.{v} R] (n : ℕ) :
     [globalDimension.{v} R ≤ n,
@@ -181,10 +187,10 @@ theorem globalDimension_le_tfae [Small.{v} R] (n : ℕ) :
       (ModuleCat.hasProjectiveDimensionLE_of_quotients n h)
   tfae_finish
 
-/-- **The global dimension is the supremum over finite modules.** The global dimension of `R` is
-the supremum of the projective dimensions of the finite `R`-modules: this supremum lies between the
-one over the cyclic modules (`TauCeti.globalDimension_eq_iSup_cyclic`) and the one over all
-modules. -/
+/-- *The global dimension is the supremum over finite modules.* The global dimension of {lean}`R` is
+the supremum of the projective dimensions of the finite {lean}`R`-modules: this supremum lies
+between the one over the cyclic modules ({name}`TauCeti.globalDimension_eq_iSup_cyclic`) and the one
+over all modules. -/
 theorem globalDimension_eq_iSup_finite [Small.{v} R] :
     globalDimension.{v} R =
       ⨆ (M : ModuleCat.{v} R) (_ : Module.Finite R M), projectiveDimension M := by
@@ -206,7 +212,7 @@ theorem globalDimension_eq_zero_of_isSemisimpleRing [IsSemisimpleRing R] [Nontri
     exact ((projectiveDimension_ge_zero_iff _).mpr hR).trans
       (Abelian.projectiveDimension_le_globalDimension _)
 
-/-- **The global dimension does not depend on the universe of the modules**, as long as the ring
+/-- *The global dimension does not depend on the universe of the modules*, as long as the ring
 is small in both universes. -/
 theorem globalDimension_eq_globalDimension [Small.{v} R] [Small.{v'} R] :
     globalDimension.{v} R = globalDimension.{v'} R := by
@@ -217,9 +223,9 @@ theorem globalDimension_eq_globalDimension [Small.{v} R] [Small.{v'} R] :
       ModCat.globalDimension_eq_globalDimension _
     _ = _ := (globalDimension_moduleCat_eq_singleObj R).symm
 
-/-- **A ring has global dimension zero exactly when it is a nonzero semisimple ring.** If every
-module is projective, then so is every cyclic module `R ⧸ I`, which makes `R` semisimple
-(`TauCeti.isSemisimpleRing_of_forall_isMaximal_projective_quotient`). -/
+/-- *A ring has global dimension zero exactly when it is a nonzero semisimple ring.* If every
+module is projective, then so is every cyclic module $`R / I`, which makes {lean}`R` semisimple
+({name}`TauCeti.isSemisimpleRing_of_forall_isMaximal_projective_quotient`). -/
 theorem globalDimension_eq_zero_iff [Small.{v} R] :
     globalDimension.{v} R = 0 ↔ IsSemisimpleRing R ∧ Nontrivial R := by
   refine ⟨fun h ↦ ⟨?_, ?_⟩, fun ⟨_, _⟩ ↦ globalDimension_eq_zero_of_isSemisimpleRing R⟩
@@ -233,9 +239,9 @@ theorem globalDimension_eq_zero_iff [Small.{v} R] :
     rw [not_nontrivial_iff_subsingleton, ← globalDimension_eq_bot_iff.{v}] at hR
     exact WithBot.bot_ne_zero (hR.symm.trans h)
 
-/-- **A ring has global dimension at most one exactly when its left ideals are projective**, that
-is, when it is left hereditary: the cyclic module `R ⧸ I` has projective dimension at most one
-exactly when the kernel `I` of the quotient map `R → R ⧸ I` is projective. -/
+/-- *A ring has global dimension at most one exactly when its left ideals are projective*, that
+is, when it is left hereditary: the cyclic module $`R / I` has projective dimension at most one
+exactly when the kernel $`I` of the quotient map $`R \to R / I` is projective. -/
 theorem globalDimension_le_one_iff_forall_projective [Small.{v} R] :
     globalDimension.{v} R ≤ 1 ↔ ∀ I : Ideal R, Module.Projective R I := by
   rw [globalDimension_eq_globalDimension.{v, u}]
@@ -255,9 +261,10 @@ theorem globalDimension_le_one_iff_forall_projective [Small.{v} R] :
     exact hasProjectiveDimensionLT_of_iso e.symm _
 
 variable {R} in
-/-- **Finite projective resolutions over a coherent ring of bounded global dimension.** If `R` is
-a coherent ring of global dimension at most `d`, every finitely presented `R`-module has a
-resolution `0 → P_d → ⋯ → P₀ → M → 0` by finitely generated projective modules. -/
+/-- *Finite projective resolutions over a coherent ring of bounded global dimension.* If {lean}`R`
+is a coherent ring of global dimension at most {lean}`d`, every finitely presented {lean}`R`-module
+has a resolution $`0 \to P_d \to \cdots \to P_0 \to M \to 0` by finitely generated projective
+modules. -/
 theorem Module.IsFPD.of_globalDimension_le [IsCoherentRing R] [Small.{v} R] {d : ℕ}
     (hR : globalDimension.{v} R ≤ d) (M : Type v') [AddCommGroup M] [Module R M]
     [Module.FinitePresentation R M] : Module.IsFPD R M d := by
@@ -275,8 +282,8 @@ section CommRing
 
 variable {R : Type u} [CommRing R]
 
-/-- **Localization does not increase the global dimension.** For a submonoid `S` of `R`, the
-global dimension of `S⁻¹R` is at most that of `R`. Stacks, Lemma 10.109.13 (00O8). -/
+/-- *Localization does not increase the global dimension.* For a submonoid {lean}`S` of {lean}`R`,
+the global dimension of $`S^{-1}R` is at most that of {lean}`R`. Stacks, Lemma 10.109.13 (00O8). -/
 @[stacks 00O8]
 theorem _root_.Submonoid.globalDimension_localization_le [Small.{v} R] (S : Submonoid R) :
     globalDimension.{v} (Localization S) ≤ globalDimension.{v} R := by
@@ -292,10 +299,10 @@ theorem _root_.Submonoid.globalDimension_localization_le [Small.{v} R] (S : Subm
   exact (ModuleCat.projectiveDimension_le_projectiveDimension_of_isLocalizedModule S M).trans
     (Abelian.projectiveDimension_le_globalDimension M)
 
-/-- **Global dimension descends along faithfully flat algebras.** A noetherian ring `R` has global
-dimension at most that of any faithfully flat `R`-algebra `S`: the projective dimension of a
-finite `R`-module equals that of its base change to `S`
-(`ModuleCat.hasProjectiveDimensionLE_baseChange_iff`), and finite modules detect the global
+/-- *Global dimension descends along faithfully flat algebras.* A noetherian ring {lean}`R` has
+global dimension at most that of any faithfully flat {lean}`R`-algebra {lean}`S`: the projective
+dimension of a finite {lean}`R`-module equals that of its base change to {lean}`S`
+({name}`ModuleCat.hasProjectiveDimensionLE_baseChange_iff`), and finite modules detect the global
 dimension. -/
 theorem globalDimension_le_of_faithfullyFlat {S : Type u} [CommRing S] [Algebra R S]
     [IsNoetherianRing R] [Module.FaithfullyFlat R S] :
@@ -315,16 +322,16 @@ theorem globalDimension_le_of_faithfullyFlat {S : Type u} [CommRing S] [Algebra 
       exact (ModuleCat.hasProjectiveDimensionLE_baseChange_iff .of_isNoetherianRing).mp
         ((Abelian.globalDimension_le_iff_hasProjectiveDimensionLE (ModuleCat S) n).mp h.le _)
 
-/-- **A Dedekind domain has global dimension at most one**, its ideals being projective modules
-(`Ideal.projective`). -/
+/-- *A Dedekind domain has global dimension at most one*, its ideals being projective modules
+({name}`Ideal.projective`). -/
 theorem globalDimension_le_one_of_isDedekindDomain [IsDedekindDomain R] [Small.{v} R] :
     globalDimension.{v} R ≤ 1 :=
   (globalDimension_le_one_iff_forall_projective R).mpr fun _ ↦ inferInstance
 
-/-- **A Dedekind domain that is not a field has global dimension one**, for instance `ℤ`, a
+/-- *A Dedekind domain that is not a field has global dimension one*, for instance $`\mathbb{Z}`, a
 principal ideal domain that is not a field, or the ring of integers of a number field. A cyclic
-module `R ⧸ (a)` with `a` a nonzero nonunit has projective dimension exactly one
-(`ModuleCat.projectiveDimension_quotient_span_singleton_eq_one`). -/
+module $`R / (a)` with $`a` a nonzero nonunit has projective dimension exactly one
+({name}`ModuleCat.projectiveDimension_quotient_span_singleton_eq_one`). -/
 theorem globalDimension_eq_one_of_isDedekindDomain [IsDedekindDomain R] [Small.{v} R]
     (hR : ¬ IsField R) : globalDimension.{v} R = 1 := by
   refine le_antisymm globalDimension_le_one_of_isDedekindDomain ?_

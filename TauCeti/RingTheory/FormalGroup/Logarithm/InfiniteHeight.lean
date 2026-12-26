@@ -12,59 +12,65 @@ import TauCeti.RingTheory.FormalGroup.Obstruction
 import TauCeti.RingTheory.MvPowerSeries.Order
 import TauCeti.RingTheory.MvPowerSeries.Substitution
 import TauCeti.RingTheory.PowerSeries.Order
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Formal group laws of infinite height are additive
 
-Let `p` be a prime and let `F` be a commutative formal group law over a commutative ring `R` with
-`[p]_F = 0`. Then `p = 0` in `R`, since `p` is the linear coefficient of `[p]_F`, so no logarithm in
-the sense of `FormalGroup.log` is available. Nevertheless `F` is strictly isomorphic to the
-additive formal group law, along a coordinate that is unique once normalised: there is a unique
-power series
+Let $`p` be a prime and let $`F` be a commutative formal group law over a commutative ring $`R` with
+$`[p]_F = 0`. Then $`p = 0` in $`R`, since $`p` is the linear coefficient of $`[p]_F`, so no
+logarithm in the sense of {name}`FormalGroup.log` is available. Nevertheless $`F` is strictly
+isomorphic to the additive formal group law, along a coordinate that is unique once normalised:
+there is a unique power series
 
-  `g(X) = X + ∑_{i ≥ 2} aᵢ Xⁱ` with `a_{pᵏ} = 0` for every `k ≥ 1`
+  $`g(X) = X + \sum_{i \ge 2} a_i X^i` with $`a_{p^k} = 0` for every $`k \ge 1`
 
-such that `g(F(X, Y)) = g(X) + g(Y)`. Over a field of characteristic `p`, the condition
-`[p]_F = 0` says that `F` has height `⊤`, so the formal group laws of infinite height are exactly
-those isomorphic to the additive one. For `p = 2` this is Quillen's normalised logarithm of a
-formal group law of exponent two, `FormalGroup.exponentTwoLog`. No coefficient field and no further
-hypothesis on `R` is used: it may have nilpotents or be the zero ring.
+such that $`g(F(X, Y)) = g(X) + g(Y)`. Over a field of characteristic $`p`, the condition
+$`[p]_F = 0` says that $`F` has height {lean}`(⊤ : ℕ∞)`, so the formal group laws of infinite height
+are exactly those isomorphic to the additive one. For $`p = 2` this is Quillen's normalised
+logarithm of a formal group law of exponent two,
+{name (scope := "TauCeti.RingTheory.FormalGroup.ExponentTwo.Basic")}`FormalGroup.exponentTwoLog`. No
+coefficient field and no further hypothesis on $`R` is used: it may have nilpotents or be the zero
+ring.
 
-The power series `g` is constructed degree by degree. If `g` is additive along `F` up to degree
-`n`, the error `Φ(X, Y) = g(F(X, Y)) - g(X) - g(Y)` is the homomorphism defect of `g` from `F` to
-the additive formal group law, so its degree-`n` part is `r C_n` for the Lazard cocycle
-`C_n = ((X + Y)ⁿ - Xⁿ - Yⁿ) / d_n`
-(`FormalGroup.exists_homogeneousComponent_homDefect_eq_smul_lazardCocycle`).
+The power series $`g` is constructed degree by degree. If $`g` is additive along $`F` up to degree
+$`n`, the error $`\Phi(X, Y) = g(F(X, Y)) - g(X) - g(Y)` is the homomorphism defect of $`g` from
+$`F` to the additive formal group law, so its degree-$`n` part is $`r C_n` for the Lazard cocycle
+$`C_n = ((X + Y)^n - X^n - Y^n) / d_n`
+({name}`FormalGroup.exists_homogeneousComponent_homDefect_eq_smul_lazardCocycle`).
 
-* If `n` is not a power of `p`, then `d_n` is prime to `p`, hence a unit in `R`, and replacing `g`
-  by `g - r d_n⁻¹ Xⁿ` makes `g` additive up to degree `n + 1`.
-* If `n = pᵏ` with `k ≥ 1`, then `d_n = p` and `r = 0`, since `r` is the coefficient of `Xⁿ` in
-  `[p]_{𝔾ₐ}(g(X)) - g([p]_F(X)) = p g(X) - g(0) = 0`
-  (`FormalGroup.homogeneousComponent_homDefect_eq_smul_lazardCocycle`).
+* If $`n` is not a power of $`p`, then $`d_n` is prime to $`p`, hence a unit in $`R`, and replacing
+  $`g` by $`g - r d_n^{-1} X^n` makes $`g` additive up to degree $`n + 1`.
+* If $`n = p^k` with $`k \ge 1`, then $`d_n = p` and $`r = 0`, since $`r` is the coefficient of
+  $`X^n` in $`[p]_{\mathbb{G}_a}(g(X)) - g([p]_F(X)) = p g(X) - g(0) = 0`
+  ({name}`FormalGroup.homogeneousComponent_homDefect_eq_smul_lazardCocycle`).
 
-Each step leaves the coefficients in lower degrees, and those in degrees `pᵏ`, unchanged, and `g`
+Each step leaves the coefficients in lower degrees, and those in degrees $`p^k`, unchanged, and $`g`
 is the limit of these approximations. Uniqueness is the fact that a nonzero homomorphism to
-the additive formal group law has order a power of `p`
-(`FormalGroup.exists_order_eq_pow_of_natCast_eq_zero`).
+the additive formal group law has order a power of $`p`
+({name}`FormalGroup.exists_order_eq_pow_of_natCast_eq_zero`).
 
 ## Main results
 
-* `FormalGroup.existsUnique_logarithm_of_nsmulSeries_eq_zero`: for commutative `F` with
-  `[p]_F = 0`, there is a unique power series `g = X + ⋯` without terms of degree `pᵏ`, `k ≥ 1`,
-  such that `g(F(X, Y)) = g(X) + g(Y)`.
-* `FormalGroup.logarithm_unique_of_natCast_eq_zero`: if `p = 0` in `R`, two such power series
-  agree, for any formal group law `F`.
-* `FormalGroup.exists_isStrict_formalGroupIso_𝔾ₐ`: a commutative formal group law with
-  `[p]_F = 0` is strictly isomorphic to the additive formal group law.
-* `FormalGroup.height_eq_top_iff_nonempty_formalGroupIso_𝔾ₐ`: over a field of characteristic `p`,
-  a commutative formal group law has height `⊤` exactly when it is isomorphic to the additive one.
+* {forward}`FormalGroup.existsUnique_logarithm_of_nsmulSeries_eq_zero`: for commutative $`F` with
+  $`[p]_F = 0`, there is a unique power series $`g = X + \cdots` without terms of degree $`p^k`,
+  $`k \ge 1`, such that $`g(F(X, Y)) = g(X) + g(Y)`.
+* {forward}`FormalGroup.logarithm_unique_of_natCast_eq_zero`: if $`p = 0` in $`R`, two such power
+  series agree, for any formal group law $`F`.
+* {forward}`FormalGroup.exists_isStrict_formalGroupIso_𝔾ₐ`: a commutative formal group law with
+  $`[p]_F = 0` is strictly isomorphic to the additive formal group law.
+* {forward}`FormalGroup.height_eq_top_iff_nonempty_formalGroupIso_𝔾ₐ`: over a field of
+  characteristic $`p`, a commutative formal group law has height {lean}`(⊤ : ℕ∞)` exactly when it is
+  isomorphic to the additive one.
 
 ## References
 
-* M. Lazard, *Sur les groupes de Lie formels à un paramètre*, Bull. Soc. Math. France 83 (1955).
-* D. Quillen, *On the formal group laws of unoriented and complex cobordism theory*, Bull. Amer.
+* M. Lazard, _Sur les groupes de Lie formels à un paramètre_, Bull. Soc. Math. France 83 (1955).
+* D. Quillen, _On the formal group laws of unoriented and complex cobordism theory_, Bull. Amer.
   Math. Soc. 75 (1969).
-* D. C. Ravenel, *Complex Cobordism and Stable Homotopy Groups of Spheres*, Appendix A2.
+* D. C. Ravenel, _Complex Cobordism and Stable Homotopy Groups of Spheres_, Appendix A2.
 -/
 
 public section
@@ -79,9 +85,9 @@ section PSeries
 
 variable {F}
 
-/-- **The inductive step.** If `[p]_F = 0` and the additivity defect of `g` vanishes below degree
-`n ≥ 2`, subtracting a suitable multiple `c Xⁿ` makes it vanish below degree `n + 1`, and `c = 0`
-when `n` is a power of `p`. -/
+/-- *The inductive step.* If $`[p]_F = 0` and the additivity defect of {lean}`g` vanishes below
+degree $`n \ge 2`, subtracting a suitable multiple $`c X^n` makes it vanish below degree $`n + 1`,
+and $`c = 0` when {lean}`n` is a power of {lean}`p`. -/
 private theorem exists_le_order_homDefect_𝔾ₐ_sub_smul_X_pow [F.IsComm] {p : ℕ} (hp : p.Prime)
     (hF : F.nsmulSeries p = 0) {n : ℕ} (hn₂ : 2 ≤ n) {g : PowerSeries R}
     (hg : PowerSeries.constantCoeff g = 0) (hn : n ≤ (F.homDefect 𝔾ₐ g).order) :
@@ -108,13 +114,13 @@ end PSeries
 
 section Construction
 
-/-- The approximations to the logarithm: starting from `X`, step `n` subtracts the multiple
-`c (n + 2) g • X ^ (n + 2)` of the current approximation `g`. -/
+/-- The approximations to the logarithm: starting from {name}`X`, step $`n` subtracts the multiple
+$`c (n + 2) g \cdot X^{n + 2}` of the current approximation $`g`. -/
 private noncomputable def approx (c : ℕ → PowerSeries R → R) : ℕ → PowerSeries R
   | 0 => PowerSeries.X
   | n + 1 => approx c n - c (n + 2) (approx c n) • PowerSeries.X ^ (n + 2)
 
-/-- **Existence of the normalised logarithm**, by passing to the limit of the approximations. -/
+/-- *Existence of the normalised logarithm*, by passing to the limit of the approximations. -/
 private theorem exists_logarithm [F.IsComm] {p : ℕ} (hp : p.Prime) (hF : F.nsmulSeries p = 0) :
     ∃ g : PowerSeries R, PowerSeries.constantCoeff g = 0 ∧ PowerSeries.coeff 1 g = 1 ∧
       (∀ k, 0 < k → PowerSeries.coeff (p ^ k) g = 0) ∧ F.homDefect 𝔾ₐ g = 0 := by
@@ -167,12 +173,13 @@ private theorem exists_logarithm [F.IsComm] {p : ℕ} (hp : p.Prime) (hF : F.nsm
 
 end Construction
 
-/-- **Uniqueness of the normalised logarithm** in characteristic `p`. Let `p` be a prime with
-`p = 0` in `R`, and let `F` be a formal group law over `R`, not necessarily commutative. Two power
-series `g, g' = X + ⋯` without terms of degree `pᵏ`, `k ≥ 1`, that are additive along `F` agree.
+/-- *Uniqueness of the normalised logarithm* in characteristic {lean}`p`. Let {lean}`p` be a prime
+with $`p = 0` in {lean}`R`, and let {lean}`F` be a formal group law over {lean}`R`, not necessarily
+commutative. Two power series $`g, g' = X + \cdots` without terms of degree $`p^k`, $`k \ge 1`, that
+are additive along {lean}`F` agree.
 
-Indeed `g - g'` is a homomorphism from `F` to the additive formal group law, and a nonzero such
-homomorphism has order a power of `p`. -/
+Indeed $`g - g'` is a homomorphism from {lean}`F` to the additive formal group law, and a nonzero
+such homomorphism has order a power of {lean}`p`. -/
 theorem logarithm_unique_of_natCast_eq_zero {p : ℕ} (hp : p.Prime) (hpR : (p : R) = 0)
     {g g' : PowerSeries R} (h₁ : PowerSeries.coeff 1 g = 1)
     (hpow : ∀ k, 0 < k → PowerSeries.coeff (p ^ k) g = 0)
@@ -203,10 +210,10 @@ theorem logarithm_unique_of_natCast_eq_zero {p : ℕ} (hp : p.Prime) (hpR : (p :
   · rw [hpow h hh₀, hpow' h hh₀, sub_self] at hc
     exact hc rfl
 
-/-- **The normalised logarithm of a formal group law of infinite height.** Let `p` be a prime and
-let `F` be a commutative formal group law over a commutative ring `R` with `[p]_F = 0`. There is a
-unique power series `g(X) = X + ∑_{i ≥ 2} aᵢ Xⁱ` with `a_{pᵏ} = 0` for every `k ≥ 1` such that
-`g(F(X, Y)) = g(X) + g(Y)`. -/
+/-- *The normalised logarithm of a formal group law of infinite height.* Let {lean}`p` be a prime
+and let {lean}`F` be a commutative formal group law over a commutative ring {lean}`R` with
+$`[p]_F = 0`. There is a unique power series $`g(X) = X + \sum_{i \ge 2} a_i X^i` with
+$`a_{p^k} = 0` for every $`k \ge 1` such that $`g(F(X, Y)) = g(X) + g(Y)`. -/
 theorem existsUnique_logarithm_of_nsmulSeries_eq_zero [F.IsComm] {p : ℕ} (hp : p.Prime)
     (hF : F.nsmulSeries p = 0) :
     ∃! g : PowerSeries R, PowerSeries.constantCoeff g = 0 ∧ PowerSeries.coeff 1 g = 1 ∧
@@ -219,9 +226,9 @@ theorem existsUnique_logarithm_of_nsmulSeries_eq_zero [F.IsComm] {p : ℕ} (hp :
   exact F.logarithm_unique_of_natCast_eq_zero hp (F.natCast_eq_zero_of_nsmulSeries_eq_zero hF)
     h₁' hpow' hg' h₁ hpow hg
 
-/-- **A formal group law of infinite height is additive.** If `p` is a prime and `F` is a
-commutative formal group law with `[p]_F = 0`, then `F` is strictly isomorphic to the additive
-formal group law. -/
+/-- *A formal group law of infinite height is additive.* If {lean}`p` is a prime and {lean}`F` is a
+commutative formal group law with $`[p]_F = 0`, then {lean}`F` is strictly isomorphic to the
+additive formal group law. -/
 theorem exists_isStrict_formalGroupIso_𝔾ₐ [F.IsComm] {p : ℕ} (hp : p.Prime)
     (hF : F.nsmulSeries p = 0) : ∃ f : TauCeti.FormalGroupIso F 𝔾ₐ, f.IsStrict := by
   obtain ⟨g, ⟨h₀, h₁, -, hg⟩, -⟩ := F.existsUnique_logarithm_of_nsmulSeries_eq_zero hp hF
@@ -233,9 +240,9 @@ theorem exists_isStrict_formalGroupIso_𝔾ₐ [F.IsComm] {p : ℕ} (hp : p.Prim
   exact ⟨smulIso φ F, (isStrict_smulIso_iff φ F).mpr
     (Units.ext (by rw [TauCeti.FormalCoordinate.val_linearCoeff]; exact h₁))⟩
 
-/-- **Formal group laws of infinite height are the additive ones.** Over a field `K` of
-characteristic `p`, a commutative formal group law has height `⊤` exactly when it is isomorphic
-to the additive formal group law. -/
+/-- *Formal group laws of infinite height are the additive ones.* Over a field {lean}`K` of
+characteristic {lean}`p`, a commutative formal group law has height {lean}`(⊤ : ℕ∞)` exactly when it
+is isomorphic to the additive formal group law. -/
 theorem height_eq_top_iff_nonempty_formalGroupIso_𝔾ₐ {K : Type*} [Field K] {p : ℕ}
     [hp : Fact p.Prime] [CharP K p] (F : FormalGroup K) [F.IsComm] :
     F.height p = ⊤ ↔ Nonempty (TauCeti.FormalGroupIso F 𝔾ₐ) := by

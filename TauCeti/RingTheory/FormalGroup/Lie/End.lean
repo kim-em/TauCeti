@@ -6,20 +6,26 @@ Authors: The Tau Ceti contributors
 module
 
 public import TauCeti.RingTheory.FormalGroup.Lie.Hom
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # The endomorphism ring of a formal Lie group
 
-The endomorphisms `FormalLieGroup.End F` of a commutative formal Lie group `F` form a ring, with
-the pointwise formal-group addition of `FormalLieGroup.Hom` and composition as multiplication.
-The natural number `n` acts as the multiplication-by-`n` endomorphism `[n]`, the `n`-fold sum of
-the identity under the law, so `[n + 1](X) = F([n](X), X)`
-(`FormalLieGroup.End.toPowerSeries_natCast_succ`). In particular `[p]` is an endomorphism for
-every prime `p`, which is what `p`-divisibility of `F` is about.
+The endomorphisms
+{name (full := TauCeti.FormalLieGroup.End)}`FormalLieGroup.End` $`F` of a commutative
+formal Lie group $`F` form a ring, with the pointwise formal-group addition of
+{name (full := TauCeti.FormalLieGroup.Hom)}`FormalLieGroup.Hom` and composition as multiplication.
+The natural number $`n` acts as the multiplication-by-$`n` endomorphism $`[n]`, the $`n`-fold sum of
+the identity under the law, so $`[n + 1](X) = F([n](X), X)`
+({forward (full := TauCeti.FormalLieGroup.End.toPowerSeries_natCast_succ)}`FormalLieGroup.End.toPowerSeries_natCast_succ`).
+In particular $`[p]` is an endomorphism for every prime $`p`, which is what $`p`-divisibility of
+$`F` is about.
 
 ## References
 
-* J. Stix, *A course on finite flat group schemes and p-divisible groups* (2012), §§10.2.2
+* J. Stix, _A course on finite flat group schemes and p-divisible groups_ (2012), §§10.2.2
   and 10.3, pp. 59–60.
 -/
 
@@ -39,8 +45,8 @@ namespace End
 
 variable {F : FormalLieGroup R}
 
-/-- Pointwise addition and composition make the endomorphisms of `F` a ring, with the identity
-as unit and `n` acting as the `n`-fold sum of the identity. -/
+/-- Pointwise addition and composition make the endomorphisms of {lean}`F` a ring, with the identity
+as unit and $`n` acting as the $`n`-fold sum of the identity. -/
 noncomputable instance instRing : Ring F.End where
   __ := Hom.instAddCommGroup
   mul f g := Hom.comp f g
@@ -65,10 +71,10 @@ theorem mul_def (f g : F.End) : f * g = Hom.comp f g := (rfl)
 /-- The unit endomorphism is the identity. -/
 theorem one_def : (1 : F.End) = Hom.id F := (rfl)
 
-/-- The natural number `n` is the `n`-fold sum of the identity. -/
+/-- The natural number {lean}`n` is the {lean}`n`-fold sum of the identity. -/
 theorem natCast_def (n : ℕ) : (n : F.End) = n • Hom.id F := (rfl)
 
-/-- The integer `n` is the `n`-fold sum of the identity. -/
+/-- The integer {lean}`n` is the {lean}`n`-fold sum of the identity. -/
 theorem intCast_def (n : ℤ) : (n : F.End) = n • Hom.id F := (rfl)
 
 /-- The coordinates of a product of endomorphisms are obtained by substitution. -/
@@ -82,13 +88,13 @@ theorem toPowerSeries_mul (f g : F.End) :
 theorem toPowerSeries_one : (1 : F.End).toPowerSeries = X := by
   rw [one_def, Hom.id_toPowerSeries]
 
-/-- The coordinates of `[n + 1]` are `F([n](X), X)`. -/
+/-- The coordinates of $`[n + 1]` are $`F([n](X), X)`. -/
 theorem toPowerSeries_natCast_succ (n : ℕ) :
     ((n + 1 : ℕ) : F.End).toPowerSeries =
       fun i ↦ (F.law i).subst (Sum.elim (n : F.End).toPowerSeries X) := by
   rw [Nat.cast_succ, Hom.toPowerSeries_add, toPowerSeries_one]
 
-/-- The coordinates of `-1` are the formal inverse. -/
+/-- The coordinates of $`-1` are the formal inverse. -/
 theorem toPowerSeries_neg_one : (-1 : F.End).toPowerSeries = F.addInvX := by
   rw [one_def, Hom.toPowerSeries_neg_id]
 

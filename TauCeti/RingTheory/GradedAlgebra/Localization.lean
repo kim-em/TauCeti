@@ -7,19 +7,23 @@ module
 
 public import Mathlib.RingTheory.GradedAlgebra.RingHom
 public import Mathlib.RingTheory.Localization.Defs
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Graded localizations at degree-zero elements
 
-Let `f : 𝒜 →+*ᵍ ℬ` be a graded ring homomorphism exhibiting `B` as the localization of `A` at a
-submonoid `M` of degree-zero elements. Then every homogeneous element of `B` is, up to the image of
-an element of `M`, the image of a homogeneous element of `A` of the same degree: write it as a
-fraction `a / m` and replace `a` by its homogeneous component of that degree.
+Let $`f`, from $`\mathcal{A}` to $`\mathcal{B}`, be a graded ring homomorphism exhibiting $`B` as
+the localization of $`A` at a submonoid $`M` of degree-zero elements. Then every homogeneous element
+of $`B` is, up to the image of an element of $`M`, the image of a homogeneous element of $`A` of the
+same degree: write it as a fraction $`a / m` and replace $`a` by its homogeneous component of that
+degree.
 
 ## Main results
 
-* `GradedRingHom.exists_mem_mul_eq_of_isLocalization`: if `b ∈ ℬ k`, then `b * f m = f a` for
-  some `m ∈ M` and `a ∈ 𝒜 k`.
+* {forward}`GradedRingHom.exists_mem_mul_eq_of_isLocalization`: if $`b \in \mathcal{B} k`, then
+  $`b \cdot f(m) = f(a)` for some $`m \in M` and $`a \in \mathcal{A} k`.
 -/
 
 public section
@@ -30,9 +34,10 @@ variable {ι A B σ τ : Type*} [CommSemiring A] [CommSemiring B] [SetLike σ A]
   [AddSubmonoidClass σ A] [AddSubmonoidClass τ B] [DecidableEq ι] [AddMonoid ι]
   {𝒜 : ι → σ} {ℬ : ι → τ} [GradedRing 𝒜] [GradedRing ℬ]
 
-/-- If a graded ring homomorphism `f : 𝒜 →+*ᵍ ℬ` exhibits `B` as the localization of `A` at a
-submonoid `M` of degree-zero elements, then a homogeneous element `b` of `B` of degree `k` is, up
-to the image of an element of `M`, the image of a homogeneous element of `A` of degree `k`. -/
+/-- If a graded ring homomorphism {lean}`f : 𝒜 →+*ᵍ ℬ` exhibits {lean}`B` as the localization of
+{lean}`A` at a submonoid {lean}`M` of degree-zero elements, then a homogeneous element {lean}`b` of
+{lean}`B` of degree {lean}`k` is, up to the image of an element of {lean}`M`, the image of a
+homogeneous element of {lean}`A` of degree {lean}`k`. -/
 theorem exists_mem_mul_eq_of_isLocalization (f : 𝒜 →+*ᵍ ℬ) {M : Submonoid A}
     (hloc : letI := f.toRingHom.toAlgebra; IsLocalization M B) (hM : ∀ m ∈ M, m ∈ 𝒜 0) {k : ι}
     {b : B} (hb : b ∈ ℬ k) : ∃ a ∈ 𝒜 k, ∃ m : M, b * f m = f a := by

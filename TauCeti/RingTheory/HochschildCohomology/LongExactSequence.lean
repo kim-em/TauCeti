@@ -11,58 +11,67 @@ public import TauCeti.RingTheory.HochschildCohomology.Functoriality
 public import TauCeti.LinearAlgebra.PiTensorProduct.Projective
 import Mathlib.Algebra.Homology.ShortComplex.ModuleCat
 import TauCeti.LinearAlgebra.Multilinear.Exact
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # The long exact sequence of Hochschild cohomology in the coefficients
 
-Let `A` be an algebra over a commutative ring `R` and `0 → M₁ → M₂ → M₃ → 0` a short exact sequence
-of `A`-bimodules, given by bimodule homomorphisms `f : M₁ →ₗ[R] M₂` and `g : M₂ →ₗ[R] M₃`. In
-degree `n` the induced sequence of Hochschild cochains is
+Let $`A` be an algebra over a commutative ring $`R` and $`0 \to M_1 \to M_2 \to M_3 \to 0` a short
+exact sequence of $`A`-bimodules, given by bimodule homomorphisms $`R`-linear
+$`f \colon M_1 \to M_2` and $`g \colon M_2 \to M_3` (also $`R`-linear). In degree $`n` the induced
+sequence of Hochschild cochains is
 
-`0 → (Aⁿ →ₘₗ[R] M₁) → (Aⁿ →ₘₗ[R] M₂) → (Aⁿ →ₘₗ[R] M₃) → 0`,
+$`0 \to \operatorname{MultilinearMap}_R(A^n, M_1) \to \operatorname{MultilinearMap}_R(A^n, M_2) \to \operatorname{MultilinearMap}_R(A^n, M_3) \to 0`
+(spaces of $`R`-multilinear maps),
 
-postcomposition with `f` and `g`. Since the cochains are the linear maps out of `A^{⊗n}`, it is
-always exact on the left and at the middle (`LinearMap.exact_compMultilinearMap`), and it is exact
-on the right when `A` is projective over `R` (then so is `A^{⊗n}`,
-`Module.Projective.piTensorProduct`, and cochains lift along `g`,
-`LinearMap.compMultilinearMap_surjective`) or when `g` has an `R`-linear section. Under either
-hypothesis the sequence of Hochschild cochain complexes
-`0 → C^•(A, M₁) → C^•(A, M₂) → C^•(A, M₃) → 0` is short exact, and the homology sequence of a short
-exact sequence of complexes gives the long exact sequence
+postcomposition with $`f` and $`g`. Since the cochains are the linear maps out of $`A^{\otimes n}`,
+it is always exact on the left and at the middle ({name}`LinearMap.exact_compMultilinearMap`), and
+it is exact on the right when $`A` is projective over $`R` (then so is $`A^{\otimes n}`,
+{name}`Module.Projective.piTensorProduct`, and cochains lift along $`g`,
+{name}`LinearMap.compMultilinearMap_surjective`) or when $`g` has an $`R`-linear section. Under
+either hypothesis the sequence of Hochschild cochain complexes
+$`0 \to C^\bullet(A, M_1) \to C^\bullet(A, M_2) \to C^\bullet(A, M_3) \to 0` is short exact, and the
+homology sequence of a short exact sequence of complexes gives the long exact sequence
 
-`⋯ → HHⁿ(A, M₁) → HHⁿ(A, M₂) → HHⁿ(A, M₃) → HHⁿ⁺¹(A, M₁) → ⋯`,
+$`\cdots \to \operatorname{HH}^n(A, M_1) \to \operatorname{HH}^n(A, M_2) \to \operatorname{HH}^n(A, M_3) \to \operatorname{HH}^{n+1}(A, M_1) \to \cdots`,
 
 whose connecting maps are natural in morphisms of short exact sequences of bimodules.
 
-Without either hypothesis the conclusion fails: over `R = ℤ`, for the non-projective algebra
-`A = ℤ[ε]/(ε², 2ε)` and the sequence `0 → ℤ → ℤ → ℤ/2 → 0` (multiplication by `2`, with `ε` acting
-by zero), the cochain in `C¹(A, ℤ/2)` sending `ε` to `1` and `1` to `0` does not lift to `C¹(A, ℤ)`,
-because every `ℤ`-linear map `A → ℤ` kills the torsion element `ε`.
+Without either hypothesis the conclusion fails: over $`R = \mathbb{Z}`, for the non-projective
+algebra $`A = \mathbb{Z}[\varepsilon]/(\varepsilon^2, 2\varepsilon)` and the sequence
+$`0 \to \mathbb{Z} \to \mathbb{Z} \to \mathbb{Z}/2 \to 0` (multiplication by $`2`, with
+$`\varepsilon` acting by zero), the cochain in $`C^1(A, \mathbb{Z}/2)` sending $`\varepsilon` to
+$`1` and $`1` to $`0` does not lift to $`C^1(A, \mathbb{Z})`, because every $`\mathbb{Z}`-linear map
+$`A \to \mathbb{Z}` kills the torsion element $`\varepsilon`.
 
 ## Main definitions
 
-* `TauCeti.hochschildBimoduleCochainComplexShortComplex`: the short complex
-  `C^•(A, M₁) ⟶ C^•(A, M₂) ⟶ C^•(A, M₃)` of Hochschild cochain complexes.
-* `TauCeti.hochschildBimoduleCohomologyδ`: the connecting map `HHⁿ(A, M₃) → HHⁿ⁺¹(A, M₁)`.
+* {forward}`TauCeti.hochschildBimoduleCochainComplexShortComplex`: the short complex
+  $`C^\bullet(A, M_1) \longrightarrow C^\bullet(A, M_2) \longrightarrow C^\bullet(A, M_3)` of
+  Hochschild cochain complexes.
+* {forward}`TauCeti.hochschildBimoduleCohomologyδ`: the connecting map
+  $`\operatorname{HH}^n(A, M_3) \to \operatorname{HH}^{n+1}(A, M_1)`.
 
 ## Main results
 
-* `TauCeti.hochschildBimoduleCochainComplexShortComplex_shortExact_of_projective`,
-  `TauCeti.hochschildBimoduleCochainComplexShortComplex_shortExact_of_comp_eq_id`: the sequence of
-  cochain complexes is short exact when `A` is projective over `R`, or when `g` has an `R`-linear
-  section.
-* `TauCeti.exact_hochschildBimoduleCohomologyMap_hochschildBimoduleCohomologyMap`,
-  `TauCeti.exact_hochschildBimoduleCohomologyMap_hochschildBimoduleCohomologyδ`,
-  `TauCeti.exact_hochschildBimoduleCohomologyδ_hochschildBimoduleCohomologyMap`: exactness of the
-  long exact sequence at its three kinds of terms.
-* `TauCeti.hochschildBimoduleCohomologyδ_naturality`: naturality of the connecting maps.
-* `TauCeti.hochschildBimoduleCohomologyδ_def`: the connecting map is that of the homology sequence
-  of the short exact sequence of cochain complexes, so Mathlib's description of it applies.
+* {forward}`TauCeti.hochschildBimoduleCochainComplexShortComplex_shortExact_of_projective`,
+  {forward}`TauCeti.hochschildBimoduleCochainComplexShortComplex_shortExact_of_comp_eq_id`: the
+  sequence of cochain complexes is short exact when $`A` is projective over $`R`, or when $`g` has
+  an $`R`-linear section.
+* {forward}`TauCeti.exact_hochschildBimoduleCohomologyMap_hochschildBimoduleCohomologyMap`,
+  {forward}`TauCeti.exact_hochschildBimoduleCohomologyMap_hochschildBimoduleCohomologyδ`,
+  {forward}`TauCeti.exact_hochschildBimoduleCohomologyδ_hochschildBimoduleCohomologyMap`: exactness
+  of the long exact sequence at its three kinds of terms.
+* {forward}`TauCeti.hochschildBimoduleCohomologyδ_naturality`: naturality of the connecting maps.
+* {forward}`TauCeti.hochschildBimoduleCohomologyδ_def`: the connecting map is that of the homology
+  sequence of the short exact sequence of cochain complexes, so Mathlib's description of it applies.
 
 ## References
 
-* H. Cartan and S. Eilenberg, *Homological Algebra*, Chapter IX.
-* C. A. Weibel, *An Introduction to Homological Algebra*, §9.1.
+* H. Cartan and S. Eilenberg, _Homological Algebra_, Chapter IX.
+* C. A. Weibel, _An Introduction to Homological Algebra_, §9.1.
 -/
 
 public section
@@ -95,8 +104,11 @@ variable (f : M₁ →ₗ[R] M₂) (g : M₂ →ₗ[R] M₃)
   (hlg : ∀ (a : A) (x : M₂), g (a • x) = a • g x)
   (hrg : ∀ (a : A) (x : M₂), g (op a • x) = op a • g x)
 
-/-- The short complex `C^•(A, M₁) ⟶ C^•(A, M₂) ⟶ C^•(A, M₃)` of Hochschild cochain complexes
-induced by bimodule homomorphisms `f : M₁ →ₗ[R] M₂` and `g : M₂ →ₗ[R] M₃` with `g ∘ f = 0`. -/
+/-- The short complex
+$`C^\bullet(A, M_1) \longrightarrow C^\bullet(A, M_2) \longrightarrow C^\bullet(A, M_3)` of
+Hochschild cochain complexes induced by bimodule homomorphisms {lean}`f : M₁ →ₗ[R] M₂` and
+{lean}`g : M₂ →ₗ[R] M₃` with $`g \circ f = 0`.
+-/
 -- Exposed so that the statements below can identify its terms and maps with the Hochschild
 -- cochain complexes and cochain maps, which `simps` records as `rfl` lemmas.
 @[expose, simps] def hochschildBimoduleCochainComplexShortComplex (hfg : g ∘ₗ f = 0) :
@@ -111,8 +123,8 @@ induced by bimodule homomorphisms `f : M₁ →ₗ[R] M₂` and `g : M₂ →ₗ
 
 variable {f g}
 
-/-- The sequence of cochain complexes is short exact as soon as postcomposition with `g` is
-surjective on `n`-cochains for every `n`: left exactness of postcomposition gives the rest. -/
+/-- The sequence of cochain complexes is short exact as soon as postcomposition with {lean}`g` is
+surjective on $`n`-cochains for every $`n`: left exactness of postcomposition gives the rest. -/
 private theorem hochschildBimoduleCochainComplexShortComplex_shortExact_of_surjective
     (hf : Function.Injective f) (hfg : Function.Exact f g)
     (hg : ∀ n : ℕ, Function.Surjective
@@ -135,9 +147,10 @@ private theorem hochschildBimoduleCochainComplexShortComplex_shortExact_of_surje
       (hochschildBimoduleCochainComplexMap_id_f f hlf hrf n).symm
       (hochschildBimoduleCochainComplexMap_id_f g hlg hrg n).symm).symm hT
 
-/-- If `A` is projective over `R`, a short exact sequence `0 → M₁ → M₂ → M₃ → 0` of bimodules
-induces a short exact sequence `0 → C^•(A, M₁) → C^•(A, M₂) → C^•(A, M₃) → 0` of Hochschild
-cochain complexes. -/
+/-- If {lean}`A` is projective over {lean}`R`, a short exact sequence
+$`0 \to M_1 \to M_2 \to M_3 \to 0` of bimodules induces a short exact sequence
+$`0 \to C^\bullet(A, M_1) \to C^\bullet(A, M_2) \to C^\bullet(A, M_3) \to 0` of Hochschild cochain
+complexes. -/
 theorem hochschildBimoduleCochainComplexShortComplex_shortExact_of_projective
     [Module.Projective R A] (hf : Function.Injective f) (hfg : Function.Exact f g)
     (hg : Function.Surjective g) :
@@ -146,9 +159,10 @@ theorem hochschildBimoduleCochainComplexShortComplex_shortExact_of_projective
   hochschildBimoduleCochainComplexShortComplex_shortExact_of_surjective hlf hrf hlg hrg hf hfg
     fun _ ↦ LinearMap.compMultilinearMap_surjective hg
 
-/-- A short exact sequence `0 → M₁ → M₂ → M₃ → 0` of bimodules that splits `R`-linearly, `g`
-having an `R`-linear section `s`, induces a short exact sequence
-`0 → C^•(A, M₁) → C^•(A, M₂) → C^•(A, M₃) → 0` of Hochschild cochain complexes, whatever `A` is. -/
+/-- A short exact sequence $`0 \to M_1 \to M_2 \to M_3 \to 0` of bimodules that splits
+{lean}`R`-linearly, {lean}`g` having an {lean}`R`-linear section {lean}`s`, induces a short exact
+sequence $`0 \to C^\bullet(A, M_1) \to C^\bullet(A, M_2) \to C^\bullet(A, M_3) \to 0` of Hochschild
+cochain complexes, whatever {lean}`A` is. -/
 theorem hochschildBimoduleCochainComplexShortComplex_shortExact_of_comp_eq_id
     (s : M₃ →ₗ[R] M₂) (hs : g ∘ₗ s = LinearMap.id) (hf : Function.Injective f)
     (hfg : Function.Exact f g) :
@@ -170,9 +184,10 @@ variable {f : M₁ →ₗ[R] M₂} {g : M₂ →ₗ[R] M₃}
   {hrg : ∀ (a : A) (x : M₂), g (op a • x) = op a • g x} {hfg : g ∘ₗ f = 0}
   (hS : (hochschildBimoduleCochainComplexShortComplex f g hlf hrf hlg hrg hfg).ShortExact)
 
-/-- The connecting map `HHⁿ(A, M₃) → HHⁿ⁺¹(A, M₁)` of the long exact sequence of Hochschild
-cohomology attached to a short exact sequence `0 → M₁ → M₂ → M₃ → 0` of bimodules whose sequence
-of Hochschild cochain complexes is short exact. -/
+/-- The connecting map $`\operatorname{HH}^n(A, M_3) \to \operatorname{HH}^{n+1}(A, M_1)` of the
+long exact sequence of Hochschild cohomology attached to a short exact sequence
+$`0 \to M_1 \to M_2 \to M_3 \to 0` of bimodules whose sequence of Hochschild cochain complexes is
+short exact. -/
 def hochschildBimoduleCohomologyδ (n : ℕ) :
     hochschildBimoduleCohomology R A M₃ n →ₗ[R] hochschildBimoduleCohomology R A M₁ (n + 1) :=
   (hS.δ n (n + 1) rfl).hom
@@ -184,7 +199,8 @@ theorem hochschildBimoduleCohomologyδ_def (n : ℕ) :
   (rfl)
 
 include hS in
-/-- Exactness of `HHⁿ(A, M₁) → HHⁿ(A, M₂) → HHⁿ(A, M₃)`. -/
+/-- Exactness of
+$`\operatorname{HH}^n(A, M_1) \to \operatorname{HH}^n(A, M_2) \to \operatorname{HH}^n(A, M_3)`. -/
 theorem exact_hochschildBimoduleCohomologyMap_hochschildBimoduleCohomologyMap (n : ℕ) :
     Function.Exact (hochschildBimoduleCohomologyMap (NonUnitalAlgHom.id R A) f hlf hrf n)
       (hochschildBimoduleCohomologyMap (NonUnitalAlgHom.id R A) g hlg hrg n) := by
@@ -192,7 +208,9 @@ theorem exact_hochschildBimoduleCohomologyMap_hochschildBimoduleCohomologyMap (n
     hochschildBimoduleCohomologyMap_def (NonUnitalAlgHom.id R A) g hlg hrg n]
   exact (ShortComplex.ShortExact.moduleCat_exact_iff_function_exact _).mp (hS.homology_exact₂ n)
 
-/-- Exactness of `HHⁿ(A, M₂) → HHⁿ(A, M₃) → HHⁿ⁺¹(A, M₁)`. -/
+/-- Exactness of
+$`\operatorname{HH}^n(A, M_2) \to \operatorname{HH}^n(A, M_3) \to \operatorname{HH}^{n+1}(A, M_1)`.
+-/
 theorem exact_hochschildBimoduleCohomologyMap_hochschildBimoduleCohomologyδ (n : ℕ) :
     Function.Exact (hochschildBimoduleCohomologyMap (NonUnitalAlgHom.id R A) g hlg hrg n)
       (hochschildBimoduleCohomologyδ hS n) := by
@@ -200,7 +218,9 @@ theorem exact_hochschildBimoduleCohomologyMap_hochschildBimoduleCohomologyδ (n 
   exact (ShortComplex.ShortExact.moduleCat_exact_iff_function_exact _).mp
     (hS.homology_exact₃ n (n + 1) rfl)
 
-/-- Exactness of `HHⁿ(A, M₃) → HHⁿ⁺¹(A, M₁) → HHⁿ⁺¹(A, M₂)`. -/
+/-- Exactness of
+$`\operatorname{HH}^n(A, M_3) \to \operatorname{HH}^{n+1}(A, M_1) \to \operatorname{HH}^{n+1}(A, M_2)`.
+-/
 theorem exact_hochschildBimoduleCohomologyδ_hochschildBimoduleCohomologyMap (n : ℕ) :
     Function.Exact (hochschildBimoduleCohomologyδ hS n)
       (hochschildBimoduleCohomologyMap (NonUnitalAlgHom.id R A) f hlf hrf (n + 1)) := by
@@ -222,9 +242,9 @@ variable {N₁ N₂ N₃ : Type w}
   {hrg' : ∀ (a : A) (x : N₂), g' (op a • x) = op a • g' x} {hfg' : g' ∘ₗ f' = 0}
   (hS' : (hochschildBimoduleCochainComplexShortComplex f' g' hlf' hrf' hlg' hrg' hfg').ShortExact)
 
-/-- The connecting maps are natural: a morphism `(α₁, α₂, α₃)` from the short exact sequence
-`0 → M₁ → M₂ → M₃ → 0` to `0 → N₁ → N₂ → N₃ → 0` of bimodules gives
-`HH(α₁) ∘ δ = δ' ∘ HH(α₃)`. -/
+/-- The connecting maps are natural: a morphism $`(\alpha_1, \alpha_2, \alpha_3)` from the short
+exact sequence $`0 \to M_1 \to M_2 \to M_3 \to 0` to $`0 \to N_1 \to N_2 \to N_3 \to 0` of bimodules
+gives $`\operatorname{HH}(\alpha_1) \circ \delta = \delta' \circ \operatorname{HH}(\alpha_3)`. -/
 theorem hochschildBimoduleCohomologyδ_naturality (α₁ : M₁ →ₗ[R] N₁)
     (α₂ : M₂ →ₗ[R] N₂) (α₃ : M₃ →ₗ[R] N₃) (hl₁ : ∀ (a : A) (x : M₁), α₁ (a • x) = a • α₁ x)
     (hr₁ : ∀ (a : A) (x : M₁), α₁ (op a • x) = op a • α₁ x)

@@ -15,89 +15,100 @@ import Mathlib.Tactic.Algebraize
 import TauCeti.RingTheory.FormalGroup.NSMul.BaseChange
 import TauCeti.RingTheory.QuotSMulTop
 import TauCeti.RingTheory.Regular.Flat
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Landweber sequences and Landweber-regular modules for formal group laws
 
-Let `F` be a formal group law over a commutative ring `R`. For a prime `p`, the coefficients
-`v_i` of `X^(pⁱ)` in the `p`-series `[p]_F(X)` (with `v₀ = p`) generate the height ideals
-`I_n(F) = (v₀, v₁, …, v_(n-1))` when `F` is commutative (`FormalGroup.heightIdeal_eq_span`).
-Landweber's exact functor theorem asks that for every prime `p` and every `n`, the sequence
-`(v₀, v₁, …, v_(n-1))` be weakly regular on an `R`-module `M`, that is, multiplication by `v_i`
-be injective on `M ⧸ I_i(F) M` for every `i`.
+Let $`F` be a formal group law over a commutative ring $`R`. For a prime $`p`, the coefficients
+$`v_i` of $`X^{p^i}` in the $`p`-series $`[p]_F(X)` (with $`v_0 = p`) generate the height ideals
+$`I_n(F) = (v_0, v_1, \ldots, v_{n-1})` when $`F` is commutative
+({name}`FormalGroup.heightIdeal_eq_span`). Landweber's exact functor theorem asks that for every
+prime $`p` and every $`n`, the sequence $`(v_0, v_1, \ldots, v_{n-1})` be weakly regular on an
+$`R`-module $`M`, that is, multiplication by $`v_i` be injective on $`M / I_i(F) M` for every $`i`.
 
-This file packages the finite sequence `FormalGroup.landweberSequence F p n = [v₀, …, v_(n-1)]`
-and the global module condition `FormalGroup.IsLandweberRegular F M`, and establishes their
-foundational invariance and functoriality properties:
+This file packages the finite sequence {forward}`FormalGroup.landweberSequence` of $`F`, $`p` and
+$`n`, namely $`[v_0, \ldots, v_{n-1}]`, and the global module condition
+{forward}`FormalGroup.IsLandweberRegular` of $`F` and $`M`, and establishes their foundational
+invariance and functoriality properties:
 
-* **Independence of lifts.** Because `I_(i+1)(F) = I_i(F) + (w_i)` for any lift `w_i ≡ v_i`
-  modulo `I_i(F)` (`FormalGroup.heightIdeal_succ_eq_sup_of_sub_mem`) and regularity on
-  `M ⧸ I_i(F) M` depends only on the residue class modulo `I_i(F)`, weak regularity and regularity
-  of `[w₀, …, w_(n-1)]` agree with those of `F.landweberSequence p n`
-  (`FormalGroup.isWeaklyRegular_ofFn_iff_landweberSequence`,
-  `FormalGroup.isRegular_ofFn_iff_landweberSequence`). This lets one replace `[p]_F` coefficients
-  by Araki, Hazewinkel, or Hasse-invariant generators without changing regularity.
-* **Isomorphism and coordinate invariance.** An isomorphism `e : FormalGroupIso F G` (not
-  necessarily strict) has invertible linear coefficient `u`, and satisfies
-  `v_i(G) u^(pⁱ) ≡ u v_i(F)` modulo `I_i(F) = I_i(G)`. Since `u` and `u^(pⁱ)` act as units on
-  `M ⧸ I_i(F) M`, Landweber regularity is invariant under arbitrary formal group isomorphisms and
-  coordinate changes (`TauCeti.FormalGroupIso.isWeaklyRegular_landweberSequence_iff`,
-  `TauCeti.FormalGroupIso.isLandweberRegular_iff`).
-* **Bounded height and standard formal groups.** Once `I_m(F) M = M`, all quotients `M ⧸ I_i(F) M`
-  with `i ≥ m` vanish, so weak regularity of `F.landweberSequence p n` for all `n` reduces to
-  `n = m`
-  (`FormalGroup.forall_isWeaklyRegular_landweberSequence_iff_of_heightIdeal_smul_top_eq_top`).
-  When `I_(n+1)(F) = R`, `v_n` is a unit modulo `I_n(F)`, so weak regularity for all `m` reduces
-  further to `m = n`
-  (`FormalGroup.forall_isWeaklyRegular_landweberSequence_iff_of_heightIdeal_succ_eq_top`,
-  `FormalGroup.isLandweberRegular_iff_of_heightIdeal_succ_eq_top`).
-  In particular, a module is Landweber regular for `𝔾ₘ` precisely when every prime acts
-  injectively on it (`FormalGroup.isLandweberRegular_𝔾ₘ_iff`), and for `𝔾ₐ` precisely when every
-  prime acts bijectively (`FormalGroup.isLandweberRegular_𝔾ₐ_iff`).
-* **Flatness and base change.** Landweber regularity is preserved by tensoring with a flat module
-  and by flat base change of rings and modules (`FormalGroup.IsLandweberRegular.lTensor`,
-  `FormalGroup.IsLandweberRegular.of_flat_module`,
-  `FormalGroup.IsLandweberRegular.of_flat_of_isBaseChange`).
+* *Independence of lifts.* Because $`I_{i+1}(F) = I_i(F) + (w_i)` for any lift $`w_i \equiv v_i`
+  modulo $`I_i(F)` ({name}`FormalGroup.heightIdeal_succ_eq_sup_of_sub_mem`) and regularity on
+  $`M / I_i(F) M` depends only on the residue class modulo $`I_i(F)`, weak regularity and regularity
+  of $`[w_0, \ldots, w_{n-1}]` agree with those of {forward}`FormalGroup.landweberSequence` of
+  $`F`, $`p` and $`n`
+  ({forward}`FormalGroup.isWeaklyRegular_ofFn_iff_landweberSequence`,
+  {forward}`FormalGroup.isRegular_ofFn_iff_landweberSequence`). This lets one replace $`[p]_F`
+  coefficients by Araki, Hazewinkel, or Hasse-invariant generators without changing regularity.
+* *Isomorphism and coordinate invariance.* An isomorphism $`e`, a {name}`TauCeti.FormalGroupIso`
+  from $`F` to $`G`, (not necessarily strict) has invertible linear coefficient $`u`, and satisfies
+  $`v_i(G) u^{p^i} \equiv u v_i(F)` modulo $`I_i(F) = I_i(G)`. Since $`u` and $`u^{p^i}` act as
+  units on $`M / I_i(F) M`, Landweber regularity is invariant under arbitrary formal group
+  isomorphisms and coordinate changes
+  ({forward}`TauCeti.FormalGroupIso.isWeaklyRegular_landweberSequence_iff`,
+  {forward}`TauCeti.FormalGroupIso.isLandweberRegular_iff`).
+* *Bounded height and standard formal groups.* Once $`I_m(F) M = M`, all quotients $`M / I_i(F) M`
+  with $`i \ge m` vanish, so weak regularity of {forward}`FormalGroup.landweberSequence` of $`F`,
+  $`p` and $`n` for all $`n` reduces to $`n = m`
+  ({forward}`FormalGroup.forall_isWeaklyRegular_landweberSequence_iff_of_heightIdeal_smul_top_eq_top`).
+  When $`I_{n+1}(F) = R`, $`v_n` is a unit modulo $`I_n(F)`, so weak regularity for all $`m` reduces
+  further to $`m = n`
+  ({forward}`FormalGroup.forall_isWeaklyRegular_landweberSequence_iff_of_heightIdeal_succ_eq_top`,
+  {forward}`FormalGroup.isLandweberRegular_iff_of_heightIdeal_succ_eq_top`). In particular, a module
+  is Landweber regular for $`\mathbb{G}_m` precisely when every prime acts injectively on it
+  ({forward}`FormalGroup.isLandweberRegular_𝔾ₘ_iff`), and for $`\mathbb{G}_a` precisely when every
+  prime acts bijectively ({forward}`FormalGroup.isLandweberRegular_𝔾ₐ_iff`).
+* *Flatness and base change.* Landweber regularity is preserved by tensoring with a flat module
+  and by flat base change of rings and modules ({forward}`FormalGroup.IsLandweberRegular.lTensor`,
+  {forward}`FormalGroup.IsLandweberRegular.of_flat_module`,
+  {forward}`FormalGroup.IsLandweberRegular.of_flat_of_isBaseChange`).
   A faithfully flat base change also reflects it
-  (`FormalGroup.isLandweberRegular_map_algebraMap_iff_of_faithfullyFlat_of_isBaseChange`).
+  ({forward}`FormalGroup.isLandweberRegular_map_algebraMap_iff_of_faithfullyFlat_of_isBaseChange`).
 
 ## Main definitions
 
-* `FormalGroup.landweberSequence`: the list `[v₀, v₁, …, v_(n-1)]` of `X^(pⁱ)`-coefficients of
-  `[p]_F(X)` for `i < n`.
-* `FormalGroup.IsLandweberRegular`: predicate that `F.landweberSequence p n` is weakly regular on
-  `M` for every prime `p` and every `n : ℕ`.
+* {forward}`FormalGroup.landweberSequence`: the list $`[v_0, v_1, \ldots, v_{n-1}]` of
+  $`X^{p^i}`-coefficients of $`[p]_F(X)` for $`i < n`.
+* {forward}`FormalGroup.IsLandweberRegular`: predicate that {forward}`FormalGroup.landweberSequence`
+  of $`F`, $`p` and $`n` is weakly regular on $`M` for every prime $`p` and every $`n : \mathbb{N}`.
 
 ## Main results
 
-* `FormalGroup.ofList_landweberSequence`: for commutative `F` and prime `p`, the ideal generated by
-  `F.landweberSequence p n` is `F.heightIdeal p n`.
-* `FormalGroup.isWeaklyRegular_landweberSequence_iff`: weak regularity of
-  `F.landweberSequence p n` is injectivity of `v_i` on `M ⧸ I_i(F) M` for all `i < n`.
-* `FormalGroup.isWeaklyRegular_ofFn_iff_landweberSequence` and
-  `FormalGroup.isRegular_ofFn_iff_landweberSequence`: replacing each `v_i` by any lift modulo
-  `I_i(F)` preserves weak regularity and regularity.
-* `FormalGroup.isWeaklyRegular_landweberSequence_iff_of_heightIdeal_succ_eq_top`,
-  `FormalGroup.forall_isWeaklyRegular_landweberSequence_iff_of_heightIdeal_succ_eq_top`,
-  `FormalGroup.isLandweberRegular_iff_of_heightIdeal_succ_eq_top`, and
-  `FormalGroup.isLandweberRegular_iff_of_heightIdeal_two_eq_top`: when `I_(n+1)(F) = R`, Landweber
-  regularity at prime `p` reduces to `F.landweberSequence p n`, and when `I₂(F) = R` at every
-  prime `p`, Landweber regularity reduces to `p`-torsion-freeness.
-* `TauCeti.FormalGroupIso.isWeaklyRegular_landweberSequence_iff` and
-  `TauCeti.FormalGroupIso.isLandweberRegular_iff`: invariance under arbitrary formal group
+* {forward}`FormalGroup.ofList_landweberSequence`: for commutative $`F` and prime $`p`, the ideal
+  generated by {forward}`FormalGroup.landweberSequence` of $`F`, $`p` and $`n` is
+  {name}`FormalGroup.heightIdeal` of $`F`, $`p` and $`n`.
+* {forward}`FormalGroup.isWeaklyRegular_landweberSequence_iff`: weak regularity of
+  {forward}`FormalGroup.landweberSequence` of $`F`, $`p` and $`n` is injectivity of $`v_i` on
+  $`M / I_i(F) M` for all $`i < n`.
+* {forward}`FormalGroup.isWeaklyRegular_ofFn_iff_landweberSequence` and
+  {forward}`FormalGroup.isRegular_ofFn_iff_landweberSequence`: replacing each $`v_i` by any lift
+  modulo $`I_i(F)` preserves weak regularity and regularity.
+* {forward}`FormalGroup.isWeaklyRegular_landweberSequence_iff_of_heightIdeal_succ_eq_top`,
+  {forward}`FormalGroup.forall_isWeaklyRegular_landweberSequence_iff_of_heightIdeal_succ_eq_top`,
+  {forward}`FormalGroup.isLandweberRegular_iff_of_heightIdeal_succ_eq_top`, and
+  {forward}`FormalGroup.isLandweberRegular_iff_of_heightIdeal_two_eq_top`: when $`I_{n+1}(F) = R`,
+  Landweber regularity at prime $`p` reduces to {forward}`FormalGroup.landweberSequence` of $`F`,
+  $`p` and $`n`, and when
+  $`I_2(F) = R` at every prime $`p`, Landweber regularity reduces to $`p`-torsion-freeness.
+* {forward}`TauCeti.FormalGroupIso.isWeaklyRegular_landweberSequence_iff` and
+  {forward}`TauCeti.FormalGroupIso.isLandweberRegular_iff`: invariance under arbitrary formal group
   isomorphisms.
-* `FormalGroup.IsLandweberRegular.of_flat_module` and `FormalGroup.IsLandweberRegular.of_flat`:
-  stability under flat modules and flat algebras.
-* `FormalGroup.isLandweberRegular_map_algebraMap_iff_of_faithfullyFlat_of_isBaseChange` and
-  `FormalGroup.isLandweberRegular_map_algebraMap_iff_of_faithfullyFlat`: faithfully flat descent.
-* `FormalGroup.isLandweberRegular_𝔾ₘ_iff` and `FormalGroup.isLandweberRegular_𝔾ₐ_iff`: explicit
-  characterizations for the multiplicative and additive formal group laws.
+* {forward}`FormalGroup.IsLandweberRegular.of_flat_module` and
+  {forward}`FormalGroup.IsLandweberRegular.of_flat`: stability under flat modules and flat algebras.
+* {forward}`FormalGroup.isLandweberRegular_map_algebraMap_iff_of_faithfullyFlat_of_isBaseChange` and
+  {forward}`FormalGroup.isLandweberRegular_map_algebraMap_iff_of_faithfullyFlat`: faithfully flat
+  descent.
+* {forward}`FormalGroup.isLandweberRegular_𝔾ₘ_iff` and
+  {forward}`FormalGroup.isLandweberRegular_𝔾ₐ_iff`: explicit characterizations for the
+  multiplicative and additive formal group laws.
 
 ## References
 
-* P. S. Landweber, *Homological properties of comodules over `MU_*(MU)` and `BP_*(BP)`*,
+* P. S. Landweber, _Homological properties of comodules over $`MU_*(MU)` and $`BP_*(BP)`_,
   Amer. J. Math. 98 (1976), 591–610.
-* D. C. Ravenel, *Complex Cobordism and Stable Homotopy Groups of Spheres*, Chapter 4.
+* D. C. Ravenel, _Complex Cobordism and Stable Homotopy Groups of Spheres_, Chapter 4.
 -/
 
 public section
@@ -110,9 +121,9 @@ section Basic
 
 variable {R S : Type*} [CommRing R] [CommRing S]
 
-/-- **Landweber's sequence** `[v₀, v₁, …, v_(n-1)]` of length `n` associated to a formal group law
-`F` and a natural number `p`, where `v_i` is the coefficient of `X^(pⁱ)` in `[p]_F(X)` (so
-`v₀ = p`). -/
+/-- *Landweber's sequence* $`[v_0, v_1, \ldots, v_{n-1}]` of length {lean}`n` associated to a formal
+group law {lean}`F` and a natural number {lean}`p`, where $`v_i` is the coefficient of $`X^{p^i}` in
+$`[p]_F(X)` (so $`v_0 = p`). -/
 noncomputable def landweberSequence (F : FormalGroup R) (p n : ℕ) : List R :=
   List.ofFn fun i : Fin n ↦ PowerSeries.coeff (p ^ (i : ℕ)) (F.nsmulSeries p)
 
@@ -165,9 +176,10 @@ theorem map_landweberSequence (F : FormalGroup R) (φ : R →+* S) (p n : ℕ) :
     (F.landweberSequence p n).map φ = (F.map φ).landweberSequence p n :=
   List.ext_getElem (by simp) fun _ _ _ ↦ by simp [coeff_nsmulSeries_map]
 
-/-- A formal group law `F` over `R` is **Landweber regular** on an `R`-module `M` if for every
-prime `p` and every `n : ℕ`, the Landweber sequence `F.landweberSequence p n = [p, v₁, …, v_(n-1)]`
-is a weakly regular sequence on `M`. -/
+/-- A formal group law {lean}`F` over {lean}`R` is *Landweber regular* on an {lean}`R`-module
+{lean}`M` if for every prime $`p` and every $`n : \mathbb{N}`, the Landweber sequence
+{name}`FormalGroup.landweberSequence` of {lean}`F`, $`p` and $`n`, namely
+$`[p, v_1, \ldots, v_{n-1}]`, is a weakly regular sequence on {lean}`M`. -/
 def IsLandweberRegular (F : FormalGroup R) (M : Type*) [AddCommGroup M] [Module R M] : Prop :=
   ∀ ⦃p : ℕ⦄, p.Prime → ∀ n : ℕ, IsWeaklyRegular M (F.landweberSequence p n)
 
@@ -182,16 +194,16 @@ section Comm
 
 variable {R : Type*} [CommRing R] (F : FormalGroup R) [F.IsComm] {p : ℕ}
 
-/-- For a commutative formal group law `F` and a prime `p`, the ideal generated by
-`F.landweberSequence p n` is the height ideal `I_n(F)`. -/
+/-- For a commutative formal group law {lean}`F` and a prime {lean}`p`, the ideal generated by
+{lean}`F.landweberSequence p n` is the height ideal $`I_n(F)`. -/
 @[simp]
 theorem ofList_landweberSequence (hp : p.Prime) (n : ℕ) :
     Ideal.ofList (F.landweberSequence p n) = F.heightIdeal p n :=
   F.ofList_ofFn_eq_heightIdeal_of_sub_mem hp fun _ ↦ by simp
 
-/-- **Lift-independent criterion for weak regularity.** If `w_i ≡ v_i` modulo `I_i(F)` for each
-`i < n`, then `[w₀, …, w_(n-1)]` is weakly regular on `M` if and only if each `v_i` acts
-injectively on `M ⧸ I_i(F) M`. -/
+/-- *Lift-independent criterion for weak regularity.* If $`w_i \equiv v_i` modulo $`I_i(F)` for each
+$`i < n`, then $`[w_0, \ldots, w_{n-1}]` is weakly regular on {lean}`M` if and only if each $`v_i`
+acts injectively on $`M / I_i(F) M`. -/
 theorem isWeaklyRegular_ofFn_iff_of_sub_mem (hp : p.Prime) (M : Type*) [AddCommGroup M]
     [Module R M] {n : ℕ} {w : Fin n → R}
     (hw : ∀ i : Fin n, w i - PowerSeries.coeff (p ^ (i : ℕ)) (F.nsmulSeries p) ∈
@@ -212,8 +224,8 @@ theorem isWeaklyRegular_ofFn_iff_of_sub_mem (hp : p.Prime) (M : Type*) [AddCommG
     (congrArg (· • (⊤ : Submodule R M)) hId)).isSMulRegular_congr,
     (F.heightIdeal p i).isSMulRegular_quotient_smul_top_congr (hw ⟨i, hi⟩)]
 
-/-- Weak regularity of `F.landweberSequence p n` on `M` is equivalent to regularity of `v_i` on
-`M ⧸ I_i(F) M` for every `i < n`. -/
+/-- Weak regularity of {lean}`F.landweberSequence p n` on {lean}`M` is equivalent to regularity of
+$`v_i` on $`M / I_i(F) M` for every $`i < n`. -/
 theorem isWeaklyRegular_landweberSequence_iff (hp : p.Prime) (M : Type*) [AddCommGroup M]
     [Module R M] (n : ℕ) :
     IsWeaklyRegular M (F.landweberSequence p n) ↔
@@ -221,8 +233,8 @@ theorem isWeaklyRegular_landweberSequence_iff (hp : p.Prime) (M : Type*) [AddCom
         (PowerSeries.coeff (p ^ i) (F.nsmulSeries p)) :=
   F.isWeaklyRegular_ofFn_iff_of_sub_mem hp M fun _ ↦ by simp
 
-/-- Replacing the coefficients `v_i` of `[p]_F` by any lifts `w_i ≡ v_i` modulo `I_i(F)` does not
-change weak regularity on `M`. -/
+/-- Replacing the coefficients $`v_i` of $`[p]_F` by any lifts $`w_i \equiv v_i` modulo $`I_i(F)`
+does not change weak regularity on {lean}`M`. -/
 theorem isWeaklyRegular_ofFn_iff_landweberSequence (hp : p.Prime) (M : Type*) [AddCommGroup M]
     [Module R M] {n : ℕ} {w : Fin n → R}
     (hw : ∀ i : Fin n, w i - PowerSeries.coeff (p ^ (i : ℕ)) (F.nsmulSeries p) ∈
@@ -231,8 +243,8 @@ theorem isWeaklyRegular_ofFn_iff_landweberSequence (hp : p.Prime) (M : Type*) [A
   (F.isWeaklyRegular_ofFn_iff_of_sub_mem hp M hw).trans
     (F.isWeaklyRegular_landweberSequence_iff hp M n).symm
 
-/-- Replacing the coefficients `v_i` of `[p]_F` by any lifts `w_i ≡ v_i` modulo `I_i(F)` does not
-change regularity on `M`. -/
+/-- Replacing the coefficients $`v_i` of $`[p]_F` by any lifts $`w_i \equiv v_i` modulo $`I_i(F)`
+does not change regularity on {lean}`M`. -/
 theorem isRegular_ofFn_iff_landweberSequence (hp : p.Prime) (M : Type*) [AddCommGroup M]
     [Module R M] {n : ℕ} {w : Fin n → R}
     (hw : ∀ i : Fin n, w i - PowerSeries.coeff (p ^ (i : ℕ)) (F.nsmulSeries p) ∈
@@ -241,8 +253,8 @@ theorem isRegular_ofFn_iff_landweberSequence (hp : p.Prime) (M : Type*) [AddComm
   rw [isRegular_iff, isRegular_iff, F.isWeaklyRegular_ofFn_iff_landweberSequence hp M hw,
     F.ofList_ofFn_eq_heightIdeal_of_sub_mem hp hw, F.ofList_landweberSequence hp]
 
-/-- For a commutative formal group law `F`, Landweber regularity on `M` is equivalent to
-regularity of `v_n` on `M ⧸ I_n(F) M` for every prime `p` and every `n : ℕ`. -/
+/-- For a commutative formal group law {lean}`F`, Landweber regularity on {lean}`M` is equivalent to
+regularity of $`v_n` on $`M / I_n(F) M` for every prime $`p` and every $`n : \mathbb{N}`. -/
 theorem isLandweberRegular_iff (M : Type*) [AddCommGroup M] [Module R M] :
     F.IsLandweberRegular M ↔
       ∀ ⦃p : ℕ⦄, p.Prime → ∀ n : ℕ,
@@ -252,8 +264,9 @@ theorem isLandweberRegular_iff (M : Type*) [AddCommGroup M] [Module R M] :
   simp only [F.isWeaklyRegular_landweberSequence_iff hp M]
   exact ⟨fun h n ↦ h (n + 1) n n.lt_succ_self, fun h _ i _ ↦ h i⟩
 
-/-- Once `I_m(F) M = M`, all quotients `M ⧸ I_i(F) M` for `i ≥ m` vanish, so weak regularity of
-`F.landweberSequence p n` for all `n` reduces to `n = m`. -/
+/-- Once $`I_m(F) M = M`, all quotients $`M / I_i(F) M` for $`i \ge m` vanish, so weak regularity of
+{name}`FormalGroup.landweberSequence` of {lean}`F`, {lean}`p` and $`n` for all $`n` reduces to
+$`n = m`. -/
 theorem forall_isWeaklyRegular_landweberSequence_iff_of_heightIdeal_smul_top_eq_top (hp : p.Prime)
     {M : Type*} [AddCommGroup M] [Module R M] {m : ℕ}
     (hm : F.heightIdeal p m • (⊤ : Submodule R M) = ⊤) :
@@ -269,18 +282,19 @@ theorem forall_isWeaklyRegular_landweberSequence_iff_of_heightIdeal_smul_top_eq_
       Submodule.Quotient.subsingleton_iff.mpr htop
     exact fun _ _ _ ↦ Subsingleton.elim _ _
 
-/-- If `I_m(F) = ⊤`, weak regularity of `F.landweberSequence p n` on `M` for all `n` is equivalent
-to weak regularity at `n = m`. -/
+/-- If $`I_m(F) = \top`, weak regularity of {name}`FormalGroup.landweberSequence` of {lean}`F`,
+{lean}`p` and $`n` on {lean}`M` for all $`n` is equivalent to weak regularity at $`n = m`. -/
 theorem forall_isWeaklyRegular_landweberSequence_iff_of_heightIdeal_eq_top (hp : p.Prime)
     (M : Type*) [AddCommGroup M] [Module R M] {m : ℕ} (hm : F.heightIdeal p m = ⊤) :
     (∀ n : ℕ, IsWeaklyRegular M (F.landweberSequence p n)) ↔
       IsWeaklyRegular M (F.landweberSequence p m) :=
   F.forall_isWeaklyRegular_landweberSequence_iff_of_heightIdeal_smul_top_eq_top hp (by simp [hm])
 
-/-- If `I_(n+1)(F) = ⊤`, then `v_n` is a unit modulo `I_n(F)` (`isUnit_mk_coeff_nsmulSeries_iff`)
-and hence acts invertibly (in particular regularly) on `M ⧸ I_n(F) M`, while `M ⧸ I_i(F) M = 0` for
-`i > n`. Consequently, for `m ≥ n`, `F.landweberSequence p m` is weakly regular on `M` if and only
-if `F.landweberSequence p n` is. -/
+/-- If $`I_{n+1}(F) = \top`, then $`v_n` is a unit modulo $`I_n(F)`
+({name}`isUnit_mk_coeff_nsmulSeries_iff`) and hence acts invertibly (in particular regularly) on
+$`M / I_n(F) M`, while $`M / I_i(F) M = 0` for $`i > n`. Consequently, for $`m \ge n`,
+{lean}`F.landweberSequence p m` is weakly regular on {lean}`M` if and only if
+{lean}`F.landweberSequence p n` is. -/
 theorem isWeaklyRegular_landweberSequence_iff_of_heightIdeal_succ_eq_top (hp : p.Prime)
     (M : Type*) [AddCommGroup M] [Module R M] {n m : ℕ} (hnm : n ≤ m)
     (hI : F.heightIdeal p (n + 1) = ⊤) :
@@ -298,8 +312,9 @@ theorem isWeaklyRegular_landweberSequence_iff_of_heightIdeal_succ_eq_top (hp : p
           ((F.isUnit_mk_coeff_nsmulSeries_iff hp _).mpr hI)
     exact (F.forall_isWeaklyRegular_landweberSequence_iff_of_heightIdeal_eq_top hp M hI).mpr hn1 m
 
-/-- If `I_(n+1)(F) = ⊤`, weak regularity of `F.landweberSequence p m` on `M` for every `m : ℕ`
-is equivalent to weak regularity at `m = n`. -/
+/-- If $`I_{n+1}(F) = \top`, weak regularity of {name}`FormalGroup.landweberSequence` of
+{lean}`F`, {lean}`p` and $`m` on {lean}`M` for every $`m : \mathbb{N}` is
+equivalent to weak regularity at $`m = n`. -/
 theorem forall_isWeaklyRegular_landweberSequence_iff_of_heightIdeal_succ_eq_top (hp : p.Prime)
     (M : Type*) [AddCommGroup M] [Module R M] {n : ℕ} (hI : F.heightIdeal p (n + 1) = ⊤) :
     (∀ m : ℕ, IsWeaklyRegular M (F.landweberSequence p m)) ↔
@@ -307,8 +322,9 @@ theorem forall_isWeaklyRegular_landweberSequence_iff_of_heightIdeal_succ_eq_top 
   (F.forall_isWeaklyRegular_landweberSequence_iff_of_heightIdeal_eq_top hp M hI).trans
     (F.isWeaklyRegular_landweberSequence_iff_of_heightIdeal_succ_eq_top hp M n.le_succ hI)
 
-/-- If `I_(n+1)(F) = ⊤` at every prime `p`, then `F` is Landweber regular on an `R`-module `M` if
-and only if `F.landweberSequence p n` is weakly regular on `M` for every prime `p`. -/
+/-- If $`I_{n+1}(F) = \top` at every prime $`p`, then {lean}`F` is Landweber regular on an
+{lean}`R`-module {lean}`M` if and only if {forward}`FormalGroup.landweberSequence` of $`F`, $`p` and
+$`n` is weakly regular on {lean}`M` for every prime $`p`. -/
 theorem isLandweberRegular_iff_of_heightIdeal_succ_eq_top (M : Type*) [AddCommGroup M]
     [Module R M] {n : ℕ} (hI : ∀ ⦃p : ℕ⦄, p.Prime → F.heightIdeal p (n + 1) = ⊤) :
     F.IsLandweberRegular M ↔
@@ -316,8 +332,9 @@ theorem isLandweberRegular_iff_of_heightIdeal_succ_eq_top (M : Type*) [AddCommGr
   forall₂_congr fun _ hp ↦
     F.forall_isWeaklyRegular_landweberSequence_iff_of_heightIdeal_succ_eq_top hp M (hI hp)
 
-/-- If `I₂(F) = ⊤` at every prime `p`, then `F` is Landweber regular on an `R`-module `M` if and
-only if multiplication by every prime `p` is injective on `M`. -/
+/-- If $`I_2(F) = \top` at every prime $`p`, then {lean}`F` is Landweber regular on an
+{lean}`R`-module {lean}`M` if and only if multiplication by every prime $`p` is injective on
+{lean}`M`. -/
 theorem isLandweberRegular_iff_of_heightIdeal_two_eq_top (M : Type*) [AddCommGroup M] [Module R M]
     (hI : ∀ ⦃p : ℕ⦄, p.Prime → F.heightIdeal p 2 = ⊤) :
     F.IsLandweberRegular M ↔ ∀ ⦃p : ℕ⦄, p.Prime → IsSMulRegular M (p : R) := by
@@ -332,9 +349,9 @@ namespace TauCeti.FormalGroupIso
 
 variable {R : Type*} [CommRing R] {F G : FormalGroup R}
 
-/-- **Isomorphism invariance of Landweber's quotient condition.** Any isomorphism `e` between
-formal group laws `F` and `G` (not necessarily strict) preserves regularity of the `X^(pⁿ)`
-coefficient of `[p]` on `M ⧸ I_n M`. -/
+/-- *Isomorphism invariance of Landweber's quotient condition.* Any isomorphism {lean}`e` between
+formal group laws {lean}`F` and {lean}`G` (not necessarily strict) preserves regularity of the
+$`X^{p^n}` coefficient of $`[p]` on $`M / I_n M`. -/
 theorem isSMulRegular_quotient_heightIdeal_iff (e : FormalGroupIso F G)
     (M : Type*) [AddCommGroup M] [Module R M] (p n : ℕ) :
     IsSMulRegular (M ⧸ (F.heightIdeal p n • ⊤ : Submodule R M))
@@ -349,23 +366,23 @@ theorem isSMulRegular_quotient_heightIdeal_iff (e : FormalGroupIso F G)
   exact ((F.heightIdeal p n).isSMulRegular_quotient_smul_top_iff_of_mul_sub_mem
     (hu.pow (p ^ n)) hu hmem).symm
 
-/-- **Isomorphism invariance of weak regularity.** Isomorphic commutative formal group laws have
-the same weakly regular Landweber sequences on every module `M`. -/
+/-- *Isomorphism invariance of weak regularity.* Isomorphic commutative formal group laws have
+the same weakly regular Landweber sequences on every module {lean}`M`. -/
 theorem isWeaklyRegular_landweberSequence_iff (e : FormalGroupIso F G) [F.IsComm] [G.IsComm]
     {p : ℕ} (hp : p.Prime) (M : Type*) [AddCommGroup M] [Module R M] (n : ℕ) :
     IsWeaklyRegular M (F.landweberSequence p n) ↔ IsWeaklyRegular M (G.landweberSequence p n) := by
   rw [F.isWeaklyRegular_landweberSequence_iff hp M, G.isWeaklyRegular_landweberSequence_iff hp M]
   exact forall_congr' fun i ↦ imp_congr_right fun _ ↦ e.isSMulRegular_quotient_heightIdeal_iff M p i
 
-/-- **Isomorphism invariance of regularity.** Isomorphic commutative formal group laws have the
-same regular Landweber sequences on every module `M`. -/
+/-- *Isomorphism invariance of regularity.* Isomorphic commutative formal group laws have the
+same regular Landweber sequences on every module {lean}`M`. -/
 theorem isRegular_landweberSequence_iff (e : FormalGroupIso F G) [F.IsComm] [G.IsComm]
     {p : ℕ} (hp : p.Prime) (M : Type*) [AddCommGroup M] [Module R M] (n : ℕ) :
     IsRegular M (F.landweberSequence p n) ↔ IsRegular M (G.landweberSequence p n) := by
   rw [isRegular_iff, isRegular_iff, e.isWeaklyRegular_landweberSequence_iff hp M n,
     F.ofList_landweberSequence hp, G.ofList_landweberSequence hp, e.heightIdeal_eq p n]
 
-/-- **Isomorphism invariance of Landweber regularity.** Isomorphic commutative formal group laws
+/-- *Isomorphism invariance of Landweber regularity.* Isomorphic commutative formal group laws
 have the same Landweber-regular modules. -/
 theorem isLandweberRegular_iff (e : FormalGroupIso F G) [F.IsComm] [G.IsComm]
     (M : Type*) [AddCommGroup M] [Module R M] :
@@ -381,9 +398,10 @@ section Functoriality
 variable {R S M N : Type*} [CommRing R] [CommRing S]
   [AddCommGroup M] [Module R M] [AddCommGroup N]
 
-/-- **Coordinate-change invariance of weak regularity.** Applying a formal coordinate change
-`φ • F` to a commutative formal group law `F` preserves and reflects weak regularity of its
-Landweber sequence of length `n` at a prime `p` on any `R`-module `M`. -/
+/-- *Coordinate-change invariance of weak regularity.* Applying a formal coordinate change
+$`\varphi \cdot F` to a commutative formal group law {lean}`F` preserves and reflects weak
+regularity of its Landweber sequence of length {lean}`n` at a prime {lean}`p` on any
+{lean}`R`-module {lean}`M`. -/
 @[simp]
 theorem isWeaklyRegular_landweberSequence_smul_iff (φ : TauCeti.FormalCoordinate R)
     (F : FormalGroup R) [F.IsComm] {p : ℕ} (hp : p.Prime) (n : ℕ) :
@@ -391,35 +409,37 @@ theorem isWeaklyRegular_landweberSequence_smul_iff (φ : TauCeti.FormalCoordinat
       IsWeaklyRegular M (F.landweberSequence p n) :=
   ((smulIso φ F).isWeaklyRegular_landweberSequence_iff hp M n).symm
 
-/-- **Coordinate-change invariance of regularity.** Applying a formal coordinate change `φ • F` to
-a commutative formal group law `F` preserves and reflects regularity of its Landweber sequence of
-length `n` at a prime `p` on any `R`-module `M`. -/
+/-- *Coordinate-change invariance of regularity.* Applying a formal coordinate change
+$`\varphi \cdot F` to a commutative formal group law {lean}`F` preserves and reflects regularity of
+its Landweber sequence of length {lean}`n` at a prime {lean}`p` on any {lean}`R`-module {lean}`M`.
+-/
 @[simp]
 theorem isRegular_landweberSequence_smul_iff (φ : TauCeti.FormalCoordinate R)
     (F : FormalGroup R) [F.IsComm] {p : ℕ} (hp : p.Prime) (n : ℕ) :
     IsRegular M ((φ • F).landweberSequence p n) ↔ IsRegular M (F.landweberSequence p n) :=
   ((smulIso φ F).isRegular_landweberSequence_iff hp M n).symm
 
-/-- **Coordinate-change invariance of Landweber regularity.** A module `M` is Landweber regular
-for the coordinate-changed commutative formal group law `φ • F` if and only if it is Landweber
-regular for `F`. -/
+/-- *Coordinate-change invariance of Landweber regularity.* A module {lean}`M` is Landweber regular
+for the coordinate-changed commutative formal group law $`\varphi \cdot F` if and only if it is
+Landweber regular for {lean}`F`. -/
 @[simp]
 theorem isLandweberRegular_smul_iff (φ : TauCeti.FormalCoordinate R)
     (F : FormalGroup R) [F.IsComm] :
     (φ • F).IsLandweberRegular M ↔ F.IsLandweberRegular M :=
   ((smulIso φ F).isLandweberRegular_iff M).symm
 
-/-- For an `S`-module `N` over an `R`-algebra `S`, Landweber regularity of `N` for the base-changed
-formal group law `F.map (algebraMap R S)` is equivalent to Landweber regularity of `N` as an
-`R`-module for `F`. -/
+/-- For an {lean}`S`-module {lean}`N` over an {lean}`R`-algebra {lean}`S`, Landweber regularity of
+{lean}`N` for the base-changed formal group law {lean}`F.map (algebraMap R S)` is equivalent to
+Landweber regularity of {lean}`N` as an {lean}`R`-module for {lean}`F`. -/
 theorem isLandweberRegular_map_algebraMap_iff [Algebra R S] [Module R N] [Module S N]
     [IsScalarTower R S N] (F : FormalGroup R) :
     (F.map (algebraMap R S)).IsLandweberRegular N ↔ F.IsLandweberRegular N := by
   simp only [IsLandweberRegular, ← map_landweberSequence, isWeaklyRegular_map_algebraMap_iff]
 
-/-- **Faithfully flat descent of Landweber regularity.** If `S` is a faithfully flat `R`-algebra
-and `N` is the base change of `M` to `S`, then `F.map (algebraMap R S)` is Landweber regular on `N`
-exactly when `F` is Landweber regular on `M`. -/
+/-- *Faithfully flat descent of Landweber regularity.* If {lean}`S` is a faithfully flat
+{lean}`R`-algebra and {lean}`N` is the base change of {lean}`M` to {lean}`S`, then
+{lean}`F.map (algebraMap R S)` is Landweber regular on {lean}`N` exactly when {lean}`F` is Landweber
+regular on {lean}`M`. -/
 theorem isLandweberRegular_map_algebraMap_iff_of_faithfullyFlat_of_isBaseChange [Algebra R S]
     [Module.FaithfullyFlat R S] [Module R N] [Module S N] [IsScalarTower R S N] {f : M →ₗ[R] N}
     (hf : IsBaseChange S f) (F : FormalGroup R) :
@@ -427,9 +447,9 @@ theorem isLandweberRegular_map_algebraMap_iff_of_faithfullyFlat_of_isBaseChange 
   simp only [IsLandweberRegular, ← map_landweberSequence,
     isWeaklyRegular_map_algebraMap_iff_of_faithfullyFlat_of_isBaseChange hf]
 
-/-- **Faithfully flat descent of Landweber regularity for rings.** For a faithfully flat
-`R`-algebra `S`, `F.map (algebraMap R S)` is Landweber regular on `S` exactly when `F` is Landweber
-regular on `R`. -/
+/-- *Faithfully flat descent of Landweber regularity for rings.* For a faithfully flat
+{lean}`R`-algebra {lean}`S`, {lean}`F.map (algebraMap R S)` is Landweber regular on {lean}`S`
+exactly when {lean}`F` is Landweber regular on {lean}`R`. -/
 theorem isLandweberRegular_map_algebraMap_iff_of_faithfullyFlat (S : Type*) [CommRing S]
     [Algebra R S] [Module.FaithfullyFlat R S] (F : FormalGroup R) :
     (F.map (algebraMap R S)).IsLandweberRegular S ↔ F.IsLandweberRegular R :=
@@ -438,7 +458,7 @@ theorem isLandweberRegular_map_algebraMap_iff_of_faithfullyFlat (S : Type*) [Com
 
 namespace IsLandweberRegular
 
-/-- Landweber regularity is preserved across `R`-linear equivalences of modules. -/
+/-- Landweber regularity is preserved across {lean}`R`-linear equivalences of modules. -/
 theorem congr [Module R N] {F : FormalGroup R} (e : M ≃ₗ[R] N) :
     F.IsLandweberRegular M ↔ F.IsLandweberRegular N :=
   forall₂_congr fun _ _ ↦ forall_congr' fun n ↦ e.isWeaklyRegular_congr (F.landweberSequence _ n)
@@ -452,25 +472,26 @@ theorem of_subsingleton (F : FormalGroup R) [Subsingleton M] : F.IsLandweberRegu
       Submodule R M)) := inferInstance
   exact fun _ _ _ ↦ Subsingleton.elim _ _
 
-/-- Tensoring on the left with a flat `R`-module preserves Landweber regularity. -/
+/-- Tensoring on the left with a flat {lean}`R`-module preserves Landweber regularity. -/
 theorem lTensor [Module R N] [Module.Flat R N] {F : FormalGroup R}
     (h : F.IsLandweberRegular M) : F.IsLandweberRegular (N ⊗[R] M) :=
   fun _ hp n ↦ (h hp n).isWeaklyRegular_lTensor
 
-/-- Tensoring on the right with a flat `R`-module preserves Landweber regularity. -/
+/-- Tensoring on the right with a flat {lean}`R`-module preserves Landweber regularity. -/
 theorem rTensor [Module R N] [Module.Flat R N] {F : FormalGroup R}
     (h : F.IsLandweberRegular M) : F.IsLandweberRegular (M ⊗[R] N) :=
   fun _ hp n ↦ (h hp n).isWeaklyRegular_rTensor
 
-/-- **Flat modules over a Landweber-regular ring are Landweber regular.** If `F` is Landweber
-regular on `R` itself and `M` is a flat `R`-module, then `F` is Landweber regular on `M`. -/
+/-- *Flat modules over a Landweber-regular ring are Landweber regular.* If {lean}`F` is Landweber
+regular on {lean}`R` itself and {lean}`M` is a flat {lean}`R`-module, then {lean}`F` is Landweber
+regular on {lean}`M`. -/
 theorem of_flat_module [Module.Flat R M] {F : FormalGroup R} (h : F.IsLandweberRegular R) :
     F.IsLandweberRegular M :=
   (congr (TensorProduct.rid R M)).mp h.lTensor
 
-/-- **Flat base change for Landweber-regular modules.** If `S` is a flat `R`-algebra, `N` is the
-base change of `M` to `S`, and `F` is Landweber regular on `M`, then `F.map (algebraMap R S)` is
-Landweber regular on `N`. -/
+/-- *Flat base change for Landweber-regular modules.* If {lean}`S` is a flat {lean}`R`-algebra,
+{lean}`N` is the base change of {lean}`M` to {lean}`S`, and {lean}`F` is Landweber regular on
+{lean}`M`, then {lean}`F.map (algebraMap R S)` is Landweber regular on {lean}`N`. -/
 theorem of_flat_of_isBaseChange [Algebra R S] [Module.Flat R S] [Module R N] [Module S N]
     [IsScalarTower R S N] {f : M →ₗ[R] N} (hf : IsBaseChange S f) {F : FormalGroup R}
     (h : F.IsLandweberRegular M) :
@@ -479,8 +500,9 @@ theorem of_flat_of_isBaseChange [Algebra R S] [Module.Flat R S] [Module R N] [Mo
   rw [← map_landweberSequence]
   exact (h hp n).of_flat_of_isBaseChange hf
 
-/-- **Flat base change for Landweber-regular rings.** If `F` is Landweber regular on `R` and `S` is
-a flat `R`-algebra, then `F.map (algebraMap R S)` is Landweber regular on `S`. -/
+/-- *Flat base change for Landweber-regular rings.* If {lean}`F` is Landweber regular on {lean}`R`
+and {lean}`S` is a flat {lean}`R`-algebra, then {lean}`F.map (algebraMap R S)` is Landweber regular
+on {lean}`S`. -/
 theorem of_flat (S : Type*) [CommRing S] [Algebra R S] [Module.Flat R S] {F : FormalGroup R}
     (h : F.IsLandweberRegular R) :
     (F.map (algebraMap R S)).IsLandweberRegular S := by
@@ -488,7 +510,8 @@ theorem of_flat (S : Type*) [CommRing S] [Algebra R S] [Module.Flat R S] {F : Fo
   rw [← map_landweberSequence]
   exact (h hp n).of_flat
 
-/-- Base change along a flat ring homomorphism `φ : R →+* S` preserves Landweber regularity. -/
+/-- Base change along a flat ring homomorphism {lean}`φ : R →+* S` preserves Landweber regularity.
+-/
 theorem map_of_flat {F : FormalGroup R} {φ : R →+* S} (hφ : φ.Flat)
     (h : F.IsLandweberRegular R) :
     (F.map φ).IsLandweberRegular S := by
@@ -503,17 +526,17 @@ section Examples
 
 variable {R : Type*} [CommRing R]
 
-/-- **Landweber regularity for the multiplicative formal group law `𝔾ₘ`.** An `R`-module `M` is
-Landweber regular for `𝔾ₘ` if and only if multiplication by every prime `p` is injective on `M`
-(that is, `M` has no prime torsion as an abelian group). -/
+/-- *Landweber regularity for the multiplicative formal group law {name}`𝔾ₘ`.* An {lean}`R`-module
+{lean}`M` is Landweber regular for {name}`𝔾ₘ` if and only if multiplication by every prime $`p` is
+injective on {lean}`M` (that is, {lean}`M` has no prime torsion as an abelian group). -/
 theorem isLandweberRegular_𝔾ₘ_iff (M : Type*) [AddCommGroup M] [Module R M] :
     (𝔾ₘ : FormalGroup R).IsLandweberRegular M ↔ ∀ ⦃p : ℕ⦄, p.Prime → IsSMulRegular M (p : R) :=
   (𝔾ₘ : FormalGroup R).isLandweberRegular_iff_of_heightIdeal_two_eq_top M
     fun _ hp ↦ heightIdeal_𝔾ₘ_eq_top hp.one_lt le_rfl
 
-/-- **Landweber regularity for the additive formal group law `𝔾ₐ`.** An `R`-module `M` is
-Landweber regular for `𝔾ₐ` if and only if for every prime `p`, multiplication by `p` on `M` is
-injective and `p • M = M` (that is, `M` is uniquely divisible). -/
+/-- *Landweber regularity for the additive formal group law {name}`𝔾ₐ`.* An {lean}`R`-module
+{lean}`M` is Landweber regular for {name}`𝔾ₐ` if and only if for every prime $`p`, multiplication by
+$`p` on {lean}`M` is injective and $`p \cdot M = M` (that is, {lean}`M` is uniquely divisible). -/
 theorem isLandweberRegular_𝔾ₐ_iff (M : Type*) [AddCommGroup M] [Module R M] :
     (𝔾ₐ : FormalGroup R).IsLandweberRegular M ↔
       ∀ ⦃p : ℕ⦄, p.Prime → IsSMulRegular M (p : R) ∧ (p : R) • (⊤ : Submodule R M) = ⊤ := by

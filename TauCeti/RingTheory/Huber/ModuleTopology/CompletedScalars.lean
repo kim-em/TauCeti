@@ -7,26 +7,34 @@ module
 
 public import TauCeti.RingTheory.Huber.ModuleTopology.Completion
 import Mathlib.Algebra.Module.TransferInstance
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Completed scalars on the completion of a finite module
 
-Let `A` be a Huber ring with a noetherian ring of definition and `M` a finite `A`-module
-with its natural topology. The canonical comparison `Â ⊗[A] M → M̂` is already known to be
-an `A`-linear homeomorphism. Transporting the `Â`-action through this comparison makes
-`M̂` a topological `Â`-module and upgrades the comparison to an `Â`-linear homeomorphism.
-Neither the ring nor the original module needs to be Hausdorff or complete.
+Let $`A` be a Huber ring with a noetherian ring of definition and $`M` a finite $`A`-module with its
+natural topology. The canonical comparison $`\hat{A} \otimes_A M \to \hat{M}` is already known to be
+an $`A`-linear homeomorphism. Transporting the {forward_lean}`Â`-action through this comparison
+makes $`\hat{M}` a topological {forward_lean}`Â`-module and upgrades the comparison to an
+{forward_lean}`Â`-linear homeomorphism. Neither the ring nor the original module needs to be
+Hausdorff or complete.
 
-The action extends the original scalar action and is uniquely characterized by continuity
-and its values on the images of `A` and `M`. The module structure is explicit data
-(`PairOfDefinition.completionModule`), rather than a global instance depending on a choice
-of ring of definition. After installing it locally, `completionTensorHomeomorph` gives the
-completed-scalar comparison and `isModuleTopology_completionModule` identifies the natural
-topology. This is the completed-module comparison used for finite-module Čech complexes.
+The action extends the original scalar action and is uniquely characterized by continuity and its
+values on the images of $`A` and $`M`. The module structure is explicit data
+({forward (full := TauCeti.Huber.PairOfDefinition.completionModule)}`PairOfDefinition.completionModule`),
+rather than a global instance depending on a choice of ring of definition. After installing it
+locally,
+{forward (full := TauCeti.Huber.PairOfDefinition.completionTensorHomeomorph)}`completionTensorHomeomorph`
+gives the completed-scalar comparison and
+{forward (full := TauCeti.Huber.PairOfDefinition.isModuleTopology_completionModule)}`isModuleTopology_completionModule`
+identifies the natural topology. This is the completed-module comparison used for finite-module Čech
+complexes.
 
 ## References
 
-* R. Huber, *A generalization of formal schemes and rigid analytic varieties*, Math. Z. 217
+* R. Huber, _A generalization of formal schemes and rigid analytic varieties_, Math. Z. 217
   (1994), §2, Lemma 2.3(iii).
 -/
 
@@ -41,8 +49,8 @@ variable {A : Type*} [CommRing A] [UniformSpace A] [IsUniformAddGroup A] [IsTopo
   [UniformSpace M] [IsUniformAddGroup M] [IsModuleTopology A M]
   [UniformContinuousConstSMul A M]
 
-/-- The action of `Â` on `M̂`, transported along the canonical finite-module comparison.
-Install this structure locally to use `completionTensorHomeomorph`. -/
+/-- The action of {forward_lean}`Â` on $`\hat{M}`, transported along the canonical finite-module
+comparison. Install this structure locally to use {forward}`completionTensorHomeomorph`. -/
 @[instance_reducible]
 noncomputable def completionModule (P : PairOfDefinition A)
     [IsNoetherianRing P.ringOfDefinition] : Module (Completion A) (Completion M) :=
@@ -62,7 +70,7 @@ theorem completionTensorLinearEquiv_apply (t : Completion A ⊗[A] M) :
     P.completionTensorLinearEquiv t = Completion.ofTensorProduct A M t :=
   P.ofTensorProductEquiv_apply t
 
-/-- The inverse completed-scalar comparison sends the image of `m` to `1 ⊗ m`. -/
+/-- The inverse completed-scalar comparison sends the image of {lean}`m` to $`1 \otimes m`. -/
 @[simp]
 theorem completionTensorLinearEquiv_symm_coe (m : M) :
     P.completionTensorLinearEquiv.symm (m : Completion M) = 1 ⊗ₜ m :=
@@ -79,8 +87,8 @@ theorem smul_coe_eq_ofTensorProduct (a : Completion A) (m : M) :
     ← P.completionTensorLinearEquiv_apply, LinearEquiv.symm_apply_apply]
   simp [smul_tmul']
 
-/-- Restricting the completed action along `A → Â` agrees with the existing `A`-action
-on `M̂`. -/
+/-- Restricting the completed action along {forward_lean}`A → Â` agrees with the existing
+{lean}`A`-action on $`\hat{M}`. -/
 @[simp]
 theorem coe_smul_completion (a : A) (x : Completion M) :
     letI := P.completionModule (M := M)
@@ -104,8 +112,9 @@ section TensorTopology
 variable [TopologicalSpace (Completion A ⊗[A] M)]
   [IsModuleTopology (Completion A) (Completion A ⊗[A] M)]
 
-/-- **Completion of a finite module is completed scalar extension**, as a topological
-`Â`-module (Huber, Lemma 2.3(iii)). The tensor product has its natural `Â`-module topology. -/
+/-- *Completion of a finite module is completed scalar extension*, as a topological
+{forward_lean}`Â`-module (Huber, Lemma 2.3(iii)). The tensor product has its natural
+{forward_lean}`Â`-module topology. -/
 noncomputable def completionTensorHomeomorph :
     letI := P.completionModule (M := M)
     Completion A ⊗[A] M ≃L[Completion A] Completion M := by
@@ -126,7 +135,7 @@ theorem completionTensorHomeomorph_apply (t : Completion A ⊗[A] M) :
     P.completionTensorHomeomorph t = Completion.ofTensorProduct A M t :=
   P.completionTensorLinearEquiv_apply t
 
-/-- The inverse topological comparison sends the image of `m` to `1 ⊗ m`. -/
+/-- The inverse topological comparison sends the image of {lean}`m` to $`1 \otimes m`. -/
 @[simp]
 theorem completionTensorHomeomorph_symm_coe (m : M) :
     letI := P.completionModule (M := M)

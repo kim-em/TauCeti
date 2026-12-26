@@ -10,22 +10,26 @@ public import Mathlib.RingTheory.LocalRing.Module
 public import Mathlib.RingTheory.Valuation.ValuationRing
 public import TauCeti.LinearAlgebra.TensorProduct.Tower
 public import TauCeti.RingTheory.Grassmannian.Basic
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Points of the Grassmannian over a valuation ring
 
-Let `M` be a module over a commutative ring `R`, let `V` be a valuation ring which is an
-`R`-algebra, and let `K` be its field of fractions. This file proves that, when `V ⊗[R] M` is a
-finite `V`-module (for instance when `M` is a finite `R`-module), every point
-`N ∈ G(k, K ⊗[R] M; K)` is the base change of a point of `G(k, V ⊗[R] M; V)`
-(`Module.Grassmannian.exists_map_eq_of_valuationRing`). Together with uniqueness, which holds over
-every domain (`Module.Grassmannian.map_injective`), this is the algebraic content of the
-valuative criterion of properness for the Grassmannian scheme.
+Let $`M` be a module over a commutative ring $`R`, let $`V` be a valuation ring which is an
+$`R`-algebra, and let $`K` be its field of fractions. This file proves that, when $`V \otimes_{R} M`
+is a finite $`V`-module (for instance when $`M` is a finite $`R`-module), every point
+$`N \in G(k, K \otimes_{R} M; K)` is the base change of a point of $`G(k, V \otimes_{R} M; V)`
+({forward}`Module.Grassmannian.exists_map_eq_of_valuationRing`). Together with uniqueness, which
+holds over every domain ({name}`Module.Grassmannian.map_injective`), this is the algebraic content
+of the valuative criterion of properness for the Grassmannian scheme.
 
 ## Main results
 
-* `Module.Grassmannian.exists_map_eq_of_valuationRing`: for `V ⊗[R] M` finite, every point over
-  the fraction field of a valuation ring is the base change of a point over the valuation ring.
+* {forward}`Module.Grassmannian.exists_map_eq_of_valuationRing`: for $`V \otimes_{R} M` finite,
+  every point over the fraction field of a valuation ring is the base change of a point over the
+  valuation ring.
 
 ## References
 
@@ -50,14 +54,15 @@ variable {R : Type u} [CommRing R] {M : Type v} [AddCommGroup M] [Module R M] {k
 section Saturation
 
 variable (V) in
-/-- The vectors of `V ⊗[R] M` whose image in `K ⊗[R] M` lies in `N`. -/
+/-- The vectors of $`V \otimes_{R} M` whose image in $`K \otimes_{R} M` lies in {lean}`N`. -/
 private def saturation (N : G(k, K ⊗[R] M; K)) : Submodule V (V ⊗[R] M) :=
   (N.toSubmodule.restrictScalars V).comap
     (AlgebraTensorModule.rTensor R M (Algebra.linearMap V K))
 
 variable [IsFractionRing V K]
 
-/-- For `t` a nonzero element of `V`, `t • x` lies in the saturation exactly when `x` does. -/
+/-- For {lean}`t` a nonzero element of {lean}`V`, $`t \cdot x` lies in the saturation exactly when
+{lean}`x` does. -/
 private theorem smul_mem_saturation_iff {N : G(k, K ⊗[R] M; K)} {x : V ⊗[R] M}
     {t : V} (ht : t ∈ nonZeroDivisors V) : t • x ∈ saturation V N ↔ x ∈ saturation V N := by
   simpa only [saturation, Submodule.mem_comap, Submodule.restrictScalars_mem, map_smul,
@@ -65,7 +70,7 @@ private theorem smul_mem_saturation_iff {N : G(k, K ⊗[R] M; K)} {x : V ⊗[R] 
     (IsLocalization.smul_mem_iff (S := nonZeroDivisors V) (s := ⟨t, ht⟩)
       (N' := N.toSubmodule))
 
-/-- The base change of the saturation of `N` to `K` is `N`. -/
+/-- The base change of the saturation of {lean}`N` to {lean}`K` is {lean}`N`. -/
 private theorem ker_baseChangeMkQ_saturation (N : G(k, K ⊗[R] M; K)) :
     LinearMap.ker (baseChangeMkQ K (saturation V N)) = N.toSubmodule := by
   -- Localizing the inverse image recovers every submodule over the localization.
@@ -90,9 +95,10 @@ end Saturation
 
 variable [IsDomain V] [ValuationRing V] [IsFractionRing V K]
 
-/-- **Points over the fraction field of a valuation ring extend.** Let `V` be a valuation ring
-with field of fractions `K` such that `V ⊗[R] M` is a finite `V`-module. Every point
-`N ∈ G(k, K ⊗[R] M; K)` is the base change of a point of `G(k, V ⊗[R] M; V)`. -/
+/-- *Points over the fraction field of a valuation ring extend.* Let {lean}`V` be a valuation ring
+with field of fractions {lean}`K` such that $`V \otimes_{R} M` is a finite {lean}`V`-module. Every
+point $`N \in G(k, K \otimes_{R} M; K)` is the base change of a point of {lean}`G(k, V ⊗[R] M; V)`.
+-/
 theorem exists_map_eq_of_valuationRing [Module.Finite V (V ⊗[R] M)] (N : G(k, K ⊗[R] M; K)) :
     ∃ N₀ : G(k, V ⊗[R] M; V), map (IsScalarTower.toAlgHom R V K) N₀ = N := by
   let Q := (V ⊗[R] M) ⧸ saturation V N

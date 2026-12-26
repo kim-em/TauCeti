@@ -13,66 +13,91 @@ import Mathlib.Algebra.Module.Submodule.EqLocus
 import Mathlib.LinearAlgebra.TensorAlgebra.Grading
 import TauCeti.Algebra.DirectSum.Internal
 import TauCeti.LinearAlgebra.TensorProduct.Decomposition
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Gradings and monoidal structure on bicharacter-twisted tensor products
 
-Given `R`-algebras `A` and `B` internally graded by `𝒜 : G₁ → Submodule R A` and
-`ℬ : G₂ → Submodule R B` and a multiplicative bicharacter `χ : AddChar G₂ (AddChar G₁ R)`, this
-file equips `BraidedTensorProduct R 𝒜 ℬ χ` with:
+Given $`R`-algebras $`A` and $`B` internally graded by
+$`\mathcal{A} : G_1 \to \operatorname{Submodule}(R, A)` and
+$`\mathcal{B} : G_2 \to \operatorname{Submodule}(R, B)` and a multiplicative bicharacter
+$`\chi : \operatorname{AddChar}(G_2, \operatorname{AddChar}(G_1, R))`, this file equips
+$`\operatorname{BraidedTensorProduct}(R, \mathcal{A}, \mathcal{B}, \chi)` with:
 
-1. Its canonical `G₁ × G₂`-bigrading `BraidedTensorProduct.bigrading 𝒜 ℬ χ`, turning it into an
-   internally `G₁ × G₂`-graded `R`-algebra for arbitrary grading monoids `G₁` and `G₂`.
-2. When `G₁ = G₂ = G` is an `AddCommMonoid` (such as the positive root cone `Q⁺ = ι →₀ ℕ` or the
-   root lattice `Q = ι →₀ ℤ` of a quantized enveloping algebra), its total-degree `G`-grading
-   `BraidedTensorProduct.grading 𝒜 ℬ χ`, obtained by coarsening `bigrading` along addition
-   `G × G → G` via `TauCeti.coarsenGrading` without requiring subtraction in `G` (in contrast to
-   `TauCeti.gradedTensorGrading`, which restricts Mathlib's Koszul `GradedTensorProduct` to
-   `ℤ`-gradings and states its reduction lemmas via `ℤ`-subtraction).
-3. Graded factor inclusions, the graded universal property, graded functoriality, graded factor
-   swap for paired bicharacters, and the graded associator equivalence
-   `((A ⊗_χ B) ⊗_χ C) ≃ₐ[R] (A ⊗_χ (B ⊗_χ C))` needed to express braided coassociativity of
-   Lusztig's coproduct `r : U⁺ → U⁺ ⊗_χ U⁺`.
+1. Its canonical $`G_1 \times G_2`-bigrading
+   {forward (full := TauCeti.BraidedTensorProduct.bigrading)}`BraidedTensorProduct.bigrading`
+   applied to 𝒜, ℬ and χ, turning it into an internally $`G_1 \times G_2`-graded $`R`-algebra for
+   arbitrary grading monoids $`G_1` and $`G_2`.
+2. When $`G_1 = G_2 = G` is an {name}`AddCommMonoid` (such as the positive root cone $`Q^+` =
+   {forward_lean (ns := TauCeti)}`ι →₀ ℕ` or the root lattice $`Q` =
+   {forward_lean (ns := TauCeti)}`ι →₀ ℤ` of a quantized enveloping algebra), its total-degree
+   $`G`-grading
+   {forward (full := TauCeti.BraidedTensorProduct.grading)}`BraidedTensorProduct.grading` applied to
+   𝒜, ℬ and χ, obtained by coarsening
+   {forward (full := TauCeti.BraidedTensorProduct.bigrading)}`bigrading` along addition
+   $`G \times G \to G` via {name}`TauCeti.coarsenGrading` without requiring subtraction in $`G` (in
+   contrast to
+   {name (scope := "TauCeti.RingTheory.GradedAlgebra.TensorProduct")}`TauCeti.gradedTensorGrading`,
+   which restricts Mathlib's Koszul
+   {name (scope := "Mathlib.LinearAlgebra.TensorProduct.Graded.Internal")}`GradedTensorProduct`
+   to $`\mathbb{Z}`-gradings and states its
+   reduction lemmas via $`\mathbb{Z}`-subtraction).
+3. Graded factor inclusions, the graded universal property, graded functoriality, graded factor swap
+   for paired bicharacters, and the graded associator equivalence
+   $`((A \otimes_\chi B) \otimes_\chi C) \simeq_{R\text{-alg}} (A \otimes_\chi (B \otimes_\chi C))`
+   needed to express braided coassociativity of Lusztig's coproduct
+   $`r : U^+ \to U^+ \otimes_\chi U^+`.
 
 ## Main definitions
 
-* `TauCeti.BraidedTensorProduct.bigrading`: the `G₁ × G₂`-bigrading of
-  `BraidedTensorProduct R 𝒜 ℬ χ`.
-* `TauCeti.BraidedTensorProduct.grading`: the total-degree `G`-grading when `𝒜` and `ℬ` share a
-  grading monoid `G`.
-* `TauCeti.BraidedTensorProduct.includeLeftGraded` and
-  `TauCeti.BraidedTensorProduct.includeRightGraded`: the factor inclusions as `GradedAlgHom`s.
-* `TauCeti.BraidedTensorProduct.liftGraded` and `TauCeti.BraidedTensorProduct.liftGradedEquiv`:
-  the graded universal property out of `grading 𝒜 ℬ χ`.
-* `TauCeti.BraidedTensorProduct.mapBigraded` and `TauCeti.BraidedTensorProduct.mapGraded`:
-  functoriality of `bigrading` and `grading` for `GradedAlgHom`s.
-* `TauCeti.BraidedTensorProduct.commGraded`: the braided factor-swap `GradedAlgHom` for paired
-  bicharacters.
-* `TauCeti.BraidedTensorProduct.assocGraded`, `TauCeti.BraidedTensorProduct.assocSymmGraded`, and
-  `TauCeti.BraidedTensorProduct.assocAlgEquiv`: the monoidal associator of bicharacter-twisted
-  tensor products over a common commutative grading monoid.
+* {forward}`TauCeti.BraidedTensorProduct.bigrading`: the $`G_1 \times G_2`-bigrading of
+  $`\operatorname{BraidedTensorProduct}(R, \mathcal{A}, \mathcal{B}, \chi)`.
+* {forward}`TauCeti.BraidedTensorProduct.grading`: the total-degree $`G`-grading when $`\mathcal{A}`
+  and $`\mathcal{B}` share a grading monoid $`G`.
+* {forward}`TauCeti.BraidedTensorProduct.includeLeftGraded` and
+  {forward}`TauCeti.BraidedTensorProduct.includeRightGraded`: the factor inclusions as
+  {name}`GradedAlgHom`s.
+* {forward}`TauCeti.BraidedTensorProduct.liftGraded` and
+  {forward}`TauCeti.BraidedTensorProduct.liftGradedEquiv`: the graded universal property out of
+  $`\operatorname{grading}(\mathcal{A}, \mathcal{B}, \chi)`.
+* {forward}`TauCeti.BraidedTensorProduct.mapBigraded` and
+  {forward}`TauCeti.BraidedTensorProduct.mapGraded`: functoriality of
+  {forward (full := TauCeti.BraidedTensorProduct.bigrading)}`bigrading` and
+  {forward (full := TauCeti.BraidedTensorProduct.grading)}`grading` for {name}`GradedAlgHom`s.
+* {forward}`TauCeti.BraidedTensorProduct.commGraded`: the braided factor-swap {name}`GradedAlgHom`
+  for paired bicharacters.
+* {forward}`TauCeti.BraidedTensorProduct.assocGraded`,
+  {forward}`TauCeti.BraidedTensorProduct.assocSymmGraded`, and
+  {forward}`TauCeti.BraidedTensorProduct.assocAlgEquiv`: the monoidal associator of
+  bicharacter-twisted tensor products over a common commutative grading monoid.
 
 ## Main results
 
-* `TauCeti.BraidedTensorProduct.instGradedAlgebraBigrading` and
-  `TauCeti.BraidedTensorProduct.instGradedAlgebraGrading`: internal `GradedAlgebra` instances for
-  the bigrading and total-degree grading.
-* `TauCeti.BraidedTensorProduct.eq_top_of_tmul_mem` and
-  `TauCeti.BraidedTensorProduct.linearMap_ext_of_mem`: reduction principles to pure tensors of
-  homogeneous elements.
-* `TauCeti.BraidedTensorProduct.gradedAlgHom_ext`: two `GradedAlgHom`s out of `grading 𝒜 ℬ χ`
-  agree if they agree on both factor inclusions.
-* `TauCeti.BraidedTensorProduct.restrictScalars_ker_mapGraded`: for surjective `GradedAlgHom`s `f`
-  and `g` over a commutative ring, the kernel of `mapGraded χ f g` is `ker f ⊗ B + A ⊗ ker g`.
-* `TauCeti.BraidedTensorProduct.assocSymmGraded_comp_assocGraded` and
-  `TauCeti.BraidedTensorProduct.assocGraded_comp_assocSymmGraded`: `assocGraded` and
-  `assocSymmGraded` are mutually inverse `GradedAlgHom`s.
+* {forward}`TauCeti.BraidedTensorProduct.instGradedAlgebraBigrading` and
+  {forward}`TauCeti.BraidedTensorProduct.instGradedAlgebraGrading`: internal {name}`GradedAlgebra`
+  instances for the bigrading and total-degree grading.
+* {forward}`TauCeti.BraidedTensorProduct.eq_top_of_tmul_mem` and
+  {forward}`TauCeti.BraidedTensorProduct.linearMap_ext_of_mem`: reduction principles to pure tensors
+  of homogeneous elements.
+* {forward}`TauCeti.BraidedTensorProduct.gradedAlgHom_ext`: two {name}`GradedAlgHom`s out of
+  $`\operatorname{grading}(\mathcal{A}, \mathcal{B}, \chi)` agree if they agree on both factor
+  inclusions.
+* {forward}`TauCeti.BraidedTensorProduct.restrictScalars_ker_mapGraded`: for surjective
+  {name}`GradedAlgHom`s $`f` and $`g` over a commutative ring, the kernel of
+  $`\operatorname{mapGraded}(\chi, f, g)` is $`\ker f \otimes B + A \otimes \ker g`.
+* {forward}`TauCeti.BraidedTensorProduct.assocSymmGraded_comp_assocGraded` and
+  {forward}`TauCeti.BraidedTensorProduct.assocGraded_comp_assocSymmGraded`:
+  {forward (full := TauCeti.BraidedTensorProduct.assocGraded)}`assocGraded` and
+  {forward (full := TauCeti.BraidedTensorProduct.assocSymmGraded)}`assocSymmGraded` are mutually
+  inverse {name}`GradedAlgHom`s.
 
 ## References
 
-* G. Lusztig, *Introduction to Quantum Groups*, Progress in Mathematics 110, Birkhäuser, 1993,
+* G. Lusztig, _Introduction to Quantum Groups_, Progress in Mathematics 110, Birkhäuser, 1993,
   §1.2.2–1.2.4.
-* S. Majid, *Foundations of Quantum Group Theory*, Cambridge University Press, 1995, §9.2.
+* S. Majid, _Foundations of Quantum Group Theory_, Cambridge University Press, 1995, §9.2.
 -/
 
 public section
@@ -95,23 +120,25 @@ variable {R : Type uR} {G₁ : Type uG₁} {G₂ : Type uG₂} {A : Type uA} {B 
   (𝒜 : G₁ → Submodule R A) (ℬ : G₂ → Submodule R B)
   (χ : AddChar G₂ (AddChar G₁ R))
 
-/-- The `(i, j)`-homogeneous piece of `BraidedTensorProduct R 𝒜 ℬ χ`, spanned over `R` by pure
-tensors `tmul 𝒜 ℬ χ a b` with `a ∈ 𝒜 i` and `b ∈ ℬ j`. -/
+/-- The $`(i, j)`-homogeneous piece of {lean}`BraidedTensorProduct R 𝒜 ℬ χ`, spanned over {lean}`R`
+by pure tensors $`\operatorname{tmul}(\mathcal{A}, \mathcal{B}, \chi, a, b)` with
+$`a \in \mathcal{A} i` and $`b \in \mathcal{B} j`. -/
 def bigrading (p : G₁ × G₂) : Submodule R (BraidedTensorProduct R 𝒜 ℬ χ) :=
   Submodule.map₂ (tmulBilinear 𝒜 ℬ χ) (𝒜 p.1) (ℬ p.2)
 
 theorem bigrading_def (p : G₁ × G₂) :
     bigrading 𝒜 ℬ χ p = Submodule.map₂ (tmulBilinear 𝒜 ℬ χ) (𝒜 p.1) (ℬ p.2) := by rfl
 
-/-- `bigrading 𝒜 ℬ χ p` is the image of `Submodule.map₂ (TensorProduct.mk R A B) (𝒜 p.1) (ℬ p.2)`
-under `ofLinearEquiv 𝒜 ℬ χ`. -/
+/-- {lean}`bigrading 𝒜 ℬ χ p` is the image of
+{lean}`Submodule.map₂ (TensorProduct.mk R A B) (𝒜 p.1) (ℬ p.2)` under {lean}`ofLinearEquiv 𝒜 ℬ χ`.
+-/
 theorem map_ofLinearEquiv_map₂ (p : G₁ × G₂) :
     (Submodule.map₂ (TensorProduct.mk R A B) (𝒜 p.1) (ℬ p.2)).map
       (ofLinearEquiv 𝒜 ℬ χ).toLinearMap = bigrading 𝒜 ℬ χ p := by
   rw [Submodule.map_map₂, ← tmulBilinear_def, ← bigrading_def]
 
-/-- An element lies in `bigrading 𝒜 ℬ χ p` if and only if its underlying tensor lies in
-`Submodule.map₂ (TensorProduct.mk R A B) (𝒜 p.1) (ℬ p.2)`. -/
+/-- An element lies in {lean}`bigrading 𝒜 ℬ χ p` if and only if its underlying tensor lies in
+{lean}`Submodule.map₂ (TensorProduct.mk R A B) (𝒜 p.1) (ℬ p.2)`. -/
 theorem mem_bigrading_iff {p : G₁ × G₂} {x : BraidedTensorProduct R 𝒜 ℬ χ} :
     x ∈ bigrading 𝒜 ℬ χ p ↔
       x.toTensorProduct ∈ Submodule.map₂ (TensorProduct.mk R A B) (𝒜 p.1) (ℬ p.2) := by
@@ -123,20 +150,23 @@ theorem tmul_mem_bigrading {i : G₁} {j : G₂} {a : A} (ha : a ∈ 𝒜 i) {b 
   simpa only [bigrading, tmulBilinear_apply] using
     Submodule.apply_mem_map₂ (tmulBilinear 𝒜 ℬ χ) ha hb
 
-/-- Universal property of `bigrading 𝒜 ℬ χ p`: it lies in a submodule `M` if and only if `M`
-contains every pure tensor from `𝒜 p.1 × ℬ p.2`. -/
+/-- Universal property of {lean}`bigrading 𝒜 ℬ χ p`: it lies in a submodule {lean}`M` if and only if
+{lean}`M` contains every pure tensor from {lean}`𝒜 p.1 × ℬ p.2`. -/
 theorem bigrading_le_iff {p : G₁ × G₂} {M : Submodule R (BraidedTensorProduct R 𝒜 ℬ χ)} :
     bigrading 𝒜 ℬ χ p ≤ M ↔ ∀ a ∈ 𝒜 p.1, ∀ b ∈ ℬ p.2, tmul 𝒜 ℬ χ a b ∈ M := by
   simp only [bigrading, Submodule.map₂_le, tmulBilinear_apply]
 
-/-- A submodule containing every pure tensor from `𝒜 p.1 × ℬ p.2` contains `bigrading 𝒜 ℬ χ p`. -/
+/-- A submodule containing every pure tensor from {lean}`𝒜 p.1 × ℬ p.2` contains
+{lean}`bigrading 𝒜 ℬ χ p`. -/
 theorem bigrading_le {p : G₁ × G₂} {M : Submodule R (BraidedTensorProduct R 𝒜 ℬ χ)}
     (h : ∀ a ∈ 𝒜 p.1, ∀ b ∈ ℬ p.2, tmul 𝒜 ℬ χ a b ∈ M) :
     bigrading 𝒜 ℬ χ p ≤ M :=
   (bigrading_le_iff 𝒜 ℬ χ).2 h
 
-/-- Additive induction on membership in `bigrading 𝒜 ℬ χ p`: a property holding on pure tensors
-from `𝒜 p.1 × ℬ p.2` and closed under `0` and `+` holds on `bigrading 𝒜 ℬ χ p`. -/
+/-- Additive induction on membership in {lean}`bigrading 𝒜 ℬ χ p`: a property holding on pure
+tensors from {lean}`𝒜 p.1 × ℬ p.2` and closed under $`0` and $`+` holds on
+{lean}`bigrading 𝒜 ℬ χ p`.
+-/
 @[elab_as_elim]
 theorem bigrading_induction {𝒜 : G₁ → Submodule R A} {ℬ : G₂ → Submodule R B}
     {χ : AddChar G₂ (AddChar G₁ R)} {p : G₁ × G₂}
@@ -153,21 +183,21 @@ section Decomposition
 variable [DecidableEq G₁] [DecidableEq G₂]
   [DirectSum.Decomposition 𝒜] [DirectSum.Decomposition ℬ]
 
-/-- The bidegree pieces `bigrading 𝒜 ℬ χ` form an internal direct sum decomposition of
-`BraidedTensorProduct R 𝒜 ℬ χ`. -/
+/-- The bidegree pieces {lean}`bigrading 𝒜 ℬ χ` form an internal direct sum decomposition of
+{lean}`BraidedTensorProduct R 𝒜 ℬ χ`. -/
 theorem isInternal_bigrading : DirectSum.IsInternal (bigrading 𝒜 ℬ χ) := by
   rw [← funext (map_ofLinearEquiv_map₂ 𝒜 ℬ χ)]
   exact ((DirectSum.Decomposition.isInternal 𝒜).tensorProduct 𝒜 ℬ
     (DirectSum.Decomposition.isInternal ℬ)).map_linearEquiv (ofLinearEquiv 𝒜 ℬ χ)
 
-/-- Module-level internal direct sum decomposition of `BraidedTensorProduct R 𝒜 ℬ χ` into
-`bigrading 𝒜 ℬ χ`. -/
+/-- Module-level internal direct sum decomposition of {lean}`BraidedTensorProduct R 𝒜 ℬ χ` into
+{lean}`bigrading 𝒜 ℬ χ`. -/
 noncomputable instance instDecompositionBigrading :
     DirectSum.Decomposition (bigrading 𝒜 ℬ χ) :=
   (isInternal_bigrading 𝒜 ℬ χ).chooseDecomposition
 
-/-- The `(i, j)`-component of a pure tensor `tmul 𝒜 ℬ χ a b` is the pure tensor of the `i`-th
-component of `a` and the `j`-th component of `b`. -/
+/-- The $`(i, j)`-component of a pure tensor {lean}`tmul 𝒜 ℬ χ a b` is the pure tensor of the
+$`i`-th component of {lean}`a` and the $`j`-th component of {lean}`b`. -/
 @[simp]
 theorem decompose_bigrading_tmul (a : A) (b : B) (p : G₁ × G₂) :
     (DirectSum.decompose (bigrading 𝒜 ℬ χ) (tmul 𝒜 ℬ χ a b) p :
@@ -202,8 +232,8 @@ theorem eq_top_of_tmul_mem {M : Submodule R (BraidedTensorProduct R 𝒜 ℬ χ)
   rw [← (isInternal_bigrading 𝒜 ℬ χ).submodule_iSup_eq_top]
   exact iSup_le fun p ↦ bigrading_le 𝒜 ℬ χ (h p.1 p.2)
 
-/-- Two semilinear maps out of `BraidedTensorProduct R 𝒜 ℬ χ` agree as soon as they agree on pure
-tensors of homogeneous elements. -/
+/-- Two semilinear maps out of {lean}`BraidedTensorProduct R 𝒜 ℬ χ` agree as soon as they agree on
+pure tensors of homogeneous elements. -/
 theorem linearMap_ext_of_mem {R₂ N : Type*} [Semiring R₂] [AddCommMonoid N] [Module R₂ N]
     {σ : R →+* R₂} {f g : BraidedTensorProduct R 𝒜 ℬ χ →ₛₗ[σ] N}
     (h : ∀ i j, ∀ a ∈ 𝒜 i, ∀ b ∈ ℬ j, f (tmul 𝒜 ℬ χ a b) = g (tmul 𝒜 ℬ χ a b)) :
@@ -234,7 +264,7 @@ private theorem tmul_mul_mem_bigrading {i₁ i₂ : G₁} {j₁ j₂ : G₂}
   exact Submodule.smul_mem _ _
     (tmul_mem_bigrading 𝒜 ℬ χ (SetLike.mul_mem_graded ha₁ ha₂) (SetLike.mul_mem_graded hb₁ hb₂))
 
-/-- The `χ`-twisted multiplication adds bidegrees in `G₁ × G₂`. -/
+/-- The {lean}`χ`-twisted multiplication adds bidegrees in $`G_1 \times G_2`. -/
 instance instGradedMonoidBigrading : SetLike.GradedMonoid (bigrading 𝒜 ℬ χ) where
   one_mem := by
     rw [one_def]
@@ -246,7 +276,8 @@ instance instGradedMonoidBigrading : SetLike.GradedMonoid (bigrading 𝒜 ℬ χ
     rw [Submodule.mem_comap, LinearMap.flip_apply, mulHom_apply]
     exact tmul_mul_mem_bigrading 𝒜 ℬ χ ha₁ hb₁ hy
 
-/-- `BraidedTensorProduct R 𝒜 ℬ χ` is an internally `G₁ × G₂`-graded `R`-algebra. -/
+/-- {lean}`BraidedTensorProduct R 𝒜 ℬ χ` is an internally $`G_1 \times G_2`-graded
+{lean}`R`-algebra. -/
 noncomputable instance instGradedAlgebraBigrading : GradedAlgebra (bigrading 𝒜 ℬ χ) :=
   { instGradedMonoidBigrading 𝒜 ℬ χ, instDecompositionBigrading 𝒜 ℬ χ with }
 
@@ -258,7 +289,7 @@ variable {𝒜 ℬ} {A' B' A'' B'' : Type*}
   {𝒜' : G₁ → Submodule R A'} {ℬ' : G₂ → Submodule R B'} [GradedAlgebra 𝒜'] [GradedAlgebra ℬ']
   {𝒜'' : G₁ → Submodule R A''} {ℬ'' : G₂ → Submodule R B''} [GradedAlgebra 𝒜''] [GradedAlgebra ℬ'']
 
-/-- Functoriality of `bigrading` for `GradedAlgHom`s. -/
+/-- Functoriality of {name}`bigrading` for {name}`GradedAlgHom`s. -/
 noncomputable def mapBigraded (f : 𝒜 →ₐᵍ[R] 𝒜') (g : ℬ →ₐᵍ[R] ℬ') :
     bigrading 𝒜 ℬ χ →ₐᵍ[R] bigrading 𝒜' ℬ' χ where
   toAlgHom := map χ f g
@@ -275,7 +306,7 @@ noncomputable def mapBigraded (f : 𝒜 →ₐᵍ[R] 𝒜') (g : ℬ →ₐᵍ[R
 @[simp] theorem mapBigraded_tmul (f : 𝒜 →ₐᵍ[R] 𝒜') (g : ℬ →ₐᵍ[R] ℬ') (a : A) (b : B) :
     mapBigraded χ f g (tmul 𝒜 ℬ χ a b) = tmul 𝒜' ℬ' χ (f a) (g b) := map_tmul χ f g a b
 
-/-- On underlying tensors, `mapBigraded` acts as `TensorProduct.map`. -/
+/-- On underlying tensors, {name}`mapBigraded` acts as {name}`TensorProduct.map`. -/
 @[simp] theorem toTensorProduct_mapBigraded (f : 𝒜 →ₐᵍ[R] 𝒜') (g : ℬ →ₐᵍ[R] ℬ')
     (x : BraidedTensorProduct R 𝒜 ℬ χ) :
     (mapBigraded χ f g x).toTensorProduct =
@@ -290,7 +321,7 @@ noncomputable def mapBigraded (f : 𝒜 →ₐᵍ[R] 𝒜') (g : ℬ →ₐᵍ[R
     mapBigraded χ (f'.comp f) (g'.comp g) = (mapBigraded χ f' g').comp (mapBigraded χ f g) :=
   GradedAlgHom.coe_toAlgHom_injective (map_comp χ f' g' f g)
 
-/-- `BraidedTensorProduct.map` commutes with bidegree projections. -/
+/-- {name}`BraidedTensorProduct.map` commutes with bidegree projections. -/
 @[simp] theorem decompose_bigrading_map (f : 𝒜 →ₐᵍ[R] 𝒜') (g : ℬ →ₐᵍ[R] ℬ')
     (x : BraidedTensorProduct R 𝒜 ℬ χ) (p : G₁ × G₂) :
     (DirectSum.decompose (bigrading 𝒜' ℬ' χ) (map χ f g x) p :
@@ -306,7 +337,7 @@ section CommBigrading
 
 variable {χ : AddChar G₂ (AddChar G₁ R)} {ψ : AddChar G₁ (AddChar G₂ R)}
 
-/-- `BraidedTensorProduct.comm` sends the `(i, j)`-bidegree piece into the `(j, i)`-bidegree
+/-- {name}`BraidedTensorProduct.comm` sends the $`(i, j)`-bidegree piece into the $`(j, i)`-bidegree
 piece. -/
 theorem comm_mem_bigrading (hχψ : ∀ i j, χ j i * ψ i j = 1) {p : G₁ × G₂}
     {x : BraidedTensorProduct R 𝒜 ℬ χ} (hx : x ∈ bigrading 𝒜 ℬ χ p) :
@@ -318,7 +349,7 @@ theorem comm_mem_bigrading (hχψ : ∀ i j, χ j i * ψ i j = 1) {p : G₁ × G
   rw [Submodule.mem_comap, AlgHom.toLinearMap_apply, comm_tmul_of_mem 𝒜 ℬ hχψ ha hb]
   exact Submodule.smul_mem _ _ (tmul_mem_bigrading ℬ 𝒜 ψ hb ha)
 
-/-- `BraidedTensorProduct.comm` swaps bidegree projections. -/
+/-- {name}`BraidedTensorProduct.comm` swaps bidegree projections. -/
 @[simp] theorem decompose_bigrading_comm (hχψ : ∀ i j, χ j i * ψ i j = 1)
     (x : BraidedTensorProduct R 𝒜 ℬ χ) (p : G₂ × G₁) :
     (DirectSum.decompose (bigrading ℬ 𝒜 ψ) (comm 𝒜 ℬ hχψ x) p :
@@ -347,8 +378,8 @@ variable {R : Type uR} {G : Type uG} {A : Type uA} {B : Type uB}
   (𝒜 : G → Submodule R A) (ℬ : G → Submodule R B)
   (χ : AddChar G (AddChar G R))
 
-/-- The total-degree `G`-grading of `BraidedTensorProduct R 𝒜 ℬ χ`, obtained by coarsening
-`bigrading 𝒜 ℬ χ` along addition `G × G → G`. -/
+/-- The total-degree {lean}`G`-grading of {lean}`BraidedTensorProduct R 𝒜 ℬ χ`, obtained by
+coarsening {lean}`bigrading 𝒜 ℬ χ` along addition $`G \times G \to G`. -/
 def grading (k : G) : Submodule R (BraidedTensorProduct R 𝒜 ℬ χ) :=
   coarsenGrading (bigrading 𝒜 ℬ χ) (fun p ↦ p.1 + p.2) k
 
@@ -359,33 +390,36 @@ theorem grading_def (k : G) :
     grading 𝒜 ℬ χ k = ⨆ (p : G × G) (_ : p.1 + p.2 = k), bigrading 𝒜 ℬ χ p :=
   coarsenGrading_apply (bigrading 𝒜 ℬ χ) (fun p ↦ p.1 + p.2) k
 
-/-- Each `(i, j)`-bidegree piece is contained in the `(i + j)`-total-degree piece. -/
+/-- Each $`(i, j)`-bidegree piece is contained in the $`(i + j)`-total-degree piece. -/
 theorem bigrading_le_grading (i j : G) :
     bigrading 𝒜 ℬ χ (i, j) ≤ grading 𝒜 ℬ χ (i + j) :=
   le_coarsenGrading (bigrading 𝒜 ℬ χ) (fun p ↦ p.1 + p.2) (i, j)
 
-/-- A pure tensor of homogeneous elements of degrees `i` and `j` has total degree `i + j`. -/
+/-- A pure tensor of homogeneous elements of degrees {lean}`i` and {lean}`j` has total degree
+$`i + j`. -/
 theorem tmul_mem_grading {i j : G} {a : A} (ha : a ∈ 𝒜 i) {b : B} (hb : b ∈ ℬ j) :
     tmul 𝒜 ℬ χ a b ∈ grading 𝒜 ℬ χ (i + j) :=
   bigrading_le_grading 𝒜 ℬ χ i j (tmul_mem_bigrading 𝒜 ℬ χ ha hb)
 
-/-- Universal property of `grading 𝒜 ℬ χ k`: it lies in a submodule `M` if and only if `M`
-contains every pure tensor `tmul 𝒜 ℬ χ a b` with `a ∈ 𝒜 i`, `b ∈ ℬ j`, and `i + j = k`. -/
+/-- Universal property of {lean}`grading 𝒜 ℬ χ k`: it lies in a submodule {lean}`M` if and only if
+{lean}`M` contains every pure tensor $`\operatorname{tmul}(\mathcal{A}, \mathcal{B}, \chi, a, b)`
+with $`a \in \mathcal{A} i`, $`b \in \mathcal{B} j`, and $`i + j = k`. -/
 theorem grading_le_iff {k : G} {M : Submodule R (BraidedTensorProduct R 𝒜 ℬ χ)} :
     grading 𝒜 ℬ χ k ≤ M ↔
       ∀ i j, i + j = k → ∀ a ∈ 𝒜 i, ∀ b ∈ ℬ j, tmul 𝒜 ℬ χ a b ∈ M := by
   simp only [grading_eq_coarsenGrading, coarsenGrading_le_iff, Prod.forall, bigrading_le_iff]
 
-/-- A submodule containing every pure tensor `tmul 𝒜 ℬ χ a b` with `a ∈ 𝒜 i`, `b ∈ ℬ j`, and
-`i + j = k` contains `grading 𝒜 ℬ χ k`. -/
+/-- A submodule containing every pure tensor
+$`\operatorname{tmul}(\mathcal{A}, \mathcal{B}, \chi, a, b)` with $`a \in \mathcal{A} i`,
+$`b \in \mathcal{B} j`, and $`i + j = k` contains {lean}`grading 𝒜 ℬ χ k`. -/
 theorem grading_le {k : G} {M : Submodule R (BraidedTensorProduct R 𝒜 ℬ χ)}
     (h : ∀ i j, i + j = k → ∀ a ∈ 𝒜 i, ∀ b ∈ ℬ j, tmul 𝒜 ℬ χ a b ∈ M) :
     grading 𝒜 ℬ χ k ≤ M :=
   (grading_le_iff 𝒜 ℬ χ).2 h
 
-/-- Additive induction on membership in `grading 𝒜 ℬ χ k`: a property holding on pure tensors of
-homogeneous elements whose degrees sum to `k` and closed under `0` and `+` holds on
-`grading 𝒜 ℬ χ k`. -/
+/-- Additive induction on membership in {lean}`grading 𝒜 ℬ χ k`: a property holding on pure tensors
+of homogeneous elements whose degrees sum to {lean}`k` and closed under $`0` and $`+` holds on
+{lean}`grading 𝒜 ℬ χ k`. -/
 @[elab_as_elim]
 theorem grading_induction {𝒜 : G → Submodule R A} {ℬ : G → Submodule R B}
     {χ : AddChar G (AddChar G R)} {k : G}
@@ -400,20 +434,20 @@ section Decomposition
 
 variable [DecidableEq G] [DirectSum.Decomposition 𝒜] [DirectSum.Decomposition ℬ]
 
-/-- Module-level internal direct sum decomposition of `BraidedTensorProduct R 𝒜 ℬ χ` into
-`grading 𝒜 ℬ χ`. -/
+/-- Module-level internal direct sum decomposition of {lean}`BraidedTensorProduct R 𝒜 ℬ χ` into
+{lean}`grading 𝒜 ℬ χ`. -/
 noncomputable instance instDecompositionGrading :
     DirectSum.Decomposition (grading 𝒜 ℬ χ) :=
   inferInstanceAs (DirectSum.Decomposition
     (coarsenGrading (bigrading 𝒜 ℬ χ) fun p ↦ p.1 + p.2))
 
-/-- The total-degree pieces `grading 𝒜 ℬ χ` form an internal direct sum decomposition of
-`BraidedTensorProduct R 𝒜 ℬ χ`. -/
+/-- The total-degree pieces {lean}`grading 𝒜 ℬ χ` form an internal direct sum decomposition of
+{lean}`BraidedTensorProduct R 𝒜 ℬ χ`. -/
 theorem isInternal_grading : DirectSum.IsInternal (grading 𝒜 ℬ χ) :=
   DirectSum.Decomposition.isInternal (grading 𝒜 ℬ χ)
 
-/-- The degree-`k` component of `x` in `grading 𝒜 ℬ χ` is the sum of its `(i, j)`-bidegree
-components with `i + j = k`. -/
+/-- The degree-{lean}`k` component of {lean}`x` in {lean}`grading 𝒜 ℬ χ` is the sum of its
+$`(i, j)`-bidegree components with $`i + j = k`. -/
 theorem decompose_grading [∀ (p) (x : bigrading 𝒜 ℬ χ p), Decidable (x ≠ 0)]
     (x : BraidedTensorProduct R 𝒜 ℬ χ) (k : G) :
     (DirectSum.decompose (grading 𝒜 ℬ χ) x k : BraidedTensorProduct R 𝒜 ℬ χ) =
@@ -421,8 +455,8 @@ theorem decompose_grading [∀ (p) (x : bigrading 𝒜 ℬ χ p), Decidable (x �
         (DirectSum.decompose (bigrading 𝒜 ℬ χ) x p : BraidedTensorProduct R 𝒜 ℬ χ) :=
   decompose_coarsenGrading (bigrading 𝒜 ℬ χ) (fun p ↦ p.1 + p.2) x k
 
-/-- An element lies in `grading 𝒜 ℬ χ k` if and only if all of its bidegree components outside
-the fiber `p.1 + p.2 = k` vanish. -/
+/-- An element lies in {lean}`grading 𝒜 ℬ χ k` if and only if all of its bidegree components outside
+the fiber {lean}`{p : G × G | p.1 + p.2 = k}` vanish. -/
 theorem mem_grading_iff {x : BraidedTensorProduct R 𝒜 ℬ χ} {k : G} :
     x ∈ grading 𝒜 ℬ χ k ↔
       ∀ p : G × G, p.1 + p.2 ≠ k →
@@ -442,19 +476,21 @@ variable {R : Type uR} {G : Type uG} {A : Type uA} {B : Type uB}
   [GradedAlgebra 𝒜] [GradedAlgebra ℬ]
   (χ : AddChar G (AddChar G R))
 
-/-- When `G` is commutative, the `χ`-twisted multiplication adds total degrees in `G`. -/
+/-- When {lean}`G` is commutative, the {lean}`χ`-twisted multiplication adds total degrees in
+{lean}`G`. -/
 instance instGradedMonoidGrading : SetLike.GradedMonoid (grading 𝒜 ℬ χ) := by
   have h : (fun p : G × G ↦ p.1 + p.2) = ⇑(AddMonoidHom.fst G G + AddMonoidHom.snd G G) := by
     ext p; simp
   rw [grading_eq_coarsenGrading, h]
   infer_instance
 
-/-- When `𝒜` and `ℬ` are graded by a common `AddCommMonoid G`, `BraidedTensorProduct R 𝒜 ℬ χ` is
-an internally `G`-graded `R`-algebra for `grading 𝒜 ℬ χ`. -/
+/-- When {lean}`𝒜` and {lean}`ℬ` are graded by a common {lean}`AddCommMonoid G`,
+{lean}`BraidedTensorProduct R 𝒜 ℬ χ` is an internally {lean}`G`-graded {lean}`R`-algebra for
+{lean}`grading 𝒜 ℬ χ`. -/
 noncomputable instance instGradedAlgebraGrading : GradedAlgebra (grading 𝒜 ℬ χ) :=
   { instGradedMonoidGrading 𝒜 ℬ χ, instDecompositionGrading 𝒜 ℬ χ with }
 
-/-- The left factor inclusion `a ↦ a ⊗ₜ 1` as a `GradedAlgHom`. -/
+/-- The left factor inclusion $`a \mapsto a \otimes 1` as a {name}`GradedAlgHom`. -/
 noncomputable def includeLeftGraded : 𝒜 →ₐᵍ[R] grading 𝒜 ℬ χ where
   toAlgHom := includeLeft 𝒜 ℬ χ
   map_mem {i a} ha := by
@@ -467,7 +503,7 @@ noncomputable def includeLeftGraded : 𝒜 →ₐᵍ[R] grading 𝒜 ℬ χ wher
 @[simp] theorem includeLeftGraded_toAlgHom :
     (includeLeftGraded 𝒜 ℬ χ).toAlgHom = includeLeft 𝒜 ℬ χ := by rfl
 
-/-- The right factor inclusion `b ↦ 1 ⊗ₜ b` as a `GradedAlgHom`. -/
+/-- The right factor inclusion $`b \mapsto 1 \otimes b` as a {name}`GradedAlgHom`. -/
 noncomputable def includeRightGraded : ℬ →ₐᵍ[R] grading 𝒜 ℬ χ where
   toAlgHom := includeRight 𝒜 ℬ χ
   map_mem {j b} hb := by
@@ -480,8 +516,8 @@ noncomputable def includeRightGraded : ℬ →ₐᵍ[R] grading 𝒜 ℬ χ wher
 @[simp] theorem includeRightGraded_toAlgHom :
     (includeRightGraded 𝒜 ℬ χ).toAlgHom = includeRight 𝒜 ℬ χ := by rfl
 
-/-- Homogeneous elements in the images of `includeRightGraded` and `includeLeftGraded` braid
-according to `χ`. -/
+/-- Homogeneous elements in the images of {name}`includeRightGraded` and {name}`includeLeftGraded`
+braid according to {lean}`χ`. -/
 theorem includeRightGraded_mul_includeLeftGraded_of_mem {i j : G}
     {a : A} (ha : a ∈ 𝒜 i) {b : B} (hb : b ∈ ℬ j) :
     includeRightGraded 𝒜 ℬ χ b * includeLeftGraded 𝒜 ℬ χ a =
@@ -493,9 +529,10 @@ section LiftGraded
 
 variable {C : Type uC} [Semiring C] [Algebra R C] {𝒞 : G → Submodule R C} [GradedAlgebra 𝒞]
 
-/-- Graded universal property of `BraidedTensorProduct R 𝒜 ℬ χ`: a pair of `GradedAlgHom`s
-`f : 𝒜 →ₐᵍ[R] 𝒞` and `g : ℬ →ₐᵍ[R] 𝒞` satisfying `g b * f a = χ j i • (f a * g b)` for `a ∈ 𝒜 i`
-and `b ∈ ℬ j` induces a `GradedAlgHom` out of `grading 𝒜 ℬ χ`. -/
+/-- Graded universal property of {lean}`BraidedTensorProduct R 𝒜 ℬ χ`: a pair of
+{name}`GradedAlgHom`s {lean}`f : 𝒜 →ₐᵍ[R] 𝒞` and {lean}`g : ℬ →ₐᵍ[R] 𝒞` satisfying
+$`g(b) \cdot f(a) = \chi(j, i) \cdot (f(a) \cdot g(b))` for $`a \in \mathcal{A} i` and
+$`b \in \mathcal{B} j` induces a {name}`GradedAlgHom` out of {lean}`grading 𝒜 ℬ χ`. -/
 noncomputable def liftGraded (f : 𝒜 →ₐᵍ[R] 𝒞) (g : ℬ →ₐᵍ[R] 𝒞)
     (h : ∀ ⦃i j : G⦄ {a : A}, a ∈ 𝒜 i → ∀ {b : B}, b ∈ ℬ j →
       g b * f a = χ j i • (f a * g b)) :
@@ -532,8 +569,8 @@ noncomputable def liftGraded (f : 𝒜 →ₐᵍ[R] 𝒞) (g : ℬ →ₐᵍ[R] 
     (liftGraded 𝒜 ℬ χ f g h).comp (includeRightGraded 𝒜 ℬ χ) = g := by ext b; simp
 
 variable {𝒜 ℬ χ} in
-/-- Two `GradedAlgHom`s out of `grading 𝒜 ℬ χ` agree if their compositions with
-`includeLeftGraded` and `includeRightGraded` agree. -/
+/-- Two {name}`GradedAlgHom`s out of {lean}`grading 𝒜 ℬ χ` agree if their compositions with
+{name}`includeLeftGraded` and {name}`includeRightGraded` agree. -/
 @[ext] theorem gradedAlgHom_ext ⦃F₁ F₂ : grading 𝒜 ℬ χ →ₐᵍ[R] 𝒞⦄
     (hL : F₁.comp (includeLeftGraded 𝒜 ℬ χ) = F₂.comp (includeLeftGraded 𝒜 ℬ χ))
     (hR : F₁.comp (includeRightGraded 𝒜 ℬ χ) = F₂.comp (includeRightGraded 𝒜 ℬ χ)) :
@@ -541,7 +578,7 @@ variable {𝒜 ℬ χ} in
   GradedAlgHom.coe_toAlgHom_injective <|
     algHom_ext (congrArg GradedAlgHom.toAlgHom hL) (congrArg GradedAlgHom.toAlgHom hR)
 
-/-- Equivalence form of the graded universal property of `grading 𝒜 ℬ χ`. -/
+/-- Equivalence form of the graded universal property of {lean}`grading 𝒜 ℬ χ`. -/
 noncomputable def liftGradedEquiv :
     { fg : (𝒜 →ₐᵍ[R] 𝒞) × (ℬ →ₐᵍ[R] 𝒞) //
         ∀ ⦃i j : G⦄ {a : A}, a ∈ 𝒜 i → ∀ {b : B}, b ∈ ℬ j →
@@ -578,7 +615,7 @@ variable {𝒜 ℬ} {A' B' A'' B'' : Type*}
   {𝒜' : G → Submodule R A'} {ℬ' : G → Submodule R B'} [GradedAlgebra 𝒜'] [GradedAlgebra ℬ']
   {𝒜'' : G → Submodule R A''} {ℬ'' : G → Submodule R B''} [GradedAlgebra 𝒜''] [GradedAlgebra ℬ'']
 
-/-- Functoriality of `grading` for `GradedAlgHom`s. -/
+/-- Functoriality of {name}`grading` for {name}`GradedAlgHom`s. -/
 noncomputable def mapGraded (f : 𝒜 →ₐᵍ[R] 𝒜') (g : ℬ →ₐᵍ[R] ℬ') :
     grading 𝒜 ℬ χ →ₐᵍ[R] grading 𝒜' ℬ' χ :=
   liftGraded 𝒜 ℬ χ ((includeLeftGraded 𝒜' ℬ' χ).comp f) ((includeRightGraded 𝒜' ℬ' χ).comp g)
@@ -602,7 +639,7 @@ noncomputable def mapGraded (f : 𝒜 →ₐᵍ[R] 𝒜') (g : ℬ →ₐᵍ[R] 
     (mapGraded χ f g).comp (includeRightGraded 𝒜 ℬ χ) = (includeRightGraded 𝒜' ℬ' χ).comp g :=
   liftGraded_comp_includeRightGraded _ _ _ _ _ _
 
-/-- On underlying tensors, `mapGraded` acts as `TensorProduct.map`. -/
+/-- On underlying tensors, {name}`mapGraded` acts as {name}`TensorProduct.map`. -/
 @[simp] theorem toTensorProduct_mapGraded (f : 𝒜 →ₐᵍ[R] 𝒜') (g : ℬ →ₐᵍ[R] ℬ')
     (x : BraidedTensorProduct R 𝒜 ℬ χ) :
     (mapGraded χ f g x).toTensorProduct =
@@ -617,7 +654,8 @@ theorem mapGraded_comp (f' : 𝒜' →ₐᵍ[R] 𝒜'') (g' : ℬ' →ₐᵍ[R] 
     mapGraded χ (f'.comp f) (g'.comp g) = (mapGraded χ f' g').comp (mapGraded χ f g) :=
   GradedAlgHom.coe_toAlgHom_injective (by simp [GradedAlgHom.comp_toAlgHom, map_comp])
 
-/-- If `f` and `g` are surjective `GradedAlgHom`s, then so is `mapGraded χ f g`. -/
+/-- If {lean}`f` and {lean}`g` are surjective {name}`GradedAlgHom`s, then so is
+{lean}`mapGraded χ f g`. -/
 theorem mapGraded_surjective {f : 𝒜 →ₐᵍ[R] 𝒜'} {g : ℬ →ₐᵍ[R] ℬ'}
     (hf : Function.Surjective f) (hg : Function.Surjective g) :
     Function.Surjective (mapGraded χ f g) := by
@@ -629,8 +667,9 @@ section CommGraded
 
 variable {χ : AddChar G (AddChar G R)} {ψ : AddChar G (AddChar G R)}
 
-/-- Paired bicharacters `χ` and `ψ` satisfying `∀ i j, χ j i * ψ i j = 1` induce a total-degree
-preserving factor-swap `GradedAlgHom` from `grading 𝒜 ℬ χ` to `grading ℬ 𝒜 ψ`. -/
+/-- Paired bicharacters {lean}`χ` and {lean}`ψ` satisfying {lean}`∀ i j, χ j i * ψ i j = 1` induce a
+total-degree preserving factor-swap {name}`GradedAlgHom` from {lean}`grading 𝒜 ℬ χ` to
+{lean}`grading ℬ 𝒜 ψ`. -/
 noncomputable def commGraded (hχψ : ∀ i j, χ j i * ψ i j = 1) :
     grading 𝒜 ℬ χ →ₐᵍ[R] grading ℬ 𝒜 ψ :=
   liftGraded 𝒜 ℬ χ (includeRightGraded ℬ 𝒜 ψ) (includeLeftGraded ℬ 𝒜 ψ) fun i j _ ha _ hb ↦ by
@@ -687,8 +726,8 @@ variable {R : Type uR} {G : Type uG} {A : Type uA} {B : Type uB} {A' B' : Type*}
   [GradedAlgebra 𝒜] [GradedAlgebra ℬ] [GradedAlgebra 𝒜'] [GradedAlgebra ℬ']
   (χ : AddChar G (AddChar G R))
 
-/-- Over a commutative ring, the kernel of `mapGraded χ f g` for surjective `GradedAlgHom`s `f` and
-`g` is `ker f ⊗ B + A ⊗ ker g`. -/
+/-- Over a commutative ring, the kernel of {lean}`mapGraded χ f g` for surjective
+{name}`GradedAlgHom`s {lean}`f` and {lean}`g` is $`\ker f \otimes B + A \otimes \ker g`. -/
 theorem restrictScalars_ker_mapGraded {f : 𝒜 →ₐᵍ[R] 𝒜'} {g : ℬ →ₐᵍ[R] ℬ'}
     (hf : Function.Surjective f) (hg : Function.Surjective g) :
     (RingHom.ker (mapGraded χ f g : _ →+* BraidedTensorProduct R 𝒜' ℬ' χ)).restrictScalars R =
@@ -731,8 +770,9 @@ private theorem assocLeftGraded_comm {m k : G}
   rw [hF, ← mul_assoc, hCA, smul_mul_assoc, mul_assoc (ιA a), hCB, mul_smul_comm, smul_smul,
     ← AddChar.map_add_eq_mul, hij, mul_assoc]
 
-/-- The graded associator `((A ⊗_χ B) ⊗_χ C) →ₐᵍ[R] (A ⊗_χ (B ⊗_χ C))` sending
-`((a ⊗ₜ b) ⊗ₜ c)` to `(a ⊗ₜ (b ⊗ₜ c))`. -/
+/-- The graded associator from $`((A \otimes_\chi B) \otimes_\chi C)` to
+$`(A \otimes_\chi (B \otimes_\chi C))` (a graded $`R`-algebra homomorphism) sending
+$`((a \otimes b) \otimes c)` to $`(a \otimes (b \otimes c))`. -/
 noncomputable def assocGraded :
     grading (grading 𝒜 ℬ χ) 𝒞 χ →ₐᵍ[R] grading 𝒜 (grading ℬ 𝒞 χ) χ :=
   liftGraded (grading 𝒜 ℬ χ) 𝒞 χ
@@ -776,8 +816,8 @@ theorem assocGraded_tmul_one (u : BraidedTensorProduct R 𝒜 ℬ χ) :
   rw [← GradedAlgHom.comp_assoc, assocGraded_comp_includeLeftGraded,
     mapGraded_comp_includeRightGraded]
 
-/-- On underlying tensors, `assocGraded` acts as `TensorProduct.assoc R A B C` conjugated by
-`ofLinearEquiv`. -/
+/-- On underlying tensors, {name}`assocGraded` acts as {lean}`TensorProduct.assoc R A B C`
+conjugated by {name}`ofLinearEquiv`. -/
 @[simp] theorem toTensorProduct_assocGraded (z : BraidedTensorProduct R (grading 𝒜 ℬ χ) 𝒞 χ) :
     (assocGraded 𝒜 ℬ 𝒞 χ z).toTensorProduct =
       (ofLinearEquiv ℬ 𝒞 χ).lTensor A
@@ -812,8 +852,9 @@ private theorem assocRightGraded_comm {i n : G}
   rw [hG, mul_assoc, hCA, mul_smul_comm, ← mul_assoc (κB b), hBA, smul_mul_assoc, smul_smul,
     mul_comm (χ k i) (χ j i), ← mul_apply, ← AddChar.map_add_eq_mul, hjk, mul_assoc]
 
-/-- The inverse graded associator `(A ⊗_χ (B ⊗_χ C)) →ₐᵍ[R] ((A ⊗_χ B) ⊗_χ C)` sending
-`(a ⊗ₜ (b ⊗ₜ c))` to `((a ⊗ₜ b) ⊗ₜ c)`. -/
+/-- The inverse graded associator from $`(A \otimes_\chi (B \otimes_\chi C))` to
+$`((A \otimes_\chi B) \otimes_\chi C)` (a graded $`R`-algebra homomorphism) sending
+$`(a \otimes (b \otimes c))` to $`((a \otimes b) \otimes c)`. -/
 noncomputable def assocSymmGraded :
     grading 𝒜 (grading ℬ 𝒞 χ) χ →ₐᵍ[R] grading (grading 𝒜 ℬ χ) 𝒞 χ :=
   liftGraded 𝒜 (grading ℬ 𝒞 χ) χ
@@ -857,8 +898,8 @@ theorem assocSymmGraded_one_tmul (v : BraidedTensorProduct R ℬ 𝒞 χ) :
   rw [← GradedAlgHom.comp_assoc, assocSymmGraded_comp_includeRightGraded,
     mapGraded_comp_includeRightGraded, GradedAlgHom.comp_id]
 
-/-- On underlying tensors, `assocSymmGraded` acts as `(TensorProduct.assoc R A B C).symm`
-conjugated by `ofLinearEquiv`. -/
+/-- On underlying tensors, {name}`assocSymmGraded` acts as
+{lean}`(TensorProduct.assoc R A B C).symm` conjugated by {name}`ofLinearEquiv`. -/
 @[simp] theorem toTensorProduct_assocSymmGraded
     (z : BraidedTensorProduct R 𝒜 (grading ℬ 𝒞 χ) χ) :
     (assocSymmGraded 𝒜 ℬ 𝒞 χ z).toTensorProduct =
@@ -898,9 +939,9 @@ conjugated by `ofLinearEquiv`. -/
   simpa only [GradedAlgHom.comp_apply, GradedAlgHom.id_apply] using
     DFunLike.congr_fun (assocGraded_comp_assocSymmGraded 𝒜 ℬ 𝒞 χ) z
 
-/-- The `R`-algebra associator equivalence
-`((A ⊗_χ B) ⊗_χ C) ≃ₐ[R] (A ⊗_χ (B ⊗_χ C))` for bicharacter-twisted tensor products over a common
-commutative grading monoid. -/
+/-- The {lean}`R`-algebra associator equivalence
+$`((A \otimes_\chi B) \otimes_\chi C) \simeq_{R\text{-alg}} (A \otimes_\chi (B \otimes_\chi C))` for
+bicharacter-twisted tensor products over a common commutative grading monoid. -/
 noncomputable def assocAlgEquiv :
     BraidedTensorProduct R (grading 𝒜 ℬ χ) 𝒞 χ ≃ₐ[R]
       BraidedTensorProduct R 𝒜 (grading ℬ 𝒞 χ) χ :=

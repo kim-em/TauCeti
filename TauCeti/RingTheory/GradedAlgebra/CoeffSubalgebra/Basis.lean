@@ -7,32 +7,38 @@ module
 
 public import TauCeti.RingTheory.GradedAlgebra.CoeffSubalgebra.Basic
 public import Mathlib.LinearAlgebra.Basis.Basic
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Bases of coefficient subalgebras over the parameter ring
 
-Let `M : ℕ → Submodule R B` be a graded family with `1 ∈ M 1`, so that the coefficient
-subalgebra `TauCeti.coeffSubalgebra M ⊆ B[X]` is an `R[X]`-algebra. Suppose `v` is an `R`-basis
-of `B` adapted to `M` by a degree function `d`: each `M n` is spanned by the basis vectors `v k`
-with `d k ≤ n`. Then the monomials `v k X^(d k)` form an `R[X]`-basis of `coeffSubalgebra M`.
-The `R[X]`-coordinate of an element `f` at `k` is the polynomial whose coefficient of `Xʲ` is
-the `v`-coordinate at `k` of the coefficient of `X^(j + d k)` in `f`.
+Let $`M : \mathbb{N} \to \operatorname{Submodule}(R, B)` be a graded family with $`1 \in M 1`, so
+that the coefficient subalgebra {name}`TauCeti.coeffSubalgebra` $`M \subseteq B[X]` is an
+$`R[X]`-algebra. Suppose $`v` is an $`R`-basis of $`B` adapted to $`M` by a degree function $`d`:
+each $`M(n)` is spanned by the basis vectors $`v(k)` with $`d k \le n`. Then the monomials
+$`v k X^{d k}` form an $`R[X]`-basis of $`\operatorname{coeffSubalgebra}(M)`. The $`R[X]`-coordinate
+of an element $`f` at $`k` is the polynomial whose coefficient of $`X^j` is the $`v`-coordinate at
+$`k` of the coefficient of $`X^{j + d k}` in $`f`.
 
 For an increasing algebra filtration this says that the Rees algebra of a filtered algebra with
-a basis adapted to the filtration is free over the parameter ring, with no hypothesis on `R`
+a basis adapted to the filtration is free over the parameter ring, with no hypothesis on $`R`
 beyond commutativity. Applied to the PBW filtration of
 an enveloping algebra and the ordered PBW basis, it gives the ordered PBW basis of the PBW Rees
 algebra.
 
 ## Main definitions
 
-* `TauCeti.coeffSubalgebra.basis`: the `R[X]`-basis `k ↦ v k X^(d k)` of `coeffSubalgebra M`.
+* {forward}`TauCeti.coeffSubalgebra.basis`: the $`R[X]`-basis $`k \mapsto v k X^{d k}` of
+  $`\operatorname{coeffSubalgebra}(M)`.
 
 ## Main results
 
-* `TauCeti.coeffSubalgebra.coe_basis_apply`: the basis vector at `k` is the monomial
-  `v k X^(d k)`.
-* `TauCeti.coeffSubalgebra.coeff_basis_repr_apply`: the coefficients of the `R[X]`-coordinates.
+* {forward}`TauCeti.coeffSubalgebra.coe_basis_apply`: the basis vector at $`k` is the monomial
+  $`v k X^{d k}`.
+* {forward}`TauCeti.coeffSubalgebra.coeff_basis_repr_apply`: the coefficients of the
+  $`R[X]`-coordinates.
 -/
 
 public section
@@ -49,12 +55,12 @@ variable (v : Module.Basis κ R B) (d : κ → ℕ)
 include hv
 
 omit [SetLike.GradedMonoid M] in
-/-- The basis vector `v k` belongs to `M (d k)`. -/
+/-- The basis vector {lean}`v k` belongs to {lean}`M (d k)`. -/
 private theorem basis_mem (k : κ) : v k ∈ M (d k) :=
   hv (d k) ▸ Submodule.subset_span (Set.mem_image_of_mem v (le_refl (d k)))
 
-/-- The `v`-coordinate at `k` of the coefficient of `X^(j + d k)` in an `R[X]`-linear
-combination of the monomials `v i X^(d i)` is the coefficient of `Xʲ` in the `k`-th
+/-- The {lean}`v`-coordinate at {lean}`k` of the coefficient of $`X^{j + d k}` in an $`R[X]`-linear
+combination of the monomials $`v i X^{d i}` is the coefficient of $`X^j` in the {lean}`k`-th
 polynomial coefficient. -/
 private theorem repr_coeff_linearCombination (l : κ →₀ R[X]) (k : κ) (j : ℕ) :
     letI := algebra M h1
@@ -79,7 +85,7 @@ private theorem repr_coeff_linearCombination (l : κ →₀ R[X]) (k : κ) (j : 
         omega
       simp [hik]
 
-/-- The monomials `v k X^(d k)` are linearly independent over the parameter ring. -/
+/-- The monomials $`v k X^{d k}` are linearly independent over the parameter ring. -/
 private theorem linearIndependent_monomial :
     letI := algebra M h1
     LinearIndependent R[X] (fun k ↦ monomial M (d k) (v k) (basis_mem M v d hv k)) := by
@@ -89,7 +95,7 @@ private theorem linearIndependent_monomial :
   rw [← repr_coeff_linearCombination M h1 v d hv l, ← repr_coeff_linearCombination M h1 v d hv l',
     h]
 
-/-- The monomials `v k X^(d k)` span the coefficient subalgebra over the parameter ring. -/
+/-- The monomials $`v k X^{d k}` span the coefficient subalgebra over the parameter ring. -/
 private theorem top_le_span_monomial :
     letI := algebra M h1
     ⊤ ≤ Submodule.span R[X]
@@ -119,14 +125,15 @@ private theorem top_le_span_monomial :
     obtain ⟨g, hg, hgf⟩ := hbf
     rwa [Subtype.ext (hgf.trans hf)] at hg
 
-/-- **The `R[X]`-basis of a coefficient subalgebra from an adapted basis.** If `v` is an
-`R`-basis of `B` and each `M n` is spanned by the `v k` with `d k ≤ n`, then the monomials
-`v k X^(d k)` form a basis of `coeffSubalgebra M` over the parameter ring `R[X]`. -/
+/-- *The $`R[X]`-basis of a coefficient subalgebra from an adapted basis.* If {lean}`v` is an
+{lean}`R`-basis of {lean}`B` and each $`M(n)` is spanned by the $`v(k)` with $`d k \le n`, then the
+monomials $`v k X^{d k}` form a basis of {lean}`coeffSubalgebra M` over the parameter ring $`R[X]`.
+-/
 noncomputable def basis : letI := algebra M h1; Module.Basis κ R[X] (coeffSubalgebra M) :=
   letI := algebra M h1
   .mk (linearIndependent_monomial M h1 v d hv) (top_le_span_monomial M h1 v d hv)
 
-/-- The basis vector at `k` is the monomial `v k X^(d k)`. -/
+/-- The basis vector at {lean}`k` is the monomial $`v k X^{d k}`. -/
 @[simp]
 theorem coe_basis_apply (k : κ) :
     letI := algebra M h1
@@ -134,8 +141,8 @@ theorem coe_basis_apply (k : κ) :
   let := algebra M h1
   rw [basis, Module.Basis.mk_apply, coe_monomial]
 
-/-- The coefficient of `Xʲ` in the `R[X]`-coordinate at `k` of `f` is the `v`-coordinate at `k`
-of the coefficient of `X^(j + d k)` in `f`. -/
+/-- The coefficient of $`X^j` in the $`R[X]`-coordinate at {lean}`k` of {lean}`f` is the
+{lean}`v`-coordinate at {lean}`k` of the coefficient of $`X^{j + d k}` in {lean}`f`. -/
 @[simp]
 theorem coeff_basis_repr_apply (f : coeffSubalgebra M) (k : κ) (j : ℕ) :
     letI := algebra M h1

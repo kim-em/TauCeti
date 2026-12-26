@@ -11,15 +11,17 @@ public import TauCeti.Algebra.DirectSum.Component
 public import TauCeti.LinearAlgebra.TensorProduct.Balanced.Unit
 public import TauCeti.RingTheory.GradedAlgebra.PieceActions
 
+set_option doc.verso true
+
 /-!
 # Graded right modules induced from degree zero
 
-For a right module `W` over `A₀`, place the generators of `W ⊗_{A₀} A` in weight `d`.
-The piece in degree `p + d` identifies with `W ⊗_{A₀} Aₚ` since projection onto
+For a right module $`W` over $`A_0`, place the generators of $`W \otimes_{A_0} A` in weight $`d`.
+The piece in degree $`p + d` identifies with $`W \otimes_{A_0} A_p` since projection onto
 the homogeneous suffix splits its inclusion. This requires no flatness assumption.
-The case `W = A₁`, `d = 1` gives the first-letter module of the positive ideal.
+The case $`W = A_1`, $`d = 1` gives the first-letter module of the positive ideal.
 
-The scope `DegreeZeroRight` supplies the bimodule structures on homogeneous components
+The scope DegreeZeroRight supplies the bimodule structures on homogeneous components
 and the restriction of a graded right module to the degree-zero algebra.
 
 This module generalizes the first-letter presentation and adapts an unpublished
@@ -59,7 +61,7 @@ abbrev unshifted : GradedModuleCat G.opposite.piece where
   grading := BalancedTensorProduct.grading (𝒜 := T₀) D G
   gradedSMul := BalancedTensorProduct.gradedSMul_right D G Aᵐᵒᵖ G.opposite.piece
 
-/-- Induction from the degree-zero algebra with generators placed in internal degree `d`. -/
+/-- Induction from the degree-zero algebra with generators placed in internal degree {lean}`d`. -/
 abbrev term (d : ℤ) : GradedModuleCat G.opposite.piece :=
   (unshifted G W).shiftObj d
 
@@ -70,7 +72,7 @@ abbrev term (d : ℤ) : GradedModuleCat G.opposite.piece :=
   GradedModuleCat.hom_ext
     (LinearMap.restrictScalars_injective k (BalancedTensorProduct.hom_ext h))
 
-/-- Include the tensors with suffix of degree `p` in the whole induced module. -/
+/-- Include the tensors with suffix of degree {lean}`p` in the whole induced module. -/
 def inclusion (p : ℤ) : BalancedTensorProduct k S₀ W (G.piece p) →ₗ[k] P :=
   BalancedTensorProduct.map LinearMap.id (G.piece p).subtype (fun _ _ => rfl) (fun _ _ => rfl)
 
@@ -90,7 +92,7 @@ theorem inclusion_op_smul {p : ℤ} (b : S₀ᵐᵒᵖ) (z : BalancedTensorProdu
     exact congrArg (tmul k S₀ w) (G.coe_pieceRightModule_smul b.unop a)
   | ha x y hx hy => simp only [smul_add, map_add, hx, hy]
 
-/-- Projection of the suffix onto its degree-`p` component. -/
+/-- Projection of the suffix onto its degree-{lean}`p` component. -/
 def projection (p : ℤ) : P →ₗ[k] BalancedTensorProduct k S₀ W (G.piece p) :=
   BalancedTensorProduct.map LinearMap.id (homogeneousProj G.piece p) (fun _ _ => rfl)
     (fun s a => by
@@ -114,7 +116,7 @@ def projection (p : ℤ) : P →ₗ[k] BalancedTensorProduct k S₀ W (G.piece p
 theorem inclusion_injective (p : ℤ) : Function.Injective (inclusion G W p) :=
   Function.LeftInverse.injective (projection_inclusion G W p)
 
-/-- The component of degree `p + d` consists of tensors with suffix in degree `p`. -/
+/-- The component of degree $`p + d` consists of tensors with suffix in degree {lean}`p`. -/
 theorem term_piece (d p : ℤ) :
     (term G W d).grading.piece (p + d) = LinearMap.range (inclusion G W p) := by
   have he : (term G W d).grading.piece (p + d) = (unshifted G W).grading.piece p := by
@@ -158,7 +160,7 @@ def pieceEquiv (d p : ℤ) :
   rw [hp]
   exact ⟨tmul k S₀ w (1 : S₀), inclusion_tmul G W 0 w 1⟩
 
-/-- Induction places all generators in degree `d`. -/
+/-- Induction places all generators in degree {lean}`d`. -/
 theorem isGeneratedInDegree_term (d : ℤ) : (term G W d).grading.IsGeneratedInDegree Aᵐᵒᵖ d := by
   apply (isGeneratedInDegree_iff _ _).2
   intro z
@@ -172,11 +174,11 @@ theorem isGeneratedInDegree_term (d : ℤ) : (term G W d).grading.IsGeneratedInD
 
 variable [IsScalarTower k (G.piece 0)ᵐᵒᵖ W]
 
-/-- The degree-`d` component recovers the module from which the term was induced. -/
+/-- The degree-{lean}`d` component recovers the module from which the term was induced. -/
 def bottomEquiv (d : ℤ) : W ≃ₗ[k] (term G W d).grading.piece d :=
   (rid k S₀ W).symm.trans ((pieceEquiv G W d 0).trans (LinearEquiv.ofEq _ _ (by rw [zero_add])))
 
-/-- The degree-`d` identification appends a unit suffix. -/
+/-- The degree-{lean}`d` identification appends a unit suffix. -/
 @[simp] theorem bottomEquiv_val (d : ℤ) (w : W) :
     (DFunLike.coe (F := no_index _) (β := no_index _) (bottomEquiv G W d) w).val =
       tmul k S₀ w (1 : A) := by

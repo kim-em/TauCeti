@@ -9,49 +9,55 @@ public import Mathlib.RingTheory.LocalRing.ResidueField.Basic
 public import TauCeti.RingTheory.FormalGroup.ZSMul
 import TauCeti.RingTheory.FormalGroup.Basic
 import TauCeti.RingTheory.FormalGroup.CoordinateChange.Basic
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Formal modules
 
-Let `A` be a commutative ring and `R` a commutative `A`-algebra. A *formal `A`-module* structure
-on a one-dimensional formal group law `F` over `R` (`TauCeti.FormalModule A F`) is a commutativity
-proof for `F` together with an action `a ↦ [a]` of `A` by endomorphisms of `F` such that
-`[1] = X`, `[a b] = [a] ∘ [b]`, `[a + b] = F([a], [b])`, and the linear coefficient of `[a]` is
-the image of `a` in `R`. These are the objects of Lubin–Tate theory: the Lubin–Tate formal group
-of a uniformizer `π` of a local field `K` is a formal `O_K`-module on which `π` acts by a given
-Lubin–Tate series.
+Let $`A` be a commutative ring and $`R` a commutative $`A`-algebra. A _formal $`A`-module_ structure
+on a one-dimensional formal group law $`F` over $`R` ({forward}`TauCeti.FormalModule` of $`A` and
+$`F`) is a commutativity proof for $`F` together with an action $`a \mapsto [a]` of $`A` by
+endomorphisms of $`F` such that $`[1] = X`, $`[a b] = [a] \circ [b]`, $`[a + b] = F([a], [b])`, and
+the linear coefficient of $`[a]` is the image of $`a` in $`R`. These are the objects of Lubin–Tate
+theory: the Lubin–Tate formal group of a uniformizer $`\pi` of a local field $`K` is a formal
+$`O_K`-module on which $`\pi` acts by a given Lubin–Tate series.
 
-The tangent condition on `[a]` is not implied by the others (over `A = R = ℚ(i)`, sending `a` to
-`ā X` on the additive law is a unital multiplicative additive action with the wrong linear
-coefficient), and neither is additivity in `a`; both are part of the definition.
+The tangent condition on $`[a]` is not implied by the others (over $`A = R = \mathbb{Q}(i)`, sending
+$`a` to $`\bar{a} X` on the additive law is a unital multiplicative additive action with the wrong
+linear coefficient), and neither is additivity in $`a`; both are part of the definition.
 
 ## Main definitions
 
-* `TauCeti.FormalModule A F`: a formal `A`-module structure on `F`.
-* `TauCeti.FormalModule.Hom`: homomorphisms of formal modules, the formal-group homomorphisms
-  commuting with every `[a]`.
-* `FormalGroup.intFormalModule`: the formal `ℤ`-module structure `[n] = FormalGroup.zsmulSeries`
-  of a commutative formal group law; it is the only one.
-* `TauCeti.FormalModule.𝔾ₐ`: the additive formal group law with `[a] = a X`.
-* `TauCeti.FormalModule.map`: base change along a homomorphism of `A`-algebras.
-* `TauCeti.FormalModule.restrictScalars`: restriction of scalars along `A → A'`.
-* `TauCeti.FormalModule.conj`: transport of a formal module structure along an isomorphism of
-  formal group laws, the unique structure making the isomorphism a homomorphism of formal modules.
+* {forward}`TauCeti.FormalModule` of $`A` and $`F`: a formal $`A`-module structure on $`F`.
+* {forward}`TauCeti.FormalModule.Hom`: homomorphisms of formal modules, the formal-group
+  homomorphisms commuting with every $`[a]`.
+* {forward}`FormalGroup.intFormalModule`: the formal $`\mathbb{Z}`-module structure
+  $`[n]` = {name}`FormalGroup.zsmulSeries` of a commutative formal group law; it is the only one.
+* {forward}`TauCeti.FormalModule.𝔾ₐ`: the additive formal group law with $`[a] = a X`.
+* {forward}`TauCeti.FormalModule.map`: base change along a homomorphism of $`A`-algebras.
+* {forward}`TauCeti.FormalModule.restrictScalars`: restriction of scalars along $`A \to A'`.
+* {forward}`TauCeti.FormalModule.conj`: transport of a formal module structure along an isomorphism
+  of formal group laws, the unique structure making the isomorphism a homomorphism of formal
+  modules.
 
 ## Main results
 
-* `TauCeti.FormalModule.ext`: a formal module structure is determined by its action series.
-* `TauCeti.FormalModule.applyPoint_act_add`: on native power-series points, `a ↦ [a](x)` is
-  additive; consequently `[0] = 0` (`TauCeti.FormalModule.act_zero`), `[-a]` is the formal inverse
-  of `[a]` (`TauCeti.FormalModule.act_neg`), and the integers act by integer multiplication
-  (`TauCeti.FormalModule.act_intCast`).
-* `TauCeti.FormalModule.exists_act_sub_act_eq_mul`: `[a] - [b]` is `[a - b]` times a unit.
+* {forward}`TauCeti.FormalModule.ext`: a formal module structure is determined by its action series.
+* {forward}`TauCeti.FormalModule.applyPoint_act_add`: on native power-series points,
+  $`a \mapsto [a](x)` is additive; consequently $`[0] = 0`
+  ({forward}`TauCeti.FormalModule.act_zero`), $`[-a]` is the formal inverse of $`[a]`
+  ({forward}`TauCeti.FormalModule.act_neg`), and the integers act by integer multiplication
+  ({forward}`TauCeti.FormalModule.act_intCast`).
+* {forward}`TauCeti.FormalModule.exists_act_sub_act_eq_mul`: $`[a] - [b]` is $`[a - b]` times a
+  unit.
 
 ## References
 
-* J. Lubin and J. Tate, *Formal complex multiplication in local fields*, Ann. of Math. 81
+* J. Lubin and J. Tate, _Formal complex multiplication in local fields_, Ann. of Math. 81
   (1965), 380–387, §1.
-* E. Viehmann and K. Ziegler, *Formal moduli of formal `O_K`-modules*, Astérisque 312 (2007),
+* E. Viehmann and K. Ziegler, _Formal moduli of formal $`O_K`-modules_, Astérisque 312 (2007),
   57–66, Definition 1.1.
 -/
 
@@ -63,23 +69,23 @@ open MvPowerSeries
 
 namespace TauCeti
 
-/-- A *formal `A`-module* structure on a formal group law `F` over an `A`-algebra `R`: `F` is
-commutative, and `a ↦ [a]` is a map from `A` to the endomorphisms of `F` with `[1] = X`,
-`[a b] = [a] ∘ [b]`, `[a + b] = F([a], [b])`, and linear coefficient of `[a]` equal to the image of
-`a` in `R`. -/
+/-- A _formal {lean}`A`-module_ structure on a formal group law {lean}`F` over an {lean}`A`-algebra
+{lean}`R`: {lean}`F` is commutative, and $`a \mapsto [a]` is a map from {lean}`A` to the
+endomorphisms of {lean}`F` with $`[1] = X`, $`[a b] = [a] \circ [b]`, $`[a + b] = F([a], [b])`, and
+linear coefficient of $`[a]` equal to the image of $`a` in {lean}`R`. -/
 structure FormalModule (A : Type*) [CommRing A] {R : Type*} [CommRing R] [Algebra A R]
     (F : FormalGroup R) where
   /-- The formal group law is commutative. -/
   isComm : F.IsComm
-  /-- The endomorphism `[a]` of `F`. -/
+  /-- The endomorphism $`[a]` of {lean}`F`. -/
   act : A → FormalGroupHom F F
-  /-- The linear coefficient of `[a]` is the image of `a` in `R`. -/
+  /-- The linear coefficient of $`[a]` is the image of {lean}`a` in {lean}`R`. -/
   coeff_one_act (a : A) : PowerSeries.coeff 1 (act a).toPowerSeries = algebraMap A R a
-  /-- `[1]` is the identity. -/
+  /-- $`[1]` is the identity. -/
   act_one : act 1 = FormalGroupHom.id F
-  /-- `[a b] = [a] ∘ [b]`. -/
+  /-- $`[a b] = [a] \circ [b]`. -/
   act_mul (a b : A) : act (a * b) = (act a).comp (act b)
-  /-- `[a + b] = F([a], [b])`. -/
+  /-- $`[a + b] = F([a], [b])`. -/
   act_add (a b : A) : (act (a + b)).toPowerSeries =
     subst ![(act a).toPowerSeries, (act b).toPowerSeries] F.toPowerSeries
 
@@ -110,7 +116,7 @@ section Points
 
 variable {σ : Type*}
 
-/-- On a native power-series point `x`, `[a + b](x) = [a](x) + [b](x)`. -/
+/-- On a native power-series point {lean}`x`, $`[a + b](x) = [a](x) + [b](x)`. -/
 theorem applyPoint_act_add (x : F.Point σ) (a b : A) :
     (ρ.act (a + b)).applyPoint x = (ρ.act a).applyPoint x + (ρ.act b).applyPoint x := by
   apply Subtype.ext
@@ -122,7 +128,7 @@ theorem applyPoint_act_add (x : F.Point σ) (a b : A) :
   funext i
   fin_cases i <;> simp [PowerSeries.subst_def]
 
-/-- `a ↦ [a](x)` as an additive map from `A` to the points of `F`. -/
+/-- $`a \mapsto [a](x)` as an additive map from {lean}`A` to the points of {lean}`F`. -/
 private def applyPointAddHom (x : F.Point σ) : A →+ F.Point σ :=
   AddMonoidHom.mk' (fun a ↦ (ρ.act a).applyPoint x) (ρ.applyPoint_act_add x)
 
@@ -150,13 +156,13 @@ end Points
 
 /-! ### Series identities -/
 
-/-- `[a b] = [a] ∘ [b]` as power series: `[a b](X) = [a]([b](X))`. -/
+/-- $`[a b] = [a] \circ [b]` as power series: $`[a b](X) = [a]([b](X))`. -/
 theorem act_mul_toPowerSeries (a b : A) :
     (ρ.act (a * b)).toPowerSeries = (ρ.act a).toPowerSeries.subst (ρ.act b).toPowerSeries := by
   rw [ρ.act_mul, FormalGroupHom.comp_toPowerSeries]
 
-/-- If `a` divides `b`, the action series `[a]` divides `[b]`: `[c a] = [c]([a])`, and `[c]` has
-zero constant coefficient. -/
+/-- If {lean}`a` divides {lean}`b`, the action series $`[a]` divides $`[b]`: $`[c a] = [c]([a])`,
+and $`[c]` has zero constant coefficient. -/
 theorem act_dvd_act_of_dvd {a b : A} (h : a ∣ b) :
     (ρ.act a).toPowerSeries ∣ (ρ.act b).toPowerSeries := by
   obtain ⟨c, rfl⟩ := h
@@ -164,33 +170,33 @@ theorem act_dvd_act_of_dvd {a b : A} (h : a ∣ b) :
   exact PowerSeries.dvd_subst_of_constantCoeff_eq_zero (ρ.act a).hasSubst
     (ρ.act c).zero_constantCoeff
 
-/-- `[0] = 0`. -/
+/-- $`[0] = 0`. -/
 @[simp]
 theorem act_zero : (ρ.act 0).toPowerSeries = 0 := by
   have h := congrArg Subtype.val (ρ.applyPoint_act_zero F.tautologicalPoint)
   rwa [FormalGroupHom.val_applyPoint_tautologicalPoint, FormalGroup.zero_apply] at h
 
-/-- `[-a]` is the formal inverse of `[a]`. -/
+/-- $`[-a]` is the formal inverse of $`[a]`. -/
 theorem act_neg (a : A) :
     (ρ.act (-a)).toPowerSeries = PowerSeries.subst (ρ.act a).toPowerSeries F.addInvX := by
   have h := congrArg Subtype.val (ρ.applyPoint_act_neg F.tautologicalPoint a)
   rwa [FormalGroupHom.val_applyPoint_tautologicalPoint, FormalGroup.neg_apply,
     FormalGroupHom.val_applyPoint_tautologicalPoint] at h
 
-/-- The integer `n` acts by the multiplication series `[n]_F`. -/
+/-- The integer {lean}`n` acts by the multiplication series $`[n]_F`. -/
 @[simp]
 theorem act_intCast (n : ℤ) : (ρ.act n).toPowerSeries = F.zsmulSeries n := by
   have h := congrArg Subtype.val (ρ.applyPoint_act_intCast F.tautologicalPoint n)
   rwa [FormalGroupHom.val_applyPoint_tautologicalPoint, ← F.subst_zsmulSeries,
     FormalGroup.val_tautologicalPoint, PowerSeries.X_subst] at h
 
-/-- The natural number `n` acts by the multiplication series `[n]_F`. -/
+/-- The natural number {lean}`n` acts by the multiplication series $`[n]_F`. -/
 @[simp]
 theorem act_natCast (n : ℕ) : (ρ.act n).toPowerSeries = F.nsmulSeries n := by
   simpa using ρ.act_intCast n
 
-/-- `[a] - [b]` is `[a - b]` times a unit: since `F(x, y) - y` is `x` times a unit and
-`[a] = F([a - b], [b])`. -/
+/-- $`[a] - [b]` is $`[a - b]` times a unit: since $`F(x, y) - y` is $`x` times a unit and
+$`[a] = F([a - b], [b])`. -/
 theorem exists_act_sub_act_eq_mul (a b : A) :
     ∃ u : PowerSeries R, IsUnit u ∧
       (ρ.act a).toPowerSeries - (ρ.act b).toPowerSeries = (ρ.act (a - b)).toPowerSeries * u := by
@@ -199,12 +205,13 @@ theorem exists_act_sub_act_eq_mul (a b : A) :
   refine ⟨u, MvPowerSeries.isUnit_iff_constantCoeff.mpr (by simp [hu]), ?_⟩
   rw [← h, ← ρ.act_add, sub_add_cancel]
 
-/-- `[-1]` is the formal inverse. -/
+/-- $`[-1]` is the formal inverse. -/
 @[simp]
 theorem act_neg_one : (ρ.act (-1)).toPowerSeries = F.addInvX := by
   simpa using ρ.act_intCast (-1)
 
-/-- If `a` divides `b`, the action series of `b` has order at least that of `a`. -/
+/-- If {lean}`a` divides {lean}`b`, the action series of {lean}`b` has order at least that of
+{lean}`a`. -/
 theorem order_act_le_of_dvd {a b : A} (h : a ∣ b) :
     (ρ.act a).toPowerSeries.order ≤ (ρ.act b).toPowerSeries.order := by
   obtain ⟨c, rfl⟩ := h
@@ -234,18 +241,18 @@ theorem order_act_pow [IsDomain R] (a : A) (n : ℕ) :
 
 /-! ### Homomorphisms -/
 
-/-- A *homomorphism of formal `A`-modules* is a homomorphism of the underlying formal group laws
-commuting with the action of every `a ∈ A`. -/
+/-- A _homomorphism of formal {lean}`A`-modules_ is a homomorphism of the underlying formal group
+laws commuting with the action of every $`a \in A`. -/
 @[ext]
 structure Hom (ρ : FormalModule A F) (ρ' : FormalModule A G) extends FormalGroupHom F G where
-  /-- `f ∘ [a] = [a] ∘ f` for every `a`. -/
+  /-- $`f \circ [a] = [a] \circ f` for every {lean}`a`. -/
   comp_act (a : A) : toFormalGroupHom.comp (ρ.act a) = (ρ'.act a).comp toFormalGroupHom
 
 namespace Hom
 
 variable {ρ} {ρ' : FormalModule A G} {ρ'' : FormalModule A H}
 
-/-- `f ∘ [a] = [a] ∘ f` as power series: `f([a](X)) = [a](f(X))`. -/
+/-- $`f \circ [a] = [a] \circ f` as power series: $`f([a](X)) = [a](f(X))`. -/
 theorem comp_act_toPowerSeries (f : Hom ρ ρ') (a : A) :
     f.toPowerSeries.subst (ρ.act a).toPowerSeries =
       (ρ'.act a).toPowerSeries.subst f.toPowerSeries := by
@@ -316,8 +323,8 @@ section RestrictScalars
 
 variable (A) {A' : Type*} [CommRing A'] [Algebra A A'] [Algebra A' R] [IsScalarTower A A' R]
 
-/-- Restriction of scalars along `A → A'`: a formal `A'`-module is a formal `A`-module on the
-same law, with `[a] = [algebraMap A A' a]`. -/
+/-- Restriction of scalars along $`A \to A'`: a formal {lean}`A'`-module is a formal
+{lean}`A`-module on the same law, with $`[a] = [\operatorname{algebraMap}(A, A', a)]`. -/
 def restrictScalars (ρ : FormalModule A' F) : FormalModule A F where
   isComm := ρ.isComm
   act a := ρ.act (algebraMap A A' a)
@@ -344,8 +351,9 @@ section Map
 
 variable {S T : Type*} [CommRing S] [Algebra A S] [CommRing T] [Algebra A T]
 
-/-- Base change of a formal `A`-module along a homomorphism `φ : R →ₐ[A] S` of `A`-algebras: the
-law `F.map φ` with action series `[a]` mapped by `φ`. -/
+/-- Base change of a formal {lean}`A`-module along a homomorphism {lean}`φ : R →ₐ[A] S` of
+{lean}`A`-algebras: the law {lean}`F.map (φ : R →+* S)` with action series $`[a]` mapped by
+{lean}`φ`. -/
 def map (φ : R →ₐ[A] S) : FormalModule A (F.map (φ : R →+* S)) where
   isComm := haveI := ρ.isComm; inferInstance
   act a := (ρ.act a).map (φ : R →+* S)
@@ -366,15 +374,17 @@ def map (φ : R →ₐ[A] S) : FormalModule A (F.map (φ : R →+* S)) where
 theorem map_act (φ : R →ₐ[A] S) (a : A) : (ρ.map φ).act a = (ρ.act a).map (φ : R →+* S) :=
   (rfl)
 
-/-- Base change along the identity does nothing. The formal groups `F.map (AlgHom.id A R)` and
-`F` are definitionally equal, so no transport is needed. -/
+/-- Base change along the identity does nothing. The formal groups
+{lean}`F.map ((AlgHom.id A R : R →ₐ[A] R) : R →+* R)` and {lean}`F` are definitionally equal, so no
+transport is needed. -/
 @[simp]
 theorem map_id : (ρ.map (AlgHom.id A R) : FormalModule A F) = ρ := by
   ext a : 1
   simp
 
 /-- Successive base changes agree with base change along the composite. The formal groups
-`(F.map φ).map ψ` and `F.map (ψ.comp φ)` are definitionally equal, so no transport is needed. -/
+{lean}`(F.map (φ : R →+* S)).map (ψ : S →+* T)` and {lean}`F.map ((ψ.comp φ : R →ₐ[A] T) : R →+* T)`
+are definitionally equal, so no transport is needed. -/
 @[simp]
 theorem map_map (φ : R →ₐ[A] S) (ψ : S →ₐ[A] T) :
     ((ρ.map φ).map ψ : FormalModule A (F.map ((ψ.comp φ : R →ₐ[A] T) : R →+* T))) =
@@ -412,8 +422,8 @@ section Conj
 
 variable (e : FormalGroupIso F G)
 
-/-- Transport of a formal module structure along an isomorphism `e : F ≅ G` of formal group
-laws: `[a]_G = e ∘ [a]_F ∘ e⁻¹`. -/
+/-- Transport of a formal module structure along an isomorphism $`e : F \cong G` of formal group
+laws: $`[a]_G = e \circ [a]_F \circ e^{-1}`. -/
 def conj : FormalModule A G where
   isComm :=
     haveI := ρ.isComm
@@ -450,13 +460,13 @@ theorem specialFiber_conj [IsLocalRing R] :
   simp only [specialFiber_act, conj_act, FormalGroupHom.map_comp, FormalGroupIso.map_toHom,
     FormalGroupIso.map_invHom]
 
-/-- The isomorphism `e` intertwines `ρ` and `ρ.conj e`. -/
+/-- The isomorphism {lean}`e` intertwines {lean}`ρ` and {lean}`ρ.conj e`. -/
 theorem comp_act_conj (a : A) : e.toHom.comp (ρ.act a) = ((ρ.conj e).act a).comp e.toHom := by
   rw [conj_act, FormalGroupHom.comp_assoc, FormalGroupHom.comp_assoc,
     FormalGroupIso.invHom_comp_toHom, FormalGroupHom.comp_id]
 
-/-- `ρ.conj e` is the only formal module structure on `G` for which `e` commutes with the
-actions. -/
+/-- {lean}`ρ.conj e` is the only formal module structure on {lean}`G` for which {lean}`e` commutes
+with the actions. -/
 theorem eq_conj_iff (ρ' : FormalModule A G) :
     ρ' = ρ.conj e ↔ ∀ a, e.toHom.comp (ρ.act a) = (ρ'.act a).comp e.toHom := by
   refine ⟨fun h a ↦ h ▸ ρ.comp_act_conj e a, fun h ↦ ?_⟩
@@ -464,7 +474,8 @@ theorem eq_conj_iff (ρ' : FormalModule A G) :
   rw [conj_act, ← FormalGroupHom.comp_assoc, h, FormalGroupHom.comp_assoc,
     FormalGroupIso.toHom_comp_invHom, FormalGroupHom.comp_id]
 
-/-- The isomorphism `e` as a homomorphism of formal modules from `ρ` to `ρ.conj e`. -/
+/-- The isomorphism {lean}`e` as a homomorphism of formal modules from {lean}`ρ` to
+{lean}`ρ.conj e`. -/
 def conjHom : Hom ρ (ρ.conj e) where
   toFormalGroupHom := e.toHom
   comp_act := ρ.comp_act_conj e
@@ -472,7 +483,8 @@ def conjHom : Hom ρ (ρ.conj e) where
 @[simp]
 theorem conjHom_toFormalGroupHom : (ρ.conjHom e).toFormalGroupHom = e.toHom := (rfl)
 
-/-- The inverse of `e` as a homomorphism of formal modules from `ρ.conj e` to `ρ`. -/
+/-- The inverse of {lean}`e` as a homomorphism of formal modules from {lean}`ρ.conj e` to {lean}`ρ`.
+-/
 def conjInvHom : Hom (ρ.conj e) ρ where
   toFormalGroupHom := e.invHom
   comp_act a := by
@@ -513,7 +525,7 @@ theorem conj_trans (e' : FormalGroupIso G H) : ρ.conj (e.trans e') = (ρ.conj e
   simp only [conj_act, FormalGroupIso.trans_toHom, FormalGroupIso.trans_invHom,
     FormalGroupHom.comp_assoc]
 
-/-- Transporting along `e` and back along its inverse does nothing. -/
+/-- Transporting along {lean}`e` and back along its inverse does nothing. -/
 @[simp]
 theorem conj_conj_symm : (ρ.conj e).conj e.symm = ρ := by
   rw [← conj_trans, FormalGroupIso.self_trans_symm, conj_refl]
@@ -524,7 +536,7 @@ end FormalModule
 
 /-! ### Examples -/
 
-/-- The additive formal group law with `[a] = a X`. -/
+/-- The additive formal group law with $`[a] = a X`. -/
 def FormalModule.𝔾ₐ (A R : Type*) [CommRing A] [CommRing R] [Algebra A R] :
     FormalModule A (FormalGroup.𝔾ₐ (R := R)) where
   isComm := inferInstance
@@ -545,7 +557,7 @@ def FormalModule.𝔾ₐ (A R : Type*) [CommRing A] [CommRing R] [Algebra A R] :
     have hab := hasSubst_finTwo (hX a) (hX b)
     simp [add_smul, subst_add hab, subst_X hab]
 
-/-- The additive formal module acts by `[a] = a X`. -/
+/-- The additive formal module acts by $`[a] = a X`. -/
 @[simp]
 theorem FormalModule.𝔾ₐ_act_toPowerSeries {A R : Type*} [CommRing A] [CommRing R] [Algebra A R]
     (a : A) :
@@ -558,14 +570,14 @@ namespace FormalGroup
 
 variable {R : Type*} [CommRing R] (F : FormalGroup R)
 
-/-- A formal group law has at most one formal `ℤ`-module structure. -/
+/-- A formal group law has at most one formal $`\mathbb{Z}`-module structure. -/
 instance : Subsingleton (TauCeti.FormalModule ℤ F) :=
   ⟨fun ρ ρ' ↦ TauCeti.FormalModule.ext fun n ↦ by
     simpa using (ρ.act_intCast n).trans (ρ'.act_intCast n).symm⟩
 
 variable [F.IsComm]
 
-/-- The formal `ℤ`-module structure of a commutative formal group law, `[n] = [n]_F`. -/
+/-- The formal $`\mathbb{Z}`-module structure of a commutative formal group law, $`[n] = [n]_F`. -/
 def intFormalModule : TauCeti.FormalModule ℤ F where
   isComm := ‹_›
   act := F.zsmulHom
@@ -581,7 +593,7 @@ def intFormalModule : TauCeti.FormalModule ℤ F where
 @[simp]
 theorem intFormalModule_act (n : ℤ) : F.intFormalModule.act n = F.zsmulHom n := (rfl)
 
-/-- A commutative formal group law has exactly one formal `ℤ`-module structure. -/
+/-- A commutative formal group law has exactly one formal $`\mathbb{Z}`-module structure. -/
 instance : Unique (TauCeti.FormalModule ℤ F) where
   default := F.intFormalModule
   uniq _ := Subsingleton.elim _ _

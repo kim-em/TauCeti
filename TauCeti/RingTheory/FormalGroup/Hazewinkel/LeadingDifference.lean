@@ -8,44 +8,50 @@ module
 public import TauCeti.RingTheory.FormalGroup.Hazewinkel.NSMul
 public import TauCeti.RingTheory.FormalGroup.Logarithm.LeadingDifference
 public import TauCeti.RingTheory.FormalGroup.SymmetricCocycle.Basic
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # The leading difference of two Hazewinkel formal group laws
 
-Let `p` be a prime and let `F_v` be Hazewinkel's formal group law
-(`TauCeti.hazewinkelIntegralFormalGroup p v`) at a family `v = (v₁, v₂, …)` of elements of a
-commutative ring `R`. If `v` and `w` agree below the index `n`, then `F_v` and `F_w` agree below
-degree `pⁿ` (`TauCeti.coeff_hazewinkelIntegralFormalGroup_congr`), and their degree-`pⁿ` parts
-differ by the Lazard cocycle `C_(pⁿ) = ((X + Y)^(pⁿ) - X^(pⁿ) - Y^(pⁿ)) / p`:
+Let $`p` be a prime and let $`F_v` be Hazewinkel's formal group law
+({name}`TauCeti.hazewinkelIntegralFormalGroup` applied to $`p` and $`v`) at a family
+$`v = (v_1, v_2, \ldots)` of elements of a commutative ring $`R`. If $`v` and $`w` agree below the
+index $`n`, then $`F_v` and $`F_w` agree below degree $`p^n`
+({name}`TauCeti.coeff_hazewinkelIntegralFormalGroup_congr`), and their degree-$`p^n` parts differ by
+the Lazard cocycle $`C_{p^n} = ((X + Y)^{p^n} - X^{p^n} - Y^{p^n}) / p`:
 
-  `F_v - F_w ≡ (wₙ - vₙ) C_(pⁿ)` modulo terms of degree greater than `pⁿ`
+  $`F_v - F_w \equiv (w_n - v_n) C_{p^n}` modulo terms of degree greater than $`p^n`
 
-(`TauCeti.homogeneousComponent_hazewinkelIntegralFormalGroup_sub`). Over a `ℚ`-algebra this is
-read off the logarithms: `log F_v - log F_w ≡ ((vₙ - wₙ) / p) X^(pⁿ)`, and a change `a X^N` of the
-logarithm changes the degree-`N` part of the law by `-a ((X + Y)^N - X^N - Y^N)`
-(`FormalGroup.homogeneousComponent_sub_of_log_sub`). The integral identity follows by comparison
-with the universal family over `ℤ[v₁, v₂, …]`.
+({forward}`TauCeti.homogeneousComponent_hazewinkelIntegralFormalGroup_sub`). Over a
+$`\mathbb{Q}`-algebra this is read off the logarithms:
+$`\log F_v - \log F_w \equiv ((v_n - w_n) / p) X^{p^n}`, and a change $`a X^N` of the logarithm
+changes the degree-$`N` part of the law by $`-a ((X + Y)^N - X^N - Y^N)`
+({name}`FormalGroup.homogeneousComponent_sub_of_log_sub`). The integral identity follows by
+comparison with the universal family over $`\mathbb{Z}[v_1, v_2, \ldots]`.
 
-Since `r C_(pⁿ) = 0` forces `r = 0` over every commutative ring, the family `v` is determined by the
-formal group law `F_v`, even over rings with torsion
-(`TauCeti.hazewinkelIntegralFormalGroup_injective`). The same identity lets one read the generators
-`vₙ` off the law one at a time, which is how `TauCeti.RingTheory.FormalGroup.Typical.Universal`
-shows that every `p`-typical law over a `ℤ_(p)`-algebra is Hazewinkel's.
+Since $`r C_{p^n} = 0` forces $`r = 0` over every commutative ring, the family $`v` is determined by
+the formal group law $`F_v`, even over rings with torsion
+({forward}`TauCeti.hazewinkelIntegralFormalGroup_injective`). The same identity lets one read the
+generators $`v_n` off the law one at a time, which is how
+{module -checked}`TauCeti.RingTheory.FormalGroup.Typical.Universal` shows that every $`p`-typical
+law over a $`\mathbb{Z}_p`-algebra is Hazewinkel's.
 
 ## Main results
 
-* `TauCeti.hazewinkelLogCoeff_sub_of_forall_lt`: `mₙ(v) - mₙ(w) = (vₙ - wₙ) / p` when `v` and `w`
-  agree below `n`.
-* `TauCeti.homogeneousComponent_hazewinkelFormalGroup_sub`,
-  `TauCeti.homogeneousComponent_hazewinkelIntegralFormalGroup_sub`: the degree-`pⁿ` part of
-  `F_v - F_w` is `(wₙ - vₙ) C_(pⁿ)`.
-* `TauCeti.hazewinkelIntegralFormalGroup_injective`: `v ↦ F_v` is injective over every commutative
-  ring.
+* {forward}`TauCeti.hazewinkelLogCoeff_sub_of_forall_lt`: $`m_n(v) - m_n(w) = (v_n - w_n) / p` when
+  $`v` and $`w` agree below $`n`.
+* {forward}`TauCeti.homogeneousComponent_hazewinkelFormalGroup_sub`,
+  {forward}`TauCeti.homogeneousComponent_hazewinkelIntegralFormalGroup_sub`: the degree-$`p^n` part
+  of $`F_v - F_w` is $`(w_n - v_n) C_{p^n}`.
+* {forward}`TauCeti.hazewinkelIntegralFormalGroup_injective`: $`v \mapsto F_v` is injective over
+  every commutative ring.
 
 ## References
 
-* [M. Hazewinkel, *Formal Groups and Applications*][hazewinkel1978], Chapter I, §§2–5.
-* D. C. Ravenel, *Complex Cobordism and Stable Homotopy Groups of Spheres* (1986), Appendix A2.1.
+* {cite "hazewinkel1978"}[M. Hazewinkel, _Formal Groups and Applications_], Chapter I, §§2–5.
+* D. C. Ravenel, _Complex Cobordism and Stable Homotopy Groups of Spheres_ (1986), Appendix A2.1.
 -/
 
 public section
@@ -60,8 +66,8 @@ section Rational
 
 variable {K : Type*} [CommRing K] [Algebra ℚ K] {p : ℕ}
 
-/-- If `v` and `w` agree below `n`, Hazewinkel's logarithm coefficients satisfy
-`mₙ(v) - mₙ(w) = (vₙ - wₙ) / p`. -/
+/-- If {lean}`v` and {lean}`w` agree below {lean}`n`, Hazewinkel's logarithm coefficients satisfy
+$`m_n(v) - m_n(w) = (v_n - w_n) / p`. -/
 theorem hazewinkelLogCoeff_sub_of_forall_lt {v w : ℕ+ → K} (n : ℕ+) (hvw : ∀ i < n, v i = w i) :
     hazewinkelLogCoeff p v n - hazewinkelLogCoeff p w n = (p : ℚ)⁻¹ • (v n - w n) := by
   obtain ⟨m, hm⟩ := Nat.exists_eq_succ_of_ne_zero n.ne_zero
@@ -77,8 +83,9 @@ theorem hazewinkelLogCoeff_sub_of_forall_lt {v w : ℕ+ → K} (n : ℕ+) (hvw :
       hle _ (by rw [Nat.succPNat_coe]; omega), sub_self]
   · simp
 
-/-- **The leading difference of Hazewinkel's laws over a `ℚ`-algebra.** If `v` and `w` agree below
-`n`, the degree-`pⁿ` part of `F_v - F_w` is `(wₙ - vₙ) C_(pⁿ)`. -/
+/-- *The leading difference of Hazewinkel's laws over a $`\mathbb{Q}`-algebra.* If {lean}`v` and
+{lean}`w` agree below {lean}`n`, the degree-$`p^n` part of $`F_v - F_w` is $`(w_n - v_n) C_{p^n}`.
+-/
 theorem homogeneousComponent_hazewinkelFormalGroup_sub (hp : p.Prime) {v w : ℕ+ → K} (n : ℕ+)
     (hvw : ∀ i < n, v i = w i) :
     homogeneousComponent (p ^ (n : ℕ))
@@ -120,8 +127,8 @@ section Integral
 
 variable {R : Type*} [CommRing R] (p : ℕ) [hp : Fact p.Prime]
 
-/-- Coefficientwise form of the leading difference between `F_v` and the law of the truncated
-family `(v₁, …, v_(n - 1), 0, 0, …)`. -/
+/-- Coefficientwise form of the leading difference between $`F_v` and the law of the truncated
+family $`(v_1, \ldots, v_{n - 1}, 0, 0, \ldots)`. -/
 private theorem coeff_sub_truncate (v : ℕ+ → R) (n : ℕ+) (e : Fin 2 →₀ ℕ) :
     (if e.degree = p ^ (n : ℕ) then
         coeff e (hazewinkelIntegralFormalGroup p v).toPowerSeries -
@@ -167,8 +174,8 @@ private theorem coeff_sub_truncate (v : ℕ+ → R) (n : ℕ+) (e : Fin 2 →₀
     ← MvPolynomial.coeff_map, map_lazardCocycle]
   simp [φ]
 
-/-- **The leading difference of Hazewinkel's laws.** If `v` and `w` agree below `n`, the
-degree-`pⁿ` part of `F_v - F_w` is `(wₙ - vₙ) C_(pⁿ)`, over every commutative ring. -/
+/-- *The leading difference of Hazewinkel's laws.* If {lean}`v` and {lean}`w` agree below {lean}`n`,
+the degree-$`p^n` part of $`F_v - F_w` is $`(w_n - v_n) C_{p^n}`, over every commutative ring. -/
 theorem homogeneousComponent_hazewinkelIntegralFormalGroup_sub {v w : ℕ+ → R} (n : ℕ+)
     (hvw : ∀ i < n, v i = w i) :
     homogeneousComponent (p ^ (n : ℕ))
@@ -189,8 +196,8 @@ theorem homogeneousComponent_hazewinkelIntegralFormalGroup_sub {v w : ℕ+ → R
   · rw [AddMonoidAlgebra.coeff_smul, smul_apply, smul_eq_mul]
     linear_combination hv - hw
 
-/-- **Hazewinkel's generators are determined by the law.** Over every commutative ring, including
-rings with torsion, `F_v = F_w` implies `v = w`. -/
+/-- *Hazewinkel's generators are determined by the law.* Over every commutative ring, including
+rings with torsion, $`F_v = F_w` implies $`v = w`. -/
 theorem hazewinkelIntegralFormalGroup_injective :
     Function.Injective (hazewinkelIntegralFormalGroup p : (ℕ+ → R) → FormalGroup R) := by
   intro v w h

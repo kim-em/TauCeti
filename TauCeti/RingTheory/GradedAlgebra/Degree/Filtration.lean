@@ -9,25 +9,30 @@ public import TauCeti.Algebra.DirectSum.DegreeTail
 public import TauCeti.RingTheory.FilteredAlgebra.Basic
 public import TauCeti.RingTheory.GradedAlgebra.Basic
 
+set_option doc.verso true
+
 /-!
 # The decreasing filtration defined by an integral degree
 
 An additive integral degree on the grading monoid defines the sum of the
-homogeneous components of degree at least `n`. When the grading has no negative
+homogeneous components of degree at least $`n`. When the grading has no negative
 degree components, these sums are two-sided ideals and form a separated
 decreasing multiplicative filtration. No commutativity, freeness, or local
 finiteness assumption on the graded algebra is required.
 
-The filtration measures how far an element lies in positive degree. The order-zero
-ideal is the whole algebra, unit component included. This filtration feeds
-`TauCeti.UniversalEnvelopingAlgebra.degreeFiltration`.
+The filtration measures how far an element lies in positive degree. The order-zero ideal is the
+whole algebra, unit component included. This filtration feeds
+{name (scope := "TauCeti.Algebra.Lie.UniversalEnveloping.DegreeFiltration")}`TauCeti.UniversalEnvelopingAlgebra.degreeFiltration`.
 
 ## Attribution
 
-Adapted from `Mei/RingTheory/GradedAlgebra/DegreeFiltration.lean` in
+Adapted from [Mei/RingTheory/GradedAlgebra/DegreeFiltration.lean][DegreeFiltration] in
 [yuma-mizuno-lean/Mei](https://github.com/yuma-mizuno-lean/Mei), commit
-`3d2e9c869ee44c41ae9c7b5c6e2042898430d0ca` (Apache 2.0). Original copyright and author credit
-are retained.
+[3d2e9c869ee44c41ae9c7b5c6e2042898430d0ca][Mei-3d2e9c8] (Apache 2.0). Original copyright and author
+credit are retained.
+
+[DegreeFiltration]: https://github.com/yuma-mizuno-lean/Mei/blob/3d2e9c869ee44c41ae9c7b5c6e2042898430d0ca/Mei/RingTheory/GradedAlgebra/DegreeFiltration.lean
+[Mei-3d2e9c8]: https://github.com/yuma-mizuno-lean/Mei/tree/3d2e9c869ee44c41ae9c7b5c6e2042898430d0ca
 -/
 
 public section
@@ -65,7 +70,7 @@ theorem mem_degreeTail_zero (hneg : ∀ i, d i < 0 → 𝒜 i = ⊥) (a : A) :
 
 variable (hneg : ∀ i, d i < 0 → 𝒜 i = ⊥)
 
-/-- The ideal of elements supported in degrees at least `n`. -/
+/-- The ideal of elements supported in degrees at least {lean}`n`. -/
 def degreeIdeal (n : ℕ) : Ideal A where
   carrier := degreeTail 𝒜 d n
   zero_mem' := (degreeTail 𝒜 d n).zero_mem
@@ -162,8 +167,8 @@ theorem mem_degreeFiltration_ideal_iff {n : ℕ} {x : A} :
       ∀ i, d i < n → (_root_.DirectSum.decompose 𝒜 x i : A) = 0 := by
   rw [degreeFiltration_ideal, mem_degreeIdeal_iff, TauCeti.DirectSum.mem_degreeTail_iff]
 
-/-- Membership in a term of the degree filtration, regarded as a submodule over a scalar ring `S`,
-is membership in the degree ideal. -/
+/-- Membership in a term of the degree filtration, regarded as a submodule over a scalar ring
+{lean}`S`, is membership in the degree ideal. -/
 theorem mem_degreeFiltration_toSubmodule_iff (S : Type*) [Semiring S] [Module S A]
     [IsScalarTower S A A] {n : ℕ} {x : A} :
     x ∈ (degreeFiltration 𝒜 d hneg).toSubmodule S n ↔ x ∈ degreeIdeal 𝒜 d hneg n := by

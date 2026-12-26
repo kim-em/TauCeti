@@ -6,27 +6,32 @@ Authors: The Tau Ceti contributors
 module
 
 public import TauCeti.RingTheory.FormalGroup.Logarithm.Basic
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Comparing formal group laws through their logarithms
 
-Over a `ℚ`-algebra a formal group law is determined by its logarithm, `F(X, Y) =
-exp_F(log_F(X) + log_F(Y))`. This file makes the comparison quantitative in the lowest degree where
-two laws differ. If `log_F - log_G` has order at least `n`, then so does `F - G`
-(`FormalGroup.le_order_sub_of_le_order_log_sub`). If moreover `log_F - log_G = a Xⁿ` up to terms
-of degree greater than `n`, then the degree-`n` part of `F - G` is
-`-a ((X + Y)ⁿ - Xⁿ - Yⁿ)` (`FormalGroup.homogeneousComponent_sub_of_log_sub`).
+Over a $`\mathbb{Q}`-algebra a formal group law is determined by its logarithm,
+$`F(X, Y) = \exp_F(\log_F(X) + \log_F(Y))`. This file makes the comparison quantitative in the
+lowest degree where two laws differ. If $`\log_F - \log_G` has order at least $`n`, then so does
+$`F - G` ({forward}`FormalGroup.le_order_sub_of_le_order_log_sub`). If moreover
+$`\log_F - \log_G = a X^n` up to terms of degree greater than $`n`, then the degree-$`n` part of
+$`F - G` is $`-a ((X + Y)^n - X^n - Y^n)`
+({forward}`FormalGroup.homogeneousComponent_sub_of_log_sub`).
 
-Both follow from the identity `log_G(F) - log_G(G) = log_G(F) - log_G(X) - log_G(Y)`, the additivity
-defect of `log_G` along `F`, which equals minus the additivity defect of `log_F - log_G` along `F`
-since `log_F` is additive along `F`.
+Both follow from the identity $`\log_G(F) - \log_G(G) = \log_G(F) - \log_G(X) - \log_G(Y)`, the
+additivity defect of $`\log_G` along $`F`, which equals minus the additivity defect of
+$`\log_F - \log_G` along $`F` since $`\log_F` is additive along $`F`.
 
 ## Main results
 
-* `FormalGroup.le_order_sub_of_le_order_log_sub`: laws whose logarithms agree below degree `n`
-  agree below degree `n`.
-* `FormalGroup.homogeneousComponent_sub_of_log_sub`: if `log_F - log_G = a Xⁿ + O(Xⁿ⁺¹)`, the
-  degree-`n` part of `F - G` is `-a ((X + Y)ⁿ - Xⁿ - Yⁿ)`.
+* {forward}`FormalGroup.le_order_sub_of_le_order_log_sub`: laws whose logarithms agree below degree
+  $`n` agree below degree $`n`.
+* {forward}`FormalGroup.homogeneousComponent_sub_of_log_sub`: if
+  $`\log_F - \log_G = a X^n + O(X^{n+1})`, the degree-$`n` part of $`F - G` is
+  $`-a ((X + Y)^n - X^n - Y^n)`.
 -/
 
 public section
@@ -39,8 +44,8 @@ namespace FormalGroup
 
 variable {R : Type*} [CommRing R] [Algebra ℚ R] (F G : FormalGroup R)
 
-/-- The difference `log_G(F) - log_G(G)` is minus the additivity defect of `log_F - log_G`
-along `F`. -/
+/-- The difference $`\log_G(F) - \log_G(G)` is minus the additivity defect of $`\log_F - \log_G`
+along {lean}`F`. -/
 theorem subst_log_sub_subst_log :
     PowerSeries.subst F.toPowerSeries G.log - PowerSeries.subst G.toPowerSeries G.log =
       -F.homDefect 𝔾ₐ (F.log - G.log) := by
@@ -48,8 +53,8 @@ theorem subst_log_sub_subst_log :
     G.subst_toPowerSeries_log]
   ring
 
-/-- **Laws with close logarithms are close.** If `log_F - log_G` has order at least `n`, so does
-`F - G`. -/
+/-- *Laws with close logarithms are close.* If $`\log_F - \log_G` has order at least {lean}`n`, so
+does $`F - G`. -/
 theorem le_order_sub_of_le_order_log_sub {n : ℕ} (h : (n : ℕ∞) ≤ (F.log - G.log).order) :
     (n : ℕ∞) ≤ (F.toPowerSeries - G.toPowerSeries).order := by
   have hF := PowerSeries.HasSubst.of_constantCoeff_zero F.zero_constantCoeff
@@ -74,9 +79,9 @@ theorem le_order_sub_of_le_order_log_sub {n : ℕ} (h : (n : ℕ∞) ≤ (F.log 
   rwa [← PowerSeries.subst_def, ← PowerSeries.subst_def, G.subst_subst_log_exp hF,
     G.subst_subst_log_exp hG, Nat.add_sub_cancel] at this
 
-/-- **The leading difference of two laws, read off their logarithms.** If
-`log_F - log_G = a Xⁿ` up to terms of degree greater than `n ≠ 0`, the degree-`n` part of `F - G`
-is `-a ((X + Y)ⁿ - Xⁿ - Yⁿ)`. -/
+/-- *The leading difference of two laws, read off their logarithms.* If $`\log_F - \log_G = a X^n`
+up to terms of degree greater than $`n \ne 0`, the degree-{lean}`n` part of $`F - G` is
+$`-a ((X + Y)^n - X^n - Y^n)`. -/
 theorem homogeneousComponent_sub_of_log_sub {n : ℕ} (hn : n ≠ 0) (a : R)
     (h : ((n + 1 : ℕ) : ℕ∞) ≤ (F.log - G.log - a • PowerSeries.X ^ n).order) :
     homogeneousComponent n (F.toPowerSeries - G.toPowerSeries) =

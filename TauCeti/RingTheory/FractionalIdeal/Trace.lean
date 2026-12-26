@@ -8,6 +8,8 @@ module
 public import Mathlib.RingTheory.FractionalIdeal.Operations
 public import Mathlib.RingTheory.IntegralClosure.IntegralRestrict
 
+set_option doc.verso true
+
 /-!
 # Field traces of fractional ideals
 
@@ -16,7 +18,7 @@ extension to a fractional ideal of the base. Its elements are exactly the traces
 of the original ideal. Scaling by a principal fractional ideal from the base commutes with
 trace, so integral trace computations also determine traces of ideals with denominators.
 
-See Serre, *Local Fields*, Chapter III, §3, Proposition 7 for the application to powers of
+See Serre, _Local Fields_, Chapter III, §3, Proposition 7 for the application to powers of
 the maximal ideal.
 -/
 
@@ -32,7 +34,7 @@ variable {A B K L : Type*} [CommRing A] [CommRing B] [Field K] [Field L]
   [Module.Finite A B]
 
 variable (A K) in
-/-- The fractional ideal consisting of the field traces of elements of `I`. -/
+/-- The fractional ideal consisting of the field traces of elements of {lean}`I`. -/
 noncomputable def trace (I : FractionalIdeal B⁰ L) : FractionalIdeal A⁰ K where
   val := ((I : Submodule B L).restrictScalars A).map ((Algebra.trace K L).restrictScalars A)
   property := by

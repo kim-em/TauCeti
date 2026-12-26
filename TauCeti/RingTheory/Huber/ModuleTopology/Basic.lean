@@ -11,40 +11,44 @@ public import Mathlib.Topology.Algebra.Module.ModuleTopology
 import Mathlib.Topology.Algebra.OpenSubgroup
 import TauCeti.Order.Filter.Pi
 import TauCeti.RingTheory.Ideal.Operations
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # The natural topology of a finite module over a Huber ring
 
-Let `A` be a Huber ring with a pair of definition `(A₀, I)` and let `M` be an `A`-module carrying
-its natural topology, Mathlib's `IsModuleTopology A M`. For a finitely generated `A₀`-submodule
-`M₀ ⊆ M` spanning `M` over `A`, the submodules `Iⁿ • M₀` form a neighbourhood basis of `0`
-(Huber, *A generalization of formal schemes and rigid analytic varieties*, §2, before Lemma 2.3).
-No noetherian, Tate, or completeness hypothesis is needed.
+Let $`A` be a Huber ring with a pair of definition $`(A_0, I)` and let $`M` be an $`A`-module
+carrying its natural topology, Mathlib's {name}`IsModuleTopology`. For a finitely generated
+$`A_0`-submodule $`M_0 \subseteq M` spanning $`M` over $`A`, the submodules $`I^n \cdot M_0` form a
+neighbourhood basis of $`0` (Huber, _A generalization of formal schemes and rigid analytic
+varieties_, §2, before Lemma 2.3). No noetherian, Tate, or completeness hypothesis is needed.
 
 This is the description of the natural topology through which finite modules over a Huber ring
-are compared with `I`-adically topologised modules over its ring of definition: it is the input
-for strictness of linear maps and for completeness of finite modules when `A₀` is noetherian.
+are compared with $`I`-adically topologised modules over its ring of definition: it is the input
+for strictness of linear maps and for completeness of finite modules when $`A_0` is noetherian.
 
-The file also records the absorption property of a ring of definition: a power of `I` carries a
-finitely generated `A₀`-submodule lying in the `A`-span of `K` into `K`.
+The file also records the absorption property of a ring of definition: a power of $`I` carries a
+finitely generated $`A_0`-submodule lying in the $`A`-span of $`K` into $`K`.
 
 ## Main results
 
-* `TauCeti.Huber.PairOfDefinition.hasBasis_nhds_zero_idealOfDefinition_pow_smul`: the
-  submodules `Iⁿ • M₀` form a neighbourhood basis of `0` for the natural topology.
-* `TauCeti.Huber.PairOfDefinition.isOpen_of_span_eq_top`: an `A₀`-submodule spanning a finite
-  module over `A` is open.
-* `TauCeti.Huber.PairOfDefinition.exists_pow_smul_le`: some `Iʲ • L` lies in `K` whenever `L` is
-  finitely generated and lies in the `A`-span of `K`. This is the ideal-of-definition analogue
-  of `Subring.exists_pow_smul_le`, which uses the powers of a single topologically nilpotent
-  element.
-* `TauCeti.Huber.exists_span_range_eq_top_of_mem_nhds_zero`: a finite module over a Tate ring,
-  with any topology making scalar multiplication continuous, is spanned by finitely many elements
-  of any neighbourhood of zero.
+* {forward}`TauCeti.Huber.PairOfDefinition.hasBasis_nhds_zero_idealOfDefinition_pow_smul`: the
+  submodules $`I^n \cdot M_0` form a neighbourhood basis of $`0` for the natural topology.
+* {forward}`TauCeti.Huber.PairOfDefinition.isOpen_of_span_eq_top`: an $`A_0`-submodule spanning a
+  finite module over $`A` is open.
+* {forward}`TauCeti.Huber.PairOfDefinition.exists_pow_smul_le`: some $`I^j \cdot L` lies in $`K`
+  whenever $`L` is finitely generated and lies in the $`A`-span of $`K`. This is the
+  ideal-of-definition analogue of
+  {name (scope := "TauCeti.Topology.Algebra.Ring.Subring")}`Subring.exists_pow_smul_le`, which uses
+  the powers of a single topologically nilpotent element.
+* {forward}`TauCeti.Huber.exists_span_range_eq_top_of_mem_nhds_zero`: a finite module over a Tate
+  ring, with any topology making scalar multiplication continuous, is spanned by finitely many
+  elements of any neighbourhood of zero.
 
 ## References
 
-* R. Huber, *A generalization of formal schemes and rigid analytic varieties*, Math. Z. 217
+* R. Huber, _A generalization of formal schemes and rigid analytic varieties_, Math. Z. 217
   (1994), §2, before Lemma 2.3.
 -/
 
@@ -56,8 +60,8 @@ namespace TauCeti.Huber.PairOfDefinition
 
 variable {A : Type*} [CommRing A] [TopologicalSpace A] {M : Type*} [AddCommGroup M] [Module A M]
 
-/-- The linear-combination map of a finite family `v` carries the cube `(Iⁿ)ᵏ` onto
-`Iⁿ • span A₀ (range v)`. -/
+/-- The linear-combination map of a finite family {lean}`v` carries the cube $`(I^n)^k` onto
+$`I^n \cdot \operatorname{span}_{A_0}(\operatorname{range}(v))`. -/
 private theorem image_linearCombination_pi_idealImage (P : PairOfDefinition A) {ι : Type*}
     [Fintype ι] (v : ι → M) (n : ℕ) :
     Fintype.linearCombination A v '' Set.univ.pi (fun _ ↦ (P.idealImage n : Set A)) =
@@ -80,10 +84,10 @@ section IsTopologicalRing
 
 variable [IsTopologicalRing A]
 
-/-- **The natural topology of a module over a Huber ring is the `I`-adic topology of any finitely
-generated spanning lattice.** If `M` carries its natural topology and `M₀` is a finitely
-generated `A₀`-submodule spanning `M` over `A`, then the submodules `Iⁿ • M₀` form a
-neighbourhood basis of `0` in `M`. -/
+/-- *The natural topology of a module over a Huber ring is the $`I`-adic topology of any finitely
+generated spanning lattice.* If {lean}`M` carries its natural topology and {lean}`M₀` is a finitely
+generated $`A_0`-submodule spanning {lean}`M` over {lean}`A`, then the submodules $`I^n \cdot M_0`
+form a neighbourhood basis of $`0` in {lean}`M`. -/
 theorem hasBasis_nhds_zero_idealOfDefinition_pow_smul (P : PairOfDefinition A)
     [TopologicalSpace M] [IsModuleTopology A M] {M₀ : Submodule P.ringOfDefinition M} (hM₀ : M₀.FG)
     (hspan : Submodule.span A (M₀ : Set M) = ⊤) :
@@ -100,8 +104,9 @@ theorem hasBasis_nhds_zero_idealOfDefinition_pow_smul (P : PairOfDefinition A)
   simpa only [nhds_pi, Pi.zero_apply, image_linearCombination_pi_idealImage, hv] using
     (P.hasBasis_nhds_zero.pi_self_of_finite (ι := s)).map (Fintype.linearCombination A v)
 
-/-- **A spanning lattice is open.** If `M` is a finite `A`-module with its natural topology, every
-`A₀`-submodule of `M` spanning `M` over `A` is open in `M`. -/
+/-- *A spanning lattice is open.* If {lean}`M` is a finite {lean}`A`-module with its natural
+topology, every $`A_0`-submodule of {lean}`M` spanning {lean}`M` over {lean}`A` is open in
+{lean}`M`. -/
 theorem isOpen_of_span_eq_top (P : PairOfDefinition A) [Module.Finite A M] [TopologicalSpace M]
     [IsModuleTopology A M] {M₀ : Submodule P.ringOfDefinition M}
     (hspan : Submodule.span A (M₀ : Set M) = ⊤) : IsOpen (M₀ : Set M) := by
@@ -124,7 +129,8 @@ section SeparatelyContinuousMul
 
 variable [SeparatelyContinuousMul A]
 
-/-- A power of `I` carries each element of the `A`-span of an `A₀`-submodule `K` into `K`. -/
+/-- A power of $`I` carries each element of the {lean}`A`-span of an $`A_0`-submodule {lean}`K` into
+{lean}`K`. -/
 private theorem exists_pow_smul_mem (P : PairOfDefinition A) (K : Submodule P.ringOfDefinition M)
     {m : M} (hm : m ∈ Submodule.span A (K : Set M)) :
     ∃ j : ℕ, ∀ t ∈ P.idealOfDefinition ^ j, t • m ∈ K := by
@@ -152,9 +158,9 @@ private theorem exists_pow_smul_mem (P : PairOfDefinition A) (K : Submodule P.ri
     · rw [add_smul]
       exact K.add_mem ha hb
 
-/-- **A ring of definition absorbs finitely generated submodules of the span.** If `L` is a
-finitely generated `A₀`-submodule lying in the `A`-span of an `A₀`-submodule `K`, then
-`Iʲ • L ≤ K` for some `j`. -/
+/-- *A ring of definition absorbs finitely generated submodules of the span.* If {lean}`L` is a
+finitely generated $`A_0`-submodule lying in the {lean}`A`-span of an $`A_0`-submodule {lean}`K`,
+then $`I^j \cdot L \le K` for some $`j`. -/
 theorem exists_pow_smul_le (P : PairOfDefinition A) (K : Submodule P.ringOfDefinition M)
     {L : Submodule P.ringOfDefinition M} (hL : L.FG)
     (hLK : (L : Set M) ⊆ Submodule.span A (K : Set M)) :
@@ -179,8 +185,8 @@ open Pointwise
 
 variable {A : Type*} [CommRing A] [TopologicalSpace A] [IsTopologicalRing A]
 
-/-- **A finite module over a Tate ring is spanned by finitely many elements of any neighbourhood
-of zero**, for any topology making scalar multiplication continuous: scaling a finite generating
+/-- *A finite module over a Tate ring is spanned by finitely many elements of any neighbourhood
+of zero*, for any topology making scalar multiplication continuous: scaling a finite generating
 family by a high power of a pseudouniformiser moves it into the neighbourhood without changing
 its span. -/
 theorem exists_span_range_eq_top_of_mem_nhds_zero [IsTateRing A] {M : Type*} [AddCommGroup M]

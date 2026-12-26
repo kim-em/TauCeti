@@ -6,35 +6,40 @@ Authors: The Tau Ceti contributors
 module
 
 public import TauCeti.RingTheory.HahnSeries.Derivation
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Primitives of Hahn series with rational exponents
 
-Over a `ℚ`-algebra `R`, termwise integration `t ^ q ↦ t ^ (q + 1) / (q + 1)` is an `R`-linear
-operator `TauCeti.ratHahnSeriesPrimitive R` on `HahnSeries ℚ R`. The coefficient of `t ^ (-1)` has
-no primitive, since `t ^ 0` has derivative zero; the operator discards it, and its value has
-constant coefficient zero. Consequently it is a right inverse of the derivative
-`TauCeti.ratHahnSeriesDerivation R` exactly on the residue-zero series, and the image of the
-derivative is the set of series whose coefficient of `t ^ (-1)` vanishes. This is the
-rational-exponent analogue of `TauCeti.laurentSeriesPrimitive`.
+Over a $`\mathbb{Q}`-algebra $`R`, termwise integration $`t^q \mapsto t^{q + 1} / (q + 1)` is an
+$`R`-linear operator {forward}`TauCeti.ratHahnSeriesPrimitive` applied to $`R` on
+$`\operatorname{HahnSeries}(\mathbb{Q}, R)`. The coefficient of $`t^{-1}` has no primitive, since
+$`t^0` has derivative zero; the operator discards it, and its value has constant coefficient zero.
+Consequently it is a right inverse of the derivative {name}`TauCeti.ratHahnSeriesDerivation` applied
+to $`R` exactly on the residue-zero series, and the image of the derivative is the set of series
+whose coefficient of $`t^{-1}` vanishes. This is the rational-exponent analogue of
+{name (scope := "TauCeti.RingTheory.LaurentSeries.Primitive")}`TauCeti.laurentSeriesPrimitive`.
 
 Integration shifts every exponent by one, so it does not change the denominators of exponents;
 this is what lets it restrict to the Puiseux field.
 
 ## Main definitions
 
-* `TauCeti.ratHahnSeriesPrimitive R`: termwise integration with constant coefficient zero.
+* {forward}`TauCeti.ratHahnSeriesPrimitive` applied to $`R`: termwise integration with constant
+  coefficient zero.
 
 ## Main results
 
-* `TauCeti.ratHahnSeriesDerivation_ratHahnSeriesPrimitive`: differentiating the primitive
+* {forward}`TauCeti.ratHahnSeriesDerivation_ratHahnSeriesPrimitive`: differentiating the primitive
   removes exactly the residue term.
-* `TauCeti.ratHahnSeriesPrimitive_ratHahnSeriesDerivation`: integrating a derivative removes
-  exactly the constant term.
-* `TauCeti.mem_range_ratHahnSeriesDerivation_iff`: the derivatives are exactly the series with
-  coefficient of `t ^ (-1)` zero.
-* `TauCeti.ratHahnSeriesDerivation_eq_iff_eq_ratHahnSeriesPrimitive_add_single`: the primitives
-  of a residue-zero series differ from the normalized one by a constant.
+* {forward}`TauCeti.ratHahnSeriesPrimitive_ratHahnSeriesDerivation`: integrating a derivative
+  removes exactly the constant term.
+* {forward}`TauCeti.mem_range_ratHahnSeriesDerivation_iff`: the derivatives are exactly the series
+  with coefficient of $`t^{-1}` zero.
+* {forward}`TauCeti.ratHahnSeriesDerivation_eq_iff_eq_ratHahnSeriesPrimitive_add_single`: the
+  primitives of a residue-zero series differ from the normalized one by a constant.
 -/
 
 public section
@@ -45,9 +50,9 @@ namespace TauCeti
 
 variable (R : Type*) [CommRing R] [Algebra ℚ R]
 
-/-- **Termwise integration** of Hahn series with rational exponents: the coefficient of `t ^ q` is
-`q⁻¹` times the coefficient of `t ^ (q - 1)`. For `q = 0` this is zero, so the residue term
-`t ^ (-1)` is discarded and the constant coefficient of the result is zero. -/
+/-- *Termwise integration* of Hahn series with rational exponents: the coefficient of $`t^q` is
+$`q^{-1}` times the coefficient of $`t^{q - 1}`. For $`q = 0` this is zero, so the residue term
+$`t^{-1}` is discarded and the constant coefficient of the result is zero. -/
 noncomputable def ratHahnSeriesPrimitive : HahnSeries ℚ R →ₗ[R] HahnSeries ℚ R where
   toFun x :=
     { coeff q := q⁻¹ • x.coeff (q - 1)
@@ -63,8 +68,8 @@ noncomputable def ratHahnSeriesPrimitive : HahnSeries ℚ R →ₗ[R] HahnSeries
 
 variable {R}
 
-/-- The coefficient of `t ^ q` in the primitive of `x` is `q⁻¹` times the coefficient of
-`t ^ (q - 1)` in `x`. -/
+/-- The coefficient of $`t^q` in the primitive of {lean}`x` is $`q^{-1}` times the coefficient of
+$`t^{q - 1}` in {lean}`x`. -/
 @[simp]
 theorem coeff_ratHahnSeriesPrimitive (x : HahnSeries ℚ R) (q : ℚ) :
     (ratHahnSeriesPrimitive R x).coeff q = q⁻¹ • x.coeff (q - 1) :=
@@ -75,8 +80,8 @@ theorem support_ratHahnSeriesPrimitive_subset (x : HahnSeries ℚ R) :
     (ratHahnSeriesPrimitive R x).support ⊆ (· + 1) '' x.support := fun q hq ↦
   ⟨q - 1, right_ne_zero_of_smul hq, sub_add_cancel q 1⟩
 
-/-- Integration of a monomial: `r t ^ q` integrates to `(q + 1)⁻¹ r t ^ (q + 1)`, which is zero for
-`q = -1`. -/
+/-- Integration of a monomial: $`r t^q` integrates to $`(q + 1)^{-1} r t^{q + 1}`, which is zero for
+$`q = -1`. -/
 @[simp]
 theorem ratHahnSeriesPrimitive_single (q : ℚ) (r : R) :
     ratHahnSeriesPrimitive R (single q r) = single (q + 1) ((q + 1)⁻¹ • r) := by
@@ -114,8 +119,8 @@ theorem ratHahnSeriesDerivation_ratHahnSeriesPrimitive_of_coeff_neg_one_eq_zero
     ratHahnSeriesDerivation R (ratHahnSeriesPrimitive R x) = x := by
   rw [ratHahnSeriesDerivation_ratHahnSeriesPrimitive, hx, single_eq_zero, sub_zero]
 
-/-- **Primitive criterion**: a Hahn series with rational exponents is a derivative exactly when its
-coefficient of `t ^ (-1)` vanishes. -/
+/-- *Primitive criterion*: a Hahn series with rational exponents is a derivative exactly when its
+coefficient of $`t^{-1}` vanishes. -/
 theorem mem_range_ratHahnSeriesDerivation_iff {x : HahnSeries ℚ R} :
     x ∈ Set.range (ratHahnSeriesDerivation R) ↔ x.coeff (-1) = 0 := by
   refine ⟨?_, fun hx ↦ ⟨_, ratHahnSeriesDerivation_ratHahnSeriesPrimitive_of_coeff_neg_one_eq_zero

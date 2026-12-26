@@ -14,17 +14,22 @@ import Mathlib.LinearAlgebra.TensorProduct.RightExactness
 import TauCeti.Topology.Algebra.Nonarchimedean.Completion.Surjective
 import TauCeti.Topology.Algebra.Nonarchimedean.Pi
 import TauCeti.Topology.UniformSpace.AbstractCompletion
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Completion of a finite module over a Huber ring is base change to the completed ring
 
-Let `A` be a Huber ring with a pair of definition `(A₀, I)` such that `A₀` is noetherian, `Â` its
-completion and `M` a finitely generated `A`-module with its natural topology. The canonical map
-`Â ⊗[A] M → M̂` (`UniformSpace.Completion.ofTensorProduct`) is bijective, and it is a homeomorphism
-when `Â ⊗[A] M` carries its natural `Â`-module topology
-(Huber, *A generalization of formal schemes and rigid analytic varieties*, Lemma 2.3(iii)).
-Neither `A` nor `M` is assumed complete or Hausdorff: for `A = ℤ` with the `p`-adic topology and
-`M = ℤ ⧸ ℓ` with `ℓ ≠ p` prime, `M` is indiscrete and both sides vanish.
+Let $`A` be a Huber ring with a pair of definition $`(A_0, I)` such that $`A_0` is noetherian,
+{forward_lean}`Â` its completion and $`M` a finitely generated $`A`-module with its natural
+topology. The canonical map $`\hat{A} \otimes_A M \to \hat{M}`
+({name}`UniformSpace.Completion.ofTensorProduct`) is bijective, and it is a homeomorphism when
+$`\hat{A} \otimes_A M` carries its natural {forward_lean}`Â`-module topology (Huber, _A
+generalization of formal schemes and rigid analytic varieties_, Lemma 2.3(iii)). Neither $`A` nor
+$`M` is assumed complete or Hausdorff: for $`A = \mathbb{Z}` with the $`p`-adic topology and
+$`M = \mathbb{Z} / \mathcal{l}` with $`\mathcal{l} \ne p` prime, $`M` is indiscrete and both sides
+vanish.
 
 This is the identification of the completed Čech complexes of finite modules with the Čech
 complexes of their base changes, used in Huber's sheafiness theorem for rings with a noetherian
@@ -32,26 +37,29 @@ ring of definition.
 
 ## Implementation notes
 
-Choose a surjection `q : Aⁿ → M` with kernel `K`. Identifying the completion of `Aⁿ` with `Âⁿ`
-(`AbstractCompletion.pi`), completion of the open surjection `q` is an open surjection
-`ψ : Âⁿ → M̂` whose kernel is the closure of the image of `K`
-(`AddMonoidHom.surjective_completion`, `AddMonoidHom.ker_completion`). On the other side,
-`Âⁿ → Â ⊗[A] M` is surjective and kills the `Â`-submodule spanned by `K`. The ring of definition
-of `Â` is noetherian (`TauCeti.Huber.PairOfDefinition.isNoetherianRing_completion`) and `Â` is
-complete, so every `Â`-submodule of `Âⁿ` is closed
-(`TauCeti.Huber.PairOfDefinition.isClosed_of_isNoetherianRing`); in particular the closure of
-the image of `K` lies in its `Â`-span, which gives injectivity.
+Choose a surjection $`q : A^n \to M` with kernel $`K`. Identifying the completion of $`A^n` with
+$`\hat{A}^n` ({name}`AbstractCompletion.pi`), completion of the open surjection $`q` is an open
+surjection $`\psi : \hat{A}^n \to \hat{M}` whose kernel is the closure of the image of $`K`
+({name}`AddMonoidHom.surjective_completion`, {name}`AddMonoidHom.ker_completion`). On the other
+side, $`\hat{A}^n \to \hat{A} \otimes_A M` is surjective and kills the {forward_lean}`Â`-submodule
+spanned by $`K`. The ring of definition of {forward_lean}`Â` is noetherian
+({name}`TauCeti.Huber.PairOfDefinition.isNoetherianRing_completion`) and {forward_lean}`Â` is
+complete, so every {forward_lean}`Â`-submodule of $`\hat{A}^n` is closed
+({name}`TauCeti.Huber.PairOfDefinition.isClosed_of_isNoetherianRing`); in particular the closure of
+the image of $`K` lies in its {forward_lean}`Â`-span, which gives injectivity.
 
 ## Main results
 
-* `TauCeti.Huber.PairOfDefinition.ofTensorProduct_bijective`: `Â ⊗[A] M → M̂` is bijective.
-* `TauCeti.Huber.PairOfDefinition.isHomeomorph_ofTensorProduct`: it is a homeomorphism for the
-  natural `Â`-module topology on `Â ⊗[A] M`.
-* `TauCeti.Huber.PairOfDefinition.ofTensorProductEquiv`: the resulting `A`-linear equivalence.
+* {forward}`TauCeti.Huber.PairOfDefinition.ofTensorProduct_bijective`:
+  $`\hat{A} \otimes_A M \to \hat{M}` is bijective.
+* {forward}`TauCeti.Huber.PairOfDefinition.isHomeomorph_ofTensorProduct`: it is a homeomorphism for
+  the natural {forward_lean}`Â`-module topology on $`\hat{A} \otimes_A M`.
+* {forward}`TauCeti.Huber.PairOfDefinition.ofTensorProductEquiv`: the resulting $`A`-linear
+  equivalence.
 
 ## References
 
-* R. Huber, *A generalization of formal schemes and rigid analytic varieties*, Math. Z. 217
+* R. Huber, _A generalization of formal schemes and rigid analytic varieties_, Math. Z. 217
   (1994), §2, Lemma 2.3(iii) and its proof.
 -/
 
@@ -66,12 +74,13 @@ variable {A : Type*} [CommRing A] [UniformSpace A] [IsUniformAddGroup A] [IsTopo
 
 section Presentation
 
-/-! ### A presentation `q : Aⁿ → M` and the two maps out of `Âⁿ` -/
+/-! ### A presentation $`q : A^n \to M` and the two maps out of $`\hat{A}^n` -/
 
 variable {n : ℕ} (q : (Fin n → A) →ₗ[A] M)
 
-/-- The map `Âⁿ → Â ⊗[A] M`, `x ↦ ∑ xᵢ ⊗ q(eᵢ)`, induced by a presentation `q : Aⁿ → M`: the base
-change of `q` along `A → Â`, read through `Â ⊗[A] Aⁿ ≃ Âⁿ`. -/
+/-- The map $`\hat{A}^n \to \hat{A} \otimes_A M`, $`x \mapsto \sum_i x_i \otimes q(e_i)`, induced by
+a presentation $`q : A^n \to M`: the base change of {lean}`q` along {forward_lean}`A → Â`, read
+through $`\hat{A} \otimes_A A^n \simeq \hat{A}^n`. -/
 private noncomputable def tensorOfPresentation :
     (Fin n → Completion A) →ₗ[Completion A] Completion A ⊗[A] M :=
   q.baseChange (Completion A) ∘ₗ
@@ -82,7 +91,7 @@ private theorem tensorOfPresentation_apply (x : Fin n → Completion A) :
   conv_lhs => rw [← Finset.univ_sum_single x]
   simp [tensorOfPresentation]
 
-/-- `tensorOfPresentation q` sends the image of `v ∈ Aⁿ` to `1 ⊗ q v`. -/
+/-- {lean}`tensorOfPresentation q` sends the image of $`v \in A^n` to $`1 \otimes q v`. -/
 private theorem tensorOfPresentation_coe (v : Fin n → A) :
     tensorOfPresentation q (fun i ↦ (v i : Completion A)) = 1 ⊗ₜ q v := by
   have : (piScalarRight A (Completion A) (Completion A) (Fin n)).symm
@@ -109,8 +118,9 @@ private theorem continuous_ofTensorProduct_comp_tensorOfPresentation :
   exact continuous_finsetSum _ fun i _ ↦
     (Completion.continuous_ofTensorProduct_tmul _).comp (continuous_apply i)
 
-/-- Up to `Completion (Fin n → A) ≃ Fin n → Â`, the composite `Âⁿ → Â ⊗[A] M → M̂` is the
-completion of `q`. -/
+/-- Up to
+$`\operatorname{Completion}(\operatorname{Fin} n \to A) \simeq (\operatorname{Fin} n \to \hat{A})`,
+the composite $`\hat{A}^n \to \hat{A} \otimes_A M \to \hat{M}` is the completion of {lean}`q`. -/
 private theorem ofTensorProduct_comp_tensorOfPresentation_comp_piEquiv :
     Completion.ofTensorProduct A M ∘ tensorOfPresentation q ∘ Completion.piEquiv (fun _ ↦ A) =
       q.toAddMonoidHom.completion (IsModuleTopology.continuous_of_linearMap q) := by
@@ -121,8 +131,10 @@ private theorem ofTensorProduct_comp_tensorOfPresentation_comp_piEquiv :
   rw [Function.comp_apply, Function.comp_apply, Completion.piEquiv_coe, tensorOfPresentation_coe,
     ← Completion.coe_one, Completion.ofTensorProduct_coe_tmul, one_smul]
 
-/-- The composite `Âⁿ → Â ⊗[A] M → M̂` is the completion of `q`, read through
-`Completion (Fin n → A) ≃ Fin n → Â`. -/
+/-- The composite $`\hat{A}^n \to \hat{A} \otimes_A M \to \hat{M}` is the completion of {lean}`q`,
+read through
+$`\operatorname{Completion}(\operatorname{Fin} n \to A) \simeq (\operatorname{Fin} n \to \hat{A})`.
+-/
 private theorem ofTensorProduct_comp_tensorOfPresentation :
     Completion.ofTensorProduct A M ∘ tensorOfPresentation q =
       q.toAddMonoidHom.completion (IsModuleTopology.continuous_of_linearMap q) ∘
@@ -133,8 +145,9 @@ private theorem ofTensorProduct_comp_tensorOfPresentation :
 
 variable [IsHuberRing A] {q}
 
-/-- For a surjective presentation `q`, the composite `Âⁿ → Â ⊗[A] M → M̂` is an open quotient
-map: completion keeps the open surjection `q` an open surjection. -/
+/-- For a surjective presentation {lean}`q`, the composite
+$`\hat{A}^n \to \hat{A} \otimes_A M \to \hat{M}` is an open quotient map: completion keeps the open
+surjection {lean}`q` an open surjection. -/
 private theorem isOpenQuotientMap_ofTensorProduct_comp_tensorOfPresentation
     (hq : Function.Surjective q) :
     IsOpenQuotientMap (Completion.ofTensorProduct A M ∘ tensorOfPresentation q) := by
@@ -147,7 +160,7 @@ private theorem isOpenQuotientMap_ofTensorProduct_comp_tensorOfPresentation
     (q.toAddMonoidHom.isOpenMap_completion hqc hqo).comp
       (Completion.piEquiv _).symm.toHomeomorph.isOpenMap⟩
 
-/-- The kernel of `Âⁿ → M̂` lies in the closure of the image of `ker q`. -/
+/-- The kernel of $`\hat{A}^n \to \hat{M}` lies in the closure of the image of $`\ker q`. -/
 private theorem mem_closure_of_ofTensorProduct_tensorOfPresentation_eq_zero
     (hq : Function.Surjective q) {x : Fin n → Completion A}
     (hx : Completion.ofTensorProduct A M (tensorOfPresentation q x) = 0) :
@@ -164,9 +177,10 @@ private theorem mem_closure_of_ofTensorProduct_tensorOfPresentation_eq_zero
   ext y
   simp [e]
 
-/-- `Φ = tensorOfPresentation q` vanishes on the kernel of `Âⁿ → M̂`: that kernel lies in the
-closure of the image `S` of `ker q`, hence in the `Â`-span of `S`, which is closed because the
-ring of definition of `Â` is noetherian, and `Φ` kills `S`. -/
+/-- $`\Phi = \operatorname{tensorOfPresentation}(q)` vanishes on the kernel of
+$`\hat{A}^n \to \hat{M}`: that kernel lies in the closure of the image $`S` of $`\ker q`, hence in
+the {forward_lean}`Â`-span of $`S`, which is closed because the ring of definition of
+{forward_lean}`Â` is noetherian, and $`\Phi` kills $`S`. -/
 private theorem tensorOfPresentation_eq_zero (P : PairOfDefinition A)
     [IsNoetherianRing P.ringOfDefinition] (hq : Function.Surjective q) {x : Fin n → Completion A}
     (hx : Completion.ofTensorProduct A M (tensorOfPresentation q x) = 0) :
@@ -183,9 +197,10 @@ end Presentation
 variable [Module.Finite A M] [UniformSpace M] [IsUniformAddGroup M] [IsModuleTopology A M]
   [UniformContinuousConstSMul A M]
 
-/-- **Completion of a finite module is base change to the completed ring** (Huber, Lemma
-2.3(iii)). If `A` is a Huber ring with a noetherian ring of definition and `M` is a finitely
-generated `A`-module with its natural topology, the canonical map `Â ⊗[A] M → M̂` is bijective. -/
+/-- *Completion of a finite module is base change to the completed ring* (Huber, Lemma 2.3(iii)). If
+{lean}`A` is a Huber ring with a noetherian ring of definition and {lean}`M` is a finitely generated
+{lean}`A`-module with its natural topology, the canonical map $`\hat{A} \otimes_A M \to \hat{M}` is
+bijective. -/
 theorem ofTensorProduct_bijective (P : PairOfDefinition A)
     [IsNoetherianRing P.ringOfDefinition] :
     Function.Bijective (Completion.ofTensorProduct A M) := by
@@ -196,9 +211,10 @@ theorem ofTensorProduct_bijective (P : PairOfDefinition A)
   obtain ⟨x, rfl⟩ := tensorOfPresentation_surjective q hq t
   exact tensorOfPresentation_eq_zero P hq ht
 
-/-- **The comparison `Â ⊗[A] M → M̂` is a homeomorphism** for the natural `Â`-module topology on
-`Â ⊗[A] M`, if `A` is a Huber ring with a noetherian ring of definition and `M` is a finitely
-generated `A`-module with its natural topology (Huber, Lemma 2.3(iii)). -/
+/-- *The comparison $`\hat{A} \otimes_A M \to \hat{M}` is a homeomorphism* for the natural
+{forward_lean}`Â`-module topology on $`\hat{A} \otimes_A M`, if {lean}`A` is a Huber ring with a
+noetherian ring of definition and {lean}`M` is a finitely generated {lean}`A`-module with its
+natural topology (Huber, Lemma 2.3(iii)). -/
 theorem isHomeomorph_ofTensorProduct (P : PairOfDefinition A)
     [IsNoetherianRing P.ringOfDefinition] [TopologicalSpace (Completion A ⊗[A] M)]
     [IsModuleTopology (Completion A) (Completion A ⊗[A] M)] :
@@ -213,21 +229,23 @@ theorem isHomeomorph_ofTensorProduct (P : PairOfDefinition A)
   rw [← Set.image_preimage_eq U hΦ.surjective, Set.image_image]
   exact hψ.isOpenMap _ (hU.preimage hΦ.continuous)
 
-/-- The `A`-linear equivalence `Â ⊗[A] M ≃ M̂` given by the canonical map, for a finitely
-generated module `M` over a Huber ring with a noetherian ring of definition. -/
+/-- The {lean}`A`-linear equivalence $`\hat{A} \otimes_A M \simeq \hat{M}` given by the canonical
+map, for a finitely generated module {lean}`M` over a Huber ring with a noetherian ring of
+definition. -/
 noncomputable def ofTensorProductEquiv (P : PairOfDefinition A)
     [IsNoetherianRing P.ringOfDefinition] :
     Completion A ⊗[A] M ≃ₗ[A] Completion M :=
   LinearEquiv.ofBijective _ P.ofTensorProduct_bijective
 
-/-- The equivalence `ofTensorProductEquiv` is the canonical map. -/
+/-- The equivalence {name}`ofTensorProductEquiv` is the canonical map. -/
 @[simp]
 theorem ofTensorProductEquiv_apply (P : PairOfDefinition A)
     [IsNoetherianRing P.ringOfDefinition] (t : Completion A ⊗[A] M) :
     P.ofTensorProductEquiv t = Completion.ofTensorProduct A M t :=
   (rfl)
 
-/-- The inverse of `ofTensorProductEquiv` sends the image of `m : M` in `M̂` to `1 ⊗ m`. -/
+/-- The inverse of {name}`ofTensorProductEquiv` sends the image of $`m : M` in $`\hat{M}` to
+$`1 \otimes m`. -/
 @[simp]
 theorem ofTensorProductEquiv_symm_coe (P : PairOfDefinition A)
     [IsNoetherianRing P.ringOfDefinition] (m : M) :

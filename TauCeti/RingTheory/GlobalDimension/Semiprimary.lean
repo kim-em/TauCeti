@@ -8,34 +8,40 @@ module
 public import Mathlib.RingTheory.HopkinsLevitzki
 public import TauCeti.Algebra.Category.ModuleCat.Quotient
 public import TauCeti.RingTheory.GlobalDimension
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # The global dimension of a semiprimary ring
 
-A ring `A` is semiprimary when its Jacobson radical `J` is nilpotent and `A ⧸ J` is a semisimple
+A ring $`A` is semiprimary when its Jacobson radical $`J` is nilpotent and $`A / J` is a semisimple
 ring; Artinian rings, and in particular Artin algebras, are semiprimary. Auslander's theorem says
-that the global dimension of such a ring is the projective dimension of the single module `A ⧸ J`.
+that the global dimension of such a ring is the projective dimension of the single module $`A / J`.
 The ring need not be Noetherian, and no finiteness is asked of the modules.
 
-There are two steps. A module annihilated by a two-sided ideal `I` with `A ⧸ I` semisimple has
-projective dimension at most that of `A ⧸ I` (`Module.IsTorsionBySet.hasProjectiveDimensionLT`).
-Every module `M` over a semiprimary ring has the finite filtration `M ⊇ J • M ⊇ J² • M ⊇ ⋯ ⊇ 0`
-whose layers are annihilated by `J` (`IsSemiprimaryRing.induction`), and projective dimension
-bounds pass through extensions.
+There are two steps. A module annihilated by a two-sided ideal $`I` with $`A / I` semisimple has
+projective dimension at most that of $`A / I`
+({name}`Module.IsTorsionBySet.hasProjectiveDimensionLT`). Every module $`M` over a semiprimary ring
+has the finite filtration
+$`M \supseteq J \cdot M \supseteq J^2 \cdot M \supseteq \cdots \supseteq 0` whose layers are
+annihilated by $`J` ({name}`IsSemiprimaryRing.induction`), and projective dimension bounds pass
+through extensions.
 
-The quotient `A ⧸ J` lives in the universe of `A`; for modules in another universe `v` it is
-replaced by `Shrink.{v} (A ⧸ J)`, as in `TauCeti.globalDimension_le_tfae`.
+The quotient $`A / J` lives in the universe of $`A`; for modules in another universe $`v` it is
+replaced by {name}`Shrink` of $`A / J` in universe $`v`, as in
+{name}`TauCeti.globalDimension_le_tfae`.
 
 ## Main results
 
-* `ModuleCat.hasProjectiveDimensionLT_of_isSemiprimaryRing`: over a semiprimary ring, every module
-  has projective dimension at most that of `A ⧸ J`.
-* `TauCeti.globalDimension_eq_projectiveDimension_quotient_jacobson`: **Auslander's theorem**, the
-  global dimension of a semiprimary ring is the projective dimension of `A ⧸ J`.
+* {forward}`ModuleCat.hasProjectiveDimensionLT_of_isSemiprimaryRing`: over a semiprimary ring, every
+  module has projective dimension at most that of $`A / J`.
+* {forward}`TauCeti.globalDimension_eq_projectiveDimension_quotient_jacobson`: *Auslander's
+  theorem*, the global dimension of a semiprimary ring is the projective dimension of $`A / J`.
 
 ## References
 
-* M. Auslander, *On the dimension of modules and algebras III. Global dimension*, Nagoya Math.
+* M. Auslander, _On the dimension of modules and algebras III. Global dimension_, Nagoya Math.
   J. 9 (1955), 67–77, Corollary 9 and Corollary 11 (b), p. 73.
 -/
 
@@ -47,9 +53,10 @@ open CategoryTheory
 
 variable {A : Type u} [Ring A] [Small.{v} A]
 
-/-- Over a semiprimary ring `A`, with Jacobson radical `J`, every module has projective dimension
-`< n` as soon as `A ⧸ J` does. The layers of the filtration `M ⊇ J • M ⊇ J² • M ⊇ ⋯ ⊇ 0` are
-annihilated by `J`, and projective dimension bounds pass through extensions. -/
+/-- Over a semiprimary ring {lean}`A`, with Jacobson radical $`J`, every module has projective
+dimension $`< n` as soon as $`A / J` does. The layers of the filtration
+$`M \supseteq J \cdot M \supseteq J^2 \cdot M \supseteq \cdots \supseteq 0` are annihilated by $`J`,
+and projective dimension bounds pass through extensions. -/
 theorem ModuleCat.hasProjectiveDimensionLT_of_isSemiprimaryRing [IsSemiprimaryRing A]
     (M : ModuleCat.{v} A) (n : ℕ)
     [HasProjectiveDimensionLT (ModuleCat.of A (Shrink.{v} (A ⧸ Ring.jacobson A))) n] :
@@ -64,10 +71,10 @@ theorem ModuleCat.hasProjectiveDimensionLT_of_isSemiprimaryRing [IsSemiprimaryRi
 
 namespace TauCeti
 
-/-- **Auslander's theorem.** The global dimension of a semiprimary ring `A`, for instance an
-Artinian ring, is the projective dimension of `A ⧸ J`, where `J` is the Jacobson radical. Both
-sides are `⊥` for the zero ring. Auslander, *On the dimension of modules and algebras III*,
-Corollary 11 (b). -/
+/-- *Auslander's theorem.* The global dimension of a semiprimary ring {lean}`A`, for instance an
+Artinian ring, is the projective dimension of $`A / J`, where $`J` is the Jacobson radical. Both
+sides are {lean}`(⊥ : WithBot ℕ∞)` for the zero ring. Auslander, _On the dimension of modules and
+algebras III_, Corollary 11 (b). -/
 theorem globalDimension_eq_projectiveDimension_quotient_jacobson [IsSemiprimaryRing A] :
     globalDimension.{v} A =
       projectiveDimension (ModuleCat.of A (Shrink.{v} (A ⧸ Ring.jacobson A))) :=

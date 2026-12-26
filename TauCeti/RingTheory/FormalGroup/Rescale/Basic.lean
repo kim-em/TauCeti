@@ -17,69 +17,75 @@ public import TauCeti.RingTheory.MvPowerSeries.Rescale
 import TauCeti.RingTheory.FormalGroup.NSMul.BaseChange
 import TauCeti.RingTheory.MvPolynomial.WeightedHomogeneous
 import TauCeti.RingTheory.MvPowerSeries.Substitution
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Rescaling a formal group law
 
-Let `F(X, Y) = ∑_d a_d X^(d 0) Y^(d 1)` be a one-dimensional formal group law over a commutative
-ring `R` and let `s ∈ R`. Multiplying the coefficient of every monomial of total degree `n ≥ 1` by
-`s ^ (n - 1)` gives the series
+Let $`F(X, Y) = \sum_d a_d X^{d 0} Y^{d 1}` be a one-dimensional formal group law over a commutative
+ring $`R` and let $`s \in R`. Multiplying the coefficient of every monomial of total degree
+$`n \ge 1` by $`s^{n - 1}` gives the series
 
-  `F^s(X, Y) = X + Y + ∑_{i, j ≥ 1} s ^ (i + j - 1) aᵢⱼ Xⁱ Yʲ`,
+  $`F^s(X, Y) = X + Y + \sum_{i, j \ge 1} s^{i + j - 1} a_{ij} X^i Y^j`,
 
-which satisfies `s • F^s(X, Y) = F(s X, s Y)`; when `s` is a nonzerodivisor, this identity
-characterises `F^s`. When `s` is a unit, `F^s(X, Y) = s⁻¹ F(s X, s Y)`
-is the transport of `F` along the homothety `X ↦ s⁻¹ X` (`FormalGroup.homothety_smul`), and
-rescaling by `s` commutes with every change of coordinates up to conjugating the coordinate by that
-homothety (`FormalGroup.rescale_smul`). For every `s`, unit or not, `F^s`
-is again a formal group law, `FormalGroup.rescale F s`, and it is commutative when `F` is.
+which satisfies $`s \cdot F^s(X, Y) = F(s X, s Y)`; when $`s` is a nonzerodivisor, this identity
+characterises $`F^s`. When $`s` is a unit, $`F^s(X, Y) = s^{-1} F(s X, s Y)` is the transport of
+$`F` along the homothety $`X \mapsto s^{-1} X` ({forward}`FormalGroup.homothety_smul`), and
+rescaling by $`s` commutes with every change of coordinates up to conjugating the coordinate by that
+homothety ({forward}`FormalGroup.rescale_smul`). For every $`s`, unit or not, $`F^s` is again a
+formal group law, {name}`FormalGroup.rescale` applied to $`F` and $`s`,
+and it is commutative when $`F` is.
 
-This is the action of the multiplicative monoid of `R` on formal group laws
-(`FormalGroup.rescale_rescale`). Applied with `s` a polynomial variable to the universal formal
-group law, it records the grading of the Lazard ring: the coefficient `aᵢⱼ` is acted on by
-`s ^ (i + j - 1)`.
+This is the action of the multiplicative monoid of $`R` on formal group laws
+({forward}`FormalGroup.rescale_rescale`). Applied with $`s` a polynomial variable to the universal
+formal group law, it records the grading of the Lazard ring: the coefficient $`a_{ij}` is acted on
+by $`s^{i + j - 1}`.
 
-When `s` is a nonzerodivisor, associativity of `F^s` follows from that of `F` by cancelling `s`
-from `s • F^s(F^s(X, Y), Z) = F(F(s X, s Y), s Z)`. The general case is the base change of the
-case of the polynomial variable `s` over `R[s]`.
+When $`s` is a nonzerodivisor, associativity of $`F^s` follows from that of $`F` by cancelling $`s`
+from $`s \cdot F^s(F^s(X, Y), Z) = F(F(s X, s Y), s Z)`. The general case is the base change of the
+case of the polynomial variable $`s` over $`R[s]`.
 
 ## Main definitions
 
-* `FormalGroup.rescale F s`: the formal group law `F^s`, with coefficients `s ^ (i + j - 1) aᵢⱼ`.
+* {forward}`FormalGroup.rescale` applied to $`F` and $`s`: the formal group law $`F^s`, with
+  coefficients $`s^{i + j - 1} a_{ij}`.
 
 ## Main results
 
-* `FormalGroup.coeff_rescale`: the coefficient of a monomial of degree `n` in `F^s` is `s ^ (n - 1)`
-  times its coefficient in `F`.
-* `FormalGroup.smul_rescale`: `s • F^s(X, Y) = F(s X, s Y)`.
-* `FormalGroup.smul_nsmulSeries_rescale`: `s • [k]_(F^s)(X) = [k]_F(s X)`.
-* `FormalGroup.map_rescale`: rescaling commutes with base change.
-* `FormalGroup.rescale_one` and `FormalGroup.rescale_rescale`: rescaling is an action of the
-  multiplicative monoid of `R`.
-* `FormalGroup.rescale_𝔾ₘ_toPowerSeries`: rescaling `X + Y + XY` by `s` gives `X + Y + s X Y`.
-* `FormalGroup.invariantDifferential_rescale`: the invariant differential of `F^s` is `P(s T) dT`
-  when that of `F` is `P(T) dT`.
-* `FormalGroup.homothety_smul`: transporting `F` along the homothety `X ↦ u X` by a unit `u` is
-  rescaling by `u⁻¹`.
-* `FormalGroup.rescale_smul`: rescaling by a unit commutes with changes of coordinates, up to
-  conjugating the coordinate by a homothety.
-* `FormalGroup.rescale_ofStrictCoeffs_smul_𝔾ₐ`: rescaling by a unit `u` the additive law
-  transported along `X + ∑ bᵢ X^(i + 1)` multiplies each `bᵢ` by `uⁱ`.
-* `FormalGroup.isWeightedHomogeneous_coeff_ofStrictCoeffs_X_smul_𝔾ₐ`: the coefficient of
-  `X^(d 0) Y^(d 1)` in the additive law transported along `X + ∑ bᵢ X^(i + 1)`, with indeterminate
-  `bᵢ` of weight `i`, is weighted homogeneous of degree `d 0 + d 1 - 1`.
-* `FormalGroup.subst_rescale_toPowerSeries_of_smul_eq_rescale`: if `g` is additive along `F` and
-  `s • gₛ = g(s X)` for a nonzerodivisor `s`, then `gₛ` is additive along `F^s`.
-* `FormalGroup.map_toPolynomial_eq_rescale_iff`: over a ring graded by `ℕ`, `F` has its
-  coefficient of `Xⁱ Yʲ` in degree `w * (i + j - 1)` exactly when its base change along
-  `a ↦ ∑ₙ aₙ Tⁿ` is its rescaling by `T ^ w`.
-* `FormalGroup.coeff_nsmulSeries_mem`: for such a graded `F`, the coefficient of `X^m` in `[k]_F`
-  has degree `w * (m - 1)`.
+* {forward}`FormalGroup.coeff_rescale`: the coefficient of a monomial of degree $`n` in $`F^s` is
+  $`s^{n - 1}` times its coefficient in $`F`.
+* {forward}`FormalGroup.smul_rescale`: $`s \cdot F^s(X, Y) = F(s X, s Y)`.
+* {forward}`FormalGroup.smul_nsmulSeries_rescale`: $`s \cdot [k]_{F^s}(X) = [k]_F(s X)`.
+* {forward}`FormalGroup.map_rescale`: rescaling commutes with base change.
+* {forward}`FormalGroup.rescale_one` and {forward}`FormalGroup.rescale_rescale`: rescaling is an
+  action of the multiplicative monoid of $`R`.
+* {forward}`FormalGroup.rescale_𝔾ₘ_toPowerSeries`: rescaling $`X + Y + XY` by $`s` gives
+  $`X + Y + s X Y`.
+* {forward}`FormalGroup.invariantDifferential_rescale`: the invariant differential of $`F^s` is
+  $`P(s T) \, dT` when that of $`F` is $`P(T) \, dT`.
+* {forward}`FormalGroup.homothety_smul`: transporting $`F` along the homothety $`X \mapsto u X` by a
+  unit $`u` is rescaling by $`u^{-1}`.
+* {forward}`FormalGroup.rescale_smul`: rescaling by a unit commutes with changes of coordinates, up
+  to conjugating the coordinate by a homothety.
+* {forward}`FormalGroup.rescale_ofStrictCoeffs_smul_𝔾ₐ`: rescaling by a unit $`u` the additive law
+  transported along $`X + \sum b_i X^{i + 1}` multiplies each $`b_i` by $`u^i`.
+* {forward}`FormalGroup.isWeightedHomogeneous_coeff_ofStrictCoeffs_X_smul_𝔾ₐ`: the coefficient of
+  $`X^{d 0} Y^{d 1}` in the additive law transported along $`X + \sum b_i X^{i + 1}`, with
+  indeterminate $`b_i` of weight $`i`, is weighted homogeneous of degree $`d(0) + d(1) - 1`.
+* {forward}`FormalGroup.subst_rescale_toPowerSeries_of_smul_eq_rescale`: if $`g` is additive along
+  $`F` and $`s \cdot g_s = g(s X)` for a nonzerodivisor $`s`, then $`g_s` is additive along $`F^s`.
+* {forward}`FormalGroup.map_toPolynomial_eq_rescale_iff`: over a ring graded by $`\mathbb{N}`, $`F`
+  has its coefficient of $`X^i Y^j` in degree $`w \cdot (i + j - 1)` exactly when its base change
+  along $`a \mapsto \sum_n a_n T^n` is its rescaling by $`T^w`.
+* {forward}`FormalGroup.coeff_nsmulSeries_mem`: for such a graded $`F`, the coefficient of $`X^m` in
+  $`[k]_F` has degree $`w \cdot (m - 1)`.
 
 ## References
 
-* M. Hazewinkel, *Formal Groups and Applications*, Chapter I, §1.
-* D. C. Ravenel, *Complex Cobordism and Stable Homotopy Groups of Spheres*, Appendix A2.1.
+* M. Hazewinkel, _Formal Groups and Applications_, Chapter I, §1.
+* D. C. Ravenel, _Complex Cobordism and Stable Homotopy Groups of Spheres_, Appendix A2.1.
 -/
 
 public section
@@ -92,7 +98,8 @@ namespace FormalGroup
 
 variable {R S : Type*} [CommRing R] [CommRing S]
 
-/-- The series `∑_d s ^ (|d| - 1) f_d X^d`, with `|d|` the total degree of the monomial `X^d`. -/
+/-- The series $`\sum_d s^{|d| - 1} f_d X^d`, with $`|d|` the total degree of the monomial $`X^d`.
+-/
 private def rescaleSeries (f : MvPowerSeries (Fin 2) R) (s : R) : MvPowerSeries (Fin 2) R :=
   fun d ↦ s ^ (d.degree - 1) * coeff d f
 
@@ -112,8 +119,8 @@ private theorem smul_rescaleSeries {f : MvPowerSeries (Fin 2) R} (hf : constantC
   · simp [coeff_rescaleSeries, Finsupp.prod, Finset.prod_pow_eq_pow_sum, ← Finsupp.degree_apply,
       ← mul_assoc, ← pow_succ', Nat.sub_add_cancel h]
 
-/-- Associativity transfers from `f` to `g` along `s • g = f(s X, s Y)` when `s` is a
-nonzerodivisor. -/
+/-- Associativity transfers from $`f` to {lean}`g` along $`s \cdot g = f(s X, s Y)` when {lean}`s`
+is a nonzerodivisor. -/
 private theorem assoc_of_smul_eq_rescale (F : FormalGroup R) {g : MvPowerSeries (Fin 2) R}
     {s : R} (hs : IsLeftRegular s) (hg : constantCoeff g = 0)
     (h : s • g = rescale (fun _ ↦ s) F.toPowerSeries) :
@@ -131,7 +138,7 @@ private theorem assoc_of_smul_eq_rescale (F : FormalGroup R) {g : MvPowerSeries 
   simp only [Matrix.smul_cons, Matrix.smul_empty]
   exact F.assoc' (hX 0) (hX 1) (hX 2)
 
-/-- The rescaling of `F` by the polynomial variable, over `R[s]`. -/
+/-- The rescaling of {lean}`F` by the polynomial variable, over $`R[s]`. -/
 private def rescaleGeneric (F : FormalGroup R) : FormalGroup (Polynomial R) where
   toPowerSeries := rescaleSeries (F.map Polynomial.C).toPowerSeries Polynomial.X
   zero_constantCoeff := constantCoeff_rescaleSeries (F.map Polynomial.C).zero_constantCoeff _
@@ -141,17 +148,18 @@ private def rescaleGeneric (F : FormalGroup R) : FormalGroup (Polynomial R) wher
     (constantCoeff_rescaleSeries (F.map Polynomial.C).zero_constantCoeff _)
     (smul_rescaleSeries (F.map Polynomial.C).zero_constantCoeff _)
 
-/-- Evaluating the generic rescaling at `s` gives the series of coefficients rescaled by `s`. -/
+/-- Evaluating the generic rescaling at {lean}`s` gives the series of coefficients rescaled by
+{lean}`s`. -/
 private theorem map_rescaleGeneric (F : FormalGroup R) (s : R) :
     ((rescaleGeneric F).map (Polynomial.evalRingHom s)).toPowerSeries =
       rescaleSeries F.toPowerSeries s := by
   ext d
   simp [rescaleGeneric, coeff_rescaleSeries, mul_comm (coeff d _)]
 
-/-- The **rescaling** `F^s` of a formal group law `F` by `s ∈ R`: the formal group law whose
-coefficient of `Xⁱ Yʲ` is `s ^ (i + j - 1)` times that of `F`. It satisfies
-`s • F^s(X, Y) = F(s X, s Y)` (`FormalGroup.smul_rescale`), so `F^s(X, Y) = s⁻¹ F(s X, s Y)` when
-`s` is a unit. -/
+/-- The *rescaling* $`F^s` of a formal group law {lean}`F` by $`s \in R`: the formal group law whose
+coefficient of $`X^i Y^j` is $`s^{i + j - 1}` times that of {lean}`F`. It satisfies
+$`s \cdot F^s(X, Y) = F(s X, s Y)` ({forward}`FormalGroup.smul_rescale`), so
+$`F^s(X, Y) = s^{-1} F(s X, s Y)` when {lean}`s` is a unit. -/
 def rescale (F : FormalGroup R) (s : R) : FormalGroup R where
   toPowerSeries := rescaleSeries F.toPowerSeries s
   zero_constantCoeff := constantCoeff_rescaleSeries F.zero_constantCoeff s
@@ -161,20 +169,20 @@ def rescale (F : FormalGroup R) (s : R) : FormalGroup R where
 
 variable (F : FormalGroup R) (s : R)
 
-/-- The coefficient of a monomial of total degree `n` in `F^s` is `s ^ (n - 1)` times its
-coefficient in `F`. -/
+/-- The coefficient of a monomial of total degree $`n` in $`F^s` is $`s^{n - 1}` times its
+coefficient in {lean}`F`. -/
 @[simp]
 theorem coeff_rescale (d : Fin 2 →₀ ℕ) :
     coeff d (F.rescale s).toPowerSeries = s ^ (d.degree - 1) * coeff d F.toPowerSeries :=
   coeff_rescaleSeries _ _ _
 
-/-- The rescaling satisfies `s • F^s(X, Y) = F(s X, s Y)`. This identity characterises `F^s`
-when `s` is a nonzerodivisor, but not in general: for `s = 0` every series satisfies it. -/
+/-- The rescaling satisfies $`s \cdot F^s(X, Y) = F(s X, s Y)`. This identity characterises $`F^s`
+when {lean}`s` is a nonzerodivisor, but not in general: for $`s = 0` every series satisfies it. -/
 theorem smul_rescale :
     s • (F.rescale s).toPowerSeries = MvPowerSeries.rescale (fun _ ↦ s) F.toPowerSeries :=
   smul_rescaleSeries F.zero_constantCoeff s
 
-/-- **Multiplication by `k` on the rescaling**: `s • [k]_(F^s)(X) = [k]_F(s X)`. -/
+/-- *Multiplication by {lean}`k` on the rescaling*: $`s \cdot [k]_{F^s}(X) = [k]_F(s X)`. -/
 theorem smul_nsmulSeries_rescale (k : ℕ) :
     s • (F.rescale s).nsmulSeries k = PowerSeries.rescale s (F.nsmulSeries k) := by
   induction k with
@@ -204,19 +212,19 @@ instance [F.IsComm] : (F.rescale s).IsComm where
     congr 2
     simp [Finsupp.degree_eq_sum, Fin.sum_univ_two, add_comm]
 
-/-- Rescaling commutes with base change: `(F^s).map f = (F.map f)^(f s)`. -/
+/-- Rescaling commutes with base change: {lean}`(F.rescale s).map f = (F.map f).rescale (f s)`. -/
 @[simp]
 theorem map_rescale (f : R →+* S) : (F.rescale s).map f = (F.map f).rescale (f s) := by
   ext d
   simp
 
-/-- Rescaling by `1` does nothing. -/
+/-- Rescaling by $`1` does nothing. -/
 @[simp]
 theorem rescale_one : F.rescale 1 = F := by
   ext d
   simp
 
-/-- Rescaling is an action of the multiplicative monoid: `(F^s)^t = F^(s t)`. -/
+/-- Rescaling is an action of the multiplicative monoid: $`(F^s)^t = F^{s t}`. -/
 theorem rescale_rescale (t : R) : (F.rescale s).rescale t = F.rescale (s * t) := by
   ext d
   simp only [coeff_rescale]
@@ -229,7 +237,7 @@ theorem rescale_𝔾ₐ : (𝔾ₐ : FormalGroup R).rescale s = 𝔾ₐ := by
   rw [coeff_rescale, 𝔾ₐ_toPowerSeries, map_add, coeff_X, coeff_X]
   split_ifs <;> simp_all
 
-/-- Rescaling the multiplicative formal group law by `s` gives `X + Y + s X Y`. -/
+/-- Rescaling the multiplicative formal group law by {lean}`s` gives $`X + Y + s X Y`. -/
 @[simp]
 theorem rescale_𝔾ₘ_toPowerSeries :
     ((𝔾ₘ : FormalGroup R).rescale s).toPowerSeries = X 0 + X 1 + s • (X 0 * X 1) := by
@@ -240,8 +248,8 @@ theorem rescale_𝔾ₘ_toPowerSeries :
   simp only [coeff_rescale, 𝔾ₘ_toPowerSeries, map_add, coeff_smul, hXY, coeff_X, coeff_monomial]
   split_ifs <;> simp_all [Finsupp.degree_single]
 
-/-- **The invariant differential of a rescaling**: if `P(T) dT` is the invariant differential of
-`F`, then `P(s T) dT` is that of `F^s`. -/
+/-- *The invariant differential of a rescaling*: if $`P(T) \, dT` is the invariant differential of
+{lean}`F`, then $`P(s T) \, dT` is that of $`F^s`. -/
 @[simp]
 theorem invariantDifferential_rescale :
     (F.rescale s).invariantDifferential = PowerSeries.rescale s F.invariantDifferential := by
@@ -255,8 +263,8 @@ theorem invariantDifferential_rescale :
   rw [map_mul, map_one, ← hD, mul_comm] at h
   exact left_inv_eq_right_inv (F.rescale s).invariantDifferential_mul_subst_pderiv h
 
-/-- **Changing coordinates by a homothety is rescaling**: transporting `F` along `X ↦ u X` gives
-`u F(u⁻¹ X, u⁻¹ Y)`, the rescaling of `F` by `u⁻¹`. -/
+/-- *Changing coordinates by a homothety is rescaling*: transporting {lean}`F` along
+$`X \mapsto u X` gives $`u F(u^{-1} X, u^{-1} Y)`, the rescaling of {lean}`F` by $`u^{-1}`. -/
 theorem homothety_smul (u : Rˣ) : TauCeti.FormalCoordinate.homothety u • F = F.rescale ↑u⁻¹ := by
   have hX (i : Fin 2) := PowerSeries.HasSubst.X (S := R) i
   -- Both sides are determined by their product with the unit `u⁻¹`, which is `F(u⁻¹ X, u⁻¹ Y)`.
@@ -279,8 +287,9 @@ theorem homothety_smul (u : Rˣ) : TauCeti.FormalCoordinate.homothety u • F = 
   rw [hG, ← MvPowerSeries.rescale_eq_subst, PowerSeries.subst_smul (.of_constantCoeff_zero hc),
     PowerSeries.subst_X (.of_constantCoeff_zero hc), smul_smul, Units.inv_mul, one_smul]
 
-/-- **Rescaling commutes with changes of coordinates**: rescaling `φ • F` by a unit `u` gives the
-rescaling of `F` by `u`, transported along the conjugate `u⁻¹ φ(u X)` of `φ`. -/
+/-- *Rescaling commutes with changes of coordinates*: rescaling $`\varphi \cdot F` by a unit
+{lean}`u` gives the rescaling of {lean}`F` by {lean}`u`, transported along the conjugate
+$`u^{-1} \varphi(u X)` of {lean}`φ`. -/
 theorem rescale_smul (u : Rˣ) (φ : TauCeti.FormalCoordinate R) :
     (φ • F).rescale u =
       (TauCeti.FormalCoordinate.homothety u⁻¹ * φ * TauCeti.FormalCoordinate.homothety u) •
@@ -289,8 +298,9 @@ theorem rescale_smul (u : Rˣ) (φ : TauCeti.FormalCoordinate R) :
     rw [homothety_smul, inv_inv]
   simp [key, ← mul_smul, map_inv]
 
-/-- Rescaling by a unit `u` the additive formal group law transported along the strict coordinate
-`X + ∑ bᵢ X^(i + 1)` gives the additive law transported along `X + ∑ uⁱ bᵢ X^(i + 1)`. -/
+/-- Rescaling by a unit {lean}`u` the additive formal group law transported along the strict
+coordinate $`X + \sum b_i X^{i + 1}` gives the additive law transported along
+$`X + \sum u^i b_i X^{i + 1}`. -/
 theorem rescale_ofStrictCoeffs_smul_𝔾ₐ (u : Rˣ) (b : ℕ+ → R) :
     (TauCeti.FormalCoordinate.ofStrictCoeffs b • 𝔾ₐ).rescale (u : R) =
       TauCeti.FormalCoordinate.ofStrictCoeffs (fun i ↦ (u : R) ^ (i : ℕ) * b i) • 𝔾ₐ := by
@@ -298,9 +308,9 @@ theorem rescale_ofStrictCoeffs_smul_𝔾ₐ (u : Rˣ) (b : ℕ+ → R) :
     TauCeti.FormalCoordinate.homothety_inv_mul_ofStrictCoeffs_mul_homothety]
 
 variable {s} in
-/-- If `g` is additive along `F` and `s • gₛ = g(s X)` for a nonzerodivisor `s`, then `gₛ` is
-additive along the rescaling `F^s`. Multiplied by `s`, both sides of the additivity of `gₛ` become
-`g(F(s X, s Y)) = g(s X) + g(s Y)`. -/
+/-- If {lean}`g` is additive along {lean}`F` and $`s \cdot g_s = g(s X)` for a nonzerodivisor
+{lean}`s`, then {lean}`gₛ` is additive along the rescaling $`F^s`. Multiplied by {lean}`s`, both
+sides of the additivity of {lean}`gₛ` become $`g(F(s X, s Y)) = g(s X) + g(s Y)`. -/
 theorem subst_rescale_toPowerSeries_of_smul_eq_rescale {g gₛ : PowerSeries R}
     (hs : IsLeftRegular s) (hgₛ : s • gₛ = PowerSeries.rescale s g)
     (hg : PowerSeries.subst F.toPowerSeries g =
@@ -330,9 +340,9 @@ open TauCeti.GradedAlgebra
 variable {A σ : Type*} [CommRing A] [SetLike σ A] [AddSubmonoidClass σ A] {𝒜 : ℕ → σ}
   [GradedRing 𝒜]
 
-/-- **The grading as rescaling by a power of a polynomial variable.** A formal group law has its
-coefficient of `X^(d 0) Y^(d 1)` in degree `w * (d 0 + d 1 - 1)` exactly when its base change
-along `a ↦ ∑ₙ aₙ Tⁿ` is its rescaling by `T ^ w`. -/
+/-- *The grading as rescaling by a power of a polynomial variable.* A formal group law has its
+coefficient of $`X^{d 0} Y^{d 1}` in degree $`w \cdot (d(0) + d(1) - 1)` exactly when its base
+change along $`a \mapsto \sum_n a_n T^n` is its rescaling by $`T^w`. -/
 theorem map_toPolynomial_eq_rescale_iff (F : FormalGroup A) (w : ℕ) :
     F.map (toPolynomial 𝒜) = (F.map Polynomial.C).rescale (Polynomial.X ^ w) ↔
       ∀ d : Fin 2 →₀ ℕ, coeff d F.toPowerSeries ∈ 𝒜 (w * (d.degree - 1)) := by
@@ -340,9 +350,9 @@ theorem map_toPolynomial_eq_rescale_iff (F : FormalGroup A) (w : ℕ) :
   rw [coeff_rescale, map_toPowerSeries, map_toPowerSeries, coeff_map, coeff_map, ← pow_mul,
     mul_comm, Polynomial.C_mul_X_pow_eq_monomial, toPolynomial_eq_monomial_iff]
 
-/-- **Multiplication by `k` on a graded formal group law is graded.** If the coefficient of
-`X^(d 0) Y^(d 1)` in `F` has degree `w * (d 0 + d 1 - 1)` for every `d`, then the coefficient of
-`X^m` in `[k]_F` has degree `w * (m - 1)`. -/
+/-- *Multiplication by {lean}`k` on a graded formal group law is graded.* If the coefficient of
+$`X^{d 0} Y^{d 1}` in {lean}`F` has degree $`w \cdot (d(0) + d(1) - 1)` for every $`d`, then the
+coefficient of $`X^m` in $`[k]_F` has degree $`w \cdot (m - 1)`. -/
 theorem coeff_nsmulSeries_mem (F : FormalGroup A) {w : ℕ}
     (hF : ∀ d : Fin 2 →₀ ℕ, coeff d F.toPowerSeries ∈ 𝒜 (w * (d.degree - 1))) (k m : ℕ) :
     PowerSeries.coeff m (F.nsmulSeries k) ∈ 𝒜 (w * (m - 1)) := by
@@ -365,8 +375,8 @@ theorem coeff_nsmulSeries_mem (F : FormalGroup A) {w : ℕ}
 
 end Graded
 
-/-- The base change along `MvPolynomial.map f` of the additive law transported along
-`X + ∑ bᵢ X^(i + 1)` with indeterminate `bᵢ` is the same law over the new coefficients. -/
+/-- The base change along {lean}`MvPolynomial.map f` of the additive law transported along
+$`X + \sum b_i X^{i + 1}` with indeterminate $`b_i` is the same law over the new coefficients. -/
 private theorem map_ofStrictCoeffs_X_smul_𝔾ₐ (f : R →+* S) :
     (TauCeti.FormalCoordinate.ofStrictCoeffs (MvPolynomial.X (R := R)) •
         (𝔾ₐ : FormalGroup (MvPolynomial ℕ+ R))).map (MvPolynomial.map f) =
@@ -374,9 +384,11 @@ private theorem map_ofStrictCoeffs_X_smul_𝔾ₐ (f : R →+* S) :
         (𝔾ₐ : FormalGroup (MvPolynomial ℕ+ S)) := by
   simp [map_ofStrictCoeffs_smul_𝔾ₐ, Function.comp_def]
 
-/-- **The transported additive law is graded.** The coefficient of `X^(d 0) Y^(d 1)` in the additive
-formal group law transported along the strict coordinate `X + ∑ bᵢ X^(i + 1)` over `R[b₁, b₂, …]`
-is weighted homogeneous of degree `d 0 + d 1 - 1`, for `bᵢ` of weight `i`. -/
+/-- *The transported additive law is graded.* The coefficient of $`X^{d 0} Y^{d 1}` in the additive
+formal group law transported along the strict coordinate $`X + \sum b_i X^{i + 1}` over
+$`R[b_1, b_2, \ldots]` is weighted homogeneous of degree $`d(0) + d(1) - 1`, for $`b_i` of weight
+$`i`.
+-/
 theorem isWeightedHomogeneous_coeff_ofStrictCoeffs_X_smul_𝔾ₐ (d : Fin 2 →₀ ℕ) :
     MvPolynomial.IsWeightedHomogeneous (fun i : ℕ+ ↦ (i : ℕ))
       (coeff d (TauCeti.FormalCoordinate.ofStrictCoeffs (MvPolynomial.X (R := R)) •

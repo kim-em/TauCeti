@@ -9,14 +9,17 @@ public import TauCeti.RingTheory.GradedAlgebra.FreeGradedCommutative
 public import Mathlib.RingTheory.GradedAlgebra.AlgHom
 public import TauCeti.RingTheory.GradedAlgebra.Generators
 import TauCeti.Algebra.GradedFunLike
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Graded comparisons of free presentations
 
-Over a commutative coefficient ring on which two acts injectively, two free presentations
-with the same indexed generator degrees admit the canonical comparison
-`IsFreeGradedCommutative.algEquiv`. It transports standard-monomial calculations from one
-presentation to the other.
+Over a commutative coefficient ring on which two acts injectively, two free presentations with the
+same indexed generator degrees admit the canonical comparison
+{name (full := TauCeti.IsFreeGradedCommutative.algEquiv)}`IsFreeGradedCommutative.algEquiv`. It
+transports standard-monomial calculations from one presentation to the other.
 
 The comparison preserves homogeneous membership when the source is a graded algebra and
 the target pieces are multiplicatively graded.
@@ -26,15 +29,17 @@ the presentations gives its inverse direction.
 
 ## Main definitions
 
-* `IsFreeGradedCommutative.algEquivGradedAlgHom`: the canonical comparison as a graded map.
+* {forward (full := TauCeti.IsFreeGradedCommutative.algEquivGradedAlgHom)}`IsFreeGradedCommutative.algEquivGradedAlgHom`:
+  the canonical comparison as a graded map.
 
 ## Main results
 
-* `IsFreeGradedCommutative.algEquiv_map_mem`: the comparison preserves homogeneous membership.
-* `IsFreeGradedCommutative.algEquiv_mem_iff`: the comparison also reflects membership when both
-  families are graded algebras.
-* `IsFreeGradedCommutative.coe_algEquivGradedAlgHom`: the bundled map evaluates as the canonical
-  algebra equivalence.
+* {forward (full := TauCeti.IsFreeGradedCommutative.algEquiv_map_mem)}`IsFreeGradedCommutative.algEquiv_map_mem`:
+  the comparison preserves homogeneous membership.
+* {forward (full := TauCeti.IsFreeGradedCommutative.algEquiv_mem_iff)}`IsFreeGradedCommutative.algEquiv_mem_iff`:
+  the comparison also reflects membership when both families are graded algebras.
+* {forward (full := TauCeti.IsFreeGradedCommutative.coe_algEquivGradedAlgHom)}`IsFreeGradedCommutative.coe_algEquivGradedAlgHom`:
+  the bundled map evaluates as the canonical algebra equivalence.
 -/
 
 public section

@@ -9,6 +9,8 @@ public import TauCeti.LinearAlgebra.TensorAlgebra.RelativeQuadratic.IntegerGradi
 public import TauCeti.RingTheory.GradedAlgebra.QuadraticPresentation.Comparison
 import TauCeti.Algebra.GradedFunLike
 
+set_option doc.verso true
+
 /-!
 # Recovery of a relative quadratic algebra
 
@@ -19,7 +21,7 @@ this makes quadratic approximation idempotent, including on algebras with negati
 
 ## References
 
-* L. Positselski, *Relative nonhomogeneous Koszul duality*, arXiv:1911.07402,
+* L. Positselski, _Relative nonhomogeneous Koszul duality_, arXiv:1911.07402,
   Remark 1.4 and the ensuing discussion of quadratic approximation.
 -/
 

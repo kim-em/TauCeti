@@ -13,68 +13,77 @@ public import TauCeti.RingTheory.FormalGroup.Module.Height.Basic
 import TauCeti.RingTheory.MvPowerSeries.Equiv
 import TauCeti.RingTheory.PowerSeries.Basic
 import TauCeti.RingTheory.PowerSeries.Substitution
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # The Lubin–Tate formal module
 
-A Lubin–Tate series `f` for a uniformizer `π` over a discrete valuation ring `O` with finite
-residue field determines a commutative formal group law `F_f` and an action of `O` on that law.
-The action of `π` is exactly `f`, so the iterates of the given series are the multiplication
+A Lubin–Tate series $`f` for a uniformizer $`\pi` over a discrete valuation ring $`O` with finite
+residue field determines a commutative formal group law $`F_f` and an action of $`O` on that law.
+The action of $`\pi` is exactly $`f`, so the iterates of the given series are the multiplication
 maps defining the successive torsion modules.
 
-For two Lubin–Tate series `f` and `g` for the same `π` and every `a ∈ O`, the unique series
-`[a]_(f, g)` with zero constant term, linear coefficient `a` and `f ∘ [a]_(f, g) = [a]_(f, g) ∘ g`
-is a homomorphism of formal modules `F_g → F_f`, and every homomorphism of formal modules
-`F_g → F_f` is of this form. These homomorphisms compose as `[a]_(f, g) ∘ [b]_(g, h) = [a b]_(f, h)`
-and add as `F_f([a]_(f, g), [b]_(f, g)) = [a + b]_(f, g)`, and `[a]_(f, f)` is the action `[a]_f`.
-For a unit `u` of `O`, `[u]_(f, g)` is an isomorphism with inverse `[u⁻¹]_(g, f)`, transporting the
-formal module structure of `F_g` to that of `F_f`. For `u = 1` it is the unique strict isomorphism
-of formal modules `F_g → F_f`, that is, the unique strict isomorphism of formal group laws carrying
-the formal module structure of `F_g` to that of `F_f`; equivalently, intertwining `g` with `f`.
-So up to a unique strict isomorphism the Lubin–Tate formal module depends only on `π`, not on the
-chosen series. These comparisons are compatible with base change along `φ : O → O'` whenever
-`φ π` is a uniformizer of the discrete valuation ring `O'` and the image of `f` is Lubin–Tate
-for it.
+For two Lubin–Tate series $`f` and $`g` for the same $`\pi` and every $`a \in O`, the unique series
+$`[a]_{f, g}` with zero constant term, linear coefficient $`a` and
+$`f \circ [a]_{f, g} = [a]_{f, g} \circ g` is a homomorphism of formal modules $`F_g \to F_f`, and
+every homomorphism of formal modules $`F_g \to F_f` is of this form. These homomorphisms compose as
+$`[a]_{f, g} \circ [b]_{g, h} = [a b]_{f, h}` and add as
+$`F_f([a]_{f, g}, [b]_{f, g}) = [a + b]_{f, g}`, and $`[a]_{f, f}` is the action $`[a]_f`. For a
+unit $`u` of $`O`, $`[u]_{f, g}` is an isomorphism with inverse $`[u^{-1}]_{g, f}`, transporting the
+formal module structure of $`F_g` to that of $`F_f`. For $`u = 1` it is the unique strict
+isomorphism of formal modules $`F_g \to F_f`, that is, the unique strict isomorphism of formal group
+laws carrying the formal module structure of $`F_g` to that of $`F_f`; equivalently, intertwining
+$`g` with $`f`. So up to a unique strict isomorphism the Lubin–Tate formal module depends only on
+$`\pi`, not on the chosen series. These comparisons are compatible with base change along
+$`\varphi : O \to O'` whenever $`\varphi \pi` is a uniformizer of the discrete valuation ring $`O'`
+and the image of $`f` is Lubin–Tate for it.
 
-We use the solutions `TauCeti.IsLubinTateInterpolant` of Lubin–Tate interpolation
-(`TauCeti.exists_lubinTate_interpolation`). Composition of solutions corresponds on linear terms
-to matrix multiplication. In particular the two ternary series in the associative law both
+We use the solutions {name}`TauCeti.IsLubinTateInterpolant` of Lubin–Tate interpolation
+({name}`TauCeti.exists_lubinTate_interpolation`). Composition of solutions corresponds on linear
+terms to matrix multiplication. In particular the two ternary series in the associative law both
 interpolate the sum of the three variables.
 
 ## Main definitions
 
-* `TauCeti.IsLubinTateSeries.formalGroup`: the Lubin–Tate formal group law `F_f`.
-* `TauCeti.IsLubinTateSeries.formalModule`: its formal `O`-module structure.
-* `TauCeti.IsLubinTateSeries.formalModuleHom`: the homomorphism `[a]_(f, g) : F_g → F_f`.
-* `TauCeti.IsLubinTateSeries.formalGroupIso`: the isomorphism `[u]_(f, g) : F_g → F_f` of a unit.
+* {forward}`TauCeti.IsLubinTateSeries.formalGroup`: the Lubin–Tate formal group law $`F_f`.
+* {forward}`TauCeti.IsLubinTateSeries.formalModule`: its formal $`O`-module structure.
+* {forward}`TauCeti.IsLubinTateSeries.formalModuleHom`: the homomorphism
+  $`[a]_{f, g} : F_g \to F_f`.
+* {forward}`TauCeti.IsLubinTateSeries.formalGroupIso`: the isomorphism $`[u]_{f, g} : F_g \to F_f`
+  of a unit.
 
 ## Main results
 
-* `TauCeti.exists_formalModule_of_isLubinTateSeries`: the Lubin–Tate theorem.
-* `TauCeti.IsLubinTateSeries.formalModule_height_eq_one`: the `FormalModule.height` of
-  the Lubin–Tate module, computed on its special fibre, is one.
-* `TauCeti.IsLubinTateSeries.eq_formalModuleHom`: every homomorphism of formal modules
-  `F_g → F_f` is `[a]_(f, g)` for its linear coefficient `a`.
-* `TauCeti.IsLubinTateSeries.formalModuleHom_comp_formalModuleHom` and
-  `TauCeti.IsLubinTateSeries.formalModuleHom_add`: composition and addition of the `[a]_(f, g)`.
-* `TauCeti.IsLubinTateSeries.eq_formalGroupIso_one`: `[1]_(f, g)` is the unique strict
-  isomorphism of formal modules `F_g → F_f`.
-* `TauCeti.IsLubinTateSeries.eq_formalGroupIso_iff`: `[u]_(f, g)` is the unique isomorphism
-  `F_g → F_f` with linear coefficient `u` intertwining `g` with `f`.
-* `TauCeti.IsLubinTateSeries.formalModule_conj_formalGroupIso`: `[u]_(f, g)` is an isomorphism of
-  formal modules.
-* `TauCeti.IsLubinTateSeries.map_formalModuleHom_toPowerSeries`: the construction commutes with
-  base change along `φ : O → O'`, when `φ π` is a uniformizer of `O'` and the image of `f` is
-  Lubin–Tate for it. The lemma `TauCeti.IsLubinTateSeries.map_of_irreducible` supplies the
-  Lubin–Tate condition for the other image series.
-* `TauCeti.IsLubinTateSeries.map_formalGroupIso`: the coordinate isomorphism `[u]_(f, g)`
-  commutes with the same base change, including the strict comparison for `u = 1`.
-* `TauCeti.IsLubinTatePolynomial.formalModule_act_uniformizer_pow`: for a Lubin–Tate polynomial
-  `f`, multiplication by `π ^ k` is the `k`-th iterate of `f`.
+* {forward}`TauCeti.exists_formalModule_of_isLubinTateSeries`: the Lubin–Tate theorem.
+* {forward}`TauCeti.IsLubinTateSeries.formalModule_height_eq_one`: the
+  {name (full := TauCeti.FormalModule.height)}`FormalModule.height` of the Lubin–Tate module,
+  computed on its special fibre, is one.
+* {forward}`TauCeti.IsLubinTateSeries.eq_formalModuleHom`: every homomorphism of formal modules
+  $`F_g \to F_f` is $`[a]_{f, g}` for its linear coefficient $`a`.
+* {forward}`TauCeti.IsLubinTateSeries.formalModuleHom_comp_formalModuleHom` and
+  {forward}`TauCeti.IsLubinTateSeries.formalModuleHom_add`: composition and addition of the
+  $`[a]_{f, g}`.
+* {forward}`TauCeti.IsLubinTateSeries.eq_formalGroupIso_one`: $`[1]_{f, g}` is the unique strict
+  isomorphism of formal modules $`F_g \to F_f`.
+* {forward}`TauCeti.IsLubinTateSeries.eq_formalGroupIso_iff`: $`[u]_{f, g}` is the unique
+  isomorphism $`F_g \to F_f` with linear coefficient $`u` intertwining $`g` with $`f`.
+* {forward}`TauCeti.IsLubinTateSeries.formalModule_conj_formalGroupIso`: $`[u]_{f, g}` is an
+  isomorphism of formal modules.
+* {forward}`TauCeti.IsLubinTateSeries.map_formalModuleHom_toPowerSeries`: the construction commutes
+  with base change along $`\varphi : O \to O'`, when $`\varphi \pi` is a uniformizer of $`O'` and
+  the image of $`f` is Lubin–Tate for it. The lemma
+  {name}`TauCeti.IsLubinTateSeries.map_of_irreducible` supplies the Lubin–Tate condition for the
+  other image series.
+* {forward}`TauCeti.IsLubinTateSeries.map_formalGroupIso`: the coordinate isomorphism $`[u]_{f, g}`
+  commutes with the same base change, including the strict comparison for $`u = 1`.
+* {forward}`TauCeti.IsLubinTatePolynomial.formalModule_act_uniformizer_pow`: for a Lubin–Tate
+  polynomial $`f`, multiplication by $`\pi^k` is the $`k`-th iterate of $`f`.
 
 ## References
 
-* J. Lubin and J. Tate, *Formal complex multiplication in local fields*, Ann. of Math. 81
+* J. Lubin and J. Tate, _Formal complex multiplication in local fields_, Ann. of Math. 81
   (1965), 380–387, §1, Theorem 1 and the paragraph following it.
 -/
 
@@ -122,7 +131,8 @@ instance : (hf.formalGroup hπ).IsComm where
     funext i
     fin_cases i <;> simp
 
-/-- The interpolation solution with linear coefficient `a`, as a homomorphism `F_g → F_f`. -/
+/-- The interpolation solution with linear coefficient {lean}`a`, as a homomorphism $`F_g \to F_f`.
+-/
 private def hom (a : O) : FormalGroupHom (hg.formalGroup hπ) (hf.formalGroup hπ) where
   toPowerSeries := hf.interpolant hg hπ (fun _ : Unit ↦ a)
   zero_constantCoeff := (hf.isLubinTateInterpolant_interpolant hg hπ _).constantCoeff_eq_zero
@@ -163,7 +173,7 @@ private theorem hom_add (a b : O) :
     ((solution_formalGroup hf hπ).subst_pair hf.constantCoeff_eq_zero hg.constantCoeff_eq_zero
       (solution_hom hf hg hπ a) (solution_hom hf hg hπ b))
 
-/-- The formal module on the Lubin–Tate law. Its scalar endomorphisms interpolate `aX`. -/
+/-- The formal module on the Lubin–Tate law. Its scalar endomorphisms interpolate $`aX`. -/
 def formalModule : FormalModule O (hf.formalGroup hπ) where
   isComm := inferInstance
   act := hom hf hf hπ
@@ -178,28 +188,28 @@ def formalModule : FormalModule O (hf.formalGroup hπ) where
 
 /-! ### Homomorphisms between Lubin–Tate modules -/
 
-/-- The homomorphism of formal modules `[a]_(f, g) : F_g → F_f` between the Lubin–Tate modules of
+/-- The homomorphism of formal modules $`[a]_{f, g} : F_g \to F_f` between the Lubin–Tate modules of
 two Lubin–Tate series for the same uniformizer: the unique series with zero constant term and
-linear coefficient `a` satisfying `f ∘ [a]_(f, g) = [a]_(f, g) ∘ g`. -/
+linear coefficient {lean}`a` satisfying $`f \circ [a]_{f, g} = [a]_{f, g} \circ g`. -/
 def formalModuleHom (a : O) : FormalModule.Hom (hg.formalModule hπ) (hf.formalModule hπ) where
   toFormalGroupHom := hom hf hg hπ a
   comp_act b := ((hom_comp hf hg hg hπ a b).trans (congrArg (hom hf hg hπ) (mul_comm a b))).trans
     (hom_comp hf hf hg hπ b a).symm
 
-/-- `[a]_(f, f)` is the action `[a]_f` of the Lubin–Tate module of `f`. -/
+/-- $`[a]_{f, f}` is the action $`[a]_f` of the Lubin–Tate module of {lean}`f`. -/
 @[simp]
 theorem formalModuleHom_self_toFormalGroupHom (a : O) :
     (hf.formalModuleHom hf hπ a).toFormalGroupHom = (hf.formalModule hπ).act a := (rfl)
 
-/-- `[1]_(f, f)` is the identity of the Lubin–Tate module of `f`. -/
+/-- $`[1]_{f, f}` is the identity of the Lubin–Tate module of {lean}`f`. -/
 @[simp]
 theorem formalModuleHom_self_one :
     hf.formalModuleHom hf hπ 1 = FormalModule.Hom.id (hf.formalModule hπ) := by
   ext : 1
   simp
 
-/-- The series `[a]_(f, g)` is characterized by its tangent coefficient and the functional
-equation `f ∘ [a]_(f, g) = [a]_(f, g) ∘ g` among series fixing the origin. -/
+/-- The series $`[a]_{f, g}` is characterized by its tangent coefficient and the functional
+equation $`f \circ [a]_{f, g} = [a]_{f, g} \circ g` among series fixing the origin. -/
 theorem formalModuleHom_eq_iff (a : O) (u : PowerSeries O) :
     (hf.formalModuleHom hg hπ a).toPowerSeries = u ↔
       u.constantCoeff = 0 ∧ u.coeff 1 = a ∧ f.subst u = u.subst g := by
@@ -215,14 +225,14 @@ theorem formalModuleHom_eq_iff (a : O) (u : PowerSeries O) :
     exact ⟨h₀, fun _ ↦ h₁, by
       simpa only [PowerSeries.toMvPowerSeries_unit, ← PowerSeries.subst_def] using h⟩
 
-/-- The linear coefficient of `[a]_(f, g)` is `a`. -/
+/-- The linear coefficient of $`[a]_{f, g}` is {lean}`a`. -/
 @[simp]
 theorem coeff_one_formalModuleHom (a : O) :
     PowerSeries.coeff 1 (hf.formalModuleHom hg hπ a).toPowerSeries = a :=
   ((hf.formalModuleHom_eq_iff hg hπ a _).1 rfl).2.1
 
 include hg hh in
-/-- `[a]_(f, g) ∘ [b]_(g, h) = [a b]_(f, h)`. -/
+/-- $`[a]_{f, g} \circ [b]_{g, h} = [a b]_{f, h}`. -/
 @[simp]
 theorem formalModuleHom_comp_formalModuleHom (a b : O) :
     (hf.formalModuleHom hg hπ a).comp (hg.formalModuleHom hh hπ b) =
@@ -231,14 +241,14 @@ theorem formalModuleHom_comp_formalModuleHom (a b : O) :
   rw [FormalModule.Hom.comp_toFormalGroupHom]
   exact congrArg FormalGroupHom.toPowerSeries (hom_comp hf hg hh hπ a b)
 
-/-- `F_f([a]_(f, g), [b]_(f, g)) = [a + b]_(f, g)`. -/
+/-- $`F_f([a]_{f, g}, [b]_{f, g}) = [a + b]_{f, g}`. -/
 theorem formalModuleHom_add (a b : O) :
     (hf.formalModuleHom hg hπ (a + b)).toPowerSeries =
       subst ![(hf.formalModuleHom hg hπ a).toPowerSeries,
         (hf.formalModuleHom hg hπ b).toPowerSeries] (hf.formalGroup hπ).toPowerSeries :=
   hom_add hf hg hπ a b
 
-/-- `[0]_(f, g) = 0`. -/
+/-- $`[0]_{f, g} = 0`. -/
 @[simp]
 theorem formalModuleHom_zero : (hf.formalModuleHom hg hπ 0).toPowerSeries = 0 :=
   (hf.formalModuleHom_eq_iff hg hπ 0 0).2 ⟨map_zero _, map_zero _, by
@@ -247,8 +257,8 @@ theorem formalModuleHom_zero : (hf.formalModuleHom hg hπ 0).toPowerSeries = 0 :
 
 /-! ### The scalar action -/
 
-/-- The scalar series for `a` is characterized by its tangent coefficient and commutation
-with `f` among series fixing the origin. -/
+/-- The scalar series for {lean}`a` is characterized by its tangent coefficient and commutation
+with {lean}`f` among series fixing the origin. -/
 theorem formalModule_act_eq_iff (a : O) (u : PowerSeries O) :
     ((hf.formalModule hπ).act a).toPowerSeries = u ↔
       u.constantCoeff = 0 ∧ u.coeff 1 = a ∧ f.subst u = u.subst f := by
@@ -259,7 +269,8 @@ theorem formalModule_act_eq_iff (a : O) (u : PowerSeries O) :
 theorem formalModule_act_uniformizer : ((hf.formalModule hπ).act π).toPowerSeries = f :=
   (hf.formalModule_act_eq_iff hπ π f).2 ⟨hf.constantCoeff_eq_zero, hf.coeff_one, rfl⟩
 
-/-- A formal group law is the Lubin–Tate law of `f` precisely when `f` is an endomorphism. -/
+/-- A formal group law is the Lubin–Tate law of {lean}`f` precisely when {lean}`f` is an
+endomorphism. -/
 theorem eq_formalGroup_iff (G : FormalGroup O) :
     G = hf.formalGroup hπ ↔ ∃ u : FormalGroupHom G G, u.toPowerSeries = f := by
   refine ⟨fun e ↦ e ▸ ⟨(hf.formalModule hπ).act π, hf.formalModule_act_uniformizer hπ⟩, ?_⟩
@@ -280,8 +291,8 @@ theorem eq_formalModule_iff (ρ : FormalModule O (hf.formalGroup hπ)) :
   simpa only [FormalGroupHom.comp_toPowerSeries, h] using
     congrArg FormalGroupHom.toPowerSeries (ρ.act_comp_act_comm π a)
 
-/-- On the special fibre multiplication by `π ^ m` is the power map `X ↦ X ^ (q ^ m)`,
-where `q` is the residue cardinality. -/
+/-- On the special fibre multiplication by $`\pi^m` is the power map $`X \mapsto X^{q^m}`,
+where $`q` is the residue cardinality. -/
 @[simp]
 theorem map_residue_formalModule_act_uniformizer_pow (m : ℕ) :
     ((hf.formalModule hπ).act (π ^ m)).toPowerSeries.map (residue O) =
@@ -297,8 +308,9 @@ theorem map_residue_formalModule_act_uniformizer_pow (m : ℕ) :
         Nat.card (ResidueField O)) := .X_pow hf.exponent_ne_zero
     rw [PowerSeries.subst_pow hs, PowerSeries.subst_X hs, ← pow_mul, pow_succ']
 
-/-- The formal module of a Lubin–Tate series `f` for a uniformizer `π` has `O`-height one:
-on the special fibre its `π`-action is `X ^ q`, where `q` is the residue cardinality. -/
+/-- The formal module of a Lubin–Tate series {lean}`f` for a uniformizer {lean}`π` has
+{lean}`O`-height one: on the special fibre its {lean}`π`-action is $`X^q`, where $`q` is the residue
+cardinality. -/
 theorem formalModule_height_eq_one : (hf.formalModule hπ).height = 1 := by
   have hreduce : ((hf.formalModule hπ).specialFiber.act π).toPowerSeries =
       PowerSeries.X ^ Nat.card (ResidueField O) := by
@@ -312,8 +324,8 @@ theorem formalModule_height_eq_one : (hf.formalModule hπ).height = 1 := by
 
 /-! ### Coordinate independence -/
 
-/-- Every homomorphism of formal modules `F_g → F_f` is `[a]_(f, g)` for its linear
-coefficient `a`. -/
+/-- Every homomorphism of formal modules $`F_g \to F_f` is $`[a]_{f, g}` for its linear
+coefficient $`a`. -/
 theorem eq_formalModuleHom (φ : FormalModule.Hom (hg.formalModule hπ) (hf.formalModule hπ)) :
     φ = hf.formalModuleHom hg hπ (PowerSeries.coeff 1 φ.toPowerSeries) := by
   ext : 1
@@ -322,7 +334,7 @@ theorem eq_formalModuleHom (φ : FormalModule.Hom (hg.formalModule hπ) (hf.form
   simp only [FormalGroupHom.comp_toPowerSeries, formalModule_act_uniformizer] at h
   exact h.symm
 
-/-- For a unit `u`, `[u]_(f, g) ∘ [u⁻¹]_(g, f) = X`. -/
+/-- For a unit {lean}`u`, $`[u]_{f, g} \circ [u^{-1}]_{g, f} = X`. -/
 theorem formalModuleHom_subst_formalModuleHom_inv (u : Oˣ) :
     (hf.formalModuleHom hg hπ u).toPowerSeries.subst
       (hg.formalModuleHom hf hπ ↑u⁻¹).toPowerSeries = PowerSeries.X := by
@@ -331,8 +343,9 @@ theorem formalModuleHom_subst_formalModuleHom_inv (u : Oˣ) :
     FormalGroupHom.id_toPowerSeries] using congrArg (·.toPowerSeries)
       (hf.formalModuleHom_comp_formalModuleHom hg hf hπ u ↑u⁻¹)
 
-/-- For a unit `u`, the isomorphism `[u]_(f, g) : F_g → F_f`, with inverse `[u⁻¹]_(g, f)`. For
-`u = 1` this is the strict comparison of the Lubin–Tate laws of `f` and `g`. -/
+/-- For a unit {lean}`u`, the isomorphism $`[u]_{f, g} : F_g \to F_f`, with inverse
+$`[u^{-1}]_{g, f}`. For $`u = 1` this is the strict comparison of the Lubin–Tate laws of {lean}`f`
+and {lean}`g`. -/
 def formalGroupIso (u : Oˣ) : FormalGroupIso (hg.formalGroup hπ) (hf.formalGroup hπ) :=
   .ofSubstEqX (hf.formalModuleHom hg hπ u).toFormalGroupHom
     (hg.formalModuleHom hf hπ ↑u⁻¹).toFormalGroupHom
@@ -349,7 +362,7 @@ theorem formalGroupIso_invHom (u : Oˣ) :
     (hf.formalGroupIso hg hπ u).invHom = (hg.formalModuleHom hf hπ ↑u⁻¹).toFormalGroupHom :=
   FormalGroupIso.ofSubstEqX_invHom _ _ _ _
 
-/-- The isomorphism `[u]_(f, g)` is strict exactly when `u = 1`. -/
+/-- The isomorphism $`[u]_{f, g}` is strict exactly when $`u = 1`. -/
 @[simp]
 theorem isStrict_formalGroupIso_iff (u : Oˣ) : (hf.formalGroupIso hg hπ u).IsStrict ↔ u = 1 :=
   ⟨fun h ↦ Units.ext (by simpa using h.coeff_one), by rintro rfl; exact ⟨by simp⟩⟩
@@ -357,8 +370,8 @@ theorem isStrict_formalGroupIso_iff (u : Oˣ) : (hf.formalGroupIso hg hπ u).IsS
 instance : (hf.formalGroupIso hg hπ 1).IsStrict :=
   (hf.isStrict_formalGroupIso_iff hg hπ 1).2 rfl
 
-/-- An isomorphism `F_g → F_f` is `[u]_(f, g)` exactly when it has linear coefficient `u` and
-intertwines `g` with `f`. -/
+/-- An isomorphism $`F_g \to F_f` is $`[u]_{f, g}` exactly when it has linear coefficient {lean}`u`
+and intertwines {lean}`g` with {lean}`f`. -/
 theorem eq_formalGroupIso_iff (e : FormalGroupIso (hg.formalGroup hπ) (hf.formalGroup hπ))
     (u : Oˣ) : e = hf.formalGroupIso hg hπ u ↔
       PowerSeries.coeff 1 e.toHom.toPowerSeries = u ∧
@@ -374,9 +387,9 @@ theorem eq_formalGroupIso_iff (e : FormalGroupIso (hg.formalGroup hπ) (hf.forma
     rw [formalGroupIso_toHom]
     exact ((hf.formalModuleHom_eq_iff hg hπ u _).2 ⟨e.toHom.zero_constantCoeff, h₁, h⟩).symm
 
-/-- `[1]_(f, g)` is the unique strict isomorphism `F_g → F_f` of formal modules: the only strict
-isomorphism of formal group laws carrying the formal module structure of `F_g` to that of
-`F_f`. -/
+/-- $`[1]_{f, g}` is the unique strict isomorphism $`F_g \to F_f` of formal modules: the only strict
+isomorphism of formal group laws carrying the formal module structure of $`F_g` to that of
+$`F_f`. -/
 theorem eq_formalGroupIso_one (e : FormalGroupIso (hg.formalGroup hπ) (hf.formalGroup hπ))
     [e.IsStrict] (h : (hg.formalModule hπ).conj e = hf.formalModule hπ) :
     e = hf.formalGroupIso hg hπ 1 := by
@@ -384,7 +397,7 @@ theorem eq_formalGroupIso_one (e : FormalGroupIso (hg.formalGroup hπ) (hf.forma
   have hπe := congrArg FormalGroupHom.toPowerSeries ((FormalModule.eq_conj_iff _ _ _).1 h.symm π)
   simpa only [FormalGroupHom.comp_toPowerSeries, formalModule_act_uniformizer] using hπe.symm
 
-/-- `[u]_(f, g)` carries the formal module structure of `F_g` to that of `F_f`. -/
+/-- $`[u]_{f, g}` carries the formal module structure of $`F_g` to that of $`F_f`. -/
 @[simp]
 theorem formalModule_conj_formalGroupIso (u : Oˣ) :
     (hg.formalModule hπ).conj (hf.formalGroupIso hg hπ u) = hf.formalModule hπ :=
@@ -392,13 +405,13 @@ theorem formalModule_conj_formalGroupIso (u : Oˣ) :
     rw [formalGroupIso_toHom]
     exact (hf.formalModuleHom hg hπ u).comp_act a).symm
 
-/-- `[1]_(f, f)` is the identity. -/
+/-- $`[1]_{f, f}` is the identity. -/
 @[simp]
 theorem formalGroupIso_self_one : hf.formalGroupIso hf hπ 1 = FormalGroupIso.refl _ := by
   ext : 1
   simp
 
-/-- The inverse of `[u]_(f, g)` is `[u⁻¹]_(g, f)`. -/
+/-- The inverse of $`[u]_{f, g}` is $`[u^{-1}]_{g, f}`. -/
 @[simp]
 theorem formalGroupIso_symm (u : Oˣ) :
     (hf.formalGroupIso hg hπ u).symm = hg.formalGroupIso hf hπ u⁻¹ := by
@@ -406,7 +419,7 @@ theorem formalGroupIso_symm (u : Oˣ) :
   simp
 
 include hg hh in
-/-- `[u]_(f, g) ∘ [v]_(g, h) = [u v]_(f, h)`. -/
+/-- $`[u]_{f, g} \circ [v]_{g, h} = [u v]_{f, h}`. -/
 @[simp]
 theorem formalGroupIso_trans_formalGroupIso (u v : Oˣ) :
     (hg.formalGroupIso hh hπ v).trans (hf.formalGroupIso hg hπ u) =
@@ -424,16 +437,17 @@ variable {O' : Type*} [CommRing O'] [IsDomain O'] [IsDiscreteValuationRing O']
   (hf' : IsLubinTateSeries (φ π) (Nat.card (ResidueField O')) (f.map φ))
   (hπ' : Irreducible (φ π))
 
-/-- Base change of the Lubin–Tate law along `φ : O → O'`, when `φ π` is a uniformizer of `O'` and
-the image series is Lubin–Tate for it. -/
+/-- Base change of the Lubin–Tate law along $`\varphi : O \to O'`, when {lean}`φ π` is a uniformizer
+of {lean}`O'` and the image series is Lubin–Tate for it. -/
 theorem map_formalGroup : (hf.formalGroup hπ).map φ = hf'.formalGroup hπ' := by
   apply (hf'.eq_formalGroup_iff hπ' _).2
   exact ⟨((hf.formalModule hπ).act π).map φ, by simp⟩
 
 include hg in
-/-- Base change of `[a]_(f, g)` along `φ : O → O'`, when `φ π` is a uniformizer of `O'` and the
-image of `f` is Lubin–Tate for it. By `TauCeti.IsLubinTateSeries.map_of_irreducible`, so is the
-image of `g`. The image of `[a]_(f, g)` is `[φ a]_(f', g')` for the images `f'` and `g'`. -/
+/-- Base change of $`[a]_{f, g}` along $`\varphi : O \to O'`, when {lean}`φ π` is a uniformizer of
+{lean}`O'` and the image of {lean}`f` is Lubin–Tate for it. By
+{name}`TauCeti.IsLubinTateSeries.map_of_irreducible`, so is the image of {lean}`g`. The image of
+$`[a]_{f, g}` is $`[\varphi a]_{f', g'}` for the images $`f'` and $`g'`. -/
 theorem map_formalModuleHom_toPowerSeries (a : O) :
     (hf.formalModuleHom hg hπ a).toPowerSeries.map φ =
       (hf'.formalModuleHom (hg.map_of_irreducible hπ φ hf hf')
@@ -445,8 +459,9 @@ theorem map_formalModuleHom_toPowerSeries (a : O) :
   · exact (PowerSeries.map_subst (.of_constantCoeff_zero' h₀) f).symm.trans
       ((congrArg (PowerSeries.map φ) h).trans (PowerSeries.map_subst hg.hasSubst _))
 
-/-- Base change of the scalar series for `a` along `φ : O → O'`, when `φ π` is a uniformizer of
-`O'` and the image of `f` is Lubin–Tate for it: it is the scalar series for `φ a`. -/
+/-- Base change of the scalar series for {lean}`a` along $`\varphi : O \to O'`, when {lean}`φ π` is
+a uniformizer of {lean}`O'` and the image of {lean}`f` is Lubin–Tate for it: it is the scalar series
+for {lean}`φ a`. -/
 theorem map_formalModule_act (a : O) :
     ((hf.formalModule hπ).act a).toPowerSeries.map φ =
       ((hf'.formalModule hπ').act (φ a)).toPowerSeries := by
@@ -454,9 +469,10 @@ theorem map_formalModule_act (a : O) :
     hf.map_formalModuleHom_toPowerSeries hf hπ φ hf' hπ' a
 
 include hg in
-/-- The comparison `[u]_(f, g)` of Lubin–Tate laws commutes with coefficient base change along `φ`
-when `φ π` is a uniformizer and `f.map φ` is Lubin–Tate for it. The canonical isomorphisms
-between equal laws identify the endpoints. This includes the strict comparison at `u = 1`. -/
+/-- The comparison $`[u]_{f, g}` of Lubin–Tate laws commutes with coefficient base change along
+{lean}`φ` when {lean}`φ π` is a uniformizer and {lean}`f.map φ` is Lubin–Tate for it. The canonical
+isomorphisms between equal laws identify the endpoints. This includes the strict comparison at
+$`u = 1`. -/
 theorem map_formalGroupIso (u : Oˣ) :
     (hf.formalGroupIso hg hπ u).map φ =
       (FormalGroupIso.ofEq (hg.map_formalGroup hπ φ
@@ -481,9 +497,9 @@ namespace TauCeti
 
 open IsLocalRing
 
-/-- The Lubin–Tate theorem. A Lubin–Tate series `f` for a uniformizer `π` determines a formal
-group law with a formal module structure on which `π` acts by `f`. It is the unique formal group
-law admitting `f` as an endomorphism. -/
+/-- The Lubin–Tate theorem. A Lubin–Tate series {lean}`f` for a uniformizer {lean}`π` determines a
+formal group law with a formal module structure on which {lean}`π` acts by {lean}`f`. It is the
+unique formal group law admitting {lean}`f` as an endomorphism. -/
 theorem exists_formalModule_of_isLubinTateSeries {O : Type*} [CommRing O] [IsDomain O]
     [IsDiscreteValuationRing O] {π : O} (hπ : Irreducible π) {f : PowerSeries O}
     (hf : IsLubinTateSeries π (Nat.card (ResidueField O)) f) :
@@ -493,8 +509,8 @@ theorem exists_formalModule_of_isLubinTateSeries {O : Type*} [CommRing O] [IsDom
     fun G φ h ↦ (hf.eq_formalGroup_iff hπ G).2 ⟨φ, h⟩⟩
 
 open Polynomial in
-/-- For a Lubin–Tate polynomial `f` for a uniformizer `π`, multiplication by `π ^ k` on the
-Lubin–Tate formal module is the `k`-th iterate of `f`. -/
+/-- For a Lubin–Tate polynomial {lean}`f` for a uniformizer {lean}`π`, multiplication by $`\pi^k` on
+the Lubin–Tate formal module is the {lean}`k`-th iterate of {lean}`f`. -/
 theorem IsLubinTatePolynomial.formalModule_act_uniformizer_pow {O : Type*} [CommRing O]
     [IsDomain O] [IsDiscreteValuationRing O] {π : O} (hπ : Irreducible π) {f : O[X]}
     (hf : IsLubinTatePolynomial π (Nat.card (ResidueField O)) f) (k : ℕ) :

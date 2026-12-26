@@ -9,6 +9,9 @@ public import Mathlib.Topology.Connected.Basic
 public import Mathlib.Topology.MetricSpace.Pseudo.Defs
 public import TauCeti.RingTheory.GradedAlgebra.Lefschetz.Basic
 import TauCeti.Analysis.Matrix.Hermitian.Signature.BilinearForm
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Hodge–Riemann relations along a nonsingular family
@@ -16,24 +19,24 @@ import TauCeti.Analysis.Matrix.Hermitian.Signature.BilinearForm
 In a commutative real algebra with multiplicative homogeneous pieces, let the
 degree-one class vary over a preconnected set.
 
-* `IsPreconnected.posDef_restrict_lefschetzPrimitive_of_two_mul_le` propagates primitive
-  positivity on the finite-dimensional piece `A q` with `2 * q ≤ r`. Only the preceding
+* {forward}`IsPreconnected.posDef_restrict_lefschetzPrimitive_of_two_mul_le` propagates primitive
+  positivity on the finite-dimensional piece $`A_q` with $`2 \cdot q \le r`. Only the preceding
   degree, if any, needs a perfect complementary pairing. The signed forms need to be
   pointwise continuous and nondegenerate only in these degrees and only strictly
-  below the middle. For `q = 0`, every degree-zero vector must be primitive at the start.
-* `IsPreconnected.posDef_restrict_lefschetzPrimitive` applies this in every degree
+  below the middle. For $`q = 0`, every degree-zero vector must be primitive at the start.
+* {forward}`IsPreconnected.posDef_restrict_lefschetzPrimitive` applies this in every degree
   under perfect complementary pairings and pointwise continuity and nondegeneracy
   below the middle. The Hodge–Riemann relations then propagate from one class where
   every degree-zero vector is primitive.
 
-When `2 * q = r`, the signed form is independent of the class, but the primitive
+When $`2 \cdot q = r`, the signed form is independent of the class, but the primitive
 space can still vary. In positive degrees,
-`TauCeti.Lefschetz.posDef_restrict_primitive_succ_iff` tests primitive positivity
+{name}`TauCeti.Lefschetz.posDef_restrict_primitive_succ_iff` tests primitive positivity
 using the signatures on two consecutive fixed pieces, even in the middle degree.
 
 ## References
 
-* K. Adiprasito, J. Huh and E. Katz, *Hodge theory for combinatorial geometries*,
+* K. Adiprasito, J. Huh and E. Katz, _Hodge theory for combinatorial geometries_,
   §§7–8. We isolate the constant-signature argument for a nonsingular family.
   Constructing such a family in a matroidal flip requires additional limit arguments.
 -/
@@ -50,12 +53,11 @@ variable {X R : Type*} [TopologicalSpace X]
 
 include hs
 
-/-- For `2 * q ≤ r` with `A q` finite-dimensional, primitive positivity in degree `q`
-propagates from `x ∈ s` throughout a preconnected set `s`. In degree `q` and its predecessor,
-assume pointwise continuity and nondegeneracy of the signed forms whenever the degree
-is strictly below the middle. For `q > 0`, assume the complementary pairing in the
-preceding degree is perfect. For `q = 0`, assume every degree-zero vector is primitive
-at `x`. -/
+/-- For $`2 \cdot q \le r` with {lean}`A q` finite-dimensional, primitive positivity in degree
+{lean}`q` propagates from $`x \in s` throughout a preconnected set {lean}`s`. In degree {lean}`q`
+and its predecessor, assume pointwise continuity and nondegeneracy of the signed forms whenever the
+degree is strictly below the middle. For $`q > 0`, assume the complementary pairing in the preceding
+degree is perfect. For $`q = 0`, assume every degree-zero vector is primitive at {lean}`x`. -/
 theorem posDef_restrict_lefschetzPrimitive_of_two_mul_le {q : ℕ} [Module.Finite ℝ (A q)]
     (hq : 2 * q ≤ r)
     (hpd : ∀ p, p + 1 = q →
@@ -103,10 +105,10 @@ variable
 include hpd hc hn hx
 
 /-- In a commutative real algebra with multiplicative homogeneous pieces, suppose the
-complementary degree pairings are perfect and the signed forms in degrees `2 * q < r`
-are pointwise continuous and nondegenerate on a preconnected set `s`.
-If `x ∈ s`, every degree-zero vector is primitive at `x`, and the Hodge–Riemann relations
-hold there, they hold throughout `s` in every degree `2 * q ≤ r`. -/
+complementary degree pairings are perfect and the signed forms in degrees $`2 \cdot q < r`
+are pointwise continuous and nondegenerate on a preconnected set {lean}`s`.
+If $`x \in s`, every degree-zero vector is primitive at {lean}`x`, and the Hodge–Riemann relations
+hold there, they hold throughout {lean}`s` in every degree $`2 \cdot q \le r`. -/
 theorem posDef_restrict_lefschetzPrimitive (ht : primitive (ℓ x) r 0 = ⊤)
     (h : ∀ q, 2 * q ≤ r →
       ((form (ℓ x) deg r q).toQuadraticMap.restrict (primitive (ℓ x) r q)).PosDef)

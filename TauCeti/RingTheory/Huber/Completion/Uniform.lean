@@ -7,25 +7,30 @@ module
 
 public import TauCeti.RingTheory.Huber.Completion.Basic
 public import TauCeti.RingTheory.Huber.Uniform
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Completions of uniform Huber rings
 
-A Huber ring `A` is uniform exactly when its completion `Â` is. One direction holds because `A°`
-is then a ring of definition, and `Â°`, the closure of the image of `A°`, is the ring of
-definition of the completed pair. The other holds because `A°` is the preimage of `Â°`, and a set
-whose image in `Â` is bounded was already bounded.
+A Huber ring $`A` is uniform exactly when its completion {forward_lean}`Â` is. One direction holds
+because $`A^\circ` is then a ring of definition, and $`\hat{A}^\circ`, the closure of the image of
+$`A^\circ`, is the ring of definition of the completed pair. The other holds because $`A^\circ` is
+the preimage of $`\hat{A}^\circ`, and a set whose image in {forward_lean}`Â` is bounded was already
+bounded.
 
 This is what makes the separated completion of a uniform ring uniform, as in the construction of
 the uniformization of a Tate ring.
 
 ## Main results
 
-* `TauCeti.Huber.isUniform_completion_iff`: `Â` is uniform if and only if `A` is.
+* {forward}`TauCeti.Huber.isUniform_completion_iff`: {forward_lean}`Â` is uniform if and only if
+  $`A` is.
 
 ## References
 
-* [Wedhorn, *Adic Spaces*][wedhorn_adic], Remark 6.8 and Lemma 7.47.
+* {cite "wedhorn_adic"}[Wedhorn, _Adic Spaces_], Remark 6.8 and Lemma 7.47.
 -/
 
 public section
@@ -37,7 +42,7 @@ namespace TauCeti.Huber
 variable {A : Type*} [CommRing A] [UniformSpace A] [IsUniformAddGroup A] [IsTopologicalRing A]
   [IsHuberRing A]
 
-/-- **A Huber ring is uniform exactly when its completion is.** -/
+/-- *A Huber ring is uniform exactly when its completion is.* -/
 theorem isUniform_completion_iff : IsUniform (Completion A) ↔ IsUniform A := by
   refine ⟨fun h ↦ isUniform_iff.mpr (isBounded_of_isBounded_image_completion_coe ?_),
     fun h ↦ ?_⟩

@@ -9,51 +9,61 @@ public import Mathlib.RingTheory.FractionalIdeal.Operations
 public import Mathlib.RingTheory.PicardGroup
 
 import TauCeti.RingTheory.PicardGroup.Submodule
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Operations on fractional ideals
 
-Facts about Mathlib's `FractionalIdeal.ringEquivOfRingEquiv`, the transport of fractional
-ideals along a ring equivalence `f : R ≃+* R'` extended to fraction rings, and facts about
+Facts about Mathlib's {name}`FractionalIdeal.ringEquivOfRingEquiv`, the transport of fractional
+ideals along a ring equivalence $`f : R \simeq_{+*} R'` extended to fraction rings, and facts about
 fractional ideals: a fractional ideal and its integral numerator are invertible together, a
-fractional ideal whose underlying `A`-submodule has an `A`-submodule inverse for multiplication is
+fractional ideal whose underlying $`A`-submodule has an $`A`-submodule inverse for multiplication is
 invertible, and scaling by a unit is cancelled by scaling by its inverse. The principal-ideal map
 has the base-ring units as its kernel and is unchanged by negation of a generator.
 
 The principal-map kernel is adapted from Michael Stoll's elliptic-curves formalisation
-(`github.com/MichaelStollBayreuth/EllipticCurves`, `EllipticCurves/Mathlib/FractionalIdeal.lean`
-at pin `66889eada51a`, Apache 2.0, by Michael Stoll).
+([github.com/MichaelStollBayreuth/EllipticCurves][EllipticCurves],
+[EllipticCurves/Mathlib/FractionalIdeal.lean][FractionalIdeal] at pin
+[66889eada51a][EllipticCurves-66889ea], Apache 2.0, by Michael Stoll).
 
 ## Main results
 
-* `FractionalIdeal.canonicalEquiv_eq_ringEquivOfRingEquiv`: the canonical equivalence between the
-  fractional ideals of two fraction rings of `R` is transport along the identity.
-* `FractionalIdeal.ringEquivOfRingEquiv_coeIdeal`: transport sends the fractional ideal of an ideal
-  `I` to that of `Ideal.map f I`.
-* `FractionalIdeal.ringEquivOfRingEquiv_le_ringEquivOfRingEquiv_iff`: transport preserves and
-  reflects inclusions.
-* `FractionalIdeal.mem_ringEquivOfRingEquiv_iff`: `x` lies in the transport of `I` exactly when
-  its preimage under the induced isomorphism of fraction rings lies in `I`.
-* `FractionalIdeal.toPrincipalIdeal_eq_one_iff`: the principal-map kernel consists of base units.
-* `FractionalIdeal.toPrincipalIdeal_neg`: negating a generator preserves its principal ideal.
-* `FractionalIdeal.isUnit_num_iff`: a fractional ideal and its integral numerator are invertible
-  together, over any localization.
-* `FractionalIdeal.isUnit_of_restrictScalars_mul_eq_one`: a fractional ideal is invertible once its
-  underlying `A`-submodule times some `A`-submodule `t` equals the image of `R`, over any
-  localization.
-* `FractionalIdeal.spanSingleton_inv_mul_cancel_left`: scaling by a unit and then by its inverse
-  returns the fractional ideal.
-* `FractionalIdeal.spanSingleton_smul_eq` and `FractionalIdeal.spanSingleton_units_smul`: scaling
-  the generator of a principal fractional ideal by a unit of the base ring leaves the ideal
-  unchanged.
-* `FractionalIdeal.mem_spanSingleton_sup_spanSingleton_iff`: the elements of `R x + R y` are the
-  combinations `a • x + b • y`.
-* `FractionalIdeal.coe_unitsMulEquivSubmodule`: the invertible submodule of an invertible
+* {forward}`FractionalIdeal.canonicalEquiv_eq_ringEquivOfRingEquiv`: the canonical equivalence
+  between the fractional ideals of two fraction rings of $`R` is transport along the identity.
+* {forward}`FractionalIdeal.ringEquivOfRingEquiv_coeIdeal`: transport sends the fractional ideal of
+  an ideal $`I` to that of its image {name}`Ideal.map` along $`f`.
+* {forward}`FractionalIdeal.ringEquivOfRingEquiv_le_ringEquivOfRingEquiv_iff`: transport preserves
+  and reflects inclusions.
+* {forward}`FractionalIdeal.mem_ringEquivOfRingEquiv_iff`: $`x` lies in the transport of $`I`
+  exactly when its preimage under the induced isomorphism of fraction rings lies in $`I`.
+* {forward}`FractionalIdeal.toPrincipalIdeal_eq_one_iff`: the principal-map kernel consists of base
+  units.
+* {forward}`FractionalIdeal.toPrincipalIdeal_neg`: negating a generator preserves its principal
+  ideal.
+* {forward}`FractionalIdeal.isUnit_num_iff`: a fractional ideal and its integral numerator are
+  invertible together, over any localization.
+* {forward}`FractionalIdeal.isUnit_of_restrictScalars_mul_eq_one`: a fractional ideal is invertible
+  once its underlying $`A`-submodule times some $`A`-submodule $`t` equals the image of $`R`, over
+  any localization.
+* {forward}`FractionalIdeal.spanSingleton_inv_mul_cancel_left`: scaling by a unit and then by its
+  inverse returns the fractional ideal.
+* {forward}`FractionalIdeal.spanSingleton_smul_eq` and
+  {forward}`FractionalIdeal.spanSingleton_units_smul`: scaling the generator of a principal
+  fractional ideal by a unit of the base ring leaves the ideal unchanged.
+* {forward}`FractionalIdeal.mem_spanSingleton_sup_spanSingleton_iff`: the elements of $`R x + R y`
+  are the combinations $`a \cdot x + b \cdot y`.
+* {forward}`FractionalIdeal.coe_unitsMulEquivSubmodule`: the invertible submodule of an invertible
   fractional ideal is its underlying submodule.
-* `FractionalIdeal.tensorEquivMul` and `FractionalIdeal.coe_tensorEquivMul_tmul`: the isomorphism
-  `I ⊗ J ≃ I * J` of invertible fractional ideals is multiplication.
-* `Ideal.moduleInvertible_of_isUnit_fractionalIdeal`: an ideal invertible in a faithful
+* {forward}`FractionalIdeal.tensorEquivMul` and {forward}`FractionalIdeal.coe_tensorEquivMul_tmul`:
+  the isomorphism $`I \otimes J \simeq I \cdot J` of invertible fractional ideals is multiplication.
+* {forward}`Ideal.moduleInvertible_of_isUnit_fractionalIdeal`: an ideal invertible in a faithful
   localization is an invertible module over the base ring.
+
+[EllipticCurves]: https://github.com/MichaelStollBayreuth/EllipticCurves
+[FractionalIdeal]: https://github.com/MichaelStollBayreuth/EllipticCurves/blob/66889eada51a74c2f5dfb7fb5909b0b5a0a2d96e/EllipticCurves/Mathlib/FractionalIdeal.lean
+[EllipticCurves-66889ea]: https://github.com/MichaelStollBayreuth/EllipticCurves/tree/66889eada51a74c2f5dfb7fb5909b0b5a0a2d96e
 -/
 
 public section
@@ -66,9 +76,9 @@ section RingEquiv
 
 variable {R R' : Type*} [CommRing R] [IsDomain R] [CommRing R'] [IsDomain R']
 
-/-- The canonical equivalence between the fractional ideals of two fraction fields of `R` is
+/-- The canonical equivalence between the fractional ideals of two fraction fields of {lean}`R` is
 transport along the identity ring equivalence. This lets a change of fraction field and a transport
-along a ring equivalence be composed by `FractionalIdeal.ringEquivOfRingEquiv_trans_apply`. -/
+along a ring equivalence be composed by {name}`FractionalIdeal.ringEquivOfRingEquiv_trans_apply`. -/
 theorem canonicalEquiv_eq_ringEquivOfRingEquiv (K K' : Type*) [CommRing K] [CommRing K']
     [Algebra R K] [Algebra R K'] [IsFractionRing R K] [IsFractionRing R K'] :
     canonicalEquiv R⁰ K K' = ringEquivOfRingEquiv K K' (RingEquiv.refl R) := by
@@ -98,8 +108,9 @@ theorem canonicalEquiv_eq_ringEquivOfRingEquiv (K K' : Type*) [CommRing K] [Comm
     -- two remaining field arguments are proofs.
     rfl
 
-/-- Transport of a `coeIdeal` along `FractionalIdeal.ringEquivOfRingEquiv f` is the `coeIdeal` of
-the pushforward ideal `Ideal.map f`. This is the fraction-field shadow of `Ideal.map`. -/
+/-- Transport of a {name}`coeIdeal` along {forward_lean}`FractionalIdeal.ringEquivOfRingEquiv f` is
+the {name}`coeIdeal` of the pushforward ideal {lean}`Ideal.map (f : R →+* R')`. This is the
+fraction-field shadow of {name}`Ideal.map`. -/
 @[simp]
 theorem ringEquivOfRingEquiv_coeIdeal (K L : Type*)
     [CommRing K] [CommRing L] [Algebra R K] [Algebra R' L] [IsFractionRing R K]
@@ -137,8 +148,8 @@ theorem ringEquivOfRingEquiv_le_ringEquivOfRingEquiv_iff {K L : Type*} [CommRing
   rw [← sup_eq_right, ← sup_eq_right (a := I), sup_eq_add, sup_eq_add, ← map_add,
     (ringEquivOfRingEquiv K L f).injective.eq_iff]
 
-/-- An element lies in the transport of a fractional ideal `I` along `f` if and only if its
-preimage under the induced isomorphism of fraction rings lies in `I`. -/
+/-- An element lies in the transport of a fractional ideal {lean}`I` along {lean}`f` if and only if
+its preimage under the induced isomorphism of fraction rings lies in {lean}`I`. -/
 @[simp]
 theorem mem_ringEquivOfRingEquiv_iff {K L : Type*} [CommRing K] [CommRing L] [Algebra R K]
     [Algebra R' L] [IsFractionRing R K] [IsFractionRing R' L] {f : R ≃+* R'}
@@ -155,16 +166,17 @@ section Localization
 variable {R : Type*} [CommRing R] {S : Submonoid R} {P : Type*} [CommRing P] [Algebra R P]
   [IsLocalization S P]
 
-/-- The invertible submodule `unitsMulEquivSubmodule I` is the underlying submodule of `I`. -/
+/-- The invertible submodule {lean}`unitsMulEquivSubmodule I` is the underlying submodule of
+{lean}`I`. -/
 @[simp]
 theorem coe_unitsMulEquivSubmodule (I : (FractionalIdeal S P)ˣ) :
     ((unitsMulEquivSubmodule I : (Submodule R P)ˣ) : Submodule R P) =
       ((I : FractionalIdeal S P) : Submodule R P) :=
   rfl
 
-/-- The isomorphism `I ⊗ J ≃ I * J` of invertible fractional ideals, given by multiplication
-(`FractionalIdeal.coe_tensorEquivMul_tmul`); Mathlib's `Submodule.tensorEquivMul` for their
-underlying submodules. -/
+/-- The isomorphism $`I \otimes J \simeq I \cdot J` of invertible fractional ideals, given by
+multiplication ({forward}`FractionalIdeal.coe_tensorEquivMul_tmul`); Mathlib's
+{name}`Submodule.tensorEquivMul` for their underlying submodules. -/
 noncomputable def tensorEquivMul [FaithfulSMul R P] (I J : (FractionalIdeal S P)ˣ) :
     ((I : FractionalIdeal S P) : Submodule R P) ⊗[R] ((J : FractionalIdeal S P) : Submodule R P)
       ≃ₗ[R] (((I * J : (FractionalIdeal S P)ˣ) : FractionalIdeal S P) : Submodule R P) :=
@@ -172,7 +184,8 @@ noncomputable def tensorEquivMul [FaithfulSMul R P] (I J : (FractionalIdeal S P)
       (.ofEq _ _ (coe_unitsMulEquivSubmodule J).symm) ≪≫ₗ
     Submodule.tensorEquivMul _ _ ≪≫ₗ .ofEq _ _ (by rw [← map_mul, coe_unitsMulEquivSubmodule])
 
-/-- The isomorphism `I ⊗ J ≃ I * J` of invertible fractional ideals is multiplication. -/
+/-- The isomorphism $`I \otimes J \simeq I \cdot J` of invertible fractional ideals is
+multiplication. -/
 theorem coe_tensorEquivMul_tmul [FaithfulSMul R P] (I J : (FractionalIdeal S P)ˣ)
     (x : ((I : FractionalIdeal S P) : Submodule R P))
     (y : ((J : FractionalIdeal S P) : Submodule R P)) :
@@ -182,7 +195,7 @@ theorem coe_tensorEquivMul_tmul [FaithfulSMul R P] (I J : (FractionalIdeal S P)�
     LinearEquiv.coe_ofEq_apply, LinearEquiv.coe_ofEq_apply]
 
 /-- A fractional ideal is invertible exactly when its integral numerator is invertible.
-This extends Mathlib's `FractionalIdeal.isUnit_num` to any localization. -/
+This extends Mathlib's {name}`FractionalIdeal.isUnit_num` to any localization. -/
 @[simp]
 theorem isUnit_num_iff {I : FractionalIdeal S P} :
     IsUnit (I.num : FractionalIdeal S P) ↔ IsUnit I := by
@@ -201,24 +214,24 @@ theorem spanSingleton_smul_eq {r : R} (hr : IsUnit r) (x : P) :
   rw [← coeToSubmodule_inj, coeToSubmodule_spanSingleton, coeToSubmodule_spanSingleton,
     Submodule.span_singleton_smul_eq hr]
 
-/-- Scaling the generator of a principal fractional ideal by an element of `Rˣ` leaves the ideal
+/-- Scaling the generator of a principal fractional ideal by an element of $`R^x` leaves the ideal
 unchanged. -/
 @[simp]
 theorem spanSingleton_units_smul (u : Rˣ) (x : P) :
     spanSingleton S (u • x) = spanSingleton S x :=
   spanSingleton_smul_eq u.isUnit x
 
-/-- The elements of the fractional ideal `R x + R y` are the combinations `a • x + b • y` with
-`a, b ∈ R`. -/
+/-- The elements of the fractional ideal $`R x + R y` are the combinations $`a \cdot x + b \cdot y`
+with $`a, b \in R`. -/
 theorem mem_spanSingleton_sup_spanSingleton_iff {x y z : P} :
     z ∈ spanSingleton S x ⊔ spanSingleton S y ↔ ∃ a b : R, a • x + b • y = z := by
   rw [← mem_coeToSubmodule, coeToSubmodule_sup, coeToSubmodule_spanSingleton,
     coeToSubmodule_spanSingleton, ← Submodule.span_union, Set.singleton_union,
     Submodule.mem_span_pair]
 
-/-- **Criterion for invertibility of a fractional ideal.** A fractional ideal whose
-`A`-submodule has an `A`-submodule inverse for multiplication, with product the image of `R`,
-is invertible. -/
+/-- *Criterion for invertibility of a fractional ideal.* A fractional ideal whose
+{lean}`A`-submodule has an {lean}`A`-submodule inverse for multiplication, with product the image of
+{lean}`R`, is invertible. -/
 theorem isUnit_of_restrictScalars_mul_eq_one {A : Type*} [CommSemiring A] [Algebra A R]
     [Algebra A P] [IsScalarTower A R P] {I : FractionalIdeal S P} {t : Submodule A P}
     (hinv : (I : Submodule R P).restrictScalars A * t = (1 : Submodule R P).restrictScalars A) :
@@ -235,9 +248,9 @@ theorem isUnit_of_restrictScalars_mul_eq_one {A : Type*} [CommSemiring A] [Algeb
 
 end Localization
 
-/-- The kernel of the principal-ideal map is the image of `Rˣ`: `toPrincipalIdeal R K u` is trivial
-exactly when `u` comes from a unit of `R`. This is the left end of the ideal class exact
-sequence. -/
+/-- The kernel of the principal-ideal map is the image of $`R^x`: {lean}`toPrincipalIdeal R K u` is
+trivial exactly when {lean}`u` comes from a unit of {lean}`R`. This is the left end of the ideal
+class exact sequence. -/
 lemma toPrincipalIdeal_eq_one_iff {R : Type*} [CommRing R]
     {K : Type*} [Field K] [Algebra R K] [IsFractionRing R K] (u : Kˣ) :
     toPrincipalIdeal R K u = 1 ↔ ∃ a : Rˣ, Units.map (algebraMap R K : R →* K) a = u := by
@@ -245,7 +258,7 @@ lemma toPrincipalIdeal_eq_one_iff {R : Type*} [CommRing R]
     coeToSubmodule_spanSingleton, coeToSubmodule_one, Submodule.span_singleton_eq_one_iff]
   exact ⟨fun ⟨a, ha⟩ ↦ ⟨a, Units.ext ha.symm⟩, fun ⟨a, ha⟩ ↦ ⟨a, by rw [← ha]; rfl⟩⟩
 
-/-- Negating a generator preserves its principal ideal, because `-1` is a unit of the base ring. -/
+/-- Negating a generator preserves its principal ideal, because $`-1` is a unit of the base ring. -/
 @[simp] theorem toPrincipalIdeal_neg {R : Type*} [CommRing R]
     {K : Type*} [Field K] [Algebra R K] [IsFractionRing R K] (x : Kˣ) :
     toPrincipalIdeal R K (-x) = toPrincipalIdeal R K x := by

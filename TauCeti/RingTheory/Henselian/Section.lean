@@ -14,45 +14,49 @@ import TauCeti.RingTheory.Ideal.Quotient.Operations
 import TauCeti.RingTheory.TensorProduct.LiftEquiv
 import TauCeti.RingTheory.Unramified.Diagonal
 import TauCeti.RingTheory.Unramified.Section.Idempotent
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Sections of étale algebras over a Henselian pair
 
-Let `(S, J)` be a Henselian pair and let `A` be an étale `S`-algebra. Reducing modulo `J` is a
-bijection from `S`-algebra maps `A → S` to `S`-algebra maps `A → S ⧸ J`
-(`TauCeti.HenselianRing.comp_bijective`): every section of `Spec A → Spec S` over the closed
-subscheme `V(J)` extends uniquely to a section over `Spec S`. More generally, for an étale algebra
-`A` over an arbitrary base `R` and a Henselian pair `(S, J)` under `R`, every `R`-algebra map
-`A → S ⧸ J` lifts uniquely to an `R`-algebra map `A → S`
-(`TauCeti.HenselianRing.comp_bijective_of_algebra`).
+Let $`(S, J)` be a Henselian pair and let $`A` be an étale $`S`-algebra. Reducing modulo $`J` is a
+bijection from $`S`-algebra maps $`A \to S` to $`S`-algebra maps $`A \to S / J`
+({forward}`TauCeti.HenselianRing.comp_bijective`): every section of
+$`\operatorname{Spec} A \to \operatorname{Spec} S` over the closed subscheme $`V(J)` extends
+uniquely to a section over $`\operatorname{Spec} S`. More generally, for an étale algebra $`A` over
+an arbitrary base $`R` and a Henselian pair $`(S, J)` under $`R`, every $`R`-algebra map
+$`A \to S / J` lifts uniquely to an $`R`-algebra map $`A \to S`
+({forward}`TauCeti.HenselianRing.comp_bijective_of_algebra`).
 
-Conversely, this lifting property characterises Henselian pairs: if every `R`-algebra map from an
-étale `R`-algebra to `R ⧸ I` lifts to `R`, then `(R, I)` is Henselian
-(`TauCeti.henselianRing_iff_forall_comp_surjective`). Lifting along localizations `R[1/u]` with
-`u ≡ 1 mod I` puts `I` in the Jacobson radical, and lifting along the standard étale algebras
-`R[X]_{f'} ⧸ (f)` lifts simple roots of monic polynomials.
+Conversely, this lifting property characterises Henselian pairs: if every $`R`-algebra map from an
+étale $`R`-algebra to $`R / I` lifts to $`R`, then $`(R, I)` is Henselian
+({forward}`TauCeti.henselianRing_iff_forall_comp_surjective`). Lifting along localizations $`R[1/u]`
+with $`u \equiv 1 \bmod I` puts $`I` in the Jacobson radical, and lifting along the standard étale
+algebras $`R[X]_{f'} / (f)` lifts simple roots of monic polynomials.
 
-The local case `J = 𝔪` is `TauCeti.HenselianLocalRing.comp_bijective`, which has an elementary
-proof by Hensel's lemma for standard étale algebras. These lifts are one input for comparing
-finite étale algebras over `S` with finite étale algebras over `S ⧸ J`.
+The local case $`J = \mathfrak{m}` is {forward}`TauCeti.HenselianLocalRing.comp_bijective`, which
+has an elementary proof by Hensel's lemma for standard étale algebras. These lifts are one input for
+comparing finite étale algebras over $`S` with finite étale algebras over $`S / J`.
 
 ## Main results
 
-* `TauCeti.HenselianRing.comp_bijective`: over a Henselian pair `(S, J)`, sections of an étale
-  `S`-algebra are in bijection with its sections modulo `J`.
-* `TauCeti.HenselianRing.comp_bijective_of_algebra`: the same for an étale algebra over an
-  arbitrary base `R` and a Henselian pair `(S, J)` under `R`.
-* `TauCeti.henselianRing_iff_forall_comp_surjective`: a pair `(R, I)` is Henselian if and only if
-  every section modulo `I` of an étale `R`-algebra lifts to a section.
+* {forward}`TauCeti.HenselianRing.comp_bijective`: over a Henselian pair $`(S, J)`, sections of an
+  étale $`S`-algebra are in bijection with its sections modulo $`J`.
+* {forward}`TauCeti.HenselianRing.comp_bijective_of_algebra`: the same for an étale algebra over an
+  arbitrary base $`R` and a Henselian pair $`(S, J)` under $`R`.
+* {forward}`TauCeti.henselianRing_iff_forall_comp_surjective`: a pair $`(R, I)` is Henselian if and
+  only if every section modulo $`I` of an étale $`R`-algebra lifts to a section.
 
 ## Implementation notes
 
 Existence of lifts over a general pair reduces to étale neighbourhoods, whose sections are
-`TauCeti.Henselization.nonempty_algHom_of_bijective_reducedMap`. Over `S ⧸ J`, a section of the
-étale algebra `(S ⧸ J) ⊗[S] A` is localization at an idempotent `e`; inverting a lift `g ∈ A` of
-`e` (`TauCeti.Algebra.FormallyUnramified.exists_mul_mem_map_of_eq_zero`) gives an étale
-`S`-algebra `A[1/g]` with `A[1/g] ⧸ J A[1/g] ≅ S ⧸ J`. Uniqueness holds because
-`J` lies in the Jacobson radical (`TauCeti.Algebra.FormallyUnramified.ext_of_quotient_eq`).
+{name}`TauCeti.Henselization.nonempty_algHom_of_bijective_reducedMap`. Over $`S / J`, a section of
+the étale algebra $`(S / J) \otimes_{S} A` is localization at an idempotent $`e`; inverting a lift
+$`g \in A` of $`e` ({name}`TauCeti.Algebra.FormallyUnramified.exists_mul_mem_map_of_eq_zero`) gives
+an étale $`S`-algebra $`A[1/g]` with $`A[1/g] / J A[1/g] \cong S / J`. Uniqueness holds because $`J`
+lies in the Jacobson radical ({name}`TauCeti.Algebra.FormallyUnramified.ext_of_quotient_eq`).
 
 ## References
 
@@ -78,9 +82,9 @@ variable {S : Type u} [CommRing S] (J : Ideal S)
 
 variable [HenselianRing S J]
 
-/-- **Sections of étale algebras over a Henselian pair.** Over a Henselian pair `(S, J)`,
-reduction modulo `J` is a bijection from the `S`-algebra maps `A → S` out of an étale `S`-algebra
-`A` to the `S`-algebra maps `A → S ⧸ J`. -/
+/-- *Sections of étale algebras over a Henselian pair.* Over a Henselian pair $`(S, J)`, reduction
+modulo {lean}`J` is a bijection from the {lean}`S`-algebra maps $`A \to S` out of an étale
+{lean}`S`-algebra {lean}`A` to the {lean}`S`-algebra maps $`A \to S / J`. -/
 @[stacks 09XI "(1) ⇒ (2), with uniqueness of the lift"]
 theorem comp_bijective :
     Function.Bijective ((Ideal.Quotient.mkₐ S J).comp : (A →ₐ[S] S) → A →ₐ[S] S ⧸ J) := by
@@ -138,9 +142,10 @@ section Relative
 variable {R : Type*} [CommRing R] {S : Type u} [CommRing S] [Algebra R S] (J : Ideal S)
   [HenselianRing S J] {A : Type v} [CommRing A] [Algebra R A] [Algebra.Etale R A]
 
-/-- The relative form of `comp_bijective`: for a Henselian pair `(S, J)` with `S` an `R`-algebra
-and an étale `R`-algebra `A`, reduction modulo `J` is a bijection from `R`-algebra maps `A → S` to
-`R`-algebra maps `A → S ⧸ J`. The base is arbitrary; `comp_bijective` is the case `R = S`. -/
+/-- The relative form of {name}`comp_bijective`: for a Henselian pair $`(S, J)` with {lean}`S` an
+{lean}`R`-algebra and an étale {lean}`R`-algebra {lean}`A`, reduction modulo {lean}`J` is a
+bijection from {lean}`R`-algebra maps $`A \to S` to {lean}`R`-algebra maps $`A \to S / J`. The base
+is arbitrary; {name}`comp_bijective` is the case $`R = S`. -/
 @[stacks 09XI "(1) ⇒ (2), relative form over an arbitrary base"]
 theorem comp_bijective_of_algebra :
     Function.Bijective ((Ideal.Quotient.mkₐ R J).comp : (A →ₐ[R] S) → A →ₐ[R] S ⧸ J) :=
@@ -152,9 +157,10 @@ end Relative
 
 end HenselianRing
 
-/-- **Henselian pairs are characterised by lifting sections of étale algebras.** A pair `(R, I)`
-is Henselian if and only if every `R`-algebra map from an étale `R`-algebra to `R ⧸ I` lifts to an
-`R`-algebra map to `R`. The condition does not assume that `I` lies in the Jacobson radical. -/
+/-- *Henselian pairs are characterised by lifting sections of étale algebras.* A pair $`(R, I)` is
+Henselian if and only if every {lean}`R`-algebra map from an étale {lean}`R`-algebra to $`R / I`
+lifts to an {lean}`R`-algebra map to {lean}`R`. The condition does not assume that {lean}`I` lies in
+the Jacobson radical. -/
 @[stacks 09XI "(1) ⇔ (2)"]
 theorem henselianRing_iff_forall_comp_surjective {R : Type u} [CommRing R] {I : Ideal R} :
     HenselianRing R I ↔ ∀ (A : Type u) [CommRing A] [Algebra R A] [Algebra.Etale R A],

@@ -12,15 +12,19 @@ public import TauCeti.RingTheory.Grassmannian.Basic
 
 import TauCeti.LinearAlgebra.Quotient.Basic
 import TauCeti.LinearAlgebra.TensorProduct.Basic
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Finite direct sums of Grassmannian points
 
-A finite family of quotients of ranks `k i` gives a quotient of the total module of rank
-`∑ i, k i`. This extends the binary construction of `Module.Grassmannian.prod` to a varying
+A finite family of quotients of ranks $`k(i)` gives a quotient of the total module of rank
+$`\sum_i k(i)`. This extends the binary construction of
+{name (scope := "TauCeti.RingTheory.Grassmannian.Prod")}`Module.Grassmannian.prod` to a varying
 family, as needed to combine one period of a lattice chain into a single Grassmannian.
 
-`Module.Grassmannian.mem_range_pi_iff` characterizes the image over any commutative ring.
+{forward}`Module.Grassmannian.mem_range_pi_iff` characterizes the image over any commutative ring.
 The kernel must be stable under each coordinate idempotent, and the quotient on each axis
 must have its prescribed rank. Stability alone would allow the entire quotient to come
 from one summand. The construction commutes with arbitrary changes of test algebra.
@@ -82,7 +86,7 @@ variable [DecidableEq ι] (T : G(∑ i, k i, (∀ i, M i); R))
   (hr : ∀ i p, rankAtStalk (R := R)
     (M i ⧸ T.toSubmodule.comap (LinearMap.single R M i)) p = k i)
 
-/-- Recover the factor on axis `i` by restricting a coordinate-stable kernel to that axis. -/
+/-- Recover the factor on axis {lean}`i` by restricting a coordinate-stable kernel to that axis. -/
 noncomputable def piComponent (i : ι) : G(k i, M i; R) where
   toSubmodule := T.toSubmodule.comap (LinearMap.single R M i)
   finite_quotient :=
@@ -97,8 +101,8 @@ noncomputable def piComponent (i : ι) : G(k i, M i; R) where
       (by rw [← Submodule.mapQ_comp]; ext x; simp)
   rankAtStalk_eq := hr i
 
-/-- The underlying submodule of the `i`-th recovered factor is the restriction of the kernel to
-axis `i`. -/
+/-- The underlying submodule of the {lean}`i`-th recovered factor is the restriction of the kernel
+to axis {lean}`i`. -/
 @[simp]
 theorem toSubmodule_piComponent (i : ι) :
     (piComponent T hs hr i).toSubmodule = T.toSubmodule.comap (LinearMap.single R M i) :=
@@ -119,9 +123,9 @@ theorem piComponent_pi (P : ∀ i, G(k i, M i; R)) (hs hr) :
 
 end Component
 
-/-- A point lies in the image of `pi` iff its kernel contains `Pi.single i (x i)` for every
-kernel element `x` and every `i`, and the quotient of each axis by its intersection with the
-kernel has rank `k i` at every prime. -/
+/-- A point lies in the image of {name}`pi` iff its kernel contains {name}`Pi.single` applied to
+$`i` and $`x(i)` for every kernel element $`x` and every $`i`, and the quotient of each axis by its
+intersection with the kernel has rank $`k(i)` at every prime. -/
 theorem mem_range_pi_iff [DecidableEq ι] (T : G(∑ i, k i, (∀ i, M i); R)) :
     T ∈ Set.range (pi (k := k)) ↔
       (∀ x ∈ T.toSubmodule, ∀ i, Pi.single i (x i) ∈ T.toSubmodule) ∧
@@ -168,7 +172,7 @@ theorem piBaseChange_inj {P Q : ∀ i, G(k i, A ⊗[R] M i; A)} :
   rw [piBaseChange, piBaseChange, Equiv.apply_eq_iff_eq, pi_inj]
 
 /-- To test the image over an algebra, unpack the total point by tensor distributivity
-and apply the coordinate and rank tests of `mem_range_pi_iff`. -/
+and apply the coordinate and rank tests of {name}`mem_range_pi_iff`. -/
 theorem mem_range_piBaseChange_iff (T : G(∑ i, k i, A ⊗[R] (∀ i, M i); A)) :
     T ∈ Set.range (piBaseChange (k := k)) ↔
       (piRight R A A M).grassmannianCongr T ∈ Set.range (pi (k := k)) := by
@@ -193,8 +197,8 @@ noncomputable def piBaseChangeComponent (T : G(∑ i, k i, A ⊗[R] (∀ i, M i)
   let hc := (mem_range_pi_iff _).mp ((mem_range_piBaseChange_iff T).mp h)
   piComponent ((piRight R A A M).grassmannianCongr T) hc.1 hc.2
 
-/-- The underlying submodule of the `i`-th recovered test-algebra factor is the restriction of
-the transported kernel to axis `i`. -/
+/-- The underlying submodule of the {lean}`i`-th recovered test-algebra factor is the restriction of
+the transported kernel to axis {lean}`i`. -/
 @[simp]
 theorem toSubmodule_piBaseChangeComponent (T : G(∑ i, k i, A ⊗[R] (∀ i, M i); A))
     (h : T ∈ Set.range (piBaseChange (k := k))) (i : ι) :
@@ -203,8 +207,8 @@ theorem toSubmodule_piBaseChangeComponent (T : G(∑ i, k i, A ⊗[R] (∀ i, M 
         (LinearMap.single A (fun j ↦ A ⊗[R] M j) i) := by
   simp only [piBaseChangeComponent, toSubmodule_piComponent]
 
-/-- Taking the direct sum of the factors recovered from a test-algebra point `T` via a proof
-`h` of membership in the direct-sum locus reconstructs `T`. -/
+/-- Taking the direct sum of the factors recovered from a test-algebra point {lean}`T` via a proof
+{lean}`h` of membership in the direct-sum locus reconstructs {lean}`T`. -/
 @[simp]
 theorem piBaseChange_piBaseChangeComponent (T : G(∑ i, k i, A ⊗[R] (∀ i, M i); A))
     (h : T ∈ Set.range (piBaseChange (k := k))) :
@@ -212,8 +216,8 @@ theorem piBaseChange_piBaseChangeComponent (T : G(∑ i, k i, A ⊗[R] (∀ i, M
   simp only [piBaseChangeComponent, piBaseChange, pi_piComponent,
     ← LinearEquiv.grassmannianCongr_symm, Equiv.symm_apply_apply]
 
-/-- Recovering the factors of a direct sum `piBaseChange P` of test-algebra points, given a
-proof `h` of membership in the direct-sum locus, yields `P`. -/
+/-- Recovering the factors of a direct sum {lean}`piBaseChange P` of test-algebra points, given a
+proof {lean}`h` of membership in the direct-sum locus, yields {lean}`P`. -/
 @[simp]
 theorem piBaseChangeComponent_piBaseChange (P : ∀ i, G(k i, A ⊗[R] M i; A)) (h) :
     piBaseChangeComponent (piBaseChange P) h = P :=

@@ -9,31 +9,38 @@ public import Mathlib.LinearAlgebra.Dimension.Finrank
 public import Mathlib.RingTheory.Finiteness.Basic
 public import Mathlib.Algebra.GradedMonoid
 public import Mathlib.RingTheory.Ideal.Quotient.Operations
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Submodule families in an ideal quotient
 
-`TauCeti.GradedAlgebra.quotientPiece 𝒜 I i` is the image of the submodule `𝒜 i` under
-`Ideal.Quotient.mkₐ R I`. The family can be arbitrary: multiplicative families descend to
-multiplicative families, and spanning families descend to spanning families. These results apply
-to overlapping families such as polynomial degree filtrations, without asserting a direct-sum
-grading of the quotient.
+{forward}`TauCeti.GradedAlgebra.quotientPiece` of $`\mathcal{A}`, $`I` and $`i` is the image of
+the submodule $`\mathcal{A} i` under {name}`Ideal.Quotient.mkₐ` for $`R` and $`I`. The family
+can be arbitrary: multiplicative families descend to multiplicative families, and spanning
+families descend to spanning families. These results apply to overlapping families such as
+polynomial degree filtrations, without asserting a
+direct-sum grading of the quotient.
 
-The scalar base is a commutative semiring, and `I` is a two-sided ideal of the ambient ring.
-When `𝒜` is a grading and `I` is homogeneous, the additional direct-sum construction is in
-`TauCeti.RingTheory.GradedAlgebra.Homogeneous.Quotient`.
+The scalar base is a commutative semiring, and $`I` is a two-sided ideal of the ambient ring. When
+$`\mathcal{A}` is a grading and $`I` is homogeneous, the additional direct-sum construction is in
+{module -checked}`TauCeti.RingTheory.GradedAlgebra.Homogeneous.Quotient`.
 
 The quotient-piece construction follows Antoine Chambert-Loir's
 [Mathlib PR #36501](https://github.com/leanprover-community/mathlib4/pull/36501).
 
 ## Main results
 
-* `TauCeti.GradedAlgebra.quotientPiece_mul_quotientPiece_le`: multiplication respects the family.
-* `TauCeti.GradedAlgebra.quotientPiece_eq_span_image`: taking quotient pieces commutes with spans.
-* `TauCeti.GradedAlgebra.quotientPiece_le_iff_of_eq_span`: a piece lies in a submodule of the
-  quotient exactly when the classes of a spanning set of the original piece do.
-* `TauCeti.GradedAlgebra.quotientPiece_eq_bot_iff`: a piece vanishes exactly when it lies in `I`.
-* `TauCeti.GradedAlgebra.iSup_quotientPiece_eq_top`: a spanning family spans the quotient.
+* {forward}`TauCeti.GradedAlgebra.quotientPiece_mul_quotientPiece_le`: multiplication respects the
+  family.
+* {forward}`TauCeti.GradedAlgebra.quotientPiece_eq_span_image`: taking quotient pieces commutes with
+  spans.
+* {forward}`TauCeti.GradedAlgebra.quotientPiece_le_iff_of_eq_span`: a piece lies in a submodule of
+  the quotient exactly when the classes of a spanning set of the original piece do.
+* {forward}`TauCeti.GradedAlgebra.quotientPiece_eq_bot_iff`: a piece vanishes exactly when it lies
+  in $`I`.
+* {forward}`TauCeti.GradedAlgebra.iSup_quotientPiece_eq_top`: a spanning family spans the quotient.
 -/
 
 public section
@@ -43,8 +50,9 @@ namespace TauCeti.GradedAlgebra
 variable {ι R A : Type*} [CommSemiring R] [Ring A] [Algebra R A]
   (𝒜 : ι → Submodule R A) (I : Ideal A) [I.IsTwoSided]
 
-/-- The image of `𝒜 i` in the quotient by a two-sided ideal `I`. The family `𝒜` need not be
-a grading. When it is a grading and `I` is homogeneous, these images grade the quotient. -/
+/-- The image of {lean}`𝒜 i` in the quotient by a two-sided ideal {lean}`I`. The family {lean}`𝒜`
+need not be a grading. When it is a grading and {lean}`I` is homogeneous, these images grade the
+quotient. -/
 noncomputable def quotientPiece (i : ι) : Submodule R (A ⧸ I) :=
   (𝒜 i).map (Ideal.Quotient.mkₐ R I).toLinearMap
 
@@ -78,7 +86,7 @@ theorem mem_quotientPiece_iff {i : ι} {x : A ⧸ I} :
     x ∈ quotientPiece 𝒜 I i ↔ ∃ y ∈ 𝒜 i, Ideal.Quotient.mk I y = x :=
   Submodule.mem_map
 
-/-- An element of `𝒜 i` lands in the corresponding piece of the quotient. -/
+/-- An element of {lean}`𝒜 i` lands in the corresponding piece of the quotient. -/
 theorem mk_mem_quotientPiece {i : ι} {y : A} (hy : y ∈ 𝒜 i) :
     Ideal.Quotient.mk I y ∈ quotientPiece 𝒜 I i :=
   Submodule.mem_map.2 ⟨y, hy, rfl⟩
@@ -101,14 +109,14 @@ theorem quotientPiece_eq_span_image {i : ι} {s : Set A} (hs : 𝒜 i = Submodul
   rw [quotientPiece_def, hs, Submodule.map_span]
   simp only [AlgHom.coe_toLinearMap, Ideal.Quotient.mkₐ_eq_mk]
 
-/-- If `s` spans `𝒜 i`, the descended piece lies in a submodule `N` of the quotient exactly when
-the classes of the elements of `s` lie in `N`. -/
+/-- If {lean}`s` spans {lean}`𝒜 i`, the descended piece lies in a submodule {lean}`N` of the
+quotient exactly when the classes of the elements of {lean}`s` lie in {lean}`N`. -/
 theorem quotientPiece_le_iff_of_eq_span {i : ι} {s : Set A} (hs : 𝒜 i = Submodule.span R s)
     {N : Submodule R (A ⧸ I)} :
     quotientPiece 𝒜 I i ≤ N ↔ ∀ z ∈ s, Ideal.Quotient.mk I z ∈ N := by
   simp [quotientPiece_eq_span_image 𝒜 I hs, Submodule.span_le, Set.subset_def]
 
-/-- A piece vanishes in the quotient exactly when it is contained in `I`. -/
+/-- A piece vanishes in the quotient exactly when it is contained in {lean}`I`. -/
 theorem quotientPiece_eq_bot_iff {i : ι} : quotientPiece 𝒜 I i = ⊥ ↔ ∀ y ∈ 𝒜 i, y ∈ I := by
   simp [← le_bot_iff, quotientPiece_def, IsMemLE.le_iff_mem_imp_mem, Ideal.Quotient.eq_zero_iff_mem]
 
@@ -118,23 +126,25 @@ theorem quotientPiece_mul_quotientPiece_le [Add ι] [SetLike.GradedMul 𝒜] (m 
   simp only [quotientPiece, ← Submodule.map_mul (𝒜 m) (𝒜 n) (Ideal.Quotient.mkₐ R I)]
   exact Submodule.map_mono (Submodule.mul_le.2 fun _ hx _ hy => SetLike.mul_mem_graded hx hy)
 
-/-- **Multiplication adds degrees** in the quotient: the product of a degree-`m` class and a
-degree-`n` class lies in degree `m + n`. -/
+/-- *Multiplication adds degrees* in the quotient: the product of a degree-{lean}`m` class and a
+degree-{lean}`n` class lies in degree $`m + n`. -/
 theorem mul_mem_quotientPiece [Add ι] [SetLike.GradedMul 𝒜] {m n : ι} {x y : A ⧸ I}
     (hx : x ∈ quotientPiece 𝒜 I m) (hy : y ∈ quotientPiece 𝒜 I n) :
     x * y ∈ quotientPiece 𝒜 I (m + n) :=
   quotientPiece_mul_quotientPiece_le 𝒜 I m n (Submodule.mul_mem_mul hx hy)
 
-/-- The multiplicative structure of the descended pieces: the unit lies in degree `0` and
-multiplication adds degrees. This supplies the instance data for downstream `GradedAlgebra`
-constructions; neither independence of the pieces nor homogeneity of `I` is required. Since
-`SetLike.GradedMonoid` is a `Prop`-valued class, this can be registered globally without
+/-- The multiplicative structure of the descended pieces: the unit lies in degree $`0` and
+multiplication adds degrees. This supplies the instance data for downstream
+{name (scope := "Mathlib.RingTheory.GradedAlgebra.Basic")}`GradedAlgebra`
+constructions; neither independence of the pieces nor homogeneity of {lean}`I` is required. Since
+{name}`SetLike.GradedMonoid` is a {lean}`Prop`-valued class, this can be registered globally without
 attaching data to unrelated quotients. -/
 instance [AddMonoid ι] [SetLike.GradedMonoid 𝒜] : SetLike.GradedMonoid (quotientPiece 𝒜 I) where
   one_mem := mk_mem_quotientPiece 𝒜 I SetLike.GradedOne.one_mem
   mul_mem _ _ _ _ hx hy := mul_mem_quotientPiece 𝒜 I hx hy
 
-/-- If the original pieces span `A`, their images span the quotient. The pieces may overlap. -/
+/-- If the original pieces span {lean}`A`, their images span the quotient. The pieces may overlap.
+-/
 theorem iSup_quotientPiece_eq_top (h𝒜 : ⨆ i, 𝒜 i = ⊤) : ⨆ i, quotientPiece 𝒜 I i = ⊤ := by
   simp only [quotientPiece]
   rw [← Submodule.map_iSup, h𝒜, Submodule.map_top, LinearMap.range_eq_top]

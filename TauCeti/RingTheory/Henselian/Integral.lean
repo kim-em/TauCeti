@@ -19,66 +19,71 @@ import TauCeti.RingTheory.Ideal.Quotient.Defs
 import TauCeti.RingTheory.Idempotents.Polynomial
 import TauCeti.RingTheory.LocalRing.Module
 import TauCeti.RingTheory.LocalRing.Monogenic
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Idempotents of integral algebras over a Henselian pair
 
-Let `(R, I)` be a Henselian pair and let `S` be an integral `R`-algebra, for instance a finite
-one. Then every idempotent of `S ⧸ IS` lifts to an idempotent of `S`
-(`Ideal.exists_isIdempotentElem_sub_mem_map_of_isIntegral`), and the lift is unique. Conversely,
-if `I` lies in the Jacobson radical and idempotents lift along `I` in every finite `R`-algebra,
-then `(R, I)` is Henselian. This shows that `(S, IS)` is again a Henselian pair
-for every integral `R`-algebra `S`, so reduction modulo `IS` is a bijection on idempotents
-(`TauCeti.HenselianRing.bijOn_quotient_mk_isIdempotentElem`), and it characterises Henselian
+Let $`(R, I)` be a Henselian pair and let $`S` be an integral $`R`-algebra, for instance a finite
+one. Then every idempotent of $`S / IS` lifts to an idempotent of $`S`
+({forward}`Ideal.exists_isIdempotentElem_sub_mem_map_of_isIntegral`), and the lift is unique.
+Conversely, if $`I` lies in the Jacobson radical and idempotents lift along $`I` in every finite
+$`R`-algebra, then $`(R, I)` is Henselian. This shows that $`(S, IS)` is again a Henselian pair for
+every integral $`R`-algebra $`S`, so reduction modulo $`IS` is a bijection on idempotents
+({name}`TauCeti.HenselianRing.bijOn_quotient_mk_isIdempotentElem`), and it characterises Henselian
 pairs by their finite algebras, and by their integral algebras.
 
 ## Main results
 
-* `Ideal.exists_isIdempotentElem_sub_mem_map_of_isIntegral`: over a Henselian pair `(R, I)`,
-  idempotents of `S ⧸ IS` lift to `S` for every integral `R`-algebra `S`.
-* `TauCeti.henselianRing_of_forall_exists_isIdempotentElem_adjoinRoot`: a pair `(R, I)` with `I`
-  in the Jacobson radical is Henselian if idempotents lift along `I` in `R[X]/(f)` for every
-  monic `f`.
-* `TauCeti.exists_isIdempotentElem_eq_of_isIntegral`: over a Henselian local ring, an idempotent
-  image of an integral element of a possibly noncommutative algebra, under an algebra map killing
-  the maximal ideal, is the image of an idempotent.
-* `Function.Surjective.surjOn_isIdempotentElem_of_henselianRing`: over a Henselian local ring,
-  idempotents lift along a surjective map of algebras out of an integral algebra, when the
+* {forward}`Ideal.exists_isIdempotentElem_sub_mem_map_of_isIntegral`: over a Henselian pair
+  $`(R, I)`, idempotents of $`S / IS` lift to $`S` for every integral $`R`-algebra $`S`.
+* {forward}`TauCeti.henselianRing_of_forall_exists_isIdempotentElem_adjoinRoot`: a pair $`(R, I)`
+  with $`I` in the Jacobson radical is Henselian if idempotents lift along $`I` in $`R[X]/(f)` for
+  every monic $`f`.
+* {forward}`TauCeti.exists_isIdempotentElem_eq_of_isIntegral`: over a Henselian local ring, an
+  idempotent image of an integral element of a possibly noncommutative algebra, under an algebra map
+  killing the maximal ideal, is the image of an idempotent.
+* {forward}`Function.Surjective.surjOn_isIdempotentElem_of_henselianRing`: over a Henselian local
+  ring, idempotents lift along a surjective map of algebras out of an integral algebra, when the
   maximal ideal acts by zero on the target.
-* `Ideal.henselianRing_map_of_isIntegral`: if `(R, I)` is Henselian and `S` is an integral
-  `R`-algebra, then `(S, IS)` is Henselian.
-* `TauCeti.isLocalRing_of_isDomain_of_isIntegral_of_henselianRing`: a domain integral over a
-  henselian local ring is local.
-* `TauCeti.isLocalRing_of_isIntegral_of_forall_isIdempotentElem`: a possibly noncommutative
+* {forward}`Ideal.henselianRing_map_of_isIntegral`: if $`(R, I)` is Henselian and $`S` is an
+  integral $`R`-algebra, then $`(S, IS)` is Henselian.
+* {forward}`TauCeti.isLocalRing_of_isDomain_of_isIntegral_of_henselianRing`: a domain integral over
+  a henselian local ring is local.
+* {forward}`TauCeti.isLocalRing_of_isIntegral_of_forall_isIdempotentElem`: a possibly noncommutative
   integral algebra over a henselian local ring is local if it is nontrivial and has only trivial
   idempotents.
-* `TauCeti.IsIntegralClosure.isLocalRing` and `TauCeti.IsIntegralClosure.henselianLocalRing`: any
-  model of the integral closure of a henselian local ring in a domain is a henselian local ring.
-* `TauCeti.HenselianLocalRing.of_isIntegral`: an integral (in particular finite) local algebra over
-  a henselian local ring is henselian.
-* `TauCeti.henselianRing_iff_forall_bijOn_isIdempotentElem` and
-  `TauCeti.henselianRing_iff_forall_bijOn_isIdempotentElem_of_isIntegral`: `(R, I)` is Henselian
-  if and only if reduction modulo `IS` is a bijection on idempotents for every finite, or every
-  integral, `R`-algebra `S` in the universe of `R`.
-* `TauCeti.henselianRing_iff_forall_henselianRing_map_of_isIntegral`: `(R, I)` is Henselian if and
-  only if `(S, IS)` is Henselian for every integral `R`-algebra `S` in the universe of `R`.
+* {forward}`TauCeti.IsIntegralClosure.isLocalRing` and
+  {forward}`TauCeti.IsIntegralClosure.henselianLocalRing`: any model of the integral closure of a
+  henselian local ring in a domain is a henselian local ring.
+* {forward}`TauCeti.HenselianLocalRing.of_isIntegral`: an integral (in particular finite) local
+  algebra over a henselian local ring is henselian.
+* {forward}`TauCeti.henselianRing_iff_forall_bijOn_isIdempotentElem` and
+  {forward}`TauCeti.henselianRing_iff_forall_bijOn_isIdempotentElem_of_isIntegral`: $`(R, I)` is
+  Henselian if and only if reduction modulo $`IS` is a bijection on idempotents for every finite, or
+  every integral, $`R`-algebra $`S` in the universe of $`R`.
+* {forward}`TauCeti.henselianRing_iff_forall_henselianRing_map_of_isIntegral`: $`(R, I)` is
+  Henselian if and only if $`(S, IS)` is Henselian for every integral $`R`-algebra $`S` in the
+  universe of $`R`.
 
 ## Implementation notes
 
-To lift an idempotent `s` modulo `IS`: the element `s² - s` lies in `IS`, so it is a root of a
-monic polynomial `q ≡ Xᵈ (mod I)`. Then `s` is a root of the monic polynomial
-`P = q(X² - X) · (X² - X)`, which is `Xᵈ⁺¹ (X - 1)ᵈ⁺¹` modulo `I`. This factorization into coprime
-monic polynomials lifts to `P = g h` with `a g + b h = 1`, and `a(s) g(s)` is the idempotent
-lifting `s` (`Ideal.aeval_mul_sub_mem_map_of_add_eq_one`). The special case of an idempotent
-cutting out a summand that is cyclic modulo `I`,
-`TauCeti.HenselianRing.exists_isIdempotentElem_sub_mem_map`, has a direct proof by Hensel's
+To lift an idempotent $`s` modulo $`IS`: the element $`s^2 - s` lies in $`IS`, so it is a root of a
+monic polynomial $`q \equiv X^d(\operatorname{mod}(I))`. Then $`s` is a root of the monic polynomial
+$`P = q(X^2 - X) \cdot (X^2 - X)`, which is $`X^{d+1} (X - 1)^{d+1}` modulo $`I`. This factorization
+into coprime monic polynomials lifts to $`P = g h` with $`a g + b h = 1`, and $`a(s) g(s)` is the
+idempotent lifting $`s` ({name}`Ideal.aeval_mul_sub_mem_map_of_add_eq_one`). The special case of an
+idempotent cutting out a summand that is cyclic modulo $`I`,
+{name}`TauCeti.HenselianRing.exists_isIdempotentElem_sub_mem_map`, has a direct proof by Hensel's
 lemma; it is an input to the lifting of sections of étale algebras, on which the lifting of
 factorizations used here rests.
 
-For the converse, a simple root `a₀` modulo `I` of a monic `f` gives an idempotent of `R[X]/(f)`
-modulo `I` cutting out the factor `R[X]/(X - a₀)`
-(`TauCeti.exists_mul_self_sub_mem_of_isUnit_eval_derivative`), and its lift gives a root
-`a ≡ a₀` of `f` (`Polynomial.Monic.exists_isRoot_of_isIdempotentElem`).
+For the converse, a simple root $`a_0` modulo $`I` of a monic $`f` gives an idempotent of
+$`R[X]/(f)` modulo $`I` cutting out the factor $`R[X]/(X - a_0)`
+({name}`TauCeti.exists_mul_self_sub_mem_of_isUnit_eval_derivative`), and its lift gives a root
+$`a \equiv a_0` of $`f` ({name}`Polynomial.Monic.exists_isRoot_of_isIdempotentElem`).
 
 ## References
 
@@ -98,9 +103,9 @@ namespace TauCeti
 
 variable {R : Type*} [CommRing R]
 
-/-- **Henselian pairs from idempotents.** Let `I` be an ideal in the Jacobson radical of `R`. If for
-every monic `f` over `R`, idempotents of `R[X]/(f)` modulo `I` lift to idempotents of `R[X]/(f)`,
-then `(R, I)` is Henselian. -/
+/-- *Henselian pairs from idempotents.* Let {lean}`I` be an ideal in the Jacobson radical of
+{lean}`R`. If for every monic $`f` over {lean}`R`, idempotents of $`R[X]/(f)` modulo {lean}`I` lift
+to idempotents of $`R[X]/(f)`, then $`(R, I)` is Henselian. -/
 @[stacks 09XI "(3) ⇒ (1)"]
 theorem henselianRing_of_forall_exists_isIdempotentElem_adjoinRoot {I : Ideal R}
     (hjac : I ≤ Ring.jacobson R)
@@ -127,9 +132,9 @@ namespace Ideal
 variable {R : Type*} [CommRing R] (I : Ideal R)
   {S : Type*} [CommRing S] [Algebra R S] [HenselianRing R I] [Algebra.IsIntegral R S]
 
-/-- **Idempotents lift along a Henselian pair in integral algebras.** If `(R, I)` is Henselian, `S`
-is an integral `R`-algebra and `s : S` is idempotent modulo `IS`, then some idempotent of `S` is
-congruent to `s` modulo `IS`. -/
+/-- *Idempotents lift along a Henselian pair in integral algebras.* If $`(R, I)` is Henselian,
+{lean}`S` is an integral {lean}`R`-algebra and $`s : S` is idempotent modulo $`IS`, then some
+idempotent of {lean}`S` is congruent to {lean}`s` modulo $`IS`. -/
 @[stacks 09XI "(1) ⇒ (4), existence of lifts"]
 theorem exists_isIdempotentElem_sub_mem_map_of_isIntegral {s : S}
     (hs : s * s - s ∈ I.map (algebraMap R S)) :
@@ -170,8 +175,8 @@ theorem exists_isIdempotentElem_sub_mem_map_of_isIntegral {s : S}
     rw [← map_mul, hagbh, map_mul, hPs, mul_zero]
   exact (IsIdempotentElem.of_mul_add h0 h1).1
 
-/-- **Henselian pairs are stable under integral extensions.** If `(R, I)` is Henselian and `S` is
-an integral `R`-algebra, then `(S, IS)` is Henselian. -/
+/-- *Henselian pairs are stable under integral extensions.* If $`(R, I)` is Henselian and {lean}`S`
+is an integral {lean}`R`-algebra, then $`(S, IS)` is Henselian. -/
 @[stacks 09XK]
 instance henselianRing_map_of_isIntegral :
     HenselianRing S (I.map (algebraMap R S)) :=
@@ -224,7 +229,7 @@ theorem isLocalRing_of_isDomain_of_isIntegral_of_henselianRing (R S : Type*) [Co
   isLocalRing_of_isIntegral_of_forall_isIdempotentElem R S fun _ he ↦
     IsIdempotentElem.iff_eq_zero_or_one.mp he
 
-/-- **Integral local extensions of henselian local rings.** A local ring integral over a henselian
+/-- *Integral local extensions of henselian local rings.* A local ring integral over a henselian
 local ring is henselian. -/
 @[stacks 04GH "(2)"]
 theorem HenselianLocalRing.of_isIntegral (R S : Type*) [CommRing R] [IsLocalRing R]
@@ -265,9 +270,9 @@ instance integralClosure.henselianLocalRing (R S : Type*) [CommRing R] [IsLocalR
     HenselianLocalRing (integralClosure R S) :=
   IsIntegralClosure.henselianLocalRing R S _
 
-/-- **Henselian pairs and idempotents of finite algebras.** A pair `(R, I)` is Henselian if and
-only if, for every finite `R`-algebra `S` in the universe of `R`, the quotient map `S → S ⧸ IS`
-restricts to a bijection between the idempotents of `S` and those of `S ⧸ IS`. -/
+/-- *Henselian pairs and idempotents of finite algebras.* A pair $`(R, I)` is Henselian if and only
+if, for every finite {lean}`R`-algebra $`S` in the universe of {lean}`R`, the quotient map
+$`S \to S / IS` restricts to a bijection between the idempotents of $`S` and those of $`S / IS`. -/
 @[stacks 09XI "(1) ⇔ (3)"]
 theorem henselianRing_iff_forall_bijOn_isIdempotentElem {R : Type u} [CommRing R] {I : Ideal R} :
     HenselianRing R I ↔ ∀ (S : Type u) [CommRing S] [Algebra R S] [Module.Finite R S],
@@ -297,9 +302,9 @@ theorem henselianRing_iff_forall_bijOn_isIdempotentElem {R : Type u} [CommRing R
       (H (AdjoinRoot f)).surjOn (Ideal.Quotient.isIdempotentElem_mk_iff.mpr hs)
     exact ⟨e, he, Ideal.Quotient.eq.mp hes⟩
 
-/-- **Henselian pairs and idempotents of integral algebras.** A pair `(R, I)` is Henselian if and
-only if, for every integral `R`-algebra `S` in the universe of `R`, the quotient map `S → S ⧸ IS`
-restricts to a bijection between the idempotents of `S` and those of `S ⧸ IS`. -/
+/-- *Henselian pairs and idempotents of integral algebras.* A pair $`(R, I)` is Henselian if and
+only if, for every integral {lean}`R`-algebra $`S` in the universe of {lean}`R`, the quotient map
+$`S \to S / IS` restricts to a bijection between the idempotents of $`S` and those of $`S / IS`. -/
 @[stacks 09XI "(1) ⇔ (4)"]
 theorem henselianRing_iff_forall_bijOn_isIdempotentElem_of_isIntegral {R : Type u} [CommRing R]
     {I : Ideal R} :
@@ -309,9 +314,9 @@ theorem henselianRing_iff_forall_bijOn_isIdempotentElem_of_isIntegral {R : Type 
   ⟨fun _ _ _ _ _ ↦ HenselianRing.bijOn_quotient_mk_isIdempotentElem _,
     fun H ↦ henselianRing_iff_forall_bijOn_isIdempotentElem.mpr fun S _ _ _ ↦ H S⟩
 
-/-- **Henselian pairs and integral extensions.** A pair `(R, I)` is Henselian if and only if
-`(S, IS)` is Henselian for every integral `R`-algebra `S` in the universe of `R`; the converse
-direction is the case `S = R`. -/
+/-- *Henselian pairs and integral extensions.* A pair $`(R, I)` is Henselian if and only if
+$`(S, IS)` is Henselian for every integral {lean}`R`-algebra $`S` in the universe of {lean}`R`; the
+converse direction is the case $`S = R`. -/
 theorem henselianRing_iff_forall_henselianRing_map_of_isIntegral {R : Type u} [CommRing R]
     {I : Ideal R} :
     HenselianRing R I ↔ ∀ (S : Type u) [CommRing S] [Algebra R S] [Algebra.IsIntegral R S],
@@ -328,16 +333,16 @@ open _root_.IsLocalRing (maximalIdeal)
 variable {R B : Type*} [CommRing R] [IsLocalRing R] [HenselianRing R (maximalIdeal R)]
   [Ring B] [Algebra R B] {A : Type*} [Ring A] [Algebra R A]
 
-/-- **Idempotents lift along an algebra map killing the maximal ideal of a Henselian local ring**,
-one integral element at a time. Let `R` be a Henselian local ring and `π : A → B` a map of
-`R`-algebras, not necessarily commutative, such that the maximal ideal of `R` acts by zero on `B`.
-If `x : A` is integral over `R` and `π x` is idempotent, then `π x = π e` for an idempotent `e`
-of `A`.
+/-- *Idempotents lift along an algebra map killing the maximal ideal of a Henselian local ring*, one
+integral element at a time. Let {lean}`R` be a Henselian local ring and $`\pi : A \to B` a map of
+{lean}`R`-algebras, not necessarily commutative, such that the maximal ideal of {lean}`R` acts by
+zero on {lean}`B`. If $`x : A` is integral over {lean}`R` and {lean}`π x` is idempotent, then
+$`\pi x = \pi e` for an idempotent $`e` of {lean}`A`.
 
-Let `F` be monic with `F(x) = 0`. Unless `π x` is trivial, the reduction `F₀` vanishes at `0` and
-`1`, since `Q(b) b = Q(1) b` and `Q(b) (1 - b) = Q(0) (1 - b)` for an idempotent `b`. Lifting the
-coprime factorization `F₀ = Xʳ H₀` with `X ∤ H₀` to `F = G H` with `U G + V H = 1`, the element
-`U(x) G(x)` is idempotent and maps to `U(1) b = b`. -/
+Let $`F` be monic with $`F(x) = 0`. Unless {lean}`π x` is trivial, the reduction $`F_0` vanishes at
+$`0` and $`1`, since $`Q(b) b = Q(1) b` and $`Q(b) (1 - b) = Q(0) (1 - b)` for an idempotent $`b`.
+Lifting the coprime factorization $`F_0 = X^r H_0` with $`X \nmid H_0` to $`F = G H` with
+$`U G + V H = 1`, the element $`U(x) G(x)` is idempotent and maps to $`U(1) b = b`. -/
 theorem exists_isIdempotentElem_eq_of_isIntegral (hB : ∀ r ∈ maximalIdeal R, algebraMap R B r = 0)
     (π : A →ₐ[R] B) {x : A} (hx : IsIntegral R x) (hb : IsIdempotentElem (π x)) :
     ∃ e : A, IsIdempotentElem e ∧ π e = π x := by
@@ -396,11 +401,11 @@ theorem exists_isIdempotentElem_eq_of_isIntegral (hB : ∀ r ∈ maximalIdeal R,
   rw [← aeval_algHom_apply, map_mul, hGb, hb.aeval_mul_self,
     Ideal.algebraMap_eq_one_of_mk_eq_one hB hU1, one_mul]
 
-/-- **Idempotents lift along a surjection out of an integral algebra over a Henselian local
-ring** that kills the maximal ideal. Let `R` be a Henselian local ring, `A` an integral
-`R`-algebra and `π : A → B` a surjective map of `R`-algebras, not necessarily commutative, such
-that the maximal ideal of `R` acts by zero on `B`. Then every idempotent of `B` is the image of an
-idempotent of `A`. -/
+/-- *Idempotents lift along a surjection out of an integral algebra over a Henselian local ring*
+that kills the maximal ideal. Let {lean}`R` be a Henselian local ring, {lean}`A` an integral
+{lean}`R`-algebra and $`\pi : A \to B` a surjective map of {lean}`R`-algebras, not necessarily
+commutative, such that the maximal ideal of {lean}`R` acts by zero on {lean}`B`. Then every
+idempotent of {lean}`B` is the image of an idempotent of {lean}`A`. -/
 theorem _root_.Function.Surjective.surjOn_isIdempotentElem_of_henselianRing
     [Algebra.IsIntegral R A] (hB : ∀ r ∈ maximalIdeal R, algebraMap R B r = 0) {π : A →ₐ[R] B}
     (hπ : Function.Surjective π) :

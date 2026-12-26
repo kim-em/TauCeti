@@ -11,36 +11,46 @@ public import TauCeti.RingTheory.HochschildCohomology.Complex
 import TauCeti.Logic.Equiv.Fin.Rotate
 import TauCeti.Data.Matrix.Basis
 import TauCeti.Logic.Equiv.Fin.Basic
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Matrix Morita invariance of Hochschild cohomology
 
-For finite `ι`, `TauCeti.matrixCochainExtension` extends cochains on `A` to `Matrix ι ι A` with
-left inverse `TauCeti.matrixCochainRestriction` along `x ↦ Matrix.single r r x`. For unital `A`,
-McCarthy's homotopy `TauCeti.matrixHochschildHomotopy` on `TauCeti.matrixHomotopyTuple` contracts
-`matrixCochainExtension ∘ matrixCochainRestriction` to the identity, yielding Morita equivalences
-on `HHⁿ` for nonempty `ι`.
+For finite $`\iota`, {name}`TauCeti.matrixCochainExtension` extends cochains on $`A` to
+{forward_lean}`Matrix ι ι A` with left inverse {forward}`TauCeti.matrixCochainRestriction` along
+the $`(r, r)` corner embedding $`x \mapsto` {name}`Matrix.single` $`r\ r\ x`.
+For unital $`A`, McCarthy's homotopy
+{forward}`TauCeti.matrixHochschildHomotopy` on {forward}`TauCeti.matrixHomotopyTuple` contracts
+{name}`TauCeti.matrixCochainExtension` $`\circ` {forward}`TauCeti.matrixCochainRestriction` to the
+identity, yielding Morita equivalences on $`HH^n` for nonempty $`\iota`.
 
 ## Main definitions
 
-* `TauCeti.matrixCochainRestriction`: `(r, r)` corner restriction of matrix cochains.
-* `TauCeti.matrixHomotopyTuple`, `TauCeti.matrixHochschildHomotopy`: McCarthy's cochain homotopy.
-* `TauCeti.hochschildCohomology.matrixExtension`, `TauCeti.hochschildCohomology.matrixRestriction`,
-  `TauCeti.hochschildCohomology.matrixExtensionEquiv`: extension, restriction, and equivalence.
+* {forward}`TauCeti.matrixCochainRestriction`: $`(r, r)` corner restriction of matrix cochains.
+* {forward}`TauCeti.matrixHomotopyTuple`, {forward}`TauCeti.matrixHochschildHomotopy`: McCarthy's
+  cochain homotopy.
+* {forward}`TauCeti.hochschildCohomology.matrixExtension`,
+  {forward}`TauCeti.hochschildCohomology.matrixRestriction`,
+  {forward}`TauCeti.hochschildCohomology.matrixExtensionEquiv`: extension, restriction, and
+  equivalence.
 
 ## Main results
 
-* `TauCeti.matrixCochainRestriction_matrixCochainExtension`,
-  `TauCeti.matrixCochainRestriction_hochschildCoboundary`: restriction is a left-inverse chain map.
-* `TauCeti.matrixHochschildHomotopy_hochschildCoboundary_zero`,
-  `TauCeti.hochschildCoboundary_matrixHochschildHomotopy_add`: homotopy identities.
-* `TauCeti.hochschildCohomology.bijective_matrixExtension`: matrix Morita invariance of `HHⁿ`.
+* {forward}`TauCeti.matrixCochainRestriction_matrixCochainExtension`,
+  {forward}`TauCeti.matrixCochainRestriction_hochschildCoboundary`: restriction is a left-inverse
+  chain map.
+* {forward}`TauCeti.matrixHochschildHomotopy_hochschildCoboundary_zero`,
+  {forward}`TauCeti.hochschildCoboundary_matrixHochschildHomotopy_add`: homotopy identities.
+* {forward}`TauCeti.hochschildCohomology.bijective_matrixExtension`: matrix Morita invariance of
+  $`HH^n`.
 
 ## References
 
-* A. Connes, *Noncommutative Geometry*, Chapter III, §1.
-* J.-L. Loday, *Cyclic Homology*, §§1.2.4, 1.5.
-* R. McCarthy, *Morita equivalence and cyclic homology*, C. R. Acad. Sci. Paris Sér. I Math. 307
+* A. Connes, _Noncommutative Geometry_, Chapter III, §1.
+* J.-L. Loday, _Cyclic Homology_, §§1.2.4, 1.5.
+* R. McCarthy, _Morita equivalence and cyclic homology_, C. R. Acad. Sci. Paris Sér. I Math. 307
   (1988), 211–215.
 -/
 
@@ -56,7 +66,8 @@ section Linear
 variable {R A M ι : Type*} [Semiring R] [AddCommMonoid A] [Module R A]
   [AddCommMonoid M] [Module R M] [SMulCommClass R R M] [DecidableEq ι]
 
-/-- Restrict a degree-`n` cochain on `Matrix ι ι A` to `A` along `x ↦ Matrix.single r r x`. -/
+/-- Restrict a degree-{lean}`n` cochain on {lean}`Matrix ι ι A` to {lean}`A` along
+{lean}`fun x : A ↦ Matrix.single r r x`. -/
 def matrixCochainRestriction (r : ι) (n : ℕ) :
     MultilinearMap (RingHom.id R) (fun _ : Fin (n + 1) ↦ Matrix ι ι A) M →ₗ[R]
       MultilinearMap (RingHom.id R) (fun _ : Fin (n + 1) ↦ A) M :=
@@ -65,7 +76,7 @@ def matrixCochainRestriction (r : ι) (n : ℕ) :
 private theorem matrixCochainRestriction_def (r : ι) (n : ℕ)
     (φ : MultilinearMap (RingHom.id R) (fun _ : Fin (n + 1) ↦ Matrix ι ι A) M) :
     matrixCochainRestriction r n φ = φ.compLinearMap fun _ ↦ Matrix.singleLinearMap R r r := rfl
-/-- Pointwise evaluation of `matrixCochainRestriction` on the `(r, r)` diagonal corner. -/
+/-- Pointwise evaluation of {name}`matrixCochainRestriction` on the $`(r, r)` diagonal corner. -/
 @[simp] theorem matrixCochainRestriction_apply (r : ι) (n : ℕ)
     (φ : MultilinearMap (RingHom.id R) (fun _ : Fin (n + 1) ↦ Matrix ι ι A) M)
     (x : Fin (n + 1) → A) :
@@ -108,26 +119,28 @@ section Tuple
 variable {A ι : Type*} [AddCommMonoid A] [Mul A] [One A] [Fintype ι] [DecidableEq ι]
   (r : ι) {n : ℕ} (k : Fin (n + 1)) (p : Fin ((k : ℕ) + 1) → ι) (a : Fin (n + 1) → Matrix ι ι A)
 
-/-- Modified `(n + 2)`-tuple for the `k`-th summand of `matrixHochschildHomotopy` along `p`. -/
+/-- Modified $`(n + 2)`-tuple for the {lean}`k`-th summand of {forward}`matrixHochschildHomotopy`
+along {lean}`p`. -/
 def matrixHomotopyTuple : Fin (n + 2) → Matrix ι ι A :=
   Fin.cons (a 0 * Matrix.single (p 0) r (1 : A)) fun j : Fin (n + 1) ↦
     if hj : j < k then
       Matrix.single r r (a ⟨(j : ℕ) + 1, by have := k.isLt; omega⟩ (p ⟨j, Nat.lt_succ_of_lt hj⟩)
         (p ⟨(j : ℕ) + 1, Nat.add_lt_add_right hj 1⟩))
     else if j = k then Matrix.single r (p (Fin.last k)) (1 : A) else a j
-/-- Entry `0` of `matrixHomotopyTuple` right-multiplies `a 0` by `Matrix.single (p 0) r 1`. -/
+/-- Entry $`0` of {name}`matrixHomotopyTuple` right-multiplies {lean}`a 0` by
+{lean}`Matrix.single (p 0) r 1`. -/
 @[simp] theorem matrixHomotopyTuple_zero :
     matrixHomotopyTuple r k p a 0 = a 0 * Matrix.single (p 0) r (1 : A) := (rfl)
-/-- For `j < k`, entry `j + 1` places `a (j + 1) (p j) (p (j + 1))` in the `(r, r)` corner. -/
+/-- For $`j < k`, entry $`j + 1` places $`a(j + 1)(p(j), p(j + 1))` in the $`(r, r)` corner. -/
 @[simp] theorem matrixHomotopyTuple_succ_of_lt {j : Fin (n + 1)} (hj : j < k) :
     matrixHomotopyTuple r k p a j.succ =
       Matrix.single r r (a ⟨(j : ℕ) + 1, by have := k.isLt; omega⟩ (p ⟨j, Nat.lt_succ_of_lt hj⟩)
         (p ⟨(j : ℕ) + 1, Nat.add_lt_add_right hj 1⟩)) := by simp [matrixHomotopyTuple, hj]
-/-- Entry `k + 1` of `matrixHomotopyTuple` is the unit matrix unit `E_{r, pₖ}`. -/
+/-- Entry $`k + 1` of {name}`matrixHomotopyTuple` is the unit matrix unit $`E_{r, p_k}`. -/
 @[simp] theorem matrixHomotopyTuple_succ_self :
     matrixHomotopyTuple r k p a k.succ = Matrix.single r (p (Fin.last k)) (1 : A) := by
   simp [matrixHomotopyTuple]
-/-- For `k < j`, entry `j + 1` of `matrixHomotopyTuple` leaves `a j` unchanged. -/
+/-- For $`k < j`, entry $`j + 1` of {name}`matrixHomotopyTuple` leaves {lean}`a j` unchanged. -/
 @[simp] theorem matrixHomotopyTuple_succ_of_gt {j : Fin (n + 1)} (hj : k < j) :
     matrixHomotopyTuple r k p a j.succ = a j := by simp [matrixHomotopyTuple, hj.not_gt, hj.ne']
 end Tuple
@@ -144,7 +157,8 @@ private def matrixHomotopyArgLinearMap {R A ι : Type*} [Semiring R] [AddCommMon
 variable (R A M : Type*) {ι : Type*} [Semiring R] [AddCommMonoid A] [One A] [Module R A]
   [AddCommGroup M] [Module R M] [SMulCommClass R R M] [Fintype ι] [DecidableEq ι]
 
-/-- McCarthy's explicit Hochschild cochain homotopy contracting `Matrix ι ι A` onto `(r, r)`. -/
+/-- McCarthy's explicit Hochschild cochain homotopy contracting {lean}`Matrix ι ι A` onto $`(r, r)`.
+-/
 def matrixHochschildHomotopy (r : ι) (n : ℕ) :
     MultilinearMap (RingHom.id R) (fun _ : Fin (n + 2) ↦ Matrix ι ι A) M →ₗ[R]
       MultilinearMap (RingHom.id R) (fun _ : Fin (n + 1) ↦ Matrix ι ι A) M :=
@@ -157,7 +171,7 @@ def matrixHochschildHomotopy (r : ι) (n : ℕ) :
       map_smul' _ _ := by ext; simp }
 end Definition
 
-/-! ### Simplicial identities on `ℕ`-indexed homotopy tuples -/
+/-! ### Simplicial identities on $`\mathbb{N}`-indexed homotopy tuples -/
 
 private def extPath {ι : Type*} (r : ι) {m : ℕ} (p : Fin m → ι) (t : ℕ) : ι :=
   if ht : t < m then p ⟨t, ht⟩ else r
@@ -402,7 +416,8 @@ variable {R A M ι : Type*} [Semiring R] [NonAssocSemiring A] [Module R A]
   [SMulCommClass R R M] [Fintype ι] [DecidableEq ι]
 
 omit [IsScalarTower R A A] [SMulCommClass R A A] in
-/-- Pointwise evaluation of `matrixHochschildHomotopy` as an alternating sum over `k` and `p`. -/
+/-- Pointwise evaluation of {name}`matrixHochschildHomotopy` as an alternating sum over $`k` and
+$`p`. -/
 theorem matrixHochschildHomotopy_apply (r : ι) (n : ℕ)
     (φ : MultilinearMap (RingHom.id R) (fun _ : Fin (n + 2) ↦ Matrix ι ι A) M)
     (a : Fin (n + 1) → Matrix ι ι A) : matrixHochschildHomotopy R A M r n φ a =
@@ -430,7 +445,8 @@ theorem matrixHochschildHomotopy_apply (r : ι) (n : ℕ)
       simp [matrixHomotopyArgLinearMap, show (j : ℕ) ≠ 0 by omega,
         show ¬(j : ℕ) < (k : ℕ) + 1 by omega]
 
-/-- **Degree-zero homotopy identity:** `h₀ (b₀ φ) = φ - (res_r φ)#Tr`. -/
+/-- *Degree-zero homotopy identity:*
+$`h_0(b_0(\varphi)) = \varphi - (\operatorname{res}_r(\varphi))\#\operatorname{Tr}`. -/
 theorem matrixHochschildHomotopy_hochschildCoboundary_zero (r : ι)
     (φ : MultilinearMap (RingHom.id R) (fun _ : Fin 1 ↦ Matrix ι ι A) M) :
     matrixHochschildHomotopy R A M r 0 (hochschildCoboundary R (Matrix ι ι A) M 0 φ) =
@@ -444,7 +460,8 @@ theorem matrixHochschildHomotopy_hochschildCoboundary_zero (r : ι)
     sum_hochschildFace_zero_natMatrixHomotopyTuple_zero r φ a, ← sub_eq_add_neg,
     sum_hochschildFace_last_natMatrixHomotopyTuple_last r φ a]
 
-/-- Every Hochschild `0`-cocycle on `Matrix ι ι A` is the generalized trace of its restriction. -/
+/-- Every Hochschild $`0`-cocycle on {lean}`Matrix ι ι A` is the generalized trace of its
+restriction. -/
 theorem eq_matrixCochainExtension_matrixCochainRestriction_of_hochschildCoboundary_zero_eq_zero
     (r : ι) {φ : MultilinearMap (RingHom.id R) (fun _ : Fin 1 ↦ Matrix ι ι A) M}
     (hφ : hochschildCoboundary R (Matrix ι ι A) M 0 φ = 0) :
@@ -452,8 +469,9 @@ theorem eq_matrixCochainExtension_matrixCochainRestriction_of_hochschildCobounda
   have h := matrixHochschildHomotopy_hochschildCoboundary_zero r φ
   rwa [hφ, map_zero, eq_comm, sub_eq_zero] at h
 
-/-- **Positive-degree Hochschild homotopy identity:**
-`bₙ (hₙ φ) + hₙ₊₁ (bₙ₊₁ φ) = φ - (res_r φ)#Tr`. -/
+/-- *Positive-degree Hochschild homotopy identity:*
+$`b_n(h_n(\varphi)) + h_{n+1}(b_{n+1}(\varphi)) = \varphi - (\operatorname{res}_r(\varphi))\#\operatorname{Tr}`.
+-/
 theorem hochschildCoboundary_matrixHochschildHomotopy_add (r : ι) (n : ℕ)
     (φ : MultilinearMap (RingHom.id R) (fun _ : Fin (n + 2) ↦ Matrix ι ι A) M) :
     hochschildCoboundary R (Matrix ι ι A) M n (matrixHochschildHomotopy R A M r n φ) +
@@ -552,7 +570,8 @@ theorem matrixCochainRestriction_mem_hochschildCoboundaries [DecidableEq ι] (r 
     compLinearMap_mem_hochschildCoboundaries (Matrix.singleNonUnitalAlgHom R (A := A) r) hφ
 end NonUnital
 
-/-- Every Hochschild cocycle on `Matrix ι ι A` is cohomologous to the trace of its restriction. -/
+/-- Every Hochschild cocycle on {lean}`Matrix ι ι A` is cohomologous to the trace of its
+restriction. -/
 theorem sub_matrixCochainExtension_matrixCochainRestriction_mem_hochschildCoboundaries
     {R A M ι : Type*} [Semiring R] [Semiring A] [Module R A] [IsScalarTower R A A]
     [SMulCommClass R A A] [AddCommGroup M] [Module R M] [SMulCommClass R R M] [Fintype ι]
@@ -574,25 +593,30 @@ variable {R A M : Type*} [CommRing R] [NonUnitalSemiring A] [Module R A]
   [IsScalarTower R A A] [SMulCommClass R A A] [AddCommGroup M] [Module R M] {ι : Type*} [Fintype ι]
 
 variable (M ι) in
-/-- `HHⁿ(A, Hom_R(A, M)) →ₗ[R] HHⁿ(Matrix ι ι A, Hom_R(Matrix ι ι A, M))` via matrix trace. -/
+/-- the $`R`-linear map from $`HH^n(A, \operatorname{Hom}_R(A, M))` to
+$`HH^n(\operatorname{Matrix}(\iota, \iota, A), \operatorname{Hom}_R(\operatorname{Matrix}(\iota, \iota, A), M))`
+via matrix trace. -/
 noncomputable def matrixExtension (n : ℕ) :
     hochschildCohomology R A M n →ₗ[R] hochschildCohomology R (Matrix ι ι A) M n :=
   desc n (mk R (Matrix ι ι A) M n ∘ₗ (matrixCochainExtension ι n).restrict
       fun _ ↦ matrixCochainExtension_mem_hochschildCocycles)
     fun _ hφ ↦ (mk_eq_zero_iff R (Matrix ι ι A) M n _).2
       (matrixCochainExtension_mem_hochschildCoboundaries hφ)
-/-- `matrixExtension` sends the class of a cocycle to the class of its matrix extension. -/
+/-- {name}`matrixExtension` sends the class of a cocycle to the class of its matrix extension. -/
 @[simp] theorem matrixExtension_mk {n : ℕ} (φ : hochschildCocycles R A M n) :
     matrixExtension M ι n (mk R A M n φ) =
       mk R (Matrix ι ι A) M n ⟨matrixCochainExtension ι n φ,
         matrixCochainExtension_mem_hochschildCocycles φ.property⟩ := desc_mk _ _ _ φ
 
 variable (M) in
-/-- `HHⁿ(Matrix ι ι A, Hom_R(Matrix ι ι A, M)) →ₗ[R] HHⁿ(A, Hom_R(A, M))` via `(r, r)` corner. -/
+/-- the $`R`-linear map from
+$`HH^n(\operatorname{Matrix}(\iota, \iota, A), \operatorname{Hom}_R(\operatorname{Matrix}(\iota, \iota, A), M))`
+to $`HH^n(A, \operatorname{Hom}_R(A, M))` via $`(r, r)` corner. -/
 noncomputable def matrixRestriction [DecidableEq ι] (r : ι) (n : ℕ) :
     hochschildCohomology R (Matrix ι ι A) M n →ₗ[R] hochschildCohomology R A M n :=
   map M (Matrix.singleNonUnitalAlgHom R (A := A) r) n
-/-- `matrixRestriction` sends `[φ]` to the class of its `(r, r)` corner restriction. -/
+/-- {name}`matrixRestriction` sends $`[\varphi]` to the class of its $`(r, r)` corner restriction.
+-/
 @[simp] theorem matrixRestriction_mk [DecidableEq ι] (r : ι) {n : ℕ}
     (φ : hochschildCocycles R (Matrix ι ι A) M n) :
     matrixRestriction M r n (mk R (Matrix ι ι A) M n φ) =
@@ -610,7 +634,7 @@ section Unital
 variable {R A M : Type*} [CommRing R] [Semiring A] [Module R A]
   [IsScalarTower R A A] [SMulCommClass R A A] [AddCommGroup M] [Module R M] {ι : Type*} [Fintype ι]
 
-/-- For unital `A`, matrix extension is a left inverse to corner restriction on `HHⁿ`. -/
+/-- For unital {lean}`A`, matrix extension is a left inverse to corner restriction on $`HH^n`. -/
 @[simp] theorem matrixExtension_matrixRestriction [DecidableEq ι] (r : ι) (n : ℕ)
     (c : hochschildCohomology R (Matrix ι ι A) M n) :
     matrixExtension M ι n (matrixRestriction M r n c) = c := by
@@ -622,7 +646,8 @@ section Nonempty
 variable [Nonempty ι]
 
 variable (ι) in
-/-- **Matrix Morita invariance of Hochschild cohomology** for unital `A` and nonempty `ι`. -/
+/-- *Matrix Morita invariance of Hochschild cohomology* for unital {lean}`A` and nonempty {lean}`ι`.
+-/
 theorem bijective_matrixExtension (n : ℕ) :
     Function.Bijective (matrixExtension (R := R) (A := A) M ι n) := by
   classical
@@ -630,29 +655,35 @@ theorem bijective_matrixExtension (n : ℕ) :
   exact Function.bijective_iff_has_inverse.2 ⟨matrixRestriction M r n,
     matrixRestriction_matrixExtension r n, matrixExtension_matrixRestriction r n⟩
 variable (M ι) in
-/-- **Matrix Morita equivalence on Hochschild cohomology** for unital `A` and nonempty `ι`. -/
+/-- *Matrix Morita equivalence on Hochschild cohomology* for unital {lean}`A` and nonempty
+{lean}`ι`. -/
 noncomputable def matrixExtensionEquiv (n : ℕ) :
     hochschildCohomology R A M n ≃ₗ[R] hochschildCohomology R (Matrix ι ι A) M n :=
   LinearEquiv.ofBijective (matrixExtension M ι n) (bijective_matrixExtension ι n)
-/-- The underlying linear map of `matrixExtensionEquiv` is `matrixExtension`. -/
+/-- The underlying linear map of {name}`matrixExtensionEquiv` is {name}`matrixExtension`. -/
 @[simp] theorem coe_matrixExtensionEquiv (n : ℕ) :
     (matrixExtensionEquiv (R := R) (A := A) M ι n :
       hochschildCohomology R A M n →ₗ[R] hochschildCohomology R (Matrix ι ι A) M n) =
       matrixExtension M ι n := (rfl)
-/-- `matrixExtensionEquiv` acts on Hochschild cohomology classes by `matrixExtension`. -/
+/-- {name}`matrixExtensionEquiv` acts on Hochschild cohomology classes by {name}`matrixExtension`.
+-/
 @[simp] theorem matrixExtensionEquiv_apply (n : ℕ) (c : hochschildCohomology R A M n) :
     matrixExtensionEquiv M ι n c = matrixExtension M ι n c := (rfl)
-/-- Applying `matrixExtension` to `(matrixExtensionEquiv M ι n).symm c` recovers `c`. -/
+/-- Applying {name}`matrixExtension` to {lean}`(matrixExtensionEquiv M ι n).symm c` recovers
+{lean}`c`. -/
 @[simp] theorem matrixExtension_matrixExtensionEquiv_symm (n : ℕ)
     (c : hochschildCohomology R (Matrix ι ι A) M n) :
     matrixExtension M ι n ((matrixExtensionEquiv M ι n).symm c) = c :=
   LinearEquiv.apply_symm_apply (matrixExtensionEquiv M ι n) c
-/-- Applying `(matrixExtensionEquiv M ι n).symm` after `matrixExtension` recovers `c`. -/
+/-- Applying the inverse of {name}`matrixExtensionEquiv` {lean}`M` {lean}`ι` {lean}`n` after
+{name}`matrixExtension` recovers {lean}`c`.
+-/
 @[simp] theorem matrixExtensionEquiv_symm_matrixExtension (n : ℕ)
     (c : hochschildCohomology R A M n) :
     (matrixExtensionEquiv M ι n).symm (matrixExtension M ι n c) = c :=
   LinearEquiv.symm_apply_apply (matrixExtensionEquiv M ι n) c
-/-- The inverse of `matrixExtensionEquiv` acts by corner restriction along any `r : ι`. -/
+/-- The inverse of {name}`matrixExtensionEquiv` acts by corner restriction along any $`r : \iota`.
+-/
 theorem matrixExtensionEquiv_symm_apply [DecidableEq ι] (r : ι) (n : ℕ)
     (c : hochschildCohomology R (Matrix ι ι A) M n) :
     (matrixExtensionEquiv M ι n).symm c = matrixRestriction M r n c :=

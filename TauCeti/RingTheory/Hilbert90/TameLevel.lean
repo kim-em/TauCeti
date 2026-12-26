@@ -24,46 +24,59 @@ import TauCeti.Algebra.BigOperators.Finset.Periodic
 -- `Matrix.GeneralLinearGroup.iterate_mul_map_eq_twistedNorm_mul_map`: iterates of `v ↦ c * σ(v)`.
 import TauCeti.LinearAlgebra.Matrix.GeneralLinearGroup.TwistedNorm
 import TauCeti.LinearAlgebra.Matrix.Determinant.IdealDivisibility
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
-# Hilbert's Theorem 90 for `GL n` and units at a congruence level
+# Hilbert's Theorem 90 for $`\operatorname{GL} n` and units at a congruence level
 
-Let `R` be a commutative ring, `σ : R →+* R` a ring endomorphism of finite period `p > 0`, and
-`m : R` a `σ`-invariant element. We say `σ` is **tame at level `m`**
-(`TauCeti.TameHilbert90.IsTameAtLevel σ p m`) if `σ m = m`, `σ ^ p = 1`, some element `e : R` has
-`m ∣ ∑ i ∈ Finset.range p, (σ ^ i) e - 1`, and for every `0 < i < p`, every prime ideal modulo
-which `σ ^ i` acts trivially contains `m`.
+Let $`R` be a commutative ring, $`\sigma` from $`R` to itself a ring endomorphism of finite period
+$`p > 0`, and $`m : R` a $`\sigma`-invariant element. We say $`\sigma` is *tame at level $`m`*
+($`\operatorname{IsTameAtLevel}(\sigma, p, m)`) if $`\sigma m = m`, $`\sigma^p = 1`, some element
+$`e : R` has $`m \mid \sum_{i \in \operatorname{range}(p)} \sigma^i(e) - 1`, and for every
+$`0 < i < p`, every prime ideal modulo which $`\sigma^i` acts trivially contains $`m`.
 
-Tameness passes to the quotient by a `σ`-stable ideal
-(`TauCeti.TameHilbert90.IsTameAtLevel.quotientMap`) and transfers along any ring homomorphism
-intertwining `σ` with an endomorphism of period `p`
-(`TauCeti.TameHilbert90.IsTameAtLevel.of_semiconj`). Over any Artinian commutative ring `R`, we
-prove Hilbert's Theorem 90 with congruence level `m` for both `GL n R` and `Rˣ`:
+Tameness passes to the quotient by a $`\sigma`-stable ideal
+({forward}`TauCeti.TameHilbert90.IsTameAtLevel.quotientMap`) and transfers along any ring
+homomorphism intertwining $`\sigma` with an endomorphism of period $`p`
+({forward}`TauCeti.TameHilbert90.IsTameAtLevel.of_semiconj`). Over any Artinian commutative ring
+$`R`, we prove Hilbert's Theorem 90 with congruence level $`m` for both $`\operatorname{GL}(n, R)`
+and $`R^x`:
 
-* `TauCeti.TameHilbert90.IsTameAtLevel.exists_smul_mem_span_fixedPoints`: Galois descent at any
-  prime `P` with `m ∉ P` for a `σ`-semilinear map `τ : V →ₛₗ[σ] V` of period `p` (no Artinian
-  assumption needed).
-* `TauCeti.TameHilbert90.IsTameAtLevel.exists_mul_map_eq_of_twistedNorm_eq_one`: if `R` is
-  Artinian and `c : GL n R` satisfies `c = 1 + m • Y` and
-  `MonoidHom.twistedNorm (GeneralLinearGroup.map σ) p c = 1`, then `c * k.map σ = k` for some
-  `k : GL n R` with `k = 1 + m • W`.
-* `TauCeti.TameHilbert90.IsTameAtLevel.exists_mul_map_eq_of_prod_eq_one`: if `R` is Artinian and
-  `x : Rˣ` satisfies `m ∣ (x : R) - 1` and `∏ i ∈ Finset.range p, (σ ^ i) x = 1`, then
-  `x * σ g = g` for some `g : Rˣ` with `m ∣ (g : R) - 1`.
-* `TauCeti.TameHilbert90.IsTameAtLevel.exists_prod_range_pow_eq_of_finite`: if `R` is finite and
-  `x : Rˣ` is `σ`-fixed with `m ∣ (x : R) - 1`, then `x = ∏ i ∈ Finset.range p, (σ ^ i) z` for a
-  unit `z : Rˣ` with `m ∣ (z : R) - 1` and `m ∣ ((z⁻¹ : Rˣ) : R) - 1`.
+* {forward}`TauCeti.TameHilbert90.IsTameAtLevel.exists_smul_mem_span_fixedPoints`: Galois descent at
+  any prime $`P` with $`m \notin P` for a $`\sigma`-semilinear map $`\tau` from $`V` to $`V` of
+  period $`p` (no Artinian assumption needed).
+* {forward}`TauCeti.TameHilbert90.IsTameAtLevel.exists_mul_map_eq_of_twistedNorm_eq_one`: if $`R` is
+  Artinian and $`c : \operatorname{GL}(n, R)` satisfies $`c = 1 + m \cdot Y` and
+  $`\operatorname{twistedNorm}(\operatorname{map}(\sigma), p, c) = 1`, then
+  $`c \cdot \operatorname{map}(\sigma)(k) = k` for some $`k : \operatorname{GL}(n, R)` with
+  $`k = 1 + m \cdot W`.
+* {forward}`TauCeti.TameHilbert90.IsTameAtLevel.exists_mul_map_eq_of_prod_eq_one`: if $`R` is
+  Artinian and $`x : R^x` satisfies $`m \mid (x : R) - 1` and
+  $`\prod_{i \in \operatorname{range}(p)} \sigma^i(x) = 1`, then $`x \cdot \sigma(g) = g` for some
+  $`g : R^x` with $`m \mid (g : R) - 1`.
+* {forward}`TauCeti.TameHilbert90.IsTameAtLevel.exists_prod_range_pow_eq_of_finite`: if $`R` is
+  finite and $`x : R^x` is $`\sigma`-fixed with $`m \mid (x : R) - 1`, then
+  $`x = \prod_{i \in \operatorname{range}(p)} \sigma^i(z)` for a unit $`z : R^x` with
+  $`m \mid (z : R) - 1` and $`m \mid ((z^{-1} : R^x) : R) - 1`.
 
 ## References
 
-* J.-P. Serre, *Local Fields*, Chapter V, §2 and Chapter X, §1.
-* S. Chase, D. Harrison, A. Rosenberg, *Galois theory and Galois cohomology of commutative rings*,
+* J.-P. Serre, _Local Fields_, Chapter V, §2 and Chapter X, §1.
+* S. Chase, D. Harrison, A. Rosenberg, _Galois theory and Galois cohomology of commutative rings_,
   Mem. AMS 52 (1965).
-* P. Scholze, *The Langlands–Kottwitz approach for some simple Shimura varieties*, Invent. Math.
+* P. Scholze, _The Langlands–Kottwitz approach for some simple Shimura varieties_, Invent. Math.
   192 (2013), Lemma 2.2.
 * Adapted from L. Alpöge and L. Sernau, Lean formalization of the Riemann Hypothesis for Dirichlet
-  L-functions (`https://github.com/leanprover-community/riemann-hypothesis`, commit `2d73830`),
-  `src/Lib/GaloisRep/Hilbert90/TameActions.lean` (`New.IsTameAtLevel`).
+  L-functions ([https://github.com/leanprover-community/riemann-hypothesis][riemannhypothesis],
+  commit [2d73830][riemannhypothesis-2d73830]),
+  [src/Lib/GaloisRep/Hilbert90/TameActions.lean][TameActions] (the source's predicate
+  New.IsTameAtLevel).
+
+[riemannhypothesis]: https://github.com/leanprover-community/riemann-hypothesis
+[riemannhypothesis-2d73830]: https://github.com/leanprover-community/riemann-hypothesis/tree/2d7383073083bbe017d948ce95c554dc57167075
+[TameActions]: https://github.com/leanprover-community/riemann-hypothesis/blob/2d7383073083bbe017d948ce95c554dc57167075/src/Lib/GaloisRep/Hilbert90/TameActions.lean
 -/
 
 public section
@@ -74,23 +87,25 @@ namespace TauCeti.TameHilbert90
 
 variable {R : Type*} [CommRing R]
 
-/-- A ring endomorphism `σ : R →+* R` is **tame at level `m` with exponent `p`** if `σ m = m`,
-`σ ^ p = 1` with `0 < p`, some element has `m ∣ ∑ i ∈ range p, (σ ^ i) e - 1`, and for every
-`0 < i < p` every prime ideal modulo which `σ ^ i` is the identity contains `m`. -/
+/-- A ring endomorphism {lean}`σ : R →+* R` is *tame at level {lean}`m` with exponent {lean}`p`* if
+{lean}`σ m = m`, $`\sigma^p = 1` with $`0 < p`, some element has
+$`m \mid \sum_{i \in \operatorname{range}(p)} \sigma^i(e) - 1`, and for every $`0 < i < p` every
+prime ideal modulo which $`\sigma^i` is the identity contains {lean}`m`. -/
 structure IsTameAtLevel (σ : R →+* R) (p : ℕ) (m : R) : Prop where
-  /-- The level `m` is fixed by `σ`. -/
+  /-- The level {lean}`m` is fixed by {lean}`σ`. -/
   map_level : σ m = m
-  /-- Some element has orbit sum congruent to `1` modulo `m`. -/
+  /-- Some element has orbit sum congruent to $`1` modulo {lean}`m`. -/
   exists_dvd_sum_range_pow_sub_one : ∃ e : R, m ∣ ∑ i ∈ range p, (σ ^ i) e - 1
-  /-- The `p`-th power of `σ` is the identity. -/
+  /-- The {lean}`p`-th power of {lean}`σ` is the identity. -/
   pow_eq_one : σ ^ p = 1
-  /-- The exponent `p` is positive. -/
+  /-- The exponent {lean}`p` is positive. -/
   pos : 0 < p
-  /-- No nontrivial power `σ ^ i` (`0 < i < p`) is trivial modulo a prime not containing `m`. -/
+  /-- No nontrivial power $`\sigma^i` ($`0 < i < p`) is trivial modulo a prime not containing
+  {lean}`m`. -/
   mem_of_forall_sub_mem : ∀ ⦃i : ℕ⦄, i ∈ Set.Ioo 0 p → ∀ (P : Ideal R) [P.IsPrime],
     (∀ y : R, (σ ^ i) y - y ∈ P) → m ∈ P
 
-/-- The identity endomorphism is tame at every level `m` with exponent `1`. -/
+/-- The identity endomorphism is tame at every level {lean}`m` with exponent $`1`. -/
 theorem isTameAtLevel_id (m : R) : IsTameAtLevel (RingHom.id R) 1 m where
   map_level := rfl
   exists_dvd_sum_range_pow_sub_one := ⟨1, by simp⟩
@@ -101,8 +116,8 @@ theorem isTameAtLevel_id (m : R) : IsTameAtLevel (RingHom.id R) 1 m where
     have := hi.2
     omega
 
-/-- An algebra automorphism `σ` of finite order of a field `L` over a commutative semiring `K` is
-tame at level `1` with exponent `orderOf σ`. -/
+/-- An algebra automorphism {lean}`σ` of finite order of a field {lean}`L` over a commutative
+semiring {lean}`K` is tame at level $`1` with exponent {lean}`orderOf σ`. -/
 theorem _root_.AlgEquiv.isTameAtLevel_orderOf {K L : Type*} [CommSemiring K] [Field L]
     [Algebra K L] (σ : L ≃ₐ[K] L) (hσ : IsOfFinOrder σ) :
     IsTameAtLevel (σ : L →+* L) (orderOf σ) 1 where
@@ -120,8 +135,8 @@ theorem _root_.AlgEquiv.isTameAtLevel_orderOf {K L : Type*} [CommSemiring K] [Fi
       simpa [← AlgEquiv.coe_pow] using hy
     exact absurd h_id (pow_ne_one_of_lt_orderOf hi.1.ne' hi.2)
 
-/-- An involution `σ` (`σ ^ 2 = 1`) fixing `m` such that `x - σ x` is a unit for some `x` is tame
-at level `m` with exponent `2`. -/
+/-- An involution {lean}`σ` ($`\sigma^2 = 1`) fixing {lean}`m` such that {lean}`x - σ x` is a unit
+for some {lean}`x` is tame at level {lean}`m` with exponent $`2`. -/
 theorem IsTameAtLevel.of_sq_eq_one_of_isUnit_sub {σ : R →+* R} {m x : R}
     (hσ : σ ^ 2 = 1) (hx : IsUnit (x - σ x)) (hm : σ m = m) :
     IsTameAtLevel σ 2 m := by
@@ -140,9 +155,9 @@ theorem IsTameAtLevel.of_sq_eq_one_of_isUnit_sub {σ : R →+* R} {m x : R}
     have h_mem : x - σ x ∈ P := sub_mem_comm_iff.mp (by simpa using h_triv x)
     exact P.mem_of_dvd hx.dvd h_mem
 
-/-- If `θ` and `ρ` are commuting endomorphisms of `R`, `ρ` is an involution, and `γ` is `θ`-fixed
-with `γ - ρ γ` a unit, then `ρ.restrictEqLocus h_comm` is tame of exponent `2` at any
-`ρ`-fixed level `mF`. -/
+/-- If {lean}`θ` and {lean}`ρ` are commuting endomorphisms of {lean}`R`, {lean}`ρ` is an involution,
+and {lean}`γ` is {lean}`θ`-fixed with {lean}`γ - ρ γ` a unit, then {lean}`ρ.restrictEqLocus h_comm`
+is tame of exponent $`2` at any {lean}`ρ`-fixed level {lean}`mF`. -/
 theorem isTameAtLevel_restrictEqLocus {θ ρ : R →+* R} (hρρ : ρ.comp ρ = RingHom.id R)
     (h_comm : θ.comp ρ = ρ.comp θ) {γ : R} (hγ : θ γ = γ) (hγ_unit : IsUnit (γ - ρ γ))
     {mF : θ.eqLocus (RingHom.id R)} (hρm : ρ mF = mF) :
@@ -153,8 +168,8 @@ theorem isTameAtLevel_restrictEqLocus {θ ρ : R →+* R} (hρρ : ρ.comp ρ = 
     (.of_map (θ.eqLocus (RingHom.id R)).subtype _ (by simpa using hγ_unit))
     (Subtype.ext (by simp [hρm]))
 
-/-- Tameness at level `m` transfers along any ring homomorphism `f : R →+* S` intertwining `σ` with
-an endomorphism `θ : S →+* S` satisfying `θ ^ p = 1`. -/
+/-- Tameness at level {lean}`m` transfers along any ring homomorphism {lean}`f : R →+* S`
+intertwining {lean}`σ` with an endomorphism {lean}`θ : S →+* S` satisfying $`\theta^p = 1`. -/
 theorem IsTameAtLevel.of_semiconj {S : Type*} [CommRing S] {σ : R →+* R}
     {θ : S →+* S} {p : ℕ} {m : R} (h_tame : IsTameAtLevel σ p m) (f : R →+* S)
     (h_semi : θ.comp f = f.comp σ) (hθ : θ ^ p = 1) : IsTameAtLevel θ p (f m) := by
@@ -173,8 +188,8 @@ theorem IsTameAtLevel.of_semiconj {S : Type*} [CommRing S] {σ : R →+* R}
         h_tame.mem_of_forall_sub_mem hi (P.comap f) fun x ↦ by
           simpa only [Ideal.mem_comap, map_sub, ← hpow] using hP (f x) }
 
-/-- Tameness at level `m` passes to the quotient by a `σ`-stable ideal `I`, with the endomorphism
-induced by `σ` and the level reduced modulo `I`. -/
+/-- Tameness at level {lean}`m` passes to the quotient by a {lean}`σ`-stable ideal {lean}`I`, with
+the endomorphism induced by {lean}`σ` and the level reduced modulo {lean}`I`. -/
 theorem IsTameAtLevel.quotientMap {σ : R →+* R} {p : ℕ} {m : R} (h_tame : IsTameAtLevel σ p m)
     (I : Ideal R) (hI : I ≤ I.comap σ) :
     IsTameAtLevel (Ideal.quotientMap I σ hI) p (Ideal.Quotient.mk I m) :=
@@ -182,9 +197,10 @@ theorem IsTameAtLevel.quotientMap {σ : R →+* R} {p : ℕ} {m : R} (h_tame : I
     (Ideal.Quotient.ringHom_ext (RingHom.ext fun y ↦ by
       simpa using congrArg (Ideal.Quotient.mk I) (RingHom.congr_fun h_tame.pow_eq_one y)))
 
-/-- **Galois descent at a prime away from the level.** If `σ` is tame at level `m`, `τ` is a
-`σ`-semilinear map on an `R`-module `V` of period `p`, and `P` is a prime ideal with `m ∉ P`, then
-some `r ∉ P` multiplies all of `V` into the `R`-span of the fixed points of `τ`. -/
+/-- *Galois descent at a prime away from the level.* If {lean}`σ` is tame at level {lean}`m`,
+{lean}`τ` is a {lean}`σ`-semilinear map on an {lean}`R`-module {lean}`V` of period {lean}`p`, and
+{lean}`P` is a prime ideal with $`m \notin P`, then some $`r \notin P` multiplies all of {lean}`V`
+into the {lean}`R`-span of the fixed points of {lean}`τ`. -/
 theorem IsTameAtLevel.exists_smul_mem_span_fixedPoints {σ : R →+* R} {p : ℕ} {m : R}
     {V : Type*} [AddCommMonoid V] [Module R V] (h_tame : IsTameAtLevel σ p m)
     (τ : V →ₛₗ[σ] V) (hτ : ∀ v : V, τ^[p] v = v) (P : Ideal R) [hP : P.IsPrime] (hm : m ∉ P) :
@@ -326,10 +342,12 @@ private lemma basicOpen_det_sub_smul_superset {n : Type*} [Fintype n] [Decidable
   · simpa [PrimeSpectrum.mem_basicOpen, ← Ideal.Quotient.eq_zero_iff_mem, hdet_of_one hN_one]
       using hvM
 
-/-- **Hilbert's Theorem 90 for `GL n` at congruence level `m` over an Artinian ring.** If `R` is
-Artinian, `σ` is tame at level `m` with exponent `p`, and `c : GL n R` satisfies `c.val = 1 + m • Y`
-and `MonoidHom.twistedNorm (GeneralLinearGroup.map σ) p c = 1`, then
-`c * GeneralLinearGroup.map σ k = k` for some `k : GL n R` with `k.val = 1 + m • W`. -/
+/-- *Hilbert's Theorem 90 for {lean}`GL n` at congruence level {lean}`m` over an Artinian ring.* If
+{lean}`R` is Artinian, {lean}`σ` is tame at level {lean}`m` with exponent {lean}`p`, and
+{lean}`c : GL n R` satisfies {lean}`c.val = 1 + m • Y` and
+{lean}`MonoidHom.twistedNorm (GeneralLinearGroup.map σ) p c = 1`, then
+$`c \cdot \operatorname{map}(\sigma)(k) = k` for some $`k : \operatorname{GL}(n, R)` with
+$`k = 1 + m \cdot W`. -/
 theorem IsTameAtLevel.exists_mul_map_eq_of_twistedNorm_eq_one {n : Type*} [Fintype n]
     [DecidableEq n] {σ : R →+* R} {p : ℕ} {m : R} (h_tame : IsTameAtLevel σ p m) [IsArtinianRing R]
     (c : GL n R) {Y : Matrix n n R} (hY : c.val = 1 + m • Y)
@@ -376,10 +394,10 @@ theorem IsTameAtLevel.exists_mul_map_eq_of_twistedNorm_eq_one {n : Type*} [Finty
   obtain ⟨h_le, h_mem⟩ := basicOpen_det_sub_smul_superset hN_mem hN_one hvM
   exact hmax ⟨h_fixed, _, h_cong⟩ h_le h_mem hgM
 
-/-- **Hilbert's Theorem 90 for units at congruence level `m` over an Artinian ring.** If `R` is
-Artinian, `σ` is tame at level `m` with exponent `p`, and `x : Rˣ` satisfies `m ∣ (x : R) - 1` and
-`∏ i ∈ range p, (σ ^ i) x = 1`, then `x * Units.map (σ : R →* R) g = g` for some `g : Rˣ` with
-`m ∣ (g : R) - 1`. -/
+/-- *Hilbert's Theorem 90 for units at congruence level {lean}`m` over an Artinian ring.* If
+{lean}`R` is Artinian, {lean}`σ` is tame at level {lean}`m` with exponent {lean}`p`, and $`x : R^x`
+satisfies $`m \mid (x : R) - 1` and {lean}`∏ i ∈ range p, (σ ^ i) x = 1`, then
+$`x \cdot \sigma(g) = g` for some $`g : R^x` with $`m \mid (g : R) - 1`. -/
 theorem IsTameAtLevel.exists_mul_map_eq_of_prod_eq_one {σ : R →+* R} {p : ℕ} {m : R}
     (h_tame : IsTameAtLevel σ p m) [IsArtinianRing R] {x : Rˣ} (hx_one : m ∣ (x : R) - 1)
     (hx_norm : ∏ i ∈ range p, (σ ^ i) (x : R) = 1) :
@@ -410,10 +428,11 @@ theorem IsTameAtLevel.exists_mul_map_eq_of_prod_eq_one {σ : R →+* R} {p : ℕ
     exact dvd_mul_right m _
   · simpa [c, he_map] using congrArg e hk
 
-/-- **Surjectivity of the orbit product on `σ`-fixed units at congruence level `m` over a finite
-ring.** If `R` is finite, `σ` is tame at level `m` with exponent `p`, and `x : Rˣ` is `σ`-fixed
-with `m ∣ (x : R) - 1`, then `x = ∏ i ∈ range p, (σ ^ i) z` for a unit `z : Rˣ` with
-`m ∣ (z : R) - 1` and `m ∣ ((z⁻¹ : Rˣ) : R) - 1`. -/
+/-- *Surjectivity of the orbit product on {lean}`σ`-fixed units at congruence level {lean}`m` over a
+finite ring.* If {lean}`R` is finite, {lean}`σ` is tame at level {lean}`m` with exponent {lean}`p`,
+and $`x : R^x` is {lean}`σ`-fixed with $`m \mid (x : R) - 1`, then
+$`x = \prod_{i \in \operatorname{range}(p)} \sigma^i(z)` for a unit $`z : R^x` with
+$`m \mid (z : R) - 1` and $`m \mid ((z^{-1} : R^x) : R) - 1`. -/
 theorem IsTameAtLevel.exists_prod_range_pow_eq_of_finite {σ : R →+* R} {p : ℕ} {m : R}
     (h_tame : IsTameAtLevel σ p m) [Finite R] {x : Rˣ} (hσx : σ x = x)
     (hx_one : m ∣ (x : R) - 1) :

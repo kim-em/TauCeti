@@ -14,53 +14,59 @@ import Mathlib.Topology.Algebra.Algebra
 import TauCeti.Algebra.Module.Submodule.MultiplierRing
 import TauCeti.RingTheory.Huber.Matrix
 import TauCeti.RingTheory.Huber.RingOfDefinition
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Finite algebras over a Huber ring
 
-Let `A` be a Huber ring and `B` a commutative `A`-algebra that is finite as an `A`-module, with
-its natural topology (`IsModuleTopology A B`). Then `B` is a topological ring
-(`IsModuleTopology.isTopologicalRing`), and this file shows that it is again a Huber ring, and a
-Tate ring when `A` is. No completeness, noetherian, flatness or separatedness hypothesis is
+Let $`A` be a Huber ring and $`B` a commutative $`A`-algebra that is finite as an $`A`-module, with
+its natural topology ({name}`IsModuleTopology` for $`A` and $`B`). Then $`B` is a topological ring
+({name}`IsModuleTopology.isTopologicalRing`), and this file shows that it is again a Huber ring, and
+a Tate ring when $`A` is. No completeness, noetherian, flatness or separatedness hypothesis is
 needed. This is how a finite étale algebra over a complete Tate ring becomes a Tate ring, the first
-step in making it a Huber pair over `(A, A⁺)`.
+step in making it a Huber pair over $`(A, A^+)`.
 
-Fix a pair of definition `(A₀, I)` of `A` and a finitely generated `A₀`-submodule `M₀ ⊆ B`
-containing `1` and spanning `B` over `A`. The submodules `Iⁿ • M₀` are a neighbourhood basis of
-`0` (`TauCeti.Huber.PairOfDefinition.hasBasis_nhds_zero_idealOfDefinition_pow_smul`). The
-*multiplier ring* `B₀ = {b ∈ B | b M₀ ⊆ M₀}` is a subring of `B` (`AddSubgroup.multiplierRing`),
-the underlying subring of the left order `O_l(M₀)`, an `A₀`-subalgebra (`Submodule.leftOrder`).
-Since `M₀ * M₀` is finitely generated, a power `Iʲ` carries it into `M₀`
-(`TauCeti.Huber.PairOfDefinition.exists_pow_smul_le`), so `Iʲ • M₀ ⊆ B₀`
-(`Submodule.smul_subset_leftOrder`) and `B₀` is open. With the extension `J` of `I` along
-the structure map `A₀ → O_l(M₀)`, one gets `I^(n + j) • M₀ ⊆ Jⁿ ⊆ Iⁿ • M₀`
-(`Submodule.smul_subset_coe_map_pow`, `Submodule.coe_map_pow_subset`), the second inclusion
-because `1 ∈ M₀` and `B₀ M₀ ⊆ M₀`. So the topology of `B₀` is the `J`-adic one and `(B₀, J)` is
-a pair of definition of `B`. When `A` is Tate, the image of a pseudouniformiser of `A` is one of
-`B`.
+Fix a pair of definition $`(A_0, I)` of $`A` and a finitely generated $`A_0`-submodule
+$`M_0 \subseteq B` containing $`1` and spanning $`B` over $`A`. The submodules $`I^n \cdot M_0` are
+a neighbourhood basis of $`0`
+({name}`TauCeti.Huber.PairOfDefinition.hasBasis_nhds_zero_idealOfDefinition_pow_smul`). The
+_multiplier ring_ $`B_0 = \{b \in B \mid b M_0 \subseteq M_0\}` is a subring of $`B`
+({name}`AddSubgroup.multiplierRing`), the underlying subring of the left order $`O_l(M_0)`, an
+$`A_0`-subalgebra ({name}`Submodule.leftOrder`). Since $`M_0 \cdot M_0` is finitely generated, a
+power $`I^j` carries it into $`M_0` ({name}`TauCeti.Huber.PairOfDefinition.exists_pow_smul_le`), so
+$`I^j \cdot M_0 \subseteq B_0` ({name}`Submodule.smul_subset_leftOrder`) and $`B_0` is open. With
+the extension $`J` of $`I` along the structure map $`A_0 \to O_l(M_0)`, one gets
+$`I^{n + j} \cdot M_0 \subseteq J^n \subseteq I^n \cdot M_0`
+({name}`Submodule.smul_subset_coe_map_pow`, {name}`Submodule.coe_map_pow_subset`), the second
+inclusion because $`1 \in M_0` and $`B_0 M_0 \subseteq M_0`. So the topology of $`B_0` is the
+$`J`-adic one and $`(B_0, J)` is a pair of definition of $`B`. When $`A` is Tate, the image of a
+pseudouniformiser of $`A` is one of $`B`.
 
 ## Main results
 
-* `TauCeti.Huber.PairOfDefinition.exists_pairOfDefinition_isIntegral`: every pair of definition
-  `(A₀, I)` of `A` gives a pair of definition of `B` whose ring of definition contains the image
-  of `A₀` and is integral over `A₀`.
-* `TauCeti.Huber.IsHuberRing.of_isModuleTopology`: a finite algebra over a Huber ring, with its
-  natural topology, is a Huber ring.
-* `TauCeti.Huber.IsTateRing.of_isModuleTopology`: a finite algebra over a Tate ring, with its
-  natural topology, is a Tate ring.
-* `TauCeti.Huber.IsPowerBounded.algebraMap_of_isModuleTopology`: the structure map `A → B`
-  preserves power-boundedness.
-* `TauCeti.Huber.isOpen_integralClosure_map_algebraMap`: the integral closure in `B` of the image
-  of an open subring of `A` is open.
-* `TauCeti.Huber.IsBounded.image_projectiveNorm`, `TauCeti.Huber.IsPowerBounded.projectiveNorm`:
-  over a topological ring, the norm of a finite projective, not necessarily commutative, algebra
-  maps bounded sets to bounded sets and power-bounded elements to power-bounded elements.
+* {forward}`TauCeti.Huber.PairOfDefinition.exists_pairOfDefinition_isIntegral`: every pair of
+  definition $`(A_0, I)` of $`A` gives a pair of definition of $`B` whose ring of definition
+  contains the image of $`A_0` and is integral over $`A_0`.
+* {forward}`TauCeti.Huber.IsHuberRing.of_isModuleTopology`: a finite algebra over a Huber ring, with
+  its natural topology, is a Huber ring.
+* {forward}`TauCeti.Huber.IsTateRing.of_isModuleTopology`: a finite algebra over a Tate ring, with
+  its natural topology, is a Tate ring.
+* {forward}`TauCeti.Huber.IsPowerBounded.algebraMap_of_isModuleTopology`: the structure map
+  $`A \to B` preserves power-boundedness.
+* {forward}`TauCeti.Huber.isOpen_integralClosure_map_algebraMap`: the integral closure in $`B` of
+  the image of an open subring of $`A` is open.
+* {forward}`TauCeti.Huber.IsBounded.image_projectiveNorm`,
+  {forward}`TauCeti.Huber.IsPowerBounded.projectiveNorm`: over a topological ring, the norm of a
+  finite projective, not necessarily commutative, algebra maps bounded sets to bounded sets and
+  power-bounded elements to power-bounded elements.
 
 ## References
 
-* R. Huber, *A generalization of formal schemes and rigid analytic varieties*, Math. Z. 217
+* R. Huber, _A generalization of formal schemes and rigid analytic varieties_, Math. Z. 217
   (1994), §2, before Lemma 2.3.
-* K. S. Kedlaya and R. Liu, *Relative p-adic Hodge theory: foundations*, Astérisque 371 (2015),
+* K. S. Kedlaya and R. Liu, _Relative p-adic Hodge theory: foundations_, Astérisque 371 (2015),
   §2.2, Lemma 2.2.12, and §2.4, Remark 2.4.2.
 -/
 
@@ -82,10 +88,11 @@ namespace PairOfDefinition
 
 variable [IsTopologicalRing A] [TopologicalSpace B] [IsModuleTopology A B] [Module.Finite A B]
 
-/-- **Pairs of definition of a finite algebra.** For every pair of definition `(A₀, I)` of `A`, a
-finite `A`-algebra `B` with its natural topology has a pair of definition `(B₀, J)` whose ring of
-definition contains the image of `A₀` and is integral over `A₀`. It is the multiplier ring of a
-finitely generated spanning lattice containing `1`, with the extension of `I` to it. -/
+/-- *Pairs of definition of a finite algebra.* For every pair of definition $`(A_0, I)` of
+{lean}`A`, a finite {lean}`A`-algebra {lean}`B` with its natural topology has a pair of definition
+$`(B_0, J)` whose ring of definition contains the image of $`A_0` and is integral over $`A_0`. It is
+the multiplier ring of a finitely generated spanning lattice containing $`1`, with the extension of
+$`I` to it. -/
 theorem exists_pairOfDefinition_isIntegral (P : PairOfDefinition A) :
     ∃ Q : PairOfDefinition B,
       (∀ a ∈ P.ringOfDefinition, algebraMap A B a ∈ Q.ringOfDefinition) ∧
@@ -136,8 +143,9 @@ end PairOfDefinition
 
 variable [IsTopologicalRing A] [TopologicalSpace B] [IsModuleTopology A B] [Module.Finite A B]
 
-/-- **A finite algebra over a Huber ring is a Huber ring.** If `B` is a commutative `A`-algebra,
-finite as an `A`-module and carrying its natural topology, then `B` is a Huber ring. -/
+/-- *A finite algebra over a Huber ring is a Huber ring.* If {lean}`B` is a commutative
+{lean}`A`-algebra, finite as an {lean}`A`-module and carrying its natural topology, then {lean}`B`
+is a Huber ring. -/
 theorem IsHuberRing.of_isModuleTopology [IsHuberRing A] :
     haveI : IsTopologicalRing B := IsModuleTopology.isTopologicalRing A B
     IsHuberRing B :=
@@ -145,9 +153,10 @@ theorem IsHuberRing.of_isModuleTopology [IsHuberRing A] :
   ⟨IsHuberRing.nonempty_pairOfDefinition.elim fun P : PairOfDefinition A ↦
     let ⟨Q, _⟩ := P.exists_pairOfDefinition_isIntegral (B := B); ⟨Q⟩⟩
 
-/-- **A finite algebra over a Tate ring is a Tate ring.** If `B` is a commutative `A`-algebra,
-finite as an `A`-module and carrying its natural topology, then `B` is a Tate ring; the image of a
-pseudouniformiser of `A` is a pseudouniformiser of `B`. -/
+/-- *A finite algebra over a Tate ring is a Tate ring.* If {lean}`B` is a commutative
+{lean}`A`-algebra, finite as an {lean}`A`-module and carrying its natural topology, then {lean}`B`
+is a Tate ring; the image of a pseudouniformiser of {lean}`A` is a pseudouniformiser of {lean}`B`.
+-/
 theorem IsTateRing.of_isModuleTopology [IsTateRing A] :
     haveI : IsTopologicalRing B := IsModuleTopology.isTopologicalRing A B
     IsTateRing B :=
@@ -157,9 +166,9 @@ theorem IsTateRing.of_isModuleTopology [IsTateRing A] :
 
 /-! ### Power-bounded and integral elements -/
 
-/-- **The structure map of a finite algebra preserves power-boundedness.** A power-bounded `a`
-lies in a ring of definition `A₀` of `A`, and `algebraMap A B` carries `A₀` into a ring of
-definition of `B`. -/
+/-- *The structure map of a finite algebra preserves power-boundedness.* A power-bounded {lean}`a`
+lies in a ring of definition $`A_0` of {lean}`A`, and {lean}`algebraMap A B` carries $`A_0` into a
+ring of definition of {lean}`B`. -/
 theorem IsPowerBounded.algebraMap_of_isModuleTopology [IsHuberRing A] {a : A}
     (ha : IsPowerBounded a) : IsPowerBounded (algebraMap A B a) := by
   have : IsTopologicalRing B := IsModuleTopology.isTopologicalRing A B
@@ -168,10 +177,10 @@ theorem IsPowerBounded.algebraMap_of_isModuleTopology [IsHuberRing A] {a : A}
   obtain ⟨Q, hQ, -⟩ := P.exists_pairOfDefinition_isIntegral (B := B)
   exact isPowerBounded_iff_exists_mem_ringOfDefinition.mpr ⟨Q, hQ a haP⟩
 
-/-- **The integral closure of the image of an open subring is open.** If `C` is an open subring
-of a Huber ring `A`, the integral closure of its image in a finite `A`-algebra `B` with its natural
-topology is open: it contains a ring of definition of `B` that is integral over a ring of
-definition `A₀ ⊆ C` of `A`. -/
+/-- *The integral closure of the image of an open subring is open.* If {lean}`C` is an open subring
+of a Huber ring {lean}`A`, the integral closure of its image in a finite {lean}`A`-algebra {lean}`B`
+with its natural topology is open: it contains a ring of definition of {lean}`B` that is integral
+over a ring of definition $`A_0 \subseteq C` of {lean}`A`. -/
 theorem isOpen_integralClosure_map_algebraMap [IsHuberRing A] {C : Subring A}
     (hC : IsOpen (C : Set A)) :
     IsOpen ((integralClosure (C.map (algebraMap A B)) B).toSubring : Set B) := by
@@ -193,9 +202,10 @@ section Norm
 
 variable [Ring B] [Algebra A B]
 
-/-- **Norms of a bounded set form a bounded set.** For a finite projective, not necessarily
-commutative, algebra `B` over a topological ring `A`, with its natural topology, the norms
-`N_{B/A}(b)` of the elements `b` of a bounded subset of `B` form a bounded subset of `A`. -/
+/-- *Norms of a bounded set form a bounded set.* For a finite projective, not necessarily
+commutative, algebra {lean}`B` over a topological ring {lean}`A`, with its natural topology, the
+norms $`N_{B/A}(b)` of the elements $`b` of a bounded subset of {lean}`B` form a bounded subset of
+{lean}`A`. -/
 theorem IsBounded.image_projectiveNorm [IsTopologicalRing A]
     [TopologicalSpace B] [IsModuleTopology A B] [Module.Finite A B] [Module.Projective A B]
     {S : Set B} (hS : IsBounded S) : IsBounded (Algebra.projectiveNorm A '' S) := by
@@ -221,9 +231,9 @@ theorem IsBounded.image_projectiveNorm [IsTopologicalRing A]
   · rw [LinearMap.det_toMatrix', ← LinearMap.projectiveDet_eq_det_of_comp_eq_id π σ h,
       ← Algebra.projectiveNorm_apply]
 
-/-- **The norm of a power-bounded element is power-bounded.** For a finite projective, not
-necessarily commutative, algebra `B` over a topological ring `A`, with its natural topology, the
-norm `N_{B/A}(b)` of a power-bounded `b ∈ B` is power-bounded in `A`. -/
+/-- *The norm of a power-bounded element is power-bounded.* For a finite projective, not necessarily
+commutative, algebra {lean}`B` over a topological ring {lean}`A`, with its natural topology, the
+norm $`N_{B/A}(b)` of a power-bounded $`b \in B` is power-bounded in {lean}`A`. -/
 theorem IsPowerBounded.projectiveNorm [IsTopologicalRing A]
     [TopologicalSpace B] [IsModuleTopology A B] [Module.Finite A B] [Module.Projective A B]
     {b : B} (hb : IsPowerBounded b) : IsPowerBounded (Algebra.projectiveNorm A b) := by

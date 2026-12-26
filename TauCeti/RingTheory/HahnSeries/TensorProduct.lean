@@ -17,19 +17,22 @@ import Mathlib.LinearAlgebra.Dimension.Finite
 import Mathlib.LinearAlgebra.FreeModule.StrongRankCondition
 import TauCeti.LinearAlgebra.LinearIndependent.Sequence
 
+set_option doc.verso true
+
 /-!
 # Scalar extension and module-valued Hahn series
 
-The canonical map `R⟦Γ⟧ ⊗[R] V → HahnModule Γ R V` sends `f ⊗ v` to the series with
-coefficients `f.coeff g • v`, or equivalently to `f` times the constant series `v`.
-For a finite free coefficient module this is an isomorphism over `R⟦Γ⟧`: expansion in any
-finite basis of `V` writes a module-valued series as a finite sum of scalar series times
-constant basis vectors. The map itself is independent of that basis.
+The canonical map $`R[[\Gamma]] \otimes_{R} V \to \operatorname{HahnModule}(\Gamma, R, V)` sends
+$`f \otimes v` to the series with coefficients $`\operatorname{coeff}(f, g) \cdot v`, or
+equivalently to $`f` times the constant series $`v`. For a finite free coefficient module this is an
+isomorphism over $`R[[\Gamma]]`: expansion in any finite basis of $`V` writes a module-valued series
+as a finite sum of scalar series times constant basis vectors. The map itself is independent of that
+basis.
 
-In particular, for a finite-dimensional vector space `V` over a field `K`, this identifies
-`K((t)) ⊗[K] V` with `V((t))` on Mathlib's `HahnModule ℤ K V` carrier, with its convolution
-action of scalar Laurent series. This supplies the scalar-extension interpretation of
-module-valued Laurent series used in residue duality.
+In particular, for a finite-dimensional vector space $`V` over a field $`K`, this identifies
+$`K((t)) \otimes_{K} V` with $`V((t))` on Mathlib's $`\operatorname{HahnModule}(\mathbb{Z}, K, V)`
+carrier, with its convolution action of scalar Laurent series. This supplies the scalar-extension
+interpretation of module-valued Laurent series used in residue duality.
 
 In arbitrary dimension the comparison is injective for free coefficients. Over a field its
 image consists exactly of series whose coefficients lie in a single finite-dimensional
@@ -41,7 +44,7 @@ coefficientwise completion.
 
 ## References
 
-* E. Frenkel, *Langlands Correspondence for Loop Groups*, §1.3.1, for tensor currents and
+* E. Frenkel, _Langlands Correspondence for Loop Groups_, §1.3.1, for tensor currents and
   the finite-dimensional comparison.
 -/
 
@@ -59,8 +62,8 @@ variable {Γ R V : Type*} [AddCommMonoid Γ] [PartialOrder Γ]
 variable [CommSemiring R] [AddCommMonoid V] [Module R V]
 
 variable (R Γ V) in
-/-- The canonical scalar-extension map to module-valued Hahn series, sending `f ⊗ v` to
-`f` times the constant series `v`. -/
+/-- The canonical scalar-extension map to module-valued Hahn series, sending $`f \otimes v` to
+$`f` times the constant series $`v`. -/
 def tensorProductToHahnModule :
     HahnSeries Γ R ⊗[R] V →ₗ[HahnSeries Γ R] HahnModule Γ R V :=
   TensorProduct.AlgebraTensorModule.lift
@@ -142,7 +145,7 @@ theorem tensorProductToHahnModule_bijective_of_basis {ι : Type*} [Finite ι]
 
 variable (R Γ V) in
 /-- Finite free coefficient modules commute with scalar extension to Hahn series. In
-particular this is `K((t)) ⊗[K] V ≃ V((t))` for finite-dimensional `V`. -/
+particular this is $`K((t)) \otimes_{K} V \simeq V((t))` for finite-dimensional {lean}`V`. -/
 def tensorProductEquiv [Module.Free R V] [Module.Finite R V] :
     HahnSeries Γ R ⊗[R] V ≃ₗ[HahnSeries Γ R] HahnModule Γ R V :=
   LinearEquiv.ofBijective (tensorProductToHahnModule Γ R V)

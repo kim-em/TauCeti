@@ -12,48 +12,52 @@ import Mathlib.Tactic.Abel
 import TauCeti.Algebra.DirectSum.Internal
 import TauCeti.RingTheory.GradedAlgebra.Generators
 import TauCeti.RingTheory.GradedAlgebra.SignedDerivation.Basic
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Generator criteria for signed Leibniz maps
 
-Let `A` be an internally `ι`-graded `R`-algebra with grading `𝒜 : ι → Submodule R A`. A linear
-map `d : A →ₗ[R] B` satisfies an `s`-signed Leibniz rule along `f : A → B` (for a sign function
-`s : ι → ℤˣ`) when
+Let $`A` be an internally $`\iota`-graded $`R`-algebra with grading
+$`\mathcal{A} : \iota \to \operatorname{Submodule}(R, A)`. An $`R`-linear map
+$`d : A \to B` satisfies an $`s`-signed Leibniz rule along $`f : A \to B` (for a sign
+function $`s : \iota \to \mathbb{Z}^x`) when
 
-`d (a * b) = d a * f b + s i • (f a * d b)` for `a ∈ 𝒜 i`.
+$`d(a \cdot b) = d(a) \cdot f(b) + s(i) \cdot (f(a) \cdot d(b))` for $`a \in \mathcal{A} i`.
 
-Building on `TauCeti.RingTheory.GradedAlgebra.SignedDerivation.Basic`, this file develops
+Building on {module}`TauCeti.RingTheory.GradedAlgebra.SignedDerivation.Basic`, this file develops
 generator-based uniqueness, intertwining, homogeneity, and square-zero criteria for arbitrary
-grading index types `ι` (in particular both `ℤ` and `ZMod 2`) and arbitrary sign maps
-`s : ι → ℤˣ`:
+grading index types $`\iota` (in particular both $`\mathbb{Z}` and {lean}`ZMod 2`) and arbitrary
+sign maps $`s : \iota \to \mathbb{Z}^x`:
 
-* an `s`-signed Leibniz map along a unit-preserving map `f` is determined on any algebra-generating
-  set, so two `s`-signed Leibniz endomorphisms (or an intertwining along a grading-preserving
-  algebra map) are determined on any algebra-generating set;
-* if `d` shifts the degrees of homogeneous generators by `q`, then `d` is homogeneous of degree `q`
-  on all of `A`;
-* if `d` is homogeneous of degree `q` and `s (i + q) = -s i`, then `d ∘ₗ d` is an unsigned
-  derivation (`TauCeti.map_map_mul_of_leibniz`), hence vanishes on `A` as soon as it vanishes on an
-  algebra-generating set.
+* an $`s`-signed Leibniz map along a unit-preserving map $`f` is determined on any
+  algebra-generating set, so two $`s`-signed Leibniz endomorphisms (or an intertwining along a
+  grading-preserving algebra map) are determined on any algebra-generating set;
+* if $`d` shifts the degrees of homogeneous generators by $`q`, then $`d` is homogeneous of degree
+  $`q` on all of $`A`;
+* if $`d` is homogeneous of degree $`q` and $`s(i + q) = -s(i)`, then $`d \circ d` is an unsigned
+  derivation ({name}`TauCeti.map_map_mul_of_leibniz`), hence vanishes on $`A` as soon as it vanishes
+  on an algebra-generating set.
 
 ## Main results
 
-* `TauCeti.eq_zero_of_signedLeibniz_along_of_adjoin_eq_top`,
-  `TauCeti.eq_of_signedLeibniz_along_of_adjoin_eq_top`,
-  `TauCeti.eq_zero_of_signedLeibniz_of_adjoin_eq_top`,
-  `TauCeti.apply_map_eq_map_apply_of_signedLeibniz_of_adjoin_eq_top`, and
-  `TauCeti.eq_of_signedLeibniz_of_adjoin_eq_top`: an `s`-signed Leibniz map (along a
+* {forward}`TauCeti.eq_zero_of_signedLeibniz_along_of_adjoin_eq_top`,
+  {forward}`TauCeti.eq_of_signedLeibniz_along_of_adjoin_eq_top`,
+  {forward}`TauCeti.eq_zero_of_signedLeibniz_of_adjoin_eq_top`,
+  {forward}`TauCeti.apply_map_eq_map_apply_of_signedLeibniz_of_adjoin_eq_top`, and
+  {forward}`TauCeti.eq_of_signedLeibniz_of_adjoin_eq_top`: an $`s`-signed Leibniz map (along a
   unit-preserving map, as an endomorphism, or intertwined along a grading-preserving algebra map)
   is determined on any algebra-generating set.
-* `TauCeti.isHomogeneous_of_signedLeibniz_of_adjoin_eq_top` and
-  `TauCeti.isHomogeneous_of_signedLeibniz_of_adjoin_range_eq_top`: degree shift on generators
-  propagates to the whole graded algebra.
-* `TauCeti.comp_self_eq_zero_iff_of_signedLeibniz_of_adjoin_eq_top`: an odd-sign Leibniz
+* {forward}`TauCeti.isHomogeneous_of_signedLeibniz_of_adjoin_eq_top` and
+  {forward}`TauCeti.isHomogeneous_of_signedLeibniz_of_adjoin_range_eq_top`: degree shift on
+  generators propagates to the whole graded algebra.
+* {forward}`TauCeti.comp_self_eq_zero_iff_of_signedLeibniz_of_adjoin_eq_top`: an odd-sign Leibniz
   endomorphism squares to zero if and only if its square vanishes on generators.
 
 ## References
 
-* B. Keller, *Introduction to A-infinity algebras and modules*, Section 3.1, for the left-factor
+* B. Keller, _Introduction to A-infinity algebras and modules_, Section 3.1, for the left-factor
   graded Leibniz convention.
 -/
 
@@ -67,8 +71,8 @@ variable {R A ι : Type*} [CommSemiring R] [Semiring A] [Algebra R A]
   [DecidableEq ι] [Zero ι] {𝒜 : ι → Submodule R A} [SetLike.GradedOne 𝒜]
   [DirectSum.Decomposition 𝒜] {s : ι → ℤˣ}
 
-/-- A linear map `D : A →ₗ[R] B` satisfying an `s`-signed Leibniz rule along a unit-preserving map
-`f` vanishes if it vanishes on an algebra-generating set. -/
+/-- A linear map {lean}`D : A →ₗ[R] B` satisfying an {lean}`s`-signed Leibniz rule along a
+unit-preserving map {lean}`f` vanishes if it vanishes on an algebra-generating set. -/
 theorem eq_zero_of_signedLeibniz_along_of_adjoin_eq_top
     {B F : Type*} [NonAssocRing B] [Module R B] [FunLike F A B] [OneHomClass F A B]
     (f : F) {D : A →ₗ[R] B}
@@ -87,8 +91,9 @@ theorem eq_zero_of_signedLeibniz_along_of_adjoin_eq_top
   rw [LinearMap.zero_apply, ← LinearMap.mem_ker, ← Submodule.mem_toSubalgebra]
   exact htop Algebra.mem_top
 
-/-- Two linear maps `d₁ d₂ : A →ₗ[R] B` satisfying the same `s`-signed Leibniz rule along a
-unit-preserving map `f` are equal if they agree on an algebra-generating set. -/
+/-- Two linear maps {lean}`d₁` and {lean}`d₂` of type {lean}`A →ₗ[R] B` satisfying the same
+{lean}`s`-signed Leibniz rule along a unit-preserving map {lean}`f` are equal if they agree on an
+algebra-generating set. -/
 theorem eq_of_signedLeibniz_along_of_adjoin_eq_top
     {B F : Type*} [NonAssocRing B] [Module R B] [FunLike F A B] [OneHomClass F A B]
     (f : F) {d₁ d₂ : A →ₗ[R] B}
@@ -111,14 +116,14 @@ variable {R A ι : Type*} [CommSemiring R] [Ring A] [Algebra R A]
   [DecidableEq ι] [Zero ι] {𝒜 : ι → Submodule R A} [SetLike.GradedOne 𝒜]
   [DirectSum.Decomposition 𝒜] {s : ι → ℤˣ}
 
-/-- A linear endomorphism satisfying an `s`-signed Leibniz rule vanishes if it vanishes on an
+/-- A linear endomorphism satisfying an {lean}`s`-signed Leibniz rule vanishes if it vanishes on an
 algebra-generating set. -/
 theorem eq_zero_of_signedLeibniz_of_adjoin_eq_top {D : A →ₗ[R] A}
     (hl : ∀ {i : ι} {a : A}, a ∈ 𝒜 i → ∀ b : A, D (a * b) = D a * b + s i • (a * D b))
     {S : Set A} (hadj : Algebra.adjoin R S = ⊤) (hS : ∀ x ∈ S, D x = 0) : D = 0 :=
   eq_zero_of_signedLeibniz_along_of_adjoin_eq_top (𝒜 := 𝒜) (OneHom.id A) hl hadj hS
 
-/-- A grading-preserving algebra homomorphism out of `A` intertwines `s`-signed Leibniz
+/-- A grading-preserving algebra homomorphism out of {lean}`A` intertwines {lean}`s`-signed Leibniz
 endomorphisms if it does so on an algebra-generating set. Neither degree-shift nor square-zero
 hypotheses are needed. -/
 theorem apply_map_eq_map_apply_of_signedLeibniz_of_adjoin_eq_top
@@ -139,7 +144,7 @@ theorem apply_map_eq_map_apply_of_signedLeibniz_of_adjoin_eq_top
         Units.smul_def, map_zsmul]
   exact LinearMap.congr_fun h a
 
-/-- Two linear endomorphisms satisfying the same `s`-signed Leibniz rule and agreeing on an
+/-- Two linear endomorphisms satisfying the same {lean}`s`-signed Leibniz rule and agreeing on an
 algebra-generating set are equal. -/
 theorem eq_of_signedLeibniz_of_adjoin_eq_top {d₁ d₂ : A →ₗ[R] A}
     (hl₁ : ∀ {i : ι} {a : A}, a ∈ 𝒜 i → ∀ b : A, d₁ (a * b) = d₁ a * b + s i • (a * d₁ b))
@@ -177,8 +182,9 @@ private theorem mul_mem_comap_signedLeibniz
     rw [Units.smul_def]
     exact DirectSum.Decomposition.zsmul_mem ha_db _
 
-/-- An `s`-signed Leibniz endomorphism is homogeneous of degree `q` if an algebra-generating set
-lies in the sum of the subspaces `𝒜 i ⊓ d⁻¹(𝒜 (i + q))`. -/
+/-- An {lean}`s`-signed Leibniz endomorphism is homogeneous of degree {lean}`q` if an
+algebra-generating set lies in the sum of the subspaces
+$`\mathcal{A} i \sqcap d^{-1}(\mathcal{A} (i + q))`. -/
 theorem isHomogeneous_of_signedLeibniz_of_adjoin_eq_top
     (hl : ∀ {i : ι} {a : A}, a ∈ 𝒜 i → ∀ b : A, d (a * b) = d a * b + s i • (a * d b))
     {S : Set A} (hadj : Algebra.adjoin R S = ⊤)
@@ -191,9 +197,9 @@ theorem isHomogeneous_of_signedLeibniz_of_adjoin_eq_top
       (fun ha hda hb hdb ↦ mul_mem_comap_signedLeibniz (𝒜 := 𝒜) (q := q) hl ha hda hb hdb)
       hadj hS k ha
 
-/-- If `g : V →ₗ[R] A` is homogeneous of degree `0`, its image generates `A`, `𝒱` spans `V`, and
-`d ∘ₗ g` is homogeneous of degree `q`, then any `s`-signed Leibniz endomorphism `d` is homogeneous
-of degree `q`. -/
+/-- If {lean}`g : V →ₗ[R] A` is homogeneous of degree $`0`, its image generates {lean}`A`, {lean}`𝒱`
+spans {lean}`V`, and {lean}`d ∘ₗ g` is homogeneous of degree {lean}`q`, then any {lean}`s`-signed
+Leibniz endomorphism {lean}`d` is homogeneous of degree {lean}`q`. -/
 theorem isHomogeneous_of_signedLeibniz_of_adjoin_range_eq_top
     {V : Type*} [AddCommMonoid V] [Module R V] {𝒱 : ι → Submodule R V}
     (hl : ∀ {i : ι} {a : A}, a ∈ 𝒜 i → ∀ b : A, d (a * b) = d a * b + s i • (a * d b))
@@ -215,8 +221,9 @@ variable {R A ι : Type*} [CommSemiring R] [Ring A] [Algebra R A]
   [DecidableEq ι] [AddMonoid ι] {𝒜 : ι → Submodule R A} [SetLike.GradedOne 𝒜]
   [DirectSum.Decomposition 𝒜] {s : ι → ℤˣ} {q : ι} {d : A →ₗ[R] A}
 
-/-- A degree-`q` endomorphism satisfying an `s`-signed Leibniz rule with `s (i + q) = -s i` squares
-to zero if and only if its square vanishes on an algebra-generating set. -/
+/-- A degree-{lean}`q` endomorphism satisfying an {lean}`s`-signed Leibniz rule with
+$`s(i + q) = -s(i)` squares to zero if and only if its square vanishes on an algebra-generating set.
+-/
 theorem comp_self_eq_zero_iff_of_signedLeibniz_of_adjoin_eq_top
     (hdeg : LinearMap.IsHomogeneous d 𝒜 𝒜 q)
     (hl : ∀ {i : ι} {a : A}, a ∈ 𝒜 i → ∀ b : A, d (a * b) = d a * b + s i • (a * d b))

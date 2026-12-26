@@ -8,6 +8,8 @@ module
 public import Mathlib.Algebra.DirectSum.Internal
 public import TauCeti.Algebra.Module.GradedModule.Opposite
 
+set_option doc.verso true
+
 /-!
 # Multiplication actions on homogeneous pieces
 

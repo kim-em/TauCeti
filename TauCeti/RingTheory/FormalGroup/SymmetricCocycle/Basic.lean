@@ -28,77 +28,86 @@ import TauCeti.Algebra.MvPolynomial.Fin.Three
 -- Proof-only: rescaling the values of the homogeneous `C_n`, and computing them over `ℤ`.
 import Mathlib.RingTheory.MvPolynomial.Tower
 import TauCeti.RingTheory.MvPolynomial.Homogeneous.Basic
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
-# The Lazard symmetric 2-cocycles `C_n(X, Y)`
+# The Lazard symmetric 2-cocycles $`C_n(X, Y)`
 
-A two-variable polynomial `f(X, Y)` over a commutative ring `R` is an *additive 2-cocycle* if
+A two-variable polynomial $`f(X, Y)` over a commutative ring $`R` is an _additive 2-cocycle_ if
 
-  `f(X, Y) + f(X + Y, Z) = f(X, Y + Z) + f(Y, Z)`.
+  $`f(X, Y) + f(X + Y, Z) = f(X, Y + Z) + f(Y, Z)`.
 
 Symmetric additive 2-cocycles are the first-order deformations of the additive formal group law
-`X + Y`: if `F(X, Y) ≡ X + Y + f(X, Y)` modulo terms of degree `> n` and `f` is homogeneous of
-degree `n`, then commutativity and associativity of `F` modulo terms of degree `> n` say exactly
-that `f` is a symmetric additive 2-cocycle. This is why they govern the degree-by-degree
+$`X + Y`: if $`F(X, Y) \equiv X + Y + f(X, Y)` modulo terms of degree $`> n` and $`f` is homogeneous
+of degree $`n`, then commutativity and associativity of $`F` modulo terms of degree $`> n` say
+exactly that $`f` is a symmetric additive 2-cocycle. This is why they govern the degree-by-degree
 construction of formal group laws and Lazard's theorem that the Lazard ring is polynomial.
 
-For `n ≥ 2` the basic example is `(X + Y)ⁿ - Xⁿ - Yⁿ`. Its coefficients `n.choose i`,
-`0 < i < n`, have greatest common divisor `d_n`, which is the prime `p` when `n` is a power of `p`
-and `1` otherwise (`Choose.gcd_choose_eq_minFac_of_isPrimePow`,
-`Choose.gcd_choose_eq_one_of_not_isPrimePow`). Dividing by it gives the integral polynomial
-`C_n(X, Y)` with `d_n • C_n = (X + Y)ⁿ - Xⁿ - Yⁿ`, defined here over every commutative ring by
-casting its natural-number coefficients `n.choose i / d_n`. It is a homogeneous symmetric
-additive 2-cocycle of degree `n`, compatible with every change of coefficients, and its
-coefficients generate the unit ideal of `ℤ`. Consequently `r • C_n = 0` forces `r = 0` in *every*
-commutative ring `R`, including rings with torsion: the multiple of `C_n` representing a cocycle
-is unique. The converse, existence, is the symmetric 2-cocycle lemma: every homogeneous symmetric
-additive 2-cocycle of degree `n` is a multiple of `C_n`
-(`TauCeti.exists_eq_smul_lazardCocycle`, in
-`TauCeti.RingTheory.FormalGroup.SymmetricCocycle.Classification`).
+For $`n \ge 2` the basic example is $`(X + Y)^n - X^n - Y^n`. Its coefficients $`\binom{n}{i}`,
+$`0 < i < n`, have greatest common divisor $`d_n`, which is the prime $`p` when $`n` is a power of
+$`p` and $`1` otherwise ({name}`Choose.gcd_choose_eq_minFac_of_isPrimePow`,
+{name}`Choose.gcd_choose_eq_one_of_not_isPrimePow`). Dividing by it gives the integral polynomial
+$`C_n(X, Y)` with $`d_n \cdot C_n = (X + Y)^n - X^n - Y^n`, defined here over every commutative ring
+by casting its natural-number coefficients $`\binom{n}{i} / d_n`. It is a homogeneous symmetric
+additive 2-cocycle of degree $`n`, compatible with every change of coefficients, and its
+coefficients generate the unit ideal of $`\mathbb{Z}`. Consequently $`r \cdot C_n = 0` forces
+$`r = 0` in _every_ commutative ring $`R`, including rings with torsion: the multiple of $`C_n`
+representing a cocycle is unique. The converse, existence, is the symmetric 2-cocycle lemma: every
+homogeneous symmetric additive 2-cocycle of degree $`n` is a multiple of $`C_n`
+({name (scope := "TauCeti.RingTheory.FormalGroup.SymmetricCocycle.Classification")}`TauCeti.exists_eq_smul_lazardCocycle`,
+in {module -checked}`TauCeti.RingTheory.FormalGroup.SymmetricCocycle.Classification`).
 
 ## Main definitions
 
-* `MvPolynomial.IsAddCocycle₂`: `f(X, Y) + f(X + Y, Z) = f(X, Y + Z) + f(Y, Z)`.
-* `TauCeti.lazardGcd n`: the greatest common divisor `d_n` of the `n.choose i`, `0 < i < n`.
-* `TauCeti.lazardCocycle n R`: the polynomial `C_n(X, Y)` over `R`.
+* {forward}`MvPolynomial.IsAddCocycle₂`: $`f(X, Y) + f(X + Y, Z) = f(X, Y + Z) + f(Y, Z)`.
+* {forward_lean}`TauCeti.lazardGcd n`: the greatest common divisor $`d_n` of the $`\binom{n}{i}`,
+  $`0 < i < n`.
+* {forward}`TauCeti.lazardCocycle` applied to $`n` and $`R`: the polynomial $`C_n(X, Y)` over $`R`.
 
 ## Main results
 
-* `MvPolynomial.IsAddCocycle₂.coeff_eq`: the cocycle identity at the coefficient of `XⁱYʲZᵏ`,
-  `[k = 0] c_{i,j} + (i + j).choose i * c_{i+j,k} = (j + k).choose j * c_{i,j+k} + [i = 0] c_{j,k}`
-  where `c_{a,b}` is the coefficient of `XᵃYᵇ` in `f`.
-* `MvPolynomial.IsAddCocycle₂.coeff_single_one_eq_zero`: the coefficient of `Yⁿ` in an additive
-  2-cocycle vanishes for `n ≠ 0`.
-* `TauCeti.lazardGcd_eq_minFac_of_isPrimePow`, `TauCeti.lazardGcd_eq_one_of_not_isPrimePow`:
-  `d_n` is `p` for `n = pᵏ`, and `1` for `n ≥ 2` not a prime power.
-* `TauCeti.prime_dvd_lazardGcd_iff`: for `n ≠ 0` and a prime `p`, `p ∣ d_n` exactly when `n` is a
-  power of `p`. In particular `d_n` is odd unless `n` is a power of two.
-* `TauCeti.isUnit_lazardGcd`: if `p = 0` in `A` and `n ≠ 0` is not a power of `p`, then `d_n` is
-  a unit in `A`.
-* `Nat.Prime.exists_not_dvd_choose`: if `n ≠ 0` is not a power of the prime `p`, then `p` does not
-  divide some `n.choose i` with `0 < i < n`.
-* `Nat.Prime.exists_not_sq_dvd_choose`: if `n ≥ 2`, then `p ^ 2` does not divide some
-  `n.choose i` with `0 < i < n`.
-* `TauCeti.lazardGcd_dvd_pow_succ_sub`: `d_(n+1)` divides `k^(n + 1) - k`.
-* `TauCeti.gcd_choose_div_lazardGcd_eq_one`: for `n ≥ 2`, the coefficients `n.choose i / d_n`
-  have greatest common divisor `1`.
-* `TauCeti.coeff_lazardCocycle`: the coefficient of `XⁱYʲ` in `C_n` is
-  `n.choose i / d_n` when `i + j = n` and `i, j ≠ 0`, and `0` otherwise.
-* `TauCeti.lazardGcd_nsmul_lazardCocycle`: `d_n • C_n = (X + Y)ⁿ - Xⁿ - Yⁿ` for `n ≠ 0`.
-* `TauCeti.aeval_diag_lazardCocycle`: the diagonal `C_n(a, a)` is `((2ⁿ - 2) / d_n) • aⁿ`.
-* `TauCeti.sum_aeval_natCast_mul_lazardCocycle`: if `p = 0`, then `∑_{j < p} C_n(j t, t) = -tⁿ`
-  for `n = pᵏ`, `k ≥ 1`.
-* `TauCeti.map_lazardCocycle`: `C_n` is compatible with ring homomorphisms.
-* `TauCeti.isHomogeneous_lazardCocycle`, `TauCeti.isSymmetric_lazardCocycle`,
-  `TauCeti.isAddCocycle₂_lazardCocycle`: `C_n` is a homogeneous symmetric additive 2-cocycle
-  of degree `n`.
-* `TauCeti.smul_lazardCocycle_injective`, `TauCeti.smul_lazardCocycle_eq_zero_iff`: for `n ≥ 2`,
-  `r ↦ r • C_n` is injective, so `r • C_n = 0 ↔ r = 0`.
+* {forward}`MvPolynomial.IsAddCocycle₂.coeff_eq`: the cocycle identity at the coefficient of
+  $`X^iY^jZ^k`,
+  $`[k = 0]\, c_{i,j} + \binom{i+j}{i} c_{i+j,k} = \binom{j+k}{j} c_{i,j+k} + [i = 0]\, c_{j,k}`
+  where $`c_{a,b}` is the coefficient of $`X^aY^b` in $`f`.
+* {forward}`MvPolynomial.IsAddCocycle₂.coeff_single_one_eq_zero`: the coefficient of $`Y^n` in an
+  additive 2-cocycle vanishes for $`n \ne 0`.
+* {forward}`TauCeti.lazardGcd_eq_minFac_of_isPrimePow`,
+  {forward}`TauCeti.lazardGcd_eq_one_of_not_isPrimePow`: $`d_n` is $`p` for $`n = p^k`, and $`1` for
+  $`n \ge 2` not a prime power.
+* {forward}`TauCeti.prime_dvd_lazardGcd_iff`: for $`n \ne 0` and a prime $`p`, $`p \mid d_n` exactly
+  when $`n` is a power of $`p`. In particular $`d_n` is odd unless $`n` is a power of two.
+* {forward}`TauCeti.isUnit_lazardGcd`: if $`p = 0` in $`A` and $`n \ne 0` is not a power of $`p`,
+  then $`d_n` is a unit in $`A`.
+* {forward}`Nat.Prime.exists_not_dvd_choose`: if $`n \ne 0` is not a power of the prime $`p`, then
+  $`p` does not divide some $`\binom{n}{i}` with $`0 < i < n`.
+* {forward}`Nat.Prime.exists_not_sq_dvd_choose`: if $`n \ge 2`, then $`p^2` does not divide some
+  $`\binom{n}{i}` with $`0 < i < n`.
+* {forward}`TauCeti.lazardGcd_dvd_pow_succ_sub`: $`d_{n+1}` divides $`k^{n + 1} - k`.
+* {forward}`TauCeti.gcd_choose_div_lazardGcd_eq_one`: for $`n \ge 2`, the coefficients
+  $`\binom{n}{i} / d_n` have greatest common divisor $`1`.
+* {forward}`TauCeti.coeff_lazardCocycle`: the coefficient of $`X^iY^j` in $`C_n` is
+  $`\binom{n}{i} / d_n` when $`i + j = n` and $`i, j \ne 0`, and $`0` otherwise.
+* {forward}`TauCeti.lazardGcd_nsmul_lazardCocycle`: $`d_n \cdot C_n = (X + Y)^n - X^n - Y^n` for
+  $`n \ne 0`.
+* {forward}`TauCeti.aeval_diag_lazardCocycle`: the diagonal $`C_n(a, a)` is
+  $`((2^n - 2) / d_n) \cdot a^n`.
+* {forward}`TauCeti.sum_aeval_natCast_mul_lazardCocycle`: if $`p = 0`, then
+  $`\sum_{j < p} C_n(j t, t) = -t^n` for $`n = p^k`, $`k \ge 1`.
+* {forward}`TauCeti.map_lazardCocycle`: $`C_n` is compatible with ring homomorphisms.
+* {forward}`TauCeti.isHomogeneous_lazardCocycle`, {forward}`TauCeti.isSymmetric_lazardCocycle`,
+  {forward}`TauCeti.isAddCocycle₂_lazardCocycle`: $`C_n` is a homogeneous symmetric additive
+  2-cocycle of degree $`n`.
+* {forward}`TauCeti.smul_lazardCocycle_injective`,
+  {forward}`TauCeti.smul_lazardCocycle_eq_zero_iff`: for $`n \ge 2`, $`r \mapsto r \cdot C_n` is
+  injective, so $`r \cdot C_n = 0 \leftrightarrow r = 0`.
 
 ## References
 
-* M. Lazard, *Sur les groupes de Lie formels à un paramètre*, Bull. Soc. Math. France 83 (1955).
-* D. C. Ravenel, *Complex Cobordism and Stable Homotopy Groups of Spheres*, Appendix A2.1
+* M. Lazard, _Sur les groupes de Lie formels à un paramètre_, Bull. Soc. Math. France 83 (1955).
+* D. C. Ravenel, _Complex Cobordism and Stable Homotopy Groups of Spheres_, Appendix A2.1
   (the symmetric 2-cocycle lemma).
 -/
 
@@ -112,13 +121,13 @@ variable {R S : Type*} [CommRing R] [CommRing S]
 
 section IsAddCocycle₂
 
-/-- A two-variable polynomial `f(X, Y)` is an *additive 2-cocycle* if
-`f(X, Y) + f(X + Y, Z) = f(X, Y + Z) + f(Y, Z)` in `R[X, Y, Z]`. -/
+/-- A two-variable polynomial $`f(X, Y)` is an _additive 2-cocycle_ if
+$`f(X, Y) + f(X + Y, Z) = f(X, Y + Z) + f(Y, Z)` in $`R[X, Y, Z]`. -/
 def IsAddCocycle₂ (f : MvPolynomial (Fin 2) R) : Prop :=
   (aeval ![X 0, X 1] f + aeval ![X 0 + X 1, X 2] f : MvPolynomial (Fin 3) R) =
     aeval ![X 0, X 1 + X 2] f + aeval ![X 1, X 2] f
 
-/-- Unfolding `MvPolynomial.IsAddCocycle₂`. -/
+/-- Unfolding {name}`MvPolynomial.IsAddCocycle₂`. -/
 theorem isAddCocycle₂_iff {f : MvPolynomial (Fin 2) R} :
     f.IsAddCocycle₂ ↔
       (aeval ![X 0, X 1] f + aeval ![X 0 + X 1, X 2] f : MvPolynomial (Fin 3) R) =
@@ -159,7 +168,7 @@ theorem map (hf : f.IsAddCocycle₂) (φ : R →+* S) : (MvPolynomial.map φ f).
   rw [isAddCocycle₂_iff]
   simpa only [map_add, hmap, map_X] using h
 
-/-- The cocycle identity at the coefficient of `XⁱYʲZᵏ`. -/
+/-- The cocycle identity at the coefficient of $`X^iY^jZ^k`. -/
 theorem coeff_eq (hf : f.IsAddCocycle₂) (i j k : ℕ) :
     (if k = 0 then f.coeff (Finsupp.single 0 i + Finsupp.single 1 j) else 0) +
         (i + j).choose i * f.coeff (Finsupp.single 0 (i + j) + Finsupp.single 1 k) =
@@ -170,7 +179,7 @@ theorem coeff_eq (hf : f.IsAddCocycle₂) (i j k : ℕ) :
   simpa [coeff_aeval_X_add_X_X, coeff_aeval_X_X_add_X, coeff_aeval_X_zero_X_one,
     coeff_aeval_X_one_X_two, Finsupp.single_apply] using h
 
-/-- The coefficient of `Yⁿ` in an additive 2-cocycle vanishes for `n ≠ 0`. -/
+/-- The coefficient of $`Y^n` in an additive 2-cocycle vanishes for $`n \ne 0`. -/
 theorem coeff_single_one_eq_zero (hf : f.IsAddCocycle₂) {n : ℕ} (hn : n ≠ 0) :
     f.coeff (Finsupp.single 1 n) = 0 := by
   simpa [hn] using hf.coeff_eq 0 0 n
@@ -189,31 +198,32 @@ variable {R S : Type*} [CommRing R] [CommRing S]
 
 section lazardGcd
 
-/-- The greatest common divisor `d_n` of the binomial coefficients `n.choose i`, `0 < i < n`.
-For `n ≥ 2` it is the prime `p` if `n` is a power of `p`, and `1` otherwise
-(`lazardGcd_eq_minFac_of_isPrimePow`, `lazardGcd_eq_one_of_not_isPrimePow`); for `n < 2` the
-range is empty and `d_n = 0` (`lazardGcd_eq_zero_of_lt_two`). -/
+/-- The greatest common divisor $`d_n` of the binomial coefficients $`\binom{n}{i}`, $`0 < i < n`.
+For $`n \ge 2` it is the prime $`p` if {lean}`n` is a power of $`p`, and $`1` otherwise
+({forward}`lazardGcd_eq_minFac_of_isPrimePow`, {forward}`lazardGcd_eq_one_of_not_isPrimePow`); for
+$`n < 2` the range is empty and $`d_n = 0` ({forward}`lazardGcd_eq_zero_of_lt_two`). -/
 def lazardGcd (n : ℕ) : ℕ :=
   (Icc 1 (n - 1)).gcd n.choose
 
-/-- If `n = pᵏ` with `k ≥ 1`, then `d_n = p`. -/
+/-- If $`n = p^k` with $`k \ge 1`, then $`d_n = p`. -/
 theorem lazardGcd_eq_minFac_of_isPrimePow {n : ℕ} (h : IsPrimePow n) : lazardGcd n = n.minFac :=
   Choose.gcd_choose_eq_minFac_of_isPrimePow h
 
-/-- If `n ≥ 2` is not a prime power, then `d_n = 1`. -/
+/-- If $`n \ge 2` is not a prime power, then $`d_n = 1`. -/
 theorem lazardGcd_eq_one_of_not_isPrimePow {n : ℕ} (hn : 1 < n) (h : ¬IsPrimePow n) :
     lazardGcd n = 1 :=
   Choose.gcd_choose_eq_one_of_not_isPrimePow hn h
 
-/-- `d_0 = d_1 = 0`: the range `0 < i < n` is empty. -/
+/-- $`d_0 = d_1 = 0`: the range $`0 < i < n` is empty. -/
 theorem lazardGcd_eq_zero_of_lt_two {n : ℕ} (hn : n < 2) : lazardGcd n = 0 := by
   rw [lazardGcd, Finset.Icc_eq_empty (by omega), Finset.gcd_empty]
 
-/-- For a prime `p` and `k ≠ 0`, `d_{pᵏ} = p`. -/
+/-- For a prime {lean}`p` and $`k \ne 0`, $`d_{p^k} = p`. -/
 theorem lazardGcd_prime_pow {p k : ℕ} (hp : p.Prime) (hk : k ≠ 0) : lazardGcd (p ^ k) = p := by
   rw [lazardGcd_eq_minFac_of_isPrimePow (hp.isPrimePow.pow hk), hp.pow_minFac hk]
 
-/-- For `n ≠ 0` and a prime `p`, `p` divides `d_n` exactly when `n` is a power of `p`. -/
+/-- For $`n \ne 0` and a prime {lean}`p`, {lean}`p` divides $`d_n` exactly when {lean}`n` is a power
+of {lean}`p`. -/
 theorem prime_dvd_lazardGcd_iff {n p : ℕ} (hp : p.Prime) (hn : n ≠ 0) :
     p ∣ lazardGcd n ↔ ∃ k, n = p ^ k := by
   -- For `n = 1`, both sides hold: `d_1 = 0` and `1 = p⁰`.
@@ -231,8 +241,8 @@ theorem prime_dvd_lazardGcd_iff {n p : ℕ} (hp : p.Prime) (hn : n ≠ 0) :
     rintro rfl
     simp at hn1
 
-/-- If `p` is a prime with `p = 0` in `A` and `n ≠ 0` is not a power of `p`, then `d_n` is a unit
-in `A`: it is prime to `p` (`prime_dvd_lazardGcd_iff`). -/
+/-- If {lean}`p` is a prime with $`p = 0` in {lean}`A` and $`n \ne 0` is not a power of {lean}`p`,
+then $`d_n` is a unit in {lean}`A`: it is prime to {lean}`p` ({name}`prime_dvd_lazardGcd_iff`). -/
 theorem isUnit_lazardGcd {A : Type*} [CommSemiring A] {n p : ℕ} (hp : p.Prime)
     (hpA : (p : A) = 0) (hn : n ≠ 0) (h : ¬∃ k, n = p ^ k) : IsUnit (lazardGcd n : A) := by
   have hcop : (lazardGcd n).Coprime p := Nat.Coprime.symm <|
@@ -243,7 +253,7 @@ theorem isUnit_lazardGcd {A : Type*} [CommSemiring A] {n p : ℕ} (hp : p.Prime)
   rw [← Nat.cast_mul, ← Nat.div_add_mod (lazardGcd n * m) p, hm]
   simp [hpA]
 
-/-- `d ∣ d_n` if and only if `d` divides every `n.choose i`, `0 < i < n`. -/
+/-- $`d \mid d_n` if and only if {lean}`d` divides every $`\binom{n}{i}`, $`0 < i < n`. -/
 theorem dvd_lazardGcd_iff {n d : ℕ} :
     d ∣ lazardGcd n ↔ ∀ i, 0 < i → i < n → d ∣ n.choose i := by
   rw [lazardGcd, Finset.dvd_gcd_iff]
@@ -251,16 +261,17 @@ theorem dvd_lazardGcd_iff {n d : ℕ} :
   rw [mem_Icc] at hi
   exact h i (by omega) (by omega)
 
-/-- If `n ≠ 0` is not a power of the prime `p`, some binomial coefficient `n.choose i` with
-`0 < i < n` is not divisible by `p`. This is the converse of `Nat.Prime.dvd_choose_pow`. -/
+/-- If $`n \ne 0` is not a power of the prime {lean}`p`, some binomial coefficient $`\binom{n}{i}`
+with $`0 < i < n` is not divisible by {lean}`p`. This is the converse of
+{name}`Nat.Prime.dvd_choose_pow`. -/
 theorem _root_.Nat.Prime.exists_not_dvd_choose {p n : ℕ} (hp : p.Prime) (hn0 : n ≠ 0)
     (hn : ∀ k, n ≠ p ^ k) : ∃ i, 0 < i ∧ i < n ∧ ¬p ∣ n.choose i := by
   by_contra! H
   obtain ⟨k, hk⟩ := (prime_dvd_lazardGcd_iff hp hn0).1 (dvd_lazardGcd_iff.2 H)
   exact hn k hk
 
-/-- For `n ≥ 2` and a prime `p`, some binomial coefficient `n.choose i` with `0 < i < n` is not
-divisible by `p ^ 2`: their greatest common divisor `d_n` is `1` or a prime. -/
+/-- For $`n \ge 2` and a prime {lean}`p`, some binomial coefficient $`\binom{n}{i}` with
+$`0 < i < n` is not divisible by $`p^2`: their greatest common divisor $`d_n` is $`1` or a prime. -/
 theorem _root_.Nat.Prime.exists_not_sq_dvd_choose {p n : ℕ} (hp : p.Prime) (hn : 2 ≤ n) :
     ∃ i, 0 < i ∧ i < n ∧ ¬p ^ 2 ∣ n.choose i := by
   by_contra! H
@@ -275,32 +286,32 @@ theorem _root_.Nat.Prime.exists_not_sq_dvd_choose {p n : ℕ} (hp : p.Prime) (hn
   · rw [lazardGcd_eq_one_of_not_isPrimePow (by omega) hpp, Nat.dvd_one] at h
     exact hp1 h
 
-/-- `d_n` divides `n.choose i` for `0 < i < n`. -/
+/-- $`d_n` divides {lean}`n.choose i` for $`0 < i < n`. -/
 theorem lazardGcd_dvd_choose {n i : ℕ} (hi : 0 < i) (hin : i < n) : lazardGcd n ∣ n.choose i :=
   gcd_dvd (mem_Icc.2 ⟨hi, by omega⟩)
 
-/-- `d_n * (n.choose i / d_n) = n.choose i` for `0 < i < n`. -/
+/-- $`d_n \cdot \left(\binom{n}{i} / d_n\right) = \binom{n}{i}` for $`0 < i < n`. -/
 theorem lazardGcd_mul_choose_div_lazardGcd {n i : ℕ} (hi : 0 < i) (hin : i < n) :
     lazardGcd n * (n.choose i / lazardGcd n) = n.choose i :=
   Nat.mul_div_cancel' (lazardGcd_dvd_choose hi hin)
 
-/-- `d_n ≠ 0` for `n ≥ 2`. -/
+/-- $`d_n \ne 0` for $`n \ge 2`. -/
 theorem lazardGcd_ne_zero {n : ℕ} (hn : 2 ≤ n) : lazardGcd n ≠ 0 :=
   Finset.gcd_ne_zero_iff.2 ⟨1, mem_Icc.2 ⟨le_rfl, by omega⟩, by simp; omega⟩
 
-/-- `d_{n+1} ≠ 0` for `n ≠ 0`. -/
+/-- $`d_{n+1} \ne 0` for $`n \ne 0`. -/
 theorem lazardGcd_succ_ne_zero {n : ℕ} (hn : n ≠ 0) : lazardGcd (n + 1) ≠ 0 :=
   lazardGcd_ne_zero (by omega)
 
-/-- `d_n` divides `n` for `n ≠ 1`. -/
+/-- $`d_n` divides {lean}`n` for $`n \ne 1`. -/
 theorem lazardGcd_dvd_self {n : ℕ} (hn : n ≠ 1) : lazardGcd n ∣ n := by
   rcases Nat.lt_or_ge n 2 with h | h
   · obtain rfl : n = 0 := by omega
     exact dvd_zero _
   · simpa using lazardGcd_dvd_choose one_pos h
 
-/-- `d_(n+1)` divides `k^(n + 1) - k` for every `k`: if `n + 1 = pʲ` then `d_(n+1) = p` and this
-is Fermat's little theorem, and otherwise `d_(n+1) = 1`. -/
+/-- $`d_{n+1}` divides $`k^{n + 1} - k` for every {lean}`k`: if $`n + 1 = p^j` then $`d_{n+1} = p`
+and this is Fermat's little theorem, and otherwise $`d_{n+1} = 1`. -/
 theorem lazardGcd_dvd_pow_succ_sub (k : ℕ) (n : ℕ+) :
     (lazardGcd ((n : ℕ) + 1) : ℤ) ∣ (k : ℤ) ^ ((n : ℕ) + 1) - k := by
   by_cases h : IsPrimePow ((n : ℕ) + 1)
@@ -312,7 +323,9 @@ theorem lazardGcd_dvd_pow_succ_sub (k : ℕ) (n : ℕ+) :
   · rw [lazardGcd_eq_one_of_not_isPrimePow (by simp) h, Nat.cast_one]
     exact one_dvd _
 
-/-- For `n ≥ 2`, the numbers `n.choose i / d_n`, `0 < i < n`, have greatest common divisor `1`. -/
+/-- For $`n \ge 2`, the numbers $`\binom{n}{i} / d_n`, $`0 < i < n`, have greatest common divisor
+$`1`.
+-/
 theorem gcd_choose_div_lazardGcd_eq_one {n : ℕ} (hn : 2 ≤ n) :
     (Icc 1 (n - 1)).gcd (fun i => n.choose i / lazardGcd n) = 1 :=
   Finset.gcd_div_eq_one (i := 1) (mem_Icc.2 ⟨le_rfl, by omega⟩) (by simp; omega)
@@ -321,21 +334,22 @@ end lazardGcd
 
 section lazardCocycle
 
-/-- The monomial `XⁱYʲ` has exponent `d` exactly when `d 0 = i` and `d 1 = j`. -/
+/-- The monomial $`X^iY^j` has exponent {lean}`d` exactly when {lean}`d 0 = i` and {lean}`d 1 = j`.
+-/
 private theorem single_add_single_eq_iff {i j : ℕ} {d : Fin 2 →₀ ℕ} :
     Finsupp.single 0 i + Finsupp.single 1 j = d ↔ d 0 = i ∧ d 1 = j := by
   simp [Finsupp.ext_iff, Fin.forall_fin_two, eq_comm]
 
-/-- The **Lazard 2-cocycle** `C_n(X, Y)`, whose coefficient of `XⁱYⁿ⁻ⁱ` is `n.choose i / d_n` for
-`0 < i < n`, where `d_n = lazardGcd n`; thus `d_n • C_n = (X + Y)ⁿ - Xⁿ - Yⁿ` for `n ≠ 0`
-(`lazardGcd_nsmul_lazardCocycle`). Its coefficients are natural numbers, cast into `R`. For
-`n < 2` it is `0`. -/
+/-- The *Lazard 2-cocycle* $`C_n(X, Y)`, whose coefficient of $`X^iY^{n-i}` is $`\binom{n}{i} / d_n`
+for $`0 < i < n`, where $`d_n = \operatorname{lazardGcd}(n)`; thus
+$`d_n \cdot C_n = (X + Y)^n - X^n - Y^n` for $`n \ne 0` ({forward}`lazardGcd_nsmul_lazardCocycle`).
+Its coefficients are natural numbers, cast into {lean}`R`. For $`n < 2` it is $`0`. -/
 noncomputable def lazardCocycle (n : ℕ) (R : Type*) [CommRing R] : MvPolynomial (Fin 2) R :=
   ∑ i ∈ Icc 1 (n - 1), monomial (Finsupp.single 0 i + Finsupp.single 1 (n - i))
     ((n.choose i / lazardGcd n : ℕ) : R)
 
-/-- The coefficient of `XⁱYʲ` in `C_n` is `n.choose i / d_n` if `i + j = n` and `i, j ≠ 0`, and
-`0` otherwise. -/
+/-- The coefficient of $`X^iY^j` in $`C_n` is $`\binom{n}{i} / d_n` if $`i + j = n` and
+$`i, j \ne 0`, and $`0` otherwise. -/
 theorem coeff_lazardCocycle (n : ℕ) (d : Fin 2 →₀ ℕ) :
     (lazardCocycle n R).coeff d =
       if d 0 + d 1 = n ∧ d 0 ≠ 0 ∧ d 1 ≠ 0 then ((n.choose (d 0) / lazardGcd n : ℕ) : R)
@@ -354,7 +368,7 @@ theorem coeff_lazardCocycle (n : ℕ) (d : Fin 2 →₀ ℕ) :
     rw [mem_Icc] at hi
     omega
 
-/-- The coefficient of `XⁱYⁿ⁻ⁱ` in `C_n`, for `0 < i < n`, is `n.choose i / d_n`. -/
+/-- The coefficient of $`X^iY^{n-i}` in $`C_n`, for $`0 < i < n`, is $`\binom{n}{i} / d_n`. -/
 theorem coeff_single_add_single_lazardCocycle {n i : ℕ} (hi : 0 < i) (hin : i < n) :
     (lazardCocycle n R).coeff (Finsupp.single 0 i + Finsupp.single 1 (n - i)) =
       ((n.choose i / lazardGcd n : ℕ) : R) := by
@@ -363,18 +377,19 @@ theorem coeff_single_add_single_lazardCocycle {n i : ℕ} (hi : 0 < i) (hin : i 
   rw [ite_eq_left ⟨by simp; omega, by simp; omega, by simp; omega⟩]
   simp
 
-/-- `C_n` is compatible with every change of coefficients. -/
+/-- $`C_n` is compatible with every change of coefficients. -/
 @[simp]
 theorem map_lazardCocycle (φ : R →+* S) (n : ℕ) :
     MvPolynomial.map φ (lazardCocycle n R) = lazardCocycle n S := by
   simp [lazardCocycle, map_monomial]
 
-/-- `C_0 = C_1 = 0`. -/
+/-- $`C_0 = C_1 = 0`. -/
 theorem lazardCocycle_eq_zero_of_lt_two {n : ℕ} (hn : n < 2) : lazardCocycle n R = 0 := by
   rw [lazardCocycle, Finset.Icc_eq_empty (by omega), Finset.sum_empty]
 
-/-- For `n ≠ 0`, `d_n • C_n = (X + Y)ⁿ - Xⁿ - Yⁿ`, where `d_n = lazardGcd n` is the greatest common
-divisor of the `n.choose i`, `0 < i < n`. -/
+/-- For $`n \ne 0`, $`d_n \cdot C_n = (X + Y)^n - X^n - Y^n`, where
+$`d_n = \operatorname{lazardGcd}(n)` is the greatest common divisor of the $`\binom{n}{i}`,
+$`0 < i < n`. -/
 theorem lazardGcd_nsmul_lazardCocycle {n : ℕ} (hn : n ≠ 0) :
     lazardGcd n • lazardCocycle n R = (X 0 + X 1) ^ n - X 0 ^ n - X 1 ^ n := by
   classical
@@ -401,16 +416,17 @@ theorem lazardGcd_nsmul_lazardCocycle {n : ℕ} (hn : n ≠ 0) :
     · simp [ha, hb, hn]
     · simp [hd, show ¬(d 0 = n ∧ d 1 = 0) by omega, show ¬(d 0 = 0 ∧ d 1 = n) by omega]
 
-/-- `d_n • C_n(a, b) = (a + b)ⁿ - aⁿ - bⁿ` for elements `a, b` of any commutative `R`-algebra. -/
+/-- $`d_n \cdot C_n(a, b) = (a + b)^n - a^n - b^n` for elements $`a, b` of any commutative
+{lean}`R`-algebra. -/
 theorem lazardGcd_nsmul_aeval_lazardCocycle {A : Type*} [CommRing A] [Algebra R A] {n : ℕ}
     (hn : n ≠ 0) (a b : A) :
     lazardGcd n • aeval ![a, b] (lazardCocycle n R) = (a + b) ^ n - a ^ n - b ^ n := by
   rw [← map_nsmul, lazardGcd_nsmul_lazardCocycle hn]
   simp
 
-/-- The diagonal `C_n(a, a)` of the Lazard cocycle, for an element `a` of any commutative
-`R`-algebra, is `((2ⁿ - 2) / d_n) • aⁿ`: the coefficients `n.choose i`, `0 < i < n`, of
-`(X + Y)ⁿ - Xⁿ - Yⁿ` sum to `2ⁿ - 2`. For `n < 2` both sides vanish. -/
+/-- The diagonal $`C_n(a, a)` of the Lazard cocycle, for an element {lean}`a` of any commutative
+{lean}`R`-algebra, is $`((2^n - 2) / d_n) \cdot a^n`: the coefficients $`\binom{n}{i}`,
+$`0 < i < n`, of $`(X + Y)^n - X^n - Y^n` sum to $`2^n - 2`. For $`n < 2` both sides vanish. -/
 @[simp]
 theorem aeval_diag_lazardCocycle {A : Type*} [CommRing A] [Algebra R A] (n : ℕ) (a : A) :
     aeval ![a, a] (lazardCocycle n R) = ((2 ^ n - 2) / lazardGcd n) • a ^ n := by
@@ -425,17 +441,18 @@ theorem aeval_diag_lazardCocycle {A : Type*} [CommRing A] [Algebra R A] (n : ℕ
   rw [mem_Icc] at hi
   simp [aeval_monomial, Finsupp.prod_add_index', ← pow_add, Nat.add_sub_cancel' (by omega : i ≤ n)]
 
-/-- `C_n` is homogeneous of degree `n`. -/
+/-- $`C_n` is homogeneous of degree {lean}`n`. -/
 theorem isHomogeneous_lazardCocycle (n : ℕ) : (lazardCocycle n R).IsHomogeneous n :=
   IsHomogeneous.sum _ _ _ fun i hi => isHomogeneous_monomial _ <| by
     rw [mem_Icc] at hi
     simp only [map_add, Finsupp.degree_single]
     omega
 
-/-- **The values `C_n(j t, t)`, `j < p`, sum to `-tⁿ` in characteristic `p`** for `n = pᵏ`,
-`k ≥ 1`. Over the integers `p C_n(j, 1) = (j + 1)ⁿ - jⁿ - 1`, which telescopes to
-`p ∑_{j < p} C_n(j, 1) = pⁿ - p`, and `pⁿ⁻¹ - 1 = -1` when `p = 0`. This is the degree-`n` part
-of the `p`-series `[p](X)` of a formal group law `X + Y + c C_n(X, Y) + ⋯`. -/
+/-- *The values $`C_n(j t, t)`, $`j < p`, sum to $`-t^n` in characteristic {lean}`p`* for
+$`n = p^k`, $`k \ge 1`. Over the integers $`p C_n(j, 1) = (j + 1)^n - j^n - 1`, which telescopes to
+$`p \sum_{j < p} C_n(j, 1) = p^n - p`, and $`p^{n-1} - 1 = -1` when $`p = 0`. This is the
+degree-$`n` part of the {lean}`p`-series $`[p](X)` of a formal group law
+$`X + Y + c C_n(X, Y) + \cdots`. -/
 theorem sum_aeval_natCast_mul_lazardCocycle {p : ℕ} (hp : p.Prime) {A : Type*} [CommRing A]
     [Algebra R A] (hpA : (p : A) = 0) {k : ℕ} (hk : k ≠ 0) (t : A) :
     ∑ j ∈ range p, aeval ![(j : A) * t, t] (lazardCocycle (p ^ k) R) = -t ^ p ^ k := by
@@ -503,18 +520,18 @@ private theorem isAddCocycle₂_lazardCocycle_int (n : ℕ) : (lazardCocycle n �
   simp only [smul_add, lazardGcd_nsmul_aeval_lazardCocycle (by omega : n ≠ 0)]
   ring
 
-/-- `C_n(X, Y) = C_n(Y, X)`. -/
+/-- $`C_n(X, Y) = C_n(Y, X)`. -/
 theorem isSymmetric_lazardCocycle (n : ℕ) : (lazardCocycle n R).IsSymmetric := by
   rw [← map_lazardCocycle (Int.castRingHom R)]
   exact (isSymmetric_lazardCocycle_int n).map _
 
-/-- `C_n` is an additive 2-cocycle. -/
+/-- $`C_n` is an additive 2-cocycle. -/
 theorem isAddCocycle₂_lazardCocycle (n : ℕ) : (lazardCocycle n R).IsAddCocycle₂ := by
   rw [← map_lazardCocycle (Int.castRingHom R)]
   exact (isAddCocycle₂_lazardCocycle_int n).map _
 
-/-- For `n ≥ 2`, `r ↦ r • C_n` is injective in every commutative ring `R`, including rings with
-torsion: an integer combination of the coefficients of `C_n` is `1`. -/
+/-- For $`n \ge 2`, $`r \mapsto r \cdot C_n` is injective in every commutative ring {lean}`R`,
+including rings with torsion: an integer combination of the coefficients of $`C_n` is $`1`. -/
 theorem smul_lazardCocycle_injective {n : ℕ} (hn : 2 ≤ n) :
     Function.Injective fun r : R => r • lazardCocycle n R := by
   obtain ⟨c, hc⟩ :=
@@ -527,8 +544,8 @@ theorem smul_lazardCocycle_injective {n : ℕ} (hn : 2 ≤ n) :
   rw [Int.cast_mul, Int.cast_natCast, coeff_single_add_single_lazardCocycle (by omega) (by omega),
     mul_comm]
 
-/-- For `n ≥ 2`, `r • C_n = 0 ↔ r = 0` in every commutative ring `R`, including rings with
-torsion. -/
+/-- For $`n \ge 2`, $`r \cdot C_n = 0 \leftrightarrow r = 0` in every commutative ring {lean}`R`,
+including rings with torsion. -/
 @[simp]
 theorem smul_lazardCocycle_eq_zero_iff {n : ℕ} (hn : 2 ≤ n) {r : R} :
     r • lazardCocycle n R = 0 ↔ r = 0 :=

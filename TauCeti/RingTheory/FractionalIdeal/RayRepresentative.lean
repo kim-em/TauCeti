@@ -9,24 +9,27 @@ public import TauCeti.RingTheory.DedekindDomain.Factorization
 import TauCeti.RingTheory.DedekindDomain.SInteger.Basic
 import TauCeti.RingTheory.Ideal.CoprimeCoset
 
+set_option doc.verso true
+
 /-!
 # Integral representatives with a multiplier congruent to one
 
-For a Dedekind domain `R` with fraction field `K`, a fractional ideal integral at the primes
-dividing an ideal `𝔪` has a common denominator congruent to one modulo `𝔪`. If its multiplicities
-at those primes vanish, the resulting integral ideal is still coprime to `𝔪`. Thus a fractional
-ideal prime to a finite modulus can be replaced by an integral ideal without changing its ray
-class. No finite residue fields or finite class group are required.
+For a Dedekind domain $`R` with fraction field $`K`, a fractional ideal integral at the primes
+dividing an ideal $`\mathfrak{m}` has a common denominator congruent to one modulo $`\mathfrak{m}`.
+If its multiplicities at those primes vanish, the resulting integral ideal is still coprime to
+$`\mathfrak{m}`. Thus a fractional ideal prime to a finite modulus can be replaced by an integral
+ideal without changing its ray class. No finite residue fields or finite class group are required.
 
 The construction uses finite generation of fractional ideals, the denominator ideals
-`Algebra.denIdeal`, and `IsDedekindDomain.denIdeal_not_le` to obtain a common denominator
-coprime to the modulus. `Ideal.isCoprime_iff_exists_mem_and_sub_one_mem` then supplies the
-congruent multiplier. The unit modulus is included: in that case any nonzero denominator works.
+{name}`Algebra.denIdeal`, and {name}`IsDedekindDomain.denIdeal_not_le` to obtain a common
+denominator coprime to the modulus. {name}`Ideal.isCoprime_iff_exists_mem_and_sub_one_mem` then
+supplies the congruent multiplier. The unit modulus is included: in that case any nonzero
+denominator works.
 
 ## References
 
-* J. Neukirch, *Algebraic Number Theory*, Chapter VI, §1.
-* S. Lang, *Algebraic Number Theory*, Chapter VI, §1.
+* J. Neukirch, _Algebraic Number Theory_, Chapter VI, §1.
+* S. Lang, _Algebraic Number Theory_, Chapter VI, §1.
 -/
 
 public section
@@ -39,8 +42,8 @@ namespace FractionalIdeal
 variable {R K : Type*} [CommRing R] [IsDedekindDomain R]
   [Field K] [Algebra R K] [IsFractionRing R K]
 
-/-- A fractional ideal integral at the primes dividing `𝔪` admits a nonzero common denominator
-congruent to one modulo `𝔪`. Scaling by it produces an integral ideal. -/
+/-- A fractional ideal integral at the primes dividing {lean}`𝔪` admits a nonzero common denominator
+congruent to one modulo {lean}`𝔪`. Scaling by it produces an integral ideal. -/
 theorem exists_coeIdeal_eq_spanSingleton_mul_of_valuation_le_one
     (I : FractionalIdeal R⁰ K) (𝔪 : Ideal R)
     (hI : ∀ (v : HeightOneSpectrum R), v.asIdeal ∣ 𝔪 → ∀ x ∈ I, v.valuation K x ≤ 1) :
@@ -95,9 +98,9 @@ theorem exists_coeIdeal_eq_spanSingleton_mul_of_valuation_le_one
   obtain ⟨J, hJ⟩ := le_one_iff_exists_coeIdeal.mp hmul
   exact ⟨a, J, ha0, ham, hJ⟩
 
-/-- **The finite moving lemma for fractional ideals.** A nonzero fractional ideal prime to `𝔪`
-has an integral representative coprime to `𝔪`, obtained by multiplication by a nonzero element
-of `R` congruent to one modulo `𝔪`. -/
+/-- *The finite moving lemma for fractional ideals.* A nonzero fractional ideal prime to {lean}`𝔪`
+has an integral representative coprime to {lean}`𝔪`, obtained by multiplication by a nonzero element
+of {lean}`R` congruent to one modulo {lean}`𝔪`. -/
 theorem exists_coeIdeal_eq_spanSingleton_mul_and_isCoprime
     (I : FractionalIdeal R⁰ K) (hI0 : I ≠ 0) (𝔪 : Ideal R)
     (hI : ∀ v : HeightOneSpectrum R, v.asIdeal ∣ 𝔪 → count K v I = 0) :

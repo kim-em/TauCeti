@@ -10,30 +10,36 @@ import Mathlib.RingTheory.LocalRing.ResidueField.Basic
 import Mathlib.Tactic.LinearCombination
 import TauCeti.FieldTheory.Finite.InvolutionNorm
 import TauCeti.RingTheory.Henselian.Basic
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Fixed units of an involution of a Henselian local ring are norms
 
-Let `R` be a Henselian local ring with finite residue field in which `2` is a unit, and `σ` an
-involutive ring endomorphism of `R` that acts nontrivially on the residue field, that is
-`σ t - t` is a unit for some `t ∈ R`. This is the situation of the ring of integers of an
-unramified quadratic extension of nonarchimedean local fields of odd residue characteristic,
-with `σ` its nontrivial automorphism. Then every unit `u` with `σ u = u` is a norm: `u = σ y * y`
-for some `y ∈ R`, necessarily a unit.
+Let $`R` be a Henselian local ring with finite residue field in which $`2` is a unit, and $`\sigma`
+an involutive ring endomorphism of $`R` that acts nontrivially on the residue field, that is
+$`\sigma t - t` is a unit for some $`t \in R`. This is the situation of the ring of integers of an
+unramified quadratic extension of nonarchimedean local fields of odd residue characteristic, with
+$`\sigma` its nontrivial automorphism. Then every unit $`u` with $`\sigma u = u` is a norm:
+$`u = \sigma(y) \cdot y` for some $`y \in R`, necessarily a unit.
 
-The residue of `u` is fixed by the involution `τ` that `σ` induces on the residue field, so it is
-a norm `τ x * x` there (`TauCeti.FiniteField.exists_apply_mul_self_eq`). A lift `y₀` of `x`
-leaves the `σ`-fixed quotient `c = u / (σ y₀ * y₀) ≡ 1`, which has a square root `z ≡ 1` by
-Hensel's lemma (`TauCeti.HenselianRing.exists_pow_eq_and_sub_one_mem_of_sub_one_mem`). Since
-`σ z ^ 2 = z ^ 2` and `σ z + z ≡ 2` is a unit, `σ z = z`, and `y = y₀ * z` has `σ y * y = u`.
+The residue of $`u` is fixed by the involution $`\tau` that $`\sigma` induces on the residue field,
+so it is a norm $`\tau(x) \cdot x` there ({name}`TauCeti.FiniteField.exists_apply_mul_self_eq`). A
+lift $`y_0` of $`x` leaves the $`\sigma`-fixed quotient $`c = u / (\sigma(y_0) \cdot y_0) \equiv 1`,
+which has a square root $`z \equiv 1` by Hensel's lemma
+({name}`TauCeti.HenselianRing.exists_pow_eq_and_sub_one_mem_of_sub_one_mem`). Since
+$`\sigma z^2 = z^2` and $`\sigma z + z \equiv 2` is a unit, $`\sigma z = z`, and $`y = y_0 \cdot z`
+has $`\sigma(y) \cdot y = u`.
 
 ## Main results
 
-* `TauCeti.HenselianLocalRing.exists_apply_mul_self_eq`: every unit fixed by `σ` is `σ y * y`.
+* {forward}`TauCeti.HenselianLocalRing.exists_apply_mul_self_eq`: every unit fixed by $`\sigma` is
+  $`\sigma(y) \cdot y`.
 
 ## References
 
-* J.-P. Serre, *Local Fields*, Chapter V, §2, Proposition 3 (the norm of an unramified extension
+* J.-P. Serre, _Local Fields_, Chapter V, §2, Proposition 3 (the norm of an unramified extension
   maps the units onto the units).
 -/
 
@@ -45,10 +51,10 @@ namespace TauCeti.HenselianLocalRing
 
 variable {R : Type*} [CommRing R] [HenselianLocalRing R] [Finite (ResidueField R)]
 
-/-- **Fixed units of an involution of a Henselian local ring are norms.** Let `R` be a Henselian
-local ring with finite residue field in which `2` is a unit, and `σ` an involutive ring
-endomorphism of `R` with `σ t - t` a unit for some `t`. Then every unit `u` with `σ u = u` is
-`σ y * y` for some `y ∈ R`. -/
+/-- *Fixed units of an involution of a Henselian local ring are norms.* Let {lean}`R` be a Henselian
+local ring with finite residue field in which $`2` is a unit, and {lean}`σ` an involutive ring
+endomorphism of {lean}`R` with {lean}`σ t - t` a unit for some {lean}`t`. Then every unit {lean}`u`
+with {lean}`σ u = u` is $`\sigma(y) \cdot y` for some $`y \in R`. -/
 theorem exists_apply_mul_self_eq (h2 : IsUnit (2 : R)) {σ : R →+* R} (hσ : ∀ z, σ (σ z) = z)
     {t : R} (ht : IsUnit (σ t - t)) {u : R} (hu : IsUnit u) (hσu : σ u = u) :
     ∃ y, σ y * y = u := by

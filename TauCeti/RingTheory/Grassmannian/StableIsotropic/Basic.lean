@@ -9,18 +9,20 @@ public import TauCeti.LinearAlgebra.BilinearForm.EtaleTransfer
 public import TauCeti.RingTheory.Grassmannian.Isotropic
 public import TauCeti.RingTheory.Grassmannian.StableLocus
 
+set_option doc.verso true
+
 /-!
 # Stable isotropic submodules of a scalar extension
 
-Let `M` be a module over a finite projective `R`-algebra `E`, with an `E`-valued pairing `B`.
-On the Grassmannian of `M` over `R`, impose stability under multiplication by every
-element of `E` and isotropy for the projective trace transfer of `B`. The projective trace
-does not require a global basis. On finite free algebras it agrees with `Algebra.trace`.
+Let $`M` be a module over a finite projective $`R`-algebra $`E`, with an $`E`-valued pairing $`B`.
+On the Grassmannian of $`M` over $`R`, impose stability under multiplication by every
+element of $`E` and isotropy for the projective trace transfer of $`B`. The projective trace
+does not require a global basis. On finite free algebras it agrees with {name}`Algebra.trace`.
 
-After extension to an `R`-algebra `A`, stability is exactly the condition of coming from
-an `A ⊗[R] E`-submodule. If `E` is étale, vanishing of the combined ideal
-is equivalent to coming from a submodule isotropic for the extended `E`-valued form.
-The point of the Grassmannian specifies the rank of the quotient over `A`.
+After extension to an $`R`-algebra $`A`, stability is exactly the condition of coming from
+an $`A \otimes_{R} E`-submodule. If $`E` is étale, vanishing of the combined ideal
+is equivalent to coming from a submodule isotropic for the extended $`E`-valued form.
+The point of the Grassmannian specifies the rank of the quotient over $`A`.
 -/
 
 public section
@@ -43,7 +45,7 @@ section Projective
 variable [Module.Projective R E]
 
 /-- The sum of the projective trace-isotropy ideal and the stability ideals for
-multiplication by elements of `E`. -/
+multiplication by elements of {lean}`E`. -/
 noncomputable def stableIsotropicLocus (N : G(k, A ⊗[R] M; A)) (B : LinearMap.BilinForm E M) :
     Ideal A :=
   N.isotropicLocus ((Algebra.projectiveTrace R E).compBilinForm B) ⊔
@@ -83,7 +85,7 @@ theorem stableIsotropicLocus_map (f : A →ₐ[R] S) (N : G(k, A ⊗[R] M; A))
     (map f N).stableIsotropicLocus B = Ideal.map f (N.stableIsotropicLocus B) := by
   simp [stableIsotropicLocus, Ideal.map_sup, Ideal.map_iSup]
 
-/-- It suffices to impose the stability equations for an `R`-spanning family of `E`.
+/-- It suffices to impose the stability equations for an {lean}`R`-spanning family of {lean}`E`.
 In particular, a finite algebra needs only a finite family of endomorphisms. -/
 theorem stableIsotropicLocus_eq_of_span_eq_top (N : G(k, A ⊗[R] M; A))
     (B : LinearMap.BilinForm E M) {ι : Type*} (e : ι → E)

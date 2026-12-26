@@ -9,15 +9,18 @@ public import Mathlib.Algebra.Ring.Hom.Defs
 public import Mathlib.GroupTheory.MonoidLocalization.GrothendieckGroup
 public import Mathlib.GroupTheory.MonoidLocalization.Lemmas
 public import Mathlib.Tactic.Abel
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # The Grothendieck ring of a semiring
 
-Mathlib's `Algebra.GrothendieckAddGroup M` is the group completion of an additive commutative
-monoid `M`, realized as the localization of `M` at its top submonoid. When `M` carries a semiring
-structure the completion carries a ring structure, uniquely determined by the requirement that
-the canonical map `Algebra.GrothendieckAddGroup.of` be multiplicative, and it is commutative when
-the semiring is. This file constructs that ring.
+Mathlib's {name}`Algebra.GrothendieckAddGroup` of $`M` is the group completion of an additive
+commutative monoid $`M`, realized as the localization of $`M` at its top submonoid. When $`M`
+carries a semiring structure the completion carries a ring structure, uniquely determined by the
+requirement that the canonical map {name}`Algebra.GrothendieckAddGroup.of` be multiplicative, and it
+is commutative when the semiring is. This file constructs that ring.
 
 The multiplication is built from the universal property rather than from the underlying
 quotient: multiplication by a fixed element of the semiring extends to an additive endomorphism
@@ -27,26 +30,29 @@ cancellativity hypothesis is used.
 
 ## Main definitions
 
-* `Algebra.GrothendieckAddGroup.liftAddEquiv`: Mathlib's `lift` as an additive isomorphism.
-* `Algebra.GrothendieckAddGroup.prodEquiv`, `Algebra.GrothendieckAddGroup.piEquiv`: the
-  Grothendieck group of a product, binary or of an arbitrary family, is the product of the
-  Grothendieck groups.
-* `Algebra.GrothendieckAddGroup.natIntLocalizationMap` and
-  `Algebra.GrothendieckAddGroup.natIntLocalizationMap_apply`: the localization map witnessing `ℤ`
-  as the Grothendieck group of `ℕ`.
-* `Algebra.GrothendieckAddGroup.congr`: an isomorphism `M ≃+ N` induces an isomorphism of
-  group completions.
-* `Algebra.GrothendieckAddGroup.addEquivInt`: an isomorphism `M ≃+ ℕ` induces
-  `GrothendieckAddGroup M ≃+ ℤ`.
-* `Algebra.GrothendieckAddGroup.instRing` and `Algebra.GrothendieckAddGroup.instCommRing`: the
-  ring structure, commutative when the semiring is.
-* `Algebra.GrothendieckAddGroup.ofRingHom`: the canonical semiring map into the completion.
-* `Algebra.GrothendieckAddGroup.liftRingHom`: the universal property, as an equivalence between
-  semiring homomorphisms out of `S` into a ring and ring homomorphisms out of the completion.
+* {forward}`Algebra.GrothendieckAddGroup.liftAddEquiv`: Mathlib's {tactic}`lift` as an additive
+  isomorphism.
+* {forward}`Algebra.GrothendieckAddGroup.prodEquiv`,
+  {forward}`Algebra.GrothendieckAddGroup.piEquiv`: the Grothendieck group of a product, binary or of
+  an arbitrary family, is the product of the Grothendieck groups.
+* {forward}`Algebra.GrothendieckAddGroup.natIntLocalizationMap` and
+  {forward}`Algebra.GrothendieckAddGroup.natIntLocalizationMap_apply`: the localization map
+  witnessing $`\mathbb{Z}` as the Grothendieck group of $`\mathbb{N}`.
+* {forward}`Algebra.GrothendieckAddGroup.congr`: an isomorphism $`M \simeq_{+} N` induces an
+  isomorphism of group completions.
+* {forward}`Algebra.GrothendieckAddGroup.addEquivInt`: an isomorphism $`M \simeq_{+} \mathbb{N}`
+  induces $`\operatorname{GrothendieckAddGroup}(M) \simeq_{+} \mathbb{Z}`.
+* {forward}`Algebra.GrothendieckAddGroup.instRing` and
+  {forward}`Algebra.GrothendieckAddGroup.instCommRing`: the ring structure, commutative when the
+  semiring is.
+* {forward}`Algebra.GrothendieckAddGroup.ofRingHom`: the canonical semiring map into the completion.
+* {forward}`Algebra.GrothendieckAddGroup.liftRingHom`: the universal property, as an equivalence
+  between semiring homomorphisms out of $`S` into a ring and ring homomorphisms out of the
+  completion.
 
 ## References
 
-* [*Grothendieck group*, Wikipedia](https://en.wikipedia.org/wiki/Grothendieck_group)
+* [_Grothendieck group_, Wikipedia](https://en.wikipedia.org/wiki/Grothendieck_group)
 -/
 
 public section
@@ -57,46 +63,49 @@ variable {M : Type*} [AddCommMonoid M] {N : Type*} [AddCommMonoid N] {G : Type*}
 
 /-! ### The universal property, in additive form -/
 
-/-- The localization map witnessing `ℤ` as the Grothendieck group of `ℕ`. -/
+/-- The localization map witnessing $`\mathbb{Z}` as the Grothendieck group of $`\mathbb{N}`. -/
 def natIntLocalizationMap : (⊤ : AddSubmonoid ℕ).LocalizationMap ℤ where
   __ := Nat.castAddMonoidHom ℤ
   isLocalizationMap := AddSubmonoid.isLocalizationMap_top_nat_int
 
-/-- Evaluating `natIntLocalizationMap` on a natural number yields its cast to `ℤ`. -/
+/-- Evaluating {name}`natIntLocalizationMap` on a natural number yields its cast to $`\mathbb{Z}`.
+-/
 @[simp]
 theorem natIntLocalizationMap_apply (n : ℕ) : natIntLocalizationMap n = (n : ℤ) :=
   (rfl)
 
-/-- An additive isomorphism `M ≃+ N` induces an isomorphism `GrothendieckAddGroup M ≃+
-GrothendieckAddGroup N` of group completions. -/
+/-- An additive isomorphism {lean}`M ≃+ N` induces an isomorphism
+{lean}`GrothendieckAddGroup M ≃+ GrothendieckAddGroup N` of group completions. -/
 noncomputable def congr (e : M ≃+ N) : GrothendieckAddGroup M ≃+ GrothendieckAddGroup N :=
   (AddLocalization.addMonoidOf (⊤ : AddSubmonoid M)).addEquivOfAddEquiv
     (AddLocalization.addMonoidOf (⊤ : AddSubmonoid N)) (AddSubmonoid.map_equiv_top e)
 
-/-- The isomorphism `congr e` sends `of a` to `of (e a)`. -/
+/-- The isomorphism {lean}`congr e` sends {lean}`of a` to {lean}`of (e a)`. -/
 theorem congr_of (e : M ≃+ N) (a : M) : congr e (of a) = of (e a) :=
   (AddLocalization.addMonoidOf (⊤ : AddSubmonoid M)).addEquivOfAddEquiv_eq
     (AddSubmonoid.map_equiv_top e) a
 
-/-- An additive isomorphism `M ≃+ ℕ` induces an isomorphism `GrothendieckAddGroup M ≃+ ℤ` of
-group completions: `congr e` followed by the identification of the completion of `ℕ` with `ℤ`
-given by `natIntLocalizationMap`. -/
+/-- An additive isomorphism {lean}`M ≃+ ℕ` induces an isomorphism
+{lean}`GrothendieckAddGroup M ≃+ ℤ` of group completions: {lean}`congr e` followed by the
+identification of the completion of $`\mathbb{N}` with $`\mathbb{Z}` given by
+{name}`natIntLocalizationMap`. -/
 noncomputable def addEquivInt (e : M ≃+ ℕ) : GrothendieckAddGroup M ≃+ ℤ :=
   (congr e).trans
     ((AddLocalization.addMonoidOf (⊤ : AddSubmonoid ℕ)).addEquivOfLocalizations
       natIntLocalizationMap)
 
-/-- The isomorphism `addEquivInt e` sends `of a` to `e a`. -/
+/-- The isomorphism {lean}`addEquivInt e` sends {lean}`of a` to {lean}`e a`. -/
 theorem addEquivInt_of (e : M ≃+ ℕ) (a : M) : addEquivInt e (of a) = e a := by
   rw [addEquivInt, AddEquiv.trans_apply, congr_of]
   exact (AddLocalization.addMonoidOf (⊤ : AddSubmonoid ℕ)).lift_eq _ (e a)
 
-/-- The inverse of `addEquivInt e` sends a natural number `n` to `of (e.symm n)`. -/
+/-- The inverse of {lean}`addEquivInt e` sends a natural number {lean}`n` to {lean}`of (e.symm n)`.
+-/
 theorem addEquivInt_symm_natCast (e : M ≃+ ℕ) (n : ℕ) :
     (addEquivInt e).symm n = of (e.symm n) :=
   (addEquivInt e).symm_apply_eq.2 <| by rw [addEquivInt_of, AddEquiv.apply_symm_apply]
 
-/-- Restricting the extension of `f` along `of` recovers `f`. -/
+/-- Restricting the extension of {lean}`f` along {name}`of` recovers {lean}`f`. -/
 theorem lift_comp_of (f : M →+ G) : (lift f).comp (of : M →+ _) = f :=
   lift_symm_apply (lift f) ▸ lift.symm_apply_apply f
 
@@ -104,7 +113,7 @@ theorem lift_comp_of (f : M →+ G) : (lift f).comp (of : M →+ _) = f :=
 -- `AddSubmonoid.LocalizationMap.toAddMonoidHom_apply` is a `simp` lemma and `of` is the
 -- `AddMonoidHom` attached to that localization map. The same applies to the other characteristic
 -- equations below, which are therefore stated for `rw` rather than for `simp`.
-/-- The extension of `f` agrees with `f` on the image of the monoid. -/
+/-- The extension of {lean}`f` agrees with {lean}`f` on the image of the monoid. -/
 theorem lift_apply_of (f : M →+ G) (a : M) : lift f (of a) = f a :=
   DFunLike.congr_fun (lift_comp_of f) a
 
@@ -143,9 +152,9 @@ theorem coe_liftAddEquiv : ⇑(liftAddEquiv : (M →+ G) ≃+ _) = lift := (rfl)
 
 section Prod
 
-/-- **The Grothendieck group of a product.** The group completion of `M × N` is the product of
-the group completions of `M` and `N`, `of (a, b) ↦ (of a, of b)`
-(`Algebra.GrothendieckAddGroup.prodEquiv_of`). -/
+/-- *The Grothendieck group of a product.* The group completion of $`M \times N` is the product of
+the group completions of {lean}`M` and {lean}`N`, $`of (a, b) \mapsto (of a, of b)`
+({forward}`Algebra.GrothendieckAddGroup.prodEquiv_of`). -/
 noncomputable def prodEquiv :
     GrothendieckAddGroup (M × N) ≃+ GrothendieckAddGroup M × GrothendieckAddGroup N :=
   AddMonoidHom.toAddEquiv (lift ((of : M →+ _).prodMap (of : N →+ _)))
@@ -167,13 +176,14 @@ noncomputable def prodEquiv :
 -- Not `@[simp]`, like `Algebra.GrothendieckAddGroup.lift_apply_of`: the simp normal form of
 -- `of a` is `AddLocalization.addMonoidOf ⊤ a`, so these left-hand sides are not in simp normal
 -- form.
-/-- `Algebra.GrothendieckAddGroup.prodEquiv` sends `of (a, b)` to `(of a, of b)`. -/
+/-- {name}`Algebra.GrothendieckAddGroup.prodEquiv` sends {lean}`of (a, b)` to {lean}`(of a, of b)`.
+-/
 theorem prodEquiv_of (a : M) (b : N) : prodEquiv (of (a, b)) = (of a, of b) := by
   simp only [prodEquiv, AddMonoidHom.toAddEquiv_apply, lift_apply_of, AddMonoidHom.coe_prodMap,
     Prod.map_apply]
 
-/-- The inverse of `Algebra.GrothendieckAddGroup.prodEquiv` sends `(of a, of b)` to
-`of (a, b)`. -/
+/-- The inverse of {name}`Algebra.GrothendieckAddGroup.prodEquiv` sends {lean}`(of a, of b)` to
+{lean}`of (a, b)`. -/
 theorem prodEquiv_symm_of (a : M) (b : N) : prodEquiv.symm (of a, of b) = of (a, b) :=
   prodEquiv.symm_apply_eq.2 (prodEquiv_of a b).symm
 
@@ -183,8 +193,9 @@ section Pi
 
 variable {ι : Type*} {P : ι → Type*} [∀ i, AddCommMonoid (P i)]
 
-/-- Taking all components, `of a ↦ (of (a i))ᵢ`, is a localization map of the product at its top
-submonoid, by Mathlib's `AddSubmonoid.IsLocalizationMap.pi`. -/
+/-- Taking all components, $`\operatorname{of}(a) \mapsto (\operatorname{of}(a(i)))_i`, is a
+localization map of the product at its top submonoid, by Mathlib's
+{name}`AddSubmonoid.IsLocalizationMap.pi`. -/
 private noncomputable def piLocalizationMap :
     (⊤ : AddSubmonoid (∀ i, P i)).LocalizationMap (∀ i, GrothendieckAddGroup (P i)) where
   toFun := Pi.map fun i ↦ AddLocalization.addMonoidOf (⊤ : AddSubmonoid (P i))
@@ -194,16 +205,16 @@ private noncomputable def piLocalizationMap :
     exact AddSubmonoid.IsLocalizationMap.pi (fun _ ↦ ⊤) fun i ↦
       (AddLocalization.addMonoidOf (⊤ : AddSubmonoid (P i))).isLocalizationMap
 
-/-- `piLocalizationMap` sends `a` to the family `(of (a i))ᵢ`. -/
+/-- {name}`piLocalizationMap` sends {lean}`a` to the family $`(of (a i))_i`. -/
 private theorem piLocalizationMap_apply (a : ∀ i, P i) :
     piLocalizationMap a = fun i ↦ of (a i) :=
   (rfl)
 
-/-- **The Grothendieck group of a product.** The group completion of `Π i, P i` is the product of
-the group completions of the `P i`, `of a ↦ (of (a i))ᵢ`
-(`Algebra.GrothendieckAddGroup.piEquiv_of`). No finiteness of the index type is needed: two
-families become equal in the completion exactly when they do componentwise, each after adding
-its own element. -/
+/-- *The Grothendieck group of a product.* The group completion of {lean}`Π i, P i` is the product
+of the group completions of the $`P(i)`, $`\operatorname{of}(a) \mapsto (\operatorname{of}(a(i)))_i`
+({forward}`Algebra.GrothendieckAddGroup.piEquiv_of`). No finiteness of the index type is needed: two
+families become equal in the completion exactly when they do componentwise, each after adding its
+own element. -/
 noncomputable def piEquiv :
     GrothendieckAddGroup (∀ i, P i) ≃+ ∀ i, GrothendieckAddGroup (P i) :=
   (AddLocalization.addMonoidOf (⊤ : AddSubmonoid (∀ i, P i))).addEquivOfLocalizations
@@ -211,7 +222,8 @@ noncomputable def piEquiv :
 
 -- Not `@[simp]`, like `Algebra.GrothendieckAddGroup.prodEquiv_of`: the simp normal form of
 -- `of a` is `AddLocalization.addMonoidOf ⊤ a`.
-/-- `Algebra.GrothendieckAddGroup.piEquiv` sends `of a` to the family `(of (a i))ᵢ`. -/
+/-- {name}`Algebra.GrothendieckAddGroup.piEquiv` sends {lean}`of a` to the family $`(of (a i))_i`.
+-/
 theorem piEquiv_of (a : ∀ i, P i) : piEquiv (of a) = fun i ↦ of (a i) := by
   rw [piEquiv, AddSubmonoid.LocalizationMap.addEquivOfLocalizations_apply,
     ← piLocalizationMap_apply]
@@ -219,8 +231,8 @@ theorem piEquiv_of (a : ∀ i, P i) : piEquiv (of a) = fun i ↦ of (a i) := by
   -- is `addMonoidOf ⊤ a` up to coercion, which `exact` sees but `rw [lift_eq]` does not.
   exact (AddLocalization.addMonoidOf (⊤ : AddSubmonoid (∀ i, P i))).lift_eq _ a
 
-/-- The inverse of `Algebra.GrothendieckAddGroup.piEquiv` sends the family `(of (a i))ᵢ` to
-`of a`. -/
+/-- The inverse of {name}`Algebra.GrothendieckAddGroup.piEquiv` sends the family $`(of (a i))_i` to
+{lean}`of a`. -/
 theorem piEquiv_symm_of (a : ∀ i, P i) : piEquiv.symm (fun i ↦ of (a i)) = of a :=
   piEquiv.symm_apply_eq.2 (piEquiv_of a).symm
 
@@ -233,7 +245,7 @@ section NonUnitalNonAssoc
 variable {S : Type*} [NonUnitalNonAssocSemiring S]
 
 /-- Multiplication on the Grothendieck ring of a semiring: the universal property extends
-`fun a b => of (a * b)` first in `b`, then in `a`. -/
+{lean}`fun a b : S => of (a * b)` first in $`b`, then in $`a`. -/
 noncomputable instance instMul : Mul (GrothendieckAddGroup S) :=
   ⟨fun x y => lift (liftAddEquiv.toAddMonoidHom.comp (AddMonoidHom.mul.compr₂ of)) x y⟩
 
@@ -299,7 +311,7 @@ section Semiring
 
 variable {S : Type*} [Semiring S]
 
-/-- **The Grothendieck ring**: the group completion of the additive monoid underlying a semiring
+/-- *The Grothendieck ring*: the group completion of the additive monoid underlying a semiring
 is a ring, with the multiplication induced by that of the semiring. -/
 noncomputable instance instRing : Ring (GrothendieckAddGroup S) where
   __ := (inferInstance : NonUnitalRing (GrothendieckAddGroup S))
@@ -335,8 +347,8 @@ theorem ringHom_ext {F₁ F₂ : GrothendieckAddGroup S →+* R}
   obtain ⟨a, b, rfl⟩ := exists_eq_sub_of x
   rw [map_sub, map_sub, h, h]
 
-/-- **The universal property of the Grothendieck ring**: a semiring homomorphism from `S` to a
-ring extends uniquely to the Grothendieck ring of `S`. -/
+/-- *The universal property of the Grothendieck ring*: a semiring homomorphism from {lean}`S` to a
+ring extends uniquely to the Grothendieck ring of {lean}`S`. -/
 noncomputable def liftRingHom : (S →+* R) ≃ (GrothendieckAddGroup S →+* R) where
   toFun f :=
     { __ := lift f.toAddMonoidHom
@@ -356,7 +368,7 @@ theorem liftRingHom_apply_of (f : S →+* R) (a : S) : liftRingHom f (of a) = f 
   lift_apply_of f.toAddMonoidHom a
 
 /-- The inverse universal-property equivalence restricts a ring homomorphism along
-`ofRingHom`. -/
+{name}`ofRingHom`. -/
 @[simp]
 theorem liftRingHom_symm_apply (F : GrothendieckAddGroup S →+* R) :
     liftRingHom.symm F = F.comp ofRingHom := (rfl)

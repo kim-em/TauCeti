@@ -13,47 +13,61 @@ import Mathlib.LinearAlgebra.Transvection.Basic
 import TauCeti.Data.Fin.StrictMono
 import TauCeti.LinearAlgebra.TensorProduct.Basis
 import TauCeti.LinearAlgebra.TensorProduct.Submodule
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Field points of Schubert cells and single-step polynomial deformations
 
-Let `M` be a free module over a commutative ring `R` with a basis `b` indexed by `Fin n`, and let
-`p : Fin r → Fin n` be strictly increasing zero-based pivot positions with `r + k = n`.
+Let $`M` be a free module over a commutative ring $`R` with a basis $`b` indexed by
+{forward_lean}`Fin n`, and let $`p` of type {forward_lean}`Fin r → Fin n` be strictly increasing
+zero-based pivot positions with $`r + k = n`.
 
 This file characterizes field-valued points of the Schubert cell and of the determinantal Schubert
-rank locus in terms of `Module.Basis.flagPivots`, and constructs explicit one-step `𝔸¹_K` families
-over `K[X]` raising non-maximal pivot tuples toward `p`:
+rank locus in terms of {name}`Module.Basis.flagPivots`, and constructs explicit one-step
+$`\mathbb{A}^1_K` families over $`K[X]` raising non-maximal pivot tuples toward $`p`:
 
-* Over a field `K`, a point `N ∈ G(k, K ⊗[R] M; K)` lies in the Schubert cell at `p` if and only if
-  `(b.baseChange K).flagPivots N.toSubmodule = Finset.univ.image p`
-  (`mem_chart_and_rankLocus_eq_bot_iff_flagPivots`), in which case `schubertCellEquiv` agrees with
-  `(b.baseChange K).flagCellEquiv` (`schubertCellEquiv_eq_flagCellEquiv`). More generally, `N`
-  satisfies all Schubert rank conditions for `p` if and only if its pivot tuple `p'` satisfies
-  `p' ≤ p` coordinatewise (`forall_rankLocus_eq_bot_iff_exists_flagPivots`).
-* Whenever `p' ≤ p` and `p' ≠ p`, an elementary basis transvection over `K[X]` produces an
-  `𝔸¹_K`-family specializing at `0` to `N` whose generic fiber over `FractionRing K[X]` has a
-  strictly increasing pivot tuple `p''` with `p' ≤ p'' ≤ p` and strictly smaller Bruhat gap
-  `∑ i, (p i - p'' i)` (`exists_sum_sub_lt_and_map_aeval_zero_eq_of_flagPivots_eq`). This supplies
-  the specialization step along `Spec K[X] → G(k, M)` used in
-  `TauCeti.AlgebraicGeometry.Grassmannian.Schubert` to prove that `schemeSchubertLocus` is the
-  Zariski closure of `schubertCellι`.
+* Over a field $`K`, a point $`N \in G(k, K \otimes_R M; K)` lies in the Schubert cell at $`p` if
+  and only if the pivot set ({name}`Module.Basis.flagPivots`) of $`N` with respect to the base
+  change ({name}`Module.Basis.baseChange`) of $`b` to $`K` equals the image of $`p`
+  ({forward (full := Module.Grassmannian.mem_chart_and_rankLocus_eq_bot_iff_flagPivots)}`mem_chart_and_rankLocus_eq_bot_iff_flagPivots`),
+  in which case {name (full := Module.Grassmannian.schubertCellEquiv)}`schubertCellEquiv` agrees
+  with the flag cell equivalence {name}`Module.Basis.flagCellEquiv` of the base change of $`b` to
+  $`K`
+  ({forward (full := Module.Grassmannian.schubertCellEquiv_eq_flagCellEquiv)}`schubertCellEquiv_eq_flagCellEquiv`).
+  More generally, $`N` satisfies all Schubert rank conditions for $`p` if and only if its pivot
+  tuple $`p'` satisfies $`p' \le p` coordinatewise
+  ({forward (full := Module.Grassmannian.forall_rankLocus_eq_bot_iff_exists_flagPivots)}`forall_rankLocus_eq_bot_iff_exists_flagPivots`).
+* Whenever $`p' \le p` and $`p' \ne p`, an elementary basis transvection over $`K[X]` produces an
+  $`\mathbb{A}^1_K`-family specializing at $`0` to $`N` whose generic fiber over
+  {name}`FractionRing` of $`K[X]` has a strictly increasing pivot tuple $`p''` with
+  $`p' \le p'' \le p` and strictly smaller Bruhat gap $`\sum_i (p(i) - p''(i))`
+  ({forward (full := Module.Grassmannian.exists_sum_sub_lt_and_map_aeval_zero_eq_of_flagPivots_eq)}`exists_sum_sub_lt_and_map_aeval_zero_eq_of_flagPivots_eq`).
+  This supplies the specialization step along $`\operatorname{Spec} K[X] \to G(k, M)` used in
+  {module -checked}`TauCeti.AlgebraicGeometry.Grassmannian.Schubert` to prove that
+  {name (scope := "TauCeti.AlgebraicGeometry.Grassmannian.Schubert")}`AlgebraicGeometry.Grassmannian.schemeSchubertLocus`
+  is the Zariski closure of
+  {name (scope := "TauCeti.AlgebraicGeometry.Grassmannian.Schubert")}`AlgebraicGeometry.Grassmannian.schubertCellι`.
 
 ## Main results
 
-* `Module.Grassmannian.mem_chart_and_rankLocus_eq_bot_iff_flagPivots`: field-point characterization
-  of the Schubert cell via `Module.Basis.flagPivots`.
-* `Module.Grassmannian.schubertCellEquiv_eq_flagCellEquiv`: agreement of `schubertCellEquiv` with
-  `Module.Basis.flagCellEquiv` over a field.
-* `Module.Grassmannian.forall_rankLocus_eq_bot_iff_exists_flagPivots`: field-point characterization
-  of the Schubert rank locus in the Bruhat order.
-* `Module.Grassmannian.exists_sum_sub_lt_and_map_aeval_zero_eq_of_flagPivots_eq`: one-step
-  `𝔸¹_K`-family specializing at `0` to `N` and reducing the Bruhat gap `∑ i, (p i - p' i)`.
+* {forward}`Module.Grassmannian.mem_chart_and_rankLocus_eq_bot_iff_flagPivots`: field-point
+  characterization of the Schubert cell via {name}`Module.Basis.flagPivots`.
+* {forward}`Module.Grassmannian.schubertCellEquiv_eq_flagCellEquiv`: agreement of
+  {name (full := Module.Grassmannian.schubertCellEquiv)}`schubertCellEquiv` with
+  {name}`Module.Basis.flagCellEquiv` over a field.
+* {forward}`Module.Grassmannian.forall_rankLocus_eq_bot_iff_exists_flagPivots`: field-point
+  characterization of the Schubert rank locus in the Bruhat order.
+* {forward}`Module.Grassmannian.exists_sum_sub_lt_and_map_aeval_zero_eq_of_flagPivots_eq`: one-step
+  $`\mathbb{A}^1_K`-family specializing at $`0` to $`N` and reducing the Bruhat gap
+  $`\sum_i (p(i) - p'(i))`.
 
 ## References
 
-* W. Fulton, *Young tableaux*, London Mathematical Society Student Texts 35, Cambridge University
+* W. Fulton, _Young tableaux_, London Mathematical Society Student Texts 35, Cambridge University
   Press (1997), §9.4.
-* J. C. Jantzen, *Representations of Algebraic Groups*, 2nd ed., Mathematical Surveys and
+* J. C. Jantzen, _Representations of Algebraic Groups_, 2nd ed., Mathematical Surveys and
   Monographs 107, American Mathematical Society (2003), Part II, Chapter 13.
 -/
 
@@ -69,10 +83,10 @@ variable {R : Type u} [CommRing R] {M : Type v} [AddCommGroup M] [Module R M]
   {A B : Type w} [CommRing A] [Algebra R A] [CommRing B] [Algebra R B]
   {n r k : ℕ} {K : Type w} [Field K] [Algebra R K] (b : Basis (Fin n) R M)
 
-/-- **Field points of the Schubert cell.** Over a field `K`, a point `N ∈ G(k, K ⊗[R] M; K)` lies
-in the adapted chart at `b ∘ schubertComplEmb hp hnk` and satisfies all Schubert rank conditions
-for `p` if and only if its pivot set `(b.baseChange K).flagPivots N.toSubmodule` equals
-`Finset.univ.image p`. -/
+/-- *Field points of the Schubert cell.* Over a field {lean}`K`, a point
+$`N \in G(k, K \otimes_R M; K)` lies in the adapted chart at {lean}`b ∘ schubertComplEmb hp hnk` and
+satisfies all Schubert rank conditions for {lean}`p` if and only if its pivot set
+{lean}`(b.baseChange K).flagPivots N.toSubmodule` equals {lean}`Finset.univ.image p`. -/
 theorem mem_chart_and_rankLocus_eq_bot_iff_flagPivots
     {p : Fin r → Fin n} (hp : StrictMono p) (hnk : r + k = n) (N : G(k, K ⊗[R] M; K)) :
     (N ∈ chart K (fun j ↦ (1 : K) ⊗ₜ[R] schubertChartBasis b hp hnk (.inr j)) ∧
@@ -93,8 +107,8 @@ theorem mem_chart_and_rankLocus_eq_bot_iff_flagPivots
     exact ⟨((schubertCellEquiv b hp hnk K).symm a).val.property,
         ((schubertCellEquiv b hp hnk K).symm a).property⟩
 
-/-- Over a field `K`, the Schubert cell coordinates `schubertCellEquiv` agree with the linear
-echelon coordinates `(b.baseChange K).flagCellEquiv (Finset.univ.image p)`. -/
+/-- Over a field {lean}`K`, the Schubert cell coordinates {name}`schubertCellEquiv` agree with the
+linear echelon coordinates {lean}`(b.baseChange K).flagCellEquiv (Finset.univ.image p)`. -/
 theorem schubertCellEquiv_eq_flagCellEquiv {p : Fin r → Fin n}
     (hp : StrictMono p) (hnk : r + k = n)
     (N : {N : chart K (fun j ↦ (1 : K) ⊗ₜ[R] schubertChartBasis b hp hnk (.inr j)) //
@@ -108,10 +122,11 @@ theorem schubertCellEquiv_eq_flagCellEquiv {p : Fin r → Fin n}
   rw [Equiv.symm_apply_apply, Basis.coe_flagCellEquiv_symm_apply,
     ← toSubmodule_schubertCellEquiv_symm b hp hnk, Equiv.symm_apply_apply]
 
-/-- **Field points of the Schubert rank locus in the Bruhat order.** Over a field `K`, a point
-`N ∈ G(k, K ⊗[R] M; K)` (with `r + k = n`) satisfies all Schubert rank conditions for `p` if and
-only if the strictly increasing pivot sequence `p' : Fin r → Fin n` of `N.toSubmodule` satisfies
-`p' i ≤ p i` for every `i`. -/
+/-- *Field points of the Schubert rank locus in the Bruhat order.* Over a field {lean}`K`, a point
+$`N \in G(k, K \otimes_R M; K)` (with $`r + k = n`) satisfies all Schubert rank conditions for
+{lean}`p` if and only if the strictly increasing pivot sequence
+$`p' : \operatorname{Fin}(r) \to \operatorname{Fin}(n)` of {lean}`N.toSubmodule` satisfies
+$`p' i \le p i` for every $`i`. -/
 theorem forall_rankLocus_eq_bot_iff_exists_flagPivots
     {p : Fin r → Fin n} (hp : StrictMono p) (hnk : r + k = n) (N : G(k, K ⊗[R] M; K)) :
     (∀ i : Fin r, N.rankLocus (b.flag (p i).succ) ((p i : ℕ) - i) = ⊥) ↔
@@ -347,11 +362,12 @@ private theorem flagPivots_grassmannianCongr_shearEquiv {p' : Fin r → Fin n} (
 
 end Shear
 
-/-- **One-step polynomial family in a Schubert locus.** Let `N ∈ G(k, K ⊗[R] M; K)` over a field
-`K` have pivot sequence `p' : Fin r → Fin n` with `p' ≤ p` and `p' ≠ p`. Then there exists an
-`𝔸¹_K`-family `N_poly ∈ G(k, K[X] ⊗[R] M; K[X])` whose fiber at `X = 0` is `N` and whose generic
-fiber over `FractionRing K[X]` has a strictly increasing pivot sequence `p''` with `p' ≤ p'' ≤ p`
-and strictly smaller gap sum `∑ i, (p i - p'' i)`. -/
+/-- *One-step polynomial family in a Schubert locus.* Let $`N \in G(k, K \otimes_R M; K)` over a
+field {lean}`K` have pivot sequence {lean}`p' : Fin r → Fin n` with $`p' \le p` and $`p' \ne p`.
+Then there exists an $`\mathbb{A}^1_K`-family $`N_{\mathrm{poly}} \in G(k, K[X] \otimes_R M; K[X])`
+whose fiber at $`X = 0` is {lean}`N` and whose generic fiber over {name}`FractionRing` of $`K[X]`
+has a strictly increasing pivot sequence $`p''` with $`p' \le p'' \le p` and strictly smaller gap
+sum $`\sum_i (p(i) - p''(i))`. -/
 theorem exists_sum_sub_lt_and_map_aeval_zero_eq_of_flagPivots_eq
     {p p' : Fin r → Fin n} (hp : StrictMono p) (hp' : StrictMono p')
     (hle : ∀ i, p' i ≤ p i) (hne : p' ≠ p) (N : G(k, K ⊗[R] M; K))

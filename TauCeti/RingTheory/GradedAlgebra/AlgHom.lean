@@ -7,20 +7,23 @@ module
 
 public import Mathlib.RingTheory.GradedAlgebra.AlgHom
 public import TauCeti.Algebra.Module.GradedModule.Internal
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Graded algebra maps as homogeneous linear maps
 
-A graded algebra map `φ : 𝒜 →ₐᵍ[R] ℬ` sends each piece `𝒜 i` into `ℬ i`, so its underlying
-linear map is homogeneous of degree zero. For `ℤ`-graded algebras it therefore commutes with
-every Koszul twist `a ↦ (-1) ^ (q * |a|) a`, the sign bookkeeping of differential graded
-algebras.
+A graded algebra map $`\varphi` from $`\mathcal{A}` to $`\mathcal{B}` over $`R` sends each piece
+$`\mathcal{A} i` into $`\mathcal{B} i`, so its underlying linear map is homogeneous of degree zero.
+For $`\mathbb{Z}`-graded algebras it therefore commutes with every Koszul twist
+$`a \mapsto (-1)^{q \cdot |a|} a`, the sign bookkeeping of differential graded algebras.
 
 ## Main results
 
-* `GradedAlgHom.isHomogeneous_toLinearMap`: the linear map underlying a graded algebra map is
-  homogeneous of degree zero.
-* `GradedAlgHom.map_koszulTwist`: a graded algebra map commutes with the Koszul twists.
+* {forward}`GradedAlgHom.isHomogeneous_toLinearMap`: the linear map underlying a graded algebra map
+  is homogeneous of degree zero.
+* {forward}`GradedAlgHom.map_koszulTwist`: a graded algebra map commutes with the Koszul twists.
 -/
 
 public section
@@ -56,8 +59,8 @@ end AddMonoid
 variable [CommRing R] [Ring A] [Ring B] [Algebra R A] [Algebra R B]
   {𝒜 : ℤ → Submodule R A} {ℬ : ℤ → Submodule R B} [GradedAlgebra 𝒜] [GradedAlgebra ℬ]
 
-/-- A graded algebra map between `ℤ`-graded algebras commutes with the Koszul twist
-`a ↦ (-1) ^ (q * |a|) a` of every parameter `q`, since it has degree zero. -/
+/-- A graded algebra map between $`\mathbb{Z}`-graded algebras commutes with the Koszul twist
+$`a \mapsto (-1)^{q \cdot |a|} a` of every parameter {lean}`q`, since it has degree zero. -/
 theorem map_koszulTwist (φ : 𝒜 →ₐᵍ[R] ℬ) (q : ℤ) (a : A) :
     φ ((TauCeti.InternalGrading.ofDecomposition 𝒜).koszulTwist q a) =
       (TauCeti.InternalGrading.ofDecomposition ℬ).koszulTwist q (φ a) := by

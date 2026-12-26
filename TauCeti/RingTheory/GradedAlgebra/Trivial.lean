@@ -8,24 +8,32 @@ module
 public import Mathlib.RingTheory.GradedAlgebra.Basic
 public import TauCeti.Algebra.Module.GradedModule.Trivial
 public import TauCeti.LinearAlgebra.Graded.LinearMap
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # The trivial grading of an algebra
 
-The trivial grading `TauCeti.trivialGrading` of `TauCeti.Algebra.Module.GradedModule.Trivial`,
-concentrated in degree zero, is an internal `GradedAlgebra` when the module is an algebra.  This
-file records that instance, whose decomposition and degree projection come from the module-level
-file, and shows that the unit map `Algebra.linearMap R A` from `trivialGrading R R` into any
-`ℤ`-indexed family `𝒜` with `1 ∈ 𝒜 0` has degree `0`.  This grading is the canonical target for
-augmentations of integer-graded algebras and the grading of coefficients in degree-zero examples.
+The trivial grading {name}`TauCeti.trivialGrading` of
+{module}`TauCeti.Algebra.Module.GradedModule.Trivial`, concentrated in degree zero, is an internal
+{name}`GradedAlgebra` when the module is an algebra. This file records that instance, whose
+decomposition and degree projection come from the module-level file, and shows that the unit map
+{name}`Algebra.linearMap` applied to $`R` and $`A` from $`\operatorname{trivialGrading}(R, R)` into
+any $`\mathbb{Z}`-indexed family $`\mathcal{A}` with $`1 \in \mathcal{A} 0` has degree $`0`. This
+grading is the canonical target for augmentations of integer-graded algebras and the grading of
+coefficients in degree-zero examples.
 
 ## Main results
 
-* `TauCeti.instGradedAlgebraTrivialGrading`: the trivial grading of an algebra is a graded algebra.
-* `TauCeti.isHomogeneous_algebraLinearMap`: `Algebra.linearMap R A` is homogeneous of degree `0`
-  from `trivialGrading R R` to `𝒜` whenever `[SetLike.GradedOne 𝒜]`.
-* `TauCeti.algebraMap_mem_of_mem_trivialGrading`: `algebraMap R A` sends each piece of
-  `trivialGrading R R` into the piece of `𝒜` of the same degree.
+* {forward}`TauCeti.instGradedAlgebraTrivialGrading`: the trivial grading of an algebra is a graded
+  algebra.
+* {forward}`TauCeti.isHomogeneous_algebraLinearMap`: {name}`Algebra.linearMap` applied to $`R` and
+  $`A` is homogeneous of degree $`0` from $`\operatorname{trivialGrading}(R, R)` to $`\mathcal{A}`
+  whenever {name}`SetLike.GradedOne` holds for 𝒜.
+* {forward}`TauCeti.algebraMap_mem_of_mem_trivialGrading`: {name}`algebraMap` applied to $`R` and
+  $`A` sends each piece of $`\operatorname{trivialGrading}(R, R)` into the piece of $`\mathcal{A}`
+  of the same degree.
 -/
 
 public section
@@ -49,8 +57,9 @@ instance instGradedAlgebraTrivialGrading : GradedAlgebra (trivialGrading R A) wh
 
 end Algebra
 
-/-- The algebra unit map `Algebra.linearMap R A` is homogeneous of degree `0` from the trivially
-graded base ring `trivialGrading R R` into any `ℤ`-indexed family `𝒜` with `1 ∈ 𝒜 0`. -/
+/-- The algebra unit map {lean}`Algebra.linearMap R A` is homogeneous of degree $`0` from the
+trivially graded base ring {lean}`trivialGrading R R` into any $`\mathbb{Z}`-indexed family
+{lean}`𝒜` with {lean}`1 ∈ 𝒜 0`. -/
 theorem isHomogeneous_algebraLinearMap {R A σ : Type*} [CommSemiring R] [Semiring A] [Algebra R A]
     [SetLike σ A] [ZeroMemClass σ A] [SMulMemClass σ R A] (𝒜 : ℤ → σ) [SetLike.GradedOne 𝒜] :
     LinearMap.IsHomogeneous (Algebra.linearMap R A) (trivialGrading R R) 𝒜 0 :=
@@ -60,9 +69,9 @@ theorem isHomogeneous_algebraLinearMap {R A σ : Type*} [CommSemiring R] [Semiri
       exact SMulMemClass.smul_mem r (SetLike.one_mem_graded 𝒜)
     · simp
 
-/-- The algebra map sends the degree-`i` piece of the trivially graded base ring
-`trivialGrading R R` into `𝒜 i`. This is the compatibility hypothesis for extending scalars
-from `trivialGrading R R` to `𝒜`. -/
+/-- The algebra map sends the degree-{lean}`i` piece of the trivially graded base ring
+{lean}`trivialGrading R R` into {lean}`𝒜 i`. This is the compatibility hypothesis for extending
+scalars from {lean}`trivialGrading R R` to {lean}`𝒜`. -/
 theorem algebraMap_mem_of_mem_trivialGrading {R A σ : Type*} [CommSemiring R] [Semiring A]
     [Algebra R A] [SetLike σ A] [ZeroMemClass σ A] [SMulMemClass σ R A] (𝒜 : ℤ → σ)
     [SetLike.GradedOne 𝒜] ⦃i : ℤ⦄ ⦃r : R⦄ (hr : r ∈ trivialGrading R R i) :

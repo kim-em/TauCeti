@@ -8,13 +8,15 @@ module
 public import TauCeti.Algebra.Module.GradedModule.Prod
 public import Mathlib.RingTheory.GradedAlgebra.Basic
 
+set_option doc.verso true
+
 
 /-!
 # Coordinatewise products of graded algebras
 
-The coordinatewise product decomposition `DirectSum.instDecompositionProd` has degree `i` piece
-`(𝒜 i).prod (ℬ i)`. Multiplication and the unit respect these pieces when the original
-decompositions are graded algebras.
+The coordinatewise product decomposition {name}`DirectSum.instDecompositionProd` has degree $`i`
+piece $`(\mathcal{A}(i)).\operatorname{prod}(\mathcal{B}(i))`. Multiplication and the unit respect
+these pieces when the original decompositions are graded algebras.
 -/
 
 public section

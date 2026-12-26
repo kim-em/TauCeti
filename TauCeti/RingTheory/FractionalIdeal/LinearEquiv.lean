@@ -9,52 +9,56 @@ public import Mathlib.RingTheory.FractionalIdeal.Operations
 public import TauCeti.RingTheory.Ideal.Quotient.Semilocal
 import TauCeti.RingTheory.FractionalIdeal.CoprimeRepresentative
 import TauCeti.RingTheory.Ideal.LinearEquiv
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Linear isomorphisms between fractional ideals and the product identity
 
-Scaling by a nonzero element of the fraction field is an `R`-linear isomorphism, so fractional
-ideals in the same ideal class are isomorphic `R`-modules. Conversely, every `R`-linear map between
-`R`-submodules of the fraction field is a scaling. Over a Dedekind domain the direct sum
-of two fractional ideals depends only on their product: this is Steinitz's product identity
+Scaling by a nonzero element of the fraction field is an $`R`-linear isomorphism, so fractional
+ideals in the same ideal class are isomorphic $`R`-modules. Conversely, every $`R`-linear map
+between $`R`-submodules of the fraction field is a scaling. Over a Dedekind domain the direct sum of
+two fractional ideals depends only on their product: this is Steinitz's product identity
 
-```text
+```
 I ⊕ J ≅ R ⊕ IJ.
 ```
 
-Applied repeatedly to a decomposition `M ≅ I₁ ⊕ ⋯ ⊕ Iₙ` of a lattice into rank-one pieces, it
-gives `M ≅ Rⁿ⁻¹ ⊕ I₁ ⋯ Iₙ`; it is the relation `[I] + [J] = [R] + [IJ]` behind the identification
-of the rank-zero part of the projective `K₀` of a Dedekind domain with its ideal class group.
+Applied repeatedly to a decomposition $`M \cong I_1 \oplus \cdots \oplus I_n` of a lattice into
+rank-one pieces, it gives $`M \cong R^{n-1} \oplus I_1 \cdots I_n`; it is the relation
+$`[I] + [J] = [R] + [IJ]` behind the identification of the rank-zero part of the projective $`K_0`
+of a Dedekind domain with its ideal class group.
 
-The proof is by coprime representatives. For integral ideals `I` and `J` with `i + j = 1`,
-`i ∈ I`, `j ∈ J`, the map `I × J → R`, `(x, y) ↦ x + y` is onto with kernel the antidiagonal
-copy of `I ⊓ J`, and `r ↦ (i r, j r)` splits it. This gives `Ideal.prodEquivProdInf`, a
-submodule counterpart of the Chinese remainder isomorphism `Ideal.quotientInfEquivQuotientProd`.
-For fractional ideals, `J` may be scaled to an integral ideal `J'`, and the invertible ideal `I`
-to an integral ideal `I'` coprime to `J'`
-(`FractionalIdeal.exists_coeIdeal_eq_spanSingleton_mul_and_sup_eq_top`), for which
-`I' ⊓ J' = I' J'`.
+The proof is by coprime representatives. For integral ideals $`I` and $`J` with $`i + j = 1`,
+$`i \in I`, $`j \in J`, the map $`I \times J \to R`, $`(x, y) \mapsto x + y` is onto with kernel the
+antidiagonal copy of $`I \sqcap J`, and $`r \mapsto (i r, j r)` splits it. This gives
+{name}`Ideal.prodEquivProdInf`, a submodule counterpart of the Chinese remainder isomorphism
+{name}`Ideal.quotientInfEquivQuotientProd`. For fractional ideals, $`J` may be scaled to an integral
+ideal $`J'`, and the invertible ideal $`I` to an integral ideal $`I'` coprime to $`J'`
+({name}`FractionalIdeal.exists_coeIdeal_eq_spanSingleton_mul_and_sup_eq_top`), for which
+$`I' \sqcap J' = I' J'`.
 
 ## Main definitions
 
-* `FractionalIdeal.spanSingletonMulEquiv`: multiplication by a left-regular element `a` is an
-  isomorphism from `I` onto `(a) I`.
-* `FractionalIdeal.coeIdealEquiv`: an integral ideal is isomorphic to its fractional ideal.
-* `FractionalIdeal.linearEquivOne`: `R` is isomorphic to the unit fractional ideal `(1)`.
+* {forward}`FractionalIdeal.spanSingletonMulEquiv`: multiplication by a left-regular element $`a` is
+  an isomorphism from $`I` onto $`(a) I`.
+* {forward}`FractionalIdeal.coeIdealEquiv`: an integral ideal is isomorphic to its fractional ideal.
+* {forward}`FractionalIdeal.linearEquivOne`: $`R` is isomorphic to the unit fractional ideal $`(1)`.
 
 ## Main results
 
-* `LinearMap.exists_coe_apply_eq_mul`: every `R`-linear map between `R`-submodules of the fraction
-  field `K` of `R` is multiplication by an element of `K`.
-* `LinearMap.eq_spanSingleton_mul_of_surjective`: a surjective `R`-linear map `I → J` between
-  fractional ideals that is multiplication by `f` shows `J = (f) I`.
-* `FractionalIdeal.nonempty_prod_linearEquiv_prod_mul`: **the product identity**. For an invertible
-  fractional ideal `I` and a nonzero fractional ideal `J` of a Noetherian domain of dimension at
-  most one, for instance a Dedekind domain, `I × J ≃ R × IJ`.
+* {forward}`LinearMap.exists_coe_apply_eq_mul`: every $`R`-linear map between $`R`-submodules of the
+  fraction field $`K` of $`R` is multiplication by an element of $`K`.
+* {forward}`LinearMap.eq_spanSingleton_mul_of_surjective`: a surjective $`R`-linear map $`I \to J`
+  between fractional ideals that is multiplication by $`f` shows $`J = (f) I`.
+* {forward}`FractionalIdeal.nonempty_prod_linearEquiv_prod_mul`: *the product identity*. For an
+  invertible fractional ideal $`I` and a nonzero fractional ideal $`J` of a Noetherian domain of
+  dimension at most one, for instance a Dedekind domain, $`I \times J \simeq R \times IJ`.
 
 ## References
 
-* C. A. Weibel, *The K-book: an introduction to algebraic K-theory*, Graduate Studies in
+* C. A. Weibel, _The K-book: an introduction to algebraic K-theory_, Graduate Studies in
   Mathematics 145, AMS, 2013, Chapter I, §3, Propositions 3.4 and 3.5.
 -/
 
@@ -68,8 +72,8 @@ section Equiv
 
 variable {R : Type*} [CommRing R] {S : Submonoid R} {P : Type*} [CommRing P] [Algebra R P]
 
-/-- Multiplication by a left-regular element `a` is an `R`-linear isomorphism from a fractional
-ideal `I` onto `(a) I`. -/
+/-- Multiplication by a left-regular element {lean}`a` is an {lean}`R`-linear isomorphism from a
+fractional ideal {lean}`I` onto $`(a) I`. -/
 noncomputable def spanSingletonMulEquiv [IsLocalization S P] {a : P} (ha : IsLeftRegular a)
     (I : FractionalIdeal S P) : I ≃ₗ[R] (spanSingleton S a * I : FractionalIdeal S P) :=
   (Submodule.equivMapOfInjective (LinearMap.mulLeft R a) ha (I : Submodule R P)).trans <|
@@ -85,8 +89,8 @@ theorem coe_spanSingletonMulEquiv_apply [IsLocalization S P] {a : P} (ha : IsLef
 
 variable [FaithfulSMul R P]
 
-/-- An integral ideal `I` is `R`-linearly isomorphic to the fractional ideal it defines, by the
-inverse of `algebraMap R P`. -/
+/-- An integral ideal {lean}`I` is {lean}`R`-linearly isomorphic to the fractional ideal it defines,
+by the inverse of {lean}`algebraMap R P`. -/
 noncomputable def coeIdealEquiv (I : Ideal R) : (I : FractionalIdeal S P) ≃ₗ[R] I :=
   (Submodule.equivMapOfInjective (Algebra.linearMap R P)
     (FaithfulSMul.algebraMap_injective R P) I).symm
@@ -100,8 +104,8 @@ theorem algebraMap_coeIdealEquiv_apply (I : Ideal R) (x : (I : FractionalIdeal S
   rw [← coe_coeIdealEquiv_symm_apply, LinearEquiv.symm_apply_apply]
 
 variable (S P) in
-/-- The identification `x ↦ x` of `R` with the unit fractional ideal `(1)`, the image of `R` in
-`P`, as `R`-modules. -/
+/-- The identification $`x \mapsto x` of {lean}`R` with the unit fractional ideal $`(1)`, the image
+of {lean}`R` in {lean}`P`, as {lean}`R`-modules. -/
 noncomputable def linearEquivOne : R ≃ₗ[R] (1 : FractionalIdeal S P) :=
   (LinearEquiv.ofInjective (Algebra.linearMap R P) (FaithfulSMul.algebraMap_injective R P)).trans
     (LinearEquiv.ofEq _ _ (by rw [coeToSubmodule_one, Submodule.one_eq_range]))
@@ -117,9 +121,9 @@ end FractionalIdeal
 
 namespace LinearMap
 
-/-- **A linear map between submodules of a fraction field is a multiplication.** If `K` is the
-fraction field of a domain `R` and `I, J` are `R`-submodules of `K`, every `R`-linear map
-`I → J` is `x ↦ f x` for some `f ∈ K`. -/
+/-- *A linear map between submodules of a fraction field is a multiplication.* If {lean}`K` is the
+fraction field of a domain {lean}`R` and $`I, J` are {lean}`R`-submodules of {lean}`K`, every
+{lean}`R`-linear map $`I \to J` is $`x \mapsto f x` for some $`f \in K`. -/
 theorem exists_coe_apply_eq_mul {R K : Type*} [CommRing R] [Field K] [Algebra R K]
     [IsFractionRing R K] {I J : Submodule R K} (φ : I →ₗ[R] J) :
     ∃ f : K, ∀ x : I, (φ x : K) = f * x := by
@@ -144,8 +148,9 @@ theorem exists_coe_apply_eq_mul {R K : Type*} [CommRing R] [Field K] [Algebra R 
   apply mul_left_cancel₀ hs
   linear_combination (x₀ : K) * hφ - (φ x₀ : K) * hrs'
 
-/-- **A surjective scaling between fractional ideals identifies the target.** If a surjective
-`R`-linear map `φ : I → J` between fractional ideals is `x ↦ f x`, then `J = (f) I`. -/
+/-- *A surjective scaling between fractional ideals identifies the target.* If a surjective
+{lean}`R`-linear map $`\varphi : I \to J` between fractional ideals is $`x \mapsto f x`, then
+$`J = (f) I`. -/
 theorem eq_spanSingleton_mul_of_surjective {R : Type*} [CommRing R] {S : Submonoid R}
     {P : Type*} [CommRing P] [Algebra R P] [IsLocalization S P] {I J : FractionalIdeal S P}
     (φ : I →ₗ[R] J) (hφ : Function.Surjective φ) {f : P} (hf : ∀ x : I, (φ x : P) = f * x) :
@@ -163,10 +168,11 @@ namespace FractionalIdeal
 variable {R K : Type*} [CommRing R] [IsDomain R] [IsNoetherianRing R] [Ring.DimensionLEOne R]
   [Field K] [Algebra R K] [IsFractionRing R K]
 
-/-- **The product identity.** Let `R` be a Noetherian domain of dimension at most one, for
-instance a Dedekind domain, with fraction field `K`. For an invertible fractional ideal `I` and a
-nonzero fractional ideal `J`, there is an `R`-linear isomorphism `I × J ≃ R × IJ`. Over a Dedekind
-domain every nonzero fractional ideal is invertible (`Ne.isUnit`). -/
+/-- *The product identity.* Let {lean}`R` be a Noetherian domain of dimension at most one, for
+instance a Dedekind domain, with fraction field {lean}`K`. For an invertible fractional ideal
+{lean}`I` and a nonzero fractional ideal {lean}`J`, there is an {lean}`R`-linear isomorphism
+$`I \times J \simeq R \times IJ`. Over a Dedekind domain every nonzero fractional ideal is
+invertible ({name}`Ne.isUnit`). -/
 theorem nonempty_prod_linearEquiv_prod_mul {I J : FractionalIdeal R⁰ K} (hI : IsUnit I)
     (hJ : J ≠ 0) : Nonempty ((I × J) ≃ₗ[R] R × (I * J : FractionalIdeal R⁰ K)) := by
   -- A fractional ideal with an integral multiple `c X = Y` is isomorphic to `Y`.

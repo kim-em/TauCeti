@@ -9,17 +9,20 @@ public import TauCeti.RingTheory.FormalGroup.Hom.Basic
 public import TauCeti.RingTheory.FormalGroup.TopNilpotentPoint.Basic
 
 import TauCeti.RingTheory.MvPowerSeries.Substitution
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Homomorphisms on topologically nilpotent points
 
-A formal group homomorphism `f : F → G` induces an additive map `F(A) → G(A)` for every
-complete Hausdorff linearly topologized coefficient algebra `A`. Its value is the convergent
-series `∑ fₙ xⁿ`. Zero constant term ensures that this value is again topologically nilpotent.
+A formal group homomorphism $`f : F \to G` induces an additive map $`F(A) \to G(A)` for every
+complete Hausdorff linearly topologized coefficient algebra $`A`. Its value is the convergent series
+$`\sum_n f_n x^n`. Zero constant term ensures that this value is again topologically nilpotent.
 These maps preserve identities and composition and commute with continuous algebra maps.
-Consequently, a formal group isomorphism induces a natural additive equivalence on points.
-On power-series points, applying a homomorphism also commutes with substitution
-(`TauCeti.FormalGroupHom.applyPoint_substPointHom`).
+Consequently, a formal group isomorphism induces a natural additive equivalence on points. On
+power-series points, applying a homomorphism also commutes with substitution
+({forward}`TauCeti.FormalGroupHom.applyPoint_substPointHom`).
 
 The comparison with native power-series points identifies this evaluation action with formal
 substitution. No topology or continuity assumption on the coefficient ring is needed: it is
@@ -75,7 +78,7 @@ theorem val_toTopNilpotentPointHom [UniformSpace R] [DiscreteUniformity R]
   rw [DiscreteUniformity.eq_bot (X := R)]
   rfl
 
-/-- The induced point is given by a convergent sum, without a topology on `R`. -/
+/-- The induced point is given by a convergent sum, without a topology on {lean}`R`. -/
 theorem hasSum_val_toTopNilpotentPointHom (f : FormalGroupHom F G)
     (x : F.TopNilpotentPoint A) :
     HasSum (fun n ↦ PowerSeries.coeff n f.toPowerSeries • x.val ^ n)

@@ -8,6 +8,8 @@ module
 public import TauCeti.Algebra.Category.GradedModuleCat.LinearResolution.Generators
 public import TauCeti.RingTheory.GradedAlgebra.Koszul.Basic
 
+set_option doc.verso true
+
 /-!
 # The generators of the augmentation ideal of a Koszul algebra
 

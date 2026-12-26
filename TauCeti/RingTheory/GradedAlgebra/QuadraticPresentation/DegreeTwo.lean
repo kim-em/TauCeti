@@ -7,6 +7,8 @@ module
 
 public import TauCeti.RingTheory.GradedAlgebra.QuadraticPresentation.Components
 
+set_option doc.verso true
+
 /-!
 # The relation space and the degree-two quotient of a presentation
 
@@ -16,7 +18,7 @@ with the homogeneous piece itself. The two identifications are compatible with t
 inclusion of relations and with ordered multiplication on representatives.
 
 The quotient uses the ground-linear restriction of the right relation module, as in
-`RelativeQuadraticAlgebra.squareQuotientEquiv`.
+{name (full := TauCeti.RelativeQuadraticAlgebra.squareQuotientEquiv)}`RelativeQuadraticAlgebra.squareQuotientEquiv`.
 -/
 
 public noncomputable section

@@ -10,20 +10,23 @@ public import TauCeti.RingTheory.Henselian.Radical
 public import TauCeti.RingTheory.Henselian.Quotient
 import TauCeti.RingTheory.Ideal.Quotient.LocalHom
 import TauCeti.RingTheory.Jacobson.Polynomial
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Henselian pairs and nested ideals
 
-For ideals `J ≤ I`, the pair `(R, I)` is henselian if and only if `(R, J)` and
-`(R ⧸ J, I/J)` are henselian. In particular, henselianity passes to smaller ideals
+For ideals $`J \le I`, the pair $`(R, I)` is henselian if and only if $`(R, J)` and
+$`(R / J, I/J)` are henselian. In particular, henselianity passes to smaller ideals
 and to quotients by ideals contained in the henselian ideal. These results allow
-simple-root lifting to be performed in two stages, first modulo `J` and then in `R`.
+simple-root lifting to be performed in two stages, first modulo $`J` and then in $`R`.
 
-Combined with henselianity along radicals, the smaller-ideal theorem also shows that
-henselianity depends only on the radical of the ideal. No Noetherian, completeness,
-locality or finite-generation hypotheses are needed. In particular, every ideal of nilpotent
-elements is henselian (`Ideal.henselianRing_of_le_nilradical`), even when no power of it vanishes,
-and so is its extension along any ring map (`Ideal.henselianRing_map_of_le_nilradical`).
+Combined with henselianity along radicals, the smaller-ideal theorem also shows that henselianity
+depends only on the radical of the ideal. No Noetherian, completeness, locality or finite-generation
+hypotheses are needed. In particular, every ideal of nilpotent elements is henselian
+({forward}`Ideal.henselianRing_of_le_nilradical`), even when no power of it vanishes, and so is its
+extension along any ring map ({forward}`Ideal.henselianRing_map_of_le_nilradical`).
 
 ## References
 
@@ -55,8 +58,8 @@ theorem henselianRing_of_le (hJI : J ≤ I) [HenselianRing R I] : HenselianRing 
     refine ⟨a, hfa, (f.eval_sub_eval_mem_iff_sub_mem (HenselianRing.jac haa) hder).mp ?_⟩
     simpa [hfa.eq_zero] using J.neg_mem ha
 
-/-- Simple-root lifting can be performed first in `R/J` and then in `R`: henselianity
-along `J` and along `I/J` implies henselianity along `I`. -/
+/-- Simple-root lifting can be performed first in $`R/J` and then in {lean}`R`: henselianity
+along {lean}`J` and along $`I/J` implies henselianity along {lean}`I`. -/
 theorem henselianRing_of_quotient (hJI : J ≤ I) [HenselianRing R J]
     [HenselianRing (R ⧸ J) (I.map (Quotient.mk J))] : HenselianRing R I := by
   have hjac : I ≤ Ring.jacobson R := by
@@ -90,7 +93,7 @@ theorem henselianRing_of_quotient (hJI : J ≤ I) [HenselianRing R J]
   obtain ⟨a, hfa, hab⟩ := HenselianRing.is_henselian f hf b hfb hder
   exact ⟨a, hfa, by simpa using I.add_mem (hJI hab) hbaI⟩
 
-/-- For `J ≤ I`, a pair is henselian exactly when its two successive pairs are henselian. -/
+/-- For $`J \le I`, a pair is henselian exactly when its two successive pairs are henselian. -/
 @[stacks 0DYD]
 theorem henselianRing_iff_quotient (hJI : J ≤ I) :
     HenselianRing R I ↔ HenselianRing R J ∧ HenselianRing (R ⧸ J) (I.map (Quotient.mk J)) := by
@@ -112,7 +115,8 @@ theorem henselianRing_iff_of_radical_eq (h : I.radical = J.radical) :
   rw [← henselianRing_radical_iff, h, henselianRing_radical_iff]
 
 /-- An ideal of nilpotent elements is henselian. No power of the ideal needs to vanish: in
-`𝔽₂[x₀, x₁, …] ⧸ (x₀², x₁², …)` the ideal of all `xᵢ` is henselian, although it is not nilpotent. -/
+$`\mathbb{F}_2[x_0, x_1, \ldots] / (x_0^2, x_1^2, \ldots)` the ideal of all $`x_i` is henselian,
+although it is not nilpotent. -/
 @[stacks 0ALI "the pair is henselian"]
 theorem henselianRing_of_le_nilradical (hI : I ≤ nilradical R) : HenselianRing R I :=
   have : HenselianRing R (nilradical R) := henselianRing_radical ⊥

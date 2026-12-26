@@ -9,13 +9,16 @@ public import TauCeti.RingTheory.GradedAlgebra.PieceActions
 public import TauCeti.LinearAlgebra.TensorProduct.Balanced.Unit
 import Mathlib.LinearAlgebra.TensorProduct.Submodule
 
+set_option doc.verso true
+
 /-!
 # Multiplication strands of an internally graded algebra
 
 Multiplying the first letter of a word by its remaining letters gives a map from
 the degree-one bimodule tensored over degree zero with each homogeneous component.
-The image of strand `p` in the algebra is the product `G.piece 1 * G.piece p`. The quadratic
-cover uses this description in length two. The strand in suffix degree zero identifies with
+The image of strand $`p` in the algebra is the product $`G_1 \cdot G_p` of the pieces
+{name}`TauCeti.InternalGrading.piece` in degrees $`1` and $`p`. The quadratic cover uses this
+description in length two. The strand in suffix degree zero identifies with
 the degree-one piece by the tensor unit.
 
 This module is adapted from an earlier unpublished formalization by The Tau Ceti contributors.

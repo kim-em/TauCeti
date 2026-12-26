@@ -7,6 +7,9 @@ module
 
 public import Mathlib.Order.Filter.Finite
 public import Mathlib.RingTheory.HahnSeries.Basic
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Eventual agreement of coefficients of Hahn series
@@ -19,13 +22,14 @@ initial segments of coefficients, which is the form in which order-based converg
 consume it.
 
 The proof adapts the finite-interval assembly in
-`LaurentSeries.Cauchy.coeff_eventually_equal` from Mathlib. Here its Cauchy-filter-specific
-coefficient limit is replaced by an arbitrary fixed Hahn series and an arbitrary filter.
+{name (scope := "Mathlib.RingTheory.LaurentSeries")}`LaurentSeries.Cauchy.coeff_eventually_equal`
+from Mathlib. Here its Cauchy-filter-specific coefficient limit is replaced by an arbitrary fixed
+Hahn series and an arbitrary filter.
 
 ## Main results
 
-* `TauCeti.hahnSeries_eventually_forall_lt_coeff_eq`: a common eventual lower support bound and
-  eventual equality of each coefficient below a given index give eventual equality of all
+* {forward}`TauCeti.hahnSeries_eventually_forall_lt_coeff_eq`: a common eventual lower support bound
+  and eventual equality of each coefficient below a given index give eventual equality of all
   coefficients below that index.
 -/
 
@@ -35,9 +39,10 @@ open Filter
 
 namespace TauCeti
 
-/-- If the supports of a family of Hahn series are eventually bounded below by a common index `b`,
-and each coefficient below `D` eventually agrees with the corresponding coefficient of `g`, then
-the family eventually agrees with `g` at all coefficients below `D`. -/
+/-- If the supports of a family of Hahn series are eventually bounded below by a common index
+{lean}`b`, and each coefficient below {lean}`D` eventually agrees with the corresponding coefficient
+of {lean}`g`, then the family eventually agrees with {lean}`g` at all coefficients below {lean}`D`.
+-/
 theorem hahnSeries_eventually_forall_lt_coeff_eq {Γ R : Type*} [LinearOrder Γ]
     [LocallyFiniteOrder Γ] [Zero R]
     {ι : Type*} {l : Filter ι} {f : ι → HahnSeries Γ R} {g : HahnSeries Γ R}

@@ -10,32 +10,37 @@ public import Mathlib.Topology.Maps.Strict.Module
 
 import TauCeti.RingTheory.Finiteness.Tower
 import TauCeti.RingTheory.Ideal.ArtinRees
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Strict linear maps of finite modules over a Huber ring with a noetherian ring of definition
 
-Let `A` be a Huber ring with a pair of definition `(A₀, I)` such that `A₀` is noetherian. Every
-`A`-linear map `u : M → N` between finitely generated `A`-modules with their natural topologies is
-strict: it is continuous, and open onto its image with the subspace topology
-(Huber, *A generalization of formal schemes and rigid analytic varieties*, Lemma 2.3(i)).
-Neither completeness nor the Tate property is assumed; the complete Tate case, with a noetherian
-target module in place of a noetherian ring of definition, is
-`LinearMap.isStrictMap_of_module_finite`.
+Let $`A` be a Huber ring with a pair of definition $`(A_0, I)` such that $`A_0` is noetherian. Every
+$`A`-linear map $`u : M \to N` between finitely generated $`A`-modules with their natural topologies
+is strict: it is continuous, and open onto its image with the subspace topology (Huber, _A
+generalization of formal schemes and rigid analytic varieties_, Lemma 2.3(i)). Neither completeness
+nor the Tate property is assumed; the complete Tate case, with a noetherian target module in place
+of a noetherian ring of definition, is
+{name (scope := "TauCeti.RingTheory.Huber.StrictMorphism")}`LinearMap.isStrictMap_of_module_finite`.
 
 Strictness is what lets a complex of finite modules be completed term by term without losing
-exactness (`AddMonoidHom.exact_completion`), which is how algebraic Čech complexes become
-complexes of completed modules in Huber's sheafiness theorem.
+exactness
+({name (scope := "TauCeti.Topology.Algebra.Nonarchimedean.Completion.Strict")}`AddMonoidHom.exact_completion`),
+which is how algebraic Čech complexes become complexes of completed modules in Huber's sheafiness
+theorem.
 
 ## Main results
 
-* `TauCeti.Huber.PairOfDefinition.isStrictMap_of_isNoetherianRing`: every linear map between
-  finite modules with their natural topologies is strict.
+* {forward}`TauCeti.Huber.PairOfDefinition.isStrictMap_of_isNoetherianRing`: every linear map
+  between finite modules with their natural topologies is strict.
 
 ## References
 
-* R. Huber, *A generalization of formal schemes and rigid analytic varieties*, Math. Z. 217
+* R. Huber, _A generalization of formal schemes and rigid analytic varieties_, Math. Z. 217
   (1994), §2, Lemma 2.3(i) and its proof.
-* A. Grothendieck, J. Dieudonné, *Éléments de géométrie algébrique I*, Chapitre 0, (7.3.2).
+* A. Grothendieck, J. Dieudonné, _Éléments de géométrie algébrique I_, Chapitre 0, (7.3.2).
 -/
 
 public section
@@ -50,9 +55,9 @@ variable {A : Type*} [CommRing A] [TopologicalSpace A] [IsTopologicalRing A]
   {N : Type*} [AddCommGroup N] [Module A N] [Module.Finite A N]
   [TopologicalSpace N] [IsModuleTopology A N]
 
-/-- **Linear maps of finite modules over a Huber ring with a noetherian ring of definition are
-strict** (Huber, Lemma 2.3(i)). If `A₀` is noetherian, every `A`-linear map between finitely
-generated `A`-modules with their natural topologies is continuous and open onto its image. -/
+/-- *Linear maps of finite modules over a Huber ring with a noetherian ring of definition are
+strict* (Huber, Lemma 2.3(i)). If $`A_0` is noetherian, every {lean}`A`-linear map between finitely
+generated {lean}`A`-modules with their natural topologies is continuous and open onto its image. -/
 theorem isStrictMap_of_isNoetherianRing (P : PairOfDefinition A)
     [IsNoetherianRing P.ringOfDefinition] (u : M →ₗ[A] N) : IsStrictMap u := by
   have := IsModuleTopology.isTopologicalAddGroup A M

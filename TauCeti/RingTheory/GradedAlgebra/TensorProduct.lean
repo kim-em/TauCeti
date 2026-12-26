@@ -10,76 +10,89 @@ public import Mathlib.RingTheory.GradedAlgebra.AlgHom
 public import TauCeti.Algebra.Module.GradedModule.TensorProduct.Basic
 public import TauCeti.Algebra.TensorProduct.Module
 public import TauCeti.RingTheory.GradedAlgebra.Basic
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # The graded tensor product of two internally graded algebras is graded
 
-Mathlib's `GradedTensorProduct R 𝒜 ℬ`, written `𝒜 ᵍ⊗[R] ℬ`, is the tensor product `A ⊗[R] B`
-with the Koszul-signed multiplication
+Mathlib's {name}`GradedTensorProduct`, written $`\mathcal{A} \mathbin{\hat\otimes}_{R} \mathcal{B}`,
+is the tensor product $`A \otimes_{R} B` with the Koszul-signed multiplication
 
-`(a ᵍ⊗ₜ b) * (a' ᵍ⊗ₜ b') = (-1) ^ (|b| * |a'|) • (a * a') ᵍ⊗ₜ (b * b')`,
+$`(a \mathbin{\hat\otimes} b)(a' \mathbin{\hat\otimes} b') = (-1)^{|b| |a'|} \cdot (a a') \mathbin{\hat\otimes} (b b')`,
 
-for any Koszul-signed degree semiring `ι` (`[CommSemiring ι] [DecidableEq ι]
-[Module ι (Additive ℤˣ)]`, in particular `ℤ`, `ℕ`, and `ZMod 2`).
+for any Koszul-signed degree semiring $`\iota`
+(a {name}`CommSemiring` with {name}`DecidableEq` and a {name}`Module` structure over
+{lean}`Additive ℤˣ`, in particular $`\mathbb{Z}`,
+$`\mathbb{N}`, and {lean}`ZMod 2`).
 
-Mathlib stops at the ring and algebra structures.  This file supplies the grading they are
-compatible with: the total-degree grading of the underlying tensor product of graded modules turns
-`𝒜 ᵍ⊗[R] ℬ` into an internally `ι`-graded algebra.  It also records unsigned multiplicative
-compatibility on `A ⊗[R] B` (`SetLike.GradedOne`, `SetLike.GradedMul` and `SetLike.GradedMonoid`
-for gradings by a commutative monoid, and `TauCeti.tensorProductGradedAlgebra` for `ℤ`-gradings),
-degree-zero homogeneity of `LinearMap.mul'` (`TauCeti.isHomogeneous_mul'`), and how the
-bihomogeneous projections `π i ⊗ π j` act on the total-degree pieces.
+Mathlib stops at the ring and algebra structures. This file supplies the grading they are compatible
+with: the total-degree grading of the underlying tensor product of graded modules turns
+$`\mathcal{A} \mathbin{\hat\otimes}_{R} \mathcal{B}` into an internally $`\iota`-graded algebra. It
+also records unsigned multiplicative compatibility on $`A \otimes_{R} B` ({name}`SetLike.GradedOne`,
+{name}`SetLike.GradedMul` and {name}`SetLike.GradedMonoid` for gradings by a commutative monoid, and
+{forward}`TauCeti.tensorProductGradedAlgebra` for $`\mathbb{Z}`-gradings), degree-zero homogeneity
+of {name}`LinearMap.mul'` ({forward}`TauCeti.isHomogeneous_mul'`), and how the bihomogeneous
+projections $`\pi i \otimes \pi j` act on the total-degree pieces.
 
 ## Main definitions
 
-* `TauCeti.tensorProductGradedAlgebra`: unsigned total-degree `GradedAlgebra` on `A ⊗[R] B`
-  (`instance_reducible` so it cannot conflict with `GradedAlgebra.baseChange`).
-* `TauCeti.gradedTensorGrading`: the total-degree grading of `𝒜 ᵍ⊗[R] ℬ`, whose degree-`n` piece
-  is the sum of the images of `𝒜 p ⊗ ℬ q` over `p + q = n`.
-* `TauCeti.gradedTensorLift`: the graded universal-property map induced by two graded algebra maps
-  whose images satisfy the Koszul commutation rule.
-* `TauCeti.gradedTensorIncludeLeft` and `TauCeti.gradedTensorIncludeRight`: the inclusions
-  `a ↦ a ᵍ⊗ₜ 1` and `b ↦ 1 ᵍ⊗ₜ b` of the two factors, as homomorphisms of graded algebras.
-* `TauCeti.gradedTensorHomOfMemZero`: the homomorphism `E ⊗ F → 𝒜 ᵍ⊗ ℬ`, `a ⊗ b ↦ ρ₁(a) ⊗ ρ₂(b)`,
-  induced by two homomorphisms of nonunital algebras into degree zero.
+* {forward}`TauCeti.tensorProductGradedAlgebra`: unsigned total-degree {name}`GradedAlgebra` on
+  $`A \otimes_{R} B` ({attr}`instance_reducible` so it cannot conflict with
+  {name (scope := "Mathlib.RingTheory.GradedAlgebra.TensorProduct")}`GradedAlgebra.baseChange`).
+* {forward}`TauCeti.gradedTensorGrading`: the total-degree grading of
+  $`\mathcal{A} \mathbin{\hat\otimes}_{R} \mathcal{B}`, whose degree-$`n` piece is the sum of the
+  images of $`\mathcal{A} p \otimes \mathcal{B} q` over $`p + q = n`.
+* {forward}`TauCeti.gradedTensorLift`: the graded universal-property map induced by two graded
+  algebra maps whose images satisfy the Koszul commutation rule.
+* {forward}`TauCeti.gradedTensorIncludeLeft` and {forward}`TauCeti.gradedTensorIncludeRight`: the
+  inclusions $`a \mapsto a \mathbin{\hat\otimes} 1` and $`b \mapsto 1 \mathbin{\hat\otimes} b` of
+  the two factors, as homomorphisms of graded algebras.
+* {forward}`TauCeti.gradedTensorHomOfMemZero`: the homomorphism
+  $`E \otimes F \to \mathcal{A} \mathbin{\hat\otimes} \mathcal{B}`,
+  $`a \otimes b \mapsto \rho_1(a) \otimes \rho_2(b)`, induced by two homomorphisms of nonunital
+  algebras into degree zero.
 
 ## Main results
 
-* `TauCeti.InternalGrading.instGradedOneTensorProductPiece`,
-  `TauCeti.InternalGrading.instGradedMulTensorProductPiece`,
-  `TauCeti.InternalGrading.instGradedMonoidTensorProductPiece`, and `TauCeti.isHomogeneous_mul'`:
-  unsigned total-degree multiplication compatibility and degree-zero homogeneity of multiplication.
-* `TauCeti.InternalGrading.tensorPairAction_mem_tensorProduct`: the external action of
-  `A ⊗[R] B` on `M ⊗[R] N` adds total degrees when `A` and `B` act on `M` and `N` by graded
-  actions.
-* `TauCeti.GradedAlgebra.map_proj_eq_zero_of_mem_tensorProduct` and
-  `TauCeti.GradedAlgebra.sum_map_proj_of_mem_tensorProduct`: on the degree-`n` piece of
-  `A ⊗[R] B`, `π i ⊗ π j` vanishes unless `i + j = n`, and these projections over `i + j = n` sum
-  to the identity.
-* `TauCeti.gradedTensorHomOfMemZero_comm`: maps induced by degree-zero homomorphisms
+* {forward}`TauCeti.InternalGrading.instGradedOneTensorProductPiece`,
+  {forward}`TauCeti.InternalGrading.instGradedMulTensorProductPiece`,
+  {forward}`TauCeti.InternalGrading.instGradedMonoidTensorProductPiece`, and
+  {forward}`TauCeti.isHomogeneous_mul'`: unsigned total-degree multiplication compatibility and
+  degree-zero homogeneity of multiplication.
+* {forward}`TauCeti.InternalGrading.tensorPairAction_mem_tensorProduct`: the external action of
+  $`A \otimes_{R} B` on $`M \otimes_{R} N` adds total degrees when $`A` and $`B` act on $`M` and
+  $`N` by graded actions.
+* {forward}`TauCeti.GradedAlgebra.map_proj_eq_zero_of_mem_tensorProduct` and
+  {forward}`TauCeti.GradedAlgebra.sum_map_proj_of_mem_tensorProduct`: on the degree-$`n` piece of
+  $`A \otimes_{R} B`, $`\pi i \otimes \pi j` vanishes unless $`i + j = n`, and these projections
+  over $`i + j = n` sum to the identity.
+* {forward}`TauCeti.gradedTensorHomOfMemZero_comm`: maps induced by degree-zero homomorphisms
   intertwine the ordinary tensor flip with Mathlib's Koszul symmetry.
-* `TauCeti.tmul_mem_gradedTensorGrading`: degrees add on pure tensors.
-* `TauCeti.instGradedAlgebraGradedTensorGrading`: the graded tensor product of two internally
-  `ι`-graded algebras is an internally `ι`-graded algebra.
-* `TauCeti.gradedTensorGrading_le_of_add_eq` and (over a commutative ring `ι`)
-  `TauCeti.gradedTensorGrading_le`: a submodule containing every homogeneous pure tensor of total
-  degree `n` contains the whole degree-`n` piece; `TauCeti.gradedTensor_eq_top_of_tmul_mem` and
-  `TauCeti.gradedTensor_linearMap_ext` are the corresponding statements for the whole graded
-  tensor product and for maps out of it.  These are the tools with which a statement about
-  the graded tensor product is reduced to pure tensors of homogeneous elements, which is where
-  the Koszul sign is available.
-* `TauCeti.gradedTensorAlgHom_ext`: graded algebra maps out of the tensor product are determined by
-  their restrictions to the two factors.
-* `TauCeti.gradedTensor_tmul_one_mul_one_tmul_comm`: the images of homogeneous elements of the two
-  factors supercommute.
+* {forward}`TauCeti.tmul_mem_gradedTensorGrading`: degrees add on pure tensors.
+* {forward}`TauCeti.instGradedAlgebraGradedTensorGrading`: the graded tensor product of two
+  internally $`\iota`-graded algebras is an internally $`\iota`-graded algebra.
+* {forward}`TauCeti.gradedTensorGrading_le_of_add_eq` and (over a commutative ring $`\iota`)
+  {forward}`TauCeti.gradedTensorGrading_le`: a submodule containing every homogeneous pure tensor of
+  total degree $`n` contains the whole degree-$`n` piece;
+  {forward}`TauCeti.gradedTensor_eq_top_of_tmul_mem` and
+  {forward}`TauCeti.gradedTensor_linearMap_ext` are the corresponding statements for the whole
+  graded tensor product and for maps out of it. These are the tools with which a statement about the
+  graded tensor product is reduced to pure tensors of homogeneous elements, which is where the
+  Koszul sign is available.
+* {forward}`TauCeti.gradedTensorAlgHom_ext`: graded algebra maps out of the tensor product are
+  determined by their restrictions to the two factors.
+* {forward}`TauCeti.gradedTensor_tmul_one_mul_one_tmul_comm`: the images of homogeneous elements of
+  the two factors supercommute.
 
-The grading of the underlying module is `TauCeti.InternalGrading.tensorProduct` and the Koszul
-multiplication is Mathlib's `GradedTensorProduct`; only their compatibility is proved here.
+The grading of the underlying module is {name}`TauCeti.InternalGrading.tensorProduct` and the Koszul
+multiplication is Mathlib's {name}`GradedTensorProduct`; only their compatibility is proved here.
 
 ## References
 
-* N. Bourbaki, *Algebra I*, Chapter III, §4.7, example (2).
-* B. Keller, *Introduction to A-infinity algebras and modules*, Section 3.1.
+* N. Bourbaki, _Algebra I_, Chapter III, §4.7, example (2).
+* B. Keller, _Introduction to A-infinity algebras and modules_, Section 3.1.
 -/
 
 public section
@@ -94,8 +107,8 @@ section UnsignedTensorProduct
 
 namespace InternalGrading
 
-/-- On the ordinary tensor product `A ⊗[R] B`, if `1 ∈ GA.piece 0` and `1 ∈ GB.piece 0`, then
-`1 ∈ (GA.tensorProduct GB).piece 0`. -/
+/-- On the ordinary tensor product $`A \otimes_{R} B`, if {lean}`1 ∈ GA.piece 0` and
+{lean}`1 ∈ GB.piece 0`, then {lean}`1 ∈ (GA.tensorProduct GB).piece 0`. -/
 instance instGradedOneTensorProductPiece {R : Type uR} {A : Type uA} {B : Type uB} {ι : Type uι}
     [CommSemiring R] [AddCommMonoidWithOne A] [AddCommMonoidWithOne B] [Module R A] [Module R B]
     [DecidableEq ι] [AddZeroClass ι] (GA : InternalGrading R A ι) (GB : InternalGrading R B ι)
@@ -106,7 +119,8 @@ instance instGradedOneTensorProductPiece {R : Type uR} {A : Type uA} {B : Type u
     exact GA.tmul_mem_tensorProduct GB (SetLike.one_mem_graded GA.piece)
       (SetLike.one_mem_graded GB.piece)
 
-/-- Unsigned multiplication on `A ⊗[R] B` adds total degrees in `(GA.tensorProduct GB).piece`. -/
+/-- Unsigned multiplication on $`A \otimes_{R} B` adds total degrees in
+{lean}`(GA.tensorProduct GB).piece`. -/
 instance instGradedMulTensorProductPiece {R : Type uR} {A : Type uA} {B : Type uB} {ι : Type uι}
     [CommSemiring R] [NonUnitalNonAssocSemiring A] [NonUnitalNonAssocSemiring B]
     [Module R A] [Module R B] [SMulCommClass R A A] [IsScalarTower R A A]
@@ -125,8 +139,8 @@ instance instGradedMulTensorProductPiece {R : Type uR} {A : Type uA} {B : Type u
     exact GA.tmul_mem_tensorProduct GB (SetLike.mul_mem_graded ha₁ ha₂)
       (SetLike.mul_mem_graded hb₁ hb₂)
 
-/-- Unsigned multiplication and unit on `A ⊗[R] B` form a `SetLike.GradedMonoid` for the
-total-degree grading `(GA.tensorProduct GB).piece`. -/
+/-- Unsigned multiplication and unit on $`A \otimes_{R} B` form a {name}`SetLike.GradedMonoid` for
+the total-degree grading {lean}`(GA.tensorProduct GB).piece`. -/
 instance instGradedMonoidTensorProductPiece {R : Type uR} {A : Type uA} {B : Type uB}
     {ι : Type uι} [CommSemiring R] [Semiring A] [Semiring B] [Algebra R A] [Algebra R B]
     [DecidableEq ι] [AddCommMonoid ι] (GA : InternalGrading R A ι) (GB : InternalGrading R B ι)
@@ -191,8 +205,9 @@ variable {R A B M N ι : Type*} [AddCommMonoid ι] [DecidableEq ι]
   (GM : InternalGrading R M ι) (GN : InternalGrading R N ι)
   [SetLike.GradedSMul GA.piece GM.piece] [SetLike.GradedSMul GB.piece GN.piece]
 
-/-- **The external action adds total degrees.** If `A` and `B` act on `M` and `N` compatibly with
-their gradings, then `A ⊗[R] B` acts on `M ⊗[R] N` compatibly with the total-degree gradings. -/
+/-- *The external action adds total degrees.* If {lean}`A` and {lean}`B` act on {lean}`M` and
+{lean}`N` compatibly with their gradings, then $`A \otimes_{R} B` acts on $`M \otimes_{R} N`
+compatibly with the total-degree gradings. -/
 theorem tensorPairAction_mem_tensorProduct {i j : ι} {c : A ⊗[R] B} {x : M ⊗[R] N}
     (hc : c ∈ (GA.tensorProduct GB).piece i) (hx : x ∈ (GM.tensorProduct GN).piece j) :
     BialgebraModule.tensorPairAction R M N c x ∈ (GM.tensorProduct GN).piece (i + j) := by
@@ -213,9 +228,10 @@ end ExternalAction
 
 end InternalGrading
 
-/-- The total-degree grading turns the ordinary tensor product `A ⊗[R] B` of two `ℤ`-graded
-`R`-algebras into a `ℤ`-graded `R`-algebra (`instance_reducible` rather than a global instance so
-it cannot form an instance diamond with `GradedAlgebra.baseChange`). -/
+/-- The total-degree grading turns the ordinary tensor product $`A \otimes_{R} B` of two
+$`\mathbb{Z}`-graded {lean}`R`-algebras into a $`\mathbb{Z}`-graded {lean}`R`-algebra
+({attr}`instance_reducible` rather than a global instance so it cannot form an instance diamond with
+{name (scope := "Mathlib.RingTheory.GradedAlgebra.TensorProduct")}`GradedAlgebra.baseChange`). -/
 @[instance_reducible]
 noncomputable def tensorProductGradedAlgebra {R : Type uR} {A : Type uA} {B : Type uB}
     [CommSemiring R] [Semiring A] [Semiring B] [Algebra R A] [Algebra R B]
@@ -225,8 +241,8 @@ noncomputable def tensorProductGradedAlgebra {R : Type uR} {A : Type uA} {B : Ty
   (((InternalGrading.ofDecomposition 𝒜).tensorProduct
     (InternalGrading.ofDecomposition ℬ)).isInternal).gradedAlgebra
 
-/-- Multiplication on an internally `ℤ`-graded `R`-algebra is homogeneous of degree `0` from the
-total-degree tensor-product grading to `𝒜`. -/
+/-- Multiplication on an internally $`\mathbb{Z}`-graded {lean}`R`-algebra is homogeneous of degree
+$`0` from the total-degree tensor-product grading to {lean}`𝒜`. -/
 theorem isHomogeneous_mul' {R : Type uR} {A : Type uA} [CommSemiring R]
     [NonUnitalNonAssocSemiring A] [Module R A] [SMulCommClass R A A] [IsScalarTower R A A]
     (𝒜 : ℤ → Submodule R A) [DirectSum.Decomposition 𝒜] [SetLike.GradedMul 𝒜] :
@@ -250,8 +266,8 @@ variable {R : Type uR} {A : Type uA} {B : Type uB} {ι : Type uι}
   [DecidableEq ι] [AddMonoid ι]
   (𝒜 : ι → Submodule R A) (ℬ : ι → Submodule R B) [GradedAlgebra 𝒜] [GradedAlgebra ℬ]
 
-/-- A bihomogeneous projection `π i ⊗ π j` with `i + j ≠ n` kills the degree-`n` piece of the
-total-degree grading of `A ⊗[R] B`. -/
+/-- A bihomogeneous projection $`\pi i \otimes \pi j` with $`i + j \ne n` kills the degree-{lean}`n`
+piece of the total-degree grading of $`A \otimes_{R} B`. -/
 theorem GradedAlgebra.map_proj_eq_zero_of_mem_tensorProduct {n i j : ι} {t : A ⊗[R] B}
     (ht : t ∈ ((InternalGrading.ofDecomposition 𝒜).tensorProduct
       (InternalGrading.ofDecomposition ℬ)).piece n) (hij : i + j ≠ n) :
@@ -266,8 +282,9 @@ theorem GradedAlgebra.map_proj_eq_zero_of_mem_tensorProduct {n i j : ι} {t : A 
       TensorProduct.tmul_zero]
   · rw [GradedAlgebra.proj_of_mem_ne ha hik, TensorProduct.zero_tmul]
 
-/-- The bihomogeneous projections `π p.1 ⊗ π p.2` over the pairs `p` with `p.1 + p.2 = n` sum to
-the identity on the degree-`n` piece of the total-degree grading of `A ⊗[R] B`. -/
+/-- The bihomogeneous projections $`\pi\, p_1 \otimes \pi\, p_2` over the pairs $`p` with
+$`p_1 + p_2 = n` sum to the identity on the degree-{lean}`n` piece of the total-degree grading of
+$`A \otimes_{R} B`. -/
 theorem GradedAlgebra.sum_map_proj_of_mem_tensorProduct [Finset.HasAntidiagonal ι] {n : ι}
     {t : A ⊗[R] B} (ht : t ∈ ((InternalGrading.ofDecomposition 𝒜).tensorProduct
       (InternalGrading.ofDecomposition ℬ)).piece n) :
@@ -303,8 +320,9 @@ variable {R : Type uR} {A : Type uA} {B : Type uB} {ι : Type uι}
 
 variable (𝒜 : ι → Submodule R A) (ℬ : ι → Submodule R B) [GradedAlgebra 𝒜] [GradedAlgebra ℬ]
 
-/-- The total-degree grading of the graded tensor product `𝒜 ᵍ⊗[R] ℬ`: the degree-`n` piece is the
-sum of the images of `𝒜 p ⊗ ℬ q` over pairs `(p, q)` with `p + q = n`. -/
+/-- The total-degree grading of the graded tensor product {lean}`𝒜 ᵍ⊗[R] ℬ`: the degree-{lean}`n`
+piece is the sum of the images of $`\mathcal{A} p \otimes \mathcal{B} q` over pairs $`(p, q)` with
+$`p + q = n`. -/
 noncomputable def gradedTensorGrading (n : ι) : Submodule R (𝒜 ᵍ⊗[R] ℬ) :=
   (((InternalGrading.ofDecomposition 𝒜).tensorProduct
     (InternalGrading.ofDecomposition ℬ)).map (GradedTensorProduct.of R 𝒜 ℬ)).piece n
@@ -323,8 +341,8 @@ theorem tmul_mem_gradedTensorGrading {p q : ι} {a : A} {b : B} (ha : a ∈ 𝒜
     (by simpa only [InternalGrading.ofDecomposition_piece] using ha)
     (by simpa only [InternalGrading.ofDecomposition_piece] using hb))
 
-/-- A submodule containing every homogeneous pure tensor whose degrees sum to `n` contains the
-whole degree-`n` piece of the graded tensor product. -/
+/-- A submodule containing every homogeneous pure tensor whose degrees sum to {lean}`n` contains the
+whole degree-{lean}`n` piece of the graded tensor product. -/
 theorem gradedTensorGrading_le_of_add_eq {n : ι} {C : Submodule R (𝒜 ᵍ⊗[R] ℬ)}
     (h : ∀ p q : ι, p + q = n → ∀ a ∈ 𝒜 p, ∀ b ∈ ℬ q, a ᵍ⊗ₜ[R] b ∈ C) :
     gradedTensorGrading 𝒜 ℬ n ≤ C := by
@@ -335,8 +353,9 @@ theorem gradedTensorGrading_le_of_add_eq {n : ι} {C : Submodule R (𝒜 ᵍ⊗[
   rw [InternalGrading.ofDecomposition_piece] at ha hb
   exact h p q hpq a ha b hb
 
-/-- A submodule containing every homogeneous pure tensor of total degree `n` contains the whole
-degree-`n` piece of the graded tensor product (subtraction form for ring-valued degrees). -/
+/-- A submodule containing every homogeneous pure tensor of total degree {lean}`n` contains the
+whole degree-{lean}`n` piece of the graded tensor product (subtraction form for ring-valued
+degrees). -/
 theorem gradedTensorGrading_le {ι' : Type*} [CommRing ι'] [DecidableEq ι']
     [Module ι' (Additive ℤˣ)] (𝒜' : ι' → Submodule R A) (ℬ' : ι' → Submodule R B)
     [GradedAlgebra 𝒜'] [GradedAlgebra ℬ'] {n : ι'} {C : Submodule R (𝒜' ᵍ⊗[R] ℬ')}
@@ -387,8 +406,8 @@ instance instGradedMonoidGradedTensorGrading :
     rw [Submodule.mem_comap, LinearMap.flip_apply, ← GradedTensorProduct.mul_def, ← hpq]
     exact tmul_mul_mem_gradedTensorGrading 𝒜 ℬ ha hb hy
 
-/-- The graded tensor product of two internally `ι`-graded algebras is an internally `ι`-graded
-algebra for the total-degree grading. -/
+/-- The graded tensor product of two internally {lean}`ι`-graded algebras is an internally
+{lean}`ι`-graded algebra for the total-degree grading. -/
 noncomputable instance instGradedAlgebraGradedTensorGrading :
     GradedAlgebra (gradedTensorGrading 𝒜 ℬ) :=
   (isInternal_gradedTensorGrading 𝒜 ℬ).gradedAlgebra
@@ -490,7 +509,8 @@ theorem gradedTensor_linearMap_ext {M : Type*} [AddCommGroup M] [Module R M]
     fun p q a ha b hb ↦ by simp [h p q a ha b hb]] at hx
   simpa using hx
 
-/-- The inclusion `a ↦ a ᵍ⊗ₜ 1` of the left factor, as a homomorphism of graded algebras. -/
+/-- The inclusion $`a \mapsto a \mathbin{\hat\otimes} 1` of the left factor, as a homomorphism of
+graded algebras. -/
 noncomputable def gradedTensorIncludeLeft : 𝒜 →ₐᵍ[R] gradedTensorGrading 𝒜 ℬ :=
   { GradedTensorProduct.includeLeft 𝒜 ℬ with
     map_mem := fun {i x} hx ↦ by
@@ -501,7 +521,8 @@ noncomputable def gradedTensorIncludeLeft : 𝒜 →ₐᵍ[R] gradedTensorGradin
 theorem gradedTensorIncludeLeft_apply (a : A) :
     gradedTensorIncludeLeft 𝒜 ℬ a = a ᵍ⊗ₜ[R] (1 : B) := (rfl)
 
-/-- The inclusion `b ↦ 1 ᵍ⊗ₜ b` of the right factor, as a homomorphism of graded algebras. -/
+/-- The inclusion $`b \mapsto 1 \mathbin{\hat\otimes} b` of the right factor, as a homomorphism of
+graded algebras. -/
 noncomputable def gradedTensorIncludeRight : ℬ →ₐᵍ[R] gradedTensorGrading 𝒜 ℬ :=
   { GradedTensorProduct.includeRight 𝒜 ℬ with
     map_mem := fun {i x} hx ↦ by
@@ -512,8 +533,8 @@ noncomputable def gradedTensorIncludeRight : ℬ →ₐᵍ[R] gradedTensorGradin
 theorem gradedTensorIncludeRight_apply (b : B) :
     gradedTensorIncludeRight 𝒜 ℬ b = (1 : A) ᵍ⊗ₜ[R] b := (rfl)
 
-/-- The images `a ᵍ⊗ₜ 1` and `1 ᵍ⊗ₜ b` of homogeneous elements of the two factors supercommute,
-with the Koszul sign of their degrees. -/
+/-- The images {lean}`(a ᵍ⊗ₜ[R] (1 : B) : 𝒜 ᵍ⊗[R] ℬ)` and {lean}`((1 : A) ᵍ⊗ₜ[R] b : 𝒜 ᵍ⊗[R] ℬ)` of
+homogeneous elements of the two factors supercommute, with the Koszul sign of their degrees. -/
 theorem gradedTensor_tmul_one_mul_one_tmul_comm {𝒜 : ι → Submodule R A} {ℬ : ι → Submodule R B}
     [GradedAlgebra 𝒜] [GradedAlgebra ℬ] {p q : ι} {a : A} {b : B}
     (ha : a ∈ 𝒜 p) (hb : b ∈ ℬ q) :
@@ -543,9 +564,9 @@ variable {𝒜 ℬ} {E F : Type*} [NonUnitalSemiring E] [Module R E] [SMulCommCl
 
 variable (ρ₁ : E →ₙₐ[R] A) (ρ₂ : F →ₙₐ[R] B)
 
-/-- The homomorphism `a ⊗ b ↦ ρ₁(a) ⊗ ρ₂(b)` from `E ⊗ F` to the graded tensor product, for two
-homomorphisms of nonunital algebras with values in degree zero, where the Koszul sign is
-trivial. -/
+/-- The homomorphism $`a \otimes b \mapsto \rho_1(a) \otimes \rho_2(b)` from $`E \otimes F` to the
+graded tensor product, for two homomorphisms of nonunital algebras with values in degree zero, where
+the Koszul sign is trivial. -/
 noncomputable def gradedTensorHomOfMemZero (hρ₁ : ∀ a, ρ₁ a ∈ 𝒜 0) (hρ₂ : ∀ b, ρ₂ b ∈ ℬ 0) :
     E ⊗[R] F →ₙₐ[R] 𝒜 ᵍ⊗[R] ℬ where
   toFun := (GradedTensorProduct.of R 𝒜 ℬ).toLinearMap ∘ₗ
@@ -573,7 +594,7 @@ theorem gradedTensorHomOfMemZero_tmul (a : E) (b : F) :
     gradedTensorHomOfMemZero ρ₁ ρ₂ hρ₁ hρ₂ (a ⊗ₜ b) = ρ₁ a ᵍ⊗ₜ[R] ρ₂ b :=
   (rfl)
 
-/-- The homomorphism `a ⊗ b ↦ ρ₁(a) ⊗ ρ₂(b)` lands in degree zero. -/
+/-- The homomorphism $`a \otimes b \mapsto \rho_1(a) \otimes \rho_2(b)` lands in degree zero. -/
 theorem gradedTensorHomOfMemZero_mem (x : E ⊗[R] F) :
     gradedTensorHomOfMemZero ρ₁ ρ₂ hρ₁ hρ₂ x ∈ gradedTensorGrading 𝒜 ℬ 0 := by
   induction x using TensorProduct.inductionOn with

@@ -8,60 +8,67 @@ module
 public import Mathlib.RingTheory.GradedAlgebra.Basic
 public import Mathlib.Algebra.GradedMulAction
 public import Mathlib.Algebra.Module.BigOperators
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Basic results on graded algebras
 
 For a ring graded by an ordered monoid and concentrated in nonnegative degrees (for instance a
-nonnegatively `ℤ`-graded algebra), the degree-zero component of a product is the product of the
-degree-zero components, as for gradings by a canonically ordered monoid
-(`GradedRing.projZeroRingHom`). If adding a positive degree strictly increases degrees, an
+nonnegatively $`\mathbb{Z}`-graded algebra), the degree-zero component of a product is the product
+of the degree-zero components, as for gradings by a canonically ordered monoid
+({name}`GradedRing.projZeroRingHom`). If adding a positive degree strictly increases degrees, an
 idempotent with no degree-zero component vanishes: a minimal degree of it is not a degree of its
 square.
 
-In any graded ring, multiplication by a homogeneous element `a` of degree `i` sends the
-component of `b` of degree `k` to the component of `a * b` of degree `i + k`. Suppose the grading
-monoid is left cancellative, so that the degree shift `k ↦ i + k` is injective, and `a` is not a
-left zero divisor: `a * y = 0` forces `y = 0` (for instance, `a` is left regular). Then a
-component of `b` vanishes whenever the matching component of `a * b` does. In particular, if
-`a * b` is homogeneous of degree `i + j`, then `b` is homogeneous of degree `j`. For instance,
-dividing a homogeneous polynomial by a linear form that divides it produces a homogeneous
-polynomial of one degree less. Pairing against a functional that vanishes off a single degree `d`
-sees, against an element of degree `l`, only the component of degree `i` with `i + l = d`.
+In any graded ring, multiplication by a homogeneous element $`a` of degree $`i` sends the component
+of $`b` of degree $`k` to the component of $`a \cdot b` of degree $`i + k`. Suppose the grading
+monoid is left cancellative, so that the degree shift $`k \mapsto i + k` is injective, and $`a` is
+not a left zero divisor: $`a \cdot y = 0` forces $`y = 0` (for instance, $`a` is left regular). Then
+a component of $`b` vanishes whenever the matching component of $`a \cdot b` does. In particular, if
+$`a \cdot b` is homogeneous of degree $`i + j`, then $`b` is homogeneous of degree $`j`. For
+instance, dividing a homogeneous polynomial by a linear form that divides it produces a homogeneous
+polynomial of one degree less. Pairing against a functional that vanishes off a single degree $`d`
+sees, against an element of degree $`l`, only the component of degree $`i` with $`i + l = d`.
 
 ## Main results
 
-* `TauCeti.GradedAlgebra.mul_le_grade_add`: the product of two homogeneous components is
+* {forward}`TauCeti.GradedAlgebra.mul_le_grade_add`: the product of two homogeneous components is
   contained in the component indexed by the sum of their degrees.
-* `TauCeti.GradedAlgebra.coe_decompose_mul_zero_of_nonneg`: in nonnegative degrees, the degree-zero
-  component is multiplicative.
-* `TauCeti.GradedAlgebra.eq_zero_of_isIdempotentElem_of_decompose_zero`: in nonnegative degrees,
-  an idempotent with zero degree-zero component is zero.
-* `TauCeti.GradedAlgebra.mem_of_mul_mem_add_of_mem_nonZeroDivisorsLeft`: for a grading by a
-  left-cancellative monoid, so that `k ↦ i + k` is injective, if `a ∈ 𝒜 i` is not a left zero
-  divisor and `a * b ∈ 𝒜 (i + j)`, then `b ∈ 𝒜 j`.
-* `TauCeti.GradedAlgebra.mem_of_mul_mul_eq_self`: if `a` has degree `i`, `a * b` and `b * a` have
-  degree `0` and `b * a * b = b`, then `b` is homogeneous of every degree `j` with `i + j = 0`;
-  `TauCeti.GradedAlgebra.mem_of_mul_eq_algebraMap` is the case of an inverse up to a scalar.
-* `TauCeti.GradedAlgebra.mem_iff_forall_mul_mem_of_sum_mul_eq`: if `e = ∑ₐ gₐ tₐ` with `gₐ` of
-  degree `sₐ` and `tₐ` of degree `-sₐ`, then `x = x * e` has degree `p` if and only if every
-  `x * gₐ` has degree `p + sₐ`. This detects degrees through a decomposition `Ae ≅ ⊕ₐ Af`
-  given by homogeneous elements.
-* `TauCeti.GradedAlgebra.mem_iff_forall_smul_mem_of_sum_mul_eq`: the same criterion for a graded
-  module, `x = e • x` having degree `p` if and only if every `tₐ • x` has degree `-sₐ + p`. This
-  detects degrees through the decomposition `eM ≅ ⊕ₐ fM` of the piece cut out by `e`.
-* `TauCeti.GradedAlgebra.proj_mem`: the degree-`i` projection lands in the degree-`i` component.
-* `TauCeti.GradedAlgebra.proj_of_mem_same` and `TauCeti.GradedAlgebra.proj_of_mem_ne`: the
-  degree-`j` projection fixes elements of degree `j` and kills elements of any other degree.
-* `TauCeti.GradedAlgebra.apply_coe_decompose_mul_of_forall_ne`: for a functional vanishing off
-  one degree `d`, pairing with an element of degree `l` only sees the component of degree `i`,
-  where `i + l = d`.
-* `TauCeti.GradedAlgebra.isScalarTower_gradeZero`: the scalars act on a graded algebra through its
-  degree-zero part.
-* `TauCeti.GradedAlgebra.gradeSubmodule`: each homogeneous piece as a submodule over the
+* {forward}`TauCeti.GradedAlgebra.coe_decompose_mul_zero_of_nonneg`: in nonnegative degrees, the
+  degree-zero component is multiplicative.
+* {forward}`TauCeti.GradedAlgebra.eq_zero_of_isIdempotentElem_of_decompose_zero`: in nonnegative
+  degrees, an idempotent with zero degree-zero component is zero.
+* {forward}`TauCeti.GradedAlgebra.mem_of_mul_mem_add_of_mem_nonZeroDivisorsLeft`: for a grading by a
+  left-cancellative monoid, so that $`k \mapsto i + k` is injective, if $`a \in \mathcal{A} i` is
+  not a left zero divisor and $`a \cdot b \in \mathcal{A}(i + j)`, then $`b \in \mathcal{A} j`.
+* {forward}`TauCeti.GradedAlgebra.mem_of_mul_mul_eq_self`: if $`a` has degree $`i`, $`a \cdot b` and
+  $`b \cdot a` have degree $`0` and $`b \cdot a \cdot b = b`, then $`b` is homogeneous of every
+  degree $`j` with $`i + j = 0`; {forward}`TauCeti.GradedAlgebra.mem_of_mul_eq_algebraMap` is the
+  case of an inverse up to a scalar.
+* {forward}`TauCeti.GradedAlgebra.mem_iff_forall_mul_mem_of_sum_mul_eq`: if $`e = \sum_a g_a t_a`
+  with $`g_a` of degree $`s_a` and $`t_a` of degree $`-s_a`, then $`x = x \cdot e` has degree $`p`
+  if and only if every $`x \cdot g_a` has degree $`p + s_a`. This detects degrees through a
+  decomposition $`Ae \cong \bigoplus_a Af` given by homogeneous elements.
+* {forward}`TauCeti.GradedAlgebra.mem_iff_forall_smul_mem_of_sum_mul_eq`: the same criterion for a
+  graded module, $`x = e \cdot x` having degree $`p` if and only if every $`t_a \cdot x` has degree
+  $`-s_a + p`. This detects degrees through the decomposition $`eM \cong \bigoplus_a fM` of the
+  piece cut out by $`e`.
+* {forward}`TauCeti.GradedAlgebra.proj_mem`: the degree-$`i` projection lands in the degree-$`i`
+  component.
+* {forward}`TauCeti.GradedAlgebra.proj_of_mem_same` and
+  {forward}`TauCeti.GradedAlgebra.proj_of_mem_ne`: the degree-$`j` projection fixes elements of
+  degree $`j` and kills elements of any other degree.
+* {forward}`TauCeti.GradedAlgebra.apply_coe_decompose_mul_of_forall_ne`: for a functional vanishing
+  off one degree $`d`, pairing with an element of degree $`l` only sees the component of degree
+  $`i`, where $`i + l = d`.
+* {forward}`TauCeti.GradedAlgebra.isScalarTower_gradeZero`: the scalars act on a graded algebra
+  through its degree-zero part.
+* {forward}`TauCeti.GradedAlgebra.gradeSubmodule`: each homogeneous piece as a submodule over the
   degree-zero semiring.
-* `SetLike.GradeZero.isIdempotentElem_coe`: an element of the degree-zero part is idempotent there
-  exactly when it is idempotent in the ambient ring.
+* {forward}`SetLike.GradeZero.isIdempotentElem_coe`: an element of the degree-zero part is
+  idempotent there exactly when it is idempotent in the ambient ring.
 -/
 
 public section
@@ -97,10 +104,11 @@ section Nonneg
 variable {ι A σ : Type*} [DecidableEq ι] [AddMonoid ι] [PartialOrder ι] [Semiring A]
   [SetLike σ A] [AddSubmonoidClass σ A] {𝒜 : ι → σ} [GradedRing 𝒜]
 
-/-- **The degree-zero component is multiplicative in nonnegative degrees.** If every component of
-degree `p` with `¬0 ≤ p` vanishes, the degree-zero component of a product is the product of the
-degree-zero components. This extends `GradedRing.projZeroRingHom`, where the grading monoid is
-canonically ordered, to gradings by ordered monoids such as `ℤ` or `ℤ × ℤ`. -/
+/-- *The degree-zero component is multiplicative in nonnegative degrees.* If every component of
+degree $`p` with $`\neg0 \le p` vanishes, the degree-zero component of a product is the product of
+the degree-zero components. This extends {name}`GradedRing.projZeroRingHom`, where the grading
+monoid is canonically ordered, to gradings by ordered monoids such as $`\mathbb{Z}` or
+$`\mathbb{Z} \times \mathbb{Z}`. -/
 theorem coe_decompose_mul_zero_of_nonneg [AddLeftMono ι] (hneg : ∀ p, ¬0 ≤ p → ∀ a ∈ 𝒜 p, a = 0)
     (x y : A) : (decompose 𝒜 (x * y) 0 : A) = decompose 𝒜 x 0 * decompose 𝒜 y 0 := by
   induction x using DirectSum.Decomposition.inductionOn 𝒜 with
@@ -133,9 +141,9 @@ theorem coe_decompose_mul_zero_of_nonneg [AddLeftMono ι] (hneg : ∀ p, ¬0 ≤
         · rw [decompose_of_mem_ne 𝒜 hc' (by simpa using h), mul_zero]
         · rw [decompose_of_mem_ne 𝒜 hc h', zero_mul]
 
-/-- **An idempotent with no degree-zero component vanishes** in nonnegative degrees: if every
-component of degree `p` with `¬0 ≤ p` vanishes and adding a positive degree strictly increases
-degrees, then an idempotent whose degree-zero component is zero is zero. -/
+/-- *An idempotent with no degree-zero component vanishes* in nonnegative degrees: if every
+component of degree $`p` with $`\neg0 \le p` vanishes and adding a positive degree strictly
+increases degrees, then an idempotent whose degree-zero component is zero is zero. -/
 theorem eq_zero_of_isIdempotentElem_of_decompose_zero [AddLeftStrictMono ι]
     (hneg : ∀ p, ¬0 ≤ p → ∀ a ∈ 𝒜 p, a = 0) {f : A} (hf : IsIdempotentElem f)
     (h0 : (decompose 𝒜 f 0 : A) = 0) : f = 0 := by
@@ -164,11 +172,11 @@ section Regular
 variable {A ι σ : Type*} [AddLeftCancelMonoid ι] [DecidableEq ι] [Semiring A] [SetLike σ A]
   [AddSubmonoidClass σ A] (𝒜 : ι → σ) [GradedRing 𝒜]
 
-/-- **Cancelling a homogeneous factor that is not a left zero divisor.** Let the grading monoid be
-left cancellative, so that the degree shift `k ↦ i + k` is injective. If `a` is homogeneous of
-degree `i` and not a left zero divisor, meaning that `a * y = 0` forces `y = 0` (for instance, `a`
-is left regular), and `a * b` is homogeneous of degree `i + j`, then `b` is homogeneous of degree
-`j`. -/
+/-- *Cancelling a homogeneous factor that is not a left zero divisor.* Let the grading monoid be
+left cancellative, so that the degree shift $`k \mapsto i + k` is injective. If {lean}`a` is
+homogeneous of degree {lean}`i` and not a left zero divisor, meaning that $`a \cdot y = 0` forces
+$`y = 0` (for instance, {lean}`a` is left regular), and $`a \cdot b` is homogeneous of degree
+$`i + j`, then {lean}`b` is homogeneous of degree {lean}`j`. -/
 theorem mem_of_mul_mem_add_of_mem_nonZeroDivisorsLeft {a b : A} {i j : ι} (ha : a ∈ 𝒜 i)
     (hreg : a ∈ nonZeroDivisorsLeft A) (hab : a * b ∈ 𝒜 (i + j)) : b ∈ 𝒜 j := by
   classical
@@ -192,9 +200,10 @@ section Inverse
 variable {A σ ι : Type*} [AddLeftCancelMonoid ι] [DecidableEq ι] [Semiring A] [SetLike σ A]
   [AddSubmonoidClass σ A] (𝒜 : ι → σ) [GradedRing 𝒜]
 
-/-- **A generalised inverse of a homogeneous element is homogeneous.** If `a` is homogeneous of
-degree `i`, the products `a * b` and `b * a` have degree `0`, and `b * a * b = b`, then `b` is
-homogeneous of every degree `j` with `i + j = 0`. -/
+/-- *A generalised inverse of a homogeneous element is homogeneous.* If {lean}`a` is homogeneous of
+degree {lean}`i`, the products $`a \cdot b` and $`b \cdot a` have degree $`0`, and
+$`b \cdot a \cdot b = b`, then {lean}`b` is homogeneous of every degree {lean}`j` with $`i + j = 0`.
+-/
 theorem mem_of_mul_mul_eq_self {a b : A} {i j : ι} (hij : i + j = 0) (ha : a ∈ 𝒜 i)
     (hab : a * b ∈ 𝒜 0) (hba : b * a ∈ 𝒜 0) (hbab : b * a * b = b) : b ∈ 𝒜 j := by
   classical
@@ -213,9 +222,10 @@ theorem mem_of_mul_mul_eq_self {a b : A} {i j : ι} (hij : i + j = 0) (ha : a �
   · rw [hk k hkj]
     exact zero_mem _
 
-/-- **An inverse up to a scalar of a homogeneous element is homogeneous.** If `a` is homogeneous
-of degree `i` and `a * b = b * a = algebraMap R A f` for a scalar `f` with `f • b = b`, then `b`
-is homogeneous of every degree `j` with `i + j = 0`. -/
+/-- *An inverse up to a scalar of a homogeneous element is homogeneous.* If {lean}`a` is homogeneous
+of degree {lean}`i` and $`a \cdot b = b \cdot a = \operatorname{algebraMap}_{R,A}(f)` for a scalar
+{lean}`f` with $`f \cdot b = b`, then {lean}`b` is homogeneous of every degree {lean}`j` with
+$`i + j = 0`. -/
 theorem mem_of_mul_eq_algebraMap {R : Type*} [CommSemiring R] [Algebra R A]
     (𝒜 : ι → Submodule R A) [GradedAlgebra 𝒜] {a b : A} {f : R} {i j : ι} (hij : i + j = 0)
     (ha : a ∈ 𝒜 i) (hb : f • b = b) (hab : a * b = algebraMap R A f)
@@ -230,9 +240,9 @@ section Splitting
 variable {A σ ι κ : Type*} [AddGroup ι] [Semiring A] [SetLike σ A] [AddSubmonoidClass σ A]
   (𝒜 : ι → σ) [SetLike.GradedMul 𝒜] [Fintype κ]
 
-/-- **Degrees are detected by a homogeneous splitting.** Let `e = ∑ₐ gₐ tₐ` with `gₐ`
-homogeneous of degree `sₐ` and `tₐ` of degree `-sₐ`. Then an element `x` with `x * e = x` has
-degree `p` exactly when every `x * gₐ` has degree `p + sₐ`. -/
+/-- *Degrees are detected by a homogeneous splitting.* Let $`e = \sum_a g_a t_a` with $`g_a`
+homogeneous of degree $`s_a` and $`t_a` of degree $`-s_a`. Then an element {lean}`x` with
+$`x \cdot e = x` has degree {lean}`p` exactly when every $`x \cdot g_a` has degree $`p + s_a`. -/
 theorem mem_iff_forall_mul_mem_of_sum_mul_eq {g t : κ → A} {s : κ → ι} {e x : A}
     (hg : ∀ a, g a ∈ 𝒜 (s a)) (ht : ∀ a, t a ∈ 𝒜 (-s a)) (hgt : ∑ a, g a * t a = e)
     (hx : x * e = x) {p : ι} : x ∈ 𝒜 p ↔ ∀ a, x * g a ∈ 𝒜 (p + s a) := by
@@ -249,9 +259,10 @@ variable {A M σ τ ι κ : Type*} [AddGroup ι] [Semiring A] [AddCommMonoid M] 
   [SetLike σ A] [SetLike τ M] [AddSubmonoidClass τ M] (𝒜 : ι → σ) (ℳ : ι → τ)
   [SetLike.GradedSMul 𝒜 ℳ] [Fintype κ]
 
-/-- **Degrees in a graded module are detected by a homogeneous splitting.** Let `e = ∑ₐ gₐ tₐ`
-with `gₐ` homogeneous of degree `sₐ` and `tₐ` of degree `-sₐ`. Then an element `x` of a graded
-module with `e • x = x` has degree `p` exactly when every `tₐ • x` has degree `-sₐ + p`. -/
+/-- *Degrees in a graded module are detected by a homogeneous splitting.* Let $`e = \sum_a g_a t_a`
+with $`g_a` homogeneous of degree $`s_a` and $`t_a` of degree $`-s_a`. Then an element {lean}`x` of
+a graded module with $`e \cdot x = x` has degree {lean}`p` exactly when every $`t_a \cdot x` has
+degree $`-s_a + p`. -/
 theorem mem_iff_forall_smul_mem_of_sum_mul_eq {g t : κ → A} {s : κ → ι} {e : A} {x : M}
     (hg : ∀ a, g a ∈ 𝒜 (s a)) (ht : ∀ a, t a ∈ 𝒜 (-s a)) (hgt : ∑ a, g a * t a = e)
     (hx : e • x = x) {p : ι} : x ∈ ℳ p ↔ ∀ a, t a • x ∈ ℳ (-s a + p) := by
@@ -268,18 +279,18 @@ section Proj
 variable {R A ι : Type*} [DecidableEq ι] [AddMonoid ι] [CommSemiring R] [Semiring A]
   [Algebra R A] (𝒜 : ι → Submodule R A) [_root_.GradedAlgebra 𝒜]
 
-/-- The degree-`i` projection of a graded algebra lands in the degree-`i` component. -/
+/-- The degree-{lean}`i` projection of a graded algebra lands in the degree-{lean}`i` component. -/
 theorem proj_mem (i : ι) (a : A) : _root_.GradedAlgebra.proj 𝒜 i a ∈ 𝒜 i := by
   rw [_root_.GradedAlgebra.proj_apply]
   exact (decompose 𝒜 a i).property
 
 variable {𝒜}
 
-/-- The degree-`i` projection fixes elements of degree `i`. -/
+/-- The degree-{lean}`i` projection fixes elements of degree {lean}`i`. -/
 theorem proj_of_mem_same {i : ι} {a : A} (ha : a ∈ 𝒜 i) : _root_.GradedAlgebra.proj 𝒜 i a = a := by
   rw [_root_.GradedAlgebra.proj_apply, decompose_of_mem_same 𝒜 ha]
 
-/-- The degree-`j` projection kills elements of degree `i ≠ j`. -/
+/-- The degree-{lean}`j` projection kills elements of degree $`i \ne j`. -/
 theorem proj_of_mem_ne {i j : ι} {a : A} (ha : a ∈ 𝒜 i) (hij : i ≠ j) :
     _root_.GradedAlgebra.proj 𝒜 j a = 0 := by
   rw [_root_.GradedAlgebra.proj_apply, decompose_of_mem_ne 𝒜 ha hij]
@@ -292,9 +303,10 @@ variable {A ι σ F M : Type*} [AddRightCancelMonoid ι] [DecidableEq ι] [Semir
   [AddSubmonoidClass σ A] (𝒜 : ι → σ) [GradedRing 𝒜] [AddCommMonoid M] [FunLike F A M]
   [AddMonoidHomClass F A M]
 
-/-- **Pairing against a functional concentrated in one degree.** If `φ` vanishes on every
-homogeneous component except that of degree `d`, then pairing `x` with an element `c` of degree
-`l` only sees the component of `x` of the complementary degree `i`, where `i + l = d`. -/
+/-- *Pairing against a functional concentrated in one degree.* If {lean}`φ` vanishes on every
+homogeneous component except that of degree {lean}`d`, then pairing {lean}`x` with an element
+{lean}`c` of degree {lean}`l` only sees the component of {lean}`x` of the complementary degree
+{lean}`i`, where $`i + l = d`. -/
 theorem apply_coe_decompose_mul_of_forall_ne {φ : F} {d : ι} (hφ : ∀ i ≠ d, ∀ a ∈ 𝒜 i, φ a = 0)
     (x : A) {i l : ι} {c : A} (hc : c ∈ 𝒜 l) (hil : i + l = d) :
     φ ((decompose 𝒜 x i : A) * c) = φ (x * c) := by
@@ -329,7 +341,7 @@ section GradeSubmodule
 variable {A ι σ : Type*} [AddMonoid ι] [CommSemiring A] [SetLike σ A]
   [AddSubmonoidClass σ A] (𝒜 : ι → σ) [SetLike.GradedMonoid 𝒜]
 
-/-- The degree-`i` piece as a submodule of the ambient semiring over its degree-zero part.
+/-- The degree-{lean}`i` piece as a submodule of the ambient semiring over its degree-zero part.
 The scalar action is multiplication in the ambient semiring. -/
 def gradeSubmodule (i : ι) : Submodule (𝒜 0) A where
   carrier := 𝒜 i

@@ -8,20 +8,24 @@ module
 public import Mathlib.RingTheory.AdjoinRoot
 public import TauCeti.RingTheory.Hilbert90.TameLevel
 import TauCeti.RingTheory.AdjoinRoot.Automorphism
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
-# Tameness of the coefficient action on `AdjoinRoot`
+# Tameness of the coefficient action on {name}`AdjoinRoot`
 
-Let a group `G` act on a field `L` by ring automorphisms, and let `f : L[X]` be fixed by `σ : G`.
-Then `σ` acts on `AdjoinRoot f` through the coefficients. When `σ` has finite order and this
-order is the order of the permutation of `L` by which `σ` acts, this action is tame at level `1`
-with exponent `orderOf σ` (`TauCeti.TameHilbert90.IsTameAtLevel`), so Hilbert's Theorem 90
-applies to it.
+Let a group $`G` act on a field $`L` by ring automorphisms, and let $`f : L[X]` be fixed by
+$`\sigma : G`. Then $`\sigma` acts on {name}`AdjoinRoot` $`f` through the coefficients. When
+$`\sigma` has finite order and this order is the order of the permutation of $`L` by which $`\sigma`
+acts, this action is tame at level $`1` with exponent $`\operatorname{orderOf}(\sigma)`
+({name}`TauCeti.TameHilbert90.IsTameAtLevel`), so Hilbert's Theorem 90 applies to it.
 
 ## Main results
 
-* `TauCeti.TameHilbert90.isTameAtLevel_adjoinRootMap`: the action of `σ` on the coefficients of
-  `AdjoinRoot f` is tame at level `1` with exponent `orderOf σ`.
+* {forward}`TauCeti.TameHilbert90.isTameAtLevel_adjoinRootMap`: the action of $`\sigma` on the
+  coefficients of {name}`AdjoinRoot` $`f` is tame at level $`1` with exponent
+  $`\operatorname{orderOf}(\sigma)`.
 -/
 
 public section
@@ -32,9 +36,9 @@ namespace TauCeti.TameHilbert90
 
 variable {L G : Type*} [Field L] [Group G] [MulSemiringAction G L]
 
-/-- Let `σ : G` have finite order and act on a field `L` by a permutation of order `orderOf σ`, and
-let `f : L[X]` be fixed by `σ`. Then the action of `σ` on the coefficients of `AdjoinRoot f` is
-tame at level `1` with exponent `orderOf σ`. -/
+/-- Let $`\sigma : G` have finite order and act on a field {lean}`L` by a permutation of order
+{lean}`orderOf σ`, and let $`f : L[X]` be fixed by {lean}`σ`. Then the action of {lean}`σ` on the
+coefficients of {lean}`AdjoinRoot f` is tame at level $`1` with exponent {lean}`orderOf σ`. -/
 theorem isTameAtLevel_adjoinRootMap {σ : G} (hσfin : IsOfFinOrder σ)
     (hσ : orderOf (MulAction.toPermHom G L σ) = orderOf σ) {f : L[X]}
     (hf : f.map (MulSemiringAction.toRingHom G L σ) = f) :

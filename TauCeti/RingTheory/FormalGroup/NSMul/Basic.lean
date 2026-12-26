@@ -12,91 +12,99 @@ import Mathlib.RingTheory.PowerSeries.Trunc
 import TauCeti.RingTheory.FormalGroup.Basic
 import TauCeti.RingTheory.PowerSeries.OneAddXPow
 import TauCeti.RingTheory.PowerSeries.Substitution
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
-# Multiplication by `n` on a formal group law
+# Multiplication by $`n` on a formal group law
 
-Let `F(X, Y)` be a one-dimensional formal group law over a commutative ring `R`. Multiplication by
-`n` on `F` is the power series `[n]_F(T)` with `[0]_F(T) = 0` and `[n + 1]_F(T) = F([n]_F(T), T)`:
-it is `n` times the tautological point `T` in Mathlib's monoid `F.Point Unit` of power-series
-points of `F`.
+Let $`F(X, Y)` be a one-dimensional formal group law over a commutative ring $`R`. Multiplication by
+$`n` on $`F` is the power series $`[n]_F(T)` with $`[0]_F(T) = 0` and
+$`[n + 1]_F(T) = F([n]_F(T), T)`: it is $`n` times the tautological point $`T` in Mathlib's monoid
+{name}`FormalGroup.Point` of $`F` at {name}`Unit` of power-series points of $`F`.
 
-When `F` is commutative, `[n]_F` multiplies the invariant differential `ω = P(T) dT` by `n`, by
-the chain rule and the invariance of `ω` in both variables
-(`FormalGroup.subst_invariantDifferential_mul_pderiv` and
-`FormalGroup.subst_invariantDifferential_mul_pderiv_one`):
+When $`F` is commutative, $`[n]_F` multiplies the invariant differential $`\omega = P(T)\, dT` by
+$`n`, by the chain rule and the invariance of $`\omega` in both variables
+({name}`FormalGroup.subst_invariantDifferential_mul_pderiv` and
+{name}`FormalGroup.subst_invariantDifferential_mul_pderiv_one`):
 
-  `P([n]_F(T)) · [n]_F'(T) = n · P(T)`.
+  $`P([n]_F(T)) \cdot [n]_F'(T) = n \cdot P(T)`.
 
-Since `P` has constant coefficient `1`, `P([n]_F(T))` is a unit, so the derivative of `[n]_F` is
-divisible by `n`. Reading this coefficientwise, `n` divides the coefficient of `Tᵏ` in `[n]_F`
-for every `k` coprime to `n`. For a prime `p` this gives the shape of `[p]_F` that controls
-`p`-torsion in formal groups:
+Since $`P` has constant coefficient $`1`, $`P([n]_F(T))` is a unit, so the derivative of $`[n]_F` is
+divisible by $`n`. Reading this coefficientwise, $`n` divides the coefficient of $`T^k` in $`[n]_F`
+for every $`k` coprime to $`n`. For a prime $`p` this gives the shape of $`[p]_F` that controls
+$`p`-torsion in formal groups:
 
-  `[p]_F(T) = p T u(T) + Tᵖ h(T)` with `u(0) = 1`
+  $`[p]_F(T) = p T u(T) + T^p h(T)` with $`u(0) = 1`
 
-(Silverman IV.4.4 records the stronger `[p]_F(T) = p f(T) + g(Tᵖ)`). At a nonzero point `t` of a
-complete local domain, the first term can only cancel the second if `p` is divisible by
-`t ^ (p - 1)`; this is how `p`-torsion in the points of a formal group is bounded (Silverman
+(Silverman IV.4.4 records the stronger $`[p]_F(T) = p f(T) + g(T^p)`). At a nonzero point $`t` of a
+complete local domain, the first term can only cancel the second if $`p` is divisible by
+$`t^{p - 1}`; this is how $`p`-torsion in the points of a formal group is bounded (Silverman
 IV.6.1).
 
-The same identity, read in degree `p - 1`, determines the coefficient of `Tᵖ` in `[p]_F` modulo
-`p` when `p` is not a zero divisor. Write `P(T) = ∑ₙ pₙ Tⁿ`. The terms of `[p]_F` and of its
-derivative below degree `p` are multiples of `p`, so `P([p]_F(T)) ≡ 1` modulo `p` and `Tᵖ`, and
-the coefficient of `Tᵖ⁻¹` gives `p · [Tᵖ] [p]_F ≡ p · pₚ₋₁` modulo `p²`. Cancelling `p`, the
-coefficient of `Tᵖ` in `[p]_F` is `pₚ₋₁` modulo `p`. In characteristic `p` that coefficient
-decides whether the height is one, so for the reduction of a formal group law defined over a ring
-without `p`-torsion, such as the formal group of a Weierstrass curve, the height-one locus is read
-off the invariant differential.
+The same identity, read in degree $`p - 1`, determines the coefficient of $`T^p` in $`[p]_F` modulo
+$`p` when $`p` is not a zero divisor. Write $`P(T) = \sum_n p_n T^n`. The terms of $`[p]_F` and of
+its derivative below degree $`p` are multiples of $`p`, so $`P([p]_F(T)) \equiv 1` modulo $`p` and
+$`T^p`, and the coefficient of $`T^{p-1}` gives $`p \cdot [T^p] [p]_F \equiv p \cdot p_{p-1}` modulo
+$`p^2`. Cancelling $`p`, the coefficient of $`T^p` in $`[p]_F` is $`p_{p-1}` modulo $`p`. In
+characteristic $`p` that coefficient decides whether the height is one, so for the reduction of a
+formal group law defined over a ring without $`p`-torsion, such as the formal group of a Weierstrass
+curve, the height-one locus is read off the invariant differential.
 
 ## Main definitions
 
-* `FormalGroup.nsmulSeries`: the multiplication-by-`n` series `[n]_F(T)`.
-* `FormalGroup.nsmulHom`: multiplication by `n` as an endomorphism of a commutative formal group.
+* {forward}`FormalGroup.nsmulSeries`: the multiplication-by-$`n` series $`[n]_F(T)`.
+* {forward}`FormalGroup.nsmulHom`: multiplication by $`n` as an endomorphism of a commutative formal
+  group.
 
 ## Main results
 
-* `FormalGroup.nsmulSeries_succ`: `[n + 1]_F(T) = F([n]_F(T), T)`.
-* `FormalGroup.coeff_nsmulSeries_succ_of_eq_addInvX_add_X_pow_mul`: if `[n](T)` agrees
-  with the inverse below degree `k`, adding `T` retains the coefficient of their difference
-  in degree `k`.
-* `FormalGroup.nsmulSeries_add`: `[m + n]_F(T) = F([m]_F(T), [n]_F(T))`.
-* `FormalGroup.nsmulSeries_mul`: `[m n]_F(T) = [m]_F([n]_F(T))`.
-* `FormalGroup.subst_nsmulSeries`: `[n]_F(x) = n • x` for every power-series point `x` of `F`.
-* `FormalGroup.subst_toPowerSeries_nsmulSeries`: for commutative `F`, `[n]_F` is an endomorphism,
-  `[n]_F(F(X, Y)) = F([n]_F(X), [n]_F(Y))`.
-* `FormalGroup.nsmulSeries_𝔾ₐ` and `FormalGroup.nsmulSeries_𝔾ₘ`: `[n](T) = n T` on the additive
-  formal group law and `[n](T) = (1 + T) ^ n - 1` on the multiplicative one.
-* `FormalGroup.nsmulSeries_𝔾ₘ_eq_X_pow_of_charP`: in prime characteristic `p`, multiplication
-  by `p ^ n` on the multiplicative formal group is `T ^ (p ^ n)`.
-* `FormalGroup.nsmulSeries_𝔾ₐ_eq_zero`: `[n](T) = 0` on the additive formal group law when
-  `n = 0` in `R`.
-* `FormalGroup.subst_nsmulSeries_invariantDifferential_mul_derivative`:
-  `P([n]_F(T)) · [n]_F'(T) = n · P(T)`.
-* `FormalGroup.coeff_one_nsmulSeries`: `[n]_F(T) = n T + ⋯`.
-* `FormalGroup.natCast_eq_zero_of_nsmulSeries_eq_zero`: if `[n]_F = 0` then `n = 0` in `R`.
-* `FormalGroup.natCast_eq_zero_of_two_le_order_nsmulSeries`: if `[n]_F` has order at least two
-  then `n = 0` in `R`.
-* `FormalGroup.natCast_dvd_derivative_nsmulSeries`: `n` divides the derivative of `[n]_F`.
-* `FormalGroup.natCast_dvd_coeff_nsmulSeries`: `n` divides the coefficient of `Tᵏ` in `[n]_F`
-  for `k` coprime to `n`.
-* `FormalGroup.exists_nsmulSeries_eq_of_prime`: `[p]_F(T) = p T u(T) + Tᵖ h(T)` with `u(0) = 1`.
-* `FormalGroup.natCast_dvd_coeff_nsmulSeries_sub_coeff_invariantDifferential`: if `p` is not a zero
-  divisor, the coefficient of `Tᵖ` in `[p]_F` is congruent modulo `p` to the coefficient of `Tᵖ⁻¹`
-  in the invariant differential.
-* `FormalGroup.le_order_nsmulSeries_sub`: if two formal group laws agree below degree `M`, then
-  their multiplication-by-`m` series agree below degree `M`.
-* `TauCeti.FormalGroupHom.subst_nsmulSeries`: a homomorphism `f` from `F` to `G` commutes with
-  multiplication by `n`, `f([n]_F(T)) = [n]_G(f(T))`.
-* `TauCeti.FormalGroupHom.comp_nsmulHom`: the same identity for bundled homomorphisms between
-  commutative formal group laws, `f ∘ [n]_F = [n]_G ∘ f`.
-* `TauCeti.FormalGroupHom.coeff_nsmulSeries_mul_coeff_one_pow_of_le_order`: if `f = u T + ⋯` and
-  `[n]_F`, `[n]_G` both have order at least `q`, their coefficients `a`, `b` of `T ^ q` satisfy
-  `b u ^ q = u a`.
+* {forward}`FormalGroup.nsmulSeries_succ`: $`[n + 1]_F(T) = F([n]_F(T), T)`.
+* {forward}`FormalGroup.coeff_nsmulSeries_succ_of_eq_addInvX_add_X_pow_mul`: if $`[n](T)` agrees
+  with the inverse below degree $`k`, adding $`T` retains the coefficient of their difference
+  in degree $`k`.
+* {forward}`FormalGroup.nsmulSeries_add`: $`[m + n]_F(T) = F([m]_F(T), [n]_F(T))`.
+* {forward}`FormalGroup.nsmulSeries_mul`: $`[m n]_F(T) = [m]_F([n]_F(T))`.
+* {forward}`FormalGroup.subst_nsmulSeries`: $`[n]_F(x) = n \cdot x` for every power-series point
+  $`x` of $`F`.
+* {forward}`FormalGroup.subst_toPowerSeries_nsmulSeries`: for commutative $`F`, $`[n]_F` is an
+  endomorphism, $`[n]_F(F(X, Y)) = F([n]_F(X), [n]_F(Y))`.
+* {forward}`FormalGroup.nsmulSeries_𝔾ₐ` and {forward}`FormalGroup.nsmulSeries_𝔾ₘ`: $`[n](T) = n T`
+  on the additive formal group law and $`[n](T) = (1 + T)^n - 1` on the multiplicative one.
+* {forward}`FormalGroup.nsmulSeries_𝔾ₘ_eq_X_pow_of_charP`: in prime characteristic $`p`,
+  multiplication by $`p^n` on the multiplicative formal group is $`T^{p^n}`.
+* {forward}`FormalGroup.nsmulSeries_𝔾ₐ_eq_zero`: $`[n](T) = 0` on the additive formal group law when
+  $`n = 0` in $`R`.
+* {forward}`FormalGroup.subst_nsmulSeries_invariantDifferential_mul_derivative`:
+  $`P([n]_F(T)) \cdot [n]_F'(T) = n \cdot P(T)`.
+* {forward}`FormalGroup.coeff_one_nsmulSeries`: $`[n]_F(T) = n T + \cdots`.
+* {forward}`FormalGroup.natCast_eq_zero_of_nsmulSeries_eq_zero`: if $`[n]_F = 0` then $`n = 0` in
+  $`R`.
+* {forward}`FormalGroup.natCast_eq_zero_of_two_le_order_nsmulSeries`: if $`[n]_F` has order at least
+  two then $`n = 0` in $`R`.
+* {forward}`FormalGroup.natCast_dvd_derivative_nsmulSeries`: $`n` divides the derivative of
+  $`[n]_F`.
+* {forward}`FormalGroup.natCast_dvd_coeff_nsmulSeries`: $`n` divides the coefficient of $`T^k` in
+  $`[n]_F` for $`k` coprime to $`n`.
+* {forward}`FormalGroup.exists_nsmulSeries_eq_of_prime`: $`[p]_F(T) = p T u(T) + T^p h(T)` with
+  $`u(0) = 1`.
+* {forward}`FormalGroup.natCast_dvd_coeff_nsmulSeries_sub_coeff_invariantDifferential`: if $`p` is
+  not a zero divisor, the coefficient of $`T^p` in $`[p]_F` is congruent modulo $`p` to the
+  coefficient of $`T^{p-1}` in the invariant differential.
+* {forward}`FormalGroup.le_order_nsmulSeries_sub`: if two formal group laws agree below degree $`M`,
+  then their multiplication-by-$`m` series agree below degree $`M`.
+* {forward}`TauCeti.FormalGroupHom.subst_nsmulSeries`: a homomorphism $`f` from $`F` to $`G`
+  commutes with multiplication by $`n`, $`f([n]_F(T)) = [n]_G(f(T))`.
+* {forward}`TauCeti.FormalGroupHom.comp_nsmulHom`: the same identity for bundled homomorphisms
+  between commutative formal group laws, $`f \circ [n]_F = [n]_G \circ f`.
+* {forward}`TauCeti.FormalGroupHom.coeff_nsmulSeries_mul_coeff_one_pow_of_le_order`: if
+  $`f = u T + \cdots` and $`[n]_F`, $`[n]_G` both have order at least $`q`, their coefficients $`a`,
+  $`b` of $`T^q` satisfy $`b u^q = u a`.
 
 ## References
 
-* [J. Silverman, *The Arithmetic of Elliptic Curves*][silverman2009], IV.2, IV.4 and IV.6.
+* {cite "silverman2009"}[J. Silverman, _The Arithmetic of Elliptic Curves_], IV.2, IV.4 and IV.6.
 -/
 
 public section
@@ -107,8 +115,9 @@ namespace FormalGroup
 
 variable {R : Type*} [CommRing R] (F : FormalGroup R)
 
-/-- **Multiplication by `n`** on a formal group law `F`: the power series `[n]_F(T)`, which is `n`
-times the tautological point `T` in the monoid `F.Point Unit` of power-series points of `F`. -/
+/-- *Multiplication by {lean}`n`* on a formal group law {lean}`F`: the power series $`[n]_F(T)`,
+which is {lean}`n` times the tautological point $`T` in the monoid {lean}`F.Point Unit` of
+power-series points of {lean}`F`. -/
 noncomputable def nsmulSeries (n : ℕ) : PowerSeries R :=
   (n • F.tautologicalPoint).val
 
@@ -116,12 +125,12 @@ noncomputable def nsmulSeries (n : ℕ) : PowerSeries R :=
 theorem nsmulSeries_zero : F.nsmulSeries 0 = 0 := by
   rw [nsmulSeries, zero_nsmul, zero_apply]
 
-/-- `[n + 1]_F(T) = F([n]_F(T), T)`. -/
+/-- $`[n + 1]_F(T) = F([n]_F(T), T)`. -/
 theorem nsmulSeries_succ (n : ℕ) :
     F.nsmulSeries (n + 1) = subst ![F.nsmulSeries n, PowerSeries.X] F.toPowerSeries := by
   rw [nsmulSeries, nsmulSeries, succ_nsmul, add_apply, val_tautologicalPoint]
 
-/-- `[m + n]_F(T) = F([m]_F(T), [n]_F(T))`. -/
+/-- $`[m + n]_F(T) = F([m]_F(T), [n]_F(T))`. -/
 theorem nsmulSeries_add (m n : ℕ) :
     F.nsmulSeries (m + n) = subst ![F.nsmulSeries m, F.nsmulSeries n] F.toPowerSeries := by
   rw [nsmulSeries, add_nsmul, add_apply]
@@ -131,7 +140,7 @@ theorem nsmulSeries_add (m n : ℕ) :
 theorem nsmulSeries_one : F.nsmulSeries 1 = PowerSeries.X := by
   rw [nsmulSeries_succ, nsmulSeries_zero, F.zero_add PowerSeries.HasSubst.X']
 
-/-- `[n]_F(T)` has no constant term. -/
+/-- $`[n]_F(T)` has no constant term. -/
 @[simp]
 theorem constantCoeff_nsmulSeries (n : ℕ) :
     PowerSeries.constantCoeff (F.nsmulSeries n) = 0 := by
@@ -146,15 +155,16 @@ theorem constantCoeff_nsmulSeries (n : ℕ) :
     rw [nsmulSeries_succ]
     exact constantCoeff_subst_eq_zero (hasSubst_of_constantCoeff_zero ha) ha F.zero_constantCoeff
 
-/-- `[n]_F(T)` and `T` can be substituted into a bivariate power series. -/
+/-- $`[n]_F(T)` and $`T` can be substituted into a bivariate power series. -/
 theorem hasSubst_nsmulSeries_X (n : ℕ) : HasSubst ![F.nsmulSeries n, PowerSeries.X] :=
   hasSubst_of_constantCoeff_zero fun s ↦ by
     fin_cases s
     · exact F.constantCoeff_nsmulSeries n
     · exact PowerSeries.constantCoeff_X
 
-/-- If `[n]_F(T) = i(T) + Tᵏ s(T)` with `k ≠ 0`, then `[n + 1]_F` vanishes below degree
-`k` and has coefficient `s(0)` in degree `k`. No commutativity hypothesis on `F` is needed. -/
+/-- If $`[n]_F(T) = i(T) + T^k s(T)` with $`k \ne 0`, then $`[n + 1]_F` vanishes below degree
+{lean}`k` and has coefficient $`s(0)` in degree {lean}`k`. No commutativity hypothesis on {lean}`F`
+is needed. -/
 theorem coeff_nsmulSeries_succ_of_eq_addInvX_add_X_pow_mul {n k m : ℕ}
     {s : PowerSeries R} (h : F.nsmulSeries n = F.addInvX + PowerSeries.X ^ k * s)
     (hk : k ≠ 0) (hm : m ≤ k) :
@@ -164,8 +174,8 @@ theorem coeff_nsmulSeries_succ_of_eq_addInvX_add_X_pow_mul {n k m : ℕ}
     F.coeff_subst_add_X_pow_mul_X F.constantCoeff_addInvX s hk hm,
     F.subst_addInvX_X_eq_zero, map_zero, _root_.zero_add]
 
-/-- `[m n]_F(T) = [m]_F([n]_F(T))`: multiplication by `m n` is the composite of multiplication by
-`m` and by `n`. -/
+/-- $`[m n]_F(T) = [m]_F([n]_F(T))`: multiplication by {lean}`m * n` is the composite of
+multiplication by {lean}`m` and by {lean}`n`. -/
 theorem nsmulSeries_mul (m n : ℕ) :
     F.nsmulSeries (m * n) = PowerSeries.subst (F.nsmulSeries n) (F.nsmulSeries m) := by
   have hn : PowerSeries.HasSubst (F.nsmulSeries n) :=
@@ -184,7 +194,7 @@ theorem nsmulSeries_mul (m n : ℕ) :
     · rfl
     · exact (PowerSeries.subst_X hn).symm
 
-/-- Substituting a power-series point `x` of `F` into `[n]_F(T)` gives `n • x`. -/
+/-- Substituting a power-series point {lean}`x` of {lean}`F` into $`[n]_F(T)` gives $`n \cdot x`. -/
 theorem subst_nsmulSeries {σ : Type*} (x : F.Point σ) (n : ℕ) :
     PowerSeries.subst x.val (F.nsmulSeries n) = (n • x).val := by
   induction n with
@@ -199,8 +209,8 @@ theorem subst_nsmulSeries {σ : Type*} (x : F.Point σ) (n : ℕ) :
     · rfl
     · exact PowerSeries.subst_X x.prop
 
-/-- **Multiplication by `n` is an endomorphism** of a commutative formal group law `F`:
-`[n]_F(F(X, Y)) = F([n]_F(X), [n]_F(Y))`. -/
+/-- *Multiplication by {lean}`n` is an endomorphism* of a commutative formal group law {lean}`F`:
+$`[n]_F(F(X, Y)) = F([n]_F(X), [n]_F(Y))`. -/
 theorem subst_toPowerSeries_nsmulSeries [F.IsComm] (n : ℕ) :
     PowerSeries.subst F.toPowerSeries (F.nsmulSeries n) =
       subst (fun i ↦ (F.nsmulSeries n).toMvPowerSeries i) F.toPowerSeries := by
@@ -221,7 +231,7 @@ theorem subst_toPowerSeries_nsmulSeries [F.IsComm] (n : ℕ) :
   rw [PowerSeries.toMvPowerSeries_eq_subst, F.subst_nsmulSeries ⟨X s, PowerSeries.HasSubst.X s⟩]
   fin_cases s <;> rfl
 
-/-- Multiplication by `n` as an endomorphism of a commutative formal group law. -/
+/-- Multiplication by {lean}`n` as an endomorphism of a commutative formal group law. -/
 noncomputable def nsmulHom [F.IsComm] (n : ℕ) : TauCeti.FormalGroupHom F F where
   toPowerSeries := F.nsmulSeries n
   zero_constantCoeff := F.constantCoeff_nsmulSeries n
@@ -231,7 +241,7 @@ noncomputable def nsmulHom [F.IsComm] (n : ℕ) : TauCeti.FormalGroupHom F F whe
 theorem nsmulHom_toPowerSeries [F.IsComm] (n : ℕ) :
     (F.nsmulHom n).toPowerSeries = F.nsmulSeries n := (rfl)
 
-/-- Multiplication by `n` on the additive formal group law `X + Y` is `[n](T) = n T`. -/
+/-- Multiplication by {lean}`n` on the additive formal group law $`X + Y` is $`[n](T) = n T`. -/
 @[simp]
 theorem nsmulSeries_𝔾ₐ (n : ℕ) :
     (𝔾ₐ (R := R)).nsmulSeries n = (n : PowerSeries R) * PowerSeries.X := by
@@ -242,12 +252,13 @@ theorem nsmulSeries_𝔾ₐ (n : ℕ) :
     rw [nsmulSeries_succ, 𝔾ₐ_toPowerSeries, subst_add ha, subst_X ha, subst_X ha]
     simp [ih, add_mul]
 
-/-- Multiplication by `n` on the additive formal group law vanishes when `n = 0` in `R`. -/
+/-- Multiplication by {lean}`n` on the additive formal group law vanishes when $`n = 0` in
+{lean}`R`. -/
 theorem nsmulSeries_𝔾ₐ_eq_zero {n : ℕ} (hn : (n : R) = 0) : (𝔾ₐ (R := R)).nsmulSeries n = 0 := by
   rw [nsmulSeries_𝔾ₐ, ← map_natCast PowerSeries.C, hn, map_zero, zero_mul]
 
-/-- Multiplication by `n` on the multiplicative formal group law `X + Y + X Y` is
-`[n](T) = (1 + T) ^ n - 1`. -/
+/-- Multiplication by {lean}`n` on the multiplicative formal group law $`X + Y + X Y` is
+$`[n](T) = (1 + T)^n - 1`. -/
 @[simp]
 theorem nsmulSeries_𝔾ₘ (n : ℕ) :
     (𝔾ₘ (R := R)).nsmulSeries n = (1 + PowerSeries.X) ^ n - 1 := by
@@ -260,14 +271,14 @@ theorem nsmulSeries_𝔾ₘ (n : ℕ) :
     simp only [Matrix.cons_val_zero, Matrix.cons_val_one, Matrix.cons_val_fin_one, ih]
     ring
 
-/-- Over a commutative ring of prime characteristic `p`, multiplication by `p ^ n` on
-the multiplicative formal group law is `T ^ (p ^ n)`. -/
+/-- Over a commutative ring of prime characteristic {lean}`p`, multiplication by $`p^n` on
+the multiplicative formal group law is $`T^{p^n}`. -/
 theorem nsmulSeries_𝔾ₘ_eq_X_pow_of_charP (p : ℕ) [Fact p.Prime] [CharP R p] (n : ℕ) :
     (𝔾ₘ (R := R)).nsmulSeries (p ^ n) = PowerSeries.X ^ (p ^ n) := by
   rw [nsmulSeries_𝔾ₘ]
   exact PowerSeries.one_add_X_pow_sub_one_eq_X_pow p R n
 
-/-- The chain rule for `[n + 1]_F(T) = F([n]_F(T), T)`. -/
+/-- The chain rule for $`[n + 1]_F(T) = F([n]_F(T), T)`. -/
 private theorem derivative_nsmulSeries_succ (n : ℕ) :
     PowerSeries.derivative (F.nsmulSeries (n + 1)) =
       subst ![F.nsmulSeries n, PowerSeries.X] (pderiv 0 F.toPowerSeries) *
@@ -280,8 +291,9 @@ private theorem derivative_nsmulSeries_succ (n : ℕ) :
   rw [pderiv_subst ha, Fin.sum_univ_two]
   simp [PowerSeries.derivative, PowerSeries.X]
 
-/-- **Multiplication by `n` multiplies the invariant differential by `n`** (Silverman IV.4.3):
-`P([n]_F(T)) · [n]_F'(T) = n · P(T)` for a commutative formal group law `F`. -/
+/-- *Multiplication by {lean}`n` multiplies the invariant differential by {lean}`n`* (Silverman
+IV.4.3): $`P([n]_F(T)) \cdot [n]_F'(T) = n \cdot P(T)` for a commutative formal group law {lean}`F`.
+-/
 theorem subst_nsmulSeries_invariantDifferential_mul_derivative [F.IsComm] (n : ℕ) :
     PowerSeries.subst (F.nsmulSeries n) F.invariantDifferential *
         PowerSeries.derivative (F.nsmulSeries n) =
@@ -303,14 +315,14 @@ theorem subst_nsmulSeries_invariantDifferential_mul_derivative [F.IsComm] (n : �
     push_cast
     ring
 
-/-- `P([n]_F(T))` is a unit, its constant coefficient being `1`. -/
+/-- $`P([n]_F(T))` is a unit, its constant coefficient being $`1`. -/
 theorem isUnit_subst_nsmulSeries_invariantDifferential (n : ℕ) :
     IsUnit (PowerSeries.subst (F.nsmulSeries n) F.invariantDifferential) := by
   rw [PowerSeries.isUnit_iff_constantCoeff, PowerSeries.constantCoeff_eq,
     PowerSeries.constantCoeff_subst_of_constantCoeff_zero (F.constantCoeff_nsmulSeries n)]
   simp
 
-/-- **`[n]_F(T)` has linear coefficient `n`**: `[n]_F(T) = n T + ⋯`. -/
+/-- *$`[n]_F(T)` has linear coefficient {lean}`n`*: $`[n]_F(T) = n T + \cdots`. -/
 @[simp]
 theorem coeff_one_nsmulSeries (n : ℕ) :
     PowerSeries.coeff 1 (F.nsmulSeries n) = n := by
@@ -335,26 +347,28 @@ theorem coeff_one_nsmulSeries (n : ℕ) :
       PowerSeries.coeff_derivative, ih] at h
     simpa [F.lin_coeff_X, F.lin_coeff_Y] using h
 
-/-- If `[n]_F = 0` then `n = 0` in `R`, as `n` is the linear coefficient of `[n]_F`. -/
+/-- If $`[n]_F = 0` then $`n = 0` in {lean}`R`, as {lean}`n` is the linear coefficient of $`[n]_F`.
+-/
 theorem natCast_eq_zero_of_nsmulSeries_eq_zero {n : ℕ} (h : F.nsmulSeries n = 0) : (n : R) = 0 := by
   simpa [h] using (F.coeff_one_nsmulSeries n).symm
 
-/-- If `[n]_F` has order at least two then `n = 0` in `R`, as `n` is the linear coefficient of
-`[n]_F`. -/
+/-- If $`[n]_F` has order at least two then $`n = 0` in {lean}`R`, as {lean}`n` is the linear
+coefficient of $`[n]_F`. -/
 theorem natCast_eq_zero_of_two_le_order_nsmulSeries {n : ℕ}
     (h : 2 ≤ (F.nsmulSeries n).order) : (n : R) = 0 := by
   rw [← F.coeff_one_nsmulSeries n]
   exact PowerSeries.coeff_of_lt_order 1 ((Nat.cast_lt.mpr one_lt_two).trans_le h)
 
-/-- **The derivative of `[n]_F` is divisible by `n`**, for a commutative formal group law `F`. -/
+/-- *The derivative of $`[n]_F` is divisible by {lean}`n`*, for a commutative formal group law
+{lean}`F`. -/
 theorem natCast_dvd_derivative_nsmulSeries [F.IsComm] (n : ℕ) :
     (n : PowerSeries R) ∣ PowerSeries.derivative (F.nsmulSeries n) := by
   rw [← (F.isUnit_subst_nsmulSeries_invariantDifferential n).dvd_mul_left,
     F.subst_nsmulSeries_invariantDifferential_mul_derivative]
   exact dvd_mul_right _ _
 
-/-- **`n` divides the coefficients of `[n]_F` in degrees coprime to `n`**, for a commutative
-formal group law `F`. -/
+/-- *{lean}`n` divides the coefficients of $`[n]_F` in degrees coprime to {lean}`n`*, for a
+commutative formal group law {lean}`F`. -/
 theorem natCast_dvd_coeff_nsmulSeries [F.IsComm] {n k : ℕ} (hk : k.Coprime n) :
     (n : R) ∣ PowerSeries.coeff k (F.nsmulSeries n) := by
   rcases k with _ | k
@@ -369,9 +383,9 @@ theorem natCast_dvd_coeff_nsmulSeries [F.IsComm] {n k : ℕ} (hk : k.Coprime n) 
   push_cast
   ring
 
-/-- **The shape of multiplication by a prime** (compare Silverman IV.4.4): for a commutative formal
-group law `F` and a prime `p`, `[p]_F(T) = p T u(T) + Tᵖ h(T)` for power series `u` and `h` with
-`u(0) = 1`. -/
+/-- *The shape of multiplication by a prime* (compare Silverman IV.4.4): for a commutative formal
+group law {lean}`F` and a prime {lean}`p`, $`[p]_F(T) = p T u(T) + T^p h(T)` for power series $`u`
+and $`h` with $`u(0) = 1`. -/
 theorem exists_nsmulSeries_eq_of_prime [F.IsComm] {p : ℕ} (hp : p.Prime) :
     ∃ u h : PowerSeries R, PowerSeries.constantCoeff u = 1 ∧
       F.nsmulSeries p = (p : PowerSeries R) * PowerSeries.X * u + PowerSeries.X ^ p * h := by
@@ -398,9 +412,10 @@ theorem exists_nsmulSeries_eq_of_prime [F.IsComm] {p : ℕ} (hp : p.Prime) :
   · simp [hj.ne', hjp, hc (j + 1) (by omega) hjp]
   · simp [hj.ne', hjp.not_gt]
 
-/-- **The coefficient of `Tᵖ` in `[p]_F` modulo `p`**: for a commutative formal group law `F` over
-a ring in which the prime `p` is not a zero divisor, the coefficient of `Tᵖ` in `[p]_F(T)` is
-congruent modulo `p` to the coefficient of `Tᵖ⁻¹` in the invariant differential `P(T) dT`. -/
+/-- *The coefficient of $`T^p` in $`[p]_F` modulo {lean}`p`*: for a commutative formal group law
+{lean}`F` over a ring in which the prime {lean}`p` is not a zero divisor, the coefficient of $`T^p`
+in $`[p]_F(T)` is congruent modulo {lean}`p` to the coefficient of $`T^{p-1}` in the invariant
+differential $`P(T)\, dT`. -/
 theorem natCast_dvd_coeff_nsmulSeries_sub_coeff_invariantDifferential [F.IsComm] {p : ℕ}
     (hp : p.Prime) (hpR : IsLeftRegular (p : R)) :
     (p : R) ∣ PowerSeries.coeff p (F.nsmulSeries p) -
@@ -461,8 +476,8 @@ namespace FormalGroup
 
 variable {R : Type*} [CommRing R]
 
-/-- If two formal group laws `F` and `G` agree below degree `M`, then their multiplication-by-`m`
-series `[m]_F` and `[m]_G` agree below degree `M`. -/
+/-- If two formal group laws {lean}`F` and {lean}`G` agree below degree {lean}`M`, then their
+multiplication-by-{lean}`m` series $`[m]_F` and $`[m]_G` agree below degree {lean}`M`. -/
 theorem le_order_nsmulSeries_sub {F G : FormalGroup R} {M : ℕ}
     (hFG : (M : ℕ∞) ≤ (F.toPowerSeries - G.toPowerSeries).order) (m : ℕ) :
     (M : ℕ∞) ≤ (F.nsmulSeries m - G.nsmulSeries m).order := by
@@ -483,8 +498,9 @@ namespace TauCeti.FormalGroupHom
 
 variable {R : Type*} [CommRing R] {F G : FormalGroup R}
 
-/-- **Homomorphisms commute with multiplication by `n`**: if `f` is a homomorphism of formal group
-laws from `F` to `G`, then `f([n]_F(T)) = [n]_G(f(T))`. Neither law needs to be commutative. -/
+/-- *Homomorphisms commute with multiplication by {lean}`n`*: if {lean}`f` is a homomorphism of
+formal group laws from {lean}`F` to {lean}`G`, then $`f([n]_F(T)) = [n]_G(f(T))`. Neither law needs
+to be commutative. -/
 theorem subst_nsmulSeries (f : FormalGroupHom F G) (n : ℕ) :
     PowerSeries.subst (F.nsmulSeries n) f.toPowerSeries =
       PowerSeries.subst f.toPowerSeries (G.nsmulSeries n) := by
@@ -497,17 +513,17 @@ theorem subst_nsmulSeries (f : FormalGroupHom F G) (n : ℕ) :
       PowerSeries.X_subst]
   rw [← hF, ← hG, ← applyPoint_val, ← toAddMonoidHom_apply, map_nsmul, toAddMonoidHom_apply]
 
-/-- **Bundled homomorphisms commute with multiplication by `n`**: for a homomorphism `f` between
-commutative formal group laws, `f ∘ [n]_F = [n]_G ∘ f` as homomorphisms. -/
+/-- *Bundled homomorphisms commute with multiplication by {lean}`n`*: for a homomorphism {lean}`f`
+between commutative formal group laws, $`f \circ [n]_F = [n]_G \circ f` as homomorphisms. -/
 theorem comp_nsmulHom [F.IsComm] [G.IsComm] (f : FormalGroupHom F G) (n : ℕ) :
     f.comp (F.nsmulHom n) = (G.nsmulHom n).comp f := by
   ext : 1
   simpa only [comp_toPowerSeries, FormalGroup.nsmulHom_toPowerSeries] using f.subst_nsmulSeries n
 
-/-- **A homomorphism relates the leading coefficients of multiplication by `n`.** If `f` is a
-homomorphism of formal group laws from `F` to `G` with linear coefficient `u`, and `[n]_F` and
-`[n]_G` both have order at least `q`, then their coefficients `a` and `b` of `T ^ q` satisfy
-`b u ^ q = u a`. -/
+/-- *A homomorphism relates the leading coefficients of multiplication by {lean}`n`.* If {lean}`f`
+is a homomorphism of formal group laws from {lean}`F` to {lean}`G` with linear coefficient $`u`, and
+$`[n]_F` and $`[n]_G` both have order at least {lean}`q`, then their coefficients $`a` and $`b` of
+$`T^q` satisfy $`b u^q = u a`. -/
 theorem coeff_nsmulSeries_mul_coeff_one_pow_of_le_order (f : FormalGroupHom F G) (n : ℕ) {q : ℕ}
     (hF : q ≤ (F.nsmulSeries n).order) (hG : q ≤ (G.nsmulSeries n).order) :
     PowerSeries.coeff q (G.nsmulSeries n) * PowerSeries.coeff 1 f.toPowerSeries ^ q =

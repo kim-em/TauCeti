@@ -11,25 +11,28 @@ public import TauCeti.RingTheory.FormalGroup.TopNilpotentPoint.Topology
 public import Mathlib.Topology.Algebra.Module.Equiv.Basic
 import Mathlib.Algebra.Module.MinimalAxioms
 
+set_option doc.verso true
+
 /-!
 # Evaluated points of a formal module
 
-For a formal `A`-module `ρ` on a law `F`, evaluating the scalar series `[a]` makes the
+For a formal $`A`-module $`\rho` on a law $`F`, evaluating the scalar series $`[a]` makes the
 topologically nilpotent points over a complete Hausdorff linearly topologized coefficient
-algebra `S` into an `A`-module. Use `letI := ρ.isComm` and
-`letI := ρ.topNilpotentPointModule S` to work with this action on the native point group.
+algebra $`S` into an $`A`-module. Use {tactic}`letI := ρ.isComm` and
+{tactic}`letI := ρ.topNilpotentPointModule S` to work with this action on the native point group.
 
-The submodule `ρ.idealPointSubmodule I` consists of the points with coordinate in `I`.
-In particular, if all elements of `I` are topologically nilpotent, its coordinates range
-over precisely `I`. Formal-module homomorphisms and continuous coefficient algebra maps
-sending the source ideal into the target ideal induce continuous linear maps on ideal points.
-A formal-group isomorphism intertwining the scalar actions induces a continuous linear
-equivalence. For a change of coordinate `e`, use
-`ρ.idealPointContinuousLinearEquiv e (ρ.comp_act_conj e) I` with the transported action.
+The submodule {forward}`FormalModule.idealPointSubmodule` applied to ρ and I consists of the points
+with coordinate in $`I`. In particular, if all elements of $`I` are topologically nilpotent, its
+coordinates range over precisely $`I`. Formal-module homomorphisms and continuous coefficient
+algebra maps sending the source ideal into the target ideal induce continuous linear maps on ideal
+points. A formal-group isomorphism intertwining the scalar actions induces a continuous linear
+equivalence. For a change of coordinate $`e`, use
+{forward}`FormalModule.idealPointContinuousLinearEquiv` applied to ρ, e,
+{forward}`FormalModule.comp_act_conj` of ρ and e, and I with the transported action.
 
 ## References
 
-* J. Lubin and J. Tate, *Formal complex multiplication in local fields*, §1, (12)–(13).
+* J. Lubin and J. Tate, _Formal complex multiplication in local fields_, §1, (12)–(13).
 -/
 
 public section
@@ -57,7 +60,7 @@ theorem toTopNilpotentPointHom_act_add (a b : A) (x : F.TopNilpotentPoint S) :
     (PowerSeries.hasEval x.hasEval) F.toPowerSeries
 
 variable (S) in
-/-- The module structure on convergent points, with `a • x = [a](x)`. -/
+/-- The module structure on convergent points, with $`a \cdot x = [a](x)`. -/
 @[instance_reducible]
 def topNilpotentPointModule :
     letI := ρ.isComm
@@ -78,7 +81,7 @@ theorem smul_topNilpotentPoint (a : A) (x : F.TopNilpotentPoint S) :
     letI := ρ.topNilpotentPointModule S
     a • x = (ρ.act a).toTopNilpotentPointHom S x := (rfl)
 
-/-- The submodule of convergent points whose coordinates belong to `I`. -/
+/-- The submodule of convergent points whose coordinates belong to {lean}`I`. -/
 def idealPointSubmodule (I : Ideal S) :
     letI := ρ.isComm
     letI := ρ.topNilpotentPointModule S
@@ -97,8 +100,8 @@ theorem idealPointSubmodule_toAddSubgroup (I : Ideal S) :
     letI := ρ.isComm
     (ρ.idealPointSubmodule I).toAddSubgroup = F.idealPointSubgroup I := (rfl)
 
-/-- For any ideal `I`, a topologically nilpotent point lies in the ideal point submodule
-exactly when its coordinate belongs to `I`. -/
+/-- For any ideal {lean}`I`, a topologically nilpotent point lies in the ideal point submodule
+exactly when its coordinate belongs to {lean}`I`. -/
 @[simp]
 theorem mem_idealPointSubmodule (I : Ideal S) (x : F.TopNilpotentPoint S) :
     x ∈ ρ.idealPointSubmodule I ↔ x.val ∈ I := by
@@ -220,7 +223,7 @@ theorem mapTopNilpotentPoint_comp (ψ : T →A[R] U) (φ : S →A[R] T) :
   intro x
   simp [TopNilpotentPoint.map_comp]
 
-/-- A continuous algebra map carrying `I` into `J` induces a continuous linear map
+/-- A continuous algebra map carrying {lean}`I` into {lean}`J` induces a continuous linear map
 between the corresponding point modules. -/
 def mapIdealPoint {I : Ideal S} {J : Ideal T} (φ : S →A[R] T) (hφ : Set.MapsTo φ I J) :
     ρ.idealPointSubmodule I →L[A] ρ.idealPointSubmodule J :=

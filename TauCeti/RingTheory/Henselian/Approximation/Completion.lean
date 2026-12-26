@@ -13,25 +13,27 @@ public import Mathlib.Topology.Algebra.UniformRing
 import Mathlib.Algebra.Ring.GeomSum
 import Mathlib.Topology.UniformSpace.DiscreteUniformity
 
+set_option doc.verso true
+
 /-!
-# Completion for the filtration `tⁿ I`
+# Completion for the filtration $`t^n I`
 
-For a commutative ring `R`, an element `t` and an ideal `I`, the `(t, I)`-adic
-completion is the ring of compatible residues in `R / tⁿ I`, with discrete residue
-rings. It is a complete Hausdorff topological ring, and the canonical map from `R`
-has dense image. Its kernel is the intersection of the ideals `tⁿ I`, left-regularity of `t`
-passes to `completion t I`, and the first filtration kernel lies in the Jacobson radical.
+For a commutative ring $`R`, an element $`t` and an ideal $`I`, the $`(t, I)`-adic completion is the
+ring of compatible residues in $`R / t^n I`, with discrete residue rings. It is a complete Hausdorff
+topological ring, and the canonical map from $`R` has dense image. Its kernel is the intersection of
+the ideals $`t^n I`, left-regularity of $`t` passes to $`\operatorname{completion}(t, I)`, and the
+first filtration kernel lies in the Jacobson radical.
 
-This filtration must not be replaced by powers of `tI`: when `t = 1`, its completion
-is `R / I`, not the `I`-adic completion. No regularity, noetherianity or henselianity
+This filtration must not be replaced by powers of $`tI`: when $`t = 1`, its completion
+is $`R / I`, not the $`I`-adic completion. No regularity, noetherianity or henselianity
 hypothesis is needed for these constructions.
 
-The topology uses Mathlib's `RingSubgroupsBasis`, following `Ideal.adic_basis`
+The topology uses Mathlib's {name}`RingSubgroupsBasis`, following {name}`Ideal.adic_basis`
 by Patrick Massot. The inverse limit uses the existing quotient, product and subring APIs.
 
 ## References
 
-* O. Gabber and L. Ramero, *Almost ring theory*, §5.4, Definitions 5.4.10–5.4.11.
+* O. Gabber and L. Ramero, _Almost ring theory_, §5.4, Definitions 5.4.10–5.4.11.
 -/
 
 public section
@@ -42,16 +44,16 @@ namespace TauCeti.HenselianApproximation
 
 variable {R : Type*} [CommRing R]
 
-/-- The `n`-th ideal in the `(t, I)`-adic filtration. -/
+/-- The {lean}`n`-th ideal in the $`(t, I)`-adic filtration. -/
 def filtrationIdeal (t : R) (I : Ideal R) (n : ℕ) : Ideal R :=
   ((Ideal.span {t}).stableFiltration I).N n
 
-/-- The filtration uses a power of the parameter ideal, multiplied by `I` only once. -/
+/-- The filtration uses a power of the parameter ideal, multiplied by {lean}`I` only once. -/
 theorem filtrationIdeal_def (t : R) (I : Ideal R) (n : ℕ) :
     filtrationIdeal t I n = Ideal.span {t} ^ n * I := by
   simp only [filtrationIdeal, Ideal.stableFiltration_N, Ideal.smul_eq_mul]
 
-/-- The ideals `tⁿ I` decrease with `n`. -/
+/-- The ideals $`t^n I` decrease with $`n`. -/
 theorem filtrationIdeal_antitone (t : R) (I : Ideal R) : Antitone (filtrationIdeal t I) :=
   ((Ideal.span {t}).stableFiltration I).antitone
 
@@ -67,25 +69,25 @@ theorem filtrationIdeal_one (I : Ideal R) (n : ℕ) : filtrationIdeal (1 : R) I 
 theorem filtrationIdeal_bot (t : R) (n : ℕ) : filtrationIdeal t (⊥ : Ideal R) n = ⊥ := by
   simp [filtrationIdeal_def]
 
-/-- The `(t, I)`-adic filtration is monotone in the ideal `I`. -/
+/-- The $`(t, I)`-adic filtration is monotone in the ideal {lean}`I`. -/
 theorem filtrationIdeal_mono_right (t : R) {I J : Ideal R} (h : I ≤ J) (n : ℕ) :
     filtrationIdeal t I n ≤ filtrationIdeal t J n := by
   rw [filtrationIdeal_def, filtrationIdeal_def]
   exact Ideal.mul_mono_right h
 
-/-- Shifting the filtration index by `m` multiplies by `(t ^ m)`. -/
+/-- Shifting the filtration index by {lean}`m` multiplies by $`(t^m)`. -/
 theorem filtrationIdeal_add (t : R) (I : Ideal R) (m n : ℕ) :
     filtrationIdeal t I (m + n) = Ideal.span {t ^ m} * filtrationIdeal t I n := by
   rw [filtrationIdeal_def, filtrationIdeal_def, pow_add, mul_assoc, Ideal.span_singleton_pow]
 
-/-- An element lies in `filtrationIdeal t I (m + n)` if and only if it is `t ^ m` times an element
-of `filtrationIdeal t I n`. -/
+/-- An element lies in {lean}`filtrationIdeal t I (m + n)` if and only if it is $`t^m` times an
+element of {lean}`filtrationIdeal t I n`. -/
 theorem mem_filtrationIdeal_add_iff {t : R} {I : Ideal R} {m n : ℕ} {x : R} :
     x ∈ filtrationIdeal t I (m + n) ↔ ∃ y ∈ filtrationIdeal t I n, t ^ m * y = x := by
   rw [filtrationIdeal_add, Ideal.mem_span_singleton_mul]
 
-/-- Multiplying two `(t, -)`-filtration ideals adds the exponents of `t` and multiplies the base
-ideals. -/
+/-- Multiplying two $`(t, -)`-filtration ideals adds the exponents of {lean}`t` and multiplies the
+base ideals. -/
 theorem filtrationIdeal_mul_filtrationIdeal (t : R) (I J : Ideal R) (m n : ℕ) :
     filtrationIdeal t I m * filtrationIdeal t J n = filtrationIdeal t (I * J) (m + n) := by
   simp only [filtrationIdeal_def, pow_add]
@@ -98,24 +100,26 @@ theorem filtrationIdeal_mul_filtrationIdeal (t : R) (I J : Ideal R) (m n : ℕ) 
     _ = Ideal.span {t} ^ m * Ideal.span {t} ^ n * (I * J) := by
       simp only [mul_assoc]
 
-/-- Squaring `filtrationIdeal t I m` squares `I` and doubles the exponent of `t`. -/
+/-- Squaring {lean}`filtrationIdeal t I m` squares {lean}`I` and doubles the exponent of {lean}`t`.
+-/
 theorem filtrationIdeal_sq (t : R) (I : Ideal R) (m : ℕ) :
     filtrationIdeal t I m ^ 2 = filtrationIdeal t (I ^ 2) (2 * m) := by
   rw [sq, filtrationIdeal_mul_filtrationIdeal, ← sq, two_mul]
 
-/-- Squaring `filtrationIdeal t I m` lands inside `filtrationIdeal t I (2 * m)`. -/
+/-- Squaring $`\operatorname{filtrationIdeal}(t, I, m)` lands inside
+$`\operatorname{filtrationIdeal}(t, I, 2 m)`. -/
 theorem filtrationIdeal_sq_le (t : R) (I : Ideal R) (m : ℕ) :
     filtrationIdeal t I m ^ 2 ≤ filtrationIdeal t I (2 * m) := by
   rw [filtrationIdeal_sq]
   exact filtrationIdeal_mono_right t (Ideal.pow_le_self (by decide)) (2 * m)
 
-/-- Powers of `(t) * I` match diagonal terms of the `(t, I ^ n)`-filtration. -/
+/-- Powers of $`(t) \cdot I` match diagonal terms of the $`(t, I^n)`-filtration. -/
 theorem pow_span_singleton_mul (t : R) (I : Ideal R) (n : ℕ) :
     (Ideal.span {t} * I) ^ n = filtrationIdeal t (I ^ n) n := by
   rw [filtrationIdeal_def, mul_pow]
 
-/-- When both the ideal exponent `m` and the filtration level `n` are at least `k`,
-`filtrationIdeal t (I ^ m) n` is contained in `((t) * I) ^ k`. -/
+/-- When both the ideal exponent {lean}`m` and the filtration level {lean}`n` are at least
+{lean}`k`, {lean}`filtrationIdeal t (I ^ m) n` is contained in $`((t) \cdot I)^k`. -/
 theorem filtrationIdeal_pow_le_pow_span_singleton_mul (t : R) (I : Ideal R)
     {k m n : ℕ} (hkm : k ≤ m) (hkn : k ≤ n) :
     filtrationIdeal t (I ^ m) n ≤ (Ideal.span {t} * I) ^ k := by
@@ -134,17 +138,17 @@ private theorem filtrationBasis (t : R) (I : Ideal R) :
   leftMul a n := ⟨n, fun _ hb ↦ (filtrationIdeal t I n).mul_mem_left a hb⟩
   rightMul a n := ⟨n, fun _ hb ↦ (filtrationIdeal t I n).mul_mem_right a hb⟩
 
-/-- The ring topology whose neighbourhoods of zero have basis `tⁿ I`. -/
+/-- The ring topology whose neighbourhoods of zero have basis $`t^n I`. -/
 @[instance_reducible]
 def ringTopology (t : R) (I : Ideal R) : TopologicalSpace R :=
   (filtrationBasis t I).topology
 
-/-- The `(t, I)`-adic topology is compatible with the ring operations. -/
+/-- The $`(t, I)`-adic topology is compatible with the ring operations. -/
 theorem ringTopology_isTopologicalRing (t : R) (I : Ideal R) :
     @IsTopologicalRing R (ringTopology t I) _ :=
   (filtrationBasis t I).toRingFilterBasis.isTopologicalRing
 
-/-- Neighbourhoods are the supersets of the congruence classes modulo `tⁿ I`. -/
+/-- Neighbourhoods are the supersets of the congruence classes modulo $`t^n I`. -/
 theorem hasBasis_nhds_ringTopology (t : R) (I : Ideal R) (a : R) :
     (@nhds R (ringTopology t I) a).HasBasis (fun _ : ℕ ↦ True)
       (fun n ↦ {b | b - a ∈ filtrationIdeal t I n}) :=
@@ -178,7 +182,7 @@ instance (t : R) (I : Ideal R) (n : ℕ) : UniformSpace (Residue t I n) := ⊥
 instance (t : R) (I : Ideal R) (n : ℕ) : DiscreteUniformity (Residue t I n) :=
   ⟨rfl⟩
 
-/-- Reduction to the `n`-th residue ring. -/
+/-- Reduction to the {lean}`n`-th residue ring. -/
 def residueMap (t : R) (I : Ideal R) (n : ℕ) : R →+* Residue t I n :=
   Ideal.Quotient.mk _
 
@@ -186,7 +190,7 @@ def residueMap (t : R) (I : Ideal R) (n : ℕ) : R →+* Residue t I n :=
 theorem residueMap_apply (t : R) (I : Ideal R) (n : ℕ) (a : R) :
     residueMap t I n a = Ideal.Quotient.mk (filtrationIdeal t I n) a := by rfl
 
-/-- Reduction identifies two elements exactly when their difference lies in `tⁿ I`. -/
+/-- Reduction identifies two elements exactly when their difference lies in $`t^n I`. -/
 @[simp]
 theorem residueMap_eq_iff (t : R) (I : Ideal R) (n : ℕ) (a b : R) :
     residueMap t I n a = residueMap t I n b ↔ a - b ∈ filtrationIdeal t I n :=
@@ -235,7 +239,7 @@ theorem mem_completionSubring (t : R) (I : Ideal R) (x : ∀ n, Residue t I n) :
     x ∈ completionSubring t I ↔
       ∀ (m n : ℕ) (h : m ≤ n), transition t I h (x n) = x m := Iff.rfl
 
-/-- The `(t, I)`-adic completion, with its inverse-limit uniformity. -/
+/-- The $`(t, I)`-adic completion, with its inverse-limit uniformity. -/
 abbrev completion (t : R) (I : Ideal R) := ↥(completionSubring t I)
 
 /-- Evaluation at a residue coordinate of the completion. -/
@@ -298,7 +302,7 @@ theorem eval_surjective (t : R) (I : Ideal R) (n : ℕ) :
   obtain ⟨a, rfl⟩ := residueMap_surjective t I n x
   exact ⟨completionMap t I a, eval_completionMap t I n a⟩
 
-/-- The kernel of the canonical map is the intersection of the filtration ideals `tⁿ I`. -/
+/-- The kernel of the canonical map is the intersection of the filtration ideals $`t^n I`. -/
 theorem ker_completionMap (t : R) (I : Ideal R) :
     RingHom.ker (completionMap t I) = ⨅ n, filtrationIdeal t I n := by
   rw [← RingHom.ker_comp_of_injective (completionMap t I)
@@ -347,7 +351,7 @@ theorem hasBasis_nhds_completion (t : R) (I : Ideal R) (x : completion t I) :
       ((continuous_eval t I n).continuousAt
         (x := x) (U := {eval t I n x}) (by simp)) hn
 
-/-- The original ring is dense in its `(t, I)`-adic completion, even if it is not separated. -/
+/-- The original ring is dense in its $`(t, I)`-adic completion, even if it is not separated. -/
 theorem denseRange_completionMap (t : R) (I : Ideal R) : DenseRange (completionMap t I) := by
   intro x
   rw [mem_closure_iff_nhds]
@@ -356,7 +360,7 @@ theorem denseRange_completionMap (t : R) (I : Ideal R) : DenseRange (completionM
   obtain ⟨a, ha⟩ := residueMap_surjective t I n (eval t I n x)
   exact ⟨completionMap t I a, hn ha, ⟨a, rfl⟩⟩
 
-/-- The canonical map induces exactly the `(t, I)`-adic topology on the original ring.
+/-- The canonical map induces exactly the $`(t, I)`-adic topology on the original ring.
 It need not be injective. Together with completeness and density, this identifies the
 compatible-residue ring as its separated completion. -/
 theorem isInducing_completionMap (t : R) (I : Ideal R) :
@@ -369,7 +373,7 @@ theorem isInducing_completionMap (t : R) (I : Ideal R) :
   ext n b
   simp only [Set.mem_ofPred_eq, Set.mem_preimage, eval_completionMap, residueMap_eq_iff]
 
-/-- Completion is continuous for the `(t, I)`-adic topology. -/
+/-- Completion is continuous for the $`(t, I)`-adic topology. -/
 @[fun_prop]
 theorem continuous_completionMap (t : R) (I : Ideal R) :
     Continuous[ringTopology t I, _] (completionMap t I) := by
@@ -389,26 +393,28 @@ private theorem eval_injective_of_constant (t : R) (I : Ideal R)
   rw [heq, heq, transition_eval, transition_eval]
   exact hxy
 
-/-- With unit parameter `1`, the completion is the quotient `R / I`, not the `I`-adic
+/-- With unit parameter $`1`, the completion is the quotient $`R / I`, not the {lean}`I`-adic
 completion. The comparison is given by the zeroth residue coordinate. -/
 noncomputable def completionOneEquiv (I : Ideal R) : completion (1 : R) I ≃+* R ⧸ I :=
   (RingEquiv.ofBijective (eval 1 I 0)
     ⟨eval_injective_of_constant 1 I (filtrationIdeal_one I), eval_surjective 1 I 0⟩).trans
       (Ideal.quotEquivOfEq (filtrationIdeal_zero 1 I))
 
-/-- The unit-parameter comparison is the zeroth coordinate, with its ideal identified with `I`. -/
+/-- The unit-parameter comparison is the zeroth coordinate, with its ideal identified with
+{lean}`I`. -/
 theorem completionOneEquiv_apply (I : Ideal R) (x : completion (1 : R) I) :
     completionOneEquiv I x =
       Ideal.quotEquivOfEq (filtrationIdeal_zero 1 I) (eval 1 I 0 x) := by rfl
 
-/-- The unit-parameter comparison sends the canonical image of `a` to its class modulo `I`. -/
+/-- The unit-parameter comparison sends the canonical image of {lean}`a` to its class modulo
+{lean}`I`. -/
 @[simp]
 theorem completionOneEquiv_completionMap (I : Ideal R) (a : R) :
     completionOneEquiv I (completionMap 1 I a) = Ideal.Quotient.mk I a := by
   rw [completionOneEquiv_apply, eval_completionMap, residueMap_apply,
     Ideal.quotEquivOfEq_mk]
 
-/-- The completion for unit parameter is discrete, as is the quotient `R / I`. -/
+/-- The completion for unit parameter is discrete, as is the quotient $`R / I`. -/
 instance completionOne_discrete (I : Ideal R) : DiscreteTopology (completion (1 : R) I) :=
   discreteTopology_iff_singleton_mem_nhds.mpr fun x ↦
     (hasBasis_nhds_completion 1 I x).mem_iff.mpr ⟨0, trivial, fun _ hy ↦
@@ -427,7 +433,8 @@ theorem completionMap_bot_bijective (t : R) :
     obtain ⟨a, ha⟩ := residueMap_surjective t ⊥ 0 (eval t ⊥ 0 x)
     exact ⟨a, he ha⟩
 
-/-- If `t` is left-regular in `R`, its canonical image in `completion t I` is left-regular. -/
+/-- If {lean}`t` is left-regular in {lean}`R`, its canonical image in {lean}`completion t I` is
+left-regular. -/
 theorem isLeftRegular_completionMap {t : R} (I : Ideal R) (ht : IsLeftRegular t) :
     IsLeftRegular (completionMap t I t) := by
   intro x y hxy
@@ -452,7 +459,8 @@ theorem isLeftRegular_completionMap {t : R} (I : Ideal R) (ht : IsLeftRegular t)
     rw [← transition_eval t I (Nat.le_succ n) z, ← hr, transition_residueMap]
   rw [heval, map_zero, (residueMap_eq_zero_iff t I n r).mpr hrn]
 
-/-- Elements of `completion t I` vanishing at residue level `1` lie in the Jacobson radical. -/
+/-- Elements of $`\operatorname{completion}(t, I)` vanishing at residue level $`1` lie in the
+Jacobson radical. -/
 theorem ker_eval_one_le_jacobson (t : R) (I : Ideal R) :
     RingHom.ker (eval t I 1) ≤ Ring.jacobson (completion t I) := by
   suffices hunit : ∀ z : completion t I, eval t I 1 z = 0 → IsUnit (1 - z) by

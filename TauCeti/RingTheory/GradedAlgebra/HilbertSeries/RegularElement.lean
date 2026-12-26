@@ -10,13 +10,16 @@ public import TauCeti.RingTheory.GradedAlgebra.Quotient
 public import Mathlib.RingTheory.PowerSeries.Basic
 public import Mathlib.LinearAlgebra.FiniteDimensional.Defs
 import TauCeti.LinearAlgebra.Exact
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Hilbert series of a quotient by a homogeneous regular element
 
-Let `A` be an `ℕ`-graded algebra over a field, with finite-dimensional graded pieces, and
-let `f` be a homogeneous non-zero-divisor of degree `d`. The quotient has Hilbert series
-`Hilb(A/(f), t) = Hilb(A, t) * (1 - t^d)`.
+Let $`A` be an $`\mathbb{N}`-graded algebra over a field, with finite-dimensional graded pieces, and
+let $`f` be a homogeneous non-zero-divisor of degree $`d`. The quotient has Hilbert series
+$`\operatorname{Hilb}(A/(f), t) = \operatorname{Hilb}(A, t) \cdot (1 - t^d)`.
 
 The finite-dimensionality hypothesis is on the pieces, not on the whole algebra. The
 coefficient identity is proved over the natural numbers before passing to power series
@@ -30,21 +33,24 @@ of a quotient by a homogeneous regular sequence, in particular a coinvariant alg
 presented by homogeneous basic invariants. The quotient pieces are the images of the
 original graded pieces under the quotient map.
 
-Homogeneity of `f` alone gives exactness: in each degree `d + n` the kernel of the quotient
-map is the set of multiples of `f` from degree `n` (below degree `d` the quotient map is
-bijective). Regularity of `f` is what makes multiplication by `f` injective, so that this exact
+Homogeneity of $`f` alone gives exactness: in each degree $`d + n` the kernel of the quotient
+map is the set of multiples of $`f` from degree $`n` (below degree $`d` the quotient map is
+bijective). Regularity of $`f` is what makes multiplication by $`f` injective, so that this exact
 sequence becomes a short exact sequence and yields the dimension identity.
 
 ## Main results
 
-* `finrank_quotientPiece_span_singleton_add`: the dimension identity in degrees at least `d`.
-* `finrank_quotientPiece_span_singleton_of_lt`: quotienting changes no piece below `d`.
-* `mk_finrank_quotientPiece_span_singleton`: the Hilbert-series identity.
+* {forward (full := TauCeti.GradedAlgebra.finrank_quotientPiece_span_singleton_add)}`finrank_quotientPiece_span_singleton_add`:
+  the dimension identity in degrees at least $`d`.
+* {forward (full := TauCeti.GradedAlgebra.finrank_quotientPiece_span_singleton_of_lt)}`finrank_quotientPiece_span_singleton_of_lt`:
+  quotienting changes no piece below $`d`.
+* {forward (full := TauCeti.GradedAlgebra.mk_finrank_quotientPiece_span_singleton)}`mk_finrank_quotientPiece_span_singleton`:
+  the Hilbert-series identity.
 
 ## References
 
-* R. P. Stanley, *Invariants of finite groups and their applications to combinatorics*,
-  Bull. Amer. Math. Soc. (N.S.) **1** (1979), §3.
+* R. P. Stanley, _Invariants of finite groups and their applications to combinatorics_,
+  Bull. Amer. Math. Soc. (N.S.) *1* (1979), §3.
 -/
 
 public section
@@ -58,8 +64,8 @@ section Exact
 variable [CommSemiring k] [Algebra k A] (𝒜 : ℕ → Submodule k A) [GradedAlgebra 𝒜]
   {f : A} {d : ℕ}
 
-/-- The degree-`d + n` quotient map has kernel the multiples of `f` from degree `n`,
-when `f` is homogeneous. -/
+/-- The degree-$`d + n` quotient map has kernel the multiples of {lean}`f` from degree {lean}`n`,
+when {lean}`f` is homogeneous. -/
 theorem exact_mulLeft_submoduleMap_span_singleton (hf : f ∈ 𝒜 d) (n : ℕ) :
     Function.Exact
       (((LinearMap.mulLeft k f).domRestrict (𝒜 n)).codRestrict (𝒜 (d + n))
@@ -88,9 +94,9 @@ variable [Field k] [Algebra k A] (𝒜 : ℕ → Submodule k A) [GradedAlgebra �
   {f : A} {d : ℕ}
 
 /-- Multiplication by a homogeneous non-zero-divisor identifies the kernel of the
-quotient map in degree `d + n` with the original degree-`n` piece. Consequently the
-dimensions of the quotient degree-`d + n` piece and the original degree-`n` piece sum
-to the dimension of the original degree-`d + n` piece. -/
+quotient map in degree $`d + n` with the original degree-{lean}`n` piece. Consequently the
+dimensions of the quotient degree-$`d + n` piece and the original degree-{lean}`n` piece sum
+to the dimension of the original degree-$`d + n` piece. -/
 theorem finrank_quotientPiece_span_singleton_add (hf : f ∈ 𝒜 d)
     (hreg : IsLeftRegular f) (n : ℕ) [Module.Finite k (𝒜 (d + n))] :
     Module.finrank k (quotientPiece 𝒜 (Ideal.span {f}) (d + n)) +
@@ -131,8 +137,8 @@ theorem bijective_submoduleMap_span_singleton_of_lt (hf : f ∈ 𝒜 d) {n : ℕ
   simpa only [GradedAlgebra.proj_apply, DirectSum.decompose_of_mem_same 𝒜 x.property,
     DirectSum.decompose_of_mem_same 𝒜 y.property] using hproj
 
-/-- Quotienting by a homogeneous element of degree `d` does not change the dimension
-of any graded piece of degree less than `d`. Regularity is not needed here. -/
+/-- Quotienting by a homogeneous element of degree {lean}`d` does not change the dimension
+of any graded piece of degree less than {lean}`d`. Regularity is not needed here. -/
 theorem finrank_quotientPiece_span_singleton_of_lt (hf : f ∈ 𝒜 d) {n : ℕ} (hn : n < d) :
     Module.finrank k (quotientPiece 𝒜 (Ideal.span {f}) n) = Module.finrank k (𝒜 n) := by
   rw [quotientPiece_def]
@@ -146,10 +152,10 @@ section Field
 variable [Field k] [Algebra k A] (𝒜 : ℕ → Submodule k A) [GradedAlgebra 𝒜]
   {f : A} {d : ℕ}
 
-/-- The Hilbert series of a quotient by a homogeneous non-zero-divisor of degree `d`
-is the original Hilbert series multiplied by `1 - t^d`. The coefficients can be taken
-in any ring, including `ℤ` to retain dimensions in positive characteristic. No positivity
-hypothesis on `d` or connectedness hypothesis on the grading is needed. -/
+/-- The Hilbert series of a quotient by a homogeneous non-zero-divisor of degree {lean}`d`
+is the original Hilbert series multiplied by $`1 - t^d`. The coefficients can be taken
+in any ring, including $`\mathbb{Z}` to retain dimensions in positive characteristic. No positivity
+hypothesis on {lean}`d` or connectedness hypothesis on the grading is needed. -/
 theorem mk_finrank_quotientPiece_span_singleton {S : Type*} [Ring S]
     [∀ n, Module.Finite k (𝒜 n)] (hf : f ∈ 𝒜 d) (hreg : IsLeftRegular f) :
     PowerSeries.mk (fun n ↦

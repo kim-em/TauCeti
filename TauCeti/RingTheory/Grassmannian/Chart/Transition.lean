@@ -11,59 +11,76 @@ public import TauCeti.RingTheory.Grassmannian.Chart.Basic
 
 import Mathlib.LinearAlgebra.Determinant
 import Mathlib.LinearAlgebra.Matrix.NonsingularInverse
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Transition maps between the standard charts of the Grassmannian
 
-Let `M` be a module over a commutative ring `R` and let `x y : Fin k → M`. A point `N` of the
-chart of `G(k, M; R)` at `x` is the kernel of a unique linear map `φ : M → R^k` with
-`φ (x i) = eᵢ` (`Module.Grassmannian.chartEquiv`). Its **transition matrix** to `y`,
-`Module.Grassmannian.chartMatrix N y`, has `j`-th column `φ (y j)`: the coordinates of the image of
-`y j` in the basis of `M ⧸ N` given by the images of the `x i`. The point `N` lies in the chart at
-`y` exactly when this matrix is invertible, that is, when its determinant is a unit
-(`Module.Grassmannian.mem_chart_iff_isUnit_det_chartMatrix`), and then the linear maps attached to
-`N` in the two charts are related by the transition matrix
-(`Module.Grassmannian.chartEquiv_apply_eq_chartMatrix_mulVec`).
+Let $`M` be a module over a commutative ring $`R` and let $`x, y : \operatorname{Fin}(k) \to M`. A
+point $`N` of the chart of $`G(k, M; R)` at $`x` is the kernel of a unique linear map
+$`\varphi : M \to R^k` with $`\varphi(x(i)) = e_i` ({name}`Module.Grassmannian.chartEquiv`). Its
+*transition matrix* to $`y`, {forward}`Module.Grassmannian.chartMatrix` of $`N` and $`y`, has
+$`j`-th column
+$`\varphi(y(j))`: the coordinates of the image of $`y(j)` in the basis of $`M / N` given by the
+images of the $`x(i)`. The point $`N` lies in the chart at $`y` exactly when this matrix is
+invertible, that is, when its determinant is a unit
+({forward}`Module.Grassmannian.mem_chart_iff_isUnit_det_chartMatrix`), and then the linear maps
+attached to $`N` in the two charts are related by the transition matrix
+({forward}`Module.Grassmannian.chartEquiv_apply_eq_chartMatrix_mulVec`).
 
-Applied to the universal point of the chart at `x`, this describes the overlap of two charts as a
-basic open set. The determinant `Module.Grassmannian.ChartAlgebra.transitionDet R x y` of the
-universal transition matrix lies in the coordinate ring `ChartAlgebra R x` of the chart at `x`, and
-the point of the chart at `x` classified by `g : ChartAlgebra R x →ₐ[R] A` lies in the chart at `y`
-exactly when `g (transitionDet R x y)` is a unit
-(`Module.Grassmannian.chartHomEquiv_mem_chart_iff`). So inside `Spec (ChartAlgebra R x)` the chart
-at `y` is the basic open set of `transitionDet R x y`: the overlap of the two charts is
-corepresented by the localization `Module.Grassmannian.OverlapAlgebra R x y` of `ChartAlgebra R x`
-away from `transitionDet R x y` (`Module.Grassmannian.overlapHomEquiv`,
-`Module.Grassmannian.overlapCorepresentableBy`).
+Applied to the universal point of the chart at $`x`, this describes the overlap of two charts as a
+basic open set. The determinant
+{forward}`Module.Grassmannian.ChartAlgebra.transitionDet` of $`R`, $`x` and $`y` of the
+universal transition matrix lies in the coordinate ring
+{name (full := Module.Grassmannian.ChartAlgebra)}`ChartAlgebra` of $`R` and $`x` of the chart at
+$`x`, and the point of the chart at $`x` classified by $`g`, an $`R`-algebra map from
+{name (full := Module.Grassmannian.ChartAlgebra)}`ChartAlgebra` of $`R` and $`x` to $`A`, lies in
+the chart at $`y` exactly when $`g(\operatorname{transitionDet}(R, x, y))` is a unit
+({forward}`Module.Grassmannian.chartHomEquiv_mem_chart_iff`). So inside
+$`\operatorname{Spec}(\operatorname{ChartAlgebra}(R, x))` the chart at $`y` is the basic open set of
+$`\operatorname{transitionDet}(R, x, y)`: the overlap of the two charts is corepresented by the
+localization {forward}`Module.Grassmannian.OverlapAlgebra` of $`R`, $`x` and $`y` of
+{name (full := Module.Grassmannian.ChartAlgebra)}`ChartAlgebra` of $`R` and $`x` away from
+$`\operatorname{transitionDet}(R, x, y)` ({forward}`Module.Grassmannian.overlapHomEquiv`,
+{forward}`Module.Grassmannian.overlapCorepresentableBy`).
 
-Since `OverlapAlgebra R x y` and `OverlapAlgebra R y x` corepresent the same points, they are
-isomorphic. The **transition isomorphism**
-`Module.Grassmannian.transitionAlgEquiv R x y : OverlapAlgebra R y x ≃ₐ[R] OverlapAlgebra R x y`
-is the isomorphism compatible with the points
-(`Module.Grassmannian.overlapHomEquiv_comp_transitionAlgEquiv`). On the universal points it is
-given by the universal transition matrix
-(`Module.Grassmannian.transitionMatrix_mulVec_transitionAlgEquiv`), its inverse is the transition
-isomorphism in the other direction (`Module.Grassmannian.transitionAlgEquiv_symm`), and it is the
-identity on the overlap of a chart with itself (`Module.Grassmannian.transitionAlgEquiv_self`).
-Under `Spec`, these are the transition maps along which the charts glue to the Grassmannian
-scheme.
+Since $`\operatorname{OverlapAlgebra}(R, x, y)` and $`\operatorname{OverlapAlgebra}(R, y, x)`
+corepresent the same points, they are isomorphic. The *transition isomorphism*
+{forward}`Module.Grassmannian.transitionAlgEquiv` of $`R`, $`x` and $`y`, an $`R`-algebra
+isomorphism from $`\operatorname{OverlapAlgebra}(R, y, x)` to
+$`\operatorname{OverlapAlgebra}(R, x, y)`, is the isomorphism compatible with the points
+({forward}`Module.Grassmannian.overlapHomEquiv_comp_transitionAlgEquiv`). On the universal points it
+is given by the universal transition matrix
+({forward}`Module.Grassmannian.transitionMatrix_mulVec_transitionAlgEquiv`), its inverse is the
+transition isomorphism in the other direction
+({forward}`Module.Grassmannian.transitionAlgEquiv_symm`), and it is the identity on the overlap of a
+chart with itself ({forward}`Module.Grassmannian.transitionAlgEquiv_self`). Under
+$`\operatorname{Spec}`, these are the transition maps along which the charts glue to the
+Grassmannian scheme.
 
 ## Main definitions
 
-* `Module.Grassmannian.chartMatrix N y`: the transition matrix to `y` of a point `N` of a chart.
-* `Module.Grassmannian.ChartAlgebra.transitionMatrix R x y` and
-  `Module.Grassmannian.ChartAlgebra.transitionDet R x y`: the universal transition matrix from the
-  chart at `x` to `y`, and its determinant.
-* `Module.Grassmannian.OverlapAlgebra R x y`: the coordinate ring of the overlap of the charts at
-  `x` and `y`, the localization of `ChartAlgebra R x` away from `transitionDet R x y`.
-* `Module.Grassmannian.overlapHomEquiv R x y A`: `R`-algebra maps `OverlapAlgebra R x y → A` are the
-  points over `A` lying in both charts.
-* `Module.Grassmannian.transitionAlgEquiv R x y`: the transition isomorphism
-  `OverlapAlgebra R y x ≃ₐ[R] OverlapAlgebra R x y`.
+* {forward}`Module.Grassmannian.chartMatrix` applied to $`N` and $`y`: the transition matrix to $`y`
+  of a point $`N` of a chart.
+* {forward}`Module.Grassmannian.ChartAlgebra.transitionMatrix` and
+  {forward}`Module.Grassmannian.ChartAlgebra.transitionDet` of $`R`, $`x` and $`y`: the universal
+  transition matrix from the chart at $`x` to $`y`, and its determinant.
+* {forward}`Module.Grassmannian.OverlapAlgebra` of $`R`, $`x` and $`y`: the coordinate ring of the
+  overlap of the charts at $`x` and $`y`, the localization of
+  {name (full := Module.Grassmannian.ChartAlgebra)}`ChartAlgebra` of $`R` and $`x` away from
+  $`\operatorname{transitionDet}(R, x, y)`.
+* {forward}`Module.Grassmannian.overlapHomEquiv` of $`R`, $`x`, $`y` and $`A`: $`R`-algebra maps
+  from {forward}`Module.Grassmannian.OverlapAlgebra` of $`R`, $`x`, $`y` to $`A` are the points over
+  $`A` lying in both charts.
+* {forward}`Module.Grassmannian.transitionAlgEquiv` of $`R`, $`x` and $`y`: the transition
+  isomorphism, an $`R`-algebra isomorphism from $`\operatorname{OverlapAlgebra}(R, y, x)` to
+  $`\operatorname{OverlapAlgebra}(R, x, y)`.
 
 ## References
 
-* A. Grothendieck, J. Dieudonné, *Éléments de géométrie algébrique I* (Springer, 1971), 9.7.
+* A. Grothendieck, J. Dieudonné, _Éléments de géométrie algébrique I_ (Springer, 1971), 9.7.
 * [The Stacks Project, Tag 089R](https://stacks.math.columbia.edu/tag/089R), for the Grassmannian
   functor.
 -/
@@ -80,10 +97,10 @@ variable {R : Type u} [CommRing R] {M : Type v} [AddCommGroup M] [Module R M] {k
 
 section ChartMatrix
 
-/-- The **transition matrix** to `y : Fin k → M` of a point `N` of the chart at `x`: its `j`-th
-column is `φ (y j)`, where `φ : M → R^k` is the linear map with kernel `N` and `φ (x i) = eᵢ`. These
-are the coordinates of the image of `y j` in the basis of `M ⧸ N` given by the images of the
-`x i`. -/
+/-- The *transition matrix* to {lean}`y : Fin k → M` of a point {lean}`N` of the chart at {lean}`x`:
+its $`j`-th column is $`\varphi(y(j))`, where $`\varphi : M \to R^k` is the linear map with kernel
+{lean}`N` and $`\varphi(x(i)) = e_i`. These are the coordinates of the image of $`y(j)` in the basis
+of $`M / N` given by the images of the $`x(i)`. -/
 noncomputable def chartMatrix {x : Fin k → M} (N : chart R x) (y : Fin k → M) :
     Matrix (Fin k) (Fin k) R :=
   .of fun i j ↦ (chartEquiv R x N).val (y j) i
@@ -93,14 +110,16 @@ theorem chartMatrix_apply {x : Fin k → M} (N : chart R x) (y : Fin k → M) (i
     chartMatrix N y i j = (chartEquiv R x N).val (y j) i :=
   (rfl)
 
-/-- The transition matrix of a point of the chart at `x` to `x` itself is the identity. -/
+/-- The transition matrix of a point of the chart at {lean}`x` to {lean}`x` itself is the identity.
+-/
 @[simp]
 theorem chartMatrix_self {x : Fin k → M} (N : chart R x) : chartMatrix N x = 1 := by
   ext i j
   simp [Matrix.one_apply, Pi.single_apply]
 
-/-- A point `N` of the chart at `x` lies in the chart at `y` exactly when its transition matrix to
-`y` is invertible, that is, when the determinant of this matrix is a unit. -/
+/-- A point {lean}`N` of the chart at {lean}`x` lies in the chart at {lean}`y` exactly when its
+transition matrix to {lean}`y` is invertible, that is, when the determinant of this matrix is a
+unit. -/
 theorem mem_chart_iff_isUnit_det_chartMatrix {x : Fin k → M} (N : chart R x) (y : Fin k → M) :
     N.val ∈ chart R y ↔ IsUnit (chartMatrix N y).det := by
   -- `R^k → M ⧸ N` given by `y` is `R^k ≃ M ⧸ N` after the endomorphism `φ ∘ y` of `R^k`
@@ -114,9 +133,9 @@ theorem mem_chart_iff_isUnit_det_chartMatrix {x : Fin k → M} (N : chart R x) (
   rw [mem_chart_iff, h, LinearMap.coe_comp, LinearEquiv.coe_toLinearMap, EquivLike.comp_bijective,
     ← Module.End.isUnit_iff, LinearMap.isUnit_iff_isUnit_det, ← LinearMap.det_toMatrix', hmat]
 
-/-- If `N` lies in the charts at `x` and at `y`, the linear map `M → R^k` attached to `N` in the
-chart at `x` is the one attached to `N` in the chart at `y`, followed by the transition matrix of
-`N` to `y`. -/
+/-- If {lean}`N` lies in the charts at {lean}`x` and at {lean}`y`, the linear map $`M \to R^k`
+attached to {lean}`N` in the chart at {lean}`x` is the one attached to {lean}`N` in the chart at
+{lean}`y`, followed by the transition matrix of {lean}`N` to {lean}`y`. -/
 theorem chartEquiv_apply_eq_chartMatrix_mulVec {x y : Fin k → M} {N : G(k, M; R)}
     (hx : N ∈ chart R x) (hy : N ∈ chart R y) (m : M) :
     (chartEquiv R x ⟨N, hx⟩).val m = chartMatrix ⟨N, hx⟩ y *ᵥ (chartEquiv R y ⟨N, hy⟩).val m := by
@@ -143,8 +162,9 @@ variable (R)
 
 namespace ChartAlgebra
 
-/-- The **universal transition matrix** from the chart at `x` to `y`: the transition matrix to `y`
-of the universal point of the chart at `x`, with entries in `ChartAlgebra R x`. -/
+/-- The *universal transition matrix* from the chart at {lean}`x` to {lean}`y`: the transition
+matrix to {lean}`y` of the universal point of the chart at {lean}`x`, with entries in
+{lean}`ChartAlgebra R x`. -/
 noncomputable def transitionMatrix (x y : Fin k → M) : Matrix (Fin k) (Fin k) (ChartAlgebra R x) :=
   .of fun i j ↦ universalLinearMap R x (y j) i
 
@@ -153,9 +173,9 @@ theorem transitionMatrix_apply (x y : Fin k → M) (i j : Fin k) :
     transitionMatrix R x y i j = universalLinearMap R x (y j) i :=
   (rfl)
 
-/-- The determinant of the universal transition matrix from the chart at `x` to `y`. Inside
-`Spec (ChartAlgebra R x)`, the chart at `y` is its basic open set
-(`Module.Grassmannian.chartHomEquiv_mem_chart_iff`). -/
+/-- The determinant of the universal transition matrix from the chart at {lean}`x` to {lean}`y`.
+Inside $`\operatorname{Spec}(\operatorname{ChartAlgebra}(R, x))`, the chart at {lean}`y` is its
+basic open set ({forward}`Module.Grassmannian.chartHomEquiv_mem_chart_iff`). -/
 noncomputable def transitionDet (x y : Fin k → M) : ChartAlgebra R x :=
   (transitionMatrix R x y).det
 
@@ -178,8 +198,8 @@ open ChartAlgebra
 
 variable {R} {A : Type w} [CommRing A] [Algebra R A]
 
-/-- The transition matrix to `y` of the point of the chart at `x` classified by `g` is the image
-under `g` of the universal transition matrix. -/
+/-- The transition matrix to {lean}`y` of the point of the chart at {lean}`x` classified by
+{lean}`g` is the image under {lean}`g` of the universal transition matrix. -/
 @[simp]
 theorem chartMatrix_chartHomEquiv (x y : Fin k → M) (g : ChartAlgebra R x →ₐ[R] A) :
     chartMatrix (chartHomEquiv R x A g) (fun i ↦ (1 : A) ⊗ₜ[R] y i) =
@@ -187,9 +207,9 @@ theorem chartMatrix_chartHomEquiv (x y : Fin k → M) (g : ChartAlgebra R x →�
   ext i j
   simp
 
-/-- **The overlap of two charts is a basic open set.** The point of the chart at `x` classified by
-`g : ChartAlgebra R x →ₐ[R] A` lies in the chart at `y` exactly when `g (transitionDet R x y)` is a
-unit. -/
+/-- *The overlap of two charts is a basic open set.* The point of the chart at {lean}`x` classified
+by {lean}`g : ChartAlgebra R x →ₐ[R] A` lies in the chart at {lean}`y` exactly when
+{lean}`g (transitionDet R x y)` is a unit. -/
 theorem chartHomEquiv_mem_chart_iff (x y : Fin k → M) (g : ChartAlgebra R x →ₐ[R] A) :
     (chartHomEquiv R x A g).val ∈ chart A (fun i ↦ (1 : A) ⊗ₜ[R] y i) ↔
       IsUnit (g (transitionDet R x y)) := by
@@ -204,10 +224,10 @@ open ChartAlgebra
 
 variable (R)
 
-/-- The coordinate ring of the overlap of the charts at `x` and at `y`: the localization of the
-coordinate ring `ChartAlgebra R x` of the chart at `x` away from the determinant
-`transitionDet R x y` of the universal transition matrix. Its `R`-algebra maps to `A` are the points
-over `A` lying in both charts (`Module.Grassmannian.overlapHomEquiv`). -/
+/-- The coordinate ring of the overlap of the charts at {lean}`x` and at {lean}`y`: the localization
+of the coordinate ring {lean}`ChartAlgebra R x` of the chart at {lean}`x` away from the determinant
+{lean}`transitionDet R x y` of the universal transition matrix. Its {lean}`R`-algebra maps to $`A`
+are the points over $`A` lying in both charts ({forward}`Module.Grassmannian.overlapHomEquiv`). -/
 abbrev OverlapAlgebra (x y : Fin k → M) : Type (max u v) :=
   Localization.Away (transitionDet R x y)
 
@@ -221,9 +241,10 @@ private lemma isUnit_chartHomEquiv_symm_transitionDet (x y : Fin k → M)
       (transitionDet R x y)) :=
   (chartHomEquiv_mem_chart_iff x y _).1 <| by simpa using Set.mem_of_mem_inter_right N.property
 
-/-- `R`-algebra maps `OverlapAlgebra R x y → A` are the points of `G(k, A ⊗[R] M; A)` lying in the
-charts at `x` and at `y`: the point attached to `g` is the point of the chart at `x` classified by
-the restriction of `g` to `ChartAlgebra R x`. -/
+/-- {lean}`R`-algebra maps {lean}`OverlapAlgebra R x y → A` are the points of
+{lean}`G(k, A ⊗[R] M; A)` lying in the charts at {lean}`x` and at {lean}`y`: the point attached to
+$`g` is the point of the chart at {lean}`x` classified by the restriction of $`g` to
+{lean}`ChartAlgebra R x`. -/
 noncomputable def overlapHomEquiv (x y : Fin k → M) (A : Type w) [CommRing A] [Algebra R A] :
     (OverlapAlgebra R x y →ₐ[R] A) ≃
       ↥(chart A (fun i ↦ (1 : A) ⊗ₜ[R] x i) ∩ chart A (fun i ↦ (1 : A) ⊗ₜ[R] y i)) where
@@ -259,9 +280,9 @@ theorem overlapHomEquiv_symm_apply_algebraMap (x y : Fin k → M)
       (chartHomEquiv R x A).symm ⟨N.val, (Set.mem_of_mem_inter_left N.property)⟩ a := by
   simp [overlapHomEquiv]
 
-/-- The linear map `A ⊗[R] M → A^k` attached in the chart at `x` to the point classified by
-`g : OverlapAlgebra R x y →ₐ[R] A` sends `1 ⊗ₜ m` to the image under `g` of the universal point at
-`m`. -/
+/-- The linear map $`A \otimes_{R} M \to A^k` attached in the chart at {lean}`x` to the point
+classified by {lean}`g : OverlapAlgebra R x y →ₐ[R] A` sends {lean}`(1 ⊗ₜ m : A ⊗[R] M)` to the
+image under {lean}`g` of the universal point at {lean}`m`. -/
 theorem chartEquiv_overlapHomEquiv_apply_tmul (x y : Fin k → M) (g : OverlapAlgebra R x y →ₐ[R] A)
     (m : M) (j : Fin k) :
     (chartEquiv A _ ⟨(overlapHomEquiv R x y A g).val,
@@ -269,15 +290,15 @@ theorem chartEquiv_overlapHomEquiv_apply_tmul (x y : Fin k → M) (g : OverlapAl
       g (algebraMap _ _ (universalLinearMap R x m j)) :=
   chartEquiv_chartHomEquiv_apply_tmul x _ m j
 
-/-- `overlapHomEquiv` is natural: composing with `f : A → B` corresponds to base change of points
-along `f`. -/
+/-- {name}`overlapHomEquiv` is natural: composing with $`f : A \to B` corresponds to base change of
+points along {lean}`f`. -/
 theorem overlapHomEquiv_comp (x y : Fin k → M) {B : Type w} [CommRing B] [Algebra R B]
     (f : A →ₐ[R] B) (g : OverlapAlgebra R x y →ₐ[R] A) :
     (overlapHomEquiv R x y B (f.comp g)).val = map f (overlapHomEquiv R x y A g).val := by
   simpa [AlgHom.comp_assoc] using chartHomEquiv_comp x f (g.comp (IsScalarTower.toAlgHom R _ _))
 
-/-- The overlap of the chart subfunctors at `x` and at `y` is corepresented by
-`OverlapAlgebra R x y`. -/
+/-- The overlap of the chart subfunctors at {lean}`x` and at {lean}`y` is corepresented by
+{lean}`OverlapAlgebra R x y`. -/
 noncomputable def overlapCorepresentableBy (x y : Fin k → M) :
     (chartFunctor.{u, v, max u v} R x ⊓ chartFunctor R y).toFunctor.CorepresentableBy
       (CommAlgCat.of R (OverlapAlgebra R x y)) where
@@ -416,11 +437,12 @@ private lemma overlapHomEquiv_comp_transitionAlgHom (x y : Fin k → M) {A : Typ
 
 variable (R)
 
-/-- The **transition isomorphism** from the overlap of the charts at `y` and `x` to the overlap of
-the charts at `x` and `y`: the `R`-algebra isomorphism
-`OverlapAlgebra R y x ≃ₐ[R] OverlapAlgebra R x y` compatible with the points of the two overlaps
-(`Module.Grassmannian.overlapHomEquiv_comp_transitionAlgEquiv`). Under `Spec`, it is the transition
-map from the overlap inside the chart at `x` to the overlap inside the chart at `y`. -/
+/-- The *transition isomorphism* from the overlap of the charts at {lean}`y` and {lean}`x` to the
+overlap of the charts at {lean}`x` and {lean}`y`: the {lean}`R`-algebra isomorphism
+{lean}`OverlapAlgebra R y x ≃ₐ[R] OverlapAlgebra R x y` compatible with the points of the two
+overlaps ({forward}`Module.Grassmannian.overlapHomEquiv_comp_transitionAlgEquiv`). Under
+$`\operatorname{Spec}`, it is the transition map from the overlap inside the chart at {lean}`x` to
+the overlap inside the chart at {lean}`y`. -/
 noncomputable def transitionAlgEquiv (x y : Fin k → M) :
     OverlapAlgebra R y x ≃ₐ[R] OverlapAlgebra R x y :=
   AlgEquiv.ofAlgHom (transitionAlgHom R x y) (transitionAlgHom R y x)
@@ -434,8 +456,9 @@ noncomputable def transitionAlgEquiv (x y : Fin k → M) :
 variable {R}
 
 /-- The transition isomorphism is compatible with the points of the two overlaps: precomposing
-`g : OverlapAlgebra R x y →ₐ[R] A` with it gives the map classifying the same point of
-`G(k, A ⊗[R] M; A)`, now as a point of the overlap of the charts at `y` and `x`. -/
+{lean}`g : OverlapAlgebra R x y →ₐ[R] A` with it gives the map classifying the same point of
+{lean}`G(k, A ⊗[R] M; A)`, now as a point of the overlap of the charts at {lean}`y` and {lean}`x`.
+-/
 theorem overlapHomEquiv_comp_transitionAlgEquiv (x y : Fin k → M) {A : Type w} [CommRing A]
     [Algebra R A] (g : OverlapAlgebra R x y →ₐ[R] A) :
     (overlapHomEquiv R y x A
@@ -443,17 +466,17 @@ theorem overlapHomEquiv_comp_transitionAlgEquiv (x y : Fin k → M) {A : Type w}
       (overlapHomEquiv R x y A g).val :=
   overlapHomEquiv_comp_transitionAlgHom x y g
 
-/-- The transition isomorphism on the universal points: the universal point of the chart at `y`,
-moved along the transition isomorphism and multiplied by the universal transition matrix from `x`
-to `y`, is the universal point of the chart at `x`. -/
+/-- The transition isomorphism on the universal points: the universal point of the chart at
+{lean}`y`, moved along the transition isomorphism and multiplied by the universal transition matrix
+from {lean}`x` to {lean}`y`, is the universal point of the chart at {lean}`x`. -/
 theorem transitionMatrix_mulVec_transitionAlgEquiv (x y : Fin k → M) (m : M) :
     (algebraMap (ChartAlgebra R x) (OverlapAlgebra R x y)).mapMatrix (transitionMatrix R x y) *ᵥ
         (fun j ↦ transitionAlgEquiv R x y (algebraMap _ _ (universalLinearMap R y m j))) =
       fun i ↦ algebraMap _ _ (universalLinearMap R x m i) := by
   simpa [transitionAlgEquiv, transitionAlgHom_algebraMap] using mulVec_transitionLinearMap R x y m
 
-/-- The inverse of the transition isomorphism from `y` to `x` is the transition isomorphism from
-`x` to `y`. -/
+/-- The inverse of the transition isomorphism from {lean}`y` to {lean}`x` is the transition
+isomorphism from {lean}`x` to {lean}`y`. -/
 @[simp]
 theorem transitionAlgEquiv_symm (x y : Fin k → M) :
     (transitionAlgEquiv R x y).symm = transitionAlgEquiv R y x :=

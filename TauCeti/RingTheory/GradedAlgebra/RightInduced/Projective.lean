@@ -10,10 +10,12 @@ public import Mathlib.CategoryTheory.Preadditive.Projective.Basic
 public import TauCeti.RingTheory.GradedAlgebra.RightInduced.Basic
 import TauCeti.Algebra.Category.GradedModuleCat.Abelian
 
+set_option doc.verso true
+
 /-!
 # Extension and projectivity of induced right modules
 
-A right-linear assignment of degree-`d` values to the generators extends uniquely
+A right-linear assignment of degree-$`d` values to the generators extends uniquely
 to a graded morphism from the induced module. A graded epimorphism is surjective on
 each degree, so this construction preserves projectivity of the generators.
 
@@ -167,7 +169,7 @@ def extend (f : W →ₗ[S₀ᵐᵒᵖ] N) : term G W d →ₗ[Aᵐᵒᵖ] N whe
   simp only [extend, LinearMap.coe_mk, AddHom.coe_mk,
     BalancedTensorProduct.lift_tmul, suffixBilinear_apply]
 
-/-- A degree-`d` assignment induces a graded map from the induced module. -/
+/-- A degree-{lean}`d` assignment induces a graded map from the induced module. -/
 def extendHom (f : W →ₗ[S₀ᵐᵒᵖ] N) (hf : ∀ v, f v ∈ N.grading.piece d) :
     term G W d ⟶ N := by
   refine ofHom (extend G W d f) (LinearMap.isHomogeneous_def.2 fun p z hz => ?_)
@@ -191,7 +193,7 @@ def extendHom (f : W →ₗ[S₀ᵐᵒᵖ] N) (hf : ∀ v, f v ∈ N.grading.pie
   rw [extendHom, GradedModuleCat.hom_ofHom]
   exact extend_tmul G W d f v a
 
-/-- Evaluation recovers the original degree-`d` assignment from its graded extension. -/
+/-- Evaluation recovers the original degree-{lean}`d` assignment from its graded extension. -/
 @[simp] theorem evalAtUnit_extendHom (f : W →ₗ[S₀ᵐᵒᵖ] N)
     (hf : ∀ v, f v ∈ N.grading.piece d) :
     evalAtUnit G W d (extendHom G W d f hf) = f := by

@@ -9,38 +9,43 @@ public import Mathlib.RingTheory.FractionalIdeal.Norm
 public import Mathlib.Analysis.SpecialFunctions.Log.Basic
 public import TauCeti.RingTheory.DedekindDomain.Factorization
 import TauCeti.RingTheory.Localization.FiniteDimensional
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Fractional ideal norms: positivity, lower bound and prime factorization
 
-Mathlib defines the rational-valued absolute norm `FractionalIdeal.absNorm` on fractional ideals of
-a Dedekind domain `R` with finite quotients, and proves `FractionalIdeal.absNorm_nonneg` and
-`FractionalIdeal.absNorm_eq_zero_iff`. This file records the corresponding strict positivity
-characterization for nonzero fractional ideals and bounds the field norm of a nonzero member
-from below by the ideal norm. It also computes the logarithmic norm of a product of integer
-powers of fractional ideals.
+Mathlib defines the rational-valued absolute norm {name}`FractionalIdeal.absNorm` on fractional
+ideals of a Dedekind domain $`R` with finite quotients, and proves
+{name}`FractionalIdeal.absNorm_nonneg` and {name}`FractionalIdeal.absNorm_eq_zero_iff`. This file
+records the corresponding strict positivity characterization for nonzero fractional ideals and
+bounds the field norm of a nonzero member from below by the ideal norm. It also computes the
+logarithmic norm of a product of integer powers of fractional ideals.
 
-Combining `FractionalIdeal.finprod_unitOfPrime_zpow_count` with `FractionalIdeal.absNorm` also
-expresses `FractionalIdeal.absNorm I` in `ℚ` for any nonzero fractional ideal `I` (and in
-particular `|Algebra.norm ℚ a|` for any nonzero `a : K`) as the product over all height-one primes
-`v` of `R` of the residue cardinality `Nat.card (R ⧸ v.asIdeal)` raised to the multiplicity at `v`
-(see `Ideal.finprod_pow_count_eq_absNorm` for the integral ideal version over an arbitrary Dedekind
-domain).
+Combining {name}`FractionalIdeal.finprod_unitOfPrime_zpow_count` with
+{name}`FractionalIdeal.absNorm` also expresses {name}`FractionalIdeal.absNorm` of $`I` in
+$`\mathbb{Q}` for any nonzero fractional ideal $`I` (and in particular
+$`|\operatorname{norm}_{\mathbb{Q}}(a)|` for any nonzero $`a : K`) as the product over all
+height-one primes $`v` of $`R` of the residue cardinality $`\#(R / v)` raised to the multiplicity at
+$`v` (see
+{name (scope := "TauCeti.RingTheory.Ideal.Norm.AbsNorm")}`Ideal.finprod_pow_count_eq_absNorm` for
+the integral ideal version over an arbitrary Dedekind domain).
 
 ## Main results
 
-* `FractionalIdeal.absNorm_pos_iff`: `0 < FractionalIdeal.absNorm I ↔ I ≠ 0`.
-* `FractionalIdeal.absNorm_pos`: `0 < FractionalIdeal.absNorm I` for `I ≠ 0`.
-* `FractionalIdeal.log_absNorm_prod_zpow`: the logarithmic norm of a product of integer powers
-  is the exponent-weighted sum of the logarithmic norms of the factors.
-* `FractionalIdeal.absNorm_le_abs_norm_of_mem`: the absolute ideal norm is a lower bound for the
-  absolute field norm of a nonzero member.
-* `FractionalIdeal.finprod_zpow_count_units_eq_absNorm` and
-  `FractionalIdeal.finprod_zpow_count_eq_absNorm`: the rational norm of an invertible (or nonzero)
-  fractional ideal equals `∏ᶠ v, (#(R ⧸ v)) ^ count K v I`.
-* `IsDedekindDomain.HeightOneSpectrum.finprod_zpow_neg_log_valuation_eq_abs_norm`: when `K` is a
-  finite `ℚ`-algebra, for any nonzero `a : K`,
-  `∏ᶠ v, (#(R ⧸ v)) ^ (-WithZero.log (v.valuation K a)) = |Algebra.norm ℚ a|`.
+* {forward}`FractionalIdeal.absNorm_pos_iff`: $`0 < \operatorname{absNorm}(I) \iff I \ne 0`.
+* {forward}`FractionalIdeal.absNorm_pos`: $`0 < \operatorname{absNorm}(I)` for $`I \ne 0`.
+* {forward}`FractionalIdeal.log_absNorm_prod_zpow`: the logarithmic norm of a product of integer
+  powers is the exponent-weighted sum of the logarithmic norms of the factors.
+* {forward}`FractionalIdeal.absNorm_le_abs_norm_of_mem`: the absolute ideal norm is a lower bound
+  for the absolute field norm of a nonzero member.
+* {forward}`FractionalIdeal.finprod_zpow_count_units_eq_absNorm` and
+  {forward}`FractionalIdeal.finprod_zpow_count_eq_absNorm`: the rational norm of an invertible (or
+  nonzero) fractional ideal equals $`\prod_v \#(R / v)^{\operatorname{count}(K, v, I)}`.
+* {forward}`IsDedekindDomain.HeightOneSpectrum.finprod_zpow_neg_log_valuation_eq_abs_norm`: when
+  $`K` is a finite $`\mathbb{Q}`-algebra, for any nonzero $`a : K`,
+  $`\prod_v \#(R / v)^{-\log(\operatorname{valuation}_v(a))} = |\operatorname{norm}_{\mathbb{Q}}(a)|`.
 -/
 
 public section
@@ -118,7 +123,7 @@ section Factorization
 variable {R : Type*} [CommRing R] [IsDedekindDomain R] [Ring.HasFiniteQuotients R]
   {K : Type*} [Field K] [Algebra R K] [IsFractionRing R K]
 
-/-- **Prime-factorization formula for the norm of an invertible fractional ideal.** -/
+/-- *Prime-factorization formula for the norm of an invertible fractional ideal.* -/
 theorem finprod_zpow_count_units_eq_absNorm (I : (FractionalIdeal R⁰ K)ˣ) :
     (∏ᶠ v : HeightOneSpectrum R,
         (Nat.card (R ⧸ v.asIdeal) : ℚ) ^ count K v (I : FractionalIdeal R⁰ K)) =
@@ -136,7 +141,7 @@ theorem finprod_zpow_count_units_eq_absNorm (I : (FractionalIdeal R⁰ K)ˣ) :
       Ideal.absNorm_of_ne_bot v.ne_bot, Submodule.cardQuot_apply]
   rw [map_zpow, hf_unit]
 
-/-- **Prime-factorization formula for the norm of a nonzero fractional ideal.** -/
+/-- *Prime-factorization formula for the norm of a nonzero fractional ideal.* -/
 theorem finprod_zpow_count_eq_absNorm {I : FractionalIdeal R⁰ K} (hI : I ≠ 0) :
     (∏ᶠ v : HeightOneSpectrum R, (Nat.card (R ⧸ v.asIdeal) : ℚ) ^ count K v I) =
       absNorm I := by
@@ -151,9 +156,9 @@ namespace IsDedekindDomain.HeightOneSpectrum
 variable {R : Type*} [CommRing R] [IsDedekindDomain R] [Module.Free ℤ R] [Module.Finite ℤ R]
   {K : Type*} [Field K] [Algebra R K] [IsFractionRing R K] [Algebra ℚ K]
 
-/-- **Prime-factorization formula for the rational field norm.** For a nonzero element `a : K`, the
-product over all height-one primes of `(#(R ⧸ v)) ^ (-log (v.valuation K a))` equals
-`|Algebra.norm ℚ a|`. -/
+/-- *Prime-factorization formula for the rational field norm.* For a nonzero element $`a : K`, the
+product over all height-one primes of $`\#(R / v)^{-\log(\operatorname{valuation}_v(a))}` equals
+{lean}`|Algebra.norm ℚ a|`. -/
 theorem finprod_zpow_neg_log_valuation_eq_abs_norm {a : K} (ha : a ≠ 0) :
     (∏ᶠ v : HeightOneSpectrum R,
         (Nat.card (R ⧸ v.asIdeal) : ℚ) ^ (-WithZero.log (v.valuation K a))) =

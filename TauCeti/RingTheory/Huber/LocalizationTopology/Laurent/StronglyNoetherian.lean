@@ -10,45 +10,49 @@ public import TauCeti.RingTheory.Huber.LocalizationTopology.StronglyNoetherian
 
 import TauCeti.RingTheory.Huber.WeightedRestrictedSeries.FirstCountable
 import TauCeti.Topology.Algebra.GroupCompletion
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Strong noetherianness of a completed rational localisation
 
-**Preservation of strong noetherianness by a numerator enlargement.** This is not Wedhorn's
-Proposition 8.30, whose stated conclusion is flatness; it is the auxiliary result that
-proposition is proved from. The flatness statement itself lives in
-`TauCeti.RingTheory.Huber.LocalizationTopology.Laurent.Flat`, which consumes what is proved here.
+*Preservation of strong noetherianness by a numerator enlargement.* This is not Wedhorn's
+Proposition 8.30, whose stated conclusion is flatness; it is the auxiliary result that proposition
+is proved from. The flatness statement itself lives in
+{module -checked}`TauCeti.RingTheory.Huber.LocalizationTopology.Laurent.Flat`, which consumes what
+is proved here.
 
-The argument is the chain of Wedhorn's Remark 7.55. Adjoining a single numerator `t` presents the
+The argument is the chain of Wedhorn's Remark 7.55. Adjoining a single numerator $`t` presents the
 enlarged localisation as a quotient of a one-variable restricted power-series algebra over the
-smaller one, by `TauCeti.Huber.PairOfDefinition.laurentQuotientRingEquiv`. For a **topologically
-nilpotent** denominator the presenting ideal is then closed as soon as that smaller ring is
-strongly noetherian, by
-`TauCeti.Huber.PairOfDefinition.isClosed_laurentRelationIdeal_of_isStronglyNoetherian`. Given the
-nilpotence, one hypothesis therefore carries the whole induction: strong noetherianness of the
-base both closes the ideal and, through `IsOpenQuotientMap.isStronglyNoetherian`, passes to the
-quotient. Nilpotence is asked only of a genuine enlargement — for `T' = T` there is nothing to
+smaller one, by {name}`TauCeti.Huber.PairOfDefinition.laurentQuotientRingEquiv`. For a
+*topologically nilpotent* denominator the presenting ideal is then closed as soon as that smaller
+ring is strongly noetherian, by
+{name}`TauCeti.Huber.PairOfDefinition.isClosed_laurentRelationIdeal_of_isStronglyNoetherian`. Given
+the nilpotence, one hypothesis therefore carries the whole induction: strong noetherianness of the
+base both closes the ideal and, through {name}`IsOpenQuotientMap.isStronglyNoetherian`, passes to
+the quotient. Nilpotence is asked only of a genuine enlargement — for $`T' = T` there is nothing to
 prove.
 
-Only the *topology* varies along the chain. The localisation `S` itself is fixed, because
-`IsLocalization.Away s S` does not mention the numerators, so each step is a `hden.mono` away and
+Only the _topology_ varies along the chain. The localisation $`S` itself is fixed, because
+{name}`IsLocalization.Away` $`s` $`S` does not mention the numerators, so each step is a
+{name}`TauCeti.Huber.PairOfDefinition.HasDenominatorPower.mono` applied to $`\mathrm{hden}` away and
 the base case of the induction is the hypothesis itself.
 
 ## Main results
 
-* `TauCeti.Huber.PairOfDefinition.isStronglyNoetherian_completion_of_isClosed` : one enlargement
-  step, with the presenting ideal assumed closed.
-* `TauCeti.Huber.PairOfDefinition`
-  `.isStronglyNoetherian_completion_of_isTopologicallyNilpotent` : the same step with closedness
-  discharged, which is the form the induction consumes.
-* `TauCeti.Huber.PairOfDefinition.isStronglyNoetherian_completion_of_subset` : the chain form.
-  Strong noetherianness propagates from `T` to every `T' ⊇ T`, which is what
-  `TauCeti.Huber.PairOfDefinition.flat_restrictionRingHomOfSubset_union` assumes at every proper
-  intermediate presentation.
+* {forward}`TauCeti.Huber.PairOfDefinition.isStronglyNoetherian_completion_of_isClosed` : one
+  enlargement step, with the presenting ideal assumed closed.
+* {forward}`isStronglyNoetherian_completion_of_isTopologicallyNilpotent` : the same step with
+  closedness discharged, which is the form the induction consumes.
+* {forward}`TauCeti.Huber.PairOfDefinition.isStronglyNoetherian_completion_of_subset` : the chain
+  form. Strong noetherianness propagates from $`T` to every $`T' \supseteq T`, which is what
+  {name (scope := "TauCeti.RingTheory.Huber.LocalizationTopology.Laurent.Flat")}`TauCeti.Huber.PairOfDefinition.flat_restrictionRingHomOfSubset_union`
+  assumes at every proper intermediate presentation.
 
 ## References
 
-* [T. Wedhorn, *Adic Spaces*][wedhorn_adic] (arXiv:1910.05934v1), Proposition 8.30 and
+* {cite "wedhorn_adic"}[T. Wedhorn, _Adic Spaces_] (arXiv:1910.05934v1), Proposition 8.30 and
   Remark 7.55.
 -/
 
@@ -68,11 +72,11 @@ variable {A : Type*} [CommRing A] [TopologicalSpace A] [IsTopologicalRing A]
   (hden' : HasDenominatorPower P T' s S') (hTT' : ∀ u ∈ T, u ∈ T')
 
 include hTT' in
-/-- **Adjoining one numerator preserves strong noetherianness of the completed localisation**,
-given that the smaller completed localisation is strongly noetherian and that the Laurent
-relation ideal is closed. `T'` is `T` with `t` adjoined, in the splitting form `hsplit`, so
-closedness is asked only when `t` is a genuinely new numerator: if `t ∈ T` then `T' = T` and this
-is invariance under changing the localisation carrier. -/
+/-- *Adjoining one numerator preserves strong noetherianness of the completed localisation*, given
+that the smaller completed localisation is strongly noetherian and that the Laurent relation ideal
+is closed. {lean}`T'` is {lean}`T` with {lean}`t` adjoined, in the splitting form {lean}`hsplit`, so
+closedness is asked only when {lean}`t` is a genuinely new numerator: if $`t \in T` then $`T' = T`
+and this is invariance under changing the localisation carrier. -/
 theorem isStronglyNoetherian_completion_of_isClosed (ht : t ∈ T')
     (hsplit : ∀ u ∈ T', u ∈ T ∨ u = t)
     (hcl : t ∉ T →
@@ -129,10 +133,10 @@ theorem isStronglyNoetherian_completion_of_isClosed (ht : t ∈ T')
     (h₂.comp ((QuotientRing.isOpenQuotientMap_mk _).comp h₁))
 
 include hTT' in
-/-- **Adjoining one numerator preserves strong noetherianness, for a topologically nilpotent
-denominator.** No closedness hypothesis: over a strongly noetherian base the Laurent relation
-ideal is closed of its own accord. Nilpotence is asked only when `t` is a genuinely new
-numerator; if `t ∈ T` then `T' = T` and the statement is the invariance above. This is the form
+/-- *Adjoining one numerator preserves strong noetherianness, for a topologically nilpotent
+denominator.* No closedness hypothesis: over a strongly noetherian base the Laurent relation
+ideal is closed of its own accord. Nilpotence is asked only when {lean}`t` is a genuinely new
+numerator; if $`t \in T` then $`T' = T` and the statement is the invariance above. This is the form
 the induction over the numerators consumes. -/
 theorem isStronglyNoetherian_completion_of_isTopologicallyNilpotent
     (hnil : t ∉ T → IsTopologicallyNilpotent s) (ht : t ∈ T')
@@ -196,16 +200,16 @@ private theorem isStronglyNoetherian_completion_union [DecidableEq A]
       (fun u hu ↦ (Finset.mem_insert.mp hu).symm.imp id id)
       (ih (T ∪ W) rfl hWsub hTU)
 
-/-- **Strong noetherianness is preserved by a numerator enlargement.** If the completed
-localisation carrying the `T`-topology is strongly noetherian, then it is strongly noetherian for
-the `T'`-topology of any `T' ⊇ T`. Topological nilpotence of the denominator is asked only of a
-*proper* enlargement: for `T' = T` the conclusion is the hypothesis.
+/-- *Strong noetherianness is preserved by a numerator enlargement.* If the completed localisation
+carrying the {lean}`T`-topology is strongly noetherian, then it is strongly noetherian for the
+{lean}`T'`-topology of any $`T' \supseteq T`. Topological nilpotence of the denominator is asked
+only of a _proper_ enlargement: for $`T' = T` the conclusion is the hypothesis.
 
 This is the auxiliary preservation result that Wedhorn's Proposition 8.30 is proved from, not the
-proposition itself, whose conclusion is flatness. It is what supplies strong noetherianness at
-the intermediate enlargements that
-`TauCeti.Huber.PairOfDefinition.flat_restrictionRingHomOfSubset_of_isStronglyNoetherian_base`
-needs, from strong noetherianness at `T` alone. -/
+proposition itself, whose conclusion is flatness. It is what supplies strong noetherianness at the
+intermediate enlargements that
+{name (scope := "TauCeti.RingTheory.Huber.LocalizationTopology.Laurent.Flat")}`TauCeti.Huber.PairOfDefinition.flat_restrictionRingHomOfSubset_of_isStronglyNoetherian_base`
+needs, from strong noetherianness at {lean}`T` alone. -/
 theorem isStronglyNoetherian_completion_of_subset (P : PairOfDefinition A) (T : Finset A)
     (s : A) (S : Type*) [CommRing S] [Algebra A S] [IsLocalization.Away s S]
     (hden : HasDenominatorPower P T s S) (T' : Finset A) (hTT' : T ⊆ T')

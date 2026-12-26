@@ -7,51 +7,54 @@ module
 
 public import TauCeti.RingTheory.Huber.LocalizationTopology.Basic
 public import TauCeti.RingTheory.Huber.WeightedRestrictedSeries.Polynomial
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Evaluating polynomials at the fractions of a rational subset
 
-For numerators `t₁, …, tₖ` drawn from `T`, the evaluation `Xᵢ ↦ tᵢ/s` of *polynomials* lands in
-the localisation `Aₛ = A⟨T/s⟩` itself, not in its completion: a polynomial in the fractions is a
-finite sum, so no convergence is involved. That is what makes this map one the completion functor
-can be applied to, and it is why this material sits below
-`TauCeti.RingTheory.Huber.LocalizationTopology.Evaluation` rather than beside the completed
-evaluation defined there — nothing here needs completion theory.
+For numerators $`t_1, \ldots, t_k` drawn from $`T`, the evaluation $`X_i \mapsto t_i/s` of
+_polynomials_ lands in the localisation $`A_s = A\langle T/s\rangle` itself, not in its completion:
+a polynomial in the fractions is a finite sum, so no convergence is involved. That is what makes
+this map one the completion functor can be applied to, and it is why this material sits below
+{module -checked}`TauCeti.RingTheory.Huber.LocalizationTopology.Evaluation` rather than beside the
+completed evaluation defined there — nothing here needs completion theory.
 
-The three properties together present `Aₛ` as an open quotient of a polynomial ring. They need
+The three properties together present $`A_s` as an open quotient of a polynomial ring. They need
 different hypotheses, and the distinction matters:
 
-* surjectivity asks the numerators *together with `s`* to generate the unit ideal, which is what
-  makes the fractions generate `Aₛ` over `A`;
-* openness asks that every fraction `t/s` with `t ∈ T` — and these are what the neighbourhoods
-  of `Aₛ` are built from — already occurs among the `tᵢ/s`. It is the *fractions* that must be
-  matched, not the numerators: distinct `t` may have the same image in `Aₛ`;
-* continuity asks that each fraction `tᵢ/s` lie in the ring of definition `D` of `Aₛ`. That is
-  weaker than either of the others and is implied by `tᵢ ∈ T`, via
-  `TauCeti.Huber.PairOfDefinition.divBy_mem_locSubring`; it is stated in this form so that a
-  caller whose fractions lie in `D` for another reason need not exhibit them as elements of `T`.
+* surjectivity asks the numerators _together with $`s`_ to generate the unit ideal, which is what
+  makes the fractions generate $`A_s` over $`A`;
+* openness asks that every fraction $`t/s` with $`t \in T` — and these are what the neighbourhoods
+  of $`A_s` are built from — already occurs among the $`t_i/s`. It is the _fractions_ that must be
+  matched, not the numerators: distinct $`t` may have the same image in $`A_s`;
+* continuity asks that each fraction $`t_i/s` lie in the ring of definition $`D` of $`A_s`. That is
+  weaker than either of the others and is implied by $`t_i \in T`, via
+  {name}`TauCeti.Huber.PairOfDefinition.divBy_mem_locSubring`; it is stated in this form so that a
+  caller whose fractions lie in $`D` for another reason need not exhibit them as elements of $`T`.
 
 None of the three implies another, so the bundled result carries all three hypotheses.
 
 ## Main results
 
-* `TauCeti.Huber.polyEvalHom`, with
-  `TauCeti.Huber.polyEvalHom_weightedPolynomialsEquiv_apply` as its characteristic
-  equation, and `TauCeti.Huber.PairOfDefinition.isOpenQuotientMap_polyEvalHom` bundling the three
-  properties above.
-* `TauCeti.Huber.PairOfDefinition.exists_aeval_eq_of_mem_locIdealImage`: every element of the
-  `n`-th neighbourhood of `Aₛ` is the value of a polynomial whose coefficients lie in `Iⁿ`. This
-  direction is what makes the evaluation open; it is an existence statement, not a
+* {forward}`TauCeti.Huber.polyEvalHom`, with
+  {forward}`TauCeti.Huber.polyEvalHom_weightedPolynomialsEquiv_apply` as its characteristic
+  equation, and {forward}`TauCeti.Huber.PairOfDefinition.isOpenQuotientMap_polyEvalHom` bundling the
+  three properties above.
+* {forward}`TauCeti.Huber.PairOfDefinition.exists_aeval_eq_of_mem_locIdealImage`: every element of
+  the $`n`-th neighbourhood of $`A_s` is the value of a polynomial whose coefficients lie in $`I^n`.
+  This direction is what makes the evaluation open; it is an existence statement, not a
   characterisation.
-* the two directions of that characterisation in the `Fin k` indexing the evaluation uses,
-  `TauCeti.Huber.PairOfDefinition.exists_polynomial_coeff_mem_idealImage` and
-  `TauCeti.Huber.PairOfDefinition.aeval_mem_locIdealImage_of_coeff_mem`. Openness is proved from
-  the first and continuity from the second, and a consumer wanting either half of the
+* the two directions of that characterisation in the {forward_lean}`Fin k` indexing the evaluation
+  uses, {forward}`TauCeti.Huber.PairOfDefinition.exists_polynomial_coeff_mem_idealImage` and
+  {forward}`TauCeti.Huber.PairOfDefinition.aeval_mem_locIdealImage_of_coeff_mem`. Openness is proved
+  from the first and continuity from the second, and a consumer wanting either half of the
   correspondence between neighbourhoods and coefficient conditions should use these.
 
 ## References
 
-* [T. Wedhorn, *Adic Spaces*][wedhorn_adic] (arXiv:1910.05934v1), Definition 6.28 and
+* {cite "wedhorn_adic"}[T. Wedhorn, _Adic Spaces_] (arXiv:1910.05934v1), Definition 6.28 and
   Example 6.38, for which this is the downstairs half. Example 6.38 is what Proposition 8.30
   cites by name; the proposition's own conclusion is flatness of restriction maps, so this file
   is upstream of it and is not part of its statement.
@@ -70,22 +73,24 @@ section PolynomialEvaluation
 variable [NonarchimedeanRing A] (s : A) (S : Type*) [CommRing S] [Algebra A S]
   [IsLocalization.Away s S]
 
-/-- **The evaluation of polynomials at the fractions**, `Xᵢ ↦ tᵢ/s`, read on the subring of
-polynomials inside `A⟨X₁, …, Xₖ⟩`.
+/-- *The evaluation of polynomials at the fractions*, $`X_i \mapsto t_i/s`, read on the subring of
+polynomials inside $`A\langle X_1, \ldots, X_k\rangle`.
 
-Unlike `TauCeti.Huber.PairOfDefinition.rationalEvalHom` this lands in `Aₛ` itself, not its
-completion: a *polynomial* in the fractions is a finite sum, so no convergence is involved. That
-is what makes it a map to which the completion functor can be applied. -/
+Unlike
+{name (scope := "TauCeti.RingTheory.Huber.LocalizationTopology.Evaluation")}`TauCeti.Huber.PairOfDefinition.rationalEvalHom`
+this lands in $`A_s` itself, not its completion: a _polynomial_ in the fractions is a finite sum, so
+no convergence is involved. That is what makes it a map to which the completion functor can be
+applied. -/
 noncomputable def polyEvalHom {k : ℕ} (t : Fin k → A) :
     weightedPolynomials (fun _ : Fin k ↦ ({1} : Set A)) isWeightFamily_one_weight →+* S :=
   (MvPolynomial.aeval fun i ↦ (divBy (t i) s : S)).toRingHom.comp
     (weightedPolynomialsEquiv isWeightFamily_one_weight).symm.toRingHom
 
-/-- **The polynomial evaluation is onto `Aₛ`** when the numerators together with the denominator
-`s` generate the unit ideal: its range is the `A`-subalgebra the fractions generate, which is
-everything by `TauCeti.Localization.adjoin_divBy_eq_top`.
+/-- *The polynomial evaluation is onto $`A_s`* when the numerators together with the denominator
+{lean}`s` generate the unit ideal: its range is the {lean}`A`-subalgebra the fractions generate,
+which is everything by {name}`TauCeti.Localization.adjoin_divBy_eq_top`.
 
-Including `s` among the generators is the weaker hypothesis, and the one a rational subset
+Including {lean}`s` among the generators is the weaker hypothesis, and the one a rational subset
 supplies. -/
 theorem polyEvalHom_surjective {k : ℕ} (t : Fin k → A)
     (hspan : Ideal.span (insert s (Set.range t)) = ⊤) :
@@ -102,9 +107,9 @@ theorem polyEvalHom_surjective {k : ℕ} (t : Fin k → A)
     exact adjoin_divBy_eq_top s hspan
   exact haeval.comp (weightedPolynomialsEquiv isWeightFamily_one_weight).symm.surjective
 
-/-- **How `TauCeti.Huber.polyEvalHom` acts**: on the copy of a polynomial inside
-`A⟨X⟩` it is evaluation of that polynomial at the fractions. This is the characteristic equation;
-consumers should use it rather than unfolding the definition. -/
+/-- *How {name}`TauCeti.Huber.polyEvalHom` acts*: on the copy of a polynomial inside
+$`A\langle X\rangle` it is evaluation of that polynomial at the fractions. This is the
+characteristic equation; consumers should use it rather than unfolding the definition. -/
 @[simp]
 theorem polyEvalHom_weightedPolynomialsEquiv_apply {k : ℕ} (t : Fin k → A)
     (p : MvPolynomial (Fin k) A) :
@@ -119,7 +124,7 @@ namespace PairOfDefinition
 variable (P : PairOfDefinition A) (T : Finset A) (s : A) (S : Type*)
   [CommRing S] [Algebra A S] [IsLocalization.Away s S]
 
-/-- Every element of `D` is the value of a polynomial over `A₀` at the fractions. -/
+/-- Every element of $`D` is the value of a polynomial over $`A_0` at the fractions. -/
 private theorem exists_aeval_eq_of_mem_locSubring {d : S} (hd : d ∈ locSubring P T s S) :
     ∃ q : MvPolynomial ↥T ↥P.ringOfDefinition,
       MvPolynomial.aeval (fun y : T ↦ (divBy (y : A) s : S)) q = d := by
@@ -127,10 +132,12 @@ private theorem exists_aeval_eq_of_mem_locSubring {d : S} (hd : d ∈ locSubring
     Algebra.adjoin_range_eq_range_aeval] at hd
   exact hd
 
-/-- **Every element of the `n`-th neighbourhood of `Aₛ` is the value of a polynomial with
-coefficients in `Iⁿ`.** Only this direction is proved here; the converse, that every such value
-lies in the neighbourhood, is `TauCeti.Huber.PairOfDefinition.aeval_mem_locIdealImage_of_coeff_mem`
-in the `Fin k` indexing. This direction is what makes the polynomial evaluation an open map. -/
+/-- *Every element of the {lean}`n`-th neighbourhood of $`A_s` is the value of a polynomial with
+coefficients in $`I^n`.* Only this direction is proved here; the converse, that every such value
+lies in the neighbourhood, is
+{forward}`TauCeti.Huber.PairOfDefinition.aeval_mem_locIdealImage_of_coeff_mem` in the
+{forward_lean}`Fin k` indexing. This direction is what makes the polynomial evaluation an open map.
+-/
 theorem exists_aeval_eq_of_mem_locIdealImage (n : ℕ) {x : S}
     (hx : x ∈ locIdealImage P T s S n) :
     ∃ q ∈ Ideal.map (MvPolynomial.C (σ := ↥T)) (P.idealOfDefinition ^ n),
@@ -163,12 +170,12 @@ theorem exists_aeval_eq_of_mem_locIdealImage (n : ℕ) {x : S}
 
 /-! ### The polynomial evaluation is open -/
 
-/-- **Every element of the `n`-th neighbourhood of `Aₛ` is the value at the fractions of a
-polynomial over `A` whose coefficients all lie in the image of `Iⁿ`.**
+/-- *Every element of the {lean}`n`-th neighbourhood of $`A_s` is the value at the fractions of a
+polynomial over {lean}`A` whose coefficients all lie in the image of $`I^n`.*
 
-This is the `Fin k`-indexed form over `A` of
-`TauCeti.Huber.PairOfDefinition.exists_aeval_eq_of_mem_locIdealImage`, which is indexed by `T`
-and has coefficients in `A₀`. -/
+This is the {lean}`Fin k`-indexed form over {lean}`A` of
+{name}`TauCeti.Huber.PairOfDefinition.exists_aeval_eq_of_mem_locIdealImage`, which is indexed by
+{lean}`T` and has coefficients in $`A_0`. -/
 theorem exists_polynomial_coeff_mem_idealImage {k : ℕ} (t : Fin k → A)
     (hTt : Set.range (fun y : ↥T ↦ (divBy (y : A) s : S))
       ⊆ Set.range fun i ↦ (divBy (t i) s : S)) (n : ℕ) {x : S} (hx : x ∈ locIdealImage P T s S n) :
@@ -200,31 +207,35 @@ section Open
 
 variable [NonarchimedeanRing A] (hden : HasDenominatorPower P T s S)
 
-/-- **The polynomial evaluation `Xᵢ ↦ tᵢ/s` is an open map**, when the fractions of `T` all
-occur among the `tᵢ/s`.
+/-- *The polynomial evaluation $`X_i \mapsto t_i/s` is an open map*, when the fractions of {lean}`T`
+all occur among the $`t_i/s`.
 
 This asserts openness only. Surjectivity is a separate statement with a separate hypothesis —
-`TauCeti.Huber.polyEvalHom_surjective`, which asks the numerators together with `s`
+{name}`TauCeti.Huber.polyEvalHom_surjective`, which asks the numerators together with {lean}`s`
 to generate the unit ideal.
 
-Together with `TauCeti.Huber.polyEvalHom_surjective` and
-`TauCeti.Huber.PairOfDefinition.continuous_polyEvalHom` — the three bundled as
-`TauCeti.Huber.PairOfDefinition.isOpenQuotientMap_polyEvalHom` — this presents `Aₛ` as an
-open quotient of a polynomial ring. That is exactly the input `AddMonoidHom.surjective_completion`
-and `AddMonoidHom.isOpenMap_completion` take, so it is what carries the presentation to the
-completions `A⟨X₁, …, Xₖ⟩ → A⟨T/s⟩`, exhibiting `A⟨T/s⟩` as strictly topologically of finite
-type over `A` — Wedhorn's Definition 6.28 at Example 6.38 — and through it the strong
-noetherianity of a rational localisation. That strong noetherianity is what Proposition 8.30
-consumes; the proposition itself concludes flatness of restriction maps and is not proved here.
+Together with {name}`TauCeti.Huber.polyEvalHom_surjective` and
+{forward}`TauCeti.Huber.PairOfDefinition.continuous_polyEvalHom` — the three bundled as
+{forward}`TauCeti.Huber.PairOfDefinition.isOpenQuotientMap_polyEvalHom` — this presents $`A_s` as an
+open quotient of a polynomial ring. That is exactly the input
+{name (scope := "TauCeti.Topology.Algebra.Nonarchimedean.Completion.Surjective")}`AddMonoidHom.surjective_completion`
+and
+{name (scope := "TauCeti.Topology.Algebra.Nonarchimedean.Completion.Surjective")}`AddMonoidHom.isOpenMap_completion`
+take, so it is what carries the presentation to the completions
+$`A\langle X_1, \ldots, X_k\rangle \to A\langle T/s\rangle`, exhibiting $`A\langle T/s\rangle` as
+strictly topologically of finite type over {lean}`A` — Wedhorn's Definition 6.28 at Example 6.38 —
+and through it the strong noetherianity of a rational localisation. That strong noetherianity is
+what Proposition 8.30 consumes; the proposition itself concludes flatness of restriction maps and is
+not proved here.
 
 Openness is the half of the presentation that does not come for free. Surjectivity is a
 statement about generation, whereas openness compares two topologies that were defined
-independently: `Aₛ` carries the localisation topology, not a quotient topology transported
+independently: $`A_s` carries the localisation topology, not a quotient topology transported
 from the polynomials.
 
-`hTt` asks that every fraction generating a neighbourhood of `Aₛ` already occurs among the
-`tᵢ/s`. It is stated on fractions rather than on numerators — `↑T ⊆ Set.range t` would do, and
-is what a caller usually has, but the argument only ever compares images in `Aₛ`. It neither
+{lean}`hTt` asks that every fraction generating a neighbourhood of $`A_s` already occurs among the
+$`t_i/s`. It is stated on fractions rather than on numerators — {lean}`↑T ⊆ Set.range t` would do,
+and is what a caller usually has, but the argument only ever compares images in $`A_s`. It neither
 implies nor is implied by the unit-ideal condition surjectivity needs. -/
 theorem isOpenMap_polyEvalHom {k : ℕ} (t : Fin k → A)
     (hTt : Set.range (fun y : ↥T ↦ (divBy (y : A) s : S))
@@ -254,12 +265,12 @@ end Open
 
 /-! ### The polynomial evaluation is continuous -/
 
-/-- **A polynomial whose coefficients all lie in the image of `Iⁿ` takes its value at the fractions
-inside the `n`-th neighbourhood of `Aₛ`.**
+/-- *A polynomial whose coefficients all lie in the image of $`I^n` takes its value at the fractions
+inside the {lean}`n`-th neighbourhood of $`A_s`.*
 
 This is the converse direction to
-`TauCeti.Huber.PairOfDefinition.exists_polynomial_coeff_mem_idealImage`, and it is what makes the
-polynomial evaluation continuous. -/
+{name}`TauCeti.Huber.PairOfDefinition.exists_polynomial_coeff_mem_idealImage`, and it is what makes
+the polynomial evaluation continuous. -/
 theorem aeval_mem_locIdealImage_of_coeff_mem {k : ℕ} (t : Fin k → A)
     (hmem : ∀ i, (divBy (t i) s : S) ∈ locSubring P T s S)
     (n : ℕ) {p : MvPolynomial (Fin k) A} (hp : ∀ m, p.coeff m ∈ P.idealImage n) :
@@ -274,7 +285,7 @@ theorem aeval_mem_locIdealImage_of_coeff_mem {k : ℕ} (t : Fin k → A)
 
 variable [NonarchimedeanRing A] (hden : HasDenominatorPower P T s S)
 
-/-- **The polynomial evaluation is continuous.** -/
+/-- *The polynomial evaluation is continuous.* -/
 theorem continuous_polyEvalHom {k : ℕ} (t : Fin k → A)
     (hmem : ∀ i, (divBy (t i) s : S) ∈ locSubring P T s S) :
     letI := locTopology P T s S hden
@@ -303,16 +314,18 @@ theorem continuous_polyEvalHom {k : ℕ} (t : Fin k → A)
   simpa only [polyEvalHom_weightedPolynomialsEquiv_apply, SetLike.mem_coe] using
     aeval_mem_locIdealImage_of_coeff_mem P T s S t hmem n hcoeff
 
-/-- **The polynomial evaluation is an open quotient map onto `Aₛ`.** It is continuous, open and
+/-- *The polynomial evaluation is an open quotient map onto $`A_s`.* It is continuous, open and
 surjective, which is the bundled form a consumer of the completion needs: this is what
-`AddMonoidHom.surjective_completion` and `AddMonoidHom.isOpenMap_completion` take in order to
-conclude the same for `A⟨X₁, …, Xₖ⟩ → A⟨T/s⟩`.
+{name (scope := "TauCeti.Topology.Algebra.Nonarchimedean.Completion.Surjective")}`AddMonoidHom.surjective_completion`
+and
+{name (scope := "TauCeti.Topology.Algebra.Nonarchimedean.Completion.Surjective")}`AddMonoidHom.isOpenMap_completion`
+take in order to conclude the same for $`A\langle X_1, \ldots, X_k\rangle \to A\langle T/s\rangle`.
 
-The three hypotheses are independent: surjectivity needs the numerators together with `s` to
-generate the unit ideal, openness needs the fractions of `T` to occur among theirs, and
+The three hypotheses are independent: surjectivity needs the numerators together with {lean}`s` to
+generate the unit ideal, openness needs the fractions of {lean}`T` to occur among theirs, and
 continuity needs each fraction
-`tᵢ/s` to lie in the ring of definition. A caller holding `tᵢ ∈ T` gets the last from
-`TauCeti.Huber.PairOfDefinition.divBy_mem_locSubring`. -/
+$`t_i/s` to lie in the ring of definition. A caller holding $`t_i \in T` gets the last from
+{name}`TauCeti.Huber.PairOfDefinition.divBy_mem_locSubring`. -/
 theorem isOpenQuotientMap_polyEvalHom {k : ℕ} (t : Fin k → A)
     (hmem : ∀ i, (divBy (t i) s : S) ∈ locSubring P T s S)
     (hspan : Ideal.span (insert s (Set.range t)) = ⊤)

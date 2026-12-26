@@ -12,47 +12,51 @@ import TauCeti.RingTheory.FormalGroup.BaseChange
 import TauCeti.RingTheory.MvPowerSeries.Derivative
 import TauCeti.RingTheory.MvPowerSeries.Substitution
 import TauCeti.RingTheory.PowerSeries.Substitution
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # The multiplicative formal module
 
-Let `A` be a commutative binomial ring, such as `ℤ` or the `p`-adic integers `ℤ_[p]`, and `R` a
-commutative `A`-algebra. The multiplicative formal group law `X + Y + X Y` over `R` is a formal
-`A`-module, with `a ∈ A` acting by the binomial series `[a](X) = (1 + X) ^ a - 1`
-(`TauCeti.FormalModule.𝔾ₘ`). For `A = ℤ_[p]` and `R = 𝔽_p` this is the multiplicative formal
-group of height one over `𝔽_p`, on which `p` acts by `(1 + X) ^ p - 1 = X ^ p`; its height is
-computed for every formal `ℤ_[p]`-module structure on `X + Y + X Y` in
-`TauCeti.FormalModule.height_𝔾ₘ`.
+Let $`A` be a commutative binomial ring, such as $`\mathbb{Z}` or the $`p`-adic integers
+$`\mathbb{Z}_p`, and $`R` a commutative $`A`-algebra. The multiplicative formal group law
+$`X + Y + X Y` over $`R` is a formal $`A`-module, with $`a \in A` acting by the binomial series
+$`[a](X) = (1 + X)^a - 1` ({forward}`TauCeti.FormalModule.𝔾ₘ`). For $`A = \mathbb{Z}_p` and
+$`R = \mathbb{F}_p` this is the multiplicative formal group of height one over $`\mathbb{F}_p`, on
+which $`p` acts by $`(1 + X)^p - 1 = X^p`; its height is computed for every formal
+$`\mathbb{Z}_p`-module structure on $`X + Y + X Y` in {forward}`TauCeti.FormalModule.height_𝔾ₘ`.
 
-That `[a]` is an endomorphism of the multiplicative law is the identity
-`(1 + X + Y + X Y) ^ a = (1 + X) ^ a (1 + Y) ^ a` of binomial series in two variables
-(`FormalGroup.subst_𝔾ₘ_binomialSeries`). Over the binomial ring `A` itself, which has no additive
-torsion, both sides `S` satisfy `(1 + X) ∂S/∂X = a S` and restrict to `(1 + Y) ^ a` at `X = 0`;
-such a solution is unique. The identity over `R` is its image under `A → R`. Multiplicativity of
-the action is the composition law `((1 + X) ^ b) ^ a = (1 + X) ^ (a b)` of binomial series
-(`PowerSeries.subst_binomialSeries_sub_one`), and additivity is
-`(1 + X) ^ (a + b) = (1 + X) ^ a (1 + X) ^ b`.
+That $`[a]` is an endomorphism of the multiplicative law is the identity
+$`(1 + X + Y + X Y)^a = (1 + X)^a (1 + Y)^a` of binomial series in two variables
+({forward}`FormalGroup.subst_𝔾ₘ_binomialSeries`). Over the binomial ring $`A` itself, which has no
+additive torsion, both sides $`S` satisfy $`(1 + X) \partial S/\partial X = a S` and restrict to
+$`(1 + Y)^a` at $`X = 0`; such a solution is unique. The identity over $`R` is its image under
+$`A \to R`. Multiplicativity of the action is the composition law $`((1 + X)^b)^a = (1 + X)^{a b}`
+of binomial series ({name}`PowerSeries.subst_binomialSeries_sub_one`), and additivity is
+$`(1 + X)^{a + b} = (1 + X)^a (1 + X)^b`.
 
 ## Main definitions
 
-* `TauCeti.FormalModule.𝔾ₘ A R`: the multiplicative formal group law over `R` with
-  `[a] = (1 + X) ^ a - 1`.
+* {forward}`TauCeti.FormalModule.𝔾ₘ` $`A` $`R`: the multiplicative formal group law over $`R` with
+  $`[a] = (1 + X)^a - 1`.
 
 ## Main results
 
-* `FormalGroup.subst_𝔾ₘ_binomialSeries`: `(1 + X + Y + X Y) ^ a = (1 + X) ^ a (1 + Y) ^ a`, so
-  that `(1 + X) ^ a - 1` is an endomorphism of `X + Y + X Y`
-  (`FormalGroup.homDefect_𝔾ₘ_binomialSeries_sub_one`).
-* `TauCeti.FormalModule.restrictScalars_𝔾ₘ`: restricting the multiplicative formal `A'`-module
-  along a map `A → A'` of binomial rings gives the multiplicative formal `A`-module.
-* `TauCeti.FormalModule.height_𝔾ₘ`: every formal `ℤ_[p]`-module structure on `X + Y + X Y` over a
-  local `ℤ_[p]`-algebra in which `p` is not a unit has height one.
+* {forward}`FormalGroup.subst_𝔾ₘ_binomialSeries`: $`(1 + X + Y + X Y)^a = (1 + X)^a (1 + Y)^a`, so
+  that $`(1 + X)^a - 1` is an endomorphism of $`X + Y + X Y`
+  ({forward}`FormalGroup.homDefect_𝔾ₘ_binomialSeries_sub_one`).
+* {forward}`TauCeti.FormalModule.restrictScalars_𝔾ₘ`: restricting the multiplicative formal
+  $`A'`-module along a map $`A \to A'` of binomial rings gives the multiplicative formal
+  $`A`-module.
+* {forward}`TauCeti.FormalModule.height_𝔾ₘ`: every formal $`\mathbb{Z}_p`-module structure on
+  $`X + Y + X Y` over a local $`\mathbb{Z}_p`-algebra in which $`p` is not a unit has height one.
 
 ## References
 
-* J. Lubin and J. Tate, *Formal complex multiplication in local fields*, Ann. of Math. 81
+* J. Lubin and J. Tate, _Formal complex multiplication in local fields_, Ann. of Math. 81
   (1965), 380–387, §1.
-* E. Viehmann and K. Ziegler, *Formal moduli of formal `O_K`-modules*, Astérisque 312 (2007),
+* E. Viehmann and K. Ziegler, _Formal moduli of formal $`O_K`-modules_, Astérisque 312 (2007),
   57–66, Definition 1.1 and Lemma 2.1.
 -/
 
@@ -67,7 +71,7 @@ namespace FormalGroup
 
 variable {A : Type*} [CommRing A] [BinomialRing A]
 
-/-- `S = (1 + X + Y + X Y) ^ c` solves `(1 + X) ∂S/∂X = c S`. -/
+/-- $`S = (1 + X + Y + X Y)^c` solves $`(1 + X) \partial S/\partial X = c S`. -/
 private theorem one_add_X_mul_pderiv_subst_𝔾ₘ_binomialSeries (c : A) :
     (1 + X 0) * pderiv 0 (PowerSeries.subst (𝔾ₘ (R := A)).toPowerSeries (binomialSeries A c)) =
       c • PowerSeries.subst (𝔾ₘ (R := A)).toPowerSeries (binomialSeries A c) := by
@@ -78,7 +82,7 @@ private theorem one_add_X_mul_pderiv_subst_𝔾ₘ_binomialSeries (c : A) :
     Derivation.leibniz, smul_eq_mul]
   ring
 
-/-- `S = (1 + X) ^ c (1 + Y) ^ c` solves `(1 + X) ∂S/∂X = c S`. -/
+/-- $`S = (1 + X)^c (1 + Y)^c` solves $`(1 + X) \partial S/\partial X = c S`. -/
 private theorem one_add_X_mul_pderiv_binomialSeries_mul_binomialSeries (c : A) :
     (1 + X 0) * pderiv 0 (PowerSeries.subst (X 0 : MvPowerSeries (Fin 2) A) (binomialSeries A c) *
         PowerSeries.subst (X 1 : MvPowerSeries (Fin 2) A) (binomialSeries A c)) =
@@ -91,9 +95,9 @@ private theorem one_add_X_mul_pderiv_binomialSeries_mul_binomialSeries (c : A) :
   rw [_root_.zero_add, mul_left_comm, one_add_mul_subst_derivative_binomialSeries c (hX 0),
     mul_smul_comm, mul_comm]
 
-/-- Over the binomial ring itself, `(1 + X + Y + X Y) ^ a = (1 + X) ^ a (1 + Y) ^ a`. Both sides
-solve `(1 + X) ∂S/∂X = a S` with value `(1 + Y) ^ a` at `X = 0`, which determines `S` in the
-absence of additive torsion. -/
+/-- Over the binomial ring itself, $`(1 + X + Y + X Y)^a = (1 + X)^a (1 + Y)^a`. Both sides solve
+$`(1 + X) \partial S/\partial X = a S` with value $`(1 + Y)^a` at $`X = 0`, which determines $`S` in
+the absence of additive torsion. -/
 private theorem subst_𝔾ₘ_binomialSeries_self (a : A) :
     PowerSeries.subst (𝔾ₘ (R := A)).toPowerSeries (binomialSeries A a) =
       PowerSeries.subst (X 0 : MvPowerSeries (Fin 2) A) (binomialSeries A a) *
@@ -143,8 +147,9 @@ private theorem subst_𝔾ₘ_binomialSeries_self (a : A) :
 
 variable {R : Type*} [CommRing R] [Algebra A R]
 
-/-- **The binomial series is multiplicative**: `(1 + X + Y + X Y) ^ a = (1 + X) ^ a (1 + Y) ^ a`
-for an exponent `a` in a binomial ring `A` and coefficients in any commutative `A`-algebra. -/
+/-- *The binomial series is multiplicative*: $`(1 + X + Y + X Y)^a = (1 + X)^a (1 + Y)^a` for an
+exponent {lean}`a` in a binomial ring {lean}`A` and coefficients in any commutative
+{lean}`A`-algebra. -/
 theorem subst_𝔾ₘ_binomialSeries (a : A) :
     PowerSeries.subst (𝔾ₘ (R := R)).toPowerSeries (binomialSeries R a) =
       PowerSeries.subst (X 0 : MvPowerSeries (Fin 2) R) (binomialSeries R a) *
@@ -156,8 +161,8 @@ theorem subst_𝔾ₘ_binomialSeries (a : A) :
     MvPowerSeries.map_X, MvPowerSeries.map_X, ← FormalGroup.map_toPowerSeries, map_𝔾ₘ] at h
   exact h
 
-/-- The binomial series `(1 + X) ^ a - 1` has zero homomorphism defect for the multiplicative
-formal group law, that is, it is an endomorphism of `X + Y + X Y`. -/
+/-- The binomial series $`(1 + X)^a - 1` has zero homomorphism defect for the multiplicative
+formal group law, that is, it is an endomorphism of $`X + Y + X Y`. -/
 theorem homDefect_𝔾ₘ_binomialSeries_sub_one (a : A) :
     (𝔾ₘ (R := R)).homDefect 𝔾ₘ (binomialSeries R a - 1) = 0 := by
   have hF := PowerSeries.HasSubst.of_constantCoeff_zero (𝔾ₘ (R := R)).zero_constantCoeff
@@ -180,8 +185,8 @@ section Multiplicative
 
 variable (A R : Type*) [CommRing A] [BinomialRing A] [CommRing R] [Algebra A R]
 
-/-- The multiplicative formal group law `X + Y + X Y` as a formal `A`-module over a binomial ring
-`A`, with `a` acting by the binomial series `[a](X) = (1 + X) ^ a - 1`. -/
+/-- The multiplicative formal group law $`X + Y + X Y` as a formal {lean}`A`-module over a binomial
+ring {lean}`A`, with $`a` acting by the binomial series $`[a](X) = (1 + X)^a - 1`. -/
 def 𝔾ₘ : FormalModule A (FormalGroup.𝔾ₘ (R := R)) where
   isComm := inferInstance
   act a := FormalGroupHom.ofHomDefectEqZero (f := binomialSeries R a - 1) (by simp)
@@ -204,7 +209,7 @@ def 𝔾ₘ : FormalModule A (FormalGroup.𝔾ₘ (R := R)) where
 
 variable {A R}
 
-/-- The multiplicative formal module acts by `[a] = (1 + X) ^ a - 1`. -/
+/-- The multiplicative formal module acts by $`[a] = (1 + X)^a - 1`. -/
 @[simp]
 theorem 𝔾ₘ_act_toPowerSeries (a : A) :
     ((𝔾ₘ A R).act a).toPowerSeries = binomialSeries R a - 1 :=
@@ -228,9 +233,10 @@ open IsLocalRing
 variable {p : ℕ} [Fact p.Prime] {R : Type*} [CommRing R] [IsLocalRing R] [Algebra ℤ_[p] R]
   [IsLocalHom (algebraMap ℤ_[p] R)]
 
-/-- **The multiplicative formal group has height one**: every formal `ℤ_[p]`-module structure on
-`X + Y + X Y` over a local `ℤ_[p]`-algebra in which `p` is not a unit, such as `𝔾ₘ ℤ_[p] R`, has
-height one, because `p` acts on the special fibre by `(1 + X) ^ p - 1 = X ^ p`. -/
+/-- *The multiplicative formal group has height one*: every formal $`\mathbb{Z}_p`-module structure
+on $`X + Y + X Y` over a local $`\mathbb{Z}_p`-algebra in which {lean}`p` is not a unit, such as
+{lean}`𝔾ₘ ℤ_[p] R`, has height one, because {lean}`p` acts on the special fibre by
+$`(1 + X)^p - 1 = X^p`. -/
 @[simp]
 theorem height_𝔾ₘ (ρ : FormalModule ℤ_[p] (FormalGroup.𝔾ₘ (R := R))) : ρ.height = 1 := by
   have : CharP (ResidueField R) p := (CharP.charP_iff_prime_eq_zero Fact.out).mpr <| by

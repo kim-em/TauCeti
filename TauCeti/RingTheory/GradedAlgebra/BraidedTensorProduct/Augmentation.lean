@@ -7,6 +7,8 @@ module
 
 public import TauCeti.RingTheory.GradedAlgebra.BraidedTensorProduct.Basic
 
+set_option doc.verso true
+
 /-!
 # Applying an augmentation to a braided tensor factor
 

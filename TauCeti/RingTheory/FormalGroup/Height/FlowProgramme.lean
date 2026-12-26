@@ -20,58 +20,72 @@ import Mathlib.Tactic.Positivity
 import TauCeti.Algebra.Order.BigOperators.Sum.Alternating
 import TauCeti.Algebra.Order.Ring.Basic
 import TauCeti.Geometry.Convex.Cone.Farkas
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # The flow programme of height-two Lubin–Tate letters
 
-Fix a positive cycle length `n` and a natural number `p`, in practice a prime. Write
-`γ_LT(p) = p / (p² - 1)` and `ρ_LT(p) = 1 / (p² - 1)` for the Taylor rates of the Lubin–Tate
-formal group of height two. For a demand vector `D : ZMod n → ℝ`, a *flow* is a family
-`x s i ≥ 0`, indexed by the letters `s : ZMod n` and the odd `i < n`, such that
-`∑ᵢ (pⁱ x s i + x (s - i) i) ≤ D s` for every letter `s`; the entry `x s i` counts bi-power
-monomials `y_s ^ (pⁱ) y_(s+i)`. The *flow programme* `𝔉_p(D)` is `γ_LT(p) ∑ₛ D s` minus the
-supremum of the totals `∑ₛ ∑ᵢ x s i` of the flows.
+Fix a positive cycle length $`n` and a natural number $`p`, in practice a prime. Write
+$`\gamma_{\mathrm{LT}}(p) = p / (p^2 - 1)` and $`\rho_{\mathrm{LT}}(p) = 1 / (p^2 - 1)` for the
+Taylor rates of the Lubin–Tate formal group of height two. For a demand vector
+$`D : \operatorname{ZMod}(n) \to \mathbb{R}`, a _flow_ is a family $`x s i \ge 0`, indexed by the
+letters $`s \in \operatorname{ZMod}(n)` and the odd $`i < n`, such that
+$`\sum_i (p^i x(s, i) + x(s - i, i)) \le D(s)` for every letter $`s`; the entry $`x(s, i)` counts
+bi-power monomials $`y_s^{p^i} y_{s+i}`. The _flow programme_ $`\mathfrak{F}_p(D)` is
+$`\gamma_{\mathrm{LT}}(p) \sum_s D(s)` minus the supremum of the totals $`\sum_s \sum_i x(s, i)` of
+the flows.
 
 ## Main results
 
-* `TauCeti.flowProgramme`: the flow programme `𝔉_p(D)`.
-* `TauCeti.IsFlow`: the flows of a demand `D`; `TauCeti.flowProgramme_eq_sub_sSup` restates
-  `𝔉_p(D)` through them.
-* `TauCeti.IsFlow.sum_sum_le_sum_mul`: weak duality for a flow: its total is at most
-  `∑ₛ D s * σ s` for every `σ ≥ 0` with `1 ≤ pⁱ σ s + σ (s + i)` for all odd `i < n`.
-* `TauCeti.IsFlow.sum_sum_le_div`: the total of a flow is at most `∑ₛ D s / (p + 1)`, the case
-  `σ s = 1 / (p + 1)`.
-* `TauCeti.flowProgramme_le_sub_of_isFlow`, `TauCeti.sub_le_flowProgramme`: bounds on `𝔉_p(D)`
-  from one flow, and from a bound on the totals of all flows.
-* `TauCeti.flowProgramme_le`: `𝔉_p(D) ≤ γ_LT(p) ∑ₛ D s` for every `p` and `D`.
-* `TauCeti.le_flowProgramme`: `ρ_LT(p) ∑ₛ D s ≤ 𝔉_p(D)` for `D ≥ 0` and `p ≠ 1`.
-* `TauCeti.flowProgramme_eq_of_max_le_mul_min`: `𝔉_p(D) = ρ_LT(p) ∑ₛ D s` when `p > 1`, `n ≥ 2`
-  and `D s ≤ p D t` for all letters `s`, `t`.
-* `TauCeti.IsDualRadiusVector`: dual radius vectors `σ : ZMod n → ℝ` with `0 ≤ σ s ≤ 1` and
-  `1 ≤ pⁱ σ s + σ (s + i)` for all odd `i < n`.
-* `TauCeti.sum_mul_sub_le_flowProgramme`: weak duality for the flow programme: the dual objective
-  `∑ₛ D s * (γ_LT(p) - σ s)` is at most `𝔉_p(D)` for `D ≥ 0` and every nonnegative `σ`
-  satisfying the odd-shift covering inequalities.
-* `TauCeti.exists_isDualRadiusVector_flowProgramme_eq`: for `D ≥ 0` the dual objective takes the
-  value `𝔉_p(D)` at some dual radius vector.
-* `TauCeti.flowProgramme_duality`: strong LP duality for even `n > 0` and `D ≥ 0`: `𝔉_p(D)` is the
-  maximum of the dual objective `∑ₛ D s * (γ_LT(p) - σ s)` over the dual radius vectors `σ`,
-  attained at one satisfying `1 ≤ pⁱ σ s + σ (s + i)` for every odd `i : ℕ`.
+* {forward}`TauCeti.flowProgramme`: the flow programme $`\mathfrak{F}_p(D)`.
+* {forward}`TauCeti.IsFlow`: the flows of a demand $`D`;
+  {forward}`TauCeti.flowProgramme_eq_sub_sSup` restates $`\mathfrak{F}_p(D)` through them.
+* {forward}`TauCeti.IsFlow.sum_sum_le_sum_mul`: weak duality for a flow: its total is at most
+  $`\sum_s D(s) \sigma(s)` for every $`\sigma \ge 0` with $`1 \le p^i \sigma s + \sigma (s + i)` for
+  all odd $`i < n`.
+* {forward}`TauCeti.IsFlow.sum_sum_le_div`: the total of a flow is at most $`\sum_s D(s) / (p + 1)`,
+  the case $`\sigma s = 1 / (p + 1)`.
+* {forward}`TauCeti.flowProgramme_le_sub_of_isFlow`, {forward}`TauCeti.sub_le_flowProgramme`: bounds
+  on $`\mathfrak{F}_p(D)` from one flow, and from a bound on the totals of all flows.
+* {forward}`TauCeti.flowProgramme_le`: $`\mathfrak{F}_p(D) \le \gamma_{\mathrm{LT}}(p) \sum_s D(s)`
+  for every $`p` and $`D`.
+* {forward}`TauCeti.le_flowProgramme`: $`\rho_{\mathrm{LT}}(p) \sum_s D(s) \le \mathfrak{F}_p(D)`
+  for $`D \ge 0` and $`p \ne 1`.
+* {forward}`TauCeti.flowProgramme_eq_of_max_le_mul_min`:
+  $`\mathfrak{F}_p(D) = \rho_{\mathrm{LT}}(p) \sum_s D(s)` when $`p > 1`, $`n \ge 2` and
+  $`D s \le p D t` for all letters $`s`, $`t`.
+* {forward}`TauCeti.IsDualRadiusVector`: dual radius vectors
+  $`\sigma : \operatorname{ZMod}(n) \to \mathbb{R}` with $`0 \le \sigma s \le 1` and
+  $`1 \le p^i \sigma s + \sigma (s + i)` for all odd $`i < n`.
+* {forward}`TauCeti.sum_mul_sub_le_flowProgramme`: weak duality for the flow programme: the dual
+  objective $`\sum_s D(s) (\gamma_{\mathrm{LT}}(p) - \sigma(s))` is at most $`\mathfrak{F}_p(D)` for
+  $`D \ge 0` and every nonnegative $`\sigma` satisfying the odd-shift covering inequalities.
+* {forward}`TauCeti.exists_isDualRadiusVector_flowProgramme_eq`: for $`D \ge 0` the dual objective
+  takes the value $`\mathfrak{F}_p(D)` at some dual radius vector.
+* {forward}`TauCeti.flowProgramme_duality`: strong LP duality for even $`n > 0` and $`D \ge 0`:
+  $`\mathfrak{F}_p(D)` is the maximum of the dual objective
+  $`\sum_s D(s) (\gamma_{\mathrm{LT}}(p) - \sigma(s))` over the dual radius vectors $`\sigma`,
+  attained at one satisfying $`1 \le p^i \sigma s + \sigma (s + i)` for every odd $`i : \mathbb{N}`.
 
 ## References
 
-* L. Alpöge's Lean formalization of the Riemann hypothesis for Dirichlet `L`-functions,
-  <https://github.com/leanprover-community/riemann-hypothesis>, is the source of the flow
-  programme and of the statements proved here: the bounds are
-  `GlobalTheory.FlowProgrammeFacts.main`, and the equality for a nearly constant demand is
-  `UpperTheory.fnum_eq_rho_mul_sum_of_demand_ratio_le`. The dual radius vectors are
-  `Formalism.IncomingBounds.IsDual` and the duality statement is `Formalism.IncomingBounds.LemmaFa`,
-  both in `src/Formalism/IncomingBounds/IncomingBound.lean`. The upstream proof
-  `Formalism.IncomingBounds.strongDuality` and its `FlowLoadBounds` lemmas are in
-  `src/Formalism/IncomingBounds/FlowDegreeBounds/MaxFlowValueAttained.lean`.
+* L. Alpöge's Lean formalization of the Riemann hypothesis for Dirichlet $`L`-functions,
+  {url}`https://github.com/leanprover-community/riemann-hypothesis`, is the source of the flow
+  programme and of the statements proved here: the bounds are the source's theorem
+  GlobalTheory.FlowProgrammeFacts.main, and the equality for a nearly constant demand is the
+  source's lemma UpperTheory.fnum\_eq\_rho\_mul\_sum\_of\_demand\_ratio\_le. The dual
+  radius vectors are the source's
+  definition Formalism.IncomingBounds.IsDual and the duality statement is the source's lemma
+  Formalism.IncomingBounds.LemmaFa, both in
+  [src/Formalism/IncomingBounds/IncomingBound.lean](https://github.com/leanprover-community/riemann-hypothesis/blob/main/src/Formalism/IncomingBounds/IncomingBound.lean).
+  The upstream proof the source's theorem Formalism.IncomingBounds.strongDuality and its
+  FlowLoadBounds lemmas are in
+  [src/Formalism/IncomingBounds/FlowDegreeBounds/MaxFlowValueAttained.lean](https://github.com/leanprover-community/riemann-hypothesis/blob/main/src/Formalism/IncomingBounds/FlowDegreeBounds/MaxFlowValueAttained.lean).
 * The strong duality is deduced from Farkas' lemma for a finite linear programme,
-  `Matrix.forall_dotProduct_le_iff_exists_vecMul_add_vecMul_eq` in
-  `TauCeti.Geometry.Convex.Cone.Farkas`.
+  {name}`Matrix.forall_dotProduct_le_iff_exists_vecMul_add_vecMul_eq` in
+  {module}`TauCeti.Geometry.Convex.Cone.Farkas`.
 -/
 
 public section
@@ -81,20 +95,23 @@ open scoped Matrix
 
 namespace TauCeti
 
-/-- The *flow programme* `𝔉_p(D)` on the cycle `ZMod n`: `γ_LT(p) ∑ₛ D s`, with
-`γ_LT(p) = p / (p² - 1)`, minus the supremum of the totals `∑ₛ ∑ᵢ x s i` of the flows `x ≥ 0`,
-indexed by the letters `s` and the odd `i < n`, with `∑ᵢ (pⁱ x s i + x (s - i) i) ≤ D s` for every
-`s`. For `D ≥ 0` the zero flow is a flow and the totals are bounded, so the supremum is the largest
-total. If some `D s < 0`, there is no flow and the supremum is `sSup ∅ = 0`, so
-`𝔉_p(D) = γ_LT(p) ∑ₛ D s`. At `p = 1` the division by `p² - 1 = 0` gives `γ_LT(1) = 0`. -/
+/-- The _flow programme_ $`\mathfrak{F}_p(D)` on the cycle {lean}`ZMod n`:
+$`\gamma_{\mathrm{LT}}(p) \sum_s D(s)`, with $`\gamma_{\mathrm{LT}}(p) = p / (p^2 - 1)`, minus the
+supremum of the totals $`\sum_s \sum_i x(s, i)` of the flows $`x \ge 0`, indexed by the letters $`s`
+and the odd $`i < n`, with $`\sum_i (p^i x(s, i) + x(s - i, i)) \le D(s)` for every $`s`. For
+$`D \ge 0` the zero flow is a flow and the totals are bounded, so the supremum is the largest total.
+If some $`D(s) < 0`, there is no flow and the supremum is {lean}`sSup ∅ = 0`, so
+$`\mathfrak{F}_p(D) = \gamma_{\mathrm{LT}}(p) \sum_s D(s)`. At $`p = 1` the division by
+$`p^2 - 1 = 0` gives $`\gamma_{\mathrm{LT}}(1) = 0`. -/
 noncomputable def flowProgramme (p n : ℕ) [NeZero n] (D : ZMod n → ℝ) : ℝ :=
   (p : ℝ) / ((p : ℝ) ^ 2 - 1) * ∑ s, D s -
     sSup {t : ℝ | ∃ x : ZMod n → ℕ → ℝ, (∀ s i, 0 ≤ x s i) ∧
       (∀ s, ∑ i ∈ (range n).filter Odd, ((p : ℝ) ^ i * x s i + x (s - i) i) ≤ D s) ∧
       t = ∑ s, ∑ i ∈ (range n).filter Odd, x s i}
 
-/-- A *flow* for the demand `D : ZMod n → ℝ` at `p`: a family `x s i ≥ 0` with
-`∑ᵢ (pⁱ x s i + x (s - i) i) ≤ D s` for every letter `s`, the sum running over the odd `i < n`. -/
+/-- A _flow_ for the demand {lean}`D : ZMod n → ℝ` at {lean}`p`: a family $`x s i \ge 0` with
+$`\sum_i (p^i x(s, i) + x(s - i, i)) \le D(s)` for every letter $`s`, the sum running over the odd
+$`i < n`. -/
 structure IsFlow {n : ℕ} (p : ℕ) (D : ZMod n → ℝ) (x : ZMod n → ℕ → ℝ) : Prop where
   nonneg : ∀ s i, 0 ≤ x s i
   sum_le : ∀ s, ∑ i ∈ (range n).filter Odd, ((p : ℝ) ^ i * x s i + x (s - i) i) ≤ D s
@@ -105,14 +122,15 @@ variable {p n : ℕ} {D : ZMod n → ℝ} {x : ZMod n → ℕ → ℝ}
 theorem isFlow_zero (hD : ∀ s, 0 ≤ D s) : IsFlow p D 0 :=
   ⟨fun _ _ ↦ le_rfl, fun s ↦ by simpa using hD s⟩
 
-/-- A demand with `D s ≤ p D t` for all letters `s`, `t` and `p > 1` is nonnegative. -/
+/-- A demand with $`D s \le p D t` for all letters {lean}`s`, $`t` and $`p > 1` is nonnegative. -/
 private theorem nonneg_of_le_mul (hp : 1 < p) (hD : ∀ s t, D s ≤ p * D t) (s : ZMod n) :
     0 ≤ D s := by
   nlinarith [hD s s, show (1 : ℝ) < p by exact_mod_cast hp]
 
-/-- A *dual radius vector* for the flow programme at `p` on `ZMod n`: a vector `σ : ZMod n → ℝ`
-with `0 ≤ σ s ≤ 1` for every `s`, and `1 ≤ pⁱ σ s + σ (s + i)` for every `s` and every odd
-`i < n`. This is `Formalism.IncomingBounds.IsDual` of the reference. -/
+/-- A _dual radius vector_ for the flow programme at {lean}`p` on {lean}`ZMod n`: a vector
+{lean}`σ : ZMod n → ℝ` with $`0 \le \sigma s \le 1` for every $`s`, and
+$`1 \le p^i \sigma s + \sigma (s + i)` for every $`s` and every odd $`i < n`. This is
+the source's definition Formalism.IncomingBounds.IsDual of the reference. -/
 def IsDualRadiusVector (p n : ℕ) (σ : ZMod n → ℝ) : Prop :=
   (∀ s, 0 ≤ σ s ∧ σ s ≤ 1) ∧
     ∀ s, ∀ i ∈ (range n).filter Odd, 1 ≤ (p : ℝ) ^ i * σ s + σ (s + i)
@@ -129,13 +147,13 @@ theorem isDualRadiusVector_iff {σ : ZMod n → ℝ} :
 theorem IsDualRadiusVector.nonneg {σ : ZMod n → ℝ} (hσ : IsDualRadiusVector p n σ) : 0 ≤ σ :=
   fun s ↦ (hσ.1 s).1
 
-/-- The coordinates of a dual radius vector are at most `1`. -/
+/-- The coordinates of a dual radius vector are at most $`1`. -/
 @[grind →]
 theorem IsDualRadiusVector.le_one {σ : ZMod n → ℝ} (hσ : IsDualRadiusVector p n σ) : σ ≤ 1 :=
   fun s ↦ (hσ.1 s).2
 
-/-- A dual radius vector satisfies `1 ≤ pⁱ σ s + σ (s + i)` for every letter `s` and every odd
-shift `i < n`. -/
+/-- A dual radius vector satisfies $`1 \le p^i \sigma s + \sigma (s + i)` for every letter {lean}`s`
+and every odd shift $`i < n`. -/
 theorem IsDualRadiusVector.one_le {σ : ZMod n → ℝ} (hσ : IsDualRadiusVector p n σ) (s : ZMod n)
     (i : ℕ) (hi : i ∈ (range n).filter Odd) : 1 ≤ (p : ℝ) ^ i * σ s + σ (s + i) :=
   hσ.2 s i hi
@@ -143,7 +161,7 @@ theorem IsDualRadiusVector.one_le {σ : ZMod n → ℝ} (hσ : IsDualRadiusVecto
 grind_pattern IsDualRadiusVector.one_le => IsDualRadiusVector p n σ, s + (i : ZMod n)
 
 /-- Increasing the radii of a dual radius vector preserves feasibility when every radius stays
-at most `1`. -/
+at most $`1`. -/
 theorem IsDualRadiusVector.mono {σ τ : ZMod n → ℝ} (hσ : IsDualRadiusVector p n σ)
     (hστ : σ ≤ τ) (hτ : τ ≤ 1) : IsDualRadiusVector p n τ := by
   refine isDualRadiusVector_iff.mpr ⟨fun s ↦ ⟨(hσ.nonneg s).trans (hστ s), hτ s⟩, ?_⟩
@@ -151,7 +169,7 @@ theorem IsDualRadiusVector.mono {σ τ : ZMod n → ℝ} (hσ : IsDualRadiusVect
   exact (hσ.one_le s i hi).trans
     (add_le_add (mul_le_mul_of_nonneg_left (hστ s) (by positivity)) (hστ (s + i)))
 
-/-- The uniform radii `σ s = 1 / (p + 1)` form a dual radius vector for every cycle length. -/
+/-- The uniform radii $`\sigma s = 1 / (p + 1)` form a dual radius vector for every cycle length. -/
 theorem isDualRadiusVector_const_one_div (p n : ℕ) :
     IsDualRadiusVector p n (fun _ ↦ 1 / ((p : ℝ) + 1)) := by
   have hp : (0 : ℝ) < p + 1 := by positivity
@@ -164,7 +182,8 @@ theorem isDualRadiusVector_const_one_div (p n : ℕ) :
 
 variable [NeZero n]
 
-/-- `𝔉_p(D)` is `γ_LT(p) ∑ₛ D s` minus the supremum of the totals of the flows. -/
+/-- $`\mathfrak{F}_p(D)` is $`\gamma_{\mathrm{LT}}(p) \sum_s D(s)` minus the supremum of the totals
+of the flows. -/
 theorem flowProgramme_eq_sub_sSup :
     flowProgramme p n D = (p : ℝ) / ((p : ℝ) ^ 2 - 1) * ∑ s, D s -
       sSup {t : ℝ | ∃ x, IsFlow p D x ∧ t = ∑ s, ∑ i ∈ (range n).filter Odd, x s i} := by
@@ -173,11 +192,12 @@ theorem flowProgramme_eq_sub_sSup :
   ext t
   exact ⟨fun ⟨x, h0, h1, ht⟩ ↦ ⟨x, ⟨h0, h1⟩, ht⟩, fun ⟨x, ⟨h0, h1⟩, ht⟩ ↦ ⟨x, h0, h1, ht⟩⟩
 
-/-- The column indices of the flow programme LP: a letter and an odd shift `i < n`. -/
+/-- The column indices of the flow programme LP: a letter and an odd shift $`i < n`. -/
 private abbrev FlowIndex (n : ℕ) : Type := ZMod n × {i // i ∈ (range n).filter Odd}
 
 omit [NeZero n] in
-/-- The flow `x s i` of a vector `v` on the column indices, extended by zero to all shifts `i`. -/
+/-- The flow $`x(s, i)` of a vector {lean}`v` on the column indices, extended by zero to all shifts
+{lean}`i`. -/
 private noncomputable def flowOfVec (v : FlowIndex n → ℝ) (s : ZMod n) (i : ℕ) : ℝ :=
   Finsupp.indicator ((range n).filter Odd) (fun j hj ↦ v (s, ⟨j, hj⟩)) i
 
@@ -214,7 +234,7 @@ private theorem vecMul_flowDemandMatrix (y : ZMod n → ℝ) (k : FlowIndex n) :
     rw [Matrix.col_apply, flowDemandMatrix]
   rw [hcol, dotProduct_add, dotProduct_single, dotProduct_single_one, mul_comm]
 
-/-- The total of the flow of a vector `v` is the sum of the entries of `v`. -/
+/-- The total of the flow of a vector {lean}`v` is the sum of the entries of {lean}`v`. -/
 private theorem sum_sum_flowOfVec (v : FlowIndex n → ℝ) :
     ∑ s, ∑ i ∈ (range n).filter Odd, flowOfVec v s i = ∑ k, v k := by
   rw [Fintype.sum_prod_type]
@@ -222,11 +242,10 @@ private theorem sum_sum_flowOfVec (v : FlowIndex n → ℝ) :
   rw [← Finset.sum_attach ((range n).filter Odd)]
   exact Finset.sum_congr rfl fun i _ ↦ flowOfVec_of_mem v s i.property
 
-/-- **Weak duality** for a flow on a positive cycle. If `σ ≥ 0` satisfies
-`1 ≤ pⁱ σ s + σ (s + i)` for every letter `s` and odd `i < n`, then the total of any flow
-for `D` is at most `∑ₛ D s * σ s`.
-The demand pairing corresponds to Alpöge's
-`FlowLoadBounds.pair_eq` and `FlowLoadBounds.weak_core`. -/
+/-- *Weak duality* for a flow on a positive cycle. If $`\sigma \ge 0` satisfies
+$`1 \le p^i \sigma s + \sigma (s + i)` for every letter $`s` and odd $`i < n`, then the total of any
+flow for {lean}`D` is at most $`\sum_s D(s) \sigma(s)`. The demand pairing corresponds to Alpöge's
+lemma FlowLoadBounds.pair\_eq and lemma FlowLoadBounds.weak\_core. -/
 theorem IsFlow.sum_sum_le_sum_mul {σ : ZMod n → ℝ} (hx : IsFlow p D x) (h0 : ∀ s, 0 ≤ σ s)
     (hodd : ∀ s, ∀ i ∈ (range n).filter Odd, 1 ≤ (p : ℝ) ^ i * σ s + σ (s + i)) :
     ∑ s, ∑ i ∈ (range n).filter Odd, x s i ≤ ∑ s, D s * σ s := by
@@ -249,8 +268,8 @@ theorem IsFlow.sum_sum_le_sum_mul {σ : ZMod n → ℝ} (hx : IsFlow p D x) (h0 
     _ ≤ dotProduct σ D := dotProduct_le_dotProduct_of_nonneg_left hrow h0
     _ = ∑ s, D s * σ s := dotProduct_comm _ _
 
-/-- On a positive cycle, the total of a flow is at most `∑ₛ D s / (p + 1)` by weak duality
-with the uniform radii `σ s = 1 / (p + 1)`. -/
+/-- On a positive cycle, the total of a flow is at most $`\sum_s D(s) / (p + 1)` by weak duality
+with the uniform radii $`\sigma s = 1 / (p + 1)`. -/
 theorem IsFlow.sum_sum_le_div (hx : IsFlow p D x) :
     ∑ s, ∑ i ∈ (range n).filter Odd, x s i ≤ (∑ s, D s) / (p + 1) := by
   have hσ := isDualRadiusVector_const_one_div p n
@@ -262,7 +281,9 @@ private theorem IsFlow.sum_sum_le_sSup (hx : IsFlow p D x) :
       sSup {t : ℝ | ∃ x, IsFlow p D x ∧ t = ∑ s, ∑ i ∈ (range n).filter Odd, x s i} :=
   le_csSup ⟨(∑ s, D s) / (p + 1), by rintro _ ⟨y, hy, rfl⟩; exact hy.sum_sum_le_div⟩ ⟨x, hx, rfl⟩
 
-/-- A flow `x` bounds the flow programme from above: `𝔉_p(D) ≤ γ_LT(p) ∑ₛ D s - ∑ₛ ∑ᵢ x s i`. -/
+/-- A flow {lean}`x` bounds the flow programme from above:
+$`\mathfrak{F}_p(D) \le \gamma_{\mathrm{LT}}(p) \sum_s D(s) - \sum_s \sum_i x(s, i)`.
+-/
 theorem flowProgramme_le_sub_of_isFlow (hx : IsFlow p D x) :
     flowProgramme p n D ≤
       (p : ℝ) / ((p : ℝ) ^ 2 - 1) * ∑ s, D s - ∑ s, ∑ i ∈ (range n).filter Odd, x s i := by
@@ -277,28 +298,29 @@ private theorem sSup_flowTotals_le {c : ℝ} (hD : ∀ s, 0 ≤ D s)
   rintro _ ⟨x, hx, rfl⟩
   exact h x hx
 
-/-- If every flow of a nonnegative demand `D` has total at most `c`, then
-`γ_LT(p) ∑ₛ D s - c ≤ 𝔉_p(D)`. -/
+/-- If every flow of a nonnegative demand {lean}`D` has total at most {lean}`c`, then
+$`\gamma_{\mathrm{LT}}(p) \sum_s D(s) - c \le \mathfrak{F}_p(D)`. -/
 theorem sub_le_flowProgramme {c : ℝ} (hD : ∀ s, 0 ≤ D s)
     (h : ∀ x, IsFlow p D x → ∑ s, ∑ i ∈ (range n).filter Odd, x s i ≤ c) :
     (p : ℝ) / ((p : ℝ) ^ 2 - 1) * ∑ s, D s - c ≤ flowProgramme p n D := by
   rw [flowProgramme_eq_sub_sSup]
   exact sub_le_sub_left (sSup_flowTotals_le hD h) _
 
-/-- `γ_LT(p) - ρ_LT(p) = 1 / (p + 1)` for `p ≠ 1`. -/
+/-- $`\gamma_{\mathrm{LT}}(p) - \rho_{\mathrm{LT}}(p) = 1 / (p + 1)` for $`p \ne 1`. -/
 private theorem div_sub_one_div_sq_sub_one (hp : p ≠ 1) :
     (p : ℝ) / ((p : ℝ) ^ 2 - 1) - 1 / ((p : ℝ) ^ 2 - 1) = 1 / (p + 1) := by
   have h1 : (p : ℝ) - 1 ≠ 0 := sub_ne_zero.mpr (by exact_mod_cast hp)
   rw [← sub_div, show (p : ℝ) ^ 2 - 1 = (p - 1) * (p + 1) by ring, ← div_div, div_self h1]
 
-/-- `ρ_LT(p) ∑ₛ D s = γ_LT(p) ∑ₛ D s - ∑ₛ D s / (p + 1)` for `p ≠ 1`. -/
+/-- $`\rho_{\mathrm{LT}}(p) \sum_s D(s) =
+\gamma_{\mathrm{LT}}(p) \sum_s D(s) - \sum_s D(s) / (p + 1)` for $`p \ne 1`. -/
 private theorem one_div_sq_sub_one_mul_sum (hp : p ≠ 1) :
     1 / ((p : ℝ) ^ 2 - 1) * ∑ s, D s =
       (p : ℝ) / ((p : ℝ) ^ 2 - 1) * ∑ s, D s - (∑ s, D s) / (p + 1) := by
   linear_combination (-∑ s, D s) * div_sub_one_div_sq_sub_one hp
 
-/-- For a positive cycle length, the flow programme satisfies `𝔉_p(D) ≤ γ_LT(p) ∑ₛ D s`
-for every `p` and `D`. -/
+/-- For a positive cycle length, the flow programme satisfies
+$`\mathfrak{F}_p(D) \le \gamma_{\mathrm{LT}}(p) \sum_s D(s)` for every {lean}`p` and {lean}`D`. -/
 theorem flowProgramme_le (p n : ℕ) [NeZero n] (D : ZMod n → ℝ) :
     flowProgramme p n D ≤ (p : ℝ) / ((p : ℝ) ^ 2 - 1) * ∑ s, D s := by
   rw [flowProgramme_eq_sub_sSup]
@@ -306,16 +328,17 @@ theorem flowProgramme_le (p n : ℕ) [NeZero n] (D : ZMod n → ℝ) :
   rintro _ ⟨x, hx, rfl⟩
   exact sum_nonneg fun s _ ↦ sum_nonneg fun i _ ↦ hx.nonneg s i
 
-/-- The lower bound of the flow programme: `ρ_LT(p) ∑ₛ D s ≤ 𝔉_p(D)` for a nonnegative demand
-`D` and `p ≠ 1`, with `ρ_LT(p) = 1 / (p² - 1)`. -/
+/-- The lower bound of the flow programme:
+$`\rho_{\mathrm{LT}}(p) \sum_s D(s) \le \mathfrak{F}_p(D)` for a nonnegative demand {lean}`D` and
+$`p \ne 1`, with $`\rho_{\mathrm{LT}}(p) = 1 / (p^2 - 1)`. -/
 theorem le_flowProgramme (hp : p ≠ 1) (hD : ∀ s, 0 ≤ D s) :
     1 / ((p : ℝ) ^ 2 - 1) * ∑ s, D s ≤ flowProgramme p n D := by
   rw [one_div_sq_sub_one_mul_sum hp]
   exact sub_le_flowProgramme hD fun x hx ↦ hx.sum_sum_le_div
 
-/-- For `p > 1`, `n ≥ 2` and a demand with `D s ≤ p D t` for all `s`, `t`, the equations
-`p y s + y (s - 1) = D s` have a nonnegative solution on `ZMod n`: the alternating sum
-`y s = ∑_{k < n} (-1/p)ᵏ D (s - k) / (p (1 - (-1/p)ⁿ))`. -/
+/-- For $`p > 1`, $`n \ge 2` and a demand with $`D s \le p D t` for all $`s`, $`t`, the equations
+$`p\, y(s) + y(s - 1) = D(s)` have a nonnegative solution on {lean}`ZMod n`: the alternating sum
+$`y s = \sum_{k < n} (-1/p)^k D (s - k) / (p (1 - (-1/p)^n))`. -/
 private theorem exists_nonneg_shift_solution (hp : 1 < p) (hD : ∀ s t, D s ≤ p * D t) :
     ∃ y : ZMod n → ℝ, (∀ s, 0 ≤ y s) ∧ ∀ s, (p : ℝ) * y s + y (s - 1) = D s := by
   have hq : (1 : ℝ) < p := by exact_mod_cast hp
@@ -356,8 +379,9 @@ private theorem exists_nonneg_shift_solution (hp : 1 < p) (hD : ∀ s t, D s ≤
   rw [mul_div_assoc', ← add_div, div_eq_iff hc]
   linear_combination key s
 
-/-- The flow programme of a nearly constant demand: for `p > 1`, `n ≥ 2` and `D s ≤ p D t` for all
-letters `s`, `t`, `𝔉_p(D) = ρ_LT(p) ∑ₛ D s` with `ρ_LT(p) = 1 / (p² - 1)`. -/
+/-- The flow programme of a nearly constant demand: for $`p > 1`, $`n \ge 2` and $`D s \le p D t`
+for all letters $`s`, $`t`, $`\mathfrak{F}_p(D) = \rho_{\mathrm{LT}}(p) \sum_s D(s)` with
+$`\rho_{\mathrm{LT}}(p) = 1 / (p^2 - 1)`. -/
 theorem flowProgramme_eq_of_max_le_mul_min (hp : 1 < p) (hn : 1 < n)
     (hD : ∀ s t, D s ≤ p * D t) :
     flowProgramme p n D = 1 / ((p : ℝ) ^ 2 - 1) * ∑ s, D s := by
@@ -383,9 +407,9 @@ theorem flowProgramme_eq_of_max_le_mul_min (hp : 1 < p) (hn : 1 < n)
 
 /-! ### Linear-programming duality -/
 
-/-- For an even cycle length `n > 0`, the covering inequalities at a letter `s` with `σ s ≥ 0`
-extend from odd shifts `i < n` to all odd shifts. This is the local form of Alpöge's
-`FlowLoadBounds.dualAll_of_dual`. -/
+/-- For an even cycle length $`n > 0`, the covering inequalities at a letter {lean}`s` with
+{lean}`σ s ≥ 0` extend from odd shifts $`i < n` to all odd shifts. This is the local form of
+Alpöge's lemma FlowLoadBounds.dualAll\_of\_dual. -/
 theorem one_le_pow_mul_add_of_odd {σ : ZMod n → ℝ} (s : ZMod n) (h0 : 0 ≤ σ s)
     (hodd : ∀ i ∈ (range n).filter Odd, 1 ≤ (p : ℝ) ^ i * σ s + σ (s + i))
     (hn : Even n) {i : ℕ} (hi : Odd i) :
@@ -426,9 +450,10 @@ private theorem flowProgramme_sub_sum_mul_sub (σ : ZMod n → ℝ) :
     exact sum_congr rfl fun s _ ↦ by rw [mul_sub, mul_comm (D s) _]
   rw [flowProgramme_eq_sub_sSup, hobjective, sub_sub_sub_cancel_left]
 
-/-- **Weak duality** for the flow programme on a positive cycle. For a nonnegative demand `D`,
-the dual objective `∑ₛ D s * (γ_LT(p) - σ s)` is at most `𝔉_p(D)` whenever `σ ≥ 0` satisfies
-`1 ≤ pⁱ σ s + σ (s + i)` at every letter and every odd shift `i < n`. -/
+/-- *Weak duality* for the flow programme on a positive cycle. For a nonnegative demand {lean}`D`,
+the dual objective $`\sum_s D(s) (\gamma_{\mathrm{LT}}(p) - \sigma(s))` is at most
+$`\mathfrak{F}_p(D)` whenever $`\sigma \ge 0` satisfies $`1 \le p^i \sigma s + \sigma (s + i)` at
+every letter and every odd shift $`i < n`. -/
 theorem sum_mul_sub_le_flowProgramme {σ : ZMod n → ℝ} (h0 : ∀ s, 0 ≤ σ s)
     (hodd : ∀ s, ∀ i ∈ (range n).filter Odd, 1 ≤ (p : ℝ) ^ i * σ s + σ (s + i))
     (hD : ∀ s, 0 ≤ D s) :
@@ -437,8 +462,8 @@ theorem sum_mul_sub_le_flowProgramme {σ : ZMod n → ℝ} (h0 : ∀ s, 0 ≤ σ
   exact sSup_flowTotals_le hD fun _ hx ↦ hx.sum_sum_le_sum_mul h0 hodd
 
 omit [NeZero n] in
-/-- Clamping a nonnegative dual certificate to `[0, 1]` gives a dual radius vector, as in
-Alpöge's `FlowLoadBounds.clip_dual`. -/
+/-- Clamping a nonnegative dual certificate to $`[0, 1]` gives a dual radius vector, as in
+Alpöge's lemma FlowLoadBounds.clip\_dual. -/
 private theorem isDualRadiusVector_min_one {σ : ZMod n → ℝ} (h0 : ∀ s, 0 ≤ σ s)
     (hodd : ∀ s, ∀ i ∈ (range n).filter Odd, 1 ≤ (p : ℝ) ^ i * σ s + σ (s + i)) :
     IsDualRadiusVector p n fun s ↦ min (σ s) 1 := by
@@ -448,8 +473,8 @@ private theorem isDualRadiusVector_min_one {σ : ZMod n → ℝ} (h0 : ∀ s, 0 
     exact_mod_cast (Nat.eq_zero_or_pos (p ^ i) : p ^ i = 0 ∨ 1 ≤ p ^ i)
   exact le_mul_min_add_min zero_le_one (h0 s) (h0 _) hpow (hodd s i hi)
 
-/-- For nonnegative demand `D`, every upper bound `M` on the total of all flows admits a dual
-radius vector `σ` with `∑ₛ D s * σ s ≤ M`. -/
+/-- For nonnegative demand {lean}`D`, every upper bound {lean}`M` on the total of all flows admits a
+dual radius vector $`\sigma` with $`\sum_s D(s) \sigma(s) \le M`. -/
 private theorem exists_isDualRadiusVector_sum_mul_le {M : ℝ} (hD : ∀ s, 0 ≤ D s)
     (hM : ∀ x, IsFlow p D x → ∑ s, ∑ i ∈ (range n).filter Odd, x s i ≤ M) :
     ∃ σ : ZMod n → ℝ, IsDualRadiusVector p n σ ∧ ∑ s, D s * σ s ≤ M := by
@@ -492,9 +517,10 @@ private theorem exists_isDualRadiusVector_sum_mul_le {M : ℝ} (hD : ∀ s, 0 �
   rw [dotProduct_comm] at hyb
   exact (sum_le_sum fun s _ ↦ mul_le_mul_of_nonneg_left (min_le_left _ _) (hD s)).trans hyb
 
-/-- **Strong duality** for the flow programme on a positive cycle with nonnegative demand `D`.
-The dual objective `∑ₛ D s * (γ_LT(p) - σ s)` takes the value `𝔉_p(D)` at some dual radius vector
-`σ`. By weak duality (`sum_mul_sub_le_flowProgramme`) this is the maximum of the dual objective. -/
+/-- *Strong duality* for the flow programme on a positive cycle with nonnegative demand {lean}`D`.
+The dual objective $`\sum_s D(s) (\gamma_{\mathrm{LT}}(p) - \sigma(s))` takes the value
+$`\mathfrak{F}_p(D)` at some dual radius vector $`\sigma`. By weak duality
+({name}`sum_mul_sub_le_flowProgramme`) this is the maximum of the dual objective. -/
 theorem exists_isDualRadiusVector_flowProgramme_eq (p : ℕ) (hD : ∀ s, 0 ≤ D s) :
     ∃ σ : ZMod n → ℝ, IsDualRadiusVector p n σ ∧
       flowProgramme p n D = ∑ s, D s * ((p : ℝ) / ((p : ℝ) ^ 2 - 1) - σ s) := by
@@ -503,11 +529,13 @@ theorem exists_isDualRadiusVector_flowProgramme_eq (p : ℕ) (hD : ∀ s, 0 ≤ 
   rw [← sub_nonpos, flowProgramme_sub_sum_mul_sub, sub_nonpos]
   exact hsum
 
-/-- **Strong LP duality for the flow programme**: for even `n > 0` and a nonnegative demand `D`,
-`𝔉_p(D)` is the maximum of the dual objective `∑ₛ D s * (γ_LT(p) - σ s)` over the dual radius
-vectors `σ`: the objective is at most `𝔉_p(D)` at every dual radius vector, and equals it at one
-that also satisfies `1 ≤ pⁱ σ s + σ (s + i)` for every odd `i : ℕ`, including `i ≥ n`.
-This generalizes `Formalism.IncomingBounds.LemmaFa` to all natural `p`. -/
+/-- *Strong LP duality for the flow programme*: for even $`n > 0` and a nonnegative demand
+{lean}`D`, $`\mathfrak{F}_p(D)` is the maximum of the dual objective
+$`\sum_s D(s) (\gamma_{\mathrm{LT}}(p) - \sigma(s))` over the dual radius vectors $`\sigma`: the
+objective is at most $`\mathfrak{F}_p(D)` at every dual radius vector, and equals it at one that
+also satisfies $`1 \le p^i \sigma s + \sigma (s + i)` for every odd $`i : \mathbb{N}`, including
+$`i \ge n`. This generalizes the source's lemma Formalism.IncomingBounds.LemmaFa to all natural
+{lean}`p`. -/
 theorem flowProgramme_duality (p : ℕ) (hn : Even n) (hD : ∀ s, 0 ≤ D s) :
     (∀ σ, IsDualRadiusVector p n σ →
         ∑ s, D s * ((p : ℝ) / ((p : ℝ) ^ 2 - 1) - σ s) ≤ flowProgramme p n D) ∧

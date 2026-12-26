@@ -17,75 +17,84 @@ import TauCeti.RingTheory.GradedAlgebra.Homogeneous.Maps
 import TauCeti.RingTheory.GradedAlgebra.Nakayama
 -- Proof-only: `ker_constantCoeff` identifies the augmentation ideal with `idealOfVars`.
 import TauCeti.RingTheory.MvPolynomial.Ideal
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Lazard's theorem: the Lazard ring is a polynomial ring
 
-The Lazard ring `L` is the polynomial ring `ℤ[x₁, x₂, …]` on the generators
-`xₙ = TauCeti.LazardRing.generator n` of degree `2n`.
+The Lazard ring $`L` is the polynomial ring $`\mathbb{Z}[x_1, x_2, \ldots]` on the generators
+{forward_lean}`xₙ = TauCeti.LazardRing.generator n` of degree $`2n`.
 
-The generators are algebraically independent (`TauCeti.LazardRing.algebraicIndependent_generator`).
-They also generate `L` as a ring: `L` is connected (`L₀ = ℤ`), its augmentation ideal `I` is the
-irrelevant ideal `⨁_{n > 0} Lₙ`, and the classes of the `xₙ` form a basis of the indecomposables
-`I ⧸ I²` (`TauCeti.LazardRing.cotangentBasis`). By the graded Nakayama lemma
-(`TauCeti.GradedAlgebra.adjoin_eq_top_of_irrelevant_le`), homogeneous elements of positive degree
-whose classes generate `I ⧸ I²` generate `L` over `L₀ = ℤ`.
+The generators are algebraically independent
+({name}`TauCeti.LazardRing.algebraicIndependent_generator`). They also generate $`L` as a ring: $`L`
+is connected ($`L_0 = \mathbb{Z}`), its augmentation ideal $`I` is the irrelevant ideal
+$`\bigoplus_{n > 0} L_n`, and the classes of the $`x_n` form a basis of the indecomposables
+$`I / I^2` ({name}`TauCeti.LazardRing.cotangentBasis`). By the graded Nakayama lemma
+({name}`TauCeti.GradedAlgebra.adjoin_eq_top_of_irrelevant_le`), homogeneous elements of positive
+degree whose classes generate $`I / I^2` generate $`L` over $`L_0 = \mathbb{Z}`.
 
-The resulting isomorphism `ℤ[x₁, x₂, …] ≃ₐ[ℤ] L` is graded when `xₖ` is given degree `2k`, and
-identifies the augmentation ideal and its powers with the ideal of variables and its powers. In
-particular `L` is an integral domain, and any homogeneous element of degree `m` in `I²` involves
-only variables `X k` with `2k < m`, so a degree-`2n` element congruent to `c • xₙ` modulo `I²`
-corresponds to `c • X n` plus a polynomial in variables of index strictly below `n`.
+The resulting isomorphism $`\mathbb{Z}[x_1, x_2, \ldots] \simeq_{\mathbb{Z}\text{-alg}} L` is graded
+when $`x_k` is given degree $`2k`, and identifies the augmentation ideal and its powers with the
+ideal of variables and its powers. In particular $`L` is an integral domain, and any homogeneous
+element of degree $`m` in $`I^2` involves only variables $`X(k)` with $`2k < m`, so a degree-$`2n`
+element congruent to $`c \cdot x_n` modulo $`I^2` corresponds to $`c \cdot X n` plus a polynomial in
+variables of index strictly below $`n`.
 
-A ring homomorphism `L →+* R`, and hence a commutative formal group law over `R`, is therefore the
-same as a family `(vₙ)` of elements of `R`, the values of the generators
-(`TauCeti.LazardRing.homEquiv`). We call them the Lazard coordinates of the law.
+A ring homomorphism $`L \to R`, and hence a commutative formal group law over $`R`, is therefore the
+same as a family $`(v_n)` of elements of $`R`, the values of the generators
+({forward}`TauCeti.LazardRing.homEquiv`). We call them the Lazard coordinates of the law.
 
-Since `L` is a polynomial ring, ring homomorphisms out of `L` lift along surjective ring
-homomorphisms (`MvPolynomial.exists_comp_eq_of_surjective`). By the universal property of `L`,
-every commutative formal group law over `S` is therefore the base change of a commutative formal
-group law over `R` along any surjection `R →+* S`. This is the use Lubin and Tate make of Lazard's
-theorem: commutative formal group laws over `A ⧸ I` lift to `A`, so deformations of a commutative
-formal group law exist over every ring surjecting onto its coefficient ring.
+Since $`L` is a polynomial ring, ring homomorphisms out of $`L` lift along surjective ring
+homomorphisms ({name}`MvPolynomial.exists_comp_eq_of_surjective`). By the universal property of
+$`L`, every commutative formal group law over $`S` is therefore the base change of a commutative
+formal group law over $`R` along any surjection $`R \to S`. This is the use Lubin and Tate make of
+Lazard's theorem: commutative formal group laws over $`A / I` lift to $`A`, so deformations of a
+commutative formal group law exist over every ring surjecting onto its coefficient ring.
 
 ## Main definitions
 
-* `TauCeti.LazardRing.mvPolynomialEquiv`: the isomorphism `ℤ[x₁, x₂, …] ≃ₐ[ℤ] L` sending `xₙ` to
-  the generator `xₙ`.
-* `TauCeti.LazardRing.homEquiv`: ring homomorphisms `L →+* R` are families `ℕ+ → R`, by their
-  values on the generators (the Lazard coordinates).
+* {forward}`TauCeti.LazardRing.mvPolynomialEquiv`: the isomorphism
+  $`\mathbb{Z}[x_1, x_2, \ldots] \simeq_{\mathbb{Z}\text{-alg}} L` sending $`x_n` to the generator
+  $`x_n`.
+* {forward}`TauCeti.LazardRing.homEquiv`: ring homomorphisms $`L \to R` are families
+  $`\mathbb{N}+ \to R`, by their values on the generators (the Lazard coordinates).
 
 ## Main results
 
-* `TauCeti.LazardRing.adjoin_range_generator`: the generators `xₙ` generate `L` as a ring.
-* `TauCeti.LazardRing.ringHom_ext`: a ring homomorphism out of `L` is determined by its values on
-  the generators.
-* `TauCeti.LazardRing.augmentation_mvPolynomialEquiv` and
-  `TauCeti.LazardRing.augmentationIdeal_eq_span_generator`: under `ℤ[x₁, x₂, …] ≃ₐ[ℤ] L`, the
-  augmentation is `constantCoeff`, `L` is an integral domain, and the augmentation ideal is
-  spanned by the generators `xₙ`.
-* `TauCeti.LazardRing.hurewicz_injective`: the Hurewicz homomorphism `L →+* ℤ[b₁, b₂, …]` is
-  injective.
-* `TauCeti.LazardRing.mvPolynomialEquiv_mem_grading_iff`: the isomorphism carries the polynomials
-  that are homogeneous of degree `n`, for `xₖ` of degree `2k`, onto `Lₙ`.
-* `TauCeti.LazardRing.mvPolynomialEquiv_mem_pow_augmentationIdeal_iff`: the isomorphism carries the
-  powers of the ideal of variables onto the powers of the augmentation ideal.
-* `TauCeti.LazardRing.two_mul_lt_of_mem_vars_mvPolynomialEquiv_symm` and
-  `TauCeti.LazardRing.lt_of_mem_vars_mvPolynomialEquiv_symm_sub_smul_X`: homogeneous decomposable
-  elements in degree `m` involve only variables `X k` with `2k < m`, so lifts of `c • xₙ` modulo
-  `I²` in `L₂ₙ` differ from `c • X n` by polynomials in variables below `n`.
-* `TauCeti.LazardRing.exists_comp_eq_of_surjective`: a ring homomorphism `L →+* S` factors
-  through any surjective ring homomorphism `R →+* S`.
-* `FormalGroup.exists_map_eq_of_surjective`: a commutative formal group law over `S` is the base
-  change of a commutative formal group law over `R` along any surjective `R →+* S`.
+* {forward}`TauCeti.LazardRing.adjoin_range_generator`: the generators $`x_n` generate $`L` as a
+  ring.
+* {forward}`TauCeti.LazardRing.ringHom_ext`: a ring homomorphism out of $`L` is determined by its
+  values on the generators.
+* {forward}`TauCeti.LazardRing.augmentation_mvPolynomialEquiv` and
+  {forward}`TauCeti.LazardRing.augmentationIdeal_eq_span_generator`: under
+  $`\mathbb{Z}[x_1, x_2, \ldots] \simeq_{\mathbb{Z}\text{-alg}} L`, the augmentation is
+  {name}`MvPolynomial.constantCoeff`, $`L` is an integral domain, and the augmentation ideal is
+  spanned by the generators $`x_n`.
+* {forward}`TauCeti.LazardRing.hurewicz_injective`: the Hurewicz homomorphism
+  $`L \to \mathbb{Z}[b_1, b_2, \ldots]` is injective.
+* {forward}`TauCeti.LazardRing.mvPolynomialEquiv_mem_grading_iff`: the isomorphism carries the
+  polynomials that are homogeneous of degree $`n`, for $`x_k` of degree $`2k`, onto $`L_n`.
+* {forward}`TauCeti.LazardRing.mvPolynomialEquiv_mem_pow_augmentationIdeal_iff`: the isomorphism
+  carries the powers of the ideal of variables onto the powers of the augmentation ideal.
+* {forward}`TauCeti.LazardRing.two_mul_lt_of_mem_vars_mvPolynomialEquiv_symm` and
+  {forward}`TauCeti.LazardRing.lt_of_mem_vars_mvPolynomialEquiv_symm_sub_smul_X`: homogeneous
+  decomposable elements in degree $`m` involve only variables $`X(k)` with $`2k < m`, so lifts of
+  $`c \cdot x_n` modulo $`I^2` in $`L_{2n}` differ from $`c \cdot X n` by polynomials in variables
+  below $`n`.
+* {forward}`TauCeti.LazardRing.exists_comp_eq_of_surjective`: a ring homomorphism $`L \to S` factors
+  through any surjective ring homomorphism $`R \to S`.
+* {forward}`FormalGroup.exists_map_eq_of_surjective`: a commutative formal group law over $`S` is
+  the base change of a commutative formal group law over $`R` along any surjective $`R \to S`.
 
 ## References
 
-* M. Lazard, *Sur les groupes de Lie formels à un paramètre*, Bull. Soc. Math. France 83 (1955).
-* J. F. Adams, *Stable Homotopy and Generalised Homology*, Part II, §7.
-* D. C. Ravenel, *Complex Cobordism and Stable Homotopy Groups of Spheres*, Appendix A2.1
+* M. Lazard, _Sur les groupes de Lie formels à un paramètre_, Bull. Soc. Math. France 83 (1955).
+* J. F. Adams, _Stable Homotopy and Generalised Homology_, Part II, §7.
+* D. C. Ravenel, _Complex Cobordism and Stable Homotopy Groups of Spheres_, Appendix A2.1
   (Lazard's theorem A2.1.8).
-* J. Lubin and J. Tate, *Formal moduli for one-parameter formal Lie groups*, Bull. Soc. Math.
+* J. Lubin and J. Tate, _Formal moduli for one-parameter formal Lie groups_, Bull. Soc. Math.
   France 94 (1966).
 -/
 
@@ -96,7 +105,7 @@ noncomputable section
 namespace TauCeti.LazardRing
 
 /-- Lifts of a basis of the indecomposables generate the augmentation ideal modulo its square: the
-augmentation ideal lies in the ideal generated by the generators `xₙ` plus `I²`. -/
+augmentation ideal lies in the ideal generated by the generators $`x_n` plus $`I^2`. -/
 private theorem augmentationIdeal_le_span_generator_sup_sq :
     augmentationIdeal ≤ Ideal.span (Set.range generator) ⊔ augmentationIdeal ^ 2 := by
   intro y hy
@@ -109,7 +118,7 @@ private theorem augmentationIdeal_le_span_generator_sup_sq :
     exact sum_mem fun n _ ↦ Submodule.smul_of_tower_mem _ _ (Ideal.subset_span ⟨n, rfl⟩)
   exact Submodule.mem_sup.2 ⟨z, hzspan, y - z, sub_sum_generator_mem_sq hy, add_sub_cancel _ _⟩
 
-/-- **Lazard's theorem, generation**: the generators `xₙ ∈ L₂ₙ` generate the Lazard ring as a
+/-- *Lazard's theorem, generation*: the generators $`x_n \in L_{2n}` generate the Lazard ring as a
 ring. -/
 theorem adjoin_range_generator : Algebra.adjoin ℤ (Set.range generator) = ⊤ := by
   have h := GradedAlgebra.adjoin_eq_top_of_irrelevant_le grading
@@ -130,24 +139,28 @@ theorem adjoin_range_generator : Algebra.adjoin ℤ (Set.range generator) = ⊤ 
   | add x y _ _ hx hy => exact add_mem hx hy
   | mul x y _ _ hx hy => exact mul_mem hx hy
 
-/-- **Lazard's theorem**: the Lazard ring is the polynomial ring `ℤ[x₁, x₂, …]` on the generators
-`xₙ = TauCeti.LazardRing.generator n`. The isomorphism is evaluation at the generators. -/
+/-- *Lazard's theorem*: the Lazard ring is the polynomial ring $`\mathbb{Z}[x_1, x_2, \ldots]` on
+the generators {forward_lean}`xₙ = TauCeti.LazardRing.generator n`. The isomorphism is evaluation at
+the generators. -/
 def mvPolynomialEquiv : MvPolynomial ℕ+ ℤ ≃ₐ[ℤ] LazardRing :=
   AlgEquiv.ofBijective (MvPolynomial.aeval generator)
     ⟨algebraicIndependent_iff_injective_aeval.1 algebraicIndependent_generator, by
       rw [← AlgHom.range_eq_top, ← Algebra.adjoin_range_eq_range_aeval, adjoin_range_generator]⟩
 
-/-- The isomorphism `ℤ[x₁, x₂, …] ≃ₐ[ℤ] L` is evaluation at the generators. -/
+/-- The isomorphism $`\mathbb{Z}[x_1, x_2, \ldots] \simeq_{\mathbb{Z}\text{-alg}} L` is evaluation
+at the generators. -/
 theorem mvPolynomialEquiv_apply (p : MvPolynomial ℕ+ ℤ) :
     mvPolynomialEquiv p = MvPolynomial.aeval generator p :=
   (rfl)
 
-/-- The isomorphism `ℤ[x₁, x₂, …] ≃ₐ[ℤ] L` sends the variable `xₙ` to the generator `xₙ`. -/
+/-- The isomorphism $`\mathbb{Z}[x_1, x_2, \ldots] \simeq_{\mathbb{Z}\text{-alg}} L` sends the
+variable $`x_n` to the generator $`x_n`. -/
 @[simp]
 theorem mvPolynomialEquiv_X (n : ℕ+) : mvPolynomialEquiv (MvPolynomial.X n) = generator n := by
   simp [mvPolynomialEquiv_apply]
 
-/-- The inverse isomorphism `L ≃ₐ[ℤ] ℤ[x₁, x₂, …]` sends the generator `xₙ` to the variable `xₙ`. -/
+/-- The inverse isomorphism $`L \simeq_{\mathbb{Z}\text{-alg}} \mathbb{Z}[x_1, x_2, \ldots]` sends
+the generator $`x_n` to the variable $`x_n`. -/
 @[simp]
 theorem mvPolynomialEquiv_symm_generator (n : ℕ+) :
     mvPolynomialEquiv.symm (generator n) = MvPolynomial.X n := by
@@ -157,8 +170,9 @@ section homEquiv
 
 variable {R : Type*} [CommRing R]
 
-/-- **Lazard coordinates.** Ring homomorphisms out of the Lazard ring `L = ℤ[x₁, x₂, …]` are the
-same as families of elements indexed by the generators: `φ` corresponds to `n ↦ φ xₙ`. -/
+/-- *Lazard coordinates.* Ring homomorphisms out of the Lazard ring
+$`L = \mathbb{Z}[x_1, x_2, \ldots]` are the same as families of elements indexed by the generators:
+$`\varphi` corresponds to $`n \mapsto \varphi x_n`. -/
 def homEquiv : (LazardRing →+* R) ≃ (ℕ+ → R) where
   toFun φ n := φ (generator n)
   invFun v := (MvPolynomial.eval₂Hom (Int.castRingHom R) v).comp
@@ -175,13 +189,14 @@ def homEquiv : (LazardRing →+* R) ≃ (ℕ+ → R) where
 theorem homEquiv_apply (φ : LazardRing →+* R) (n : ℕ+) : homEquiv φ n = φ (generator n) :=
   (rfl)
 
-/-- The homomorphism with Lazard coordinates `v` evaluates a polynomial in the generators at `v`. -/
+/-- The homomorphism with Lazard coordinates {lean}`v` evaluates a polynomial in the generators at
+{lean}`v`. -/
 theorem homEquiv_symm_apply (v : ℕ+ → R) (x : LazardRing) :
     homEquiv.symm v x =
       MvPolynomial.eval₂Hom (Int.castRingHom R) v (mvPolynomialEquiv.symm x) :=
   (rfl)
 
-/-- The homomorphism with Lazard coordinates `v` sends the generator `xₙ` to `v n`. -/
+/-- The homomorphism with Lazard coordinates {lean}`v` sends the generator $`x_n` to {lean}`v n`. -/
 @[simp]
 theorem homEquiv_symm_apply_generator (v : ℕ+ → R) (n : ℕ+) :
     homEquiv.symm v (generator n) = v n := by
@@ -200,12 +215,13 @@ theorem comp_homEquiv_symm {S : Type*} [CommRing S] (g : R →+* S) (v : ℕ+ �
 
 end homEquiv
 
-/-- The Lazard ring is an integral domain, transferred from `ℤ[x₁, x₂, …]` via Lazard's polynomial
-presentation (`TauCeti.LazardRing.mvPolynomialEquiv`). -/
+/-- The Lazard ring is an integral domain, transferred from $`\mathbb{Z}[x_1, x_2, \ldots]` via
+Lazard's polynomial presentation ({name}`TauCeti.LazardRing.mvPolynomialEquiv`). -/
 instance : IsDomain LazardRing :=
   mvPolynomialEquiv.symm.toMulEquiv.isDomain
 
-/-- Under `ℤ[x₁, x₂, …] ≃ₐ[ℤ] L`, the augmentation of `L` is the constant coefficient. -/
+/-- Under $`\mathbb{Z}[x_1, x_2, \ldots] \simeq_{\mathbb{Z}\text{-alg}} L`, the augmentation of $`L`
+is the constant coefficient. -/
 @[simp]
 theorem augmentation_mvPolynomialEquiv (p : MvPolynomial ℕ+ ℤ) :
     augmentation (mvPolynomialEquiv p) = MvPolynomial.constantCoeff p := by
@@ -219,13 +235,14 @@ theorem augmentation_mvPolynomialEquiv (p : MvPolynomial ℕ+ ℤ) :
       (generator_mem_augmentationIdeal n), mul_zero, map_mul, MvPolynomial.constantCoeff_X,
       mul_zero]
 
-/-- Under `L ≃ₐ[ℤ] ℤ[x₁, x₂, …]`, the constant coefficient is the augmentation. -/
+/-- Under $`L \simeq_{\mathbb{Z}\text{-alg}} \mathbb{Z}[x_1, x_2, \ldots]`, the constant coefficient
+is the augmentation. -/
 @[simp]
 theorem constantCoeff_mvPolynomialEquiv_symm (x : LazardRing) :
     MvPolynomial.constantCoeff (mvPolynomialEquiv.symm x) = augmentation x := by
   rw [← augmentation_mvPolynomialEquiv, AlgEquiv.apply_symm_apply]
 
-/-- The augmentation ideal of the Lazard ring is spanned by the polynomial generators `xₙ`. -/
+/-- The augmentation ideal of the Lazard ring is spanned by the polynomial generators $`x_n`. -/
 theorem augmentationIdeal_eq_span_generator :
     augmentationIdeal = Ideal.span (Set.range generator) := by
   let f : MvPolynomial ℕ+ ℤ →+* LazardRing := mvPolynomialEquiv
@@ -239,9 +256,9 @@ theorem augmentationIdeal_eq_span_generator :
   exact ⟨fun hx ↦ ⟨mvPolynomialEquiv.symm x, hx, mvPolynomialEquiv.apply_symm_apply x⟩,
     fun ⟨q, hq, hqx⟩ ↦ by simpa [f, ← hqx] using hq⟩
 
-/-- **The Hurewicz homomorphism of the Lazard ring is injective**: the homomorphism
-`L →+* ℤ[b₁, b₂, …]` classifying the additive formal group law transported along the strict
-coordinate `X + ∑ bᵢ X^(i + 1)` embeds `L` in `ℤ[b₁, b₂, …]`. -/
+/-- *The Hurewicz homomorphism of the Lazard ring is injective*: the homomorphism
+$`L \to \mathbb{Z}[b_1, b_2, \ldots]` classifying the additive formal group law transported along
+the strict coordinate $`X + \sum_i b_i X^{i + 1}` embeds $`L` in $`\mathbb{Z}[b_1, b_2, \ldots]`. -/
 theorem hurewicz_injective : Function.Injective hurewicz := by
   -- Through `L ≃ ℤ[x₁, x₂, …]`, the Hurewicz homomorphism is evaluation at the images of the `xₙ`.
   have h (p : MvPolynomial ℕ+ ℤ) :
@@ -255,9 +272,9 @@ theorem hurewicz_injective : Function.Injective hurewicz := by
 
 attribute [local instance] MvPolynomial.weightedGradedAlgebra
 
-/-- **Lazard's theorem, graded**: giving the variable `xₖ` the degree `2k`, the isomorphism
-`ℤ[x₁, x₂, …] ≃ₐ[ℤ] L` carries the polynomials that are homogeneous of degree `n` exactly onto
-the degree-`n` part `Lₙ` of the Lazard ring. -/
+/-- *Lazard's theorem, graded*: giving the variable $`x_k` the degree $`2k`, the isomorphism
+$`\mathbb{Z}[x_1, x_2, \ldots] \simeq_{\mathbb{Z}\text{-alg}} L` carries the polynomials that are
+homogeneous of degree {lean}`n` exactly onto the degree-{lean}`n` part $`L_n` of the Lazard ring. -/
 theorem mvPolynomialEquiv_mem_grading_iff {p : MvPolynomial ℕ+ ℤ} {n : ℕ} :
     mvPolynomialEquiv p ∈ grading n ↔ p.IsWeightedHomogeneous (fun k : ℕ+ ↦ 2 * (k : ℕ)) n := by
   set w : ℕ+ → ℕ := fun k ↦ 2 * (k : ℕ)
@@ -274,15 +291,15 @@ theorem mvPolynomialEquiv_mem_grading_iff {p : MvPolynomial ℕ+ ℤ} {n : ℕ} 
   exact (MvPolynomial.mem_weightedHomogeneousSubmodule ℤ w n p).1
     ((Graded.map_mem_iff_of_injective φ mvPolynomialEquiv.injective).1 hp)
 
-/-- `TauCeti.LazardRing.mvPolynomialEquiv` carries the ideal of variables onto the augmentation
-ideal. -/
+/-- {name}`TauCeti.LazardRing.mvPolynomialEquiv` carries the ideal of variables onto the
+augmentation ideal. -/
 theorem mvPolynomialEquiv_mem_augmentationIdeal_iff {p : MvPolynomial ℕ+ ℤ} :
     mvPolynomialEquiv p ∈ augmentationIdeal ↔ p ∈ MvPolynomial.idealOfVars ℕ+ ℤ := by
   rw [mem_augmentationIdeal, augmentation_mvPolynomialEquiv, ← RingHom.mem_ker,
     MvPolynomial.ker_constantCoeff]
 
-/-- `TauCeti.LazardRing.mvPolynomialEquiv` carries the `k`-th power of the ideal of variables onto
-the `k`-th power of the augmentation ideal. -/
+/-- {name}`TauCeti.LazardRing.mvPolynomialEquiv` carries the {lean}`k`-th power of the ideal of
+variables onto the {lean}`k`-th power of the augmentation ideal. -/
 @[simp]
 theorem mvPolynomialEquiv_mem_pow_augmentationIdeal_iff {p : MvPolynomial ℕ+ ℤ} {k : ℕ} :
     mvPolynomialEquiv p ∈ augmentationIdeal ^ k ↔ p ∈ MvPolynomial.idealOfVars ℕ+ ℤ ^ k := by
@@ -292,8 +309,8 @@ theorem mvPolynomialEquiv_mem_pow_augmentationIdeal_iff {p : MvPolynomial ℕ+ �
   rw [← hcomap, ← Ideal.map_symm, ← Ideal.map_pow, Ideal.map_symm, Ideal.mem_comap,
     RingHom.coe_coe, AlgEquiv.coe_toRingEquiv]
 
-/-- Any homogeneous element `z ∈ Lₘ` in the square of the augmentation ideal involves only
-variables `X k` with `2k < m` under `mvPolynomialEquiv.symm`. -/
+/-- Any homogeneous element $`z \in L_m` in the square of the augmentation ideal involves only
+variables $`X(k)` with $`2k < m` under {lean}`mvPolynomialEquiv.symm`. -/
 theorem two_mul_lt_of_mem_vars_mvPolynomialEquiv_symm {m : ℕ} {z : LazardRing}
     (hz : z ∈ grading m) (hz2 : z ∈ augmentationIdeal ^ 2) {k : ℕ+}
     (hk : k ∈ (mvPolynomialEquiv.symm z).vars) : 2 * (k : ℕ) < m := by
@@ -303,9 +320,10 @@ theorem two_mul_lt_of_mem_vars_mvPolynomialEquiv_symm {m : ℕ} {z : LazardRing}
     rwa [← mvPolynomialEquiv_mem_pow_augmentationIdeal_iff, AlgEquiv.apply_symm_apply]
   exact hhom.apply_lt_of_mem_sq_idealOfVars (fun j ↦ Nat.mul_pos Nat.zero_lt_two j.pos) hdeg hk
 
-/-- **Triangularity of homogeneous lifts of `c • xₙ`.** If `y ∈ L₂ₙ` satisfies
-`y ≡ c • xₙ (mod I²)`, then `mvPolynomialEquiv.symm y - c • X n` involves only variables `X k` with
-`k < n`. -/
+/-- *Triangularity of homogeneous lifts of $`c \cdot x_n`.* If $`y \in L_{2n}` satisfies
+$`y \equiv c \cdot x_n(\operatorname{mod}(I^2))`, then
+{lean}`mvPolynomialEquiv.symm y - c • MvPolynomial.X n` involves only variables $`X(k)` with
+$`k < n`. -/
 theorem lt_of_mem_vars_mvPolynomialEquiv_symm_sub_smul_X {n : ℕ+} {y : LazardRing} {c : ℤ}
     (hy : y ∈ grading (2 * (n : ℕ))) (hyc : y - c • generator n ∈ augmentationIdeal ^ 2)
     {k : ℕ+} (hk : k ∈ (mvPolynomialEquiv.symm y - c • MvPolynomial.X n).vars) : k < n := by
@@ -316,7 +334,7 @@ theorem lt_of_mem_vars_mvPolynomialEquiv_symm_sub_smul_X {n : ℕ+} {y : LazardR
   exact (PNat.coe_lt_coe k n).1 (Nat.lt_of_mul_lt_mul_left hlt)
 
 /-- Ring homomorphisms out of the Lazard ring lift along surjective ring homomorphisms: every
-`g : L →+* S` factors as `f.comp g'` through any surjection `f : R →+* S`. -/
+$`g \colon L \to S` factors as $`f \circ g'` through any surjection {lean}`f : R →+* S`. -/
 theorem exists_comp_eq_of_surjective {R S : Type*} [CommRing R] [CommRing S] {f : R →+* S}
     (hf : Function.Surjective f) (g : LazardRing →+* S) :
     ∃ g' : LazardRing →+* R, f.comp g' = g := by
@@ -331,9 +349,9 @@ namespace FormalGroup
 
 open TauCeti
 
-/-- **Commutative formal group laws lift along surjections**: if `f : R →+* S` is surjective, every
-commutative formal group law over `S` is the base change along `f` of a commutative formal group law
-over `R`. -/
+/-- *Commutative formal group laws lift along surjections*: if {lean}`f : R →+* S` is surjective,
+every commutative formal group law over {lean}`S` is the base change along {lean}`f` of a
+commutative formal group law over {lean}`R`. -/
 theorem exists_map_eq_of_surjective {R S : Type*} [CommRing R] [CommRing S] (F : FormalGroup S)
     [F.IsComm] {f : R →+* S} (hf : Function.Surjective f) :
     ∃ G : FormalGroup R, G.IsComm ∧ G.map f = F := by

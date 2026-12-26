@@ -12,67 +12,82 @@ public import TauCeti.RingTheory.HahnSeries.Multiplication
 import Mathlib.Algebra.Polynomial.Eval.Degree
 import Mathlib.LinearAlgebra.Dual.Lemmas
 import Mathlib.RingTheory.Ideal.Quotient.Operations
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Coefficientwise maps of Hahn series
 
-A ring homomorphism `f : R →+* S` induces the ring homomorphism `R⟦Γ⟧ →+* S⟦Γ⟧` applying `f` to
-every coefficient. Mathlib provides the underlying map `HahnSeries.map` and its compatibility with
-addition, multiplication and monomials; this file bundles it as a ring homomorphism, records that
-it commutes with exponent embeddings and with the inclusion of power series, and shows that a
-coefficient map sending only `0` to `0`, for instance an injective one, preserves supports and
-orders.
+A ring homomorphism $`f \colon R \to S` induces the ring homomorphism $`R[[\Gamma]] \to S[[\Gamma]]`
+applying $`f` to every coefficient. Mathlib provides the underlying map {name}`HahnSeries.map` and
+its compatibility with addition, multiplication and monomials; this file bundles it as a ring
+homomorphism, records that it commutes with exponent embeddings and with the inclusion of power
+series, and shows that a coefficient map sending only $`0` to $`0`, for instance an injective one,
+preserves supports and orders.
 
-For Laurent series `R⸨X⸩ = R⟦ℤ⟧` this is the base change of the coefficients, for instance
-along a field embedding `K → L`, under which formal substitution and the other coefficient-level
-constructions on Laurent series are natural.
+For Laurent series $`R((X)) = R[[\mathbb{Z}]]` this is the base change of the coefficients, for
+instance along a field embedding $`K \to L`, under which formal substitution and the other
+coefficient-level constructions on Laurent series are natural.
 
 ## Main definitions
 
-* `HahnSeries.mapRingHom f`: the coefficientwise ring homomorphism `R⟦Γ⟧ →+* S⟦Γ⟧`.
-* `HahnSeries.mapRingEquiv e`: the ring equivalence induced by an equivalence of coefficients.
-* `HahnSeries.coefficientAlgebra Γ R A`: the algebra of `A⟦Γ⟧` over `R⟦Γ⟧` induced by `Algebra R A`.
-* `HahnSeries.mapAlgHom f`: the coefficientwise algebra homomorphism `A⟦Γ⟧ →ₐ[R] B⟦Γ⟧`, for the
-  coefficientwise algebra structures.
-* `HahnSeries.piAlgEquiv R`: Hahn series over a finite product `∀ i, A i` are families of Hahn
-  series over the factors.
+* {forward}`HahnSeries.mapRingHom` $`f`: the coefficientwise ring homomorphism
+  $`R[[\Gamma]] \to S[[\Gamma]]`.
+* {forward}`HahnSeries.mapRingEquiv` $`e`: the ring equivalence induced by an equivalence of
+  coefficients.
+* {forward}`HahnSeries.coefficientAlgebra` for $`Γ`, $`R`, $`A`: the algebra of $`A[[\Gamma]]` over
+  $`R[[\Gamma]]` induced by an {name}`Algebra` structure of $`A` over $`R`.
+* {forward}`HahnSeries.mapAlgHom` $`f`: the coefficientwise algebra homomorphism
+  $`A[[\Gamma]] \to B[[\Gamma]]` over $`R`, for the coefficientwise
+  algebra structures.
+* {forward}`HahnSeries.piAlgEquiv` $`R`: Hahn series over a finite product $`\prod_i A_i` are
+  families of Hahn series over the factors.
 
 ## Main results
 
-* `HahnSeries.map_embDomain`: coefficientwise maps commute with exponent embeddings.
-* `HahnSeries.map_ofPowerSeries`: coefficientwise maps commute with the inclusion of power
-  series, `PowerSeries.map` on the source side.
-* `HahnSeries.mapRingHom_ofPowerSeries_eq_ofPowerSeries_iff`: comparing a mapped power series
-  with another power series inside Hahn series, coefficient by coefficient.
-* `HahnSeries.map_aeval`: coefficientwise algebra maps commute with evaluating multivariate
+* {forward}`HahnSeries.map_embDomain`: coefficientwise maps commute with exponent embeddings.
+* {forward}`HahnSeries.map_ofPowerSeries`: coefficientwise maps commute with the inclusion of power
+  series, {name}`PowerSeries.map` on the source side.
+* {forward}`HahnSeries.mapRingHom_ofPowerSeries_eq_ofPowerSeries_iff`: comparing a mapped power
+  series with another power series inside Hahn series, coefficient by coefficient.
+* {forward}`HahnSeries.map_aeval`: coefficientwise algebra maps commute with evaluating multivariate
   polynomials at Hahn series.
-* `HahnSeries.mem_map_rangeS`: the range of a coefficientwise map consists of the series
+* {forward}`HahnSeries.mem_map_rangeS`: the range of a coefficientwise map consists of the series
   with all coefficients in the range of the coefficient map.
-* `HahnSeries.eqLocusS_mapRingHom`: coefficientwise maps preserve equalizers; for a faithfully
-  flat `R → S` this describes `R⟦Γ⟧` inside `S⟦Γ⟧` by the two maps to `(S ⊗[R] S)⟦Γ⟧`.
-* `HahnSeries.coeff_mem_of_coeff_pow_mem`: if a prime ideal contains every coefficient of `yⁿ`,
-  then it contains every coefficient of `y`, by reduction modulo the prime ideal.
-* `HahnSeries.orderTop_le_orderTop_map` and `HahnSeries.orderTop_le_orderTop_mapRingHom`:
-  when the exponents are linearly ordered, a coefficient map preserving zero cannot decrease
-  the order.
-* `HahnSeries.support_map_eq`, `HahnSeries.orderTop_map_eq`, `HahnSeries.order_map_eq`: a
-  coefficient map sending only `0` to `0` preserves the support and the order; the
-  `_of_injective` versions, also for `mapRingHom` and `mapAlgHom`, are the simp lemmas for
-  injective coefficient maps.
-* `HahnSeries.exists_mul_eval₂_C_eq_eval₂_C_of_mapRingHom_of_apply_coeff_ne_zero`: for an algebra
-  `L` over a commutative semiring `K`, a relation `φ Q(ℓ) = P(ℓ)` with `P, Q` over `L` between
-  series `φ, ℓ` with coefficients in `K` descends to such a relation with `P, Q` over `K` and
-  `Q ≠ 0`, provided some `K`-linear functional `L → K` does not vanish at a coefficient of `Q`.
-* `HahnSeries.exists_mul_eval₂_C_eq_eval₂_C_of_mapRingHom`: the descent for `Q ≠ 0` and a
-  `K`-algebra `L` that is projective as a `K`-module, for instance a field extension `L/K`.
+* {forward}`HahnSeries.eqLocusS_mapRingHom`: coefficientwise maps preserve equalizers; for a
+  faithfully flat $`R \to S` this describes $`R[[\Gamma]]` inside $`S[[\Gamma]]` by the two maps to
+  $`(S \otimes_R S)[[\Gamma]]`.
+* {forward}`HahnSeries.coeff_mem_of_coeff_pow_mem`: if a prime ideal contains every coefficient of
+  $`y^n`, then it contains every coefficient of $`y`, by reduction modulo the prime ideal.
+* {forward}`HahnSeries.orderTop_le_orderTop_map` and
+  {forward}`HahnSeries.orderTop_le_orderTop_mapRingHom`: when the exponents are linearly ordered, a
+  coefficient map preserving zero cannot decrease the order.
+* {forward}`HahnSeries.support_map_eq`, {forward}`HahnSeries.orderTop_map_eq`,
+  {forward}`HahnSeries.order_map_eq`: a coefficient map sending only $`0` to $`0` preserves the
+  support and the order; the versions {forward}`HahnSeries.support_map_of_injective`,
+  {forward}`HahnSeries.orderTop_map_of_injective` and
+  {forward}`HahnSeries.order_map_of_injective`, also for
+  {forward (full := HahnSeries.mapRingHom)}`mapRingHom` and
+  {forward (full := HahnSeries.mapAlgHom)}`mapAlgHom`, are the simp lemmas for injective coefficient
+  maps.
+* {forward}`HahnSeries.exists_mul_eval₂_C_eq_eval₂_C_of_mapRingHom_of_apply_coeff_ne_zero`: for an
+  algebra $`L` over a commutative semiring $`K`, a relation
+  $`\varphi Q(\mathcal{l}) = P(\mathcal{l})` with $`P, Q` over $`L` between series
+  $`\varphi, \mathcal{l}` with coefficients in $`K` descends to such a relation with $`P, Q` over
+  $`K` and $`Q \ne 0`, provided some $`K`-linear functional $`L \to K` does not vanish at a
+  coefficient of $`Q`.
+* {forward}`HahnSeries.exists_mul_eval₂_C_eq_eval₂_C_of_mapRingHom`: the descent for $`Q \ne 0` and
+  a $`K`-algebra $`L` that is projective as a $`K`-module, for instance a field extension $`L/K`.
 
 ## Implementation notes
 
-The descent applies a `K`-linear functional `f : L → K` to every coefficient. Since `φ` and `ℓ`
-have coefficients in `K`, this sends `c • φ ℓⁱ` to `f c • φ ℓⁱ`, so it turns the relation over `L`
-into the one whose coefficients are the images of those of `P` and `Q` under `f`. Choosing `f`
-nonzero at some coefficient of `Q` keeps the new `Q` nonzero; when `L` is projective over `K`,
-such an `f` exists for the leading coefficient of a nonzero `Q`.
+The descent applies a $`K`-linear functional $`f : L \to K` to every coefficient. Since $`\varphi`
+and $`\mathcal{l}` have coefficients in $`K`, this sends $`c \cdot \varphi \mathcal{l}^i` to
+$`f c \cdot \varphi \mathcal{l}^i`, so it turns the relation over $`L` into the one whose
+coefficients are the images of those of $`P` and $`Q` under $`f`. Choosing $`f` nonzero at some
+coefficient of $`Q` keeps the new $`Q` nonzero; when $`L` is projective over $`K`, such an $`f`
+exists for the leading coefficient of a nonzero $`Q`.
 -/
 
 public section
@@ -96,8 +111,8 @@ theorem map_embDomain [PartialOrder Γ'] (f : Γ ↪o Γ') (x : R⟦Γ⟧) (g : 
     simp
   · simp [embDomain_of_notMem_range hb]
 
-/-- A coefficient map that sends only `0` to `0` preserves the support. Compare
-`Finsupp.support_mapRange_eq`. -/
+/-- A coefficient map that sends only $`0` to $`0` preserves the support. Compare
+{name}`Finsupp.support_mapRange_eq`. -/
 theorem support_map_eq (x : R⟦Γ⟧) {g : F} (hg : ∀ r, g r = 0 → r = 0) :
     (x.map g).support = x.support :=
   Function.support_comp_eq g (fun {_} ↦ ⟨hg _, fun h ↦ h ▸ map_zero g⟩) x.coeff
@@ -116,29 +131,29 @@ theorem orderTop_le_orderTop_map {Γ : Type*} [LinearOrder Γ] (x : R⟦Γ⟧) (
   intro i hi
   simp [coeff_eq_zero_of_lt_orderTop hi]
 
-/-- A coefficient map that sends only `0` to `0` preserves `orderTop`. -/
+/-- A coefficient map that sends only $`0` to $`0` preserves {name}`orderTop`. -/
 theorem orderTop_map_eq (x : R⟦Γ⟧) {g : F} (hg : ∀ r, g r = 0 → r = 0) :
     (x.map g).orderTop = x.orderTop := by
   -- `orderTop` is defined from the support alone: whether it is empty, and if not, the minimal
   -- element chosen by `Set.IsWF.min`
   simp only [orderTop, ← support_eq_empty_iff, support_map_eq x hg]
 
-/-- An injective coefficient map preserves `orderTop`. -/
+/-- An injective coefficient map preserves {name}`orderTop`. -/
 @[simp]
 theorem orderTop_map_of_injective (x : R⟦Γ⟧) {g : F} (hg : Function.Injective g) :
     (x.map g).orderTop = x.orderTop :=
   orderTop_map_eq x fun _ ↦ (map_eq_zero_iff g hg).mp
 
-/-- A coefficient map that sends only `0` to `0` preserves the order of a nonzero series, and the
-junk value `0` of the order of `0`. -/
+/-- A coefficient map that sends only $`0` to $`0` preserves the order of a nonzero series, and the
+junk value $`0` of the order of $`0`. -/
 theorem order_map_eq [Zero Γ] (x : R⟦Γ⟧) {g : F} (hg : ∀ r, g r = 0 → r = 0) :
     (x.map g).order = x.order := by
   -- `order` is defined from the support alone: whether it is empty, and if not, the minimal
   -- element chosen by `Set.IsWF.min`
   simp only [order, ← support_eq_empty_iff, support_map_eq x hg]
 
-/-- An injective coefficient map preserves the order of a nonzero series, and the junk value `0`
-of the order of `0`. -/
+/-- An injective coefficient map preserves the order of a nonzero series, and the junk value $`0`
+of the order of $`0`. -/
 @[simp]
 theorem order_map_of_injective [Zero Γ] (x : R⟦Γ⟧) {g : F} (hg : Function.Injective g) :
     (x.map g).order = x.order :=
@@ -151,8 +166,8 @@ section NonAssocSemiring
 variable [PartialOrder Γ] [AddCommMonoid Γ] [IsOrderedCancelAddMonoid Γ]
   [NonAssocSemiring R] [NonAssocSemiring S] [NonAssocSemiring T]
 
-/-- The ring homomorphism `R⟦Γ⟧ →+* S⟦Γ⟧` applying a ring homomorphism `f : R →+* S` to every
-coefficient. -/
+/-- The ring homomorphism {lean}`R⟦Γ⟧ →+* S⟦Γ⟧` applying a ring homomorphism {lean}`f : R →+* S` to
+every coefficient. -/
 def mapRingHom (f : R →+* S) : R⟦Γ⟧ →+* S⟦Γ⟧ where
   toFun x := x.map f
   map_zero' := HahnSeries.map_zero (f : ZeroHom R S)
@@ -231,8 +246,9 @@ theorem mapRingHom_single (f : R →+* S) (a : Γ) (r : R) :
     mapRingHom f (single a r) = single a (f r) :=
   HahnSeries.map_single (f : ZeroHom R S)
 
-/-- A Hahn series is in the range of a coefficientwise map exactly when all its coefficients are
-in the range of the coefficient map. Compare `Polynomial.mem_map_rangeS`. -/
+/-- A Hahn series is in the range of a coefficientwise map exactly when all its coefficients are in
+the range of the coefficient map. Compare
+{name (scope := "Mathlib.Algebra.Polynomial.Eval.Subring")}`Polynomial.mem_map_rangeS`. -/
 theorem mem_map_rangeS {f : R →+* S} {x : S⟦Γ⟧} :
     x ∈ (mapRingHom f : R⟦Γ⟧ →+* S⟦Γ⟧).rangeS ↔ ∀ g, x.coeff g ∈ f.rangeS := by
   classical
@@ -245,10 +261,11 @@ theorem mem_map_rangeS {f : R →+* S} {x : S⟦Γ⟧} :
   · ext g
     by_cases hx : x.coeff g = 0 <;> simp [hx, hc]
 
-/-- **Coefficientwise maps preserve equalizers.** If `f : R →+* S` maps onto the equalizer of
-`g₁ g₂ : S →+* T`, then `mapRingHom f` maps onto the equalizer of `mapRingHom g₁` and
-`mapRingHom g₂`: a series is in the image of `R⟦Γ⟧` exactly when its two coefficientwise images
-in `T⟦Γ⟧` agree. -/
+/-- *Coefficientwise maps preserve equalizers.* If {lean}`f : R →+* S` maps onto the equalizer of
+{lean}`g₁` and {lean}`g₂` in {lean}`S →+* T`, then {lean}`(mapRingHom f : _⟦Γ⟧ →+* _⟦Γ⟧)` maps onto
+the equalizer of {lean}`(mapRingHom g₁ : S⟦Γ⟧ →+* T⟦Γ⟧)` and
+{lean}`(mapRingHom g₂ : S⟦Γ⟧ →+* T⟦Γ⟧)`: a series is in the image of {lean}`R⟦Γ⟧` exactly when its
+two coefficientwise images in {lean}`T⟦Γ⟧` agree. -/
 theorem eqLocusS_mapRingHom {f : R →+* S} {g₁ g₂ : S →+* T} (h : g₁.eqLocusS g₂ = f.rangeS) :
     (mapRingHom g₁ : S⟦Γ⟧ →+* T⟦Γ⟧).eqLocusS (mapRingHom g₂) =
       (mapRingHom f : R⟦Γ⟧ →+* S⟦Γ⟧).rangeS := by
@@ -263,9 +280,10 @@ section PrimeIdeal
 
 variable [LinearOrder Γ] [AddCommMonoid Γ] [IsOrderedCancelAddMonoid Γ] [CommRing R]
 
-/-- If a prime ideal `P` contains every coefficient of `y ^ n`, then it contains every coefficient
-of `y`: the Hahn series over the domain `R ⧸ P` have no nonzero nilpotent elements. (For `n = 0`
-the hypothesis fails, since `P` does not contain the constant coefficient `1` of `y ^ 0`.) -/
+/-- If a prime ideal {lean}`P` contains every coefficient of $`y^n`, then it contains every
+coefficient of {lean}`y`: the Hahn series over the domain $`R / P` have no nonzero nilpotent
+elements. (For $`n = 0` the hypothesis fails, since {lean}`P` does not contain the constant
+coefficient $`1` of $`y^0`.) -/
 theorem coeff_mem_of_coeff_pow_mem {P : Ideal R} [hP : P.IsPrime] {y : R⟦Γ⟧} {n : ℕ}
     (h : ∀ g, (y ^ n).coeff g ∈ P) (g : Γ) : y.coeff g ∈ P := by
   rcases eq_or_ne n 0 with rfl | hn
@@ -301,9 +319,9 @@ theorem algebraMap_coefficientAlgebra :
     algebraMap R⟦Γ⟧ A⟦Γ⟧ = mapRingHom (algebraMap R A) :=
   (rfl)
 
-/-- The `R`-algebra homomorphism `A⟦Γ⟧ →ₐ[R] B⟦Γ⟧` applying an `R`-algebra homomorphism
-`f : A →ₐ[R] B` to every coefficient, for the coefficientwise algebra structures
-`HahnSeries.instAlgebra`. -/
+/-- The {lean}`R`-algebra homomorphism {lean}`A⟦Γ⟧ →ₐ[R] B⟦Γ⟧` applying an {lean}`R`-algebra
+homomorphism {lean}`f : A →ₐ[R] B` to every coefficient, for the coefficientwise algebra structures
+{name}`HahnSeries.instAlgebra`. -/
 def mapAlgHom (f : A →ₐ[R] B) : A⟦Γ⟧ →ₐ[R] B⟦Γ⟧ where
   __ := mapRingHom (f : A →+* B)
   commutes' r := by
@@ -318,7 +336,8 @@ theorem coeff_mapAlgHom (f : A →ₐ[R] B) (x : A⟦Γ⟧) (g : Γ) :
     (mapAlgHom f x).coeff g = f (x.coeff g) :=
   (rfl)
 
-/-- The ring homomorphism underlying `mapAlgHom f` is `mapRingHom f`. -/
+/-- The ring homomorphism underlying {lean}`(mapAlgHom f : A⟦Γ⟧ →ₐ[R] B⟦Γ⟧)` is
+{name (full := HahnSeries.mapRingHom)}`mapRingHom` $`f`. -/
 @[simp]
 theorem coe_mapAlgHom (f : A →ₐ[R] B) :
     ((mapAlgHom f : A⟦Γ⟧ →ₐ[R] B⟦Γ⟧) : A⟦Γ⟧ →+* B⟦Γ⟧) = mapRingHom (f : A →+* B) :=
@@ -363,10 +382,10 @@ section Pi
 variable [PartialOrder Γ] [AddCommMonoid Γ] [IsOrderedCancelAddMonoid Γ] (R) [CommSemiring R]
   {ι : Type*} [Finite ι] {A : ι → Type*} [∀ i, Semiring (A i)] [∀ i, Algebra R (A i)]
 
-/-- **Hahn series over a finite product.** A Hahn series with coefficients in a finite product
-`∀ i, A i` is the family of its coefficientwise projections, as an isomorphism of algebras for
-the coefficientwise algebra structures `HahnSeries.instAlgebra`. Finiteness of `ι` makes the
-union of the supports of a family partially well-ordered. -/
+/-- *Hahn series over a finite product.* A Hahn series with coefficients in a finite product
+{lean}`∀ i, A i` is the family of its coefficientwise projections, as an isomorphism of algebras for
+the coefficientwise algebra structures {name}`HahnSeries.instAlgebra`. Finiteness of {lean}`ι` makes
+the union of the supports of a family partially well-ordered. -/
 noncomputable def piAlgEquiv : (∀ i, A i)⟦Γ⟧ ≃ₐ[R] ∀ i, (A i)⟦Γ⟧ where
   toFun x i := mapRingHom (Pi.evalRingHom A i) x
   invFun y :=
@@ -403,9 +422,9 @@ section Aeval
 
 variable [PartialOrder Γ] [AddCommMonoid Γ] [IsOrderedCancelAddMonoid Γ]
 
-/-- Applying a coefficientwise `k`-algebra map `φ` to the value of a multivariate polynomial at
-Hahn series gives the value of the polynomial at the mapped series: the coefficientwise form of
-`MvPolynomial.comp_aeval`. -/
+/-- Applying a coefficientwise {lean}`k`-algebra map {lean}`φ` to the value of a multivariate
+polynomial at Hahn series gives the value of the polynomial at the mapped series: the
+coefficientwise form of {name}`MvPolynomial.comp_aeval`. -/
 theorem map_aeval {k σ : Type*} [CommSemiring k] [CommSemiring R] [Algebra k R] [CommSemiring S]
     [Algebra k S] (φ : R →ₐ[k] S) (s : σ → R⟦Γ⟧) (f : MvPolynomial σ k) :
     (MvPolynomial.aeval s f).map φ = MvPolynomial.aeval (fun i ↦ (s i).map φ) f :=
@@ -425,8 +444,9 @@ theorem map_ofPowerSeries (f : R →+* S) (p : R⟦X⟧) :
   refine congrArg _ (HahnSeries.ext <| funext fun n ↦ ?_)
   simp
 
-/-- A coefficientwise map sends the Hahn series of a power series `p` to that of `q` exactly
-when it sends every coefficient of `p` to the corresponding coefficient of `q`. -/
+/-- A coefficientwise map sends the Hahn series of a power series {lean}`p` to that of {lean}`q`
+exactly when it sends every coefficient of {lean}`p` to the corresponding coefficient of {lean}`q`.
+-/
 theorem mapRingHom_ofPowerSeries_eq_ofPowerSeries_iff {f : R →+* S} {p : R⟦X⟧} {q : S⟦X⟧} :
     mapRingHom f (ofPowerSeries Γ R p) = ofPowerSeries Γ S q ↔
       ∀ n, f (p.coeff n) = q.coeff n := by
@@ -441,8 +461,8 @@ open Polynomial
 
 variable [PartialOrder Γ] [AddCommMonoid Γ] [IsOrderedCancelAddMonoid Γ]
 
-/-- Applying a `K`-linear functional `f : L → K` to every coefficient of `c • x`, for a series `x`
-with coefficients in `K`, gives `f c • x`. -/
+/-- Applying a {lean}`K`-linear functional $`f : L \to K` to every coefficient of $`c \cdot x`, for
+a series {lean}`x` with coefficients in {lean}`K`, gives {lean}`f c • x`. -/
 theorem map_smul_mapRingHom_algebraMap {K L : Type*} [CommSemiring K] [Semiring L]
     [Algebra K L] (f : L →ₗ[K] K) (c : L) (x : K⟦Γ⟧) :
     (c • mapRingHom (algebraMap K L) x).map f = f c • x := by
@@ -452,12 +472,14 @@ theorem map_smul_mapRingHom_algebraMap {K L : Type*} [CommSemiring K] [Semiring 
 
 variable {K L : Type*} [CommSemiring K] [Semiring L] [Algebra K L]
 
-/-- **Descent of algebraic relations along a linear functional.** Let `L` be an algebra over a
-commutative semiring `K`, let `φ` and `ℓ` be series with coefficients in `K`, and let
-`φ Q(ℓ) = P(ℓ)` over `L` for polynomials `P, Q` over `L`. If some `K`-linear functional
-`f : L → K` does not vanish at some coefficient of `Q`, then `φ Q'(ℓ) = P'(ℓ)` for polynomials
-`P', Q'` over `K` with `Q' ≠ 0`, namely the images of `P` and `Q` under `f` coefficientwise.
-Polynomials are evaluated through the constant series `HahnSeries.C`. -/
+/-- *Descent of algebraic relations along a linear functional.* Let {lean}`L` be an algebra over a
+commutative semiring {lean}`K`, let {lean}`φ` and {lean}`ℓ` be series with coefficients in
+{lean}`K`, and let $`\varphi Q(\mathcal{l}) = P(\mathcal{l})` over {lean}`L` for polynomials $`P, Q`
+over {lean}`L`. If some {lean}`K`-linear functional $`f : L \to K` does not vanish at some
+coefficient of {lean}`Q`, then $`\varphi Q'(\mathcal{l}) = P'(\mathcal{l})` for polynomials
+$`P', Q'` over {lean}`K` with $`Q' \ne 0`, namely the images of {lean}`P` and {lean}`Q` under
+{lean}`f` coefficientwise. Polynomials are evaluated through the constant series
+{name}`HahnSeries.C`. -/
 theorem exists_mul_eval₂_C_eq_eval₂_C_of_mapRingHom_of_apply_coeff_ne_zero {φ ℓ : K⟦Γ⟧}
     {P Q : L[X]} (f : L →ₗ[K] K) {i : ℕ} (hf : f (Q.coeff i) ≠ 0)
     (h : mapRingHom (algebraMap K L) φ * Q.eval₂ C (mapRingHom (algebraMap K L) ℓ) =
@@ -490,12 +512,13 @@ theorem exists_mul_eval₂_C_eq_eval₂_C_of_mapRingHom_of_apply_coeff_ne_zero {
   · rw [← hcoeff, h0, Polynomial.coeff_zero]
   · rw [← one_mul ((lin P).eval₂ C ℓ), ← hlin, ← hlin, map_one, one_mul, h]
 
-/-- **Descent of algebraic relations to the coefficient ring.** Let `K` be a commutative
-semiring and let `L` be a `K`-algebra that is projective as a `K`-module, for instance a field
-extension of `K`, and let `φ` and `ℓ` be series with coefficients in `K`. If `φ Q(ℓ) = P(ℓ)`
-over `L` for polynomials `P, Q` over `L` with `Q ≠ 0`, then `φ Q'(ℓ) = P'(ℓ)` for polynomials
-`P', Q'` over `K` with `Q' ≠ 0`. Polynomials are evaluated through the constant series
-`HahnSeries.C`, which does not depend on a choice of algebra structure on the series. -/
+/-- *Descent of algebraic relations to the coefficient ring.* Let {lean}`K` be a commutative
+semiring and let {lean}`L` be a {lean}`K`-algebra that is projective as a {lean}`K`-module, for
+instance a field extension of {lean}`K`, and let {lean}`φ` and {lean}`ℓ` be series with coefficients
+in {lean}`K`. If $`\varphi Q(\mathcal{l}) = P(\mathcal{l})` over {lean}`L` for polynomials $`P, Q`
+over {lean}`L` with $`Q \ne 0`, then $`\varphi Q'(\mathcal{l}) = P'(\mathcal{l})` for polynomials
+$`P', Q'` over {lean}`K` with $`Q' \ne 0`. Polynomials are evaluated through the constant series
+{name}`HahnSeries.C`, which does not depend on a choice of algebra structure on the series. -/
 theorem exists_mul_eval₂_C_eq_eval₂_C_of_mapRingHom [Module.Projective K L] {φ ℓ : K⟦Γ⟧}
     {P Q : L[X]} (hQ : Q ≠ 0)
     (h : mapRingHom (algebraMap K L) φ * Q.eval₂ C (mapRingHom (algebraMap K L) ℓ) =

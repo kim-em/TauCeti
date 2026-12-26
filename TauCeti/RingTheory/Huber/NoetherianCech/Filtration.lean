@@ -7,12 +7,14 @@ module
 
 public import TauCeti.RingTheory.Huber.NoetherianCech.Topology
 
+set_option doc.verso true
+
 /-!
 # The filtration of the rational-localization Čech complex is a subcomplex
 
 Restriction to a larger intersection preserves each power of the ideal of definition, not
 just sufficiently deep powers. Consequently the alternating Čech differential preserves
-Huber's filtration `K_i^p`. This allows the differentials to be restricted to each level,
+Huber's filtration $`K_i^p`. This allows the differentials to be restricted to each level,
 as required when estimating coboundaries of deep cocycles.
 
 No finiteness, noetherianity or completeness hypothesis is needed. The generating set of the
@@ -20,7 +22,7 @@ module is arbitrary; in particular the result applies before choosing a finite s
 
 ## References
 
-* R. Huber, *A generalization of formal schemes and rigid analytic varieties*, Math. Z. 217
+* R. Huber, _A generalization of formal schemes and rigid analytic varieties_, Math. Z. 217
   (1994), §2, proof of Theorem 2.5, Case I, the subcomplexes preceding (1.3.1).
 -/
 
@@ -119,8 +121,8 @@ section Differential
 
 variable [LinearOrder ι] (N : Set M)
 
-/-- The differential restricted to level `i` of the filtration. These maps form the
-nonaugmented Čech subcomplex `K_i`. -/
+/-- The differential restricted to level {lean}`i` of the filtration. These maps form the
+nonaugmented Čech subcomplex $`K_i`. -/
 noncomputable def filtrationDifferential (p i : ℕ) :
     filtration f P M hf N p i →+ filtration f P M hf N (p + 1) i :=
   ((cechLocalizationDifferential M f p).toAddMonoidHom.domRestrict

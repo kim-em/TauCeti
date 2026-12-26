@@ -7,18 +7,24 @@ module
 
 public import TauCeti.RingTheory.Huber.Kaehler.Generators
 public import TauCeti.RingTheory.Huber.NoetherianType.ModuleTopology
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Finiteness and separatedness of continuous differentials
 
-For topologically finite type `A → B` from Huber `A` into complete Hausdorff Huber `B` of
-noetherian type, building on `TauCeti.RingTheory.Huber.Kaehler.Generators`, this file gives the
-module-topology consequences of Huber (1996), §1.6, (1.6.2)(ii): completeness and Hausdorffness
-(`isNaturallyComplete`, `t2Space`) and continuity (`continuous_fromIdeal`, `continuous_D`).
+For topologically finite type $`A \to B` from Huber $`A` into complete Hausdorff Huber $`B` of
+noetherian type, building on {module}`TauCeti.RingTheory.Huber.Kaehler.Generators`, this file gives
+the module-topology consequences of Huber (1996), §1.6, (1.6.2)(ii): completeness and Hausdorffness
+({forward (full := TauCeti.Huber.ContinuousKaehlerDifferential.isNaturallyComplete)}`isNaturallyComplete`,
+{forward (full := TauCeti.Huber.ContinuousKaehlerDifferential.t2Space)}`t2Space`) and continuity
+({forward (full := TauCeti.Huber.ContinuousKaehlerDifferential.continuous_fromIdeal)}`continuous_fromIdeal`,
+{forward (full := TauCeti.Huber.ContinuousKaehlerDifferential.continuous_D)}`continuous_D`).
 
 ## References
 
-* R. Huber, *Étale cohomology of rigid analytic varieties and adic spaces*, Aspects of
+* R. Huber, _Étale cohomology of rigid analytic varieties and adic spaces_, Aspects of
   Mathematics E30 (1996), §1.6, (1.6.2)(ii).
 -/
 
@@ -37,20 +43,22 @@ variable {A B : Type*} [CommRing A] [CommRing B] [Algebra A B]
   [UniformSpace B] [IsUniformAddGroup B] [IsTopologicalRing B] [IsHuberRing B]
   [CompleteSpace B] [T0Space B] [IsNoetherianType B] [IsAdicHom (algebraMap A B)]
 
-/-- **`Ωᶜ[B⁄A]` is naturally complete** as a `B`-module (Huber 1996, §1.6, (1.6.2)(ii)). -/
+/-- *$`\Omega^{c}[B/A]` is naturally complete* as a {lean}`B`-module (Huber 1996, §1.6,
+(1.6.2)(ii)). -/
 theorem isNaturallyComplete (h : IsTopologicallyFiniteType (algebraMap A B)) :
     IsNaturallyComplete B (ContinuousKaehlerDifferential A B) :=
   have := finite h; IsNoetherianType.isNaturallyComplete (A := B)
 
-/-- **`Ωᶜ[B⁄A]` is Hausdorff** in its natural `B`-module topology
+/-- *$`\Omega^{c}[B/A]` is Hausdorff* in its natural {lean}`B`-module topology
 (Huber 1996, §1.6, (1.6.2)(ii)). -/
 theorem t2Space (h : IsTopologicallyFiniteType (algebraMap A B)) :
     T2Space (ContinuousKaehlerDifferential A B) :=
   have := finite h; IsNoetherianType.t2Space_of_isModuleTopology (A := B)
 
-/-- **Continuity of the quotient presentation `I → Ωᶜ[B⁄A]`**: when `A, B` are Huber with `B`
-complete Hausdorff of noetherian type and `A → B` topologically of finite type, `fromIdeal A B` is
-continuous for the subspace topology on `ideal A B` and the `B`-module topology on `Ωᶜ[B⁄A]`. -/
+/-- *Continuity of the quotient presentation $`I \to \Omega^{c}[B/A]`*: when $`A, B` are Huber with
+{lean}`B` complete Hausdorff of noetherian type and $`A \to B` topologically of finite type,
+{lean}`fromIdeal A B` is continuous for the subspace topology on {lean}`ideal A B` and the
+{lean}`B`-module topology on $`\Omega^{c}[B/A]`. -/
 theorem continuous_fromIdeal (h : IsTopologicallyFiniteType (algebraMap A B)) :
     Continuous (fromIdeal A B) := by
   have := isNoetherianType_of_isTopologicallyFiniteType (B := B) h
@@ -59,9 +67,9 @@ theorem continuous_fromIdeal (h : IsTopologicallyFiniteType (algebraMap A B)) :
     (ideal A B).isModuleTopology_of_isNoetherianType
   exact IsModuleTopology.continuous_of_linearMap (fromIdeal A B)
 
-/-- **Continuity of the universal derivation** (Huber 1996, §1.6, Definition 1.6.1 and
-(1.6.2)(ii)): when `A, B` are Huber with `B` complete Hausdorff of noetherian type and `A → B` is
-topologically of finite type, `d : B → Ωᶜ[B⁄A]` is continuous. -/
+/-- *Continuity of the universal derivation* (Huber 1996, §1.6, Definition 1.6.1 and (1.6.2)(ii)):
+when $`A, B` are Huber with {lean}`B` complete Hausdorff of noetherian type and $`A \to B` is
+topologically of finite type, $`d \colon B \to \Omega^{c}[B/A]` is continuous. -/
 theorem continuous_D (h : IsTopologicallyFiniteType (algebraMap A B)) : Continuous (D A B) :=
   ((continuous_fromIdeal h).comp (Continuous.subtype_mk
     ((continuous_inr A B B).sub (continuous_inl A B B)) _)).congr fun b ↦ (D_apply A B b).symm

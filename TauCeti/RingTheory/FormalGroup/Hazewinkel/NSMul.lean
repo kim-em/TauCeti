@@ -14,42 +14,49 @@ import TauCeti.RingTheory.MvPowerSeries.Order
 import TauCeti.RingTheory.PowerSeries.Dvd
 import TauCeti.RingTheory.PowerSeries.Order
 import TauCeti.RingTheory.PowerSeries.Substitution
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
-# The `p`-series of Hazewinkel's formal group law
+# The $`p`-series of Hazewinkel's formal group law
 
-Let `p` be a prime and let `F_v` (`TauCeti.hazewinkelIntegralFormalGroup p v`) be Hazewinkel's
-integral formal group law specialized at `v = (v₁, v₂, …)` in a commutative ring `R`. Over a
-`ℚ`-algebra `K`, `F_v` agrees with `TauCeti.hazewinkelFormalGroup p v`, whose logarithm is
-`f_v(X) = ∑_{n ≥ 0} mₙ(v) X^(pⁿ)` with `m₀(v) = 1` and
-`p mₙ(v) = ∑_{0 ≤ i < n} mᵢ(v) v_(n - i)^(pⁱ)`.
+Let $`p` be a prime and let $`F_v` ({name}`TauCeti.hazewinkelIntegralFormalGroup` applied to $`p`
+and $`v`) be Hazewinkel's integral formal group law specialized at $`v = (v_1, v_2, \ldots)` in a
+commutative ring $`R`. Over a $`\mathbb{Q}`-algebra $`K`, $`F_v` agrees with
+{name}`TauCeti.hazewinkelFormalGroup` applied to $`p` and $`v`, whose logarithm is
+$`f_v(X) = \sum_{n \ge 0} m_n(v) X^{p^n}` with $`m_0(v) = 1` and
+$`p m_n(v) = \sum_{0 \le i < n} m_i(v) v_{n - i}^{p^i}`.
 
-This file establishes three structural properties of `F_v` and its `[p]`-series `[p]_(F_v)(X)`:
-1. **Zero specialization and truncation.** At `v = 0`, `F_0 = 𝔾ₐ`. If `v` and `w` agree on
-   `1 ≤ i ≤ N`, then `F_v` and `[m]_(F_v)` agree with `F_w` and `[m]_(F_w)` below `p^(N + 1)`.
-2. **Leading coefficient modulo `(v₁, …, v_(n - 1))`.** If `vᵢ = 0` for `i < n`, then `[m]_(F_v)(X)`
-   agrees with `m X` below degree `pⁿ` and `coeff (pⁿ) [p]_(F_v) = (1 - p^(pⁿ - 1)) vₙ`.
-3. **Ravenel's modulo-`p` `[p]`-series formula.** When `v` is supported in `s`,
-   `p f_v(X) - ∑_{j ∈ s} f_v(vⱼ X^(pʲ)) = p X` over `ℚ`-algebras, so `p` divides
-   `[p]_(F_v)(X) - ∑^F_{j ∈ s} (vⱼ X^(pʲ))` over any commutative ring `R` (with equality in
-   characteristic `p`), and truncating `v` at `N` gives the congruence below degree `p^(N + 1)`.
+This file establishes three structural properties of $`F_v` and its $`[p]`-series $`[p]_{F_v}(X)`:
+1. *Zero specialization and truncation.* At $`v = 0`, $`F_0 = \mathbb{G}_a`. If $`v` and $`w` agree
+   on $`1 \le i \le N`, then $`F_v` and $`[m]_{F_v}` agree with $`F_w` and $`[m]_{F_w}` below
+   $`p^{N + 1}`.
+2. *Leading coefficient modulo $`(v_1, \ldots, v_{n - 1})`.* If $`v_i = 0` for $`i < n`, then
+   $`[m]_{F_v}(X)` agrees with $`m X` below degree $`p^n` and
+   $`\operatorname{coeff}_{p^n}([p]_{F_v}) = (1 - p^{p^n - 1}) v_n`.
+3. *Ravenel's modulo-$`p` $`[p]`-series formula.* When $`v` is supported in $`s`,
+   $`p f_v(X) - \sum_{j \in s} f_v(v_j X^{p^j}) = p X` over $`\mathbb{Q}`-algebras, so $`p` divides
+   $`[p]_{F_v}(X) - \sum^F_{j \in s} (v_j X^{p^j})` over any commutative ring $`R` (with equality in
+   characteristic $`p`), and truncating $`v` at $`N` gives the congruence below degree $`p^{N + 1}`.
 
 ## Main results
 
-* `TauCeti.hazewinkelFormalGroup_zero`, `TauCeti.hazewinkelIntegralFormalGroup_zero`
-* `TauCeti.coeff_hazewinkelIntegralFormalGroup_congr`,
-  `TauCeti.coeff_nsmulSeries_hazewinkelIntegralFormalGroup_congr`
-* `TauCeti.coeff_nsmulSeries_hazewinkelIntegralFormalGroup_mem_span`,
-  `TauCeti.coeff_pow_nsmulSeries_hazewinkelIntegralFormalGroup_sub_mem_span`
-* `TauCeti.natCast_dvd_nsmulSeries_hazewinkelIntegralFormalGroup_sub_of_support`,
-  `TauCeti.nsmulSeries_hazewinkelIntegralFormalGroup_eq_of_support`,
-  `TauCeti.natCast_dvd_coeff_nsmulSeries_hazewinkelIntegralFormalGroup_sub`,
-  `TauCeti.coeff_nsmulSeries_hazewinkelIntegralFormalGroup_eq_of_charP`
+* {forward}`TauCeti.hazewinkelFormalGroup_zero`,
+  {forward}`TauCeti.hazewinkelIntegralFormalGroup_zero`
+* {forward}`TauCeti.coeff_hazewinkelIntegralFormalGroup_congr`,
+  {forward}`TauCeti.coeff_nsmulSeries_hazewinkelIntegralFormalGroup_congr`
+* {forward}`TauCeti.coeff_nsmulSeries_hazewinkelIntegralFormalGroup_mem_span`,
+  {forward}`TauCeti.coeff_pow_nsmulSeries_hazewinkelIntegralFormalGroup_sub_mem_span`
+* {forward}`TauCeti.natCast_dvd_nsmulSeries_hazewinkelIntegralFormalGroup_sub_of_support`,
+  {forward}`TauCeti.nsmulSeries_hazewinkelIntegralFormalGroup_eq_of_support`,
+  {forward}`TauCeti.natCast_dvd_coeff_nsmulSeries_hazewinkelIntegralFormalGroup_sub`,
+  {forward}`TauCeti.coeff_nsmulSeries_hazewinkelIntegralFormalGroup_eq_of_charP`
 
 ## References
 
-* [M. Hazewinkel, *Formal Groups and Applications*][hazewinkel1978], Chapter I, §§2–5.
-* D. C. Ravenel, *Complex Cobordism and Stable Homotopy Groups of Spheres*, Appendix A2.1 (A2.1.27).
+* {cite "hazewinkel1978"}[M. Hazewinkel, _Formal Groups and Applications_], Chapter I, §§2–5.
+* D. C. Ravenel, _Complex Cobordism and Stable Homotopy Groups of Spheres_, Appendix A2.1 (A2.1.27).
 -/
 
 public section
@@ -64,7 +71,7 @@ section Zero
 
 variable {K R : Type*} [CommRing K] [Algebra ℚ K] [CommRing R]
 
-/-- For `v = 0`, every positive-index Hazewinkel logarithm coefficient `m_(n + 1)(0)` vanishes. -/
+/-- For $`v = 0`, every positive-index Hazewinkel logarithm coefficient $`m_{n + 1}(0)` vanishes. -/
 @[simp]
 theorem hazewinkelLogCoeff_zero_succ (p n : ℕ) :
     hazewinkelLogCoeff p (0 : ℕ+ → K) (n + 1) = 0 := by
@@ -72,12 +79,12 @@ theorem hazewinkelLogCoeff_zero_succ (p n : ℕ) :
   · simp [hazewinkelLogCoeff_succ]
   · simp [hazewinkelLogCoeff_succ, zero_pow (pow_ne_zero _ hp)]
 
-/-- For `v = 0`, `mₙ(0)` is `1` when `n = 0` and `0` otherwise. -/
+/-- For $`v = 0`, $`m_n(0)` is $`1` when $`n = 0` and $`0` otherwise. -/
 theorem hazewinkelLogCoeff_zero_eq_ite (p n : ℕ) :
     hazewinkelLogCoeff p (0 : ℕ+ → K) n = if n = 0 then 1 else 0 := by
   rcases n with _ | n <;> simp
 
-/-- At `v = 0`, Hazewinkel's logarithm is the identity formal coordinate `X`. -/
+/-- At $`v = 0`, Hazewinkel's logarithm is the identity formal coordinate {name}`X`. -/
 @[simp]
 theorem hazewinkelLog_zero (p : ℕ) : hazewinkelLog p (0 : ℕ+ → K) = 1 := by
   ext k
@@ -98,14 +105,15 @@ theorem hazewinkelLog_zero (p : ℕ) : hazewinkelLog p (0 : ℕ+ → K) = 1 := b
     rw [coeff_hazewinkelLog_eq_zero _ hk, FormalCoordinate.toPowerSeries_one, PowerSeries.coeff_X,
       ite_eq_right fun h1 ↦ hk 0 (by simp [h1])]
 
-/-- Over a `ℚ`-algebra, Hazewinkel's formal group law at `v = 0` is `FormalGroup.𝔾ₐ`. -/
+/-- Over a $`\mathbb{Q}`-algebra, Hazewinkel's formal group law at $`v = 0` is
+{name}`FormalGroup.𝔾ₐ`. -/
 @[simp]
 theorem hazewinkelFormalGroup_zero (p : ℕ) :
     hazewinkelFormalGroup p (0 : ℕ+ → K) = FormalGroup.𝔾ₐ := by
   rw [hazewinkelFormalGroup_def, hazewinkelLog_zero, inv_one, one_smul]
 
-/-- Over any commutative ring `R`, Hazewinkel's integral formal group law at `v = 0` is
-`FormalGroup.𝔾ₐ`. -/
+/-- Over any commutative ring {lean}`R`, Hazewinkel's integral formal group law at $`v = 0` is
+{name}`FormalGroup.𝔾ₐ`. -/
 @[simp]
 theorem hazewinkelIntegralFormalGroup_zero (p : ℕ) [Fact p.Prime] :
     hazewinkelIntegralFormalGroup p (0 : ℕ+ → R) = FormalGroup.𝔾ₐ := by
@@ -127,7 +135,8 @@ section Truncation
 
 variable {K R : Type*} [CommRing K] [Algebra ℚ K] [CommRing R]
 
-/-- Hazewinkel's logarithm coefficients `m₀(v), …, m_N(v)` depend only on `v₁, …, v_N`. -/
+/-- Hazewinkel's logarithm coefficients $`m_0(v), \ldots, m_N(v)` depend only on
+$`v_1, \ldots, v_N`. -/
 theorem hazewinkelLogCoeff_congr {p : ℕ} {v w : ℕ+ → K} {N k : ℕ}
     (hv : ∀ i : ℕ+, (i : ℕ) ≤ N → v i = w i) (hk : k ≤ N) :
     hazewinkelLogCoeff p v k = hazewinkelLogCoeff p w k := by
@@ -140,8 +149,8 @@ theorem hazewinkelLogCoeff_congr {p : ℕ} {v w : ℕ+ → K} {N k : ℕ}
         rw [mem_range] at hi
         rw [ih i (by omega) (by omega), hv (m - i).succPNat (by simp; omega)])
 
-/-- The coefficients of Hazewinkel's logarithm below degree `p^(N + 1)` depend only on
-`v₁, …, v_N`. -/
+/-- The coefficients of Hazewinkel's logarithm below degree $`p^{N + 1}` depend only on
+$`v_1, \ldots, v_N`. -/
 theorem coeff_hazewinkelLog_congr {p : ℕ} {v w : ℕ+ → K} {N k : ℕ}
     (hv : ∀ i : ℕ+, (i : ℕ) ≤ N → v i = w i) (hk : k < p ^ (N + 1)) :
     PowerSeries.coeff k (hazewinkelLog p v).toPowerSeries =
@@ -155,8 +164,8 @@ theorem coeff_hazewinkelLog_congr {p : ℕ} {v w : ℕ+ → K} {N k : ℕ}
   · push Not at hpow
     rw [coeff_hazewinkelLog_eq_zero v hpow, coeff_hazewinkelLog_eq_zero w hpow]
 
-/-- Over a `ℚ`-algebra, the coefficients of `hazewinkelFormalGroup p v` in total degrees below
-`p^(N + 1)` depend only on `v₁, …, v_N`. -/
+/-- Over a $`\mathbb{Q}`-algebra, the coefficients of {lean}`hazewinkelFormalGroup p v` in total
+degrees below $`p^{N + 1}` depend only on $`v_1, \ldots, v_N`. -/
 theorem coeff_hazewinkelFormalGroup_congr {p : ℕ} {v w : ℕ+ → K} {N : ℕ}
     (hv : ∀ i : ℕ+, (i : ℕ) ≤ N → v i = w i) {d : Fin 2 →₀ ℕ} (hd : d.degree < p ^ (N + 1)) :
     coeff d (hazewinkelFormalGroup p v).toPowerSeries =
@@ -169,8 +178,8 @@ theorem coeff_hazewinkelFormalGroup_congr {p : ℕ} {v w : ℕ+ → K} {N : ℕ}
   exact coeff_of_lt_order ((Nat.cast_lt.mpr hd).trans_le
     (FormalGroup.le_order_inv_smul_sub hlog (by simp)))
 
-/-- The coefficients of `hazewinkelIntegralFormalGroup p v` in total degrees below `p^(N + 1)`
-depend only on `v₁, …, v_N`. -/
+/-- The coefficients of {lean}`hazewinkelIntegralFormalGroup p v` in total degrees below
+$`p^{N + 1}` depend only on $`v_1, \ldots, v_N`. -/
 theorem coeff_hazewinkelIntegralFormalGroup_congr (p : ℕ) [Fact p.Prime] {v w : ℕ+ → R} {N : ℕ}
     (hv : ∀ i : ℕ+, (i : ℕ) ≤ N → v i = w i) {d : Fin 2 →₀ ℕ} (hd : d.degree < p ^ (N + 1)) :
     coeff d (hazewinkelIntegralFormalGroup p v).toPowerSeries =
@@ -193,7 +202,8 @@ theorem coeff_hazewinkelIntegralFormalGroup_congr (p : ℕ) [Fact p.Prime] {v w 
   rw [heval v, heval w]
   congr 3; funext i; split_ifs with hi <;> [exact hv i hi; rfl]
 
-/-- The coefficients of `[m]_(F_v)(X)` below degree `p^(N + 1)` depend only on `v₁, …, v_N`. -/
+/-- The coefficients of $`[m]_{F_v}(X)` below degree $`p^{N + 1}` depend only on
+$`v_1, \ldots, v_N`. -/
 theorem coeff_nsmulSeries_hazewinkelIntegralFormalGroup_congr (p : ℕ) [Fact p.Prime]
     {v w : ℕ+ → R} {N k : ℕ} (hv : ∀ i : ℕ+, (i : ℕ) ≤ N → v i = w i)
     (hk : k < p ^ (N + 1)) (m : ℕ) :
@@ -210,13 +220,14 @@ theorem coeff_nsmulSeries_hazewinkelIntegralFormalGroup_congr (p : ℕ) [Fact p.
 
 end Truncation
 
-/-! ### Vanishing of the first `n - 1` generators and congruences modulo `(v₁, …, v_(n - 1))` -/
+/-! ### Vanishing of the first $`n - 1` generators and congruences modulo
+$`(v_1, \ldots, v_{n - 1})` -/
 
 section LeadingCoeff
 
 variable {K R : Type*} [CommRing K] [Algebra ℚ K] [CommRing R]
 
-/-- If `v₁ = ⋯ = v_(n - 1) = 0`, then `mₖ(v) = 0` for `1 ≤ k < n`. -/
+/-- If $`v_1 = \cdots = v_{n - 1} = 0`, then $`m_k(v) = 0` for $`1 \le k < n`. -/
 theorem hazewinkelLogCoeff_eq_zero_of_forall_lt {p : ℕ} {v : ℕ+ → K} {n k : ℕ}
     (hv : ∀ i : ℕ+, (i : ℕ) < n → v i = 0) (hk₁ : 1 ≤ k) (hkn : k < n) :
     hazewinkelLogCoeff p v k = 0 := by
@@ -224,7 +235,7 @@ theorem hazewinkelLogCoeff_eq_zero_of_forall_lt {p : ℕ} {v : ℕ+ → K} {n k 
   rw [hazewinkelLogCoeff_congr (w := 0) (N := n - 1) (fun i hi ↦ hv i (by omega)) (by omega),
     hazewinkelLogCoeff_zero_succ]
 
-/-- If `v₁ = ⋯ = v_(n - 1) = 0`, then `mₙ(v) = p⁻¹ vₙ`. -/
+/-- If $`v_1 = \cdots = v_{n - 1} = 0`, then $`m_n(v) = p^{-1} v_n`. -/
 theorem hazewinkelLogCoeff_eq_of_forall_lt {p : ℕ} {v : ℕ+ → K} (n : ℕ+)
     (hv : ∀ i < n, v i = 0) :
     hazewinkelLogCoeff p v n = (p : ℚ)⁻¹ • v n := by
@@ -236,8 +247,8 @@ theorem hazewinkelLogCoeff_eq_of_forall_lt {p : ℕ} {v : ℕ+ → K} (n : ℕ+)
     rw [hazewinkelLogCoeff_eq_zero_of_forall_lt (n := (n : ℕ)) hv (by omega) (by omega), zero_mul]
   · simp
 
-/-- If `v₁ = ⋯ = v_(n - 1) = 0`, Hazewinkel's logarithm has no nonlinear terms below degree
-`pⁿ`. -/
+/-- If $`v_1 = \cdots = v_{n - 1} = 0`, Hazewinkel's logarithm has no nonlinear terms below degree
+$`p^n`. -/
 theorem coeff_hazewinkelLog_eq_zero_of_forall_lt {p : ℕ} {v : ℕ+ → K} {n k : ℕ}
     (hv : ∀ i : ℕ+, (i : ℕ) < n → v i = 0) (hk₂ : 2 ≤ k) (hk : k < p ^ n) :
     PowerSeries.coeff k (hazewinkelLog p v).toPowerSeries = 0 := by
@@ -247,8 +258,8 @@ theorem coeff_hazewinkelLog_eq_zero_of_forall_lt {p : ℕ} {v : ℕ+ → K} {n k
       hazewinkelLog_zero, FormalCoordinate.toPowerSeries_one, PowerSeries.coeff_X,
       ite_eq_right (by omega)]
 
-/-- Over a `ℚ`-algebra, if `v₁ = ⋯ = v_(n - 1) = 0`, then the coefficient of `X^(pⁿ)` in
-`[p]_(F_v)(X)` is `(1 - p^(pⁿ - 1)) vₙ`. -/
+/-- Over a $`\mathbb{Q}`-algebra, if $`v_1 = \cdots = v_{n - 1} = 0`, then the coefficient of
+$`X^{p^n}` in $`[p]_{F_v}(X)` is $`(1 - p^{p^n - 1}) v_n`. -/
 theorem coeff_pow_nsmulSeries_hazewinkelFormalGroup_of_forall_lt {p : ℕ} [hp : Fact p.Prime]
     {v : ℕ+ → K} (n : ℕ+) (hv : ∀ i < n, v i = 0) :
     PowerSeries.coeff (p ^ (n : ℕ)) ((hazewinkelFormalGroup p v).nsmulSeries p) =
@@ -287,7 +298,8 @@ theorem coeff_pow_nsmulSeries_hazewinkelFormalGroup_of_forall_lt {p : ℕ} [hp :
       _ = (p : K) ^ (p ^ (n : ℕ) - 1) * v n := by rw [hcancel]
   rw [hmul, hcancel] at hkey; linear_combination hkey
 
-/-- If `v₁ = ⋯ = v_(n - 1) = 0`, then `[m]_(F_v)(X)` has no nonlinear terms below degree `pⁿ`. -/
+/-- If $`v_1 = \cdots = v_{n - 1} = 0`, then $`[m]_{F_v}(X)` has no nonlinear terms below degree
+$`p^n`. -/
 theorem coeff_nsmulSeries_hazewinkelIntegralFormalGroup_eq_zero_of_forall_lt (p : ℕ) [Fact p.Prime]
     {v : ℕ+ → R} {n k : ℕ} (hv : ∀ i : ℕ+, (i : ℕ) < n → v i = 0)
     (hk₂ : 2 ≤ k) (hk : k < p ^ n) (m : ℕ) :
@@ -299,8 +311,8 @@ theorem coeff_nsmulSeries_hazewinkelIntegralFormalGroup_eq_zero_of_forall_lt (p 
       FormalGroup.nsmulSeries_𝔾ₐ, PowerSeries.coeff_natCast_mul, PowerSeries.coeff_X,
       ite_eq_right (by omega), mul_zero]
 
-/-- Over any commutative ring `R`, if `v₁ = ⋯ = v_(n - 1) = 0`, then the coefficient of
-`X^(pⁿ)` in `[p]_(F_v)(X)` is `(1 - p^(pⁿ - 1)) vₙ`. -/
+/-- Over any commutative ring {lean}`R`, if $`v_1 = \cdots = v_{n - 1} = 0`, then the coefficient of
+$`X^{p^n}` in $`[p]_{F_v}(X)` is $`(1 - p^{p^n - 1}) v_n`. -/
 theorem coeff_pow_nsmulSeries_hazewinkelIntegralFormalGroup_of_forall_lt (p : ℕ) [Fact p.Prime]
     {v : ℕ+ → R} (n : ℕ+) (hv : ∀ i < n, v i = 0) :
     PowerSeries.coeff (p ^ (n : ℕ)) ((hazewinkelIntegralFormalGroup p v).nsmulSeries p) =
@@ -323,8 +335,8 @@ theorem coeff_pow_nsmulSeries_hazewinkelIntegralFormalGroup_of_forall_lt (p : �
   rw [map_hazewinkelIntegralFormalGroup, hcomp] at hmap
   rw [hmap, huniv, map_mul, map_sub, map_one, map_pow, map_natCast, MvPolynomial.eval₂Hom_X']
 
-/-- For any family `v : ℕ+ → R`, the nonlinear coefficients of `[m]_(F_v)(X)` below degree `pⁿ` lie
-in the ideal generated by `v₁, …, v_(n - 1)`. -/
+/-- For any family $`v : \mathbb{N}+ \to R`, the nonlinear coefficients of $`[m]_{F_v}(X)` below
+degree $`p^n` lie in the ideal generated by $`v_1, \ldots, v_{n - 1}`. -/
 theorem coeff_nsmulSeries_hazewinkelIntegralFormalGroup_mem_span (p : ℕ) [Fact p.Prime]
     (v : ℕ+ → R) {n k : ℕ} (hk₂ : 2 ≤ k) (hk : k < p ^ n) (m : ℕ) :
     PowerSeries.coeff k ((hazewinkelIntegralFormalGroup p v).nsmulSeries m) ∈
@@ -336,8 +348,8 @@ theorem coeff_nsmulSeries_hazewinkelIntegralFormalGroup_mem_span (p : ℕ) [Fact
     (v := Ideal.Quotient.mk J ∘ v)
     (fun i hi ↦ Ideal.Quotient.eq_zero_iff_mem.mpr (Ideal.subset_span ⟨i, hi, rfl⟩)) hk₂ hk m
 
-/-- For any family `v : ℕ+ → R` and `n : ℕ+`, the coefficient of `X^(pⁿ)` in `[p]_(F_v)(X)` is
-congruent to `(1 - p^(pⁿ - 1)) vₙ` modulo `(v₁, …, v_(n - 1))`. -/
+/-- For any family $`v : \mathbb{N}+ \to R` and $`n : \mathbb{N}+`, the coefficient of $`X^{p^n}` in
+$`[p]_{F_v}(X)` is congruent to $`(1 - p^{p^n - 1}) v_n` modulo $`(v_1, \ldots, v_{n - 1})`. -/
 theorem coeff_pow_nsmulSeries_hazewinkelIntegralFormalGroup_sub_mem_span (p : ℕ) [Fact p.Prime]
     (v : ℕ+ → R) (n : ℕ+) :
     PowerSeries.coeff (p ^ (n : ℕ)) ((hazewinkelIntegralFormalGroup p v).nsmulSeries p) -
@@ -353,7 +365,7 @@ theorem coeff_pow_nsmulSeries_hazewinkelIntegralFormalGroup_sub_mem_span (p : �
 
 end LeadingCoeff
 
-/-! ### Ravenel's modulo-`p` `[p]`-series formula -/
+/-! ### Ravenel's modulo-$`p` $`[p]`-series formula -/
 
 section RatModP
 
@@ -420,8 +432,8 @@ private theorem sum_hazewinkelLogCoeff_mul_pow_of_support {p : ℕ} (hp : p ≠ 
   have hsub_eq : m + 1 - ((m - i).succPNat : ℕ) = i := by rw [Nat.succPNat_coe]; omega
   rw [Nat.add_sub_cancel, ite_eq_left (by simp), hsub_eq]
 
-/-- Over a `ℚ`-algebra, when `v` vanishes outside a finite set `s`, Hazewinkel's logarithm
-satisfies `p f_v(X) - ∑_{j ∈ s} f_v(vⱼ X^(pʲ)) = p X`. -/
+/-- Over a $`\mathbb{Q}`-algebra, when {lean}`v` vanishes outside a finite set {lean}`s`,
+Hazewinkel's logarithm satisfies $`p f_v(X) - \sum_{j \in s} f_v(v_j X^{p^j}) = p X`. -/
 theorem nsmul_hazewinkelLog_sub_sum_subst {p : ℕ} (hp : 1 < p) {v : ℕ+ → K}
     {s : Finset ℕ+} (hv : ∀ j ∉ s, v j = 0) :
     p • (hazewinkelLog p v).toPowerSeries -
@@ -550,9 +562,9 @@ private theorem natCast_dvd_nsmulSeries_sub_universal (p : ℕ) [hp : Fact p.Pri
     FormalGroup.Curve.toPowerSeries_nsmul, FormalGroup.toPowerSeries_tautologicalCurve,
     PowerSeries.X_subst] using congrArg (PowerSeries.coeff k ∘ FormalGroup.Curve.toPowerSeries) heq
 
-/-- **Ravenel's modulo-`p` `[p]`-series formula (finite support).** Over any commutative ring `R`,
-if `v` vanishes outside a finite set `s`, then `p` divides every coefficient of
-`[p]_(F_v)(X) - ∑^F_{j ∈ s} (vⱼ X^(pʲ))`. -/
+/-- *Ravenel's modulo-{lean}`p` $`[p]`-series formula (finite support).* Over any commutative ring
+{lean}`R`, if {lean}`v` vanishes outside a finite set {lean}`s`, then {lean}`p` divides every
+coefficient of $`[p]_{F_v}(X) - \sum^F_{j \in s} (v_j X^{p^j})`. -/
 theorem natCast_dvd_nsmulSeries_hazewinkelIntegralFormalGroup_sub_of_support (p : ℕ)
     [hp : Fact p.Prime] {v : ℕ+ → R} {s : Finset ℕ+} (hv : ∀ j ∉ s, v j = 0) :
     ((p : ℕ) : PowerSeries R) ∣
@@ -571,8 +583,8 @@ theorem natCast_dvd_nsmulSeries_hazewinkelIntegralFormalGroup_sub_of_support (p 
     FormalGroup.map_toPowerSeries_sum_monomialCurve ev hFG s _ _ vs v
       fun j _ ↦ congrFun hcomp j] at hdvd
 
-/-- In characteristic `p`, if `v` vanishes outside `s`, then `[p]_(F_v)(X)` is equal to the
-formal-group sum `∑^F_{j ∈ s} (vⱼ X^(pʲ))`. -/
+/-- In characteristic {lean}`p`, if {lean}`v` vanishes outside {lean}`s`, then $`[p]_{F_v}(X)` is
+equal to the formal-group sum $`\sum^F_{j \in s} (v_j X^{p^j})`. -/
 theorem nsmulSeries_hazewinkelIntegralFormalGroup_eq_of_support (p : ℕ) [hp : Fact p.Prime]
     [CharP R p] {v : ℕ+ → R} {s : Finset ℕ+} (hv : ∀ j ∉ s, v j = 0) :
     (hazewinkelIntegralFormalGroup p v).nsmulSeries p =
@@ -582,9 +594,10 @@ theorem nsmulSeries_hazewinkelIntegralFormalGroup_eq_of_support (p : ℕ) [hp : 
   rwa [← map_natCast PowerSeries.C, CharP.cast_eq_zero R p, map_zero, zero_dvd_iff,
     sub_eq_zero] at hdvd
 
-/-- **Ravenel's modulo-`p` `[p]`-series formula (truncated).** For any family `v : ℕ+ → R` and any
-`N`, in every degree `k < p^(N + 1)` the prime `p` divides the difference between `[p]_(F_v)(X)`
-and the formal-group sum `∑^F_{1 ≤ j ≤ N} (vⱼ X^(pʲ))`. -/
+/-- *Ravenel's modulo-{lean}`p` $`[p]`-series formula (truncated).* For any family
+$`v : \mathbb{N}+ \to R` and any {lean}`N`, in every degree $`k < p^{N + 1}` the prime {lean}`p`
+divides the difference between $`[p]_{F_v}(X)` and the formal-group sum
+$`\sum^F_{1 \le j \le N} (v_j X^{p^j})`. -/
 theorem natCast_dvd_coeff_nsmulSeries_hazewinkelIntegralFormalGroup_sub (p : ℕ)
     [hp : Fact p.Prime] (v : ℕ+ → R) {N k : ℕ} (hk : k < p ^ (N + 1)) :
     (p : R) ∣ PowerSeries.coeff k
@@ -616,8 +629,9 @@ theorem natCast_dvd_coeff_nsmulSeries_hazewinkelIntegralFormalGroup_sub (p : ℕ
     (by simpa only [map_natCast] using
       natCast_dvd_nsmulSeries_hazewinkelIntegralFormalGroup_sub_of_support p hv') k
 
-/-- In characteristic `p`, for any family `v : ℕ+ → R` and any `k < p^(N + 1)`, the degree-`k`
-coefficient of `[p]_(F_v)(X)` agrees with that of `∑^F_{1 ≤ j ≤ N} (vⱼ X^(pʲ))`. -/
+/-- In characteristic {lean}`p`, for any family $`v : \mathbb{N}+ \to R` and any $`k < p^{N + 1}`,
+the degree-{lean}`k` coefficient of $`[p]_{F_v}(X)` agrees with that of
+$`\sum^F_{1 \le j \le N} (v_j X^{p^j})`. -/
 theorem coeff_nsmulSeries_hazewinkelIntegralFormalGroup_eq_of_charP (p : ℕ) [hp : Fact p.Prime]
     [CharP R p] (v : ℕ+ → R) {N k : ℕ} (hk : k < p ^ (N + 1)) :
     PowerSeries.coeff k ((hazewinkelIntegralFormalGroup p v).nsmulSeries p) =

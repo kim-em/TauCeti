@@ -9,13 +9,17 @@ public import Mathlib.Algebra.DualNumber
 public import Mathlib.Topology.Instances.TrivSqZeroExt
 public import TauCeti.RingTheory.Huber.Uniform
 import TauCeti.Algebra.DualNumber.Basic
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Nonuniformity of dual numbers
 
-`not_isUniform_dualNumber` shows that the dual numbers over a nontrivial Hausdorff
-topological ring with a pseudo-uniformizer are not uniform. A Hausdorff uniform topological
-ring with a pseudo-uniformizer is reduced, but the dual numbers have a nonzero square-zero element.
+{forward (full := TauCeti.Huber.not_isUniform_dualNumber)}`not_isUniform_dualNumber` shows that the
+dual numbers over a nontrivial Hausdorff topological ring with a pseudo-uniformizer are not uniform.
+A Hausdorff uniform topological ring with a pseudo-uniformizer is reduced, but the dual numbers have
+a nonzero square-zero element.
 -/
 
 public section

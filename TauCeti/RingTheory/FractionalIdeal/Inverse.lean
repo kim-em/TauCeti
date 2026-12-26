@@ -9,32 +9,37 @@ public import Mathlib.LinearAlgebra.Matrix.Determinant.Basic
 public import Mathlib.RingTheory.FractionalIdeal.Inverse
 -- Non-public: fractional ideals as additive subgroups, and multiplication by elements of `1`.
 import TauCeti.RingTheory.FractionalIdeal.Basic
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Inversion of fractional ideals
 
-`FractionalIdeal.mul_inv_of_isUnit` states that `(J * I)⁻¹ = J⁻¹ * I⁻¹`
-for invertible `J` and arbitrary `I`. This describes how inversion changes
+{forward}`FractionalIdeal.mul_inv_of_isUnit` states that $`(J \cdot I)^{-1} = J^{-1} \cdot I^{-1}`
+for invertible $`J` and arbitrary $`I`. This describes how inversion changes
 when a fractional ideal is rescaled by an invertible factor.
 
-Mathlib's `FractionalIdeal.mul_one_div_le_one` says `I (1 / I) ≤ 1` for every fractional ideal `I`
-of a domain. This file also records its elementwise form: the product of an element of `I⁻¹` and
-an element of `I` is integral (`FractionalIdeal.mul_mem_one_of_mem_inv`). No invertibility of `I`
-is needed. Consequently a `2 × 2` matrix `(a b; c d)` with `a, d ∈ R`, `b ∈ I⁻¹` and `c ∈ I` has
-integral determinant `ad - bc` (`Matrix.det_fin_two_mem_one_of_mem_inv`).
+Mathlib's {name}`FractionalIdeal.mul_one_div_le_one` says $`I (1 / I) \le 1` for every fractional
+ideal $`I` of a domain. This file also records its elementwise form: the product of an element of
+$`I^{-1}` and an element of $`I` is integral ({forward}`FractionalIdeal.mul_mem_one_of_mem_inv`). No
+invertibility of $`I` is needed. Consequently a $`2 \times 2` matrix
+$`\begin{pmatrix} a & b \\ c & d \end{pmatrix}` with $`a, d \in R`, $`b \in I^{-1}` and $`c \in I`
+has integral determinant $`ad - bc` ({forward}`Matrix.det_fin_two_mem_one_of_mem_inv`).
 
-Invertibility of a fractional ideal `I` can be checked locally: it suffices that, for every
-maximal ideal `M` of `R`, the product `I * I⁻¹` contains an element of `R` outside `M`
-(`FractionalIdeal.isUnit_of_forall_isMaximal_exists_notMem_mem_mul_inv`).
-For an ideal `I` of `R`, such an element of `I * I⁻¹` arises from a nonzero `a ∈ I` with
-`a ∣ s * x` for every `x ∈ I` (`Ideal.algebraMap_mem_coeIdeal_mul_inv_of_dvd`).
+Invertibility of a fractional ideal $`I` can be checked locally: it suffices that, for every maximal
+ideal $`M` of $`R`, the product $`I \cdot I^{-1}` contains an element of $`R` outside $`M`
+({forward}`FractionalIdeal.isUnit_of_forall_isMaximal_exists_notMem_mem_mul_inv`). For an ideal $`I`
+of $`R`, such an element of $`I \cdot I^{-1}` arises from a nonzero $`a \in I` with
+$`a \mid s \cdot x` for every $`x \in I` ({forward}`Ideal.algebraMap_mem_coeIdeal_mul_inv_of_dvd`).
 
-For a nonzero ideal `I` and an element `a` of an ideal `C` with `a` coprime to `I`, the inverse
-of `I` is `1 + a (I C)⁻¹` (`Ideal.inv_coeIdeal_eq_one_add_spanSingleton_mul_inv`), again without
-invertibility of `I`.
+For a nonzero ideal $`I` and an element $`a` of an ideal $`C` with $`a` coprime to $`I`, the inverse
+of $`I` is $`1 + a (I C)^{-1}` ({forward}`Ideal.inv_coeIdeal_eq_one_add_spanSingleton_mul_inv`),
+again without invertibility of $`I`.
 
-Finally, a nonzero fractional ideal `I` contains a nonzero element `s` of `R` with `s ∈ I⁻¹`, so
-that `s I ⊆ R` (`FractionalIdeal.exists_ne_zero_algebraMap_mem_and_mem_inv`).
+Finally, a nonzero fractional ideal $`I` contains a nonzero element $`s` of $`R` with
+$`s \in I^{-1}`, so that $`s I \subseteq R`
+({forward}`FractionalIdeal.exists_ne_zero_algebraMap_mem_and_mem_inv`).
 -/
 
 public section
@@ -45,8 +50,8 @@ namespace FractionalIdeal
 
 variable {R K : Type*} [CommRing R] [IsDomain R] [Field K] [Algebra R K] [IsFractionRing R K]
 
-/-- Multiplication by an invertible fractional ideal `J` transforms the inverse of `I` by
-multiplication by `J⁻¹`, even when `I` is not invertible. -/
+/-- Multiplication by an invertible fractional ideal {lean}`J` transforms the inverse of {lean}`I`
+by multiplication by $`J^{-1}`, even when {lean}`I` is not invertible. -/
 theorem mul_inv_of_isUnit (I : FractionalIdeal R⁰ K) {J : FractionalIdeal R⁰ K}
     (hJ : IsUnit J) : (J * I)⁻¹ = J⁻¹ * I⁻¹ := by
   have hcancel : J * J⁻¹ = 1 := (mul_inv_cancel_iff_isUnit K).mpr hJ
@@ -71,8 +76,8 @@ theorem mul_inv_of_isUnit (I : FractionalIdeal R⁰ K) {J : FractionalIdeal R⁰
       _ = I * I⁻¹ := by rw [hcancel, one_mul]
       _ ≤ 1 := mul_one_div_le_one
 
-/-- The product of an element of `I⁻¹` and an element of `I` lies in the unit fractional ideal
-`1`. -/
+/-- The product of an element of $`I^{-1}` and an element of {lean}`I` lies in the unit fractional
+ideal $`1`. -/
 theorem mul_mem_one_of_mem_inv {I : FractionalIdeal R⁰ K} {x y : K} (hx : x ∈ I⁻¹) (hy : y ∈ I) :
     x * y ∈ (1 : FractionalIdeal R⁰ K) := by
   have h : I⁻¹ * I ≤ 1 := by
@@ -80,8 +85,9 @@ theorem mul_mem_one_of_mem_inv {I : FractionalIdeal R⁰ K} {x y : K} (hx : x �
     exact mul_one_div_le_one
   exact h (mul_mem_mul hx hy)
 
-/-- Local criterion for invertibility: a fractional ideal `I` is a unit when, for every maximal
-ideal `M` of `R`, the product `I * I⁻¹` contains the image of some `s ∉ M`. -/
+/-- Local criterion for invertibility: a fractional ideal {lean}`I` is a unit when, for every
+maximal ideal $`M` of {lean}`R`, the product $`I \cdot I^{-1}` contains the image of some
+$`s \notin M`. -/
 theorem isUnit_of_forall_isMaximal_exists_notMem_mem_mul_inv (I : FractionalIdeal R⁰ K)
     (h : ∀ M : Ideal R, M.IsMaximal → ∃ s ∉ M, algebraMap R K s ∈ I * I⁻¹) : IsUnit I := by
   obtain ⟨J, hJ⟩ := le_one_iff_exists_coeIdeal.1 (mul_one_div_le_one (I := I))
@@ -94,8 +100,8 @@ theorem isUnit_of_forall_isMaximal_exists_notMem_mem_mul_inv (I : FractionalIdea
   obtain ⟨t, ht, hts⟩ := hsJ
   exact hs (hJM (IsFractionRing.injective R K hts ▸ ht))
 
-/-- A nonzero fractional ideal `I` contains a nonzero element `s` of `R` that also lies in `I⁻¹`,
-that is, with `s I ⊆ R`. -/
+/-- A nonzero fractional ideal {lean}`I` contains a nonzero element $`s` of {lean}`R` that also lies
+in $`I^{-1}`, that is, with $`s I \subseteq R`. -/
 theorem exists_ne_zero_algebraMap_mem_and_mem_inv {I : FractionalIdeal R⁰ K} (hI : I ≠ 0) :
     ∃ s : R, s ≠ 0 ∧ algebraMap R K s ∈ I ∧ algebraMap R K s ∈ I⁻¹ := by
   obtain ⟨a, ha0, ha⟩ := exists_ne_zero_mem_isInteger hI
@@ -114,8 +120,8 @@ namespace Ideal
 
 variable {R K : Type*} [CommRing R] [IsDomain R] [Field K] [Algebra R K] [IsFractionRing R K]
 
-/-- If `a ∈ I` is nonzero and `a ∣ s * x` for every `x ∈ I`, then `s ∈ I * I⁻¹`: indeed
-`s / a ∈ I⁻¹` and `s = a * (s / a)`. -/
+/-- If $`a \in I` is nonzero and $`a \mid s \cdot x` for every $`x \in I`, then
+$`s \in I \cdot I^{-1}`: indeed $`s / a \in I^{-1}` and $`s = a \cdot (s / a)`. -/
 theorem algebraMap_mem_coeIdeal_mul_inv_of_dvd (I : Ideal R) {a s : R} (ha : a ∈ I)
     (ha0 : a ≠ 0) (h : ∀ x ∈ I, a ∣ s * x) :
     algebraMap R K s ∈ (I : FractionalIdeal R⁰ K) * (I : FractionalIdeal R⁰ K)⁻¹ := by
@@ -134,10 +140,10 @@ theorem algebraMap_mem_coeIdeal_mul_inv_of_dvd (I : Ideal R) {a s : R} (ha : a �
   exact FractionalIdeal.mul_mem_mul ((FractionalIdeal.mem_coeIdeal _).2 ⟨a, ha, rfl⟩) hx
 
 variable (K) in
-/-- For a nonzero ideal `I` of a domain, if `a` belongs to the complementary factor `C` and is
-coprime to `I`, the inverse of `I` is the sum of the unit fractional ideal `R` and `a` times the
-inverse of the product `I * C`. No invertibility of `I` is needed. From Tau Ceti PR #50771 by
-sqrt-of-2. -/
+/-- For a nonzero ideal {lean}`I` of a domain, if {lean}`a` belongs to the complementary factor
+{lean}`C` and is coprime to {lean}`I`, the inverse of {lean}`I` is the sum of the unit fractional
+ideal {lean}`R` and {lean}`a` times the inverse of the product $`I \cdot C`. No invertibility of
+{lean}`I` is needed. From Tau Ceti PR #50771 by sqrt-of-2. -/
 theorem inv_coeIdeal_eq_one_add_spanSingleton_mul_inv (I : Ideal R) {C : Ideal R} {a : R}
     (ha : a ∈ C) (hcop : I ⊔ span {a} = ⊤) (hI₀ : I ≠ ⊥) :
     (I : FractionalIdeal R⁰ K)⁻¹ =
@@ -183,8 +189,9 @@ open FractionalIdeal
 
 variable {R K : Type*} [CommRing R] [IsDomain R] [Field K] [Algebra R K] [IsFractionRing R K]
 
-/-- A `2 × 2` matrix `(a b; c d)` with `a, d ∈ R`, `b ∈ I⁻¹` and `c ∈ I` has integral
-determinant `ad - bc`, for any fractional ideal `I`. -/
+/-- A $`2 \times 2` matrix $`\begin{pmatrix} a & b \\ c & d \end{pmatrix}` with $`a, d \in R`,
+$`b \in I^{-1}` and $`c \in I` has integral determinant $`ad - bc`, for any fractional ideal
+{lean}`I`. -/
 theorem det_fin_two_mem_one_of_mem_inv (M : Matrix (Fin 2) (Fin 2) K)
     {I : FractionalIdeal R⁰ K} (h00 : M 0 0 ∈ (1 : FractionalIdeal R⁰ K))
     (h11 : M 1 1 ∈ (1 : FractionalIdeal R⁰ K)) (h01 : M 0 1 ∈ I⁻¹) (h10 : M 1 0 ∈ I) :

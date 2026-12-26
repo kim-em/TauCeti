@@ -8,6 +8,8 @@ module
 public import TauCeti.RingTheory.GradedAlgebra.Koszul.Yoneda.One
 public import TauCeti.LinearAlgebra.TensorProduct.Balanced.RightDual
 
+set_option doc.verso true
+
 /-!
 # Right-linear functionals as degree-one Yoneda classes
 
@@ -19,9 +21,9 @@ This module is adapted from an earlier unpublished formalization by The Tau Ceti
 
 ## References
 
-Beilinson, Ginzburg, and Soergel, *Koszul duality patterns in representation theory*,
+Beilinson, Ginzburg, and Soergel, _Koszul duality patterns in representation theory_,
 Section 2, especially Definition 2.8.1 and Theorem 2.10.1, describe quadratic duals and
-their relation to self-extensions: <https://pages.uoregon.edu/njp/bgs.pdf>.
+their relation to self-extensions: {url}`https://pages.uoregon.edu/njp/bgs.pdf`.
 Here the first-degree right-module comparison is proved under the stated nonnegativity
 hypothesis, without the finiteness and semisimplicity hypotheses of the all-degree result.
 -/

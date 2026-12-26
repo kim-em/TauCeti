@@ -8,26 +8,33 @@ module
 public import Mathlib.Algebra.DirectSum.Algebra
 public import Mathlib.RingTheory.GradedAlgebra.Basic
 public import TauCeti.Algebra.DirectSum.Internal
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # The external direct sum of a graded algebra as an internally graded algebra
 
-Let `M : ι → Type*` be a family of `R`-modules. Its external direct sum `⨁ i, M i` is the
-internal direct sum of its summands `DirectSum.summand R M i`, the copies
-`DirectSum.lof R ι M i` of the `M i` (`DirectSum.isInternal_summand`). When `M` is a graded
-`R`-algebra, that is `[DirectSum.GSemiring M] [DirectSum.GAlgebra R M]`, these submodules make
-`⨁ i, M i` an internally graded algebra in the sense of `GradedAlgebra`.
+Let $`M : \iota \to \operatorname{Type}^*` be a family of $`R`-modules. Its external direct sum
+$`\bigoplus i, M i` is the internal direct sum of its summands {forward}`DirectSum.summand` applied
+to $`R`, $`M` and $`i`, the copies $`\operatorname{lof}(R, \iota, M, i)` of the $`M(i)`
+({name}`DirectSum.isInternal_summand`). When $`M` is a graded $`R`-algebra, that is
+{name}`DirectSum.GSemiring` and {name}`DirectSum.GAlgebra` instances on $`M` over $`R` (M, R), these
+submodules make $`\bigoplus i, M i` an internally graded algebra in the sense of
+{name}`GradedAlgebra`.
 
 Mathlib's constructions with graded rings, such as homogeneous localization and the projective
-spectrum `AlgebraicGeometry.Proj`, take an internal grading `𝒜 : ι → Submodule R A` of a ring `A`.
-The summand grading is how they apply to a graded ring given externally as a family of homogeneous
-components with a graded multiplication, for instance the graded ring `⨁ n, Γ(Aₙ, U)` of sections
-of a graded algebra on a scheme.
+spectrum
+{name (scope := "Mathlib.AlgebraicGeometry.ProjectiveSpectrum.Scheme")}`AlgebraicGeometry.Proj`,
+take an internal grading $`𝒜 : \iota \to \operatorname{Submodule}(R, A)` of a ring $`A`. The summand
+grading is how they apply to a graded ring given externally as a family of homogeneous components
+with a graded multiplication, for instance the graded ring $`\bigoplus n, \Gamma(A_n, U)` of
+sections of a graded algebra on a scheme.
 
 ## Main definitions
 
-* `DirectSum.instGradedAlgebraSummand`: for a graded `R`-algebra `M`, the summands are a
-  grading of the algebra `⨁ i, M i`.
+* {forward}`DirectSum.instGradedAlgebraSummand`: for a graded $`R`-algebra $`M`, the summands are a
+  grading of the algebra $`\bigoplus i, M i`.
 -/
 
 public section
@@ -50,7 +57,7 @@ instance instGradedMonoidSummand : SetLike.GradedMonoid (summand R M) where
     obtain ⟨b, rfl⟩ := mem_summand.mp hb
     simpa [DirectSum.of_mul_of] using of_mem_summand (R := R) _ _
 
-/-- **The direct sum of a graded algebra is internally graded by its summands.** -/
+/-- *The direct sum of a graded algebra is internally graded by its summands.* -/
 noncomputable instance instGradedAlgebraSummand : GradedAlgebra (summand R M) where
 
 section CoeAlgHom
@@ -58,8 +65,8 @@ section CoeAlgHom
 variable {ι R A : Type*} [DecidableEq ι] [CommSemiring R] [Semiring A] [Algebra R A]
   [AddMonoid ι]
 
-/-- The linear coercion `DirectSum.coeLinearMap 𝒜` agrees pointwise with the algebra coercion
-`DirectSum.coeAlgHom 𝒜`. -/
+/-- The linear coercion {lean}`DirectSum.coeLinearMap 𝒜` agrees pointwise with the algebra coercion
+{lean}`DirectSum.coeAlgHom 𝒜`. -/
 theorem coeLinearMap_eq_coeAlgHom (𝒜 : ι → Submodule R A) [SetLike.GradedMonoid 𝒜]
     (z : ⨁ i, 𝒜 i) :
     coeLinearMap 𝒜 z = coeAlgHom 𝒜 z := by
@@ -68,8 +75,8 @@ theorem coeLinearMap_eq_coeAlgHom (𝒜 : ι → Submodule R A) [SetLike.GradedM
   | of i x => simp
   | add x y hx hy => simp [hx, hy]
 
-/-- An element `z` in the `c`-th summand of `⨁ i, 𝒜 i` whose image under
-`DirectSum.coeAlgHom 𝒜` equals `(x : A)` is `DirectSum.of (fun i => 𝒜 i) c x`. -/
+/-- An element {lean}`z` in the {lean}`c`-th summand of {lean}`⨁ i, 𝒜 i` whose image under
+{lean}`DirectSum.coeAlgHom 𝒜` equals $`(x : A)` is {lean}`DirectSum.of (fun i => 𝒜 i) c x`. -/
 theorem eq_of_mem_summand_of_coeAlgHom_eq (𝒜 : ι → Submodule R A) [SetLike.GradedMonoid 𝒜]
     {c : ι} {z : ⨁ i, 𝒜 i} (hz : z ∈ summand R (fun i => ↥(𝒜 i)) c) {x : 𝒜 c}
     (hx : coeAlgHom 𝒜 z = (x : A)) :

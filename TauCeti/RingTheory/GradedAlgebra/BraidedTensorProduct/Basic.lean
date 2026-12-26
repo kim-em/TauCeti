@@ -14,75 +14,90 @@ public import TauCeti.RingTheory.GradedAlgebra.Rescale
 
 import Mathlib.LinearAlgebra.TensorProduct.RightExactness
 import TauCeti.Algebra.DirectSum.HomogeneousExtend
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Bicharacter-twisted tensor products of graded algebras
 
-Given an `R`-algebra `A` graded by `𝒜 : G₁ → Submodule R A`, an `R`-algebra `B` graded by
-`ℬ : G₂ → Submodule R B`, and a multiplicative bicharacter `χ : AddChar G₂ (AddChar G₁ R)` on the
-grading monoids `G₂` and `G₁`, the *braided* (or *bicharacter-twisted*) tensor product
-`BraidedTensorProduct R 𝒜 ℬ χ` has the underlying `R`-module `A ⊗[R] B` equipped with the
-multiplication characterized on pure tensors with homogeneous inner factors `b₁ ∈ ℬ j₁` and
-`a₂ ∈ 𝒜 i₂` by
+Given an $`R`-algebra $`A` graded by $`\mathcal{A} : G_1 \to \operatorname{Submodule}(R, A)`, an
+$`R`-algebra $`B` graded by $`\mathcal{B} : G_2 \to \operatorname{Submodule}(R, B)`, and a
+multiplicative bicharacter $`\chi : \operatorname{AddChar}(G_2, \operatorname{AddChar}(G_1, R))` on
+the grading monoids $`G_2` and $`G_1`, the _braided_ (or _bicharacter-twisted_) tensor product
+$`\operatorname{BraidedTensorProduct}(R, \mathcal{A}, \mathcal{B}, \chi)` has the underlying
+$`R`-module $`A \otimes_{R} B` equipped with the multiplication characterized on pure tensors with
+homogeneous inner factors $`b_1 \in \mathcal{B} j_1` and $`a_2 \in \mathcal{A} i_2` by
 
-`(a₁ ⊗ₜ b₁) * (a₂ ⊗ₜ b₂) = χ j₁ i₂ • ((a₁ * a₂) ⊗ₜ (b₁ * b₂))`.
+$`(a_1 \otimes b_1) \cdot (a_2 \otimes b_2) = \chi(j_1, i_2) \cdot ((a_1 \cdot a_2) \otimes (b_1 \cdot b_2))`.
 
-Mathlib's `GradedTensorProduct` covers the Koszul sign `(-1) ^ (j₁ * i₂)` when both algebras share
-a commutative semiring of degrees equipped with a `Module` action on `Additive ℤˣ`.  Quantum
-enveloping algebras require the general bicharacter twist: Lusztig's braided coproduct
-`r : U⁺ → U⁺ ⊗_χ U⁺` on the positive half of a quantized enveloping algebra is an algebra
-homomorphism only when `U⁺ ⊗ U⁺` carries the multiplication twisted by the root-lattice bicharacter
-`χ(μ, ν) = q^{(μ, ν)}` on `Q⁺ = ι →₀ ℕ` (or on the root lattice `Q`).
+Mathlib's
+{name (scope := "Mathlib.LinearAlgebra.TensorProduct.Graded.Internal")}`GradedTensorProduct` covers
+the Koszul sign $`(-1)^{j_1 \cdot i_2}` when both algebras share a commutative semiring of degrees
+equipped with a {name}`Module` action on {lean}`Additive ℤˣ`. Quantum enveloping algebras require
+the general bicharacter twist: Lusztig's braided coproduct $`r : U^+ \to U^+ \otimes_{\chi} U^+` on
+the positive half of a quantized enveloping algebra is an algebra homomorphism only when
+$`U^+ \otimes U^+` carries the multiplication twisted by the root-lattice bicharacter
+$`\chi(\mu, \nu) = q^{(\mu, \nu)}` on $`Q^+ = \iota \to_0 \mathbb{N}` (or on the root lattice $`Q`).
 
-Rather than decomposing all four tensor factors and checking associativity on quadruple sums, we
-use the degreewise rescaling endomorphism `TauCeti.GradedAlgebra.rescale 𝒜 φ` of `A` acting by
-`φ i` on `𝒜 i` for each character `φ : AddChar G₁ R`.  Decomposing only the first right factor
-`b₁ ∈ ℬ j₁` and rescaling `a₂` by `χ j₁` defines the product directly as an `R`-bilinear map and
-reduces associativity and unitality to those of `A`, `B`, and `χ`.
+Rather than decomposing all four tensor factors and checking associativity on quadruple sums, we use
+the degreewise rescaling endomorphism $`\operatorname{rescale}(\mathcal{A}, \varphi)` of $`A` acting
+by $`\varphi i` on $`\mathcal{A} i` for each character $`\varphi : \operatorname{AddChar}(G_1, R)`.
+Decomposing only the first right factor $`b_1 \in \mathcal{B} j_1` and rescaling $`a_2` by
+$`\chi j_1` defines the product directly as an $`R`-bilinear map and reduces associativity and
+unitality to those of $`A`, $`B`, and $`\chi`.
 
 ## Main definitions
 
-* `TauCeti.BraidedTensorProduct R 𝒜 ℬ χ`: the `R`-module copy of `A ⊗[R] B` carrying the
-  `χ`-twisted algebra structure.
-* `TauCeti.BraidedTensorProduct.ofLinearEquiv`: the canonical `R`-linear equivalence
-  `A ⊗[R] B ≃ₗ[R] BraidedTensorProduct R 𝒜 ℬ χ`.
-* `TauCeti.BraidedTensorProduct.tmul`: the pure tensor `a ⊗ₜ b` in
-  `BraidedTensorProduct R 𝒜 ℬ χ`, bundled bilinearly as `tmulBilinear`.
-* `TauCeti.BraidedTensorProduct.includeLeft` and `TauCeti.BraidedTensorProduct.includeRight`:
-  the canonical `R`-algebra inclusions `a ↦ a ⊗ₜ 1` and `b ↦ 1 ⊗ₜ b`.
-* `TauCeti.BraidedTensorProduct.lift` and `TauCeti.BraidedTensorProduct.liftEquiv`: the universal
-  property characterizing `R`-algebra maps out of `BraidedTensorProduct R 𝒜 ℬ χ` as pairs `(f, g)`
-  satisfying `g b * f a = χ j i • (f a * g b)` for `a ∈ 𝒜 i` and `b ∈ ℬ j`.
-* `TauCeti.BraidedTensorProduct.rightRescaleChar`: the character `j ↦ χ j i` of right degrees,
-  which rescales the first right factor past a left factor of degree `i`.
-* `TauCeti.BraidedTensorProduct.map`: functoriality for `GradedAlgHom`s.
-* `TauCeti.BraidedTensorProduct.trivialAlgEquiv`: the `R`-algebra equivalence with the ordinary
-  tensor product `A ⊗[R] B` when `χ = 1`.
-* `TauCeti.BraidedTensorProduct.comm` and `TauCeti.BraidedTensorProduct.commAlgEquiv`: the braided
-  factor-swap `R`-algebra homomorphism and equivalence for paired bicharacters `χ, ψ` satisfying
-  `∀ i j, χ j i * ψ i j = 1`.
+* $`\operatorname{BraidedTensorProduct}(R, \mathcal{A}, \mathcal{B}, \chi)`: the $`R`-module copy of
+  $`A \otimes_{R} B` carrying the $`\chi`-twisted algebra structure.
+* {forward}`TauCeti.BraidedTensorProduct.ofLinearEquiv`: the canonical $`R`-linear equivalence from
+  $`A \otimes_{R} B` to $`\operatorname{BraidedTensorProduct}(R, \mathcal{A}, \mathcal{B}, \chi)`.
+* {forward}`TauCeti.BraidedTensorProduct.tmul`: the pure tensor $`a \otimes b` in
+  $`\operatorname{BraidedTensorProduct}(R, \mathcal{A}, \mathcal{B}, \chi)`, bundled bilinearly as
+  {forward (full := TauCeti.BraidedTensorProduct.tmulBilinear)}`tmulBilinear`.
+* {forward}`TauCeti.BraidedTensorProduct.includeLeft` and
+  {forward}`TauCeti.BraidedTensorProduct.includeRight`: the canonical $`R`-algebra inclusions
+  $`a \mapsto a \otimes 1` and $`b \mapsto 1 \otimes b`.
+* {forward}`TauCeti.BraidedTensorProduct.lift` and
+  {forward}`TauCeti.BraidedTensorProduct.liftEquiv`: the universal property characterizing
+  $`R`-algebra maps out of $`\operatorname{BraidedTensorProduct}(R, \mathcal{A}, \mathcal{B}, \chi)`
+  as pairs $`(f, g)` satisfying $`g(b) \cdot f(a) = \chi(j, i) \cdot (f(a) \cdot g(b))` for
+  $`a \in \mathcal{A} i` and $`b \in \mathcal{B} j`.
+* {forward}`TauCeti.BraidedTensorProduct.rightRescaleChar`: the character $`j \mapsto \chi j i` of
+  right degrees, which rescales the first right factor past a left factor of degree $`i`.
+* {forward}`TauCeti.BraidedTensorProduct.map`: functoriality for {name}`GradedAlgHom`s.
+* {forward}`TauCeti.BraidedTensorProduct.trivialAlgEquiv`: the $`R`-algebra equivalence with the
+  ordinary tensor product $`A \otimes_{R} B` when $`\chi = 1`.
+* {forward}`TauCeti.BraidedTensorProduct.comm` and
+  {forward}`TauCeti.BraidedTensorProduct.commAlgEquiv`: the braided factor-swap $`R`-algebra
+  homomorphism and equivalence for paired bicharacters $`\chi, \psi` satisfying
+  $`\forall i\, j,\ \chi(j, i) \cdot \psi(i, j) = 1`.
 
 ## Main results
 
-* `TauCeti.BraidedTensorProduct.tmul_mul_tmul_of_mem_left` and
-  `TauCeti.BraidedTensorProduct.tmul_mul_tmul_of_mem_right`: single-factor homogeneous product
-  formulas via `TauCeti.GradedAlgebra.rescale`.
-* `TauCeti.BraidedTensorProduct.tmul_mul_tmul_of_mem` and
-  `TauCeti.BraidedTensorProduct.tmul_coe_mul_coe_tmul`: the twisted product formula on pure tensors
-  with homogeneous inner factors.
-* `TauCeti.BraidedTensorProduct.one_tmul_mul_tmul_one_of_mem`: the defining braiding relation
-  `(1 ⊗ₜ b) * (a ⊗ₜ 1) = χ j i • (a ⊗ₜ b)` for `a ∈ 𝒜 i` and `b ∈ ℬ j`.
-* `TauCeti.BraidedTensorProduct.algHom_ext`: two `R`-algebra homomorphisms out of
-  `BraidedTensorProduct R 𝒜 ℬ χ` agree if they agree on both factor inclusions.
-* `TauCeti.BraidedTensorProduct.restrictScalars_ker_map`: for surjective `GradedAlgHom`s `f` and
-  `g` over a commutative ring, the kernel of `map χ f g` is `ker f ⊗ B + A ⊗ ker g`.
+* {forward}`TauCeti.BraidedTensorProduct.tmul_mul_tmul_of_mem_left` and
+  {forward}`TauCeti.BraidedTensorProduct.tmul_mul_tmul_of_mem_right`: single-factor homogeneous
+  product formulas via {name}`TauCeti.GradedAlgebra.rescale`.
+* {forward}`TauCeti.BraidedTensorProduct.tmul_mul_tmul_of_mem` and
+  {forward}`TauCeti.BraidedTensorProduct.tmul_coe_mul_coe_tmul`: the twisted product formula on pure
+  tensors with homogeneous inner factors.
+* {forward}`TauCeti.BraidedTensorProduct.one_tmul_mul_tmul_one_of_mem`: the defining braiding
+  relation $`(1 \otimes b) \cdot (a \otimes 1) = \chi(j, i) \cdot (a \otimes b)` for
+  $`a \in \mathcal{A} i` and $`b \in \mathcal{B} j`.
+* {forward}`TauCeti.BraidedTensorProduct.algHom_ext`: two $`R`-algebra homomorphisms out of
+  $`\operatorname{BraidedTensorProduct}(R, \mathcal{A}, \mathcal{B}, \chi)` agree if they agree on
+  both factor inclusions.
+* {forward}`TauCeti.BraidedTensorProduct.restrictScalars_ker_map`: for surjective
+  {name}`GradedAlgHom`s $`f` and $`g` over a commutative ring, the kernel of
+  {forward}`TauCeti.BraidedTensorProduct.map` χ f g is $`\ker f \otimes B + A \otimes \ker g`.
 
 ## References
 
-* N. Bourbaki, *Algebra I*, Chapter III, §4.7.
-* G. Lusztig, *Introduction to Quantum Groups*, Progress in Mathematics 110, Birkhäuser, 1993,
+* N. Bourbaki, _Algebra I_, Chapter III, §4.7.
+* G. Lusztig, _Introduction to Quantum Groups_, Progress in Mathematics 110, Birkhäuser, 1993,
   §1.2.1.
-* S. Majid, *Foundations of Quantum Group Theory*, Cambridge University Press, 1995, §9.2.
+* S. Majid, _Foundations of Quantum Group Theory_, Cambridge University Press, 1995, §9.2.
 -/
 
 public section
@@ -93,18 +108,23 @@ namespace TauCeti
 
 universe uR uG₁ uG₂ uA uB uC
 
-/-- The bicharacter-twisted (braided) tensor product of an `R`-module `A` carrying a submodule
-family `𝒜 : G₁ → Submodule R A` and an `R`-module `B` carrying `ℬ : G₂ → Submodule R B`, twisted
-by a multiplicative bicharacter `χ : AddChar G₂ (AddChar G₁ R)`.
+/-- The bicharacter-twisted (braided) tensor product of an {lean}`R`-module {lean}`A` carrying a
+submodule family $`\mathcal{A} : G_1 \to \operatorname{Submodule}(R, A)` and an {lean}`R`-module
+{lean}`B` carrying $`\mathcal{B} : G_2 \to \operatorname{Submodule}(R, B)`, twisted by a
+multiplicative bicharacter $`\chi : \operatorname{AddChar}(G_2, \operatorname{AddChar}(G_1, R))`.
 
-When `𝒜` and `ℬ` are `GradedAlgebra`s, `BraidedTensorProduct R 𝒜 ℬ χ` is an `R`-algebra with
-`(a₁ ⊗ₜ b₁) * (a₂ ⊗ₜ b₂) = χ j₁ i₂ • ((a₁ * a₂) ⊗ₜ (b₁ * b₂))` for `b₁ ∈ ℬ j₁` and `a₂ ∈ 𝒜 i₂`. -/
+When $`\mathcal{A}` and $`\mathcal{B}` are {name}`GradedAlgebra`s,
+$`\operatorname{BraidedTensorProduct}(R, \mathcal{A}, \mathcal{B}, \chi)` is an {lean}`R`-algebra
+with
+$`(a_1 \otimes b_1) \cdot (a_2 \otimes b_2) = \chi(j_1, i_2) \cdot ((a_1 \cdot a_2) \otimes (b_1 \cdot b_2))`
+for $`b_1 \in \mathcal{B} j_1` and $`a_2 \in \mathcal{A} i_2`. -/
 inductive BraidedTensorProduct (R : Type uR) {G₁ : Type uG₁} {G₂ : Type uG₂}
     {A : Type uA} {B : Type uB} [CommSemiring R] [AddMonoid G₁] [AddMonoid G₂]
     [AddCommMonoid A] [AddCommMonoid B] [Module R A] [Module R B] :
     (G₁ → Submodule R A) → (G₂ → Submodule R B) → AddChar G₂ (AddChar G₁ R) →
       Type (max uA uB) where
-  /-- Regard an element of `A ⊗[R] B` as an element of `BraidedTensorProduct R 𝒜 ℬ χ`. -/
+  /-- Regard an element of $`A \otimes_{R} B` as an element of {lean}`BraidedTensorProduct R 𝒜 ℬ χ`.
+-/
   | of (𝒜 : G₁ → Submodule R A) (ℬ : G₂ → Submodule R B)
       (χ : AddChar G₂ (AddChar G₁ R)) (x : A ⊗[R] B) :
       BraidedTensorProduct R 𝒜 ℬ χ
@@ -117,7 +137,8 @@ variable {R : Type uR} {G₁ : Type uG₁} {G₂ : Type uG₂} {A : Type uA} {B 
   [CommSemiring R] [AddMonoid G₁] [AddMonoid G₂]
   [AddCommMonoid A] [AddCommMonoid B] [Module R A] [Module R B]
 
-/-- Extract the underlying element of `A ⊗[R] B` from `BraidedTensorProduct R 𝒜 ℬ χ`. -/
+/-- Extract the underlying element of $`A \otimes_{R} B` from
+$`\operatorname{BraidedTensorProduct}(R, \mathcal{A}, \mathcal{B}, \chi)`. -/
 def toTensorProduct :
     {_𝒜 : G₁ → Submodule R A} → {_ℬ : G₂ → Submodule R B} →
       {_χ : AddChar G₂ (AddChar G₁ R)} → BraidedTensorProduct R _𝒜 _ℬ _χ → A ⊗[R] B
@@ -131,8 +152,8 @@ def toTensorProduct :
     {χ : AddChar G₂ (AddChar G₁ R)} (x : BraidedTensorProduct R 𝒜 ℬ χ) :
     of 𝒜 ℬ χ x.toTensorProduct = x := by cases x; rfl
 
-/-- Two elements of `BraidedTensorProduct R 𝒜 ℬ χ` are equal if their underlying tensors in
-`A ⊗[R] B` are equal. -/
+/-- Two elements of {lean}`BraidedTensorProduct R 𝒜 ℬ χ` are equal if their underlying tensors in
+$`A \otimes_{R} B` are equal. -/
 @[ext] theorem ext {𝒜 : G₁ → Submodule R A} {ℬ : G₂ → Submodule R B}
     {χ : AddChar G₂ (AddChar G₁ R)} {x y : BraidedTensorProduct R 𝒜 ℬ χ}
     (h : x.toTensorProduct = y.toTensorProduct) : x = y := by
@@ -151,7 +172,8 @@ instance instModule : Module R (BraidedTensorProduct R 𝒜 ℬ χ) :=
       (⟨toTensorProduct, of 𝒜 ℬ χ, of_toTensorProduct, toTensorProduct_of 𝒜 ℬ χ⟩ :
         BraidedTensorProduct R 𝒜 ℬ χ ≃ A ⊗[R] B).addEquiv
 
-/-- The canonical `R`-linear equivalence between `A ⊗[R] B` and `BraidedTensorProduct R 𝒜 ℬ χ`. -/
+/-- The canonical {lean}`R`-linear equivalence between $`A \otimes_{R} B` and
+{lean}`BraidedTensorProduct R 𝒜 ℬ χ`. -/
 def ofLinearEquiv : A ⊗[R] B ≃ₗ[R] BraidedTensorProduct R 𝒜 ℬ χ where
   toFun := of 𝒜 ℬ χ
   invFun := toTensorProduct
@@ -182,10 +204,11 @@ def ofLinearEquiv : A ⊗[R] B ≃ₗ[R] BraidedTensorProduct R 𝒜 ℬ χ wher
     (r • x).toTensorProduct = r • x.toTensorProduct :=
   toTensorProduct_of 𝒜 ℬ χ _
 
-/-- Form the pure tensor `a ⊗ₜ b` inside `BraidedTensorProduct R 𝒜 ℬ χ`. -/
+/-- Form the pure tensor $`a \otimes b` inside {lean}`BraidedTensorProduct R 𝒜 ℬ χ`. -/
 def tmul (a : A) (b : B) : BraidedTensorProduct R 𝒜 ℬ χ := of 𝒜 ℬ χ (a ⊗ₜ[R] b)
 
-/-- Pure tensor formation bundled as an `R`-bilinear map into `BraidedTensorProduct R 𝒜 ℬ χ`. -/
+/-- Pure tensor formation bundled as an {lean}`R`-bilinear map into
+{lean}`BraidedTensorProduct R 𝒜 ℬ χ`. -/
 def tmulBilinear : A →ₗ[R] B →ₗ[R] BraidedTensorProduct R 𝒜 ℬ χ :=
   (TensorProduct.mk R A B).compr₂ (ofLinearEquiv 𝒜 ℬ χ).toLinearMap
 
@@ -222,8 +245,9 @@ theorem tmulBilinear_def :
 @[simp] theorem zero_tmul (b : B) : tmul 𝒜 ℬ χ 0 b = 0 := by
   simpa only [tmulBilinear_apply] using LinearMap.map_zero₂ (tmulBilinear 𝒜 ℬ χ) b
 
-/-- Induction principle for `BraidedTensorProduct R 𝒜 ℬ χ` reducing to pure tensors
-`tmul 𝒜 ℬ χ a b` and sums, mirroring `TensorProduct.inductionOn`. -/
+/-- Induction principle for {lean}`BraidedTensorProduct R 𝒜 ℬ χ` reducing to pure tensors
+$`\operatorname{tmul}(\mathcal{A}, \mathcal{B}, \chi, a, b)` and sums, mirroring
+{name}`TensorProduct.inductionOn`. -/
 @[elab_as_elim] theorem inductionOn {𝒜 : G₁ → Submodule R A} {ℬ : G₂ → Submodule R B}
     {χ : AddChar G₂ (AddChar G₁ R)} {motive : BraidedTensorProduct R 𝒜 ℬ χ → Prop}
     (x : BraidedTensorProduct R 𝒜 ℬ χ) (tmul : ∀ a b, motive (tmul 𝒜 ℬ χ a b))
@@ -233,8 +257,9 @@ theorem tmulBilinear_def :
   | tmul a b => exact tmul a b
   | add x y hx hy => rw [of_add]; exact add _ _ hx hy
 
-/-- Two semilinear maps out of `BraidedTensorProduct R 𝒜 ℬ χ` agree if they agree on all pure
-tensors `tmul 𝒜 ℬ χ a b`. -/
+/-- Two semilinear maps out of {lean}`BraidedTensorProduct R 𝒜 ℬ χ` agree if they agree on all pure
+tensors {name (full := TauCeti.BraidedTensorProduct.tmul)}`tmul` applied to {lean}`𝒜`, {lean}`ℬ`,
+{lean}`χ`, $`a` and $`b`. -/
 theorem linearMap_ext {𝒜 : G₁ → Submodule R A} {ℬ : G₂ → Submodule R B}
     {χ : AddChar G₂ (AddChar G₁ R)} {R₂ M : Type*} [Semiring R₂] [AddCommMonoid M] [Module R₂ M]
     {σ : R →+* R₂} {f g : BraidedTensorProduct R 𝒜 ℬ χ →ₛₗ[σ] M}
@@ -309,7 +334,7 @@ variable {R : Type uR} {G₁ : Type uG₁} {G₂ : Type uG₂} {A : Type uA} {B 
   [AddCommMonoid A] [AddCommMonoid B] [Module R A] [Module R B] [One A] [One B]
   (𝒜 : G₁ → Submodule R A) (ℬ : G₂ → Submodule R B) (χ : AddChar G₂ (AddChar G₁ R))
 
-/-- The multiplicative identity `1 ⊗ₜ 1` of `BraidedTensorProduct R 𝒜 ℬ χ`. -/
+/-- The multiplicative identity $`1 \otimes 1` of {lean}`BraidedTensorProduct R 𝒜 ℬ χ`. -/
 instance instOne : One (BraidedTensorProduct R 𝒜 ℬ χ) where one := tmul 𝒜 ℬ χ 1 1
 
 theorem one_def : (1 : BraidedTensorProduct R 𝒜 ℬ χ) = tmul 𝒜 ℬ χ 1 1 := by rfl
@@ -421,15 +446,17 @@ variable {R : Type uR} {G₁ : Type uG₁} {G₂ : Type uG₂} {A : Type uA} {B 
   (𝒜 : G₁ → Submodule R A) (ℬ : G₂ → Submodule R B) [GradedAlgebra 𝒜] [GradedAlgebra ℬ]
   (χ : AddChar G₂ (AddChar G₁ R))
 
-/-- Left multiplication on `A ⊗[R] B` twisted by degree `j₁ : G₂`, sending `(a₁, b₁)` to the
-endomorphism `(a₂ ⊗ₜ b₂) ↦ (a₁ * GradedAlgebra.rescale 𝒜 (χ j₁) a₂) ⊗ₜ (b₁ * b₂)`. -/
+/-- Left multiplication on $`A \otimes_{R} B` twisted by degree $`j_1 : G_2`, sending $`(a_1, b_1)`
+to the endomorphism
+$`(a_2 \otimes b_2) \mapsto (a_1 \cdot \operatorname{rescale}(\mathcal{A}, \chi(j_1))(a_2)) \otimes (b_1 \cdot b_2)`.
+-/
 private noncomputable def rawMulPiece (j₁ : G₂) :
     A →ₗ[R] ℬ j₁ →ₗ[R] (A ⊗[R] B →ₗ[R] A ⊗[R] B) :=
   (TensorProduct.mapBilinear (RingHom.id R) A B A B).compl₁₂
     (((LinearMap.mul R A).flip ∘ₗ (GradedAlgebra.rescale 𝒜 (χ j₁)).toAlgHom.toLinearMap).flip)
     (LinearMap.mul R B ∘ₗ (ℬ j₁).subtype)
 
-/-- The `χ`-twisted multiplication on the underlying tensor product `A ⊗[R] B`. -/
+/-- The {lean}`χ`-twisted multiplication on the underlying tensor product $`A \otimes_{R} B`. -/
 private noncomputable def rawMul : (A ⊗[R] B) →ₗ[R] (A ⊗[R] B) →ₗ[R] (A ⊗[R] B) :=
   TensorProduct.lift <| (DirectSum.homogeneousExtend ℬ fun j₁ ↦ (rawMulPiece 𝒜 ℬ χ j₁).flip).flip
 
@@ -441,15 +468,15 @@ private theorem rawMul_tmul_of_mem_tmul {j₁ : G₂} (a₁ : A) {b₁ : B} (hb�
     DirectSum.homogeneousExtend_of_mem ℬ _ hb₁]
   simp [rawMulPiece]
 
-/-- The `χ`-twisted multiplication of `BraidedTensorProduct R 𝒜 ℬ χ` bundled as an `R`-bilinear
-map. -/
+/-- The {lean}`χ`-twisted multiplication of {lean}`BraidedTensorProduct R 𝒜 ℬ χ` bundled as an
+{lean}`R`-bilinear map. -/
 noncomputable def mulHom :
     BraidedTensorProduct R 𝒜 ℬ χ →ₗ[R]
       BraidedTensorProduct R 𝒜 ℬ χ →ₗ[R] BraidedTensorProduct R 𝒜 ℬ χ :=
   ((rawMul 𝒜 ℬ χ).compl₁₂ (ofLinearEquiv 𝒜 ℬ χ).symm.toLinearMap
     (ofLinearEquiv 𝒜 ℬ χ).symm.toLinearMap).compr₂ (ofLinearEquiv 𝒜 ℬ χ).toLinearMap
 
-/-- The `χ`-twisted multiplication on `BraidedTensorProduct R 𝒜 ℬ χ`. -/
+/-- The {lean}`χ`-twisted multiplication on {lean}`BraidedTensorProduct R 𝒜 ℬ χ`. -/
 noncomputable instance instMul : Mul (BraidedTensorProduct R 𝒜 ℬ χ) where
   mul x y := mulHom 𝒜 ℬ χ x y
 
@@ -473,16 +500,16 @@ instance instIsScalarTower :
     IsScalarTower R (BraidedTensorProduct R 𝒜 ℬ χ) (BraidedTensorProduct R 𝒜 ℬ χ) where
   smul_assoc r x y := LinearMap.map_smul₂ (mulHom 𝒜 ℬ χ) r x y
 
-/-- Product of two pure tensors in `BraidedTensorProduct R 𝒜 ℬ χ` when the first right factor
-`b₁ ∈ ℬ j₁` is homogeneous: the second left factor `a₂` is rescaled by `χ j₁`. -/
+/-- Product of two pure tensors in {lean}`BraidedTensorProduct R 𝒜 ℬ χ` when the first right factor
+{lean}`b₁ ∈ ℬ j₁` is homogeneous: the second left factor {lean}`a₂` is rescaled by {lean}`χ j₁`. -/
 theorem tmul_mul_tmul_of_mem_left {j₁ : G₂} (a₁ : A) {b₁ : B} (hb₁ : b₁ ∈ ℬ j₁)
     (a₂ : A) (b₂ : B) :
     tmul 𝒜 ℬ χ a₁ b₁ * tmul 𝒜 ℬ χ a₂ b₂ =
       tmul 𝒜 ℬ χ (a₁ * GradedAlgebra.rescale 𝒜 (χ j₁) a₂) (b₁ * b₂) := by
   ext; simpa [mul_def, mulHom] using rawMul_tmul_of_mem_tmul 𝒜 ℬ χ a₁ hb₁ a₂ b₂
 
-/-- Product of two pure tensors in `BraidedTensorProduct R 𝒜 ℬ χ` when the inner factors `b₁ ∈ ℬ j₁`
-and `a₂ ∈ 𝒜 i₂` are homogeneous. -/
+/-- Product of two pure tensors in {lean}`BraidedTensorProduct R 𝒜 ℬ χ` when the inner factors
+{lean}`b₁ ∈ ℬ j₁` and {lean}`a₂ ∈ 𝒜 i₂` are homogeneous. -/
 theorem tmul_mul_tmul_of_mem {j₁ : G₂} {i₂ : G₁} (a₁ : A) {b₁ : B} (hb₁ : b₁ ∈ ℬ j₁)
     {a₂ : A} (ha₂ : a₂ ∈ 𝒜 i₂) (b₂ : B) :
     tmul 𝒜 ℬ χ a₁ b₁ * tmul 𝒜 ℬ χ a₂ b₂ =
@@ -491,9 +518,9 @@ theorem tmul_mul_tmul_of_mem {j₁ : G₂} {i₂ : G₁} (a₁ : A) {b₁ : B} (
     mul_smul_comm, smul_tmul]
 
 omit [DecidableEq G₁] [DecidableEq G₂] in
-/-- The character `j ↦ χ j i` of right degrees obtained by evaluating the bicharacter `χ` at a
-left degree `i`. It rescales the first right factor when the second left factor has degree `i`
-(`tmul_mul_tmul_of_mem_right`). -/
+/-- The character $`j \mapsto \chi j i` of right degrees obtained by evaluating the bicharacter
+{lean}`χ` at a left degree {lean}`i`. It rescales the first right factor when the second left factor
+has degree {lean}`i` ({forward}`tmul_mul_tmul_of_mem_right`). -/
 def rightRescaleChar (i : G₁) : AddChar G₂ R :=
   ((MonoidHom.eval (.ofAdd i)).comp AddChar.toMonoidHomMulEquiv.toMonoidHom).compAddChar χ
 
@@ -501,8 +528,9 @@ omit [DecidableEq G₁] [DecidableEq G₂] in
 @[simp]
 theorem rightRescaleChar_apply (i : G₁) (j : G₂) : rightRescaleChar χ i j = χ j i := (rfl)
 
-/-- Product of two pure tensors in `BraidedTensorProduct R 𝒜 ℬ χ` when the second left factor
-`a₂ ∈ 𝒜 i₂` is homogeneous: the first right factor `b₁` is rescaled by `j₁ ↦ χ j₁ i₂`. -/
+/-- Product of two pure tensors in {lean}`BraidedTensorProduct R 𝒜 ℬ χ` when the second left factor
+{lean}`a₂ ∈ 𝒜 i₂` is homogeneous: the first right factor {lean}`b₁` is rescaled by
+$`j_1 \mapsto \chi j_1 i_2`. -/
 theorem tmul_mul_tmul_of_mem_right {i₂ : G₁} (a₁ : A) (b₁ : B) {a₂ : A} (ha₂ : a₂ ∈ 𝒜 i₂)
     (b₂ : B) :
     tmul 𝒜 ℬ χ a₁ b₁ * tmul 𝒜 ℬ χ a₂ b₂ =
@@ -515,20 +543,21 @@ theorem tmul_mul_tmul_of_mem_right {i₂ : G₁} (a₁ : A) (b₁ : B) {a₂ : A
     rw [tmul_mul_tmul_of_mem 𝒜 ℬ χ a₁ x.property ha₂ b₂, GradedAlgebra.rescale_coe]
     simp
 
-/-- Subtype-coercion form of `tmul_mul_tmul_of_mem`, matching
-`GradedTensorProduct.tmul_coe_mul_coe_tmul`. -/
+/-- Subtype-coercion form of {name}`tmul_mul_tmul_of_mem`, matching
+{name (scope := "Mathlib.LinearAlgebra.TensorProduct.Graded.Internal")}`GradedTensorProduct.tmul_coe_mul_coe_tmul`.
+-/
 theorem tmul_coe_mul_coe_tmul {j₁ : G₂} {i₂ : G₁} (a₁ : A) (b₁ : ℬ j₁) (a₂ : 𝒜 i₂) (b₂ : B) :
     tmul 𝒜 ℬ χ a₁ b₁ * tmul 𝒜 ℬ χ a₂ b₂ =
       χ j₁ i₂ • tmul 𝒜 ℬ χ (a₁ * a₂) (b₁ * b₂) :=
   tmul_mul_tmul_of_mem 𝒜 ℬ χ a₁ b₁.property a₂.property b₂
 
-/-- When the first right factor lies in degree `0`, pure tensors multiply componentwise with no
+/-- When the first right factor lies in degree $`0`, pure tensors multiply componentwise with no
 homogeneity assumption on the remaining factors. -/
 theorem tmul_mul_tmul_of_mem_zero_left (a₁ : A) {b₁ : B} (hb₁ : b₁ ∈ ℬ 0) (a₂ : A) (b₂ : B) :
     tmul 𝒜 ℬ χ a₁ b₁ * tmul 𝒜 ℬ χ a₂ b₂ = tmul 𝒜 ℬ χ (a₁ * a₂) (b₁ * b₂) := by
   simp [tmul_mul_tmul_of_mem_left 𝒜 ℬ χ a₁ hb₁ a₂ b₂]
 
-/-- When the second left factor lies in degree `0`, pure tensors multiply componentwise with no
+/-- When the second left factor lies in degree $`0`, pure tensors multiply componentwise with no
 homogeneity assumption on the remaining factors. -/
 theorem tmul_mul_tmul_of_mem_zero_right (a₁ : A) (b₁ : B) {a₂ : A} (ha₂ : a₂ ∈ 𝒜 0) (b₂ : B) :
     tmul 𝒜 ℬ χ a₁ b₁ * tmul 𝒜 ℬ χ a₂ b₂ = tmul 𝒜 ℬ χ (a₁ * a₂) (b₁ * b₂) := by
@@ -548,8 +577,9 @@ theorem tmul_mul_tmul_of_mem_zero_right (a₁ : A) (b₁ : B) {a₂ : A} (ha₂ 
 theorem tmul_one_mul_one_tmul (a : A) (b : B) :
     tmul 𝒜 ℬ χ a 1 * tmul 𝒜 ℬ χ 1 b = tmul 𝒜 ℬ χ a b := by simp
 
-/-- The defining braiding relation `(1 ⊗ₜ b) * (a ⊗ₜ 1) = χ j i • (a ⊗ₜ b)` for `a ∈ 𝒜 i` and
-`b ∈ ℬ j`. -/
+/-- The defining braiding relation
+$`(1 \otimes b) \cdot (a \otimes 1) = \chi(j, i) \cdot (a \otimes b)` for {lean}`a ∈ 𝒜 i` and
+{lean}`b ∈ ℬ j`. -/
 theorem one_tmul_mul_tmul_one_of_mem {i : G₁} {j : G₂} {a : A} (ha : a ∈ 𝒜 i)
     {b : B} (hb : b ∈ ℬ j) :
     tmul 𝒜 ℬ χ 1 b * tmul 𝒜 ℬ χ a 1 = χ j i • tmul 𝒜 ℬ χ a b := by
@@ -595,8 +625,8 @@ noncomputable instance instSemiring : Semiring (BraidedTensorProduct R 𝒜 ℬ 
     | tmul a b => rw [one_def, tmul_mul_one_tmul, mul_one]
     | add x y hx hy => simp [add_mul, hx, hy]
 
-/-- `mulHom 𝒜 ℬ χ` agrees with `LinearMap.mul` for the `Semiring` structure on
-`BraidedTensorProduct R 𝒜 ℬ χ`. -/
+/-- {lean}`mulHom 𝒜 ℬ χ` agrees with {name}`LinearMap.mul` for the {name}`Semiring` structure on
+{lean}`BraidedTensorProduct R 𝒜 ℬ χ`. -/
 theorem mulHom_eq_mul :
     mulHom 𝒜 ℬ χ = LinearMap.mul R (BraidedTensorProduct R 𝒜 ℬ χ) := by
   ext x y; simp
@@ -618,16 +648,16 @@ noncomputable instance instAlgebra : Algebra R (BraidedTensorProduct R 𝒜 ℬ 
 theorem algebraMap_def (r : R) :
     algebraMap R (BraidedTensorProduct R 𝒜 ℬ χ) r = tmul 𝒜 ℬ χ (algebraMap R A r) 1 := by rfl
 
-/-- The canonical `R`-algebra inclusion `A →ₐ[R] BraidedTensorProduct R 𝒜 ℬ χ` sending `a` to
-`a ⊗ₜ 1`. -/
+/-- The canonical {lean}`R`-algebra inclusion {lean}`A →ₐ[R] BraidedTensorProduct R 𝒜 ℬ χ` sending
+$`a` to $`a \otimes 1`. -/
 noncomputable def includeLeft : A →ₐ[R] BraidedTensorProduct R 𝒜 ℬ χ :=
   AlgHom.ofLinearMap ((tmulBilinear 𝒜 ℬ χ).flip 1) (by simp) fun a₁ a₂ ↦ by simp
 
 @[simp] theorem includeLeft_apply (a : A) : includeLeft 𝒜 ℬ χ a = tmul 𝒜 ℬ χ a 1 := by
   simp [includeLeft]
 
-/-- The canonical `R`-algebra inclusion `B →ₐ[R] BraidedTensorProduct R 𝒜 ℬ χ` sending `b` to
-`1 ⊗ₜ b`. -/
+/-- The canonical {lean}`R`-algebra inclusion {lean}`B →ₐ[R] BraidedTensorProduct R 𝒜 ℬ χ` sending
+$`b` to $`1 \otimes b`. -/
 noncomputable def includeRight : B →ₐ[R] BraidedTensorProduct R 𝒜 ℬ χ :=
   AlgHom.ofLinearMap (tmulBilinear 𝒜 ℬ χ 1) (tmulBilinear_apply 𝒜 ℬ χ 1 1) fun b₁ b₂ ↦ by
     rw [tmulBilinear_apply, tmulBilinear_apply, tmulBilinear_apply, tmul_mul_one_tmul]
@@ -639,8 +669,8 @@ theorem algebraMap_def' (r : R) :
     algebraMap R (BraidedTensorProduct R 𝒜 ℬ χ) r = tmul 𝒜 ℬ χ 1 (algebraMap R B r) := by
   rw [← (includeRight 𝒜 ℬ χ).commutes r, includeRight_apply]
 
-/-- Homogeneous elements in the images of `includeRight` and `includeLeft` braid according to
-`χ`. -/
+/-- Homogeneous elements in the images of {name}`includeRight` and {name}`includeLeft` braid
+according to {lean}`χ`. -/
 theorem includeRight_mul_includeLeft_of_mem {i : G₁} {j : G₂} {a : A} (ha : a ∈ 𝒜 i)
     {b : B} (hb : b ∈ ℬ j) :
     includeRight 𝒜 ℬ χ b * includeLeft 𝒜 ℬ χ a =
@@ -685,9 +715,11 @@ private theorem lift_map_mul_aux (f : A →ₐ[R] C) (g : B →ₐ[R] C)
             _ = f a₁ * (g b₁ * f a₂) * g b₂ := by rw [← h a₂.property b₁.property]
             _ = f a₁ * g b₁ * (f a₂ * g b₂) := by simp only [mul_assoc]
 
-/-- Universal property of `BraidedTensorProduct R 𝒜 ℬ χ`: a pair of `R`-algebra homomorphisms
-`f : A →ₐ[R] C` and `g : B →ₐ[R] C` satisfying `g b * f a = χ j i • (f a * g b)` for `a ∈ 𝒜 i` and
-`b ∈ ℬ j` induces an `R`-algebra homomorphism `(a ⊗ₜ b) ↦ f a * g b`. -/
+/-- Universal property of {lean}`BraidedTensorProduct R 𝒜 ℬ χ`: a pair of {lean}`R`-algebra
+homomorphisms {lean}`f : A →ₐ[R] C` and {lean}`g : B →ₐ[R] C` satisfying
+$`g(b) \cdot f(a) = \chi(j, i) \cdot (f(a) \cdot g(b))` for $`a \in \mathcal{A} i` and
+$`b \in \mathcal{B} j` induces an {lean}`R`-algebra homomorphism
+$`(a \otimes b) \mapsto f(a) \cdot g(b)`. -/
 noncomputable def lift (f : A →ₐ[R] C) (g : B →ₐ[R] C)
     (h : ∀ ⦃i : G₁⦄ ⦃j : G₂⦄ {a : A}, a ∈ 𝒜 i → ∀ {b : B}, b ∈ ℬ j →
       g b * f a = χ j i • (f a * g b)) :
@@ -716,8 +748,8 @@ noncomputable def lift (f : A →ₐ[R] C) (g : B →ₐ[R] C)
     (lift 𝒜 ℬ χ f g h).comp (includeRight 𝒜 ℬ χ) = g := by ext b; simp
 
 variable {𝒜 ℬ χ} in
-/-- Two `R`-algebra homomorphisms out of `BraidedTensorProduct R 𝒜 ℬ χ` agree if their
-compositions with `includeLeft` and `includeRight` agree. -/
+/-- Two {lean}`R`-algebra homomorphisms out of {lean}`BraidedTensorProduct R 𝒜 ℬ χ` agree if their
+compositions with {name}`includeLeft` and {name}`includeRight` agree. -/
 @[ext] theorem algHom_ext ⦃F₁ F₂ : BraidedTensorProduct R 𝒜 ℬ χ →ₐ[R] C⦄
     (hL : F₁.comp (includeLeft 𝒜 ℬ χ) = F₂.comp (includeLeft 𝒜 ℬ χ))
     (hR : F₁.comp (includeRight 𝒜 ℬ χ) = F₂.comp (includeRight 𝒜 ℬ χ)) :
@@ -729,7 +761,7 @@ compositions with `includeLeft` and `includeRight` agree. -/
   exact congrArg₂ (· * ·) (by simpa using AlgHom.congr_fun hL a)
     (by simpa using AlgHom.congr_fun hR b)
 
-/-- Equivalence form of the universal property of `BraidedTensorProduct R 𝒜 ℬ χ`. -/
+/-- Equivalence form of the universal property of {lean}`BraidedTensorProduct R 𝒜 ℬ χ`. -/
 noncomputable def liftEquiv :
     { fg : (A →ₐ[R] C) × (B →ₐ[R] C) //
         ∀ ⦃i : G₁⦄ ⦃j : G₂⦄ {a : A}, a ∈ 𝒜 i → ∀ {b : B}, b ∈ ℬ j →
@@ -766,7 +798,7 @@ variable {𝒜 ℬ} {A' B' A'' B'' : Type*}
   {𝒜' : G₁ → Submodule R A'} {ℬ' : G₂ → Submodule R B'} [GradedAlgebra 𝒜'] [GradedAlgebra ℬ']
   {𝒜'' : G₁ → Submodule R A''} {ℬ'' : G₂ → Submodule R B''} [GradedAlgebra 𝒜''] [GradedAlgebra ℬ'']
 
-/-- Functoriality of `BraidedTensorProduct` for `GradedAlgHom`s. -/
+/-- Functoriality of {name}`BraidedTensorProduct` for {name}`GradedAlgHom`s. -/
 noncomputable def map (f : 𝒜 →ₐᵍ[R] 𝒜') (g : ℬ →ₐᵍ[R] ℬ') :
     BraidedTensorProduct R 𝒜 ℬ χ →ₐ[R] BraidedTensorProduct R 𝒜' ℬ' χ :=
   lift 𝒜 ℬ χ ((includeLeft 𝒜' ℬ' χ).comp f.toAlgHom) ((includeRight 𝒜' ℬ' χ).comp g.toAlgHom)
@@ -786,7 +818,7 @@ noncomputable def map (f : 𝒜 →ₐᵍ[R] 𝒜') (g : ℬ →ₐᵍ[R] ℬ') 
     (map χ f g).comp (includeRight 𝒜 ℬ χ) = (includeRight 𝒜' ℬ' χ).comp g.toAlgHom :=
   lift_comp_includeRight _ _ _ _ _ _
 
-/-- On underlying tensors, `BraidedTensorProduct.map` acts as `TensorProduct.map`. -/
+/-- On underlying tensors, {name}`BraidedTensorProduct.map` acts as {name}`TensorProduct.map`. -/
 @[simp] theorem toTensorProduct_map (f : 𝒜 →ₐᵍ[R] 𝒜') (g : ℬ →ₐᵍ[R] ℬ')
     (x : BraidedTensorProduct R 𝒜 ℬ χ) :
     (map χ f g x).toTensorProduct =
@@ -802,7 +834,8 @@ theorem map_comp (f' : 𝒜' →ₐᵍ[R] 𝒜'') (g' : ℬ' →ₐᵍ[R] ℬ'')
     (f : 𝒜 →ₐᵍ[R] 𝒜') (g : ℬ →ₐᵍ[R] ℬ') :
     map χ (f'.comp f) (g'.comp g) = (map χ f' g').comp (map χ f g) := by ext <;> simp
 
-/-- If `f` and `g` are surjective `GradedAlgHom`s, then so is `BraidedTensorProduct.map χ f g`. -/
+/-- If {lean}`f` and {lean}`g` are surjective {name}`GradedAlgHom`s, then so is
+{lean}`BraidedTensorProduct.map χ f g`. -/
 theorem map_surjective {f : 𝒜 →ₐᵍ[R] 𝒜'} {g : ℬ →ₐᵍ[R] ℬ'}
     (hf : Function.Surjective f) (hg : Function.Surjective g) :
     Function.Surjective (map χ f g) := by
@@ -813,8 +846,8 @@ theorem map_surjective {f : 𝒜 →ₐᵍ[R] 𝒜'} {g : ℬ →ₐᵍ[R] ℬ'}
 
 end Map
 
-/-- When the twisting bicharacter is trivial (`χ = 1`), `BraidedTensorProduct R 𝒜 ℬ 1` is
-canonically isomorphic as an `R`-algebra to the ordinary tensor product `A ⊗[R] B`. -/
+/-- When the twisting bicharacter is trivial ($`\chi = 1`), {lean}`BraidedTensorProduct R 𝒜 ℬ 1` is
+canonically isomorphic as an {lean}`R`-algebra to the ordinary tensor product $`A \otimes_{R} B`. -/
 noncomputable def trivialAlgEquiv :
     BraidedTensorProduct R 𝒜 ℬ 1 ≃ₐ[R] A ⊗[R] B :=
   AlgEquiv.ofAlgHom
@@ -871,9 +904,10 @@ section Comm
 
 variable {χ : AddChar G₂ (AddChar G₁ R)} {ψ : AddChar G₁ (AddChar G₂ R)}
 
-/-- For bicharacters `χ : AddChar G₂ (AddChar G₁ R)` and `ψ : AddChar G₁ (AddChar G₂ R)`
-satisfying `∀ i j, χ j i * ψ i j = 1`, swapping factors with the `ψ`-braiding defines an
-`R`-algebra homomorphism `BraidedTensorProduct R 𝒜 ℬ χ →ₐ[R] BraidedTensorProduct R ℬ 𝒜 ψ`. -/
+/-- For bicharacters {lean}`χ : AddChar G₂ (AddChar G₁ R)` and {lean}`ψ : AddChar G₁ (AddChar G₂ R)`
+satisfying {lean}`∀ i j, χ j i * ψ i j = 1`, swapping factors with the {lean}`ψ`-braiding defines an
+{lean}`R`-algebra homomorphism
+{lean}`BraidedTensorProduct R 𝒜 ℬ χ →ₐ[R] BraidedTensorProduct R ℬ 𝒜 ψ`. -/
 noncomputable def comm (hχψ : ∀ i j, χ j i * ψ i j = 1) :
     BraidedTensorProduct R 𝒜 ℬ χ →ₐ[R] BraidedTensorProduct R ℬ 𝒜 ψ :=
   lift 𝒜 ℬ χ (includeRight ℬ 𝒜 ψ) (includeLeft ℬ 𝒜 ψ) fun i j a ha b hb ↦ by
@@ -912,9 +946,9 @@ theorem comm_tmul_of_mem (hχψ : ∀ i j, χ j i * ψ i j = 1) {i : G₁} {j : 
   simpa only [AlgHom.comp_apply, AlgHom.id_apply] using
     AlgHom.congr_fun (comm_comp_comm 𝒜 ℬ hχψ hψχ) x
 
-/-- Paired bicharacters `χ` and `ψ` satisfying `∀ i j, χ j i * ψ i j = 1` induce a braided
-factor-swap `R`-algebra equivalence
-`BraidedTensorProduct R 𝒜 ℬ χ ≃ₐ[R] BraidedTensorProduct R ℬ 𝒜 ψ`. -/
+/-- Paired bicharacters {lean}`χ` and {lean}`ψ` satisfying {lean}`∀ i j, χ j i * ψ i j = 1` induce a
+braided factor-swap {lean}`R`-algebra equivalence
+{lean}`BraidedTensorProduct R 𝒜 ℬ χ ≃ₐ[R] BraidedTensorProduct R ℬ 𝒜 ψ`. -/
 noncomputable def commAlgEquiv (hχψ : ∀ i j, χ j i * ψ i j = 1) :
     BraidedTensorProduct R 𝒜 ℬ χ ≃ₐ[R] BraidedTensorProduct R ℬ 𝒜 ψ :=
   have hψχ : ∀ j i, ψ i j * χ j i = 1 := fun j i ↦ mul_comm (ψ i j) (χ j i) ▸ hχψ i j
@@ -969,8 +1003,8 @@ variable {R : Type uR} {G₁ : Type uG₁} {G₂ : Type uG₂}
   [GradedAlgebra 𝒜] [GradedAlgebra ℬ] [GradedAlgebra 𝒜'] [GradedAlgebra ℬ']
   (χ : AddChar G₂ (AddChar G₁ R))
 
-/-- Over a commutative ring, the kernel of `BraidedTensorProduct.map χ f g` for surjective
-`GradedAlgHom`s `f` and `g` is `ker f ⊗ B + A ⊗ ker g`. -/
+/-- Over a commutative ring, the kernel of {lean}`BraidedTensorProduct.map χ f g` for surjective
+{name}`GradedAlgHom`s {lean}`f` and {lean}`g` is $`\ker f \otimes B + A \otimes \ker g`. -/
 theorem restrictScalars_ker_map {f : 𝒜 →ₐᵍ[R] 𝒜'} {g : ℬ →ₐᵍ[R] ℬ'}
     (hf : Function.Surjective f) (hg : Function.Surjective g) :
     (RingHom.ker (map χ f g : _ →+* BraidedTensorProduct R 𝒜' ℬ' χ)).restrictScalars R =

@@ -11,6 +11,8 @@ public import Mathlib.CategoryTheory.Filtered.Basic
 
 import TauCeti.RingTheory.TensorProduct.Maps
 
+set_option doc.verso true
+
 /-!
 # Filteredness of étale neighbourhoods
 

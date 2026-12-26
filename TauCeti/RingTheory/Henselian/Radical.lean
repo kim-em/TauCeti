@@ -9,16 +9,18 @@ public import Mathlib.RingTheory.Henselian
 import Mathlib.Dynamics.Newton
 import TauCeti.RingTheory.Jacobson.Basic
 
+set_option doc.verso true
+
 /-!
 # Henselian pairs and radicals
 
-If `(R, I)` is a henselian pair, then so is `(R, √I)`. This permits the universal property of
-henselization to be applied to maps carrying an ideal into the radical of the target ideal.
-No finite generation or Noetherian hypothesis is needed.
+If $`(R, I)` is a henselian pair, then so is $`(R, \sqrt{I})`. This permits the universal property
+of henselization to be applied to maps carrying an ideal into the radical of the target ideal. No
+finite generation or Noetherian hypothesis is needed.
 
-The proof uses Mathlib's `Polynomial.existsUnique_nilpotent_sub_and_aeval_eq_zero`
-(Antoine Chambert-Loir and Oliver Nash): a simple root modulo `√I` first lifts to a root
-modulo `I` by Newton iteration, and then lifts to `R` by henselianity.
+The proof uses Mathlib's {name}`Polynomial.existsUnique_nilpotent_sub_and_aeval_eq_zero`
+(Antoine Chambert-Loir and Oliver Nash): a simple root modulo $`\sqrt{I}` first lifts to a root
+modulo $`I` by Newton iteration, and then lifts to $`R` by henselianity.
 
 ## References
 

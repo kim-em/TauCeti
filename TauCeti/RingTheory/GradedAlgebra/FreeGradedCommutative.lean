@@ -24,114 +24,127 @@ public import TauCeti.RingTheory.GradedAlgebra.Supercommutativity.Basic
 import TauCeti.Algebra.DirectSum.Internal
 import Mathlib.RingTheory.Flat.TorsionFree
 import TauCeti.RingTheory.GradedAlgebra.Supercommutativity.Generators
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Free graded-commutative algebras
 
-The free graded-commutative algebra `ΛV = Sym(V_even) ⊗ Λ(V_odd)` on a graded vector space `V`
-is the underlying algebra of a Sullivan algebra in rational homotopy theory. This file presents it
-by homogeneous generators: an internally `ℤ`-graded `K`-algebra `A` is free graded-commutative on
-`x : ι → A`, with `x i` of degree `deg i : ℕ` and `ι` linearly ordered, when the generators
-commute up to the Koszul sign `x i * x j = (-1) ^ (deg i * deg j) • (x j * x i)` and the standard
-monomials `x_{i₁}^{f i₁} ⋯ x_{i_k}^{f i_k}`, `i₁ < ⋯ < i_k`, over the exponent vectors `f` (finitely
-supported, with `f i ≤ 1` when `deg i` is odd) form a basis of `A`.
+The free graded-commutative algebra
+$`\Lambda V = \operatorname{Sym}(V_{\mathrm{even}}) \otimes \Lambda(V_{\mathrm{odd}})` on a graded
+vector space $`V` is the underlying algebra of a Sullivan algebra in rational homotopy theory. This
+file presents it by homogeneous generators: an internally $`\mathbb{Z}`-graded $`K`-algebra $`A` is
+free graded-commutative on $`x : \iota \to A`, with $`x_i` of degree $`\deg i : \mathbb{N}` and
+$`\iota` linearly ordered, when the generators commute up to the Koszul sign
+$`x_i \cdot x_j = (-1)^{\deg i \cdot \deg j} \cdot (x_j \cdot x_i)` and the standard monomials
+$`x_{i_1}^{f i_1} \cdots x_{i_k}^{f i_k}`, $`i_1 < \cdots < i_k`, over the exponent vectors $`f`
+(finitely supported, with $`f i \le 1` when $`\deg i` is odd) form a basis of $`A`.
 
-The main result is the universal property: when `2` is invertible in `K`, an algebra map out of
-`ΛV` may send the generators to any elements of a graded-commutative algebra in the same degrees,
-and is determined by these images. The hypothesis on `2` is needed: over `𝔽₂`, where every Koszul
-sign is `1`, the polynomial ring `𝔽₂[e]` with `e` in degree `1` satisfies the definition on the
-generators `e` and `e²`, of degrees `1` and `2`, while no algebra map out of it sends `e` to `u`
-and `e²` to `v` in the graded-commutative algebra `𝔽₂[u, v]/(u²)`, `|u| = 1`, `|v| = 2`.
+The main result is the universal property: when $`2` is invertible in $`K`, an algebra map out of
+$`\Lambda V` may send the generators to any elements of a graded-commutative algebra in the same
+degrees, and is determined by these images. The hypothesis on $`2` is needed: over $`\mathbb{F}_2`,
+where every Koszul sign is $`1`, the polynomial ring $`\mathbb{F}_2[e]` with $`e` in degree $`1`
+satisfies the definition on the generators $`e` and $`e^2`, of degrees $`1` and $`2`, while no
+algebra map out of it sends $`e` to $`u` and $`e^2` to $`v` in the graded-commutative algebra
+$`\mathbb{F}_2[u, v]/(u^2)`, $`|u| = 1`, $`|v| = 2`.
 
 ## Main definitions
 
-* `TauCeti.IsFreeGradedCommutative.generatorProjection`: when `2` is invertible, the algebra
-  endomorphism sending generators indexed by `S` to themselves and the others to zero.
+* {forward}`TauCeti.IsFreeGradedCommutative.generatorProjection`: when $`2` is invertible, the
+  algebra endomorphism sending generators indexed by $`S` to themselves and the others to zero.
 
-* `TauCeti.standardMonomial x f`: the ordered product of the `x i` with multiplicities `f i`.
-* `TauCeti.ExponentVector deg`: the exponent vectors of the standard monomials.
-* `TauCeti.IsFreeGradedCommutative 𝒜 x deg`: `A` is free graded-commutative on the `x i`.
-* `TauCeti.IsFreeGradedCommutative.basis`: the basis of standard monomials.
-* `TauCeti.IsFreeGradedCommutative.lift`: the algebra map out of `A` sending `x i` to `b i`, for
-  any `b i` which commute up to the Koszul sign.
-* `TauCeti.IsFreeGradedCommutative.augmentation`: when `2` is invertible, the augmentation
-  `A → K` killing the generators.
-* `TauCeti.IsFreeGradedCommutative.indecomposablesBasis`: when `2` is invertible and every
-  generator has positive degree, the basis of the indecomposables `A⁺ ⧸ A⁺ · A⁺` given by the
-  classes of the generators, so that the indecomposables of `ΛV` are `V`.
-* `TauCeti.IsFreeGradedCommutative.homogeneousIndecomposablesBasis`: under the same hypotheses,
-  the basis of the degree-`p` indecomposables given by the classes of the generators of degree
-  `p`, so that the degree-`p` indecomposables of `ΛV` are `Vᵖ`
-  (`TauCeti.IsFreeGradedCommutative.homogeneousSubmodule_eq_span`).
+* {forward}`TauCeti.standardMonomial` applied to $`x` and $`f`: the ordered product of the $`x_i`
+  with multiplicities $`f(i)`.
+* {forward}`TauCeti.ExponentVector` applied to deg: the exponent vectors of the standard monomials.
+* {forward}`TauCeti.IsFreeGradedCommutative` applied to 𝒜, x and deg: $`A` is free
+  graded-commutative on the $`x_i`.
+* {forward}`TauCeti.IsFreeGradedCommutative.basis`: the basis of standard monomials.
+* {forward}`TauCeti.IsFreeGradedCommutative.lift`: the algebra map out of $`A` sending $`x_i` to
+  $`b_i`, for any $`b_i` which commute up to the Koszul sign.
+* {forward}`TauCeti.IsFreeGradedCommutative.augmentation`: when $`2` is invertible, the augmentation
+  $`A \to K` killing the generators.
+* {forward}`TauCeti.IsFreeGradedCommutative.indecomposablesBasis`: when $`2` is invertible and every
+  generator has positive degree, the basis of the indecomposables $`A^+ / A^+ \cdot A^+` given by
+  the classes of the generators, so that the indecomposables of $`\Lambda V` are $`V`.
+* {forward}`TauCeti.IsFreeGradedCommutative.homogeneousIndecomposablesBasis`: under the same
+  hypotheses, the basis of the degree-$`p` indecomposables given by the classes of the generators of
+  degree $`p`, so that the degree-$`p` indecomposables of $`\Lambda V` are $`V^p`
+  ({forward}`TauCeti.IsFreeGradedCommutative.homogeneousSubmodule_eq_span`).
 
-* `TauCeti.IsFreeGradedCommutative.liftOfOddSqZero`: the algebra map sending the generators
+* {forward}`TauCeti.IsFreeGradedCommutative.liftOfOddSqZero`: the algebra map sending the generators
   to a Koszul-commuting family whose odd-degree elements square to zero.
-* `TauCeti.IsFreeGradedCommutative.algEquiv`: the canonical comparison between two free
+* {forward}`TauCeti.IsFreeGradedCommutative.algEquiv`: the canonical comparison between two free
   presentations with the same generator degrees, when multiplication by two is injective
   on the coefficient ring.
 
 ## Main results
 
-* `TauCeti.IsFreeGradedCommutative.range_lift`: the image of a lift is generated by its images
-  of generators.
-* `TauCeti.IsFreeGradedCommutative.generatorProjection_comp`: composition corresponds to
-  intersection; `generatorProjection_generatorProjection` gives the pointwise simp rule.
-* `TauCeti.IsFreeGradedCommutative.range_generatorProjection`: the image is
-  `Algebra.adjoin K (x '' S)`.
-* `TauCeti.IsFreeGradedCommutative.generatorProjection_eq_self_iff`: the fixed points are that
-  subalgebra. The univ and empty projections are the identity and scalar-valued augmentation.
+* {forward}`TauCeti.IsFreeGradedCommutative.range_lift`: the image of a lift is generated by its
+  images of generators.
+* {forward}`TauCeti.IsFreeGradedCommutative.generatorProjection_comp`: composition corresponds to
+  intersection;
+  {forward (full := TauCeti.IsFreeGradedCommutative.generatorProjection_generatorProjection)}`generatorProjection_generatorProjection`
+  gives the pointwise simp rule.
+* {forward}`TauCeti.IsFreeGradedCommutative.range_generatorProjection`: the image is
+  $`\operatorname{adjoin}_K(x(S))`.
+* {forward}`TauCeti.IsFreeGradedCommutative.generatorProjection_eq_self_iff`: the fixed points are
+  that subalgebra. The univ and empty projections are the identity and scalar-valued augmentation.
 
-* `TauCeti.IsFreeGradedCommutative.algEquiv_x` and
-  `TauCeti.IsFreeGradedCommutative.algEquiv_standardMonomial`: the comparison sends generators
-  and standard monomials to their counterparts in the target presentation.
-* `TauCeti.IsFreeGradedCommutative.eq_algEquiv_iff`: an algebra equivalence is the canonical
-  comparison exactly when it has the prescribed values on generators.
-* `TauCeti.mul_standardMonomial`: a generator times a standard monomial is the Koszul sign times a
-  standard monomial; `TauCeti.mul_standardMonomial_eq_zero`: it is zero when the generator
-  squares to zero and already occurs.
-* `TauCeti.standardMonomial_mul_standardMonomial`: the full Koszul product formula;
-  `TauCeti.standardMonomial_mul_standardMonomial_eq_zero`: common square-zero generators
+* {forward}`TauCeti.IsFreeGradedCommutative.algEquiv_x` and
+  {forward}`TauCeti.IsFreeGradedCommutative.algEquiv_standardMonomial`: the comparison sends
+  generators and standard monomials to their counterparts in the target presentation.
+* {forward}`TauCeti.IsFreeGradedCommutative.eq_algEquiv_iff`: an algebra equivalence is the
+  canonical comparison exactly when it has the prescribed values on generators.
+* {forward}`TauCeti.mul_standardMonomial`: a generator times a standard monomial is the Koszul sign
+  times a standard monomial; {forward}`TauCeti.mul_standardMonomial_eq_zero`: it is zero when the
+  generator squares to zero and already occurs.
+* {forward}`TauCeti.standardMonomial_mul_standardMonomial`: the full Koszul product formula;
+  {forward}`TauCeti.standardMonomial_mul_standardMonomial_eq_zero`: common square-zero generators
   force the product to vanish.
-* `TauCeti.IsFreeGradedCommutative.standardMonomial_mul_standardMonomial_eq_zero`: when `2` is
-  invertible, a shared odd generator makes the product vanish.
-* `TauCeti.standardMonomial_mem`: standard monomials in homogeneous elements are homogeneous.
-* `TauCeti.standardMonomial_add_of_le` and `TauCeti.standardMonomial_sumElim_ofLex`: the
-  standard monomial of `f + g`, every index of `f` preceding every index of `g`, is the product
-  of those of `f` and `g`; in particular a standard monomial over an ordered sum `ι ⊕ₗ κ` is that
-  of its restriction to `ι` followed by that of its restriction to `κ`.
-* `TauCeti.IsFreeGradedCommutative.span_standardMonomial_eq`: `Aᵖ` is spanned by the standard
-  monomials of degree `p`; hence `Aᵖ = 0` for `p < 0`
-  (`TauCeti.IsFreeGradedCommutative.eq_bot_of_neg`) and `A⁰ = K` when every generator has
-  positive degree (`TauCeti.IsFreeGradedCommutative.eq_span_one_of_pos`).
-* `TauCeti.IsFreeGradedCommutative.algHom_ext`: algebra maps out of `A` agreeing on the
+* {forward}`TauCeti.IsFreeGradedCommutative.standardMonomial_mul_standardMonomial_eq_zero`: when
+  $`2` is invertible, a shared odd generator makes the product vanish.
+* {forward}`TauCeti.standardMonomial_mem`: standard monomials in homogeneous elements are
+  homogeneous.
+* {forward}`TauCeti.standardMonomial_add_of_le` and
+  {forward}`TauCeti.standardMonomial_sumElim_ofLex`: the standard monomial of $`f + g`, every index
+  of $`f` preceding every index of $`g`, is the product of those of $`f` and $`g`; in particular a
+  standard monomial over an ordered sum {forward_lean}`ι ⊕ₗ κ` is that of its restriction to
+  $`\iota` followed by that of its restriction to $`\kappa`.
+* {forward}`TauCeti.IsFreeGradedCommutative.span_standardMonomial_eq`: $`A^p` is spanned by the
+  standard monomials of degree $`p`; hence $`A^p = 0` for $`p < 0`
+  ({forward}`TauCeti.IsFreeGradedCommutative.eq_bot_of_neg`) and $`A^0 = K` when every generator has
+  positive degree ({forward}`TauCeti.IsFreeGradedCommutative.eq_span_one_of_pos`).
+* {forward}`TauCeti.IsFreeGradedCommutative.algHom_ext`: algebra maps out of $`A` agreeing on the
   generators are equal.
-* `TauCeti.IsFreeGradedCommutative.iSup_adjoin_image_Iic_eq_top`: the subalgebras generated by
-  initial segments of the generators exhaust `A`.
-* `TauCeti.IsFreeGradedCommutative.isHomogeneous_adjoin_image`: the subalgebra generated by the
-  `x i`, `i ∈ S`, is homogeneous, so it is graded by `Subalgebra.grading`.
-* `TauCeti.IsFreeGradedCommutative.restrict`: when `2` is invertible, the subalgebra generated by
-  the `x i`, `i ∈ S`, is free graded-commutative on them; it is spanned by the standard monomials
-  supported in `S` (`TauCeti.IsFreeGradedCommutative.toSubmodule_adjoin_image`). Over `𝔽₂` this
-  fails: `𝔽₂[e]`, `|e| = 1`, is free on `e` and `e²`, while the subalgebra generated by `e` is
-  all of `𝔽₂[e]` and is not spanned by `1` and `e`.
-* `TauCeti.IsFreeGradedCommutative.existsUnique_algHom`: the universal property of `ΛV` with
-  respect to graded-commutative algebras.
-* `TauCeti.IsFreeGradedCommutative.mem_positivePart`: a generator of positive degree lies in the
-  positive part `A⁺`.
-* `TauCeti.IsFreeGradedCommutative.ker_augmentation`: on generators of positive degree, the
-  kernel of the augmentation is `A⁺`, so that `A = K ⊕ A⁺`
-  (`TauCeti.IsFreeGradedCommutative.sub_algebraMap_augmentation_mem_positivePart`).
-* `MvPolynomial.isFreeGradedCommutative_X`: a polynomial ring is free graded-commutative on its
-  variables placed in even degrees.
+* {forward}`TauCeti.IsFreeGradedCommutative.iSup_adjoin_image_Iic_eq_top`: the subalgebras generated
+  by initial segments of the generators exhaust $`A`.
+* {forward}`TauCeti.IsFreeGradedCommutative.isHomogeneous_adjoin_image`: the subalgebra generated by
+  the $`x_i`, $`i \in S`, is homogeneous, so it is graded by {name}`Subalgebra.grading`.
+* {forward}`TauCeti.IsFreeGradedCommutative.restrict`: when $`2` is invertible, the subalgebra
+  generated by the $`x_i`, $`i \in S`, is free graded-commutative on them; it is spanned by the
+  standard monomials supported in $`S`
+  ({forward}`TauCeti.IsFreeGradedCommutative.toSubmodule_adjoin_image`). Over $`\mathbb{F}_2` this
+  fails: $`\mathbb{F}_2[e]`, $`|e| = 1`, is free on $`e` and $`e^2`, while the subalgebra generated
+  by $`e` is all of $`\mathbb{F}_2[e]` and is not spanned by $`1` and $`e`.
+* {forward}`TauCeti.IsFreeGradedCommutative.existsUnique_algHom`: the universal property of
+  $`\Lambda V` with respect to graded-commutative algebras.
+* {forward}`TauCeti.IsFreeGradedCommutative.mem_positivePart`: a generator of positive degree lies
+  in the positive part $`A^+`.
+* {forward}`TauCeti.IsFreeGradedCommutative.ker_augmentation`: on generators of positive degree, the
+  kernel of the augmentation is $`A^+`, so that $`A = K \oplus A^+`
+  ({forward}`TauCeti.IsFreeGradedCommutative.sub_algebraMap_augmentation_mem_positivePart`).
+* {forward}`MvPolynomial.isFreeGradedCommutative_X`: a polynomial ring is free graded-commutative on
+  its variables placed in even degrees.
 
 ## References
 
-* Y. Félix, S. Halperin, J.-C. Thomas, *Rational homotopy theory*, Graduate Texts in Mathematics
+* Y. Félix, S. Halperin, J.-C. Thomas, _Rational homotopy theory_, Graduate Texts in Mathematics
   205, Springer, 2001, §3.
-* K. Hess, *Rational homotopy theory: a brief introduction*, in *Interactions between homotopy
+* K. Hess, _Rational homotopy theory: a brief introduction_, in *Interactions between homotopy
   theory and algebra*, Contemp. Math. 436, 2007, §1, before Definition 1.10.
-* J. W. Morgan, *The algebraic topology of smooth algebraic varieties*, Publ. Math. IHÉS 48
-  (1978), the note after Definition 5.2, for the indecomposables of `ΛV`.
+* J. W. Morgan, _The algebraic topology of smooth algebraic varieties_, Publ. Math. IHÉS 48
+  (1978), the note after Definition 5.2, for the indecomposables of $`\Lambda V`.
 -/
 
 public section
@@ -144,9 +157,9 @@ section Monomial
 
 variable {ι : Type*} [LinearOrder ι] {R : Type*}
 
-/-- The standard monomial `x_{i₁}^{f i₁} ⋯ x_{i_k}^{f i_k}` of an exponent vector `f`, the
-indices `i₁ < ⋯ < i_k` of its support taken in increasing order: the product of the `x i` over
-the elements of the multiset `f.toMultiset`, sorted increasingly. -/
+/-- The standard monomial $`x_{i_1}^{f i_1} \cdots x_{i_k}^{f i_k}` of an exponent vector {lean}`f`,
+the indices $`i_1 < \cdots < i_k` of its support taken in increasing order: the product of the
+$`x_i` over the elements of the multiset {lean}`f.toMultiset`, sorted increasingly. -/
 noncomputable def standardMonomial [Monoid R] (x : ι → R) (f : ι →₀ ℕ) : R :=
   ((Multiset.sort f.toMultiset).map x).prod
 
@@ -154,7 +167,7 @@ section Monoid
 
 variable [Monoid R] (x : ι → R)
 
-/-- A standard monomial is the product of the `x i` over the sorted multiset of its exponent
+/-- A standard monomial is the product of the $`x_i` over the sorted multiset of its exponent
 vector. -/
 theorem standardMonomial_def (f : ι →₀ ℕ) :
     standardMonomial x f = ((Multiset.sort f.toMultiset).map x).prod :=
@@ -170,15 +183,15 @@ theorem standardMonomial_single (i : ι) (n : ℕ) : standardMonomial x (single 
     ((Multiset.eq_sort_iff _).2 ⟨List.pairwise_replicate.2 (Or.inr le_rfl), rfl⟩).symm]
   simp
 
-/-- A monoid homomorphism maps standard monomials in the `x i` to standard monomials in their
+/-- A monoid homomorphism maps standard monomials in the $`x_i` to standard monomials in their
 images. -/
 theorem map_standardMonomial {S F : Type*} [Monoid S] [FunLike F R S] [MonoidHomClass F R S]
     (φ : F) (f : ι →₀ ℕ) : φ (standardMonomial x f) = standardMonomial (φ ∘ x) f := by
   simp [standardMonomial, map_list_prod]
 
-/-- Standard monomials are compatible with reindexing along a strictly monotone map `e`: the
-standard monomial of `g` in the `x (e k)` is that of the pushforward of `g` along `e` in the
-`x i`. -/
+/-- Standard monomials are compatible with reindexing along a strictly monotone map {lean}`e`: the
+standard monomial of {lean}`g` in the $`x(e(k))` is that of the pushforward of {lean}`g` along
+{lean}`e` in the $`x_i`. -/
 theorem standardMonomial_comp {κ : Type*} [LinearOrder κ] {e : κ → ι} (he : StrictMono e)
     (g : κ →₀ ℕ) : standardMonomial (x ∘ e) g = standardMonomial x (g.mapDomain e) := by
   rw [standardMonomial, standardMonomial, ← toMultiset_map,
@@ -192,8 +205,8 @@ theorem standardMonomial_mapDomain {κ : Type*} [LinearOrder κ]
     ← Multiset.map_sort_of_imp (· ≤ ·) (· ≤ ·) v.toMultiset
       (fun _ _ _ _ h ↦ hf h), List.map_map]
 
-/-- If every index of `f` precedes every index of `g`, the standard monomial of `f + g` is the
-standard monomial of `f` followed by that of `g`. -/
+/-- If every index of {lean}`f` precedes every index of {lean}`g`, the standard monomial of $`f + g`
+is the standard monomial of {lean}`f` followed by that of {lean}`g`. -/
 theorem standardMonomial_add_of_le {f g : ι →₀ ℕ}
     (h : ∀ i ∈ f.support, ∀ j ∈ g.support, i ≤ j) :
     standardMonomial x (f + g) = standardMonomial x f * standardMonomial x g := by
@@ -202,8 +215,8 @@ theorem standardMonomial_add_of_le {f g : ι →₀ ℕ}
       h i ((mem_toMultiset _ _).1 hi) j ((mem_toMultiset _ _).1 hj),
     List.map_append, List.prod_append, ← standardMonomial_def, ← standardMonomial_def]
 
-/-- A standard monomial in a family on `ι ⊕ₗ κ` splits as the standard monomial in its left part
-followed by the standard monomial in its right part. -/
+/-- A standard monomial in a family on {lean}`ι ⊕ₗ κ` splits as the standard monomial in its left
+part followed by the standard monomial in its right part. -/
 theorem standardMonomial_sumElim_ofLex {κ : Type*} [LinearOrder κ] (y : κ → R) (g : ι →₀ ℕ)
     (h : κ →₀ ℕ) :
     standardMonomial (Sum.elim x y ∘ ofLex) (g.mapDomain (toLex ∘ Sum.inl) +
@@ -222,8 +235,8 @@ theorem standardMonomial_sumElim_ofLex {κ : Type*} [LinearOrder κ] (y : κ →
   obtain ⟨j, -, rfl⟩ := Finset.mem_image.1 (mapDomain_support hb)
   exact Sum.Lex.inl_le_inr i j
 
-/-- A standard monomial in homogeneous elements `x i` of degrees `deg i` is homogeneous, of
-degree the weight `∑ᵢ f i • deg i` of its exponent vector. -/
+/-- A standard monomial in homogeneous elements $`x_i` of degrees $`\deg i` is homogeneous, of
+degree the weight $`\sum_i f(i) \cdot \deg i` of its exponent vector. -/
 theorem standardMonomial_mem {x : ι → R} {M σ : Type*} [AddCommMonoid M] [SetLike σ R]
     {𝒜 : M → σ} [SetLike.GradedMonoid 𝒜] {deg : ι → M} (hx : ∀ i, x i ∈ 𝒜 (deg i)) (f : ι →₀ ℕ) :
     standardMonomial x f ∈ 𝒜 (weight deg f) := by
@@ -245,7 +258,7 @@ theorem standardMonomial_eq_zero_of_two_le [MonoidWithZero R] (x : ι → R) {i 
   apply List.Pairwise.prod_map_eq_zero_of_two_le_count (Multiset.pairwise_sort _ _) x hi
   simpa only [← Multiset.coe_count, Multiset.sort_eq, Finsupp.count_toMultiset] using hf
 
-/-- In a commutative monoid a standard monomial is the product of the powers `x i ^ f i`. -/
+/-- In a commutative monoid a standard monomial is the product of the powers $`x i^f i`. -/
 theorem standardMonomial_eq_prod [CommMonoid R] (x : ι → R) (f : ι →₀ ℕ) :
     standardMonomial x f = f.prod fun i n => x i ^ n := by
   rw [standardMonomial, Multiset.prod_map_sort, toMultiset_map, prod_toMultiset,
@@ -276,9 +289,9 @@ private theorem mul_list_prod_map
       congr 2
       ring
 
-/-- Multiplying a standard monomial on the left by a generator `y i` reorders, with the Koszul
-sign of moving `y i` past the factors `y j`, `j < i`, into the standard monomial of
-`f + single i 1`. -/
+/-- Multiplying a standard monomial on the left by a generator {lean}`y i` reorders, with the Koszul
+sign of moving {lean}`y i` past the factors $`y_j`, $`j < i`, into the standard monomial of
+{lean}`f + single i 1`. -/
 theorem mul_standardMonomial
     (hy : ∀ i j, y i * y j = ((deg i : ℤ) * deg j).negOnePow • (y j * y i)) (i : ι) (f : ι →₀ ℕ) :
     y i * standardMonomial y f =
@@ -349,8 +362,8 @@ end Ring
 
 end Monomial
 
-/-- The exponent vectors of standard monomials in generators of degrees `deg`: finitely supported
-exponents, with every generator of odd degree occurring at most once. -/
+/-- The exponent vectors of standard monomials in generators of degrees {lean}`deg`: finitely
+supported exponents, with every generator of odd degree occurring at most once. -/
 abbrev ExponentVector {ι : Type*} (deg : ι → ℕ) : Type _ :=
   {f : ι →₀ ℕ // ∀ i, Odd (deg i) → f i ≤ 1}
 
@@ -360,9 +373,9 @@ variable {K : Type*} [CommRing K] {A : Type*} [Ring A] [Algebra K A]
   {ι : Type*} [LinearOrder ι]
 
 variable (𝒜 : ℤ → Submodule K A) in
-/-- `A` is the free graded-commutative algebra `ΛV` on the homogeneous generators `x i` of
-degrees `deg i`: each `x i` lies in `𝒜 (deg i)`, the generators commute up to the Koszul sign,
-and the standard monomials of the exponent vectors form a basis of `A`. -/
+/-- {lean}`A` is the free graded-commutative algebra $`\Lambda V` on the homogeneous generators
+$`x_i` of degrees $`\deg i`: each $`x_i` lies in $`\mathcal{A}(\deg i)`, the generators commute up
+to the Koszul sign, and the standard monomials of the exponent vectors form a basis of {lean}`A`. -/
 structure IsFreeGradedCommutative (x : ι → A) (deg : ι → ℕ) : Prop where
   /-- Each generator is homogeneous of its degree. -/
   mem : ∀ i, x i ∈ 𝒜 (deg i)
@@ -407,8 +420,8 @@ theorem algHom_ext (hx : IsFreeGradedCommutative 𝒜 x deg) {B : Type*} [Semiri
     rintro _ ⟨i, rfl⟩
     exact h i
 
-/-- The subalgebras generated by the initial segments `x j`, `j ≤ i`, of the generators exhaust a
-free graded-commutative algebra. -/
+/-- The subalgebras generated by the initial segments $`x_j`, $`j \le i`, of the generators exhaust
+a free graded-commutative algebra. -/
 theorem iSup_adjoin_image_Iic_eq_top (hx : IsFreeGradedCommutative 𝒜 x deg) :
     ⨆ i, Algebra.adjoin K (x '' Set.Iic i) = ⊤ := by
   refine eq_top_iff.2 (hx.adjoin_range_eq_top ▸ Algebra.adjoin_le ?_)
@@ -434,8 +447,8 @@ theorem mul_comm_of_mem (hx : IsFreeGradedCommutative 𝒜 x deg) {p q : ℤ} {a
     (fun i _ j ↦ by rw [add_mul, add_comm (i * j), Int.negOnePow_add]) x (fun i ↦ (deg i : ℤ))
     hx.adjoin_range_eq_top hx.mem hx.mul_comm ha hb
 
-/-- The homogeneous component `𝒜 p` of a free graded-commutative algebra is spanned by the
-standard monomials of degree `p`. -/
+/-- The homogeneous component {lean}`𝒜 p` of a free graded-commutative algebra is spanned by the
+standard monomials of degree {lean}`p`. -/
 theorem span_standardMonomial_eq (hx : IsFreeGradedCommutative 𝒜 x deg) (p : ℤ) :
     Submodule.span K ((fun f : ExponentVector deg => standardMonomial x f.val) ''
       {f | weight (fun i => (deg i : ℤ)) f.val = p}) = 𝒜 p := by
@@ -467,8 +480,8 @@ theorem eq_bot_of_neg (hx : IsFreeGradedCommutative 𝒜 x deg) {p : ℤ} (hp : 
   rw [weight_apply]
   exact Finsupp.sum_nonneg fun i _ => nsmul_nonneg (Int.natCast_nonneg _) _
 
-/-- A free graded-commutative algebra on generators of positive degrees is spanned by `1` in
-degree `0`, so there it is the image of the ground ring `K`. -/
+/-- A free graded-commutative algebra on generators of positive degrees is spanned by $`1` in
+degree $`0`, so there it is the image of the ground ring {lean}`K`. -/
 theorem eq_span_one_of_pos (hx : IsFreeGradedCommutative 𝒜 x deg) (hdeg : ∀ i, 0 < deg i) :
     𝒜 0 = Submodule.span K {1} := by
   rw [← hx.span_standardMonomial_eq 0]
@@ -483,8 +496,8 @@ theorem eq_span_one_of_pos (hx : IsFreeGradedCommutative 𝒜 x deg) (hdeg : ∀
   have := hdeg i
   omega
 
-/-- The subalgebra generated by the generators `x i`, `i ∈ S`, is homogeneous, so it carries the
-grading induced from `A` (`Subalgebra.gradedAlgebra`). -/
+/-- The subalgebra generated by the generators $`x_i`, $`i \in S`, is homogeneous, so it carries the
+grading induced from {lean}`A` ({name}`Subalgebra.gradedAlgebra`). -/
 theorem isHomogeneous_adjoin_image (hx : IsFreeGradedCommutative 𝒜 x deg) (S : Set ι) :
     DirectSum.SetLike.IsHomogeneous 𝒜 (Algebra.adjoin K (x '' S)) :=
   Algebra.isHomogeneous_adjoin fun _ ⟨i, _, hi⟩ => ⟨_, hi ▸ hx.mem i⟩
@@ -500,8 +513,8 @@ namespace IsFreeGradedCommutative
 variable {K : Type*} [CommRing K] [Invertible (2 : K)] {A : Type*} [Ring A] [Algebra K A]
   {ι : Type*} [LinearOrder ι] {𝒜 : ℤ → Submodule K A} {x : ι → A} {deg : ι → ℕ}
 
-/-- When `2` is invertible in `K`, a generator of odd degree of a free graded-commutative algebra
-squares to zero. -/
+/-- When $`2` is invertible in {lean}`K`, a generator of odd degree of a free graded-commutative
+algebra squares to zero. -/
 theorem mul_self_eq_zero (hx : IsFreeGradedCommutative 𝒜 x deg) {i : ι} (hi : Odd (deg i)) :
     x i * x i = 0 :=
   mul_self_eq_zero_of_negOnePow_odd (K := K) hi.natCast (hx.mul_comm i i)
@@ -519,8 +532,8 @@ theorem mul_self_eq_zero_of_isSMulRegular (hx : IsFreeGradedCommutative 𝒜 x d
   simpa only [smul_zero, two_smul] using add_eq_zero_iff_eq_neg.mpr h
 
 omit [Invertible (2 : K)] [LinearOrder ι] in
-/-- Adding a generator `i` to an exponent vector `f` gives an exponent vector, unless `i` is odd
-and already occurs in `f`. -/
+/-- Adding a generator {lean}`i` to an exponent vector {lean}`f` gives an exponent vector, unless
+{lean}`i` is odd and already occurs in {lean}`f`. -/
 private theorem add_single_mem_exponentVector (f : ExponentVector deg) {i : ι}
     (h : ¬(Odd (deg i) ∧ f.val i ≠ 0)) (j : ι) (hj : Odd (deg j)) :
     f.val j + single i 1 j ≤ 1 := by
@@ -528,7 +541,7 @@ private theorem add_single_mem_exponentVector (f : ExponentVector deg) {i : ι}
   · simpa using not_and_not_right.1 h hj
   · simpa [single_apply, hji.symm] using f.property j hj
 
-/-- When `2` is invertible in `K`, two standard monomials sharing an odd-degree generator
+/-- When $`2` is invertible in {lean}`K`, two standard monomials sharing an odd-degree generator
 have zero product. -/
 theorem standardMonomial_mul_standardMonomial_eq_zero
     (hx : IsFreeGradedCommutative 𝒜 x deg) {i : ι} (hi : Odd (deg i))
@@ -574,9 +587,9 @@ private theorem constr_x (hx : IsFreeGradedCommutative 𝒜 x deg)
   rw [← mul_one (x i), constr_generator_mul hx hb hxsq hbsq, constr_one, mul_one]
 
 omit [Invertible (2 : K)] in
-/-- The linear map sending each standard monomial in the `x i` to the same standard monomial in
-the `b i` is multiplicative: the set of `w` with `L (w * a) = L w * L a` for all `a` is a
-subalgebra containing the generators. -/
+/-- The linear map sending each standard monomial in the $`x_i` to the same standard monomial in the
+$`b_i` is multiplicative: the set of $`w` with $`L(w \cdot a) = L(w) \cdot L(a)` for all {lean}`a`
+is a subalgebra containing the generators. -/
 private theorem constr_mul (hx : IsFreeGradedCommutative 𝒜 x deg)
     (hb : ∀ i j, b i * b j = ((deg i : ℤ) * deg j).negOnePow • (b j * b i))
     (hxsq : ∀ i, Odd (deg i) → x i * x i = 0)
@@ -635,40 +648,41 @@ theorem liftOfOddSqZero_standardMonomial (hx : IsFreeGradedCommutative 𝒜 x de
   congr 1
   exact funext (hx.liftOfOddSqZero_x b hb hxsq hbsq)
 
-/-- The algebra map out of a free graded-commutative algebra sending each generator `x i` to
-`b i`, for elements `b i` of any `K`-algebra which commute up to the Koszul sign of the degrees
-of the generators. When `2` is invertible in `K` no further relation is needed: the `b i` of odd
-degree square to zero automatically. -/
+/-- The algebra map out of a free graded-commutative algebra sending each generator $`x_i` to
+$`b_i`, for elements $`b_i` of any {lean}`K`-algebra which commute up to the Koszul sign of the
+degrees of the generators. When $`2` is invertible in {lean}`K` no further relation is needed: the
+$`b_i` of odd degree square to zero automatically. -/
 noncomputable def lift (hx : IsFreeGradedCommutative 𝒜 x deg) (b : ι → B)
     (hb : ∀ i j, b i * b j = ((deg i : ℤ) * deg j).negOnePow • (b j * b i)) : A →ₐ[K] B :=
   hx.liftOfOddSqZero b hb (fun _ hi => hx.mul_self_eq_zero hi)
     (fun i hi => mul_self_eq_zero_of_negOnePow_odd (K := K) hi.natCast (hb i i))
 
-/-- `lift` sends each generator `x i` to `b i`. -/
+/-- {name}`lift` sends each generator {lean}`x i` to {lean}`b i`. -/
 @[simp]
 theorem lift_x (hx : IsFreeGradedCommutative 𝒜 x deg) (b : ι → B)
     (hb : ∀ i j, b i * b j = ((deg i : ℤ) * deg j).negOnePow • (b j * b i)) (i : ι) :
     hx.lift b hb (x i) = b i := by
   rw [lift, liftOfOddSqZero_x]
 
-/-- `lift` sends the family of generators `x` to the family `b`. -/
+/-- {name}`lift` sends the family of generators {lean}`x` to the family {lean}`b`. -/
 @[simp]
 theorem lift_comp_x (hx : IsFreeGradedCommutative 𝒜 x deg) (b : ι → B)
     (hb : ∀ i j, b i * b j = ((deg i : ℤ) * deg j).negOnePow • (b j * b i)) :
     hx.lift b hb ∘ x = b :=
   funext (hx.lift_x b hb)
 
-/-- `lift` sends each standard monomial in the `x i` to the same standard monomial in the
-`b i`. -/
+/-- {name}`lift` sends each standard monomial in the $`x_i` to the same standard monomial in the
+$`b_i`. -/
 @[simp]
 theorem lift_standardMonomial (hx : IsFreeGradedCommutative 𝒜 x deg) (b : ι → B)
     (hb : ∀ i j, b i * b j = ((deg i : ℤ) * deg j).negOnePow • (b j * b i)) (f : ι →₀ ℕ) :
     hx.lift b hb (standardMonomial x f) = standardMonomial b f := by
   rw [lift, liftOfOddSqZero_standardMonomial]
 
-/-- The universal property of the free graded-commutative algebra `ΛV`: when `2` is invertible in
-`K`, for a graded-commutative algebra `(B, ℬ)` and elements `b i ∈ ℬ (deg i)` there is a unique
-algebra map `ΛV → B` sending each generator `x i` to `b i`. -/
+/-- The universal property of the free graded-commutative algebra $`\Lambda V`: when $`2` is
+invertible in {lean}`K`, for a graded-commutative algebra $`(B, \mathcal{B})` and elements
+$`b_i \in \mathcal{B}(\deg i)` there is a unique algebra map $`\Lambda V \to B` sending each
+generator $`x_i` to $`b_i`. -/
 theorem existsUnique_algHom (hx : IsFreeGradedCommutative 𝒜 x deg) (ℬ : ℤ → Submodule K B)
     (hB : ∀ {p q : ℤ} {a b : B}, a ∈ ℬ p → b ∈ ℬ q → a * b = (p * q).negOnePow • (b * a))
     (b : ι → B) (hb : ∀ i, b i ∈ ℬ (deg i)) : ∃! φ : A →ₐ[K] B, ∀ i, φ (x i) = b i :=
@@ -769,8 +783,8 @@ end Comparison
 
 section Restrict
 
-/-- When `2` is invertible, the subalgebra generated by the generators `x i`, `i ∈ S`, is spanned
-by the standard monomials of the exponent vectors supported in `S`. -/
+/-- When $`2` is invertible, the subalgebra generated by the generators $`x_i`, $`i \in S`, is
+spanned by the standard monomials of the exponent vectors supported in {lean}`S`. -/
 theorem toSubmodule_adjoin_image (hx : IsFreeGradedCommutative 𝒜 x deg) (S : Set ι) :
     Subalgebra.toSubmodule (Algebra.adjoin K (x '' S)) =
       Submodule.span K ((fun f : ExponentVector deg => standardMonomial x f.val) ''
@@ -814,7 +828,8 @@ theorem toSubmodule_adjoin_image (hx : IsFreeGradedCommutative 𝒜 x deg) (S : 
       obtain ⟨i, hi, rfl⟩ := List.mem_map.1 ha
       exact Algebra.subset_adjoin ⟨i, hfS (by simpa using hi), rfl⟩
 
-/-- The pushforward along `S → ι` of an exponent vector for the generators indexed by `S`. -/
+/-- The pushforward along $`S \to \iota` of an exponent vector for the generators indexed by
+{lean}`S`. -/
 private noncomputable def mapDomainVal (S : Set ι) (g : ExponentVector fun i : S => deg i) :
     ExponentVector deg :=
   ⟨g.val.mapDomain Subtype.val, fun i hi => by
@@ -830,8 +845,8 @@ private theorem mapDomainVal_injective (S : Set ι) :
   Subtype.ext (mapDomain_injective Subtype.val_injective (congrArg Subtype.val h))
 
 omit [Invertible (2 : K)] [LinearOrder ι] in
-/-- Every exponent vector supported in `S` is pushed forward from one for the generators indexed
-by `S`. -/
+/-- Every exponent vector supported in {lean}`S` is pushed forward from one for the generators
+indexed by {lean}`S`. -/
 private theorem exists_mapDomainVal_eq {S : Set ι} (f : ExponentVector deg)
     (hf : ↑f.val.support ⊆ S) : ∃ g, mapDomainVal S g = f :=
   ⟨⟨comapDomain Subtype.val f.val Subtype.val_injective.injOn, fun j hj => by
@@ -839,8 +854,8 @@ private theorem exists_mapDomainVal_eq {S : Set ι} (f : ExponentVector deg)
     Subtype.ext (mapDomain_comapDomain _ Subtype.val_injective f.val (by simpa using hf))⟩
 
 omit [Invertible (2 : K)] in
-/-- The standard monomials in the generators of `Algebra.adjoin K (x '' S)` are the standard
-monomials in the `x i` of the pushed-forward exponent vectors. -/
+/-- The standard monomials in the generators of {lean}`Algebra.adjoin K (x '' S)` are the standard
+monomials in the $`x_i` of the pushed-forward exponent vectors. -/
 private theorem val_standardMonomial_adjoinImageGen (S : Set ι)
     (g : ExponentVector fun i : S => deg i) :
     ((standardMonomial (Algebra.adjoinImageGen K x S) g.val : Algebra.adjoin K (x '' S)) : A) =
@@ -851,7 +866,8 @@ private theorem val_standardMonomial_adjoinImageGen (S : Set ι)
   exact standardMonomial_comp x (Subtype.val_strictMono _) g.val
 
 omit [Invertible (2 : K)] in
-/-- A generator retains its degree in the subalgebra generated by the family indexed by `S`. -/
+/-- A generator retains its degree in the subalgebra generated by the family indexed by {lean}`S`.
+-/
 theorem adjoinImageGen_mem (hx : IsFreeGradedCommutative 𝒜 x deg) (S : Set ι) (i : S) :
     Algebra.adjoinImageGen K x S i ∈ (Algebra.adjoin K (x '' S)).grading 𝒜 (deg i) :=
   (Subalgebra.mem_grading_iff _ 𝒜).2 (by simpa using hx.mem i)
@@ -864,9 +880,9 @@ theorem adjoinImageGen_mul_comm (hx : IsFreeGradedCommutative 𝒜 x deg) (S : S
         (Algebra.adjoinImageGen K x S j * Algebra.adjoinImageGen K x S i) :=
   Subtype.ext (by simpa using hx.mul_comm i j)
 
-/-- **Restriction.** When `2` is invertible, the subalgebra of a free graded-commutative algebra
-generated by the generators `x i`, `i ∈ S`, is free graded-commutative on them, for the grading
-induced from `A`. -/
+/-- *Restriction.* When $`2` is invertible, the subalgebra of a free graded-commutative algebra
+generated by the generators $`x_i`, $`i \in S`, is free graded-commutative on them, for the grading
+induced from {lean}`A`. -/
 theorem restrict (hx : IsFreeGradedCommutative 𝒜 x deg) (S : Set ι) :
     IsFreeGradedCommutative ((Algebra.adjoin K (x '' S)).grading 𝒜) (Algebra.adjoinImageGen K x S)
       fun i => deg i where
@@ -914,7 +930,7 @@ noncomputable def generatorProjection (hx : IsFreeGradedCommutative 𝒜 x deg) 
   simp only [Set.piecewise, Pi.zero_apply, ite_mul, mul_ite, smul_ite, mul_zero, zero_mul,
     smul_zero, ← ite_and, and_comm, hx.mul_comm i j]
 
-/-- The projection sends `x i` to itself for `i ∈ S` and to zero otherwise. -/
+/-- The projection sends {lean}`x i` to itself for $`i \in S` and to zero otherwise. -/
 @[simp]
 theorem generatorProjection_x (hx : IsFreeGradedCommutative 𝒜 x deg) (S : Set ι) (i : ι)
     [Decidable (i ∈ S)] : hx.generatorProjection S (x i) = if i ∈ S then x i else 0 := by
@@ -996,9 +1012,9 @@ section Indecomposables
 
 open TrivSqZeroExt
 
-/-- The augmentation `ε : A → K` of a free graded-commutative algebra: the algebra map killing every
-generator, which reads off the constant term. On generators of positive degree its kernel is the
-positive part `A⁺` (`ker_augmentation`), so that `A = K ⊕ A⁺`. -/
+/-- The augmentation $`\varepsilon : A \to K` of a free graded-commutative algebra: the algebra map
+killing every generator, which reads off the constant term. On generators of positive degree its
+kernel is the positive part $`A^+` ({forward}`ker_augmentation`), so that $`A = K \oplus A^+`. -/
 noncomputable def augmentation (hx : IsFreeGradedCommutative 𝒜 x deg) : A →ₐ[K] K :=
   hx.lift (fun _ => 0) fun _ _ => by simp
 
@@ -1016,8 +1032,8 @@ theorem generatorProjection_empty (hx : IsFreeGradedCommutative 𝒜 x deg) :
   simp
 
 /-- The algebra map from a free graded-commutative algebra to the trivial square-zero extension
-`K ⊕ (ι →₀ K)` sending each generator `x i` to the basis vector `single i 1`. It reads off the
-coefficients of the generators modulo decomposables. -/
+{lean}`K ⊕ (ι →₀ K)` sending each generator $`x_i` to the basis vector {forward_lean}`single i 1`.
+It reads off the coefficients of the generators modulo decomposables. -/
 private noncomputable def toTrivSqZeroExt (hx : IsFreeGradedCommutative 𝒜 x deg) :
     A →ₐ[K] TrivSqZeroExt K (ι →₀ K) :=
   hx.lift (fun i => inr (single i 1)) fun _ _ => by simp
@@ -1026,7 +1042,7 @@ private theorem toTrivSqZeroExt_x (hx : IsFreeGradedCommutative 𝒜 x deg) (i :
     hx.toTrivSqZeroExt (x i) = inr (single i 1) :=
   hx.lift_x ..
 
-/-- The constant term of `toTrivSqZeroExt` is the augmentation. -/
+/-- The constant term of {name}`toTrivSqZeroExt` is the augmentation. -/
 private theorem fst_toTrivSqZeroExt (hx : IsFreeGradedCommutative 𝒜 x deg) (a : A) :
     (hx.toTrivSqZeroExt a).fst = hx.augmentation a :=
   AlgHom.congr_fun (hx.algHom_ext (φ := (fstHom K K (ι →₀ K)).comp hx.toTrivSqZeroExt)
@@ -1097,7 +1113,7 @@ theorem sub_algebraMap_augmentation_mem_positivePart (hx : IsFreeGradedCommutati
   (hx.sub_mem_positivePart_and_mem_span_sup hdeg a).1
 
 /-- On generators of positive degree, the kernel of the augmentation is the positive part, so
-that `A = K ⊕ A⁺`. -/
+that $`A = K \oplus A^+`. -/
 theorem ker_augmentation (hx : IsFreeGradedCommutative 𝒜 x deg) (hdeg : ∀ i, 0 < deg i) :
     LinearMap.ker hx.augmentation.toLinearMap = positivePart 𝒜 := by
   refine le_antisymm (fun a ha => ?_) fun a ha =>
@@ -1107,7 +1123,7 @@ theorem ker_augmentation (hx : IsFreeGradedCommutative 𝒜 x deg) (hdeg : ∀ i
   rwa [ha, map_zero, sub_zero] at this
 
 /-- The classes of the generators in the indecomposables are linearly independent: the
-coefficient of `x i` modulo decomposables is read off by `toTrivSqZeroExt`. -/
+coefficient of $`x_i` modulo decomposables is read off by {name}`toTrivSqZeroExt`. -/
 private theorem linearIndependent_mk_x (hx : IsFreeGradedCommutative 𝒜 x deg)
     (hdeg : ∀ i, 0 < deg i) :
     LinearIndependent K fun i => Indecomposables.mk 𝒜 ⟨x i, hx.mem_positivePart (hdeg i)⟩ := by
@@ -1149,10 +1165,11 @@ private theorem top_le_span_mk_x (hx : IsFreeGradedCommutative 𝒜 x deg)
   rw [LinearMap.comp_apply, Indecomposables.mk_eq_mk_iff]
   simpa using hm
 
-/-- **The indecomposables of `ΛV` are `V`**: when `2` is invertible in `K`, the classes of the
-generators of a free graded-commutative algebra on generators of positive degree form a basis of
-its indecomposables `A⁺ ⧸ A⁺ · A⁺`. The hypothesis on `2` is needed: over `𝔽₂` the polynomial ring
-`𝔽₂[e]`, `|e| = 1`, is free graded-commutative on `e` and `e²`, and the class of `e²` is zero. -/
+/-- *The indecomposables of $`\Lambda V` are $`V`*: when $`2` is invertible in {lean}`K`, the
+classes of the generators of a free graded-commutative algebra on generators of positive degree form
+a basis of its indecomposables $`A^+ / A^+ \cdot A^+`. The hypothesis on $`2` is needed: over
+$`\mathbb{F}_2` the polynomial ring $`\mathbb{F}_2[e]`, $`|e| = 1`, is free graded-commutative on
+$`e` and $`e^2`, and the class of $`e^2` is zero. -/
 noncomputable def indecomposablesBasis (hx : IsFreeGradedCommutative 𝒜 x deg)
     (hdeg : ∀ i, 0 < deg i) : Module.Basis ι K (Indecomposables 𝒜) :=
   .mk (hx.linearIndependent_mk_x hdeg) (hx.top_le_span_mk_x hdeg)
@@ -1163,9 +1180,9 @@ theorem indecomposablesBasis_apply (hx : IsFreeGradedCommutative 𝒜 x deg)
     hx.indecomposablesBasis hdeg i = Indecomposables.mk 𝒜 ⟨x i, hx.mem_positivePart (hdeg i)⟩ :=
   Module.Basis.mk_apply ..
 
-/-- **The degree-`p` indecomposables of `ΛV` are `Vᵖ`**: when `2` is invertible in `K`, the
-degree-`p` indecomposables of a free graded-commutative algebra on generators of positive degree
-are spanned by the classes of the generators of degree `p`. -/
+/-- *The degree-{lean}`p` indecomposables of $`\Lambda V` are $`V^p`*: when $`2` is invertible in
+{lean}`K`, the degree-{lean}`p` indecomposables of a free graded-commutative algebra on generators
+of positive degree are spanned by the classes of the generators of degree {lean}`p`. -/
 theorem homogeneousSubmodule_eq_span (hx : IsFreeGradedCommutative 𝒜 x deg)
     (hdeg : ∀ i, 0 < deg i) (p : ℤ) :
     Indecomposables.homogeneousSubmodule 𝒜 p =
@@ -1184,9 +1201,9 @@ theorem homogeneousSubmodule_eq_span (hx : IsFreeGradedCommutative 𝒜 x deg)
   rw [indecomposablesBasis_apply]
   exact Indecomposables.mk_mem_homogeneousSubmodule (hx.mem i)
 
-/-- The basis of the degree-`p` indecomposables of a free graded-commutative algebra on generators
-of positive degree given by the classes of the generators of degree `p`, when `2` is invertible
-in `K`. -/
+/-- The basis of the degree-{lean}`p` indecomposables of a free graded-commutative algebra on
+generators of positive degree given by the classes of the generators of degree {lean}`p`, when $`2`
+is invertible in {lean}`K`. -/
 noncomputable def homogeneousIndecomposablesBasis (hx : IsFreeGradedCommutative 𝒜 x deg)
     (hdeg : ∀ i, 0 < deg i) (p : ℤ) :
     Module.Basis {i // (deg i : ℤ) = p} K (Indecomposables.homogeneousSubmodule 𝒜 p) :=

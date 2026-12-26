@@ -7,18 +7,22 @@ module
 
 public import TauCeti.RingTheory.Huber.Kaehler.Basic
 import TauCeti.RingTheory.Huber.TensorProduct.Derivation
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Universal lift for continuous differentials
 
-Let `A → B` be an adic homomorphism into a complete Hausdorff nonarchimedean ring `B`. Every
-continuous `A`-derivation `δ : B → M` into a complete Hausdorff nonarchimedean `B`-module lifts
-to a continuous `B`-linear map `Ωᶜ[B⁄A] →L[B] M`
-(`Derivation.liftContinuousKaehlerDifferential`), without any noetherian or finite-type hypotheses.
+Let $`A \to B` be an adic homomorphism into a complete Hausdorff nonarchimedean ring $`B`. Every
+continuous $`A`-derivation $`\delta : B \to M` into a complete Hausdorff nonarchimedean $`B`-module
+lifts to a continuous $`B`-linear map $`\Omega^{c}[B/A] \to M`
+({forward}`Derivation.liftContinuousKaehlerDifferential`), without any noetherian or finite-type
+hypotheses.
 
 ## References
 
-* R. Huber, *Étale cohomology of rigid analytic varieties and adic spaces*, Aspects of
+* R. Huber, _Étale cohomology of rigid analytic varieties and adic spaces_, Aspects of
   Mathematics E30 (1996), §1.6, Definition 1.6.1 and (1.6.2)(ii).
 -/
 
@@ -34,8 +38,10 @@ variable {A B : Type*} [CommRing A] [CommRing B] [Algebra A B] [TopologicalSpace
   [IsTopologicalRing A] [UniformSpace B] [IsUniformAddGroup B] [NonarchimedeanRing B]
   [CompleteSpace B] [T0Space B] [IsAdicHom (algebraMap A B)]
 
-/-- Descend `CompletedTensor.liftDerivationOfAlgebraMap 0 δ` from `I` modulo `I²` to
-`Ωᶜ[B⁄A] →ₗ[B] M`. -/
+/-- Descend
+{name (full := TauCeti.Huber.CompletedTensor.liftDerivationOfAlgebraMap)}`CompletedTensor.liftDerivationOfAlgebraMap`
+applied to $`0` and {lean}`δ` from $`I` modulo $`I^2` to a $`B`-linear map $`\Omega^{c}[B/A] \to M`.
+-/
 private noncomputable def liftLinearMap
     {M : Type*} [AddCommGroup M] [UniformSpace M] [IsUniformAddGroup M]
     [NonarchimedeanAddGroup M] [CompleteSpace M] [T0Space M]
@@ -84,22 +90,22 @@ variable {A B : Type*} [CommRing A] [CommRing B] [Algebra A B] [TopologicalSpace
   [NonarchimedeanAddGroup M] [CompleteSpace M] [T0Space M]
   [Module A M] [Module B M] [IsScalarTower A B M] [ContinuousSMul B M]
 
-/-- **Universal lift for continuous differentials** (Huber 1996, §1.6, Definition 1.6.1 and
-(1.6.2)(ii), existence): any continuous `A`-derivation `δ : B → M` factors through a continuous
-`B`-linear map `Ωᶜ[B⁄A] →L[B] M`. Neither `A` nor `B` needs any noetherian or finite-type
-hypothesis for existence. -/
+/-- *Universal lift for continuous differentials* (Huber 1996, §1.6, Definition 1.6.1 and
+(1.6.2)(ii), existence): any continuous {lean}`A`-derivation $`\delta : B \to M` factors through a
+continuous {lean}`B`-linear map $`\Omega^{c}[B/A] \to M`. Neither {lean}`A` nor {lean}`B` needs any
+noetherian or finite-type hypothesis for existence. -/
 noncomputable def liftContinuousKaehlerDifferential (δ : Derivation A B M) (hδ : Continuous δ) :
     ContinuousKaehlerDifferential A B →L[B] M :=
   { (liftLinearMap δ hδ).val with
     cont := IsModuleTopology.continuous_of_linearMap (liftLinearMap δ hδ).val }
 
-/-- Evaluating the universal lift on `d b` recovers `δ b`. -/
+/-- Evaluating the universal lift on $`d(b)` recovers {lean}`δ b`. -/
 @[simp] theorem liftContinuousKaehlerDifferential_comp_D (δ : Derivation A B M)
     (hδ : Continuous δ) (b : B) :
     δ.liftContinuousKaehlerDifferential hδ (D A B b) = δ b :=
   (liftLinearMap δ hδ).property b
 
-/-- Precomposing the universal lift with `D A B` recovers `δ`. -/
+/-- Precomposing the universal lift with {lean}`D A B` recovers {lean}`δ`. -/
 @[simp] theorem liftContinuousKaehlerDifferential_comp (δ : Derivation A B M)
     (hδ : Continuous δ) :
     (δ.liftContinuousKaehlerDifferential hδ).toLinearMap.compDer (D A B) = δ := by

@@ -12,72 +12,86 @@ import TauCeti.RingTheory.Huber.WeightedEval.Quotient
 import TauCeti.RingTheory.Huber.WeightedRestrictedSeries.Complete
 import TauCeti.RingTheory.Huber.WeightedRestrictedSeries.PairOfDefinition
 import TauCeti.RingTheory.Ideal.Operations
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
-# A rational localisation as a quotient of `A⟨X₁, …, Xₖ⟩`
+# A rational localisation as a quotient of $`A\langle X_1, \ldots, X_k\rangle`
 
 Wedhorn's Example 6.38 presents the coordinate ring of a rational subset as a quotient of a
-restricted power series ring. For a presentation `(T, s)` whose numerators other than `s` are
-listed by `t : Fin k → A`, this file constructs the identification
+restricted power series ring. For a presentation $`(T, s)` whose numerators other than $`s` are
+listed by $`t : \operatorname{Fin}(k) \to A`, this file constructs the identification
 
-```text
+```
 A⟨X₁, …, Xₖ⟩ ⧸ (t₁ - s X₁, …, tₖ - s Xₖ)  ≃  A⟨T/s⟩,      Xᵢ ↦ tᵢ/s,
 ```
 
-as an isomorphism of topological rings compatible with the structure maps from `A`. It asks `A`
-to be a complete Huber ring, the relation ideal to be closed, every `tᵢ` to lie in `T`, every
-element of `T` to be `s` or some `tᵢ`, and `T` together with `s` to generate the unit ideal.
+as an isomorphism of topological rings compatible with the structure maps from $`A`. It asks $`A`
+to be a complete Huber ring, the relation ideal to be closed, every $`t_i` to lie in $`T`, every
+element of $`T` to be $`s` or some $`t_i`, and $`T` together with $`s` to generate the unit ideal.
 
-The denominator need not be listed even when it is a numerator: `({f, 1}, 1)` with `t = (f)`,
-`({1}, f)` with `t = (1)`, and `({f², f, 1}, f)` with `t = (f², 1)` all satisfy the hypotheses.
+The denominator need not be listed even when it is a numerator: $`(\{f, 1\}, 1)` with $`t = (f)`,
+$`(\{1\}, f)` with $`t = (1)`, and $`(\{f^2, f, 1\}, f)` with $`t = (f^2, 1)` all satisfy the
+hypotheses.
 
 ## Main definitions
 
-* `TauCeti.Huber.rationalRelationIdeal`: the ideal `(t₁ - s X₁, …, tₖ - s Xₖ)` of
-  `A⟨X₁, …, Xₖ⟩`.
-* `TauCeti.Huber.PairOfDefinition.rationalQuotientRingEquiv`: the identification of the quotient
-  with `A⟨T/s⟩`.
-* `TauCeti.Huber.PairOfDefinition.rationalQuotientHom`: the identification precomposed with the
-  quotient map, presenting `A⟨T/s⟩` directly as a quotient of `A⟨X₁, …, Xₖ⟩`.
+* {forward}`TauCeti.Huber.rationalRelationIdeal`: the ideal $`(t_1 - s X_1, \ldots, t_k - s X_k)` of
+  $`A\langle X_1, \ldots, X_k\rangle`.
+* {forward}`TauCeti.Huber.PairOfDefinition.rationalQuotientRingEquiv`: the identification of the
+  quotient with $`A\langle T/s\rangle`.
+* {forward}`TauCeti.Huber.PairOfDefinition.rationalQuotientHom`: the identification precomposed with
+  the quotient map, presenting $`A\langle T/s\rangle` directly as a quotient of
+  $`A\langle X_1, \ldots, X_k\rangle`.
 
 ## Main results
 
-* `TauCeti.Huber.rationalRelationIdeal_quotientMk_weightedC_mul_weightedX`: in the quotient the
-  classes of `s` and `Xᵢ` multiply to the class of `tᵢ`.
-* `TauCeti.Huber.isUnit_rationalRelationIdeal_quotientMk_weightedC`: the class of `s` is a unit
-  when `s` and the `tᵢ` generate the unit ideal.
-* `TauCeti.Huber.PairOfDefinition.rationalQuotientRingEquiv_quotientMk_weightedC`,
-  `TauCeti.Huber.PairOfDefinition.rationalQuotientRingEquiv_quotientMk_weightedX`,
-  `TauCeti.Huber.PairOfDefinition.rationalQuotientRingEquiv_symm_toCompletionLoc` and
-  `TauCeti.Huber.PairOfDefinition.rationalQuotientRingEquiv_symm_coe_divBy`: the identification and
-  its inverse on constants and on the variables.
-* `TauCeti.Huber.PairOfDefinition.rationalQuotientRingEquiv_algebraMap`: the identification is
-  compatible with the structure maps from `A`.
-* `TauCeti.Huber.PairOfDefinition.continuous_rationalQuotientRingEquiv` and its `symm` form: the
-  identification is one of topological rings.
-* `TauCeti.Huber.PairOfDefinition.rationalQuotientHom_surjective`,
-  `TauCeti.Huber.PairOfDefinition.continuous_rationalQuotientHom`,
-  `TauCeti.Huber.PairOfDefinition.rationalQuotientHom_weightedC`,
-  `TauCeti.Huber.PairOfDefinition.rationalQuotientHom_weightedX` and
-  `TauCeti.Huber.PairOfDefinition.rationalQuotientHom_weightedC_mul_weightedX`: the presentation
-  map is a continuous surjection, and its values on constants and on the relations.
-* `TauCeti.Huber.PairOfDefinition.rationalQuotientHom_eq_zero_iff_mem`: the kernel of the
+* {forward}`TauCeti.Huber.rationalRelationIdeal_quotientMk_weightedC_mul_weightedX`: in the quotient
+  the classes of $`s` and $`X_i` multiply to the class of $`t_i`.
+* {forward}`TauCeti.Huber.isUnit_rationalRelationIdeal_quotientMk_weightedC`: the class of $`s` is a
+  unit when $`s` and the $`t_i` generate the unit ideal.
+* {forward}`TauCeti.Huber.PairOfDefinition.rationalQuotientRingEquiv_quotientMk_weightedC`,
+  {forward}`TauCeti.Huber.PairOfDefinition.rationalQuotientRingEquiv_quotientMk_weightedX`,
+  {forward}`TauCeti.Huber.PairOfDefinition.rationalQuotientRingEquiv_symm_toCompletionLoc` and
+  {forward}`TauCeti.Huber.PairOfDefinition.rationalQuotientRingEquiv_symm_coe_divBy`: the
+  identification and its inverse on constants and on the variables.
+* {forward}`TauCeti.Huber.PairOfDefinition.rationalQuotientRingEquiv_algebraMap`: the identification
+  is compatible with the structure maps from $`A`.
+* {forward}`TauCeti.Huber.PairOfDefinition.continuous_rationalQuotientRingEquiv` and its
+  {name}`symm` form: the identification is one of topological rings.
+* {forward}`TauCeti.Huber.PairOfDefinition.rationalQuotientHom_surjective`,
+  {forward}`TauCeti.Huber.PairOfDefinition.continuous_rationalQuotientHom`,
+  {forward}`TauCeti.Huber.PairOfDefinition.rationalQuotientHom_weightedC`,
+  {forward}`TauCeti.Huber.PairOfDefinition.rationalQuotientHom_weightedX` and
+  {forward}`TauCeti.Huber.PairOfDefinition.rationalQuotientHom_weightedC_mul_weightedX`: the
+  presentation map is a continuous surjection, and its values on constants and on the relations.
+* {forward}`TauCeti.Huber.PairOfDefinition.rationalQuotientHom_eq_zero_iff_mem`: the kernel of the
   presentation map is the relation ideal, as an iff usable in both directions. Together with the
-  bullet above these characterise a map out of `A⟨T/s⟩` without mentioning the quotient.
+  bullet above these characterise a map out of $`A\langle T/s\rangle` without mentioning the
+  quotient.
 
 ## References
 
-* [T. Wedhorn, *Adic Spaces*][wedhorn_adic] (arXiv:1910.05934v1), Example 6.38.
+* {cite "wedhorn_adic"}[T. Wedhorn, _Adic Spaces_] (arXiv:1910.05934v1), Example 6.38.
 
 ## Provenance
 
-AINTLIB (`github.com/CBirkbeck/AINTLIB`, branch `dev/adic-spaces`, commit `37bbdaeb9`, Apache-2.0),
-`projects/AdicSpaces/Adic spaces/Example638.lean`, proves the two one-variable cases as
-`example638Plus_equiv`, `B⟨X⟩ ⧸ (b - X) ≃+* presheafValue (trivialPlusDatum P b)`, and
-`example638Minus_equiv`, `B⟨X⟩ ⧸ (1 - b X) ≃+* presheafValue (trivialMinusDatum P b)`, over its own
-`TateAlgebra` and `presheafValue`. This file states the identification for `k` variables and an
-arbitrary presentation, against this repository's `weightedRestrictedSubring` and
-`toCompletionLoc`; no AINTLIB code is copied.
+AINTLIB ([github.com/CBirkbeck/AINTLIB][AINTLIB], branch
+[dev/adic-spaces](https://github.com/CBirkbeck/AINTLIB/tree/dev/adic-spaces), commit
+[37bbdaeb9][AINTLIB-37bbdae], Apache-2.0), [projects/AdicSpaces/Adic
+spaces/Example638.lean](https://github.com/CBirkbeck/AINTLIB/blob/37bbdaeb9/projects/AdicSpaces/Adic%20spaces/Example638.lean),
+proves the two one-variable cases as the source's plus-case lemma,
+$`B\langle X\rangle / (b - X) \simeq_{+*} \operatorname{presheafValue}(\operatorname{trivialPlusDatum}(P, b))`,
+and the source's minus-case lemma,
+$`B\langle X\rangle / (1 - b X) \simeq_{+*} \operatorname{presheafValue}(\operatorname{trivialMinusDatum}(P, b))`,
+over its own Tate algebra and presheaf value. This file states the identification for $`k` variables
+and an arbitrary presentation, against this repository's
+{name}`TauCeti.Huber.weightedRestrictedSubring` and
+{name}`TauCeti.Huber.PairOfDefinition.toCompletionLoc`; no AINTLIB code is copied.
+
+[AINTLIB]: https://github.com/CBirkbeck/AINTLIB
+[AINTLIB-37bbdae]: https://github.com/CBirkbeck/AINTLIB/tree/37bbdaeb9ad9e3bc9f0d660feadc2779e455a91c
 -/
 
 public section
@@ -90,33 +104,38 @@ section RelationIdeal
 
 variable {A : Type*} [CommRing A] [TopologicalSpace A] [NonarchimedeanRing A] {k : ℕ}
 
-/-- **The relation ideal `(t₁ - s X₁, …, tₖ - s Xₖ)`** of `A⟨X₁, …, Xₖ⟩`, the ring of restricted
-power series in `k` variables (the weighted restricted series with weight `{1}`). In the quotient
-the class of `s` times the class of `Xᵢ` is the class of `tᵢ`
-(`rationalRelationIdeal_quotientMk_weightedC_mul_weightedX`).
-`PairOfDefinition.rationalQuotientRingEquiv` identifies the quotient with `A⟨T/s⟩`.
+/-- *The relation ideal $`(t_1 - s X_1, \ldots, t_k - s X_k)`* of
+$`A\langle X_1, \ldots, X_k\rangle`, the ring of restricted power series in {lean}`k` variables (the
+weighted restricted series with weight {lean}`({1} : Set A)`). In the quotient the class of
+{lean}`s` times the class of $`X_i` is the class of $`t_i`
+({forward}`rationalRelationIdeal_quotientMk_weightedC_mul_weightedX`).
+{forward}`PairOfDefinition.rationalQuotientRingEquiv` identifies the quotient with
+$`A\langle T/s\rangle`.
 
-Compare `TauCeti.Huber.PairOfDefinition.laurentRelationIdeal`, the ideal `(t/s - X)` of
-`A⟨T/s⟩⟨X⟩`: its quotient adjoins one more fraction to `A⟨T/s⟩`, whereas the quotient by this
-ideal builds `A⟨T/s⟩` from `A`. -/
+Compare
+{name (scope := "TauCeti.RingTheory.Huber.LocalizationTopology.Laurent.Presentation")}`TauCeti.Huber.PairOfDefinition.laurentRelationIdeal`,
+the ideal $`(t/s - X)` of $`A\langle T/s\rangle\langle X\rangle`: its quotient adjoins one more
+fraction to $`A\langle T/s\rangle`, whereas the quotient by this ideal builds $`A\langle T/s\rangle`
+from {lean}`A`. -/
 noncomputable def rationalRelationIdeal (t : Fin k → A) (s : A) : Ideal (weightedRestrictedSubring
     (fun _ : Fin k ↦ ({1} : Set A)) isWeightFamily_one_weight) :=
   Ideal.span (Set.range fun i ↦ weightedC _ isWeightFamily_one_weight (t i) -
     weightedC _ isWeightFamily_one_weight s * weightedX _ isWeightFamily_one_weight i)
 
-/-- `rationalRelationIdeal t s` is the span of the `tᵢ - s Xᵢ`. The definition's body is not
-exposed across module boundaries, so rewrite with this lemma to reach the generators; for computing
-in the quotient, `rationalRelationIdeal_quotientMk_weightedC_mul_weightedX` is usually more
-direct. -/
+/-- {lean}`rationalRelationIdeal t s` is the span of the $`t_i - s X_i`. The definition's body is
+not exposed across module boundaries, so rewrite with this lemma to reach the generators; for
+computing in the quotient, {forward}`rationalRelationIdeal_quotientMk_weightedC_mul_weightedX` is
+usually more direct. -/
 theorem rationalRelationIdeal_def (t : Fin k → A) (s : A) : rationalRelationIdeal t s = Ideal.span
     (Set.range fun i ↦ weightedC _ isWeightFamily_one_weight (t i) -
       weightedC _ isWeightFamily_one_weight s * weightedX _ isWeightFamily_one_weight i) := (rfl)
 
-/-- **The relations the ideal imposes**: in `A⟨X₁, …, Xₖ⟩ ⧸ (tᵢ - s Xᵢ)` the class of the constant
-`s` times the class of the variable `Xᵢ` is the class of the constant `tᵢ`. `simp` rewrites this
-product only with the class of `s` on the left; for the other order, rewrite with `mul_comm` first.
-When the class of `s` is a unit (`isUnit_rationalRelationIdeal_quotientMk_weightedC`), this
-identifies the class of `Xᵢ` with the class of `tᵢ` times the inverse of the class of `s`. -/
+/-- *The relations the ideal imposes*: in $`A\langle X_1, \ldots, X_k\rangle / (t_i - s X_i)` the
+class of the constant {lean}`s` times the class of the variable $`X_i` is the class of the constant
+$`t_i`. {tactic}`simp` rewrites this product only with the class of {lean}`s` on the left; for the
+other order, rewrite with {name}`mul_comm` first. When the class of {lean}`s` is a unit
+({forward}`isUnit_rationalRelationIdeal_quotientMk_weightedC`), this identifies the class of $`X_i`
+with the class of $`t_i` times the inverse of the class of {lean}`s`. -/
 @[simp]
 theorem rationalRelationIdeal_quotientMk_weightedC_mul_weightedX (t : Fin k → A) (s : A)
     (i : Fin k) :
@@ -126,8 +145,8 @@ theorem rationalRelationIdeal_quotientMk_weightedC_mul_weightedX (t : Fin k → 
   -- `tᵢ - s Xᵢ` is a generator of the ideal
   Eq.symm <| Ideal.Quotient.eq.2 <| Ideal.subset_span ⟨i, rfl⟩
 
-/-- **`s` becomes a unit in `A⟨X₁, …, Xₖ⟩ ⧸ (tᵢ - s Xᵢ)`** when `s` and the numerators `tᵢ` generate
-the unit ideal of `A`. -/
+/-- *{lean}`s` becomes a unit in $`A\langle X_1, \ldots, X_k\rangle / (t_i - s X_i)`* when {lean}`s`
+and the numerators $`t_i` generate the unit ideal of {lean}`A`. -/
 theorem isUnit_rationalRelationIdeal_quotientMk_weightedC {t : Fin k → A} {s : A}
     (hspan : Ideal.span (insert s (Set.range t)) = ⊤) : IsUnit (Ideal.Quotient.mk
       (rationalRelationIdeal t s) (weightedC _ isWeightFamily_one_weight s)) := by
@@ -333,18 +352,20 @@ private theorem completionToRationalQuotient_comp_rationalQuotientToCompletion :
     simp [rationalQuotientToCompletion_quotientMk_weightedX, ← map_mul,
       ← UniformSpace.Completion.coe_mul]
 
-/-- **Wedhorn's Example 6.38**: over a complete Huber ring `A`, for a presentation `(T, s)` and a
-listing `t : Fin k → A` of numerators, the ring isomorphism
+/-- *Wedhorn's Example 6.38*: over a complete Huber ring {lean}`A`, for a presentation $`(T, s)` and
+a listing {lean}`t : Fin k → A` of numerators, the ring isomorphism
 
-```text
+```
 A⟨X₁, …, Xₖ⟩ ⧸ (t₁ - s X₁, …, tₖ - s Xₖ)  ≃  A⟨T/s⟩
 ```
 
-that is the structure map from `A` on constants and sends `Xᵢ` to `tᵢ/s`. The hypotheses: every
-`tᵢ` lies in `T` (`ht`), every element of `T` is `s` or some `tᵢ` (`hsplit`), `T` and `s`
-generate the unit ideal (`hspan`), and the relation ideal is closed (`hcl`). For instance, `hcl`
-holds when `A` is a separated strongly noetherian Tate ring, by
-`TauCeti.Huber.isClosed_of_isNoetherian`. -/
+that is the structure map from {lean}`A` on constants and sends $`X_i` to $`t_i/s`. The hypotheses:
+every $`t_i` lies in {lean}`T` ({lean}`ht`), every element of {lean}`T` is {lean}`s` or some $`t_i`
+({lean}`hsplit`), {lean}`T` and {lean}`s` generate the unit ideal ({lean}`hspan`), and the relation
+ideal is closed ({lean}`hcl`). For instance, {lean}`hcl` holds when {lean}`A` is a separated
+strongly noetherian Tate ring, by
+{name (scope := "TauCeti.RingTheory.Huber.ClosedSubmodule")}`TauCeti.Huber.isClosed_of_isNoetherian`.
+-/
 noncomputable def rationalQuotientRingEquiv :
     letI := locUniformSpace P T s S hden
     letI := isUniformAddGroup_locUniformSpace P T s S hden
@@ -362,9 +383,10 @@ noncomputable def rationalQuotientRingEquiv :
     (completionToRationalQuotient_comp_rationalQuotientToCompletion P T s S hden t ht hsplit hspan
       hcl)
 
-/-- **On constants the identification is the structure map** `A → A⟨T/s⟩`. The values on the
-variables are given by `rationalQuotientRingEquiv_quotientMk_weightedX`, and
-`rationalQuotientRingEquiv_symm_toCompletionLoc` is the same fact read through the inverse. -/
+/-- *On constants the identification is the structure map* $`A \to A\langle T/s\rangle`. The values
+on the variables are given by {forward}`rationalQuotientRingEquiv_quotientMk_weightedX`, and
+{forward}`rationalQuotientRingEquiv_symm_toCompletionLoc` is the same fact read through the inverse.
+-/
 @[simp]
 theorem rationalQuotientRingEquiv_quotientMk_weightedC (a : A) :
     letI := locUniformSpace P T s S hden
@@ -375,10 +397,12 @@ theorem rationalQuotientRingEquiv_quotientMk_weightedC (a : A) :
       toCompletionLoc P T s S hden a :=
   rationalQuotientToCompletion_quotientMk_weightedC P T s S hden t ht a
 
-/-- **The identification is compatible with the structure maps from `A`**: it sends the image of
-`a` under `algebraMap A (A⟨X₁, …, Xₖ⟩ ⧸ (tᵢ - s Xᵢ))` to the image of `a` in `A⟨T/s⟩`. This is
-`rationalQuotientRingEquiv_quotientMk_weightedC` stated through the `A`-algebra structure of the
-quotient, which is the form that composes with `algebraMap`, for instance under `RingHom.ext`. -/
+/-- *The identification is compatible with the structure maps from {lean}`A`*: it sends the image of
+{lean}`a` under $`\operatorname{algebraMap}(A, A\langle X_1, \ldots, X_k\rangle / (t_i - s X_i))` to
+the image of {lean}`a` in $`A\langle T/s\rangle`. This is
+{name}`rationalQuotientRingEquiv_quotientMk_weightedC` stated through the {lean}`A`-algebra
+structure of the quotient, which is the form that composes with {name}`algebraMap`, for instance
+under {name}`RingHom.ext`. -/
 @[simp]
 theorem rationalQuotientRingEquiv_algebraMap (a : A) :
     letI := locUniformSpace P T s S hden
@@ -388,9 +412,9 @@ theorem rationalQuotientRingEquiv_algebraMap (a : A) :
       toCompletionLoc P T s S hden a :=
   rationalQuotientRingEquiv_quotientMk_weightedC P T s S hden t ht hsplit hspan hcl a
 
-/-- **The identification sends `Xᵢ` to `tᵢ/s`**: the class of the variable goes to the image in
-`A⟨T/s⟩` of the fraction `divBy (t i) s`. The inverse form is
-`rationalQuotientRingEquiv_symm_coe_divBy`. -/
+/-- *The identification sends $`X_i` to $`t_i/s`*: the class of the variable goes to the image in
+$`A\langle T/s\rangle` of the fraction $`\operatorname{divBy}(t(i), s)`. The inverse form is
+{forward}`rationalQuotientRingEquiv_symm_coe_divBy`. -/
 @[simp]
 theorem rationalQuotientRingEquiv_quotientMk_weightedX (i : Fin k) :
     letI := locUniformSpace P T s S hden
@@ -401,9 +425,10 @@ theorem rationalQuotientRingEquiv_quotientMk_weightedX (i : Fin k) :
       ((divBy (t i) s : S) : UniformSpace.Completion S) :=
   rationalQuotientToCompletion_quotientMk_weightedX P T s S hden t ht i
 
-/-- **The inverse identification on `A`**: it sends the image of `a` in `A⟨T/s⟩` to the class of
-the constant `a`. Use it with `rw`: `simp` first rewrites `toCompletionLoc` by
-`toCompletionLoc_apply`, so the left-hand side is not in simp normal form. -/
+/-- *The inverse identification on {lean}`A`*: it sends the image of {lean}`a` in
+$`A\langle T/s\rangle` to the class of the constant {lean}`a`. Use it with {tactic}`rw`:
+{tactic}`simp` first rewrites {name}`toCompletionLoc` by {name}`toCompletionLoc_apply`, so the
+left-hand side is not in simp normal form. -/
 theorem rationalQuotientRingEquiv_symm_toCompletionLoc (a : A) :
     letI := locUniformSpace P T s S hden
     letI := isUniformAddGroup_locUniformSpace P T s S hden
@@ -413,11 +438,12 @@ theorem rationalQuotientRingEquiv_symm_toCompletionLoc (a : A) :
       Ideal.Quotient.mk _ (weightedC _ isWeightFamily_one_weight a) :=
   completionToRationalQuotient_toCompletionLoc P T s S hden t hsplit hspan hcl a
 
-/-- **The inverse identification sends `tᵢ/s` to `Xᵢ`**: the image in `A⟨T/s⟩` of the fraction
-`divBy (t i) s` goes to the class of the variable. `simp` and `rw` find it only while the numerator
-is still of the form `t i`; for a concrete listing such as `![f, g]`, whose entries `simp` evaluates
-first, `simp [RingEquiv.symm_apply_eq]` reaches the class of the variable through
-`rationalQuotientRingEquiv_quotientMk_weightedX` instead. -/
+/-- *The inverse identification sends $`t_i/s` to $`X_i`*: the image in $`A\langle T/s\rangle` of
+the fraction $`\operatorname{divBy}(t(i), s)` goes to the class of the variable. {tactic}`simp` and
+{tactic}`rw` find it only while the numerator is still of the form {lean}`t i`; for a concrete
+listing such as {forward_lean}`![f, g]`, whose entries {tactic}`simp` evaluates first,
+{tactic}`simp [RingEquiv.symm_apply_eq]` reaches the class of the variable through
+{name}`rationalQuotientRingEquiv_quotientMk_weightedX` instead. -/
 @[simp]
 theorem rationalQuotientRingEquiv_symm_coe_divBy (i : Fin k) :
     letI := locUniformSpace P T s S hden
@@ -428,8 +454,10 @@ theorem rationalQuotientRingEquiv_symm_coe_divBy (i : Fin k) :
       Ideal.Quotient.mk _ (weightedX _ isWeightFamily_one_weight i) := by
   simp [RingEquiv.symm_apply_eq]
 
-/-- The identification `A⟨X₁, …, Xₖ⟩ ⧸ (tᵢ - s Xᵢ) ≃+* A⟨T/s⟩` is continuous. With
-`continuous_rationalQuotientRingEquiv_symm` this makes it an isomorphism of topological rings. -/
+/-- The identification
+$`A\langle X_1, \ldots, X_k\rangle / (t_i - s X_i) \simeq_{+*} A\langle T/s\rangle` is continuous.
+With {forward}`continuous_rationalQuotientRingEquiv_symm` this makes it an isomorphism of
+topological rings. -/
 theorem continuous_rationalQuotientRingEquiv :
     letI := locUniformSpace P T s S hden
     letI := isUniformAddGroup_locUniformSpace P T s S hden
@@ -437,8 +465,10 @@ theorem continuous_rationalQuotientRingEquiv :
     Continuous (rationalQuotientRingEquiv P T s S hden t ht hsplit hspan hcl) :=
   continuous_rationalQuotientToCompletion P T s S hden t ht
 
-/-- The inverse of the identification `A⟨X₁, …, Xₖ⟩ ⧸ (tᵢ - s Xᵢ) ≃+* A⟨T/s⟩` is continuous. With
-`continuous_rationalQuotientRingEquiv` this makes it an isomorphism of topological rings. -/
+/-- The inverse of the identification
+$`A\langle X_1, \ldots, X_k\rangle / (t_i - s X_i) \simeq_{+*} A\langle T/s\rangle` is continuous.
+With {name}`continuous_rationalQuotientRingEquiv` this makes it an isomorphism of topological rings.
+-/
 theorem continuous_rationalQuotientRingEquiv_symm :
     letI := locUniformSpace P T s S hden
     letI := isUniformAddGroup_locUniformSpace P T s S hden
@@ -446,15 +476,16 @@ theorem continuous_rationalQuotientRingEquiv_symm :
     Continuous (rationalQuotientRingEquiv P T s S hden t ht hsplit hspan hcl).symm :=
   continuous_completionToRationalQuotient P T s S hden t hsplit hspan hcl
 
-/-- **The presentation map `A⟨X₁, …, Xₖ⟩ → A⟨T/s⟩`**: the quotient map by the relation ideal
-`(tᵢ - s Xᵢ)` followed by `rationalQuotientRingEquiv`. It exhibits the completed rational
-localisation as a quotient of a restricted power-series ring in one stroke, which is what a
-caller wanting generators and relations for `A⟨T/s⟩` needs: it is surjective
-(`rationalQuotientHom_surjective`) and continuous (`continuous_rationalQuotientHom`), sends a
-constant to its image under the structure map (`rationalQuotientHom_weightedC`), takes the
-relations to zero (`rationalQuotientHom_weightedC_mul_weightedX`), and has the relation ideal for
-its kernel (`rationalQuotientHom_eq_zero_iff_mem`). Its hypotheses are those of
-`rationalQuotientRingEquiv`. -/
+/-- *The presentation map $`A\langle X_1, \ldots, X_k\rangle \to A\langle T/s\rangle`*: the quotient
+map by the relation ideal $`(t_i - s X_i)` followed by {name}`rationalQuotientRingEquiv`. It
+exhibits the completed rational localisation as a quotient of a restricted power-series ring in one
+stroke, which is what a caller wanting generators and relations for $`A\langle T/s\rangle` needs: it
+is surjective ({forward}`rationalQuotientHom_surjective`) and continuous
+({forward}`continuous_rationalQuotientHom`), sends a constant to its image under the structure map
+({forward}`rationalQuotientHom_weightedC`), takes the relations to zero
+({forward}`rationalQuotientHom_weightedC_mul_weightedX`), and has the relation ideal for its kernel
+({forward}`rationalQuotientHom_eq_zero_iff_mem`). Its hypotheses are those of
+{name}`rationalQuotientRingEquiv`. -/
 noncomputable def rationalQuotientHom :
     letI := locUniformSpace P T s S hden
     letI := isUniformAddGroup_locUniformSpace P T s S hden
@@ -467,9 +498,9 @@ noncomputable def rationalQuotientHom :
   (rationalQuotientRingEquiv P T s S hden t ht hsplit hspan hcl).toRingHom.comp
     (Ideal.Quotient.mk _)
 
-/-- **The presentation map is surjective**: every element of `A⟨T/s⟩` is the image of a restricted
-power series. This is what lets a statement about `A⟨T/s⟩` be checked on restricted power series,
-as the Laurent-cover chase does. -/
+/-- *The presentation map is surjective*: every element of $`A\langle T/s\rangle` is the image of a
+restricted power series. This is what lets a statement about $`A\langle T/s\rangle` be checked on
+restricted power series, as the Laurent-cover chase does. -/
 theorem rationalQuotientHom_surjective :
     letI := locUniformSpace P T s S hden
     letI := isUniformAddGroup_locUniformSpace P T s S hden
@@ -483,10 +514,10 @@ theorem rationalQuotientHom_surjective :
   rw [RingEquiv.toRingHom_eq_coe, RingHom.coe_comp, RingHom.coe_coe]
   exact (RingEquiv.surjective _).comp Ideal.Quotient.mk_surjective
 
-/-- **The presentation map is continuous.** With `rationalQuotientHom_surjective` this is what
-makes it usable as a presentation of the topological ring `A⟨T/s⟩`: a continuous map out of
-`A⟨T/s⟩` may be tested after composing with it, by
-`TauCeti.Huber.weightedRestrictedSubring_ringHom_ext_of_continuous`. -/
+/-- *The presentation map is continuous.* With {name}`rationalQuotientHom_surjective` this is what
+makes it usable as a presentation of the topological ring $`A\langle T/s\rangle`: a continuous map
+out of $`A\langle T/s\rangle` may be tested after composing with it, by
+{name}`TauCeti.Huber.weightedRestrictedSubring_ringHom_ext_of_continuous`. -/
 theorem continuous_rationalQuotientHom :
     letI := locUniformSpace P T s S hden
     letI := isUniformAddGroup_locUniformSpace P T s S hden
@@ -494,7 +525,7 @@ theorem continuous_rationalQuotientHom :
     Continuous (rationalQuotientHom P T s S hden t ht hsplit hspan hcl) :=
   (continuous_rationalQuotientRingEquiv P T s S hden t ht hsplit hspan hcl).comp continuous_quot_mk
 
-/-- **The presentation map on constants** is the structure map `A → A⟨T/s⟩`. -/
+/-- *The presentation map on constants* is the structure map $`A \to A\langle T/s\rangle`. -/
 @[simp]
 theorem rationalQuotientHom_weightedC (a : A) :
     letI := locUniformSpace P T s S hden
@@ -505,7 +536,7 @@ theorem rationalQuotientHom_weightedC (a : A) :
       toCompletionLoc P T s S hden a :=
   rationalQuotientRingEquiv_quotientMk_weightedC P T s S hden t ht hsplit hspan hcl a
 
-/-- **The presentation map sends `Xᵢ` to `tᵢ/s`.** -/
+/-- *The presentation map sends $`X_i` to $`t_i/s`.* -/
 @[simp]
 theorem rationalQuotientHom_weightedX (i : Fin k) :
     letI := locUniformSpace P T s S hden
@@ -516,14 +547,15 @@ theorem rationalQuotientHom_weightedX (i : Fin k) :
       ((divBy (t i) s : S) : UniformSpace.Completion S) :=
   rationalQuotientRingEquiv_quotientMk_weightedX P T s S hden t ht hsplit hspan hcl i
 
-/-- **The presentation map takes the relations to zero**: the images of the constant `s` and of
-the variable `Xᵢ` multiply to the image of the constant `tᵢ`. This is the relation `tᵢ - s Xᵢ`
-read in `A⟨T/s⟩`, and it is stated this way rather than as `Xᵢ ↦ tᵢ/s` so that it can be used
-without naming the fraction; where `s` is invertible in `A⟨T/s⟩` it determines the image of
-`Xᵢ`. Unlike the neighbouring normal-form rules this one is not `@[simp]`, and cannot be: `simp`
-rewrites the left factor by `rationalQuotientHom_weightedC` and then by `toCompletionLoc_apply`,
-so this left-hand side is not in simp normal form. Use it with `rw`, or state the goal with the
-left factor already rewritten. -/
+/-- *The presentation map takes the relations to zero*: the images of the constant {lean}`s` and of
+the variable $`X_i` multiply to the image of the constant $`t_i`. This is the relation
+$`t_i - s X_i` read in $`A\langle T/s\rangle`, and it is stated this way rather than as
+$`X_i \mapsto t_i/s` so that it can be used without naming the fraction; where {lean}`s` is
+invertible in $`A\langle T/s\rangle` it determines the image of $`X_i`. Unlike the neighbouring
+normal-form rules this one is not {attr}`@[simp]`, and cannot be: {tactic}`simp` rewrites the left
+factor by {name}`rationalQuotientHom_weightedC` and then by {name}`toCompletionLoc_apply`, so this
+left-hand side is not in simp normal form. Use it with {tactic}`rw`, or state the goal with the left
+factor already rewritten. -/
 theorem rationalQuotientHom_weightedC_mul_weightedX (i : Fin k) :
     letI := locUniformSpace P T s S hden
     letI := isUniformAddGroup_locUniformSpace P T s S hden
@@ -537,14 +569,14 @@ theorem rationalQuotientHom_weightedC_mul_weightedX (i : Fin k) :
   rw [rationalQuotientHom, RingHom.comp_apply, RingHom.comp_apply, RingHom.comp_apply, ← map_mul,
     rationalRelationIdeal_quotientMk_weightedC_mul_weightedX]
 
-/-- **The kernel of the presentation map is the relation ideal**: a restricted power series is
-taken to zero exactly when it lies in `(t₁ - s X₁, …, tₖ - s Xₖ)`. Read left to right this turns
-a vanishing statement in `A⟨T/s⟩` back into a membership in `A⟨X₁, …, Xₖ⟩`; read right to left it
-is `rationalRelationIdeal`'s defining property carried through the quotient map, so a caller can
-also use it to show that a value of the presentation map vanishes. Together with
-`rationalQuotientHom_surjective`, `rationalQuotientHom_weightedC` and
-`rationalQuotientHom_weightedC_mul_weightedX` it presents `A⟨T/s⟩` by generators and relations
-without mentioning the quotient. -/
+/-- *The kernel of the presentation map is the relation ideal*: a restricted power series is taken
+to zero exactly when it lies in $`(t_1 - s X_1, \ldots, t_k - s X_k)`. Read left to right this turns
+a vanishing statement in $`A\langle T/s\rangle` back into a membership in
+$`A\langle X_1, \ldots, X_k\rangle`; read right to left it is {name}`rationalRelationIdeal`'s
+defining property carried through the quotient map, so a caller can also use it to show that a value
+of the presentation map vanishes. Together with {name}`rationalQuotientHom_surjective`,
+{name}`rationalQuotientHom_weightedC` and {name}`rationalQuotientHom_weightedC_mul_weightedX` it
+presents $`A\langle T/s\rangle` by generators and relations without mentioning the quotient. -/
 @[simp]
 theorem rationalQuotientHom_eq_zero_iff_mem
     {u : weightedRestrictedSubring (fun _ : Fin k ↦ ({1} : Set A)) isWeightFamily_one_weight} :

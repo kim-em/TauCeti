@@ -9,6 +9,8 @@ public import TauCeti.RingTheory.Henselization.Algebra
 public import Mathlib.RingTheory.Jacobson.Ideal
 import TauCeti.RingTheory.Henselization.Residue
 
+set_option doc.verso true
+
 /-!
 # The Jacobson radical of the henselization
 
@@ -19,8 +21,8 @@ another neighbourhood. This supplies the radical condition in the definition of 
 pair, without assuming that the original ideal lies in the Jacobson radical.
 
 As a consequence, the henselization is the zero ring exactly when the ideal is the unit ideal:
-along `⊤` the extended ideal is everything, and otherwise the henselization keeps the nonzero
-quotient `R ⧸ I`.
+along $`\top` the extended ideal is everything, and otherwise the henselization keeps the nonzero
+quotient $`R / I`.
 
 ## References
 
@@ -69,7 +71,7 @@ theorem extended_le_jacobson (I : Ideal R) :
   simpa only [map_add, map_mul, map_one, AlgHom.commutes] using
     isUnit_stage_of_isUnit_quotient I B hu
 
-/-- The henselization of `(R, I)` is the zero ring exactly when `I` is the unit ideal. -/
+/-- The henselization of $`(R, I)` is the zero ring exactly when {lean}`I` is the unit ideal. -/
 theorem subsingleton_iff (I : Ideal R) : Subsingleton (algebra I) ↔ I = ⊤ := by
   refine ⟨fun _ ↦ Ideal.Quotient.subsingleton_iff.mp (quotient_bijective I).1.subsingleton, ?_⟩
   rintro rfl
@@ -77,7 +79,7 @@ theorem subsingleton_iff (I : Ideal R) : Subsingleton (algebra I) ↔ I = ⊤ :=
     (Ring.jacobson_lt_top (algebra (⊤ : Ideal R))).not_ge ?_
   simpa only [extended, Ideal.map_top] using extended_le_jacobson (⊤ : Ideal R)
 
-/-- The henselization of `(R, I)` is a nonzero ring exactly when `I` is a proper ideal. -/
+/-- The henselization of $`(R, I)` is a nonzero ring exactly when {lean}`I` is a proper ideal. -/
 theorem nontrivial_iff (I : Ideal R) : Nontrivial (algebra I) ↔ I ≠ ⊤ :=
   not_subsingleton_iff_nontrivial.symm.trans (subsingleton_iff I).not
 

@@ -10,42 +10,44 @@ public import TauCeti.RingTheory.FormalGroup.Module.Height.Basic
 import Mathlib.Algebra.CharP.Algebra
 import TauCeti.RingTheory.FormalGroup.Rigidity
 
+set_option doc.verso true
+
 /-!
 # Rigidity of homomorphisms of formal modules
 
-Let `O` be a discrete valuation ring and `R` a local `O`-algebra whose structure map is a local
-homomorphism and which is Hausdorff for the topology of its maximal ideal `𝔪`. A homomorphism of
-formal `O`-modules over `R` out of a formal module of finite height is determined by its reduction
-to the residue field. In particular two homomorphisms between lifts of a formal module of finite
-height that agree on the special fibre are equal, so comparisons between deformations of such a
-module are unique when they exist.
+Let $`O` be a discrete valuation ring and $`R` a local $`O`-algebra whose structure map is a local
+homomorphism and which is Hausdorff for the topology of its maximal ideal $`\mathfrak{m}`. A
+homomorphism of formal $`O`-modules over $`R` out of a formal module of finite height is determined
+by its reduction to the residue field. In particular two homomorphisms between lifts of a formal
+module of finite height that agree on the special fibre are equal, so comparisons between
+deformations of such a module are unique when they exist.
 
-A homomorphism of formal modules commutes with the action `[π]` of a uniformizer `π`. The linear
-coefficient of `[π]` is the image of `π`, which lies in `𝔪`, and finite height says exactly that
-the reduction of `[π]` is nonzero. The rigidity of homomorphisms intertwining two endomorphisms
-(`TauCeti.FormalGroupHom.eq_of_comp_eq_comp_of_map_residue_eq`) then applies. Its input, that
-the residue field of `R` has prime characteristic, follows from finite height: the reduction of
-`[π]` has order a power of the residue cardinality `q` of `O`, and this order is at least one,
-so the residue field of `O` is finite
-(`TauCeti.FormalModule.finite_residueField_of_height_ne_top`).
+A homomorphism of formal modules commutes with the action $`[\pi]` of a uniformizer $`\pi`. The
+linear coefficient of $`[\pi]` is the image of $`\pi`, which lies in $`\mathfrak{m}`, and finite
+height says exactly that the reduction of $`[\pi]` is nonzero. The rigidity of homomorphisms
+intertwining two endomorphisms ({name}`TauCeti.FormalGroupHom.eq_of_comp_eq_comp_of_map_residue_eq`)
+then applies. Its input, that the residue field of $`R` has prime characteristic, follows from
+finite height: the reduction of $`[\pi]` has order a power of the residue cardinality $`q` of $`O`,
+and this order is at least one, so the residue field of $`O` is finite
+({name}`TauCeti.FormalModule.finite_residueField_of_height_ne_top`).
 
-The rigidity of formal group laws through multiplication by `p`
-(`TauCeti.FormalGroupHom.eq_of_map_residue_eq`) asks for the underlying law to have finite height.
-That fails for formal `O`-modules when the fraction field of `O` has characteristic `p`: over
-`O = 𝔽_q⟦t⟧` the element `p` is zero, so `[p] = 0` and the height of the underlying law is
-infinite, while the Lubin–Tate module of `t X + X ^ q` has `O`-height one. The statement here
-uses `[π]` and covers both characteristics.
+The rigidity of formal group laws through multiplication by $`p`
+({name}`TauCeti.FormalGroupHom.eq_of_map_residue_eq`) asks for the underlying law to have finite
+height. That fails for formal $`O`-modules when the fraction field of $`O` has characteristic $`p`:
+over $`O = \mathbb{F}_q[[t]]` the element $`p` is zero, so $`[p] = 0` and the height of the
+underlying law is infinite, while the Lubin–Tate module of $`t X + X^q` has $`O`-height one. The
+statement here uses $`[\pi]` and covers both characteristics.
 
 ## Main results
 
-* `TauCeti.FormalModule.Hom.eq_of_map_residue_eq`: homomorphisms of formal modules out of a
+* {forward}`TauCeti.FormalModule.Hom.eq_of_map_residue_eq`: homomorphisms of formal modules out of a
   formal module of finite height are determined by their reductions.
 
 ## References
 
-* J. Lubin and J. Tate, *Formal moduli for one-parameter formal Lie groups*, Bull. Soc. Math.
+* J. Lubin and J. Tate, _Formal moduli for one-parameter formal Lie groups_, Bull. Soc. Math.
   France 94 (1966), 49–59, §2.
-* E. Viehmann and K. Ziegler, *Formal moduli of formal O_K-modules*, Astérisque 312 (2007),
+* E. Viehmann and K. Ziegler, _Formal moduli of formal O\_K-modules_, Astérisque 312 (2007),
   57–66, Lemma 2.6.
 -/
 
@@ -59,10 +61,10 @@ variable {O R : Type*} [CommRing O] [IsDomain O] [IsDiscreteValuationRing O] [Co
   [IsLocalRing R] [Algebra O R] [IsLocalHom (algebraMap O R)] [IsHausdorff (maximalIdeal R) R]
   {F G : FormalGroup R} {ρ : FormalModule O F} {τ : FormalModule O G}
 
-/-- **Rigidity of homomorphisms of formal modules.** Let `O` be a discrete valuation ring and `R`
-an `𝔪`-adically Hausdorff local `O`-algebra with local structure map. A homomorphism of formal
-`O`-modules over `R` out of a formal module of finite height is determined by its reduction to
-the residue field. -/
+/-- *Rigidity of homomorphisms of formal modules.* Let {lean}`O` be a discrete valuation ring and
+{lean}`R` an $`\mathfrak{m}`-adically Hausdorff local {lean}`O`-algebra with local structure map. A
+homomorphism of formal {lean}`O`-modules over {lean}`R` out of a formal module of finite height is
+determined by its reduction to the residue field. -/
 theorem Hom.eq_of_map_residue_eq (f g : ρ.Hom τ) (hρ : ρ.height ≠ ⊤)
     (hfg : f.toPowerSeries.map (residue R) = g.toPowerSeries.map (residue R)) : f = g := by
   obtain ⟨π, hπ⟩ := _root_.IsDiscreteValuationRing.exists_irreducible O

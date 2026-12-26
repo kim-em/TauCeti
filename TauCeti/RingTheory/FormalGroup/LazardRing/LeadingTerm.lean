@@ -7,41 +7,47 @@ module
 
 public import Mathlib.RingTheory.MvPowerSeries.Order
 public import TauCeti.RingTheory.FormalGroup.LazardRing.Polynomial
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Leading terms of the Lazard coordinates
 
-By Lazard's theorem a commutative formal group law over `R` is determined by its Lazard
-coordinates, the values `vₙ` of the generators `xₙ = TauCeti.LazardRing.generator n` of
-`L = ℤ[x₁, x₂, …]` (`TauCeti.LazardRing.homEquiv`).
+By Lazard's theorem a commutative formal group law over $`R` is determined by its Lazard
+coordinates, the values $`v_n` of the generators {forward_lean}`xₙ = TauCeti.LazardRing.generator n`
+of $`L = \mathbb{Z}[x_1, x_2, \ldots]` ({name}`TauCeti.LazardRing.homEquiv`).
 
-The generator `xₙ` has degree `2n`, the degree of the coefficients of the monomials of total degree
-`n + 1`. This file shows that the coordinate `xₙ` first appears in total degree `n + 1`, and there
-exactly through the Lazard cocycle `C_{n+1}`: if two commutative formal group laws `F` and `G`
-have the same coordinates `x_m` for `m < n`, then `F - G` vanishes below degree `n + 1`, and its
-part of degree `n + 1` is `(xₙ(F) - xₙ(G)) C_{n+1}`. Indeed a coefficient of total degree at most
-`n` is a polynomial in the `x_m` with `2m` at most its degree, and for `0 < i ≤ n` a coefficient
-`a_{i,n+1-i}` is `(n+1).choose i / d_{n+1}` times `xₙ` plus a polynomial in the `x_m`, `m < n`
-(`TauCeti.LazardRing.lt_of_mem_vars_mvPolynomialEquiv_symm_sub_smul_X`). For laws agreeing below
-degree `n + 1`, `FormalGroup.exists_homogeneousComponent_sub_eq_smul_lazardCocycle` gives the part
-of degree `n + 1` of `F - G` as some multiple of `C_{n+1}`; here that multiple is the difference of
-the Lazard coordinates.
+The generator $`x_n` has degree $`2n`, the degree of the coefficients of the monomials of total
+degree $`n + 1`. This file shows that the coordinate $`x_n` first appears in total degree $`n + 1`,
+and there exactly through the Lazard cocycle $`C_{n+1}`: if two commutative formal group laws $`F`
+and $`G` have the same coordinates $`x_m` for $`m < n`, then $`F - G` vanishes below degree
+$`n + 1`, and its part of degree $`n + 1` is $`(x_n(F) - x_n(G)) C_{n+1}`. Indeed a coefficient of
+total degree at most $`n` is a polynomial in the $`x_m` with $`2m` at most its degree, and for
+$`0 < i \le n` a coefficient $`a_{i,n+1-i}` is $`\binom{n+1}{i} / d_{n+1}` times $`x_n` plus a
+polynomial in the $`x_m`, $`m < n`
+({name}`TauCeti.LazardRing.lt_of_mem_vars_mvPolynomialEquiv_symm_sub_smul_X`). For laws agreeing
+below degree $`n + 1`,
+{name (scope := "TauCeti.RingTheory.FormalGroup.LeadingDifference")}`FormalGroup.exists_homogeneousComponent_sub_eq_smul_lazardCocycle`
+gives the part of degree $`n + 1` of $`F - G` as some multiple of $`C_{n+1}`; here that multiple is
+the difference of the Lazard coordinates.
 
-This is what the generic Lubin–Tate deformation of a formal group law of height `h`
-(`FormalGroup.lubinTateLaw`) needs: moving the coordinates `x_{pⁱ - 1}`, `0 < i < h`, by
-independent parameters `tᵢ` changes the law by `tᵢ C_{pⁱ}` in degree `pⁱ` and not at all below it.
+This is what the generic Lubin–Tate deformation of a formal group law of height $`h`
+({name (scope := "TauCeti.RingTheory.FormalGroup.Deformation.LubinTate")}`FormalGroup.lubinTateLaw`)
+needs: moving the coordinates $`x_{p^i - 1}`, $`0 < i < h`, by independent parameters $`t_i` changes
+the law by $`t_i C_{p^i}` in degree $`p^i` and not at all below it.
 
 ## Main results
 
-* `TauCeti.LazardRing.succ_le_order_map_sub_map`: if `φ` and `ψ` agree on `x_m` for `m < n`, then
-  the base changes of the universal law along them agree below degree `n + 1`.
-* `TauCeti.LazardRing.homogeneousComponent_map_sub_map_eq_smul_lazardCocycle`: their difference in
-  degree `n + 1` is `(φ xₙ - ψ xₙ) C_{n+1}`.
+* {forward}`TauCeti.LazardRing.succ_le_order_map_sub_map`: if $`\varphi` and $`\psi` agree on $`x_m`
+  for $`m < n`, then the base changes of the universal law along them agree below degree $`n + 1`.
+* {forward}`TauCeti.LazardRing.homogeneousComponent_map_sub_map_eq_smul_lazardCocycle`: their
+  difference in degree $`n + 1` is $`(\varphi x_n - \psi x_n) C_{n+1}`.
 
 ## References
 
-* M. Lazard, *Sur les groupes de Lie formels à un paramètre*, Bull. Soc. Math. France 83 (1955).
-* J. Lubin and J. Tate, *Formal moduli for one-parameter formal Lie groups*, Bull. Soc. Math.
+* M. Lazard, _Sur les groupes de Lie formels à un paramètre_, Bull. Soc. Math. France 83 (1955).
+* J. Lubin and J. Tate, _Formal moduli for one-parameter formal Lie groups_, Bull. Soc. Math.
   France 94 (1966), §1.
 -/
 
@@ -55,8 +61,8 @@ namespace TauCeti.LazardRing
 
 variable {R : Type*} [CommRing R]
 
-/-- Two homomorphisms agreeing on the generators occurring in `mvPolynomialEquiv.symm x` agree on
-`x`. -/
+/-- Two homomorphisms agreeing on the generators occurring in {lean}`mvPolynomialEquiv.symm x` agree
+on {lean}`x`. -/
 private theorem apply_eq_of_vars {φ ψ : LazardRing →+* R} {x : LazardRing}
     (h : ∀ m ∈ (mvPolynomialEquiv.symm x).vars, φ (generator m) = ψ (generator m)) :
     φ x = ψ x := by
@@ -66,8 +72,8 @@ private theorem apply_eq_of_vars {φ ψ : LazardRing →+* R} {x : LazardRing}
 
 variable {φ ψ : LazardRing →+* R} {n : ℕ+}
 
-/-- A coefficient of the universal formal group law of total degree at most `n` is a polynomial in
-the generators `x_m`, `m < n`. -/
+/-- A coefficient of the universal formal group law of total degree at most {lean}`n` is a
+polynomial in the generators $`x_m`, $`m < n`. -/
 private theorem lt_of_mem_vars_coeff_formalGroup {d : Fin 2 →₀ ℕ} (hd : d.degree ≤ n) {m : ℕ+}
     (hm : m ∈ (mvPolynomialEquiv.symm (coeff d formalGroup.toPowerSeries)).vars) : m < n := by
   have hhom : (mvPolynomialEquiv.symm (coeff d formalGroup.toPowerSeries)).IsWeightedHomogeneous
@@ -81,16 +87,16 @@ private theorem lt_of_mem_vars_coeff_formalGroup {d : Fin 2 →₀ ℕ} (hd : d.
   have := m.pos
   exact PNat.coe_lt_coe m n |>.1 (by omega)
 
-/-- If `φ` and `ψ` agree on the generators `x_m`, `m < n`, they agree on the coefficients of the
-universal formal group law of total degree at most `n`. -/
+/-- If {lean}`φ` and {lean}`ψ` agree on the generators $`x_m`, $`m < n`, they agree on the
+coefficients of the universal formal group law of total degree at most {lean}`n`. -/
 private theorem apply_coeff_formalGroup_eq_of_degree_le
     (h : ∀ m < n, φ (generator m) = ψ (generator m)) {d : Fin 2 →₀ ℕ} (hd : d.degree ≤ n) :
     φ (coeff d formalGroup.toPowerSeries) = ψ (coeff d formalGroup.toPowerSeries) :=
   apply_eq_of_vars fun _ hm ↦ h _ (lt_of_mem_vars_coeff_formalGroup hd hm)
 
-/-- If `φ` and `ψ` agree on the generators `x_m`, `m < n`, their values on a coefficient of total
-degree `n + 1` of the universal formal group law differ by the corresponding coefficient of
-`C_{n+1}` times `φ xₙ - ψ xₙ`. -/
+/-- If {lean}`φ` and {lean}`ψ` agree on the generators $`x_m`, $`m < n`, their values on a
+coefficient of total degree $`n + 1` of the universal formal group law differ by the corresponding
+coefficient of $`C_{n+1}` times $`\varphi x_n - \psi x_n`. -/
 private theorem apply_coeff_formalGroup_sub_of_degree_eq
     (h : ∀ m < n, φ (generator m) = ψ (generator m)) {d : Fin 2 →₀ ℕ}
     (hd : d.degree = n + 1) :
@@ -131,9 +137,9 @@ private theorem apply_coeff_formalGroup_sub_of_degree_eq
     split_ifs with h0
     exacts [absurd h0.2 hd0, (zero_mul _).symm]
 
-/-- **The Lazard coordinate `xₙ` first appears in degree `n + 1`.** If `φ` and `ψ` agree on the
-generators `x_m`, `m < n`, then the base changes of the universal formal group law along them
-agree below degree `n + 1`. -/
+/-- *The Lazard coordinate $`x_n` first appears in degree $`n + 1`.* If {lean}`φ` and {lean}`ψ`
+agree on the generators $`x_m`, $`m < n`, then the base changes of the universal formal group law
+along them agree below degree $`n + 1`. -/
 theorem succ_le_order_map_sub_map (h : ∀ m < n, φ (generator m) = ψ (generator m)) :
     ((n + 1 : ℕ) : ℕ∞) ≤
       ((formalGroup.map φ).toPowerSeries - (formalGroup.map ψ).toPowerSeries).order := by
@@ -141,9 +147,9 @@ theorem succ_le_order_map_sub_map (h : ∀ m < n, φ (generator m) = ψ (generat
   simp only [map_sub, FormalGroup.map_toPowerSeries, coeff_map]
   rw [apply_coeff_formalGroup_eq_of_degree_le h (by omega), sub_self]
 
-/-- **The Lazard coordinate `xₙ` enters through `C_{n+1}`.** If `φ` and `ψ` agree on the
-generators `x_m`, `m < n`, then in degree `n + 1` the base changes of the universal formal group
-law along them differ by `(φ xₙ - ψ xₙ) C_{n+1}`. -/
+/-- *The Lazard coordinate $`x_n` enters through $`C_{n+1}`.* If {lean}`φ` and {lean}`ψ` agree on
+the generators $`x_m`, $`m < n`, then in degree $`n + 1` the base changes of the universal formal
+group law along them differ by $`(\varphi x_n - \psi x_n) C_{n+1}`. -/
 theorem homogeneousComponent_map_sub_map_eq_smul_lazardCocycle
     (h : ∀ m < n, φ (generator m) = ψ (generator m)) :
     homogeneousComponent (n + 1)

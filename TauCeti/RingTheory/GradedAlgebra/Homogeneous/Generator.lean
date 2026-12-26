@@ -9,22 +9,25 @@ public import TauCeti.Algebra.DirectSum.Laurent
 public import TauCeti.Algebra.Polynomial.Laurent.Units.Connected
 public import TauCeti.RingTheory.GradedAlgebra.Homogeneous.Units
 
+set_option doc.verso true
+
 /-!
 # Homogeneous generators on a connected spectrum
 
 A grading of the free module of rank one over an integer-graded commutative ring has a
 homogeneous generator if the ring has preconnected prime spectrum. In particular this holds
 for domains. The grading is given by an internal decomposition compatible with the scalar
-grading, using Mathlib's `SetLike.GradedSMul`.
+grading, using Mathlib's {name}`SetLike.GradedSMul`.
 
-The Laurent polynomial recording the homogeneous components of `1` is a unit, without any
+The Laurent polynomial recording the homogeneous components of $`1` is a unit, without any
 connectedness hypothesis. On a connected spectrum, a coefficient of that unit is itself a
 unit, hence is the required homogeneous generator. The zero ring is included.
 
 Combining the existence of a homogeneous generator with the shift classification of
-`TauCeti.RingTheory.GradedAlgebra.Homogeneous.Units`, every compatible `ℤ`-grading of the free
-rank-one module over a `ℤ`-graded commutative ring with preconnected prime spectrum is
-graded-isomorphic to a shift `A(d)`, uniquely up to `TauCeti.ShiftClassGroup 𝒜`.
+{module}`TauCeti.RingTheory.GradedAlgebra.Homogeneous.Units`, every compatible $`\mathbb{Z}`-grading
+of the free rank-one module over a $`\mathbb{Z}`-graded commutative ring with preconnected prime
+spectrum is graded-isomorphic to a shift $`A(d)`, uniquely up to {name}`TauCeti.ShiftClassGroup` of
+𝒜.
 -/
 
 public section
@@ -42,7 +45,7 @@ variable {A σ τ : Type*} [CommSemiring A]
 
 include 𝒜 in
 /-- For a compatible grading on the free module of rank one, the Laurent polynomial of the
-homogeneous components of `1` is a unit, even if the spectrum is disconnected. -/
+homogeneous components of $`1` is a unit, even if the spectrum is disconnected. -/
 theorem isUnit_decomposeLaurent_one : IsUnit (decomposeLaurent ℳ (1 : A)) := by
   classical
   let m (i : ℤ) : A := decompose ℳ (1 : A) i
@@ -87,18 +90,18 @@ variable {A σ τ : Type*} [CommRing A]
     (𝒜 : ℤ → σ) (ℳ : ℤ → τ) [GradedRing 𝒜] [Decomposition ℳ]
     [SetLike.GradedSMul 𝒜 ℳ] [PreconnectedSpace (PrimeSpectrum A)]
 
-/-- Every compatible `ℤ`-grading of the free rank-one module over a `ℤ`-graded commutative ring
-with preconnected prime spectrum is graded-isomorphic to a shift `A(d)`. -/
+/-- Every compatible $`\mathbb{Z}`-grading of the free rank-one module over a $`\mathbb{Z}`-graded
+commutative ring with preconnected prime spectrum is graded-isomorphic to a shift $`A(d)`. -/
 theorem exists_shift_linearEquiv_of_connected :
     ∃ d : ℤ, ∃ φ : A ≃ₗ[A] A, ∀ n x, φ x ∈ ℳ n ↔ x ∈ 𝒜 (n + d) := by
   obtain ⟨c, u, hu, hmem⟩ := exists_isUnit_mem_of_connected 𝒜 ℳ
   obtain ⟨φ, hφ⟩ := exists_linearEquiv_of_isUnit_mem 𝒜 ℳ hu hmem
   exact ⟨-c, φ, fun n x ↦ by rw [hφ, sub_eq_add_neg]⟩
 
-/-- **Classification of rank-one gradings on a connected spectrum.** Over a `ℤ`-graded commutative
-ring with preconnected prime spectrum, every compatible `ℤ`-grading of the free rank-one module is
-graded-isomorphic to the shift `A(d)` if and only if `d` represents a unique class in
-`TauCeti.ShiftClassGroup 𝒜`. -/
+/-- *Classification of rank-one gradings on a connected spectrum.* Over a $`\mathbb{Z}`-graded
+commutative ring with preconnected prime spectrum, every compatible $`\mathbb{Z}`-grading of the
+free rank-one module is graded-isomorphic to the shift $`A(d)` if and only if $`d` represents a
+unique class in {lean}`TauCeti.ShiftClassGroup 𝒜`. -/
 theorem existsUnique_shiftClass_of_connected :
     ∃! c : ShiftClassGroup 𝒜,
       ∀ d : ℤ, (∃ φ : A ≃ₗ[A] A, ∀ n x, φ x ∈ ℳ n ↔ x ∈ 𝒜 (n + d)) ↔
@@ -106,9 +109,9 @@ theorem existsUnique_shiftClass_of_connected :
   obtain ⟨_, _, hu, hmem⟩ := exists_isUnit_mem_of_connected 𝒜 ℳ
   exact existsUnique_shiftClass_of_isUnit_mem 𝒜 ℳ hu hmem
 
-/-- Over a `ℤ`-graded commutative ring with preconnected prime spectrum whose homogeneous units
-all have degree zero, every compatible `ℤ`-grading of the free rank-one module is
-graded-isomorphic to a shift `A(d)` for a unique integer `d`. -/
+/-- Over a $`\mathbb{Z}`-graded commutative ring with preconnected prime spectrum whose homogeneous
+units all have degree zero, every compatible $`\mathbb{Z}`-grading of the free rank-one module is
+graded-isomorphic to a shift $`A(d)` for a unique integer $`d`. -/
 theorem existsUnique_shift_linearEquiv_of_connected (hbot : homogeneousUnitDegrees 𝒜 = ⊥) :
     ∃! d : ℤ, ∃ φ : A ≃ₗ[A] A, ∀ n x, φ x ∈ ℳ n ↔ x ∈ 𝒜 (n + d) := by
   obtain ⟨_, _, hu, hmem⟩ := exists_isUnit_mem_of_connected 𝒜 ℳ

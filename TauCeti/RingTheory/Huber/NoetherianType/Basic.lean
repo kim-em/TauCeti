@@ -9,6 +9,8 @@ public import TauCeti.RingTheory.Huber.StronglyNoetherian
 
 import Mathlib.RingTheory.Adjoin.FG
 
+set_option doc.verso true
+
 /-!
 # Huber rings of noetherian type
 
@@ -22,8 +24,8 @@ class.
 
 ## References
 
-* R. Huber, *A generalization of formal schemes and rigid analytic varieties*, Theorem 2.2.
-* T. Wedhorn, *Adic Spaces*, Remark 6.37.
+* R. Huber, _A generalization of formal schemes and rigid analytic varieties_, Theorem 2.2.
+* T. Wedhorn, _Adic Spaces_, Remark 6.37.
 -/
 
 public section
@@ -32,7 +34,7 @@ namespace TauCeti.Huber
 
 variable (A : Type*) [CommRing A] [TopologicalSpace A] [IsTopologicalRing A] [IsHuberRing A]
 
-/-- A Huber ring is **of noetherian type** if it has a noetherian ring of definition, or if it is
+/-- A Huber ring is *of noetherian type* if it has a noetherian ring of definition, or if it is
 a strongly noetherian Tate ring. -/
 @[mk_iff]
 class IsNoetherianType : Prop where

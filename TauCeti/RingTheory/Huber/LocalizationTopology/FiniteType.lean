@@ -13,54 +13,62 @@ public import TauCeti.RingTheory.Huber.TopologicallyFiniteType.Pair.Basic
 import TauCeti.RingTheory.Huber.TopologicallyFiniteType.Cancel
 import TauCeti.RingTheory.Huber.TopologicallyFiniteType.Comp
 import TauCeti.RingTheory.Huber.TopologicallyFiniteType.WeightedPresentation
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Finite-type presentations of rational localisation pairs
 
-Two presentations of a rational localisation pair `(A⟨T/s⟩, A_U⁺)` as a quotient of a completed
-restricted power-series pair are compared with the plus rings included.
+Two presentations of a rational localisation pair $`(A\langle T/s\rangle, A_U^+)` as a quotient of a
+completed restricted power-series pair are compared with the plus rings included.
 
-* Over a Tate ring, the evaluation map `A⟨X₁, …, Xₖ⟩ → A⟨T/s⟩`, sending `Xᵢ` to `tᵢ/s`, is a
-  quotient mapping of Huber pairs when the listed fractions cover `T/s` and the numerators
-  together with `s` generate the unit ideal.
-* Over any Huber ring, the evaluation map `A⟨X⟩_{T ∪ {s}} → A⟨T/s⟩` out of the weighted
-  restricted power series, sending `X` to `1/s`, is a quotient mapping of Huber pairs when
-  `T ∪ {s}` generates an open ideal. Hence the structure morphism `(A, A⁺) → (A⟨T/s⟩, A_U⁺)` is
-  topologically of finite type (`isTopologicallyFiniteType_toCompletionLocHom`) as a morphism of
-  pairs, not just of underlying rings, with no Tate hypothesis.
+* Over a Tate ring, the evaluation map $`A\langle X_1, \ldots, X_k\rangle \to A\langle T/s\rangle`,
+  sending $`X_i` to $`t_i/s`, is a quotient mapping of Huber pairs when the listed fractions cover
+  $`T/s` and the numerators together with $`s` generate the unit ideal.
+* Over any Huber ring, the evaluation map
+  $`A\langle X\rangle_{T \cup \{s\}} \to A\langle T/s\rangle` out of the weighted restricted power
+  series, sending $`X` to $`1/s`, is a quotient mapping of Huber pairs when $`T \cup \{s\}`
+  generates an open ideal. Hence the structure morphism $`(A, A^+) \to (A\langle T/s\rangle, A_U^+)`
+  is topologically of finite type
+  ({forward (full := TauCeti.Huber.PairOfDefinition.isTopologicallyFiniteType_toCompletionLocHom)}`isTopologicallyFiniteType_toCompletionLocHom`)
+  as a morphism of pairs, not just of underlying rings, with no Tate hypothesis.
 
 This is the affine input for refining finite-type charts by rational opens.
 
 The plus-ring comparison uses the completed plus rings on both sides. The image of the
 source plus ring is open because evaluation is open; its integral closure is consequently
-closed. It contains the constants from `A⁺` and the fractions `T/s`, hence the closure of
-the image of the integral closure of `A⁺[T/s]`, which is the localisation's plus ring.
-No completeness or separation assumption on `A` is needed.
+closed. It contains the constants from $`A^+` and the fractions $`T/s`, hence the closure of
+the image of the integral closure of $`A^+[T/s]`, which is the localisation's plus ring.
+No completeness or separation assumption on $`A` is needed.
 
 Composing a finite-type morphism with rational localisation preserves topological finite type
-(`isTopologicallyFiniteType_toCompletionLocHom_comp`), without a Tate hypothesis. A weighted
-presentation retains the original coefficient plus ring up to integrality and lifts every rational
-fraction. This makes its final evaluation a quotient mapping of pairs.
+({forward (full := TauCeti.Huber.PairOfDefinition.isTopologicallyFiniteType_toCompletionLocHom_comp)}`isTopologicallyFiniteType_toCompletionLocHom_comp`),
+without a Tate hypothesis. A weighted presentation retains the original coefficient plus ring up to
+integrality and lifts every rational fraction. This makes its final evaluation a quotient mapping of
+pairs.
 
 Base change along a rational localisation also preserves topological finite type, both for ring
-homomorphisms (`isTopologicallyFiniteType_completionLocMap`) and for morphisms of Huber pairs: if
-`f : (A, A⁺) → (B, B⁺)` is topologically of finite type, then so is the base change
-`(A⟨T/s⟩, A_U⁺) → (B⟨T'/f(s)⟩, B_V⁺)` of
-`TauCeti.Huber.PairOfDefinition.completionLocPairMap`
-(`isTopologicallyFiniteType_completionLocPairMap`). For `T'` with underlying set `f(T)` this is
-the map of coordinate rings over a rational open `R(T/s)` of `Spa(A, A⁺)` and its preimage in
-`Spa(B, B⁺)`, which is what restricting a chart of a morphism locally of finite type
-(Wedhorn, Definition 8.48) to a rational open of its target needs. Both the composition and the
-base-change statements apply to general Huber pairs, including non-Tate rings.
+homomorphisms
+({forward (full := TauCeti.Huber.PairOfDefinition.isTopologicallyFiniteType_completionLocMap)}`isTopologicallyFiniteType_completionLocMap`)
+and for morphisms of Huber pairs: if $`f : (A, A^+) \to (B, B^+)` is topologically of finite type,
+then so is the base change $`(A\langle T/s\rangle, A_U^+) \to (B\langle T'/f(s)\rangle, B_V^+)` of
+{name}`TauCeti.Huber.PairOfDefinition.completionLocPairMap`
+({forward (full := TauCeti.Huber.PairOfDefinition.isTopologicallyFiniteType_completionLocPairMap)}`isTopologicallyFiniteType_completionLocPairMap`).
+For $`T'` with underlying set $`f(T)` this is the map of coordinate rings over a rational open
+$`R(T/s)` of $`\operatorname{Spa}(A, A^+)` and its preimage in $`\operatorname{Spa}(B, B^+)`, which
+is what restricting a chart of a morphism locally of finite type (Wedhorn, Definition 8.48) to a
+rational open of its target needs. Both the composition and the base-change statements apply to
+general Huber pairs, including non-Tate rings.
 
 ## References
 
-* T. Wedhorn, *Adic Spaces*, arXiv:1910.05934v1, Example 6.38, Remark and Definition 8.41,
+* T. Wedhorn, _Adic Spaces_, arXiv:1910.05934v1, Example 6.38, Remark and Definition 8.41,
   Definition 8.42, Proposition 8.46, Definition 8.48, and Proposition 8.50.
-* The ring presentations are `TauCeti.Huber.PairOfDefinition.rationalEvalHom` from
-  `TauCeti.RingTheory.Huber.LocalizationTopology.Evaluation` and
-  `TauCeti.Huber.PairOfDefinition.weightedRationalEvalHom` from
-  `TauCeti.RingTheory.Huber.LocalizationTopology.WeightedEvaluation`.
+* The ring presentations are {name}`TauCeti.Huber.PairOfDefinition.rationalEvalHom` from
+  {module}`TauCeti.RingTheory.Huber.LocalizationTopology.Evaluation` and
+  {name}`TauCeti.Huber.PairOfDefinition.weightedRationalEvalHom` from
+  {module}`TauCeti.RingTheory.Huber.LocalizationTopology.WeightedEvaluation`.
 -/
 
 public section
@@ -76,7 +84,7 @@ variable {A : Type*} [CommRing A] [TopologicalSpace A] [IsTopologicalRing A] [Is
 
 variable {k : ℕ} (t : Fin k → A) (ht : ∀ i, t i ∈ T)
 
-/-- Evaluation at `tᵢ/s` as a morphism from the completed restricted-series pair to the
+/-- Evaluation at $`t_i/s` as a morphism from the completed restricted-series pair to the
 rational localisation pair. The variables belong to the source plus ring and the fractions
 belong to the target plus ring. -/
 noncomputable def rationalEvalPairHom :
@@ -182,10 +190,10 @@ private theorem adjoin_plus_le_comap_map_rationalEvalPairHom
       U.weightedC_mul_weightedX_mem_weighted_plus isWeightFamily_one_weight
         (i := i) (t := 1) (by simp)
 
-/-- **A criterion for quotient mappings onto a rational localisation pair**: a morphism of Huber
-pairs `(B, B⁺) → (A⟨T/s⟩, A_U⁺)` whose underlying ring homomorphism is an open quotient map is a
-quotient mapping as soon as the generators `A⁺` and `T/s` of `A⁺[T/s]` are integral over
-the image of `B⁺`. -/
+/-- *A criterion for quotient mappings onto a rational localisation pair*: a morphism of Huber pairs
+$`(B, B^+) \to (A\langle T/s\rangle, A_U^+)` whose underlying ring homomorphism is an open quotient
+map is a quotient mapping as soon as the generators $`A^+` and $`T/s` of $`A^+[T/s]` are integral
+over the image of $`B^+`. -/
 theorem isQuotientMapping_of_adjoin_le_integralClosure {B : Type*} [CommRing B] [TopologicalSpace B]
     [IsTopologicalRing B] [IsHuberRing B] {W : Pair B} :
     letI := locUniformSpace P T s S hden
@@ -273,9 +281,10 @@ variable {A : Type*} [CommRing A] [TopologicalSpace A] [IsTopologicalRing A] [Is
   [IsLocalization.Away s S] (hden : HasDenominatorPower P T s S)
   (hW : IsWeightFamily (rationalWeight T s))
 
-/-- The evaluation `X ↦ 1/s` as a morphism from the completed weighted pair
-`(A⟨X⟩_{T ∪ {s}}, A⟨X⟩_{T ∪ {s}}⁺)` to the rational localisation pair. The weighted variables
-`t X` go to the fractions `t/s` and to `s/s = 1`, which lie in the target plus ring. -/
+/-- The evaluation $`X \mapsto 1/s` as a morphism from the completed weighted pair
+$`(A\langle X\rangle_{T \cup \{s\}}, A\langle X\rangle_{T \cup \{s\}}^+)` to the rational
+localisation pair. The weighted variables $`t X` go to the fractions $`t/s` and to $`s/s = 1`, which
+lie in the target plus ring. -/
 noncomputable def weightedRationalEvalPairHom :
     letI := locUniformSpace P T s S hden
     letI := isUniformAddGroup_locUniformSpace P T s S hden
@@ -315,7 +324,7 @@ noncomputable def weightedRationalEvalPairHom :
   exact Subring.topologicalClosure_minimal _ hmap'
     ((V.plus.toAddSubgroup.isClosed_of_isOpen V.isRingOfIntegralElements.isOpen).preimage hπ) hx
 
-/-- The pair evaluation map is `TauCeti.Huber.PairOfDefinition.weightedRationalEvalHom` on
+/-- The pair evaluation map is {name}`TauCeti.Huber.PairOfDefinition.weightedRationalEvalHom` on
 underlying rings. -/
 @[simp]
 theorem toRingHom_weightedRationalEvalPairHom :
@@ -380,7 +389,7 @@ private theorem adjoin_plus_le_comap_map_weightedRationalEvalPairHom :
         mul_comm, invSelf_mul_algebraMap]
       rfl
 
-/-- **Over a Huber ring, the evaluation `X ↦ 1/s` is a quotient mapping of Huber pairs**: its
+/-- *Over a Huber ring, the evaluation $`X \mapsto 1/s` is a quotient mapping of Huber pairs*: its
 target plus ring is exactly the integral closure of the image of the completed source plus
 ring. -/
 theorem isQuotientMapping_weightedRationalEvalPairHom :
@@ -404,10 +413,11 @@ theorem isQuotientMapping_weightedRationalEvalPairHom :
   rw [toRingHom_weightedRationalEvalPairHom]
   exact isOpenQuotientMap_weightedRationalEvalHom P T s S hden hW
 
-/-- **Rational localisation of a Huber pair is topologically of finite type** (Wedhorn,
-Definition 8.42, at Example 6.38): if `T ∪ {s}` generates an open ideal, the structure morphism
-`(A, A⁺) → (A⟨T/s⟩, A_U⁺)` is presented by the weighted pair `(A⟨X⟩_{T ∪ {s}}, A⟨X⟩_{T ∪ {s}}⁺)`,
-`X ↦ 1/s`. No Tate hypothesis is needed. -/
+/-- *Rational localisation of a Huber pair is topologically of finite type* (Wedhorn, Definition
+8.42, at Example 6.38): if $`T \cup \{s\}` generates an open ideal, the structure morphism
+$`(A, A^+) \to (A\langle T/s\rangle, A_U^+)` is presented by the weighted pair
+$`(A\langle X\rangle_{T \cup \{s\}}, A\langle X\rangle_{T \cup \{s\}}^+)`, $`X \mapsto 1/s`. No Tate
+hypothesis is needed. -/
 theorem isTopologicallyFiniteType_toCompletionLocHom
     (hT : IsOpen (Ideal.span (insert s (T : Set A)) : Set A)) :
     letI := locUniformSpace P T s S hden
@@ -545,10 +555,10 @@ namespace TauCeti.Huber.PairOfDefinition
 variable {A : Type*} [CommRing A] [TopologicalSpace A] [IsTopologicalRing A] [IsHuberRing A]
   {B : Type*} [CommRing B] [TopologicalSpace B] [IsTopologicalRing B] [IsHuberRing B]
 
-/-- **Base change along a rational localisation preserves topological finite type** for Huber
-rings: if `f : A →+* B` is topologically of finite type and `T' ∪ {s'}` generates an open ideal of
-`B`, then the induced map `A⟨T/s⟩ → B⟨T'/f(s)⟩` (`completionLocMap`) is topologically of finite
-type. -/
+/-- *Base change along a rational localisation preserves topological finite type* for Huber rings:
+if {lean}`f : A →+* B` is topologically of finite type and {lean}`(T' : Set B) ∪ {s'}` generates an
+open ideal of {lean}`B`, then the induced map $`A\langle T/s\rangle \to B\langle T'/f(s)\rangle`
+({name}`completionLocMap`) is topologically of finite type. -/
 theorem isTopologicallyFiniteType_completionLocMap
     (P : PairOfDefinition A) (T : Finset A) (s : A) (S : Type*) [CommRing S] [Algebra A S]
     [IsLocalization.Away s S] (hden : HasDenominatorPower P T s S)
@@ -588,7 +598,7 @@ variable (P : PairOfDefinition A) (U : Pair A) (hP : P.ringOfDefinition ≤ U.pl
   [IsLocalization.Away s' S'] (hden' : HasDenominatorPower P' T' s' S')
   (hs : f.toRingHom s = s') (hT : ∀ t ∈ T, f.toRingHom t ∈ T')
 
-/-- **Base change along a rational localisation preserves topological finite type** for Huber
+/-- *Base change along a rational localisation preserves topological finite type* for Huber
 pairs. The target numerators and denominator must generate an open ideal; this holds for the
 preimage of a rational subset under a morphism topologically of finite type. -/
 theorem isTopologicallyFiniteType_completionLocPairMap (hf : f.IsTopologicallyFiniteType)

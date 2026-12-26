@@ -17,42 +17,50 @@ import TauCeti.RingTheory.Henselian.Basic
 import TauCeti.RingTheory.Henselian.Section
 import TauCeti.RingTheory.LocalRing.ResidueField.Ideal
 import TauCeti.RingTheory.LocalRing.ResidueField.Quotient
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Sections of étale algebras over a Henselian local ring
 
-Let `R` be a Henselian local ring with residue field `k`, and let `S` be an étale `R`-algebra.
-Reducing modulo the maximal ideal is a bijection from `R`-algebra maps `S → R` to `R`-algebra maps
-`S → k` (`TauCeti.HenselianLocalRing.comp_bijective`): every `k`-point of `S` lifts uniquely to an
-`R`-point. This is one of the equivalent characterisations of Henselian local rings, and the
-analogue for the maximal ideal of `Algebra.FormallyEtale.comp_bijective`, where the ideal is
-square-zero. It is the case of the Henselian pair `(R, 𝔪_R)` of
-`TauCeti.HenselianRing.comp_bijective`, since `k` is `R ⧸ 𝔪_R` by definition.
+Let $`R` be a Henselian local ring with residue field $`k`, and let $`S` be an étale $`R`-algebra.
+Reducing modulo the maximal ideal is a bijection from $`R`-algebra maps $`S \to R` to $`R`-algebra
+maps $`S \to k` ({forward}`TauCeti.HenselianLocalRing.comp_bijective`): every $`k`-point of $`S`
+lifts uniquely to an $`R`-point. This is one of the equivalent characterisations of Henselian local
+rings, and the analogue for the maximal ideal of {name}`Algebra.FormallyEtale.comp_bijective`, where
+the ideal is square-zero. It is the case of the Henselian pair $`(R, \mathfrak{m}_R)` of
+{name}`TauCeti.HenselianRing.comp_bijective`, since $`k` is $`R / \mathfrak{m}_R` by definition.
 
-In terms of prime ideals, an `R`-algebra retraction `τ : S → R` cuts out the prime `𝔮 = τ⁻¹(𝔪_R)`
-lying over `𝔪_R` with `κ(𝔪_R) → κ(𝔮)` bijective; conversely, over a Henselian local ring every
-such prime of an étale `R`-algebra comes from a unique `R`-algebra retraction
-(`TauCeti.HenselianLocalRing.existsUnique_algHom_comap_maximalIdeal_of_residueFieldMap_surjective`),
-and this property characterises Henselian local rings (`TauCeti.HenselianLocalRing.tfae_etale`).
+In terms of prime ideals, an $`R`-algebra retraction $`\tau : S \to R` cuts out the prime
+$`\mathfrak{q} = \tau^{-1}(\mathfrak{m}_R)` lying over $`\mathfrak{m}_R` with
+$`\kappa(\mathfrak{m}_R) \to \kappa(\mathfrak{q})` bijective; conversely, over a Henselian local
+ring every such prime of an étale $`R`-algebra comes from a unique $`R`-algebra retraction
+({forward}`TauCeti.HenselianLocalRing.existsUnique_algHom_comap_maximalIdeal_of_residueFieldMap_surjective`),
+and this property characterises Henselian local rings
+({forward}`TauCeti.HenselianLocalRing.tfae_etale`).
 
 ## Main results
 
-* `TauCeti.HenselianLocalRing.comp_bijective`: over a Henselian local ring, `R`-points of an étale
-  algebra are in bijection with its points over the residue field.
-* `TauCeti.HenselianLocalRing.existsUnique_algHom_comap_maximalIdeal_of_residueFieldMap_surjective`:
-  for a prime `𝔮` of an étale `R`-algebra over `𝔪_R` with `κ(𝔪_R) → κ(𝔮)` surjective, there is a
-  unique `R`-algebra retraction `τ : S → R` with `τ⁻¹(𝔪_R) = 𝔮`.
-* `TauCeti.HenselianLocalRing.tfae_etale`: equivalence of `HenselianLocalRing R`,
-  `HenselianRing R (maximalIdeal R)`, lifting of residue-field points of étale `R`-algebras, and
-  unique retractions at primes over `𝔪_R` with trivial residue field extension (Stacks, Tag 04GG).
-* `TauCeti.HenselianLocalRing.comp_bijective_of_algebra`: the relative form for an étale algebra
-  over an arbitrary base `R` and a Henselian local `R`-algebra `S`.
-* `TauCeti.HenselianLocalRing.existsUnique_aeval_eq_zero`: general multivariate Hensel's lemma for a
-  finite system `f : ι → MvPolynomial ι A` vanishing at a residue-field point `a₀` with invertible
-  Jacobian determinant, proved via `comp_bijective` on the Jacobian localization of
-  `MvPolynomial ι A ⧸ (f i)`.
-* `TauCeti.HenselianLocalRing.exists_eq_aeval`: fixed-point corollary for a finite system
-  `x i = p i x` whose constant and linear coefficients lie in `maximalIdeal A`.
+* {forward}`TauCeti.HenselianLocalRing.comp_bijective`: over a Henselian local ring, $`R`-points of
+  an étale algebra are in bijection with its points over the residue field.
+* {forward}`TauCeti.HenselianLocalRing.existsUnique_algHom_comap_maximalIdeal_of_residueFieldMap_surjective`:
+  for a prime $`\mathfrak{q}` of an étale $`R`-algebra over $`\mathfrak{m}_R` with
+  $`\kappa(\mathfrak{m}_R) \to \kappa(\mathfrak{q})` surjective, there is a unique $`R`-algebra
+  retraction $`\tau : S \to R` with $`\tau^{-1}(\mathfrak{m}_R) = \mathfrak{q}`.
+* {forward}`TauCeti.HenselianLocalRing.tfae_etale`: equivalence of {name}`HenselianLocalRing` for
+  $`R`, $`\operatorname{HenselianRing}(R, \operatorname{maximalIdeal}(R))`, lifting of residue-field
+  points of étale $`R`-algebras, and unique retractions at primes over $`\mathfrak{m}_R` with
+  trivial residue field extension (Stacks, Tag 04GG).
+* {forward}`TauCeti.HenselianLocalRing.comp_bijective_of_algebra`: the relative form for an étale
+  algebra over an arbitrary base $`R` and a Henselian local $`R`-algebra $`S`.
+* {forward}`TauCeti.HenselianLocalRing.existsUnique_aeval_eq_zero`: general multivariate Hensel's
+  lemma for a finite system $`f : \iota \to \operatorname{MvPolynomial}(\iota, A)` vanishing at a
+  residue-field point $`a_0` with invertible Jacobian determinant, proved via
+  {forward (full := TauCeti.HenselianLocalRing.comp_bijective)}`comp_bijective` on the Jacobian
+  localization of $`\operatorname{MvPolynomial}(\iota, A) / (f(i))`.
+* {forward}`TauCeti.HenselianLocalRing.exists_eq_aeval`: fixed-point corollary for a finite system
+  $`x(i) = p(i)(x)` whose constant and linear coefficients lie in $`\operatorname{maximalIdeal}(A)`.
 
 ## References
 
@@ -64,10 +72,11 @@ and this property characterises Henselian local rings (`TauCeti.HenselianLocalRi
 
 ## Provenance
 
-`TauCeti.HenselianLocalRing.exists_eq_aeval` is adapted from the multivariate Hensel lifting lemma
-used in `src/Lib/Cohomology/ProperBaseChange/LineCharts.lean` of `grh-lean`
-(https://github.com/lsernau/grh-lean, Apache 2.0, Copyright 2026 Anthropic, PBC), proved here via
-`TauCeti.HenselianLocalRing.comp_bijective`.
+{forward}`TauCeti.HenselianLocalRing.exists_eq_aeval` is adapted from the multivariate Hensel
+lifting lemma used in
+[src/Lib/Cohomology/ProperBaseChange/LineCharts.lean](https://github.com/lsernau/grh-lean/blob/main/src/Lib/Cohomology/ProperBaseChange/LineCharts.lean)
+of [grh-lean](https://github.com/lsernau/grh-lean) (Apache 2.0, Copyright 2026 Anthropic, PBC),
+proved here via {forward}`TauCeti.HenselianLocalRing.comp_bijective`.
 -/
 
 public section
@@ -84,11 +93,11 @@ section Henselian
 
 variable {R S : Type*} [CommRing R] [HenselianLocalRing R] [CommRing S] [Algebra R S]
 
-/-- Over a Henselian local ring `R`, reduction modulo the maximal ideal is a bijection from the
-`R`-points of an étale `R`-algebra `S` to its points over the residue field: every `R`-algebra map
-`S → k` lifts uniquely to an `R`-algebra map `S → R`. Compare
-`Algebra.FormallyEtale.comp_bijective`, the same statement for square-zero ideals over an
-arbitrary base. -/
+/-- Over a Henselian local ring {lean}`R`, reduction modulo the maximal ideal is a bijection from
+the {lean}`R`-points of an étale {lean}`R`-algebra {lean}`S` to its points over the residue field:
+every {lean}`R`-algebra map $`S \to k` lifts uniquely to an {lean}`R`-algebra map $`S \to R`.
+Compare {name}`Algebra.FormallyEtale.comp_bijective`, the same statement for square-zero ideals over
+an arbitrary base. -/
 @[stacks 04GG "sections of étale algebras through a residue field point"]
 theorem comp_bijective [Algebra.Etale R S] :
     Function.Bijective
@@ -96,16 +105,18 @@ theorem comp_bijective [Algebra.Etale R S] :
   -- `ResidueField R` is `R ⧸ maximalIdeal R` by definition.
   HenselianRing.comp_bijective (maximalIdeal R)
 
-/-- Every residue-field point `ψ : S →ₐ[R] ResidueField R` of an étale `R`-algebra over a
-Henselian local ring `R` lifts to a unique `R`-algebra retraction `φ : S →ₐ[R] R`. -/
+/-- Every residue-field point {lean}`ψ : S →ₐ[R] ResidueField R` of an étale {lean}`R`-algebra over
+a Henselian local ring {lean}`R` lifts to a unique {lean}`R`-algebra retraction $`\varphi` in
+{lean}`S →ₐ[R] R`. -/
 @[stacks 04GG "unique lift of a residue field point"]
 theorem existsUnique_algHom_comp_eq [Algebra.Etale R S] (ψ : S →ₐ[R] ResidueField R) :
     ∃! φ : S →ₐ[R] R, (Algebra.ofId R (ResidueField R)).comp φ = ψ :=
   comp_bijective.existsUnique ψ
 
-/-- Over a Henselian local ring `R`, every prime `𝔮` of an étale `R`-algebra `S` lying over `𝔪_R`
-such that `κ(𝔪_R) → κ(𝔮)` is surjective is the preimage of `𝔪_R` under a unique `R`-algebra
-retraction `τ : S →ₐ[R] R`. -/
+/-- Over a Henselian local ring {lean}`R`, every prime {lean}`𝔮` of an étale {lean}`R`-algebra
+{lean}`S` lying over $`\mathfrak{m}_R` such that $`\kappa(\mathfrak{m}_R) \to \kappa(\mathfrak{q})`
+is surjective is the preimage of $`\mathfrak{m}_R` under a unique {lean}`R`-algebra retraction
+$`\tau` in {lean}`S →ₐ[R] R`. -/
 @[stacks 04GG "(1) ⇒ (8)"]
 theorem existsUnique_algHom_comap_maximalIdeal_of_residueFieldMap_surjective [Algebra.Etale R S]
     {𝔮 : Ideal S} [𝔮.IsPrime] (h𝔮 : 𝔮.comap (algebraMap R S) = maximalIdeal R)
@@ -122,9 +133,9 @@ theorem existsUnique_algHom_comap_maximalIdeal_of_residueFieldMap_surjective [Al
   rw [τ'.ker_residue_comp_eq_comap_maximalIdeal, τ.ker_residue_comp_eq_comap_maximalIdeal,
     hτ', hτ_comap]
 
-/-- Over a Henselian local ring `R`, a prime `𝔮` of an étale `R`-algebra `S` lying over `𝔪_R`
-is cut out by an `R`-algebra retraction `τ : S →ₐ[R] R` if and only if `κ(𝔪_R) → κ(𝔮)` is
-bijective. -/
+/-- Over a Henselian local ring {lean}`R`, a prime {lean}`𝔮` of an étale {lean}`R`-algebra {lean}`S`
+lying over $`\mathfrak{m}_R` is cut out by an {lean}`R`-algebra retraction $`\tau` in
+{lean}`S →ₐ[R] R` if and only if $`\kappa(\mathfrak{m}_R) \to \kappa(\mathfrak{q})` is bijective. -/
 @[stacks 04GG "(8)"]
 theorem exists_algHom_comap_maximalIdeal_iff [Algebra.Etale R S] {𝔮 : Ideal S} [𝔮.IsPrime]
     (h𝔮 : 𝔮.comap (algebraMap R S) = maximalIdeal R) :
@@ -138,16 +149,17 @@ theorem exists_algHom_comap_maximalIdeal_iff [Algebra.Etale R S] {𝔮 : Ideal S
 
 end Henselian
 
-/-- **Étale retraction characterisations of Henselian local rings.** For a local ring `R`, the
+/-- *Étale retraction characterisations of Henselian local rings.* For a local ring {lean}`R`, the
 following are equivalent:
-1. `R` is a Henselian local ring;
-2. `(R, 𝔪_R)` is a Henselian pair;
-3. for every étale `R`-algebra `S`, reduction modulo `𝔪_R` is a bijection
-   `(S →ₐ[R] R) → (S →ₐ[R] ResidueField R)`;
-4. for every étale `R`-algebra `S`, every `R`-algebra map `S →ₐ[R] ResidueField R` lifts to
-   `S →ₐ[R] R`;
-5. for every étale `R`-algebra `S` and prime `𝔮` over `𝔪_R` with `κ(𝔪_R) → κ(𝔮)` bijective,
-   there is a unique `R`-algebra retraction `τ : S →ₐ[R] R` with `τ⁻¹(𝔪_R) = 𝔮`. -/
+1. {lean}`R` is a Henselian local ring;
+2. $`(R, \mathfrak{m}_R)` is a Henselian pair;
+3. for every étale {lean}`R`-algebra $`S`, reduction modulo $`\mathfrak{m}_R` is a bijection
+   from $`R`-algebra maps $`S \to R` to $`R`-algebra maps from $`S` to {lean}`ResidueField R`;
+4. for every étale {lean}`R`-algebra $`S`, every {lean}`R`-algebra map from $`S` to
+   {lean}`ResidueField R` lifts to an $`R`-algebra map $`S \to R`;
+5. for every étale {lean}`R`-algebra $`S` and prime $`\mathfrak{q}` over $`\mathfrak{m}_R` with
+   $`\kappa(\mathfrak{m}_R) \to \kappa(\mathfrak{q})` bijective, there is a unique {lean}`R`-algebra
+   retraction $`\tau : S \to R` with $`\tau^{-1}(\mathfrak{m}_R) = \mathfrak{q}`. -/
 @[stacks 04GG]
 theorem tfae_etale (R : Type u) [CommRing R] [_root_.IsLocalRing R] :
     List.TFAE
@@ -199,10 +211,10 @@ section Relative
 variable {R S A : Type*} [CommRing R] [CommRing S] [HenselianLocalRing S] [Algebra R S]
   [CommRing A] [Algebra R A] [Algebra.Etale R A]
 
-/-- The relative form of `comp_bijective`: for a Henselian local `R`-algebra `S` and an étale
-`R`-algebra `A`, reduction modulo the maximal ideal of `S` is a bijection from `R`-algebra maps
-`A → S` to `R`-algebra maps `A → κ(S)`. The base is arbitrary; `comp_bijective` is the case
-`S = R`. -/
+/-- The relative form of {name}`comp_bijective`: for a Henselian local {lean}`R`-algebra {lean}`S`
+and an étale {lean}`R`-algebra {lean}`A`, reduction modulo the maximal ideal of {lean}`S` is a
+bijection from {lean}`R`-algebra maps $`A \to S` to {lean}`R`-algebra maps $`A \to \kappa(S)`. The
+base is arbitrary; {name}`comp_bijective` is the case $`S = R`. -/
 @[stacks 08HQ "relative form, over an arbitrary base"]
 theorem comp_bijective_of_algebra :
     Function.Bijective
@@ -288,10 +300,11 @@ private theorem existsUnique_aeval_eq_zero_univ.{w} {A : Type w} [CommRing A]
     rw [← hval, ← hτ_apply (Z.val i), hτ_eq]
     exact (AlgHom.comp_apply σ toLoc (Z.val i)).symm
 
-/-- **Multivariate Hensel's lemma for a Henselian local ring.** Let `f : ι → MvPolynomial ι A` be
-a finite system of polynomials over a Henselian local ring `A`, and let `a₀ : ι → ResidueField A`
-be a residue-field root of `f` at which the Jacobian determinant `det (∂fᵢ/∂xⱼ (a₀))` is a unit.
-Then `a₀` lifts uniquely to a root `x : ι → A` of `f`. -/
+/-- *Multivariate Hensel's lemma for a Henselian local ring.* Let {lean}`f : ι → MvPolynomial ι A`
+be a finite system of polynomials over a Henselian local ring {lean}`A`, and let
+{lean}`a₀ : ι → ResidueField A` be a residue-field root of {lean}`f` at which the Jacobian
+determinant $`\det (\partial f_i/\partial x_j (a_0))` is a unit. Then {lean}`a₀` lifts uniquely to a
+root $`x : \iota \to A` of {lean}`f`. -/
 theorem existsUnique_aeval_eq_zero.{w, v} {A : Type w} [CommRing A] [HenselianLocalRing A]
     {ι : Type v} [Fintype ι] [DecidableEq ι] {f : ι → MvPolynomial ι A}
     {a₀ : ι → ResidueField A} (h0 : ∀ i : ι, MvPolynomial.aeval a₀ (f i) = 0)
@@ -332,9 +345,10 @@ theorem existsUnique_aeval_eq_zero.{w, v} {A : Type w} [CommRing A] [HenselianLo
     funext i
     simpa using congrFun hy (e'.symm i)
 
-/-- **Multivariate Hensel fixed-point lemma.** If the constant and linear coefficients of
-`p i : MvPolynomial ι A` lie in `IsLocalRing.maximalIdeal A`, then the system
-`x i = MvPolynomial.aeval x (p i)` has a solution `x : ι → A`. -/
+/-- *Multivariate Hensel fixed-point lemma.* If the constant and linear coefficients of $`p_i` (with
+{lean}`(p : ι → MvPolynomial ι A)`) lie in {lean}`IsLocalRing.maximalIdeal A`, then the system
+$`x_i = p_i(x)` has a solution $`x : \iota \to A`, i.e.
+{lean}`∃ x : ι → A, ∀ i, x i = MvPolynomial.aeval x (p i)`. -/
 theorem exists_eq_aeval.{w, v} {A : Type w} [CommRing A] [HenselianLocalRing A]
     {ι : Type v} [Finite ι] {p : ι → MvPolynomial ι A}
     (h0 : ∀ i : ι, (p i).coeff 0 ∈ maximalIdeal A)

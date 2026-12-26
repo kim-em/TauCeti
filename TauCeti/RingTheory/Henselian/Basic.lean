@@ -14,38 +14,44 @@ import Mathlib.Tactic.ComputeDegree
 import Mathlib.Tactic.LinearCombination
 import TauCeti.Algebra.CharP.LocalRing
 import TauCeti.RingTheory.Jacobson.Polynomial
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Henselian rings
 
 This file gathers the basic consequences of Henselianity that Mathlib does not provide.
 
-Mathlib has both halves of the comparison between `HenselianRing R I`, which lifts a simple root
-over `R ⧸ I`, and `HenselianLocalRing R`, which lifts a simple root over the residue field, except
-for the step that produces the local class from the ideal-theoretic one at `I = 𝔪`. So
-`IsAdicComplete.henselianRing` never reaches `HenselianLocalRing`, and the Henselian API is
-unavailable for a complete local ring such as the integers of a complete discretely valued field.
+Mathlib has both halves of the comparison between {name}`HenselianRing` for $`R` and $`I`, which
+lifts a simple root over $`R / I`, and {name}`HenselianLocalRing` for $`R`, which lifts a simple
+root over the residue field, except for the step that produces the local class from the
+ideal-theoretic one at $`I = \mathfrak{m}`. So {name}`IsAdicComplete.henselianRing` never reaches
+{name}`HenselianLocalRing`, and the Henselian API is unavailable for a complete local ring such as
+the integers of a complete discretely valued field.
 
-The step is short: the two differ only in their simplicity hypothesis, `IsUnit (f' a₀)` against
-`IsUnit (Ideal.Quotient.mk 𝔪 (f' a₀))`, and over a local ring a unit maps to a unit.
+The step is short: the two differ only in their simplicity hypothesis,
+$`\operatorname{IsUnit}(f'(a_0))` against
+$`\operatorname{IsUnit}(\overline{f'(a_0)})` in $`R / \mathfrak{m}`, and over a local
+ring a unit maps to a unit.
 
-Mathlib's `HenselianRing.exists_isRoot` lifts a simple root modulo `J` of a polynomial that need
-not be monic. This file adds that the lift is unique in its residue class modulo `J`, because two
-roots congruent modulo the Jacobson radical at which the derivative is a unit coincide.
+Mathlib's {name}`HenselianRing.exists_isRoot` lifts a simple root modulo $`J` of a polynomial that
+need not be monic. This file adds that the lift is unique in its residue class modulo $`J`, because
+two roots congruent modulo the Jacobson radical at which the derivative is a unit coincide.
 
-The second half of the file extracts roots. Let `R` be a ring that is Henselian at an ideal `J`,
-and let `n` be a natural number that is invertible in `R`. Then every element `w` congruent to `1`
-modulo an ideal `I ≤ J` has an `n`-th root that is itself congruent to `1` modulo `I`.
+The second half of the file extracts roots. Let $`R` be a ring that is Henselian at an ideal $`J`,
+and let $`n` be a natural number that is invertible in $`R`. Then every element $`w` congruent to
+$`1` modulo an ideal $`I \le J` has an $`n`-th root that is itself congruent to $`1` modulo $`I`.
 
-This is the standard source of `n`-th roots of principal units away from the residue
+This is the standard source of $`n`-th roots of principal units away from the residue
 characteristic: over the integer ring of a local field it shows that each positive-depth step of
-the unit filtration is carried onto itself by the `n`-th power map.
+the unit filtration is carried onto itself by the $`n`-th power map.
 
-Without assuming `n` invertible, every element of `1 + n²J` is the `n`-th power of an element
-of `1 + nJ`. The substitution `X = 1 + n Y` turns `Xⁿ - (1 + n² c)` into `n²` times a polynomial
-`Y + Y² h(Y) - c` with the simple root `0` modulo `J`. For `n = 2` this says that every element of
-`1 + 4J` is a square, which supplies deep square roots in residue characteristic two; it also
-follows from solving `t² + t = c` for `c ∈ J`.
+Without assuming $`n` invertible, every element of $`1 + n^2J` is the $`n`-th power of an element of
+$`1 + nJ`. The substitution $`X = 1 + n Y` turns $`X^n - (1 + n^2 c)` into $`n^2` times a polynomial
+$`Y + Y^2 h(Y) - c` with the simple root $`0` modulo $`J`. For $`n = 2` this says that every element
+of $`1 + 4J` is a square, which supplies deep square roots in residue characteristic two; it also
+follows from solving $`t^2 + t = c` for $`c \in J`.
 
 Finally, for a monic quadratic whose discriminant is a unit, any root modulo the Henselian ideal is
 simple and lifts to a root in the ring; when it has such a root, all its roots in an algebra without
@@ -53,37 +59,40 @@ zero divisors, commutative or not, already lie in the ring.
 
 ## Main results
 
-* `TauCeti.HenselianRing.henselianLocalRing`: a local ring that is Henselian at its maximal ideal
-  is a Henselian local ring.
-* `TauCeti.IsAdicComplete.henselianLocalRing`: a local ring that is complete for the adic topology
-  of its maximal ideal is a Henselian local ring.
-* `TauCeti.HenselianLocalRing.exists_pow_eq_of_residue_pow_eq`: a simple power root in the
+* {forward}`TauCeti.HenselianRing.henselianLocalRing`: a local ring that is Henselian at its maximal
+  ideal is a Henselian local ring.
+* {forward}`TauCeti.IsAdicComplete.henselianLocalRing`: a local ring that is complete for the adic
+  topology of its maximal ideal is a Henselian local ring.
+* {forward}`TauCeti.HenselianLocalRing.exists_pow_eq_of_residue_pow_eq`: a simple power root in the
   residue field lifts to a root with the same residue.
-* `Polynomial.existsUnique_isRoot_sub_mem`: the root of Mathlib's `HenselianRing.exists_isRoot`,
-  lifted from a simple root modulo `J` of a polynomial that need not be monic, is unique in its
-  residue class modulo `J`.
-* `TauCeti.HenselianLocalRing.exists_conic_eq`: a smooth conic perturbed by a cubic in the
+* {forward}`Polynomial.existsUnique_isRoot_sub_mem`: the root of Mathlib's
+  {name}`HenselianRing.exists_isRoot`, lifted from a simple root modulo $`J` of a polynomial that
+  need not be monic, is unique in its residue class modulo $`J`.
+* {forward}`TauCeti.HenselianLocalRing.exists_conic_eq`: a smooth conic perturbed by a cubic in the
   maximal ideal lifts each solution of its residue equation to a solution over the ring.
-* `TauCeti.HenselianRing.exists_pow_eq_and_sub_one_mem_of_sub_one_mem`: if `n` is invertible,
-  `I ≤ J` and `w ≡ 1 mod I`, then `w = a ^ n` for some `a ≡ 1 mod I`.
-* `TauCeti.HenselianRing.exists_le_pow_eq_one_add`: in a local ring Henselian at its maximal
-  ideal, `1 + m` with `m ∈ 𝓂` is a `k`-th power for arbitrarily large `k : ℕ`.
-* `TauCeti.HenselianRing.exists_pow_eq_one_add_sq_mul_of_mem`: for every natural number `n`, every
-  element of `1 + n²J` is the `n`-th power of an element of `1 + nJ`.
-* `TauCeti.HenselianRing.isSquare_one_add_four_mul_of_mem`: every element of `1 + 4J` is a square.
-* `TauCeti.HenselianRing.exists_quadratic_root_of_isUnit_discrim`: a root modulo `I` of a monic
-  quadratic `X ^ 2 + b X + c` with unit discriminant lifts to a root in `R` with unit derivative.
-* `TauCeti.HenselianRing.mem_range_algebraMap_of_isUnit_discrim`: when such a quadratic has a root
-  modulo `I`, all its roots in `R`-algebras without zero divisors already lie in `R`.
-* `TauCeti.HenselianRing.mem_range_algebraMap_of_sq_add_mul_add_eq_zero_of_isUnit`: its case `b` a
-  unit and `c ∈ I`, where the root modulo `I` is `0`.
+* {forward}`TauCeti.HenselianRing.exists_pow_eq_and_sub_one_mem_of_sub_one_mem`: if $`n` is
+  invertible, $`I \le J` and $`w \equiv 1 \bmod I`, then $`w = a^n` for some $`a \equiv 1 \bmod I`.
+* {forward}`TauCeti.HenselianRing.exists_le_pow_eq_one_add`: in a local ring Henselian at its
+  maximal ideal, $`1 + m` with $`m \in \mathcal{m}` is a $`k`-th power for arbitrarily large
+  $`k : \mathbb{N}`.
+* {forward}`TauCeti.HenselianRing.exists_pow_eq_one_add_sq_mul_of_mem`: for every natural number
+  $`n`, every element of $`1 + n^2J` is the $`n`-th power of an element of $`1 + nJ`.
+* {forward}`TauCeti.HenselianRing.isSquare_one_add_four_mul_of_mem`: every element of $`1 + 4J` is a
+  square.
+* {forward}`TauCeti.HenselianRing.exists_quadratic_root_of_isUnit_discrim`: a root modulo $`I` of a
+  monic quadratic $`X^2 + b X + c` with unit discriminant lifts to a root in $`R` with unit
+  derivative.
+* {forward}`TauCeti.HenselianRing.mem_range_algebraMap_of_isUnit_discrim`: when such a quadratic has
+  a root modulo $`I`, all its roots in $`R`-algebras without zero divisors already lie in $`R`.
+* {forward}`TauCeti.HenselianRing.mem_range_algebraMap_of_sq_add_mul_add_eq_zero_of_isUnit`: its
+  case $`b` a unit and $`c \in I`, where the root modulo $`I` is $`0`.
 
 ## Implementation notes
 
-Hensel's lemma applied to `X ^ n - w` at the approximate root `1` produces a root `a` with
-`a ≡ 1` modulo `J` only. The congruence is then sharpened to `I` through the factorization
-`a ^ n - 1 = (1 + a + ⋯ + a ^ (n - 1)) * (a - 1)`, whose first factor reduces to `n` modulo `J`
-and is therefore a unit, `J` lying in the Jacobson radical.
+Hensel's lemma applied to $`X^n - w` at the approximate root $`1` produces a root $`a` with
+$`a \equiv 1` modulo $`J` only. The congruence is then sharpened to $`I` through the factorization
+$`a^n - 1 = (1 + a + \cdots + a^{n - 1}) \cdot (a - 1)`, whose first factor reduces to $`n` modulo
+$`J` and is therefore a unit, $`J` lying in the Jacobson radical.
 -/
 
 public section
@@ -106,15 +115,16 @@ theorem HenselianRing.henselianLocalRing (R : Type*) [CommRing R] [IsLocalRing R
     HenselianRing.is_henselian (I := maximalIdeal R) f hf a₀ h₁ (h₂.map _)
 
 /-- A local ring that is complete for the adic topology of its maximal ideal is a Henselian local
-ring. This is Mathlib's `IsAdicComplete.henselianRing` at `I = 𝔪`, read through
-`TauCeti.HenselianRing.henselianLocalRing`. -/
+ring. This is Mathlib's {name}`IsAdicComplete.henselianRing` at $`I = \mathfrak{m}`, read through
+{name}`TauCeti.HenselianRing.henselianLocalRing`. -/
 instance IsAdicComplete.henselianLocalRing (R : Type*) [CommRing R] [IsLocalRing R]
     [IsAdicComplete (maximalIdeal R) R] : HenselianLocalRing R :=
   HenselianRing.henselianLocalRing R
 
 namespace HenselianLocalRing
 
-/-- If `n` is a unit, a unit residue root of `X ^ n - u` lifts to a root with the same residue. -/
+/-- If {lean}`n` is a unit, a unit residue root of $`X^n - u` lifts to a root with the same residue.
+-/
 theorem exists_pow_eq_of_residue_pow_eq {R : Type*} [CommRing R] [HenselianLocalRing R]
     {n : ℕ} (hn : IsUnit (n : R)) {x₀ u : R} (hx₀ : IsUnit x₀)
     (h : residue R x₀ ^ n = residue R u) :
@@ -140,9 +150,9 @@ end TauCeti
 
 namespace Polynomial
 
-/-- **Uniqueness in Hensel's lemma.** Over a Henselian pair `(R, J)`, a simple root of a polynomial
-modulo `J` lifts to a unique root with the same image in `R ⧸ J`, whether or not the polynomial is
-monic. -/
+/-- *Uniqueness in Hensel's lemma.* Over a Henselian pair $`(R, J)`, a simple root of a polynomial
+modulo {lean}`J` lifts to a unique root with the same image in $`R / J`, whether or not the
+polynomial is monic. -/
 theorem existsUnique_isRoot_sub_mem {R : Type*} [CommRing R] {J : Ideal R} [HenselianRing R J]
     (f : R[X]) {a₀ : R} (h₁ : f.eval a₀ ∈ J)
     (h₂ : IsUnit (Ideal.Quotient.mk J (f.derivative.eval a₀))) :
@@ -164,9 +174,9 @@ namespace TauCeti.HenselianLocalRing
 
 open IsLocalRing
 
-/-- Over a Henselian local ring, suppose `a₁² + 4 a₂` and `A` are units and `z ∈ 𝔪`.
-Every solution of `Y² + a₁ X Y − a₂ X² − z X³ = A` modulo `𝔪` lifts to a solution in the ring
-with the same residues in both coordinates. -/
+/-- Over a Henselian local ring, suppose $`a_1^2 + 4 a_2` and {lean}`A` are units and
+$`z \in \mathfrak{m}`. Every solution of $`Y^2 + a_1 X Y - a_2 X^2 - z X^3 = A` modulo
+$`\mathfrak{m}` lifts to a solution in the ring with the same residues in both coordinates. -/
 theorem exists_conic_eq {R : Type*} [CommRing R] [HenselianLocalRing R]
     {a₁ a₂ z A X₀ Y₀ : R} (hb₂ : IsUnit (a₁ ^ 2 + 4 * a₂)) (hz : z ∈ maximalIdeal R)
     (hA : IsUnit A) (h₀ : Y₀ ^ 2 + a₁ * X₀ * Y₀ - a₂ * X₀ ^ 2 - z * X₀ ^ 3 - A ∈ maximalIdeal R) :
@@ -217,8 +227,9 @@ namespace HenselianRing
 
 variable {R : Type*} [CommRing R]
 
-/-- In a ring Henselian at an ideal `J`, if `n` is invertible then every element congruent to `1`
-modulo an ideal `I ≤ J` is the `n`-th power of an element congruent to `1` modulo `I`. -/
+/-- In a ring Henselian at an ideal {lean}`J`, if {lean}`n` is invertible then every element
+congruent to $`1` modulo an ideal $`I \le J` is the {lean}`n`-th power of an element congruent to
+$`1` modulo {lean}`I`. -/
 theorem exists_pow_eq_and_sub_one_mem_of_sub_one_mem {I J : Ideal R} [HenselianRing R J]
     (hI : I ≤ J) {n : ℕ} (hn : IsUnit (n : R)) {w : R} (hw : w - 1 ∈ I) :
     ∃ a : R, a ^ n = w ∧ a - 1 ∈ I := by
@@ -244,9 +255,9 @@ theorem exists_pow_eq_and_sub_one_mem_of_sub_one_mem {I J : Ideal R} [HenselianR
   -- Times `a - 1` it gives `a ^ n - 1 = w - 1 ∈ I`, so `a - 1 ∈ I`.
   rwa [← I.unit_mul_mem_iff_mem hunit, geom_sum_mul, hpow]
 
-/-- In a local ring `R` that is Henselian at its maximal ideal, every element `1 + m` with
-`m ∈ IsLocalRing.maximalIdeal R` is a `k`-th power for arbitrarily large `k : ℕ`, obtained from
-primes exceeding the residue characteristic. -/
+/-- In a local ring {lean}`R` that is Henselian at its maximal ideal, every element $`1 + m` with
+{lean}`m ∈ IsLocalRing.maximalIdeal R` is a $`k`-th power for arbitrarily large $`k : \mathbb{N}`,
+obtained from primes exceeding the residue characteristic. -/
 theorem exists_le_pow_eq_one_add [IsLocalRing R] [HenselianRing R (IsLocalRing.maximalIdeal R)]
     {m : R} (hm : m ∈ IsLocalRing.maximalIdeal R) (n : ℕ) :
     ∃ k ≥ n, ∃ a : R, a ^ k = 1 + m := by
@@ -261,8 +272,9 @@ theorem exists_le_pow_eq_one_add [IsLocalRing R] [HenselianRing R (IsLocalRing.m
     (w := 1 + m) (by simpa using hm)
   exact ⟨k, (le_max_left _ _).trans hk, a, ha⟩
 
-/-- In a ring Henselian at `J`, an element `c ∈ J` has the form `t² + t` for some `t ∈ J`.
-This is the simple-root form of Hensel's lemma that also works in residue characteristic two. -/
+/-- In a ring Henselian at {lean}`J`, an element $`c \in J` has the form $`t^2 + t` for some
+$`t \in J`. This is the simple-root form of Hensel's lemma that also works in residue characteristic
+two. -/
 theorem exists_sq_add_eq_of_mem {J : Ideal R} [HenselianRing R J] {c : R} (hc : c ∈ J) :
     ∃ t ∈ J, t ^ 2 + t = c := by
   obtain ⟨t, ht, htJ⟩ := HenselianRing.is_henselian (X ^ 2 + X - C c)
@@ -272,9 +284,9 @@ theorem exists_sq_add_eq_of_mem {J : Ideal R} [HenselianRing R J] {c : R} (hc : 
     0 (by simpa using J.neg_mem hc) (by simp)
   exact ⟨t, by simpa using htJ, by simpa [sub_eq_zero] using ht⟩
 
-/-- In a ring Henselian at `J`, for every natural number `n`, every element `1 + n² c` with
-`c ∈ J` is the `n`-th power of `1 + n t` for some `t ∈ J`. No invertibility assumption on `n` in
-the ring or its residue rings is needed. -/
+/-- In a ring Henselian at {lean}`J`, for every natural number {lean}`n`, every element $`1 + n^2 c`
+with $`c \in J` is the {lean}`n`-th power of $`1 + n t` for some $`t \in J`. No invertibility
+assumption on {lean}`n` in the ring or its residue rings is needed. -/
 theorem exists_pow_eq_one_add_sq_mul_of_mem {J : Ideal R} [HenselianRing R J] (n : ℕ) {c : R}
     (hc : c ∈ J) : ∃ t ∈ J, (1 + n * t) ^ n = 1 + n ^ 2 * c := by
   -- `(1 + n X) ^ n = 1 + n² X + n² X² h` for a polynomial `h`.
@@ -288,8 +300,8 @@ theorem exists_pow_eq_one_add_sq_mul_of_mem {J : Ideal R} [HenselianRing R J] (n
   rw [IsRoot.def, eval_sub, eval_add, eval_mul, eval_pow, eval_X, eval_C] at ht
   linear_combination hht + (n : R) ^ 2 * ht
 
-/-- In a ring Henselian at `J`, every element of `1 + 4J` is a square. No invertibility
-assumption on `2` in the ring or its residue rings is needed. -/
+/-- In a ring Henselian at {lean}`J`, every element of $`1 + 4J` is a square. No invertibility
+assumption on $`2` in the ring or its residue rings is needed. -/
 theorem isSquare_one_add_four_mul_of_mem {J : Ideal R} [HenselianRing R J]
     {c : R} (hc : c ∈ J) : IsSquare (1 + 4 * c) := by
   obtain ⟨t, -, ht⟩ := exists_pow_eq_one_add_sq_mul_of_mem 2 hc
@@ -297,9 +309,10 @@ theorem isSquare_one_add_four_mul_of_mem {J : Ideal R} [HenselianRing R J]
   push_cast at ht
   linear_combination -ht
 
-/-- A root modulo `I` of a monic quadratic `X ^ 2 + b X + c` over a ring Henselian along `I`
-lifts to a root in `R` when the discriminant `b ^ 2 - 4 c` is a unit: the root is simple, since
-`(2 t + b) ^ 2` is the discriminant modulo `I`. The lift has unit derivative `2 s + b`. -/
+/-- A root modulo {lean}`I` of a monic quadratic $`X^2 + b X + c` over a ring Henselian along
+{lean}`I` lifts to a root in {lean}`R` when the discriminant $`b^2 - 4 c` is a unit: the root is
+simple, since $`(2 t + b)^2` is the discriminant modulo {lean}`I`. The lift has unit derivative
+$`2 s + b`. -/
 theorem exists_quadratic_root_of_isUnit_discrim {I : Ideal R} [HenselianRing R I] {b c t : R}
     (hd : IsUnit (b ^ 2 - 4 * c)) (ht : t ^ 2 + b * t + c ∈ I) :
     ∃ s : R, s ^ 2 + b * s + c = 0 ∧ s - t ∈ I ∧ IsUnit (2 * s + b) := by
@@ -326,10 +339,10 @@ theorem exists_quadratic_root_of_isUnit_discrim {I : Ideal R} [HenselianRing R I
   refine IsUnit.of_map (Ideal.Quotient.mk I) _ ?_
   simpa [Ideal.Quotient.eq.2 hst] using hu
 
-/-- A root, in an `R`-algebra without zero divisors, of `X ^ 2 + b X + c` already lies in `R`
-when the Henselian ring `R` has a root `t` of the quadratic modulo `I` and the discriminant
-`b ^ 2 - 4 c` is a unit: Hensel's lemma lifts `t` to a root `s ∈ R`, and then
-`(x - s) (x + s + b) = 0`. -/
+/-- A root, in an {lean}`R`-algebra without zero divisors, of $`X^2 + b X + c` already lies in
+{lean}`R` when the Henselian ring {lean}`R` has a root {lean}`t` of the quadratic modulo {lean}`I`
+and the discriminant $`b^2 - 4 c` is a unit: Hensel's lemma lifts {lean}`t` to a root $`s \in R`,
+and then $`(x - s)(x + s + b) = 0`. -/
 theorem mem_range_algebraMap_of_isUnit_discrim {S : Type*} {I : Ideal R} [HenselianRing R I]
     [Ring S] [NoZeroDivisors S] [Algebra R S] {b c t : R}
     (hd : IsUnit (b ^ 2 - 4 * c)) (ht : t ^ 2 + b * t + c ∈ I) {x : S}
@@ -350,9 +363,9 @@ theorem mem_range_algebraMap_of_isUnit_discrim {S : Type*} {I : Ideal R} [Hensel
   · rw [add_assoc] at h
     exact ⟨-s - b, by rw [map_sub, map_neg, ← neg_add', ← eq_neg_of_add_eq_zero_left h]⟩
 
-/-- A root, in an `R`-algebra without zero divisors, of `X ^ 2 + b X + c` with `b` a unit and
-`c ∈ I` already lies in the Henselian ring `R`: the reduction `X (X + b)` has the simple
-root `0`. -/
+/-- A root, in an {lean}`R`-algebra without zero divisors, of $`X^2 + b X + c` with {lean}`b` a unit
+and $`c \in I` already lies in the Henselian ring {lean}`R`: the reduction $`X(X + b)` has the
+simple root $`0`. -/
 theorem mem_range_algebraMap_of_sq_add_mul_add_eq_zero_of_isUnit {S : Type*} {I : Ideal R}
     [HenselianRing R I] [Ring S] [NoZeroDivisors S] [Algebra R S] {b c : R}
     (hb : IsUnit b) (hc : c ∈ I) {x : S}

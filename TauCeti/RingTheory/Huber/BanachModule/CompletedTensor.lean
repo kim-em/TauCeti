@@ -14,83 +14,108 @@ public import Mathlib.Topology.Algebra.Module.ModuleTopology
 public import Mathlib.Topology.Algebra.Nonarchimedean.Completion
 public import TauCeti.Topology.Algebra.Nonarchimedean.Lattice
 public import TauCeti.Topology.Algebra.UniformMulAction
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # The completed tensor product of topological modules
 
-Let `A` be a commutative topological ring and `V`, `W` topological `A`-modules. The *tensor
-topology* `TauCeti.Huber.banachTensorTopology A V W` is the finest nonarchimedean additive group
-topology on `V ⊗[A] W` for which the action of `A` and the map `(v, w) ↦ v ⊗ w` are continuous: the
-infimum, in Mathlib's order on topologies, of all such topologies (the indiscrete topology is one of
-them). The *completed tensor product* `V ⊗̂_A W` is the separated completion
-`TauCeti.Huber.BanachModule.CompletedTensor A V W` of `V ⊗[A] W` for the additive uniformity of
-this topology.
+Let $`A` be a commutative topological ring and $`V`, $`W` topological $`A`-modules. The *tensor
+topology* {forward}`TauCeti.Huber.banachTensorTopology` applied to $`A`, $`V`, $`W` is the finest
+nonarchimedean additive group topology on $`V \otimes_{A} W` for which the action of $`A` and the
+map $`(v, w) \mapsto v \otimes w` are continuous: the infimum, in Mathlib's order on topologies, of
+all such topologies (the indiscrete topology is one of them). The _completed tensor product_
+$`V \widehat{\otimes}_A W` is the separated completion
+{forward}`TauCeti.Huber.BanachModule.CompletedTensor` applied to $`A`, $`V`, $`W` of
+$`V \otimes_{A} W` for the additive uniformity of this topology.
 
-No chosen lattice enters the definition, and no hypothesis is placed on `A`, `V` or `W`. For
-Banach modules with lattices `V₀`, `W₀` over a complete Tate ring, Kedlaya–Liu describe the
-completed tensor product by the neighbourhoods `ϖⁿ·(V₀ ⊗ W₀)` or by the product seminorm; that
-description is not proved here. What the definition gives directly is the universal property:
+No chosen lattice enters the definition, and no hypothesis is placed on $`A`, $`V` or $`W`. For
+Banach modules with lattices $`V_0`, $`W_0` over a complete Tate ring, Kedlaya–Liu describe the
+completed tensor product by the neighbourhoods $`\varpi^n\cdot(V_0 \otimes W_0)` or by the product
+seminorm; that description is not proved here. What the definition gives directly is the universal
+property:
 
-* a linear map out of `V ⊗[A] W` into a nonarchimedean topological `A`-module is continuous for the
-  tensor topology exactly when its composite with `(v, w) ↦ v ⊗ w` is continuous
-  (`TauCeti.Huber.continuous_banachTensorTopology_iff`), because the topology induced by such a map
-  is one of those the infimum runs over;
-* consequently every continuous `A`-bilinear map `β : V × W → M` into a complete Hausdorff
-  nonarchimedean topological `A`-module factors uniquely through a continuous `A`-linear map
-  `V ⊗̂_A W → M` (`TauCeti.Huber.BanachModule.CompletedTensor.lift`, `lift_tmul`, `ext`).
+* a linear map out of $`V \otimes_{A} W` into a nonarchimedean topological $`A`-module is continuous
+  for the tensor topology exactly when its composite with $`(v, w) \mapsto v \otimes w` is
+  continuous ({forward}`TauCeti.Huber.continuous_banachTensorTopology_iff`), because the topology
+  induced by such a map is one of those the infimum runs over;
+* consequently every continuous $`A`-bilinear map $`\beta : V \times W \to M` into a complete
+  Hausdorff nonarchimedean topological $`A`-module factors uniquely through a continuous $`A`-linear
+  map $`V \widehat{\otimes}_A W \to M` ({forward}`TauCeti.Huber.BanachModule.CompletedTensor.lift`,
+  {forward (full := TauCeti.Huber.BanachModule.CompletedTensor.lift_tmul)}`lift_tmul`,
+  {forward (full := TauCeti.Huber.BanachModule.CompletedTensor.ext)}`ext`).
 
-From the universal property, continuous linear maps `f : V → V'`, `g : W → W'` induce
-`f ⊗̂ g : V ⊗̂_A W → V' ⊗̂_A W'` (`TauCeti.Huber.BanachModule.CompletedTensor.map`), functorially.
-For a complete Hausdorff nonarchimedean topological `A`-module `M` with continuous action,
-`A ⊗̂_A M ≃ M` (`TauCeti.Huber.BanachModule.CompletedTensor.lid`), and for a finite projective
-`A`-module `P` with its natural topology no completion is needed: the canonical map
-`P ⊗[A] M → P ⊗̂_A M` is an isomorphism
-(`TauCeti.Huber.BanachModule.CompletedTensor.finiteProjectiveEquiv`), so completed tensor
+From the universal property, continuous linear maps $`f : V \to V'`, $`g : W \to W'` induce
+$`f \widehat{\otimes} g : V \widehat{\otimes}_A W \to V' \widehat{\otimes}_A W'`
+({forward}`TauCeti.Huber.BanachModule.CompletedTensor.map`), functorially. For a complete Hausdorff
+nonarchimedean topological $`A`-module $`M` with continuous action,
+$`A \widehat{\otimes}_A M \simeq M` ({forward}`TauCeti.Huber.BanachModule.CompletedTensor.lid`), and
+for a finite projective $`A`-module $`P` with its natural topology no completion is needed: the
+canonical map $`P \otimes_{A} M \to P \widehat{\otimes}_A M` is an isomorphism
+({forward}`TauCeti.Huber.BanachModule.CompletedTensor.finiteProjectiveEquiv`), so completed tensor
 products with a finite projective factor can be computed with the algebraic tensor product.
 
 ## Main definitions
 
-* `TauCeti.Huber.banachTensorTopology A V W`: the tensor topology on `V ⊗[A] W`.
-* `TauCeti.Huber.banachTensorUniformSpace A V W`: its additive uniformity.
-* `TauCeti.Huber.BanachModule.CompletedTensor A V W`: the completed tensor product `V ⊗̂_A W`.
-* `TauCeti.Huber.BanachModule.CompletedTensor.equivCompletion`: the continuous `A`-linear
-  identification of `V ⊗̂_A W` with Mathlib's `UniformSpace.Completion (V ⊗[A] W)`.
-* `TauCeti.Huber.BanachModule.CompletedTensor.toCompletion`: the map `V ⊗[A] W → V ⊗̂_A W`.
-* `TauCeti.Huber.BanachModule.CompletedTensor.tmul`: the bilinear map `(v, w) ↦ v ⊗ w`.
-* `TauCeti.Huber.BanachModule.CompletedTensor.lift`: the continuous linear map `V ⊗̂_A W → M`
-  induced by a continuous bilinear map.
-* `TauCeti.Huber.BanachModule.CompletedTensor.map`: the completed tensor product of two continuous
-  linear maps.
-* `TauCeti.Huber.BanachModule.CompletedTensor.lid`: the unit isomorphism `A ⊗̂_A M ≃ M`.
-* `TauCeti.Huber.BanachModule.CompletedTensor.finiteProjectiveEquiv`: the isomorphism
-  `P ⊗[A] M ≃ P ⊗̂_A M` for a finite projective `A`-module `P`.
-* `TauCeti.Huber.BanachModule.CompletedTensor.leftModule`: the left `S`-module structure on
-  `V ⊗̂_A W` induced by a continuous commuting `S`-action on `V`.
+* {forward}`TauCeti.Huber.banachTensorTopology` applied to $`A`, $`V`, $`W`: the tensor topology on
+  $`V \otimes_{A} W`.
+* {forward}`TauCeti.Huber.banachTensorUniformSpace` applied to $`A`, $`V`, $`W`: its additive
+  uniformity.
+* {forward}`TauCeti.Huber.BanachModule.CompletedTensor` applied to $`A`, $`V`, $`W`: the completed
+  tensor product $`V \widehat{\otimes}_A W`.
+* {forward}`TauCeti.Huber.BanachModule.CompletedTensor.equivCompletion`: the continuous $`A`-linear
+  identification of $`V \widehat{\otimes}_A W` with Mathlib's {name}`UniformSpace.Completion` of
+  $`V \otimes_{A} W`.
+* {forward}`TauCeti.Huber.BanachModule.CompletedTensor.toCompletion`: the map
+  $`V \otimes_{A} W \to V \widehat{\otimes}_A W`.
+* {forward}`TauCeti.Huber.BanachModule.CompletedTensor.tmul`: the bilinear map
+  $`(v, w) \mapsto v \otimes w`.
+* {forward}`TauCeti.Huber.BanachModule.CompletedTensor.lift`: the continuous linear map
+  $`V \widehat{\otimes}_A W \to M` induced by a continuous bilinear map.
+* {forward}`TauCeti.Huber.BanachModule.CompletedTensor.map`: the completed tensor product of two
+  continuous linear maps.
+* {forward}`TauCeti.Huber.BanachModule.CompletedTensor.lid`: the unit isomorphism
+  $`A \widehat{\otimes}_A M \simeq M`.
+* {forward}`TauCeti.Huber.BanachModule.CompletedTensor.finiteProjectiveEquiv`: the isomorphism
+  $`P \otimes_{A} M \simeq P \widehat{\otimes}_A M` for a finite projective $`A`-module $`P`.
+* {forward}`TauCeti.Huber.BanachModule.CompletedTensor.leftModule`: the left $`S`-module structure
+  on $`V \widehat{\otimes}_A W` induced by a continuous commuting $`S`-action on $`V`.
 
 ## Main results
 
-* `TauCeti.Huber.banachTensorTopology_le`: the tensor topology is finer than every nonarchimedean
-  additive group topology making the action and `(v, w) ↦ v ⊗ w` continuous, and
-  `nonarchimedeanAddGroup_banachTensorTopology`, `continuousSMul_banachTensorTopology` and
-  `continuous_tmul_banachTensorTopology` show that it is one of them.
-* `TauCeti.Huber.continuous_banachTensorTopology_iff`: continuity of linear maps out of
-  `V ⊗[A] W`.
-* `TauCeti.Huber.BanachModule.CompletedTensor.continuous_tmul`: `(v, w) ↦ v ⊗ w` is continuous,
-  and `dense_span_range_tmul`: the elementary tensors span a dense submodule.
-* `TauCeti.Huber.BanachModule.CompletedTensor.lift_tmul` and `ext`: the universal property.
-* `TauCeti.Huber.BanachModule.CompletedTensor.map_tmul`, `map_toCompletion`, `map_id`, `map_comp`:
-  functoriality.
-* `TauCeti.Huber.BanachModule.CompletedTensor.prodLeft`: completed tensoring in the first
-  variable preserves binary products, with component formulas `prodLeft_apply` and
-  `prodLeft_symm_apply`.
-* `TauCeti.Huber.BanachModule.CompletedTensor.lid_tmul`: the unit isomorphism sends `a ⊗ m` to
-  `a • m`.
-* `TauCeti.Huber.BanachModule.CompletedTensor.toCompletion_bijective_of_finite_projective`:
+* {forward}`TauCeti.Huber.banachTensorTopology_le`: the tensor topology is finer than every
+  nonarchimedean additive group topology making the action and $`(v, w) \mapsto v \otimes w`
+  continuous, and
+  {forward (full := TauCeti.Huber.nonarchimedeanAddGroup_banachTensorTopology)}`nonarchimedeanAddGroup_banachTensorTopology`,
+  {forward (full := TauCeti.Huber.continuousSMul_banachTensorTopology)}`continuousSMul_banachTensorTopology`
+  and
+  {forward (full := TauCeti.Huber.continuous_tmul_banachTensorTopology)}`continuous_tmul_banachTensorTopology`
+  show that it is one of them.
+* {forward}`TauCeti.Huber.continuous_banachTensorTopology_iff`: continuity of linear maps out of
+  $`V \otimes_{A} W`.
+* {forward}`TauCeti.Huber.BanachModule.CompletedTensor.continuous_tmul`:
+  $`(v, w) \mapsto v \otimes w` is continuous, and
+  {forward (full := TauCeti.Huber.BanachModule.CompletedTensor.dense_span_range_tmul)}`dense_span_range_tmul`:
+  the elementary tensors span a dense submodule.
+* {forward}`TauCeti.Huber.BanachModule.CompletedTensor.lift_tmul` and
+  {forward (full := TauCeti.Huber.BanachModule.CompletedTensor.ext)}`ext`: the universal property.
+* {forward}`TauCeti.Huber.BanachModule.CompletedTensor.map_tmul`,
+  {forward (full := TauCeti.Huber.BanachModule.CompletedTensor.map_toCompletion)}`map_toCompletion`,
+  {forward (full := TauCeti.Huber.BanachModule.CompletedTensor.map_id)}`map_id`,
+  {forward (full := TauCeti.Huber.BanachModule.CompletedTensor.map_comp)}`map_comp`: functoriality.
+* {forward}`TauCeti.Huber.BanachModule.CompletedTensor.prodLeft`: completed tensoring in the first
+  variable preserves binary products, with component formulas
+  {forward (full := TauCeti.Huber.BanachModule.CompletedTensor.prodLeft_apply)}`prodLeft_apply` and
+  {forward (full := TauCeti.Huber.BanachModule.CompletedTensor.prodLeft_symm_apply)}`prodLeft_symm_apply`.
+* {forward}`TauCeti.Huber.BanachModule.CompletedTensor.lid_tmul`: the unit isomorphism sends
+  $`a \otimes m` to $`a \cdot m`.
+* {forward}`TauCeti.Huber.BanachModule.CompletedTensor.toCompletion_bijective_of_finite_projective`:
   tensoring with a finite projective module needs no completion.
 
 ## References
 
-* K. S. Kedlaya and R. Liu, *Relative p-adic Hodge theory: Foundations*, Astérisque 371 (2015),
+* K. S. Kedlaya and R. Liu, _Relative p-adic Hodge theory: Foundations_, Astérisque 371 (2015),
   Definitions 2.1.10 and 2.2.7, and Lemma 2.2.12(a).
 -/
 
@@ -106,19 +131,20 @@ variable (A : Type*) [CommRing A] [TopologicalSpace A]
   (V : Type*) [AddCommGroup V] [Module A V] [TopologicalSpace V]
   (W : Type*) [AddCommGroup W] [Module A W] [TopologicalSpace W]
 
-/-- **The tensor topology** on `V ⊗[A] W`: the finest nonarchimedean additive group topology for
-which the action of `A` and the map `(v, w) ↦ v ⊗ w` are continuous. It is the infimum, in
-Mathlib's order on topologies, of all topologies with these three properties; the indiscrete
-topology is one of them, and the infimum is one of them too
-(`nonarchimedeanAddGroup_banachTensorTopology`, `continuousSMul_banachTensorTopology`,
-`continuous_tmul_banachTensorTopology`). -/
+/-- *The tensor topology* on $`V \otimes_{A} W`: the finest nonarchimedean additive group topology
+for which the action of {lean}`A` and the map $`(v, w) \mapsto v \otimes w` are continuous. It is
+the infimum, in Mathlib's order on topologies, of all topologies with these three properties; the
+indiscrete topology is one of them, and the infimum is one of them too
+({forward}`nonarchimedeanAddGroup_banachTensorTopology`,
+{forward}`continuousSMul_banachTensorTopology`, {forward}`continuous_tmul_banachTensorTopology`). -/
 @[instance_reducible] noncomputable def banachTensorTopology : TopologicalSpace (V ⊗[A] W) :=
   sInf {t | @NonarchimedeanAddGroup (V ⊗[A] W) _ t ∧ @ContinuousSMul A (V ⊗[A] W) _ _ t ∧
     Continuous[_, t] fun p : V × W ↦ p.1 ⊗ₜ[A] p.2}
 
 variable {A V W} in
-/-- The tensor topology is finer than every nonarchimedean additive group topology on `V ⊗[A] W`
-for which the action of `A` and `(v, w) ↦ v ⊗ w` are continuous. -/
+/-- The tensor topology is finer than every nonarchimedean additive group topology on
+$`V \otimes_{A} W` for which the action of {lean}`A` and $`(v, w) \mapsto v \otimes w` are
+continuous. -/
 theorem banachTensorTopology_le {t : TopologicalSpace (V ⊗[A] W)}
     (h₁ : @NonarchimedeanAddGroup (V ⊗[A] W) _ t) (h₂ : @ContinuousSMul A (V ⊗[A] W) _ _ t)
     (h₃ : Continuous[_, t] fun p : V × W ↦ p.1 ⊗ₜ[A] p.2) : banachTensorTopology A V W ≤ t :=
@@ -129,20 +155,20 @@ theorem nonarchimedeanAddGroup_banachTensorTopology :
     @NonarchimedeanAddGroup (V ⊗[A] W) _ (banachTensorTopology A V W) :=
   nonarchimedeanAddGroup_sInf fun _ ht ↦ ht.1
 
-/-- The action of `A` on `V ⊗[A] W` is continuous for the tensor topology. -/
+/-- The action of {lean}`A` on $`V \otimes_{A} W` is continuous for the tensor topology. -/
 theorem continuousSMul_banachTensorTopology :
     @ContinuousSMul A (V ⊗[A] W) _ _ (banachTensorTopology A V W) :=
   continuousSMul_sInf fun _ ht ↦ ht.2.1
 
-/-- The map `(v, w) ↦ v ⊗ w` is continuous for the tensor topology. -/
+/-- The map $`(v, w) \mapsto v \otimes w` is continuous for the tensor topology. -/
 theorem continuous_tmul_banachTensorTopology :
     Continuous[_, banachTensorTopology A V W] fun p : V × W ↦ p.1 ⊗ₜ[A] p.2 :=
   continuous_sInf_rng.mpr fun _ ht ↦ ht.2.2
 
 variable {A V W} in
-/-- **Continuity of linear maps out of the tensor topology.** A linear map from `V ⊗[A] W` to a
-nonarchimedean topological `A`-module with continuous action is continuous for the tensor topology
-exactly when its composite with `(v, w) ↦ v ⊗ w` is continuous. -/
+/-- *Continuity of linear maps out of the tensor topology.* A linear map from $`V \otimes_{A} W` to
+a nonarchimedean topological {lean}`A`-module with continuous action is continuous for the tensor
+topology exactly when its composite with $`(v, w) \mapsto v \otimes w` is continuous. -/
 theorem continuous_banachTensorTopology_iff {M : Type*} [AddCommGroup M] [Module A M]
     [TopologicalSpace M] [NonarchimedeanAddGroup M] [ContinuousSMul A M]
     (f : V ⊗[A] W →ₗ[A] M) :
@@ -163,7 +189,7 @@ variable (A : Type*) [CommRing A] [TopologicalSpace A]
   (V : Type*) [AddCommGroup V] [Module A V] [TopologicalSpace V]
   (W : Type*) [AddCommGroup W] [Module A W] [TopologicalSpace W]
 
-/-- The additive uniformity of the tensor topology on `V ⊗[A] W`. -/
+/-- The additive uniformity of the tensor topology on $`V \otimes_{A} W`. -/
 @[instance_reducible] noncomputable def banachTensorUniformSpace : UniformSpace (V ⊗[A] W) :=
   @IsTopologicalAddGroup.rightUniformSpace _ _ (banachTensorTopology A V W)
     (nonarchimedeanAddGroup_banachTensorTopology A V W).toIsTopologicalAddGroup
@@ -174,7 +200,7 @@ theorem isUniformAddGroup_banachTensorUniformSpace :
   @isUniformAddGroup_of_addCommGroup _ _ (banachTensorTopology A V W)
     (nonarchimedeanAddGroup_banachTensorTopology A V W).toIsTopologicalAddGroup
 
-/-- The topology of `banachTensorUniformSpace A V W` is the tensor topology. -/
+/-- The topology of {lean}`banachTensorUniformSpace A V W` is the tensor topology. -/
 theorem banachTensorUniformSpace_toTopologicalSpace :
     (banachTensorUniformSpace A V W).toTopologicalSpace = banachTensorTopology A V W :=
   (rfl)
@@ -189,7 +215,8 @@ variable (A : Type*) [CommRing A] [TopologicalSpace A] (S : Type*) [Semiring S]
   (W : Type*) [AddCommGroup W] [Module A W] [TopologicalSpace W]
 
 omit [TopologicalSpace A] [TopologicalSpace V] [ContinuousConstSMul S V] [TopologicalSpace W] in
-/-- A commuting action of `S` on `V` acts by `A`-linear endomorphisms on `V ⊗[A] W`. -/
+/-- A commuting action of {lean}`S` on {lean}`V` acts by {lean}`A`-linear endomorphisms on
+$`V \otimes_{A} W`. -/
 private def leftSMulLinearMap (s : S) : V ⊗[A] W →ₗ[A] V ⊗[A] W :=
   TensorProduct.map
     { toFun := (s • ·), map_add' := smul_add s, map_smul' := fun a v ↦ (smul_comm a s v).symm }
@@ -200,8 +227,8 @@ private theorem leftSMulLinearMap_apply (s : S) (z : V ⊗[A] W) :
     leftSMulLinearMap A S V W s z = s • z :=
   TensorProduct.inductionOn z (fun _ _ ↦ rfl) fun _ _ hx hy ↦ by rw [map_add, smul_add, hx, hy]
 
-/-- Constant scalar multiplication by `S` on the first factor is continuous for the tensor
-topology on `V ⊗[A] W`. -/
+/-- Constant scalar multiplication by {lean}`S` on the first factor is continuous for the tensor
+topology on $`V \otimes_{A} W`. -/
 theorem continuousConstSMul_banachTensorTopology :
     @ContinuousConstSMul S (V ⊗[A] W) (banachTensorTopology A V W) _ := by
   let _ := banachTensorTopology A V W
@@ -212,8 +239,8 @@ theorem continuousConstSMul_banachTensorTopology :
       ((continuous_const_smul s).prodMap continuous_id)).congr fun _ ↦ rfl).congr
     (leftSMulLinearMap_apply A S V W s)⟩
 
-/-- Constant scalar multiplication by `S` on the first factor is uniformly continuous for the
-additive uniformity of the tensor topology on `V ⊗[A] W`. -/
+/-- Constant scalar multiplication by {lean}`S` on the first factor is uniformly continuous for the
+additive uniformity of the tensor topology on $`V \otimes_{A} W`. -/
 theorem uniformContinuousConstSMul_banachTensorUniformSpace :
     @UniformContinuousConstSMul S (V ⊗[A] W) (banachTensorUniformSpace A V W) _ := by
   let _ := banachTensorUniformSpace A V W
@@ -233,7 +260,7 @@ variable (A : Type*) [CommRing A] [TopologicalSpace A]
 
 namespace TensorUniformity
 
-/-- The tensor-topology uniformity, scoped so `CompletedTensor` instances stay public. -/
+/-- The tensor-topology uniformity, scoped so {forward}`CompletedTensor` instances stay public. -/
 noncomputable scoped instance tensorUniformSpace : UniformSpace (V ⊗[A] W) :=
   banachTensorUniformSpace A V W
 
@@ -258,8 +285,9 @@ end TensorUniformity
 
 open scoped TensorUniformity
 
-/-- **The completed tensor product** `V ⊗̂_A W`: the separated completion of `V ⊗[A] W` for the
-additive uniformity of the tensor topology `banachTensorTopology A V W`. -/
+/-- *The completed tensor product* $`V \widehat{\otimes}_A W`: the separated completion of
+$`V \otimes_{A} W` for the additive uniformity of the tensor topology
+{lean}`banachTensorTopology A V W`. -/
 -- `@[expose]` keeps `instModule` and `leftModule` defeq cross-module when `S = A`.
 @[expose] def CompletedTensor := Completion (V ⊗[A] W)
 
@@ -289,21 +317,24 @@ instance : T2Space (CompletedTensor A V W) :=
 instance : UniformContinuousConstSMul A (CompletedTensor A V W) :=
   inferInstanceAs (UniformContinuousConstSMul A (Completion (V ⊗[A] W)))
 
-/-- The action of `A` on `V ⊗̂_A W` is continuous. -/
+/-- The action of {lean}`A` on $`V \widehat{\otimes}_A W` is continuous. -/
 instance continuousSMul [IsTopologicalRing A] : ContinuousSMul A (CompletedTensor A V W) :=
   inferInstanceAs (ContinuousSMul A (Completion (V ⊗[A] W)))
 
-/-- The canonical map `V ⊗[A] W → V ⊗̂_A W` into the completion. -/
+/-- The canonical map $`V \otimes_{A} W \to V \widehat{\otimes}_A W` into the completion. -/
 noncomputable def toCompletion : V ⊗[A] W →ₗ[A] CompletedTensor A V W :=
   (Completion.toComplL : V ⊗[A] W →L[A] Completion (V ⊗[A] W)).toLinearMap
 
-/-- The identification of `V ⊗̂_A W` with Mathlib's `UniformSpace.Completion (V ⊗[A] W)` for the
-uniformity `banachTensorUniformSpace A V W`, as a continuous `A`-linear equivalence. -/
+/-- The identification of $`V \widehat{\otimes}_A W` with Mathlib's
+{lean}`UniformSpace.Completion (V ⊗[A] W)` for the uniformity
+{lean}`banachTensorUniformSpace A V W`, as a continuous {lean}`A`-linear equivalence.
+-/
 noncomputable def equivCompletion :
     CompletedTensor A V W ≃L[A] @Completion (V ⊗[A] W) (banachTensorUniformSpace A V W) :=
   ContinuousLinearEquiv.refl A _
 
-/-- Under `equivCompletion`, `toCompletion` is Mathlib's canonical map `Completion.coe'`. -/
+/-- Under {name}`equivCompletion`, {name}`toCompletion` is Mathlib's canonical map
+{name}`Completion.coe'`. -/
 @[simp]
 theorem equivCompletion_toCompletion (x : V ⊗[A] W) :
     equivCompletion A V W (toCompletion A V W x) =
@@ -315,33 +346,36 @@ theorem continuous_toCompletion :
     Continuous[banachTensorTopology A V W, _] (toCompletion A V W) :=
   Completion.continuous_coe _
 
-/-- The image of `V ⊗[A] W` is dense in `V ⊗̂_A W`. -/
+/-- The image of $`V \otimes_{A} W` is dense in $`V \widehat{\otimes}_A W`. -/
 theorem denseRange_toCompletion : DenseRange (toCompletion A V W) :=
   Completion.denseRange_coe
 
-/-- **The elementary tensor map** `V → W → V ⊗̂_A W`, `(v, w) ↦ v ⊗ w`. -/
+/-- *The elementary tensor map* $`V \to W \to V \widehat{\otimes}_A W`,
+$`(v, w) \mapsto v \otimes w`. -/
 noncomputable def tmul : V →ₗ[A] W →ₗ[A] CompletedTensor A V W :=
   (TensorProduct.mk A V W).compr₂ (toCompletion A V W)
 
-/-- The elementary tensor `v ⊗ w` of `V ⊗̂_A W` is the image of `v ⊗ₜ w`. -/
+/-- The elementary tensor $`v \otimes w` of $`V \widehat{\otimes}_A W` is the image of
+{lean}`v ⊗ₜ[A] w`. -/
 @[simp]
 theorem toCompletion_tmul (v : V) (w : W) :
     toCompletion A V W (v ⊗ₜ[A] w) = tmul A V W v w :=
   (rfl)
 
-/-- Under `equivCompletion`, the elementary tensor `v ⊗ w` of `V ⊗̂_A W` is the image of `v ⊗ₜ w`
-under Mathlib's canonical map `Completion.coe'`. -/
+/-- Under {name}`equivCompletion`, the elementary tensor $`v \otimes w` of
+$`V \widehat{\otimes}_A W` is the image of {lean}`v ⊗ₜ[A] w` under Mathlib's canonical map
+{name}`Completion.coe'`. -/
 @[simp]
 theorem equivCompletion_tmul (v : V) (w : W) :
     equivCompletion A V W (tmul A V W v w) =
       @Completion.coe' _ (banachTensorUniformSpace A V W) (v ⊗ₜ[A] w) :=
   (rfl)
 
-/-- The map `(v, w) ↦ v ⊗ w` into `V ⊗̂_A W` is continuous. -/
+/-- The map $`(v, w) \mapsto v \otimes w` into $`V \widehat{\otimes}_A W` is continuous. -/
 theorem continuous_tmul : Continuous fun p : V × W ↦ tmul A V W p.1 p.2 :=
   (continuous_toCompletion A V W).comp (continuous_tmul_banachTensorTopology A V W)
 
-/-- The elementary tensors span a dense submodule of `V ⊗̂_A W`. -/
+/-- The elementary tensors span a dense submodule of $`V \widehat{\otimes}_A W`. -/
 theorem dense_span_range_tmul :
     Dense (Submodule.span A (Set.range fun p : V × W ↦ tmul A V W p.1 p.2) :
       Set (CompletedTensor A V W)) := by
@@ -353,8 +387,9 @@ theorem dense_span_range_tmul :
 
 variable {A V W}
 
-/-- **Extensionality.** Two continuous linear maps out of `V ⊗̂_A W` into a Hausdorff topological
-`A`-module agree as soon as they agree on all elementary tensors `v ⊗ w`. -/
+/-- *Extensionality.* Two continuous linear maps out of $`V \widehat{\otimes}_A W` into a Hausdorff
+topological {lean}`A`-module agree as soon as they agree on all elementary tensors $`v \otimes w`.
+-/
 @[ext]
 theorem ext {M : Type*} [AddCommGroup M] [Module A M] [TopologicalSpace M] [T2Space M]
     {f g : CompletedTensor A V W →L[A] M} (h : ∀ v w, f (tmul A V W v w) = g (tmul A V W v w)) :
@@ -370,30 +405,30 @@ section Lift
 variable {M : Type*} [AddCommGroup M] [Module A M] [UniformSpace M] [IsUniformAddGroup M]
   [NonarchimedeanAddGroup M] [ContinuousSMul A M] [CompleteSpace M] [T0Space M]
 
-/-- **The universal property of the completed tensor product.** A continuous `A`-bilinear map
-`β : V × W → M` into a complete Hausdorff nonarchimedean topological `A`-module with continuous
-action induces the continuous `A`-linear map `V ⊗̂_A W → M` sending `v ⊗ w` to `β v w`
-(`lift_tmul`); it is the only one (`ext`). -/
+/-- *The universal property of the completed tensor product.* A continuous {lean}`A`-bilinear map
+$`\beta : V \times W \to M` into a complete Hausdorff nonarchimedean topological {lean}`A`-module
+with continuous action induces the continuous {lean}`A`-linear map $`V \widehat{\otimes}_A W \to M`
+sending $`v \otimes w` to $`\beta v w` ({forward}`lift_tmul`); it is the only one ({name}`ext`). -/
 noncomputable def lift (β : V →ₗ[A] W →ₗ[A] M) (hβ : Continuous fun p : V × W ↦ β p.1 p.2) :
     CompletedTensor A V W →L[A] M :=
   have := uniformContinuousConstSMul_of_continuousConstSMul A M
   ContinuousLinearMap.fromCompletion
     ⟨TensorProduct.lift β, (continuous_banachTensorTopology_iff _).mpr (by simpa using hβ)⟩
 
-/-- `lift β` extends `TensorProduct.lift β` from `V ⊗[A] W`. -/
+/-- {lean}`lift β` extends {lean}`TensorProduct.lift β` from $`V \otimes_{A} W`. -/
 @[simp]
 theorem lift_toCompletion (β : V →ₗ[A] W →ₗ[A] M) (hβ : Continuous fun p : V × W ↦ β p.1 p.2)
     (x : V ⊗[A] W) : lift β hβ (toCompletion A V W x) = TensorProduct.lift β x :=
   have := uniformContinuousConstSMul_of_continuousConstSMul A M
   ContinuousLinearMap.fromCompletion_apply_coe _ x
 
-/-- `lift β` sends `v ⊗ w` to `β v w`. -/
+/-- {lean}`lift β` sends $`v \otimes w` to {lean}`β v w`. -/
 @[simp]
 theorem lift_tmul (β : V →ₗ[A] W →ₗ[A] M) (hβ : Continuous fun p : V × W ↦ β p.1 p.2)
     (v : V) (w : W) : lift β hβ (tmul A V W v w) = β v w := by
   rw [← toCompletion_tmul, lift_toCompletion, TensorProduct.lift.tmul]
 
-/-- `lift β` is the only continuous linear map sending each `v ⊗ w` to `β v w`. -/
+/-- {lean}`lift β` is the only continuous linear map sending each $`v \otimes w` to $`\beta v w`. -/
 theorem lift_unique (β : V →ₗ[A] W →ₗ[A] M) (hβ : Continuous fun p : V × W ↦ β p.1 p.2)
     (f : CompletedTensor A V W →L[A] M) (hf : ∀ v w, f (tmul A V W v w) = β v w) :
     f = lift β hβ :=
@@ -403,25 +438,26 @@ section Lid
 
 variable (A M)
 
-/-- **The unit isomorphism** `A ⊗̂_A M ≃ M` of a complete Hausdorff nonarchimedean topological
-`A`-module `M` with continuous action: it sends `a ⊗ m` to `a • m` (`lid_tmul`), and its inverse
-sends `m` to `1 ⊗ m` (`lid_symm_apply`). -/
+/-- *The unit isomorphism* $`A \widehat{\otimes}_A M \simeq M` of a complete Hausdorff
+nonarchimedean topological {lean}`A`-module {lean}`M` with continuous action: it sends
+$`a \otimes m` to $`a \cdot m` ({forward}`lid_tmul`), and its inverse sends $`m` to $`1 \otimes m`
+({forward}`lid_symm_apply`). -/
 noncomputable def lid : CompletedTensor A A M ≃L[A] M :=
   .ofContinuousLinearMap (lift (LinearMap.lsmul A M) (continuous_smul.congr fun _ ↦ by simp))
     ⟨tmul A A M 1, (continuous_tmul A A M).comp (continuous_const.prodMk continuous_id)⟩
     (by ext m; simp) (ext fun a m ↦ by simp [← LinearMap.map_smul₂])
 
-/-- The unit isomorphism sends `a ⊗ m` to `a • m`. -/
+/-- The unit isomorphism sends $`a \otimes m` to $`a \cdot m`. -/
 @[simp]
 theorem lid_tmul (a : A) (m : M) : lid A M (tmul A A M a m) = a • m := by
   simp [lid]
 
-/-- The inverse of the unit isomorphism sends `m` to `1 ⊗ m`. -/
+/-- The inverse of the unit isomorphism sends {lean}`m` to $`1 \otimes m`. -/
 @[simp]
 theorem lid_symm_apply (m : M) : (lid A M).symm m = tmul A A M 1 m :=
   (rfl)
 
-/-- The unit isomorphism extends Mathlib's algebraic unit map `A ⊗[A] M ≃ M`. -/
+/-- The unit isomorphism extends Mathlib's algebraic unit map $`A \otimes_{A} M \simeq M`. -/
 @[simp]
 theorem lid_toCompletion (x : A ⊗[A] M) :
     lid A M (toCompletion A A M x) = TensorProduct.lid A M x := by
@@ -441,20 +477,23 @@ variable [IsTopologicalRing A]
   {V'' : Type*} [AddCommGroup V''] [Module A V''] [TopologicalSpace V'']
   {W'' : Type*} [AddCommGroup W''] [Module A W''] [TopologicalSpace W'']
 
-/-- **The completed tensor product of continuous linear maps** `f ⊗̂ g : V ⊗̂_A W → V' ⊗̂_A W'`,
-sending `v ⊗ w` to `f v ⊗ g w` (`map_tmul`). -/
+/-- *The completed tensor product of continuous linear maps*
+$`f \widehat{\otimes} g : V \widehat{\otimes}_A W \to V' \widehat{\otimes}_A W'`, sending
+$`v \otimes w` to $`f v \otimes g w` ({forward}`map_tmul`). -/
 noncomputable def map (f : V →L[A] V') (g : W →L[A] W') :
     CompletedTensor A V W →L[A] CompletedTensor A V' W' :=
   lift ((tmul A V' W').compl₁₂ f.toLinearMap g.toLinearMap)
     (((continuous_tmul A V' W').comp (f.continuous.prodMap g.continuous)).congr fun _ ↦ by simp)
 
-/-- `f ⊗̂ g` sends `v ⊗ w` to `f v ⊗ g w`. -/
+/-- $`f \widehat{\otimes} g` sends $`v \otimes w` to $`f v \otimes g w`. -/
 @[simp]
 theorem map_tmul (f : V →L[A] V') (g : W →L[A] W') (v : V) (w : W) :
     map f g (tmul A V W v w) = tmul A V' W' (f v) (g w) := by
   simp [map]
 
-/-- `f ⊗̂ g` extends `TensorProduct.map f.toLinearMap g.toLinearMap` from `V ⊗[A] W`. -/
+/-- $`f \widehat{\otimes} g` extends {lean}`TensorProduct.map f.toLinearMap g.toLinearMap` from
+$`V \otimes_{A} W`.
+-/
 @[simp]
 theorem map_toCompletion (f : V →L[A] V') (g : W →L[A] W') (x : V ⊗[A] W) :
     map f g (toCompletion A V W x) =
@@ -544,8 +583,9 @@ variable [IsTopologicalRing A] (P : Type*) [AddCommGroup P] [Module A P] [Topolo
   [NonarchimedeanAddGroup M] [ContinuousSMul A M] [CompleteSpace M] [T0Space M]
 
 variable (A) in
-/-- For a finite projective `A`-module `P` with its natural topology, the map
-`P ⊗[A] M → P ⊗̂_A M` is bijective: tensoring with `P` needs no completion. -/
+/-- For a finite projective {lean}`A`-module {lean}`P` with its natural topology, the map
+$`P \otimes_{A} M \to P \widehat{\otimes}_A M` is bijective: tensoring with {lean}`P` needs no
+completion. -/
 theorem toCompletion_bijective_of_finite_projective :
     Function.Bijective (toCompletion A P M) := by
   classical
@@ -581,30 +621,34 @@ theorem toCompletion_bijective_of_finite_projective :
   exact fun y ↦ by rw [hψ]
 
 variable (A) in
-/-- **The completed tensor product with a finite projective module**: for a finite projective
-`A`-module `P` with its natural topology, `P ⊗[A] M → P ⊗̂_A M` is an isomorphism. -/
+/-- *The completed tensor product with a finite projective module*: for a finite projective
+{lean}`A`-module {lean}`P` with its natural topology, $`P \otimes_{A} M \to P \widehat{\otimes}_A M`
+is an isomorphism. -/
 noncomputable def finiteProjectiveEquiv : P ⊗[A] M ≃ₗ[A] CompletedTensor A P M :=
   .ofBijective (toCompletion A P M) (toCompletion_bijective_of_finite_projective A P M)
 
-/-- `finiteProjectiveEquiv` is the canonical map `P ⊗[A] M → P ⊗̂_A M`. -/
+/-- {name}`finiteProjectiveEquiv` is the canonical map
+$`P \otimes_{A} M \to P \widehat{\otimes}_A M`. -/
 @[simp]
 theorem finiteProjectiveEquiv_apply (x : P ⊗[A] M) :
     finiteProjectiveEquiv A P M x = toCompletion A P M x :=
   (rfl)
 
-/-- `finiteProjectiveEquiv` sends `p ⊗ m` to the elementary tensor `p ⊗ m` of `P ⊗̂_A M`. -/
+/-- {name}`finiteProjectiveEquiv` sends $`p \otimes m` to the elementary tensor $`p \otimes m` of
+$`P \widehat{\otimes}_A M`. -/
 theorem finiteProjectiveEquiv_tmul (p : P) (m : M) :
     finiteProjectiveEquiv A P M (p ⊗ₜ m) = tmul A P M p m := by
   simp
 
-/-- The inverse of `finiteProjectiveEquiv` sends the elementary tensor `p ⊗ m` of `P ⊗̂_A M` to
-`p ⊗ₜ m`. -/
+/-- The inverse of {name}`finiteProjectiveEquiv` sends the elementary tensor $`p \otimes m` of
+$`P \widehat{\otimes}_A M` to {lean}`p ⊗ₜ[A] m`. -/
 @[simp]
 theorem finiteProjectiveEquiv_symm_tmul (p : P) (m : M) :
     (finiteProjectiveEquiv A P M).symm (tmul A P M p m) = p ⊗ₜ m :=
   (finiteProjectiveEquiv A P M).symm_apply_eq.mpr (finiteProjectiveEquiv_tmul P M p m).symm
 
-/-- The inverse of `finiteProjectiveEquiv` sends the image of `x : P ⊗[A] M` back to `x`. -/
+/-- The inverse of {name}`finiteProjectiveEquiv` sends the image of $`x : P \otimes_{A} M` back to
+{lean}`x`. -/
 @[simp]
 theorem finiteProjectiveEquiv_symm_toCompletion (x : P ⊗[A] M) :
     (finiteProjectiveEquiv A P M).symm (toCompletion A P M x) = x :=
@@ -619,9 +663,10 @@ variable {A : Type*} [CommRing A] [TopologicalSpace A] {S : Type*} [Semiring S]
   [TopologicalSpace V] [ContinuousConstSMul S V]
   {W : Type*} [AddCommGroup W] [Module A W] [TopologicalSpace W]
 
-/-- **Left module structure on `V ⊗̂_A W`.** A commuting continuous `S`-action on `V` extends to
-`V ⊗̂_A W` via the first factor; low priority keeps `CompletedTensor.instModule` preferred when
-`S = A` (while both remain definitionally equal). -/
+/-- *Left module structure on $`V \widehat{\otimes}_A W`.* A commuting continuous {lean}`S`-action
+on {lean}`V` extends to $`V \widehat{\otimes}_A W` via the first factor; low priority keeps
+{name}`CompletedTensor.instModule` preferred when $`S = A` (while both remain definitionally equal).
+-/
 noncomputable instance (priority := low) leftModule : Module S (CompletedTensor A V W) :=
   inferInstanceAs (Module S (Completion (V ⊗[A] W)))
 
@@ -640,19 +685,21 @@ instance (priority := low) instSMulCommClassLeft :
 instance (priority := low) instSMulCommClassRight : SMulCommClass S A (CompletedTensor A V W) :=
   .symm A S (CompletedTensor A V W)
 
-/-- `toCompletion` is `S`-semilinear with respect to the left `S`-action on `V`. -/
+/-- {name}`toCompletion` is {lean}`S`-semilinear with respect to the left {lean}`S`-action on
+{lean}`V`. -/
 @[simp]
 theorem toCompletion_smul (s : S) (x : V ⊗[A] W) :
     toCompletion A V W (s • x) = s • toCompletion A V W x := Completion.coe_smul s x
 
-/-- Scalar multiplication by `s : S` on `V ⊗̂_A W` acts on the first tensor factor. -/
+/-- Scalar multiplication by $`s : S` on $`V \widehat{\otimes}_A W` acts on the first tensor factor.
+-/
 @[simp]
 theorem smul_tmul' (s : S) (v : V) (w : W) :
     s • tmul A V W v w = tmul A V W (s • v) w := by
   rw [← toCompletion_tmul, ← toCompletion_smul, TensorProduct.smul_tmul', toCompletion_tmul]
 
-/-- Two continuous `S`-linear maps out of `V ⊗̂_A W` into a Hausdorff `S`-module agree when they
-agree on all elementary tensors `v ⊗ w`. -/
+/-- Two continuous {lean}`S`-linear maps out of $`V \widehat{\otimes}_A W` into a Hausdorff
+{lean}`S`-module agree when they agree on all elementary tensors $`v \otimes w`. -/
 theorem ext_left {M : Type*} [AddCommGroup M] [Module S M] [TopologicalSpace M] [T2Space M]
     {f g : CompletedTensor A V W →L[S] M}
     (h : ∀ v w, f (tmul A V W v w) = g (tmul A V W v w)) : f = g :=

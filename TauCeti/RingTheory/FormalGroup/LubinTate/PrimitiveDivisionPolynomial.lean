@@ -10,24 +10,26 @@ public import Mathlib.RingTheory.Polynomial.Eisenstein.Basic
 public import Mathlib.RingTheory.PowerSeries.Basic
 public import TauCeti.Algebra.Polynomial.IterateComp
 
+set_option doc.verso true
+
 /-!
 # Iterates and primitive factors of the Lubin–Tate binomial
 
-For `f = uniformizerPolynomial π q`, the level-`n` iterate is monic of degree `q ^ n`
-when `q ≥ 2`. For `q ≠ 0`, the next iterate is its product with
-`primitiveDivisionPolynomial π q n`. When `q ≥ 2`, this factor is monic of degree
-`(q - 1) * q ^ n` and cuts out the new roots at level `n + 1` in a commutative semiring
-with no zero divisors where `π` has nonzero image. Modulo an ideal containing `π`, both
-polynomials reduce to powers of `X`. The primitive factor is Eisenstein when `π ∈ I`
-and `π ∉ I ^ 2`.
-When `q = 0` in the coefficient semiring, the iterate has derivative `C (π ^ n)` and is
-separable if `π` is a unit.
+For $`f = \operatorname{uniformizerPolynomial}(\pi, q)`, the level-$`n` iterate is monic of degree
+$`q^n` when $`q \ge 2`. For $`q \ne 0`, the next iterate is its product with
+$`\operatorname{primitiveDivisionPolynomial}(\pi, q, n)`. When $`q \ge 2`, this factor is monic of
+degree $`(q - 1) \cdot q^n` and cuts out the new roots at level $`n + 1` in a commutative semiring
+with no zero divisors where $`\pi` has nonzero image. Modulo an ideal containing $`\pi`, both
+polynomials reduce to powers of $`X`. The primitive factor is Eisenstein when $`\pi \in I` and
+$`\pi \notin I^2`. When $`q = 0` in the coefficient semiring, the iterate has derivative
+$`C (\pi^n)` and is separable if $`\pi` is a unit.
 
-These results supply polynomial inputs for the degree and uniformizer calculations for
-primitive Lubin–Tate points (Yoshida, *Local class field theory via Lubin–Tate theory*,
-Lemma 3.4). The coercion to power series agrees with the binomial in
-`TauCeti.isLubinTateSeries_C_mul_X_add_X_pow`. We use Mathlib's
-`Polynomial.Monic.isEisensteinAt_of_mem_of_notMem` and `Polynomial.constantCoeff`.
+These results supply polynomial inputs for the degree and uniformizer calculations for primitive
+Lubin–Tate points (Yoshida, _Local class field theory via Lubin–Tate theory_, Lemma 3.4). The
+coercion to power series agrees with the binomial in
+{name (scope := "TauCeti.RingTheory.FormalGroup.LubinTate.Interpolation")}`TauCeti.isLubinTateSeries_C_mul_X_add_X_pow`.
+We use Mathlib's {name}`Polynomial.Monic.isEisensteinAt_of_mem_of_notMem` and
+{name}`Polynomial.constantCoeff`.
 -/
 
 public section
@@ -38,7 +40,7 @@ open Polynomial
 
 variable {R : Type*} [Semiring R]
 
-/-- The polynomial `X ^ q + C π * X` for the Lubin–Tate binomial. -/
+/-- The polynomial {lean}`X ^ q + C π * X` for the Lubin–Tate binomial. -/
 noncomputable def uniformizerPolynomial (π : R) (q : ℕ) : R[X] := X ^ q + C π * X
 
 /-- The explicit binomial for the action of the uniformizer. -/
@@ -52,17 +54,17 @@ theorem uniformizerPolynomial_def (π : R) (q : ℕ) :
   simp only [uniformizerPolynomial_def, coe_add, coe_pow, coe_mul, coe_C, coe_X]
   exact add_comm _ _
 
-/-- The binomial `X ^ (q - 1) + C π` composed with the level-`n` iterate.
-For `q ≠ 0`, this is the primitive factor at level `n + 1`. -/
+/-- The binomial {lean}`X ^ (q - 1) + C π` composed with the level-{lean}`n` iterate.
+For $`q \ne 0`, this is the primitive factor at level $`n + 1`. -/
 noncomputable def primitiveDivisionPolynomial (π : R) (q n : ℕ) : R[X] :=
   (X ^ (q - 1) + C π).comp ((uniformizerPolynomial π q).comp^[n] X)
 
-/-- The defining composition of `primitiveDivisionPolynomial` for arbitrary `q`. -/
+/-- The defining composition of {name}`primitiveDivisionPolynomial` for arbitrary {lean}`q`. -/
 theorem primitiveDivisionPolynomial_def (π : R) (q n : ℕ) :
     primitiveDivisionPolynomial π q n =
       (X ^ (q - 1) + C π).comp ((uniformizerPolynomial π q).comp^[n] X) := (rfl)
 
-/-- For `q ≠ 0`, the level-`n + 1` iterate is the product of the level-`n` iterate
+/-- For $`q \ne 0`, the level-$`n + 1` iterate is the product of the level-{lean}`n` iterate
 and the primitive factor. -/
 theorem iterate_comp_succ_eq_mul_primitiveDivisionPolynomial (π : R) (q n : ℕ) (hq : q ≠ 0) :
     (uniformizerPolynomial π q).comp^[n + 1] X =
@@ -84,7 +86,7 @@ theorem iterate_comp_succ_eq_mul_primitiveDivisionPolynomial (π : R) (q n : ℕ
   rw [hfactor, primitiveDivisionPolynomial_def, add_comp, X_pow_comp, C_comp]
   exact ((Commute.self_pow _ _).add_right hcomm.symm).eq.symm
 
-/-- For `q ≥ 2`, the level-`n` iterate is monic of degree `q ^ n`. -/
+/-- For $`q \ge 2`, the level-{lean}`n` iterate is monic of degree $`q^n`. -/
 theorem isMonicOfDegree_iterate_comp_uniformizerPolynomial [Nontrivial R]
     (π : R) (q n : ℕ) (hq : 2 ≤ q) :
     IsMonicOfDegree ((uniformizerPolynomial π q).comp^[n] X) (q ^ n) := by
@@ -95,7 +97,8 @@ theorem isMonicOfDegree_iterate_comp_uniformizerPolynomial [Nontrivial R]
     exact (isMonicOfDegree_X_pow R q).add_right (hle.trans_lt (by lia))
   exact hf.iterate_comp n
 
-/-- For `q ≥ 2`, the primitive factor at level `n + 1` is monic of degree `(q - 1) * q ^ n`. -/
+/-- For $`q \ge 2`, the primitive factor at level $`n + 1` is monic of degree $`(q - 1) \cdot q^n`.
+-/
 theorem isMonicOfDegree_primitiveDivisionPolynomial [Nontrivial R] (π : R) (q n : ℕ) (hq : 2 ≤ q) :
     IsMonicOfDegree (primitiveDivisionPolynomial π q n) ((q - 1) * q ^ n) := by
   rw [primitiveDivisionPolynomial_def]
@@ -104,7 +107,7 @@ theorem isMonicOfDegree_primitiveDivisionPolynomial [Nontrivial R] (π : R) (q n
   exact hg.comp (pow_ne_zero _ (by lia))
     (isMonicOfDegree_iterate_comp_uniformizerPolynomial π q n hq)
 
-/-- For `q ≠ 0`, zero is a root of every iterate of the Lubin–Tate binomial. -/
+/-- For $`q \ne 0`, zero is a root of every iterate of the Lubin–Tate binomial. -/
 @[simp high] theorem eval_zero_iterate_comp_uniformizerPolynomial (π : R) {q : ℕ}
     (hq : q ≠ 0) (n : ℕ) :
     ((uniformizerPolynomial π q).comp^[n] X).eval 0 = 0 := by
@@ -114,7 +117,7 @@ theorem isMonicOfDegree_primitiveDivisionPolynomial [Nontrivial R] (π : R) (q n
   | succ n ih =>
     rw [iterate_comp_succ_eq_mul_primitiveDivisionPolynomial π q n hq, map_mul, ih, zero_mul]
 
-/-- The primitive factor has constant coefficient `π` for `q ≥ 2`. -/
+/-- The primitive factor has constant coefficient {lean}`π` for $`q \ge 2`. -/
 @[simp]
 theorem coeff_zero_primitiveDivisionPolynomial (π : R) (q n : ℕ) (hq : 2 ≤ q) :
     (primitiveDivisionPolynomial π q n).coeff 0 = π := by
@@ -140,20 +143,21 @@ theorem map_primitiveDivisionPolynomial {S : Type*} [Semiring S] (π : R) (q n :
   simp only [primitiveDivisionPolynomial_def, map_comp, Polynomial.map_add, Polynomial.map_pow,
     map_X, map_C, map_iterate_comp, map_uniformizerPolynomial]
 
-/-- With zero linear parameter, the level-`n` iterate is the power `X ^ (q ^ n)`. -/
+/-- With zero linear parameter, the level-{lean}`n` iterate is the power $`X^{q^n}`. -/
 @[simp] theorem iterate_comp_uniformizerPolynomial_zero (q n : ℕ) :
     (uniformizerPolynomial (0 : R) q).comp^[n] X = X ^ (q ^ n) := by
   rw [uniformizerPolynomial_def, map_zero, zero_mul, add_zero]
   exact iterate_comp_X_pow X q n
 
-/-- Modulo an ideal containing `π`, the level-`n` iterate is `X ^ (q ^ n)`. -/
+/-- Modulo an ideal containing {lean}`π`, the level-{lean}`n` iterate is $`X^{q^n}`. -/
 theorem map_mk_iterate_comp_uniformizerPolynomial {A : Type*} [CommRing A] {π : A} (q n : ℕ)
     {I : Ideal A} (hπ : π ∈ I) :
     ((uniformizerPolynomial π q).comp^[n] X).map (Ideal.Quotient.mk I) = X ^ (q ^ n) := by
   rw [map_iterate_comp, map_uniformizerPolynomial, Ideal.Quotient.eq_zero_iff_mem.mpr hπ, map_X,
     iterate_comp_uniformizerPolynomial_zero]
 
-/-- Modulo an ideal containing `π`, the primitive factor is the corresponding power of `X`. -/
+/-- Modulo an ideal containing {lean}`π`, the primitive factor is the corresponding power of
+{name}`X`. -/
 theorem map_mk_primitiveDivisionPolynomial {R : Type*} [CommRing R] {π : R} (q n : ℕ)
     {I : Ideal R} (hπ : π ∈ I) :
     (primitiveDivisionPolynomial π q n).map (Ideal.Quotient.mk I) = X ^ ((q - 1) * q ^ n) := by
@@ -162,7 +166,7 @@ theorem map_mk_primitiveDivisionPolynomial {R : Type*} [CommRing R] {π : R} (q 
     Ideal.Quotient.eq_zero_iff_mem.mpr hπ, map_zero, add_zero, pow_comp, X_comp, ← pow_mul,
     Nat.mul_comm]
 
-/-- If `π ∈ I` and `π ∉ I ^ 2`, the primitive factor is Eisenstein at `I`. -/
+/-- If $`\pi \in I` and $`\pi \notin I^2`, the primitive factor is Eisenstein at {lean}`I`. -/
 theorem primitiveDivisionPolynomial_isEisensteinAt {R : Type*} [CommRing R] {π : R} (q n : ℕ)
     {I : Ideal R} (hπ : π ∈ I) (hπ₂ : π ∉ I ^ 2) :
     (primitiveDivisionPolynomial π q n).IsEisensteinAt I := by
@@ -187,7 +191,8 @@ theorem primitiveDivisionPolynomial_isEisensteinAt {R : Type*} [CommRing R] {π 
     exact ite_eq_right hi.ne
   · rwa [coeff_zero_primitiveDivisionPolynomial π q n hq]
 
-/-- The derivative of the level-`n` iterate is `π ^ n` when `q` vanishes in the coefficient ring. -/
+/-- The derivative of the level-{lean}`n` iterate is $`\pi^n` when {lean}`q` vanishes in the
+coefficient ring. -/
 theorem derivative_iterate_comp_uniformizerPolynomial {A : Type*} [CommSemiring A]
     (π : A) (q n : ℕ) (hq : (q : A) = 0) :
     derivative ((uniformizerPolynomial π q).comp^[n] X) = C (π ^ n) := by
@@ -196,7 +201,7 @@ theorem derivative_iterate_comp_uniformizerPolynomial {A : Type*} [CommSemiring 
       zero_mul, zero_add, derivative_C_mul_X]
   exact derivative_iterate_comp_X_of_derivative_eq_C hf n
 
-/-- The level-`n` iterate is separable when `q` vanishes and `π` is a unit. -/
+/-- The level-{lean}`n` iterate is separable when {lean}`q` vanishes and {lean}`π` is a unit. -/
 theorem iterate_comp_uniformizerPolynomial_separable {A : Type*} [CommSemiring A]
     (π : A) (q n : ℕ) (hq : (q : A) = 0) (hπ : IsUnit π) :
     ((uniformizerPolynomial π q).comp^[n] X).Separable := by
@@ -204,9 +209,9 @@ theorem iterate_comp_uniformizerPolynomial_separable {A : Type*} [CommSemiring A
     ← mul_one (C (π ^ n)), isCoprime_mul_unit_left_right ((hπ.pow n).map C)]
   exact isCoprime_one_right
 
-/-- For `q ≥ 2`, the roots of the primitive factor are exactly the roots appearing at
-level `n + 1` that were absent at level `n`, in a commutative target semiring with no
-zero divisors where `π` has nonzero image.
+/-- For $`q \ge 2`, the roots of the primitive factor are exactly the roots appearing at
+level $`n + 1` that were absent at level {lean}`n`, in a commutative target semiring with no
+zero divisors where {lean}`π` has nonzero image.
 This is not a simp rule because it expands one root test into two. -/
 theorem eval₂_primitiveDivisionPolynomial_eq_zero_iff {S : Type*} [CommSemiring S]
     [NoZeroDivisors S] {π : R} {q n : ℕ} {φ : R →+* S} {x : S} (hq : 2 ≤ q) (hπ : φ π ≠ 0) :

@@ -10,13 +10,15 @@ import TauCeti.Algebra.Category.GradedModuleCat.Free
 import TauCeti.Algebra.Homology.Ext.Realization
 import TauCeti.CategoryTheory.Abelian.Projective.Dimension.Basic
 
+set_option doc.verso true
+
 /-!
 # Lifting first-letter maps for the second Yoneda boundary
 
-The lifting property of `firstLetterModule` splits extensions by modules vanishing in
-degree one. If the first presentation is surjective, second-syzygy representatives exist
-for targets with zero degree-one component. For a nonnegative grading this includes
-the augmentation module shifted by two.
+The lifting property of {name}`TauCeti.InternalGrading.firstLetterModule` splits extensions by
+modules vanishing in degree one. If the first presentation is surjective, second-syzygy
+representatives exist for targets with zero degree-one component. For a nonnegative grading this
+includes the augmentation module shifted by two.
 
 This module builds on an earlier unpublished formalization by The Tau Ceti contributors.
 -/

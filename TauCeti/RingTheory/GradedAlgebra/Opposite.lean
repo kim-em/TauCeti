@@ -8,49 +8,64 @@ module
 public import Mathlib.Algebra.Algebra.TransferInstance
 public import Mathlib.RingTheory.GradedAlgebra.AlgHom
 public import TauCeti.Algebra.Module.GradedModule.Opposite
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # The Koszul-signed opposite of an internally graded algebra
 
-For an internally `ℤ`-graded algebra `A`, unital or not, its graded opposite has the same
+For an internally $`\mathbb{Z}`-graded algebra $`A`, unital or not, its graded opposite has the same
 underlying graded module and the multiplication
 
-`op a * op b = (-1) ^ (p * q) • op (b * a)`
+$`op a \cdot op b = (-1)^{p \cdot q} \cdot op (b \cdot a)`
 
-when `a` and `b` have degrees `p` and `q`.  The sign is essential for differentials and higher
-graded operations; Mathlib's ordinary `MulOpposite` reverses multiplication without it.
+when $`a` and $`b` have degrees $`p` and $`q`.  The sign is essential for differentials and higher
+graded operations; Mathlib's ordinary {name}`MulOpposite` reverses multiplication without it.
 
 The construction transports the ordinary opposite ring structure through the involution which
-multiplies degree `p` by `(-1) ^ (p choose 2)`.  The binomial identity
-`(p + q choose 2) = (p choose 2) + (q choose 2) + p*q` gives exactly the Koszul sign in the
+multiplies degree $`p` by $`(-1)^{\binom{p}{2}}`.  The binomial identity
+$`\binom{p+q}{2} = \binom{p}{2} + \binom{q}{2} + pq` gives exactly the Koszul sign in the
 transported product.  This avoids choosing degrees for nonhomogeneous elements and makes
 associativity follow from transport.
 
 ## Main definitions
 
-* `GradedOpposite G`: the Koszul-signed opposite algebra associated to an internal grading `G`.
-* `GradedOpposite.op` and `GradedOpposite.unop`: the additive, degree-preserving passage between
-  an algebra and its graded opposite.
-* `GradedOpposite.transportRingEquiv`: the quadratic twist as a ring equivalence to the
-  ordinary opposite, also for nonunital algebras.
-* `GradedOpposite.map`: the induced homomorphism of signed opposites of graded algebras.
-* `GradedOpposite.opAlgEquiv`: the algebra equivalence from the ordinary opposite of the
-  graded opposite back to the original algebra.
-* `GradedOpposite.differential`: the linear endomorphism induced on the graded opposite by a
-  linear endomorphism of the algebra, unchanged on underlying elements.
+* {forward (full := TauCeti.GradedOpposite)}`GradedOpposite` of $`G`: the Koszul-signed opposite
+  algebra associated to an internal grading $`G`.
+* {forward (full := TauCeti.GradedOpposite.op)}`GradedOpposite.op` and
+  {forward (full := TauCeti.GradedOpposite.unop)}`GradedOpposite.unop`: the additive,
+  degree-preserving passage between an algebra and its graded opposite.
+* {forward (full := TauCeti.GradedOpposite.transportRingEquiv)}`GradedOpposite.transportRingEquiv`:
+  the quadratic twist as a ring equivalence to the ordinary opposite, also for nonunital algebras.
+* {forward (full := TauCeti.GradedOpposite.map)}`GradedOpposite.map`: the induced homomorphism of
+  signed opposites of graded algebras.
+* {forward (full := TauCeti.GradedOpposite.opAlgEquiv)}`GradedOpposite.opAlgEquiv`: the algebra
+  equivalence from the ordinary opposite of the graded opposite back to the original algebra.
+* {forward (full := TauCeti.GradedOpposite.differential)}`GradedOpposite.differential`: the linear
+  endomorphism induced on the graded opposite by a linear endomorphism of the algebra, unchanged on
+  underlying elements.
 
 ## Main results
 
-* `GradedOpposite.op_mul`: the signed reversed-product formula on homogeneous elements.
-* `GradedOpposite.op_mem_piece_iff`: `op` preserves degree.
-* `GradedOpposite.op_mul_op_of_even_right` and `GradedOpposite.op_mul_op_of_even_left`: a
-  homogeneous factor of even degree reverses products without a Koszul sign.
-* `GradedOpposite.map_id` and `GradedOpposite.map_comp`: functoriality of the signed opposite.
-* `GradedOpposite.differential_map_mem` and `GradedOpposite.differential_leibniz`: the degree and
-  graded Leibniz laws of a differential transport to the graded opposite, using only those two
-  laws.
+* {forward (full := TauCeti.GradedOpposite.op_mul)}`GradedOpposite.op_mul`: the signed
+  reversed-product formula on homogeneous elements.
+* {forward (full := TauCeti.GradedOpposite.op_mem_piece_iff)}`GradedOpposite.op_mem_piece_iff`:
+  {forward (full := TauCeti.GradedOpposite.op)}`op` preserves degree.
+* {forward (full := TauCeti.GradedOpposite.op_mul_op_of_even_right)}`GradedOpposite.op_mul_op_of_even_right`
+  and
+  {forward (full := TauCeti.GradedOpposite.op_mul_op_of_even_left)}`GradedOpposite.op_mul_op_of_even_left`:
+  a homogeneous factor of even degree reverses products without a Koszul sign.
+* {forward (full := TauCeti.GradedOpposite.map_id)}`GradedOpposite.map_id` and
+  {forward (full := TauCeti.GradedOpposite.map_comp)}`GradedOpposite.map_comp`: functoriality of the
+  signed opposite.
+* {forward (full := TauCeti.GradedOpposite.differential_map_mem)}`GradedOpposite.differential_map_mem`
+  and
+  {forward (full := TauCeti.GradedOpposite.differential_leibniz)}`GradedOpposite.differential_leibniz`:
+  the degree and graded Leibniz laws of a differential transport to the graded opposite, using only
+  those two laws.
 
-The convention follows B. Keller, *Introduction to A-infinity algebras and modules*, Sections 3
+The convention follows B. Keller, _Introduction to A-infinity algebras and modules_, Sections 3
 and 7.
 -/
 
@@ -62,9 +77,9 @@ namespace TauCeti
 
 universe uR uA
 
-/-- The Koszul-signed opposite of the internally graded algebra `A`.
+/-- The Koszul-signed opposite of the internally graded algebra {lean}`A`.
 
-Its carrier is a copy of `A`; its multiplication below includes the Koszul sign. -/
+Its carrier is a copy of {lean}`A`; its multiplication below includes the Koszul sign. -/
 inductive GradedOpposite {R : Type uR} {A : Type uA} [CommRing R] [NonUnitalRing A] [Module R A] :
     InternalGrading R A ℤ → Type uA where
   /-- Regard an element as an element of the graded opposite. -/
@@ -93,7 +108,7 @@ theorem op_unop (G : InternalGrading R A ℤ) (a : GradedOpposite G) : op G (uno
 
 /-- The equivalence used to transport the ordinary opposite algebra structure. It applies the
 quadratic sign twist after forgetting that the source has graded-opposite multiplication.
-Use `transportRingEquiv` for computations in the transported structure. -/
+Use {forward}`transportRingEquiv` for computations in the transported structure. -/
 noncomputable def transportEquiv (G : InternalGrading R A ℤ) : GradedOpposite G ≃ Aᵐᵒᵖ :=
   ({
     toFun := fun x => MulOpposite.op (unop G x)
@@ -116,7 +131,7 @@ noncomputable instance instModule (G : InternalGrading R A ℤ) : Module R (Grad
   { (transportEquiv G).ringEquiv.toAddEquiv.module R with
     smul := ((transportEquiv G).smul R).smul }
 
-/-- Ring transport on an element represented by `a` is the quadratic twist of its opposite. -/
+/-- Ring transport on an element represented by {lean}`a` is the quadratic twist of its opposite. -/
 @[simp]
 theorem transportRingEquiv_op (G : InternalGrading R A ℤ) (a : A) :
     transportRingEquiv G (op G a) = G.opposite.quadraticTwist (MulOpposite.op a) :=
@@ -158,12 +173,12 @@ section Unital
 
 variable [Ring A] [Algebra R A]
 
-/-- The transported ring extends the nonunital signed opposite when `A` has a unit. -/
+/-- The transported ring extends the nonunital signed opposite when {lean}`A` has a unit. -/
 noncomputable instance instRing (G : InternalGrading R A ℤ) : Ring (GradedOpposite G) :=
   { __ := instNonUnitalRing G
     __ := (transportEquiv G).ring }
 
-/-- The algebra structure is transported from the ordinary opposite by `transportEquiv`. -/
+/-- The algebra structure is transported from the ordinary opposite by {name}`transportEquiv`. -/
 noncomputable instance instAlgebra (G : InternalGrading R A ℤ) : Algebra R (GradedOpposite G) :=
   Equiv.algebra R (transportEquiv G)
 
@@ -180,13 +195,13 @@ private noncomputable def transportAlgEquiv (G : InternalGrading R A ℤ) :
     exact (transportRingEquiv G).apply_symm_apply _
 
 /-- The ordinary opposite of the Koszul-signed opposite is canonically equivalent to the
-original algebra.  This is the scalar equivalence which identifies left modules over `A` with
+original algebra.  This is the scalar equivalence which identifies left modules over {lean}`A` with
 right modules over its graded opposite. -/
 noncomputable def opAlgEquiv (G : InternalGrading R A ℤ) :
     (GradedOpposite G)ᵐᵒᵖ ≃ₐ[R] A :=
   AlgEquiv.opComm (transportAlgEquiv G)
 
-/-- On an element represented by `a : A`, the scalar equivalence from the ordinary opposite of
+/-- On an element represented by $`a : A`, the scalar equivalence from the ordinary opposite of
 the graded opposite applies the quadratic twist. -/
 @[simp]
 theorem opAlgEquiv_op_op (G : InternalGrading R A ℤ) (a : A) :
@@ -199,8 +214,8 @@ theorem opAlgEquiv_op_op (G : InternalGrading R A ℤ) (a : A) :
     _ = G.quadraticTwist a := by
       rw [transportRingEquiv_op, G.unop_quadraticTwist, MulOpposite.unop_op]
 
-/-- The inverse of the scalar equivalence represents `a` by the quadratic twist of `a`, since the
-quadratic twist is an involution. -/
+/-- The inverse of the scalar equivalence represents {lean}`a` by the quadratic twist of {lean}`a`,
+since the quadratic twist is an involution. -/
 @[simp]
 theorem opAlgEquiv_symm_apply (G : InternalGrading R A ℤ) (a : A) :
     (opAlgEquiv G).symm a = MulOpposite.op (op G (G.quadraticTwist a)) := by
@@ -220,7 +235,7 @@ theorem ext (G : InternalGrading R A ℤ) {a b : GradedOpposite G}
     (h : unop G a = unop G b) : a = b := by
   rw [← op_unop G a, ← op_unop G b, h]
 
-/-- Passage to the graded opposite is an `R`-linear equivalence. -/
+/-- Passage to the graded opposite is an {lean}`R`-linear equivalence. -/
 noncomputable def opLinearEquiv (G : InternalGrading R A ℤ) : A ≃ₗ[R] GradedOpposite G where
   toFun := op G
   invFun := unop G
@@ -243,24 +258,24 @@ theorem opLinearEquiv_apply (G : InternalGrading R A ℤ) (a : A) :
 theorem opLinearEquiv_symm_apply (G : InternalGrading R A ℤ) (a : GradedOpposite G) :
     (opLinearEquiv G).symm a = unop G a := (rfl)
 
-/-- The grading on the signed opposite, transported degreewise by `op`. -/
+/-- The grading on the signed opposite, transported degreewise by {name}`op`. -/
 noncomputable def grading (G : InternalGrading R A ℤ) : InternalGrading R (GradedOpposite G) ℤ :=
   G.map (opLinearEquiv G)
 
-/-- An element belongs to degree `p` of the graded opposite exactly when its underlying element
-belongs to degree `p` in the original algebra. -/
+/-- An element belongs to degree {lean}`p` of the graded opposite exactly when its underlying
+element belongs to degree {lean}`p` in the original algebra. -/
 theorem op_mem_piece_iff (G : InternalGrading R A ℤ) (p : ℤ) (a : A) :
     op G a ∈ (grading G).piece p ↔ a ∈ G.piece p := by
   simp [grading]
 
-/-- Membership in a graded-opposite piece can be tested after applying `unop`. -/
+/-- Membership in a graded-opposite piece can be tested after applying {name}`unop`. -/
 @[simp]
 theorem mem_piece_iff (G : InternalGrading R A ℤ) (p : ℤ) (a : GradedOpposite G) :
     a ∈ (grading G).piece p ↔ unop G a ∈ G.piece p := by
   simpa only [op_unop G a] using op_mem_piece_iff G p (unop G a)
 
-/-- A signed opposite `u • op a` of an element `a` of degree `p` lies in degree `p` of the graded
-opposite. -/
+/-- A signed opposite $`u \cdot op a` of an element {lean}`a` of degree {lean}`p` lies in degree
+{lean}`p` of the graded opposite. -/
 theorem units_smul_op_mem_piece (G : InternalGrading R A ℤ) (u : ℤˣ) {p : ℤ} {a : A}
     (ha : a ∈ G.piece p) : u • op G a ∈ (grading G).piece p := by
   rw [Units.smul_def]
@@ -513,7 +528,8 @@ private theorem map_mul_aux (f : G.piece →ₐᵍ[R] H.piece) :
       simp only [Units.smul_def, map_zsmul, map_mul]
       exact map_zsmul (opLinearEquiv H) _ _
 
-/-- The underlying algebra homomorphism acts by the original map between `unop` and `op`. -/
+/-- The underlying algebra homomorphism acts by the original map between {name}`unop` and
+{name}`op`. -/
 private theorem map_algHom_apply (f : G.piece →ₐᵍ[R] H.piece) (x : GradedOpposite G) :
     AlgHom.ofLinearMap
       ((opLinearEquiv H).toLinearMap ∘ₗ
@@ -540,13 +556,14 @@ theorem map_apply (f : G.piece →ₐᵍ[R] H.piece) (x : GradedOpposite G) :
     map G H f x = op H (f (unop G x)) := by
   simpa only [map, GradedAlgHom.coe_mk] using map_algHom_apply G H f x
 
-/-- The induced opposite map sends `op a` to `op (f a)`. -/
+/-- The induced opposite map sends $`\operatorname{op} a` to $`\operatorname{op}(f(a))`. -/
 @[simp]
 theorem map_op (f : G.piece →ₐᵍ[R] H.piece) (a : A) :
     map G H f (op G a) = op H (f a) := by
   rw [map_apply, unop_op]
 
-/-- Applying `unop` after the induced opposite map recovers the original map on `unop x`. -/
+/-- Applying {name}`unop` after the induced opposite map recovers the original map on
+{lean}`unop G x`. -/
 @[simp]
 theorem unop_map (f : G.piece →ₐᵍ[R] H.piece) (x : GradedOpposite G) :
     unop H (map G H f x) = f (unop G x) := by
@@ -584,8 +601,8 @@ variable [NonUnitalRing A] [Module R A]
 
 /-! ### Differentials on the graded opposite
 
-A linear endomorphism `d` of `A` induces one on the graded opposite, unchanged on underlying
-elements.  If `d` raises degree by one and satisfies the graded Leibniz rule on homogeneous left
+A linear endomorphism $`d` of $`A` induces one on the graded opposite, unchanged on underlying
+elements.  If $`d` raises degree by one and satisfies the graded Leibniz rule on homogeneous left
 factors, so does the induced map, with respect to the Koszul-signed product.  Only these two laws
 are used, so the transport serves differential graded algebras and curved differential graded
 algebras alike; the square-zero and curvature laws are added by their respective theories. -/
@@ -613,7 +630,7 @@ theorem differential_unop (d : A →ₗ[R] A) (a : GradedOpposite G) :
   rw [op_unop G a] at h
   exact (congrArg (unop G) h).trans (unop_op G _)
 
-/-- If `d` raises degree by one, so does the opposite differential. -/
+/-- If {lean}`d` raises degree by one, so does the opposite differential. -/
 theorem differential_map_mem {d : A →ₗ[R] A}
     (hd : ∀ {p : ℤ} {a : A}, a ∈ G.piece p → d a ∈ G.piece (p + 1))
     {p : ℤ} {x : GradedOpposite G} (hx : x ∈ (grading G).piece p) :
@@ -661,11 +678,11 @@ private theorem differential_leibniz_of_mem
   simp only [Units.val_mul] at hfirst hsecond
   rw [hfirst, hsecond]
 
-/-- **The Leibniz rule transports to the graded opposite.** If `d` raises degree by one and
+/-- *The Leibniz rule transports to the graded opposite.* If {lean}`d` raises degree by one and
 satisfies the graded Leibniz rule on homogeneous left factors, then the opposite differential
-satisfies the graded Leibniz rule on the Koszul-signed opposite. Only these two properties of `d`
-are used, so the statement applies to differential graded and to curved differential graded
-algebras alike. -/
+satisfies the graded Leibniz rule on the Koszul-signed opposite. Only these two properties of
+{lean}`d` are used, so the statement applies to differential graded and to curved differential
+graded algebras alike. -/
 theorem differential_leibniz
     (hd : ∀ {p : ℤ} {a : A}, a ∈ G.piece p → d a ∈ G.piece (p + 1))
     (hl : ∀ {p : ℤ} {a : A}, a ∈ G.piece p → ∀ b : A,

@@ -6,11 +6,14 @@ Authors: The Tau Ceti contributors
 module
 
 public import TauCeti.RingTheory.FormalGroup.NSMul.BaseChange
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Integer multiplication on formal groups
 
-`FormalGroup.zsmulSeries` extends the native natural-number multiplication series to all
+{forward}`FormalGroup.zsmulSeries` extends the native natural-number multiplication series to all
 integers, using the group of substitutable power-series points. Negative indices use the
 formal inverse, not coefficientwise negation, and preserve the power-series order. Substitution
 into a point with nilpotent constant term computes integer multiplication on that point.
@@ -23,7 +26,7 @@ are killed by the same integers.
 
 ## References
 
-* [J. Silverman, *The Arithmetic of Elliptic Curves*][silverman2009], IV.2 and IV.4.
+* {cite "silverman2009"}[J. Silverman, _The Arithmetic of Elliptic Curves_], IV.2 and IV.4.
 -/
 
 public section
@@ -163,13 +166,13 @@ noncomputable def zsmulHom [F.IsComm] (n : ℤ) : TauCeti.FormalGroupHom F F whe
 theorem zsmulHom_toPowerSeries [F.IsComm] (n : ℤ) :
     (F.zsmulHom n).toPowerSeries = F.zsmulSeries n := (rfl)
 
-/-- Bundled integer multiplication extends `nsmulHom` on natural numbers. -/
+/-- Bundled integer multiplication extends {name}`nsmulHom` on natural numbers. -/
 @[simp]
 theorem zsmulHom_natCast [F.IsComm] (n : ℕ) : F.zsmulHom n = F.nsmulHom n := by
   ext : 1
   simp
 
-/-- Bundled multiplication by `1` is the identity endomorphism. -/
+/-- Bundled multiplication by $`1` is the identity endomorphism. -/
 @[simp]
 theorem zsmulHom_one [F.IsComm] : F.zsmulHom 1 = TauCeti.FormalGroupHom.id F := by
   ext : 1
@@ -218,10 +221,10 @@ theorem subst_zsmulSeries (f : FormalGroupHom F G) (n : ℤ) :
     FormalGroup.val_tautologicalPoint, PowerSeries.X_subst]
     using congrArg Subtype.val (map_zsmul (f.toAddMonoidHom Unit) n F.tautologicalPoint)
 
-/-- **A nonzero homomorphism preserves the order of integer multiplication `[n]`.** Over an integral
-domain, if `f` is a nonzero homomorphism of formal group laws from `F` to `G`, then `[n]_F` and
-`[n]_G` have the same order, since `f ∘ [n]_F = [n]_G ∘ f` and orders multiply under
-substitution. -/
+/-- *A nonzero homomorphism preserves the order of integer multiplication $`[n]`.* Over an integral
+domain, if {lean}`f` is a nonzero homomorphism of formal group laws from {lean}`F` to {lean}`G`,
+then $`[n]_F` and $`[n]_G` have the same order, since $`f \circ [n]_F = [n]_G \circ f` and orders
+multiply under substitution. -/
 theorem order_zsmulSeries_eq [NoZeroDivisors R] (f : FormalGroupHom F G) (hf : f.toPowerSeries ≠ 0)
     (n : ℤ) :
     (F.zsmulSeries n).order = (G.zsmulSeries n).order := by
@@ -249,8 +252,8 @@ theorem zsmulSeries_eq_subst (f : FormalGroupIso F G) (n : ℤ) :
     PowerSeries.subst_comp_subst_apply f.toHom.hasSubst f.invHom.hasSubst,
     f.subst_invHom_toHom, PowerSeries.X_subst]
 
-/-- Isomorphic formal group laws are killed by the same integers: `[n]_F = 0` exactly when
-`[n]_G = 0`. -/
+/-- Isomorphic formal group laws are killed by the same integers: $`[n]_F = 0` exactly when
+$`[n]_G = 0`. -/
 theorem zsmulSeries_eq_zero_iff (f : FormalGroupIso F G) (n : ℤ) :
     F.zsmulSeries n = 0 ↔ G.zsmulSeries n = 0 := by
   suffices h : ∀ {F G : FormalGroup R}, FormalGroupIso F G →
@@ -259,8 +262,8 @@ theorem zsmulSeries_eq_zero_iff (f : FormalGroupIso F G) (n : ℤ) :
   rw [f.zsmulSeries_eq_subst, hF,
     PowerSeries.subst_zero_of_constantCoeff_zero f.toHom.zero_constantCoeff, PowerSeries.subst_zero]
 
-/-- Isomorphic formal group laws are killed by the same natural numbers: `[n]_F = 0` exactly when
-`[n]_G = 0`. -/
+/-- Isomorphic formal group laws are killed by the same natural numbers: $`[n]_F = 0` exactly when
+$`[n]_G = 0`. -/
 theorem nsmulSeries_eq_zero_iff (f : FormalGroupIso F G) (n : ℕ) :
     F.nsmulSeries n = 0 ↔ G.nsmulSeries n = 0 := by
   simpa only [FormalGroup.zsmulSeries_natCast] using f.zsmulSeries_eq_zero_iff n

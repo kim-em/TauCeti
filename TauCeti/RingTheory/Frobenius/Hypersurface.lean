@@ -18,27 +18,29 @@ import TauCeti.Algebra.CharP.Frobenius.Flat
 import TauCeti.CommutativeAlgebra.MatrixFactorization.Cokernel.Resolution
 import TauCeti.RingTheory.RegularLocalRing.Frobenius
 
+set_option doc.verso true
+
 /-!
 # Higher Ext of Frobenius root modules on a hypersurface
 
-Let `A = S/(w)` for a non-zero-divisor `w` of an F-finite regular ring. The module
-obtained by restricting scalars on `A` along any iterate of Frobenius is Gorenstein-projective.
+Let $`A = S/(w)` for a non-zero-divisor $`w` of an F-finite regular ring. The module
+obtained by restricting scalars on $`A` along any iterate of Frobenius is Gorenstein-projective.
 In particular, for a hypersurface in a regular algebra of finite type over a perfect ring of
 prime characteristic,
 its positive Ext groups into the ring (or any projective module) vanish. This applies to
 the singular hypersurface cut out by the product of the coordinates of affine space.
 
-Over the ambient ring the resolution is the ordinary sequence for multiplication by `w`,
+Over the ambient ring the resolution is the ordinary sequence for multiplication by $`w`,
 with scalars restricted along Frobenius. Kunz's theorem and F-finiteness make its two
 ambient terms finite projective. Eisenbud's hypersurface construction then gives a
 complete resolution over the quotient.
 
 ## References
 
-* B. Zavyalov, *Mod-p Poincaré Duality in p-adic analytic geometry*, Theorem 4.3.2,
+* B. Zavyalov, _Mod-p Poincaré Duality in p-adic analytic geometry_, Theorem 4.3.2,
   Step 1 (the higher Ext groups of the normal-crossing hypersurface).
 * D. Eisenbud, *Homological algebra on a complete intersection, with an application to
-  group representations*, Trans. Amer. Math. Soc. **260** (1980), §5.
+  group representations*, Trans. Amer. Math. Soc. *260* (1980), §5.
 -/
 
 public section
@@ -99,7 +101,7 @@ theorem isGorensteinProjective_restrictScalars_iterateFrobenius_quotient
   exact (IsGorensteinProjective _).prop_of_iso e.toModuleIso hX
 
 /-- On a hypersurface in a regular finite-type algebra over a perfect ring of characteristic
-`p`, all positive Ext groups from the Frobenius root module to a projective module vanish. -/
+{lean}`p`, all positive Ext groups from the Frobenius root module to a projective module vanish. -/
 theorem subsingleton_ext_restrictScalars_iterateFrobenius_quotient
     (k : Type*) [CommRing k] [Fact p.Prime] [CharP k p] [PerfectRing k p]
     [Algebra k S] [Algebra.FiniteType k S] [IsRegularRing S] [CharP A p]

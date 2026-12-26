@@ -8,44 +8,54 @@ module
 public import TauCeti.RingTheory.FormalGroup.Lie.Basic
 import TauCeti.RingTheory.MvPowerSeries.ImplicitFunction
 import TauCeti.RingTheory.MvPowerSeries.Order
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # The formal inverse of a formal Lie group
 
-Let `F(X, Y)` be a commutative formal Lie group of dimension `n` over a commutative ring `R`. Its
-**formal inverse** is the unique tuple `ι(X)` of `n` power series in `n` variables with zero
+Let $`F(X, Y)` be a commutative formal Lie group of dimension $`n` over a commutative ring $`R`. Its
+*formal inverse* is the unique tuple $`\iota(X)` of $`n` power series in $`n` variables with zero
 constant coefficients such that
 
-  `F(X, ι(X)) = 0 = F(ι(X), X)`.
+  $`F(X, \iota(X)) = 0 = F(\iota(X), X)`.
 
-No inverse needs to be part of the data of a formal Lie group: it exists over every commutative
-ring because the law is `X + Y` modulo terms of degree at least two, so the equation
-`F(X, ι(X)) = 0` can be solved degree by degree. The solution is the coordinate implicit function
-`MvPowerSeries.existsUnique_subst_sumElim_X_eq_zero_of_killCompl_eq_X`, applied to the left unit
-law `FormalLieGroup.killCompl_inr_law`.
+No inverse needs to be part of the data of a formal Lie group: it exists over every commutative ring
+because the law is $`X + Y` modulo terms of degree at least two, so the equation
+$`F(X, \iota(X)) = 0` can be solved degree by degree. The solution is the coordinate implicit
+function {name}`MvPowerSeries.existsUnique_subst_sumElim_X_eq_zero_of_killCompl_eq_X`, applied to
+the left unit law
+{name (full := TauCeti.FormalLieGroup.killCompl_inr_law)}`FormalLieGroup.killCompl_inr_law`.
 
-From the group laws, substituting a family `f` of series into `ι` gives the unique inverse of `f`
-on either side, `ι` is an involution, and `ι` is additive: `ι(F(X, Y)) = F(ι(X), ι(Y))`. The last
-identity makes negation of formal Lie group homomorphisms well defined.
+From the group laws, substituting a family $`f` of series into $`\iota` gives the unique inverse of
+$`f` on either side, $`\iota` is an involution, and $`\iota` is additive:
+$`\iota(F(X, Y)) = F(\iota(X), \iota(Y))`. The last identity makes negation of formal Lie group
+homomorphisms well defined.
 
 ## Main definitions
 
-* `FormalLieGroup.addInvX`: the formal inverse `ι(X)` of a formal Lie group.
+* {forward (full := TauCeti.FormalLieGroup.addInvX)}`FormalLieGroup.addInvX`: the formal inverse
+  $`\iota(X)` of a formal Lie group.
 
 ## Main results
 
-* `FormalLieGroup.subst_X_addInvX_eq_zero`, `FormalLieGroup.subst_addInvX_X_eq_zero`:
-  `F(X, ι(X)) = 0 = F(ι(X), X)`.
-* `FormalLieGroup.coeff_single_addInvX`: `ι(X) = -X + (terms of degree at least two)`.
-* `FormalLieGroup.eq_subst_addInvX_iff_subst_left_eq_zero`,
-  `FormalLieGroup.eq_subst_addInvX_iff_subst_right_eq_zero`: uniqueness of inverses on either
-  side, for every substitutable family.
-* `FormalLieGroup.subst_addInvX_addInvX`: `ι(ι(X)) = X`.
-* `FormalLieGroup.subst_addInvX_law_subst`: `ι(F(f, g)) = F(ι(f), ι(g))`.
+* {forward (full := TauCeti.FormalLieGroup.subst_X_addInvX_eq_zero)}`FormalLieGroup.subst_X_addInvX_eq_zero`,
+  {forward (full := TauCeti.FormalLieGroup.subst_addInvX_X_eq_zero)}`FormalLieGroup.subst_addInvX_X_eq_zero`:
+  $`F(X, \iota(X)) = 0 = F(\iota(X), X)`.
+* {forward (full := TauCeti.FormalLieGroup.coeff_single_addInvX)}`FormalLieGroup.coeff_single_addInvX`:
+  $`\iota(X) = -X + (\text{terms of degree at least two})`.
+* {forward (full := TauCeti.FormalLieGroup.eq_subst_addInvX_iff_subst_left_eq_zero)}`FormalLieGroup.eq_subst_addInvX_iff_subst_left_eq_zero`,
+  {forward (full := TauCeti.FormalLieGroup.eq_subst_addInvX_iff_subst_right_eq_zero)}`FormalLieGroup.eq_subst_addInvX_iff_subst_right_eq_zero`:
+  uniqueness of inverses on either side, for every substitutable family.
+* {forward (full := TauCeti.FormalLieGroup.subst_addInvX_addInvX)}`FormalLieGroup.subst_addInvX_addInvX`:
+  $`\iota(\iota(X)) = X`.
+* {forward (full := TauCeti.FormalLieGroup.subst_addInvX_law_subst)}`FormalLieGroup.subst_addInvX_law_subst`:
+  $`\iota(F(f, g)) = F(\iota(f), \iota(g))`.
 
 ## References
 
-* J. Stix, *A course on finite flat group schemes and p-divisible groups* (2012), §10.2.2, p. 59.
+* J. Stix, _A course on finite flat group schemes and p-divisible groups_ (2012), §10.2.2, p. 59.
 -/
 
 public section
@@ -56,8 +66,9 @@ namespace TauCeti.FormalLieGroup
 
 variable {R : Type*} [CommRing R] (F : FormalLieGroup R) {σ : Type*}
 
-/-- The **formal inverse** `ι(X)` of a formal Lie group `F`: the unique tuple of series with zero
-constant coefficients such that `F(X, ι(X)) = 0` (`FormalLieGroup.subst_X_addInvX_eq_zero`). -/
+/-- The *formal inverse* $`\iota(X)` of a formal Lie group {lean}`F`: the unique tuple of series
+with zero constant coefficients such that $`F(X, \iota(X)) = 0`
+({forward}`FormalLieGroup.subst_X_addInvX_eq_zero`). -/
 noncomputable def addInvX : Fin F.dimension → MvPowerSeries (Fin F.dimension) R :=
   (existsUnique_subst_sumElim_X_eq_zero_of_killCompl_eq_X F.law
     F.killCompl_inr_law).exists.choose.val
@@ -72,7 +83,7 @@ theorem constantCoeff_addInvX (i : Fin F.dimension) : constantCoeff (F.addInvX i
 theorem hasSubst_addInvX : HasSubst F.addInvX :=
   hasSubst_of_constantCoeff_zero F.constantCoeff_addInvX
 
-/-- **The formal inverse is a right inverse**: `F(X, ι(X)) = 0`. -/
+/-- *The formal inverse is a right inverse*: $`F(X, \iota(X)) = 0`. -/
 @[simp]
 theorem subst_X_addInvX_eq_zero (i : Fin F.dimension) :
     (F.law i).subst (Sum.elim X F.addInvX) = 0 := by
@@ -81,8 +92,9 @@ theorem subst_X_addInvX_eq_zero (i : Fin F.dimension) :
   rw [substAlgHom_apply] at h
   exact h
 
-/-- The linear part of the formal inverse is `-X`: `ι(X) = -X + (terms of degree at least two)`.
-This is the multivariate form of `FormalGroup.coeff_one_addInvX`. -/
+/-- The linear part of the formal inverse is $`-X`:
+$`\iota(X) = -X + (\text{terms of degree at least two})`. This is the multivariate form of
+{name (scope := "TauCeti.RingTheory.FormalGroup.AddInv")}`TauCeti.FormalGroup.coeff_one_addInvX`. -/
 @[simp]
 theorem coeff_single_addInvX (i j : Fin F.dimension) :
     coeff (Finsupp.single j 1) (F.addInvX i) = if i = j then -1 else 0 := by
@@ -98,14 +110,14 @@ theorem coeff_single_addInvX (i j : Fin F.dimension) :
   rw [← h', apply_ite Neg.neg, neg_zero]
   exact if_congr eq_comm rfl rfl
 
-/-- Substituting a substitutable family `f` into the formal inverse gives a substitutable
+/-- Substituting a substitutable family {lean}`f` into the formal inverse gives a substitutable
 family. -/
 theorem hasSubst_subst_addInvX {f : Fin F.dimension → MvPowerSeries σ R} (hf : HasSubst f) :
     HasSubst fun j ↦ (F.addInvX j).subst f := by
   simpa only [substAlgHom_apply] using F.hasSubst_addInvX.comp hf
 
-/-- Substituting a family `f` into the formal inverse gives a right inverse of `f`:
-`F(f, ι(f)) = 0`. -/
+/-- Substituting a family {lean}`f` into the formal inverse gives a right inverse of {lean}`f`:
+$`F(f, \iota(f)) = 0`. -/
 @[simp]
 theorem subst_self_addInvX_eq_zero {f : Fin F.dimension → MvPowerSeries σ R} (hf : HasSubst f)
     (i : Fin F.dimension) :
@@ -119,22 +131,22 @@ theorem subst_self_addInvX_eq_zero {f : Fin F.dimension → MvPowerSeries σ R} 
   have h := congrArg (subst f) (F.subst_X_addInvX_eq_zero i)
   rwa [subst_comp_subst_apply (HasSubst.X.sumElim F.hasSubst_addInvX) hf, hfamily, hzero] at h
 
-/-- Substituting a family `f` into the formal inverse gives a left inverse of `f`:
-`F(ι(f), f) = 0`. -/
+/-- Substituting a family {lean}`f` into the formal inverse gives a left inverse of {lean}`f`:
+$`F(\iota(f), f) = 0`. -/
 @[simp]
 theorem subst_addInvX_self_eq_zero {f : Fin F.dimension → MvPowerSeries σ R} (hf : HasSubst f)
     (i : Fin F.dimension) :
     (F.law i).subst (Sum.elim (fun j ↦ (F.addInvX j).subst f) f) = 0 :=
   (F.law_comm' hf (F.hasSubst_subst_addInvX hf) i).trans (F.subst_self_addInvX_eq_zero hf i)
 
-/-- **The formal inverse is a left inverse**: `F(ι(X), X) = 0`. -/
+/-- *The formal inverse is a left inverse*: $`F(\iota(X), X) = 0`. -/
 @[simp]
 theorem subst_addInvX_X_eq_zero (i : Fin F.dimension) :
     (F.law i).subst (Sum.elim F.addInvX X) = 0 := by
   simpa only [subst_self, id_eq] using F.subst_addInvX_self_eq_zero HasSubst.X i
 
-/-- A right inverse of a substitutable family `f` is the substitution of `f` into the formal
-inverse: `g = ι(f)` exactly when `F(f, g) = 0`. -/
+/-- A right inverse of a substitutable family {lean}`f` is the substitution of {lean}`f` into the
+formal inverse: $`g = \iota(f)` exactly when $`F(f, g) = 0`. -/
 theorem eq_subst_addInvX_iff_subst_right_eq_zero {f g : Fin F.dimension → MvPowerSeries σ R}
     (hf : HasSubst f) (hg : HasSubst g) :
     g = (fun j ↦ (F.addInvX j).subst f) ↔ ∀ i, (F.law i).subst (Sum.elim f g) = 0 := by
@@ -151,36 +163,36 @@ theorem eq_subst_addInvX_iff_subst_right_eq_zero {f g : Fin F.dimension → MvPo
       simp only [h]
     _ = (F.addInvX i).subst f := F.law_zero_right' hι i
 
-/-- A left inverse of a substitutable family `f` is the substitution of `f` into the formal
-inverse: `g = ι(f)` exactly when `F(g, f) = 0`. -/
+/-- A left inverse of a substitutable family {lean}`f` is the substitution of {lean}`f` into the
+formal inverse: $`g = \iota(f)` exactly when $`F(g, f) = 0`. -/
 theorem eq_subst_addInvX_iff_subst_left_eq_zero {f g : Fin F.dimension → MvPowerSeries σ R}
     (hf : HasSubst f) (hg : HasSubst g) :
     g = (fun j ↦ (F.addInvX j).subst f) ↔ ∀ i, (F.law i).subst (Sum.elim g f) = 0 := by
   simp only [F.eq_subst_addInvX_iff_subst_right_eq_zero hf hg, F.law_comm' hf hg]
 
-/-- The formal inverse is the only right inverse of `X`: a substitutable tuple `g` satisfies
-`F(X, g(X)) = 0` exactly when `g = ι`. -/
+/-- The formal inverse is the only right inverse of {name}`X`: a substitutable tuple {lean}`g`
+satisfies $`F(X, g(X)) = 0` exactly when $`g = \iota`. -/
 theorem eq_addInvX_iff_subst_right_eq_zero
     {g : Fin F.dimension → MvPowerSeries (Fin F.dimension) R} (hg : HasSubst g) :
     g = F.addInvX ↔ ∀ i, (F.law i).subst (Sum.elim X g) = 0 := by
   simpa only [subst_self, id_eq] using F.eq_subst_addInvX_iff_subst_right_eq_zero HasSubst.X hg
 
-/-- The formal inverse is the only left inverse of `X`: a substitutable tuple `g` satisfies
-`F(g(X), X) = 0` exactly when `g = ι`. -/
+/-- The formal inverse is the only left inverse of {name}`X`: a substitutable tuple {lean}`g`
+satisfies $`F(g(X), X) = 0` exactly when $`g = \iota`. -/
 theorem eq_addInvX_iff_subst_left_eq_zero
     {g : Fin F.dimension → MvPowerSeries (Fin F.dimension) R} (hg : HasSubst g) :
     g = F.addInvX ↔ ∀ i, (F.law i).subst (Sum.elim g X) = 0 := by
   simpa only [subst_self, id_eq] using F.eq_subst_addInvX_iff_subst_left_eq_zero HasSubst.X hg
 
-/-- The formal inverse is an involution: `ι(ι(X)) = X`. -/
+/-- The formal inverse is an involution: $`\iota(\iota(X)) = X`. -/
 @[simp]
 theorem subst_addInvX_addInvX (i : Fin F.dimension) :
     (F.addInvX i).subst F.addInvX = X i :=
   (congrFun ((F.eq_subst_addInvX_iff_subst_left_eq_zero F.hasSubst_addInvX HasSubst.X).mpr
     F.subst_X_addInvX_eq_zero) i).symm
 
-/-- **The formal inverse is additive**: `ι(F(f, g)) = F(ι(f), ι(g))` for substitutable
-families `f` and `g`. This uses the commutativity of the law. -/
+/-- *The formal inverse is additive*: $`\iota(F(f, g)) = F(\iota(f), \iota(g))` for substitutable
+families {lean}`f` and {lean}`g`. This uses the commutativity of the law. -/
 theorem subst_addInvX_law_subst {f g : Fin F.dimension → MvPowerSeries σ R}
     (hf : HasSubst f) (hg : HasSubst g) (i : Fin F.dimension) :
     (F.addInvX i).subst (fun j ↦ (F.law j).subst (Sum.elim f g)) =

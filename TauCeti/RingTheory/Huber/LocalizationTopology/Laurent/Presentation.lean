@@ -11,70 +11,81 @@ public import TauCeti.RingTheory.Huber.WeightedEval.Quotient
 
 import TauCeti.RingTheory.Huber.ClosedSubmodule
 import TauCeti.RingTheory.Huber.WeightedRestrictedSeries.PairOfDefinition
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
-# The Laurent quotient of a numerator enlargement, and the maps between it and `A⟨T'/s⟩`
+# The Laurent quotient of a numerator enlargement, and the maps between it and
+$`A\langle T'/s\rangle`
 
-Let `(T', s)` refine `(T, s)` by enlarging the numerators, and let `t ∈ T'`. Adjoining a variable
-`X` to `A⟨T/s⟩` and imposing the relation `X = t/s` gives `A⟨T/s⟩⟨X⟩ ⧸ (t/s - X)`. This file
-constructs the two canonical continuous ring homomorphisms between that quotient and `A⟨T'/s⟩`,
-each the only one of its kind:
+Let $`(T', s)` refine $`(T, s)` by enlarging the numerators, and let $`t \in T'`. Adjoining a
+variable $`X` to $`A\langle T/s\rangle` and imposing the relation $`X = t/s` gives
+$`A\langle T/s\rangle\langle X\rangle / (t/s - X)`. This file constructs the two canonical
+continuous ring homomorphisms between that quotient and $`A\langle T'/s\rangle`, each the only one
+of its kind:
 
-```text
+```
 A⟨T/s⟩⟨X⟩ ⧸ (t/s - X)  →  A⟨T'/s⟩          constants ↦ restriction,  X ↦ t/s
 A⟨T'/s⟩  →  A⟨T/s⟩⟨X⟩ ⧸ (t/s - X)          compatibly with the structure maps from `A`
 ```
 
-The first needs nothing of the shape of `T'`, which is what keeps `DecidableEq A` out of the
-statements. The second needs the numerators of `T'` to be exhausted by those of `T` together with
-`t`, since the fractions `u/s` for `u ∈ T'` must land in the power-bounded elements of the
-quotient; that is the hypothesis `hsplit`, again a splitting rather than `T' = insert t T`. It
-needs one hypothesis more, to make its target a legitimate one for the universal property of
-`A⟨T'/s⟩`: the relation ideal must be **closed**, which is what separates the quotient. A
-topologically nilpotent `s` over a strongly noetherian `A⟨T/s⟩` gives that, and the
-`..._of_isStronglyNoetherian` forms below take those two in its place.
+The first needs nothing of the shape of $`T'`, which is what keeps {forward_lean}`DecidableEq A` out
+of the statements. The second needs the numerators of $`T'` to be exhausted by those of $`T`
+together with $`t`, since the fractions $`u/s` for $`u \in T'` must land in the power-bounded
+elements of the quotient; that is the hypothesis hsplit, again a splitting rather than
+$`T' = T \cup \{t\}`. It needs one hypothesis more, to make its target a legitimate one for the
+universal property of $`A\langle T'/s\rangle`: the relation ideal must be *closed*, which is what
+separates the quotient. A topologically nilpotent $`s` over a strongly noetherian
+$`A\langle T/s\rangle` gives that, and the forms
+{forward}`TauCeti.Huber.PairOfDefinition.isClosed_laurentRelationIdeal_of_isStronglyNoetherian`
+and
+{forward}`TauCeti.Huber.PairOfDefinition.existsUnique_continuous_ringHom_completion_laurentQuotient_of_isStronglyNoetherian`
+below take those two in its place.
 
-**The two maps are mutually inverse**, under the same `hsplit` that the second one needs, and so
-the quotient *is* `A⟨T'/s⟩` — Wedhorn's Remark 7.55. That is proved in
-`TauCeti.RingTheory.Huber.LocalizationTopology.Laurent.Identification`, which builds
-`laurentQuotientRingEquiv` from the two maps this file constructs. For a general enlargement no
-identification is expected, since `T'` may adjoin numerators other than `t`; `hsplit` is what
-rules that out.
+*The two maps are mutually inverse*, under the same hsplit that the second one needs, and so the
+quotient _is_ $`A\langle T'/s\rangle` — Wedhorn's Remark 7.55. That is proved in
+{module -checked}`TauCeti.RingTheory.Huber.LocalizationTopology.Laurent.Identification`, which
+builds
+{name (scope := "TauCeti.RingTheory.Huber.LocalizationTopology.Laurent.Identification")}`TauCeti.Huber.PairOfDefinition.laurentQuotientRingEquiv`
+from the two maps this file constructs. For a general enlargement no identification is expected,
+since $`T'` may adjoin numerators other than $`t`; hsplit is what rules that out.
 
-The restriction map itself, and the fact that it carries `t/s` to `t/s`, live one file earlier in
-`TauCeti.RingTheory.Huber.LocalizationTopology.Restriction`: they need only the
+The restriction map itself, and the fact that it carries $`t/s` to $`t/s`, live one file earlier in
+{module}`TauCeti.RingTheory.Huber.LocalizationTopology.Restriction`: they need only the
 restriction/localisation theory, not the weighted-evaluation machinery imported here.
 
 ## Main definitions
 
-* `TauCeti.Huber.PairOfDefinition.laurentRelationIdeal`: the ideal `(t/s - X)` of `A⟨T/s⟩⟨X⟩`,
-  where `t/s` is `TauCeti.Localization.divBy` read in the completion via
-  `TauCeti.Huber.PairOfDefinition.toCompletionLoc_mul_unit_inv_eq_divBy`.
+* {forward}`TauCeti.Huber.PairOfDefinition.laurentRelationIdeal`: the ideal $`(t/s - X)` of
+  $`A\langle T/s\rangle\langle X\rangle`, where $`t/s` is {name}`TauCeti.Localization.divBy` read in
+  the completion via {name}`TauCeti.Huber.PairOfDefinition.toCompletionLoc_mul_unit_inv_eq_divBy`.
 
 ## Main results
 
-* `TauCeti.Huber.PairOfDefinition.laurentRelationIdeal_quotientMk_weightedC`: in the quotient,
-  the constant `t/s` and the variable `X` agree. This is the relation the ideal imposes.
-* `TauCeti.Huber.PairOfDefinition.existsUnique_continuous_ringHom_laurentQuotient_restriction`:
+* {forward}`TauCeti.Huber.PairOfDefinition.laurentRelationIdeal_quotientMk_weightedC`: in the
+  quotient, the constant $`t/s` and the variable $`X` agree. This is the relation the ideal imposes.
+* {forward}`TauCeti.Huber.PairOfDefinition.existsUnique_continuous_ringHom_laurentQuotient_restriction`:
   the map out of the quotient, with its uniqueness; and
-  `TauCeti.Huber.PairOfDefinition.laurentQuotientRestrictionRingHom`, that map named, with
-  `TauCeti.Huber.PairOfDefinition.continuous_laurentQuotientRestrictionRingHom`, its two
-  evaluation lemmas and `TauCeti.Huber.PairOfDefinition.eq_laurentQuotientRestrictionRingHom`
-  as its interface.
-* `TauCeti.Huber.PairOfDefinition.existsUnique_continuous_ringHom_completion_laurentQuotient`:
+  {forward}`TauCeti.Huber.PairOfDefinition.laurentQuotientRestrictionRingHom`, that map named, with
+  {forward}`TauCeti.Huber.PairOfDefinition.continuous_laurentQuotientRestrictionRingHom`, its two
+  evaluation lemmas and
+  {forward}`TauCeti.Huber.PairOfDefinition.eq_laurentQuotientRestrictionRingHom` as its interface.
+* {forward}`TauCeti.Huber.PairOfDefinition.existsUnique_continuous_ringHom_completion_laurentQuotient`:
   the map into it, with its uniqueness, for a closed relation ideal; the
-  `..._of_isStronglyNoetherian` variant takes the hypotheses in the form they are met in.
-* `TauCeti.Huber.PairOfDefinition.laurentQuotientRingHom`: that map, named, with
-  `TauCeti.Huber.PairOfDefinition.continuous_laurentQuotientRingHom`,
-  `TauCeti.Huber.PairOfDefinition.laurentQuotientRingHom_comp_toCompletionLoc` and
-  `TauCeti.Huber.PairOfDefinition.eq_laurentQuotientRingHom` as its interface.
-* `TauCeti.Huber.PairOfDefinition.isClosed_laurentRelationIdeal`: the relation ideal is closed
-  when `A⟨T/s⟩` is Tate and `A⟨T/s⟩⟨X⟩` is noetherian; the `..._of_isStronglyNoetherian` variant
-  takes a topologically nilpotent denominator over a strongly noetherian base instead.
+  {name}`TauCeti.Huber.PairOfDefinition` variant takes the hypotheses in the form they are met in.
+* {forward}`TauCeti.Huber.PairOfDefinition.laurentQuotientRingHom`: that map, named, with
+  {forward}`TauCeti.Huber.PairOfDefinition.continuous_laurentQuotientRingHom`,
+  {forward}`TauCeti.Huber.PairOfDefinition.laurentQuotientRingHom_comp_toCompletionLoc` and
+  {forward}`TauCeti.Huber.PairOfDefinition.eq_laurentQuotientRingHom` as its interface.
+* {forward}`TauCeti.Huber.PairOfDefinition.isClosed_laurentRelationIdeal`: the relation ideal is
+  closed when $`A\langle T/s\rangle` is Tate and $`A\langle T/s\rangle\langle X\rangle` is
+  noetherian; the {name}`TauCeti.Huber.PairOfDefinition` variant takes a topologically nilpotent
+  denominator over a strongly noetherian base instead.
 
 ## References
 
-* [T. Wedhorn, *Adic Spaces*][wedhorn_adic] (arXiv:1910.05934v1), Remark 7.55 and
+* {cite "wedhorn_adic"}[T. Wedhorn, _Adic Spaces_] (arXiv:1910.05934v1), Remark 7.55 and
   Proposition 8.30.
 -/
 
@@ -93,7 +104,8 @@ variable {A : Type*} [CommRing A] [TopologicalSpace A] [IsTopologicalRing A]
   (S : Type*) [CommRing S] [Algebra A S] [IsLocalization.Away s S]
   (hden : HasDenominatorPower P T s S)
 
-/-- **The Laurent relation ideal** of `A⟨T/s⟩⟨X⟩`: the ideal generated by `t/s - X`. -/
+/-- *The Laurent relation ideal* of $`A\langle T/s\rangle\langle X\rangle`: the ideal generated by
+$`t/s - X`. -/
 noncomputable def laurentRelationIdeal :
     letI := locUniformSpace P T s S hden
     letI := isUniformAddGroup_locUniformSpace P T s S hden
@@ -109,7 +121,7 @@ noncomputable def laurentRelationIdeal :
     {weightedC _ isWeightFamily_one_weight ((divBy t s : S) : UniformSpace.Completion S) -
       weightedX _ isWeightFamily_one_weight 0}
 
-/-- Unfolding lemma for `TauCeti.Huber.PairOfDefinition.laurentRelationIdeal`. -/
+/-- Unfolding lemma for {name}`TauCeti.Huber.PairOfDefinition.laurentRelationIdeal`. -/
 theorem laurentRelationIdeal_def :
     letI := locUniformSpace P T s S hden
     letI := isUniformAddGroup_locUniformSpace P T s S hden
@@ -119,8 +131,9 @@ theorem laurentRelationIdeal_def :
       {weightedC _ isWeightFamily_one_weight ((divBy t s : S) : UniformSpace.Completion S) -
         weightedX _ isWeightFamily_one_weight 0} := (rfl)
 
-/-- **The relation the ideal imposes**: in `A⟨T/s⟩⟨X⟩ ⧸ (t/s - X)` the constant `t/s` and the
-variable `X` have the same class. This is what a consumer needs, rather than the span. -/
+/-- *The relation the ideal imposes*: in $`A\langle T/s\rangle\langle X\rangle / (t/s - X)` the
+constant $`t/s` and the variable $`X` have the same class. This is what a consumer needs, rather
+than the span. -/
 @[simp]
 theorem laurentRelationIdeal_quotientMk_weightedC :
     letI := locUniformSpace P T s S hden
@@ -138,10 +151,10 @@ theorem laurentRelationIdeal_quotientMk_weightedC :
   rw [← sub_eq_zero, ← map_sub, Ideal.Quotient.eq_zero_iff_mem, laurentRelationIdeal_def]
   exact Ideal.subset_span rfl
 
-/-- **The Laurent relation ideal is closed** when `A⟨T/s⟩` is Tate and `A⟨T/s⟩⟨X⟩` is
-noetherian: in a complete metrisable noetherian Tate ring every submodule is closed. Closedness
-is what the quotient needs to be separated, and hence a legitimate target for the universal
-property of a completion. -/
+/-- *The Laurent relation ideal is closed* when $`A\langle T/s\rangle` is Tate and
+$`A\langle T/s\rangle\langle X\rangle` is noetherian: in a complete metrisable noetherian Tate ring
+every submodule is closed. Closedness is what the quotient needs to be separated, and hence a
+legitimate target for the universal property of a completion. -/
 theorem isClosed_laurentRelationIdeal
     (hTate : letI := locUniformSpace P T s S hden
       letI := isUniformAddGroup_locUniformSpace P T s S hden
@@ -173,9 +186,10 @@ theorem isClosed_laurentRelationIdeal
     IsUniformAddGroup.uniformity_countably_generated
   exact isClosed_of_isNoetherian _
 
-/-- **The Laurent relation ideal is closed**, for a topologically nilpotent denominator over a
-strongly noetherian base. A topologically nilpotent `s` makes `A⟨T/s⟩` a Tate ring, and the
-`k = 1` component of strong noetherianity makes `A⟨T/s⟩⟨X⟩` noetherian. -/
+/-- *The Laurent relation ideal is closed*, for a topologically nilpotent denominator over a
+strongly noetherian base. A topologically nilpotent {lean}`s` makes $`A\langle T/s\rangle` a Tate
+ring, and the $`k = 1` component of strong noetherianity makes
+$`A\langle T/s\rangle\langle X\rangle` noetherian. -/
 theorem isClosed_laurentRelationIdeal_of_isStronglyNoetherian
     (hnil : IsTopologicallyNilpotent s)
     (hSN : letI := locUniformSpace P T s S hden
@@ -233,24 +247,25 @@ section OneStep
 variable (T' : Finset A) (S' : Type*) [CommRing S'] [Algebra A S'] [IsLocalization.Away s S']
   (hden' : HasDenominatorPower P T' s S') (hTT' : ∀ u ∈ T, u ∈ T')
 
-/-- **The canonical evaluation out of the Laurent quotient.** There is exactly one
+/-- *The canonical evaluation out of the Laurent quotient.* There is exactly one
 continuous ring homomorphism
 
-```text
+```
 A⟨T/s⟩⟨X⟩ ⧸ (t/s - X)  →  A⟨T'/s⟩
 ```
 
-restricting to `TauCeti.Huber.PairOfDefinition.restrictionRingHomOfSubset` on constants, and
-sending `X` to `t/s`.
+restricting to {name}`TauCeti.Huber.PairOfDefinition.restrictionRingHomOfSubset` on constants, and
+sending $`X` to $`t/s`.
 
 The only fact particular to this situation is
-`TauCeti.Huber.PairOfDefinition.restrictionRingHomOfSubset_coe_divBy`; everything else is the
+{name}`TauCeti.Huber.PairOfDefinition.restrictionRingHomOfSubset_coe_divBy`; everything else is the
 universal property
-`TauCeti.Huber.existsUnique_continuous_ringHom_quotient_weightedRestrictedSubring` of the
-quotient. In the special case `T' = insert t T`, Wedhorn's Remark 7.55 chains such refinements and
-Proposition 8.30 reduces flatness of a general restriction map along that chain to the elementary
-one; the identification that reduction needs is
-`TauCeti.Huber.PairOfDefinition.laurentQuotientRingEquiv`, below. -/
+{name}`TauCeti.Huber.existsUnique_continuous_ringHom_quotient_weightedRestrictedSubring` of the
+quotient. In the special case $`T' = T \cup \{t\}`, Wedhorn's Remark 7.55 chains such refinements
+and Proposition 8.30 reduces flatness of a general restriction map along that chain to the
+elementary one; the identification that reduction needs is
+{name (scope := "TauCeti.RingTheory.Huber.LocalizationTopology.Laurent.Identification")}`TauCeti.Huber.PairOfDefinition.laurentQuotientRingEquiv`,
+below. -/
 theorem existsUnique_continuous_ringHom_laurentQuotient_restriction (ht : t ∈ T') :
     letI := locUniformSpace P T s S hden
     letI := isUniformAddGroup_locUniformSpace P T s S hden
@@ -298,15 +313,16 @@ theorem existsUnique_continuous_ringHom_laurentQuotient_restriction (ht : t ∈ 
   exact existsUnique_continuous_ringHom_quotient_weightedRestrictedSubring
     isWeightFamily_one_weight hφ hb h𝔞
 
-/-- **The map out of the Laurent quotient**, `A⟨T/s⟩⟨X⟩ ⧸ (t/s - X) → A⟨T'/s⟩`.
+/-- *The map out of the Laurent quotient*,
+$`A\langle T/s\rangle\langle X\rangle / (t/s - X) \to A\langle T'/s\rangle`.
 
 Its defining properties are
-`TauCeti.Huber.PairOfDefinition.continuous_laurentQuotientRestrictionRingHom`,
-`TauCeti.Huber.PairOfDefinition.laurentQuotientRestrictionRingHom_quotientMk_weightedC` and
-`TauCeti.Huber.PairOfDefinition.laurentQuotientRestrictionRingHom_quotientMk_weightedX`, and
-`TauCeti.Huber.PairOfDefinition.eq_laurentQuotientRestrictionRingHom` says they determine it.
-This is the companion of `TauCeti.Huber.PairOfDefinition.laurentQuotientRingHom`, in the other
-direction. -/
+{forward}`TauCeti.Huber.PairOfDefinition.continuous_laurentQuotientRestrictionRingHom`,
+{forward}`TauCeti.Huber.PairOfDefinition.laurentQuotientRestrictionRingHom_quotientMk_weightedC` and
+{forward}`TauCeti.Huber.PairOfDefinition.laurentQuotientRestrictionRingHom_quotientMk_weightedX`,
+and {forward}`TauCeti.Huber.PairOfDefinition.eq_laurentQuotientRestrictionRingHom` says they
+determine it. This is the companion of
+{forward}`TauCeti.Huber.PairOfDefinition.laurentQuotientRingHom`, in the other direction. -/
 noncomputable def laurentQuotientRestrictionRingHom (ht : t ∈ T') :
     letI := locUniformSpace P T s S hden
     letI := isUniformAddGroup_locUniformSpace P T s S hden
@@ -336,7 +352,7 @@ theorem continuous_laurentQuotientRestrictionRingHom (ht : t ∈ T') :
   (existsUnique_continuous_ringHom_laurentQuotient_restriction P T s t S hden T' S' hden'
     hTT' ht).choose_spec.1.1
 
-/-- **On constants the map out of the Laurent quotient is the restriction map.** -/
+/-- *On constants the map out of the Laurent quotient is the restriction map.* -/
 @[simp]
 theorem laurentQuotientRestrictionRingHom_quotientMk_weightedC (ht : t ∈ T')
     (a : letI := locUniformSpace P T s S hden
@@ -358,7 +374,7 @@ theorem laurentQuotientRestrictionRingHom_quotientMk_weightedC (ht : t ∈ T')
   (existsUnique_continuous_ringHom_laurentQuotient_restriction P T s t S hden T' S' hden'
     hTT' ht).choose_spec.1.2.1 a
 
-/-- **The variable goes to the fraction `t/s`.** -/
+/-- *The variable goes to the fraction $`t/s`.* -/
 @[simp]
 theorem laurentQuotientRestrictionRingHom_quotientMk_weightedX (ht : t ∈ T') (i : Fin 1) :
     letI := locUniformSpace P T s S hden
@@ -376,7 +392,7 @@ theorem laurentQuotientRestrictionRingHom_quotientMk_weightedX (ht : t ∈ T') (
   (existsUnique_continuous_ringHom_laurentQuotient_restriction P T s t S hden T' S' hden'
     hTT' ht).choose_spec.1.2.2 i
 
-/-- **The three properties determine the map out of the Laurent quotient.** -/
+/-- *The three properties determine the map out of the Laurent quotient.* -/
 theorem eq_laurentQuotientRestrictionRingHom (ht : t ∈ T') :
     letI := locUniformSpace P T s S hden
     letI := isUniformAddGroup_locUniformSpace P T s S hden
@@ -409,27 +425,28 @@ theorem eq_laurentQuotientRestrictionRingHom (ht : t ∈ T') :
     (existsUnique_continuous_ringHom_laurentQuotient_restriction P T s t S hden T' S' hden'
       hTT' ht).choose_spec.2 ψ ⟨hc, hC, hX⟩
 
-/-- **The forward map of the Laurent presentation.** If every numerator of `T'` either already
-lies in `T` or is the new one `t`, there is exactly one continuous ring homomorphism
+/-- *The forward map of the Laurent presentation.* If every numerator of {lean}`T'` either already
+lies in {lean}`T` or is the new one {lean}`t`, there is exactly one continuous ring homomorphism
 
-```text
+```
 A⟨T'/s⟩  →  A⟨T/s⟩⟨X⟩ ⧸ (t/s - X)
 ```
 
-compatible with the two structure maps from `A`.
+compatible with the two structure maps from {lean}`A`.
 
 Paired with
-`TauCeti.Huber.PairOfDefinition.existsUnique_continuous_ringHom_laurentQuotient_restriction`
-this gives the two maps of Wedhorn's Remark 7.55, which Proposition 8.30 uses to reduce flatness
-of a general restriction map to the elementary one. They are mutually inverse — see
-`TauCeti.Huber.PairOfDefinition.laurentQuotientRingEquiv` and the two composite identities it is
-built from.
+{name}`TauCeti.Huber.PairOfDefinition.existsUnique_continuous_ringHom_laurentQuotient_restriction`
+this gives the two maps of Wedhorn's Remark 7.55, which Proposition 8.30 uses to reduce flatness of
+a general restriction map to the elementary one. They are mutually inverse — see
+{name (scope := "TauCeti.RingTheory.Huber.LocalizationTopology.Laurent.Identification")}`TauCeti.Huber.PairOfDefinition.laurentQuotientRingEquiv`
+and the two composite identities it is built from.
 
 The hypothesis beyond the splitting is what makes the target legitimate for
-`TauCeti.Huber.PairOfDefinition.existsUnique_continuous_ringHom_completion_locTopology`: a closed
-relation ideal separates the quotient, and the quotient of a complete group by a closed subgroup
-is complete. `TauCeti.Huber.PairOfDefinition.isClosed_laurentRelationIdeal` supplies closedness
-when `A⟨T/s⟩` is Tate and `A⟨T/s⟩⟨X⟩` is noetherian. -/
+{name}`TauCeti.Huber.PairOfDefinition.existsUnique_continuous_ringHom_completion_locTopology`: a
+closed relation ideal separates the quotient, and the quotient of a complete group by a closed
+subgroup is complete. {name}`TauCeti.Huber.PairOfDefinition.isClosed_laurentRelationIdeal` supplies
+closedness when $`A\langle T/s\rangle` is Tate and $`A\langle T/s\rangle\langle X\rangle` is
+noetherian. -/
 theorem existsUnique_continuous_ringHom_completion_laurentQuotient
     (hsplit : ∀ u ∈ T', u ∈ T ∨ u = t)
     (hcl : letI := locUniformSpace P T s S hden
@@ -483,11 +500,11 @@ theorem existsUnique_continuous_ringHom_completion_laurentQuotient
   rw [RingHom.comp_apply, IsUnit.unit_inv_map ψ hsC, ← map_mul]
   exact isPowerBounded_quotientMk_weightedC_fraction P T s t S hden hsC (hsplit u hu)
 
-/-- **The forward map for a topologically nilpotent denominator over a strongly noetherian base.**
-The hypotheses of
-`TauCeti.Huber.PairOfDefinition.existsUnique_continuous_ringHom_completion_laurentQuotient` in the
-form in which they are met in practice: `hnil` and `hSN` give the closedness of the relation ideal
-through `TauCeti.Huber.PairOfDefinition.isClosed_laurentRelationIdeal`. -/
+/-- *The forward map for a topologically nilpotent denominator over a strongly noetherian base.* The
+hypotheses of
+{name}`TauCeti.Huber.PairOfDefinition.existsUnique_continuous_ringHom_completion_laurentQuotient` in
+the form in which they are met in practice: {lean}`hnil` and {lean}`hSN` give the closedness of the
+relation ideal through {name}`TauCeti.Huber.PairOfDefinition.isClosed_laurentRelationIdeal`. -/
 theorem existsUnique_continuous_ringHom_completion_laurentQuotient_of_isStronglyNoetherian
     (hsplit : ∀ u ∈ T', u ∈ T ∨ u = t) (hnil : IsTopologicallyNilpotent s)
     (hSN : letI := locUniformSpace P T s S hden
@@ -520,13 +537,14 @@ theorem existsUnique_continuous_ringHom_completion_laurentQuotient_of_isStrongly
   exact existsUnique_continuous_ringHom_completion_laurentQuotient P T s t S hden T' S' hden'
     hsplit (isClosed_laurentRelationIdeal_of_isStronglyNoetherian P T s t S hden hnil hSN)
 
-/-- **The map into the Laurent quotient**, `A⟨T'/s⟩ → A⟨T/s⟩⟨X⟩ ⧸ (t/s - X)`.
+/-- *The map into the Laurent quotient*,
+$`A\langle T'/s\rangle \to A\langle T/s\rangle\langle X\rangle / (t/s - X)`.
 
 Its two defining properties are
-`TauCeti.Huber.PairOfDefinition.continuous_laurentQuotientRingHom` and
-`TauCeti.Huber.PairOfDefinition.laurentQuotientRingHom_comp_toCompletionLoc`, and
-`TauCeti.Huber.PairOfDefinition.eq_laurentQuotientRingHom` says they determine it. Those three are
-the interface to use. -/
+{forward}`TauCeti.Huber.PairOfDefinition.continuous_laurentQuotientRingHom` and
+{forward}`TauCeti.Huber.PairOfDefinition.laurentQuotientRingHom_comp_toCompletionLoc`, and
+{forward}`TauCeti.Huber.PairOfDefinition.eq_laurentQuotientRingHom` says they determine it. Those
+three are the interface to use. -/
 noncomputable def laurentQuotientRingHom (hsplit : ∀ u ∈ T', u ∈ T ∨ u = t)
     (hcl : letI := locUniformSpace P T s S hden
       letI := isUniformAddGroup_locUniformSpace P T s S hden
@@ -570,8 +588,8 @@ theorem continuous_laurentQuotientRingHom (hsplit : ∀ u ∈ T', u ∈ T ∨ u 
   (existsUnique_continuous_ringHom_completion_laurentQuotient P T s t S hden T' S' hden'
     hsplit hcl).choose_spec.1.1
 
-/-- **The map into the Laurent quotient is compatible with the structure maps from `A`.** This is
-the equation that characterises it. -/
+/-- *The map into the Laurent quotient is compatible with the structure maps from {lean}`A`.* This
+is the equation that characterises it. -/
 @[simp]
 theorem laurentQuotientRingHom_comp_toCompletionLoc (hsplit : ∀ u ∈ T', u ∈ T ∨ u = t)
     (hcl : letI := locUniformSpace P T s S hden
@@ -596,7 +614,7 @@ theorem laurentQuotientRingHom_comp_toCompletionLoc (hsplit : ∀ u ∈ T', u �
   (existsUnique_continuous_ringHom_completion_laurentQuotient P T s t S hden T' S' hden'
     hsplit hcl).choose_spec.1.2
 
-/-- **The two properties determine the map into the Laurent quotient.** -/
+/-- *The two properties determine the map into the Laurent quotient.* -/
 theorem eq_laurentQuotientRingHom (hsplit : ∀ u ∈ T', u ∈ T ∨ u = t)
     (hcl : letI := locUniformSpace P T s S hden
       letI := isUniformAddGroup_locUniformSpace P T s S hden

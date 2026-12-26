@@ -9,26 +9,31 @@ public import TauCeti.RingTheory.Henselization.Jacobson
 public import TauCeti.RingTheory.Henselization.Residue
 public import TauCeti.RingTheory.Etale.StandardEtale.Quotient
 public import Mathlib.RingTheory.Henselian
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # The henselization of a pair is henselian
 
-For a ring `R` and an ideal `I`, the henselization `algebra I`, the filtered colimit of the étale
-neighbourhoods of `(R, I)`, is henselian along the extended ideal `extended I`.
+For a ring $`R` and an ideal $`I`, the henselization $`\operatorname{algebra}(I)`, the filtered
+colimit of the étale neighbourhoods of $`(R, I)`, is henselian along the extended ideal
+$`\operatorname{extended}(I)`.
 
 The proof descends a monic polynomial with a simple root modulo the extended ideal to a single
-étale neighbourhood `B`. Every stage `B` has the same closed fibre as the henselization, so the
-simple-root hypotheses hold modulo `I B`. Adjoining a root of the polynomial to `B` and inverting
-its derivative and the cofactor of the root gives a standard étale `B`-algebra. Its closed fibre is
-still `R ⧸ I`, so it is a further neighbourhood, and it contains an actual root.
+étale neighbourhood $`B`. Every stage $`B` has the same closed fibre as the henselization, so the
+simple-root hypotheses hold modulo $`I B`. Adjoining a root of the polynomial to $`B` and inverting
+its derivative and the cofactor of the root gives a standard étale $`B`-algebra. Its closed fibre is
+still $`R / I`, so it is a further neighbourhood, and it contains an actual root.
 
 ## Main results
 
-* `TauCeti.Henselization.quotientMap_stage_bijective`: each stage map induces an isomorphism of
-  closed fibres.
-* `TauCeti.Henselization.exists_hom_isRoot_sub_mem`: a simple root modulo `I` at an étale
+* {forward}`TauCeti.Henselization.quotientMap_stage_bijective`: each stage map induces an
+  isomorphism of closed fibres.
+* {forward}`TauCeti.Henselization.exists_hom_isRoot_sub_mem`: a simple root modulo $`I` at an étale
   neighbourhood becomes a root at a further étale neighbourhood.
-* `TauCeti.Henselization.henselian`: the pair `(algebra I, extended I)` is henselian.
+* {forward}`TauCeti.Henselization.henselian`: the pair
+  $`(\operatorname{algebra}(I), \operatorname{extended}(I))` is henselian.
 
 ## References
 
@@ -149,8 +154,8 @@ theorem exists_hom_isRoot_sub_mem (B : Neighbourhood.{u, u} I) {p : B.obj[X]} (h
       rw [Ideal.map_map, ← IsScalarTower.algebraMap_eq]
     exact hJ ▸ hxa
 
-/-- **The henselization of a pair is henselian.** The pair formed by the henselization of
-`(R, I)` and the extended ideal is a henselian pair, with no hypothesis on `R` or `I`. -/
+/-- *The henselization of a pair is henselian.* The pair formed by the henselization of $`(R, I)`
+and the extended ideal is a henselian pair, with no hypothesis on {lean}`R` or {lean}`I`. -/
 instance henselian : HenselianRing (algebra I) (extended I) where
   jac := extended_le_jacobson I
   is_henselian f hf a₀ hfa₀ hu := by

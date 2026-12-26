@@ -13,50 +13,55 @@ import TauCeti.RingTheory.MvPowerSeries.Order
 import TauCeti.RingTheory.MvPowerSeries.Substitution
 import TauCeti.RingTheory.PowerSeries.Order
 import TauCeti.RingTheory.PowerSeries.Substitution
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Classification of formal group laws by height
 
-Let `K` be a separably closed field of characteristic `p`. Lazard's theorem: two commutative
-formal group laws `F` and `G` over `K` are isomorphic exactly when they have the same height
-(`FormalGroup.height_eq_height_iff_nonempty_formalGroupIso`). Isomorphic laws have the same height
-by `TauCeti.FormalGroupIso.height_eq`, and in height `⊤` both are isomorphic to the additive law by
-`FormalGroup.height_eq_top_iff_nonempty_formalGroupIso_𝔾ₐ`. This file treats finite height `h`,
-writing `q = p ^ h`.
+Let $`K` be a separably closed field of characteristic $`p`. Lazard's theorem: two commutative
+formal group laws $`F` and $`G` over $`K` are isomorphic exactly when they have the same height
+({forward}`FormalGroup.height_eq_height_iff_nonempty_formalGroupIso`). Isomorphic laws have the same
+height by {name}`TauCeti.FormalGroupIso.height_eq`, and in height {lean}`(⊤ : ℕ∞)` both are
+isomorphic to the additive law by {name}`FormalGroup.height_eq_top_iff_nonempty_formalGroupIso_𝔾ₐ`.
+This file treats finite height $`h`, writing $`q = p^h`.
 
-An isomorphism `f : F → G` is built degree by degree. Suppose the homomorphism defect
-`Φ(X, Y) = f(F(X, Y)) - G(f(X), f(Y))` (`FormalGroup.homDefect`) vanishes below degree `n ≥ 2`.
-Its degree-`n` part is `r C_n` for the Lazard cocycle `C_n`
-(`FormalGroup.exists_homogeneousComponent_homDefect_eq_smul_lazardCocycle`), and replacing `f` by
-`f + c Xⁿ` adds `c ((X + Y)ⁿ - Xⁿ - Yⁿ) = c d_n C_n` to it.
+An isomorphism $`f : F \to G` is built degree by degree. Suppose the homomorphism defect
+$`\Phi(X, Y) = f(F(X, Y)) - G(f(X), f(Y))` ({name}`FormalGroup.homDefect`) vanishes below degree
+$`n \ge 2`. Its degree-$`n` part is $`r C_n` for the Lazard cocycle $`C_n`
+({name}`FormalGroup.exists_homogeneousComponent_homDefect_eq_smul_lazardCocycle`), and replacing
+$`f` by $`f + c X^n` adds $`c ((X + Y)^n - X^n - Y^n) = c d_n C_n` to it.
 
-* If `n` is not a power of `p`, then `d_n` is a unit in `K` and a unique `c` cancels the defect.
-* If `n = pᵏ`, then `d_n = p = 0` and adding `c Xⁿ` does not change the degree-`n` defect. Instead
-  `r` is forced: `-r` is the coefficient of `Xⁿ` in `f([p]_F(X)) - [p]_G(f(X))`
-  (`FormalGroup.homogeneousComponent_homDefect_eq_smul_lazardCocycle`). This series vanishes
-  below degree `q`, and its coefficient of `X^(m q)` only involves the coefficients of `f` up to
-  degree `m`. Since `[p]_G(X) = ψ(X^q)` for an isomorphism `ψ` (`FormalGroup.heightFrobeniusIso`),
-  that coefficient changes by `c uᵐ - v c^q` when `f` is replaced by `f + c Xᵐ`, where `u`, `v` are
-  the coefficients of `X^q` in `[p]_F`, `[p]_G`. So the free coefficient of `f` in degree `m = pʲ`
-  can be chosen, as a root of a separable polynomial `-v x^q + uᵐ x + a`, to make the coefficient
-  of `X^(m q)` vanish, and then `r = 0` in degree `pʲ q`. This is where separable closedness is
-  used; the linear coefficient of `f` is a nonzero root of `x^(q - 1) = u / v`.
+* If $`n` is not a power of $`p`, then $`d_n` is a unit in $`K` and a unique $`c` cancels the
+  defect.
+* If $`n = p^k`, then $`d_n = p = 0` and adding $`c X^n` does not change the degree-$`n` defect.
+  Instead $`r` is forced: $`-r` is the coefficient of $`X^n` in $`f([p]_F(X)) - [p]_G(f(X))`
+  ({name}`FormalGroup.homogeneousComponent_homDefect_eq_smul_lazardCocycle`). This series vanishes
+  below degree $`q`, and its coefficient of $`X^{m q}` only involves the coefficients of $`f` up to
+  degree $`m`. Since $`[p]_G(X) = \psi(X^q)` for an isomorphism $`\psi`
+  ({name}`FormalGroup.heightFrobeniusIso`), that coefficient changes by $`c u^m - v c^q` when $`f`
+  is replaced by $`f + c X^m`, where $`u`, $`v` are the coefficients of $`X^q` in $`[p]_F`,
+  $`[p]_G`. So the free coefficient of $`f` in degree $`m = p^j` can be chosen, as a root of a
+  separable polynomial $`-v x^q + u^m x + a`, to make the coefficient of $`X^{m q}` vanish, and then
+  $`r = 0` in degree $`p^j q`. This is where separable closedness is used; the linear coefficient of
+  $`f` is a nonzero root of $`x^{q - 1} = u / v`.
 
-The defect is then zero in the limit, and `f` is an isomorphism since its linear coefficient is
-nonzero. The case `G = 𝔾ₐ`, `[p]_F = 0` of the same obstruction argument constructs the normalised
-logarithm in `TauCeti.RingTheory.FormalGroup.Logarithm.InfiniteHeight`.
+The defect is then zero in the limit, and $`f` is an isomorphism since its linear coefficient is
+nonzero. The case $`G = \mathbb{G}_a`, $`[p]_F = 0` of the same obstruction argument constructs the
+normalised logarithm in {module}`TauCeti.RingTheory.FormalGroup.Logarithm.InfiniteHeight`.
 
 ## Main results
 
-* `FormalGroup.height_eq_height_iff_nonempty_formalGroupIso`: over a separably closed field of
-  characteristic `p`, commutative formal group laws are isomorphic exactly when their heights
+* {forward}`FormalGroup.height_eq_height_iff_nonempty_formalGroupIso`: over a separably closed field
+  of characteristic $`p`, commutative formal group laws are isomorphic exactly when their heights
   agree.
 
 ## References
 
-* M. Lazard, *Sur les groupes de Lie formels à un paramètre*, Bull. Soc. Math. France 83 (1955).
-* A. Fröhlich, *Formal Groups*, Lecture Notes in Mathematics 74, Chapter III, §2.
-* D. C. Ravenel, *Complex Cobordism and Stable Homotopy Groups of Spheres*, Theorem A2.2.11.
+* M. Lazard, _Sur les groupes de Lie formels à un paramètre_, Bull. Soc. Math. France 83 (1955).
+* A. Fröhlich, _Formal Groups_, Lecture Notes in Mathematics 74, Chapter III, §2.
+* D. C. Ravenel, _Complex Cobordism and Stable Homotopy Groups of Spheres_, Theorem A2.2.11.
 -/
 
 public section
@@ -70,28 +75,29 @@ section Field
 variable {K : Type*} [Field K] {p : ℕ} [hp : Fact p.Prime] [CharP K p] {F G : FormalGroup K}
   [F.IsComm] [G.IsComm] {h : ℕ}
 
-/-- The failure `f([p]_F(X)) - [p]_G(f(X))` of `f` to commute with multiplication by `p`. -/
+/-- The failure $`f([p]_F(X)) - [p]_G(f(X))` of {lean}`f` to commute with multiplication by
+{lean}`p`. -/
 private noncomputable def pSeriesError (F G : FormalGroup K) (p : ℕ) (f : PowerSeries K) :
     PowerSeries K :=
   PowerSeries.subst (F.nsmulSeries p) f - PowerSeries.subst f (G.nsmulSeries p)
 
 omit hp [CharP K p] [F.IsComm] [G.IsComm] in
-/-- The `p`-series failure of zero vanishes. -/
+/-- The {lean}`p`-series failure of zero vanishes. -/
 private theorem pSeriesError_zero : pSeriesError F G p 0 = 0 := by
   rw [pSeriesError, PowerSeries.subst_zero, PowerSeries.subst_zero_of_constantCoeff_zero
     (G.constantCoeff_nsmulSeries p), sub_zero]
 
 omit [CharP K p] [F.IsComm] [G.IsComm] in
 /-- A series with zero constant coefficient has zero constant coefficient after raising to the
-power `p ^ h`. -/
+power $`p^h`. -/
 private theorem constantCoeff_pow_eq_zero (x : PowerSeries K)
     (hx : PowerSeries.constantCoeff x = 0) :
     constantCoeff (x ^ p ^ h : MvPowerSeries Unit K) = 0 := by
   rw [map_pow, ← PowerSeries.constantCoeff_eq, hx, zero_pow (pow_ne_zero h hp.out.ne_zero)]
 
 omit hp [G.IsComm] in
-/-- Composing `c Xᴹ` with `[p]_F` gives a series whose coefficient of `X ^ (M p ^ h)` is `c uᴹ`,
-where `u` is the coefficient of `X ^ (p ^ h)` in `[p]_F`. -/
+/-- Composing $`c X^M` with $`[p]_F` gives a series whose coefficient of $`X^{M p^h}` is $`c u^M`,
+where $`u` is the coefficient of $`X^{p^h}` in $`[p]_F`. -/
 private theorem coeff_subst_nsmulSeries_smul_X_pow (hF : F.height p = h) (M : ℕ) (c : K) :
     PowerSeries.coeff (M * p ^ h) (PowerSeries.subst (F.nsmulSeries p)
       (c • PowerSeries.X ^ M : PowerSeries K)) =
@@ -105,8 +111,8 @@ private theorem coeff_subst_nsmulSeries_smul_X_pow (hF : F.height p = h) (M : �
     mul_pow, ← pow_mul, PowerSeries.coeff_smul, mul_comm (p ^ h) M]
   simp [PowerSeries.coeff_X_pow_mul']
 
-/-- The coefficients of `f([p]_F(X)) - [p]_G(f(X))` in degrees below `(M + 1) p ^ h` only depend
-on the coefficients of `f` in degrees at most `M`. -/
+/-- The coefficients of $`f([p]_F(X)) - [p]_G(f(X))` in degrees below $`(M + 1) p^h` only depend
+on the coefficients of {lean}`f` in degrees at most {lean}`M`. -/
 private theorem le_order_pSeriesError_sub (hF : F.height p = h) (hG : G.height p = h)
     {f g : PowerSeries K} (hf : PowerSeries.constantCoeff f = 0)
     (hg : PowerSeries.constantCoeff g = 0) {M : ℕ} (hfg : (M : ℕ∞) ≤ (f - g).order) :
@@ -151,9 +157,10 @@ private theorem le_order_pSeriesError_sub (hF : F.height p = h) (hG : G.height p
   rw [hsplit, PowerSeries.order_eq_order]
   exact le_order_sub h₁ h₂
 
-/-- **The `p`-series failure under a perturbation in degree `M`.** Replacing `f` by `f + c Xᴹ`
-changes the coefficient of `X^(M p ^ h)` in `f([p]_F(X)) - [p]_G(f(X))` by `c uᴹ - v c^(p ^ h)`,
-where `u` and `v` are the coefficients of `X^(p ^ h)` in `[p]_F` and `[p]_G`. -/
+/-- *The {lean}`p`-series failure under a perturbation in degree {lean}`M`.* Replacing {lean}`f` by
+$`f + c X^M` changes the coefficient of $`X^{M p^h}` in $`f([p]_F(X)) - [p]_G(f(X))` by
+$`c u^M - v c^{p^h}`, where $`u` and $`v` are the coefficients of $`X^{p^h}` in $`[p]_F` and
+$`[p]_G`. -/
 private theorem coeff_pSeriesError_add (hF : F.height p = h) (hG : G.height p = h)
     {f : PowerSeries K} (hf : PowerSeries.constantCoeff f = 0) {M : ℕ} (hM : M ≠ 0) (c : K) :
     PowerSeries.coeff (M * p ^ h) (pSeriesError F G p (f + c • PowerSeries.X ^ M)) =
@@ -206,7 +213,7 @@ private theorem coeff_pSeriesError_add (hF : F.height p = h) (hG : G.height p = 
   linear_combination h
 
 omit hp in
-/-- Below degree `p ^ h`, the `p`-series failure vanishes. -/
+/-- Below degree $`p^h`, the {lean}`p`-series failure vanishes. -/
 private theorem coeff_pSeriesError_of_lt (hF : F.height p = h) (hG : G.height p = h)
     {f : PowerSeries K} (hf : PowerSeries.constantCoeff f = 0) {n : ℕ} (hn : n < p ^ h) :
     PowerSeries.coeff n (pSeriesError F G p f) = 0 := by
@@ -222,9 +229,9 @@ private theorem coeff_pSeriesError_of_lt (hF : F.height p = h) (hG : G.height p 
       _ = (p ^ h : ℕ) * 1 := (mul_one _).symm
       _ ≤ (p ^ h : ℕ) * f.order := by gcongr
 
-/-- Let `f` be a homomorphism from `F` to `G` up to degree `N`, with `N + 1 = pᵏ`, whose
-`p`-series failure vanishes in the degrees `pʲ p ^ h` with `pʲ ≤ N`. Then the degree-`N + 1` part
-of the homomorphism defect vanishes. -/
+/-- Let {lean}`f` be a homomorphism from {lean}`F` to {lean}`G` up to degree {lean}`N`, with
+$`N + 1 = p^k`, whose {lean}`p`-series failure vanishes in the degrees $`p^j p^h` with $`p^j \le N`.
+Then the degree-$`N + 1` part of the homomorphism defect vanishes. -/
 private theorem homogeneousComponent_homDefect_eq_zero_of_pow (hF : F.height p = h)
     (hG : G.height p = h) {f : PowerSeries K} (hf : PowerSeries.constantCoeff f = 0) {N k : ℕ}
     (hk : N + 1 = p ^ k) (hΦ : ((N + 1 : ℕ) : ℕ∞) ≤ (F.homDefect G f).order)
@@ -243,9 +250,10 @@ private theorem homogeneousComponent_homDefect_eq_zero_of_pow (hF : F.height p =
   rw [hk, homogeneousComponent_homDefect_eq_smul_lazardCocycle hf hp' hpK (hk ▸ hΦ),
     ← neg_sub, map_neg, ← pSeriesError, ← hk, hP₀, neg_zero, zero_smul, MvPolynomial.coe_zero]
 
-/-- Let `f` be a homomorphism from `F` to `G` up to degree `N`, with `N + 1` not a power of `p`.
-Then some multiple of `(X + Y)ᴹ - Xᴹ - Yᴹ` cancels the degree-`M = N + 1` part of the
-homomorphism defect: since `M` is not a power of `p`, `lazardGcd M` is invertible in `K`. -/
+/-- Let {lean}`f` be a homomorphism from {lean}`F` to {lean}`G` up to degree {lean}`N`, with
+$`N + 1` not a power of {lean}`p`. Then some multiple of $`(X + Y)^M - X^M - Y^M` cancels the
+degree-$`M = N + 1` part of the homomorphism defect: since $`M` is not a power of {lean}`p`,
+$`\operatorname{lazardGcd}(M)` is invertible in {lean}`K`. -/
 private theorem exists_smul_add_homogeneousComponent_homDefect_eq_zero
     {f : PowerSeries K} (hf : PowerSeries.constantCoeff f = 0) {N : ℕ}
     (hpow : ¬∃ k, N + 1 = p ^ k) (hΦ : ((N + 1 : ℕ) : ℕ∞) ≤ (F.homDefect G f).order) :
@@ -268,16 +276,17 @@ private theorem exists_smul_add_homogeneousComponent_homDefect_eq_zero
     ← Nat.cast_smul_eq_nsmul K, smul_smul, mul_assoc, hd.val_inv_mul, mul_one, ← add_smul,
     neg_add_cancel, zero_smul, MvPolynomial.coe_zero]
 
-/-- **The inductive step.** Let `F` and `G` have the same finite height `h` over a separably
-closed field, and let `f` be a homomorphism from `F` to `G` up to degree `N`, whose `p`-series
-failure vanishes in the degrees `pʲ p ^ h` with `pʲ ≤ N`. Then for a suitable `c`, `f + c X^(N + 1)`
-has the same properties with `N + 1` in place of `N`.
+/-- *The inductive step.* Let {lean}`F` and {lean}`G` have the same finite height {lean}`h` over a
+separably closed field, and let {lean}`f` be a homomorphism from {lean}`F` to {lean}`G` up to degree
+{lean}`N`, whose {lean}`p`-series failure vanishes in the degrees $`p^j p^h` with $`p^j \le N`. Then
+for a suitable $`c`, $`f + c X^{N + 1}` has the same properties with $`N + 1` in place of {lean}`N`.
 
-In degree `M = N + 1` the defect is `r C_M`. If `M` is not a power of `p`, then `C_M` is a unit
-multiple of `(X + Y)ᴹ - Xᴹ - Yᴹ` and `c` is chosen to cancel it. If `M = pᵏ`, then `r = 0`, since
-`-r` is the coefficient of `Xᴹ` in the `p`-series failure, which vanishes below degree `p ^ h` and
-by assumption at `M = p^(k - h) p ^ h` otherwise; now `c` is a root of the separable polynomial
-`-v x^(p ^ h) + uᴹ x + a` that makes the `p`-series failure vanish in degree `M p ^ h`. -/
+In degree $`M = N + 1` the defect is $`r C_M`. If $`M` is not a power of {lean}`p`, then $`C_M` is a
+unit multiple of $`(X + Y)^M - X^M - Y^M` and $`c` is chosen to cancel it. If $`M = p^k`, then
+$`r = 0`, since $`-r` is the coefficient of $`X^M` in the {lean}`p`-series failure, which vanishes
+below degree $`p^h` and by assumption at $`M = p^{k - h} p^h` otherwise; now $`c` is a root of the
+separable polynomial $`-v x^{p^h} + u^M x + a` that makes the {lean}`p`-series failure vanish in
+degree $`M p^h`. -/
 private theorem exists_le_order_homDefect_add [IsSepClosed K] (hF : F.height p = h)
     (hG : G.height p = h) {f : PowerSeries K} (hf : PowerSeries.constantCoeff f = 0) {N : ℕ}
     (hΦ : ((N + 1 : ℕ) : ℕ∞) ≤ (F.homDefect G f).order)
@@ -341,14 +350,14 @@ private theorem exists_le_order_homDefect_add [IsSepClosed K] (hF : F.height p =
 
 section Construction
 
-/-- The approximations to an isomorphism: starting from `c₁ X`, step `n` adds the multiple
-`c n g • X ^ (n + 2)` of the current approximation `g`. -/
+/-- The approximations to an isomorphism: starting from $`c_1 X`, step $`n` adds the multiple
+$`c n g \cdot X^{n + 2}` of the current approximation $`g`. -/
 private noncomputable def approx (c₁ : K) (c : ℕ → PowerSeries K → K) : ℕ → PowerSeries K
   | 0 => c₁ • PowerSeries.X ^ 1
   | n + 1 => approx c₁ c n + c n (approx c₁ c n) • PowerSeries.X ^ (n + 2)
 
-/-- A nonzero root of `x ^ (p ^ h - 1) = u / v`, where `u` and `v` are the coefficients of
-`X ^ (p ^ h)` in `[p]_F` and `[p]_G`; it is the linear coefficient of the isomorphism. -/
+/-- A nonzero root of $`x^{p^h - 1} = u / v`, where $`u` and $`v` are the coefficients of
+$`X^{p^h}` in $`[p]_F` and $`[p]_G`; it is the linear coefficient of the isomorphism. -/
 private theorem exists_pow_sub_one_eq_div [IsSepClosed K] (hF : F.height p = h)
     (hG : G.height p = h) : ∃ c₁ : K, c₁ ≠ 0 ∧ c₁ ^ (p ^ h - 1) =
       PowerSeries.coeff (p ^ h) (F.nsmulSeries p) /
@@ -369,9 +378,9 @@ private theorem exists_pow_sub_one_eq_div [IsSepClosed K] (hF : F.height p = h)
   exact div_ne_zero (F.coeff_nsmulSeries_ne_zero_of_height_eq hF)
     (G.coeff_nsmulSeries_ne_zero_of_height_eq hG) hc₁.symm
 
-/-- The first approximation `c₁ X`, where `c₁ ^ (p ^ h - 1) = u / v`, has homomorphism defect
-vanishing below degree `2` (it is a homomorphism up to degree `1`) and satisfies the
-`p`-series condition in degree `p ^ h`. -/
+/-- The first approximation $`c_1 X`, where $`c_1^{p^h - 1} = u / v`, has homomorphism defect
+vanishing below degree $`2` (it is a homomorphism up to degree $`1`) and satisfies the
+{lean}`p`-series condition in degree $`p^h`. -/
 private theorem approx_zero_spec (hF : F.height p = h) (hG : G.height p = h) {c₁ : K}
     (hc₁ : c₁ ^ (p ^ h - 1) = PowerSeries.coeff (p ^ h) (F.nsmulSeries p) /
       PowerSeries.coeff (p ^ h) (G.nsmulSeries p)) :
@@ -412,11 +421,11 @@ private theorem approx_zero_spec (hF : F.height p = h) (hG : G.height p = h) {c�
     field_simp
     ring
 
-/-- **Existence of an isomorphism.** Two commutative formal group laws of the same finite height
-over a separably closed field of characteristic `p` are related by a homomorphism with nonzero
+/-- *Existence of an isomorphism.* Two commutative formal group laws of the same finite height over
+a separably closed field of characteristic {lean}`p` are related by a homomorphism with nonzero
 linear coefficient. It is the limit of the approximations built by
-`exists_le_order_homDefect_add`, starting from `c₁ X` with `c₁ ^ (p ^ h - 1) = u / v`, where `u` and
-`v` are the coefficients of `X^(p ^ h)` in `[p]_F` and `[p]_G`. -/
+{name}`exists_le_order_homDefect_add`, starting from $`c_1 X` with $`c_1^{p^h - 1} = u / v`, where
+$`u` and $`v` are the coefficients of $`X^{p^h}` in $`[p]_F` and $`[p]_G`. -/
 private theorem exists_formalGroupHom_coeff_one_ne_zero [IsSepClosed K] (hF : F.height p = h)
     (hG : G.height p = h) :
     ∃ f : TauCeti.FormalGroupHom F G, PowerSeries.coeff 1 f.toPowerSeries ≠ 0 := by
@@ -465,9 +474,10 @@ end Construction
 
 end Field
 
-/-- **Lazard's classification of formal group laws by height.** Over a separably closed field `K`
-of characteristic `p`, two commutative formal group laws are isomorphic exactly when they have the
-same height. In height `⊤` both are isomorphic to the additive formal group law. -/
+/-- *Lazard's classification of formal group laws by height.* Over a separably closed field
+{lean}`K` of characteristic {lean}`p`, two commutative formal group laws are isomorphic exactly when
+they have the same height. In height {lean}`(⊤ : ℕ∞)` both are isomorphic to the additive formal
+group law. -/
 theorem height_eq_height_iff_nonempty_formalGroupIso {K : Type*} [Field K] [IsSepClosed K]
     {p : ℕ} [Fact p.Prime] [CharP K p] (F G : FormalGroup K) [F.IsComm] [G.IsComm] :
     F.height p = G.height p ↔ Nonempty (TauCeti.FormalGroupIso F G) := by

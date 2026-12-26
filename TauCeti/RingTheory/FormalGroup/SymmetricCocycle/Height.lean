@@ -12,75 +12,80 @@ import TauCeti.RingTheory.FormalGroup.Obstruction
 import TauCeti.RingTheory.MvPowerSeries.Order
 import TauCeti.RingTheory.PowerSeries.Order
 import TauCeti.RingTheory.PowerSeries.Substitution
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Symmetric 2-cocycles of a formal group law of finite height
 
-Let `p` be a prime with `p = 0` in the commutative ring `R`, and let `F` be a commutative formal
-group law over `R` whose `p`-series `[p]_F(X) = v X^(pʰ) + ⋯` has order at least `pʰ` and a unit
-coefficient `v` of `X^(pʰ)`. Over a field of characteristic `p` this says that `F` has height
-`h`. Following Lubin and Tate, this file shows that the only obstructions for a symmetric
-2-cocycle of `F` (`FormalGroup.IsSymmetricCocycle`) to be a coboundary
-`g(F(X, Y)) - g(X) - g(Y)` sit in the degrees `pⁱ` with `0 < i < h`.
+Let $`p` be a prime with $`p = 0` in the commutative ring $`R`, and let $`F` be a commutative formal
+group law over $`R` whose $`p`-series $`[p]_F(X) = v X^{p^h} + \cdots` has order at least $`p^h` and
+a unit coefficient $`v` of $`X^{p^h}`. Over a field of characteristic $`p` this says that $`F` has
+height $`h`. Following Lubin and Tate, this file shows that the only obstructions for a symmetric
+2-cocycle of $`F` ({name}`FormalGroup.IsSymmetricCocycle`) to be a coboundary
+$`g(F(X, Y)) - g(X) - g(Y)` sit in the degrees $`p^i` with $`0 < i < h`.
 
-Let a symmetric 2-cocycle `Γ` vanish below degree `n ≠ 0`; its degree-`n` part is `c C_n` for the
-Lazard cocycle `C_n`.
+Let a symmetric 2-cocycle $`\Gamma` vanish below degree $`n \ne 0`; its degree-$`n` part is $`c C_n`
+for the Lazard cocycle $`C_n`.
 
-* If `n` is not a power of `p`, then `d_n` is a unit in `R`, and `C_n` is the leading term of the
-  coboundary of `d_n⁻¹ Xⁿ`.
-* If `n = pᵏ` with `k ≥ h`, choose `g₀ = X + ⋯` whose coboundary vanishes below degree `pʰ`. Its
-  degree-`pʰ` part is `-v C_(pʰ)`, by the obstruction theory of
-  `TauCeti.RingTheory.FormalGroup.Obstruction`. Since `x ↦ x ^ (p ^ m)` is additive, the coboundary
-  of `g₀ ^ (p ^ m)` is the `p ^ m`-th power of that of `g₀`
-  (`FormalGroup.homDefect_𝔾ₐ_pow_prime_pow`), with leading term `-v ^ (p ^ m) C_(p^(h + m))`.
-* If `n = pⁱ` with `0 < i < h`, no coboundary has a nonzero leading term `c C_n`: the leading term
-  of the coboundary of `g` in degree `pⁱ` is read off the coefficient of `X^(pⁱ)` in `g([p]_F(X))`,
-  which vanishes because `[p]_F` has order `pʰ > pⁱ`
-  (`FormalGroup.homogeneousComponent_homDefect_𝔾ₐ_eq_zero`).
+* If $`n` is not a power of $`p`, then $`d_n` is a unit in $`R`, and $`C_n` is the leading term of
+  the coboundary of $`d_n^{-1} X^n`.
+* If $`n = p^k` with $`k \ge h`, choose $`g_0 = X + \cdots` whose coboundary vanishes below degree
+  $`p^h`. Its degree-$`p^h` part is $`-v C_{p^h}`, by the obstruction theory of
+  {module}`TauCeti.RingTheory.FormalGroup.Obstruction`. Since $`x \mapsto x^{p^m}` is additive, the
+  coboundary of $`g_0^{p^m}` is the $`p^m`-th power of that of $`g_0`
+  ({name}`FormalGroup.homDefect_𝔾ₐ_pow_prime_pow`), with leading term $`-v^{p^m} C_{p^{h + m}}`.
+* If $`n = p^i` with $`0 < i < h`, no coboundary has a nonzero leading term $`c C_n`: the leading
+  term of the coboundary of $`g` in degree $`p^i` is read off the coefficient of $`X^{p^i}` in
+  $`g([p]_F(X))`, which vanishes because $`[p]_F` has order $`p^h > p^i`
+  ({forward}`FormalGroup.homogeneousComponent_homDefect_𝔾ₐ_eq_zero`).
 
-So in every degree outside `{pⁱ : 0 < i < h}` the leading term of a symmetric 2-cocycle is the
+So in every degree outside $`\{p^i : 0 < i < h\}` the leading term of a symmetric 2-cocycle is the
 leading term of a coboundary
-(`FormalGroup.IsSymmetricCocycle.exists_succ_le_order_sub_homDefect_𝔾ₐ`).
-The corrections in degree `pᵏ` have order `p^(k - h)`, which still tends to infinity, so they
-converge: a symmetric 2-cocycle without constant term and without terms of degree at most `pⁱ` for
-`0 < i < h` is a coboundary (`FormalGroup.IsSymmetricCocycle.exists_eq_homDefect_𝔾ₐ`). In
+({forward}`FormalGroup.IsSymmetricCocycle.exists_succ_le_order_sub_homDefect_𝔾ₐ`).
+The corrections in degree $`p^k` have order $`p^{k - h}`, which still tends to infinity, so they
+converge: a symmetric 2-cocycle without constant term and without terms of degree at most $`p^i` for
+$`0 < i < h` is a coboundary ({forward}`FormalGroup.IsSymmetricCocycle.exists_eq_homDefect_𝔾ₐ`). In
 particular every symmetric 2-cocycle without constant term of a law of height one is a
 coboundary.
 
-In Lubin–Tate deformation theory, symmetric 2-cocycles modulo coboundaries describe the
-first-order deformations of `F`; these results confine the obstructions to the `h - 1` degrees
-`pⁱ`, `0 < i < h`. Each of these degrees carries exactly one class: if `Φ i`, `0 < i < h`, are
-symmetric 2-cocycles vanishing below degree `pⁱ` with degree-`pⁱ` part `C_(pⁱ)`, such as the
+In Lubin–Tate deformation theory, symmetric 2-cocycles modulo coboundaries describe the first-order
+deformations of $`F`; these results confine the obstructions to the $`h - 1` degrees $`p^i`,
+$`0 < i < h`. Each of these degrees carries exactly one class: if $`\Phi i`, $`0 < i < h`, are
+symmetric 2-cocycles vanishing below degree $`p^i` with degree-$`p^i` part $`C_{p^i}`, such as the
 cocycles of the derivatives of Lubin and Tate's generic deformation in its parameters, then their
 classes form a basis of the symmetric 2-cocycles without constant term modulo coboundaries. They
-span (`FormalGroup.IsSymmetricCocycle.exists_eq_sum_smul_add_homDefect_𝔾ₐ`): degree by degree, a
-leading term `c C_(pⁱ)` is removed by subtracting `c Φ i`, and every other leading term by a
-coboundary. They are independent (`FormalGroup.eq_zero_of_sum_smul_eq_homDefect_𝔾ₐ`): in the
-first degree `pⁱ` with a nonzero coefficient, a combination of the `Φ i` has leading term
-`aᵢ C_(pⁱ)`, which no coboundary has.
+span ({forward}`FormalGroup.IsSymmetricCocycle.exists_eq_sum_smul_add_homDefect_𝔾ₐ`): degree by
+degree, a leading term $`c C_{p^i}` is removed by subtracting $`c \Phi i`, and every other leading
+term by a coboundary. They are independent
+({forward}`FormalGroup.eq_zero_of_sum_smul_eq_homDefect_𝔾ₐ`): in the first degree $`p^i` with a
+nonzero coefficient, a combination of the $`\Phi i` has leading term $`a_i C_{p^i}`, which no
+coboundary has.
 
 ## Main results
 
-* `FormalGroup.homogeneousComponent_homDefect_𝔾ₐ_eq_neg_coeff_subst_nsmulSeries`: in
-  characteristic `p`, the degree-`pᵏ` part of a coboundary vanishing below degree `pᵏ` is
-  `-c C_(pᵏ)`, for `c` the coefficient of `X^(pᵏ)` in `g([p]_F(X))`.
-* `FormalGroup.homogeneousComponent_homDefect_𝔾ₐ_eq_zero`: a coboundary vanishing below degree
-  `pⁱ`, where `[p]_F` has order greater than `pⁱ`, also vanishes in degree `pⁱ`.
-* `FormalGroup.IsSymmetricCocycle.exists_succ_le_order_sub_homDefect_𝔾ₐ`: in the nonzero degrees
-  outside `pⁱ`, `0 < i < h`, the leading term of a symmetric 2-cocycle is that of a coboundary.
-* `FormalGroup.IsSymmetricCocycle.exists_eq_homDefect_𝔾ₐ`: a symmetric 2-cocycle vanishing to
-  order greater than `pⁱ` for every `0 < i < h`, and without constant term, is a coboundary.
-* `FormalGroup.IsSymmetricCocycle.exists_eq_sum_smul_add_homDefect_𝔾ₐ` and
-  `FormalGroup.eq_zero_of_sum_smul_eq_homDefect_𝔾ₐ`: for symmetric 2-cocycles `Φ i` with leading
-  term `C_(pⁱ)`, `0 < i < h`, every symmetric 2-cocycle without constant term is uniquely
-  `∑ aᵢ Φ i` modulo coboundaries.
+* {forward}`FormalGroup.homogeneousComponent_homDefect_𝔾ₐ_eq_neg_coeff_subst_nsmulSeries`: in
+  characteristic $`p`, the degree-$`p^k` part of a coboundary vanishing below degree $`p^k` is
+  $`-c C_{p^k}`, for $`c` the coefficient of $`X^{p^k}` in $`g([p]_F(X))`.
+* {forward}`FormalGroup.homogeneousComponent_homDefect_𝔾ₐ_eq_zero`: a coboundary vanishing below
+  degree $`p^i`, where $`[p]_F` has order greater than $`p^i`, also vanishes in degree $`p^i`.
+* {forward}`FormalGroup.IsSymmetricCocycle.exists_succ_le_order_sub_homDefect_𝔾ₐ`: in the nonzero
+  degrees outside $`p^i`, $`0 < i < h`, the leading term of a symmetric 2-cocycle is that of a
+  coboundary.
+* {forward}`FormalGroup.IsSymmetricCocycle.exists_eq_homDefect_𝔾ₐ`: a symmetric 2-cocycle vanishing
+  to order greater than $`p^i` for every $`0 < i < h`, and without constant term, is a coboundary.
+* {forward}`FormalGroup.IsSymmetricCocycle.exists_eq_sum_smul_add_homDefect_𝔾ₐ` and
+  {forward}`FormalGroup.eq_zero_of_sum_smul_eq_homDefect_𝔾ₐ`: for symmetric 2-cocycles $`\Phi i`
+  with leading term $`C_{p^i}`, $`0 < i < h`, every symmetric 2-cocycle without constant term is
+  uniquely $`\sum a_i \Phi i` modulo coboundaries.
 
 ## References
 
-* J. Lubin and J. Tate, *Formal moduli for one-parameter formal Lie groups*, Bull. Soc. Math.
+* J. Lubin and J. Tate, _Formal moduli for one-parameter formal Lie groups_, Bull. Soc. Math.
   France 94 (1966), §1–§2.
-* M. Lazard, *Sur les groupes de Lie formels à un paramètre*, Bull. Soc. Math. France 83 (1955).
-* M. Hazewinkel, *Formal Groups and Applications*, §22.
+* M. Lazard, _Sur les groupes de Lie formels à un paramètre_, Bull. Soc. Math. France 83 (1955).
+* M. Hazewinkel, _Formal Groups and Applications_, §22.
 -/
 
 public section
@@ -93,9 +98,10 @@ variable {R : Type*} [CommRing R] {F : FormalGroup R} {p h : ℕ}
 
 variable [F.IsComm]
 
-/-- **The degree-`pᵏ` part of a coboundary.** Let `p` be a prime with `p = 0` in `R`. If the
-coboundary `g(F(X, Y)) - g(X) - g(Y)` of a power series `g` vanishes below degree `pᵏ`, its
-degree-`pᵏ` part is `-c C_(pᵏ)`, where `c` is the coefficient of `X^(pᵏ)` in `g([p]_F(X))`. -/
+/-- *The degree-$`p^k` part of a coboundary.* Let {lean}`p` be a prime with $`p = 0` in {lean}`R`.
+If the coboundary $`g(F(X, Y)) - g(X) - g(Y)` of a power series {lean}`g` vanishes below degree
+$`p^k`, its degree-$`p^k` part is $`-c C_{p^k}`, where $`c` is the coefficient of $`X^{p^k}` in
+$`g([p]_F(X))`. -/
 theorem homogeneousComponent_homDefect_𝔾ₐ_eq_neg_coeff_subst_nsmulSeries (hp : p.Prime)
     (hpR : (p : R) = 0) {g : PowerSeries R} {k : ℕ}
     (hgk : ((p ^ k : ℕ) : ℕ∞) ≤ (F.homDefect 𝔾ₐ g).order) :
@@ -109,10 +115,11 @@ theorem homogeneousComponent_homDefect_𝔾ₐ_eq_neg_coeff_subst_nsmulSeries (h
   rw [homogeneousComponent_homDefect_eq_smul_lazardCocycle hg hp hpR hgk,
     nsmulSeries_𝔾ₐ_eq_zero hpR, PowerSeries.subst_zero, zero_sub, map_neg]
 
-/-- **Coboundaries vanish in the degrees `pⁱ` below the height.** Let `p` be a prime and let
-`[p]_F` have order greater than `pⁱ`, so that `p = 0` in `R`. If the coboundary
-`g(F(X, Y)) - g(X) - g(Y)` of a power series `g` vanishes below degree `pⁱ`, it also vanishes in
-degree `pⁱ`. In particular no coboundary has leading term `c C_(pⁱ)` with `c ≠ 0`. -/
+/-- *Coboundaries vanish in the degrees $`p^i` below the height.* Let {lean}`p` be a prime and let
+$`[p]_F` have order greater than $`p^i`, so that $`p = 0` in {lean}`R`. If the coboundary
+$`g(F(X, Y)) - g(X) - g(Y)` of a power series {lean}`g` vanishes below degree $`p^i`, it also
+vanishes in degree $`p^i`. In particular no coboundary has leading term $`c C_{p^i}` with
+$`c \ne 0`. -/
 theorem homogeneousComponent_homDefect_𝔾ₐ_eq_zero (hp : p.Prime) {i : ℕ}
     (hF : ((p ^ i : ℕ) : ℕ∞) < (F.nsmulSeries p).order) {g : PowerSeries R}
     (hgi : ((p ^ i : ℕ) : ℕ∞) ≤ (F.homDefect 𝔾ₐ g).order) :
@@ -129,9 +136,9 @@ theorem homogeneousComponent_homDefect_𝔾ₐ_eq_zero (hp : p.Prime) {i : ℕ}
     PowerSeries.coeff_of_lt_order _ hF]
   simp
 
-/-- If the coboundary of `g = X + ⋯` vanishes below degree `pʰ`, then the coboundary of
-`g ^ (p ^ m)` vanishes below degree `p^(h + m)`, with leading term `-v ^ (p ^ m) C_(p^(h + m))`,
-where `v` is the coefficient of `X^(pʰ)` in `[p]_F`. -/
+/-- If the coboundary of $`g = X + \cdots` vanishes below degree $`p^h`, then the coboundary of
+$`g^{p^m}` vanishes below degree $`p^{h + m}`, with leading term $`-v^{p^m} C_{p^{h + m}}`,
+where $`v` is the coefficient of $`X^{p^h}` in $`[p]_F`. -/
 private theorem homogeneousComponent_homDefect_𝔾ₐ_pow (hp : p.Prime) (hpR : (p : R) = 0)
     (hF : ((p ^ h : ℕ) : ℕ∞) ≤ (F.nsmulSeries p).order) {g : PowerSeries R}
     (hg₀ : PowerSeries.constantCoeff g = 0) (hg₁ : PowerSeries.coeff 1 g = 1)
@@ -160,12 +167,12 @@ private theorem homogeneousComponent_homDefect_𝔾ₐ_pow (hp : p.Prime) (hpR :
     PowerSeries.subst_pow (.of_constantCoeff_zero' (F.constantCoeff_nsmulSeries p)), pow_add,
     PowerSeries.coeff_pow_mul_of_le_order hyo, hy]
 
-/-- **Leading terms of symmetric 2-cocycles outside the degrees `pⁱ`, `0 < i < h`.** Let `p` be a
-prime with `p = 0` in `R`, and let `[p]_F` have order at least `pʰ` and a unit coefficient of
-`X^(pʰ)`. If a symmetric 2-cocycle `Γ` vanishes below degree `n ≠ 0`, and `n ≠ pⁱ` for
-`0 < i < h`, then `Γ` agrees up to degree `n` with the coboundary of some `g` without constant
-term: `Γ - (g(F(X, Y)) - g(X) - g(Y))` vanishes below degree `n + 1`. Moreover `g` vanishes below
-degree `n / pʰ`, so that these corrections converge. -/
+/-- *Leading terms of symmetric 2-cocycles outside the degrees $`p^i`, $`0 < i < h`.* Let {lean}`p`
+be a prime with $`p = 0` in {lean}`R`, and let $`[p]_F` have order at least $`p^h` and a unit
+coefficient of $`X^{p^h}`. If a symmetric 2-cocycle {lean}`Γ` vanishes below degree $`n \ne 0`, and
+$`n \ne p^i` for $`0 < i < h`, then {lean}`Γ` agrees up to degree {lean}`n` with the coboundary of
+some $`g` without constant term: $`\Gamma - (g(F(X, Y)) - g(X) - g(Y))` vanishes below degree
+$`n + 1`. Moreover $`g` vanishes below degree $`n / p^h`, so that these corrections converge. -/
 theorem IsSymmetricCocycle.exists_succ_le_order_sub_homDefect_𝔾ₐ (hp : p.Prime)
     (hpR : (p : R) = 0) (hF : ((p ^ h : ℕ) : ℕ∞) ≤ (F.nsmulSeries p).order)
     (hv : IsUnit (PowerSeries.coeff (p ^ h) (F.nsmulSeries p)))
@@ -221,10 +228,10 @@ theorem IsSymmetricCocycle.exists_succ_le_order_sub_homDefect_𝔾ₐ (hp : p.Pr
       rw [h, ← TauCeti.lazardGcd_nsmul_lazardCocycle hn₀, ← Nat.cast_smul_eq_nsmul R, smul_smul,
         mul_assoc, hd.val_inv_mul, mul_one]
 
-/-- One step towards `IsSymmetricCocycle.exists_eq_homDefect_𝔾ₐ`: if `Γ - δg` vanishes below
-degree `n ≠ 0`, a correction `e` vanishing below degree `n / pʰ` makes `Γ - δ(g + e)` vanish below
-degree `n + 1`. In the degrees `pⁱ`, `0 < i < h`, the correction is zero, since both `Γ` and the
-coboundary `δg` vanish there. -/
+/-- One step towards {forward}`IsSymmetricCocycle.exists_eq_homDefect_𝔾ₐ`: if $`\Gamma - \delta g`
+vanishes below degree $`n \ne 0`, a correction $`e` vanishing below degree $`n / p^h` makes
+$`\Gamma - \delta(g + e)` vanish below degree $`n + 1`. In the degrees $`p^i`, $`0 < i < h`, the
+correction is zero, since both {lean}`Γ` and the coboundary $`\delta g` vanish there. -/
 private theorem IsSymmetricCocycle.exists_succ_le_order_sub_homDefect_𝔾ₐ_add (hp : p.Prime)
     (hpR : (p : R) = 0) (hF : ((p ^ h : ℕ) : ℕ∞) ≤ (F.nsmulSeries p).order)
     (hv : IsUnit (PowerSeries.coeff (p ^ h) (F.nsmulSeries p)))
@@ -248,18 +255,19 @@ private theorem IsSymmetricCocycle.exists_succ_le_order_sub_homDefect_𝔾ₐ_ad
       ).exists_succ_le_order_sub_homDefect_𝔾ₐ hp hpR hF hv hn hpow hgn
     exact ⟨e, he₀, he, by rwa [homDefect_𝔾ₐ_add, ← sub_sub]⟩
 
-/-- Successive approximations to a series whose coboundary is a given cocycle: step `n` adds the
-correction `e (n + 1) g` to the current approximation `g`. -/
+/-- Successive approximations to a series whose coboundary is a given cocycle: step $`n` adds the
+correction $`e(n + 1, g)` to the current approximation $`g`. -/
 private noncomputable def approx (e : ℕ → PowerSeries R → PowerSeries R) : ℕ → PowerSeries R
   | 0 => 0
   | n + 1 => approx e n + e (n + 1) (approx e n)
 
-/-- **Lubin–Tate: symmetric 2-cocycles of order beyond the degrees `pⁱ`, `0 < i < h`, are
-coboundaries.** Let `p` be a prime with `p = 0` in `R`, and let `F` be a commutative formal group
-law whose `p`-series has order at least `pʰ` and a unit coefficient of `X^(pʰ)`, for instance a
-law of height `h` over a field of characteristic `p`. Let `Γ` be a symmetric 2-cocycle of `F`
-without constant term that vanishes to order greater than `pⁱ` for every `0 < i < h`. Then
-`Γ = g(F(X, Y)) - g(X) - g(Y)` for a power series `g` without constant term. -/
+/-- *Lubin–Tate: symmetric 2-cocycles of order beyond the degrees $`p^i`, $`0 < i < h`, are
+coboundaries.* Let {lean}`p` be a prime with $`p = 0` in {lean}`R`, and let {lean}`F` be a
+commutative formal group law whose {lean}`p`-series has order at least $`p^h` and a unit coefficient
+of $`X^{p^h}`, for instance a law of height {lean}`h` over a field of characteristic {lean}`p`. Let
+{lean}`Γ` be a symmetric 2-cocycle of {lean}`F` without constant term that vanishes to order greater
+than $`p^i` for every $`0 < i < h`. Then $`\Gamma = g(F(X, Y)) - g(X) - g(Y)` for a power series
+$`g` without constant term. -/
 theorem IsSymmetricCocycle.exists_eq_homDefect_𝔾ₐ (hp : p.Prime) (hpR : (p : R) = 0)
     (hF : ((p ^ h : ℕ) : ℕ∞) ≤ (F.nsmulSeries p).order)
     (hv : IsUnit (PowerSeries.coeff (p ^ h) (F.nsmulSeries p)))
@@ -312,11 +320,11 @@ theorem IsSymmetricCocycle.exists_eq_homDefect_𝔾ₐ (hp : p.Prime) (hpR : (p 
 
 /-! ### A basis of the symmetric 2-cocycles modulo coboundaries -/
 
-/-- **Independence modulo coboundaries.** Let `p` be a prime and let `[p]_F` have order at least
-`pʰ`, so that `p = 0` in `R`. Let `Φ i`, for `0 < i < h`, vanish below degree `pⁱ` with degree-`pⁱ`
-part the Lazard cocycle `C_(pⁱ)`. If a combination `∑ aᵢ Φ i` is a coboundary
-`g(F(X, Y)) - g(X) - g(Y)`, then every `aᵢ` vanishes: no coboundary has a nonzero leading term in
-the degrees `pⁱ`, `0 < i < h`. -/
+/-- *Independence modulo coboundaries.* Let {lean}`p` be a prime and let $`[p]_F` have order at
+least $`p^h`, so that $`p = 0` in {lean}`R`. Let {lean}`Φ i`, for $`0 < i < h`, vanish below degree
+$`p^i` with degree-$`p^i` part the Lazard cocycle $`C_{p^i}`. If a combination $`\sum a_i \Phi i` is
+a coboundary $`g(F(X, Y)) - g(X) - g(Y)`, then every $`a_i` vanishes: no coboundary has a nonzero
+leading term in the degrees $`p^i`, $`0 < i < h`. -/
 theorem eq_zero_of_sum_smul_eq_homDefect_𝔾ₐ (hp : p.Prime)
     (hF : ((p ^ h : ℕ) : ℕ∞) ≤ (F.nsmulSeries p).order) {Φ : ℕ → MvPowerSeries (Fin 2) R}
     (hΦo : ∀ i, 0 < i → i < h → ((p ^ i : ℕ) : ℕ∞) ≤ (Φ i).order)
@@ -352,8 +360,8 @@ theorem eq_zero_of_sum_smul_eq_homDefect_𝔾ₐ (hp : p.Prime)
   exact (TauCeti.smul_lazardCocycle_eq_zero_iff
     (hp.two_le.trans (Nat.le_self_pow hi₀.ne' p))).mp hcomp
 
-/-- The remainder `Ψ - ∑ aᵢ Φ i - δg` of a symmetric 2-cocycle `Ψ`, for symmetric 2-cocycles
-`Φ i`, is a symmetric 2-cocycle. -/
+/-- The remainder $`\Psi - \sum a_i \Phi i - \delta g` of a symmetric 2-cocycle {lean}`Ψ`, for
+symmetric 2-cocycles $`\Phi i`, is a symmetric 2-cocycle. -/
 private theorem IsSymmetricCocycle.sub_sum_smul_sub_homDefect_𝔾ₐ
     {Φ : ℕ → MvPowerSeries (Fin 2) R} (hΦ : ∀ i, 0 < i → i < h → F.IsSymmetricCocycle (Φ i))
     {Ψ : MvPowerSeries (Fin 2) R} (hΨ : F.IsSymmetricCocycle Ψ) (a : ℕ → R) (g : PowerSeries R) :
@@ -362,9 +370,9 @@ private theorem IsSymmetricCocycle.sub_sum_smul_sub_homDefect_𝔾ₐ
     (hΦ i (Finset.mem_Ioo.mp hi).1 (Finset.mem_Ioo.mp hi).2).smul (a i))).sub
     (F.isSymmetricCocycle_homDefect_𝔾ₐ g)
 
-/-- One step towards `IsSymmetricCocycle.exists_eq_sum_smul_add_homDefect_𝔾ₐ`: if
-`Ψ - ∑ aᵢ Φ i - δg` vanishes below degree `n ≠ 0`, then changing `aᵢ` when `n = pⁱ` with
-`0 < i < h`, and `g` otherwise, makes it vanish below degree `n + 1`. -/
+/-- One step towards {forward}`IsSymmetricCocycle.exists_eq_sum_smul_add_homDefect_𝔾ₐ`: if
+$`\Psi - \sum a_i \Phi i - \delta g` vanishes below degree $`n \ne 0`, then changing $`a_i` when
+$`n = p^i` with $`0 < i < h`, and {lean}`g` otherwise, makes it vanish below degree $`n + 1`. -/
 private theorem IsSymmetricCocycle.exists_succ_le_order_sub_sum_smul_sub_homDefect_𝔾ₐ
     (hp : p.Prime) (hpR : (p : R) = 0) (hF : ((p ^ h : ℕ) : ℕ∞) ≤ (F.nsmulSeries p).order)
     (hv : IsUnit (PowerSeries.coeff (p ^ h) (F.nsmulSeries p)))
@@ -399,16 +407,17 @@ private theorem IsSymmetricCocycle.exists_succ_le_order_sub_sum_smul_sub_homDefe
     refine ⟨a, g + e, by rw [map_add, hg₀, he₀, _root_.add_zero], ?_⟩
     rwa [homDefect_𝔾ₐ_add, ← sub_sub]
 
-/-- **Lubin–Tate: the symmetric 2-cocycles modulo coboundaries are spanned by `h - 1` classes.**
-Let `p` be a prime with `p = 0` in `R`, and let `F` be a commutative formal group law whose
-`p`-series has order at least `pʰ` and a unit coefficient of `X^(pʰ)`, for instance a law of
-height `h` over a field of characteristic `p`. Let `Φ i`, for `0 < i < h`, be symmetric 2-cocycles
-of `F` vanishing below degree `pⁱ` with degree-`pⁱ` part the Lazard cocycle `C_(pⁱ)`. Then every
-symmetric 2-cocycle `Ψ` of `F` without constant term is `∑ aᵢ Φ i + (g(F(X, Y)) - g(X) - g(Y))`
-for some coefficients `aᵢ` and a power series `g` without constant term.
+/-- *Lubin–Tate: the symmetric 2-cocycles modulo coboundaries are spanned by $`h - 1` classes.* Let
+{lean}`p` be a prime with $`p = 0` in {lean}`R`, and let {lean}`F` be a commutative formal group law
+whose {lean}`p`-series has order at least $`p^h` and a unit coefficient of $`X^{p^h}`, for instance
+a law of height {lean}`h` over a field of characteristic {lean}`p`. Let $`\Phi i`, for $`0 < i < h`,
+be symmetric 2-cocycles of {lean}`F` vanishing below degree $`p^i` with degree-$`p^i` part the
+Lazard cocycle $`C_{p^i}`. Then every symmetric 2-cocycle {lean}`Ψ` of {lean}`F` without constant
+term is $`\sum a_i \Phi i + (g(F(X, Y)) - g(X) - g(Y))` for some coefficients $`a_i` and a power
+series $`g` without constant term.
 
-Together with `FormalGroup.eq_zero_of_sum_smul_eq_homDefect_𝔾ₐ`, the classes of the `Φ i` form a
-basis of the symmetric 2-cocycles modulo coboundaries. -/
+Together with {name}`FormalGroup.eq_zero_of_sum_smul_eq_homDefect_𝔾ₐ`, the classes of the $`\Phi i`
+form a basis of the symmetric 2-cocycles modulo coboundaries. -/
 theorem IsSymmetricCocycle.exists_eq_sum_smul_add_homDefect_𝔾ₐ (hp : p.Prime)
     (hpR : (p : R) = 0) (hF : ((p ^ h : ℕ) : ℕ∞) ≤ (F.nsmulSeries p).order)
     (hv : IsUnit (PowerSeries.coeff (p ^ h) (F.nsmulSeries p)))

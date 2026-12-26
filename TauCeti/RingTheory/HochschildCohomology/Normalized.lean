@@ -9,72 +9,77 @@ public import Mathlib.Algebra.Homology.QuasiIso
 public import TauCeti.RingTheory.HochschildCohomology.Bimodule
 import TauCeti.Algebra.Homology.ModuleCat.QuasiIso
 import TauCeti.Data.Fin.Tuple.Basic
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Normalized Hochschild cochains with coefficients in a bimodule
 
-Let `A` be a unital algebra over a commutative ring `R` and `M` an `A`-bimodule. A Hochschild
-cochain `ψ : Aⁿ → M` is **normalized** when it vanishes as soon as one of its arguments is `1`;
-by multilinearity it then vanishes as soon as one of its arguments is a scalar
-(`TauCeti.apply_eq_zero_of_mem_hochschildBimoduleNormalizedCochains_of_eq_algebraMap`), so the
-normalized cochains are the cochains on `(A / R·1)^{⊗n}`.
+Let $`A` be a unital algebra over a commutative ring $`R` and $`M` an $`A`-bimodule. A Hochschild
+cochain $`\psi : A^n \to M` is *normalized* when it vanishes as soon as one of its arguments is
+$`1`; by multilinearity it then vanishes as soon as one of its arguments is a scalar
+({forward}`TauCeti.apply_eq_zero_of_mem_hochschildBimoduleNormalizedCochains_of_eq_algebraMap`), so
+the normalized cochains are the cochains on $`(A / R\cdot1)^{\otimes n}`.
 
 The Hochschild coboundary of a normalized cochain is normalized
-(`TauCeti.hochschildBimoduleCoboundary_mem_hochschildBimoduleNormalizedCochains`). On a tuple
-`(a₀, …, aₙ)` with `aⱼ = 1`, every coface `∂ᵢψ` other than `∂ⱼψ` and `∂ⱼ₊₁ψ` evaluates `ψ` on a
-tuple that still contains the entry `1`, and `∂ⱼψ` and `∂ⱼ₊₁ψ` both evaluate `ψ` on the tuple with
-`aⱼ` removed; they enter `δψ` with opposite signs. So the normalized cochains form a subcomplex
-`TauCeti.hochschildBimoduleNormalizedCochainComplex` of the Hochschild cochain complex, with
-inclusion `TauCeti.hochschildBimoduleNormalizedCochainComplexι`.
+({forward}`TauCeti.hochschildBimoduleCoboundary_mem_hochschildBimoduleNormalizedCochains`). On a
+tuple $`(a_0, \ldots, a_n)` with $`a_j = 1`, every coface $`\partial_i \psi` other than
+$`\partial_j \psi` and $`\partial_{j+1} \psi` evaluates $`\psi` on a tuple that still contains the
+entry $`1`, and $`\partial_j \psi` and $`\partial_{j+1} \psi` both evaluate $`\psi` on the tuple
+with $`a_j` removed; they enter $`\delta \psi` with opposite signs. So the normalized cochains form
+a subcomplex {forward}`TauCeti.hochschildBimoduleNormalizedCochainComplex` of the Hochschild cochain
+complex, with inclusion {forward}`TauCeti.hochschildBimoduleNormalizedCochainComplexι`.
 
-In degrees at most two the inclusion is a quasi-isomorphism, inducing isomorphisms on `HH⁰`,
-`HH¹` and `HH²` (`TauCeti.quasiIsoAt_hochschildBimoduleNormalizedCochainComplexι`). Every
-cochain of degree zero is normalized, and so is every cocycle of degree one: a derivation `D` has
-`D 1 = D (1 * 1) = 2 D 1`. Every `2`-cocycle `ψ` is cohomologous to a normalized one: the
-cocycle identity gives `ψ(1, b) = ψ(1, 1) b` and `ψ(a, 1) = a ψ(1, 1)`, so `ψ` minus the
-coboundary of `a ↦ a ψ(1, 1)` is normalized. A `1`-cochain whose coboundary is normalized is
-normalized, since `(δφ)(1, 1) = φ 1`. Whether the inclusion is a quasi-isomorphism in every
-degree is not addressed here.
+In degrees at most two the inclusion is a quasi-isomorphism, inducing isomorphisms on $`HH^0`,
+$`HH^1` and $`HH^2` ({forward}`TauCeti.quasiIsoAt_hochschildBimoduleNormalizedCochainComplexι`).
+Every cochain of degree zero is normalized, and so is every cocycle of degree one: a derivation $`D`
+has $`D(1) = D(1 \cdot 1) = 2 D(1)`. Every $`2`-cocycle $`\psi` is cohomologous to a normalized one:
+the cocycle identity gives $`\psi(1, b) = \psi(1, 1) b` and $`\psi(a, 1) = a \psi(1, 1)`, so $`\psi`
+minus the coboundary of $`a \mapsto a \psi(1, 1)` is normalized. A $`1`-cochain whose coboundary is
+normalized is normalized, since $`(\delta \varphi)(1, 1) = \varphi(1)`. Whether the inclusion is a
+quasi-isomorphism in every degree is not addressed here.
 
 ## Main definitions
 
-* `TauCeti.hochschildBimoduleNormalizedCochains`: the normalized `n`-cochains.
-* `TauCeti.hochschildBimoduleNormalizedCoboundary`: the Hochschild coboundary restricted to
+* {forward}`TauCeti.hochschildBimoduleNormalizedCochains`: the normalized $`n`-cochains.
+* {forward}`TauCeti.hochschildBimoduleNormalizedCoboundary`: the Hochschild coboundary restricted to
   normalized cochains.
-* `TauCeti.hochschildBimoduleNormalizedCochainComplex`: the normalized Hochschild cochain complex.
-* `TauCeti.hochschildBimoduleNormalizedCochainComplexXIso`: its degree-`n` term is the module of
-  normalized `n`-cochains.
-* `TauCeti.hochschildBimoduleNormalizedCochainComplexι`: its inclusion into the Hochschild cochain
-  complex, a monomorphism.
+* {forward}`TauCeti.hochschildBimoduleNormalizedCochainComplex`: the normalized Hochschild cochain
+  complex.
+* {forward}`TauCeti.hochschildBimoduleNormalizedCochainComplexXIso`: its degree-$`n` term is the
+  module of normalized $`n`-cochains.
+* {forward}`TauCeti.hochschildBimoduleNormalizedCochainComplexι`: its inclusion into the Hochschild
+  cochain complex, a monomorphism.
 
 ## Main results
 
-* `TauCeti.hochschildBimoduleCoboundary_mem_hochschildBimoduleNormalizedCochains`: the coboundary
-  of a normalized cochain is normalized.
-* `TauCeti.hochschildBimoduleNormalizedCochains_zero`: every `0`-cochain is normalized.
-* `TauCeti.hochschildBimoduleNormalizedCochains_succ_eq_iInf_ker`: in positive degree the
+* {forward}`TauCeti.hochschildBimoduleCoboundary_mem_hochschildBimoduleNormalizedCochains`: the
+  coboundary of a normalized cochain is normalized.
+* {forward}`TauCeti.hochschildBimoduleNormalizedCochains_zero`: every $`0`-cochain is normalized.
+* {forward}`TauCeti.hochschildBimoduleNormalizedCochains_succ_eq_iInf_ker`: in positive degree the
   normalized cochains are the intersection of the kernels of the codegeneracies
-  `TauCeti.hochschildBimoduleCodegeneracy`.
-* `TauCeti.hochschildBimoduleCocycles_one_le_hochschildBimoduleNormalizedCochains`: every
-  `1`-cocycle is normalized.
-* `TauCeti.apply_one_left_eq_op_smul_of_mem_hochschildBimoduleCocycles_two`,
-  `TauCeti.apply_one_right_eq_smul_of_mem_hochschildBimoduleCocycles_two`: a `2`-cocycle satisfies
-  `ψ(1, b) = ψ(1, 1) b` and `ψ(a, 1) = a ψ(1, 1)`.
-* `TauCeti.exists_sub_hochschildBimoduleCoboundary_mem_hochschildBimoduleNormalizedCochains_two`:
-  every `2`-cocycle is cohomologous to a normalized one.
-* `TauCeti.mem_hochschildBimoduleNormalizedCochains_one_of_hochschildBimoduleCoboundary_mem`: a
-  `1`-cochain with normalized coboundary is normalized.
-* `hochschildBimoduleCohomology.exists_mem_hochschildBimoduleNormalizedCochains_mk_two_eq`: every
-  class in `HH²(A, M)` is the class of a normalized cocycle.
-* `hochschildBimoduleCohomology.mk_two_eq_mk_iff_of_mem_hochschildBimoduleNormalizedCochains`: two
-  normalized cocycles have the same class in `HH²(A, M)` exactly when they differ by the coboundary
-  of a normalized cochain.
-* `TauCeti.quasiIsoAt_hochschildBimoduleNormalizedCochainComplexι`: the inclusion of the
-  normalized cochains is a quasi-isomorphism in degrees `0`, `1` and `2`.
+  {name}`TauCeti.hochschildBimoduleCodegeneracy`.
+* {forward}`TauCeti.hochschildBimoduleCocycles_one_le_hochschildBimoduleNormalizedCochains`: every
+  $`1`-cocycle is normalized.
+* {forward}`TauCeti.apply_one_left_eq_op_smul_of_mem_hochschildBimoduleCocycles_two`,
+  {forward}`TauCeti.apply_one_right_eq_smul_of_mem_hochschildBimoduleCocycles_two`: a $`2`-cocycle
+  satisfies $`\psi(1, b) = \psi(1, 1) b` and $`\psi(a, 1) = a \psi(1, 1)`.
+* {forward}`TauCeti.exists_sub_hochschildBimoduleCoboundary_mem_hochschildBimoduleNormalizedCochains_two`:
+  every $`2`-cocycle is cohomologous to a normalized one.
+* {forward}`TauCeti.mem_hochschildBimoduleNormalizedCochains_one_of_hochschildBimoduleCoboundary_mem`:
+  a $`1`-cochain with normalized coboundary is normalized.
+* {forward (full := TauCeti.hochschildBimoduleCohomology.exists_mem_hochschildBimoduleNormalizedCochains_mk_two_eq)}`hochschildBimoduleCohomology.exists_mem_hochschildBimoduleNormalizedCochains_mk_two_eq`:
+  every class in $`HH^2(A, M)` is the class of a normalized cocycle.
+* {forward (full := TauCeti.hochschildBimoduleCohomology.mk_two_eq_mk_iff_of_mem_hochschildBimoduleNormalizedCochains)}`hochschildBimoduleCohomology.mk_two_eq_mk_iff_of_mem_hochschildBimoduleNormalizedCochains`:
+  two normalized cocycles have the same class in $`HH^2(A, M)` exactly when they differ by the
+  coboundary of a normalized cochain.
+* {forward}`TauCeti.quasiIsoAt_hochschildBimoduleNormalizedCochainComplexι`: the inclusion of the
+  normalized cochains is a quasi-isomorphism in degrees $`0`, $`1` and $`2`.
 
 ## References
 
-* J.-L. Loday, *Cyclic Homology*, §1.5.
+* J.-L. Loday, _Cyclic Homology_, §1.5.
 -/
 
 public section
@@ -90,8 +95,8 @@ section Cochains
 variable (R A M : Type*) [CommSemiring R] [Semiring A] [Module R A] [AddCommMonoid M]
   [Module R M]
 
-/-- The **normalized** Hochschild `n`-cochains with coefficients in the bimodule `M`: the
-cochains `ψ : Aⁿ → M` that vanish whenever one of their arguments is `1`. -/
+/-- The *normalized* Hochschild {lean}`n`-cochains with coefficients in the bimodule {lean}`M`: the
+cochains $`\psi : A^n \to M` that vanish whenever one of their arguments is $`1`. -/
 def hochschildBimoduleNormalizedCochains (n : ℕ) : Submodule R ((Fin n → A) →ₘₗ[R] M) where
   carrier := {ψ | ∀ (a : Fin n → A) (i : Fin n), a i = 1 → ψ a = 0}
   add_mem' hψ hφ a i hi := by simp [hψ a i hi, hφ a i hi]
@@ -107,7 +112,7 @@ theorem mem_hochschildBimoduleNormalizedCochains {n : ℕ} {ψ : (Fin n → A) �
   Iff.rfl
 
 variable (R A M) in
-/-- **Every `0`-cochain is normalized**: a `0`-cochain has no arguments. -/
+/-- *Every $`0`-cochain is normalized*: a $`0`-cochain has no arguments. -/
 @[simp]
 theorem hochschildBimoduleNormalizedCochains_zero :
     hochschildBimoduleNormalizedCochains R A M 0 = ⊤ :=
@@ -115,7 +120,7 @@ theorem hochschildBimoduleNormalizedCochains_zero :
 
 variable (R A M) in
 /-- The normalized cochains of positive degree are the intersection of the kernels of the
-codegeneracies: a cochain vanishes whenever one of its arguments is `1` exactly when inserting the
+codegeneracies: a cochain vanishes whenever one of its arguments is $`1` exactly when inserting the
 unit at any position gives the zero cochain. -/
 theorem hochschildBimoduleNormalizedCochains_succ_eq_iInf_ker (n : ℕ) :
     hochschildBimoduleNormalizedCochains R A M (n + 1) =
@@ -138,7 +143,7 @@ variable {R A M : Type*} [CommSemiring R] [Semiring A] [Algebra R A] [AddCommGro
   [Module R M] [Module A M] [Module Aᵐᵒᵖ M] [IsScalarTower R A M] [IsScalarTower R Aᵐᵒᵖ M]
 
 omit [Module A M] [Module Aᵐᵒᵖ M] [IsScalarTower R A M] [IsScalarTower R Aᵐᵒᵖ M] in
-/-- **A normalized cochain vanishes when one of its arguments is a scalar.** -/
+/-- *A normalized cochain vanishes when one of its arguments is a scalar.* -/
 theorem apply_eq_zero_of_mem_hochschildBimoduleNormalizedCochains_of_eq_algebraMap {n : ℕ}
     {ψ : (Fin n → A) →ₘₗ[R] M} (hψ : ψ ∈ hochschildBimoduleNormalizedCochains R A M n)
     (a : Fin n → A) (i : Fin n) (r : R) (hi : a i = algebraMap R A r) : ψ a = 0 := by
@@ -146,8 +151,8 @@ theorem apply_eq_zero_of_mem_hochschildBimoduleNormalizedCochains_of_eq_algebraM
     rw [eq_comm, Function.update_eq_self_iff, hi, Algebra.algebraMap_eq_smul_one]
   rw [ha, MultilinearMap.map_update_smul, hψ _ i (Function.update_self i 1 a), smul_zero]
 
-/-- On a tuple with `aⱼ = 1`, a coface of a normalized cochain other than `∂ⱼ` and `∂ⱼ₊₁`
-vanishes: it evaluates the cochain on a tuple that still contains `1`. -/
+/-- On a tuple with $`a_j = 1`, a coface of a normalized cochain other than $`\partial_j` and
+$`\partial_{j+1}` vanishes: it evaluates the cochain on a tuple that still contains $`1`. -/
 private theorem hochschildBimoduleCoface_apply_eq_zero {n : ℕ} {ψ : (Fin n → A) →ₘₗ[R] M}
     (hψ : ψ ∈ hochschildBimoduleNormalizedCochains R A M n) {a : Fin (n + 1) → A}
     {j : Fin (n + 1)} (hj : a j = 1) (i : Fin (n + 2)) (hi₁ : i ≠ j.castSucc)
@@ -178,7 +183,7 @@ private theorem hochschildBimoduleCoface_apply_eq_zero {n : ℕ} {ψ : (Fin n �
         simp only [Fin.val_succ]
         omega
 
-/-- **The coboundary of a normalized cochain is normalized.** -/
+/-- *The coboundary of a normalized cochain is normalized.* -/
 theorem hochschildBimoduleCoboundary_mem_hochschildBimoduleNormalizedCochains {n : ℕ}
     {ψ : (Fin n → A) →ₘₗ[R] M} (hψ : ψ ∈ hochschildBimoduleNormalizedCochains R A M n) :
     hochschildBimoduleCoboundary R A M n ψ ∈
@@ -216,8 +221,8 @@ theorem coe_hochschildBimoduleNormalizedCoboundary (n : ℕ)
 
 variable [SMulCommClass A Aᵐᵒᵖ M]
 
-/-- The **normalized Hochschild cochain complex** with coefficients in the bimodule `M`: in degree
-`n` the normalized `n`-cochains, with the Hochschild coboundary as differential. -/
+/-- The *normalized Hochschild cochain complex* with coefficients in the bimodule {lean}`M`: in
+degree $`n` the normalized $`n`-cochains, with the Hochschild coboundary as differential. -/
 def hochschildBimoduleNormalizedCochainComplex : CochainComplex (ModuleCat R) ℕ :=
   CochainComplex.of (fun n ↦ ModuleCat.of R (hochschildBimoduleNormalizedCochains R A M n))
     (fun n ↦ ModuleCat.ofHom (hochschildBimoduleNormalizedCoboundary R A M n))
@@ -227,8 +232,8 @@ def hochschildBimoduleNormalizedCochainComplex : CochainComplex (ModuleCat R) �
         hochschildBimoduleCoboundary_hochschildBimoduleCoboundary, ModuleCat.hom_zero,
         LinearMap.zero_apply, ZeroMemClass.coe_zero]
 
-/-- The degree-`n` term of the normalized Hochschild cochain complex is the module of normalized
-`n`-cochains. -/
+/-- The degree-{lean}`n` term of the normalized Hochschild cochain complex is the module of
+normalized {lean}`n`-cochains. -/
 def hochschildBimoduleNormalizedCochainComplexXIso (n : ℕ) :
     (hochschildBimoduleNormalizedCochainComplex R A M).X n ≅
       ModuleCat.of R (hochschildBimoduleNormalizedCochains R A M n) :=
@@ -243,8 +248,9 @@ theorem hochschildBimoduleNormalizedCochainComplex_X_ext_iff {n : ℕ}
       (hochschildBimoduleNormalizedCochainComplexXIso R A M n).hom y :=
   (hochschildBimoduleNormalizedCochainComplexXIso R A M n).toLinearEquiv.injective.eq_iff.symm
 
-/-- Under the identifications `hochschildBimoduleNormalizedCochainComplexXIso`, the differential of
-the normalized Hochschild cochain complex is the restricted Hochschild coboundary. -/
+/-- Under the identifications {name}`hochschildBimoduleNormalizedCochainComplexXIso`, the
+differential of the normalized Hochschild cochain complex is the restricted Hochschild coboundary.
+-/
 @[reassoc, elementwise]
 theorem hochschildBimoduleNormalizedCochainComplex_d (n : ℕ) :
     (hochschildBimoduleNormalizedCochainComplex R A M).d n (n + 1) ≫
@@ -282,9 +288,9 @@ def hochschildBimoduleNormalizedCochainComplexι :
     simp only [ModuleCat.hom_comp, ModuleCat.hom_ofHom, LinearMap.comp_apply,
       Submodule.subtype_apply, coe_hochschildBimoduleNormalizedCoboundary]
 
-/-- Under the identifications `hochschildBimoduleNormalizedCochainComplexXIso` and
-`hochschildBimoduleCochainComplexXIso`, the inclusion of normalized cochains is the inclusion of
-the submodule of normalized cochains. -/
+/-- Under the identifications {name}`hochschildBimoduleNormalizedCochainComplexXIso` and
+{name}`hochschildBimoduleCochainComplexXIso`, the inclusion of normalized cochains is the inclusion
+of the submodule of normalized cochains. -/
 @[reassoc, elementwise]
 theorem hochschildBimoduleNormalizedCochainComplexι_f (n : ℕ) :
     (hochschildBimoduleNormalizedCochainComplexι R A M).f n ≫
@@ -311,14 +317,14 @@ variable {R A M : Type*} [CommSemiring R] [Semiring A] [Algebra R A] [AddCommGro
   [Module R M] [Module A M] [Module Aᵐᵒᵖ M] [IsScalarTower R A M] [IsScalarTower R Aᵐᵒᵖ M]
 
 omit [Module A M] [Module Aᵐᵒᵖ M] [IsScalarTower R A M] [IsScalarTower R Aᵐᵒᵖ M] in
-/-- A `1`-cochain is normalized exactly when it vanishes at `1`. -/
+/-- A $`1`-cochain is normalized exactly when it vanishes at $`1`. -/
 theorem mem_hochschildBimoduleNormalizedCochains_one_iff (ψ : (Fin 1 → A) →ₘₗ[R] M) :
     ψ ∈ hochschildBimoduleNormalizedCochains R A M 1 ↔ ψ (fun _ ↦ 1) = 0 := by
   refine ⟨fun hψ ↦ hψ _ 0 rfl, fun hψ a i hi ↦ ?_⟩
   rwa [show a = fun _ ↦ 1 from funext fun k ↦ by rw [Subsingleton.elim k i, hi]]
 
 variable (R A M) in
-/-- **Every `1`-cocycle is normalized**: a derivation `D` satisfies `D 1 = D 1 + D 1`. -/
+/-- *Every $`1`-cocycle is normalized*: a derivation $`D` satisfies $`D(1) = D(1) + D(1)`. -/
 theorem hochschildBimoduleCocycles_one_le_hochschildBimoduleNormalizedCochains :
     hochschildBimoduleCocycles R A M 1 ≤ hochschildBimoduleNormalizedCochains R A M 1 := by
   intro ψ hψ
@@ -327,7 +333,8 @@ theorem hochschildBimoduleCocycles_one_le_hochschildBimoduleNormalizedCochains :
   simp only [mul_one, one_smul, op_one, left_eq_add] at h
   exact (mem_hochschildBimoduleNormalizedCochains_one_iff ψ).2 h
 
-/-- **A `1`-cochain with normalized coboundary is normalized**: `(δφ)(1, 1) = φ 1`. -/
+/-- *A $`1`-cochain with normalized coboundary is normalized*:
+$`(\delta \varphi)(1, 1) = \varphi(1)`. -/
 theorem mem_hochschildBimoduleNormalizedCochains_one_of_hochschildBimoduleCoboundary_mem
     {φ : (Fin 1 → A) →ₘₗ[R] M}
     (h : hochschildBimoduleCoboundary R A M 1 φ ∈ hochschildBimoduleNormalizedCochains R A M 2) :
@@ -339,16 +346,16 @@ theorem mem_hochschildBimoduleNormalizedCochains_one_of_hochschildBimoduleCoboun
   rw [mem_hochschildBimoduleNormalizedCochains_one_iff]
   simpa using h₁
 
-/-- **The left unit identity of a `2`-cocycle**: the cocycle identity at `(1, 1, b)` gives
-`ψ(1, b) = ψ(1, 1) b`. -/
+/-- *The left unit identity of a $`2`-cocycle*: the cocycle identity at $`(1, 1, b)` gives
+$`\psi(1, b) = \psi(1, 1) b`. -/
 theorem apply_one_left_eq_op_smul_of_mem_hochschildBimoduleCocycles_two
     {ψ : (Fin 2 → A) →ₘₗ[R] M} (hψ : ψ ∈ hochschildBimoduleCocycles R A M 2) (b : A) :
     ψ ![1, b] = op b • ψ ![1, 1] := by
   have h := (mem_hochschildBimoduleCocycles_two_iff ψ).1 hψ 1 1 b
   rwa [one_smul, mul_one, one_mul, sub_add_cancel, sub_eq_zero] at h
 
-/-- **The right unit identity of a `2`-cocycle**: the cocycle identity at `(a, 1, 1)` gives
-`ψ(a, 1) = a ψ(1, 1)`. -/
+/-- *The right unit identity of a $`2`-cocycle*: the cocycle identity at $`(a, 1, 1)` gives
+$`\psi(a, 1) = a \psi(1, 1)`. -/
 theorem apply_one_right_eq_smul_of_mem_hochschildBimoduleCocycles_two
     {ψ : (Fin 2 → A) →ₘₗ[R] M} (hψ : ψ ∈ hochschildBimoduleCocycles R A M 2) (a : A) :
     ψ ![a, 1] = a • ψ ![1, 1] := by
@@ -356,8 +363,8 @@ theorem apply_one_right_eq_smul_of_mem_hochschildBimoduleCocycles_two
   rw [op_one, one_smul, mul_one, mul_one, sub_add_cancel, sub_eq_zero] at h
   exact h.symm
 
-/-- **Every `2`-cocycle is cohomologous to a normalized one**: for a `2`-cocycle `ψ`, the cocycle
-`ψ - δφ` is normalized, where `φ a = a ψ(1, 1)`. -/
+/-- *Every $`2`-cocycle is cohomologous to a normalized one*: for a $`2`-cocycle {lean}`ψ`, the
+cocycle $`\psi - \delta \varphi` is normalized, where $`\varphi a = a \psi(1, 1)`. -/
 theorem exists_sub_hochschildBimoduleCoboundary_mem_hochschildBimoduleNormalizedCochains_two
     {ψ : (Fin 2 → A) →ₘₗ[R] M} (hψ : ψ ∈ hochschildBimoduleCocycles R A M 2) :
     ∃ φ : (Fin 1 → A) →ₘₗ[R] M,
@@ -385,7 +392,7 @@ variable {R A M : Type*} [CommRing R] [Semiring A] [Algebra R A] [AddCommGroup M
   [Module R M] [Module A M] [Module Aᵐᵒᵖ M] [IsScalarTower R A M] [IsScalarTower R Aᵐᵒᵖ M]
   [SMulCommClass A Aᵐᵒᵖ M]
 
-/-- **Every class in `HH²(A, M)` is the class of a normalized cocycle.** -/
+/-- *Every class in $`HH^2(A, M)` is the class of a normalized cocycle.* -/
 theorem exists_mem_hochschildBimoduleNormalizedCochains_mk_two_eq
     (x : hochschildBimoduleCohomology R A M 2) :
     ∃ ψ : hochschildBimoduleCocycles R A M 2,
@@ -403,8 +410,8 @@ theorem exists_mem_hochschildBimoduleNormalizedCochains_mk_two_eq
     -hochschildBimoduleCoboundary R A M 1 φ by abel]
   exact neg_mem (mem_hochschildBimoduleCoboundaries_succ_iff.2 ⟨φ, rfl⟩)
 
-/-- **Two normalized `2`-cocycles have the same class in `HH²(A, M)` exactly when they differ by
-the coboundary of a normalized `1`-cochain.** -/
+/-- *Two normalized $`2`-cocycles have the same class in $`HH^2(A, M)` exactly when they differ by
+the coboundary of a normalized $`1`-cochain.* -/
 theorem mk_two_eq_mk_iff_of_mem_hochschildBimoduleNormalizedCochains
     (ψ φ : hochschildBimoduleCocycles R A M 2)
     (hψ : (ψ : (Fin 2 → A) →ₘₗ[R] M) ∈ hochschildBimoduleNormalizedCochains R A M 2)
@@ -428,8 +435,8 @@ variable {R A M : Type*} [CommRing R] [Semiring A] [Algebra R A] [AddCommGroup M
   [Module R M] [Module A M] [Module Aᵐᵒᵖ M] [IsScalarTower R A M] [IsScalarTower R Aᵐᵒᵖ M]
   [SMulCommClass A Aᵐᵒᵖ M]
 
-/-- The degree-zero case of `quasiIsoAt_hochschildBimoduleNormalizedCochainComplexι`: every
-`0`-cochain is normalized, and there are no `0`-coboundaries. -/
+/-- The degree-zero case of {forward}`quasiIsoAt_hochschildBimoduleNormalizedCochainComplexι`: every
+$`0`-cochain is normalized, and there are no $`0`-coboundaries. -/
 private theorem quasiIsoAt_hochschildBimoduleNormalizedCochainComplexι_zero :
     QuasiIsoAt (hochschildBimoduleNormalizedCochainComplexι R A M) 0 := by
   rw [HomologicalComplex.moduleCat_quasiIsoAt_iff _ CochainComplex.prev_nat_zero
@@ -447,9 +454,9 @@ private theorem quasiIsoAt_hochschildBimoduleNormalizedCochainComplexι_zero :
       hochschildBimoduleNormalizedCochainComplexι_f_apply] at h
     simpa using Subtype.ext h
 
-/-- **The normalized inclusion is a quasi-isomorphism in degrees `0`, `1` and `2`**, so it induces
-isomorphisms on `HH⁰`, `HH¹` and `HH²`. Every cocycle of degree at most two is cohomologous to a
-normalized one, and a normalized cocycle of degree at most two that is a coboundary is the
+/-- *The normalized inclusion is a quasi-isomorphism in degrees $`0`, $`1` and $`2`*, so it induces
+isomorphisms on $`HH^0`, $`HH^1` and $`HH^2`. Every cocycle of degree at most two is cohomologous to
+a normalized one, and a normalized cocycle of degree at most two that is a coboundary is the
 coboundary of a normalized cochain. -/
 theorem quasiIsoAt_hochschildBimoduleNormalizedCochainComplexι (n : ℕ) (hn : n ≤ 2) :
     QuasiIsoAt (hochschildBimoduleNormalizedCochainComplexι R A M) n := by

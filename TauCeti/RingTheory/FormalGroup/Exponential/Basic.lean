@@ -19,9 +19,10 @@ ordinary derivative. Iterating this identity expresses the exponential's factori
 coefficients as integral coefficients. This supplies the denominator estimate needed to
 evaluate formal exponentials over p-adic fields.
 
-The iterated-derivation argument follows `PowerSeries.constantCoeff_iterate_mahlerDerivation`,
-with the invariant derivation in place of the multiplicative group's Mahler derivation. Both
-use the weighted chain rule and coefficient-extraction lemmas in
+The iterated-derivation argument follows
+{name (scope := "TauCeti.RingTheory.PowerSeries.MahlerDerivation")}`PowerSeries.constantCoeff_iterate_mahlerDerivation`,
+with the invariant derivation in place of the multiplicative group's Mahler derivation. Both use the
+weighted chain rule and coefficient-extraction lemmas in
 {module}`TauCeti.RingTheory.PowerSeries.Derivative`.
 
 ## References

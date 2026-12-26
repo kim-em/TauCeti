@@ -13,6 +13,9 @@ import Mathlib.Algebra.CharP.Lemmas
 import TauCeti.RingTheory.MvPowerSeries.Equiv
 public import TauCeti.RingTheory.PowerSeries.Substitution
 import TauCeti.RingTheory.PowerSeries.Subst.Inv
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Homomorphisms and isomorphisms of formal group laws
@@ -22,38 +25,40 @@ another. Composition is substitution. An isomorphism carries a specified inverse
 it is strict when its linear coefficient is one. These maps act on the native power-series
 points, including points with nilpotent, not necessarily zero, constant coefficient.
 
-The homomorphism defect `f(F(X, Y)) - G(f(X), f(Y))` (`FormalGroup.homDefect`) of a power series
-`f` measures how far `f` is from a homomorphism: it vanishes exactly for homomorphisms
-(`TauCeti.FormalGroupHom.homDefect_toPowerSeries`, `TauCeti.FormalGroupHom.ofHomDefectEqZero`).
-At substitutable `x, y` the defect is `f(F(x, y)) - G(f(x), f(y))` (`FormalGroup.subst_homDefect`);
-in particular it is `f(F(X, Y)) - G(f(X), f(Y))` (`FormalGroup.homDefect_eq_sub_subst_pair`).
-The defect of `X` is the difference `F - G` (`FormalGroup.homDefect_X`), which vanishes below
-degree `2` (`FormalGroup.two_le_order_homDefect_X`).
-Towards the additive formal group law the defect is linear in `f`
-(`FormalGroup.homDefect_𝔾ₐ_add`, `FormalGroup.homDefect_𝔾ₐ_sub`,
-`FormalGroup.homDefect_𝔾ₐ_smul`), has constant coefficient `-f(0)`
-(`FormalGroup.constantCoeff_homDefect_𝔾ₐ`), is the additivity defect
-`f(F(x, y)) - f(x) - f(y)` at any substitutable `x, y` (`FormalGroup.subst_homDefect_𝔾ₐ`), and
-vanishes to the order of `f` (`FormalGroup.le_order_homDefect_𝔾ₐ`). If `p` is a prime with
-`p = 0` in `R`, the defect of `f ^ (p ^ m)` is the `p ^ m`-th power of the defect of `f`
-(`FormalGroup.homDefect_𝔾ₐ_pow_prime_pow`).
-Towards an arbitrary formal group law, the defects of two series with zero constant term that
-agree below degree `n` agree below degree `n` (`FormalGroup.le_order_homDefect_sub`), and
-replacing `f` by `f + c Xⁿ` changes the defect in degree `n` by `c ((X + Y)ⁿ - Xⁿ - Yⁿ)`
-(`FormalGroup.homogeneousComponent_homDefect_add_sub`).
+The homomorphism defect $`f(F(X, Y)) - G(f(X), f(Y))` ({forward}`FormalGroup.homDefect`) of a power
+series $`f` measures how far $`f` is from a homomorphism: it vanishes exactly for homomorphisms
+({forward}`TauCeti.FormalGroupHom.homDefect_toPowerSeries`,
+{forward}`TauCeti.FormalGroupHom.ofHomDefectEqZero`). At substitutable $`x, y` the defect is
+$`f(F(x, y)) - G(f(x), f(y))` ({forward}`FormalGroup.subst_homDefect`); in particular it is
+$`f(F(X, Y)) - G(f(X), f(Y))` ({forward}`FormalGroup.homDefect_eq_sub_subst_pair`). The defect of
+$`X` is the difference $`F - G` ({forward}`FormalGroup.homDefect_X`), which vanishes below degree
+$`2` ({forward}`FormalGroup.two_le_order_homDefect_X`). Towards the additive formal group law the
+defect is linear in $`f` ({forward}`FormalGroup.homDefect_𝔾ₐ_add`,
+{forward}`FormalGroup.homDefect_𝔾ₐ_sub`, {forward}`FormalGroup.homDefect_𝔾ₐ_smul`), has constant
+coefficient $`-f(0)` ({forward}`FormalGroup.constantCoeff_homDefect_𝔾ₐ`), is the additivity defect
+$`f(F(x, y)) - f(x) - f(y)` at any substitutable $`x, y`
+({forward}`FormalGroup.subst_homDefect_𝔾ₐ`), and vanishes to the order of $`f`
+({forward}`FormalGroup.le_order_homDefect_𝔾ₐ`). If $`p` is a prime with $`p = 0` in $`R`, the defect
+of $`f^{p^m}` is the $`p^m`-th power of the defect of $`f`
+({forward}`FormalGroup.homDefect_𝔾ₐ_pow_prime_pow`). Towards an arbitrary formal group law, the
+defects of two series with zero constant term that agree below degree $`n` agree below degree $`n`
+({forward}`FormalGroup.le_order_homDefect_sub`), and replacing $`f` by $`f + c X^n` changes the
+defect in degree $`n` by $`c ((X + Y)^n - X^n - Y^n)`
+({forward}`FormalGroup.homogeneousComponent_homDefect_add_sub`).
 
-Base change along a ring homomorphism `φ : R →+* S` applies `φ` to the coefficients of the
-series, commuting with `FormalGroup.homDefect` (`FormalGroup.map_homDefect`):
-`TauCeti.FormalGroupHom.map` and `TauCeti.FormalGroupIso.map` carry homomorphisms and
-isomorphisms between `F` and `G` to ones between `F.map φ` and `G.map φ`, compatibly with
-identities, composition, inverses and strictness. Base change along the identity ring
-homomorphism does nothing, and successive base changes agree with base change along the composite.
-`TauCeti.FormalGroupIso.ofEq` identifies equal endpoint laws by the identity coordinate.
+Base change along a ring homomorphism $`\varphi : R \to S` applies $`\varphi` to the coefficients of
+the series, commuting with {forward}`FormalGroup.homDefect` ({forward}`FormalGroup.map_homDefect`):
+{forward}`TauCeti.FormalGroupHom.map` and {forward}`TauCeti.FormalGroupIso.map` carry homomorphisms
+and isomorphisms between $`F` and $`G` to ones between the base change of $`F` along $`\varphi` and
+the base change of $`G` along $`\varphi`, compatibly with identities, composition, inverses and
+strictness. Base change along the identity ring homomorphism does nothing, and successive base
+changes agree with base change along the composite. {forward}`TauCeti.FormalGroupIso.ofEq`
+identifies equal endpoint laws by the identity coordinate.
 
-The bundles `TauCeti.FormalGroupHom`, `TauCeti.FormalGroupIso`, and
-`TauCeti.FormalGroupIso.IsStrict` are adapted from Wenrong Zou's Mathlib PR #38213
+The bundles {forward}`TauCeti.FormalGroupHom`, {forward}`TauCeti.FormalGroupIso`, and
+{forward}`TauCeti.FormalGroupIso.IsStrict` are adapted from Wenrong Zou's Mathlib PR #38213
 (https://github.com/leanprover-community/mathlib4/pull/38213). The action on points here uses
-Mathlib's native `FormalGroup.Point` carrier and formal substitution, not evaluation in an
+Mathlib's native {name}`FormalGroup.Point` carrier and formal substitution, not evaluation in an
 arbitrary topological algebra.
 -/
 
@@ -65,10 +70,10 @@ namespace FormalGroup
 
 variable {R : Type*} [CommRing R] (F G : FormalGroup R)
 
-/-- The **homomorphism defect** `f(F(X, Y)) - G(f(X), f(Y))` of a power series `f` with respect to
-formal group laws `F` and `G`. It vanishes exactly when `f` satisfies the homomorphism equation
-(`FormalGroup.homDefect_eq_zero_iff`), and its order measures to which degree `f` is a
-homomorphism from `F` to `G`. -/
+/-- The *homomorphism defect* $`f(F(X, Y)) - G(f(X), f(Y))` of a power series {lean}`f` with respect
+to formal group laws {lean}`F` and {lean}`G`. It vanishes exactly when {lean}`f` satisfies the
+homomorphism equation ({forward}`FormalGroup.homDefect_eq_zero_iff`), and its order measures to
+which degree {lean}`f` is a homomorphism from {lean}`F` to {lean}`G`. -/
 noncomputable def homDefect (f : PowerSeries R) : MvPowerSeries (Fin 2) R :=
   PowerSeries.subst F.toPowerSeries f - subst (fun i ↦ f.toMvPowerSeries i) G.toPowerSeries
 
@@ -78,13 +83,13 @@ theorem homDefect_def (f : PowerSeries R) :
       PowerSeries.subst F.toPowerSeries f - subst (fun i ↦ f.toMvPowerSeries i) G.toPowerSeries :=
   (rfl)
 
-/-- The homomorphism defect vanishes exactly when `f` satisfies the homomorphism equation. -/
+/-- The homomorphism defect vanishes exactly when {lean}`f` satisfies the homomorphism equation. -/
 theorem homDefect_eq_zero_iff {f : PowerSeries R} :
     F.homDefect G f = 0 ↔
       PowerSeries.subst F.toPowerSeries f = subst (fun i ↦ f.toMvPowerSeries i) G.toPowerSeries :=
   sub_eq_zero
 
-/-- The homomorphism defect at substitutable `x, y` is `g(F(x, y)) - G(g(x), g(y))`. -/
+/-- The homomorphism defect at substitutable $`x, y` is $`g(F(x, y)) - G(g(x), g(y))`. -/
 theorem subst_homDefect {σ : Type*} {g : PowerSeries R} (hg : PowerSeries.constantCoeff g = 0)
     {x y : MvPowerSeries σ R} (hx : PowerSeries.HasSubst x) (hy : PowerSeries.HasSubst y) :
     (homDefect F G g).subst ![x, y] = PowerSeries.subst (F.toPowerSeries.subst ![x, y]) g -
@@ -98,20 +103,20 @@ theorem subst_homDefect {σ : Type*} {g : PowerSeries R} (hg : PowerSeries.const
   rw [PowerSeries.subst_toMvPowerSeries hxy]
   fin_cases i <;> rfl
 
-/-- The homomorphism defect of `X` is the difference `F - G` of the formal group laws. -/
+/-- The homomorphism defect of {name}`X` is the difference $`F - G` of the formal group laws. -/
 @[simp]
 theorem homDefect_X : F.homDefect G PowerSeries.X = F.toPowerSeries - G.toPowerSeries := by
   simp [homDefect_def, PowerSeries.subst_X (.of_constantCoeff_zero F.zero_constantCoeff),
     PowerSeries.toMvPowerSeries_X, subst_self]
 
-/-- The homomorphism defect of `X`, the difference `F - G`, vanishes below degree `2`. -/
+/-- The homomorphism defect of {name}`X`, the difference $`F - G`, vanishes below degree $`2`. -/
 theorem two_le_order_homDefect_X : ((2 : ℕ) : ℕ∞) ≤ (F.homDefect G PowerSeries.X).order := by
   rw [homDefect_X, ← sub_sub_sub_cancel_right _ _ (X 0 + X 1)]
   exact le_order_sub (two_le_order_sub_X_add_X F.zero_constantCoeff F.lin_coeff_X F.lin_coeff_Y)
     (two_le_order_sub_X_add_X G.zero_constantCoeff G.lin_coeff_X G.lin_coeff_Y)
 
 /-- The homomorphism defect towards the additive formal group law is the additivity defect
-`f(F(X, Y)) - f(X) - f(Y)`. -/
+$`f(F(X, Y)) - f(X) - f(Y)`. -/
 theorem homDefect_𝔾ₐ {f : PowerSeries R} :
     F.homDefect 𝔾ₐ f = PowerSeries.subst F.toPowerSeries f - PowerSeries.subst (X 0) f -
       PowerSeries.subst (X 1) f := by
@@ -145,9 +150,9 @@ theorem homDefect_𝔾ₐ_smul (c : R) (g : PowerSeries R) :
     PowerSeries.subst_smul (PowerSeries.HasSubst.X _),
     PowerSeries.subst_smul (PowerSeries.HasSubst.X _), smul_sub, smul_sub]
 
-/-- The homomorphism defect towards the additive formal group law, at substitutable `x, y`, is the
-additivity defect `g(F(x, y)) - g(x) - g(y)`. Unlike `FormalGroup.subst_homDefect`, this needs no
-hypothesis on the constant coefficient of `g`. -/
+/-- The homomorphism defect towards the additive formal group law, at substitutable $`x, y`, is the
+additivity defect $`g(F(x, y)) - g(x) - g(y)`. Unlike {name}`FormalGroup.subst_homDefect`, this
+needs no hypothesis on the constant coefficient of {lean}`g`. -/
 theorem subst_homDefect_𝔾ₐ {σ : Type*} (g : PowerSeries R) {x y : MvPowerSeries σ R}
     (hx : PowerSeries.HasSubst x) (hy : PowerSeries.HasSubst y) :
     (F.homDefect 𝔾ₐ g).subst ![x, y] = PowerSeries.subst (F.toPowerSeries.subst ![x, y]) g -
@@ -159,8 +164,8 @@ theorem subst_homDefect_𝔾ₐ {σ : Type*} (g : PowerSeries R) {x y : MvPowerS
     subst_powerSeriesSubst hxy (PowerSeries.HasSubst.X 1), subst_X hxy, subst_X hxy,
     Matrix.cons_val_zero, Matrix.cons_val_one, Matrix.cons_val_fin_one]
 
-/-- The constant coefficient of the homomorphism defect `g(F(X, Y)) - g(X) - g(Y)` towards the
-additive formal group law is `-g(0)`. -/
+/-- The constant coefficient of the homomorphism defect $`g(F(X, Y)) - g(X) - g(Y)` towards the
+additive formal group law is $`-g(0)`. -/
 @[simp]
 theorem constantCoeff_homDefect_𝔾ₐ (g : PowerSeries R) :
     constantCoeff (F.homDefect 𝔾ₐ g) = -PowerSeries.constantCoeff g := by
@@ -170,9 +175,9 @@ theorem constantCoeff_homDefect_𝔾ₐ (g : PowerSeries R) :
     PowerSeries.constantCoeff_subst_of_constantCoeff_zero (constantCoeff_X 1)]
   simp
 
-/-- **Frobenius on homomorphism defects.** If `p` is a prime with `p = 0` in `R`, the homomorphism
-defect of `g ^ (p ^ m)` towards the additive formal group law is the `p ^ m`-th power of that of
-`g`, since `x ↦ x ^ (p ^ m)` is additive. -/
+/-- *Frobenius on homomorphism defects.* If {lean}`p` is a prime with $`p = 0` in {lean}`R`, the
+homomorphism defect of $`g^{p^m}` towards the additive formal group law is the $`p^m`-th power of
+that of {lean}`g`, since $`x \mapsto x^{p^m}` is additive. -/
 theorem homDefect_𝔾ₐ_pow_prime_pow {p : ℕ} (hp : p.Prime) (hpR : (p : R) = 0)
     (g : PowerSeries R) (m : ℕ) : F.homDefect 𝔾ₐ (g ^ p ^ m) = F.homDefect 𝔾ₐ g ^ p ^ m := by
   have hF := PowerSeries.HasSubst.of_constantCoeff_zero F.zero_constantCoeff
@@ -195,8 +200,8 @@ theorem homDefect_𝔾ₐ_pow_prime_pow {p : ℕ} (hp : p.Prime) (hpR : (p : R) 
   rw [ha]
   ring
 
-/-- The homomorphism defect of `g` towards the additive formal group law vanishes to the order
-of `g`. -/
+/-- The homomorphism defect of {lean}`g` towards the additive formal group law vanishes to the order
+of {lean}`g`. -/
 theorem le_order_homDefect_𝔾ₐ {g : PowerSeries R} {n : ℕ} (hg : n ≤ g.order) :
     (n : ℕ∞) ≤ (F.homDefect 𝔾ₐ g).order := by
   have h {x : MvPowerSeries (Fin 2) R} (hx : constantCoeff x = 0) :
@@ -208,7 +213,7 @@ theorem le_order_homDefect_𝔾ₐ {g : PowerSeries R} {n : ℕ} (hg : n ≤ g.o
 
 section HomDefect
 
-/-- The homomorphism defect of `f`, with `G` evaluated at the pair `(f(X), f(Y))`. -/
+/-- The homomorphism defect of {lean}`f`, with {lean}`G` evaluated at the pair $`(f(X), f(Y))`. -/
 theorem homDefect_eq_sub_subst_pair (f : PowerSeries R) :
     F.homDefect G f = PowerSeries.subst F.toPowerSeries f -
       G.toPowerSeries.subst ![PowerSeries.subst (X 0 : MvPowerSeries (Fin 2) R) f,
@@ -231,8 +236,8 @@ theorem homDefect_zero : F.homDefect G 0 = 0 := by
     MvPowerSeries.subst_zero_of_constantCoeff_zero G.zero_constantCoeff, sub_zero]
 
 variable (G) in
-/-- The coefficients of `G(x, z) - G(y, w)` in degrees at most `n` are those of
-`(x - y) + (z - w)`, when `x - y` and `z - w` have order at least `n`. -/
+/-- The coefficients of $`G(x, z) - G(y, w)` in degrees at most {lean}`n` are those of
+$`(x - y) + (z - w)`, when $`x - y` and $`z - w` have order at least {lean}`n`. -/
 theorem coeff_subst_sub_subst_of_degree_le {τ : Type*} {x y z w : MvPowerSeries τ R}
     (hx : constantCoeff x = 0) (hy : constantCoeff y = 0) (hz : constantCoeff z = 0)
     (hw : constantCoeff w = 0) {n : ℕ} (hxy : (n : ℕ∞) ≤ (x - y).order)
@@ -247,8 +252,8 @@ theorem coeff_subst_sub_subst_of_degree_le {τ : Type*} {x y z w : MvPowerSeries
   rfl
 
 variable (G) in
-/-- The degree-`n` part of `G(x, z) - G(y, w)` is that of `(x - y) + (z - w)`, when `x - y` and
-`z - w` have order at least `n`. -/
+/-- The degree-{lean}`n` part of $`G(x, z) - G(y, w)` is that of $`(x - y) + (z - w)`, when $`x - y`
+and $`z - w` have order at least {lean}`n`. -/
 theorem homogeneousComponent_subst_sub_subst {τ : Type*} {x y z w : MvPowerSeries τ R}
     (hx : constantCoeff x = 0) (hy : constantCoeff y = 0) (hz : constantCoeff z = 0)
     (hw : constantCoeff w = 0) {n : ℕ} (hxy : (n : ℕ∞) ≤ (x - y).order)
@@ -261,7 +266,8 @@ theorem homogeneousComponent_subst_sub_subst {τ : Type*} {x y z w : MvPowerSeri
   · exact G.coeff_subst_sub_subst_of_degree_le hx hy hz hw hxy hzw he.le
   · rw [_root_.add_zero]
 
-/-- The homomorphism defects of two series agreeing below degree `n` agree below degree `n`. -/
+/-- The homomorphism defects of two series agreeing below degree {lean}`n` agree below degree
+{lean}`n`. -/
 theorem le_order_homDefect_sub {f g : PowerSeries R} (hg : PowerSeries.constantCoeff g = 0)
     {n : ℕ} (hfg : (n : ℕ∞) ≤ (f - g).order) :
     (n : ℕ∞) ≤ (F.homDefect G f - F.homDefect G g).order := by
@@ -297,8 +303,8 @@ theorem le_order_homDefect_sub {f g : PowerSeries R} (hg : PowerSeries.constantC
   rw [h]
   exact le_order_sub (hfg.trans (PowerSeries.le_order_subst_left F.zero_constantCoeff)) hG
 
-/-- The lowest-degree part of the change of the homomorphism defect under `f ↦ f + c Xⁿ` is
-`c ((X + Y)ⁿ - Xⁿ - Yⁿ)`. -/
+/-- The lowest-degree part of the change of the homomorphism defect under $`f \mapsto f + c X^n` is
+$`c ((X + Y)^n - X^n - Y^n)`. -/
 theorem homogeneousComponent_homDefect_add_sub {f : PowerSeries R}
     (hf : PowerSeries.constantCoeff f = 0) {n : ℕ} (hn : n ≠ 0) (c : R) :
     homogeneousComponent n (F.homDefect G (f + c • PowerSeries.X ^ n) - F.homDefect G f) =
@@ -353,8 +359,8 @@ namespace TauCeti
 
 variable {R : Type*} [CommRing R] {F G H K : FormalGroup R}
 
-/-- A homomorphism of formal group laws is a series `f` with zero constant term such that
-`f(F(X,Y)) = G(f(X),f(Y))`. -/
+/-- A homomorphism of formal group laws is a series $`f` with zero constant term such that
+$`f(F(X,Y)) = G(f(X),f(Y))`. -/
 @[ext]
 structure FormalGroupHom (F G : FormalGroup R) where
   /-- The underlying one-variable series. -/
@@ -403,7 +409,7 @@ theorem hom_additive_iff {g : PowerSeries R} :
     PowerSeries.toMvPowerSeries_eq_subst]
 
 /-- A power series that is additive along a formal group law has zero constant coefficient:
-evaluating the additivity equation at the origin gives `g(0) = g(0) + g(0)`. -/
+evaluating the additivity equation at the origin gives $`g(0) = g(0) + g(0)`. -/
 theorem constantCoeff_eq_zero_of_additive {g : PowerSeries R}
     (h : PowerSeries.subst F.toPowerSeries g =
       PowerSeries.subst (X 0) g + PowerSeries.subst (X 1) g) :
@@ -459,7 +465,7 @@ theorem ofInverse_toPowerSeries (f : FormalGroupHom F G) (g : PowerSeries R)
     (hgf : PowerSeries.subst f.toPowerSeries g = PowerSeries.X) :
     (f.ofInverse g hg hfg hgf).toPowerSeries = g := (rfl)
 
-/-- The identity homomorphism has underlying series `X`. -/
+/-- The identity homomorphism has underlying series {name}`X`. -/
 noncomputable def id (F : FormalGroup R) : FormalGroupHom F F where
   toPowerSeries := PowerSeries.X
   zero_constantCoeff := PowerSeries.constantCoeff_X
@@ -537,7 +543,8 @@ noncomputable def applyPoint (f : FormalGroupHom F G) {σ : Type*} (x : F.Point 
 theorem applyPoint_val (f : FormalGroupHom F G) {σ : Type*} (x : F.Point σ) :
     (f.applyPoint x).val = PowerSeries.subst x.val f.toPowerSeries := (rfl)
 
-/-- Applying `f` to the tautological point `X` of `F` gives the series of `f`. -/
+/-- Applying {lean}`f` to the tautological point {name}`X` of {lean}`F` gives the series of
+{lean}`f`. -/
 theorem val_applyPoint_tautologicalPoint (f : FormalGroupHom F G) :
     (f.applyPoint F.tautologicalPoint).val = f.toPowerSeries := by
   rw [applyPoint_val, FormalGroup.val_tautologicalPoint, PowerSeries.X_subst]
@@ -630,14 +637,14 @@ theorem ofSubstEqX_invHom (f : FormalGroupHom F G) (g : FormalGroupHom G F)
     (hgf : PowerSeries.subst f.toPowerSeries g.toPowerSeries = PowerSeries.X) :
     (ofSubstEqX f g hfg hgf).invHom = g := (rfl)
 
-/-- The forward series evaluated at the inverse series is `X`. -/
+/-- The forward series evaluated at the inverse series is {name}`X`. -/
 @[simp]
 theorem subst_invHom_toHom (f : FormalGroupIso F G) :
     PowerSeries.subst f.invHom.toPowerSeries f.toHom.toPowerSeries = PowerSeries.X := by
   have h := congrFun f.left_inv PowerSeries.X
   simpa [PowerSeries.subst_X f.toHom.hasSubst] using h
 
-/-- The inverse series evaluated at the forward series is `X`. -/
+/-- The inverse series evaluated at the forward series is {name}`X`. -/
 @[simp]
 theorem subst_toHom_invHom (f : FormalGroupIso F G) :
     PowerSeries.subst f.toHom.toPowerSeries f.invHom.toPowerSeries = PowerSeries.X := by
@@ -710,13 +717,13 @@ noncomputable def ofEq (h : F = G) : FormalGroupIso F G := h ▸ refl F
 @[simp]
 theorem ofEq_rfl : ofEq (rfl : F = F) = refl F := by rfl
 
-/-- The forward series of the isomorphism induced by equality is `X`. -/
+/-- The forward series of the isomorphism induced by equality is {name}`X`. -/
 @[simp]
 theorem ofEq_toHom_toPowerSeries (h : F = G) : (ofEq h).toHom.toPowerSeries = PowerSeries.X := by
   cases h
   rw [ofEq_rfl, refl_toHom, FormalGroupHom.id_toPowerSeries]
 
-/-- The inverse series of the isomorphism induced by equality is `X`. -/
+/-- The inverse series of the isomorphism induced by equality is {name}`X`. -/
 @[simp]
 theorem ofEq_invHom_toPowerSeries (h : F = G) : (ofEq h).invHom.toPowerSeries = PowerSeries.X := by
   cases h
@@ -802,7 +809,7 @@ theorem trans_assoc (f : FormalGroupIso F G) (g : FormalGroupIso G H)
 instance (F : FormalGroup R) : (refl F).IsStrict where
   coeff_one := by simp
 
-/-- The isomorphism induced by equality is strict because its forward series is `X`. -/
+/-- The isomorphism induced by equality is strict because its forward series is {name}`X`. -/
 instance instIsStrictOfEq (h : F = G) : (ofEq h).IsStrict where
   coeff_one := by simp
 
@@ -879,14 +886,14 @@ theorem toIso_invHom_toPowerSeries (f : FormalGroupHom F G)
 
 end FormalGroupHom
 
-/-! ### Base change -/
+/-! ## Base change -/
 
 section BaseChange
 
 variable {S : Type*} [CommRing S]
 
-/-- Base change along a ring homomorphism `φ` commutes with the homomorphism defect of any series
-with zero constant coefficient. -/
+/-- Base change along a ring homomorphism {lean}`φ` commutes with the homomorphism defect of any
+series with zero constant coefficient. -/
 theorem _root_.FormalGroup.map_homDefect {f : PowerSeries R}
     (hf : PowerSeries.constantCoeff f = 0) (φ : R →+* S) :
     (F.homDefect G f).map φ = (F.map φ).homDefect (G.map φ) (f.map φ) := by
@@ -900,8 +907,9 @@ theorem _root_.FormalGroup.map_homDefect {f : PowerSeries R}
 
 namespace FormalGroupHom
 
-/-- The base change of a formal group homomorphism along a ring homomorphism `φ`: its series is
-obtained by applying `φ` to every coefficient, and it maps `F.map φ` to `G.map φ`. -/
+/-- The base change of a formal group homomorphism along a ring homomorphism {lean}`φ`: its series
+is obtained by applying {lean}`φ` to every coefficient, and it maps {lean}`F.map φ` to
+{lean}`G.map φ`. -/
 noncomputable def map (f : FormalGroupHom F G) (φ : R →+* S) :
     FormalGroupHom (F.map φ) (G.map φ) where
   toPowerSeries := f.toPowerSeries.map φ
@@ -933,13 +941,13 @@ theorem map_comp (g : FormalGroupHom G H) (f : FormalGroupHom F G) (φ : R →+*
   exact PowerSeries.map_subst f.hasSubst g.toPowerSeries
 
 /-- Base change along the identity ring homomorphism does nothing. The formal groups
-`F.map (RingHom.id R)` and `F` are definitionally equal, so no transport is needed. -/
+{lean}`F.map (RingHom.id R)` and {lean}`F` are definitionally equal, so no transport is needed. -/
 @[simp]
 theorem map_ringHomId (f : FormalGroupHom F G) :
     (f.map (RingHom.id R) : FormalGroupHom F G) = f := (rfl)
 
 /-- Successive base changes agree with base change along the composite. The formal groups
-`(F.map φ).map ψ` and `F.map (ψ.comp φ)` are definitionally equal, so no transport is
+{lean}`(F.map φ).map ψ` and {lean}`F.map (ψ.comp φ)` are definitionally equal, so no transport is
 needed. -/
 @[simp]
 theorem map_map {T : Type*} [CommRing T] (f : FormalGroupHom F G) (φ : R →+* S) (ψ : S →+* T) :
@@ -950,8 +958,8 @@ end FormalGroupHom
 
 namespace FormalGroupIso
 
-/-- The base change of a formal group isomorphism along a ring homomorphism `φ`, with forward
-and inverse homomorphisms the base changes of those of `e`. -/
+/-- The base change of a formal group isomorphism along a ring homomorphism {lean}`φ`, with forward
+and inverse homomorphisms the base changes of those of {lean}`e`. -/
 noncomputable def map (e : FormalGroupIso F G) (φ : R →+* S) :
     FormalGroupIso (F.map φ) (G.map φ) :=
   .ofSubstEqX (e.toHom.map φ) (e.invHom.map φ)
@@ -989,13 +997,13 @@ theorem map_trans (e : FormalGroupIso F G) (e' : FormalGroupIso G H) (φ : R →
   simp
 
 /-- Base change along the identity ring homomorphism does nothing. The formal groups
-`F.map (RingHom.id R)` and `F` are definitionally equal, so no transport is needed. -/
+{lean}`F.map (RingHom.id R)` and {lean}`F` are definitionally equal, so no transport is needed. -/
 @[simp]
 theorem map_ringHomId (e : FormalGroupIso F G) :
     (e.map (RingHom.id R) : FormalGroupIso F G) = e := (rfl)
 
 /-- Successive base changes agree with base change along the composite. The formal groups
-`(F.map φ).map ψ` and `F.map (ψ.comp φ)` are definitionally equal, so no transport is
+{lean}`(F.map φ).map ψ` and {lean}`F.map (ψ.comp φ)` are definitionally equal, so no transport is
 needed. -/
 @[simp]
 theorem map_map {T : Type*} [CommRing T] (e : FormalGroupIso F G) (φ : R →+* S) (ψ : S →+* T) :

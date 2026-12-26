@@ -18,11 +18,11 @@ set_option doc.verso true
 /-!
 # ⋆-isomorphisms of formal group laws
 
-Fix a coefficient homomorphism $`\pi : A \to k`. An isomorphism $`e : F \cong G` of formal group laws
-over $`A` is a *⋆-isomorphism relative to $`\pi`* ({forward}`TauCeti.FormalGroupIso.IsStarIso`) when
-its forward series reduces along $`\pi` to the identity series $`X`. These are the isomorphisms by
-which Lubin and Tate identify two deformations of a formal group law over $`k`: the reduction of a
-⋆-isomorphism is the identity of the common special fibre, so ⋆-isomorphic laws have the same
+Fix a coefficient homomorphism $`\pi : A \to k`. An isomorphism $`e : F \cong G` of formal group
+laws over $`A` is a *⋆-isomorphism relative to $`\pi`* ({forward}`TauCeti.FormalGroupIso.IsStarIso`)
+when its forward series reduces along $`\pi` to the identity series $`X`. These are the isomorphisms
+by which Lubin and Tate identify two deformations of a formal group law over $`k`: the reduction of
+a ⋆-isomorphism is the identity of the common special fibre, so ⋆-isomorphic laws have the same
 reduction ({forward}`TauCeti.FormalGroupIso.IsStarIso.map_eq`), whereas an arbitrary isomorphism
 between laws with equal reductions need not reduce to $`X`.
 

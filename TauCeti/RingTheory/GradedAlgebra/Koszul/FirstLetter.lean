@@ -9,17 +9,22 @@ public import TauCeti.RingTheory.GradedAlgebra.Koszul.FirstPresentation
 public import TauCeti.RingTheory.GradedAlgebra.RightInduced.Projective
 public import TauCeti.Algebra.DirectSum.Component
 import TauCeti.RingTheory.GradedAlgebra.PositivePart
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Maps out of the first-letter module
 
-The extension and evaluation maps in `RightInduced` identify first-letter maps
-with assignments on degree-one generators. Here `firstLetterModule_lift` lifts such
-maps across graded epimorphisms whose kernels vanish in degree one.
+The extension and evaluation maps in the right-induced construction identify first-letter maps with
+assignments on degree-one generators. Here
+{forward (full := TauCeti.InternalGrading.firstLetterModule_lift)}`firstLetterModule_lift` lifts
+such maps across graded epimorphisms whose kernels vanish in degree one.
 
 For a nonnegative grading and a target concentrated in degree one,
-`rightPositiveIdealLift` descends a map to the positive ideal. The resulting
-correspondence is `firstPresentationHomEquiv`.
+{forward (full := TauCeti.InternalGrading.rightPositiveIdealLift)}`rightPositiveIdealLift` descends
+a map to the positive ideal. The resulting correspondence is
+{forward (full := TauCeti.InternalGrading.firstPresentationHomEquiv)}`firstPresentationHomEquiv`.
 
 This module is adapted from an earlier unpublished formalization by The Tau Ceti contributors.
 -/

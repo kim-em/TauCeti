@@ -10,6 +10,8 @@ public import TauCeti.RingTheory.Huber.NoetherianType.Basic
 import Mathlib.RingTheory.FiniteType
 import TauCeti.RingTheory.Huber.Adic
 
+set_option doc.verso true
+
 /-!
 # Huber's standing class of f-adic rings
 
@@ -19,14 +21,14 @@ strongly noetherian Tate ring, or has the discrete topology.
 
 This condition is stronger than being of noetherian type: the first alternative additionally
 requires finite generation over the ring of definition, which makes the ambient ring noetherian
-(`Algebra.FiniteType.isNoetherianRing`), whereas the third alternative admits non-noetherian
+({name}`Algebra.FiniteType.isNoetherianRing`), whereas the third alternative admits non-noetherian
 discrete rings. The declarations below record the three ways to enter the class, show that every
 ring in the standing class is of noetherian type, and establish invariance of the class under
 bicontinuous ring isomorphisms.
 
 ## References
 
-* R. Huber, *Étale Cohomology of Rigid Analytic Varieties and Adic Spaces*, (1.1.1).
+* R. Huber, _Étale Cohomology of Rigid Analytic Varieties and Adic Spaces_, (1.1.1).
 -/
 
 public section
@@ -35,7 +37,7 @@ namespace TauCeti.Huber
 
 variable (A : Type*) [CommRing A] [TopologicalSpace A] [IsTopologicalRing A] [IsHuberRing A]
 
-/-- A Huber ring is in **Huber's standing class** if it is finite type over a noetherian ring of
+/-- A Huber ring is in *Huber's standing class* if it is finite type over a noetherian ring of
 definition, is a strongly noetherian Tate ring, or has the discrete topology. -/
 @[mk_iff]
 class IsHuberStandard : Prop where
@@ -74,8 +76,8 @@ theorem IsHuberStandard.isNoetherianType [hA : IsHuberStandard A] : IsNoetherian
       let _ : DiscreteTopology A := hDiscrete
       infer_instance
 
-/-- Every noetherian Huber ring whose topology is `I`-adic is in Huber's standing class: `(A, I)` is
-a pair of definition whose ring of definition is all of `A`. -/
+/-- Every noetherian Huber ring whose topology is {lean}`I`-adic is in Huber's standing class:
+$`(A, I)` is a pair of definition whose ring of definition is all of {lean}`A`. -/
 theorem IsHuberStandard.of_isAdic [IsNoetherianRing A] {I : Ideal A} (hI : IsAdic I) :
     IsHuberStandard A := by
   have hfg : I.FG := IsNoetherian.noetherian I
@@ -117,8 +119,8 @@ section Transport
 variable {A B : Type*} [CommRing A] [TopologicalSpace A] [IsTopologicalRing A] [IsHuberRing A]
   [CommRing B] [TopologicalSpace B] [IsTopologicalRing B] [IsHuberRing B]
 
-/-- **Huber's standing class transports along a bicontinuous ring isomorphism.** Continuity of both
-`e` and `e.symm` is required, since a `RingEquiv` is purely algebraic. -/
+/-- *Huber's standing class transports along a bicontinuous ring isomorphism.* Continuity of both
+{lean}`e` and {lean}`e.symm` is required, since a {name}`RingEquiv` is purely algebraic. -/
 theorem IsHuberStandard.of_ringEquiv [hA : IsHuberStandard A] (e : A ≃+* B)
     (he : Continuous e) (he' : Continuous e.symm) : IsHuberStandard B := by
   let hhomeo : A ≃ₜ B := Homeomorph.mk e.toEquiv he he'
@@ -136,7 +138,7 @@ theorem IsHuberStandard.of_ringEquiv [hA : IsHuberStandard A] (e : A ≃+* B)
   · have : DiscreteTopology B := hhomeo.discreteTopology
     infer_instance
 
-/-- **Huber's standing class is invariant under bicontinuous ring isomorphisms.** -/
+/-- *Huber's standing class is invariant under bicontinuous ring isomorphisms.* -/
 theorem isHuberStandard_congr (e : A ≃+* B) (he : Continuous e) (he' : Continuous e.symm) :
     IsHuberStandard A ↔ IsHuberStandard B :=
   ⟨fun _ ↦ IsHuberStandard.of_ringEquiv e he he',

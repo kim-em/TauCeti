@@ -8,59 +8,70 @@ module
 public import Mathlib.RingTheory.Localization.Integer
 public import Mathlib.RingTheory.UniqueFactorizationDomain.Defs
 public import TauCeti.RingTheory.HahnSeries.Map
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Bounded denominators of Hahn and Laurent series
 
-Let `A` be an algebra over a commutative ring `R`. A Hahn series `x : A⟦Γ⟧`, for instance a
-Laurent series in `A⸨X⸩ = A⟦ℤ⟧`, has *bounded denominators* over `R`
-(`HahnSeries.HasBoundedDenominators R x`) when a single non-zero-divisor `d` of `R` clears the
-denominators of all its coefficients at once: every `d • x.coeff g` lies in the image of `R`
-(`IsLocalization.IsInteger R`). Over `ℤ`, for coefficients in `ℚ` or `ℂ`, this asks for one
-positive integer `D` with `D aₙ ∈ ℤ` for every `n`, including the finitely many negative `n` of a
-Laurent series (`HahnSeries.hasBoundedDenominators_int_iff`). It is stronger than every
-coefficient having some denominator: `∑ Xⁿ / 2ⁿ` has all its coefficients in `ℤ[1/2]` and
-unbounded denominators.
+Let $`A` be an algebra over a commutative ring $`R`. A Hahn series $`x : A[\![\Gamma]\!]`, for
+instance a Laurent series in $`A(\!(X)\!) = A[\![\mathbb{Z}]\!]`, has _bounded denominators_ over
+$`R` ({forward}`HahnSeries.HasBoundedDenominators` of $`R` and $`x`) when a single non-zero-divisor
+$`d` of $`R` clears the denominators of all its coefficients at once: every
+$`d \cdot \operatorname{coeff}(x, g)` lies in the image of $`R`
+({name}`IsLocalization.IsInteger` of $`R`). Over $`\mathbb{Z}`, for coefficients in $`\mathbb{Q}` or
+$`\mathbb{C}`, this asks for one positive integer $`D` with $`D a_n \in \mathbb{Z}` for every $`n`,
+including the finitely many negative $`n` of a Laurent series
+({forward}`HahnSeries.hasBoundedDenominators_int_iff`). It is stronger than every coefficient
+having some denominator: $`\sum X^n / 2^n` has all its coefficients in
+$`\mathbb{Z}[1/2]` and unbounded denominators.
 
 This is the arithmetic condition of the unbounded denominators theorem of Calegari, Dimitrov and
-Tang: a modular form on a finite-index subgroup of `SL₂(ℤ)` whose `q`-expansion has rational
-coefficients has bounded denominators exactly when it is modular for a congruence subgroup.
+Tang: a modular form on a finite-index subgroup of $`\operatorname{SL}_2(\mathbb{Z})` whose
+$`q`-expansion has rational coefficients has bounded denominators exactly when it is modular for a
+congruence subgroup.
 
-The series with bounded denominators are closed under the ring operations, and an order embedding
-of the exponents, such as substituting `Xᵈ` for `X`, preserves and reflects the condition
-(`HahnSeries.hasBoundedDenominators_embDomain_iff`; see
-`LaurentSeries.hasBoundedDenominators_expand_iff` in
-`TauCeti.RingTheory.LaurentSeries.BoundedDenominators`), so the condition does not depend on the
-choice of a root of the expansion variable.
+The series with bounded denominators are closed under the ring operations, and an order embedding of
+the exponents, such as substituting $`X^d` for $`X`, preserves and reflects the condition
+({forward}`HahnSeries.hasBoundedDenominators_embDomain_iff`; see
+{name (scope := "TauCeti.RingTheory.LaurentSeries.BoundedDenominators")}`LaurentSeries.hasBoundedDenominators_expand_iff`
+in {module -checked}`TauCeti.RingTheory.LaurentSeries.BoundedDenominators`), so the condition does
+not depend on the choice of a root of the expansion variable.
 
-The main result is the *root property*: over a unique factorization domain `R`, a series `x`
-with bounded denominators some power `xⁿ`, `n ≠ 0`, of which has integral coefficients has
-integral coefficients itself
-(`HahnSeries.HasBoundedDenominators.isInteger_coeff_of_isInteger_coeff_pow`). So a series whose
-`n`-th power is integral and which has a non-integral coefficient has unbounded denominators: for
-instance the branch `(1 - 16X)^(1/16)` of the sixteenth root, whose `X²`-coefficient is `-15/2`.
-The proof clears one prime factor `p` of the denominator at a time: reducing an integral series
-modulo `p` lands in the Hahn series over the domain `R ⧸ (p)`, which have no nonzero nilpotent
-elements (`HahnSeries.coeff_mem_of_coeff_pow_mem`).
+The main result is the _root property_: over a unique factorization domain $`R`, a series $`x` with
+bounded denominators some power $`x^n`, $`n \ne 0`, of which has integral coefficients has integral
+coefficients itself
+({forward}`HahnSeries.HasBoundedDenominators.isInteger_coeff_of_isInteger_coeff_pow`). So a series
+whose $`n`-th power is integral and which has a non-integral coefficient has unbounded denominators:
+for instance the branch $`(1 - 16X)^{1/16}` of the sixteenth root, whose $`X^2`-coefficient is
+$`-15/2`. The proof clears one prime factor $`p` of the denominator at a time: reducing an integral
+series modulo $`p` lands in the Hahn series over the domain $`R / (p)`, which have no nonzero
+nilpotent elements ({name}`HahnSeries.coeff_mem_of_coeff_pow_mem`).
 
 ## Main definitions
 
-* `HahnSeries.HasBoundedDenominators R x`: some non-zero-divisor of `R` makes every coefficient of
-  `x` integral.
+* {forward}`HahnSeries.HasBoundedDenominators` of $`R` and $`x`: some non-zero-divisor of $`R` makes
+  every coefficient of $`x` integral.
 
 ## Main results
 
-* `HahnSeries.HasBoundedDenominators.add`, `.neg`, `.sub`, `.smul`, `.mul`, `.pow`: closure under
-  the ring operations.
-* `HahnSeries.hasBoundedDenominators_embDomain_iff`: invariance under an order embedding of the
-  exponents.
-* `HahnSeries.hasBoundedDenominators_int_iff`: over `ℤ`, one positive integer clears every
-  denominator.
-* `HahnSeries.HasBoundedDenominators.isInteger_coeff_of_isInteger_coeff_pow`: the root property.
+* {forward}`HahnSeries.HasBoundedDenominators.add`,
+  {forward}`HahnSeries.HasBoundedDenominators.neg`,
+  {forward}`HahnSeries.HasBoundedDenominators.sub`,
+  {forward}`HahnSeries.HasBoundedDenominators.smul`,
+  {forward}`HahnSeries.HasBoundedDenominators.mul`,
+  {forward}`HahnSeries.HasBoundedDenominators.pow`: closure under the ring operations.
+* {forward}`HahnSeries.hasBoundedDenominators_embDomain_iff`: invariance under an order embedding of
+  the exponents.
+* {forward}`HahnSeries.hasBoundedDenominators_int_iff`: over $`\mathbb{Z}`, one positive integer
+  clears every denominator.
+* {forward}`HahnSeries.HasBoundedDenominators.isInteger_coeff_of_isInteger_coeff_pow`: the root
+  property.
 
 ## References
 
-* F. Calegari, V. Dimitrov and Y. Tang, *The unbounded denominators conjecture*,
+* F. Calegari, V. Dimitrov and Y. Tang, _The unbounded denominators conjecture_,
   J. Amer. Math. Soc. 38 (2025), 627–702, Theorem 1.0.1 and the discussion of (1.0.4).
 -/
 
@@ -77,8 +88,9 @@ section CommSemiring
 variable [PartialOrder Γ] [CommSemiring R] [CommSemiring A] [Algebra R A]
 
 variable (R) in
-/-- A Hahn series `x` over an `R`-algebra `A` has *bounded denominators* over `R` when a single
-non-zero-divisor `d` of `R` makes every coefficient `d • x.coeff g` lie in the image of `R`. -/
+/-- A Hahn series {lean}`x` over an {lean}`R`-algebra {lean}`A` has _bounded denominators_ over
+{lean}`R` when a single non-zero-divisor $`d` of {lean}`R` makes every coefficient
+$`d \cdot \operatorname{coeff}(x, g)` lie in the image of {lean}`R`. -/
 def HasBoundedDenominators (x : A⟦Γ⟧) : Prop :=
   ∃ d ∈ nonZeroDivisors R, ∀ g, IsInteger R (d • x.coeff g)
 
@@ -146,8 +158,8 @@ theorem HasBoundedDenominators.sub {x y : A⟦Γ⟧} (hx : x.HasBoundedDenominat
   rw [sub_eq_add_neg]
   exact hx.add hy.neg
 
-/-- Over `ℤ`, a series has bounded denominators exactly when one positive integer `D` makes all
-its coefficients `D aₙ` integers. -/
+/-- Over $`\mathbb{Z}`, a series has bounded denominators exactly when one positive integer $`D`
+makes all its coefficients $`D a_n` integers. -/
 theorem hasBoundedDenominators_int_iff {x : A⟦Γ⟧} :
     x.HasBoundedDenominators ℤ ↔ ∃ D : ℕ, 0 < D ∧ ∀ g, ∃ z : ℤ, (D : A) * x.coeff g = z := by
   simp only [hasBoundedDenominators_iff, IsInteger, RingHom.mem_rangeS, algebraMap_int_eq,
@@ -200,9 +212,9 @@ section Domain
 variable [LinearOrder Γ] [AddCommMonoid Γ] [IsOrderedCancelAddMonoid Γ] [CommRing R] [IsDomain R]
   [UniqueFactorizationMonoid R] [CommRing A] [IsDomain A] [Algebra R A] [FaithfulSMul R A]
 
-/-- **The root property of bounded denominators.** Over a unique factorization domain `R`, if
-`x` has bounded denominators and `x ^ n` has integral coefficients for some `n ≠ 0`, then `x` has
-integral coefficients. -/
+/-- *The root property of bounded denominators.* Over a unique factorization domain {lean}`R`, if
+{lean}`x` has bounded denominators and $`x^n` has integral coefficients for some $`n \ne 0`, then
+{lean}`x` has integral coefficients. -/
 theorem HasBoundedDenominators.isInteger_coeff_of_isInteger_coeff_pow {x : A⟦Γ⟧}
     (hx : x.HasBoundedDenominators R) {n : ℕ} (hn : n ≠ 0)
     (hxn : ∀ g, IsInteger R ((x ^ n).coeff g)) (g : Γ) : IsInteger R (x.coeff g) := by

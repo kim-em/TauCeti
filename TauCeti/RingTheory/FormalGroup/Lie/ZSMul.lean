@@ -8,30 +8,34 @@ module
 public import TauCeti.RingTheory.FormalGroup.Lie.End
 public import TauCeti.RingTheory.FormalGroup.ZSMul
 import TauCeti.Data.Fin.VecNotation
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Integer multiplication on the formal Lie group of a formal group law
 
-A commutative one-dimensional formal group law `F` gives the dimension-one formal Lie group
-`F.toFormalLieGroup`, whose endomorphism ring contains the multiplication-by-`n` endomorphisms
-`[n]` for every integer `n`. Its single coordinate series is a series in one variable, and this
-file identifies it with the one-variable multiplication series of `F`: `[n]` is
-`[n]_F = F.zsmulSeries n`, and `F.nsmulSeries n` for natural `n`. Along the way the formal
-inverse of `F.toFormalLieGroup` is identified with the one-variable formal inverse
-`F.addInvX`, which `[-1]` is.
+A commutative one-dimensional formal group law $`F` gives the dimension-one formal Lie group
+{name}`FormalGroup.toFormalLieGroup` of $`F`, whose endomorphism ring contains the
+multiplication-by-$`n` endomorphisms $`[n]` for every integer $`n`. Its single coordinate series is
+a series in one variable, and this file identifies it with the one-variable multiplication series of
+$`F`: $`[n]` is $`[n]_F =` {name}`FormalGroup.zsmulSeries` of $`F` at $`n`, and
+{name}`FormalGroup.nsmulSeries` of $`F` at $`n` for natural $`n`. Along the way the formal inverse
+of {name}`FormalGroup.toFormalLieGroup` of $`F` is identified with the one-variable formal inverse
+{name}`FormalGroup.addInvX` of $`F`, which $`[-1]` is.
 
 ## Main results
 
-* `FormalGroup.toFormalLieGroup_addInvX`: the formal inverse of `F.toFormalLieGroup` is
-  `F.addInvX`.
-* `FormalGroup.toPowerSeries_natCast_toFormalLieGroup`: the coordinate of `[n]` is
-  `F.nsmulSeries n`, for a natural number `n`.
-* `FormalGroup.toPowerSeries_intCast_toFormalLieGroup`: the coordinate of `[n]` is
-  `F.zsmulSeries n`, for an integer `n`.
+* {forward}`FormalGroup.toFormalLieGroup_addInvX`: the formal inverse of
+  {name}`FormalGroup.toFormalLieGroup` of $`F` is {name}`FormalGroup.addInvX` of $`F`.
+* {forward}`FormalGroup.toPowerSeries_natCast_toFormalLieGroup`: the coordinate of $`[n]` is
+  {name}`FormalGroup.nsmulSeries` of $`F` at $`n`, for a natural number $`n`.
+* {forward}`FormalGroup.toPowerSeries_intCast_toFormalLieGroup`: the coordinate of $`[n]` is
+  {name}`FormalGroup.zsmulSeries` of $`F` at $`n`, for an integer $`n`.
 
 ## References
 
-* J. Stix, *A course on finite flat group schemes and p-divisible groups* (2012), §10.2.2, p. 59.
+* J. Stix, _A course on finite flat group schemes and p-divisible groups_ (2012), §10.2.2, p. 59.
 -/
 
 public section
@@ -43,7 +47,8 @@ namespace FormalGroup
 variable {R : Type*} [CommRing R] (F : FormalGroup R) [F.IsComm]
 
 omit [F.IsComm] in
-/-- Viewing `F(a, b)` in a single variable `i` evaluates `F` at `a` and `b` viewed in `i`. -/
+/-- Viewing $`F(a, b)` in a single variable {lean}`i` evaluates {lean}`F` at {lean}`a` and {lean}`b`
+viewed in {lean}`i`. -/
 private theorem toMvPowerSeries_subst_pair {σ : Type*} (i : σ) {a b : PowerSeries R}
     (hab : HasSubst ![a, b]) :
     PowerSeries.toMvPowerSeries i (F.toPowerSeries.subst ![a, b] : PowerSeries R) =
@@ -51,8 +56,8 @@ private theorem toMvPowerSeries_subst_pair {σ : Type*} (i : σ) {a b : PowerSer
   (PowerSeries.toMvPowerSeries_subst i _ hab).trans
     (congrArg (F.toPowerSeries.subst ·) (Matrix.comp_vec2 _ a b))
 
-/-- The formal inverse of the dimension-one formal Lie group `F.toFormalLieGroup` is the
-one-variable formal inverse `F.addInvX` in its single variable. -/
+/-- The formal inverse of the dimension-one formal Lie group {lean}`F.toFormalLieGroup` is the
+one-variable formal inverse {lean}`F.addInvX` in its single variable. -/
 @[simp]
 theorem toFormalLieGroup_addInvX (i : Fin F.toFormalLieGroup.dimension) :
     F.toFormalLieGroup.addInvX i = F.addInvX.toMvPowerSeries i := by
@@ -66,8 +71,9 @@ theorem toFormalLieGroup_addInvX (i : Fin F.toFormalLieGroup.dimension) :
       (hasSubst_finTwo PowerSeries.HasSubst.X' F.hasSubst_addInvX),
     subst_X_addInvX_eq_zero, map_zero]
 
-/-- **Dimension-one comparison.** The multiplication-by-`n` endomorphism of the formal Lie group
-`F.toFormalLieGroup` is the series `[n]_F = F.nsmulSeries n` in its single variable. -/
+/-- *Dimension-one comparison.* The multiplication-by-{lean}`n` endomorphism of the formal Lie group
+{lean}`F.toFormalLieGroup` is the series $`[n]_F =` {lean}`F.nsmulSeries n` in its single variable.
+-/
 @[simp]
 theorem toPowerSeries_natCast_toFormalLieGroup (n : ℕ) (i : Fin F.toFormalLieGroup.dimension) :
     (n : F.toFormalLieGroup.End).toPowerSeries i = (F.nsmulSeries n).toMvPowerSeries i := by
@@ -82,9 +88,9 @@ theorem toPowerSeries_natCast_toFormalLieGroup (n : ℕ) (i : Fin F.toFormalLieG
       nsmulSeries_succ, toMvPowerSeries_subst_pair F _ (F.hasSubst_nsmulSeries_X n),
       Sum.elim_inl, Sum.elim_inr, ih, PowerSeries.toMvPowerSeries_X]
 
-/-- **Dimension-one comparison.** The multiplication-by-`n` endomorphism of the formal Lie group
-`F.toFormalLieGroup` is the series `[n]_F = F.zsmulSeries n` in its single variable, for an
-integer `n`. -/
+/-- *Dimension-one comparison.* The multiplication-by-{lean}`n` endomorphism of the formal Lie group
+{lean}`F.toFormalLieGroup` is the series $`[n]_F =` {name}`FormalGroup.zsmulSeries` of $`F` at $`n`
+in its single variable, for an integer {lean}`n`. -/
 @[simp]
 theorem toPowerSeries_intCast_toFormalLieGroup (n : ℤ) (i : Fin F.toFormalLieGroup.dimension) :
     (n : F.toFormalLieGroup.End).toPowerSeries i = (F.zsmulSeries n).toMvPowerSeries i := by

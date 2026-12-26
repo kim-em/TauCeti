@@ -13,87 +13,101 @@ import TauCeti.Order.Monotone.Splice
 import Mathlib.Algebra.BigOperators.NatAntidiagonal
 import Mathlib.Algebra.BigOperators.Group.Finset.Lemmas
 import Mathlib.Tactic.FinCases
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
-# Obstructions to extending formal deformations of an algebra and `HH³(A, A)`
+# Obstructions to extending formal deformations of an algebra and $`\mathrm{HH}^3(A, A)`
 
-Let `A` be an associative algebra over a commutative ring `R`. Following Gerstenhaber, a formal
-deformation of `A` is a multiplication `μₜ = μ + t φ₁ + t² φ₂ + ⋯` on `A⟦t⟧`, extended
-`R⟦t⟧`-bilinearly from Hochschild `2`-cochains `φᵢ` of `A` with coefficients in `A`, which is
-associative. For `2`-cochains `f` and `g` write
+Let $`A` be an associative algebra over a commutative ring $`R`. Following Gerstenhaber, a formal
+deformation of $`A` is a multiplication $`\mu_t = \mu + t \varphi_1 + t^2 \varphi_2 + \cdots` on
+$`A[[t]]`, extended $`R[[t]]`-bilinearly from Hochschild $`2`-cochains $`\varphi_i` of $`A` with
+coefficients in $`A`, which is associative. For $`2`-cochains $`f` and $`g` write
 
-`(f ∘ g)(a, b, c) = f(g(a, b), c) - f(a, g(b, c))`                    (`gerstenhaberComp`)
+$`(f \circ g)(a, b, c) = f(g(a, b), c) - f(a, g(b, c))`
+({forward}`MultilinearMap.gerstenhaberComp`)
 
-for Gerstenhaber's composition, a `3`-cochain. The associator of `μₜ` at `a, b, c ∈ A` is
-`∑ₖ tᵏ ∑_{i + j = k} (φᵢ ∘ φⱼ)(a, b, c)` with `φ₀ = μ`, so `μₜ` is associative modulo `tⁿ⁺¹`
-exactly when the coefficients
+for Gerstenhaber's composition, a $`3`-cochain. The associator of $`\mu_t` at $`a, b, c \in A` is
+$`\sum_k t^k \sum_{i + j = k} (\varphi_i \circ \varphi_j)(a, b, c)` with $`\varphi_0 = \mu`, so
+$`\mu_t` is associative modulo $`t^{n+1}` exactly when the coefficients
 
-`∑_{i + j = k} φᵢ ∘ φⱼ`                                         (`deformationAssociator`)
+$`\sum_{i + j = k} \varphi_i \circ \varphi_j`
+({forward}`TauCeti.deformationAssociator`)
 
-vanish for `k ≤ n`. A family `φ` with `φ₀ = μ` satisfying these equations is a **deformation of
-order `n`** (`IsAlgebraDeformationOfOrder`), and a **formal deformation**
-(`IsFormalAlgebraDeformation`) when it is a deformation of every order. Only the coefficients
-`φ₀, …, φₙ` matter for a deformation of order `n`, and the definition needs no division, so it
-makes sense over every commutative ring.
+vanish for $`k \le n`. A family $`\varphi` with $`\varphi_0 = \mu` satisfying these equations is a
+_deformation of order $`n`_ ({forward}`TauCeti.IsAlgebraDeformationOfOrder`), and a
+_formal deformation_ ({forward}`TauCeti.IsFormalAlgebraDeformation`) when it is a deformation of
+every order. Only the coefficients $`\varphi_0, \ldots, \varphi_n` matter for a deformation of
+order $`n`, and the definition needs no division, so it makes sense over every commutative ring.
 
-Since `μ ∘ ψ + ψ ∘ μ = -δψ` for the Hochschild coboundary `δ`, the coefficient of `tⁿ⁺¹` is
+Since $`\mu \circ \psi + \psi \circ \mu = -\delta\psi` for the Hochschild coboundary $`\delta`, the
+coefficient of $`t^{n+1}` is
 
-`∑_{i + j = n + 1} φᵢ ∘ φⱼ = Oₙ - δφₙ₊₁`                     (`deformationAssociator_succ`)
+$`\sum_{i + j = n + 1} \varphi_i \circ \varphi_j = O_n - \delta\varphi_{n+1}`
+({forward}`TauCeti.deformationAssociator_succ`)
 
-where the **obstruction** `Oₙ = ∑_{i + j = n + 1, 1 ≤ i, j ≤ n} φᵢ ∘ φⱼ`
-(`algebraDeformationObstruction`) only involves `φ₁, …, φₙ`. So the prescribed coefficient
-`φₙ₊₁` extends a deformation of order `n` to order `n + 1` exactly when `δφₙ₊₁ = Oₙ`
-(`IsAlgebraDeformationOfOrder.isAlgebraDeformationOfOrder_succ_iff`). For `n = 0` the obstruction
-vanishes, and the deformations of order one are the Hochschild `2`-cocycles
-(`isAlgebraDeformationOfOrder_one_iff`).
+where the _obstruction_
+$`O_n = \sum_{i + j = n + 1,\ 1 \le i, j \le n} \varphi_i \circ \varphi_j`
+({forward}`TauCeti.algebraDeformationObstruction`) only involves $`\varphi_1, \ldots, \varphi_n`.
+So the prescribed coefficient $`\varphi_{n+1}` extends a deformation of order $`n` to order
+$`n + 1` exactly when $`\delta\varphi_{n+1} = O_n`
+({forward}`IsAlgebraDeformationOfOrder.isAlgebraDeformationOfOrder_succ_iff`). For $`n = 0` the
+obstruction vanishes, and the deformations of order one are the Hochschild $`2`-cocycles
+({forward}`TauCeti.isAlgebraDeformationOfOrder_one_iff`).
 
-The obstruction of a deformation of order `n` is a Hochschild `3`-cocycle
-(`IsAlgebraDeformationOfOrder.algebraDeformationObstruction_mem_hochschildBimoduleCocycles`).
+The obstruction of a deformation of order $`n` is a Hochschild $`3`-cocycle
+({forward}`IsAlgebraDeformationOfOrder.algebraDeformationObstruction_mem_hochschildBimoduleCocycles`).
 This follows from the Teichmüller identity
-`a [b, c, d] - [ab, c, d] + [a, bc, d] - [a, b, cd] + [a, b, c] d = 0` for the associator of an
+$`a [b, c, d] - [ab, c, d] + [a, bc, d] - [a, b, cd] + [a, b, c] d = 0` for the associator of an
 arbitrary bilinear multiplication, in its coefficientwise form, applied to
-`μ + t φ₁ + ⋯ + tⁿ φₙ`, whose associator is `tⁿ⁺¹ Oₙ` modulo `tⁿ⁺²`. So the obstruction has a
-class in `HH³(A, A)` (`IsAlgebraDeformationOfOrder.obstructionClass`), and the deformation
-extends to order `n + 1`, after changing only `φₙ₊₁`, exactly when this class vanishes
-(`IsAlgebraDeformationOfOrder.obstructionClass_eq_zero_iff`). In particular, if `HH³(A, A) = 0`
-then every deformation of order `n` extends to a formal deformation
-(`IsAlgebraDeformationOfOrder.exists_isFormalAlgebraDeformation`).
+$`\mu + t \varphi_1 + \cdots + t^n \varphi_n`, whose associator is $`t^{n+1} O_n` modulo
+$`t^{n+2}`. So the obstruction has a class in $`\mathrm{HH}^3(A, A)`
+({forward}`TauCeti.IsAlgebraDeformationOfOrder.obstructionClass`), and the deformation extends to
+order $`n + 1`, after changing only $`\varphi_{n+1}`, exactly when this class vanishes
+({forward}`TauCeti.IsAlgebraDeformationOfOrder.obstructionClass_eq_zero_iff`). In particular, if
+$`\mathrm{HH}^3(A, A) = 0` then every deformation of order $`n` extends to a formal deformation
+({forward}`TauCeti.IsAlgebraDeformationOfOrder.exists_isFormalAlgebraDeformation`).
 
-The `A∞` form of this obstruction theory, with braces of suspended Hochschild cochains, is
-`TauCeti.Algebra.Homology.AInfinity.Algebra.Deformation`. The classification of the deformations
-of order one up to equivalence by `HH²(A, A)` is the infinitesimal half of the same theory.
+The $`A_\infty` form of this obstruction theory, with braces of suspended Hochschild cochains, is
+{module -checked}`TauCeti.Algebra.Homology.AInfinity.Algebra.Deformation`. The classification of
+the deformations of order one up to equivalence by $`\mathrm{HH}^2(A, A)` is the infinitesimal half
+of the same theory.
 
 Gerstenhaber's composition, the associator coefficients and the obstruction are defined for
-`2`-cochains on any `R`-module `A`, since they only use the cochains themselves; the algebra
-structure enters through `φ₀ = μ` and the Hochschild differential.
+$`2`-cochains on any $`R`-module $`A`, since they only use the cochains themselves; the algebra
+structure enters through $`\varphi_0 = \mu` and the Hochschild differential.
 
 ## Main definitions
 
-* `MultilinearMap.gerstenhaberComp`: Gerstenhaber's composition of two `2`-cochains.
-* `TauCeti.deformationAssociator`: the coefficient `∑_{i + j = k} φᵢ ∘ φⱼ` of `tᵏ` in the
-  associator of `μₜ`.
-* `TauCeti.IsAlgebraDeformationOfOrder`: a deformation of order `n` of `A`.
-* `TauCeti.IsFormalAlgebraDeformation`: a formal deformation of `A`.
-* `TauCeti.algebraDeformationObstruction`: the obstruction `Oₙ`.
-* `TauCeti.IsAlgebraDeformationOfOrder.obstructionClass`: its class in `HH³(A, A)`.
+* {forward}`MultilinearMap.gerstenhaberComp`: Gerstenhaber's composition of two $`2`-cochains.
+* {forward}`TauCeti.deformationAssociator`: the coefficient
+  $`\sum_{i + j = k} \varphi_i \circ \varphi_j` of $`t^k` in the associator of $`\mu_t`.
+* {forward}`TauCeti.IsAlgebraDeformationOfOrder`: a deformation of order $`n` of $`A`.
+* {forward}`TauCeti.IsFormalAlgebraDeformation`: a formal deformation of $`A`.
+* {forward}`TauCeti.algebraDeformationObstruction`: the obstruction $`O_n`.
+* {forward}`TauCeti.IsAlgebraDeformationOfOrder.obstructionClass`: its class in
+  $`\mathrm{HH}^3(A, A)`.
 
 ## Main results
 
-* `TauCeti.deformationAssociator_succ`: the coefficient of `tⁿ⁺¹` is `Oₙ - δφₙ₊₁`.
-* `TauCeti.IsAlgebraDeformationOfOrder.isAlgebraDeformationOfOrder_succ_iff`: a deformation of
-  order `n` is one of order `n + 1` exactly when `δφₙ₊₁ = Oₙ`.
-* `TauCeti.isAlgebraDeformationOfOrder_one_iff`: deformations of order one are Hochschild
-  `2`-cocycles.
-* `TauCeti.IsAlgebraDeformationOfOrder.algebraDeformationObstruction_mem_hochschildBimoduleCocycles`
-  : the obstruction is a Hochschild `3`-cocycle.
-* `TauCeti.IsAlgebraDeformationOfOrder.obstructionClass_eq_zero_iff`: a deformation of order `n`
-  extends to order `n + 1` exactly when its obstruction class vanishes.
-* `TauCeti.IsAlgebraDeformationOfOrder.exists_isFormalAlgebraDeformation`: if `HH³(A, A) = 0`,
-  every deformation of order `n` extends to a formal deformation.
+* {forward}`TauCeti.deformationAssociator_succ`: the coefficient of $`t^{n+1}` is
+  $`O_n - \delta\varphi_{n+1}`.
+* {forward}`TauCeti.IsAlgebraDeformationOfOrder.isAlgebraDeformationOfOrder_succ_iff`: a
+  deformation of order $`n` is one of order $`n + 1` exactly when $`\delta\varphi_{n+1} = O_n`.
+* {forward}`TauCeti.isAlgebraDeformationOfOrder_one_iff`: deformations of order one are Hochschild
+  $`2`-cocycles.
+* The cocycle theorem
+  {forward}`IsAlgebraDeformationOfOrder.algebraDeformationObstruction_mem_hochschildBimoduleCocycles`
+  states that the obstruction is a Hochschild $`3`-cocycle.
+* {forward}`TauCeti.IsAlgebraDeformationOfOrder.obstructionClass_eq_zero_iff`: a deformation of
+  order $`n` extends to order $`n + 1` exactly when its obstruction class vanishes.
+* {forward}`TauCeti.IsAlgebraDeformationOfOrder.exists_isFormalAlgebraDeformation`: if
+  $`\mathrm{HH}^3(A, A) = 0`, every deformation of order $`n` extends to a formal deformation.
 
 ## References
 
-* M. Gerstenhaber, *On the deformation of rings and algebras*, Annals of Mathematics 79 (1964),
+* M. Gerstenhaber, _On the deformation of rings and algebras_, Annals of Mathematics 79 (1964),
   59--103, Sections 1.1--1.4.
 -/
 
@@ -107,7 +121,7 @@ section Bilinear
 
 variable {R A : Type*} [CommSemiring R] [AddCommMonoid A] [Module R A]
 
-/-- A `2`-cochain as a biadditive map, `a ↦ b ↦ f(a, b)`. -/
+/-- A $`2`-cochain as a biadditive map, $`a \mapsto b \mapsto f(a, b)`. -/
 private def bilAdd (f : (Fin 2 → A) →ₘₗ[R] A) : A →+ A →+ A :=
   LinearMap.toAddMonoidHom'.comp f.toBilinMap.toAddMonoidHom
 
@@ -121,8 +135,8 @@ section Composition
 
 variable {R A : Type*} [CommSemiring R] [AddCommGroup A] [Module R A]
 
-/-- **Gerstenhaber's composition** of two Hochschild `2`-cochains of `A` with coefficients in
-`A`: the `3`-cochain `(f ∘ g)(a, b, c) = f(g(a, b), c) - f(a, g(b, c))`. -/
+/-- *Gerstenhaber's composition* of two Hochschild $`2`-cochains of {lean}`A` with coefficients in
+{lean}`A`: the $`3`-cochain $`(f \circ g)(a, b, c) = f(g(a, b), c) - f(a, g(b, c))`. -/
 def _root_.MultilinearMap.gerstenhaberComp (f g : (Fin 2 → A) →ₘₗ[R] A) : (Fin 3 → A) →ₘₗ[R] A :=
   MultilinearMap.mk' (fun v ↦ f.toBilinMap (g.toBilinMap (v 0) (v 1)) (v 2) -
       f.toBilinMap (v 0) (g.toBilinMap (v 1) (v 2)))
@@ -139,7 +153,7 @@ theorem _root_.MultilinearMap.gerstenhaberComp_apply (f g : (Fin 2 → A) →ₘ
   simp [MultilinearMap.gerstenhaberComp]
 
 
-/-! ### The associator coefficients and the obstruction of a family of cochains -/
+/-! # The associator coefficients and the obstruction of a family of cochains -/
 
 /-- Gerstenhaber's composition vanishes when its first argument does. -/
 @[simp]
@@ -174,7 +188,7 @@ theorem _root_.MultilinearMap.gerstenhaberComp_add_right (f g g' : (Fin 2 → A)
     map_add, LinearMap.add_apply]
   abel
 
-/-- Gerstenhaber's composition is `R`-linear in its first argument. -/
+/-- Gerstenhaber's composition is {lean}`R`-linear in its first argument. -/
 @[simp]
 theorem _root_.MultilinearMap.gerstenhaberComp_smul_left (c : R)
     (f g : (Fin 2 → A) →ₘₗ[R] A) :
@@ -182,7 +196,7 @@ theorem _root_.MultilinearMap.gerstenhaberComp_smul_left (c : R)
   ext v
   simp only [MultilinearMap.gerstenhaberComp_apply, smul_apply, smul_sub]
 
-/-- Gerstenhaber's composition is `R`-linear in its second argument. -/
+/-- Gerstenhaber's composition is {lean}`R`-linear in its second argument. -/
 @[simp]
 theorem _root_.MultilinearMap.gerstenhaberComp_smul_right (c : R)
     (f g : (Fin 2 → A) →ₘₗ[R] A) :
@@ -191,12 +205,13 @@ theorem _root_.MultilinearMap.gerstenhaberComp_smul_right (c : R)
   simp only [MultilinearMap.gerstenhaberComp_apply, smul_apply, ← MultilinearMap.toBilinMap_apply,
     map_smul, LinearMap.smul_apply, smul_sub]
 
-/-- The coefficient `∑_{i + j = k} φᵢ ∘ φⱼ` of `tᵏ` in the associator of the multiplication
-`μₜ = ∑ tⁱ φᵢ`, Gerstenhaber's composition `∘` being `MultilinearMap.gerstenhaberComp`. -/
+/-- The coefficient $`\sum_{i + j = k} \varphi_i \circ \varphi_j` of $`t^k` in the associator of the
+multiplication $`\mu_t = \sum t^i \varphi_i`, Gerstenhaber's composition $`\circ` being
+{name}`MultilinearMap.gerstenhaberComp`. -/
 def deformationAssociator (φ : ℕ → (Fin 2 → A) →ₘₗ[R] A) (k : ℕ) : (Fin 3 → A) →ₘₗ[R] A :=
   ∑ x ∈ Finset.antidiagonal k, MultilinearMap.gerstenhaberComp (φ x.1) (φ x.2)
 
-/-- Unfolding `TauCeti.deformationAssociator`. -/
+/-- Unfolding {name}`TauCeti.deformationAssociator`. -/
 theorem deformationAssociator_def (φ : ℕ → (Fin 2 → A) →ₘₗ[R] A) (k : ℕ) :
     deformationAssociator φ k =
       ∑ x ∈ Finset.antidiagonal k, (φ x.1).gerstenhaberComp (φ x.2) :=
@@ -208,27 +223,27 @@ theorem deformationAssociator_apply (φ : ℕ → (Fin 2 → A) →ₘₗ[R] A) 
       (φ x.1 ![φ x.2 ![v 0, v 1], v 2] - φ x.1 ![v 0, φ x.2 ![v 1, v 2]]) := by
   simp [deformationAssociator_def, MultilinearMap.gerstenhaberComp_apply]
 
-/-- The coefficient of `tᵏ` only depends on the coefficients `φ 0, …, φ k`. -/
+/-- The coefficient of $`t^k` only depends on the coefficients $`\varphi 0, \ldots, \varphi k`. -/
 theorem deformationAssociator_congr {φ ψ : ℕ → (Fin 2 → A) →ₘₗ[R] A} {k : ℕ}
     (h : ∀ i ≤ k, φ i = ψ i) : deformationAssociator φ k = deformationAssociator ψ k := by
   refine Finset.sum_congr rfl fun x hx ↦ ?_
   rw [Finset.mem_antidiagonal] at hx
   rw [h x.1 (by omega), h x.2 (by omega)]
 
-/-- The **obstruction** to extending a deformation of order `n` to order `n + 1`: the
-coefficient `∑_{i + j = n + 1, 1 ≤ i, j ≤ n} φᵢ ∘ φⱼ` of `tⁿ⁺¹` in the associator of the
-truncated multiplication `∑_{i ≤ n} tⁱ φᵢ`. -/
+/-- The *obstruction* to extending a deformation of order {lean}`n` to order $`n + 1`: the
+coefficient $`\sum_{i + j = n + 1, 1 \le i, j \le n} \varphi_i \circ \varphi_j` of $`t^{n+1}` in the
+associator of the truncated multiplication $`\sum_{i \le n} t^i \varphi_i`. -/
 def algebraDeformationObstruction (φ : ℕ → (Fin 2 → A) →ₘₗ[R] A) (n : ℕ) :
     (Fin 3 → A) →ₘₗ[R] A :=
   deformationAssociator (fun i ↦ if i ≤ n then φ i else 0) (n + 1)
 
-/-- Unfolding `TauCeti.algebraDeformationObstruction`. -/
+/-- Unfolding {name}`TauCeti.algebraDeformationObstruction`. -/
 theorem algebraDeformationObstruction_def (φ : ℕ → (Fin 2 → A) →ₘₗ[R] A) (n : ℕ) :
     algebraDeformationObstruction φ n =
       deformationAssociator (fun i ↦ if i ≤ n then φ i else 0) (n + 1) :=
   (rfl)
 
-/-- The obstruction only depends on the coefficients `φ 1, …, φ n`. -/
+/-- The obstruction only depends on the coefficients $`\varphi 1, \ldots, \varphi n`. -/
 theorem algebraDeformationObstruction_congr {φ ψ : ℕ → (Fin 2 → A) →ₘₗ[R] A} {n : ℕ}
     (h : ∀ i, 1 ≤ i → i ≤ n → φ i = ψ i) :
     algebraDeformationObstruction φ n = algebraDeformationObstruction ψ n := by
@@ -246,7 +261,7 @@ theorem algebraDeformationObstruction_congr {φ ψ : ℕ → (Fin 2 → A) →�
   simp only [h₁', h₂', ite_true]
   rw [h x.1 (by omega) h₁', h x.2 (by omega) h₂']
 
-/-- The obstruction `O₀` vanishes: a deformation of order zero meets no obstruction to extending
+/-- The obstruction $`O_0` vanishes: a deformation of order zero meets no obstruction to extending
 to order one. -/
 @[simp]
 theorem algebraDeformationObstruction_zero (φ : ℕ → (Fin 2 → A) →ₘₗ[R] A) :
@@ -260,10 +275,10 @@ open MultilinearMap (gerstenhaberComp gerstenhaberComp_apply gerstenhaberComp_ze
   gerstenhaberComp_zero_right)
 
 
-/-- **The Teichmüller identity, coefficientwise.** Let `μₜ = ∑ tⁱ ψᵢ` be a power series of
-biadditive operations on `M`, and let `Φ q` be the coefficient of `t^q` in its associator
-`[x, y, z] = μₜ(μₜ(x, y), z) - μₜ(x, μₜ(y, z))`. Then the coefficient of `t^N` in
-`a [b, c, d] - [ab, c, d] + [a, bc, d] - [a, b, cd] + [a, b, c] d` vanishes. -/
+/-- *The Teichmüller identity, coefficientwise.* Let $`\mu_t = \sum t^i \psi_i` be a power series of
+biadditive operations on {lean}`M`, and let $`\Phi q` be the coefficient of $`t^q` in its associator
+$`[x, y, z] = \mu_t(\mu_t(x, y), z) - \mu_t(x, \mu_t(y, z))`. Then the coefficient of $`t^N` in
+$`a [b, c, d] - [ab, c, d] + [a, bc, d] - [a, b, cd] + [a, b, c] d` vanishes. -/
 private theorem sum_antidiagonal_teichmuller {M : Type*} [AddCommGroup M] (ψ : ℕ → M →+ M →+ M)
     (Φ : ℕ → M → M → M → M)
     (hΦ : ∀ q x y z, Φ q x y z =
@@ -294,7 +309,7 @@ section Deformation
 variable {R A : Type*} [CommSemiring R] [Ring A] [Algebra R A]
 
 /-- Composing with the multiplication on either side gives minus the Hochschild coboundary:
-`μ ∘ ψ + ψ ∘ μ = -δψ`. -/
+$`\mu \circ \psi + \psi \circ \mu = -\delta\psi`. -/
 theorem _root_.MultilinearMap.mkPiAlgebraFin_gerstenhaberComp_add_gerstenhaberComp_mkPiAlgebraFin
     (ψ : (Fin 2 → A) →ₘₗ[R] A) :
     gerstenhaberComp (MultilinearMap.mkPiAlgebraFin R 2 A) ψ +
@@ -307,34 +322,37 @@ theorem _root_.MultilinearMap.mkPiAlgebraFin_gerstenhaberComp_add_gerstenhaberCo
   abel
 
 variable (R A) in
-/-- The family `φ` is a **deformation of order `n`** of the algebra `A`: the multiplication
-`μₜ = ∑ tⁱ φᵢ`, extended bilinearly to `A⟦t⟧`, reduces to the multiplication of `A` modulo `t`
-and is associative modulo `tⁿ⁺¹`. Only the coefficients `φ 0, …, φ n` matter
-(`IsAlgebraDeformationOfOrder.congr`). -/
+/-- The family {lean}`φ` is a *deformation of order {lean}`n`* of the algebra {lean}`A`: the
+multiplication $`\mu_t = \sum t^i \varphi_i`, extended bilinearly to $`A[[t]]`, reduces to the
+multiplication of {lean}`A` modulo $`t` and is associative modulo $`t^{n+1}`. Only the coefficients
+$`\varphi 0, \ldots, \varphi n` matter ({forward}`IsAlgebraDeformationOfOrder.congr`). -/
 structure IsAlgebraDeformationOfOrder (n : ℕ) (φ : ℕ → (Fin 2 → A) →ₘₗ[R] A) : Prop where
-  /-- The constant term is the multiplication of `A`. -/
+  /-- The constant term is the multiplication of {lean}`A`. -/
   zero_eq : φ 0 = MultilinearMap.mkPiAlgebraFin R 2 A
-  /-- The multiplication `μₜ` is associative modulo `tⁿ⁺¹`. -/
+  /-- The multiplication $`\mu_t` is associative modulo $`t^{n+1}`. -/
   deformationAssociator_eq_zero : ∀ k ≤ n, deformationAssociator φ k = 0
 
 variable (R A) in
-/-- The family `φ` is a **formal deformation** of the algebra `A`: the multiplication
-`μₜ = ∑ tⁱ φᵢ` on `A⟦t⟧` reduces to the multiplication of `A` modulo `t` and is associative. -/
+/-- The family {lean}`φ` is a *formal deformation* of the algebra {lean}`A`: the multiplication
+$`\mu_t = \sum t^i \varphi_i` on $`A[[t]]` reduces to the multiplication of {lean}`A` modulo $`t`
+and is associative.
+-/
 def IsFormalAlgebraDeformation (φ : ℕ → (Fin 2 → A) →ₘₗ[R] A) : Prop :=
   ∀ n, IsAlgebraDeformationOfOrder R A n φ
 
-/-- Unfolding `TauCeti.IsFormalAlgebraDeformation`. -/
+/-- Unfolding {name}`TauCeti.IsFormalAlgebraDeformation`. -/
 theorem isFormalAlgebraDeformation_iff {φ : ℕ → (Fin 2 → A) →ₘₗ[R] A} :
     IsFormalAlgebraDeformation R A φ ↔ ∀ n, IsAlgebraDeformationOfOrder R A n φ :=
   Iff.rfl
 
-/-- A deformation of order `n` is one of every smaller order. -/
+/-- A deformation of order {lean}`n` is one of every smaller order. -/
 theorem IsAlgebraDeformationOfOrder.mono {n n' : ℕ} {φ : ℕ → (Fin 2 → A) →ₘₗ[R] A}
     (h : IsAlgebraDeformationOfOrder R A n' φ) (hn : n ≤ n') :
     IsAlgebraDeformationOfOrder R A n φ :=
   ⟨h.zero_eq, fun k hk ↦ h.deformationAssociator_eq_zero k (hk.trans hn)⟩
 
-/-- Being a deformation of order `n` only depends on the coefficients `φ 0, …, φ n`. -/
+/-- Being a deformation of order {lean}`n` only depends on the coefficients
+$`\varphi 0, \ldots, \varphi n`. -/
 theorem IsAlgebraDeformationOfOrder.congr {n : ℕ} {φ ψ : ℕ → (Fin 2 → A) →ₘₗ[R] A}
     (h : IsAlgebraDeformationOfOrder R A n φ) (hφψ : ∀ i ≤ n, φ i = ψ i) :
     IsAlgebraDeformationOfOrder R A n ψ :=
@@ -342,8 +360,8 @@ theorem IsAlgebraDeformationOfOrder.congr {n : ℕ} {φ ψ : ℕ → (Fin 2 → 
     rw [← deformationAssociator_congr fun i hi ↦ hφψ i (hi.trans hk)]
     exact h.deformationAssociator_eq_zero k hk⟩
 
-/-- A deformation of order zero is a family with constant term `μ`: modulo `t`, the
-associativity of `μₜ` is that of `μ`. -/
+/-- A deformation of order zero is a family with constant term $`\mu`: modulo $`t`, the
+associativity of $`\mu_t` is that of $`\mu`. -/
 @[simp]
 theorem isAlgebraDeformationOfOrder_zero_iff {φ : ℕ → (Fin 2 → A) →ₘₗ[R] A} :
     IsAlgebraDeformationOfOrder R A 0 φ ↔ φ 0 = MultilinearMap.mkPiAlgebraFin R 2 A := by
@@ -352,8 +370,8 @@ theorem isAlgebraDeformationOfOrder_zero_iff {φ : ℕ → (Fin 2 → A) →ₘ�
   ext v
   simp [deformationAssociator_apply, h, mul_assoc]
 
-/-- **The coefficient of `tⁿ⁺¹` in the associator** of `μₜ` is the obstruction of the
-truncation at order `n` minus the Hochschild coboundary of `φ (n + 1)`. -/
+/-- *The coefficient of $`t^{n+1}` in the associator* of $`\mu_t` is the obstruction of the
+truncation at order {lean}`n` minus the Hochschild coboundary of {lean}`φ (n + 1)`. -/
 theorem deformationAssociator_succ {φ : ℕ → (Fin 2 → A) →ₘₗ[R] A}
     (h₀ : φ 0 = MultilinearMap.mkPiAlgebraFin R 2 A) (n : ℕ) :
     deformationAssociator φ (n + 1) =
@@ -381,8 +399,8 @@ theorem deformationAssociator_succ {φ : ℕ → (Fin 2 → A) →ₘₗ[R] A}
     ← MultilinearMap.mkPiAlgebraFin_gerstenhaberComp_add_gerstenhaberComp_mkPiAlgebraFin, ← h₀]
   simp
 
-/-- **Extending a deformation by one order.** A deformation of order `n` is a deformation of
-order `n + 1` exactly when the Hochschild coboundary of `φ (n + 1)` is the obstruction. -/
+/-- *Extending a deformation by one order.* A deformation of order {lean}`n` is a deformation of
+order $`n + 1` exactly when the Hochschild coboundary of {lean}`φ (n + 1)` is the obstruction. -/
 theorem IsAlgebraDeformationOfOrder.isAlgebraDeformationOfOrder_succ_iff {n : ℕ}
     {φ : ℕ → (Fin 2 → A) →ₘₗ[R] A} (h : IsAlgebraDeformationOfOrder R A n φ) :
     IsAlgebraDeformationOfOrder R A (n + 1) φ ↔
@@ -394,8 +412,8 @@ theorem IsAlgebraDeformationOfOrder.isAlgebraDeformationOfOrder_succ_iff {n : �
     · exact h.deformationAssociator_eq_zero k (Nat.lt_succ_iff.1 hk)
     · rw [deformationAssociator_succ h.zero_eq, hd, sub_self]
 
-/-- **Deformations of order one are Hochschild cocycles.** A family is a deformation of order
-one exactly when its constant term is `μ` and `φ 1` is a Hochschild `2`-cocycle. -/
+/-- *Deformations of order one are Hochschild cocycles.* A family is a deformation of order
+one exactly when its constant term is $`\mu` and {lean}`φ 1` is a Hochschild $`2`-cocycle. -/
 theorem isAlgebraDeformationOfOrder_one_iff {φ : ℕ → (Fin 2 → A) →ₘₗ[R] A} :
     IsAlgebraDeformationOfOrder R A 1 φ ↔
       φ 0 = MultilinearMap.mkPiAlgebraFin R 2 A ∧ φ 1 ∈ hochschildBimoduleCocycles R A A 2 := by
@@ -406,8 +424,8 @@ theorem isAlgebraDeformationOfOrder_one_iff {φ : ℕ → (Fin 2 → A) →ₘ�
   · refine ((isAlgebraDeformationOfOrder_zero_iff.2 h₀).isAlgebraDeformationOfOrder_succ_iff).2 ?_
     rwa [algebraDeformationObstruction_zero, ← mem_hochschildBimoduleCocycles_iff]
 
-/-- **The obstruction is a Hochschild cocycle.** For a deformation of order `n`, the obstruction
-to extending it to order `n + 1` is a Hochschild `3`-cocycle. -/
+/-- *The obstruction is a Hochschild cocycle.* For a deformation of order {lean}`n`, the obstruction
+to extending it to order $`n + 1` is a Hochschild $`3`-cocycle. -/
 theorem IsAlgebraDeformationOfOrder.algebraDeformationObstruction_mem_hochschildBimoduleCocycles
     {n : ℕ} {φ : ℕ → (Fin 2 → A) →ₘₗ[R] A} (h : IsAlgebraDeformationOfOrder R A n φ) :
     algebraDeformationObstruction φ n ∈ hochschildBimoduleCocycles R A A 3 := by
@@ -438,23 +456,23 @@ section Cohomology
 
 variable {R A : Type*} [CommRing R] [Ring A] [Algebra R A]
 
-/-- The **obstruction class** of a deformation of order `n`: the class in `HH³(A, A)` of the
-obstruction to extending it to order `n + 1`. -/
+/-- The *obstruction class* of a deformation of order {lean}`n`: the class in $`HH^3(A, A)` of the
+obstruction to extending it to order $`n + 1`. -/
 def IsAlgebraDeformationOfOrder.obstructionClass {n : ℕ} {φ : ℕ → (Fin 2 → A) →ₘₗ[R] A}
     (h : IsAlgebraDeformationOfOrder R A n φ) : hochschildBimoduleCohomology R A A 3 :=
   hochschildBimoduleCohomology.mk R A A 3
     ⟨_, h.algebraDeformationObstruction_mem_hochschildBimoduleCocycles⟩
 
-/-- Unfolding `TauCeti.IsAlgebraDeformationOfOrder.obstructionClass`. -/
+/-- Unfolding {name}`TauCeti.IsAlgebraDeformationOfOrder.obstructionClass`. -/
 theorem IsAlgebraDeformationOfOrder.obstructionClass_def {n : ℕ}
     {φ : ℕ → (Fin 2 → A) →ₘₗ[R] A} (h : IsAlgebraDeformationOfOrder R A n φ) :
     h.obstructionClass = hochschildBimoduleCohomology.mk R A A 3
       ⟨_, h.algebraDeformationObstruction_mem_hochschildBimoduleCocycles⟩ :=
   (rfl)
 
-/-- **The obstruction class is the obstruction to extension.** A deformation of order `n`
-extends to a deformation of order `n + 1` with the same coefficients up to order `n` exactly
-when its obstruction class in `HH³(A, A)` vanishes. -/
+/-- *The obstruction class is the obstruction to extension.* A deformation of order {lean}`n`
+extends to a deformation of order $`n + 1` with the same coefficients up to order {lean}`n` exactly
+when its obstruction class in $`HH^3(A, A)` vanishes. -/
 theorem IsAlgebraDeformationOfOrder.obstructionClass_eq_zero_iff {n : ℕ}
     {φ : ℕ → (Fin 2 → A) →ₘₗ[R] A} (h : IsAlgebraDeformationOfOrder R A n φ) :
     h.obstructionClass = 0 ↔
@@ -467,8 +485,8 @@ theorem IsAlgebraDeformationOfOrder.obstructionClass_eq_zero_iff {n : ℕ}
   rw [obstructionClass_def, hochschildBimoduleCohomology.mk_eq_zero_iff]
   exact mem_hochschildBimoduleCoboundaries_succ_iff (n := 2)
 
-/-- **Unobstructedness.** If `HH³(A, A)` vanishes, every deformation of order `n` extends to a
-formal deformation with the same coefficients up to order `n`. -/
+/-- *Unobstructedness.* If $`HH^3(A, A)` vanishes, every deformation of order {lean}`n` extends to a
+formal deformation with the same coefficients up to order {lean}`n`. -/
 theorem IsAlgebraDeformationOfOrder.exists_isFormalAlgebraDeformation
     [Subsingleton (hochschildBimoduleCohomology R A A 3)] {n : ℕ}
     {φ : ℕ → (Fin 2 → A) →ₘₗ[R] A} (h : IsAlgebraDeformationOfOrder R A n φ) :

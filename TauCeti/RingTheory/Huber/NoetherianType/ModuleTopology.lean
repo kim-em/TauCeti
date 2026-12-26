@@ -10,28 +10,37 @@ public import TauCeti.RingTheory.Huber.ModuleTopology.NaturallyComplete
 public import TauCeti.RingTheory.Huber.ModuleTopology.Strict
 public import TauCeti.RingTheory.Huber.NoetherianType.Basic
 public import TauCeti.RingTheory.Huber.StrictMorphism
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Finite modules over a Huber ring of noetherian type
 
-Let `A` be a complete Hausdorff Huber ring of noetherian type (`TauCeti.Huber.IsNoetherianType`).
-This file establishes the module-topology properties of finitely generated `A`-modules across the
-two defining branches of `IsNoetherianType` (noetherian ring of definition or strongly noetherian
-Tate ring): Hausdorffness (`t2Space_of_isModuleTopology`, `t2Space_moduleTopology`), natural
-completeness (`isNaturallyComplete`), uniform-group completeness and nonarchimedeanness
-(`complete_t2_nonarchimedean_of_isModuleTopology`), closedness of submodules
-(`Submodule.isClosed_of_isNoetherianType`), strictness of `A`-linear maps
-(`LinearMap.isStrictMap_of_isNoetherianType`), and subspace module topology on finitely generated
-submodules (`Submodule.isModuleTopology_of_isNoetherianType`, taking `[Module.Finite A L]` since
-`A` itself need not be noetherian).
+Let $`A` be a complete Hausdorff Huber ring of noetherian type
+({name}`TauCeti.Huber.IsNoetherianType`). This file establishes the module-topology properties of
+finitely generated $`A`-modules across the two defining branches of
+{forward_lean (ns := TauCeti.Huber.IsNoetherianType)}`IsNoetherianType` (noetherian ring of
+definition or strongly noetherian Tate ring): Hausdorffness
+({forward (full := TauCeti.Huber.IsNoetherianType.t2Space_of_isModuleTopology)}`t2Space_of_isModuleTopology`,
+{forward (full := TauCeti.Huber.IsNoetherianType.t2Space_moduleTopology)}`t2Space_moduleTopology`),
+natural completeness
+({forward (full := TauCeti.Huber.IsNoetherianType.isNaturallyComplete)}`isNaturallyComplete`),
+uniform-group completeness and nonarchimedeanness
+({forward (full := TauCeti.Huber.IsNoetherianType.complete_t2_nonarchimedean_of_isModuleTopology)}`complete_t2_nonarchimedean_of_isModuleTopology`),
+closedness of submodules ({forward}`Submodule.isClosed_of_isNoetherianType`), strictness of
+$`A`-linear maps ({forward}`LinearMap.isStrictMap_of_isNoetherianType`), and subspace module
+topology on finitely generated submodules
+({forward}`Submodule.isModuleTopology_of_isNoetherianType`, taking the instance argument
+{forward_lean (ns := TauCeti.Huber)}`Module.Finite A L` since $`A` itself need not be noetherian).
 
 ## References
 
-* R. Huber, *A generalization of formal schemes and rigid analytic varieties*, Math. Z. 217
+* R. Huber, _A generalization of formal schemes and rigid analytic varieties_, Math. Z. 217
   (1994), §2, Lemma 2.3.
-* R. Huber, *Étale cohomology of rigid analytic varieties and adic spaces*, Aspects of
+* R. Huber, _Étale cohomology of rigid analytic varieties and adic spaces_, Aspects of
   Mathematics E30 (1996), (1.1.1) and §1.6.
-* [T. Wedhorn, *Adic Spaces*][wedhorn_adic], Proposition 6.18 and Remark 6.37.
+* {cite "wedhorn_adic"}[T. Wedhorn, _Adic Spaces_], Proposition 6.18 and Remark 6.37.
 -/
 
 public section
@@ -48,7 +57,7 @@ section SingleModule
 
 variable {M : Type*} [AddCommGroup M] [Module A M] [Module.Finite A M]
 
-/-- **A finite module over a complete Hausdorff Huber ring of noetherian type is Hausdorff** in its
+/-- *A finite module over a complete Hausdorff Huber ring of noetherian type is Hausdorff* in its
 natural topology (Huber 1994, Lemma 2.3(ii); Wedhorn, Proposition 6.18(1)). -/
 theorem IsNoetherianType.t2Space_of_isModuleTopology [TopologicalSpace M] [IsModuleTopology A M] :
     T2Space M := by
@@ -57,22 +66,22 @@ theorem IsNoetherianType.t2Space_of_isModuleTopology [TopologicalSpace M] [IsMod
     rwa [IsUniformAddGroup.rightUniformSpace_eq]
   rw [eq_moduleTopology A M]; exact IsTateRing.t2Space_moduleTopology
 
-/-- **The module topology on a finite module over a complete Hausdorff Huber ring of noetherian
-type is Hausdorff.** -/
+/-- *The module topology on a finite module over a complete Hausdorff Huber ring of noetherian
+type is Hausdorff.* -/
 theorem IsNoetherianType.t2Space_moduleTopology : @T2Space M (moduleTopology A M) :=
   let _ : TopologicalSpace M := moduleTopology A M
   IsNoetherianType.t2Space_of_isModuleTopology (A := A)
 
-/-- **Every finite module over a complete Hausdorff Huber ring of noetherian type is naturally
-complete** (Huber 1994, Lemma 2.3(ii); Wedhorn, Proposition 6.18(1)). -/
+/-- *Every finite module over a complete Hausdorff Huber ring of noetherian type is naturally
+complete* (Huber 1994, Lemma 2.3(ii); Wedhorn, Proposition 6.18(1)). -/
 theorem IsNoetherianType.isNaturallyComplete : IsNaturallyComplete A M := by
   have : (𝓤 A).IsCountablyGenerated := IsUniformAddGroup.uniformity_countably_generated
   exact isNaturallyComplete_iff_t2Space.mpr (IsNoetherianType.t2Space_moduleTopology (A := A))
 
-/-- **Uniform-group properties of a finite module with its natural topology**: over a complete
-Hausdorff Huber ring `A` of noetherian type, the canonical right uniformity on a finite `A`-module
-carrying the `A`-module topology makes it a complete, Hausdorff, nonarchimedean uniform additive
-group. -/
+/-- *Uniform-group properties of a finite module with its natural topology*: over a complete
+Hausdorff Huber ring {lean}`A` of noetherian type, the canonical right uniformity on a finite
+{lean}`A`-module carrying the {lean}`A`-module topology makes it a complete, Hausdorff,
+nonarchimedean uniform additive group. -/
 theorem IsNoetherianType.complete_t2_nonarchimedean_of_isModuleTopology
     [TopologicalSpace M] [IsModuleTopology A M] :
     letI : IsTopologicalAddGroup M := IsModuleTopology.isTopologicalAddGroup A M
@@ -87,8 +96,8 @@ theorem IsNoetherianType.complete_t2_nonarchimedean_of_isModuleTopology
     rw [eq_moduleTopology A M]; exact TauCeti.nonarchimedeanAddGroup_moduleTopology (A := A)
   exact ⟨‹_›, hcomp, ht2, hna⟩
 
-/-- **Every submodule of a finite module over a complete Hausdorff Huber ring of noetherian type is
-closed** in its natural topology (Huber 1994, Lemma 2.3(ii)). -/
+/-- *Every submodule of a finite module over a complete Hausdorff Huber ring of noetherian type is
+closed* in its natural topology (Huber 1994, Lemma 2.3(ii)). -/
 theorem _root_.Submodule.isClosed_of_isNoetherianType [TopologicalSpace M] [IsModuleTopology A M]
     (N : Submodule A M) : IsClosed (N : Set M) := by
   let _ : TopologicalSpace (M ⧸ N) := moduleTopology A (M ⧸ N)
@@ -103,8 +112,8 @@ end SingleModule
 
 section Strict
 
-/-- **Every linear map between finite modules over a complete Hausdorff Huber ring of noetherian
-type is strict** for their natural topologies (Huber 1994, Lemma 2.3(i); Wedhorn,
+/-- *Every linear map between finite modules over a complete Hausdorff Huber ring of noetherian
+type is strict* for their natural topologies (Huber 1994, Lemma 2.3(i); Wedhorn,
 Proposition 6.18(2)). -/
 theorem _root_.LinearMap.isStrictMap_of_isNoetherianType
     {M : Type*} [AddCommGroup M] [Module A M] [Module.Finite A M]
@@ -132,8 +141,8 @@ theorem _root_.LinearMap.isStrictMap_of_isNoetherianType
   have := IsModuleTopology.toContinuousSMul A M; have := IsModuleTopology.toContinuousSMul A N
   exact f.isStrictMap_of_module_finite
 
-/-- **The subspace topology on a finitely generated submodule of a finite module over a complete
-Hausdorff Huber ring of noetherian type is its natural module topology.** -/
+/-- *The subspace topology on a finitely generated submodule of a finite module over a complete
+Hausdorff Huber ring of noetherian type is its natural module topology.* -/
 theorem _root_.Submodule.isModuleTopology_of_isNoetherianType
     {M : Type*} [AddCommGroup M] [Module A M] [Module.Finite A M]
     [TopologicalSpace M] [IsModuleTopology A M]

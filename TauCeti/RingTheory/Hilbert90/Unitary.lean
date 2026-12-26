@@ -12,41 +12,54 @@ import TauCeti.RingTheory.AdjoinRoot.Automorphism
 import TauCeti.RingTheory.AdjoinRoot.Basic
 import TauCeti.RingTheory.AdjoinRoot.Charpoly
 import TauCeti.Algebra.Polynomial.Star
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Hilbert's Theorem 90 for unitary groups over profinite rings
 
-Let `O` be a profinite commutative ring (`TauCeti.IsProfiniteRing O`) with an involution `star`,
-and let `τ : O →+* O` be a ring endomorphism commuting with `star`, with `τ ^ p = 1` and an
-element of trace `∑ i < p, τ ^ i e = 1`, fixing some `c` for which `c - star c` is a unit.
+Let $`O` be a profinite commutative ring ({name}`TauCeti.IsProfiniteRing` $`O`) with an involution
+{name}`star`, and let $`\tau : O \to O` be a ring endomorphism commuting with {name}`star`, with
+$`\tau^p = 1` and an element of trace $`\sum_{i < p} \tau^i(e) = 1`, fixing some $`c` for which
+$`c - \operatorname{star}(c)` is a unit.
 
-* `TauCeti.TameHilbert90.exists_fixed_orthonormal_frame`: an invertible hermitian matrix `h` fixed
-  by `τ` has an orthonormal frame fixed by `τ`, that is a matrix `g` with `gᴴ * h * g = 1` and
-  `g.map τ = g`, of the form `g = 1 + W * (h - 1)`.
-* `IsTameAtLevel.exists_mem_unitaryGroupOf_mul_map_eq_of_twistedNorm_eq_one_of_isProfiniteRing`
-  (in `TauCeti.TameHilbert90`): if moreover `τ` is tame at a level `m` with `star m = m`, then a
-  unitary matrix `s = 1 + m • Y` whose twisted norm `s * τ s * ⋯ * τ ^ (p - 1) s` is `1` is
-  `g * (τ g)⁻¹` for a unitary `g = 1 + m • W`.
+* {forward}`TauCeti.TameHilbert90.exists_fixed_orthonormal_frame`: an invertible hermitian matrix
+  $`h` fixed by $`\tau` has an orthonormal frame fixed by $`\tau`, that is a matrix $`g` with
+  $`g^{\mathsf{H}} \cdot h \cdot g = 1` and $`\tau(g) = g` (applying $`\tau` entrywise), of the form
+  $`g = 1 + W \cdot (h - 1)`.
+* {forward (full := TauCeti.TameHilbert90.IsTameAtLevel.exists_mem_unitaryGroupOf_mul_map_eq_of_twistedNorm_eq_one_of_isProfiniteRing)}`IsTameAtLevel.exists_mem_unitaryGroupOf_mul_map_eq_of_twistedNorm_eq_one_of_isProfiniteRing`
+  (in the namespace TauCeti.TameHilbert90): if moreover $`\tau` is tame at a level $`m` with
+  $`\operatorname{star}(m) = m`, then a unitary matrix $`s = 1 + m \cdot Y` whose twisted norm
+  $`s \cdot \tau(s) \cdots \tau^{p - 1}(s)` is $`1` is $`g \cdot \tau(g)^{-1}` for a unitary
+  $`g = 1 + m \cdot W`.
 
-The frame is a polynomial in `h`, found in the profinite ring `A = O[X] ⧸ (charpoly h)`. There `τ`
-and `star`, acting on coefficients, induce commuting ring endomorphisms `θ` and `ρ`, and `ρ` is an
-involution of the fixed subring `F` of `θ`, which is profinite. Since `c - star c` is a unit, `ρ`
-is tame on `F` at the level `X - 1` with exponent `2`, so the `ρ`-fixed unit `X` of `F` is a norm
-`z * ρ z` with `z ≡ 1` modulo `X - 1`. Evaluating `z⁻¹` at `h` gives a matrix `T`, fixed by `τ`,
-with `T * h * Tᴴ = 1`. The unitary case reduces to Hilbert's Theorem 90 for `GL n O`
-(`TauCeti.TameHilbert90.IsTameAtLevel.exists_mul_map_eq_of_twistedNorm_eq_one_of_isProfiniteRing`):
-a solution `k` there is corrected to the unitary `k * g` by a `τ`-fixed orthonormal frame `g` of
-the hermitian matrix `kᴴ * k`.
+The frame is a polynomial in $`h`, found in the profinite ring
+$`A = O[X] / (\operatorname{charpoly}(h))`. There $`\tau` and {name}`star`, acting on coefficients,
+induce commuting ring endomorphisms $`\theta` and $`\rho`, and $`\rho` is an involution of the fixed
+subring $`F` of $`\theta`, which is profinite. Since $`c - \operatorname{star}(c)` is a unit,
+$`\rho` is tame on $`F` at the level $`X - 1` with exponent $`2`, so the $`\rho`-fixed unit $`X` of
+$`F` is a norm $`z \cdot \rho(z)` with $`z \equiv 1` modulo $`X - 1`. Evaluating $`z^{-1}` at $`h`
+gives a matrix $`T`, fixed by $`\tau`, with $`T \cdot h \cdot T^{\mathsf{H}} = 1`. The unitary case
+reduces to Hilbert's Theorem 90 for $`\operatorname{GL}(n, O)`
+({name}`TauCeti.TameHilbert90.IsTameAtLevel.exists_mul_map_eq_of_twistedNorm_eq_one_of_isProfiniteRing`):
+a solution $`k` there is corrected to the unitary $`k \cdot g` by a $`\tau`-fixed orthonormal frame
+$`g` of the hermitian matrix $`k^{\mathsf{H}} \cdot k`.
 
 ## References
 
-* P. Scholze, *The Langlands–Kottwitz approach for some simple Shimura varieties*, Invent. Math.
+* P. Scholze, _The Langlands–Kottwitz approach for some simple Shimura varieties_, Invent. Math.
   192 (2013), Lemma 2.2.
-* The construction of the frame in `O[X] ⧸ (charpoly h)` and the reduction of the unitary case to
-  `GL n` follow L. Alpöge and L. Sernau, Lean formalization of the Riemann Hypothesis for Dirichlet
-  L-functions (`https://github.com/lsernau/grh-lean`, commit `72fead1`),
-  `grh/src/Lib/GaloisRep/Hilbert90/UnitaryGroups.lean` (`New.exists_fixed_orthonormal_frame`,
-  `New.unitary_hilbert90_at_level`).
+* The construction of the frame in $`O[X] / (\operatorname{charpoly}(h))` and the reduction of the
+  unitary case to $`\operatorname{GL} n` follow L. Alpöge and L. Sernau, Lean formalization of the
+  Riemann Hypothesis for Dirichlet L-functions ([https://github.com/lsernau/grh-lean][grhlean],
+  commit [72fead1][grhlean-72fead1]),
+  [grh/src/Lib/GaloisRep/Hilbert90/UnitaryGroups.lean][UnitaryGroups] (the source's lemma on fixed
+  orthonormal frames, the source's lemma on unitary Hilbert 90 at a level).
+
+[grhlean]: https://github.com/lsernau/grh-lean
+[grhlean-72fead1]: https://github.com/lsernau/grh-lean/tree/72fead102f663d5c7a407964a13dc0cf9d977207
+[UnitaryGroups]: https://github.com/lsernau/grh-lean/blob/72fead102f663d5c7a407964a13dc0cf9d977207/grh/src/Lib/GaloisRep/Hilbert90/UnitaryGroups.lean
 -/
 
 public section
@@ -59,9 +72,11 @@ variable {O n : Type*} [CommRing O] [Fintype n] [DecidableEq n]
 
 variable [StarRing O]
 
-/-- The polynomial core of `exists_fixed_orthonormal_frame`: some polynomial `T = 1 + (X - 1) * y`
-has a value at `h` fixed by `τ`, with `T(h) * h * T(h)ᴴ = 1`. It is found in `O[X] ⧸ (charpoly h)`
-by `exists_fixed_mul_mul_map_eq_one`, for the endomorphisms induced by `τ` and `star`. -/
+/-- The polynomial core of {forward}`exists_fixed_orthonormal_frame`: some polynomial
+$`T = 1 + (X - 1) \cdot y` has a value at {lean}`h` fixed by {lean}`τ`, with
+$`T(h) \cdot h \cdot T(h)^{\mathsf{H}} = 1`. It is found in $`O[X] / (\operatorname{charpoly}(h))`
+by {name}`exists_fixed_mul_mul_map_eq_one`, for the endomorphisms induced by {lean}`τ` and
+{name}`star`. -/
 private theorem exists_polynomial_mul_mul_conjTranspose_eq_one [IsProfiniteRing O] {τ : O →+* O}
     {p : ℕ} (hτ : τ ^ p = 1) {e : O} (he : ∑ i ∈ range p, (τ ^ i) e = 1)
     (hτ_star : ∀ x, τ (star x) = star (τ x)) {c : O} (hc : τ c = c)
@@ -113,11 +128,12 @@ private theorem exists_polynomial_mul_mul_conjTranspose_eq_one [IsProfiniteRing 
       AdjoinRoot.algHomEquiv_symm_apply_mk, h_star, map_one,
       AdjoinRoot.algHomEquiv_symm_apply_root] at h_val
 
-/-- **Orthonormal frames fixed by `τ`.** Let `O` be a profinite ring with an involution, and `τ` a
-ring endomorphism commuting with `star`, with `τ ^ p = 1` and an element `e` of trace
-`∑ i < p, τ ^ i e = 1`, fixing some `c` for which `c - star c` is a unit. Then an invertible
-hermitian matrix `h` fixed by `τ` has an orthonormal frame fixed by `τ`: a matrix
-`g = 1 + W * (h - 1)` with `g.map τ = g` and `gᴴ * h * g = 1`. -/
+/-- *Orthonormal frames fixed by {lean}`τ`.* Let {lean}`O` be a profinite ring with an involution,
+and {lean}`τ` a ring endomorphism commuting with {name}`star`, with $`\tau^p = 1` and an element
+{lean}`e` of trace $`\sum_{i < p} \tau^i(e) = 1`, fixing some {lean}`c` for which {lean}`c - star c`
+is a unit. Then an invertible hermitian matrix {lean}`h` fixed by {lean}`τ` has an orthonormal frame
+fixed by {lean}`τ`: a matrix $`g = 1 + W \cdot (h - 1)` with $`\tau(g) = g` (applying $`\tau`
+entrywise) and $`g^{\mathsf{H}} \cdot h \cdot g = 1`. -/
 theorem exists_fixed_orthonormal_frame [IsProfiniteRing O] {τ : O →+* O} {p : ℕ} (hτ : τ ^ p = 1)
     {e : O} (he : ∑ i ∈ range p, (τ ^ i) e = 1) (hτ_star : ∀ x, τ (star x) = star (τ x)) {c : O}
     (hc : τ c = c) (hc_unit : IsUnit (c - star c)) {h : Matrix n n O} (hh_unit : IsUnit h)
@@ -135,11 +151,12 @@ theorem exists_fixed_orthonormal_frame [IsProfiniteRing O] {τ : O →+* O} {p :
 
 namespace IsTameAtLevel
 
-/-- **Hilbert's Theorem 90 for the unitary group at congruence level `m` over a profinite ring.**
-Let `τ` be tame at level `m` with exponent `p`, commute with `star`, have an element `e` of trace
-`∑ i < p, τ ^ i e = 1`, and fix some `c` for which `c - star c` is a unit, and let `star m = m`. If
-a unitary matrix `s = 1 + m • Y` has twisted norm `s * τ s * ⋯ * τ ^ (p - 1) s = 1`, then
-`s * τ g = g` for a unitary matrix `g = 1 + m • W`. -/
+/-- *Hilbert's Theorem 90 for the unitary group at congruence level {lean}`m` over a profinite
+ring.* Let {lean}`τ` be tame at level {lean}`m` with exponent {lean}`p`, commute with {name}`star`,
+have an element {lean}`e` of trace $`\sum_{i < p} \tau^i(e) = 1`, and fix some {lean}`c` for which
+{lean}`c - star c` is a unit, and let {lean}`star m = m`. If a unitary matrix $`s = 1 + m \cdot Y`
+has twisted norm $`s \cdot \tau(s) \cdots \tau^{p - 1}(s) = 1`, then $`s \cdot \tau(g) = g` for a
+unitary matrix $`g = 1 + m \cdot W`. -/
 theorem exists_mem_unitaryGroupOf_mul_map_eq_of_twistedNorm_eq_one_of_isProfiniteRing
     [IsProfiniteRing O] {τ : O →+* O} {p : ℕ} {m : O} (h_tame : IsTameAtLevel τ p m) {e : O}
     (he : ∑ i ∈ range p, (τ ^ i) e = 1) (hτ_star : ∀ x, τ (star x) = star (τ x)) {c : O}

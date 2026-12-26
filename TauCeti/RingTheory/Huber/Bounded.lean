@@ -10,97 +10,124 @@ public import Mathlib.Algebra.Ring.Subring.Basic
 public import Mathlib.Topology.Algebra.TopologicallyNilpotent
 public import Mathlib.Topology.Algebra.UniformRing
 public import TauCeti.Topology.Algebra.Module.Bounded
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Bounded subsets of topological rings and modules
 
-A subset `S` of a topological monoid with zero is *bounded* when every neighbourhood `U` of zero
-absorbs `S`: there is a neighbourhood `V` of zero with `V * S ⊆ U`. This is the notion of
-boundedness underlying Huber's theory of adic spaces (Wedhorn, *Adic Spaces*, Definition 5.27),
-where it is the condition cutting out the rings of definition of a Huber ring.
+A subset $`S` of a topological monoid with zero is _bounded_ when every neighbourhood $`U` of zero
+absorbs $`S`: there is a neighbourhood $`V` of zero with $`V \cdot S \subseteq U`. This is the
+notion of boundedness underlying Huber's theory of adic spaces (Wedhorn, _Adic Spaces_, Definition
+5.27), where it is the condition cutting out the rings of definition of a Huber ring.
 
-The same condition makes sense for a subset `S` of a topological `R`-module `M`: every
-neighbourhood `U` of zero in `M` contains `V • S` for some neighbourhood `V` of zero in `R`. This
-is `TauCeti.IsModuleBounded`, developed in `TauCeti.Topology.Algebra.Module.Bounded`. Boundedness
-in a ring is the case of the ring acting on itself (`isModuleBounded_self_iff`), and the shared
-elementary calculus is derived from the module calculus. In a topological `R`-algebra, a bounded
-subset is bounded for the `R`-module structure as soon as the structure map is continuous at zero
-(`IsBounded.isModuleBounded`).
+The same condition makes sense for a subset $`S` of a topological $`R`-module $`M`: every
+neighbourhood $`U` of zero in $`M` contains $`V \cdot S` for some neighbourhood $`V` of zero in
+$`R`. This is {name}`TauCeti.IsModuleBounded`, developed in
+{module}`TauCeti.Topology.Algebra.Module.Bounded`. Boundedness in a ring is the case of the ring
+acting on itself
+({forward (full := TauCeti.Huber.isModuleBounded_self_iff)}`isModuleBounded_self_iff`), and the
+shared elementary calculus is derived from the module calculus. In a topological $`R`-algebra, a
+bounded subset is bounded for the $`R`-module structure as soon as the structure map is continuous
+at zero ({forward (full := TauCeti.Huber.IsBounded.isModuleBounded)}`IsBounded.isModuleBounded`).
 
 ## Provenance
 
-`IsBounded` and the elementary calculus — `IsBounded.subset`, `isBounded_empty`,
-`isBounded_singleton_zero`, `isBounded_pair_zero_one`, `IsBounded.union`, `IsBounded.mul`,
-`isBounded_singleton` and `isBounded_finite` — follow William Coram's mathlib4#40013, as do
-several of their proofs; the ring versions of the shared calculus are derived from the module
-versions in `TauCeti.Topology.Algebra.Module.Bounded`, whose proofs adapt them. Everything else
-here is new: the finite unions `isBounded_iUnion`, the sums and negatives `IsBounded.add`,
-`isBounded_finsetSum`, `IsBounded.neg` and `isBounded_neg`, the nonarchimedean
-`IsBounded.addSubgroupClosure` and `isBounded_sup`, the image, transport and product lemmas, and
-the comparison with `IsModuleBounded`. The selection and ordering of the ring results follows
-AINTLIB's `Bounded.lean`; its proofs were not used.
+{forward (full := TauCeti.Huber.IsBounded)}`IsBounded` and the elementary calculus —
+{forward (full := TauCeti.Huber.IsBounded.subset)}`IsBounded.subset`,
+{forward (full := TauCeti.Huber.isBounded_empty)}`isBounded_empty`,
+{forward (full := TauCeti.Huber.isBounded_singleton_zero)}`isBounded_singleton_zero`,
+{forward (full := TauCeti.Huber.isBounded_pair_zero_one)}`isBounded_pair_zero_one`,
+{forward (full := TauCeti.Huber.IsBounded.union)}`IsBounded.union`,
+{forward (full := TauCeti.Huber.IsBounded.mul)}`IsBounded.mul`,
+{forward (full := TauCeti.Huber.isBounded_singleton)}`isBounded_singleton` and
+{forward (full := TauCeti.Huber.isBounded_finite)}`isBounded_finite` — follow William Coram's
+mathlib4#40013, as do several of their proofs; the ring versions of the shared calculus are derived
+from the module versions in {module}`TauCeti.Topology.Algebra.Module.Bounded`, whose proofs adapt
+them. Everything else here is new: the finite unions
+{forward (full := TauCeti.Huber.isBounded_iUnion)}`isBounded_iUnion`, the sums and negatives
+{forward (full := TauCeti.Huber.IsBounded.add)}`IsBounded.add`,
+{forward (full := TauCeti.Huber.isBounded_finsetSum)}`isBounded_finsetSum`,
+{forward (full := TauCeti.Huber.IsBounded.neg)}`IsBounded.neg` and
+{forward (full := TauCeti.Huber.isBounded_neg)}`isBounded_neg`, the nonarchimedean
+{forward (full := TauCeti.Huber.IsBounded.addSubgroupClosure)}`IsBounded.addSubgroupClosure` and
+{forward (full := TauCeti.Huber.isBounded_sup)}`isBounded_sup`, the image, transport and product
+lemmas, and the comparison with {forward_lean (ns := TauCeti.Huber.IsBounded)}`IsModuleBounded`. The
+selection and ordering of the ring results follows AINTLIB's
+{module}`TauCeti.RingTheory.Huber.Bounded`; its proofs were not used.
 
 ## Main definitions
 
-* `TauCeti.Huber.IsBounded`: `S` is bounded, i.e. every neighbourhood of zero absorbs `S`.
+* {forward}`TauCeti.Huber.IsBounded`: $`S` is bounded, i.e. every neighbourhood of zero absorbs
+  $`S`.
 
 ## Main results
 
-* `TauCeti.Huber.isBounded_iff`: unfolding lemma for `IsBounded`.
-* `TauCeti.Huber.isBounded_finsetProd`: a finite pointwise product of bounded sets is bounded.
-* `TauCeti.Huber.isBounded_finite`: finite sets are bounded.
-* `TauCeti.Huber.isBounded_of_isLinearTopology`: in a linearly topologized commutative ring, such
-  as an adic ring, every subset is bounded.
-* `TauCeti.Huber.IsBounded.union`, `TauCeti.Huber.IsBounded.mul`: unions and pointwise products
-  of bounded sets are bounded.
-* `TauCeti.Huber.IsBounded.closure`: in a regular space with separately continuous
-  multiplication, the closure of a bounded set is bounded.
-* `TauCeti.Huber.IsBounded.add`, `TauCeti.Huber.isBounded_finsetSum`: in a semiring with
-  continuous addition, pointwise sums of finitely many bounded sets are bounded.
-* `TauCeti.Huber.IsBounded.neg`, `TauCeti.Huber.isBounded_neg`: in a topological monoid with
-  zero with a distributive continuous negation, a set is bounded exactly when its pointwise
-  negation is.
-* `TauCeti.Huber.IsBounded.addSubgroupClosure`: over a ring with a nonarchimedean additive group,
-  the additive subgroup generated by a bounded set is bounded.
-* `TauCeti.Huber.isBounded_sup`: the join of two bounded subrings of a commutative ring is
-  bounded — the boundedness input for joins of rings of definition.
-* `TauCeti.Huber.IsBounded.image`: a morphism continuous at zero which is open at zero preserves
-  boundedness, and `TauCeti.Huber.isBounded_image_ringEquiv_iff` transports boundedness along a
-  topological ring isomorphism.
-* `TauCeti.Huber.isBounded_prod_iff`: a subset of a product of two topological rings, or more
-  generally monoids with zero, is bounded exactly when both of its projections are.
-* `TauCeti.Huber.IsBounded.smul`: a bounded set of scalars times a bounded subset of a module is
+* {forward}`TauCeti.Huber.isBounded_iff`: unfolding lemma for
+  {forward (full := TauCeti.Huber.IsBounded)}`IsBounded`.
+* {forward}`TauCeti.Huber.isBounded_finsetProd`: a finite pointwise product of bounded sets is
   bounded.
-* `TauCeti.Huber.isBounded_image_completion_coe_of_isBounded` and
-  `TauCeti.Huber.isBounded_of_isBounded_image_completion_coe`: in a uniform topological ring, a
-  subset is bounded exactly when its image in the completion is bounded.
-* `Subring.not_isUnit_of_isTopologicallyNilpotent`: a topologically nilpotent element of a
+* {forward}`TauCeti.Huber.isBounded_finite`: finite sets are bounded.
+* {forward}`TauCeti.Huber.isBounded_of_isLinearTopology`: in a linearly topologized commutative
+  ring, such as an adic ring, every subset is bounded.
+* {forward}`TauCeti.Huber.IsBounded.union`, {forward}`TauCeti.Huber.IsBounded.mul`: unions and
+  pointwise products of bounded sets are bounded.
+* {forward}`TauCeti.Huber.IsBounded.closure`: in a regular space with separately continuous
+  multiplication, the closure of a bounded set is bounded.
+* {forward}`TauCeti.Huber.IsBounded.add`, {forward}`TauCeti.Huber.isBounded_finsetSum`: in a
+  semiring with continuous addition, pointwise sums of finitely many bounded sets are bounded.
+* {forward}`TauCeti.Huber.IsBounded.neg`, {forward}`TauCeti.Huber.isBounded_neg`: in a topological
+  monoid with zero with a distributive continuous negation, a set is bounded exactly when its
+  pointwise negation is.
+* {forward}`TauCeti.Huber.IsBounded.addSubgroupClosure`: over a ring with a nonarchimedean additive
+  group, the additive subgroup generated by a bounded set is bounded.
+* {forward}`TauCeti.Huber.isBounded_sup`: the join of two bounded subrings of a commutative ring is
+  bounded — the boundedness input for joins of rings of definition.
+* {forward}`TauCeti.Huber.IsBounded.image`: a morphism continuous at zero which is open at zero
+  preserves boundedness, and {forward}`TauCeti.Huber.isBounded_image_ringEquiv_iff` transports
+  boundedness along a topological ring isomorphism.
+* {forward}`TauCeti.Huber.isBounded_prod_iff`: a subset of a product of two topological rings, or
+  more generally monoids with zero, is bounded exactly when both of its projections are.
+* {forward}`TauCeti.Huber.IsBounded.smul`: a bounded set of scalars times a bounded subset of a
+  module is bounded.
+* {forward}`TauCeti.Huber.isBounded_image_completion_coe_of_isBounded` and
+  {forward}`TauCeti.Huber.isBounded_of_isBounded_image_completion_coe`: in a uniform topological
+  ring, a subset is bounded exactly when its image in the completion is bounded.
+* {forward}`Subring.not_isUnit_of_isTopologicallyNilpotent`: a topologically nilpotent element of a
   bounded subring of a nonzero Hausdorff ring is not invertible in that subring.
 
 ## Implementation notes
 
-This is not Mathlib's `Bornology.IsVonNBounded`. That predicate asks that every neighbourhood of
-zero *absorb* `S` after dilation by a norm-large scalar, so it needs a `SeminormedRing` of scalars
-to have a bornology to be cofinal in; a Huber ring such as `ℤ_[p]⟦T⟧` with its `(p, T)`-adic
-topology carries no such norm. The two notions agree over a nontrivially normed field acting on
-itself, but neither the statement shape (`∃ V ∈ 𝓝 0, V * S ⊆ U` against
-`∀ᶠ a in cobounded, S ⊆ a • U`) nor the hypotheses transfer.
+This is not Mathlib's
+{name (scope := "Mathlib.Analysis.LocallyConvex.Bounded")}`Bornology.IsVonNBounded`. That predicate
+asks that every neighbourhood of zero _absorb_ $`S` after dilation by a norm-large scalar, so it
+needs a
+{name (scope := "Mathlib.Analysis.Normed.Ring.Basic")}`SeminormedRing`
+of scalars to have a bornology to be cofinal in; a Huber ring such as $`\mathbb{Z}_p[[T]]`
+with its $`(p, T)`-adic topology carries no such norm. The two notions agree
+over a nontrivially normed field acting on itself, but neither the statement shape
+($`\exists V \in \mathcal{N}(0),\ V \cdot S \subseteq U` against
+$`\forall^{f} a \in \operatorname{cobounded},\ S \subseteq a \cdot U`) nor the hypotheses transfer.
 
-Boundedness is *not* preserved by an arbitrary continuous homomorphism: giving `ℚ_[p]` the
-discrete topology makes every subset bounded, while the identity to the `p`-adic topology is
-continuous and `ℚ_[p]` is not bounded in itself. `IsBounded.image` therefore carries the extra
-hypothesis that the morphism maps neighbourhoods of zero to neighbourhoods of zero.
-Between Huber rings a weaker hypothesis suffices: that the image of an ideal of definition
-generate an open ideal (`TauCeti.Huber.IsBounded.image_of_map_extendedIdealOfDefinition_mem_nhds`),
+Boundedness is _not_ preserved by an arbitrary continuous homomorphism: giving $`\mathbb{Q}_p` the
+discrete topology makes every subset bounded, while the identity to the $`p`-adic topology is
+continuous and $`\mathbb{Q}_p` is not bounded in itself.
+{forward (full := TauCeti.Huber.IsBounded.image)}`IsBounded.image` therefore carries the extra
+hypothesis that the morphism maps neighbourhoods of zero to neighbourhoods of zero. Between Huber
+rings a weaker hypothesis suffices: that the image of an ideal of definition generate an open ideal
+({name (scope := "TauCeti.RingTheory.Huber.OpenIdeal")}`TauCeti.Huber.IsBounded.image_of_map_extendedIdealOfDefinition_mem_nhds`),
 which holds for every continuous homomorphism out of a Tate ring.
 
 ## References
 
-* [Wedhorn, *Adic Spaces*][wedhorn_adic], Definition 5.27 and Remark 5.28.
-* William Coram, *feat: define bounded sets and power bounded elements*,
+* {cite "wedhorn_adic"}[Wedhorn, _Adic Spaces_], Definition 5.27 and Remark 5.28.
+* William Coram, _feat: define bounded sets and power bounded elements_,
   [mathlib4#40013](https://github.com/leanprover-community/mathlib4/pull/40013).
-* [AINTLIB](https://github.com/CBirkbeck/AINTLIB), branch `dev/adic-spaces`,
-  `projects/AdicSpaces/Adic spaces/Bounded.lean`.
+* [AINTLIB](https://github.com/CBirkbeck/AINTLIB), branch
+  [dev/adic-spaces](https://github.com/CBirkbeck/AINTLIB/tree/dev/adic-spaces),
+  [projects/AdicSpaces/Adic
+  spaces/Bounded.lean](https://github.com/CBirkbeck/AINTLIB/blob/dev/adic-spaces/projects/AdicSpaces/Adic%20spaces/Bounded.lean).
 
 -/
 
@@ -115,11 +142,11 @@ section MonoidWithZero
 
 variable {M : Type*} [MonoidWithZero M] [TopologicalSpace M]
 
-/-- A subset `S` of a topological monoid with zero is *bounded* if for every neighbourhood `U`
-of `0` there is a neighbourhood `V` of `0` with `V * S ⊆ U`. -/
+/-- A subset {lean}`S` of a topological monoid with zero is _bounded_ if for every neighbourhood
+$`U` of $`0` there is a neighbourhood $`V` of $`0` with $`V \cdot S \subseteq U`. -/
 def IsBounded (S : Set M) : Prop := ∀ U ∈ 𝓝 (0 : M), ∃ V ∈ 𝓝 (0 : M), V * S ⊆ U
 
-/-- Unfolding lemma for `TauCeti.Huber.IsBounded`. -/
+/-- Unfolding lemma for {name}`TauCeti.Huber.IsBounded`. -/
 theorem isBounded_iff {S : Set M} :
     IsBounded S ↔ ∀ U ∈ 𝓝 (0 : M), ∃ V ∈ 𝓝 (0 : M), V * S ⊆ U := (Iff.rfl)
 
@@ -129,7 +156,7 @@ theorem isModuleBounded_self_iff {S : Set M} : IsModuleBounded M S ↔ IsBounded
   simp only [isModuleBounded_iff, isBounded_iff, smul_eq_mul]
 
 /-- A bounded set of scalars times a bounded subset of a module is bounded. This is
-`TauCeti.IsModuleBounded.smul` for the monoid with zero acting on itself. -/
+{name}`TauCeti.IsModuleBounded.smul` for the monoid with zero acting on itself. -/
 theorem IsBounded.smul {N : Type*} [TopologicalSpace N] [Zero N] [SMul M N]
     [IsScalarTower M M N] {S : Set M} {T : Set N} (hS : IsBounded S) (hT : IsModuleBounded M T) :
     IsModuleBounded M (S • T) :=
@@ -161,12 +188,12 @@ theorem IsBounded.subset {S T : Set M} (hS : IsBounded S) (hTS : T ⊆ S) : IsBo
 theorem isBounded_empty : IsBounded (∅ : Set M) :=
   isModuleBounded_self_iff.mp (isModuleBounded_empty M)
 
-/-- The singleton `{0}` is bounded. -/
+/-- The singleton {lean}`({0} : Set M)` is bounded. -/
 @[simp]
 theorem isBounded_singleton_zero : IsBounded ({0} : Set M) :=
   isModuleBounded_self_iff.mp (isModuleBounded_singleton_zero M)
 
-/-- The pair `{0, 1}` is bounded. -/
+/-- The pair {lean}`({0, 1} : Set M)` is bounded. -/
 @[simp]
 theorem isBounded_pair_zero_one : IsBounded ({0, 1} : Set M) :=
   fun U hU ↦ ⟨U, hU, fun _ hx ↦ by
@@ -242,8 +269,8 @@ section CommMonoidWithZero
 
 variable {M : Type*} [CommMonoidWithZero M] [TopologicalSpace M]
 
-/-- **A finite pointwise product of bounded sets is bounded.** Commutativity is
-what makes the `Finset` product of sets available in the first place, and no continuity is
+/-- *A finite pointwise product of bounded sets is bounded.* Commutativity is
+what makes the {name}`Finset` product of sets available in the first place, and no continuity is
 required. -/
 theorem isBounded_finsetProd {ι : Type*} (s : Finset ι) {S : ι → Set M}
     (hS : ∀ i ∈ s, IsBounded (S i)) : IsBounded (∏ i ∈ s, S i) :=
@@ -257,8 +284,9 @@ section LinearTopology
 variable {A : Type*} [CommRing A] [TopologicalSpace A] [IsLinearTopology A A]
 
 /-- Every subset of a linearly topologized commutative ring is bounded: a neighbourhood of zero
-contains an open ideal, which absorbs every subset. This covers the adic rings, such as `ℤ_[p]`
-or `W(𝒪_F)` with its `(p, [ϖ])`-adic topology, and in particular the discrete rings. -/
+contains an open ideal, which absorbs every subset. This covers the adic rings, such as
+$`\mathbb{Z}_p` or $`W(\mathcal{O}_F)` with its $`(p, [\varpi])`-adic topology, and in particular
+the discrete rings. -/
 theorem isBounded_of_isLinearTopology (S : Set A) : IsBounded S := fun U hU ↦ by
   obtain ⟨I, hI, hIU⟩ := (IsLinearTopology.hasBasis_ideal (R := A)).mem_iff.mp hU
   exact ⟨I, hI, by
@@ -289,7 +317,7 @@ section Neg
 variable {M : Type*} [MonoidWithZero M] [HasDistribNeg M] [TopologicalSpace M] [ContinuousNeg M]
 
 /-- The pointwise negation of a bounded set is bounded in a topological monoid with zero with a
-distributive continuous negation. This is the ring analogue of `TauCeti.IsModuleBounded.neg`,
+distributive continuous negation. This is the ring analogue of {name}`TauCeti.IsModuleBounded.neg`,
 stated without assuming an additive group. -/
 theorem IsBounded.neg {S : Set M} (hS : IsBounded S) : IsBounded (-S) := by
   intro U hU
@@ -415,8 +443,8 @@ section Algebra
 variable {R A : Type*} [CommSemiring R] [Semiring A] [Algebra R A]
   [TopologicalSpace R] [TopologicalSpace A]
 
-/-- In a topological `R`-algebra whose structure map is continuous at zero, a bounded subset is
-bounded for the `R`-module structure. -/
+/-- In a topological {lean}`R`-algebra whose structure map is continuous at zero, a bounded subset
+is bounded for the {lean}`R`-module structure. -/
 theorem IsBounded.isModuleBounded (h : ContinuousAt (algebraMap R A) 0) {S : Set A}
     (hS : IsBounded S) : IsModuleBounded R S := by
   refine isModuleBounded_iff.mpr fun U hU ↦ ?_
@@ -465,11 +493,17 @@ open UniformSpace
 
 variable {A : Type*} [Ring A] [UniformSpace A] [IsUniformAddGroup A] [IsTopologicalRing A]
 
-/-- **The image of a bounded subset of `A` is bounded in `Â`.**
+/-- *The image of a bounded subset of {lean}`A` is bounded in {forward_lean}`Â`.*
 
-The closure argument follows AINTLIB (`github.com/CBirkbeck/AINTLIB`, Apache-2.0, branch
-`dev/adic-spaces` at `37bbdaeb9`), `projects/AdicSpaces/Adic spaces/LocalizationTopology.lean:545`,
-where it is stated for the rational-localisation completion. No proof was copied. -/
+The closure argument follows AINTLIB ([github.com/CBirkbeck/AINTLIB][AINTLIB], Apache-2.0, branch
+[dev/adic-spaces](https://github.com/CBirkbeck/AINTLIB/tree/dev/adic-spaces) at
+[37bbdaeb9][AINTLIB-37bbdae]), [projects/AdicSpaces/Adic spaces/LocalizationTopology.lean, line
+545](https://github.com/CBirkbeck/AINTLIB/blob/37bbdaeb9/projects/AdicSpaces/Adic%20spaces/LocalizationTopology.lean#L545),
+where it is stated for the rational-localisation completion. No proof was copied.
+
+[AINTLIB]: https://github.com/CBirkbeck/AINTLIB
+[AINTLIB-37bbdae]: https://github.com/CBirkbeck/AINTLIB/tree/37bbdaeb9ad9e3bc9f0d660feadc2779e455a91c
+-/
 theorem isBounded_image_completion_coe_of_isBounded {X : Set A}
     (hX : IsBounded X) : IsBounded (((↑) : A → Completion A) '' X) := by
   rw [isBounded_iff]
@@ -494,8 +528,8 @@ theorem isBounded_image_completion_coe_of_isBounded {X : Set A}
     exact hVX (Set.mul_mem_mul ha hxX)
   exact closure_minimal hmaps (hCc.preimage hcont) hy
 
-/-- **The converse of `isBounded_image_completion_coe_of_isBounded`.** A set whose image in `Â` is
-bounded was already bounded in `A`. -/
+/-- *The converse of {name}`isBounded_image_completion_coe_of_isBounded`.* A set whose image in
+{forward_lean}`Â` is bounded was already bounded in {lean}`A`. -/
 theorem isBounded_of_isBounded_image_completion_coe {X : Set A}
     (hX : IsBounded (((↑) : A → Completion A) '' X)) : IsBounded X := by
   rw [isBounded_iff]

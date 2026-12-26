@@ -8,22 +8,24 @@ module
 public import TauCeti.RingTheory.FormalGroup.Logarithm.Basic
 public import TauCeti.RingTheory.PowerSeries.OpenDisc.Basic
 
+set_option doc.verso true
+
 /-!
 # Convergence of integral formal logarithms
 
-For a formal group law over a ring `R`, the coefficient of degree `n` in its logarithm
-becomes integral after multiplication by `n`. Consequently, if a ring homomorphism
-`f : R →+* K` to a normed field of characteristic zero takes values in the closed unit ball,
-the logarithm of `F.map f` has coefficient norms bounded by `‖(n : K)⁻¹‖`. These denominators
-have subexponential growth, so the logarithm lies on the open unit disc and converges
-absolutely there. Completeness is needed only to sum the series in `K`.
+For a formal group law over a ring $`R`, the coefficient of degree $`n` in its logarithm becomes
+integral after multiplication by $`n`. Consequently, if a ring homomorphism $`f` from $`R` to a
+normed field of characteristic zero takes values in the closed unit ball, the logarithm of $`F`
+mapped along $`f` has coefficient norms bounded by $`\|(n : K)^{-1}\|`. These denominators have
+subexponential growth, so the logarithm lies on the open unit disc and converges absolutely there.
+Completeness is needed only to sum the series in $`K`.
 
 This applies, for instance, to the formal group of a Weierstrass curve over the integers
 of a complete p-adic field, at parameters of norm less than one.
 
 ## References
 
-* [J. Silverman, *The Arithmetic of Elliptic Curves*][silverman2009], IV.4–6.
+* {cite "silverman2009"}[J. Silverman, _The Arithmetic of Elliptic Curves_], IV.4–6.
 -/
 
 public section

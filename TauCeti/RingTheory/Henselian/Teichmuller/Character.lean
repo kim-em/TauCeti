@@ -8,71 +8,83 @@ module
 public import TauCeti.RingTheory.Henselian.Teichmuller.Basic
 public import TauCeti.RingTheory.Ideal.PrincipalUnitGroup
 public import TauCeti.Topology.Algebra.ContinuousMonoidHom.Basic
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Teichmüller lifts of residual characters
 
-Let `R` be a Henselian local ring whose residue field `k` is finite, of cardinality `q`; the ring
-of integers of a nonarchimedean local field is the case of interest. A *residual character* of a
-monoid `Γ`, typically a group, is a homomorphism `ψ : Γ →* kˣ`. Its **Teichmüller lift**
-`TauCeti.teichmullerCharacter R ψ : Γ →* Rˣ` is `ψ` followed by the Teichmüller lift
-`TauCeti.teichmuller R : kˣ →* Rˣ`.
+Let $`R` be a Henselian local ring whose residue field $`k` is finite, of cardinality $`q`; the ring
+of integers of a nonarchimedean local field is the case of interest. A _residual character_ of a
+monoid $`\Gamma`, typically a group, is a homomorphism $`\psi : \Gamma \to k^\times`. Its
+*Teichmüller lift* $`\omega_R(\psi)` ({forward}`TauCeti.teichmullerCharacter` applied to $`R` and
+$`\psi`), a monoid homomorphism from $`\Gamma` to $`R^\times`, is $`\psi` followed by the
+Teichmüller lift $`\omega_R` (the monoid homomorphism {name}`TauCeti.teichmuller` applied to $`R`,
+from $`k^\times` to $`R^\times`).
 
-It reduces to `ψ` (`TauCeti.unitsMap_residue_comp_teichmullerCharacter`), takes values in the
-`(q - 1)`-st roots of unity, and is the unique lift of `ψ` with this property
-(`TauCeti.eq_teichmullerCharacter_iff`); a lift of infinite order, or of finite order divisible
-by the residue characteristic, is not excluded by reducing to `ψ` alone. The lift is
-multiplicative in `ψ`, sends the trivial character to the trivial character and inverses to
-inverses, and has the same kernel as `ψ` (`TauCeti.ker_teichmullerCharacter`). Since
-`TauCeti.teichmuller R` and `TauCeti.teichmullerCharacterHom` are injective, it preserves order
-both pointwise (`TauCeti.orderOf_teichmullerCharacter_apply`) and in the character group
-(`TauCeti.orderOf_teichmullerCharacter`). For a topological group `Γ` and `ψ` with open kernel it
-is continuous for every topology on `Rˣ` (`TauCeti.continuous_teichmullerCharacter`), and
-`TauCeti.teichmullerContinuousCharacter` bundles it as a continuous character. It does not depend
-on the coefficient ring: a local homomorphism `f : R → S` carries the lift of `ψ` to the lift in
-`S` of `ψ` followed by the induced map of residue fields
-(`TauCeti.unitsMap_comp_teichmullerCharacter`). A surjective residual character lifts to a
-character of order exactly `q - 1` (`TauCeti.orderOf_teichmullerCharacter_of_surjective`).
+It reduces to $`\psi` ({forward}`TauCeti.unitsMap_residue_comp_teichmullerCharacter`), takes values
+in the $`(q - 1)`-st roots of unity, and is the unique lift of $`\psi` with this property
+({forward}`TauCeti.eq_teichmullerCharacter_iff`); a lift of infinite order, or of finite order
+divisible by the residue characteristic, is not excluded by reducing to $`\psi` alone. The lift is
+multiplicative in $`\psi`, sends the trivial character to the trivial character and inverses to
+inverses, and has the same kernel as $`\psi` ({forward}`TauCeti.ker_teichmullerCharacter`). Since
+{name}`TauCeti.teichmuller` $`R` and {forward}`TauCeti.teichmullerCharacterHom` are injective, it
+preserves order both pointwise ({forward}`TauCeti.orderOf_teichmullerCharacter_apply`) and in the
+character group ({forward}`TauCeti.orderOf_teichmullerCharacter`). For a topological group $`\Gamma`
+and $`\psi` with open kernel it is continuous for every topology on $`R^x`
+({forward}`TauCeti.continuous_teichmullerCharacter`), and
+{forward}`TauCeti.teichmullerContinuousCharacter` bundles it as a continuous character. It does not
+depend on the coefficient ring: a local homomorphism $`f : R \to S` carries the lift of $`\psi` to
+the lift in $`S` of $`\psi` followed by the induced map of residue fields
+({forward}`TauCeti.unitsMap_comp_teichmullerCharacter`). A surjective residual character lifts to a
+character of order exactly $`q - 1` ({forward}`TauCeti.orderOf_teichmullerCharacter_of_surjective`).
 
-Every character `χ : Γ →* Rˣ` factors uniquely as `χ = ω(χ₀) · ⟨χ⟩`, the product of the
-Teichmüller lift of its reduction `χ₀` and a character `⟨χ⟩ = ω(χ₀)⁻¹ χ` with values in the
-principal units `1 + 𝔪` (`TauCeti.principalUnitCharacter`,
-`TauCeti.teichmullerCharacter_mul_principalUnitCharacter`,
-`TauCeti.eq_teichmullerCharacter_and_eq_principalUnitCharacter`). The principal-unit part is
-multiplicative in `χ` (`TauCeti.principalUnitCharacterHom`) and is trivial exactly on Teichmüller
-lifts (`TauCeti.principalUnitCharacter_eq_one_iff`). It is idempotent
-(`TauCeti.principalUnitCharacter_principalUnitCharacter`), independent of the coefficient ring
-(`TauCeti.unitsMap_comp_principalUnitCharacter`), and continuous when `χ` is continuous and its
-reduction has open kernel (`TauCeti.continuous_principalUnitCharacter`,
-`TauCeti.principalUnitContinuousCharacter`). For the `p`-adic cyclotomic character this is
-`χ_p = ω · ⟨χ_p⟩` with `⟨χ_p⟩` valued in `1 + pℤ_p`.
+Every character $`\chi`, a monoid homomorphism from $`\Gamma` to $`R^\times`, factors uniquely as
+$`\chi = \omega(\chi_0) \cdot \langle\chi\rangle`, the product of the Teichmüller lift of its
+reduction $`\chi_0` and a character $`\langle\chi\rangle = \omega(\chi_0)^{-1} \chi` with values in
+the principal units $`1 + \mathfrak{m}` ({forward}`TauCeti.principalUnitCharacter`,
+{forward}`TauCeti.teichmullerCharacter_mul_principalUnitCharacter`,
+{forward}`TauCeti.eq_teichmullerCharacter_and_eq_principalUnitCharacter`). The principal-unit part
+is multiplicative in $`\chi` ({forward}`TauCeti.principalUnitCharacterHom`) and is trivial exactly
+on Teichmüller lifts ({forward}`TauCeti.principalUnitCharacter_eq_one_iff`). It is idempotent
+({forward}`TauCeti.principalUnitCharacter_principalUnitCharacter`), independent of the coefficient
+ring ({forward}`TauCeti.unitsMap_comp_principalUnitCharacter`), and continuous when $`\chi` is
+continuous and its reduction has open kernel ({forward}`TauCeti.continuous_principalUnitCharacter`,
+{forward}`TauCeti.principalUnitContinuousCharacter`). For the $`p`-adic cyclotomic character this is
+$`\chi_p = \omega \cdot \langle\chi_p\rangle` with $`\langle\chi_p\rangle` valued in
+$`1 + p\mathbb{Z}_p`.
 
 ## Main definitions
 
-* `TauCeti.teichmullerCharacter`: the Teichmüller lift `Γ →* Rˣ` of a residual character.
-* `TauCeti.teichmullerContinuousCharacter`: the Teichmüller lift `Γ →ₜ* Rˣ` of a residual
-  character with open kernel.
-* `TauCeti.principalUnitCharacter`: the principal-unit part `⟨χ⟩ = ω(χ₀)⁻¹ χ` of a character.
-* `TauCeti.principalUnitContinuousCharacter`: the principal-unit part `G →ₜ* Rˣ` of a continuous
-  character whose reduction has open kernel.
+* {forward}`TauCeti.teichmullerCharacter`: the Teichmüller lift (a monoid homomorphism from
+  $`\Gamma` to $`R^\times`) of a residual character.
+* {forward}`TauCeti.teichmullerContinuousCharacter`: the Teichmüller lift (a continuous monoid
+  homomorphism from $`\Gamma` to $`R^\times`) of a residual character with open kernel.
+* {forward}`TauCeti.principalUnitCharacter`: the principal-unit part
+  $`\langle\chi\rangle = \omega(\chi_0)^{-1} \chi` of a character.
+* {forward}`TauCeti.principalUnitContinuousCharacter`: the principal-unit part (a continuous monoid
+  homomorphism from $`G` to $`R^\times`) of a continuous character whose reduction has open kernel.
 
 ## Main results
 
-* `TauCeti.unitsMap_residue_comp_teichmullerCharacter`: the lift reduces to `ψ`.
-* `TauCeti.eq_teichmullerCharacter_iff`: it is the unique lift with values in `μ_{q-1}(R)`.
-* `TauCeti.ker_teichmullerCharacter`, `TauCeti.orderOf_teichmullerCharacter_apply`,
-  `TauCeti.orderOf_teichmullerCharacter`: same kernel and same order as `ψ`.
-* `TauCeti.continuous_teichmullerCharacter`: continuity for `ψ` with open kernel.
-* `TauCeti.unitsMap_comp_teichmullerCharacter`: independence of the coefficient ring.
-* `TauCeti.orderOf_teichmullerCharacter_of_surjective`: a surjective residual character lifts to
-  a character of order `q - 1`.
-* `TauCeti.teichmullerCharacter_mul_principalUnitCharacter`,
-  `TauCeti.eq_teichmullerCharacter_and_eq_principalUnitCharacter`: the decomposition
-  `χ = ω(χ₀) · ⟨χ⟩` and its uniqueness.
+* {forward}`TauCeti.unitsMap_residue_comp_teichmullerCharacter`: the lift reduces to $`\psi`.
+* {forward}`TauCeti.eq_teichmullerCharacter_iff`: it is the unique lift with values in
+  $`\mu_{q-1}(R)`.
+* {forward}`TauCeti.ker_teichmullerCharacter`,
+  {forward}`TauCeti.orderOf_teichmullerCharacter_apply`,
+  {forward}`TauCeti.orderOf_teichmullerCharacter`: same kernel and same order as $`\psi`.
+* {forward}`TauCeti.continuous_teichmullerCharacter`: continuity for $`\psi` with open kernel.
+* {forward}`TauCeti.unitsMap_comp_teichmullerCharacter`: independence of the coefficient ring.
+* {forward}`TauCeti.orderOf_teichmullerCharacter_of_surjective`: a surjective residual character
+  lifts to a character of order $`q - 1`.
+* {forward}`TauCeti.teichmullerCharacter_mul_principalUnitCharacter`,
+  {forward}`TauCeti.eq_teichmullerCharacter_and_eq_principalUnitCharacter`: the decomposition
+  $`\chi = \omega(\chi_0) \cdot \langle\chi\rangle` and its uniqueness.
 
 ## References
 
-* C. Khare and J.-P. Wintenberger, *Serre's modularity conjecture (I)*, Invent. Math. 178 (2009),
+* C. Khare and J.-P. Wintenberger, _Serre's modularity conjecture (I)_, Invent. Math. 178 (2009),
   §1.5, p. 4.
 -/
 
@@ -87,8 +99,8 @@ open IsLocalRing
 variable (R : Type*) [CommRing R] [HenselianLocalRing R] [Finite (ResidueField R)]
   {Γ : Type*} [Monoid Γ]
 
-/-- The **Teichmüller lift** of a residual character `ψ : Γ →* kˣ`: `ψ` followed by the
-Teichmüller lift `kˣ →* Rˣ`. -/
+/-- The *Teichmüller lift* of a residual character monoid homomorphism $`\psi` from $`\Gamma` to
+$`k^\times`: {lean}`ψ` followed by the Teichmüller lift from $`k^\times` to $`R^\times`. -/
 def teichmullerCharacter (ψ : Γ →* (ResidueField R)ˣ) : Γ →* Rˣ :=
   (teichmuller R).comp ψ
 
@@ -99,24 +111,25 @@ theorem teichmullerCharacter_apply (ψ : Γ →* (ResidueField R)ˣ) (g : Γ) :
     teichmullerCharacter R ψ g = teichmuller R (ψ g) :=
   (rfl)
 
-/-- The Teichmüller lift of `ψ` reduces to `ψ`. -/
+/-- The Teichmüller lift of {lean}`ψ` reduces to {lean}`ψ`. -/
 theorem residue_teichmullerCharacter_apply (ψ : Γ →* (ResidueField R)ˣ) (g : Γ) :
     residue R (teichmullerCharacter R ψ g : R) = ψ g :=
   residue_teichmuller R (ψ g)
 
-/-- The Teichmüller lift of `ψ` reduces to `ψ`, as characters. -/
+/-- The Teichmüller lift of {lean}`ψ` reduces to {lean}`ψ`, as characters. -/
 @[simp]
 theorem unitsMap_residue_comp_teichmullerCharacter (ψ : Γ →* (ResidueField R)ˣ) :
     (Units.map (residue R : R →* ResidueField R)).comp (teichmullerCharacter R ψ) = ψ :=
   MonoidHom.ext fun g ↦ unitsMap_residue_teichmuller R (ψ g)
 
-/-- The Teichmüller lift takes values in the `(q - 1)`-st roots of unity. -/
+/-- The Teichmüller lift takes values in the $`(q - 1)`-st roots of unity. -/
 theorem teichmullerCharacter_apply_pow_card_sub_one (ψ : Γ →* (ResidueField R)ˣ) (g : Γ) :
     teichmullerCharacter R ψ g ^ (Nat.card (ResidueField R) - 1) = 1 :=
   teichmuller_pow_card_sub_one R (ψ g)
 
-/-- **Uniqueness of the Teichmüller lift**: a character `χ : Γ →* Rˣ` is the Teichmüller lift of
-`ψ` exactly when it reduces to `ψ` and takes values in the `(q - 1)`-st roots of unity. -/
+/-- *Uniqueness of the Teichmüller lift*: a character {lean}`χ : Γ →* Rˣ` is the Teichmüller lift of
+{lean}`ψ` exactly when it reduces to {lean}`ψ` and takes values in the $`(q - 1)`-st roots of unity.
+-/
 theorem eq_teichmullerCharacter_iff {ψ : Γ →* (ResidueField R)ˣ} {χ : Γ →* Rˣ} :
     χ = teichmullerCharacter R ψ ↔
       (∀ g, χ g ^ (Nat.card (ResidueField R) - 1) = 1) ∧
@@ -169,19 +182,19 @@ theorem ker_teichmullerCharacter {G : Type*} [Group G] (ψ : G →* (ResidueFiel
     (teichmullerCharacter R ψ).ker = ψ.ker :=
   MonoidHom.ker_comp_of_injective ψ (teichmuller R) (teichmuller_injective R)
 
-/-- The Teichmüller lift of `ψ` has the same order as `ψ` at every element. -/
+/-- The Teichmüller lift of {lean}`ψ` has the same order as {lean}`ψ` at every element. -/
 theorem orderOf_teichmullerCharacter_apply (ψ : Γ →* (ResidueField R)ˣ) (g : Γ) :
     orderOf (teichmullerCharacter R ψ g) = orderOf (ψ g) :=
   orderOf_injective (teichmuller R) (teichmuller_injective R) (ψ g)
 
-/-- The Teichmüller lift of `ψ` has the same order as `ψ` in the group of characters. -/
+/-- The Teichmüller lift of {lean}`ψ` has the same order as {lean}`ψ` in the group of characters. -/
 @[simp]
 theorem orderOf_teichmullerCharacter (ψ : Γ →* (ResidueField R)ˣ) :
     orderOf (teichmullerCharacter R ψ) = orderOf ψ :=
   orderOf_injective (teichmullerCharacterHom R Γ) teichmullerCharacter_injective ψ
 
-/-- **Continuity of the Teichmüller lift**: for a residual character with open kernel, the lift is
-continuous for every topology on `Rˣ`. -/
+/-- *Continuity of the Teichmüller lift*: for a residual character with open kernel, the lift is
+continuous for every topology on $`R^x`. -/
 theorem continuous_teichmullerCharacter {G : Type*} [Group G] [TopologicalSpace G]
     [ContinuousConstSMul G G] [TopologicalSpace Rˣ] {ψ : G →* (ResidueField R)ˣ}
     (hψ : IsOpen (ψ.ker : Set G)) :
@@ -190,7 +203,7 @@ theorem continuous_teichmullerCharacter {G : Type*} [Group G] [TopologicalSpace 
 
 variable (R) in
 /-- The Teichmüller lift of a residual character with open kernel, as a continuous character for
-any topology on `Rˣ`. -/
+any topology on $`R^x`. -/
 def teichmullerContinuousCharacter {G : Type*} [Group G] [TopologicalSpace G]
     [ContinuousConstSMul G G] [TopologicalSpace Rˣ] (ψ : G →* (ResidueField R)ˣ)
     (hψ : IsOpen (ψ.ker : Set G)) : G →ₜ* Rˣ where
@@ -211,9 +224,9 @@ theorem teichmullerContinuousCharacter_apply {G : Type*} [Group G] [TopologicalS
     teichmullerContinuousCharacter R ψ hψ g = teichmuller R (ψ g) :=
   (rfl)
 
-/-- **Independence of the coefficient ring.** A local homomorphism `f : R → S` carries the
-Teichmüller lift of `ψ` to the Teichmüller lift of `ψ` followed by the induced map of residue
-fields. -/
+/-- *Independence of the coefficient ring.* A local homomorphism $`f : R \to S` carries the
+Teichmüller lift of {lean}`ψ` to the Teichmüller lift of {lean}`ψ` followed by the induced map of
+residue fields. -/
 @[simp]
 theorem unitsMap_comp_teichmullerCharacter {S : Type*} [CommRing S] [HenselianLocalRing S]
     [Finite (ResidueField S)] (f : R →+* S) [IsLocalHom f] (ψ : Γ →* (ResidueField R)ˣ) :
@@ -222,8 +235,8 @@ theorem unitsMap_comp_teichmullerCharacter {S : Type*} [CommRing S] [HenselianLo
         ((Units.map (ResidueField.map f : ResidueField R →* ResidueField S)).comp ψ) :=
   MonoidHom.ext fun g ↦ unitsMap_teichmuller f (ψ g)
 
-/-- **A surjective residual character lifts to a character of order `q - 1`**: the unit group of
-the finite residue field is cyclic of order `q - 1`, and a character onto it has that order. -/
+/-- *A surjective residual character lifts to a character of order $`q - 1`*: the unit group of
+the finite residue field is cyclic of order $`q - 1`, and a character onto it has that order. -/
 theorem orderOf_teichmullerCharacter_of_surjective {ψ : Γ →* (ResidueField R)ˣ}
     (hψ : Function.Surjective ψ) :
     orderOf (teichmullerCharacter R ψ) = Nat.card (ResidueField R) - 1 := by
@@ -242,9 +255,10 @@ theorem orderOf_teichmullerCharacter_of_surjective {ψ : Γ →* (ResidueField R
 section PrincipalUnit
 
 variable (R) in
-/-- The **principal-unit part** `⟨χ⟩ = ω(χ₀)⁻¹ χ` of a character `χ : Γ →* Rˣ`, where `ω(χ₀)` is
-the Teichmüller lift of the reduction `χ₀` of `χ`. It takes values in the principal units
-`1 + 𝔪` (`TauCeti.principalUnitCharacter_apply_mem_principalUnitGroup`). -/
+/-- The *principal-unit part* $`\langle\chi\rangle = \omega(\chi_0)^{-1} \chi` of a character
+{lean}`χ : Γ →* Rˣ`, where $`\omega(\chi_0)` is the Teichmüller lift of the reduction $`\chi_0` of
+{lean}`χ`. It takes values in the principal units $`1 + \mathfrak{m}`
+({forward}`TauCeti.principalUnitCharacter_apply_mem_principalUnitGroup`). -/
 def principalUnitCharacter (χ : Γ →* Rˣ) : Γ →* Rˣ :=
   (teichmullerCharacter R ((Units.map (residue R : R →* ResidueField R)).comp χ))⁻¹ * χ
 
@@ -254,7 +268,8 @@ theorem principalUnitCharacter_apply (χ : Γ →* Rˣ) (g : Γ) :
   rw [principalUnitCharacter, MonoidHom.mul_apply, MonoidHom.inv_apply, teichmullerCharacter_apply,
     MonoidHom.comp_apply]
 
-/-- **The Teichmüller decomposition of a character**: `χ = ω(χ₀) · ⟨χ⟩`. -/
+/-- *The Teichmüller decomposition of a character*:
+$`\chi = \omega(\chi_0) \cdot \langle\chi\rangle`. -/
 @[simp]
 theorem teichmullerCharacter_mul_principalUnitCharacter (χ : Γ →* Rˣ) :
     teichmullerCharacter R ((Units.map (residue R : R →* ResidueField R)).comp χ) *
@@ -270,7 +285,8 @@ theorem unitsMap_residue_comp_principalUnitCharacter (χ : Γ →* Rˣ) :
   rw [principalUnitCharacter, MonoidHom.comp_mul, MonoidHom.comp_inv,
     unitsMap_residue_comp_teichmullerCharacter, inv_mul_cancel]
 
-/-- The principal-unit part of a character takes values in the principal units `1 + 𝔪`. -/
+/-- The principal-unit part of a character takes values in the principal units $`1 + \mathfrak{m}`.
+-/
 @[simp]
 theorem residue_principalUnitCharacter_apply (χ : Γ →* Rˣ) (g : Γ) :
     residue R (principalUnitCharacter R χ g : R) = 1 := by
@@ -278,7 +294,8 @@ theorem residue_principalUnitCharacter_apply (χ : Γ →* Rˣ) (g : Γ) :
   rw [MonoidHom.comp_apply, MonoidHom.one_apply] at h
   simpa only [Units.coe_map, Units.val_one, MonoidHom.coe_ofClass] using congrArg Units.val h
 
-/-- The principal-unit part of a character takes values in the principal unit group `1 + 𝔪`. -/
+/-- The principal-unit part of a character takes values in the principal unit group
+$`1 + \mathfrak{m}`. -/
 theorem principalUnitCharacter_apply_mem_principalUnitGroup (χ : Γ →* Rˣ) (g : Γ) :
     principalUnitCharacter R χ g ∈ (maximalIdeal R).principalUnitGroup := by
   rw [Ideal.mem_principalUnitGroup, ← residue_eq_zero_iff, map_sub,
@@ -329,7 +346,8 @@ theorem principalUnitCharacter_teichmullerCharacter (ψ : Γ →* (ResidueField 
     principalUnitCharacter R (teichmullerCharacter R ψ) = 1 := by
   rw [principalUnitCharacter_eq_one_iff, unitsMap_residue_comp_teichmullerCharacter]
 
-/-- The principal-unit part is idempotent: the principal-unit part of `⟨χ⟩` is `⟨χ⟩`. -/
+/-- The principal-unit part is idempotent: the principal-unit part of $`\langle\chi\rangle` is
+$`\langle\chi\rangle`. -/
 @[simp]
 theorem principalUnitCharacter_principalUnitCharacter (χ : Γ →* Rˣ) :
     principalUnitCharacter R (principalUnitCharacter R χ) = principalUnitCharacter R χ := by
@@ -337,8 +355,8 @@ theorem principalUnitCharacter_principalUnitCharacter (χ : Γ →* Rˣ) :
     unitsMap_residue_comp_principalUnitCharacter, teichmullerCharacter_one, inv_one (G := Γ →* Rˣ),
     one_mul (M := Γ →* Rˣ)]
 
-/-- **Independence of the coefficient ring.** A local homomorphism `f : R → S` carries the
-principal-unit part of `χ` to the principal-unit part of `χ` followed by `f`. -/
+/-- *Independence of the coefficient ring.* A local homomorphism $`f : R \to S` carries the
+principal-unit part of {lean}`χ` to the principal-unit part of {lean}`χ` followed by {lean}`f`. -/
 @[simp]
 theorem unitsMap_comp_principalUnitCharacter {S : Type*} [CommRing S] [HenselianLocalRing S]
     [Finite (ResidueField S)] (f : R →+* S) [IsLocalHom f] (χ : Γ →* Rˣ) :
@@ -353,8 +371,8 @@ theorem unitsMap_comp_principalUnitCharacter {S : Type*} [CommRing S] [Henselian
     Units.ext (ResidueField.map_residue f _)
   rw [h]
 
-/-- **Continuity of the principal-unit part**: if `χ` is continuous and its reduction has open
-kernel, then `⟨χ⟩` is continuous. -/
+/-- *Continuity of the principal-unit part*: if {lean}`χ` is continuous and its reduction has open
+kernel, then $`\langle\chi\rangle` is continuous. -/
 theorem continuous_principalUnitCharacter {G : Type*} [Group G] [TopologicalSpace G]
     [ContinuousConstSMul G G] [TopologicalSpace Rˣ] [ContinuousMul Rˣ] [ContinuousInv Rˣ]
     {χ : G →* Rˣ} (hχ : Continuous χ)
@@ -390,9 +408,10 @@ theorem principalUnitContinuousCharacter_apply {G : Type*} [Group G] [Topologica
     principalUnitContinuousCharacter R χ hres g = principalUnitCharacter R χ g :=
   (rfl)
 
-/-- **Uniqueness of the Teichmüller decomposition**: if `χ = ω · χ'` with `ω` valued in the
-`(q - 1)`-st roots of unity and `χ'` valued in the principal units, then `ω` is the Teichmüller
-lift of the reduction of `χ` and `χ'` is its principal-unit part. -/
+/-- *Uniqueness of the Teichmüller decomposition*: if $`\chi = \omega \cdot \chi'` with {lean}`ω`
+valued in the $`(q - 1)`-st roots of unity and {lean}`χ'` valued in the principal units, then
+{lean}`ω` is the Teichmüller lift of the reduction of {lean}`χ` and {lean}`χ'` is its principal-unit
+part. -/
 theorem eq_teichmullerCharacter_and_eq_principalUnitCharacter {χ ω χ' : Γ →* Rˣ}
     (hχ : ω * χ' = χ) (hω : ∀ g, ω g ^ (Nat.card (ResidueField R) - 1) = 1)
     (hχ' : (Units.map (residue R : R →* ResidueField R)).comp χ' = 1) :

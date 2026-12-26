@@ -15,97 +15,108 @@ public import Mathlib.Algebra.Lie.OfAssociative
 public import Mathlib.LinearAlgebra.Dimension.Finrank
 import TauCeti.Algebra.Homology.ModuleCat.Basic
 import TauCeti.Algebra.Subalgebra.Center.Basic
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Hochschild cohomology with coefficients in a bimodule
 
-Let `A` be an algebra over a commutative ring `R` and `M` an `A`-bimodule, written as a left
-`A`-module and a left `Aᵐᵒᵖ`-module whose actions commute. The Hochschild cochains
-`Cⁿ(A, M) = Hom_R(A^{⊗n}, M)` are the `R`-multilinear maps `Aⁿ → M`, including the constant
-`0`-cochains, the elements of `M`. Under the Hochschild coboundary
-`TauCeti.hochschildBimoduleCoboundary`,
+Let $`A` be an algebra over a commutative ring $`R` and $`M` an $`A`-bimodule, written as a left
+$`A`-module and a left $`A^{mop}`-module whose actions commute. The Hochschild cochains
+$`C^n(A, M) = \operatorname{Hom}_R(A^{\otimes n}, M)` are the $`R`-multilinear maps $`A^n \to M`,
+including the constant $`0`-cochains, the elements of $`M`. Under the Hochschild coboundary
+{name}`TauCeti.hochschildBimoduleCoboundary`,
 
-`(δψ)(a₀, …, aₙ) = a₀ ψ(a₁, …, aₙ) + ∑_{j < n} (-1)ʲ⁺¹ ψ(a₀, …, aⱼaⱼ₊₁, …, aₙ)`
-`  + (-1)ⁿ⁺¹ ψ(a₀, …, aₙ₋₁) aₙ`,
+$`(\delta\psi)(a_0, \ldots, a_n) = a_0 \psi(a_1, \ldots, a_n) + \sum_{j < n} (-1)^{j+1} \psi(a_0, \ldots, a_j a_{j+1}, \ldots, a_n)`
+$`+ (-1)^{n+1} \psi(a_0, \ldots, a_{n-1}) a_n`,
 
-they form the Hochschild cochain complex `TauCeti.hochschildBimoduleCochainComplex R A M`, whose
-cohomology is the Hochschild cohomology `HHⁿ(A, M)`.
+they form the Hochschild cochain complex {forward}`TauCeti.hochschildBimoduleCochainComplex` of
+$`R`, $`A` and $`M`, whose cohomology is the Hochschild cohomology $`\operatorname{HH}^n(A, M)`.
 
-The cochains form a cosimplicial `R`-module `Y(A, M)`, `TauCeti.hochschildBimoduleCosimplicial`,
-whose cofaces are the cofaces `∂ᵢ` of `δ` and whose codegeneracies
-`TauCeti.hochschildBimoduleCodegeneracy` insert the unit as an argument,
-`(σⱼψ)(a₀, …, aₙ₋₁) = ψ(a₀, …, aⱼ₋₁, 1, aⱼ, …, aₙ₋₁)`. It is assembled from its cofaces and
-codegeneracies through Mathlib's presentation `SimplexCategoryGenRel` of the simplex category, as
-the Hochschild simplicial module `TauCeti.hochschildSimplicial` of the chains is. The cochain
-complex is its alternating coface map complex, so its differential is `δ = ∑ᵢ (-1)ⁱ ∂ᵢ`
-(`TauCeti.hochschildBimoduleCochainComplex_d`), and the normalized cochains of
-`TauCeti.RingTheory.HochschildCohomology.Normalized` are the cochains killed by every
-codegeneracy.
+The cochains form a cosimplicial $`R`-module $`Y(A, M)`,
+{forward}`TauCeti.hochschildBimoduleCosimplicial`, whose cofaces are the cofaces $`\partial_i` of
+$`\delta` and whose codegeneracies {name}`TauCeti.hochschildBimoduleCodegeneracy` insert the unit as
+an argument,
+$`(\sigma_j\psi)(a_0, \ldots, a_{n-1}) = \psi(a_0, \ldots, a_{j-1}, 1, a_j, \ldots, a_{n-1})`. It is
+assembled from its cofaces and codegeneracies through Mathlib's presentation
+{name}`SimplexCategoryGenRel` of the simplex category, as the Hochschild simplicial module
+{name (scope := "TauCeti.RingTheory.HochschildHomology.Basic")}`TauCeti.hochschildSimplicial` of the
+chains is. The cochain complex is its alternating coface map complex, so its differential is
+$`\delta = \sum_i (-1)^i \partial_i` ({forward}`TauCeti.hochschildBimoduleCochainComplex_d`), and
+the normalized cochains of {module -checked}`TauCeti.RingTheory.HochschildCohomology.Normalized` are
+the cochains killed by every codegeneracy.
 
-The degree of a cochain is its number of arguments. For `M = A`, with the actions by left and right
-multiplication, this is the Hochschild cohomology `HHⁿ(A, A)` of an ordinary associative algebra,
-whose degree-two classes are the infinitesimal deformations of `A` and whose degree-three classes
-contain the obstructions.
+The degree of a cochain is its number of arguments. For $`M = A`, with the actions by left and right
+multiplication, this is the Hochschild cohomology $`\operatorname{HH}^n(A, A)` of an ordinary
+associative algebra, whose degree-two classes are the infinitesimal deformations of $`A` and whose
+degree-three classes contain the obstructions.
 
-The class map `TauCeti.hochschildBimoduleCohomology.mk` is surjective, and its kernel consists
-exactly of the coboundaries. In degree zero there are no coboundaries and the cocycles are the
-central elements of `M`. In degree one the cocycles are the derivations `A → M` and the
-coboundaries the inner derivations `a ↦ a m - m a`.
+The class map {forward}`TauCeti.hochschildBimoduleCohomology.mk` is surjective, and its kernel
+consists exactly of the coboundaries. In degree zero there are no coboundaries and the cocycles are
+the central elements of $`M`. In degree one the cocycles are the derivations $`A \to M` and the
+coboundaries the inner derivations $`a \mapsto a m - m a`.
 
 ## Main definitions
 
-* `TauCeti.hochschildBimoduleCocycles`, `TauCeti.hochschildBimoduleCoboundaries`: Hochschild
-  cocycles and coboundaries with coefficients in `M`.
-* `TauCeti.hochschildBimoduleCosimplicial`: the Hochschild cosimplicial module `Y(A, M)`.
-* `TauCeti.hochschildBimoduleCochainComplex`: the Hochschild cochain complex `C^•(A, M)`, the
-  alternating coface map complex of `Y(A, M)`.
-* `TauCeti.hochschildBimoduleCohomology`: the Hochschild cohomology `HHⁿ(A, M)`.
-* `TauCeti.hochschildBimoduleCohomology.mk`: the class of a Hochschild cocycle.
-* `TauCeti.hochschildBimoduleCohomology.desc`: the linear map out of Hochschild cohomology induced
-  by a linear map on cocycles vanishing on coboundaries.
-* `TauCeti.hochschildBimoduleCohomology.zeroEquiv`: `HH⁰(A, M)` is the module of degree-zero
-  cocycles.
+* {forward}`TauCeti.hochschildBimoduleCocycles`, {forward}`TauCeti.hochschildBimoduleCoboundaries`:
+  Hochschild cocycles and coboundaries with coefficients in $`M`.
+* {forward}`TauCeti.hochschildBimoduleCosimplicial`: the Hochschild cosimplicial module $`Y(A, M)`.
+* {forward}`TauCeti.hochschildBimoduleCochainComplex`: the Hochschild cochain complex
+  $`C^\bullet(A, M)`, the alternating coface map complex of $`Y(A, M)`.
+* {forward}`TauCeti.hochschildBimoduleCohomology`: the Hochschild cohomology
+  $`\operatorname{HH}^n(A, M)`.
+* {forward}`TauCeti.hochschildBimoduleCohomology.mk`: the class of a Hochschild cocycle.
+* {forward}`TauCeti.hochschildBimoduleCohomology.desc`: the linear map out of Hochschild cohomology
+  induced by a linear map on cocycles vanishing on coboundaries.
+* {forward}`TauCeti.hochschildBimoduleCohomology.zeroEquiv`: $`\operatorname{HH}^0(A, M)` is the
+  module of degree-zero cocycles.
 
 ## Main results
 
-* `TauCeti.hochschildBimoduleCosimplicial_δ`, `TauCeti.hochschildBimoduleCosimplicial_σ`: the
-  cofaces and codegeneracies of `Y(A, M)`.
-* `TauCeti.hochschildBimoduleCochainComplex_d`: the differential of `C^•(A, M)` is the Hochschild
-  coboundary.
-* `TauCeti.hochschildBimoduleCochainComplexIsoAlternatingCofaceMapComplex`: `C^•(A, M)` is the
-  alternating coface map complex of `Y(A, M)`. This identification lets downstream files compare
-  the two constructions without unfolding the body of the complex.
-* `TauCeti.hochschildBimoduleCohomology.mk_eq_homologyπ`: the class of a cocycle is the homology
-  class of any cycle of the cochain complex representing it.
-* `TauCeti.hochschildBimoduleCohomology.mk_surjective`,
-  `TauCeti.hochschildBimoduleCohomology.mk_eq_zero_iff`,
-  `TauCeti.hochschildBimoduleCohomology.mk_eq_mk_iff`: the classes are the cocycles modulo the
-  coboundaries.
-* `TauCeti.mem_hochschildBimoduleCocycles_zero_iff`: the degree-zero cocycles are the central
-  elements.
-* `TauCeti.map_hochschildBimoduleCocycles_zero_self`: with coefficients in `A`, the degree-zero
-  cocycles are the centre of `A`, so they are one-dimensional for a central algebra with faithful
-  scalars (`TauCeti.finrank_hochschildBimoduleCocycles_zero_self_of_isCentral`).
-* `TauCeti.hochschildBimoduleCoboundary_zero_comp_constLinearEquivOfIsEmpty`: with coefficients in
-  `A`, the degree-zero coboundary is `m ↦ (a ↦ a m - m a)`, that is `-ad`, so its range is the
-  module of inner derivations (`TauCeti.range_hochschildBimoduleCoboundary_zero_self`).
-* `TauCeti.mem_hochschildBimoduleCocycles_one_iff`: the degree-one cocycles are the derivations.
-* `TauCeti.mem_hochschildBimoduleCocycles_two_iff`: the degree-two cocycle identity, explicitly.
-* `TauCeti.mem_hochschildBimoduleCoboundaries_one_iff`,
-  `TauCeti.hochschildBimoduleCohomology.mk_one_eq_zero_iff`: a degree-one cochain is a coboundary
-  exactly when it is an inner derivation.
+* {forward}`TauCeti.hochschildBimoduleCosimplicial_δ`,
+  {forward}`TauCeti.hochschildBimoduleCosimplicial_σ`: the cofaces and codegeneracies of $`Y(A, M)`.
+* {forward}`TauCeti.hochschildBimoduleCochainComplex_d`: the differential of $`C^\bullet(A, M)` is
+  the Hochschild coboundary.
+* {forward}`TauCeti.hochschildBimoduleCochainComplexIsoAlternatingCofaceMapComplex`:
+  $`C^\bullet(A, M)` is the alternating coface map complex of $`Y(A, M)`. This identification lets
+  downstream files compare the two constructions without unfolding the body of the complex.
+* {forward}`TauCeti.hochschildBimoduleCohomology.mk_eq_homologyπ`: the class of a cocycle is the
+  homology class of any cycle of the cochain complex representing it.
+* {forward}`TauCeti.hochschildBimoduleCohomology.mk_surjective`,
+  {forward}`TauCeti.hochschildBimoduleCohomology.mk_eq_zero_iff`,
+  {forward}`TauCeti.hochschildBimoduleCohomology.mk_eq_mk_iff`: the classes are the cocycles modulo
+  the coboundaries.
+* {forward}`TauCeti.mem_hochschildBimoduleCocycles_zero_iff`: the degree-zero cocycles are the
+  central elements.
+* {forward}`TauCeti.map_hochschildBimoduleCocycles_zero_self`: with coefficients in $`A`, the
+  degree-zero cocycles are the centre of $`A`, so they are one-dimensional for a central algebra
+  with faithful scalars
+  ({forward}`TauCeti.finrank_hochschildBimoduleCocycles_zero_self_of_isCentral`).
+* {forward}`TauCeti.hochschildBimoduleCoboundary_zero_comp_constLinearEquivOfIsEmpty`: with
+  coefficients in $`A`, the degree-zero coboundary is $`m \mapsto (a \mapsto a m - m a)`, that is
+  the negative of {name}`LieAlgebra.ad`, so its range is the module of inner derivations
+  ({forward}`TauCeti.range_hochschildBimoduleCoboundary_zero_self`).
+* {forward}`TauCeti.mem_hochschildBimoduleCocycles_one_iff`: the degree-one cocycles are the
+  derivations.
+* {forward}`TauCeti.mem_hochschildBimoduleCocycles_two_iff`: the degree-two cocycle identity,
+  explicitly.
+* {forward}`TauCeti.mem_hochschildBimoduleCoboundaries_one_iff`,
+  {forward}`TauCeti.hochschildBimoduleCohomology.mk_one_eq_zero_iff`: a degree-one cochain is a
+  coboundary exactly when it is an inner derivation.
 
 The construction of the complex and of the class map follows the bounded Hochschild complex in
-`TauCeti.Analysis.Normed.Algebra.HochschildCohomology.Complex` and the Hochschild complex with
-coefficients in `Hom_R(A, M)` in `TauCeti.RingTheory.HochschildCohomology.Complex`.
+{module -checked}`TauCeti.Analysis.Normed.Algebra.HochschildCohomology.Complex` and the Hochschild
+complex with coefficients in $`\operatorname{Hom}_R(A, M)` in
+{module -checked}`TauCeti.RingTheory.HochschildCohomology.Complex`.
 
 ## References
 
-* G. Hochschild, *On the cohomology groups of an associative algebra*, Annals of Mathematics 46
+* G. Hochschild, _On the cohomology groups of an associative algebra_, Annals of Mathematics 46
   (1945), 58--67.
-* M. Gerstenhaber, *On the deformation of rings and algebras*, Annals of Mathematics 79 (1964),
+* M. Gerstenhaber, _On the deformation of rings and algebras_, Annals of Mathematics 79 (1964),
   59--103.
-* J.-L. Loday, *Cyclic Homology*, §1.5.
+* J.-L. Loday, _Cyclic Homology_, §1.5.
 -/
 
 public section
@@ -121,8 +132,8 @@ section Cocycles
 variable (R A M : Type*) [CommSemiring R] [Semiring A] [Algebra R A] [AddCommGroup M]
   [Module R M] [Module A M] [Module Aᵐᵒᵖ M] [IsScalarTower R A M] [IsScalarTower R Aᵐᵒᵖ M]
 
-/-- The Hochschild `n`-cocycles with coefficients in the bimodule `M`: the kernel of the
-Hochschild coboundary on `n`-cochains. -/
+/-- The Hochschild {lean}`n`-cocycles with coefficients in the bimodule {lean}`M`: the kernel of the
+Hochschild coboundary on {lean}`n`-cochains. -/
 def hochschildBimoduleCocycles (n : ℕ) :
     Submodule R ((Fin n → A) →ₘₗ[R] M) :=
   LinearMap.ker (hochschildBimoduleCoboundary R A M n)
@@ -135,8 +146,8 @@ theorem mem_hochschildBimoduleCocycles_iff {n : ℕ}
     ψ ∈ hochschildBimoduleCocycles R A M n ↔ hochschildBimoduleCoboundary R A M n ψ = 0 :=
   LinearMap.mem_ker
 
-/-- The Hochschild `n`-coboundaries with coefficients in the bimodule `M`: zero in degree zero,
-and the range of the preceding coboundary in positive degree. -/
+/-- The Hochschild {lean}`n`-coboundaries with coefficients in the bimodule {lean}`M`: zero in
+degree zero, and the range of the preceding coboundary in positive degree. -/
 def hochschildBimoduleCoboundaries :
     (n : ℕ) → Submodule R ((Fin n → A) →ₘₗ[R] M)
   | 0 => ⊥
@@ -183,7 +194,7 @@ theorem mem_hochschildBimoduleCocycles_zero_iff (ψ : (Fin 0 → A) →ₘₗ[R]
 
 variable {R A M} in
 /-- A degree-one cochain is a cocycle exactly when it is a derivation, satisfying the Leibniz rule
-`ψ (x y) = x • ψ y + ψ x • y`. -/
+$`\psi(x y) = x \cdot \psi(y) + \psi(x) \cdot y`. -/
 theorem mem_hochschildBimoduleCocycles_one_iff (ψ : (Fin 1 → A) →ₘₗ[R] M) :
     ψ ∈ hochschildBimoduleCocycles R A M 1 ↔
       ∀ x y : A, ψ (fun _ ↦ x * y) = x • ψ (fun _ ↦ y) + op y • ψ (fun _ ↦ x) := by
@@ -194,7 +205,8 @@ theorem mem_hochschildBimoduleCocycles_one_iff (ψ : (Fin 1 → A) →ₘₗ[R] 
 
 variable {R A M} in
 /-- A degree-two cochain is a cocycle exactly when
-`a • ψ(b, c) - ψ(a b, c) + ψ(a, b c) - ψ(a, b) • c = 0` for all `a`, `b`, `c`. -/
+$`a \cdot \psi(b, c) - \psi(a b, c) + \psi(a, b c) - \psi(a, b) \cdot c = 0` for all $`a`, $`b`,
+$`c`. -/
 theorem mem_hochschildBimoduleCocycles_two_iff (ψ : (Fin 2 → A) →ₘₗ[R] M) :
     ψ ∈ hochschildBimoduleCocycles R A M 2 ↔
       ∀ a b c : A, a • ψ ![b, c] - ψ ![a * b, c] + ψ ![a, b * c] - op c • ψ ![a, b] = 0 := by
@@ -207,7 +219,7 @@ theorem mem_hochschildBimoduleCocycles_two_iff (ψ : (Fin 2 → A) →ₘₗ[R] 
 
 variable {R A M} in
 /-- A degree-one cochain is a coboundary exactly when it is an inner derivation
-`a ↦ a • m - op a • m`. -/
+$`a \mapsto a \cdot m - op a \cdot m`. -/
 theorem mem_hochschildBimoduleCoboundaries_one_iff
     (ψ : (Fin 1 → A) →ₘₗ[R] M) :
     ψ ∈ hochschildBimoduleCoboundaries R A M 1 ↔
@@ -232,8 +244,8 @@ section Center
 
 variable (R A : Type*) [CommSemiring R] [Ring A] [Algebra R A]
 
-/-- With coefficients in `A` itself, the values of the degree-zero Hochschild cocycles are the
-centre of `A`. -/
+/-- With coefficients in {lean}`A` itself, the values of the degree-zero Hochschild cocycles are the
+centre of {lean}`A`. -/
 theorem map_hochschildBimoduleCocycles_zero_self :
     (hochschildBimoduleCocycles R A A 0).map (MultilinearMap.constLinearEquivOfIsEmpty R
       (RingHom.id R) (fun _ : Fin 0 ↦ A) A).symm.toLinearMap =
@@ -259,8 +271,8 @@ variable (R A : Type*) [CommRing R] [Ring A] [Algebra R A]
 
 attribute [local instance 100] LieRing.ofAssociativeRing
 
-/-- With coefficients in `A` itself, the degree-zero Hochschild coboundary sends `m` to the inner
-derivation `a ↦ a m - m a`, that is to `-ad m`. -/
+/-- With coefficients in {lean}`A` itself, the degree-zero Hochschild coboundary sends $`m` to the
+inner derivation $`a \mapsto a m - m a`, that is to $`-\operatorname{ad}(m)`. -/
 theorem hochschildBimoduleCoboundary_zero_comp_constLinearEquivOfIsEmpty :
     hochschildBimoduleCoboundary R A A 0 ∘ₗ (MultilinearMap.constLinearEquivOfIsEmpty R
       (RingHom.id R) (fun _ : Fin 0 ↦ A) A).toLinearMap =
@@ -271,8 +283,9 @@ theorem hochschildBimoduleCoboundary_zero_comp_constLinearEquivOfIsEmpty :
     MultilinearMap.constLinearEquivOfIsEmpty_apply, hochschildBimoduleCoboundary_constOfIsEmpty]
   simp [Ring.lie_def]
 
-/-- With coefficients in `A` itself, the degree-one Hochschild coboundaries are the inner
-derivations: the range of the degree-zero coboundary is the image of `range (ad)`. -/
+/-- With coefficients in {lean}`A` itself, the degree-one Hochschild coboundaries are the inner
+derivations: the range of the degree-zero coboundary is the image of
+{lean}`LinearMap.range (LieAlgebra.ad R A).toLinearMap`. -/
 theorem range_hochschildBimoduleCoboundary_zero_self :
     LinearMap.range (hochschildBimoduleCoboundary R A A 0) =
       (LinearMap.range (LieAlgebra.ad R A).toLinearMap).map
@@ -339,17 +352,17 @@ private lemma hochschildBimodulePaths_respects :
     exact congrArg ModuleCat.ofHom
       (hochschildBimoduleCodegeneracy_comp_hochschildBimoduleCodegeneracy h)
 
-/-- The Hochschild cosimplicial module `Y(A, M)` of an `R`-algebra `A` with coefficients in an
-`A`-bimodule `M`: its term of degree `n` is the module of `R`-multilinear maps `Aⁿ → M`, its
-cofaces are the cofaces of the Hochschild coboundary and its codegeneracies insert the unit as an
-argument. -/
+/-- The Hochschild cosimplicial module $`Y(A, M)` of an {lean}`R`-algebra {lean}`A` with
+coefficients in an {lean}`A`-bimodule {lean}`M`: its term of degree $`n` is the module of
+{lean}`R`-multilinear maps $`A^n \to M`, its cofaces are the cofaces of the Hochschild coboundary
+and its codegeneracies insert the unit as an argument. -/
 -- Exposed so that its terms unfold to the modules of cochains in the statements below.
 @[expose] def hochschildBimoduleCosimplicial : CosimplicialObject (ModuleCat.{max v w} R) :=
   SimplexCategoryGenRel.fromSimplexCategory ⋙
     CategoryTheory.Quotient.lift _ (Paths.lift (hochschildBimoduleQuiver R A M))
       (by exact hochschildBimodulePaths_respects R A M)
 
-/-- The term of degree `n` of the cosimplicial module is the module of `n`-cochains. -/
+/-- The term of degree {lean}`n` of the cosimplicial module is the module of {lean}`n`-cochains. -/
 @[simp]
 theorem hochschildBimoduleCosimplicial_obj (n : ℕ) :
     (hochschildBimoduleCosimplicial R A M).obj (SimplexCategory.mk n) =
@@ -395,14 +408,16 @@ variable (R A M : Type*) [CommRing R] [Semiring A] [Algebra R A] [AddCommGroup M
 
 section Complex
 
-/-- The Hochschild cochain complex `C⁰(A, M) → C¹(A, M) → ⋯` with coefficients in the bimodule
-`M`: the alternating coface map complex of the Hochschild cosimplicial module. In degree `n` it is
-the module of `R`-multilinear maps `Aⁿ → M` (`hochschildBimoduleCochainComplexXIso`), and its
-differential is the Hochschild coboundary (`hochschildBimoduleCochainComplex_d`). -/
+/-- The Hochschild cochain complex $`C^0(A, M) \to C^1(A, M) \to \cdots` with coefficients in the
+bimodule {lean}`M`: the alternating coface map complex of the Hochschild cosimplicial module. In
+degree $`n` it is the module of {lean}`R`-multilinear maps $`A^n \to M`
+({forward}`hochschildBimoduleCochainComplexXIso`), and its differential is the Hochschild coboundary
+({forward}`hochschildBimoduleCochainComplex_d`). -/
 def hochschildBimoduleCochainComplex : CochainComplex (ModuleCat R) ℕ :=
   (AlgebraicTopology.alternatingCofaceMapComplex _).obj (hochschildBimoduleCosimplicial R A M)
 
-/-- The degree-`n` term of the Hochschild cochain complex is the module of `n`-cochains. -/
+/-- The degree-{lean}`n` term of the Hochschild cochain complex is the module of {lean}`n`-cochains.
+-/
 def hochschildBimoduleCochainComplexXIso (n : ℕ) :
     (hochschildBimoduleCochainComplex R A M).X n ≅
       ModuleCat.of R ((Fin n → A) →ₘₗ[R] M) :=
@@ -410,7 +425,7 @@ def hochschildBimoduleCochainComplexXIso (n : ℕ) :
 
 /-- The Hochschild cochain complex is the alternating coface map complex of the Hochschild
 cosimplicial module. The identification is an isomorphism rather than the body of
-`hochschildBimoduleCochainComplex`, so that the two constructions can be compared downstream
+{name}`hochschildBimoduleCochainComplex`, so that the two constructions can be compared downstream
 without unfolding the complex. -/
 def hochschildBimoduleCochainComplexIsoAlternatingCofaceMapComplex :
     hochschildBimoduleCochainComplex R A M ≅
@@ -443,7 +458,7 @@ theorem hochschildBimoduleCochainComplex_X_ext_iff {n : ℕ}
       (hochschildBimoduleCochainComplexXIso R A M n).hom y :=
   (hochschildBimoduleCochainComplexXIso R A M n).toLinearEquiv.injective.eq_iff.symm
 
-/-- Under the identifications `hochschildBimoduleCochainComplexXIso`, the differential of the
+/-- Under the identifications {name}`hochschildBimoduleCochainComplexXIso`, the differential of the
 Hochschild cochain complex is the Hochschild coboundary. -/
 @[reassoc, elementwise]
 theorem hochschildBimoduleCochainComplex_d (n : ℕ) :
@@ -484,8 +499,9 @@ theorem hochschildBimoduleCochainComplex_d_eq_zero_iff {n : ℕ}
 
 end Complex
 
-/-- The **Hochschild cohomology** `HHⁿ(A, M)` of `A` with coefficients in the bimodule `M`, the
-cohomology of the Hochschild cochain complex. For `M = A` it is `HHⁿ(A, A)`. -/
+/-- The *Hochschild cohomology* $`\operatorname{HH}^n(A, M)` of {lean}`A` with coefficients in the
+bimodule {lean}`M`, the cohomology of the Hochschild cochain complex. For $`M = A` it is
+$`\operatorname{HH}^n(A, A)`. -/
 abbrev hochschildBimoduleCohomology (n : ℕ) : ModuleCat R :=
   (hochschildBimoduleCochainComplex R A M).homology n
 
@@ -516,8 +532,8 @@ def mk (n : ℕ) : hochschildBimoduleCocycles R A M n →ₗ[R] hochschildBimodu
     (hochschildBimoduleCochainComplexXIso R A M)
     (mem_hochschildBimoduleCocycles_iff_complex R A M) n
 
-/-- The class of a Hochschild cocycle `ψ` is the homology class of any cycle of the Hochschild
-cochain complex whose underlying cochain is `ψ`. -/
+/-- The class of a Hochschild cocycle {lean}`ψ` is the homology class of any cycle of the Hochschild
+cochain complex whose underlying cochain is {lean}`ψ`. -/
 theorem mk_eq_homologyπ {n : ℕ} (ψ : hochschildBimoduleCocycles R A M n)
     (z : (hochschildBimoduleCochainComplex R A M).cycles n)
     (hz : (hochschildBimoduleCochainComplexXIso R A M n).hom
@@ -613,8 +629,8 @@ theorem mk_zero_injective : Function.Injective (mk R A M 0) := fun ψ φ h ↦ S
       (mk_eq_mk_iff R A M 0 ψ φ).1 h)
 
 variable (R A M) in
-/-- Degree-zero Hochschild cohomology is the module of degree-zero cocycles, the centre of `M`:
-there are no degree-zero coboundaries. -/
+/-- Degree-zero Hochschild cohomology is the module of degree-zero cocycles, the centre of
+{lean}`M`: there are no degree-zero coboundaries. -/
 def zeroEquiv : hochschildBimoduleCocycles R A M 0 ≃ₗ[R] hochschildBimoduleCohomology R A M 0 :=
   LinearEquiv.ofBijective (mk R A M 0) ⟨mk_zero_injective R A M, mk_surjective R A M 0⟩
 
@@ -624,7 +640,7 @@ theorem zeroEquiv_apply (ψ : hochschildBimoduleCocycles R A M 0) :
     zeroEquiv R A M ψ = mk R A M 0 ψ :=
   (rfl)
 
-/-- The inverse of `zeroEquiv` recovers a degree-zero cocycle from its class. -/
+/-- The inverse of {name}`zeroEquiv` recovers a degree-zero cocycle from its class. -/
 @[simp]
 theorem zeroEquiv_symm_mk (ψ : hochschildBimoduleCocycles R A M 0) :
     (zeroEquiv R A M).symm (mk R A M 0 ψ) = ψ :=

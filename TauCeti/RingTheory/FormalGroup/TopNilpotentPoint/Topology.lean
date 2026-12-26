@@ -9,6 +9,8 @@ public import TauCeti.RingTheory.FormalGroup.TopNilpotentPoint.Hom
 public import TauCeti.RingTheory.PowerSeries.Evaluation
 public import Mathlib.Topology.Algebra.ContinuousMonoidHom
 
+set_option doc.verso true
+
 /-!
 # The topology on convergent formal-group points
 

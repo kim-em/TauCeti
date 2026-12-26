@@ -9,6 +9,8 @@ public import TauCeti.RingTheory.GradedAlgebra.Veronese.Subalgebra
 public import Mathlib.RingTheory.IntegralClosure.IsIntegralClosure.Basic
 public import Mathlib.RingTheory.Noetherian.Basic
 
+set_option doc.verso true
+
 /-!
 # Integrality and finiteness over a Veronese subalgebra
 
@@ -17,10 +19,11 @@ of finite type over the base is therefore finite over its Veronese subalgebra.
 
 The residue spans for a positive Veronese subalgebra together span the ambient algebra.
 
-A separate finiteness criterion, for graded domains with Noetherian Veronese subalgebra,
-is adapted from [Axiom Math's `MMP`](https://github.com/AxiomMath/MMP/blob/53e5ba1a99cff54a19cae10b910942ef991710e2/MMP/RingTheory/GradedAlgebra/VeroneseFinite.lean#L22-L125).
-Each residue class of degrees embeds in the Veronese by multiplication with a suitable
-power of a nonzero homogeneous element.
+A separate finiteness criterion, for graded domains with Noetherian Veronese subalgebra, is adapted
+from [Axiom Math's
+MMP](https://github.com/AxiomMath/MMP/blob/53e5ba1a99cff54a19cae10b910942ef991710e2/MMP/RingTheory/GradedAlgebra/VeroneseFinite.lean#L22-L125).
+Each residue class of degrees embeds in the Veronese by multiplication with a suitable power of a
+nonzero homogeneous element.
 -/
 
 public section
@@ -38,12 +41,12 @@ section GradedMonoid
 
 variable [SetLike.GradedMonoid 𝒜]
 
-/-- The `A^(d)`-submodule of `A` spanned by the components `A_n` with `n % d = i`. -/
+/-- The $`A^d`-submodule of {lean}`A` spanned by the components $`A_n` with $`n \bmod d = i`. -/
 def veroneseResidueSpan (d i : ℕ) : Submodule (veronese 𝒜 d) A :=
   Submodule.span _ {r | ∃ n, n % d = i ∧ r ∈ 𝒜 n}
 
 variable {𝒜} in
-/-- A homogeneous element belongs to the residue span of its degree modulo `d`. -/
+/-- A homogeneous element belongs to the residue span of its degree modulo {lean}`d`. -/
 theorem mem_veroneseResidueSpan_of_mem {d i n : ℕ} {x : A} (hx : x ∈ 𝒜 n)
     (hn : n % d = i) : x ∈ veroneseResidueSpan 𝒜 d i :=
   Submodule.subset_span ⟨n, hn, hx⟩
@@ -58,7 +61,7 @@ theorem veroneseResidueSpan_le_iff {d i : ℕ} {P : Submodule (veronese 𝒜 d) 
 
 end GradedMonoid
 
-/-- The residue spans modulo a nonzero `d` together span the entire graded algebra. -/
+/-- The residue spans modulo a nonzero {lean}`d` together span the entire graded algebra. -/
 theorem iSup_veroneseResidueSpan_eq_top [GradedAlgebra 𝒜] {d : ℕ} (hd : d ≠ 0) :
     ⨆ i : Fin d, veroneseResidueSpan 𝒜 d i = ⊤ := by
   classical
@@ -131,8 +134,8 @@ private theorem residueSpan_fg [IsDomain A] {d : ℕ} (hd : 0 < d)
 
 end Veronese
 
-/-- A graded domain `A` is a finite module over its `d`-th Veronese subalgebra `A^(d)`,
-`d ≥ 1`, as soon as `A^(d)` is a Noetherian ring. -/
+/-- A graded domain {lean}`A` is a finite module over its {lean}`d`-th Veronese subalgebra $`A^d`,
+$`d \ge 1`, as soon as $`A^d` is a Noetherian ring. -/
 theorem module_finite_veronese_of_isNoetherianRing {R A : Type*} [CommSemiring R]
     [CommSemiring A] [IsDomain A] [Algebra R A] (𝒜 : ℕ → Submodule R A) [GradedAlgebra 𝒜]
     {d : ℕ} (hd : d ≠ 0) [IsNoetherianRing (veronese 𝒜 d)] :
@@ -145,7 +148,8 @@ section Integral
 variable {R A : Type*} [CommRing R] [CommRing A] [Algebra R A]
   (𝒜 : ℕ → Submodule R A) [GradedAlgebra 𝒜]
 
-/-- A graded commutative ring is integral over its `d`-th Veronese subalgebra for `d ≥ 1`. -/
+/-- A graded commutative ring is integral over its {lean}`d`-th Veronese subalgebra for $`d \ge 1`.
+-/
 instance isIntegral_veronese {d : ℕ} [NeZero d] : Algebra.IsIntegral (veronese 𝒜 d) A := by
   classical
   refine ⟨fun x ↦ ?_⟩

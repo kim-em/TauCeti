@@ -7,26 +7,29 @@ module
 
 public import TauCeti.RingTheory.FormalGroup.Logarithm.Rescale
 public import TauCeti.RingTheory.FormalGroup.TopNilpotentPoint.Ideal
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # The integral logarithm on ideal points
 
-Let `F` be a formal group law over a complete Hausdorff linearly topologized ring `R`
-without additive torsion. If `n + 1` divides `sⁿ` for every `n`, the logarithm of the
-rescaled law `F^s` is integral. Evaluating it gives the additive equivalence
-`FormalGroup.rescaleLogPointEquiv` from the points of `F^s` in an ideal `I` of
-topologically nilpotent elements to `I` with its ordinary addition. Its inverse evaluates the
+Let $`F` be a formal group law over a complete Hausdorff linearly topologized ring $`R`
+without additive torsion. If $`n + 1` divides $`s^n` for every $`n`, the logarithm of the
+rescaled law $`F^s` is integral. Evaluating it gives the additive equivalence
+{forward}`FormalGroup.rescaleLogPointEquiv` from the points of $`F^s` in an ideal $`I` of
+topologically nilpotent elements to $`I` with its ordinary addition. Its inverse evaluates the
 inverse integral series.
-The equivalence preserves and reflects membership in every power of `I`.
+The equivalence preserves and reflects membership in every power of $`I`.
 
 This is a logarithm comparison on a specified neighbourhood: the divisibility condition
 ensures integrality of both series, and topological nilpotence ensures convergence.
-For an integer ring over `ℚ_p`, one can choose `s` with `v(s) ≥ v(p)/(p - 1)`.
-This supplies the logarithm comparison used when rescaling small neighbourhoods of `F`.
+For an integer ring over $`\mathbb{Q}_p`, one can choose $`s` with $`v(s) \ge v(p)/(p - 1)`.
+This supplies the logarithm comparison used when rescaling small neighbourhoods of $`F`.
 
 ## References
 
-* [J. Silverman, *The Arithmetic of Elliptic Curves*][silverman2009], IV.6.4.
+* {cite "silverman2009"}[J. Silverman, _The Arithmetic of Elliptic Curves_], IV.6.4.
 -/
 
 public section
@@ -50,9 +53,9 @@ theorem val_rescaleLogHom_toTopNilpotentPointHom (x : (F.rescale s).TopNilpotent
     simpa only [smul_eq_mul] using
       (PowerSeries.hasSum_aeval (R := R) x.hasEval (F.rescaleLog hs)))
 
-/-- Evaluation of the integral logarithm identifies the rescaled formal group on `I` with
-ordinary addition on `I`. Every element of `I` must be topologically nilpotent so that the
-inverse integral logarithm can be evaluated on all of `I`. -/
+/-- Evaluation of the integral logarithm identifies the rescaled formal group on {lean}`I` with
+ordinary addition on {lean}`I`. Every element of {lean}`I` must be topologically nilpotent so that
+the inverse integral logarithm can be evaluated on all of {lean}`I`. -/
 noncomputable def rescaleLogPointEquiv : (F.rescale s).idealPointSubgroup I ≃+ I :=
   ((F.rescaleLogIso hs).toIdealPointEquiv I).trans
     (Ideal.additiveFormalGroupPointEquiv I hI)
@@ -80,7 +83,7 @@ theorem val_rescaleLogPointEquiv_symm (x : I) :
         (F.rescaleLogIso hs).invHom.toPowerSeries))
 
 /-- The logarithm equivalence preserves and reflects membership in every ideal, in particular
-every power of `I`. -/
+every power of {lean}`I`. -/
 @[simp]
 theorem rescaleLogPointEquiv_mem_iff (x : (F.rescale s).idealPointSubgroup I) (J : Ideal R) :
     (F.rescaleLogPointEquiv hs I hI x : R) ∈ J ↔ x.val.val ∈ J := by

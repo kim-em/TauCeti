@@ -10,34 +10,41 @@ public import TauCeti.RingTheory.Ideal.Operations
 public import Mathlib.RingTheory.GradedAlgebra.Basic
 public import TauCeti.Algebra.GradedMonoid
 public import TauCeti.Algebra.Module.Filtration.Rees
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # The Rees algebra of an integer-indexed multiplicative family
 
-The subalgebra `TauCeti.laurentCoeffSubalgebra F` consists of finite Laurent sums whose
-coefficient in degree `p` belongs to `F p`. Its central parameter shifts coefficients by one;
-its principal ideal consists exactly of sums whose degree `p` coefficient lies in `F (p - 1)`.
+The subalgebra {forward}`TauCeti.laurentCoeffSubalgebra` of $`F` consists of finite Laurent sums
+whose coefficient in degree $`p` belongs to $`F(p)`. Its central parameter shifts coefficients by
+one; its principal ideal consists exactly of sums whose degree $`p` coefficient lies in $`F(p - 1)`.
 The coefficient algebra and parameter API work over semirings, without subtraction.
 
-This is the integer-indexed counterpart of `TauCeti.coeffSubalgebra`. The quotient by the
-parameter, the associated graded algebra, is built in
-`TauCeti.RingTheory.FilteredAlgebra.AssociatedGraded.Rees`.
+This is the integer-indexed counterpart of
+{name (scope := "TauCeti.RingTheory.GradedAlgebra.CoeffSubalgebra.Basic")}`TauCeti.coeffSubalgebra`.
+The quotient by the parameter, the associated graded algebra, is built in
+{module -checked}`TauCeti.RingTheory.FilteredAlgebra.AssociatedGraded.Rees`.
 
 ## Main definitions
 
-* `TauCeti.laurentCoeffSubalgebra F`: the Laurent polynomials with `p`-th coefficient in `F p`.
-* `TauCeti.laurentCoeffSubalgebra.single F p`: the monomial `b zᵖ` of `b ∈ F p`.
-* `TauCeti.laurentCoeffSubalgebra.T F h1`: the central Rees parameter `z`.
-* `AlgHom.mapRees`: the coefficientwise map induced by a filtration-preserving algebra map.
+* {forward}`TauCeti.laurentCoeffSubalgebra` of $`F`: the Laurent polynomials with $`p`-th
+  coefficient in $`F(p)`.
+* {forward}`TauCeti.laurentCoeffSubalgebra.single` applied to $`F` and $`p`: the monomial $`b z^p`
+  of $`b \in F p`.
+* {forward}`TauCeti.laurentCoeffSubalgebra.T` of $`F` and $`h_1 : 1 \in F(1)`: the central Rees
+  parameter $`z`.
+* {forward}`AlgHom.mapRees`: the coefficientwise map induced by a filtration-preserving algebra map.
 
 ## Main results
 
-* `TauCeti.laurentCoeffSubalgebra.mem_span_T_iff`: an element of the Rees algebra is divisible by
-  `z` exactly when each coefficient of `zᵖ` lies in `F (p - 1)`.
+* {forward}`TauCeti.laurentCoeffSubalgebra.mem_span_T_iff`: an element of the Rees algebra is
+  divisible by $`z` exactly when each coefficient of $`z^p` lies in $`F(p - 1)`.
 
 ## References
 
-* N. Bourbaki, *Commutative Algebra*, Chapter III, §2.3, for the Rees construction.
+* N. Bourbaki, _Commutative Algebra_, Chapter III, §2.3, for the Rees construction.
 -/
 
 public section
@@ -49,8 +56,9 @@ namespace TauCeti
 variable {R B : Type*} [CommSemiring R] [Semiring B] [Algebra R B]
   (F : ℤ → Submodule R B) [SetLike.GradedMonoid F]
 
-/-- The `R`-subalgebra of the Laurent polynomials `B[ℤ]` whose coefficient of `zᵖ` lies in
-`F p`: the Rees algebra `⨁ₚ Fₚ zᵖ` of an integer-indexed multiplicative family `F`. -/
+/-- The {lean}`R`-subalgebra of the Laurent polynomials $`B[\mathbb{Z}]` whose coefficient of $`z^p`
+lies in $`F(p)`: the Rees algebra $`\bigoplus_p F_p z^p` of an integer-indexed multiplicative family
+{lean}`F`. -/
 def laurentCoeffSubalgebra : Subalgebra R (AddMonoidAlgebra B ℤ) where
   carrier := {x | x.coeff ∈ Finsupp.submodule F}
   mul_mem' {x y} hx hy p := by
@@ -81,7 +89,7 @@ theorem mem_laurentCoeffSubalgebra_iff {x : AddMonoidAlgebra B ℤ} :
     x ∈ laurentCoeffSubalgebra F ↔ ∀ p, x.coeff p ∈ F p :=
   Iff.rfl
 
-/-- A Laurent monomial `b zᵖ` lies in the Rees algebra exactly when `b ∈ F p`. -/
+/-- A Laurent monomial $`b z^p` lies in the Rees algebra exactly when {lean}`b ∈ F p`. -/
 theorem single_mem_laurentCoeffSubalgebra_iff {p : ℤ} {b : B} :
     AddMonoidAlgebra.single p b ∈ laurentCoeffSubalgebra F ↔ b ∈ F p := by
   simpa only [mem_laurentCoeffSubalgebra_iff, Submodule.mem_comap,
@@ -101,7 +109,7 @@ theorem coe_coeffEquiv (x : laurentCoeffSubalgebra F) :
   rfl
 
 variable (F) in
-/-- The Laurent monomial `b zᵖ` of the Rees algebra, for `b ∈ F p`. -/
+/-- The Laurent monomial $`b z^p` of the Rees algebra, for $`b \in F p`. -/
 noncomputable def single (p : ℤ) : F p →ₗ[R] laurentCoeffSubalgebra F :=
   (coeffEquiv F).symm.toLinearMap ∘ₗ ReesModule.single F p
 
@@ -125,7 +133,7 @@ theorem single_mul_single {p q : ℤ} (a : F p) (b : F q) :
   Subtype.ext <| by
     simp only [MulMemClass.coe_mul, coe_single, AddMonoidAlgebra.single_mul_single]
 
-/-- The unit of the Rees algebra is the monomial `1 z⁰`. -/
+/-- The unit of the Rees algebra is the monomial $`1 z^0`. -/
 @[simp]
 theorem single_zero_one : single F 0 ⟨1, SetLike.GradedOne.one_mem⟩ = 1 :=
   Subtype.ext <| by rw [coe_single, OneMemClass.coe_one, AddMonoidAlgebra.one_def]
@@ -145,7 +153,7 @@ theorem sum_single (x : laurentCoeffSubalgebra F) :
 variable (h1 : (1 : B) ∈ F 1)
 
 variable (F) in
-/-- The Rees parameter `z = 1 z¹`, an element of the Rees algebra when `1 ∈ F 1`. -/
+/-- The Rees parameter $`z = 1 z^1`, an element of the Rees algebra when {lean}`1 ∈ F 1`. -/
 noncomputable def T : laurentCoeffSubalgebra F := single F 1 ⟨1, h1⟩
 
 @[simp]
@@ -182,7 +190,7 @@ theorem coeffEquiv_mul_T (a : laurentCoeffSubalgebra F) :
   exact coeff_mul_T h1 a p
 
 /-- An element of the Rees algebra is a multiple of the Rees parameter exactly when its
-coefficient of `zᵖ` lies in `F (p - 1)` for every `p`. -/
+coefficient of $`z^p` lies in $`F(p - 1)` for every $`p`. -/
 theorem mem_span_T_iff {x : laurentCoeffSubalgebra F} :
     x ∈ Ideal.span {T F h1} ↔ ∀ p, (x : AddMonoidAlgebra B ℤ).coeff p ∈ F (p - 1) := by
   -- Express the coefficients through the Rees-module equivalence to apply its range criterion.

@@ -7,52 +7,57 @@ module
 
 public import Mathlib.Algebra.Polynomial.AlgebraMap
 public import TauCeti.RingTheory.FormalGroup.SymmetricCocycle.Classification
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
-# Symmetric 2-cocycles over rings with `2 = 0`
+# Symmetric 2-cocycles over rings with $`2 = 0`
 
-Let `R` be a commutative ring in which `2 = 0`, with no further hypothesis: `R` may be the zero
+Let $`R` be a commutative ring in which $`2 = 0`, with no further hypothesis: $`R` may be the zero
 ring or have nilpotents. This file specializes the symmetric 2-cocycle lemma
-(`TauCeti.exists_eq_smul_lazardCocycle`) to `R` and adds the *diagonal* condition `f(X, X) = 0`,
-which is the obstruction lemma behind the degree-by-degree construction of a strict logarithm for
-a commutative formal group law `F` with `[2]_F = 0`. There the first nonvanishing homogeneous
-part `f` of the error `g(F(X, Y)) - g(X) - g(Y)` of a truncated logarithm `g` is a homogeneous
-symmetric additive 2-cocycle, and `F(X, X) = 0` forces `f(X, X) = 0`.
+({name}`TauCeti.exists_eq_smul_lazardCocycle`) to $`R` and adds the _diagonal_ condition
+$`f(X, X) = 0`, which is the obstruction lemma behind the degree-by-degree construction of a strict
+logarithm for a commutative formal group law $`F` with $`[2]_F = 0`. There the first nonvanishing
+homogeneous part $`f` of the error $`g(F(X, Y)) - g(X) - g(Y)` of a truncated logarithm $`g` is a
+homogeneous symmetric additive 2-cocycle, and $`F(X, X) = 0` forces $`f(X, X) = 0`.
 
-The answer depends on whether the degree `n` is a power of two, through the parity of the
-greatest common divisor `d_n` of the binomial coefficients `n.choose i`, `0 < i < n`.
+The answer depends on whether the degree $`n` is a power of two, through the parity of the greatest
+common divisor $`d_n` of the binomial coefficients $`\binom{n}{i}` ({name}`Nat.choose` applied to
+$`n` and $`i`), $`0 < i < n`.
 
-* If `n ≠ 0` is not a power of two, then `d_n` is odd (`TauCeti.prime_dvd_lazardGcd_iff`), hence
-  equal to `1` in `R`, so the Lazard cocycle `C_n` *is* `(X + Y)ⁿ - Xⁿ - Yⁿ` and every homogeneous
-  symmetric additive 2-cocycle of degree `n` is a unique multiple of it. Its diagonal
-  `(2X)ⁿ - 2Xⁿ` vanishes, so the diagonal condition holds automatically and is not assumed.
-* If `n = 2ᵏ` with `k ≥ 1`, then `d_n = 2`, the polynomial `(X + Y)ⁿ - Xⁿ - Yⁿ` vanishes in `R`,
-  and the integral cocycle `C_n = ((X + Y)ⁿ - Xⁿ - Yⁿ) / 2` reduced mod `2` has diagonal
-  `C_n(X, X) = (2ⁿ⁻¹ - 1) • Xⁿ = Xⁿ`, as `2ⁿ⁻¹ - 1` is odd. Hence the diagonal of `r • C_n` is
-  `r • Xⁿ`, whose coefficient of `Xⁿ` is `r`, so its vanishing forces `r = 0` (also over the zero
-  ring), and a homogeneous symmetric additive 2-cocycle of degree `n` with zero diagonal is `0`.
+* If $`n \ne 0` is not a power of two, then $`d_n` is odd ({name}`TauCeti.prime_dvd_lazardGcd_iff`),
+  hence equal to $`1` in $`R`, so the Lazard cocycle $`C_n` _is_ $`(X + Y)^n - X^n - Y^n` and every
+  homogeneous symmetric additive 2-cocycle of degree $`n` is a unique multiple of it. Its diagonal
+  $`(2X)^n - 2X^n` vanishes, so the diagonal condition holds automatically and is not assumed.
+* If $`n = 2^k` with $`k \ge 1`, then $`d_n = 2`, the polynomial $`(X + Y)^n - X^n - Y^n` vanishes
+  in $`R`, and the integral cocycle $`C_n = ((X + Y)^n - X^n - Y^n) / 2` reduced mod $`2` has
+  diagonal $`C_n(X, X) = (2^{n-1} - 1) \cdot X^n = X^n`, as $`2^{n-1} - 1` is odd. Hence the
+  diagonal of $`r \cdot C_n` is $`r \cdot X^n`, whose coefficient of $`X^n` is $`r`, so its
+  vanishing forces $`r = 0` (also over the zero ring), and a homogeneous symmetric additive
+  2-cocycle of degree $`n` with zero diagonal is $`0`.
 
 No coefficient field and no division by two is used: everything is deduced from the
 classification over an arbitrary commutative ring and binomial-coefficient arithmetic.
 
 ## Main results
 
-* `TauCeti.lazardCocycle_eq_add_pow_sub_pow_sub_pow_of_two_eq_zero`: if `2 = 0` in `R` and
-  `n ≠ 0` is not a power of two, then `C_n = (X + Y)ⁿ - Xⁿ - Yⁿ`.
-* `TauCeti.aeval_diag_lazardCocycle_two_pow`: if `2 = 0` in `R` and `k ≠ 0`, then
-  `C_{2ᵏ}(a, a) = a^{2ᵏ}` for every element `a` of an `R`-algebra.
-* `TauCeti.existsUnique_eq_smul_add_pow_sub_pow_sub_pow_of_two_eq_zero`: if `2 = 0` in `R` and
-  `n ≠ 0` is not a power of two, a homogeneous symmetric additive 2-cocycle of degree `n` is
-  `r • ((X + Y)ⁿ - Xⁿ - Yⁿ)` for a unique `r : R`.
-* `TauCeti.eq_zero_of_two_eq_zero_of_aeval_X_X_eq_zero`: if `2 = 0` in `R`, a homogeneous
-  symmetric additive 2-cocycle `f` of degree `2ᵏ` with `f(X, X) = 0` is zero.
+* {forward}`TauCeti.lazardCocycle_eq_add_pow_sub_pow_sub_pow_of_two_eq_zero`: if $`2 = 0` in $`R`
+  and $`n \ne 0` is not a power of two, then $`C_n = (X + Y)^n - X^n - Y^n`.
+* {forward}`TauCeti.aeval_diag_lazardCocycle_two_pow`: if $`2 = 0` in $`R` and $`k \ne 0`, then
+  $`C_{2^k}(a, a) = a^{2^k}` for every element $`a` of an $`R`-algebra.
+* {forward}`TauCeti.existsUnique_eq_smul_add_pow_sub_pow_sub_pow_of_two_eq_zero`: if $`2 = 0` in
+  $`R` and $`n \ne 0` is not a power of two, a homogeneous symmetric additive 2-cocycle of degree
+  $`n` is $`r \cdot ((X + Y)^n - X^n - Y^n)` for a unique $`r : R`.
+* {forward}`TauCeti.eq_zero_of_two_eq_zero_of_aeval_X_X_eq_zero`: if $`2 = 0` in $`R`, a homogeneous
+  symmetric additive 2-cocycle $`f` of degree $`2^k` with $`f(X, X) = 0` is zero.
 
 ## References
 
-* M. Lazard, *Commutative Formal Groups*, Lecture Notes in Mathematics 443 (1975).
-* D. Quillen, *On the formal group laws of unoriented and complex cobordism theory*, Bull. Amer.
-  Math. Soc. 75 (1969), for formal group laws with `[2]_F = 0`.
-* D. C. Ravenel, *Complex Cobordism and Stable Homotopy Groups of Spheres*, Appendix A2.1.
+* M. Lazard, _Commutative Formal Groups_, Lecture Notes in Mathematics 443 (1975).
+* D. Quillen, _On the formal group laws of unoriented and complex cobordism theory_, Bull. Amer.
+  Math. Soc. 75 (1969), for formal group laws with $`[2]_F = 0`.
+* D. C. Ravenel, _Complex Cobordism and Stable Homotopy Groups of Spheres_, Appendix A2.1.
 -/
 
 public section
@@ -63,9 +68,9 @@ namespace TauCeti
 
 variable {R : Type*} [CommRing R]
 
-/-- If `2 = 0` in `R` and `n ≠ 0` is not a power of two, the Lazard cocycle `C_n` is
-`(X + Y)ⁿ - Xⁿ - Yⁿ`: the greatest common divisor `d_n` of the `n.choose i`, `0 < i < n`, is odd,
-so `d_n = 1` in `R`. -/
+/-- If $`2 = 0` in {lean}`R` and $`n \ne 0` is not a power of two, the Lazard cocycle $`C_n` is
+$`(X + Y)^n - X^n - Y^n`: the greatest common divisor $`d_n` of the $`\binom{n}{i}`
+({name}`Nat.choose` applied to $`n` and $`i`), $`0 < i < n`, is odd, so $`d_n = 1` in {lean}`R`. -/
 theorem lazardCocycle_eq_add_pow_sub_pow_sub_pow_of_two_eq_zero (h2 : (2 : R) = 0) {n : ℕ}
     (hn0 : n ≠ 0) (hn : ∀ k, n ≠ 2 ^ k) :
     lazardCocycle n R = (X 0 + X 1) ^ n - X 0 ^ n - X 1 ^ n := by
@@ -76,9 +81,9 @@ theorem lazardCocycle_eq_add_pow_sub_pow_sub_pow_of_two_eq_zero (h2 : (2 : R) = 
   rw [← lazardGcd_nsmul_lazardCocycle hn0, ← Nat.cast_smul_eq_nsmul R,
     natCast_eq_one_of_odd_of_two_eq_zero hodd h2, one_smul]
 
-/-- If `2 = 0` in `R` and `k ≠ 0`, the diagonal of the Lazard cocycle of degree `2ᵏ` is
-`C_{2ᵏ}(a, a) = a^{2ᵏ}` for an element `a` of any commutative `R`-algebra: its integral
-coefficient `(2^{2ᵏ} - 2) / 2` is odd. -/
+/-- If $`2 = 0` in {lean}`R` and $`k \ne 0`, the diagonal of the Lazard cocycle of degree $`2^k` is
+$`C_{2^k}(a, a) = a^{2^k}` for an element {lean}`a` of any commutative {lean}`R`-algebra: its
+integral coefficient $`(2^{2^k} - 2) / 2` is odd. -/
 -- High priority, so that `simp` tries this before the general `aeval_diag_lazardCocycle`.
 @[simp high]
 theorem aeval_diag_lazardCocycle_two_pow {A : Type*} [CommRing A] [Algebra R A]
@@ -95,9 +100,9 @@ theorem aeval_diag_lazardCocycle_two_pow {A : Type*} [CommRing A] [Algebra R A]
   rw [hm']
   exact ⟨m - 1, by omega⟩
 
-/-- **The symmetric 2-cocycle lemma when `2 = 0`, away from powers of two.** If `2 = 0` in `R`
-and `n ≠ 0` is not a power of two, a homogeneous symmetric additive 2-cocycle of degree `n` over
-`R` is `r • ((X + Y)ⁿ - Xⁿ - Yⁿ)` for a unique `r : R`. -/
+/-- *The symmetric 2-cocycle lemma when $`2 = 0`, away from powers of two.* If $`2 = 0` in {lean}`R`
+and $`n \ne 0` is not a power of two, a homogeneous symmetric additive 2-cocycle of degree {lean}`n`
+over {lean}`R` is $`r \cdot ((X + Y)^n - X^n - Y^n)` for a unique $`r : R`. -/
 theorem existsUnique_eq_smul_add_pow_sub_pow_sub_pow_of_two_eq_zero (h2 : (2 : R) = 0) {n : ℕ}
     (hn0 : n ≠ 0) (hn : ∀ k, n ≠ 2 ^ k) {f : MvPolynomial (Fin 2) R} (hh : f.IsHomogeneous n)
     (hs : f.IsSymmetric) (hf : f.IsAddCocycle₂) :
@@ -108,9 +113,9 @@ theorem existsUnique_eq_smul_add_pow_sub_pow_sub_pow_of_two_eq_zero (h2 : (2 : R
   rw [← lazardCocycle_eq_add_pow_sub_pow_sub_pow_of_two_eq_zero h2 hn0 hn]
   exact existsUnique_eq_smul_lazardCocycle hn2 hh hs hf
 
-/-- **The symmetric 2-cocycle lemma when `2 = 0`, at powers of two.** If `2 = 0` in `R`, a
-homogeneous symmetric additive 2-cocycle `f` of degree `2ᵏ` over `R` with zero diagonal
-`f(X, X) = 0` is zero. -/
+/-- *The symmetric 2-cocycle lemma when $`2 = 0`, at powers of two.* If $`2 = 0` in {lean}`R`, a
+homogeneous symmetric additive 2-cocycle {lean}`f` of degree $`2^k` over {lean}`R` with zero
+diagonal $`f(X, X) = 0` is zero. -/
 theorem eq_zero_of_two_eq_zero_of_aeval_X_X_eq_zero (h2 : (2 : R) = 0) {k : ℕ}
     {f : MvPolynomial (Fin 2) R} (hh : f.IsHomogeneous (2 ^ k)) (hs : f.IsSymmetric)
     (hf : f.IsAddCocycle₂) (hd : aeval ![(Polynomial.X : Polynomial R), Polynomial.X] f = 0) :

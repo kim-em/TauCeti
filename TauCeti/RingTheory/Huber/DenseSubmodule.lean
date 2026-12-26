@@ -9,6 +9,9 @@ public import TauCeti.RingTheory.Huber.Matrix
 public import TauCeti.RingTheory.Huber.OpenMapping
 public import TauCeti.RingTheory.Huber.RingOfDefinition
 import Mathlib.Topology.Baire.CompleteMetrizable
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Dense submodules of a module-finite complete Tate-module
@@ -18,36 +21,41 @@ the whole module. This is Bosch–Güntzer–Remmert §3.7.2/1 in its intrinsic 
 step that makes finitely generated submodules closed on the route to Wedhorn 6.17/6.18.
 
 The argument is the open mapping theorem followed by Nakayama. A finite spanning family presents
-`V` as an *open* quotient of `Aⁿ`
-(`TauCeti.Huber.IsTateRing.isOpenMap_linearCombination`), so the image of a neighbourhood of zero
-consisting of topologically nilpotent scalars is a neighbourhood of zero in `V`. Density writes
-each generator as `gᵥ = mᵥ + ∑ⱼ aᵥⱼ • gⱼ` with `mᵥ` in the submodule and every `aᵥⱼ` topologically
-nilpotent, and matrix Nakayama in the quotient
-(`TauCeti.Huber.eq_zero_of_isTopologicallyNilpotent_entries_of_forall_eq_sum_smul`) forces every
-generator into the submodule.
+$`V` as an _open_ quotient of $`A^n` ({name}`TauCeti.Huber.IsTateRing.isOpenMap_linearCombination`),
+so the image of a neighbourhood of zero consisting of topologically nilpotent scalars is a
+neighbourhood of zero in $`V`. Density writes each generator as
+$`g_v = m_v + \sum_j a_{vj} \cdot g_j` with $`m_v` in the submodule and every $`a_{vj}`
+topologically nilpotent, and matrix Nakayama in the quotient
+({name}`TauCeti.Huber.eq_zero_of_isTopologicallyNilpotent_entries_of_forall_eq_sum_smul`) forces
+every generator into the submodule.
 
-The neighbourhood of topologically nilpotent scalars is `A°°` itself, which is open
-(`TauCeti.Huber.isOpen_setOf_isTopologicallyNilpotent`) and contains zero, so neither an ideal of
-definition nor a pseudouniformiser has to be chosen.
+The neighbourhood of topologically nilpotent scalars is $`A^{\circ\circ}` itself, which is open
+({name}`TauCeti.Huber.isOpen_setOf_isTopologicallyNilpotent`) and contains zero, so neither an ideal
+of definition nor a pseudouniformiser has to be chosen.
 
 ## Main results
 
-* `TauCeti.Huber.eq_top_of_dense_of_module_finite`: a dense submodule of a module-finite complete
-  Tate-module is everything.
+* {forward}`TauCeti.Huber.eq_top_of_dense_of_module_finite`: a dense submodule of a module-finite
+  complete Tate-module is everything.
 
 ## References
 
-* [Bosch, Güntzer, Remmert, *Non-Archimedean Analysis*][bosch-guntzer-remmert], §3.7.2/1.
-* [Wedhorn, *Adic Spaces*][wedhorn_adic], Propositions 6.17–6.18.
+* {cite "bosch-guntzer-remmert"}[Bosch, Güntzer, Remmert, _Non-Archimedean Analysis_], §3.7.2/1.
+* {cite "wedhorn_adic"}[Wedhorn, _Adic Spaces_], Propositions 6.17–6.18.
 
-Adapted from the AINTLIB development (`github.com/CBirkbeck/AINTLIB`, Apache-2.0), branch
-`dev/adic-spaces` at commit `37bbdaeb9ad9`, file
-`projects/AdicSpaces/Adic spaces/WedhornBanachTheorem.lean`, where the same statement is
-`eq_top_of_dense_of_finite`. The argument is AINTLIB's; three things differ. The target is
-separated by `T0Space` rather than `T2Space`. The neighbourhood of topologically nilpotent
-scalars is `A°°` itself rather than `ϖ • A⁰` for a chosen pseudouniformiser, so no unit has to
-be produced. And the open presentation is the named
-`TauCeti.Huber.IsTateRing.isOpenMap_linearCombination` rather than a locally built linear map.
+Adapted from the AINTLIB development ([github.com/CBirkbeck/AINTLIB][AINTLIB], Apache-2.0), branch
+[dev/adic-spaces](https://github.com/CBirkbeck/AINTLIB/tree/dev/adic-spaces) at commit
+[37bbdaeb9ad9][AINTLIB-37bbdae], file [projects/AdicSpaces/Adic
+spaces/WedhornBanachTheorem.lean](https://github.com/CBirkbeck/AINTLIB/blob/37bbdaeb9ad9/projects/AdicSpaces/Adic%20spaces/WedhornBanachTheorem.lean),
+where the same statement is {lit}`eq_top_of_dense_of_finite`. The argument is AINTLIB's; three
+things differ. The target is separated by {name}`T0Space` rather than {name}`T2Space`.
+The neighbourhood of topologically nilpotent scalars is $`A^{\circ\circ}` itself
+rather than $`\varpi \cdot A^0` for a chosen pseudouniformiser, so no unit has to be produced.
+And the open presentation is the named
+{name}`TauCeti.Huber.IsTateRing.isOpenMap_linearCombination` rather than a locally built linear map.
+
+[AINTLIB]: https://github.com/CBirkbeck/AINTLIB
+[AINTLIB-37bbdae]: https://github.com/CBirkbeck/AINTLIB/tree/37bbdaeb9ad9e3bc9f0d660feadc2779e455a91c
 -/
 
 open Filter Topology
@@ -62,15 +70,15 @@ variable {A : Type*} [CommRing A] [UniformSpace A] [IsUniformAddGroup A] [Comple
   {V : Type*} [AddCommGroup V] [UniformSpace V] [IsUniformAddGroup V] [CompleteSpace V]
   [(𝓤 V).IsCountablyGenerated] [T0Space V] [Module A V] [ContinuousSMul A V]
 
-/-- **A dense submodule of a module-finite complete Tate-module is everything**
+/-- *A dense submodule of a module-finite complete Tate-module is everything*
 (Bosch–Güntzer–Remmert §3.7.2/1).
 
-`N` is a submodule of `V` whose closure is all of `V`; the conclusion is that `N` was already all
-of `V`. The hypotheses are carried by the ambient instances: `A` is a complete Hausdorff Tate
-ring, `V` is a complete `T0` topological `A`-module with countably generated uniformity and
-continuous scalar action, and `V` is *module-finite* over `A`. Module-finiteness is what makes
-the statement true — a dense submodule of an infinite-dimensional complete module need not be
-everything.
+{lean}`N` is a submodule of {lean}`V` whose closure is all of {lean}`V`; the conclusion is that
+{lean}`N` was already all of {lean}`V`. The hypotheses are carried by the ambient instances:
+{lean}`A` is a complete Hausdorff Tate ring, {lean}`V` is a complete $`T_0` topological
+{lean}`A`-module with countably generated uniformity and continuous scalar action, and {lean}`V` is
+_module-finite_ over {lean}`A`. Module-finiteness is what makes the statement true — a dense
+submodule of an infinite-dimensional complete module need not be everything.
 
 The proof is the open mapping theorem followed by matrix Nakayama; see the module docstring. -/
 theorem eq_top_of_dense_of_module_finite [Module.Finite A V] (N : Submodule A V)

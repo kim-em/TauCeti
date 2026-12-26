@@ -8,23 +8,25 @@ module
 public import TauCeti.RingTheory.Huber.Completion.Basic
 public import Mathlib.RingTheory.TensorProduct.Maps
 
+set_option doc.verso true
+
 /-!
 # Completion by extension of scalars from a ring of definition
 
-If `(B, I)` is a pair of definition for a Huber ring `A`, the canonical map
-`A ⊗[B] Completion B → Completion A` is an isomorphism. No Noetherian, Tate, or separation
-hypothesis is imposed on `A`.
+If $`(B, I)` is a pair of definition for a Huber ring $`A`, the canonical map
+$`A \otimes_B \operatorname{Completion}(B) \to \operatorname{Completion}(A)` is an isomorphism. No
+Noetherian, Tate, or separation hypothesis is imposed on $`A`.
 
-The proof uses an algebraic normal form: every tensor is a sum of an element of `A` and an
-element of `Completion B`. To obtain this form, approximate a completed coefficient modulo
-`Iⁿ`, choosing `n` large enough that multiplication by the tensor's other factor takes `Iⁿ`
-into `B`. The equality between completed ideal powers and closures lets tensor balancing
-move the remaining error into the completed coefficient factor.
+The proof uses an algebraic normal form: every tensor is a sum of an element of $`A` and an element
+of $`\operatorname{Completion}(B)`. To obtain this form, approximate a completed coefficient modulo
+$`I^n`, choosing $`n` large enough that multiplication by the tensor's other factor takes $`I^n`
+into $`B`. The equality between completed ideal powers and closures lets tensor balancing move the
+remaining error into the completed coefficient factor.
 
 ## References
 
-* [Wedhorn, *Adic Spaces*][wedhorn_adic], Proposition 6.9(1).
-* R. Huber, *Continuous valuations*, Mathematische Zeitschrift 212 (1993), Lemma 1.6.
+* {cite "wedhorn_adic"}[Wedhorn, _Adic Spaces_], Proposition 6.9(1).
+* R. Huber, _Continuous valuations_, Mathematische Zeitschrift 212 (1993), Lemma 1.6.
   The algebraic normal-form argument here is an adaptation of the completion comparison;
   it avoids putting a topology on the tensor product.
 -/
@@ -37,7 +39,7 @@ namespace TauCeti.Huber.PairOfDefinition
 
 variable {A : Type*} [CommRing A] [UniformSpace A] [IsUniformAddGroup A] [IsTopologicalRing A]
 
-/-- The canonical map obtained by extending the completion map on `A` along the completion
+/-- The canonical map obtained by extending the completion map on {lean}`A` along the completion
 of its ring of definition. -/
 noncomputable def completionTensorMap (P : PairOfDefinition A) :
     A ⊗[P.ringOfDefinition] Completion P.ringOfDefinition →ₐ[A] Completion A :=
@@ -224,7 +226,7 @@ theorem completionTensorEquiv_toAlgHom (P : PairOfDefinition A) :
       (a : Completion A) * Completion.map ((↑) : P.ringOfDefinition → A) b :=
   P.completionTensorMap_tmul a b
 
-/-- The inverse comparison takes an original element of `A` to its pure tensor with `1`. -/
+/-- The inverse comparison takes an original element of {lean}`A` to its pure tensor with $`1`. -/
 @[simp] theorem completionTensorEquiv_symm_coe (P : PairOfDefinition A) (a : A) :
     P.completionTensorEquiv.symm (a : Completion A) = a ⊗ₜ[P.ringOfDefinition] 1 := by
   apply P.completionTensorEquiv.injective
@@ -233,7 +235,7 @@ theorem completionTensorEquiv_toAlgHom (P : PairOfDefinition A) :
     ← Completion.mapRingHom_apply (f := P.ringOfDefinition.subtype) (hf := by fun_prop),
     map_one, mul_one]
 
-/-- The inverse comparison takes a completed coefficient to its pure tensor with `1`. -/
+/-- The inverse comparison takes a completed coefficient to its pure tensor with $`1`. -/
 @[simp] theorem completionTensorEquiv_symm_map (P : PairOfDefinition A)
     (b : Completion P.ringOfDefinition) :
     P.completionTensorEquiv.symm

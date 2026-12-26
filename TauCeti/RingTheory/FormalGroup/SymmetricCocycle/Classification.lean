@@ -11,59 +11,64 @@ import TauCeti.Algebra.GCDMonoid.Finset
 import TauCeti.Data.Nat.Choose.Lucas
 import TauCeti.RingTheory.Finiteness.Nakayama.Basic
 import TauCeti.RingTheory.MvPolynomial.Symmetric.Defs
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # The symmetric 2-cocycle lemma
 
-Let `R` be a commutative ring and `n ≠ 0`. This file proves **Lazard's symmetric 2-cocycle
-lemma**: every homogeneous symmetric additive 2-cocycle `f(X, Y)` of degree `n` over `R` is a
-multiple `r • C_n` of the Lazard cocycle `C_n = ((X + Y)ⁿ - Xⁿ - Yⁿ) / d_n`, and for `n ≥ 2` the
-multiple `r` is unique. No hypothesis on `R` is needed: it may have torsion or positive
-characteristic, where `(X + Y)ⁿ - Xⁿ - Yⁿ` can vanish identically and division by `d_n` is
-impossible. This is the inductive step in the degree-by-degree construction of formal group laws
-and in Lazard's theorem that the Lazard ring is polynomial.
+Let $`R` be a commutative ring and $`n \ne 0`. This file proves *Lazard's symmetric 2-cocycle
+lemma*: every homogeneous symmetric additive 2-cocycle $`f(X, Y)` of degree $`n` over $`R` is a
+multiple $`r \cdot C_n` of the Lazard cocycle $`C_n = ((X + Y)^n - X^n - Y^n) / d_n`, and for
+$`n \ge 2` the multiple $`r` is unique. No hypothesis on $`R` is needed: it may have torsion or
+positive characteristic, where $`(X + Y)^n - X^n - Y^n` can vanish identically and division by
+$`d_n` is impossible. This is the inductive step in the degree-by-degree construction of formal
+group laws and in Lazard's theorem that the Lazard ring is polynomial.
 
 ## Implementation notes
 
-Writing `f = ∑ bᵢ XⁱYⁿ⁻ⁱ`, the cocycle identity says, coefficientwise at `XⁱYʲZᵏ` with
-`i, j, k ≥ 1`, that `(i + j).choose i • b_{i + j} = (j + k).choose j • bᵢ`; symmetry says
-`b_{n - i} = bᵢ`. These are `ℤ`-linear conditions, so they make sense with coefficients in any
-abelian group `M`, and we classify their solutions there.
+Writing $`f = \sum b_i X^i Y^{n-i}`, the cocycle identity says, coefficientwise at $`X^iY^jZ^k` with
+$`i, j, k \ge 1`, that $`\binom{i+j}{i} \cdot b_{i+j} = \binom{j+k}{j} \cdot b_i`; symmetry says
+$`b_{n - i} = b_i`. These are $`\mathbb{Z}`-linear conditions, so they make sense with coefficients
+in any abelian group $`M`, and we classify their solutions there.
 
-* If `p • bᵢ = 0` for a prime `p`, the solution is determined by its value at one index `m`,
-  depending only on `n` and `p`. When `p ∤ n` or `n = p`, one takes `m = 1`: the equations with
-  `k = 1` give `(n - i) • bᵢ = (n - 1).choose i • b₁` and `i • bᵢ = (n - 1).choose (i - 1) • b₁`.
-  When `p ∣ n` and `n > p`, Lucas's theorem forces `b₁ = 0` and `bᵢ = 0` for `p ∤ i`, and
-  `a ↦ b_{p a}` is a solution in degree `n / p` (Frobenius descent).
-* Since `C_n` is itself a solution whose coefficients have greatest common divisor `1`, it does
-  not vanish at that index modulo `p`, so every `p`-torsion solution is a multiple of `C_n`.
-* For a general solution `b`, choose a Bézout combination `r` of its coefficients and set
-  `e = b - r • C_n`. The `ℤ`-span `N` of the `eᵢ` is finitely generated and, by the previous step
-  applied to `M ⧸ p • N`, satisfies `N = p • N` for every prime `p`; hence `N = 0` by Nakayama's
-  lemma.
+* If $`p \cdot b_i = 0` for a prime $`p`, the solution is determined by its value at one index $`m`,
+  depending only on $`n` and $`p`. When $`p \nmid n` or $`n = p`, one takes $`m = 1`: the equations
+  with $`k = 1` give $`(n - i) \cdot b_i = \binom{n-1}{i} \cdot b_1` and
+  $`i \cdot b_i = \binom{n-1}{i-1} \cdot b_1`. When $`p \mid n` and $`n > p`, Lucas's theorem forces
+  $`b_1 = 0` and $`b_i = 0` for $`p \nmid i`, and $`a \mapsto b_{p a}` is a solution in degree
+  $`n / p` (Frobenius descent).
+* Since $`C_n` is itself a solution whose coefficients have greatest common divisor $`1`, it does
+  not vanish at that index modulo $`p`, so every $`p`-torsion solution is a multiple of $`C_n`.
+* For a general solution $`b`, choose a Bézout combination $`r` of its coefficients and set
+  $`e = b - r \cdot C_n`. The $`\mathbb{Z}`-span $`N` of the $`e_i` is finitely generated and, by
+  the previous step applied to $`M / p \cdot N`, satisfies $`N = p \cdot N` for every prime $`p`;
+  hence $`N = 0` by Nakayama's lemma.
 
 ## Main definitions
 
-* `TauCeti.IsSymmetricCocycleCoeff n b`: the coefficient equations in degree `n` on a sequence
-  `b` in an additive commutative monoid.
+* {forward}`TauCeti.IsSymmetricCocycleCoeff` $`n` $`b`: the coefficient equations in degree $`n` on
+  a sequence $`b` in an additive commutative monoid.
 
 ## Main results
 
-* `TauCeti.isSymmetricCocycleCoeff_coeff`: the coefficients of a symmetric additive 2-cocycle
-  satisfy the coefficient equations.
-* `TauCeti.IsSymmetricCocycleCoeff.exists_eq_nsmul`: every solution of the coefficient equations
-  in an abelian group is, at the indices `0 < i < n`, a multiple of the coefficients
-  `n.choose i / d_n` of `C_n`.
-* `TauCeti.exists_eq_smul_lazardCocycle`: a homogeneous symmetric additive 2-cocycle of degree
-  `n ≠ 0` is `r • C_n` for some `r`.
-* `TauCeti.existsUnique_eq_smul_lazardCocycle`: for `n ≥ 2`, the multiple `r` is unique.
+* {forward}`TauCeti.isSymmetricCocycleCoeff_coeff`: the coefficients of a symmetric additive
+  2-cocycle satisfy the coefficient equations.
+* {forward}`TauCeti.IsSymmetricCocycleCoeff.exists_eq_nsmul`: every solution of the coefficient
+  equations in an abelian group is, at the indices $`0 < i < n`, a multiple of the coefficients
+  $`\binom{n}{i} / d_n` of $`C_n`.
+* {forward}`TauCeti.exists_eq_smul_lazardCocycle`: a homogeneous symmetric additive 2-cocycle of
+  degree $`n \ne 0` is $`r \cdot C_n` for some $`r`.
+* {forward}`TauCeti.existsUnique_eq_smul_lazardCocycle`: for $`n \ge 2`, the multiple $`r` is
+  unique.
 
 ## References
 
-* M. Lazard, *Sur les groupes de Lie formels à un paramètre*, Bull. Soc. Math. France 83 (1955).
-* M. Lazard, *Commutative Formal Groups*, Lecture Notes in Mathematics 443 (1975).
-* D. C. Ravenel, *Complex Cobordism and Stable Homotopy Groups of Spheres*, Appendix A2.1.
-* J. Lurie, *Chromatic Homotopy Theory* (Harvard lecture notes, 2010), Lectures 2 and 3.
+* M. Lazard, _Sur les groupes de Lie formels à un paramètre_, Bull. Soc. Math. France 83 (1955).
+* M. Lazard, _Commutative Formal Groups_, Lecture Notes in Mathematics 443 (1975).
+* D. C. Ravenel, _Complex Cobordism and Stable Homotopy Groups of Spheres_, Appendix A2.1.
+* J. Lurie, _Chromatic Homotopy Theory_ (Harvard lecture notes, 2010), Lectures 2 and 3.
 -/
 
 public section
@@ -80,15 +85,15 @@ section Monoid
 
 variable {M N : Type*} [AddCommMonoid M] [AddCommMonoid N] {n : ℕ}
 
-/-- The linear equations satisfied by the coefficients `bᵢ` of `XⁱYⁿ⁻ⁱ` in a symmetric additive
-2-cocycle of degree `n`, with coefficients in an additive commutative monoid. Only `ℕ`-multiples
-and equalities enter, so the equations make sense before any subtraction is available; the
-classification below needs an abelian group. -/
+/-- The linear equations satisfied by the coefficients $`b_i` of $`X^iY^{n-i}` in a symmetric
+additive 2-cocycle of degree {lean}`n`, with coefficients in an additive commutative monoid. Only
+$`\mathbb{N}`-multiples and equalities enter, so the equations make sense before any subtraction is
+available; the classification below needs an abelian group. -/
 structure IsSymmetricCocycleCoeff (n : ℕ) (b : ℕ → M) : Prop where
-  /-- Symmetry: `b_{n - i} = bᵢ`. -/
+  /-- Symmetry: $`b_{n - i} = b_i`. -/
   symm : ∀ i ≤ n, b (n - i) = b i
-  /-- The cocycle identity at `XⁱYʲZᵏ` with `i, j, k ≥ 1`:
-  `(i + j).choose i • b_{i + j} = (j + k).choose j • bᵢ`. -/
+  /-- The cocycle identity at $`X^iY^jZ^k` with $`i, j, k \ge 1`:
+  $`\binom{i+j}{i} \cdot b_{i+j} = \binom{j+k}{j} \cdot b_i`. -/
   rel : ∀ i j k : ℕ, 0 < i → 0 < j → 0 < k → i + j + k = n →
     (i + j).choose i • b (i + j) = (j + k).choose j • b i
 
@@ -121,7 +126,7 @@ theorem sub (h : IsSymmetricCocycleCoeff n b) (h' : IsSymmetricCocycleCoeff n b'
   rel i j k hi hj hk hn := by rw [nsmul_sub, nsmul_sub, h.rel i j k hi hj hk hn,
     h'.rel i j k hi hj hk hn]
 
-/-- The equations with `k = 1`: `(n - i) • bᵢ = (n - 1).choose i • b_{n - 1}`. -/
+/-- The equations with $`k = 1`: $`(n - i) \cdot b_i = \binom{n-1}{i} \cdot b_{n-1}`. -/
 private theorem sub_nsmul_eq (h : IsSymmetricCocycleCoeff n b) {i : ℕ} (hi : 0 < i)
     (hin : i + 1 < n) :
     (n - i) • b i = (n - 1).choose i • b (n - 1) := by
@@ -141,15 +146,15 @@ section Torsion
 
 variable {M : Type*} [AddCommGroup M] {p : ℕ}
 
-/-- An element killed by a prime `p` and by some `m` with `p ∤ m` vanishes. -/
+/-- An element killed by a prime {lean}`p` and by some {lean}`m` with $`p \nmid m` vanishes. -/
 private theorem eq_zero_of_nsmul_eq_zero_of_not_dvd (hp : p.Prime) {m : ℕ} (hpm : ¬p ∣ m)
     {x : M} (hm : m • x = 0) (hpx : p • x = 0) : x = 0 :=
   (nsmul_eq_zero_iff_of_coprime (Nat.coprime_comm.1 ((Nat.Prime.coprime_iff_not_dvd hp).2 hpm))).1
     ⟨hm, hpx⟩
 
-/-- If `p ∤ n` or `n = p`, a `p`-torsion solution in degree `n` vanishing at `1` vanishes: the
-equations with `k = 1` give `(n - i) • bᵢ = 0` and `i • bᵢ = 0`, and `p` cannot divide both
-`i` and `n - i`. -/
+/-- If $`p \nmid n` or $`n = p`, a {lean}`p`-torsion solution in degree {lean}`n` vanishing at $`1`
+vanishes: the equations with $`k = 1` give $`(n - i) \cdot b_i = 0` and $`i \cdot b_i = 0`, and
+{lean}`p` cannot divide both {lean}`i` and $`n - i`. -/
 private theorem IsSymmetricCocycleCoeff.eq_zero_of_apply_one_eq_zero (hp : p.Prime) {n : ℕ}
     {b : ℕ → M} (hbc : IsSymmetricCocycleCoeff n b) (hb : ∀ i, 0 < i → i < n → p • b i = 0)
     (hpn : ¬(p ∣ n ∧ p < n)) (hb1 : b 1 = 0) {i : ℕ} (hi : 0 < i) (hin : i < n) : b i = 0 := by
@@ -170,8 +175,10 @@ private theorem IsSymmetricCocycleCoeff.eq_zero_of_apply_one_eq_zero (hp : p.Pri
   · have hi' : i = n - 1 := by omega
     rwa [hi']
 
-/-- **Frobenius descent.** If `p < p * q`, a `p`-torsion solution in degree `p * q` vanishes at
-the indices prime to `p`, and `a ↦ b (p * a)` is a solution in degree `q`. -/
+/-- *Frobenius descent.* If $`p < p \cdot q`, a {lean}`p`-torsion solution in degree $`p \cdot q`
+vanishes at the indices prime to {lean}`p`, and {lean}`fun a => b (p * a)` is a solution in degree
+{lean}`q`.
+-/
 private theorem IsSymmetricCocycleCoeff.descent (hp : p.Prime) {q : ℕ} {b : ℕ → M}
     (hbc : IsSymmetricCocycleCoeff (p * q) b) (hb : ∀ i, 0 < i → i < p * q → p • b i = 0)
     (hlt : p < p * q) :
@@ -207,8 +214,9 @@ private theorem IsSymmetricCocycleCoeff.descent (hp : p.Prime) {q : ℕ} {b : �
       nsmul_eq_nsmul_of_modEq Choose.choose_mul_mul_modEq_choose_nat
         (hb _ (by positivity) (by nlinarith))] at h
 
-/-- Over a group killed by a prime `p`, a solution of the coefficient equations in degree `n ≥ 2`
-is determined by its value at a single index `m`, depending only on `n` and `p`. -/
+/-- Over a group killed by a prime {lean}`p`, a solution of the coefficient equations in degree
+$`n \ge 2` is determined by its value at a single index $`m`, depending only on {lean}`n` and
+{lean}`p`. -/
 private theorem exists_forall_eq_zero_of_eq_zero (hp : p.Prime) {n : ℕ} (hn : 2 ≤ n) :
     ∃ m, 0 < m ∧ m < n ∧ ∀ b : ℕ → M, (∀ i, 0 < i → i < n → p • b i = 0) →
       IsSymmetricCocycleCoeff n b → b m = 0 → ∀ i, 0 < i → i < n → b i = 0 := by
@@ -240,8 +248,8 @@ section Polynomial
 
 variable {R : Type*} [CommRing R]
 
-/-- The coefficients `bᵢ` of `XⁱYⁿ⁻ⁱ` in a symmetric additive 2-cocycle satisfy the coefficient
-equations in degree `n`. -/
+/-- The coefficients $`b_i` of $`X^iY^{n-i}` in a symmetric additive 2-cocycle satisfy the
+coefficient equations in degree {lean}`n`. -/
 theorem isSymmetricCocycleCoeff_coeff {f : MvPolynomial (Fin 2) R} (hs : f.IsSymmetric)
     (hf : f.IsAddCocycle₂) (n : ℕ) :
     IsSymmetricCocycleCoeff n fun i => f.coeff (Finsupp.single 0 i + Finsupp.single 1 (n - i)) where
@@ -262,9 +270,9 @@ section General
 
 variable {M : Type*} [AddCommGroup M]
 
-/-- The integral coefficient sequence of `C_n`. This is an `abbrev` for the sequence in
-`isSymmetricCocycleCoeff_coeff`, so that lemma and `coeff_single_add_single_lazardCocycle` apply
-to it directly. -/
+/-- The integral coefficient sequence of $`C_n`. This is an {lit}`abbrev` for the sequence in
+{name}`isSymmetricCocycleCoeff_coeff`, so that lemma and
+{name}`coeff_single_add_single_lazardCocycle` apply to it directly. -/
 private noncomputable abbrev lazardCoeff (n : ℕ) : ℕ → ℤ :=
   fun i => (lazardCocycle n ℤ).coeff (Finsupp.single 0 i + Finsupp.single 1 (n - i))
 
@@ -272,9 +280,9 @@ private theorem isSymmetricCocycleCoeff_lazardCoeff (n : ℕ) :
     IsSymmetricCocycleCoeff n (lazardCoeff n) :=
   isSymmetricCocycleCoeff_coeff (isSymmetric_lazardCocycle n) (isAddCocycle₂_lazardCocycle n) n
 
-/-- If `m` determines the `p`-torsion solutions of the coefficient equations in degree `n ≥ 2` over
-`M × ZMod p`, then the coefficient `c m` of `C_n` is nonzero modulo `p`, since the `c i` have no
-common factor. -/
+/-- If {lean}`m` determines the {lean}`p`-torsion solutions of the coefficient equations in degree
+$`n \ge 2` over {lean}`M × ZMod p`, then the coefficient $`c(m)` of $`C_n` is nonzero modulo
+{lean}`p`, since the $`c(i)` have no common factor. -/
 private theorem natCast_choose_div_lazardGcd_ne_zero {p n m : ℕ} (hp : p.Prime) (hm0 : 0 < m)
     (hmn : m < n)
     (hm : ∀ b : ℕ → M × ZMod p, (∀ i, 0 < i → i < n → p • b i = 0) →
@@ -298,8 +306,8 @@ private theorem natCast_choose_div_lazardGcd_ne_zero {p n m : ℕ} (hp : p.Prime
   rw [gcd_choose_div_lazardGcd_eq_one (by omega)] at hdvd
   exact hp.one_lt.ne' (Nat.dvd_one.1 hdvd)
 
-/-- Over a group killed by a prime `p`, every solution of the coefficient equations in degree
-`n ≥ 2` is, at the indices `0 < i < n`, a multiple of the coefficients of `C_n`. -/
+/-- Over a group killed by a prime {lean}`p`, every solution of the coefficient equations in degree
+$`n \ge 2` is, at the indices $`0 < i < n`, a multiple of the coefficients of $`C_n`. -/
 private theorem exists_eq_nsmul_of_torsion {p n : ℕ} (hp : p.Prime) (hn : 2 ≤ n) {b : ℕ → M}
     (hb : ∀ i, 0 < i → i < n → p • b i = 0) (hbc : IsSymmetricCocycleCoeff n b) :
     ∃ s : M, ∀ i, 0 < i → i < n → b i = (n.choose i / lazardGcd n) • s := by
@@ -334,10 +342,10 @@ private theorem exists_eq_nsmul_of_torsion {p n : ℕ} (hp : p.Prime) (hn : 2 �
     Prod.fst_zero] at this
   exact sub_eq_zero.1 this
 
-/-- A solution `e` of the coefficient equations in degree `n ≥ 2` with `∑ lᵢ • eᵢ = 0`, for a
-Bézout combination `∑ lᵢ cᵢ = 1` of the coefficients `cᵢ` of `C_n`, vanishes. Its coefficients
-span a finitely generated subgroup `S` with `S = p • S` for every prime `p`, by the `p`-torsion
-case applied in `M ⧸ p • S`. -/
+/-- A solution {lean}`e` of the coefficient equations in degree $`n \ge 2` with
+$`\sum l_i \cdot e_i = 0`, for a Bézout combination $`\sum l_i c_i = 1` of the coefficients $`c_i`
+of $`C_n`, vanishes. Its coefficients span a finitely generated subgroup $`S` with $`S = p \cdot S`
+for every prime $`p`, by the $`p`-torsion case applied in $`M / p \cdot S`. -/
 private theorem eq_zero_of_sum_smul_eq_zero {n : ℕ} (hn : 2 ≤ n) {l : ℕ → ℤ}
     (hl : ∑ i ∈ Icc 1 (n - 1), l i * (n.choose i / lazardGcd n : ℕ) = 1) {e : ℕ → M}
     (he : IsSymmetricCocycleCoeff n e) (hsum : ∑ i ∈ Icc 1 (n - 1), l i • e i = 0) {i : ℕ}
@@ -368,9 +376,9 @@ private theorem eq_zero_of_sum_smul_eq_zero {n : ℕ} (hn : 2 ≤ n) {l : ℕ �
   rw [← Submodule.mem_bot ℤ, ← hS]
   exact Submodule.subset_span ⟨i, mem_Icc.2 ⟨hi, by omega⟩, rfl⟩
 
-/-- Every solution of the coefficient equations in degree `n`, with coefficients in an arbitrary
-abelian group, is, at the indices `0 < i < n`, a multiple `(n.choose i / d_n) • r` of the
-coefficients of `C_n`. -/
+/-- Every solution of the coefficient equations in degree {lean}`n`, with coefficients in an
+arbitrary abelian group, is, at the indices $`0 < i < n`, a multiple
+$`\left(\binom{n}{i} / d_n\right) \cdot r` of the coefficients of $`C_n`. -/
 theorem IsSymmetricCocycleCoeff.exists_eq_nsmul {n : ℕ} {b : ℕ → M}
     (hbc : IsSymmetricCocycleCoeff n b) :
     ∃ r : M, ∀ i, 0 < i → i < n → b i = (n.choose i / lazardGcd n) • r := by
@@ -405,9 +413,9 @@ end General
 
 variable {R : Type*} [CommRing R]
 
-/-- **The symmetric 2-cocycle lemma.** Over any commutative ring `R`, a homogeneous symmetric
-additive 2-cocycle `f(X, Y)` of degree `n ≠ 0` is a multiple `r • C_n` of the Lazard cocycle
-`C_n = ((X + Y)ⁿ - Xⁿ - Yⁿ) / d_n`. -/
+/-- *The symmetric 2-cocycle lemma.* Over any commutative ring {lean}`R`, a homogeneous symmetric
+additive 2-cocycle $`f(X, Y)` of degree $`n \ne 0` is a multiple $`r \cdot C_n` of the Lazard
+cocycle $`C_n = ((X + Y)^n - X^n - Y^n) / d_n`. -/
 theorem exists_eq_smul_lazardCocycle {n : ℕ} (hn : n ≠ 0) {f : MvPolynomial (Fin 2) R}
     (hh : f.IsHomogeneous n) (hs : f.IsSymmetric) (hf : f.IsAddCocycle₂) :
     ∃ r : R, f = r • lazardCocycle n R := by
@@ -436,8 +444,9 @@ theorem exists_eq_smul_lazardCocycle {n : ℕ} (hn : n ≠ 0) {f : MvPolynomial 
   · rw [ite_eq_right fun h => hd h.1, mul_zero]
     exact hh.coeff_eq_zero (by rwa [Finsupp.degree_eq_sum, Fin.sum_univ_two])
 
-/-- **The symmetric 2-cocycle lemma**, with uniqueness: for `n ≥ 2`, a homogeneous symmetric
-additive 2-cocycle of degree `n` over any commutative ring is `r • C_n` for a unique `r`. -/
+/-- *The symmetric 2-cocycle lemma*, with uniqueness: for $`n \ge 2`, a homogeneous symmetric
+additive 2-cocycle of degree {lean}`n` over any commutative ring is $`r \cdot C_n` for a unique
+$`r`. -/
 theorem existsUnique_eq_smul_lazardCocycle {n : ℕ} (hn : 2 ≤ n) {f : MvPolynomial (Fin 2) R}
     (hh : f.IsHomogeneous n) (hs : f.IsSymmetric) (hf : f.IsAddCocycle₂) :
     ∃! r : R, f = r • lazardCocycle n R := by

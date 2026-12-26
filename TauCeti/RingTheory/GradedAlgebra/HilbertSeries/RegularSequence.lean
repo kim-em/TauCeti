@@ -10,23 +10,26 @@ public import TauCeti.RingTheory.GradedAlgebra.Homogeneous.Quotient
 public import Mathlib.RingTheory.Regular.RegularSequence
 import TauCeti.RingTheory.Regular.RegularSequence
 
+set_option doc.verso true
+
 /-!
 # Hilbert series of homogeneous regular-sequence quotients
 
 For a locally finite graded algebra over a field, quotienting by a homogeneous weakly
-regular sequence multiplies its Hilbert series by the product of the factors `1 - t^d`.
+regular sequence multiplies its Hilbert series by the product of the factors $`1 - t^d`.
 The quotient pieces are the images of the original pieces in the quotient by the ideal
 of the whole sequence. The empty sequence and degree-zero elements are allowed.
 
-The proof iterates `mk_finrank_quotientPiece_span_singleton`, using Mathlib's native
-`RingTheory.Sequence.IsWeaklyRegular` and the third isomorphism theorem to identify
-successive quotients with the quotient by the generated ideal. The coefficients can
+The proof iterates
+{name (full := TauCeti.GradedAlgebra.mk_finrank_quotientPiece_span_singleton)}`mk_finrank_quotientPiece_span_singleton`,
+using Mathlib's native {name}`RingTheory.Sequence.IsWeaklyRegular` and the third isomorphism theorem
+to identify successive quotients with the quotient by the generated ideal. The coefficients can
 belong to any ring; integer coefficients preserve dimensions in every characteristic.
 
 ## References
 
-* R. P. Stanley, *Invariants of finite groups and their applications to combinatorics*,
-  Bull. Amer. Math. Soc. (N.S.) **1** (1979), §3.
+* R. P. Stanley, _Invariants of finite groups and their applications to combinatorics_,
+  Bull. Amer. Math. Soc. (N.S.) *1* (1979), §3.
 -/
 
 public section
@@ -53,7 +56,7 @@ variable {k A : Type*} [Field k] [CommRing A] [Algebra k A]
   (𝒜 : ℕ → Submodule k A) [GradedAlgebra 𝒜]
 
 /-- Quotienting by a homogeneous weakly regular sequence multiplies the Hilbert series
-by one factor `1 - t^d` for each element. A list of element-degree pairs keeps the degrees
+by one factor $`1 - t^d` for each element. A list of element-degree pairs keeps the degrees
 attached to their chosen elements, including when an element is zero or has degree zero. -/
 theorem mk_finrank_quotientPiece_of_isWeaklyRegular {S : Type*} [Ring S]
     [∀ n, Module.Finite k (𝒜 n)] (fs : List (A × ℕ))

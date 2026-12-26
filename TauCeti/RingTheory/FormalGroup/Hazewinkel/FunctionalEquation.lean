@@ -9,25 +9,27 @@ public import TauCeti.RingTheory.FormalGroup.Hazewinkel.Basic
 public import TauCeti.RingTheory.FormalGroup.FunctionalEquation
 import TauCeti.Algebra.Module.Rat
 
+set_option doc.verso true
+
 /-!
 # Integrality of Hazewinkel's formal group
 
-For `p > 1`, suppose `σ` is an endomorphism of a `ℚ`-algebra and `σ(vᵢ) = vᵢ^p`.
-Hazewinkel's logarithm then satisfies the exact functional equation
-`f(X) - ∑ᵢ (vᵢ / p) (σⁱ f)(X^(pⁱ)) = X`.
-The sum is interpreted coefficientwise using `functionalEquationSum`.
+For $`p > 1`, suppose $`\sigma` is an endomorphism of a $`\mathbb{Q}`-algebra and
+$`\sigma(v_i) = v_i^p`. Hazewinkel's logarithm then satisfies the exact functional equation
+$`f(X) - \sum_i \frac{v_i}{p} (\sigma^i f)(X^{p^i}) = X`. The sum is interpreted coefficientwise
+using {forward}`TauCeti.functionalEquationSum`.
 
-For `p` prime, if the `vᵢ` belong to a subring `A` and `σ` lifts Frobenius modulo
-`p A`, every coefficient of `hazewinkelFormalGroup p v` lies in `A`.
+For $`p` prime, if the $`v_i` belong to a subring $`A` and $`\sigma` lifts Frobenius modulo
+$`p A`, every coefficient of $`\operatorname{hazewinkelFormalGroup}(p, v)` lies in $`A`.
 This is the integrality criterion used to construct the polynomial coefficient ring
 of a p-typical formal group from its rational logarithm. No integrality of the
 logarithm itself is asserted.
 
 ## References
 
-* M. Hazewinkel, *Constructing formal groups. I. The local one dimensional case*,
+* M. Hazewinkel, _Constructing formal groups. I. The local one dimensional case_,
   J. Pure Appl. Algebra 9 (1977), 131–149.
-* [M. Hazewinkel, *Formal Groups and Applications*][hazewinkel1978], Chapter I, §2.
+* {cite "hazewinkel1978"}[M. Hazewinkel, _Formal Groups and Applications_], Chapter I, §2.
 -/
 
 public section
@@ -38,7 +40,7 @@ namespace TauCeti
 
 variable {K : Type*} [CommRing K] [Algebra ℚ K] {p : ℕ} (v : ℕ+ → K)
 
-/-- The twisting coefficients `sᵢ = vᵢ / p` in Hazewinkel's functional equation,
+/-- The twisting coefficients $`s_i = v_i / p` in Hazewinkel's functional equation,
 extended by zero at index zero. -/
 noncomputable def hazewinkelFunctionalCoeff (p : ℕ) (v : ℕ+ → K) (i : ℕ) : K :=
   if h : 0 < i then (p : ℚ)⁻¹ • v ⟨i, h⟩ else 0
@@ -57,7 +59,7 @@ section Equation
 
 variable [NeZero p]
 
-/-- In degree `pⁿ`, the twisted sum is the sum in Hazewinkel's recursion. -/
+/-- In degree $`p^n`, the twisted sum is the sum in Hazewinkel's recursion. -/
 private theorem coeff_pow_functionalEquationSum_hazewinkelLog (hp : 1 < p) (σ : K →+* K)
     (hσ : ∀ j, σ (v j) = v j ^ p) (n : ℕ) :
     coeff (p ^ n) (functionalEquationSum p σ (hazewinkelFunctionalCoeff p v)
@@ -82,8 +84,8 @@ private theorem coeff_pow_functionalEquationSum_hazewinkelLog (hp : 1 < p) (σ :
     rw [ite_eq_right (by simpa only [Nat.pow_dvd_pow_iff_le_right hp, not_le] using hni'),
       mul_zero]
 
-/-- Hazewinkel's logarithm has functional-equation defect exactly `X` when
-`σ(vᵢ) = vᵢ^p`. -/
+/-- Hazewinkel's logarithm has functional-equation defect exactly {name}`X` when
+$`\sigma(v_i) = v_i^p`. -/
 theorem hazewinkelLog_sub_functionalEquationSum (hp : 1 < p) (σ : K →+* K)
     (hσ : ∀ j, σ (v j) = v j ^ p) :
     (hazewinkelLog p v).toPowerSeries -
@@ -121,7 +123,7 @@ theorem hazewinkelLog_sub_functionalEquationSum (hp : 1 < p) (σ : K →+* K)
     · rw [mul_zero]
 
 /-- Hazewinkel's logarithm satisfies the functional equation relative to every subring,
-when the endomorphism sends each generator to its `p`-th power. -/
+when the endomorphism sends each generator to its {lean}`p`-th power. -/
 theorem satisfiesFunctionalEquation_hazewinkelLog (hp : 1 < p) (σ : K →+* K)
     (hσ : ∀ j, σ (v j) = v j ^ p) (A : Subring K) :
     SatisfiesFunctionalEquation p σ (hazewinkelFunctionalCoeff p v) A
@@ -136,9 +138,9 @@ end Equation
 
 variable [hp : Fact p.Prime]
 
-/-- **Integrality of Hazewinkel's formal group.** If `σ` lifts Frobenius
-modulo `p A`, and sends the integral generators `vᵢ` to their `p`-th powers, the formal
-group with Hazewinkel's rational logarithm has all its coefficients in `A`. -/
+/-- *Integrality of Hazewinkel's formal group.* If {lean}`σ` lifts Frobenius
+modulo $`p A`, and sends the integral generators $`v_i` to their {lean}`p`-th powers, the formal
+group with Hazewinkel's rational logarithm has all its coefficients in {lean}`A`. -/
 theorem coeff_hazewinkelFormalGroup_mem (σ : K →+* K) (A : Subring K)
     (hσp : ∀ a ∈ A, ∃ b ∈ A, σ a - a ^ p = p * b)
     (hσv : ∀ j, σ (v j) = v j ^ p) (hv : ∀ j, v j ∈ A) (d : Fin 2 →₀ ℕ) :

@@ -7,22 +7,24 @@ module
 
 public import Mathlib.RingTheory.HahnSeries.Addition
 
+set_option doc.verso true
+
 /-!
 # Hahn series monomials
 
-Mathlib's `HahnSeries.ofFinsuppLinearMap` views a finitely supported function `Γ →₀ V` as a Hahn
-series. This file records that it sends `Finsupp.single a v` to the monomial
-`HahnSeries.single a v`, which reduces computations with finitely supported series, such as
-polynomial loops, to monomials.
+Mathlib's {name}`HahnSeries.ofFinsuppLinearMap` views a finitely supported function
+$`\Gamma \to_0 V` as a Hahn series. This file records that it sends {name}`Finsupp.single` $`a` $`v`
+to the monomial {name}`HahnSeries.single` $`a` $`v`, which reduces computations with finitely
+supported series, such as polynomial loops, to monomials.
 
 The coefficientwise scalar action also commutes with formation of a monomial.
 -/
 
 public section
 
-/-- Scaling the coefficient of a Hahn monomial scales the whole monomial.
-This generalizes the `map_smul'` law of Mathlib's `HahnSeries.single.linearMap`, using
-`HahnSeries.map_single` for the zero-preserving coefficient action. -/
+/-- Scaling the coefficient of a Hahn monomial scales the whole monomial. This generalizes the
+{name}`LinearMap.map_smul'` law of Mathlib's {name}`HahnSeries.single.linearMap`, using
+{name}`HahnSeries.map_single` for the zero-preserving coefficient action. -/
 @[simp ←]
 theorem TauCeti.hahnSeries_single_smul {Γ R V : Type*} [PartialOrder Γ] [Zero V]
     [SMulZeroClass R V] (a : Γ) (r : R) (v : V) :

@@ -9,16 +9,18 @@ public import TauCeti.RingTheory.Henselization.Map
 public import TauCeti.RingTheory.Henselian.Integral
 import Mathlib.RingTheory.TensorProduct.Maps
 
+set_option doc.verso true
+
 /-!
 # Integral base change of henselization
 
-For an integral algebra `S` over `R`, the henselization of `(S, IS)` is canonically
-`Rʰ ⊗[R] S`, where `Rʰ` is the henselization of `(R, I)`. No Noetherianity or
-finiteness assumption is required. The comparison is an `S`-algebra equivalence,
+For an integral algebra $`S` over $`R`, the henselization of $`(S, IS)` is canonically
+$`R^h \otimes_{R} S`, where $`R^h` is the henselization of $`(R, I)`. No Noetherianity or
+finiteness assumption is required. The comparison is an $`S`-algebra equivalence,
 characterized on the two tensor factors. The tensor product uses
-`Algebra.TensorProduct.rightAlgebra` for its `S`-algebra structure.
+{name}`Algebra.TensorProduct.rightAlgebra` for its $`S`-algebra structure.
 
-The tensor product is integral over `Rʰ`, so it is henselian along the extended
+The tensor product is integral over $`R^h`, so it is henselian along the extended
 ideal. The universal property of henselization supplies an inverse to the canonical
 comparison; uniqueness of maps into henselian pairs proves the inverse laws.
 
@@ -41,7 +43,7 @@ variable {R : Type u} [CommRing R] (I : Ideal R)
 attribute [local instance] Algebra.TensorProduct.rightAlgebra
 
 /-- The canonical comparison from the base change of a henselization to the
-henselization of the base-changed pair. It exists for every algebra `S`. -/
+henselization of the base-changed pair. It exists for every algebra {lean}`S`. -/
 noncomputable def baseChangeHom :
     (algebra I) ⊗[R] S →ₐ[S] algebra (I.map (algebraMap R S)) := by
   let : Algebra R (algebra (I.map (algebraMap R S))) :=
@@ -57,7 +59,7 @@ noncomputable def baseChangeHom :
       commutes' s := by simp [Algebra.TensorProduct.right_algebraMap_apply] }
 
 /-- On pure tensors the comparison is the product of the functorial map of
-henselizations and the structure map from `S`. -/
+henselizations and the structure map from {lean}`S`. -/
 @[simp]
 theorem baseChangeHom_tmul (x : algebra I) (s : S) :
     baseChangeHom I S (x ⊗ₜ[R] s) =
@@ -70,7 +72,7 @@ private theorem tensor_extended_eq :
   simp only [extended, Ideal.map_map, ← IsScalarTower.algebraMap_eq]
 
 /-- Integral base change of the henselization is henselian along the ideal
-extended from `IS`. -/
+extended from $`IS`. -/
 instance henselianRing_tensorProduct [Algebra.IsIntegral R S] :
     HenselianRing ((algebra I) ⊗[R] S)
       ((I.map (algebraMap R S)).map (algebraMap S ((algebra I) ⊗[R] S))) := by
@@ -101,7 +103,7 @@ private theorem integralBaseChangeInv_map [Algebra.IsIntegral R S] (x : algebra 
   exact DFunLike.congr_fun h x
 
 /-- Henselization commutes with integral base change. The scalar structure on the
-tensor product is through its `S` factor. -/
+tensor product is through its {lean}`S` factor. -/
 @[stacks 0DYE]
 noncomputable def integralBaseChangeEquiv [Algebra.IsIntegral R S] :
     (algebra I) ⊗[R] S ≃ₐ[S] algebra (I.map (algebraMap R S)) :=
@@ -122,7 +124,7 @@ theorem integralBaseChangeEquiv_tmul [Algebra.IsIntegral R S] (x : algebra I) (s
       map (algebraMap R S) le_rfl x * algebraMap S (algebra (I.map (algebraMap R S))) s :=
   baseChangeHom_tmul I S x s
 
-/-- The inverse comparison carries the functorial image of `Rʰ` to the left
+/-- The inverse comparison carries the functorial image of $`R^h` to the left
 factor of the tensor product. -/
 @[simp]
 theorem integralBaseChangeEquiv_symm_map [Algebra.IsIntegral R S] (x : algebra I) :

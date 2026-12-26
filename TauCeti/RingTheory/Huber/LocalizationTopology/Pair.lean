@@ -7,20 +7,22 @@ module
 
 public import TauCeti.RingTheory.Huber.LocalizationTopology.Plus
 
+set_option doc.verso true
+
 /-!
 # Completed rational localisation as a Huber pair
 
-Bundle the completed coordinate ring `A⟨T/s⟩` and its ring of integral elements `A_U⁺`
-into a Huber pair, together with the structure morphism from `(A, A⁺)`. The plus ring is
-the closure of the image of the integral closure of `A⁺[T/s]` in `A[1/s]`, as constructed
-in `TauCeti.RingTheory.Huber.LocalizationTopology.Plus`.
+Bundle the completed coordinate ring $`A\langle T/s\rangle` and its ring of integral elements
+$`A_U^+` into a Huber pair, together with the structure morphism from $`(A, A^+)`. The plus ring is
+the closure of the image of the integral closure of $`A^+[T/s]` in $`A[1/s]`, as constructed in
+{module}`TauCeti.RingTheory.Huber.LocalizationTopology.Plus`.
 
 This construction applies to arbitrary Huber rings, including non-Tate rings. It lets
 statements about coordinate rings retain the plus-ring data used by the adic spectrum.
 
 ## References
 
-* T. Wedhorn, *Adic Spaces*, arXiv:1910.05934v1, §8.1 and Lemma 7.47.
+* T. Wedhorn, _Adic Spaces_, arXiv:1910.05934v1, §8.1 and Lemma 7.47.
 -/
 
 public section
@@ -37,8 +39,8 @@ variable {A : Type*} [CommRing A] [TopologicalSpace A] [IsTopologicalRing A]
   (T : Finset A) (s : A) (S : Type*) [CommRing S] [Algebra A S]
   [IsLocalization.Away s S] (hden : HasDenominatorPower P T s S)
 
-/-- The completed rational localisation pair `(A⟨T/s⟩, A_U⁺)` built from a power-bounded subring
-`A⁺` containing `P.ringOfDefinition`. -/
+/-- The completed rational localisation pair $`(A\langle T/s\rangle, A_U^+)` built from a
+power-bounded subring $`A^+` containing {lean}`P.ringOfDefinition`. -/
 noncomputable def completedPlusPair :
     letI := locUniformSpace P T s S hden
     letI := isUniformAddGroup_locUniformSpace P T s S hden
@@ -53,7 +55,7 @@ noncomputable def completedPlusPair :
     isRingOfIntegralElements_completedPlusSubring P Aplus (fun j _ ↦ hP j.property) hAplus T s S
         hden⟩
 
-/-- The plus ring of `completedPlusPair` is `completedPlusSubring`. -/
+/-- The plus ring of {name}`completedPlusPair` is {name}`completedPlusSubring`. -/
 @[simp]
 theorem completedPlusPair_plus :
     letI := locUniformSpace P T s S hden
@@ -63,8 +65,8 @@ theorem completedPlusPair_plus :
     (completedPlusPair P Aplus hAplus hP T s S hden).plus =
       completedPlusSubring P Aplus T s S hden := (rfl)
 
-/-- The ring of definition of `completionLocalization` is contained in the plus ring of
-`completedPlusPair`. -/
+/-- The ring of definition of {name}`completionLocalization` is contained in the plus ring of
+{name}`completedPlusPair`. -/
 theorem completionLocalization_ringOfDefinition_le_completedPlusPair :
     letI := locUniformSpace P T s S hden
     letI := isUniformAddGroup_locUniformSpace P T s S hden
@@ -81,8 +83,8 @@ variable {A : Type*} [CommRing A] [TopologicalSpace A] [IsTopologicalRing A] [Is
   (T : Finset A) (s : A) (S : Type*) [CommRing S] [Algebra A S]
   [IsLocalization.Away s S] (hden : HasDenominatorPower P T s S)
 
-/-- The completed rational localisation pair `(A⟨T/s⟩, A_U⁺)`, with plus ring the closure
-of the image of the integral closure of `A⁺[T/s]` in `A[1/s]`. -/
+/-- The completed rational localisation pair $`(A\langle T/s\rangle, A_U^+)`, with plus ring the
+closure of the image of the integral closure of $`A^+[T/s]` in $`A[1/s]`. -/
 noncomputable def rationalLocalizationPair :
     letI := locUniformSpace P T s S hden
     letI := isUniformAddGroup_locUniformSpace P T s S hden
@@ -91,7 +93,7 @@ noncomputable def rationalLocalizationPair :
     Pair (Completion S) :=
   completedPlusPair P U.plus U.isRingOfIntegralElements.isPowerBounded_of_mem hP T s S hden
 
-/-- The plus ring of the rational localisation pair is `completedPlusSubring`. -/
+/-- The plus ring of the rational localisation pair is {name}`completedPlusSubring`. -/
 @[simp]
 theorem rationalLocalizationPair_plus :
     letI := locUniformSpace P T s S hden
@@ -101,8 +103,8 @@ theorem rationalLocalizationPair_plus :
     (rationalLocalizationPair P U hP T s S hden).plus =
       completedPlusSubring P U.plus T s S hden := (rfl)
 
-/-- The ring of definition of `completionLocalization` is contained in the plus ring of
-`rationalLocalizationPair`. -/
+/-- The ring of definition of {name}`completionLocalization` is contained in the plus ring of
+{name}`rationalLocalizationPair`. -/
 theorem completionLocalization_ringOfDefinition_le_rationalLocalizationPair :
     letI := locUniformSpace P T s S hden
     letI := isUniformAddGroup_locUniformSpace P T s S hden
@@ -127,7 +129,7 @@ noncomputable def toCompletionLocHom :
     continuous_toRingHom := continuous_toCompletionLoc P T s S hden
     map_mem_plus := fun _ ha ↦ toCompletionLoc_mem_completedPlusSubring P U.plus T s S hden ha }
 
-/-- The pair structure map has `toCompletionLoc` as its underlying ring homomorphism. -/
+/-- The pair structure map has {name}`toCompletionLoc` as its underlying ring homomorphism. -/
 @[simp]
 theorem toRingHom_toCompletionLocHom :
     letI := locUniformSpace P T s S hden

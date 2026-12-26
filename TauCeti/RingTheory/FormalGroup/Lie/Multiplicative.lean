@@ -8,30 +8,34 @@ module
 public import TauCeti.RingTheory.FormalGroup.Lie.LinearPart
 public import TauCeti.RingTheory.FormalGroup.Lie.ZSMul
 import Mathlib.LinearAlgebra.Matrix.CharP
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # The Lie functor is not faithful on the multiplicative formal group
 
-Let `𝔾ₘ(X, Y) = X + Y + XY` be the multiplicative formal group law over a commutative ring `R`.
-By `FormalGroup.toPowerSeries_natCast_toFormalLieGroup` and `FormalGroup.nsmulSeries_𝔾ₘ`, the
-multiplication-by-`n` endomorphism `[n]` of its formal Lie group has coordinate series
-`(1 + X)ⁿ - 1`. When `R` is nontrivial of positive characteristic `c`, the endomorphism `[c]` is
-therefore nonzero, since its coefficient of `Xᶜ` is `1`, while its linear part `c` vanishes. So the
-ring homomorphism `FormalLieGroup.End.linearPartRingHom` from endomorphisms to matrices of linear
-parts is not injective: the Lie functor is not faithful. In prime characteristic `p` the witness
-is `[p] = Xᵖ`, and more generally `[pⁿ] = X^(pⁿ)`.
+Let $`\mathbb{G}_m(X, Y) = X + Y + XY` be the multiplicative formal group law over a commutative
+ring $`R`. By {name}`FormalGroup.toPowerSeries_natCast_toFormalLieGroup` and
+{name}`FormalGroup.nsmulSeries_𝔾ₘ`, the multiplication-by-$`n` endomorphism $`[n]` of its formal Lie
+group has coordinate series $`(1 + X)^n - 1`. When $`R` is nontrivial of positive characteristic
+$`c`, the endomorphism $`[c]` is therefore nonzero, since its coefficient of $`X^c` is $`1`, while
+its linear part $`c` vanishes. So the ring homomorphism
+{name (full := TauCeti.FormalLieGroup.End.linearPartRingHom)}`FormalLieGroup.End.linearPartRingHom`
+from endomorphisms to matrices of linear parts is not injective: the Lie functor is not faithful. In
+prime characteristic $`p` the witness is $`[p] = X^p`, and more generally $`[p^n] = X^{p^n}`.
 
 ## Main results
 
-* `FormalGroup.toPowerSeries_natCast_toFormalLieGroup_𝔾ₘ_eq_X_pow_of_charP`: in prime
-  characteristic `p`, the coordinate of `[pⁿ]` on `𝔾ₘ` is `X^(pⁿ)`.
-* `FormalLieGroup.End.linearPartRingHom_not_injective_toFormalLieGroup_𝔾ₘ`: over a nontrivial
-  ring of positive characteristic, the linear-part ring homomorphism on the endomorphisms of the
-  formal Lie group of `𝔾ₘ` is not injective.
+* {forward}`FormalGroup.toPowerSeries_natCast_toFormalLieGroup_𝔾ₘ_eq_X_pow_of_charP`: in prime
+  characteristic $`p`, the coordinate of $`[p^n]` on $`\mathbb{G}_m` is $`X^{p^n}`.
+* {forward (full := TauCeti.FormalLieGroup.End.linearPartRingHom_not_injective_toFormalLieGroup_𝔾ₘ)}`FormalLieGroup.End.linearPartRingHom_not_injective_toFormalLieGroup_𝔾ₘ`:
+  over a nontrivial ring of positive characteristic, the linear-part ring homomorphism on the
+  endomorphisms of the formal Lie group of $`\mathbb{G}_m` is not injective.
 
 ## References
 
-* J. Stix, *A course on finite flat group schemes and p-divisible groups* (2012), §11.3.1,
+* J. Stix, _A course on finite flat group schemes and p-divisible groups_ (2012), §11.3.1,
   pp. 70–71.
 -/
 
@@ -39,10 +43,10 @@ public section
 
 open MvPowerSeries
 
-/-- Over a commutative ring of prime characteristic `p`, the multiplication-by-`pⁿ` endomorphism
-of the formal Lie group of the multiplicative formal group law is `X ^ (p ^ n)`: the comparison
-`FormalGroup.toPowerSeries_natCast_toFormalLieGroup` with
-`FormalGroup.nsmulSeries_𝔾ₘ_eq_X_pow_of_charP`. -/
+/-- Over a commutative ring of prime characteristic {lean}`p`, the multiplication-by-$`p^n`
+endomorphism of the formal Lie group of the multiplicative formal group law is $`X^{p^n}`: the
+comparison {name}`FormalGroup.toPowerSeries_natCast_toFormalLieGroup` with
+{name}`FormalGroup.nsmulSeries_𝔾ₘ_eq_X_pow_of_charP`. -/
 theorem FormalGroup.toPowerSeries_natCast_toFormalLieGroup_𝔾ₘ_eq_X_pow_of_charP
     {R : Type*} [CommRing R] (p : ℕ) [Fact p.Prime] [CharP R p] (n : ℕ)
     (i : Fin (𝔾ₘ (R := R)).toFormalLieGroup.dimension) :
@@ -54,14 +58,15 @@ namespace TauCeti.FormalLieGroup.End
 
 variable {R : Type*} [CommRing R]
 
-/-- **The Lie functor is not faithful.** Over a nontrivial commutative ring of positive
-characteristic `c`, the linear-part ring homomorphism on the endomorphisms of the formal Lie group
-of the multiplicative formal group law `𝔾ₘ(X, Y) = X + Y + XY` is not injective.
+/-- *The Lie functor is not faithful.* Over a nontrivial commutative ring of positive characteristic
+{lean}`c`, the linear-part ring homomorphism on the endomorphisms of the formal Lie group of the
+multiplicative formal group law $`\mathbb{G}_m(X, Y) = X + Y + XY` is not injective.
 
-The witness is the multiplication-by-`c` endomorphism `[c]`. Its linear part is `c = 0`, but by
-`FormalGroup.toPowerSeries_natCast_toFormalLieGroup` and `FormalGroup.nsmulSeries_𝔾ₘ` its
-coordinate is `(1 + X)ᶜ - 1`, whose coefficient of `Xᶜ` is `1`. In prime characteristic `p` it is
-`[p] = Xᵖ` (`FormalGroup.toPowerSeries_natCast_toFormalLieGroup_𝔾ₘ_eq_X_pow_of_charP`). -/
+The witness is the multiplication-by-{lean}`c` endomorphism $`[c]`. Its linear part is $`c = 0`, but
+by {name}`FormalGroup.toPowerSeries_natCast_toFormalLieGroup` and {name}`FormalGroup.nsmulSeries_𝔾ₘ`
+its coordinate is $`(1 + X)^c - 1`, whose coefficient of $`X^c` is $`1`. In prime characteristic
+$`p` it is $`[p] = X^p`
+({name}`FormalGroup.toPowerSeries_natCast_toFormalLieGroup_𝔾ₘ_eq_X_pow_of_charP`). -/
 theorem linearPartRingHom_not_injective_toFormalLieGroup_𝔾ₘ (c : ℕ) [CharP R c] (hc : c ≠ 0)
     [Nontrivial R] :
     ¬ Function.Injective (linearPartRingHom (FormalGroup.𝔾ₘ (R := R)).toFormalLieGroup) := by

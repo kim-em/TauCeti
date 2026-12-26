@@ -12,19 +12,21 @@ import Mathlib.Algebra.CharP.Algebra
 import Mathlib.LinearAlgebra.FiniteDimensional.Lemmas
 import TauCeti.RingTheory.Derivation.Localization
 
+set_option doc.verso true
+
 /-!
 # Free Frobenius from a quotient of the differentials
 
-Let `R` be a normal local algebra over a perfect ring `k` in prime characteristic `p`, with
-fraction field `K`. A surjection `Ω[R⁄k] → Rᵈ`, where `d = dim_K Ω[K⁄k]`, makes Frobenius free.
-If `R` is Noetherian, it is therefore regular by Kunz's theorem.
+Let $`R` be a normal local algebra over a perfect ring $`k` in prime characteristic $`p`, with
+fraction field $`K`. A surjection $`\Omega_{R/k} \to R^d`, where $`d = \dim_K \Omega_{K/k}`, makes
+Frobenius free. If $`R` is Noetherian, it is therefore regular by Kunz's theorem.
 
-Coordinates dual to derivations exist for any such surjection. Extend the derivations to `K`:
+Coordinates dual to derivations exist for any such surjection. Extend the derivations to $`K`:
 the coordinate differentials remain linearly independent, hence form a basis by the generic
-rank hypothesis. The `p`-monomial expansion theorem for normal domains then expresses every
-element of `R` uniquely as a sum of `p`-th powers times coordinate monomials. Thus these
+rank hypothesis. The $`p`-monomial expansion theorem for normal domains then expresses every
+element of $`R` uniquely as a sum of $`p`-th powers times coordinate monomials. Thus these
 monomials are a basis through Frobenius. The argument does not require the coordinates to lie
-in the maximal ideal or the residue field to be separable over `k`.
+in the maximal ideal or the residue field to be separable over $`k`.
 
 For the local rings of a normal variety over a perfect field, the generic rank is its pure
 dimension. This supplies the local algebra in the differential smoothness criterion of Duarte
@@ -32,9 +34,9 @@ and Núñez-Betancourt.
 
 ## References
 
-* D. Duarte, L. Núñez-Betancourt, *Nash blowups in prime characteristic*, Rev. Mat. Iberoam.
+* D. Duarte, L. Núñez-Betancourt, _Nash blowups in prime characteristic_, Rev. Mat. Iberoam.
   38 (2022), proof of Theorem 3.10.
-* A. Nobile, *Notes on Nash modification*, arXiv:2404.09102, Section 5.
+* A. Nobile, _Notes on Nash modification_, arXiv:2404.09102, Section 5.
 -/
 
 public section
@@ -48,10 +50,11 @@ variable {p : ℕ} [Fact p.Prime] {k R K ι : Type*} [CommRing k] [CommRing R]
   [Field K] [Algebra R K] [IsFractionRing R K] [Algebra k K] [IsScalarTower k R K]
   [PerfectRing k p] [FiniteDimensional K Ω[K⁄k]] [Fintype ι]
 
-/-- **A quotient of the differentials of generic rank makes Frobenius free.** Let `R` be a
-normal local algebra over a perfect ring `k` in prime characteristic `p`, with fraction field
-`K` and finite-dimensional `Ω[K⁄k]`. If `Ω[R⁄k]` surjects onto a finite free module of rank
-`dim_K Ω[K⁄k]`, then `R` is free as a module over itself through Frobenius. -/
+/-- *A quotient of the differentials of generic rank makes Frobenius free.* Let {lean}`R` be a
+normal local algebra over a perfect ring {lean}`k` in prime characteristic {lean}`p`, with fraction
+field {lean}`K` and finite-dimensional {lean}`Ω[K⁄k]`. If {lean}`Ω[R⁄k]` surjects onto a finite free
+module of rank $`\dim_K \Omega_{K/k}`, then {lean}`R` is free as a module over itself through
+Frobenius. -/
 theorem free_frobenius_of_kaehler_surjection (q : Ω[R⁄k] →ₗ[R] ι → R)
     (hq : Function.Surjective q) (hdim : Fintype.card ι = Module.finrank K Ω[K⁄k]) :
     (frobenius R p).Free := by

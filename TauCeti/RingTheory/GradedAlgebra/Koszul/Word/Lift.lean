@@ -10,6 +10,8 @@ module
 
 public import TauCeti.RingTheory.GradedAlgebra.Koszul.HomogeneousRelations
 
+set_option doc.verso true
+
 /-!
 # Lifting homogeneous elements to the quadratic cover
 

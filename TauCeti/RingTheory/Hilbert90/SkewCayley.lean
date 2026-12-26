@@ -16,47 +16,63 @@ import TauCeti.LinearAlgebra.Charpoly.Aeval.Comp
 import TauCeti.LinearAlgebra.Charpoly.CoprimeFactor
 import TauCeti.LinearAlgebra.Matrix.Charpoly.ConjTranspose
 import TauCeti.RingTheory.AdjoinRoot.Automorphism
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Skew-Cayley lifts and twisted norm splittings over profinite star rings
 
-Let `O` be a profinite commutative `StarRing` (`TauCeti.IsProfiniteRing O`) and `τ : O →+* O` a
-ring endomorphism commuting with `star`, tame at a `star`-fixed level `m` with exponent `p`,
-having an element `e` of trace `∑ i < p, (τ ^ i) e = 1`, and fixing an element `c` with `c - star c`
-a unit. For a monic `τ`-fixed polynomial `Q : O[X]` with `a * Q + w * (1 + m • X) = 1` and
-`Q ∣ (Q.map (starRingEnd O)).comp (-(X * w))`, this file uses the involutive skew-Cayley lift
-`AdjoinRoot.liftMap hQ_dvd` on `AdjoinRoot Q` sending `root Q ↦ -(root Q * mk Q w)` to construct
-polynomials `z, z' : O[X]` whose congruence factors `1 + m • z` and `1 + m • z'` are inverse
-modulo `Q` and whose twisted norm splits `1 + m • B` along `star` at every root `B` of `Q`
-satisfying `star B * (1 + m • B) = -B`.
+Let $`O` be a profinite commutative {name}`StarRing` ({name}`TauCeti.IsProfiniteRing` on $`O`) and
+$`\tau : O \to O` a ring endomorphism commuting with {name}`star`, tame at a {name}`star`-fixed
+level $`m` with exponent $`p`, having an element $`e` of trace $`\sum_{i < p} \tau^i(e) = 1`, and
+fixing an element $`c` with $`c - \operatorname{star}(c)` a unit. For a monic $`\tau`-fixed
+polynomial $`Q : O[X]` with $`a \cdot Q + w \cdot (1 + m \cdot X) = 1` and
+$`Q \mid \operatorname{map}(\operatorname{starRingEnd}(O), Q) \circ (-(X \cdot w))`, this file uses
+the involutive skew-Cayley lift {forward}`AdjoinRoot.liftMap` applied to the divisibility hypothesis
+hQ\_dvd on {name}`AdjoinRoot` $`Q` sending
+$`\operatorname{root}(Q) \mapsto -(\operatorname{root}(Q) \cdot \operatorname{mk}(Q, w))` to
+construct polynomials $`z, z' : O[X]` whose congruence factors $`1 + m \cdot z` and
+$`1 + m \cdot z'` are inverse modulo $`Q` and whose twisted norm splits $`1 + m \cdot B` along
+{name}`star` at every root $`B` of $`Q` satisfying
+$`\operatorname{star}(B) \cdot (1 + m \cdot B) = -B`.
 
 ## Main results
 
-* `AdjoinRoot.liftMap_one_add_of_mul_root`, `AdjoinRoot.liftMap_starRingEnd_neg_mul_comp_self`:
-  the image of `1 + of f m * root f` under the skew-Cayley lift `AdjoinRoot.liftMap hf` and the
-  involution identity `(liftMap hf).comp (liftMap hf) = RingHom.id`.
-* `TauCeti.TameHilbert90.exists_mk_mul_eq_one_and_mul_map_mk_twistedNorm_eq`: constructs
-  `z, z' : O[X]` whose congruence factors are inverse in `AdjoinRoot Q` and whose twisted norm
-  splits `1 + of Q m * root Q` along `AdjoinRoot.liftMap hQ_dvd`.
-* `TauCeti.TameHilbert90.exists_aeval_mul_eq_one_and_isRootQuotient_twistedNorm`: evaluates the
-  resulting polynomials at any root `B` of `Q` in an `O`-algebra `A` with compatible `star`,
-  yielding `IsRootQuotient`.
-* `TauCeti.TameHilbert90.exists_aeval_mul_eq_one_and_isRootQuotient_twistedNorm_of_charpoly`: the
-  same for `Q` the characteristic polynomial of a matrix `Y` with `Yᴴ * (1 + m • Y) = -Y`.
+* {forward}`AdjoinRoot.liftMap_one_add_of_mul_root`,
+  {forward}`AdjoinRoot.liftMap_starRingEnd_neg_mul_comp_self`: the image of
+  $`1 + \operatorname{of}(f, m) \cdot \operatorname{root}(f)` under the skew-Cayley lift
+  {forward}`AdjoinRoot.liftMap` applied to the divisibility hypothesis hf and the involution
+  identity
+  $`\operatorname{liftMap}(\mathrm{hf}) \circ \operatorname{liftMap}(\mathrm{hf}) = \operatorname{id}`.
+* {forward}`TauCeti.TameHilbert90.exists_mk_mul_eq_one_and_mul_map_mk_twistedNorm_eq`: constructs
+  $`z, z' : O[X]` whose congruence factors are inverse in {name}`AdjoinRoot` $`Q` and whose twisted
+  norm splits $`1 + \operatorname{of}(Q, m) \cdot \operatorname{root}(Q)` along
+  {forward}`AdjoinRoot.liftMap` applied to the divisibility hypothesis hQ\_dvd.
+* {forward}`TauCeti.TameHilbert90.exists_aeval_mul_eq_one_and_isRootQuotient_twistedNorm`: evaluates
+  the resulting polynomials at any root $`B` of $`Q` in an $`O`-algebra $`A` with compatible
+  {name}`star`, yielding {name}`Polynomial.IsRootQuotient`.
+* {forward}`TauCeti.TameHilbert90.exists_aeval_mul_eq_one_and_isRootQuotient_twistedNorm_of_charpoly`:
+  the same for $`Q` the characteristic polynomial of a matrix $`Y` with
+  $`Y^{\mathsf{H}} \cdot (1 + m \cdot Y) = -Y`.
 
 ## References
 
-* P. Scholze, *The Langlands–Kottwitz approach for some simple Shimura varieties*, Invent. Math.
+* P. Scholze, _The Langlands–Kottwitz approach for some simple Shimura varieties_, Invent. Math.
   192 (2013), Prop. 2.1 and Lemma 2.2.
-* Adapted and generalized from `New.IsTwistedRoot` and `New.exists_isTwistedRoot_of_charpoly_eq`
-  (`k = 1`) in `grh/src/Lib/GaloisRep/Hilbert90/UnitaryGroups.lean` of
-  [grh-lean](https://github.com/lsernau/grh-lean) (commit
-  `72fead102f663d5c7a407964a13dc0cf9d977207`, Apache 2.0, Copyright 2026 Anthropic, PBC).
-* `TauCeti.TameHilbert90.exists_aeval_mul_eq_one_and_isRootQuotient_twistedNorm_of_charpoly` is
-  adapted from steps of `New.exists_twisted_root_of_smul_sub_one` and
-  `New.exists_isNormRoot_and_mem_of_mem` in
-  `src/Lib/GaloisRep/BaseChange/CongruenceLevelMatching.lean` of the Riemann Hypothesis repository
-  (<https://github.com/leanprover-community/riemann-hypothesis>, commit `bc0e48a9c6`, Apache 2.0).
+* Adapted and generalized from the source's predicate New.IsTwistedRoot and the source's lemma that
+  twisted roots exist when characteristic polynomials agree ($`k = 1`) in
+  [grh/src/Lib/GaloisRep/Hilbert90/UnitaryGroups.lean](https://github.com/lsernau/grh-lean/blob/72fead102f663d5c7a407964a13dc0cf9d977207/grh/src/Lib/GaloisRep/Hilbert90/UnitaryGroups.lean)
+  of [grh-lean](https://github.com/lsernau/grh-lean) (commit
+  72fead102f663d5c7a407964a13dc0cf9d977207, Apache 2.0, Copyright 2026 Anthropic, PBC).
+* {forward}`TauCeti.TameHilbert90.exists_aeval_mul_eq_one_and_isRootQuotient_twistedNorm_of_charpoly`
+  is adapted from steps of the source's lemma producing a twisted root from a scalar-minus-one
+  condition and the source's lemma producing a norm root in the required subring in
+  src/Lib/GaloisRep/BaseChange/CongruenceLevelMatching.lean of the Riemann Hypothesis repository
+  ({url}`https://github.com/leanprover-community/riemann-hypothesis`, commit
+  [bc0e48a9c6][riemannhypothesis-bc0e48a], Apache 2.0).
+
+[riemannhypothesis-bc0e48a]: https://github.com/leanprover-community/riemann-hypothesis/tree/bc0e48a9c669ade0e5ddea93cbacb03a83c353d5
 -/
 
 public section
@@ -65,8 +81,8 @@ open Finset Polynomial
 
 namespace AdjoinRoot
 
-/-- Under the skew-Cayley lift `AdjoinRoot.liftMap hf` for `star m = m` and
-`a * f + w * (1 + m • X) = 1`, `1 + of f m * root f` maps to `mk f w`. -/
+/-- Under the skew-Cayley lift {lean}`AdjoinRoot.liftMap hf` for {lean}`star m = m` and
+$`a \cdot f + w \cdot (1 + m \cdot X) = 1`, {lean}`1 + of f m * root f` maps to {lean}`mk f w`. -/
 theorem liftMap_one_add_of_mul_root {R : Type*} [CommRing R] [StarRing R] {m : R}
     (hm_star : star m = m) {f a w : R[X]} (hw : a * f + w * (1 + m • X) = 1)
     (hf : f ∣ (f.map (starRingEnd R)).comp (-(X * w))) :
@@ -75,9 +91,10 @@ theorem liftMap_one_add_of_mul_root {R : Type*} [CommRing R] [StarRing R] {m : R
     hm_star, mk_X]
   linear_combination -(mk_mul_one_add_of_mul_root_eq_one hw)
 
-/-- The skew-Cayley lift `AdjoinRoot.liftMap hf` sending `of f x ↦ of f (star x)` and
-`root f ↦ -(root f * mk f w)` is an involution whenever `a * f + w * (1 + m • X) = 1` and
-`star m = m`. -/
+/-- The skew-Cayley lift {lean}`AdjoinRoot.liftMap hf` sending
+$`\operatorname{of}(f, x) \mapsto \operatorname{of}(f, \operatorname{star}(x))` and
+$`\operatorname{root}(f) \mapsto -(\operatorname{root}(f) \cdot \operatorname{mk}(f, w))` is an
+involution whenever $`a \cdot f + w \cdot (1 + m \cdot X) = 1` and {lean}`star m = m`. -/
 theorem liftMap_starRingEnd_neg_mul_comp_self {R : Type*} [CommRing R] [StarRing R] {m : R}
     (hm_star : star m = m) {f a w : R[X]} (hw : a * f + w * (1 + m • X) = 1)
     (hf : f ∣ (f.map (starRingEnd R)).comp (-(X * w))) :
@@ -93,9 +110,10 @@ end AdjoinRoot
 
 namespace TauCeti.TameHilbert90
 
-/-- **Twisted norm splitting inside `AdjoinRoot Q`.** Constructs `z, z' : O[X]` such that
-`1 + m • z'` inverts `1 + m • z` modulo `Q`, and the twisted norm of `1 + m • z` splits
-`1 + of Q m * root Q` along `AdjoinRoot.liftMap hQ_dvd` in `AdjoinRoot Q`. -/
+/-- *Twisted norm splitting inside {lean}`AdjoinRoot Q`.* Constructs $`z, z' : O[X]` such that
+$`1 + m \cdot z'` inverts $`1 + m \cdot z` modulo {lean}`Q`, and the twisted norm of
+$`1 + m \cdot z` splits $`1 + \operatorname{of}(Q, m) \cdot \operatorname{root}(Q)` along
+{lean}`AdjoinRoot.liftMap hQ_dvd` in {lean}`AdjoinRoot Q`. -/
 theorem exists_mk_mul_eq_one_and_mul_map_mk_twistedNorm_eq {O : Type*} [CommRing O] [StarRing O]
     [IsProfiniteRing O] {τ : O →+* O} {p : ℕ} {m : O} (h_tame : IsTameAtLevel τ p m) {e : O}
     (he : ∑ i ∈ range p, (τ ^ i) e = 1) (hτ_star : ∀ x : O, τ (star x) = star (τ x)) {c : O}
@@ -146,11 +164,12 @@ theorem exists_mk_mul_eq_one_and_mul_map_mk_twistedNorm_eq {O : Type*} [CommRing
       (fun q ↦ (AdjoinRoot.map_mk (by rw [hQτ]) q).symm) p (1 + m • z)).symm
   exact ⟨z, z', by rw [map_mul, ← hu'_eq, ← hu_eq, Units.inv_mul], by rwa [← hg_eq]⟩
 
-/-- **Twisted norm root quotients at roots of `Q`.** Under the hypotheses of
-`exists_mk_mul_eq_one_and_mul_map_mk_twistedNorm_eq`, at every root `B` of `Q` in any `O`-algebra
-`A` with compatible `star`, `(1 + m • z') * (1 + m • z)` evaluates to `1`, and whenever
-`star B * (1 + m • B) = -B`, the twisted norm of `1 + m • z` satisfies the root quotient identity
-`(1 + m • B) * star T = T`. -/
+/-- *Twisted norm root quotients at roots of {lean}`Q`.* Under the hypotheses of
+{name}`exists_mk_mul_eq_one_and_mul_map_mk_twistedNorm_eq`, at every root $`B` of {lean}`Q` in any
+{lean}`O`-algebra $`A` with compatible {name}`star`, $`(1 + m \cdot z') \cdot (1 + m \cdot z)`
+evaluates to $`1`, and whenever $`\operatorname{star}(B) \cdot (1 + m \cdot B) = -B`, the twisted
+norm of $`1 + m \cdot z` satisfies the root quotient identity
+$`(1 + m \cdot B) \cdot \operatorname{star}(T) = T`. -/
 theorem exists_aeval_mul_eq_one_and_isRootQuotient_twistedNorm {O : Type*} [CommRing O] [StarRing O]
     [IsProfiniteRing O] {τ : O →+* O} {p : ℕ} {m : O} (h_tame : IsTameAtLevel τ p m) {e : O}
     (he : ∑ i ∈ range p, (τ ^ i) e = 1) (hτ_star : ∀ x : O, τ (star x) = star (τ x)) {c : O}
@@ -187,13 +206,14 @@ theorem exists_aeval_mul_eq_one_and_isRootQuotient_twistedNorm {O : Type*} [Comm
   rw [map_mul, h1m, hev_ρ, AdjoinRoot.algHomEquiv_symm_apply_mk] at hval
   exact isRootQuotient_iff.mpr hval
 
-/-- **Twisted norm root quotients at roots of a characteristic polynomial.** Let `Y` be a square
-matrix over `O` with `Yᴴ * (1 + m • Y) = -Y` and characteristic polynomial fixed by `τ`, and let
-`τ`, `e`, `c` and `m` be as in `exists_aeval_mul_eq_one_and_isRootQuotient_twistedNorm`. Then
-there are `z, z' : O[X]` such that at every root `B` of `Y.charpoly` in an `O`-algebra `A` with
-compatible `star`, `(1 + m • z') * (1 + m • z)` evaluates to `1`, and whenever
-`star B * (1 + m • B) = -B`, the element `1 + m • B` is a root quotient at `B` of the twisted norm
-of `1 + m • z`. -/
+/-- *Twisted norm root quotients at roots of a characteristic polynomial.* Let {lean}`Y` be a square
+matrix over {lean}`O` with $`Y^{\mathsf{H}} \cdot (1 + m \cdot Y) = -Y` and characteristic
+polynomial fixed by {lean}`τ`, and let {lean}`τ`, {lean}`e`, {lean}`c` and {lean}`m` be as in
+{name}`exists_aeval_mul_eq_one_and_isRootQuotient_twistedNorm`. Then there are $`z, z' : O[X]` such
+that at every root $`B` of {lean}`Y.charpoly` in an {lean}`O`-algebra $`A` with compatible
+{name}`star`, $`(1 + m \cdot z') \cdot (1 + m \cdot z)` evaluates to $`1`, and whenever
+$`\operatorname{star}(B) \cdot (1 + m \cdot B) = -B`, the element $`1 + m \cdot B` is a root
+quotient at $`B` of the twisted norm of $`1 + m \cdot z`. -/
 theorem exists_aeval_mul_eq_one_and_isRootQuotient_twistedNorm_of_charpoly {O n : Type*}
     [CommRing O] [StarRing O] [IsProfiniteRing O] [Fintype n] [DecidableEq n] {τ : O →+* O}
     {p : ℕ} {m : O} (h_tame : IsTameAtLevel τ p m) {e : O} (he : ∑ i ∈ range p, (τ ^ i) e = 1)

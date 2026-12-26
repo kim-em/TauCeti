@@ -9,6 +9,8 @@ import TauCeti.Algebra.DualNumber.Basic
 public import TauCeti.Algebra.DualNumber.Grading
 public import TauCeti.RingTheory.GradedAlgebra.Koszul.Generators
 
+set_option doc.verso true
+
 /-!
 # A non-Koszul grading on the dual numbers
 

@@ -13,26 +13,32 @@ import TauCeti.RingTheory.MvPowerSeries.ImplicitFunction
 import TauCeti.RingTheory.MvPowerSeries.NormCoeff
 import TauCeti.RingTheory.MvPowerSeries.Order
 
+set_option doc.verso true
+
 /-!
 # Inverse of a twisted system of Lubin–Tate logarithms
 
-For `q ≥ 2` and a self-map `ς` of the variables, the twisted logarithm at `x` has terms
-`p⁻ᵉ X_(ς^[e] x)^(q^e)`. The inverse theorem assumes finitely many variables, `q ≥ 2`,
-`p ≥ 1`, and an ultrametric normed field `K` with `‖(p : K)‖ = p⁻¹`. It gives a unique
-zero-constant substitution inverse, which is two-sided and whose degree-`d` coefficients
-for `d > 0` have norm at most `p ^ ((d - 1) / (q - 1))`.
-As an informal consequence, on a polydisc of radius `s < ρ = p ^ (-1 / (q - 1))`, each
-degree-`d` term has norm at most `ρ * (s / ρ) ^ d`, so the inverse series converges over a
+For $`q \ge 2` and a self-map $`\varsigma` of the variables, the twisted logarithm at $`x` has terms
+$`p^{-e} X_{\varsigma^e x}^{q^e}`. The inverse theorem assumes finitely many variables, $`q \ge 2`,
+$`p \ge 1`, and an ultrametric normed field $`K` with $`\|(p : K)\| = p^{-1}`. It gives a unique
+zero-constant substitution inverse, which is two-sided and whose degree-$`d` coefficients
+for $`d > 0` have norm at most $`p^{(d - 1) / (q - 1)}`.
+As an informal consequence, on a polydisc of radius $`s < \rho = p^{-1 / (q - 1)}`, each
+degree-$`d` term has norm at most $`\rho \cdot (s / \rho)^d`, so the inverse series converges over a
 complete field.
 
 ## References
 
-Levent Alpöge's [Riemann-hypothesis formalization](https://github.com/leanprover-community/riemann-hypothesis)
-defines the `q = p²` system as `Formalism.DworkPowerSeriesWeights.genLog` in
-[`src/Formalism/GaussJetBounds/GenLogInverse.lean`](https://github.com/leanprover-community/riemann-hypothesis/blob/40e56bab026552e089d7afcfeff08d2defb9c005/src/Formalism/GaussJetBounds/GenLogInverse.lean),
-alongside the statements `GenLogInverse` and `GenLogWeight`.
-The proofs `generalized_log_inverse` and `generalized_log_weight` are in
+Levent Alpöge's [Riemann-hypothesis
+formalization](https://github.com/leanprover-community/riemann-hypothesis) defines the $`q = p^2`
+system as [Formalism.DworkPowerSeriesWeights.genLog][genLog-12] in
+[src/Formalism/GaussJetBounds/GenLogInverse.lean][GenLogInverse],
+alongside the statements GenLogInverse and GenLogWeight. The proofs generalized\_log\_inverse and
+generalized\_log\_weight are in
 [`LogarithmWeightComparison.lean`](https://github.com/leanprover-community/riemann-hypothesis/blob/40e56bab026552e089d7afcfeff08d2defb9c005/src/Formalism/GaussJetBounds/GaussJetProofs/LogarithmWeightComparison.lean#L227-L252).
+
+[genLog-12]: https://github.com/leanprover-community/riemann-hypothesis/blob/40e56bab026552e089d7afcfeff08d2defb9c005/src/Formalism/GaussJetBounds/GenLogInverse.lean#L12
+[GenLogInverse]: https://github.com/leanprover-community/riemann-hypothesis/blob/40e56bab026552e089d7afcfeff08d2defb9c005/src/Formalism/GaussJetBounds/GenLogInverse.lean
 -/
 
 public section
@@ -42,8 +48,9 @@ namespace TauCeti
 open Finset MvPowerSeries
 
 open scoped Classical in
-/-- For `q ≥ 2`, the twisted logarithm at `x` is the series with summands
-`p⁻ᵉ X_(ς^[e] x)^(q^e)`. The coefficient of `n` is defined using the cutoff `e ≤ n.degree`. -/
+/-- For $`q \ge 2`, the twisted logarithm at {lean}`x` is the series with summands
+$`p^{-e} X_{\varsigma^e x}^{q^e}`. The coefficient of $`n` is defined using the cutoff
+$`e \le \operatorname{degree}(n)`. -/
 noncomputable def twistedLog (K : Type*) [Field K] (p : ℕ) {S : Type*} (ς : S → S) (q : ℕ)
     (x : S) : MvPowerSeries S K :=
   fun n => ∑ e ∈ range (Finsupp.degree n + 1),
@@ -55,7 +62,7 @@ variable {K S : Type*} [Field K] {p q : ℕ} {ς : S → S}
 
 open scoped Classical in
 /-- A twisted logarithm coefficient sums the weights of the matching iterates with
-`e ≤ n.degree`. -/
+$`e \le \operatorname{degree}(n)`. -/
 theorem coeff_twistedLog (x : S) (n : S →₀ ℕ) :
     coeff n (twistedLog K p ς q x) = ∑ e ∈ range (n.degree + 1),
       if n = Finsupp.single (ς^[e] x) (q ^ e) then ((p : K) ^ e)⁻¹ else 0 := by
@@ -69,7 +76,7 @@ theorem coeff_twistedLog (x : S) (n : S →₀ ℕ) :
   rw [coeff_map, coeff_twistedLog, coeff_twistedLog, map_sum]
   exact sum_congr rfl fun e _ ↦ by split_ifs <;> simp
 
-/-- When `q ≥ 2`, each iterate gives the only contribution at its monomial. -/
+/-- When $`q \ge 2`, each iterate gives the only contribution at its monomial. -/
 @[simp] theorem coeff_single_iterate_twistedLog (hq : 2 ≤ q) (x : S) (e : ℕ) :
     coeff (Finsupp.single (ς^[e] x) (q ^ e)) (twistedLog K p ς q x) = ((p : K) ^ e)⁻¹ := by
   classical
@@ -82,7 +89,7 @@ theorem coeff_twistedLog (x : S) (n : S →₀ ℕ) :
     exact ite_eq_right fun h ↦ hj (Nat.pow_right_injective hq (by
       simpa only [Finsupp.degree_single] using congrArg Finsupp.degree h.symm))
 
-/-- The coefficient at the first nonlinear iterate is `p⁻¹`. -/
+/-- The coefficient at the first nonlinear iterate is $`p^{-1}`. -/
 @[simp] theorem coeff_single_twistedLog (hq : 2 ≤ q) (x : S) :
     coeff (Finsupp.single (ς x) q) (twistedLog K p ς q x) = (p : K)⁻¹ := by
   simpa only [Function.iterate_one, pow_one] using
@@ -100,7 +107,7 @@ theorem coeff_twistedLog (x : S) (n : S →₀ ℕ) :
   rw [← coeff_zero_eq_constantCoeff_apply, coeff_twistedLog]
   simp [eq_comm (a := (0 : S →₀ ℕ)), Finsupp.single_eq_zero]
 
-/-- The first `m` terms determine the logarithm below degree `q^m`. -/
+/-- The first {lean}`m` terms determine the logarithm below degree $`q^m`. -/
 theorem le_order_twistedLog_sub_sum (hq : 2 ≤ q) (x : S) (m : ℕ) :
     ((q ^ m : ℕ) : ℕ∞) ≤
       (twistedLog K p ς q x -
@@ -121,14 +128,16 @@ theorem le_order_twistedLog_sub_sum (hq : 2 ≤ q) (x : S) (m : ℕ) :
     refine sum_subset (range_mono hm) fun e _ he ↦ hzero e ?_
     exact hn.trans_le (Nat.pow_le_pow_right (by omega) (by simpa only [mem_range, not_lt] using he))
 
-/-- For `q ≥ 2`, the twisted logarithm agrees with `X x` through degree one. -/
+/-- For $`q \ge 2`, the twisted logarithm agrees with {lean}`(X x : MvPowerSeries S K)` through
+degree one. -/
 theorem two_le_order_twistedLog_sub_X (hq : 2 ≤ q) (x : S) :
     (2 : ℕ∞) ≤ (twistedLog K p ς q x - X x).order := by
   have h := le_order_twistedLog_sub_sum (K := K) (p := p) (ς := ς) hq x 1
   have hq' : (2 : ℕ∞) ≤ (q : ℕ∞) := by exact_mod_cast hq
   exact hq'.trans (by simpa using h)
 
-/-- The degree-one coefficients of the twisted logarithm are those of `X x`. -/
+/-- The degree-one coefficients of the twisted logarithm are those of
+{lean}`(X x : MvPowerSeries S K)`. -/
 @[simp] theorem coeff_single_one_twistedLog (hq : 2 ≤ q) (x y : S) :
     coeff (Finsupp.single y 1) (twistedLog K p ς q x) =
       coeff (Finsupp.single y 1) (X x : MvPowerSeries S K) := by
@@ -136,8 +145,8 @@ theorem two_le_order_twistedLog_sub_X (hq : 2 ≤ q) (x : S) :
   rw [Finsupp.degree_single]
   exact (by decide : (1 : ℕ∞) < 2).trans_le (two_le_order_twistedLog_sub_X hq x)
 
-/-- For substitution by an admissible family with zero constant coefficients, the first `m`
-iterates of the logarithm suffice to compute a coefficient of degree below `q^m`. -/
+/-- For substitution by an admissible family with zero constant coefficients, the first {lean}`m`
+iterates of the logarithm suffice to compute a coefficient of degree below $`q^m`. -/
 theorem coeff_subst_twistedLog_of_lt {T : Type*} {g : S → MvPowerSeries T K}
     (hg : HasSubst g) (hg₀ : ∀ x, constantCoeff (g x) = 0) (hq : 2 ≤ q)
     (x : S) (n : T →₀ ℕ) {m : ℕ} (hm : n.degree < q ^ m) :
@@ -166,7 +175,7 @@ theorem coeff_subst_twistedLog {T : Type*} {g : S → MvPowerSeries T K} (hg : H
   simp [add_comm]
 
 /-- The nonlinear tail of the twisted logarithm is the next logarithm with each variable
-raised to `q`, scaled by `p⁻¹`. -/
+raised to {lean}`q`, scaled by $`p^{-1}`. -/
 theorem twistedLog_sub_smul_subst (hq : 2 ≤ q) (x : S) :
     twistedLog K p ς q x -
       (p : K)⁻¹ • subst (fun y ↦ (X y : MvPowerSeries S K) ^ q) (twistedLog K p ς q (ς x)) =
@@ -256,10 +265,10 @@ theorem norm_coeff_le_of_subst_twistedLog {p : ℕ} (hp : 1 ≤ p)
 
 end Norm
 
-/-- Over an ultrametric normed field `K` with `p ≥ 1` and `‖(p : K)‖ = p⁻¹`, for finitely
-many variables and `q ≥ 2`, the twisted logarithm system has a unique zero-constant substitution
-inverse. The inverse is two-sided and its degree-`d` coefficients for `d > 0` have norm at most
-`p ^ ((d - 1) / (q - 1))`. -/
+/-- Over an ultrametric normed field {lean}`K` with $`p \ge 1` and $`\|(p : K)\| = p^{-1}`, for
+finitely many variables and $`q \ge 2`, the twisted logarithm system has a unique zero-constant
+substitution inverse. The inverse is two-sided and its degree-$`d` coefficients for $`d > 0` have
+norm at most $`p^{(d - 1) / (q - 1)}`. -/
 theorem exists_twistedLog_inverse_norm_coeff_le (K : Type*) [NormedField K] [IsUltrametricDist K]
     (p : ℕ) (hp : 1 ≤ p) (hpK : ‖(p : K)‖ = (p : ℝ)⁻¹)
     {S : Type*} [Finite S] (ς : S → S) (q : ℕ) (hq : 2 ≤ q) :

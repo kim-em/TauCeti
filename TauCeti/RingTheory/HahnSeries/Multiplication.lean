@@ -8,68 +8,78 @@ module
 public import Mathlib.Algebra.CharP.Defs
 public import Mathlib.RingTheory.HahnSeries.Multiplication
 import Mathlib.Algebra.CharP.Algebra
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Powers of Hahn series and compatibility with coefficient scalars
 
-Over a reduced semiring, taking a power raises the leading coefficient to that power. Over a
-reduced semiring that is also nontrivial, taking a power multiplies `orderTop`. Here `orderTop`
-takes the value `⊤` on the zero series, so the `orderTop` formula holds for the zero series too.
-Nontriviality is needed for the zeroth power: over the trivial semiring `1 = 0`, so the series
-`1` has `orderTop` equal to `⊤` rather than `0`. These formulas detect whether a leading pole term
-can be cancelled by a power.
+Over a reduced semiring, taking a power raises the leading coefficient to that power. Over a reduced
+semiring that is also nontrivial, taking a power multiplies
+{name (full := HahnSeries.orderTop)}`orderTop`. Here {name (full := HahnSeries.orderTop)}`orderTop`
+takes the value $`\top` on the zero series, so the {name (full := HahnSeries.orderTop)}`orderTop`
+formula holds for the zero series too. Nontriviality is needed for the zeroth power: over the
+trivial semiring $`1 = 0`, so the series $`1` has {name (full := HahnSeries.orderTop)}`orderTop`
+equal to $`\top` rather than $`0`. These formulas detect whether a leading pole term can be
+cancelled by a power.
 
-The `orderTop` formula allows semiring coefficients; Mathlib's `HahnSeries.addVal` requires
-coefficients in a domain that is a ring, so its `AddValuation.map_pow` does not cover this
+The {name (full := HahnSeries.orderTop)}`orderTop` formula allows semiring coefficients; Mathlib's
+{name (scope := "Mathlib.RingTheory.HahnSeries.Valuation")}`HahnSeries.addVal` requires coefficients
+in a domain that is a ring, so its
+{name (scope := "Mathlib.RingTheory.Valuation.Basic")}`AddValuation.map_pow` does not cover this
 generality.
 
-The formulas are `HahnSeries.leadingCoeff_pow` and `HahnSeries.orderTop_pow`, both
-simplification lemmas, companions of Mathlib's `HahnSeries.order_pow`. Mathlib's
-`HahnSeries.order_pow`, `HahnSeries.leadingCoeff_mul` and `HahnSeries.orderTop_mul` assume no zero
-divisors; for powers it suffices that the coefficients are reduced, and, for `orderTop`, that
-they form a nontrivial semiring. Over a commutative semiring without zero divisors, the leading
-coefficient of a finite product is the product of the leading coefficients
-(`HahnSeries.leadingCoeff_prod`). Over a semiring without zero divisors, the leading coefficient
-is a monoid-with-zero hom `HahnSeries.leadingCoeffHom : HahnSeries Γ R →*₀ R`, the analogue of
-`Polynomial.leadingCoeffHom`; on units it gives the leading coefficient of a unit as a unit of `R`
-(via `Units.map`).
+The formulas are {forward}`HahnSeries.leadingCoeff_pow` and {forward}`HahnSeries.orderTop_pow`, both
+simplification lemmas, companions of Mathlib's {name}`HahnSeries.order_pow`. Mathlib's
+{name}`HahnSeries.order_pow`, {name}`HahnSeries.leadingCoeff_mul` and
+{name}`HahnSeries.orderTop_mul` assume no zero divisors; for powers it suffices that the
+coefficients are reduced, and, for {name (full := HahnSeries.orderTop)}`orderTop`, that they form a
+nontrivial semiring. Over a commutative semiring without zero divisors, the leading coefficient of a
+finite product is the product of the leading coefficients ({forward}`HahnSeries.leadingCoeff_prod`).
+Over a semiring without zero divisors, the leading coefficient is a monoid-with-zero hom
+{forward}`HahnSeries.leadingCoeffHom` from Hahn series over $`R` to $`R`, the analogue of
+{name (scope := "Mathlib.Algebra.Polynomial.Degree.Operations")}`Polynomial.leadingCoeffHom`; on
+units it gives the leading coefficient of a unit as a unit of $`R` (via {name}`Units.map`).
 
 This file also records that coefficientwise scalar multiplication associates and commutes with
-multiplication of Hahn series (`TauCeti.hahnSeries_isScalarTower` and
-`TauCeti.hahnSeries_smulCommClass`), for any scalars acting on the coefficients compatibly with
-their multiplication, following Mathlib's `MonoidAlgebra.isScalarTower_self` and
-`MonoidAlgebra.smulCommClass_self`. Mathlib provides this for the action of Hahn series on Hahn
-modules, and for commutative scalars through the algebra structure; but the default algebra
-structure on Laurent series `R⸨X⸩` comes from `R⟦X⟧` and is not definitionally the
-coefficientwise one. For instance, the `R⸨X⸩`-module structure on `R`-derivations of `R⸨X⸩`
-needs `TauCeti.hahnSeries_smulCommClass` for the coefficientwise action of `R`, while
-`TauCeti.hahnSeries_isScalarTower` moves that action across products:
-`r • (x * y) = (r • x) * y`.
+multiplication of Hahn series ({forward}`TauCeti.hahnSeries_isScalarTower` and
+{forward}`TauCeti.hahnSeries_smulCommClass`), for any scalars acting on the coefficients compatibly
+with their multiplication, following Mathlib's {name}`MonoidAlgebra.isScalarTower_self` and
+{name}`MonoidAlgebra.smulCommClass_self`. Mathlib provides this for the action of Hahn series on
+Hahn modules, and for commutative scalars through the algebra structure; but the default algebra
+structure on Laurent series $`R(\!(X)\!)` comes from $`R[\![X]\!]` and is not definitionally the
+coefficientwise one. For instance, the $`R(\!(X)\!)`-module structure on $`R`-derivations of
+$`R(\!(X)\!)` needs {forward}`TauCeti.hahnSeries_smulCommClass` for the coefficientwise action of
+$`R`, while {forward}`TauCeti.hahnSeries_isScalarTower` moves that action across products:
+$`r \cdot (x \cdot y) = (r \cdot x) \cdot y`.
 
-Finally, `HahnModule.of_symm_smul'` reads the coefficientwise action of `R` on `HahnModule Γ R V`
-through `HahnModule.of`, for the action instance underlying the `R`-module structure.
-`HahnModule.ofLinearEquiv` bundles this coefficient-preserving comparison as an `R`-linear
-equivalence, and `HahnModule.of_single_smul` moves a coefficient scalar out of a module-valued
-monomial. The lemmas `HahnModule.coeff_smul_single_zero` and
-`HahnModule.single_smul_single_zero` describe the convolution action of a scalar series on a
-constant module-valued series, coefficientwise and on monomials, `HahnModule.single_smul_single`
-extends the latter to all module-valued monomials, and
-`HahnModule.single_neg_smul_single_smul` records that the monomials `t ^ a` and `t ^ (-a)` act
-inversely.
+Finally, {forward}`HahnModule.of_symm_smul'` reads the coefficientwise action of $`R` on
+{name}`HahnModule` $`\Gamma` $`R` $`V` through {name}`HahnModule.of`, for the action instance
+underlying the $`R`-module structure. {forward}`HahnModule.ofLinearEquiv` bundles this
+coefficient-preserving comparison as an $`R`-linear equivalence, and
+{forward}`HahnModule.of_single_smul` moves a coefficient scalar out of a module-valued monomial.
+The lemmas {forward}`HahnModule.coeff_smul_single_zero` and
+{forward}`HahnModule.single_smul_single_zero` describe the convolution action of a scalar series on
+a constant module-valued series, coefficientwise and on monomials,
+{forward}`HahnModule.single_smul_single` extends the latter to all module-valued monomials, and
+{forward}`HahnModule.single_neg_smul_single_smul` records that the monomials $`t^a` and $`t^{-a}`
+act inversely.
 
-`HahnSeries.coeff_mul_add_of_forall_le` computes the coefficient of a product at the sum of lower
-bounds for the supports of the factors: it is the product of the coefficients at those bounds.
+{forward}`HahnSeries.coeff_mul_add_of_forall_le` computes the coefficient of a product at the sum of
+lower bounds for the supports of the factors: it is the product of the coefficients at those bounds.
 The sum of the lower bounds bounds the support of the product
-(`HahnSeries.add_le_of_mem_support_mul`), and for powers `HahnSeries.nsmul_le_of_mem_support_pow`
-and `HahnSeries.coeff_pow_nsmul_of_forall_le` give the corresponding bound and coefficient.
-`HahnSeries.zero_le_orderTop_single` and `HahnSeries.zero_le_orderTop_one` record that monomials
-of nonnegative exponent, and in particular the constant `1`, have nonnegative order.
-`HahnSeries.commute_C_iff` characterizes when a Hahn series commutes with a constant series `C c`:
-each coefficient commutes with `c`. Over coefficients of characteristic zero, Hahn series have
-characteristic zero (`HahnSeries.charZero`), since the constant series embed the coefficients; this
-is a theorem rather than an instance, to avoid a second `ℚ`-algebra structure on `ℚ⸨X⸩`. In the
-same way Hahn series inherit the characteristic exponent of their coefficients
-(`HahnSeries.expChar`).
+({forward}`HahnSeries.add_le_of_mem_support_mul`), and for powers
+{forward}`HahnSeries.nsmul_le_of_mem_support_pow` and
+{forward}`HahnSeries.coeff_pow_nsmul_of_forall_le` give the corresponding bound and coefficient.
+{forward}`HahnSeries.zero_le_orderTop_single` and {forward}`HahnSeries.zero_le_orderTop_one` record
+that monomials of nonnegative exponent, and in particular the constant $`1`, have nonnegative order.
+{forward}`HahnSeries.commute_C_iff` characterizes when a Hahn series commutes with a constant series
+{name}`HahnSeries.C` of $`c`: each coefficient commutes with $`c`. Over coefficients of
+characteristic zero, Hahn series have characteristic zero ({forward}`HahnSeries.charZero`), since
+the constant series embed the coefficients; this is a theorem rather than an instance, to avoid a
+second $`\mathbb{Q}`-algebra structure on $`\mathbb{Q}(\!(X)\!)`. In the same way Hahn series
+inherit the characteristic exponent of their coefficients ({forward}`HahnSeries.expChar`).
 -/
 
 public section
@@ -121,8 +131,8 @@ theorem leadingCoeff_pow (x : HahnSeries Γ R) (n : ℕ) :
     have h : x.leadingCoeff ^ (n + 1) ≠ 0 := pow_ne_zero _ (leadingCoeff_ne_zero.mpr hx)
     rw [pow_succ, leadingCoeff_mul_of_ne_zero (by rwa [ih, ← pow_succ]), ih, pow_succ]
 
-/-- Over a nontrivial reduced semiring, `orderTop` of a power is the corresponding multiple of
-`orderTop`. This includes the zero series, whose `orderTop` is `⊤`. -/
+/-- Over a nontrivial reduced semiring, {name}`orderTop` of a power is the corresponding multiple of
+{name}`orderTop`. This includes the zero series, whose {name}`orderTop` is $`\top`. -/
 @[simp]
 theorem orderTop_pow [Nontrivial R] (x : HahnSeries Γ R) (n : ℕ) :
     (x ^ n).orderTop = n • x.orderTop := by
@@ -163,9 +173,9 @@ end HahnSeries
 
 namespace HahnModule
 
-/-- The coefficientwise scalar action underlying the `R`-module structure, read through `of`.
-Mathlib's `HahnModule.of_symm_smul` is stated for a different, though propositionally equal,
-scalar action instance, so it does not rewrite this one. -/
+/-- The coefficientwise scalar action underlying the {lean}`R`-module structure, read through
+{name}`of`. Mathlib's {name}`HahnModule.of_symm_smul` is stated for a different, though
+propositionally equal, scalar action instance, so it does not rewrite this one. -/
 @[simp]
 theorem of_symm_smul' {Γ R V : Type*} [PartialOrder Γ] [Monoid R] [AddMonoid V]
     [DistribMulAction R V] (r : R) (x : HahnModule Γ R V) :
@@ -173,7 +183,7 @@ theorem of_symm_smul' {Γ R V : Type*} [PartialOrder Γ] [Monoid R] [AddMonoid V
   rfl
 
 /-- The coefficient-preserving comparison between Hahn series and Hahn modules, linear for the
-coefficientwise action of `R`. -/
+coefficientwise action of {lean}`R`. -/
 noncomputable def ofLinearEquiv (R : Type*) {Γ V : Type*} [PartialOrder Γ] [Semiring R]
     [AddCommMonoid V] [Module R V] : HahnSeries Γ V ≃ₗ[R] HahnModule Γ R V where
   __ := of R
@@ -219,7 +229,7 @@ theorem coeff_smul_single_zero [Zero R] [AddCommMonoid V] [SMulWithZero R V]
     have hg : f.coeff g = 0 := by simpa [Finset.mem_vaddAntidiagonal] using h
     simp [hg]
 
-/-- Multiplying by the monomials `t ^ a` and then `t ^ (-a)` is the identity. -/
+/-- Multiplying by the monomials $`t^a` and then $`t^{-a}` is the identity. -/
 @[simp]
 theorem single_neg_smul_single_smul {Γ : Type*} [AddCommGroup Γ] [PartialOrder Γ]
     [IsOrderedAddMonoid Γ] [Semiring R] [AddCommMonoid V] [Module R V] (a : Γ)
@@ -254,7 +264,7 @@ variable {Γ R : Type*} [Zero Γ] [PartialOrder Γ] [Zero R]
 theorem zero_le_orderTop_single {a : Γ} (ha : 0 ≤ a) (r : R) : 0 ≤ (single a r).orderTop :=
   (WithTop.coe_le_coe.2 ha).trans orderTop_single_le
 
-/-- The constant `1` has nonnegative order. -/
+/-- The constant $`1` has nonnegative order. -/
 theorem zero_le_orderTop_one [One R] : 0 ≤ (1 : HahnSeries Γ R).orderTop :=
   zero_le_orderTop_single le_rfl 1
 
@@ -262,8 +272,9 @@ end OrderTop
 
 variable {Γ R : Type*} [AddCommMonoid Γ] [PartialOrder Γ] [IsOrderedCancelAddMonoid Γ]
 
-/-- If `x` is supported at exponents at least `a` and `y` at exponents at least `b`, then the
-coefficient of `x * y` at `a + b` is the product of the coefficients at `a` and `b`. -/
+/-- If {lean}`x` is supported at exponents at least {lean}`a` and {lean}`y` at exponents at least
+{lean}`b`, then the coefficient of $`x \cdot y` at $`a + b` is the product of the coefficients at
+{lean}`a` and {lean}`b`. -/
 theorem coeff_mul_add_of_forall_le [NonUnitalNonAssocSemiring R] {x y : HahnSeries Γ R}
     {a b : Γ} (hx : ∀ i ∈ x.support, a ≤ i) (hy : ∀ j ∈ y.support, b ≤ j) :
     (x * y).coeff (a + b) = x.coeff a * y.coeff b := by
@@ -276,16 +287,16 @@ theorem coeff_mul_add_of_forall_le [NonUnitalNonAssocSemiring R] {x y : HahnSeri
     exact hab (Finset.mem_antidiagonal.mpr
       ⟨left_ne_zero_of_mul h, right_ne_zero_of_mul h, rfl⟩)
 
-/-- If `x` is supported at exponents at least `a` and `y` at exponents at least `b`, then `x * y`
-is supported at exponents at least `a + b`. -/
+/-- If {lean}`x` is supported at exponents at least {lean}`a` and {lean}`y` at exponents at least
+{lean}`b`, then $`x \cdot y` is supported at exponents at least $`a + b`. -/
 theorem add_le_of_mem_support_mul [NonUnitalNonAssocSemiring R] {x y : HahnSeries Γ R} {a b : Γ}
     (hx : ∀ i ∈ x.support, a ≤ i) (hy : ∀ j ∈ y.support, b ≤ j) :
     ∀ k ∈ (x * y).support, a + b ≤ k := fun _ hk => by
   obtain ⟨i, hi, j, hj, rfl⟩ := Set.mem_add.mp (support_mul_subset hk)
   exact add_le_add (hx i hi) (hy j hj)
 
-/-- If `x` is supported at exponents at least `a`, then `x ^ n` is supported at exponents at
-least `n • a`. -/
+/-- If {lean}`x` is supported at exponents at least {lean}`a`, then $`x^n` is supported at exponents
+at least $`n \cdot a`. -/
 theorem nsmul_le_of_mem_support_pow [Semiring R] {x : HahnSeries Γ R} {a : Γ}
     (hx : ∀ i ∈ x.support, a ≤ i) (n : ℕ) : ∀ i ∈ (x ^ n).support, n • a ≤ i := by
   induction n with
@@ -297,8 +308,8 @@ theorem nsmul_le_of_mem_support_pow [Semiring R] {x : HahnSeries Γ R} {a : Γ}
     rw [pow_succ, succ_nsmul]
     exact add_le_of_mem_support_mul ih hx
 
-/-- If `x` is supported at exponents at least `a`, then the coefficient of `x ^ n` at `n • a` is
-the `n`-th power of the coefficient of `x` at `a`. -/
+/-- If {lean}`x` is supported at exponents at least {lean}`a`, then the coefficient of $`x^n` at
+$`n \cdot a` is the {lean}`n`-th power of the coefficient of {lean}`x` at {lean}`a`. -/
 theorem coeff_pow_nsmul_of_forall_le [Semiring R] {x : HahnSeries Γ R} {a : Γ}
     (hx : ∀ i ∈ x.support, a ≤ i) (n : ℕ) : (x ^ n).coeff (n • a) = x.coeff a ^ n := by
   induction n with
@@ -324,25 +335,26 @@ theorem commute_single_one [NonAssocSemiring R] (x : HahnSeries Γ R) (a : Γ) :
   intro i j
   by_cases h : j = a <;> simp [h]
 
-/-- A Hahn series commutes with the constant series `C c` exactly when each of its coefficients
-commutes with `c`. -/
+/-- A Hahn series commutes with the constant series {name}`HahnSeries.C` of $`c` exactly when each
+of its coefficients commutes with {lean}`c`. -/
 theorem commute_C_iff [NonAssocSemiring R] {x : HahnSeries Γ R} {c : R} :
     Commute x (C c) ↔ ∀ g, Commute (x.coeff g) c := by
   simp only [commute_iff_eq, HahnSeries.ext_iff, funext_iff, C_apply, coeff_mul_single_zero,
     coeff_single_zero_mul]
 
 /-- Hahn series over coefficients of characteristic zero have characteristic zero, since the
-constant series `C` embed the coefficients.
+constant series {name}`C` embed the coefficients.
 
-This is not an instance: over a field of characteristic zero, such as Laurent series `ℚ⸨X⸩`,
-`DivisionRing.toRatAlgebra` would then give a second `ℚ`-algebra structure, not definitionally
-equal to Mathlib's `HahnSeries.powerSeriesAlgebra`. -/
+This is not an instance: over a field of characteristic zero, such as Laurent series
+$`\mathbb{Q}(\!(X)\!)`, {name (scope := "Mathlib.Algebra.Algebra.Rat")}`DivisionRing.toRatAlgebra`
+would then give a second $`\mathbb{Q}`-algebra structure, not definitionally equal to Mathlib's
+{name (scope := "Mathlib.RingTheory.HahnSeries.PowerSeries")}`HahnSeries.powerSeriesAlgebra`. -/
 theorem charZero [NonAssocSemiring R] [CharZero R] : CharZero (HahnSeries Γ R) :=
   ⟨fun m n h ↦ Nat.cast_injective (R := R) <| C_injective (Γ := Γ) <| by
     rwa [map_natCast, map_natCast]⟩
 
-/-- Hahn series over coefficients of characteristic exponent `p` have characteristic exponent `p`,
-since the constant series `C` embed the coefficients. -/
+/-- Hahn series over coefficients of characteristic exponent {lean}`p` have characteristic exponent
+{lean}`p`, since the constant series {name}`C` embed the coefficients. -/
 instance expChar [NonAssocSemiring R] (p : ℕ) [ExpChar R p] : ExpChar (HahnSeries Γ R) p :=
   expChar_of_injective_ringHom (f := C) C_injective p
 

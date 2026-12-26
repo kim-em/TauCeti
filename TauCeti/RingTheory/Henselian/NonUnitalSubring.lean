@@ -13,54 +13,59 @@ import TauCeti.Algebra.Module.Submodule.Unitization
 import TauCeti.RingTheory.Henselian.Ideal
 import TauCeti.RingTheory.Henselian.RootCriterion
 import TauCeti.RingTheory.Jacobson.NonUnital
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Henselian nonunital subrings
 
-A nonunital subring `B'` of a commutative ring `B` is **henselian** (Gabber's criterion) if every
-`x ∈ B'` has a quasi-inverse `y ∈ B'`, that is `(1 + x) * (1 + y) = 1`, and for every `N ≥ 1`
-and all `a₀, …, a_N ∈ B'` the polynomial `T^N (T - 1) + a_N T^N + ⋯ + a₀` has a root in
-`1 + B'`, the polynomial being evaluated in `B`.
+A nonunital subring $`B'` of a commutative ring $`B` is *henselian* (Gabber's criterion) if every
+$`x \in B'` has a quasi-inverse $`y \in B'`, that is $`(1 + x) \cdot (1 + y) = 1`, and for every
+$`N \ge 1` and all $`a_0, \ldots, a_N \in B'` the polynomial $`T^N (T - 1) + a_N T^N + \cdots + a_0`
+has a root in $`1 + B'`, the polynomial being evaluated in $`B`.
 
-The condition depends only on the nonunital ring `B'`: it holds exactly when the augmentation
-ideal of the unitization `ℤ ⊕ B'`, the kernel of `Unitization.fstHom`, is henselian in the sense
-of `HenselianRing`. For an ideal `I` of a commutative ring `A`, the pair `(A, I)` is henselian
-exactly when `I` is a henselian nonunital subring of `A`; then the quasi-inverse clause says that
-`I` lies in the Jacobson radical. Every ideal of a henselian nonunital ring is again henselian.
+The condition depends only on the nonunital ring $`B'`: it holds exactly when the augmentation ideal
+of the unitization $`\mathbb{Z} \oplus B'`, the kernel of {name}`Unitization.fstHom`, is henselian
+in the sense of {name}`HenselianRing`. For an ideal $`I` of a commutative ring $`A`, the pair
+$`(A, I)` is henselian exactly when $`I` is a henselian nonunital subring of $`A`; then the
+quasi-inverse clause says that $`I` lies in the Jacobson radical. Every ideal of a henselian
+nonunital ring is again henselian.
 
 ## Main definitions
 
-* `NonUnitalSubring.IsHenselianNonunitalSubring`: Gabber's criterion for a nonunital subring.
+* {forward}`NonUnitalSubring.IsHenselianNonunitalSubring`: Gabber's criterion for a nonunital
+  subring.
 
 ## Main results
 
-* `RingHom.isHenselianNonunitalSubring_of_surjOn`: if a ring map `U → B` sends an ideal `I` of `U`
-  onto `J` and `(U, I)` is henselian, then `J` satisfies Gabber's criterion.
-* `RingHom.henselianRing_iff_isHenselianNonunitalSubring_of_bijOn`: if a ring map `U → B`
-  restricts to a bijection from an ideal `I` of `U` onto `J`, then `(U, I)` is henselian exactly
-  when `J` satisfies Gabber's criterion.
-* `NonUnitalSubring.isHenselianNonunitalSubring_iff_henselianRing_unitization`: the criterion
-  holds exactly when the augmentation ideal of `ℤ ⊕ B'` is henselian.
-* `NonUnitalSubring.isHenselianNonunitalSubring_map_iff`: the criterion is invariant under ring
-  maps of the ambient ring that are injective on `B'`.
-* `Ideal.henselianRing_iff_isHenselianNonunitalSubring`: an ideal is henselian exactly when it
-  is a henselian nonunital subring.
-* `NonUnitalSubring.IsHenselianNonunitalSubring.of_le`: ideals of henselian nonunital rings are
-  henselian.
-* `NonUnitalSubring.isHenselianNonunitalSubring_bot`: the zero subring is henselian.
-* `NonUnitalSubring.not_isHenselianNonunitalSubring_top`: a nonzero ring is not a henselian
+* {forward}`RingHom.isHenselianNonunitalSubring_of_surjOn`: if a ring map $`U \to B` sends an ideal
+  $`I` of $`U` onto $`J` and $`(U, I)` is henselian, then $`J` satisfies Gabber's criterion.
+* {forward}`RingHom.henselianRing_iff_isHenselianNonunitalSubring_of_bijOn`: if a ring map
+  $`U \to B` restricts to a bijection from an ideal $`I` of $`U` onto $`J`, then $`(U, I)` is
+  henselian exactly when $`J` satisfies Gabber's criterion.
+* {forward}`NonUnitalSubring.isHenselianNonunitalSubring_iff_henselianRing_unitization`: the
+  criterion holds exactly when the augmentation ideal of $`\mathbb{Z} \oplus B'` is henselian.
+* {forward}`NonUnitalSubring.isHenselianNonunitalSubring_map_iff`: the criterion is invariant under
+  ring maps of the ambient ring that are injective on $`B'`.
+* {forward}`Ideal.henselianRing_iff_isHenselianNonunitalSubring`: an ideal is henselian exactly when
+  it is a henselian nonunital subring.
+* {forward}`NonUnitalSubring.IsHenselianNonunitalSubring.of_le`: ideals of henselian nonunital rings
+  are henselian.
+* {forward}`NonUnitalSubring.isHenselianNonunitalSubring_bot`: the zero subring is henselian.
+* {forward}`NonUnitalSubring.not_isHenselianNonunitalSubring_top`: a nonzero ring is not a henselian
   nonunital subring of itself.
 
 ## Implementation notes
 
-The comparison applies `RingHom.henselianRing_iff_isHenselianNonunitalSubring_of_bijOn` to the
-ring map `ℤ ⊕ B' → B`, `(n, b) ↦ n + b`. It is injective on each fibre of the augmentation, so it
-restricts to a bijection from the augmentation ideal onto `B'`.
+The comparison applies {forward}`RingHom.henselianRing_iff_isHenselianNonunitalSubring_of_bijOn` to
+the ring map $`\mathbb{Z} \oplus B' \to B`, $`(n, b) \mapsto n + b`. It is injective on each fibre
+of the augmentation, so it restricts to a bijection from the augmentation ideal onto $`B'`.
 
 ## References
 
 * [Stacks Project, Lemma 15.11.6](https://stacks.math.columbia.edu/tag/09XI), condition (5).
-* A. Bouthier and K. Česnavičius, *Torsors on loop groups and the Hitchin fibration*, Ann. Sci.
+* A. Bouthier and K. Česnavičius, _Torsors on loop groups and the Hitchin fibration_, Ann. Sci.
   Éc. Norm. Supér. (4) 55 (2022), §2.1.1.
 -/
 
@@ -72,23 +77,23 @@ namespace NonUnitalSubring
 
 variable {B : Type*} [CommRing B]
 
-/-- **Henselian nonunital subrings** (Gabber's criterion). A nonunital subring `B'` of `B` is
-henselian if every `x ∈ B'` has a quasi-inverse `y ∈ B'`, `(1 + x) * (1 + y) = 1`, and for every
-`N ≥ 1` and all `a₀, …, a_N ∈ B'` the polynomial `T^N (T - 1) + a_N T^N + ⋯ + a₀` has a root in
-`1 + B'`. -/
+/-- *Henselian nonunital subrings* (Gabber's criterion). A nonunital subring {lean}`B'` of {lean}`B`
+is henselian if every $`x \in B'` has a quasi-inverse $`y \in B'`, $`(1 + x) \cdot (1 + y) = 1`, and
+for every $`N \ge 1` and all $`a_0, \ldots, a_N \in B'` the polynomial
+$`T^N (T - 1) + a_N T^N + \cdots + a_0` has a root in $`1 + B'`. -/
 def IsHenselianNonunitalSubring (B' : NonUnitalSubring B) : Prop :=
   (∀ x ∈ B', ∃ y ∈ B', (1 + x) * (1 + y) = 1) ∧
     ∀ N : ℕ, 1 ≤ N → ∀ a : Fin (N + 1) → B', ∃ r ∈ B',
       (1 + r) ^ N * ((1 + r) - 1) + ∑ i : Fin (N + 1), (a i : B) * (1 + r) ^ (i : ℕ) = 0
 
-/-- The defining property of `NonUnitalSubring.IsHenselianNonunitalSubring`. -/
+/-- The defining property of {name}`NonUnitalSubring.IsHenselianNonunitalSubring`. -/
 theorem isHenselianNonunitalSubring_iff {B' : NonUnitalSubring B} :
     IsHenselianNonunitalSubring B' ↔ (∀ x ∈ B', ∃ y ∈ B', (1 + x) * (1 + y) = 1) ∧
       ∀ N : ℕ, 1 ≤ N → ∀ a : Fin (N + 1) → B', ∃ r ∈ B',
         (1 + r) ^ N * ((1 + r) - 1) + ∑ i : Fin (N + 1), (a i : B) * (1 + r) ^ (i : ℕ) = 0 :=
   Iff.rfl
 
-/-- The zero subring is a henselian nonunital subring: `0` is its own quasi-inverse and `1` is a
+/-- The zero subring is a henselian nonunital subring: $`0` is its own quasi-inverse and $`1` is a
 root. -/
 @[simp]
 theorem isHenselianNonunitalSubring_bot : IsHenselianNonunitalSubring (⊥ : NonUnitalSubring B) :=
@@ -103,14 +108,16 @@ namespace RingHom
 variable {U B : Type*} [CommRing U] [CommRing B] (φ : U →+* B) {I : Ideal U}
   {J : NonUnitalSubring B}
 
-/-- The image under `φ` of the value of `T ^ N * (T - 1) + a_N T ^ N + ⋯ + a₀` at `1 + z`. -/
+/-- The image under {lean}`φ` of the value of $`T^N \cdot (T - 1) + a_N(T)^N + \cdots + a_0` at
+$`1 + z`. -/
 private theorem map_eval_one_add {N : ℕ} (a : Fin (N + 1) → U) (z : U) :
     φ (eval (1 + z) (X ^ N * (X - 1) + ∑ i : Fin (N + 1), C (a i) * X ^ (i : ℕ))) =
       (1 + φ z) ^ N * ((1 + φ z) - 1) + ∑ i : Fin (N + 1), φ (a i) * (1 + φ z) ^ (i : ℕ) := by
   simp [eval_finsetSum]
 
-/-- If a ring map `φ : U → B` sends an ideal `I` onto a nonunital subring `J` and `(U, I)` is
-henselian, then `J` is a henselian nonunital subring of `B`. No injectivity is needed. -/
+/-- If a ring map $`\varphi : U \to B` sends an ideal {lean}`I` onto a nonunital subring {lean}`J`
+and $`(U, I)` is henselian, then {lean}`J` is a henselian nonunital subring of {lean}`B`. No
+injectivity is needed. -/
 theorem isHenselianNonunitalSubring_of_surjOn (hmaps : Set.MapsTo φ I J)
     (hsurj : Set.SurjOn φ I J) [HenselianRing U I] : J.IsHenselianNonunitalSubring := by
   refine NonUnitalSubring.isHenselianNonunitalSubring_iff.2
@@ -128,8 +135,9 @@ theorem isHenselianNonunitalSubring_of_surjOn (hmaps : Set.MapsTo φ I J)
   simpa only [hza, add_sub_cancel, ha₀.eq_zero, map_zero] using
     (φ.map_eval_one_add z (a₀ - 1)).symm
 
-/-- Let `φ : U → B` restrict to a bijection from the ideal `I` onto `J`. Then the pair `(U, I)` is
-henselian exactly when `J` is a henselian nonunital subring of `B`. -/
+/-- Let $`\varphi : U \to B` restrict to a bijection from the ideal {lean}`I` onto {lean}`J`. Then
+the pair $`(U, I)` is henselian exactly when {lean}`J` is a henselian nonunital subring of
+{lean}`B`. -/
 theorem henselianRing_iff_isHenselianNonunitalSubring_of_bijOn (hφ : Set.BijOn φ I J) :
     HenselianRing U I ↔ J.IsHenselianNonunitalSubring := by
   refine ⟨fun _ => φ.isHenselianNonunitalSubring_of_surjOn hφ.mapsTo hφ.surjOn, fun hJ => ?_⟩
@@ -150,8 +158,8 @@ theorem henselianRing_iff_isHenselianNonunitalSubring_of_bijOn (hφ : Set.BijOn 
 
 end RingHom
 
-/-- An ideal `I` of a commutative ring `A` is henselian exactly when it is a henselian nonunital
-subring of `A`. -/
+/-- An ideal {lean}`I` of a commutative ring {lean}`A` is henselian exactly when it is a henselian
+nonunital subring of {lean}`A`. -/
 theorem Ideal.henselianRing_iff_isHenselianNonunitalSubring {A : Type*} [CommRing A]
     (I : Ideal A) :
     HenselianRing A I ↔ (NonUnitalSubring.ofClass I).IsHenselianNonunitalSubring :=
@@ -163,9 +171,10 @@ namespace NonUnitalSubring
 
 variable {B : Type*} [CommRing B] {B' : NonUnitalSubring B}
 
-/-- Let `I` be an ideal of `ℤ ⊕ B'` inside the augmentation ideal, let `f : B →+* C` be injective
-on `B'`, and let `J ⊆ f(B')` be the nonunital subring of all `f b` with `(0, b) ∈ I`. Then `I` is
-henselian exactly when `J` is. -/
+/-- Let {lean}`I` be an ideal of $`\mathbb{Z} \oplus B'` inside the augmentation ideal, let
+{lean}`f : B →+* C` be injective on {lean}`B'`, and let $`J \subseteq f(B')` be the nonunital
+subring of all $`f(b)` with $`(0, b) \in I`. Then {lean}`I` is henselian exactly when {lean}`J` is.
+-/
 private theorem henselianRing_iff_of_le_ker {C : Type*} [CommRing C] {f : B →+* C}
     (hf : Set.InjOn f B') {J : NonUnitalSubring C} (hJB : ∀ x ∈ J, ∃ b ∈ B', f b = x)
     {I : Ideal (Unitization ℤ B')} (hI : ∀ z ∈ I, z.fst = 0)
@@ -184,9 +193,10 @@ private theorem henselianRing_iff_of_le_ker {C : Type*} [CommRing C] {f : B →+
   · obtain ⟨b, hb, rfl⟩ := hJB x hx
     exact ⟨_, (hJ ⟨b, hb⟩).2 hx, hφ _⟩
 
-/-- **Henselian nonunital subrings and unitizations.** A nonunital subring `B'` of `B` is
-henselian exactly when the augmentation ideal of its unitization `ℤ ⊕ B'` is henselian. In
-particular the condition depends only on the nonunital ring `B'`, not on `B`. -/
+/-- *Henselian nonunital subrings and unitizations.* A nonunital subring {lean}`B'` of {lean}`B` is
+henselian exactly when the augmentation ideal of its unitization $`\mathbb{Z} \oplus B'` is
+henselian. In particular the condition depends only on the nonunital ring {lean}`B'`, not on
+{lean}`B`. -/
 theorem isHenselianNonunitalSubring_iff_henselianRing_unitization :
     IsHenselianNonunitalSubring B' ↔
       HenselianRing (Unitization ℤ B') (RingHom.ker (Unitization.fstHom ℤ B').toRingHom) :=
@@ -195,9 +205,9 @@ theorem isHenselianNonunitalSubring_iff_henselianRing_unitization :
     (fun _ hz => by simpa using RingHom.mem_ker.1 hz) fun b =>
       iff_of_true (RingHom.mem_ker.2 (by simp)) b.property).symm
 
-/-- **Henselianity is invariant under maps injective on `B'`.** Along a ring map `f : B →+* C`
-that is injective on `B'`, the image of `B'` is a henselian nonunital subring of `C` exactly when
-`B'` is one of `B`. -/
+/-- *Henselianity is invariant under maps injective on {lean}`B'`.* Along a ring map
+{lean}`f : B →+* C` that is injective on {lean}`B'`, the image of {lean}`B'` is a henselian
+nonunital subring of {name}`C` exactly when {lean}`B'` is one of {lean}`B`. -/
 theorem isHenselianNonunitalSubring_map_iff {C : Type*} [CommRing C] {f : B →+* C}
     (hf : Set.InjOn f B') :
     IsHenselianNonunitalSubring (B'.map (f : B →ₙ+* C)) ↔ IsHenselianNonunitalSubring B' := by
@@ -209,8 +219,9 @@ theorem isHenselianNonunitalSubring_map_iff {C : Type*} [CommRing C] {f : B →+
       iff_of_true (RingHom.mem_ker.2 (by simp))
         (NonUnitalSubring.mem_map.2 ⟨b, b.property, rfl⟩)).symm
 
-/-- **Ideals of henselian nonunital rings are henselian.** If `B'` is a henselian nonunital
-subring and `J ⊆ B'` is a nonunital subring with `B' * J ⊆ J`, then `J` is henselian. -/
+/-- *Ideals of henselian nonunital rings are henselian.* If {lean}`B'` is a henselian nonunital
+subring and $`J \subseteq B'` is a nonunital subring with $`B' \cdot J \subseteq J`, then {lean}`J`
+is henselian. -/
 theorem IsHenselianNonunitalSubring.of_le {J : NonUnitalSubring B}
     (hB' : IsHenselianNonunitalSubring B') (hJB : J ≤ B') (hmul : ∀ x ∈ B', ∀ y ∈ J, x * y ∈ J) :
     IsHenselianNonunitalSubring J := by
@@ -233,7 +244,7 @@ theorem IsHenselianNonunitalSubring.of_le {J : NonUnitalSubring B}
     fun b => by simp only [Submodule.mem_unitizationIdeal, Unitization.fst_inr,
       Unitization.snd_inr, true_and, hmemL, RingHom.id_apply]).1 this
 
-/-- A nonzero ring is not a henselian nonunital subring of itself: `-1` has no quasi-inverse. -/
+/-- A nonzero ring is not a henselian nonunital subring of itself: $`-1` has no quasi-inverse. -/
 @[simp]
 theorem not_isHenselianNonunitalSubring_top [Nontrivial B] :
     ¬ IsHenselianNonunitalSubring (⊤ : NonUnitalSubring B) := fun h => by

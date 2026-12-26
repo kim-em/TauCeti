@@ -9,22 +9,25 @@ public import Mathlib.RingTheory.PicardGroup
 import TauCeti.LinearAlgebra.Dual.FiniteProjective
 import TauCeti.RingTheory.FractionalIdeal.LinearEquiv
 import TauCeti.RingTheory.FractionalIdeal.Operations
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Projectivity and invertibility of fractional ideals
 
 The finite generation, projectivity and invertibility of invertible submodules give the
 corresponding instances for invertible fractional ideals. These let fractional ideals represent
-objects in the category of finite projective modules, and hence classes in projective `K₀`, and
+objects in the category of finite projective modules, and hence classes in projective $`K_0`, and
 make them invertible modules in the sense of the Picard group.
 Conversely, a nonzero fractional ideal in a fraction field is invertible whenever its underlying
 module is projective, without assuming finite generation. This identifies projectivity with
 invertibility for nonzero fractional ideals and gives invertibility of nonzero finitely generated
 ideals when finite torsion-free modules are projective.
-The corresponding integral-ideal statement is `Ideal.moduleInvertible_of_ne_bot`: a nonzero
+The corresponding integral-ideal statement is {forward}`Ideal.moduleInvertible_of_ne_bot`: a nonzero
 projective ideal of a domain is an invertible module.
 Over a Dedekind domain every nonzero fractional ideal is invertible, so every fractional ideal is
-projective, and hence so is every integral ideal (`Ideal.projective`).
+projective, and hence so is every integral ideal ({forward}`Ideal.projective`).
 -/
 
 public section
@@ -112,7 +115,7 @@ namespace Ideal
 
 open scoped nonZeroDivisors in
 /-- Every ideal of a Dedekind domain is projective as a module, being isomorphic to the
-corresponding fractional ideal (`FractionalIdeal.coeIdealEquiv`). -/
+corresponding fractional ideal ({name}`FractionalIdeal.coeIdealEquiv`). -/
 instance projective {R : Type*} [CommRing R] [IsDedekindDomain R] (I : Ideal R) :
     Module.Projective R I :=
   .of_equiv (FractionalIdeal.coeIdealEquiv (S := R⁰) (P := FractionRing R) I)

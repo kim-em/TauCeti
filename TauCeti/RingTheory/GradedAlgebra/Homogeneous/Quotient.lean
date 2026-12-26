@@ -8,39 +8,45 @@ module
 public import Mathlib.RingTheory.GradedAlgebra.Homogeneous.Ideal
 public import TauCeti.Algebra.DirectSum.Internal
 public import TauCeti.RingTheory.GradedAlgebra.Quotient
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # The grading induced on a quotient by a homogeneous ideal
 
-A homogeneous two-sided ideal `I` in an `R`-algebra `A` graded by `𝒜` descends that grading to
-`A ⧸ I`. Its degree-`i` piece is `TauCeti.GradedAlgebra.quotientPiece 𝒜 I i`, the image of `𝒜 i`
-under the quotient map. The scalar base `R` can be a commutative semiring.
+A homogeneous two-sided ideal $`I` in an $`R`-algebra $`A` graded by $`\mathcal{A}` descends that
+grading to $`A / I`. Its degree-$`i` piece is
+{name}`TauCeti.GradedAlgebra.quotientPiece` applied to $`\mathcal{A}`, $`I` and $`i`, the image
+of $`\mathcal{A} i` under the quotient map. The scalar base $`R` can be a commutative semiring.
 
 The graded pieces are submodules of the quotient itself. Homogeneity lets the additive degree
 projections descend to the quotient, where they recover each coordinate of a finite sum. Thus the
-pieces form an internal direct sum, giving `TauCeti.GradedAlgebra.gradedAlgebraQuotientPiece`.
-This structure is a definition rather than a global instance: callers choose the grading locally
-with `letI`. For an ideal bundled as a `HomogeneousIdeal`, homogeneity is part of the data, and
-the induced grading `HomogeneousIdeal.quotientGrading` is a global instance.
+pieces form an internal direct sum, giving
+{forward}`TauCeti.GradedAlgebra.gradedAlgebraQuotientPiece`. This structure is a definition rather
+than a global instance: callers choose the grading locally with {tactic}`letI`. For an ideal bundled
+as a {name}`HomogeneousIdeal`, homogeneity is part of the data, and the induced grading
+{forward}`HomogeneousIdeal.quotientGrading` is a global instance.
 
-The construction follows Antoine Chambert-Loir's
-[Mathlib PR #36501](https://github.com/leanprover-community/mathlib4/pull/36501): the degree-`i`
-piece as the image of `𝒜 i` under the quotient map, separation of the pieces via
-`GradedRing.proj`, and the induced `GradedAlgebra` assembled from `DirectSum.IsInternal`.
+The construction follows Antoine Chambert-Loir's [Mathlib PR
+#36501](https://github.com/leanprover-community/mathlib4/pull/36501): the degree-$`i` piece as the
+image of $`\mathcal{A} i` under the quotient map, separation of the pieces via
+{name}`GradedRing.proj`, and the induced {name}`GradedAlgebra` assembled from
+{name}`DirectSum.IsInternal`.
 
 ## References
 
 Assem--Simson--Skowroński,
-*Elements of the Representation Theory of Associative Algebras I*, Ch. II.
+_Elements of the Representation Theory of Associative Algebras I_, Ch. II.
 -/
 
 public section
 
 open scoped DirectSum
 
-/-- Push a grading forward along a surjective ring hom `f` with homogeneous kernel: the images of
-the graded pieces, here any additive subobjects `𝓝 i` with `y ∈ 𝓝 i ↔ ∃ x ∈ 𝒜 i, f x = y`, form
-an internal direct sum. -/
+/-- Push a grading forward along a surjective ring hom {lean}`f` with homogeneous kernel: the images
+of the graded pieces, here any additive subobjects $`\mathcal{N} i` with
+{lean}`∀ i y, y ∈ 𝓝 i ↔ ∃ x ∈ 𝒜 i, f x = y`, form an internal direct sum. -/
 theorem TauCeti.DirectSum.isInternal_map_of_isHomogeneous_ker {ι A B S T : Type*}
     [DecidableEq ι] [AddMonoid ι] [Ring A] [Semiring B] [SetLike S A] [AddSubmonoidClass S A]
     (𝒜 : ι → S) [GradedRing 𝒜] [SetLike T B] [AddSubmonoidClass T B] (𝓝 : ι → T)
@@ -95,8 +101,8 @@ namespace HomogeneousIdeal
 variable {ι R A : Type*} [DecidableEq ι] [AddMonoid ι] [CommSemiring R] [CommRing A] [Algebra R A]
   {𝒜 : ι → Submodule R A} [GradedAlgebra 𝒜]
 
-/-- The grading of the quotient `A ⧸ I` by a homogeneous ideal `I`: its degree-`i` piece is the
-image of `𝒜 i` under the quotient map. -/
+/-- The grading of the quotient $`A / I` by a homogeneous ideal {lean}`I`: its degree-$`i` piece is
+the image of $`\mathcal{A} i` under the quotient map. -/
 noncomputable abbrev quotientGrading (I : HomogeneousIdeal 𝒜) : ι → Submodule R (A ⧸ I.toIdeal) :=
   TauCeti.GradedAlgebra.quotientPiece 𝒜 I.toIdeal
 

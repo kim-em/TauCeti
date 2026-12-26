@@ -7,6 +7,8 @@ module
 
 public import TauCeti.RingTheory.GradedAlgebra.QuadraticCover.Basic
 
+set_option doc.verso true
+
 /-!
 # Image and kernel criteria for the quadratic cover
 

@@ -12,45 +12,59 @@ import TauCeti.Algebra.BigOperators.AlternatingSum
 import TauCeti.Algebra.DirectSum.IsCompl
 import TauCeti.LinearAlgebra.BilinearForm.Orthogonal
 import TauCeti.LinearAlgebra.LinearMap.Comp
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Lefschetz decomposition and Hodge–Riemann relations
 
-For a degree-one class `ℓ` and a degree functional `deg` in top degree `r`, the Lefschetz
-map for `2 * q ≤ r` is `powMul ℓ q (r - q) h`, where `h : q ≤ r - q`. Its signed
-pairing is `form ℓ deg r q`. The Hodge–Riemann relations require positivity only on
-`primitive ℓ r q`, including in the middle degree. There the form is independent of
-the class by `form_eq_of_two_mul_eq`, although the primitive subspace can vary.
+For a degree-one class $`\mathcal{l}` and a degree functional $`\deg` in top degree $`r`, the
+Lefschetz map for $`2 \cdot q \le r` is $`\operatorname{powMul}(\mathcal{l}, q, r - q, h)`, where
+$`h : q \le r - q`. Its signed pairing is $`\operatorname{form}(\mathcal{l}, \deg, r, q)`. The
+Hodge–Riemann relations require positivity only on $`\operatorname{primitive}(\mathcal{l}, r, q)`,
+including in the middle degree. There the form is independent of the class by
+{forward (full := TauCeti.Lefschetz.form_eq_of_two_mul_eq)}`form_eq_of_two_mul_eq`, although the
+primitive subspace can vary.
 
 We use multiplicative homogeneous pieces. For the decomposition and signature criterion
-we assume that every degree-zero vector is primitive, as holds when `ℓ ^ (r + 1) = 0`.
-Poincaré duality means that `(x, y) ↦ deg (x * y)` is a perfect pairing in complementary
-degrees. The signature criterion evaluates only products in degree `r`, so any linear
+we assume that every degree-zero vector is primitive, as holds when $`\mathcal{l}^{r + 1} = 0`.
+Poincaré duality means that $`(x, y) \mapsto \deg (x \cdot y)` is a perfect pairing in complementary
+degrees. The signature criterion evaluates only products in degree $`r`, so any linear
 extension of the degree map works.
 
 ## Main results
 
-* Under Poincaré duality over a field, `powMul_bijective_of_anisotropic` deduces hard
-  Lefschetz from primitive anisotropy, in particular from Hodge–Riemann.
-* Over a ring of scalars, `isInternal_summand` decomposes each piece up to the middle
-  into images of primitive spaces if hard Lefschetz holds in all strictly lower degrees.
-  For commutative multiplication, `summand_le_orthogonal` gives pairwise orthogonality.
-* Over a division ring, `finrank_primitive_succ_add_finrank` computes the primitive dimension
-  in a finite-dimensional piece up to the middle under hard Lefschetz in the preceding degree.
-* Under Poincaré duality over a field, `powMul_bijective_iff_nondegenerate` identifies
-  hard Lefschetz with nondegeneracy of the signed form in each degree up to the middle.
-* For commutative multiplication over a linearly ordered field, in finite dimension up to
-  the middle degree, `sigPos_sub_sigNeg_restrict_primitive_succ` expresses the primitive
-  signature as the sum of two consecutive signatures under hard Lefschetz in the preceding
-  degree.
+* Under Poincaré duality over a field,
+  {forward (full := TauCeti.Lefschetz.powMul_bijective_of_anisotropic)}`powMul_bijective_of_anisotropic`
+  deduces hard Lefschetz from primitive anisotropy, in particular from Hodge–Riemann.
+* Over a ring of scalars,
+  {forward (full := TauCeti.Lefschetz.isInternal_summand)}`isInternal_summand` decomposes each piece
+  up to the middle into images of primitive spaces if hard Lefschetz holds in all strictly lower
+  degrees. For commutative multiplication,
+  {forward (full := TauCeti.Lefschetz.summand_le_orthogonal)}`summand_le_orthogonal` gives pairwise
+  orthogonality.
+* Over a division ring,
+  {forward (full := TauCeti.Lefschetz.finrank_primitive_succ_add_finrank)}`finrank_primitive_succ_add_finrank`
+  computes the primitive dimension in a finite-dimensional piece up to the middle under hard
+  Lefschetz in the preceding degree.
+* Under Poincaré duality over a field,
+  {forward (full := TauCeti.Lefschetz.powMul_bijective_iff_nondegenerate)}`powMul_bijective_iff_nondegenerate`
+  identifies hard Lefschetz with nondegeneracy of the signed form in each degree up to the middle.
+* For commutative multiplication over a linearly ordered field, in finite dimension up to the middle
+  degree,
+  {forward (full := TauCeti.Lefschetz.sigPos_sub_sigNeg_restrict_primitive_succ)}`sigPos_sub_sigNeg_restrict_primitive_succ`
+  expresses the primitive signature as the sum of two consecutive signatures under hard Lefschetz in
+  the preceding degree.
 * For commutative multiplication and Poincaré duality over a linearly ordered field,
-  `posDef_restrict_primitive_iff_nondegenerate_and_signature` characterizes Hodge–Riemann
-  by nondegeneracy and the alternating signature formula up to the middle degree.
+  {forward (full := TauCeti.Lefschetz.posDef_restrict_primitive_iff_nondegenerate_and_signature)}`posDef_restrict_primitive_iff_nondegenerate_and_signature`
+  characterizes Hodge–Riemann by nondegeneracy and the alternating signature formula up to the
+  middle degree.
 
-The signature is the positive index minus the negative index, using Mathlib's `sigPos`
-and `sigNeg` and their additivity in `TauCeti.LinearAlgebra.QuadraticForm.Signature`.
+The signature is the positive index minus the negative index, using Mathlib's {name}`sigPos`
+and {name}`sigNeg` and their additivity in {module}`TauCeti.LinearAlgebra.QuadraticForm.Signature`.
 
-See Adiprasito, Huh and Katz, *Hodge theory for combinatorial geometries*, §7,
+See Adiprasito, Huh and Katz, _Hodge theory for combinatorial geometries_, §7,
 Definitions 7.1, 7.3–7.4, Propositions 7.2, 7.5–7.6 and the remark before Proposition 7.6.
 -/
 
@@ -65,18 +79,19 @@ section Multiplication
 variable {K R : Type*} [Semiring K] [Semiring R] [Module K R] [SMulCommClass K R R]
   {A : ℕ → Submodule K R} (ℓ : A 1) {q r : ℕ}
 
-/-- The kernel of multiplication by `ℓ ^ (r - 2 * q + 1)` on degree `q`.
-For `2 * q ≤ r` this is the primitive subspace. Above the middle degree, truncated
-subtraction gives the kernel of multiplication by `ℓ`. -/
+/-- The kernel of multiplication by $`\mathcal{l}^{r - 2 \cdot q + 1}` on degree {lean}`q`.
+For $`2 \cdot q \le r` this is the primitive subspace. Above the middle degree, truncated
+subtraction gives the kernel of multiplication by {lean}`ℓ`. -/
 def primitive (r q : ℕ) : Submodule K (A q) :=
   ker ((mulLeft K ((ℓ : R) ^ (r - 2 * q + 1))).domRestrict (A q))
 
-/-- The kernel defining `primitive` uses a map into the ambient algebra. -/
+/-- The kernel defining {name}`primitive` uses a map into the ambient algebra. -/
 theorem primitive_def (r q : ℕ) :
     primitive ℓ r q = ker ((mulLeft K ((ℓ : R) ^ (r - 2 * q + 1))).domRestrict (A q)) := (rfl)
 
 variable {ℓ} in
-/-- Membership in `primitive ℓ r q` means that `ℓ ^ (r - 2 * q + 1)` kills the vector. -/
+/-- Membership in {lean}`primitive ℓ r q` means that $`\mathcal{l}^{r - 2 \cdot q + 1}` kills the
+vector. -/
 @[simp] theorem mem_primitive_iff {x : A q} :
     x ∈ primitive ℓ r q ↔ (ℓ : R) ^ (r - 2 * q + 1) * x = 0 := by
   rw [primitive_def, mem_ker, domRestrict_apply, mulLeft_apply]
@@ -88,7 +103,8 @@ variable {ℓ} in
 
 variable [SetLike.GradedMul A] {ℓ}
 
-/-- The image of `primitive ℓ r i` in degree `q` under multiplication by `ℓ ^ (q - i)`. -/
+/-- The image of {lean}`primitive ℓ r i` in degree {lean}`q` under multiplication by
+$`\mathcal{l}^{q - i}`. -/
 def summand (ℓ : A 1) (r q : ℕ) (i : Fin (q + 1)) : Submodule K (A q) :=
   (primitive ℓ r i).map (powMul ℓ i q (Nat.le_of_lt_succ i.isLt))
 
@@ -102,12 +118,12 @@ theorem summand_def (ℓ : A 1) (r q : ℕ) (i : Fin (q + 1)) :
       powMul ℓ i q (Nat.le_of_lt_succ i.isLt) y = x := by
   rw [summand_def, Submodule.mem_map]
 
-/-- The final summand is `primitive ℓ r q` itself. -/
+/-- The final summand is {lean}`primitive ℓ r q` itself. -/
 @[simp] theorem summand_last (ℓ : A 1) (r q : ℕ) :
     summand ℓ r q (Fin.last q) = primitive ℓ r q := by
   simp [summand_def]
 
-/-- All earlier summands are carried forward by multiplication by `ℓ`. -/
+/-- All earlier summands are carried forward by multiplication by {lean}`ℓ`. -/
 theorem summand_castSucc (ℓ : A 1) (r q : ℕ) (i : Fin (q + 1)) :
     summand ℓ r (q + 1) i.castSucc =
       (summand ℓ r q i).map (powMul ℓ q (q + 1) (Nat.le_succ q)) := by
@@ -129,8 +145,8 @@ section Decomposition
 variable {K R : Type*} [Ring K] [Semiring R] [Module K R] [SMulCommClass K R R]
   {A : ℕ → Submodule K R} [SetLike.GradedMul A] {ℓ : A 1} {r q : ℕ}
 
-/-- Over a ring of scalars, up to the middle degree, hard Lefschetz in degree `q` splits
-degree `q + 1` into the multiplication image and the primitive subspace. -/
+/-- Over a ring of scalars, up to the middle degree, hard Lefschetz in degree {lean}`q` splits
+degree $`q + 1` into the multiplication image and the primitive subspace. -/
 theorem isCompl_range_powMul_primitive (hq : 2 * (q + 1) ≤ r)
     (hl : Bijective (powMul ℓ q (r - q) (by omega))) :
     IsCompl (range (powMul ℓ q (q + 1) (Nat.le_succ q))) (primitive ℓ r (q + 1)) := by
@@ -166,15 +182,16 @@ section Forms
 variable {K R : Type*} [CommRing K] [Semiring R] [Algebra K R]
   {A : ℕ → Submodule K R} (ℓ : A 1) (deg : R →ₗ[K] K) {r q : ℕ}
 
-/-- The signed form `(x, y) ↦ (-1)^q * deg (ℓ^(r - 2*q) * (x * y))`.
-For `2 * q ≤ r` this is the Hodge–Riemann form. Above the middle degree the power is `1`. -/
+/-- The signed form
+$`(x, y) \mapsto (-1)^q \cdot \deg (\mathcal{l}^{r - 2\cdot q} \cdot (x \cdot y))`. For
+$`2 \cdot q \le r` this is the Hodge–Riemann form. Above the middle degree the power is $`1`. -/
 def form (r q : ℕ) : LinearMap.BilinForm K (A q) :=
   (-1 : K) ^ q •
     ((LinearMap.mul K R).compr₂ (deg.comp (mulLeft K ((ℓ : R) ^ (r - 2 * q))))).domRestrict₁₂
       (A q) (A q)
 
 /-- The signed form uses the degree functional precomposed with multiplication
-by `ℓ ^ (r - 2 * q)` and the sign `(-1) ^ q`. -/
+by $`\mathcal{l}^{r - 2 \cdot q}` and the sign $`(-1)^q`. -/
 theorem form_def (r q : ℕ) :
     form ℓ deg r q =
       (-1 : K) ^ q •
@@ -206,7 +223,7 @@ theorem form_eq_neg_one_pow_mul_domRestrict₁₂_powMul (hq : 2 * q ≤ r) (x y
     coe_powMul_lefschetz, mul_assoc]
 
 /-- Up to the middle degree, the signed form is the complementary degree pairing
-precomposed in the first slot with the Lefschetz map and scaled by `(-1) ^ q`. -/
+precomposed in the first slot with the Lefschetz map and scaled by $`(-1)^q`. -/
 theorem form_eq_neg_one_pow_smul_domRestrict₁₂_comp_powMul (hq : 2 * q ≤ r) :
     form ℓ deg r q = (-1 : K) ^ q •
       (((LinearMap.mul K R).compr₂ deg).domRestrict₁₂ (A (r - q)) (A q)).comp
@@ -239,7 +256,8 @@ theorem form_powMul_powMul_eq_zero_of_mem_primitive {a b : ℕ} (hab : a < b) (h
       (ℓ : R) ^ (r - 2 * q + (q - a) + (q - b)) * y.val * x.val := by ring
   rw [form_apply, coe_powMul, coe_powMul, hprod, hz, zero_mul, map_zero, mul_zero]
 
-/-- The kernel `primitive ℓ r (q + 1)` is orthogonal to the image of multiplication by `ℓ`. -/
+/-- The kernel {lean}`primitive ℓ r (q + 1)` is orthogonal to the image of multiplication by
+{lean}`ℓ`. -/
 theorem primitive_le_orthogonal_range_powMul (r q : ℕ) :
     primitive ℓ r (q + 1) ≤
       (form ℓ deg r (q + 1)).orthogonal (range (powMul ℓ q (q + 1) (Nat.le_succ q))) := by
@@ -250,7 +268,7 @@ theorem primitive_le_orthogonal_range_powMul (r q : ℕ) :
   simpa only [powMul_refl, LinearMap.id_apply] using
     form_powMul_powMul_eq_zero_of_mem_primitive ℓ deg (Nat.lt_succ_self q) le_rfl x hy
 
-/-- Up to the middle degree, pulling back by multiplication by `ℓ` reverses the sign
+/-- Up to the middle degree, pulling back by multiplication by {lean}`ℓ` reverses the sign
 of the preceding form. -/
 theorem form_powMul_powMul (hq : 2 * (q + 1) ≤ r) (x y : A q) :
     form ℓ deg r (q + 1)
@@ -282,7 +300,7 @@ end Orthogonality
 
 section Duality
 
-/-- For `2 * q ≤ r`, primitive anisotropy in degree `q` gives injectivity of the
+/-- For $`2 \cdot q \le r`, primitive anisotropy in degree {lean}`q` gives injectivity of the
 Lefschetz map in that degree even without Poincaré duality. -/
 theorem powMul_injective_of_anisotropic {K R : Type*} [CommRing K] [Semiring R] [Algebra K R]
     {A : ℕ → Submodule K R} [SetLike.GradedMul A]
@@ -301,7 +319,7 @@ variable {K R : Type*} [Field K] [Semiring R] [Algebra K R]
   {A : ℕ → Submodule K R} [SetLike.GradedMul A]
   {ℓ : A 1} {deg : R →ₗ[K] K} {r q : ℕ}
 
-/-- Under Poincaré duality over a field, hard Lefschetz in degree `q` up to the middle
+/-- Under Poincaré duality over a field, hard Lefschetz in degree {lean}`q` up to the middle
 is equivalent to nondegeneracy of the signed form in that degree. -/
 theorem powMul_bijective_iff_nondegenerate (hq : 2 * q ≤ r)
     (hpd : (((LinearMap.mul K R).compr₂ deg).domRestrict₁₂ (A (r - q)) (A q)).IsPerfPair) :
@@ -314,8 +332,8 @@ theorem powMul_bijective_iff_nondegenerate (hq : 2 * q ≤ r)
     ker_comp_of_ker_eq_bot _
       (ker_eq_bot_of_injective hpd.bijective_left.injective), ker_eq_bot]
 
-/-- Under Poincaré duality over a field, primitive anisotropy in degree `q` implies
-hard Lefschetz in degree `q` for `2 * q ≤ r`. -/
+/-- Under Poincaré duality over a field, primitive anisotropy in degree {lean}`q` implies
+hard Lefschetz in degree {lean}`q` for $`2 \cdot q \le r`. -/
 theorem powMul_bijective_of_anisotropic (hq : 2 * q ≤ r)
     (hpd : (((LinearMap.mul K R).compr₂ deg).domRestrict₁₂ (A (r - q)) (A q)).IsPerfPair)
     (hr : ((form ℓ deg r q).toQuadraticMap.restrict (primitive ℓ r q)).Anisotropic) :
@@ -326,8 +344,9 @@ end Duality
 
 section Dimensions
 
-/-- If degree `q + 1` is finite-dimensional and `2 * (q + 1) ≤ r`, hard Lefschetz in degree `q`
-makes the primitive dimension in degree `q + 1` the difference of consecutive dimensions. -/
+/-- If degree $`q + 1` is finite-dimensional and $`2 \cdot (q + 1) \le r`, hard Lefschetz in degree
+{lean}`q` makes the primitive dimension in degree $`q + 1` the difference of consecutive dimensions.
+-/
 theorem finrank_primitive_succ_add_finrank {K R : Type*} [DivisionRing K] [Semiring R]
     [Module K R] [SMulCommClass K R R] {A : ℕ → Submodule K R} [SetLike.GradedMul A]
     {ℓ : A 1} {r q : ℕ} [Module.Finite K (A (q + 1))] (hq : 2 * (q + 1) ≤ r)
@@ -340,8 +359,8 @@ theorem finrank_primitive_succ_add_finrank {K R : Type*} [DivisionRing K] [Semir
 
 variable {K R : Type*} [Semiring K] [AddCommMonoid R] [Module K R]
 
-/-- The signature predicted by Hodge–Riemann in degree `q`, with the dimension in
-degree `-1` taken as zero. -/
+/-- The signature predicted by Hodge–Riemann in degree {lean}`q`, with the dimension in
+degree $`-1` taken as zero. -/
 def expectedSignature (A : ℕ → Submodule K R) (q : ℕ) : ℤ :=
   ∑ p ∈ Finset.range (q + 1), (-1 : ℤ) ^ (q - p) *
     ((finrank K (A p) : ℤ) - if p = 0 then 0 else (finrank K (A (p - 1)) : ℤ))
@@ -370,10 +389,10 @@ variable {K R : Type*} [Field K] [LinearOrder K] [IsStrictOrderedRing K]
   [CommRing R] [Algebra K R] {A : ℕ → Submodule K R} [SetLike.GradedMul A] {r q : ℕ}
   {ℓ : A 1} {deg : R →ₗ[K] K}
 
-/-- Over a linearly ordered field with commutative multiplication, suppose degree `q + 1`
-is finite-dimensional and at most the middle degree. Under hard Lefschetz in degree `q`,
-the signature on the primitive space in degree `q + 1` is the sum of the signatures in
-degrees `q + 1` and `q`. -/
+/-- Over a linearly ordered field with commutative multiplication, suppose degree $`q + 1`
+is finite-dimensional and at most the middle degree. Under hard Lefschetz in degree {lean}`q`,
+the signature on the primitive space in degree $`q + 1` is the sum of the signatures in
+degrees $`q + 1` and {lean}`q`. -/
 theorem sigPos_sub_sigNeg_restrict_primitive_succ [FiniteDimensional K (A (q + 1))]
     (hq : 2 * (q + 1) ≤ r)
     (hl : Bijective (powMul ℓ q (r - q) (by omega))) :
@@ -409,10 +428,10 @@ theorem sigPos_sub_sigNeg_restrict_primitive_succ [FiniteDimensional K (A (q + 1
   dsimp only [Q, Q']
   omega
 
-/-- Over a linearly ordered field with commutative multiplication, suppose degree `q + 1`
-is finite-dimensional and at most the middle degree. Under hard Lefschetz in degree `q`,
-primitive positivity in degree `q + 1` is equivalent to the signature recurrence.
-Positivity in degree `q` is unnecessary. -/
+/-- Over a linearly ordered field with commutative multiplication, suppose degree $`q + 1`
+is finite-dimensional and at most the middle degree. Under hard Lefschetz in degree {lean}`q`,
+primitive positivity in degree $`q + 1` is equivalent to the signature recurrence.
+Positivity in degree {lean}`q` is unnecessary. -/
 theorem posDef_restrict_primitive_succ_iff [FiniteDimensional K (A (q + 1))]
     (hq : 2 * (q + 1) ≤ r)
     (hl : Bijective (powMul ℓ q (r - q) (by omega))) :
@@ -427,7 +446,7 @@ theorem posDef_restrict_primitive_succ_iff [FiniteDimensional K (A (q + 1))]
     sigPos_sub_sigNeg_restrict_primitive_succ hq hl]
   omega
 
-/-- **Signature criterion for the Hodge–Riemann relations.** Suppose multiplication is
+/-- *Signature criterion for the Hodge–Riemann relations.* Suppose multiplication is
 commutative, the pairings in complementary degrees are perfect and every degree-zero
 vector is primitive. Over a linearly ordered field, primitive positivity in all degrees
 up to the middle is equivalent to nondegeneracy together with the alternating signature

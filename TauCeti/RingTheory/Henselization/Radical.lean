@@ -7,19 +7,23 @@ module
 
 public import TauCeti.RingTheory.Henselization.Map
 public import TauCeti.RingTheory.Henselian.Radical
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Henselization depends only on the radical
 
-Ideals with the same radical have canonically isomorphic henselizations as algebras over the
-base ring. The equivalence `TauCeti.Henselization.algEquivOfRadicalEq` is characterized by the
+Ideals with the same radical have canonically isomorphic henselizations as algebras over the base
+ring. The equivalence {forward}`TauCeti.Henselization.algEquivOfRadicalEq` is characterized by the
 universal lift into the henselian pair defined by the radical of the extended ideal. It is
 compatible with reversal and composition of comparisons, and agrees with the existing map of
-henselizations whenever the ideals are nested. Thus changing the ideal defining a closed subset
-does not change its henselian neighbourhood.
+henselizations whenever the ideals are nested. Thus changing the ideal defining a closed subset does
+not change its henselian neighbourhood.
 
 The construction follows the universal-property argument of Stacks, Lemma 15.12.6, using
-`TauCeti.Henselization.lift` and `algHom_ext_of_map_le_jacobson`.
+{name}`TauCeti.Henselization.lift` and
+{name (full := TauCeti.Henselization.algHom_ext_of_map_le_jacobson)}`algHom_ext_of_map_le_jacobson`.
 
 ## References
 

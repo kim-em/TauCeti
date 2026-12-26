@@ -10,36 +10,42 @@ import Mathlib.Algebra.Polynomial.BigOperators
 import Mathlib.Algebra.Polynomial.Taylor
 import Mathlib.Tactic.LinearCombination
 import TauCeti.RingTheory.Henselian.Basic
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
-# Henselian pairs by roots near `1`
+# Henselian pairs by roots near $`1`
 
-A pair `(R, I)` is Henselian if and only if `I` lies in the Jacobson radical of `R` and, for
-every `n ≥ 1`, every polynomial
+A pair $`(R, I)` is Henselian if and only if $`I` lies in the Jacobson radical of $`R` and, for
+every $`n \ge 1`, every polynomial
 
-  `Xⁿ (X - 1) + aₙ Xⁿ + ⋯ + a₁ X + a₀`  with all `aᵢ ∈ I`
+  $`X^n (X - 1) + a_n X^n + \cdots + a_1 X + a_0`  with all $`a_i \in I`
 
-has a root in `1 + I`. This is condition (5) of the Stacks Project's characterisation of Henselian
+has a root in $`1 + I`. This is condition (5) of the Stacks Project's characterisation of Henselian
 pairs, which it attributes to Gabber. It tests only one family of polynomials, all with the same
-reduction `Xⁿ (X - 1)` modulo `I` and the same simple root `1`, whereas Mathlib's `HenselianRing`
-asks for lifts of every simple root of every monic polynomial.
+reduction $`X^n (X - 1)` modulo $`I` and the same simple root $`1`, whereas Mathlib's
+{name}`HenselianRing` asks for lifts of every simple root of every monic polynomial.
 
 ## Main results
 
-* `TauCeti.HenselianRing.exists_isRoot_X_pow_mul_X_sub_one_add`: over a Henselian pair `(R, I)`,
-  `Xⁿ (X - 1) + p` has a root in `1 + I` whenever every coefficient of `p` lies in `I`.
-* `TauCeti.henselianRing_of_forall_exists_isRoot_X_pow_mul_X_sub_one_add`: if `I` lies in the
-  Jacobson radical and these polynomials have roots in `1 + I`, then `(R, I)` is Henselian.
-* `TauCeti.henselianRing_iff_forall_exists_isRoot_X_pow_mul_X_sub_one_add`: the equivalence.
+* {forward}`TauCeti.HenselianRing.exists_isRoot_X_pow_mul_X_sub_one_add`: over a Henselian pair
+  $`(R, I)`, $`X^n (X - 1) + p` has a root in $`1 + I` whenever every coefficient of $`p` lies in
+  $`I`.
+* {forward}`TauCeti.henselianRing_of_forall_exists_isRoot_X_pow_mul_X_sub_one_add`: if $`I` lies in
+  the Jacobson radical and these polynomials have roots in $`1 + I`, then $`(R, I)` is Henselian.
+* {forward}`TauCeti.henselianRing_iff_forall_exists_isRoot_X_pow_mul_X_sub_one_add`: the
+  equivalence.
 
 ## Implementation notes
 
-For the converse, let `a₀` be a simple root of `f` modulo `I`, and let `g = f(X + a₀)` have
-coefficients `c₀, c₁, …, c_{m+2}`, so that `c₀ ∈ I` and `c₁` is a unit. Substituting
-`X = -c₀ c₁⁻¹ Z` gives `c₀ (1 - Z + ∑ₖ₌₂ cₖ (-c₁⁻¹)ᵏ c₀ᵏ⁻¹ Zᵏ)`; reversing the bracket in degree
-`m + 2` gives `X^(m+1) (X - 1) + p` with every coefficient of `p` in `I`. A root `w ∈ 1 + I` of
-the reversed polynomial is a unit, and `-c₀ c₁⁻¹ w⁻¹ ∈ I` is a root of `g`. Neither `f` nor `g`
-needs to be monic.
+For the converse, let $`a_0` be a simple root of $`f` modulo $`I`, and let $`g = f(X + a_0)` have
+coefficients $`c_0, c_1, \ldots, c_{m+2}`, so that $`c_0 \in I` and $`c_1` is a unit. Substituting
+$`X = -c_0 c_1^{-1} Z` gives
+$`c_0 \left(1 - Z + \sum_{k \ge 2} c_k (-c_1^{-1})^k c_0^{k-1} Z^k\right)`; reversing the bracket in
+degree $`m + 2` gives $`X^{m+1} (X - 1) + p` with every coefficient of $`p` in $`I`. A root
+$`w \in 1 + I` of the reversed polynomial is a unit, and $`-c_0 c_1^{-1} w^{-1} \in I` is a root of
+$`g`. Neither $`f` nor $`g` needs to be monic.
 
 ## References
 
@@ -54,7 +60,7 @@ namespace Polynomial
 
 variable {R : Type*} [CommRing R] {I : Ideal R}
 
-/-- A polynomial vanishes modulo `I` exactly when all its coefficients lie in `I`. -/
+/-- A polynomial vanishes modulo {lean}`I` exactly when all its coefficients lie in {lean}`I`. -/
 theorem map_mk_eq_zero_iff {p : R[X]} :
     p.map (Ideal.Quotient.mk I) = 0 ↔ ∀ i, p.coeff i ∈ I := by
   refine ⟨fun h i ↦ ?_, fun hp ↦ ?_⟩
@@ -68,9 +74,9 @@ namespace TauCeti
 
 variable {R : Type*} [CommRing R] {I : Ideal R}
 
-/-- **Roots near `1` over a Henselian pair.** If `(R, I)` is Henselian and every coefficient of `p`
-lies in `I`, then `Xⁿ (X - 1) + p` has a root in `1 + I`. No bound on the degree of `p` is
-needed. -/
+/-- *Roots near $`1` over a Henselian pair.* If $`(R, I)` is Henselian and every coefficient of
+{lean}`p` lies in {lean}`I`, then $`X^n (X - 1) + p` has a root in $`1 + I`. No bound on the degree
+of {lean}`p` is needed. -/
 @[stacks 09XI "(1) ⇒ (5)"]
 theorem HenselianRing.exists_isRoot_X_pow_mul_X_sub_one_add [HenselianRing R I] (n : ℕ)
     {p : R[X]} (hp : ∀ i, p.coeff i ∈ I) :
@@ -83,9 +89,9 @@ theorem HenselianRing.exists_isRoot_X_pow_mul_X_sub_one_add [HenselianRing R I] 
   · rw [← eval_map_apply, ← derivative_map]
     simp [Polynomial.map_add, hp₀]
 
-/-- **Henselian pairs from roots near `1`.** Let `I` lie in the Jacobson radical of `R`. If for
-every `n ≥ 1` and every `p` of degree at most `n` with all coefficients in `I`, the polynomial
-`Xⁿ (X - 1) + p` has a root in `1 + I`, then `(R, I)` is Henselian. -/
+/-- *Henselian pairs from roots near $`1`.* Let {lean}`I` lie in the Jacobson radical of {lean}`R`.
+If for every $`n \ge 1` and every $`p` of degree at most $`n` with all coefficients in {lean}`I`,
+the polynomial $`X^n (X - 1) + p` has a root in $`1 + I`, then $`(R, I)` is Henselian. -/
 @[stacks 09XI "(5) ⇒ (1)"]
 theorem henselianRing_of_forall_exists_isRoot_X_pow_mul_X_sub_one_add
     (hjac : I ≤ Ring.jacobson R)
@@ -141,9 +147,9 @@ theorem henselianRing_of_forall_exists_isRoot_X_pow_mul_X_sub_one_add
     · rw [add_sub_cancel_right]
       exact I.mul_mem_right _ (I.mul_mem_right _ (I.neg_mem_iff.mpr hc₀))
 
-/-- **Henselian pairs by roots near `1`.** A pair `(R, I)` is Henselian if and only if `I` lies in
-the Jacobson radical of `R` and, for every `n ≥ 1`, every polynomial
-`Xⁿ (X - 1) + aₙ Xⁿ + ⋯ + a₀` with all `aᵢ ∈ I` has a root in `1 + I`. -/
+/-- *Henselian pairs by roots near $`1`.* A pair $`(R, I)` is Henselian if and only if {lean}`I`
+lies in the Jacobson radical of {lean}`R` and, for every $`n \ge 1`, every polynomial
+$`X^n (X - 1) + a_n X^n + \cdots + a_0` with all $`a_i \in I` has a root in $`1 + I`. -/
 @[stacks 09XI "(1) ⇔ (5)"]
 theorem henselianRing_iff_forall_exists_isRoot_X_pow_mul_X_sub_one_add :
     HenselianRing R I ↔ I ≤ Ring.jacobson R ∧

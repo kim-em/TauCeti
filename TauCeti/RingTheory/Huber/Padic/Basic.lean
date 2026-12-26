@@ -10,49 +10,53 @@ public import Mathlib.Topology.Algebra.Ring.Compact
 public import TauCeti.RingTheory.AdicRing.Basic
 public import TauCeti.Topology.Algebra.Nonarchimedean.AdicTopology.Basic
 import TauCeti.Topology.Algebra.Ring.Compact
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # The p-adic integers are an adic ring, a Huber ring, and not a Tate ring
 
-`ℤ_[p]` with its norm topology is an adic ring of finite ideal type and hence a Huber ring, with
-`(ℤ_[p], (p))` as a pair of definition, and it is not a Tate ring. After the discrete case it is
-the simplest example, and it separates `TauCeti.Huber.IsHuberRing` from
-`TauCeti.Huber.IsTateRing`: the topology is adic for the proper ideal `(p)`, so no unit is
+$`\mathbb{Z}_p` with its norm topology is an adic ring of finite ideal type and hence a Huber ring,
+with $`(\mathbb{Z}_p, (p))` as a pair of definition, and it is not a Tate ring. After the discrete
+case it is the simplest example, and it separates {name}`TauCeti.Huber.IsHuberRing` from
+{name}`TauCeti.Huber.IsTateRing`: the topology is adic for the proper ideal $`(p)`, so no unit is
 topologically nilpotent.
 
 ## Main results
 
-* `TauCeti.Huber.PadicInt.coe_maximalIdeal_pow`: `(p)ⁿ` is the closed ball of radius `p⁻ⁿ`.
-  Openness is Mathlib's `IsLocalRing.isOpen_maximalIdeal_pow`.
-* `TauCeti.Huber.PadicInt.isAdic_maximalIdeal`: the norm topology of `ℤ_[p]` is the `(p)`-adic
-  topology, the case of the compact noetherian local ring `ℤ_[p]` of
-  `IsLocalRing.isAdic_maximalIdeal`; this comparison of topologies is what a pair of definition
-  requires.
-* `PadicInt.continuous_of_isAdic`: consequently a ring homomorphism out of `ℤ_[p]` is continuous
-  for every `J`-adic topology on the target with `p ∈ J`.
-* `TauCeti.Huber.PadicInt.instIsLinearTopology`: consequently `ℤ_[p]` is linearly topologized,
-  and `TauCeti.Huber.PadicInt.isTopologicallyNilpotent_iff_dvd`: its topologically nilpotent
-  elements are the multiples of `p`.
-* `TauCeti.Huber.PadicInt.isAdicRing`, `TauCeti.Huber.PadicInt.isHuberRing`, and
-  `TauCeti.Huber.PadicInt.not_isTateRing`: `ℤ_[p]` is an adic ring of finite ideal type (hence a
-  Huber ring) and not a Tate ring.
+* {forward}`TauCeti.Huber.PadicInt.coe_maximalIdeal_pow`: $`(p)^n` is the closed ball of radius
+  $`p^{-n}`. Openness is Mathlib's {name}`IsLocalRing.isOpen_maximalIdeal_pow`.
+* {forward}`TauCeti.Huber.PadicInt.isAdic_maximalIdeal`: the norm topology of $`\mathbb{Z}_p` is the
+  $`(p)`-adic topology, the case of the compact noetherian local ring $`\mathbb{Z}_p` of
+  {name}`IsLocalRing.isAdic_maximalIdeal`; this comparison of topologies is what a pair of
+  definition requires.
+* {forward}`PadicInt.continuous_of_isAdic`: consequently a ring homomorphism out of $`\mathbb{Z}_p`
+  is continuous for every $`J`-adic topology on the target with $`p \in J`.
+* {forward}`TauCeti.Huber.PadicInt.instIsLinearTopology`: consequently $`\mathbb{Z}_p` is linearly
+  topologized, and {forward}`TauCeti.Huber.PadicInt.isTopologicallyNilpotent_iff_dvd`: its
+  topologically nilpotent elements are the multiples of $`p`.
+* {forward}`TauCeti.Huber.PadicInt.isAdicRing`, {forward}`TauCeti.Huber.PadicInt.isHuberRing`, and
+  {forward}`TauCeti.Huber.PadicInt.not_isTateRing`: $`\mathbb{Z}_p` is an adic ring of finite ideal
+  type (hence a Huber ring) and not a Tate ring.
 
 ## Implementation notes
 
-The pair of definition `(ℤ_[p], (p))` is the general adic pair
-`TauCeti.Huber.PairOfDefinition.adic` of `TauCeti/RingTheory/Huber/Adic.lean`, applied to the
-maximal ideal.
+The pair of definition $`(\mathbb{Z}_p, (p))` is the general adic pair
+{name}`TauCeti.Huber.PairOfDefinition.adic` of {module}`TauCeti.RingTheory.Huber.Adic`, applied to
+the maximal ideal.
 
 ## Scope
 
-Only `ℤ_[p]` is treated here. That `ℚ_[p]` is a Tate ring is in
-`TauCeti.RingTheory.Huber.Padic.Field`, and that the Tate algebra `ℚ_p⟨T₁,…,Tₙ⟩` is a complete
-strongly noetherian Tate ring is in `TauCeti.RingTheory.Huber.Padic.TateAlgebra`.
+Only $`\mathbb{Z}_p` is treated here. That $`\mathbb{Q}_p` is a Tate ring is in
+{module -checked}`TauCeti.RingTheory.Huber.Padic.Field`, and that the Tate algebra
+$`\mathbb{Q}_p\langle T_1,\ldots,T_n\rangle` is a complete strongly noetherian Tate ring is in
+{module -checked}`TauCeti.RingTheory.Huber.Padic.TateAlgebra`.
 
 ## References
 
-* [Wedhorn, *Adic Spaces*][wedhorn_adic], §6, where Huber and Tate rings are introduced
-  (Proposition and Definition 6.1) and `ℤ_[p]` is the standard example of a Huber ring that
+* {cite "wedhorn_adic"}[Wedhorn, _Adic Spaces_], §6, where Huber and Tate rings are introduced
+  (Proposition and Definition 6.1) and $`\mathbb{Z}_p` is the standard example of a Huber ring that
   is not Tate.
 -/
 
@@ -66,8 +70,8 @@ namespace PadicInt
 
 variable {p : ℕ} [Fact p.Prime]
 
-/-- The `n`-th power of the maximal ideal of `ℤ_[p]` is the closed ball of radius `p⁻ⁿ`: this is
-what ties the norm topology to the `(p)`-adic one. -/
+/-- The {lean}`n`-th power of the maximal ideal of $`\mathbb{Z}_p` is the closed ball of radius
+$`p^{-n}`: this is what ties the norm topology to the $`(p)`-adic one. -/
 theorem coe_maximalIdeal_pow (n : ℕ) :
     ((maximalIdeal ℤ_[p] ^ n : Ideal ℤ_[p]) : Set ℤ_[p])
       = {x : ℤ_[p] | ‖x‖ ≤ (p : ℝ) ^ (-n : ℤ)} := by
@@ -76,12 +80,13 @@ theorem coe_maximalIdeal_pow (n : ℕ) :
   rw [_root_.PadicInt.maximalIdeal_eq_span_p, Ideal.span_singleton_pow,
     ← _root_.PadicInt.norm_le_pow_iff_mem_span_pow]
 
-/-- **The norm topology of `ℤ_[p]` is the `(p)`-adic topology.** -/
+/-- *The norm topology of $`\mathbb{Z}_p` is the $`(p)`-adic topology.* -/
 theorem isAdic_maximalIdeal : IsAdic (maximalIdeal ℤ_[p]) :=
   IsLocalRing.isAdic_maximalIdeal ℤ_[p]
 
-/-- **Ring homomorphisms out of `ℤ_[p]` are continuous for adic topologies containing `p`**: the
-topology of `ℤ_[p]` is the `(p)`-adic one, and `f` maps `(p)` into `J`. -/
+/-- *Ring homomorphisms out of $`\mathbb{Z}_p` are continuous for adic topologies containing
+{lean}`p`*: the topology of $`\mathbb{Z}_p` is the $`(p)`-adic one, and {lean}`f` maps $`(p)` into
+{lean}`J`. -/
 theorem _root_.PadicInt.continuous_of_isAdic {A : Type*} [CommRing A] [TopologicalSpace A]
     {J : Ideal A} (hJ : IsAdic J) (hp : (p : A) ∈ J) (f : ℤ_[p] →+* A) : Continuous f :=
   isAdic_maximalIdeal.continuous_of_map_le_radical hJ (IsNoetherian.noetherian _) <| by
@@ -89,29 +94,31 @@ theorem _root_.PadicInt.continuous_of_isAdic {A : Type*} [CommRing A] [Topologic
       Ideal.span_singleton_le_iff_mem]
     exact Ideal.le_radical hp
 
-/-- The norm topology of `ℤ_[p]` is linear: the ideals `(p ^ n)` are a neighbourhood basis of
+/-- The norm topology of $`\mathbb{Z}_p` is linear: the ideals $`(p^n)` are a neighbourhood basis of
 zero. -/
 instance instIsLinearTopology : IsLinearTopology ℤ_[p] ℤ_[p] :=
   isAdic_maximalIdeal.isLinearTopology
 
-/-- A `p`-adic integer is topologically nilpotent exactly when it is divisible by `p`. -/
+/-- A {lean}`p`-adic integer is topologically nilpotent exactly when it is divisible by {lean}`p`.
+-/
 theorem isTopologicallyNilpotent_iff_dvd {c : ℤ_[p]} :
     IsTopologicallyNilpotent c ↔ (p : ℤ_[p]) ∣ c := by
   rw [isAdic_maximalIdeal.isTopologicallyNilpotent_iff_mem_radical,
     (maximalIdeal.isMaximal ℤ_[p]).isPrime.radical, _root_.PadicInt.maximalIdeal_eq_span_p,
     Ideal.mem_span_singleton]
 
-/-- **`ℤ_[p]` is an adic ring of finite ideal type**, with `(p)` as a finitely generated ideal of
-definition. -/
+/-- *$`\mathbb{Z}_p` is an adic ring of finite ideal type*, with $`(p)` as a finitely generated
+ideal of definition. -/
 instance isAdicRing : IsAdicRing ℤ_[p] :=
   ⟨maximalIdeal ℤ_[p], IsNoetherian.noetherian _, isAdic_maximalIdeal, inferInstance⟩
 
-/-- **`ℤ_[p]` is a Huber ring**, with `(ℤ_[p], (p))` as a pair of definition: the norm topology
-is the adic topology of the principal ideal `(p)`. -/
+/-- *$`\mathbb{Z}_p` is a Huber ring*, with $`(\mathbb{Z}_p, (p))` as a pair of definition: the norm
+topology is the adic topology of the principal ideal $`(p)`. -/
 instance isHuberRing : IsHuberRing ℤ_[p] := inferInstance
 
-/-- **`ℤ_[p]` is not a Tate ring**: it admits no pseudouniformiser. Together with
-`TauCeti.Huber.PadicInt.isHuberRing` this separates `IsHuberRing` from `IsTateRing`. -/
+/-- *$`\mathbb{Z}_p` is not a Tate ring*: it admits no pseudouniformiser. Together with
+{name}`TauCeti.Huber.PadicInt.isHuberRing` this separates {name}`IsHuberRing` from
+{name}`IsTateRing`. -/
 theorem not_isTateRing : ¬ IsTateRing ℤ_[p] := fun _ ↦
   (maximalIdeal.isMaximal ℤ_[p]).ne_top (IsTateRing.eq_top_of_isAdic isAdic_maximalIdeal)
 

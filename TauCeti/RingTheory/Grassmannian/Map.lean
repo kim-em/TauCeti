@@ -13,21 +13,26 @@ public import TauCeti.LinearAlgebra.TensorProduct.Range
 
 import TauCeti.Algebra.Module.Projective.Complement
 import TauCeti.LinearAlgebra.TensorProduct.Submodule
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Images of quotient Grassmannian points under injections
 
-An injection `i : M → N` with finite projective cokernel of constant rank `d` sends a
-rank-`r` quotient kernel `S` to `i(S)`, a quotient kernel of rank `r + d`. Its image consists
-exactly of the kernels contained in `i(M)`. The construction is natural over arbitrary
+An injection $`i : M \to N` with finite projective cokernel of constant rank $`d` sends a
+rank-$`r` quotient kernel $`S` to $`i(S)`, a quotient kernel of rank $`r + d`. Its image consists
+exactly of the kernels contained in $`i(M)`. The construction is natural over arbitrary
 coefficient algebras and respects intertwined endomorphisms. The cokernel is specified by a
-point `P` of the quotient Grassmannian whose submodule is the range of `i`.
+point $`P` of the quotient Grassmannian whose submodule is the range of $`i`.
 
-The quotient sequence `0 → M/S → N/i(S) → N/i(M) → 0` splits by projectivity of its last
-term. No invariant complement, flat coefficient algebra, or reducedness assumption is used.
-The equivalence `mapEquivOfInjectiveBaseChange` identifies the image over every coefficient
-algebra with the kernels contained in `P`. The scheme-theoretic incidence description is
-proved in `TauCeti.AlgebraicGeometry.Grassmannian.Map`.
+The quotient sequence $`0 \to M/S \to N/i(S) \to N/i(M) \to 0` splits by projectivity of its last
+term. No invariant complement, flat coefficient algebra, or reducedness assumption is used. The
+equivalence
+{forward (full := Module.Grassmannian.mapEquivOfInjectiveBaseChange)}`mapEquivOfInjectiveBaseChange`
+identifies the image over every coefficient algebra with the kernels contained in $`P`. The
+scheme-theoretic incidence description is proved in
+{module -checked}`TauCeti.AlgebraicGeometry.Grassmannian.Map`.
 
 ## References
 
@@ -70,8 +75,8 @@ private theorem rankAtStalk_quotient_range (i : M →ₗ[R] N) (P : G(d, N; R))
   (congrFun (Module.rankAtStalk_eq_of_equiv
     (Submodule.quotEquivOfEq _ _ hP).symm) p).trans (P.rankAtStalk_eq p)
 
-/-- An injection with finite projective rank-`d` cokernel sends a quotient kernel of rank `r`
-to its image, of quotient rank `r + d`. -/
+/-- An injection with finite projective rank-{lean}`d` cokernel sends a quotient kernel of rank
+{lean}`r` to its image, of quotient rank $`r + d`. -/
 noncomputable def mapOfInjective (S : G(r, M; R)) (i : M →ₗ[R] N)
     (hi : Function.Injective i) (P : G(d, N; R)) (hP : P.toSubmodule = LinearMap.range i) :
     G(r + d, N; R) := by
@@ -144,7 +149,7 @@ noncomputable def mapEquivOfInjective (r : ℕ) (i : M →ₗ[R] N) (hi : Functi
     exact Submodule.map_comap_eq_self (T.property.trans hP.le)
 
 /-- Successive image kernels agree with the composite injection, after associating the
-sum of quotient ranks. The point `Q` presents the cokernel of the composite. -/
+sum of quotient ranks. The point {lean}`Q` presents the cokernel of the composite. -/
 theorem mapOfInjective_comp {L : Type*} [AddCommGroup L] [Module R L] {d' : ℕ}
     (S : G(r, M; R)) (i : M →ₗ[R] N) (hi : Function.Injective i)
     (P : G(d, N; R)) (hP : P.toSubmodule = LinearMap.range i)
@@ -351,7 +356,8 @@ theorem stableLocus_mapOfInjectiveBaseChange (S : G(r, A ⊗[R] M; A))
     simpa only [Ideal.map_eq_bot_iff_le_ker, Ideal.Quotient.mkₐ_ker] using h
 
 /-- Changing the ground ring in the injection construction agrees with the canonical tensor
-associativity identification. The point `P'` may be any presentation of the extended cokernel. -/
+associativity identification. The point {lean}`P'` may be any presentation of the extended cokernel.
+-/
 theorem baseChangeEquiv_mapOfInjectiveBaseChange {R' : Type*} [CommRing R'] [Algebra R R']
     [Algebra R' A] [IsScalarTower R R' A]
     (S : G(r, A ⊗[R'] (R' ⊗[R] M); A)) (i : M →ₗ[R] N) (hi : Function.Injective i)

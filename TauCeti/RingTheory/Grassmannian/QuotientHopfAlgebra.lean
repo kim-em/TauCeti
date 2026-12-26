@@ -10,70 +10,86 @@ public import TauCeti.Algebra.AlgebraicGroup.HopfIdeal.Points.Basic
 public import TauCeti.Algebra.HopfAlgebra.HopfIdeal.Kernel
 public import TauCeti.RingTheory.Grassmannian.EvalIdeal
 public import TauCeti.RingTheory.Grassmannian.HopfIdeal
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # The quotient Hopf algebra at a point of the Hopf-ideal locus
 
-Let `H` be a Hopf algebra over a commutative ring `R`, and let `N` be a point of the Grassmannian
-functor `G(k, A ⊗[R] H; A)` lying on the Hopf-ideal locus, that is, with
-`N.hopfIdealLocus = ⊥` (`Module.Grassmannian.hopfIdealLocus_eq_bot_iff`). This file packages the
-quotient of `A ⊗[R] H` by `N` as an `A`-Hopf algebra, finite projective of constant rank `k` over
-`A`, and proves that its formation commutes with arbitrary base change as a bialgebra. For
-commutative `H`, its spectrum is the closed subgroup scheme of the base change of `Spec H` to
-`Spec A` attached to `N`, finite locally free of rank `k`, and the base change statement says that
-pulling it back along `Spec B ⟶ Spec A` gives the subgroup scheme attached to the base change of
-`N`. These are the affine pieces of the universal subgroup over the Hopf-ideal locus.
+Let $`H` be a Hopf algebra over a commutative ring $`R`, and let $`N` be a point of the Grassmannian
+functor $`G(k, A \otimes_{R} H; A)` lying on the Hopf-ideal locus, that is, with
+{name}`Module.Grassmannian.hopfIdealLocus` of $`N` equal to $`\bot`
+({name}`Module.Grassmannian.hopfIdealLocus_eq_bot_iff`). This file packages the quotient of
+$`A \otimes_{R} H` by $`N` as an $`A`-Hopf algebra, finite projective of constant rank $`k` over
+$`A`, and proves that its formation commutes with arbitrary base change as a bialgebra. For
+commutative $`H`, its spectrum is the closed subgroup scheme of the base change of
+$`\operatorname{Spec} H` to $`\operatorname{Spec} A` attached to $`N`, finite locally free of rank
+$`k`, and the base change statement says that pulling it back along
+$`\operatorname{Spec} B \longrightarrow \operatorname{Spec} A` gives the subgroup scheme attached to
+the base change of $`N`. These are the affine pieces of the universal subgroup over the Hopf-ideal
+locus.
 
-On the Hopf-ideal locus, `N` is stable under multiplication by `A ⊗[R] H`. The resulting ideal
-`N.hopfIdeal hN`, whose underlying `A`-submodule is `N`, is a two-sided Hopf ideal, so Mathlib's
-`HopfAlgebra.Quotient` makes the quotient an `A`-Hopf algebra. As an `A`-module the quotient is
-the quotient by `N`, hence finite projective of constant rank `k`.
+On the Hopf-ideal locus, $`N` is stable under multiplication by $`A \otimes_{R} H`. The resulting
+ideal {forward}`Module.Grassmannian.hopfIdeal` applied to $`N` and $`hN`, whose underlying
+$`A`-submodule is $`N`, is a two-sided Hopf ideal, so Mathlib's quotient Hopf algebra construction
+makes the quotient an $`A`-Hopf algebra. As an $`A`-module the quotient is the quotient by $`N`,
+hence finite projective of constant rank $`k`.
 
-For an `A`-algebra `B`, the base change `map (IsScalarTower.toAlgHom R A B) N` again lies on the
-Hopf-ideal locus (`Module.Grassmannian.hopfIdealLocus_map_eq_bot`), and the map
-`b ⊗ₜ h ↦ b ⊗ₜ [1 ⊗ₜ h]` induces an isomorphism of `B`-bialgebras from the quotient of `B ⊗[R] H`
-by the base change of `N` to `B ⊗[A] ((A ⊗[R] H) ⧸ N)`
-(`Module.Grassmannian.quotHopfIdealMapBialgEquiv`). That this map is injective on the quotient is
-the description of the base change of `N` as the kernel of `Module.Grassmannian.baseChangeMkQ`
-(`Module.Grassmannian.map_toAlgHom_toSubmodule`). For commutative Hopf algebras,
-`TauCeti.CommHopfAlgCat.quotientBaseChangeIso` describes the base change of a quotient by a Hopf
-ideal inside `B ⊗[A] (A ⊗[R] H)`; here the ambient algebra is `B ⊗[R] H`, where the Grassmannian
-functor places the base change of `N`, and `H` need not be commutative.
+For an $`A`-algebra $`B`, the base change {name}`Module.Grassmannian.map` of $`N` along
+{name}`IsScalarTower.toAlgHom` for $`R`, $`A`, $`B` again lies on the Hopf-ideal locus
+({name}`Module.Grassmannian.hopfIdealLocus_map_eq_bot`), and the map
+$`b \otimes h \mapsto b \otimes [1 \otimes h]` induces an isomorphism of $`B`-bialgebras from the
+quotient of $`B \otimes_{R} H` by the base change of $`N` to
+$`B \otimes_{A} ((A \otimes_{R} H) / N)`
+({forward}`Module.Grassmannian.quotHopfIdealMapBialgEquiv`). That this map is injective on the
+quotient is the description of the base change of $`N` as the kernel of
+{name}`Module.Grassmannian.baseChangeMkQ` ({name}`Module.Grassmannian.map_toAlgHom_toSubmodule`).
+For commutative Hopf algebras,
+{name (scope := "TauCeti.Algebra.AlgebraicGroup.HopfIdeal.BaseChange")}`TauCeti.CommHopfAlgCat.quotientBaseChangeIso`
+describes the base change of a quotient by a Hopf ideal inside $`B \otimes_{A} (A \otimes_{R} H)`;
+here the ambient algebra is $`B \otimes_{R} H`, where the Grassmannian functor places the base
+change of $`N`, and $`H` need not be commutative.
 
-When `H` is commutative, the evaluation ideal `N.evalIdeal x` at an `A`-point `x` of `Spec H`
-vanishes exactly when the base change `a ⊗ h ↦ a * x h` of `x`, an `A`-point of the `A`-Hopf
-algebra `A ⊗[R] H`, kills the Hopf ideal `N.hopfIdeal hN`, that is, lies in the subgroup of points
-it cuts out (`Module.Grassmannian.evalIdeal_eq_bot_iff_mem_quotientPointsSubgroup`). So the
-`A`-points `x` of `Spec H` with `N.evalIdeal x = ⊥` contain the identity and are stable under the
-convolution product and the antipode. These are the point-level group axioms of the universal
-subgroup over the Hopf-ideal locus.
+When $`H` is commutative, the evaluation ideal $`\operatorname{evalIdeal}(N, x)` at an $`A`-point
+$`x` of $`\operatorname{Spec} H` vanishes exactly when the base change
+$`a \otimes h \mapsto a \cdot x(h)` of $`x`, an $`A`-point of the $`A`-Hopf algebra
+$`A \otimes_{R} H`, kills the Hopf ideal {forward}`Module.Grassmannian.hopfIdeal` applied to $`N`
+and $`hN`, that is, lies in the subgroup of points it cuts out
+({forward}`Module.Grassmannian.evalIdeal_eq_bot_iff_mem_quotientPointsSubgroup`). So the $`A`-points
+$`x` of $`\operatorname{Spec} H` with {name}`Module.Grassmannian.evalIdeal` of $`N` at $`x` equal to
+$`\bot` contain the identity and are stable under the convolution product and the antipode. These
+are the point-level group axioms of the universal subgroup over the Hopf-ideal locus.
 
 ## Main definitions
 
-* `Module.Grassmannian.hopfIdeal N hN`: a point `N` of the Hopf-ideal locus as a two-sided Hopf
-  ideal of `A ⊗[R] H`.
-* `Module.Grassmannian.quotHopfIdealMapBialgEquiv`: the formation of the quotient Hopf algebra
-  commutes with base change.
-* `Module.Grassmannian.hopfIdealLocusEquiv`: the points of the Hopf-ideal locus are the two-sided
-  Hopf ideals of `A ⊗[R] H` whose quotient is finite projective of constant rank `k` over `A`.
-  Its scheme-level form is `Module.Grassmannian.hopfIdealLocusEquivClosedSubgroupScheme`.
+* {forward}`Module.Grassmannian.hopfIdeal` applied to $`N` and $`hN`: a point $`N` of the Hopf-ideal
+  locus as a two-sided Hopf ideal of $`A \otimes_{R} H`.
+* {forward}`Module.Grassmannian.quotHopfIdealMapBialgEquiv`: the formation of the quotient Hopf
+  algebra commutes with base change.
+* {forward}`Module.Grassmannian.hopfIdealLocusEquiv`: the points of the Hopf-ideal locus are the
+  two-sided Hopf ideals of $`A \otimes_{R} H` whose quotient is finite projective of constant rank
+  $`k` over $`A`. Its scheme-level form is
+  {name (scope := "TauCeti.AlgebraicGeometry.Grassmannian.SubgroupScheme")}`Module.Grassmannian.hopfIdealLocusEquivClosedSubgroupScheme`.
 
 ## Main results
 
-* `Module.Grassmannian.hopfIdeal_eq`: `N.hopfIdeal hN` is the unique ideal with underlying
-  `A`-submodule `N`.
-* `Module.Grassmannian.rankAtStalk_quotient_hopfIdeal`: the quotient Hopf algebra has constant rank
-  `k` over `A`.
-* `Module.Grassmannian.evalIdeal_eq_bot_iff_mem_quotientPointsSubgroup`: for commutative `H`,
-  `N.evalIdeal x` vanishes exactly when the base change of `x` lies in the subgroup of points cut
-  out by `N.hopfIdeal hN`.
-* `Module.Grassmannian.evalIdeal_counit_eq_bot`, `Module.Grassmannian.evalIdeal_convMul_eq_bot` and
-  `Module.Grassmannian.evalIdeal_comp_antipode_eq_bot`: on the Hopf-ideal locus, the points at
-  which `N.evalIdeal` vanishes form a subgroup.
+* {forward}`Module.Grassmannian.hopfIdeal_eq`: {forward}`Module.Grassmannian.hopfIdeal` applied to
+  $`N` and $`hN` is the unique ideal with underlying $`A`-submodule $`N`.
+* {forward}`Module.Grassmannian.rankAtStalk_quotient_hopfIdeal`: the quotient Hopf algebra has
+  constant rank $`k` over $`A`.
+* {forward}`Module.Grassmannian.evalIdeal_eq_bot_iff_mem_quotientPointsSubgroup`: for commutative
+  $`H`, {name}`Module.Grassmannian.evalIdeal` of $`N` at $`x` vanishes exactly when the base change
+  of $`x` lies in the subgroup of points cut out by {forward}`Module.Grassmannian.hopfIdeal` applied
+  to $`N` and $`hN`.
+* {forward}`Module.Grassmannian.evalIdeal_counit_eq_bot`,
+  {forward}`Module.Grassmannian.evalIdeal_convMul_eq_bot` and
+  {forward}`Module.Grassmannian.evalIdeal_comp_antipode_eq_bot`: on the Hopf-ideal locus, the points
+  at which {name}`Module.Grassmannian.evalIdeal` of $`N` vanishes form a subgroup.
 
 ## References
 
-* W. C. Waterhouse, *Introduction to Affine Group Schemes* (Springer, 1979), §2.1, for closed
+* W. C. Waterhouse, _Introduction to Affine Group Schemes_ (Springer, 1979), §2.1, for closed
   subgroup schemes of affine group schemes as quotients by Hopf ideals.
 * [The Stacks Project, Tag 089R](https://stacks.math.columbia.edu/tag/089R), for the Grassmannian
   functor.
@@ -96,9 +112,10 @@ section HopfIdeal
 
 variable (N : G(k, A ⊗[R] H; A)) (hN : N.hopfIdealLocus = ⊥)
 
-/-- A point `N` of the Hopf-ideal locus, as an ideal of `A ⊗[R] H`: on the locus, `N` is stable
-under multiplication by `A ⊗[R] H`. It is a two-sided Hopf ideal, so the quotient of `A ⊗[R] H` by
-it is an `A`-Hopf algebra which is finite projective of constant rank `k` over `A`. -/
+/-- A point {lean}`N` of the Hopf-ideal locus, as an ideal of $`A \otimes_{R} H`: on the locus,
+{lean}`N` is stable under multiplication by $`A \otimes_{R} H`. It is a two-sided Hopf ideal, so the
+quotient of $`A \otimes_{R} H` by it is an {lean}`A`-Hopf algebra which is finite projective of
+constant rank {lean}`k` over {lean}`A`. -/
 noncomputable def hopfIdeal : Ideal (A ⊗[R] H) where
   __ := N.toSubmodule.toAddSubmonoid
   smul_mem' c y hy := by
@@ -106,22 +123,24 @@ noncomputable def hopfIdeal : Ideal (A ⊗[R] H) where
     rw [← hI] at hy ⊢
     exact I.mul_mem_left c hy
 
-/-- The underlying `A`-submodule of `N.hopfIdeal hN` is `N`. -/
+/-- The underlying {lean}`A`-submodule of {lean}`N.hopfIdeal hN` is {lean}`N`. -/
 @[simp]
 theorem restrictScalars_hopfIdeal : (N.hopfIdeal hN).restrictScalars A = N.toSubmodule :=
   (rfl)
 
-/-- The elements of `N.hopfIdeal hN` are the vectors of `N`. -/
+/-- The elements of {lean}`N.hopfIdeal hN` are the vectors of {lean}`N`. -/
 @[simp]
 theorem mem_hopfIdeal {x : A ⊗[R] H} : x ∈ N.hopfIdeal hN ↔ x ∈ N.toSubmodule :=
   Iff.rfl
 
-/-- `N.hopfIdeal hN` is the only ideal of `A ⊗[R] H` with underlying `A`-submodule `N`. -/
+/-- {lean}`N.hopfIdeal hN` is the only ideal of $`A \otimes_{R} H` with underlying
+{lean}`A`-submodule {lean}`N`. -/
 theorem hopfIdeal_eq {I : Ideal (A ⊗[R] H)} (hI : I.restrictScalars A = N.toSubmodule) :
     N.hopfIdeal hN = I :=
   Submodule.restrictScalars_injective A _ _ ((restrictScalars_hopfIdeal N hN).trans hI.symm)
 
-/-- On the Hopf-ideal locus, the ideal of `A ⊗[R] H` generated by `N` is `N.hopfIdeal hN`. -/
+/-- On the Hopf-ideal locus, the ideal of $`A \otimes_{R} H` generated by {lean}`N` is
+{lean}`N.hopfIdeal hN`. -/
 theorem span_toSubmodule_eq_hopfIdeal :
     Ideal.span (N.toSubmodule : Set (A ⊗[R] H)) = N.hopfIdeal hN :=
   Ideal.span_eq (N.hopfIdeal hN)
@@ -136,14 +155,14 @@ instance : (N.hopfIdeal hN).IsHopfIdeal A := by
   rw [hopfIdeal_eq N hN hI]
   exact hHopf
 
-/-- As an `A`-module, the quotient by `N.hopfIdeal hN` is the quotient by `N`. -/
+/-- As an {lean}`A`-module, the quotient by {lean}`N.hopfIdeal hN` is the quotient by {lean}`N`. -/
 noncomputable def quotientEquivQuotientHopfIdeal :
     ((A ⊗[R] H) ⧸ N.toSubmodule) ≃ₗ[A] (A ⊗[R] H) ⧸ N.hopfIdeal hN :=
   (Submodule.quotEquivOfEq _ _ (restrictScalars_hopfIdeal N hN).symm).trans
     (Submodule.Quotient.restrictScalarsEquiv A (N.hopfIdeal hN))
 
-/-- `quotientEquivQuotientHopfIdeal` sends the class of `x` modulo `N` to its class modulo
-`N.hopfIdeal hN`. -/
+/-- {name}`quotientEquivQuotientHopfIdeal` sends the class of {lean}`x` modulo {lean}`N` to its
+class modulo {lean}`N.hopfIdeal hN`. -/
 @[simp]
 theorem quotientEquivQuotientHopfIdeal_mk (x : A ⊗[R] H) :
     quotientEquivQuotientHopfIdeal N hN (Submodule.Quotient.mk x) =
@@ -156,7 +175,7 @@ instance : Module.Finite A ((A ⊗[R] H) ⧸ N.hopfIdeal hN) :=
 instance : Module.Projective A ((A ⊗[R] H) ⧸ N.hopfIdeal hN) :=
   Module.Projective.of_equiv (quotientEquivQuotientHopfIdeal N hN)
 
-/-- The quotient Hopf algebra at a point of the Hopf-ideal locus has constant rank `k`. -/
+/-- The quotient Hopf algebra at a point of the Hopf-ideal locus has constant rank {lean}`k`. -/
 theorem rankAtStalk_quotient_hopfIdeal (p : PrimeSpectrum A) :
     rankAtStalk (R := A) ((A ⊗[R] H) ⧸ N.hopfIdeal hN) p = k := by
   rw [← rankAtStalk_eq_of_equiv (quotientEquivQuotientHopfIdeal N hN)]
@@ -166,9 +185,10 @@ end HopfIdeal
 
 section HopfIdealLocusEquiv
 
-/-- The points of the Hopf-ideal locus of `G(k, A ⊗[R] H; A)` are the two-sided Hopf ideals of
-`A ⊗[R] H` whose quotient is finite projective of constant rank `k` over `A`. A point `N` goes to
-`N.hopfIdeal hN`, and a Hopf ideal `I` goes to its underlying `A`-submodule. -/
+/-- The points of the Hopf-ideal locus of {lean}`G(k, A ⊗[R] H; A)` are the two-sided Hopf ideals of
+$`A \otimes_{R} H` whose quotient is finite projective of constant rank {lean}`k` over {lean}`A`. A
+point $`N` goes to the ideal {name}`hopfIdeal` of $`N`, and a Hopf ideal $`I` goes to its
+underlying {lean}`A`-submodule. -/
 noncomputable def hopfIdealLocusEquiv :
     {N : G(k, A ⊗[R] H; A) // N.hopfIdealLocus = ⊥} ≃
       {I : TauCeti.HopfIdeal A (A ⊗[R] H) //
@@ -196,13 +216,15 @@ noncomputable def hopfIdealLocusEquiv :
     rw [TauCeti.HopfIdeal.mem_ofIsHopfIdeal, mem_hopfIdeal, Submodule.restrictScalars_mem,
       TauCeti.HopfIdeal.mem_toIdeal]
 
-/-- `hopfIdealLocusEquiv` sends a point `N` of the Hopf-ideal locus to `N.hopfIdeal hN`. -/
+/-- {name}`hopfIdealLocusEquiv` sends a point {lean}`N` of the Hopf-ideal locus to
+{lean}`N.val.hopfIdeal N.property`. -/
 @[simp]
 theorem hopfIdealLocusEquiv_apply_coe (N : {N : G(k, A ⊗[R] H; A) // N.hopfIdealLocus = ⊥}) :
     (hopfIdealLocusEquiv N).val = TauCeti.HopfIdeal.ofIsHopfIdeal A (N.val.hopfIdeal N.property) :=
   (rfl)
 
-/-- `hopfIdealLocusEquiv.symm` sends a Hopf ideal to its underlying `A`-submodule. -/
+/-- {name}`Equiv.symm` of {name}`hopfIdealLocusEquiv` sends a Hopf ideal to its underlying
+{lean}`A`-submodule. -/
 @[simp]
 theorem hopfIdealLocusEquiv_symm_apply_toSubmodule
     (I : {I : TauCeti.HopfIdeal A (A ⊗[R] H) //
@@ -219,8 +241,8 @@ variable {N : G(k, A ⊗[R] H; A)}
 
 variable (hN : N.hopfIdealLocus = ⊥) (B) [Algebra A B] [IsScalarTower R A B]
 
-/-- The algebra map `B ⊗[R] H → B ⊗[A] ((A ⊗[R] H) ⧸ N.hopfIdeal hN)` sending `b ⊗ₜ h` to
-`b ⊗ₜ [1 ⊗ₜ h]`. -/
+/-- The algebra map {lean}`B ⊗[R] H → B ⊗[A] ((A ⊗[R] H) ⧸ N.hopfIdeal hN)` sending $`b \otimes h`
+to $`b \otimes [1 \otimes h]`. -/
 private noncomputable def baseChangeAlgHom :
     B ⊗[R] H →ₐ[B] B ⊗[A] ((A ⊗[R] H) ⧸ N.hopfIdeal hN) :=
   AlgHom.liftEquiv R B H _ ((Algebra.TensorProduct.includeRight.restrictScalars R).comp
@@ -251,8 +273,8 @@ private theorem ker_baseChangeAlgHom :
   rw [RingHom.mem_ker, RingHom.coe_coe, mem_hopfIdeal, map_toAlgHom_toSubmodule, LinearMap.mem_ker,
     baseChangeAlgHom_apply, LinearEquiv.map_eq_zero_iff]
 
-/-- The quotient of `B ⊗[R] H` by the base change of `N`, as a `B`-algebra, is the base change of
-the quotient of `A ⊗[R] H` by `N`. -/
+/-- The quotient of $`B \otimes_{R} H` by the base change of {lean}`N`, as a {lean}`B`-algebra, is
+the base change of the quotient of $`A \otimes_{R} H` by {lean}`N`. -/
 private noncomputable def quotHopfIdealMapAlgEquiv :
     ((B ⊗[R] H) ⧸ (map (IsScalarTower.toAlgHom R A B) N).hopfIdeal
       (hopfIdealLocus_map_eq_bot hN _)) ≃ₐ[B] B ⊗[A] ((A ⊗[R] H) ⧸ N.hopfIdeal hN) :=
@@ -284,10 +306,11 @@ private theorem map_comp_comulAlgHom_quotHopfIdealMapAlgEquiv :
   | tmul h₁ h₂ => simp [quotHopfIdealMapAlgEquiv_mk, baseChangeAlgHom_tmul]
   | add s t hs ht => simp only [tmul_add, map_add, hs, ht]
 
-/-- **The quotient Hopf algebra commutes with base change.** For a point `N` of the Hopf-ideal
-locus and an `A`-algebra `B`, the quotient of `B ⊗[R] H` by the base change of `N` is isomorphic,
-as a `B`-bialgebra, to the base change `B ⊗[A] ((A ⊗[R] H) ⧸ N)` of the quotient Hopf algebra,
-by the map sending the class of `b ⊗ₜ h` to `b ⊗ₜ [1 ⊗ₜ h]`. -/
+/-- *The quotient Hopf algebra commutes with base change.* For a point {lean}`N` of the Hopf-ideal
+locus and an {lean}`A`-algebra {lean}`B`, the quotient of $`B \otimes_{R} H` by the base change of
+{lean}`N` is isomorphic, as a {lean}`B`-bialgebra, to the base change
+$`B \otimes_{A} ((A \otimes_{R} H) / N)` of the quotient Hopf algebra, by the map sending the class
+of $`b \otimes h` to $`b \otimes [1 \otimes h]`. -/
 noncomputable def quotHopfIdealMapBialgEquiv :
     ((B ⊗[R] H) ⧸ (map (IsScalarTower.toAlgHom R A B) N).hopfIdeal
       (hopfIdealLocus_map_eq_bot hN _)) ≃ₐc[B] B ⊗[A] ((A ⊗[R] H) ⧸ N.hopfIdeal hN) :=
@@ -298,15 +321,16 @@ private theorem quotHopfIdealMapBialgEquiv_mk (x : B ⊗[R] H) :
     quotHopfIdealMapBialgEquiv B hN (Ideal.Quotient.mk _ x) = baseChangeAlgHom B hN x :=
   (rfl)
 
-/-- `quotHopfIdealMapBialgEquiv` sends the class of `b ⊗ₜ h` to `b ⊗ₜ [1 ⊗ₜ h]`. -/
+/-- {name}`quotHopfIdealMapBialgEquiv` sends the class of $`b \otimes h` to
+$`b \otimes [1 \otimes h]`. -/
 @[simp]
 theorem quotHopfIdealMapBialgEquiv_mk_tmul (b : B) (h : H) :
     quotHopfIdealMapBialgEquiv B hN (Ideal.Quotient.mk _ (b ⊗ₜ h)) =
       b ⊗ₜ Ideal.Quotient.mk (N.hopfIdeal hN) (1 ⊗ₜ h) := by
   rw [quotHopfIdealMapBialgEquiv_mk, baseChangeAlgHom_tmul]
 
-/-- The inverse of `quotHopfIdealMapBialgEquiv` sends `b ⊗ₜ [x]` to `b` times the class of the
-image of `x` in `B ⊗[R] H`. -/
+/-- The inverse of {name}`quotHopfIdealMapBialgEquiv` sends $`b \otimes [x]` to {lean}`b` times the
+class of the image of {lean}`x` in $`B \otimes_{R} H`. -/
 @[simp]
 theorem quotHopfIdealMapBialgEquiv_symm_tmul_mk (b : B) (x : A ⊗[R] H) :
     (quotHopfIdealMapBialgEquiv B hN).symm (b ⊗ₜ Ideal.Quotient.mk (N.hopfIdeal hN) x) =
@@ -327,10 +351,10 @@ open WithConv Algebra.TensorProduct
 variable {R : Type u} [CommRing R] {H : Type v} [CommRing H] [HopfAlgebra R H] {k : ℕ}
   {A : Type w} [CommRing A] [Algebra R A] (N : G(k, A ⊗[R] H; A)) (hN : N.hopfIdealLocus = ⊥)
 
-/-- On the Hopf-ideal locus, `N.evalIdeal x` vanishes exactly when the base change
-`a ⊗ h ↦ a * x h` of the point `x` to the `A`-Hopf algebra `A ⊗[R] H`
-(`TauCeti.AlgHom.baseChangePointsMulEquiv`) lies in the subgroup of points cut out by the Hopf
-ideal `N.hopfIdeal hN`. -/
+/-- On the Hopf-ideal locus, {lean}`N.evalIdeal x` vanishes exactly when the base change
+$`a \otimes h \mapsto a \cdot x(h)` of the point {lean}`x` to the {lean}`A`-Hopf algebra
+$`A \otimes_{R} H` ({name}`TauCeti.AlgHom.baseChangePointsMulEquiv`) lies in the subgroup of points
+cut out by the Hopf ideal {lean}`N.hopfIdeal hN`. -/
 theorem evalIdeal_eq_bot_iff_mem_quotientPointsSubgroup (x : H →ₐ[R] A) :
     N.evalIdeal x = ⊥ ↔ TauCeti.AlgHom.baseChangePointsMulEquiv (K := A) (toConv x) ∈
       TauCeti.CommHopfAlgCat.quotientPointsSubgroup (CommHopfAlgCat.of A (A ⊗[R] H))
@@ -343,23 +367,23 @@ theorem evalIdeal_eq_bot_iff_mem_quotientPointsSubgroup (x : H →ₐ[R] A) :
 
 include hN
 
-/-- On the Hopf-ideal locus, `N.evalIdeal` vanishes at the identity point
-`h ↦ algebraMap R A (ε h)` of `Spec H`. -/
+/-- On the Hopf-ideal locus, {lean}`N.evalIdeal` vanishes at the identity point
+$`h \mapsto \operatorname{algebraMap}(R, A, \varepsilon(h))` of $`\operatorname{Spec} H`. -/
 theorem evalIdeal_counit_eq_bot :
     N.evalIdeal ((Algebra.ofId R A).comp (Bialgebra.counitAlgHom R H)) = ⊥ := by
   rw [evalIdeal_eq_bot_iff_mem_quotientPointsSubgroup N hN, ← AlgHom.convOne_def, map_one]
   exact Subgroup.one_mem _
 
-/-- On the Hopf-ideal locus, the points of `Spec H` at which `N.evalIdeal` vanishes are stable
-under the convolution product. -/
+/-- On the Hopf-ideal locus, the points of $`\operatorname{Spec} H` at which {lean}`N.evalIdeal`
+vanishes are stable under the convolution product. -/
 theorem evalIdeal_convMul_eq_bot {x y : H →ₐ[R] A} (hx : N.evalIdeal x = ⊥)
     (hy : N.evalIdeal y = ⊥) : N.evalIdeal (toConv x * toConv y).ofConv = ⊥ := by
   rw [evalIdeal_eq_bot_iff_mem_quotientPointsSubgroup N hN] at hx hy ⊢
   rw [toConv_ofConv, map_mul]
   exact Subgroup.mul_mem _ hx hy
 
-/-- On the Hopf-ideal locus, the points of `Spec H` at which `N.evalIdeal` vanishes are stable
-under the antipode. -/
+/-- On the Hopf-ideal locus, the points of $`\operatorname{Spec} H` at which {lean}`N.evalIdeal`
+vanishes are stable under the antipode. -/
 theorem evalIdeal_comp_antipode_eq_bot {x : H →ₐ[R] A} (hx : N.evalIdeal x = ⊥) :
     N.evalIdeal (x.comp (HopfAlgebra.antipodeAlgHom R H)) = ⊥ := by
   have h : toConv (x.comp (HopfAlgebra.antipodeAlgHom R H)) = (toConv x)⁻¹ :=
