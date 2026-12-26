@@ -7,18 +7,23 @@ module
 
 public import TauCeti.RingTheory.MvPolynomial.Symmetric.FundamentalTheorem
 public import Mathlib.RingTheory.TensorProduct.MvPolynomial
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Scalar extension of symmetric polynomials
 
-For a finite alphabet `σ` and any homomorphism of commutative rings `R → S`, the
-canonical map `S ⊗[R] R[σ]ˢʸᵐ → S[σ]ˢʸᵐ` is an algebra equivalence. On pure tensors it
-sends `s ⊗ p` to `s • map (algebraMap R S) p`. In particular symmetric-polynomial
-decoration algebras over arbitrary coefficient rings are obtained from their integral versions.
-There is no flatness assumption, and the coefficient rings may have positive characteristic.
+For a finite alphabet $`\sigma` and any homomorphism of commutative rings $`R \to S`, the canonical
+map $`S \otimes_{R} R[\sigma]^{sym} \to S[\sigma]^{sym}` is an algebra equivalence. On pure tensors
+it sends $`s \otimes p` to
+{lean}`fun {σ R S : Type} [CommRing R] [CommRing S] [Algebra R S] (s : S) (p : MvPolynomial σ R) => s • MvPolynomial.map (algebraMap R S) p`.
+In particular symmetric-polynomial decoration algebras over arbitrary coefficient rings are obtained
+from their integral versions. There is no flatness assumption, and the coefficient rings may have
+positive characteristic.
 
-The construction uses Mathlib's `MvPolynomial.esymmAlgEquiv` and
-`MvPolynomial.algebraTensorAlgEquiv`: elementary-symmetric coordinates commute with scalar
+The construction uses Mathlib's {name}`MvPolynomial.esymmAlgEquiv` and
+{name}`MvPolynomial.algebraTensorAlgEquiv`: elementary-symmetric coordinates commute with scalar
 extension. The comparison with the full polynomial algebra shows that this equivalence is
 the usual coefficient extension, independently of those coordinates. We also give its
 naturality under coefficient-algebra homomorphisms. The pure-tensor formula applies in
@@ -36,7 +41,7 @@ open MvPolynomial TensorProduct
 variable (σ R S : Type*) [Fintype σ] [CommRing R] [CommRing S] [Algebra R S]
 
 /-- Symmetric polynomials in a finite alphabet commute with arbitrary extension of scalars.
-The forward map is characterized by `symmetricBaseChangeEquiv_tmul`. -/
+The forward map is characterized by {forward}`symmetricBaseChangeEquiv_tmul`. -/
 def symmetricBaseChangeEquiv :
     S ⊗[R] symmetricSubalgebra σ R ≃ₐ[S] symmetricSubalgebra σ S :=
   (Algebra.TensorProduct.congr (AlgEquiv.refl : S ≃ₐ[S] S)

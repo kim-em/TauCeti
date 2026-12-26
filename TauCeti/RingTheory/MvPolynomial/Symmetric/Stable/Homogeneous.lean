@@ -8,6 +8,8 @@ module
 public import TauCeti.Algebra.DirectSum.Internal
 public import TauCeti.RingTheory.MvPolynomial.Symmetric.Stable.Algebra
 
+set_option doc.verso true
+
 /-!
 # Homogeneous symmetric functions and their specializations
 
@@ -38,8 +40,8 @@ namespace TauCeti.SymmetricFunction
 
 variable {R : Type*} [CommSemiring R] {n : ℕ}
 
-/-- **Homogeneity is detected in finite alphabets**: a symmetric function has degree `n` exactly
-when all its specializations to finitely many variables are homogeneous of degree `n`. -/
+/-- *Homogeneity is detected in finite alphabets*: a symmetric function has degree {lean}`n` exactly
+when all its specializations to finitely many variables are homogeneous of degree {lean}`n`. -/
 theorem mem_summand_iff_forall_isHomogeneous_specialization {x : SymmetricFunction R} :
     x ∈ DirectSum.summand R (fun k => stableSymmetricSubmodule R k) n ↔
       ∀ d, (specialization R d x).IsHomogeneous n := by

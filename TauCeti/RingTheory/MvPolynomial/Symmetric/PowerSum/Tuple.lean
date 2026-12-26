@@ -13,27 +13,35 @@ public import Mathlib.Order.Fin.Basic
 public import Mathlib.Order.Monotone.Defs
 import Mathlib.Data.List.Sort
 import TauCeti.RingTheory.Polynomial.PrescribedPowerSums
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # The power-sum map on tuples
 
-The *power-sum map* `TauCeti.powerSum M` sends a tuple `x : Fin M → R` to its first `M` power
-sums, `(∑ i, x i, ∑ i, x i ^ 2, …, ∑ i, x i ^ M)`, the values at `x` of the power-sum symmetric
-polynomials `MvPolynomial.psum` of degrees `1, …, M`. It is invariant under permuting the
-coordinates of `x`, and in characteristic zero it separates the orbits: two tuples have the same
-power sums exactly when they have the same multiset of coordinates, by Newton's identities
-(`Multiset.eq_of_sum_map_pow_eq`).
+The _power-sum map_ {name (full := TauCeti.powerSum)}`TauCeti.powerSum` $`M` sends a tuple
+{forward_lean}`fun (x : Fin M → R) => x` to its first $`M` power sums,
+$`(\sum_i x_i, \sum_i x_i^2, \ldots, \sum_i x_i^M)`, the values at $`x` of the power-sum symmetric
+polynomials {name}`MvPolynomial.psum` of degrees $`1, \ldots, M`. It is invariant under permuting
+the coordinates of $`x`, and in characteristic zero it separates the orbits: two tuples have the
+same power sums exactly when they have the same multiset of coordinates, by Newton's identities
+({name}`Multiset.eq_of_sum_map_pow_eq`).
 
 ## Main definitions
 
-* `TauCeti.powerSum M x`: the power sums `∑ i, x i ^ (q + 1)` of `x : Fin M → R`, `q : Fin M`.
+* {name (full := TauCeti.powerSum)}`TauCeti.powerSum` $`M` $`x`: the power sums
+  $`\sum_i x_i^{q + 1}` of {forward_lean}`fun (x : Fin M → R) => x`,
+  {forward_lean}`fun (q : Fin M) => q`.
 
 ## Main results
 
-* `TauCeti.powerSum_comp_perm`: the power sums are invariant under permuting the coordinates.
-* `TauCeti.powerSum_eq_powerSum_iff`: over a domain of characteristic zero, two tuples have the
-  same power sums if and only if they have the same multiset of coordinates.
-* `TauCeti.injOn_powerSum_monotone`: hence the power-sum map is injective on nondecreasing tuples.
+* {forward}`TauCeti.powerSum_comp_perm`: the power sums are invariant under permuting the
+  coordinates.
+* {forward}`TauCeti.powerSum_eq_powerSum_iff`: over a domain of characteristic zero, two tuples have
+  the same power sums if and only if they have the same multiset of coordinates.
+* {forward}`TauCeti.injOn_powerSum_monotone`: hence the power-sum map is injective on nondecreasing
+  tuples.
 -/
 
 public section
@@ -44,8 +52,9 @@ section CommSemiring
 
 variable {R : Type*} [CommSemiring R] {M : ℕ}
 
-/-- The **power-sum map** on `M`-tuples: coordinate `q : Fin M` of `powerSum M x` is the power sum
-`∑ i, x i ^ (q + 1)`, so `powerSum M x = (∑ i, x i, ∑ i, x i ^ 2, …, ∑ i, x i ^ M)`. -/
+/-- The *power-sum map* on {lean}`M`-tuples: coordinate {forward_lean}`fun (q : Fin M) => q` of
+{lean}`powerSum M x` is the power sum $`\sum_i x_i^{q + 1}`, so
+$`\operatorname{powerSum}(M, x) = (\sum_i x_i, \sum_i x_i^2, \ldots, \sum_i x_i^M)`. -/
 def powerSum (M : ℕ) (x : Fin M → R) : Fin M → R :=
   fun q => ∑ i, x i ^ ((q : ℕ) + 1)
 
@@ -71,8 +80,8 @@ section Domain
 
 variable {K : Type*} [CommRing K] [IsDomain K] [CharZero K] {M : ℕ}
 
-/-- Over a domain of characteristic zero, two `M`-tuples have the same power sums if and only if
-they have the same multiset of coordinates. -/
+/-- Over a domain of characteristic zero, two {lean}`M`-tuples have the same power sums if and only
+if they have the same multiset of coordinates. -/
 theorem powerSum_eq_powerSum_iff {x y : Fin M → K} :
     powerSum M x = powerSum M y ↔ Finset.univ.val.map x = Finset.univ.val.map y := by
   refine ⟨fun h => Multiset.eq_of_sum_map_pow_eq (by simp) fun k hk hkM => ?_,

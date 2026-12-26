@@ -12,25 +12,31 @@ import Mathlib.Algebra.MvPolynomial.Equiv
 import Mathlib.Algebra.Polynomial.Monic
 import TauCeti.Algebra.MvPolynomial.Coeff
 import TauCeti.Logic.Function.Update
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # The difference of two variables is prime
 
-The polynomials divisible by `X i - X j` in `MvPolynomial σ R` are exactly those that vanish on
-the diagonal `X i = X j`, that is, those killed by renaming the variable `i` to `j`
-(`MvPolynomial.X_sub_X_dvd_iff`). Over a domain that renaming lands in a domain, so for `i ≠ j`
-the difference `X i - X j` is prime (`MvPolynomial.prime_X_sub_X`). These differences are the
-prime factors of the Vandermonde product, and so of the discriminant of the generic polynomial
-written in its roots. Over any commutative ring, differences of distinct variables are regular.
+The polynomials divisible by $`X_i - X_j` in {name}`MvPolynomial` $`\sigma` $`R` are exactly
+those that vanish on the diagonal $`X_i = X_j`, that is, those killed by renaming the variable
+$`i` to $`j` ({forward}`MvPolynomial.X_sub_X_dvd_iff`). Over a domain that renaming lands in a
+domain, so for $`i \ne j` the difference $`X_i - X_j` is prime
+({forward}`MvPolynomial.prime_X_sub_X`). These
+differences are the prime factors of the Vandermonde product, and so of the discriminant of the
+generic polynomial written in its roots. Over any commutative ring, differences of distinct
+variables are regular.
 
 ## Main results
 
-* `MvPolynomial.X_sub_X_dvd_iff`: `X i - X j ∣ p` iff `rename (Function.update id i j) p = 0`.
-* `MvPolynomial.X_sub_X_dvd_of_rename_swap`: if `2` is regular in `R`, `X i - X j` divides every
-  polynomial that changes sign when `i` and `j` are exchanged.
-* `TauCeti.isRegular_X_sub_X`: the difference of distinct variables is regular.
-* `MvPolynomial.prime_X_sub_X`: over a domain, `X i - X j` is prime for `i ≠ j`.
-* `MvPolynomial.prod_X_sub_X_dvd_of_forall_dvd`: such differences with distinct unordered
+* {forward}`MvPolynomial.X_sub_X_dvd_iff`: $`X_i - X_j \mid p` iff renaming $`i` to $`j`
+  ({name}`MvPolynomial.rename` along {name}`Function.update`) sends $`p` to zero.
+* {forward}`MvPolynomial.X_sub_X_dvd_of_rename_swap`: if $`2` is regular in $`R`, $`X_i - X_j`
+  divides every polynomial that changes sign when $`i` and $`j` are exchanged.
+* {forward}`TauCeti.isRegular_X_sub_X`: the difference of distinct variables is regular.
+* {forward}`MvPolynomial.prime_X_sub_X`: over a domain, $`X_i - X_j` is prime for $`i \ne j`.
+* {forward}`MvPolynomial.prod_X_sub_X_dvd_of_forall_dvd`: such differences with distinct unordered
   endpoint pairs divide a polynomial jointly if they divide it individually.
 -/
 
@@ -40,8 +46,9 @@ namespace MvPolynomial
 
 variable {σ R : Type*} [CommRing R] [DecidableEq σ]
 
-/-- The polynomial `p` is divisible by `X i - X j` exactly when substituting `X j` for `X i` in
-`p` gives zero. -/
+/-- The polynomial {lean}`p` is divisible by {lean}`(X i - X j : MvPolynomial σ R)` exactly when
+substituting {lean}`(X j : MvPolynomial σ R)` for {lean}`(X i : MvPolynomial σ R)` in {lean}`p`
+gives zero. -/
 theorem X_sub_X_dvd_iff {i j : σ} {p : MvPolynomial σ R} :
     X i - X j ∣ p ↔ rename (Function.update id i j) p = 0 := by
   constructor
@@ -60,8 +67,8 @@ theorem X_sub_X_dvd_iff {i j : σ} {p : MvPolynomial σ R} :
       · simp [Function.update_of_ne hk]
     simpa [h] using (congr($hcomp p)).symm
 
-/-- If `2` is regular in `R`, a polynomial that changes sign when the variables `i` and `j` are
-exchanged is divisible by `X i - X j`. -/
+/-- If $`2` is regular in {lean}`R`, a polynomial that changes sign when the variables {lean}`i` and
+{lean}`j` are exchanged is divisible by {lean}`(X i - X j : MvPolynomial σ R)`. -/
 theorem X_sub_X_dvd_of_rename_swap (p : MvPolynomial σ R) (h2 : IsLeftRegular (2 : R)) {i j : σ}
     (hp : rename (Equiv.swap i j) p = -p) : X i - X j ∣ p := by
   refine X_sub_X_dvd_iff.2 ?_
@@ -77,7 +84,8 @@ theorem X_sub_X_dvd_of_rename_swap (p : MvPolynomial σ R) (h2 : IsLeftRegular (
     (fun _ ha ↦ h2 (by simpa using ha)) (add_eq_zero_iff_eq_neg.2 hneg)
 
 omit [DecidableEq σ] in
-/-- Over a domain, the difference `X i - X j` of two distinct variables is prime. -/
+/-- Over a domain, the difference {lean}`(X i - X j : MvPolynomial σ R)` of two distinct variables
+is prime. -/
 theorem prime_X_sub_X [IsDomain R] {i j : σ} (h : i ≠ j) :
     Prime (X i - X j : MvPolynomial σ R) := by
   classical

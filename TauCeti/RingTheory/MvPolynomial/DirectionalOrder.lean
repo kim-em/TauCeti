@@ -10,12 +10,14 @@ public import Mathlib.Algebra.Polynomial.Degree.TrailingDegree
 public import TauCeti.RingTheory.MvPolynomial.LineRestriction
 public import Mathlib.Algebra.MvPolynomial.Funext
 
+set_option doc.verso true
+
 /-!
 # Detecting ambient order along affine lines
 
 For a polynomial of finite ambient order at a point over an infinite domain, there is a
-direction along which its restriction has exactly that order. The coefficient of degree `m`
-on a line is the value of the degree-`m` homogeneous Taylor component at the direction.
+direction along which its restriction has exactly that order. The coefficient of degree $`m`
+on a line is the value of the degree-$`m` homogeneous Taylor component at the direction.
 Thus the good directions are detected by a nonzero polynomial, rather than assumed to exist.
 For finitely many polynomial–point pairs, one direction detects all their orders:
 the product of their first nonzero homogeneous Taylor components remains nonzero.
@@ -25,8 +27,8 @@ families of constant ambient order, and hence for analytic preparation of discri
 
 ## References
 
-* S. McCallum, *An improved projection operation for cylindrical algebraic decomposition*,
-  in *Quantifier Elimination and Cylindrical Algebraic Decomposition*, Springer (1998),
+* S. McCallum, _An improved projection operation for cylindrical algebraic decomposition_,
+  in _Quantifier Elimination and Cylindrical Algebraic Decomposition_, Springer (1998),
   Sections 2–3.
 -/
 
@@ -148,8 +150,8 @@ theorem exists_forall_trailingDegree_aeval_C_add_C_mul_X_eq {ι : Type*}
   exact ((p i).trailingDegree_aeval_C_add_C_mul_X_eq_iff (a i) v (hm i hpi)).2
     (by simpa only [H, ite_eq_right hpi] using hv' i hi)
 
-/-- A polynomial of ambient order `m` admits a line restriction that is nonzero and has
-order exactly `m` at the line parameter zero. -/
+/-- A polynomial of ambient order {lean}`m` admits a line restriction that is nonzero and has
+order exactly {lean}`m` at the line parameter zero. -/
 theorem exists_natTrailingDegree_aeval_C_add_C_mul_X_eq (p : MvPolynomial σ R)
     (a : σ → R) {m : ℕ} (hm : p.orderAt a = m) :
     ∃ v : σ → R,

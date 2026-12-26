@@ -9,22 +9,29 @@ public import Mathlib.RingTheory.MvPolynomial.Homogeneous
 public import Mathlib.RingTheory.MvPowerSeries.Substitution
 public import TauCeti.RingTheory.MvPolynomial.JetPairing.Basic
 
+set_option doc.verso true
+
 /-!
 # Rescaling a homogeneous jet
 
-A jet of degree `n` acquires the factor `a ^ n` when every variable of its series is
-rescaled by `a`. This includes `a = 0` and the constant jet.
+A jet of degree $`n` acquires the factor $`a^n` when every variable of its series is
+rescaled by $`a`. This includes $`a = 0` and the constant jet.
 
-This identity is `New.jet_rescale` in `grh/src/New/Derivatives/Vacuum/Scale.lean` of
-[grh-lean](https://github.com/lsernau/grh-lean) at revision `72fead1`.
+This identity is the source's lemma on jet rescaling in
+[grh/src/New/Derivatives/Vacuum/Scale.lean][Scale] of
+[grh-lean](https://github.com/lsernau/grh-lean) at revision [72fead1][grhlean-72fead1].
+
+[Scale]: https://github.com/lsernau/grh-lean/blob/72fead102f663d5c7a407964a13dc0cf9d977207/grh/src/New/Derivatives/Vacuum/Scale.lean
+[grhlean-72fead1]: https://github.com/lsernau/grh-lean/tree/72fead102f663d5c7a407964a13dc0cf9d977207
 -/
 
 public section
 
 namespace MvPolynomial
 
-/-- A homogeneous differential operator of degree `n` reads only degree `n` coefficients.
-Rescaling every variable of the series by `a` therefore rescales its jet by `a ^ n`. -/
+/-- A homogeneous differential operator of degree {lean}`n` reads only degree {lean}`n`
+coefficients. Rescaling every variable of the series by {lean}`a` therefore rescales its jet by
+$`a^n`. -/
 theorem IsHomogeneous.jetPairing_rescale {σ R : Type*} [CommSemiring R]
     {P : MvPolynomial σ R} {n : ℕ} (hP : P.IsHomogeneous n) (a : R) (F : MvPowerSeries σ R) :
     jetPairing P (F.rescale fun _ ↦ a) = a ^ n * jetPairing P F := by

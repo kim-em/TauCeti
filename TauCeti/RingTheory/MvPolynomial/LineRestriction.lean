@@ -9,6 +9,9 @@ public import TauCeti.Algebra.MvPolynomial.PDeriv
 public import TauCeti.RingTheory.MvPolynomial.Evaluation.Curve
 import Mathlib.Algebra.MvPolynomial.Funext
 import TauCeti.RingTheory.MvPolynomial.Homogeneous.Basic
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Top coefficients of affine line restrictions
@@ -19,32 +22,33 @@ the direction, independently of the starting point. The coefficient homomorphism
 values in another commutative semiring, so the starting point can itself consist of polynomial
 variables. This gives constant leading coefficients for generic shears.
 
-For a polynomial homogeneous of degree `m`, the restriction to the line through `x` in the
-direction `a` has degree at most `m`, with coefficient `p(a)` in degree `m`; so it has degree
-exactly `m` and leading coefficient `p(a)` when `p(a) ≠ 0`. Its derivative is the restriction of
-the directional derivative `D_a p = ∑ᵢ aᵢ ∂p/∂Xᵢ`. Over a ring, substituting `-X` into the
-restriction gives the restriction in the direction `-a`
-(`MvPolynomial.aeval_C_add_C_mul_X_comp_neg_X`). Mapping the coefficients of the restriction along
-a ring homomorphism gives the restriction of the mapped polynomial to the mapped line
-(`MvPolynomial.map_aeval_C_add_C_mul_X`).
-The derivation form `derivative_aeval_C_add_C_mul_X_eq_aeval_of_derivation` also allows
-algebra-valued base points and an arbitrary variable type.
+For a polynomial homogeneous of degree $`m`, the restriction to the line through $`x` in the
+direction $`a` has degree at most $`m`, with coefficient $`p(a)` in degree $`m`; so it has degree
+exactly $`m` and leading coefficient $`p(a)` when $`p(a) \ne 0`. Its derivative is the restriction
+of the directional derivative $`D_a p = \sum_i a_i \, \partial p / \partial X_i`. Over a ring,
+substituting $`-X` into the restriction gives the restriction in the direction $`-a`
+({forward}`MvPolynomial.aeval_C_add_C_mul_X_comp_neg_X`). Mapping the coefficients of the
+restriction along a ring homomorphism gives the restriction of the mapped polynomial to the mapped
+line ({forward}`MvPolynomial.map_aeval_C_add_C_mul_X`). The derivation form
+{forward (full := MvPolynomial.derivative_aeval_C_add_C_mul_X_eq_aeval_of_derivation)}`derivative_aeval_C_add_C_mul_X_eq_aeval_of_derivation`
+also allows algebra-valued base points and an arbitrary variable type.
 
-Over a domain, a polynomial that vanishes at more points of a line than its total degree
-restricts to zero on the line (`MvPolynomial.aeval_C_add_C_mul_X_eq_zero_of_eval_eq_zero`), so it
-vanishes on the whole line (`MvPolynomial.eval_eq_zero_of_eval_eq_zero_on_line`). This is the step
-the polynomial method takes on every line, for example in Dvir's bound for Kakeya sets. Over an
-infinite domain the restriction is zero exactly when the polynomial vanishes on the whole line
-(`MvPolynomial.aeval_C_add_C_mul_X_eq_zero_iff`).
+Over a domain, a polynomial that vanishes at more points of a line than its total degree restricts
+to zero on the line ({forward}`MvPolynomial.aeval_C_add_C_mul_X_eq_zero_of_eval_eq_zero`), so it
+vanishes on the whole line ({forward}`MvPolynomial.eval_eq_zero_of_eval_eq_zero_on_line`). This is
+the step the polynomial method takes on every line, for example in Dvir's bound for Kakeya sets.
+Over an infinite domain the restriction is zero exactly when the polynomial vanishes on the whole
+line ({forward}`MvPolynomial.aeval_C_add_C_mul_X_eq_zero_iff`).
 
-Restricting to lines through the origin also detects homogeneity and bounds the total degree.
-Over an infinite domain, `MvPolynomial.isHomogeneous_iff_forall_eval_smul` says that `p` is
-homogeneous of degree `n` exactly when `eval (a • x) p = a ^ n • eval x p` for all `a` and `x`.
-Over any domain, the scalars `a` may be restricted to an infinite subset
-(`MvPolynomial.isHomogeneous_of_forall_eval_smul`), for instance to the integers in
-characteristic zero. Over an infinite domain, if the restriction of `p` to every line through the
-origin has degree at most `d`, then `p` has total degree at most `d`
-(`MvPolynomial.totalDegree_le_of_forall_natDegree_aeval_C_mul_X_le`).
+Restricting to lines through the origin also detects homogeneity and bounds the total degree. Over
+an infinite domain, {forward}`MvPolynomial.isHomogeneous_iff_forall_eval_smul` says that $`p` is
+homogeneous of degree $`n` exactly when
+$`\operatorname{eval}(a \cdot x, p) = a^n \cdot \operatorname{eval}(x, p)` for all $`a` and $`x`.
+Over any domain, the scalars $`a` may be restricted to an infinite subset
+({forward}`MvPolynomial.isHomogeneous_of_forall_eval_smul`), for instance to the integers in
+characteristic zero. Over an infinite domain, if the restriction of $`p` to every line through the
+origin has degree at most $`d`, then $`p` has total degree at most $`d`
+({forward}`MvPolynomial.totalDegree_le_of_forall_natDegree_aeval_C_mul_X_le`).
 -/
 
 public section
@@ -136,16 +140,17 @@ theorem coeff_eval₂_C_add_C_mul_X_of_totalDegree_le (p : MvPolynomial σ R)
   funext i
   simp
 
-/-- The restriction of a polynomial homogeneous of degree `m` to an affine line has degree at
-most `m`. -/
+/-- The restriction of a polynomial homogeneous of degree {lean}`m` to an affine line has degree at
+most {lean}`m`. -/
 theorem natDegree_aeval_C_add_C_mul_X_le_of_isHomogeneous {p : MvPolynomial σ R} {m : ℕ}
     (hp : p.IsHomogeneous m) (x a : σ → R) :
     (aeval (fun i ↦ Polynomial.C (x i) + Polynomial.C (a i) * Polynomial.X) p).natDegree ≤ m := by
   simpa [aeval_def, Polynomial.algebraMap_eq] using
     (p.natDegree_eval₂_C_add_C_mul_X_le (RingHom.id R) x a).trans hp.totalDegree_le
 
-/-- The coefficient of degree `m` of the restriction of a polynomial homogeneous of degree `m` to
-the affine line through `x` in the direction `a` is `p(a)`, whatever the starting point. -/
+/-- The coefficient of degree {lean}`m` of the restriction of a polynomial homogeneous of degree
+{lean}`m` to the affine line through {lean}`x` in the direction {lean}`a` is $`p(a)`, whatever the
+starting point. -/
 theorem coeff_aeval_C_add_C_mul_X_of_isHomogeneous {p : MvPolynomial σ R} {m : ℕ}
     (hp : p.IsHomogeneous m) (x a : σ → R) :
     (aeval (fun i ↦ Polynomial.C (x i) + Polynomial.C (a i) * Polynomial.X) p).coeff m =
@@ -153,8 +158,8 @@ theorem coeff_aeval_C_add_C_mul_X_of_isHomogeneous {p : MvPolynomial σ R} {m : 
   simpa [aeval_def, Polynomial.algebraMap_eq, homogeneousComponent_eq_self hp] using
     p.coeff_eval₂_C_add_C_mul_X_of_totalDegree_le (RingHom.id R) x a hp.totalDegree_le
 
-/-- The restriction of a polynomial homogeneous of degree `m` to an affine line in a direction `a`
-with `p(a) ≠ 0` has degree exactly `m`. -/
+/-- The restriction of a polynomial homogeneous of degree {lean}`m` to an affine line in a direction
+{lean}`a` with $`p(a) \ne 0` has degree exactly {lean}`m`. -/
 theorem natDegree_aeval_C_add_C_mul_X_of_isHomogeneous {p : MvPolynomial σ R} {m : ℕ}
     (hp : p.IsHomogeneous m) (x : σ → R) {a : σ → R} (ha : eval a p ≠ 0) :
     (aeval (fun i ↦ Polynomial.C (x i) + Polynomial.C (a i) * Polynomial.X) p).natDegree = m :=
@@ -162,8 +167,8 @@ theorem natDegree_aeval_C_add_C_mul_X_of_isHomogeneous {p : MvPolynomial σ R} {
     (natDegree_aeval_C_add_C_mul_X_le_of_isHomogeneous hp x a)
     (by rwa [coeff_aeval_C_add_C_mul_X_of_isHomogeneous hp])
 
-/-- The restriction of a polynomial homogeneous of degree `m` to an affine line in a direction `a`
-with `p(a) ≠ 0` has leading coefficient `p(a)`. -/
+/-- The restriction of a polynomial homogeneous of degree {lean}`m` to an affine line in a direction
+{lean}`a` with $`p(a) \ne 0` has leading coefficient $`p(a)`. -/
 theorem leadingCoeff_aeval_C_add_C_mul_X_of_isHomogeneous {p : MvPolynomial σ R} {m : ℕ}
     (hp : p.IsHomogeneous m) (x : σ → R) {a : σ → R} (ha : eval a p ≠ 0) :
     (aeval (fun i ↦ Polynomial.C (x i) + Polynomial.C (a i) * Polynomial.X) p).leadingCoeff =
@@ -171,17 +176,17 @@ theorem leadingCoeff_aeval_C_add_C_mul_X_of_isHomogeneous {p : MvPolynomial σ R
   rw [Polynomial.leadingCoeff, natDegree_aeval_C_add_C_mul_X_of_isHomogeneous hp x ha,
     coeff_aeval_C_add_C_mul_X_of_isHomogeneous hp]
 
-/-- The restriction of a polynomial homogeneous of degree `m` to an affine line in a direction `a`
-with `p(a) ≠ 0` is nonzero. -/
+/-- The restriction of a polynomial homogeneous of degree {lean}`m` to an affine line in a direction
+{lean}`a` with $`p(a) \ne 0` is nonzero. -/
 theorem aeval_C_add_C_mul_X_ne_zero_of_isHomogeneous {p : MvPolynomial σ R} {m : ℕ}
     (hp : p.IsHomogeneous m) (x : σ → R) {a : σ → R} (ha : eval a p ≠ 0) :
     aeval (fun i ↦ Polynomial.C (x i) + Polynomial.C (a i) * Polynomial.X) p ≠ 0 :=
   Polynomial.leadingCoeff_ne_zero.1 <| by
     rwa [leadingCoeff_aeval_C_add_C_mul_X_of_isHomogeneous hp x ha]
 
-/-- Mapping the coefficients of the restriction of `p` to the affine line through `x` in the
-direction `a` along `f`, and evaluating at `z`, is evaluating the mapped polynomial at the mapped
-point `f ∘ x + z • f ∘ a`. -/
+/-- Mapping the coefficients of the restriction of {lean}`p` to the affine line through {lean}`x` in
+the direction {lean}`a` along {lean}`f`, and evaluating at {lean}`z`, is evaluating the mapped
+polynomial at the mapped point $`f \circ x + z \cdot f \circ a`. -/
 theorem eval_map_aeval_C_add_C_mul_X (f : R →+* S) (p : MvPolynomial σ R) (x a : σ → R) (z : S) :
     Polynomial.eval z (Polynomial.map f
         (aeval (fun i ↦ Polynomial.C (x i) + Polynomial.C (a i) * Polynomial.X) p)) =
@@ -196,18 +201,19 @@ theorem eval_map_aeval_C_add_C_mul_X (f : R →+* S) (p : MvPolynomial σ R) (x 
       smul_eq_mul]
     ring
 
-/-- Mapping the coefficients of the restriction of `p` to the affine line through `x` in the
-direction `a` along `f` gives the restriction of the mapped polynomial to the line through `f ∘ x`
-in the direction `f ∘ a`. -/
+/-- Mapping the coefficients of the restriction of {lean}`p` to the affine line through {lean}`x` in
+the direction {lean}`a` along {lean}`f` gives the restriction of the mapped polynomial to the line
+through $`f \circ x` in the direction $`f \circ a`. -/
 theorem map_aeval_C_add_C_mul_X (f : R →+* S) (p : MvPolynomial σ R) (x a : σ → R) :
     Polynomial.map f (aeval (fun i ↦ Polynomial.C (x i) + Polynomial.C (a i) * Polynomial.X) p) =
       aeval (fun i ↦ Polynomial.C (f (x i)) + Polynomial.C (f (a i)) * Polynomial.X)
         (map f p) := by
   induction p using MvPolynomial.induction_on <;> simp_all
 
-/-- Let `L` be a derivation sending each variable `X i` to the constant `v i`.
-Along an affine line with base point in an `R`-algebra and direction `v`, the derivative of
-the restriction of `p` is the restriction of `L p`. No finiteness of the variable type is needed. -/
+/-- Let {lean}`L` be a derivation sending each variable $`X_i` to the constant $`v_i`. Along an
+affine line with base point in an {lean}`R`-algebra and direction {lean}`v`, the derivative of the
+restriction of {lean}`p` is the restriction of {lean}`L p`. No finiteness of the variable type is
+needed. -/
 theorem derivative_aeval_C_add_C_mul_X_eq_aeval_of_derivation
     {A : Type*} [CommSemiring A] [Algebra R A]
     (z : σ → A) (v : σ → R)
@@ -225,8 +231,9 @@ theorem derivative_aeval_C_add_C_mul_X_eq_aeval_of_derivation
     simp [Polynomial.algebraMap_apply]
     ring
 
-/-- The derivative of the restriction of `p` to the affine line through `x` in the direction `a`
-is the restriction of the directional derivative `D_a p = ∑ᵢ aᵢ ∂p/∂Xᵢ` to the same line. -/
+/-- The derivative of the restriction of {lean}`p` to the affine line through {lean}`x` in the
+direction {lean}`a` is the restriction of the directional derivative
+$`D_a p = \sum_i a_i \, \partial p / \partial X_i` to the same line. -/
 theorem derivative_aeval_C_add_C_mul_X [Fintype σ] (p : MvPolynomial σ R) (x a : σ → R) :
     Polynomial.derivative
         (aeval (fun i ↦ Polynomial.C (x i) + Polynomial.C (a i) * Polynomial.X) p) =
@@ -237,8 +244,9 @@ theorem derivative_aeval_C_add_C_mul_X [Fintype σ] (p : MvPolynomial σ R) (x a
   simp [Polynomial.smul_eq_C_mul]
   ring
 
-/-- Reversing the parameter of the restriction of `p` to the affine line through `x` in the
-direction `a`, `t ↦ -t`, gives its restriction to the same line in the direction `-a`. -/
+/-- Reversing the parameter of the restriction of {lean}`p` to the affine line through {lean}`x` in
+the direction {lean}`a`, $`t \mapsto -t`, gives its restriction to the same line in the direction
+$`-a`. -/
 theorem aeval_C_add_C_mul_X_comp_neg_X {A : Type*} [CommRing A] (p : MvPolynomial σ A)
     (x a : σ → A) :
     (aeval (fun i ↦ Polynomial.C (x i) + Polynomial.C (a i) * Polynomial.X) p).comp
@@ -253,8 +261,8 @@ section IsDomain
 
 variable {A : Type*} [CommRing A] [IsDomain A]
 
-/-- A polynomial over a domain that vanishes at the points `z + t • y` of an affine line for more
-parameters `t` than its total degree restricts to zero on that line. -/
+/-- A polynomial over a domain that vanishes at the points $`z + t \cdot y` of an affine line for
+more parameters $`t` than its total degree restricts to zero on that line. -/
 theorem aeval_C_add_C_mul_X_eq_zero_of_eval_eq_zero (p : MvPolynomial σ A) (z y : σ → A)
     (T : Finset A) (hT : p.totalDegree < T.card) (hzero : ∀ t ∈ T, eval (z + t • y) p = 0) :
     aeval (fun i ↦ Polynomial.C (z i) + Polynomial.C (y i) * Polynomial.X) p = 0 := by
@@ -263,16 +271,16 @@ theorem aeval_C_add_C_mul_X_eq_zero_of_eval_eq_zero (p : MvPolynomial σ A) (z y
   simpa [aeval_def, Polynomial.algebraMap_eq] using
     natDegree_eval₂_C_add_C_mul_X_le p (RingHom.id A) z y
 
-/-- A polynomial over a domain that vanishes at the points `z + t • y` of an affine line for more
-parameters `t` than its total degree vanishes at every point of that line. -/
+/-- A polynomial over a domain that vanishes at the points $`z + t \cdot y` of an affine line for
+more parameters {lean}`t` than its total degree vanishes at every point of that line. -/
 theorem eval_eq_zero_of_eval_eq_zero_on_line (p : MvPolynomial σ A) (z y : σ → A)
     (T : Finset A) (hT : p.totalDegree < T.card) (hzero : ∀ t ∈ T, eval (z + t • y) p = 0)
     (t : A) : eval (z + t • y) p = 0 := by
   rw [← eval_aeval_C_add_C_mul_X, p.aeval_C_add_C_mul_X_eq_zero_of_eval_eq_zero z y T hT hzero,
     Polynomial.eval_zero]
 
-/-- Over a domain, a polynomial `p` is homogeneous of degree `n` as soon as scaling the point by
-`a` scales its value by `a ^ n` for every `a` in an infinite set of scalars. -/
+/-- Over a domain, a polynomial {lean}`p` is homogeneous of degree {lean}`n` as soon as scaling the
+point by $`a` scales its value by $`a^n` for every $`a` in an infinite set of scalars. -/
 theorem isHomogeneous_of_forall_eval_smul (p : MvPolynomial σ A) {n : ℕ} {S : Set A}
     (hS : S.Infinite) (h : ∀ a ∈ S, ∀ x : σ → A, eval (a • x) p = a ^ n • eval x p) :
     p.IsHomogeneous n := by
@@ -297,10 +305,10 @@ theorem isHomogeneous_of_forall_eval_smul (p : MvPolynomial σ A) {n : ℕ} {S :
 
 variable [Infinite A]
 
-/-- Over an infinite domain, the restriction of `p` to the affine line through `z` in the direction
-`y` is zero exactly when `p` vanishes at every point `z + t • y` of that line. Over a finite field
-with `q` elements this fails: `X ^ q - X` vanishes everywhere and restricts to `t ^ q - t` on the
-line through `0` in the direction `1`. -/
+/-- Over an infinite domain, the restriction of {lean}`p` to the affine line through {lean}`z` in
+the direction {lean}`y` is zero exactly when {lean}`p` vanishes at every point $`z + t \cdot y` of
+that line. Over a finite field with $`q` elements this fails: $`X^q - X` vanishes everywhere and
+restricts to $`t^q - t` on the line through $`0` in the direction $`1`. -/
 theorem aeval_C_add_C_mul_X_eq_zero_iff (p : MvPolynomial σ A) (z y : σ → A) :
     aeval (fun i ↦ Polynomial.C (z i) + Polynomial.C (y i) * Polynomial.X) p = 0 ↔
       ∀ t : A, eval (z + t • y) p = 0 := by
@@ -309,8 +317,9 @@ theorem aeval_C_add_C_mul_X_eq_zero_iff (p : MvPolynomial σ A) (z y : σ → A)
   · rw [eval_aeval_C_add_C_mul_X, h, Polynomial.eval_zero]
 
 /-- Over an infinite domain, a polynomial whose restriction to every line through the origin has
-degree at most `d` has total degree at most `d`. Over a finite field with `q` elements this fails:
-`X₀ ^ q * X₁ - X₀ * X₁ ^ q` restricts to zero on every line through the origin. -/
+degree at most {lean}`d` has total degree at most {lean}`d`. Over a finite field with $`q` elements
+this fails: $`X_0^q \cdot X_1 - X_0 \cdot X_1^q` restricts to zero on every line through the origin.
+-/
 theorem totalDegree_le_of_forall_natDegree_aeval_C_mul_X_le (p : MvPolynomial σ A) {d : ℕ}
     (h : ∀ v : σ → A, (aeval (fun i ↦ Polynomial.C (v i) * Polynomial.X) p).natDegree ≤ d) :
     p.totalDegree ≤ d := by
@@ -322,10 +331,9 @@ theorem totalDegree_le_of_forall_natDegree_aeval_C_mul_X_le (p : MvPolynomial σ
   rw [map_zero, ← coeff_aeval_C_mul_X]
   exact Polynomial.coeff_eq_zero_of_natDegree_lt ((h v).trans_lt hlt)
 
-/-- Over an infinite domain, a polynomial is homogeneous of degree `n` exactly when scaling the
-point by `a` scales its value by `a ^ n`. The reverse implication needs infinitely many scalars:
-over a finite field with `q` elements, `X ^ q - X` vanishes everywhere without being
-homogeneous. -/
+/-- Over an infinite domain, a polynomial is homogeneous of degree {lean}`n` exactly when scaling
+the point by $`a` scales its value by $`a^n`. The reverse implication needs infinitely many scalars:
+over a finite field with $`q` elements, $`X^q - X` vanishes everywhere without being homogeneous. -/
 theorem isHomogeneous_iff_forall_eval_smul {p : MvPolynomial σ A} {n : ℕ} :
     p.IsHomogeneous n ↔ ∀ (a : A) (x : σ → A), eval (a • x) p = a ^ n • eval x p :=
   ⟨fun hp a x => (hp.eval_smul a x).trans (smul_eq_mul _ _).symm,
@@ -337,9 +345,9 @@ section Shear
 
 variable {n : ℕ}
 
-/-- The algebra homomorphism reading a polynomial in coordinate `i` after the shear that
-adds `a j` times that coordinate to each of the other coordinates. The coefficients are
-polynomials in those remaining coordinates, indexed by `i.succAbove`. -/
+/-- The algebra homomorphism reading a polynomial in coordinate {lean}`i` after the shear that
+adds $`a_j` times that coordinate to each of the other coordinates. The coefficients are
+polynomials in those remaining coordinates, indexed by {lean}`i.succAbove`. -/
 noncomputable def shearToPolynomial (i : Fin (n + 1)) (a : Fin n → R) :
     MvPolynomial (Fin (n + 1)) R →ₐ[R] Polynomial (MvPolynomial (Fin n) R) :=
   aeval (i.insertNth Polynomial.X
@@ -365,8 +373,10 @@ theorem shearToPolynomial_X_succAbove (i : Fin (n + 1)) (a : Fin n → R) (j : F
       Polynomial.C (X j) + Polynomial.C (C (a j)) * Polynomial.X := by
   simp [shearToPolynomial_def]
 
-/-- Evaluating the sheared polynomial in an `R`-algebra at a base tuple `y` and a height `t`
-is evaluation of the original polynomial at the sheared tuple `i.insertNth t (y + a • t)`. -/
+/-- Evaluating the sheared polynomial in an {lean}`R`-algebra at a base tuple {lean}`y` and a height
+{lean}`t` is evaluation of the original polynomial at the sheared tuple
+$`\operatorname{insertNth}_i(t, y + a \cdot t)`.
+-/
 @[simp]
 theorem eval₂_aeval_shearToPolynomial {A : Type*} [CommSemiring A] [Algebra R A]
     (p : MvPolynomial (Fin (n + 1)) R) (i : Fin (n + 1)) (a : Fin n → R) (y : Fin n → A) (t : A) :
@@ -417,8 +427,9 @@ theorem natDegree_shearToPolynomial_le (p : MvPolynomial (Fin (n + 1)) R)
   exact p.natDegree_eval₂_C_add_C_mul_X_le C _ _
 
 /-- The coefficient in the original total degree after a shear is constant in the remaining
-variables: it is the top homogeneous part evaluated at the direction `i.insertNth 1 a`,
-with 1 in coordinate `i` and `a` in the remaining coordinates. -/
+variables: it is the top homogeneous part evaluated at the direction
+{lean}`(i.insertNth 1 a : Fin (n + 1) → R)`, with 1 in coordinate {lean}`i` and {lean}`a` in the
+remaining coordinates. -/
 theorem coeff_shearToPolynomial_totalDegree (p : MvPolynomial (Fin (n + 1)) R)
     (i : Fin (n + 1)) (a : Fin n → R) :
     (shearToPolynomial i a p).coeff p.totalDegree =

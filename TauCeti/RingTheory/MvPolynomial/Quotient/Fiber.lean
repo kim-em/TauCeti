@@ -7,11 +7,14 @@ module
 
 public import Mathlib.RingTheory.Spectrum.Prime.RingHom
 public import TauCeti.RingTheory.MvPolynomial.Quotient.Basic
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Fibres of polynomial ideals
 
-`Ideal.fiberIdeal` extends a polynomial ideal to the residue field at a prime
+{forward}`Ideal.fiberIdeal` extends a polynomial ideal to the residue field at a prime
 of the coefficient ring.
 
 A system of polynomial equations cuts out the empty scheme precisely when it does so
@@ -48,7 +51,8 @@ theorem fiberIdeal_mono {J : Ideal (MvPolynomial σ A)} (h : I ≤ J) :
     I.fiberIdeal p ≤ J.fiberIdeal p :=
   Ideal.map_mono h
 
-/-- A fibre lies in `J` exactly when the contraction of `J` contains the original ideal. -/
+/-- A fibre lies in {lean}`J` exactly when the contraction of {lean}`J` contains the original ideal.
+-/
 theorem fiberIdeal_le_iff {J : Ideal (MvPolynomial σ p.asIdeal.ResidueField)} :
     I.fiberIdeal p ≤ J ↔ I ≤ J.comap (MvPolynomial.map (algebraMap A p.asIdeal.ResidueField)) :=
   Ideal.map_le_iff_le_comap

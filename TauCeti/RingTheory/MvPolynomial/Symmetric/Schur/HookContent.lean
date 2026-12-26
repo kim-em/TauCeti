@@ -13,57 +13,67 @@ import Mathlib.RingTheory.Polynomial.Basic
 import TauCeti.Algebra.Ring.QPochhammer.Basic
 import TauCeti.Combinatorics.Young.HookLength.BetaNumbers
 import TauCeti.RingTheory.MvPolynomial.Symmetric.Schur.Bialternant
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # The hook-content formula
 
-The **principal specialization** of a polynomial in the variables `x₀, …, x_{n-1}` evaluates it at
-the geometric progression `xᵢ = qⁱ`. For the Schur polynomial `s_μ` of a Young diagram `μ` it is
-given by the **hook-content formula**
+The *principal specialization* of a polynomial in the variables $`x_0, \ldots, x_{n-1}` evaluates it
+at the geometric progression $`x_i = q^i`. For the Schur polynomial $`s_{\mu}` of a Young diagram
+$`\mu` it is given by the *hook-content formula*
 
-`s_μ(1, q, …, q^{n-1}) = q^{n(μ)} ∏_{(i, j) ∈ μ} [n + j - i]_q / [h(i, j)]_q`,
+$`s_{\mu}(1, q, \ldots, q^{n-1}) = q^{n(\mu)} \prod_{(i, j) \in \mu} [n + j - i]_q / [h(i, j)]_q`,
 
-where `[m]_q = 1 + q + ⋯ + q^{m-1}` is the `q`-integer `TauCeti.QCrys.qInteger q m`, `h(i, j)` is
-the hook length of the cell `(i, j)`, `j - i` is its content, and `n(μ) = ∑_{(i, j) ∈ μ} i`. This
-file proves it in the division-free form
-`TauCeti.aeval_pow_diagramSchurPoly_mul_prod_qInteger_hookLength`, at every element `q` of every
-commutative semiring. No bound on the number of rows is needed: when `μ` has more than `n` rows,
-`s_μ` vanishes in `n` variables and the cell `(n, 0)` contributes the factor `[0]_q = 0`. At
-`q = 1` both sides count: `s_μ(1, …, 1)` is the number of semistandard tableaux of shape `μ` with
-entries below `n`, and the formula becomes the classical hook-content formula for that number.
+where $`[m]_q = 1 + q + \cdots + q^{m-1}` is the $`q`-integer {name}`TauCeti.QCrys.qInteger` at $`q`
+and $`m`, $`h(i, j)` is the hook length of the cell $`(i, j)`, $`j - i` is its content, and
+$`n(\mu) = \sum_{(i, j) \in \mu} i`. This file proves it in the division-free form
+{forward}`TauCeti.aeval_pow_diagramSchurPoly_mul_prod_qInteger_hookLength`, at every element $`q` of
+every commutative semiring. No bound on the number of rows is needed: when $`\mu` has more than $`n`
+rows, $`s_{\mu}` vanishes in $`n` variables and the cell $`(n, 0)` contributes the factor
+$`[0]_q = 0`. At $`q = 1` both sides count: $`s_{\mu}(1, \ldots, 1)` is the number of semistandard
+tableaux of shape $`\mu` with entries below $`n`, and the formula becomes the classical hook-content
+formula for that number.
 
 ## The route
 
-Write `βᵢ = μ.rowLen i + (n - 1 - i)` for the beta-numbers of `μ` (`YoungDiagram.betaNumber`) and
-`δᵢ = n - 1 - i` for those of the empty diagram. Jacobi's bialternant formula
-`s_μ · a_δ = a_β` (`TauCeti.diagramSchurPoly_mul_alternant`) is evaluated at `xᵢ = qⁱ`, where both
-alternants become Vandermonde products (`TauCeti.aeval_pow_alternant`), and
-`q^{βⱼ} - q^{βᵢ} = (1 - q) q^{βⱼ} [βᵢ - βⱼ]_q` for `i < j`. In the polynomial ring `ℤ[q]`, which
-is a domain, the common factor `∏_{i < j} (1 - q) q^{δⱼ}` cancels and leaves
-`s_μ(1, …, q^{n-1}) · ∏_{i<j} [δᵢ - δⱼ]_q = q^{n(μ)} ∏_{i<j} [βᵢ - βⱼ]_q`. Three products of
-`q`-integers then meet, each an instance of an identity valid for any function of the natural
-numbers:
+Write $`\beta_i = \operatorname{rowLen}(\mu, i) + (n - 1 - i)` (with {name}`YoungDiagram.rowLen`)
+for the beta-numbers of $`\mu` ({name}`YoungDiagram.betaNumber`) and $`\delta_i = n - 1 - i` for
+those of the empty diagram. Jacobi's bialternant formula $`s_{\mu} \cdot a_{\delta} = a_{\beta}`
+({name}`TauCeti.diagramSchurPoly_mul_alternant`) is evaluated at $`x_i = q^i`, where both alternants
+become Vandermonde products ({name}`TauCeti.aeval_pow_alternant`), and
+$`q^{\beta_j} - q^{\beta_i} = (1 - q) q^{\beta_j} [\beta_i - \beta_j]_q` for $`i < j`. In the
+polynomial ring $`\mathbb{Z}[q]`, which is a domain, the common factor
+$`\prod_{i < j} (1 - q) q^{\delta_j}` cancels and leaves
+$`s_{\mu}(1, \ldots, q^{n-1}) \cdot \prod_{i<j} [\delta_i - \delta_j]_q = q^{n(\mu)} \prod_{i<j} [\beta_i - \beta_j]_q`.
+Three products of $`q`-integers then meet, each an instance of an identity valid for any function of
+the natural numbers:
 
-* the hooks, `YoungDiagram.prod_apply_hookLength_mul_prod_apply_betaNumber_sub`:
-  `∏_{c ∈ μ} [h(c)]_q · ∏_{i<j} [βᵢ - βⱼ]_q = ∏_i [βᵢ]_q!`;
-* the same identity for the empty diagram, `∏_{i<j} [δᵢ - δⱼ]_q = ∏_i [δᵢ]_q!`;
-* the contents, `YoungDiagram.prod_cells_apply_add_sub_mul_prod_range_eq_prod_range_betaNumber`:
-  `∏_{(i, j) ∈ μ} [n + j - i]_q · ∏_i [δᵢ]_q! = ∏_i [βᵢ]_q!`.
+* the hooks, {name}`YoungDiagram.prod_apply_hookLength_mul_prod_apply_betaNumber_sub`:
+  $`\prod_{c \in \mu} [h(c)]_q \cdot \prod_{i<j} [\beta_i - \beta_j]_q = \prod_i [\beta_i]_q!`;
+* the same identity for the empty diagram,
+  $`\prod_{i<j} [\delta_i - \delta_j]_q = \prod_i [\delta_i]_q!`;
+* the contents,
+  {name}`YoungDiagram.prod_cells_apply_add_sub_mul_prod_range_eq_prod_range_betaNumber`:
+  $`\prod_{(i, j) \in \mu} [n + j - i]_q \cdot \prod_i [\delta_i]_q! = \prod_i [\beta_i]_q!`.
 
-Cancelling `∏_i [δᵢ]_q!` gives the formula in `ℤ[q]`. It passes to `ℕ[q]`, whose map to `ℤ[q]`
-is injective, and from there to any commutative semiring by evaluation at `q`.
+Cancelling $`\prod_i [\delta_i]_q!` gives the formula in $`\mathbb{Z}[q]`. It passes to
+$`\mathbb{N}[q]`, whose map to $`\mathbb{Z}[q]` is injective, and from there to any commutative
+semiring by evaluation at $`q`.
 
 ## Main results
 
-* `TauCeti.aeval_pow_diagramSchurPoly_mul_prod_qInteger_hookLength`: **the hook-content
-  formula** `s_μ(1, q, …, q^{n-1}) ∏_{c ∈ μ} [h(c)]_q = q^{n(μ)} ∏_{(i, j) ∈ μ} [n + j - i]_q`.
+* {forward}`TauCeti.aeval_pow_diagramSchurPoly_mul_prod_qInteger_hookLength`: *the hook-content
+  formula*
+  $`s_{\mu}(1, q, \ldots, q^{n-1}) \prod_{c \in \mu} [h(c)]_q = q^{n(\mu)} \prod_{(i, j) \in \mu} [n + j - i]_q`.
 
 ## References
 
-* [I. G. Macdonald, *Symmetric Functions and Hall Polynomials*][macdonald1995], Chapter I,
-  Section 3, Example 1, where the principal specialization of `s_λ` is computed from the
+* {cite "macdonald1995"}[I. G. Macdonald, _Symmetric Functions and Hall Polynomials_], Chapter I,
+  Section 3, Example 1, where the principal specialization of $`s_{\lambda}` is computed from the
   bialternant formula, and Section 1, Example 1, for the beta-numbers and hook lengths.
-* R. P. Stanley, *Enumerative Combinatorics, Vol. 2*, Theorem 7.21.2 and Corollary 7.21.4.
+* R. P. Stanley, _Enumerative Combinatorics, Vol. 2_, Theorem 7.21.2 and Corollary 7.21.4.
 -/
 
 public section
@@ -74,8 +84,9 @@ namespace TauCeti
 
 open QCrys
 
-/-- The Vandermonde product of a geometric progression `q ^ αᵢ` along a decreasing sequence `α`
-splits into the `q`-integers of the differences, a power of `q` and a power of `1 - q`. -/
+/-- The Vandermonde product of a geometric progression $`q^{\alpha}_i` along a decreasing sequence
+{lean}`α` splits into the {lean}`q`-integers of the differences, a power of {lean}`q` and a power of
+$`1 - q`. -/
 private theorem aeval_pow_alternant_eq_mul_prod_qInteger {R A : Type*} [CommRing R] [CommRing A]
     [Algebra R A] (q : A) (n : ℕ) {α : ℕ → ℕ} (hα : ∀ i j, i < j → j < n → α j ≤ α i) :
     aeval (fun i : Fin n => q ^ (i : ℕ)) (alternant (Fin n) R fun j => α j) =
@@ -88,8 +99,8 @@ private theorem aeval_pow_alternant_eq_mul_prod_qInteger {R A : Type*} [CommRing
   obtain ⟨hij, hjn⟩ := mem_Ico.mp hj
   exact pow_sub_pow_eq_one_sub_mul_pow_mul_qInteger q (hα i j (by omega) hjn)
 
-/-- The beta-number exponent of the Vandermonde product: summing `βⱼ` over the pairs `i < j < n`
-gives the staircase sum plus `n(μ) = ∑_{(i, j) ∈ μ} i`. -/
+/-- The beta-number exponent of the Vandermonde product: summing $`\beta_j` over the pairs
+$`i < j < n` gives the staircase sum plus $`n(\mu) = \sum_{(i, j) \in \mu} i`. -/
 private theorem sum_sum_betaNumber (μ : YoungDiagram) {n : ℕ} (hμ : μ.colLen 0 ≤ n) :
     ∑ i ∈ range n, ∑ j ∈ Ico (i + 1) n, μ.betaNumber n j =
       ∑ c ∈ μ.cells, c.1 +
@@ -102,16 +113,17 @@ private theorem sum_sum_betaNumber (μ : YoungDiagram) {n : ℕ} (hμ : μ.colLe
   rw [hcells, range_eq_Ico, sum_Ico_Ico_comm']
   exact sum_congr rfl fun j _ => by simp [sum_const]
 
-/-- The product `∏_{i<j<n} [νᵢ - νⱼ]_q` of the `q`-integers of the differences of the
-beta-numbers `νᵢ` of a diagram `ν`. -/
+/-- The product $`\prod_{i<j<n} [\nu_i - \nu_j]_q` of the {lean}`q`-integers of the differences of
+the beta-numbers $`\nu_i` of a diagram {lean}`ν`. -/
 private def prodQIntegerBetaNumberSub {A : Type*} [CommSemiring A] (q : A) (n : ℕ)
     (ν : YoungDiagram) : A :=
   ∏ i ∈ range n, ∏ j ∈ Ico (i + 1) n, qInteger q (ν.betaNumber n i - ν.betaNumber n j)
 
-/-- **The bialternant formula at `xᵢ = qⁱ` in `ℤ[q]`**, after cancelling the factors `1 - q` and
-the powers of `q` that the two Vandermonde products share: for a diagram with at most `n` rows,
-`s_μ(1, q, …, q^{n-1}) ∏_{i<j<n} [δᵢ - δⱼ]_q = q^{n(μ)} ∏_{i<j<n} [βᵢ - βⱼ]_q`, with `β` the
-beta-numbers of `μ` and `δ` those of the empty diagram. -/
+/-- *The bialternant formula at $`x_i = q^i` in $`\mathbb{Z}[q]`*, after cancelling the factors
+$`1 - q` and the powers of $`q` that the two Vandermonde products share: for a diagram with at most
+{lean}`n` rows,
+$`s_{\mu}(1, q, \ldots, q^{n-1}) \prod_{i<j<n} [\delta_i - \delta_j]_q = q^{n(\mu)} \prod_{i<j<n} [\beta_i - \beta_j]_q`,
+with $`\beta` the beta-numbers of {lean}`μ` and $`\delta` those of the empty diagram. -/
 private theorem aeval_X_pow_diagramSchurPoly_mul_prod_qInteger_betaNumber_sub (n : ℕ)
     (μ : YoungDiagram) (hμ : μ.colLen 0 ≤ n) :
     aeval (fun i : Fin n => (Polynomial.X : Polynomial ℤ) ^ (i : ℕ)) (diagramSchurPoly n ℤ μ) *
@@ -146,7 +158,7 @@ private theorem aeval_X_pow_diagramSchurPoly_mul_prod_qInteger_betaNumber_sub (n
     _ = E * (q ^ (∑ c ∈ μ.cells, c.1) * q ^ S) * D μ := h
     _ = E * q ^ S * (q ^ (∑ c ∈ μ.cells, c.1) * D μ) := by ac_rfl
 
-/-- **The hook-content formula in `ℤ[q]`**, for a diagram with at most `n` rows. -/
+/-- *The hook-content formula in $`\mathbb{Z}[q]`*, for a diagram with at most {lean}`n` rows. -/
 private theorem aeval_X_pow_diagramSchurPoly_mul_prod_qInteger_hookLength_int (n : ℕ)
     (μ : YoungDiagram) (hμ : μ.colLen 0 ≤ n) :
     aeval (fun i : Fin n => (Polynomial.X : Polynomial ℤ) ^ (i : ℕ)) (diagramSchurPoly n ℤ μ) *
@@ -182,8 +194,8 @@ private theorem aeval_X_pow_diagramSchurPoly_mul_prod_qInteger_hookLength_int (n
     _ = q ^ (∑ c ∈ μ.cells, c.1) * (H * D μ) := by rw [hsD, mul_left_comm]
     _ = q ^ (∑ c ∈ μ.cells, c.1) * C * F ⊥ := by rw [hhook, ← hcontent, mul_assoc]
 
-/-- **The hook-content formula in `ℕ[q]`**: the `ℤ[q]` identity, read back along the injective
-map `ℕ[q] → ℤ[q]`. -/
+/-- *The hook-content formula in $`\mathbb{N}[q]`*: the $`\mathbb{Z}[q]` identity, read back along
+the injective map $`\mathbb{N}[q] \to \mathbb{Z}[q]`. -/
 private theorem aeval_X_pow_diagramSchurPoly_mul_prod_qInteger_hookLength_nat (n : ℕ)
     (μ : YoungDiagram) :
     aeval (fun i : Fin n => (Polynomial.X : Polynomial ℕ) ^ (i : ℕ)) (diagramSchurPoly n ℕ μ) *
@@ -212,12 +224,13 @@ private theorem aeval_X_pow_diagramSchurPoly_mul_prod_qInteger_hookLength_nat (n
       prod_eq_zero (i := (n, 0)) (μ.mem_iff_lt_colLen.mpr (not_le.mp hμ))
         (by simp), mul_zero]
 
-/-- **The hook-content formula.** The principal specialization `xᵢ ↦ qⁱ` of the Schur polynomial
-of a Young diagram `μ` in `n` variables, times the product of the `q`-integers of the hook lengths
-of `μ`, is `q^{n(μ)}` times the product over the cells `(i, j)` of `μ` of the `q`-integers
-`[n + j - i]_q`, where `n(μ) = ∑_{(i, j) ∈ μ} i`. This holds at every element `q` of every
-commutative `R`-algebra, with natural-number subtraction in `n + j - i`: a diagram with more than
-`n` rows has the cell `(n, 0)`, whose factor is `[0]_q = 0`. -/
+/-- *The hook-content formula.* The principal specialization $`x_i \mapsto q^i` of the Schur
+polynomial of a Young diagram {lean}`μ` in {lean}`n` variables, times the product of the
+{lean}`q`-integers of the hook lengths of {lean}`μ`, is $`q^{n(\mu)}` times the product over the
+cells $`(i, j)` of {lean}`μ` of the {lean}`q`-integers $`[n + j - i]_q`, where
+$`n(\mu) = \sum_{(i, j) \in \mu} i`. This holds at every element {lean}`q` of every commutative
+{lean}`R`-algebra, with natural-number subtraction in $`n + j - i`: a diagram with more than
+{lean}`n` rows has the cell $`(n, 0)`, whose factor is $`[0]_q = 0`. -/
 theorem aeval_pow_diagramSchurPoly_mul_prod_qInteger_hookLength {R A : Type*} [CommSemiring R]
     [CommSemiring A] [Algebra R A] (n : ℕ) (μ : YoungDiagram) (q : A) :
     aeval (fun i : Fin n => q ^ (i : ℕ)) (diagramSchurPoly n R μ) *

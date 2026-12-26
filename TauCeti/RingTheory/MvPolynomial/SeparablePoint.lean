@@ -10,34 +10,38 @@ public import Mathlib.FieldTheory.Separable
 import Mathlib.Algebra.MvPolynomial.Funext
 import Mathlib.FieldTheory.Perfect
 import Mathlib.RingTheory.Spectrum.Prime.Jacobson
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Maximal ideals with separable residue field in multivariate polynomial rings
 
-Let `k` be a field and `h : MvPolynomial σ k` a nonzero multivariate polynomial in an arbitrary
-family of variables `σ`. Then `h` avoids some maximal ideal `m` of `MvPolynomial σ k` whose
-residue field `MvPolynomial σ k ⧸ m` is a finite separable extension of `k`.
+Let $`k` be a field and $`h : \operatorname{MvPolynomial}(\sigma, k)` a nonzero multivariate
+polynomial in an arbitrary family of variables $`\sigma`. Then $`h` avoids some maximal ideal $`m`
+of $`\operatorname{MvPolynomial}(\sigma, k)` whose residue field
+$`\operatorname{MvPolynomial}(\sigma, k) / m` is a finite separable extension of $`k`.
 
-Over an infinite field `k`, `h` does not vanish at some `k`-rational point `x : σ → k`, and the
-kernel of evaluation at `x` has residue field `k`. Over a finite (hence perfect) field `k`, `h`
-involves only finitely many variables, and applying Zariski's lemma to a closed point in the basic
-open `D(h)` of that finitely generated polynomial ring yields a maximal ideal whose residue field
-is finite and separable over `k`; pulling back along `MvPolynomial.killCompl` gives the desired
-maximal ideal of `MvPolynomial σ k`.
+Over an infinite field $`k`, $`h` does not vanish at some $`k`-rational point $`x : \sigma \to k`,
+and the kernel of evaluation at $`x` has residue field $`k`. Over a finite (hence perfect) field
+$`k`, $`h` involves only finitely many variables, and applying Zariski's lemma to a closed point in
+the basic open $`D(h)` of that finitely generated polynomial ring yields a maximal ideal whose
+residue field is finite and separable over $`k`; pulling back along {name}`MvPolynomial.killCompl`
+gives the desired maximal ideal of $`\operatorname{MvPolynomial}(\sigma, k)`.
 
 ## Main results
 
-* `MvPolynomial.exists_isMaximal_notMem_isSeparable`: every nonzero polynomial in
-  `MvPolynomial σ k` over a field `k` avoids some maximal ideal whose residue field is a finite
-  separable extension of `k`.
+* {forward}`MvPolynomial.exists_isMaximal_notMem_isSeparable`: every nonzero polynomial in
+  $`\operatorname{MvPolynomial}(\sigma, k)` over a field $`k` avoids some maximal ideal whose
+  residue field is a finite separable extension of $`k`.
 -/
 
 public section
 
 namespace MvPolynomial
 
-/-- Every nonzero multivariate polynomial over a field `k` avoids some maximal ideal whose residue
-field is a finite separable extension of `k`. -/
+/-- Every nonzero multivariate polynomial over a field {lean}`k` avoids some maximal ideal whose
+residue field is a finite separable extension of {lean}`k`. -/
 theorem exists_isMaximal_notMem_isSeparable {k σ : Type*} [Field k] (h : MvPolynomial σ k)
     (hh : h ≠ 0) :
     ∃ m : Ideal (MvPolynomial σ k), m.IsMaximal ∧ h ∉ m ∧

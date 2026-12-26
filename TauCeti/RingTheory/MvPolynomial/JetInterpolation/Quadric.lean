@@ -10,59 +10,66 @@ import TauCeti.Data.Finsupp.Weight
 import TauCeti.RingTheory.MvPolynomial.Finrank
 import TauCeti.RingTheory.MvPolynomial.Homogeneous.Basic
 import TauCeti.RingTheory.MvPolynomial.JetInterpolation.MaximalRank
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Double points in degree two
 
 A polynomial of total degree at most two lies in the kernel of the first-jet map
-`TauCeti.firstJetMap P 2` exactly when it is singular, that is vanishes together with its first
-partial derivatives, at every point `P i`. This file computes the rank of the first-jet matrix in
-degree two at an explicit configuration, and deduces the rank that `q` double points attain in
-degree two in `r` variables:
-`(r + 2).choose 2 - (r + 2 - min q (r + 1)).choose 2`.
+{name}`TauCeti.firstJetMap` of $`P` in degree $`2` exactly when it is singular, that is vanishes
+together with its first partial derivatives, at every point $`P(i)`. This file computes the rank of
+the first-jet matrix in degree two at an explicit configuration, and deduces the rank that $`q`
+double points attain in degree two in $`r` variables:
+{forward_lean}`(r + 2).choose 2 - (r + 2 - min q (r + 1)).choose 2`.
 
-The configuration is `TauCeti.originAndBasisVectors R S`, the origin of `σ → R` together with
-the standard basis vectors `eⱼ` for the variables `j` in a set `S`. A polynomial of degree at most
-two singular at the origin has no constant and no linear term, so it is a quadratic form `Q`; it is
-then singular at `eⱼ` exactly when the coefficients of `Xⱼ ^ 2` (the value `Q(eⱼ)`) and of
-`Xⱼ Xₐ` for `a ≠ j` (the derivative `∂ₐQ(eⱼ)`) vanish. Hence the kernel consists of the quadratic
-forms in the variables outside `S`, of dimension `(card Sᶜ).multichoose 2`
-(`TauCeti.ker_firstJetMap_originAndBasisVectors`). This holds over every commutative semiring; no
-division by two is needed, because the value at `eⱼ` already gives the coefficient of `Xⱼ ^ 2`.
+The configuration is {forward}`TauCeti.originAndBasisVectors` of $`R` and $`S`, the origin of
+$`\sigma \to R` together with the standard basis vectors $`e_j` for the variables $`j` in a set
+$`S`. A polynomial of degree at most two singular at the origin has no constant and no linear term,
+so it is a quadratic form $`Q`; it is then singular at $`e_j` exactly when the coefficients of
+$`X_j^2` (the value $`Q(e_j)`) and of $`X_j X_a` for $`a \ne j` (the derivative
+$`\partial_a Q(e_j)`) vanish. Hence the kernel consists of the quadratic forms in the variables
+outside $`S`, of dimension $`\operatorname{multichoose}(\operatorname{card} S^{c}, 2)`
+({forward}`TauCeti.ker_firstJetMap_originAndBasisVectors`). This holds over every commutative
+semiring; no division by two is needed, because the value at $`e_j` already gives the coefficient of
+$`X_j^2`.
 
-With `card S = q - 1`, these `q` points attain the rank above. For `q ≥ r + 1`, the origin and all
-`r` basis vectors already admit no singular polynomial of degree at most two
-(`TauCeti.firstJetMap_originAndBasisVectors_univ_injective`), so adding further distinct points,
-which exist over an infinite field, keeps the full rank `(r + 2).choose 2`.
+With $`\operatorname{card} S = q - 1`, these $`q` points attain the rank above. For $`q \ge r + 1`,
+the origin and all $`r` basis vectors already admit no singular polynomial of degree at most two
+({forward}`TauCeti.firstJetMap_originAndBasisVectors_univ_injective`), so adding further distinct
+points, which exist over an infinite field, keeps the full rank {forward_lean}`(r + 2).choose 2`.
 
-This is the rank of `q` general double points of projective space `ℙʳ` on quadrics: a quadric
-singular at `q` general points is singular along their linear span. It is smaller than the
-expected rank `min ((r + 2).choose 2) (q (r + 1))` exactly when `2 ≤ q ≤ r`, the quadratic
-exceptions of the Alexander–Hirschowitz theorem. This file proves that the rank is attained at
-explicit distinct points; it does not prove that no configuration does better.
+This is the rank of $`q` general double points of projective space $`\mathbb{P}^r` on quadrics: a
+quadric singular at $`q` general points is singular along their linear span. It is smaller than the
+expected rank $`\min\left(\binom{r + 2}{2}, q(r + 1)\right)` exactly when $`2 \le q \le r`, the
+quadratic exceptions of the Alexander–Hirschowitz theorem. This file proves that the rank is
+attained at explicit distinct points; it does not prove that no configuration does better.
 
 ## Main definitions
 
-* `TauCeti.originAndBasisVectors R S`: the origin together with the basis vectors `eⱼ`, `j ∈ S`.
+* {forward}`TauCeti.originAndBasisVectors` of $`R` and $`S`: the origin together with the basis
+  vectors $`e_j`, $`j \in S`.
 
 ## Main results
 
-* `TauCeti.ker_firstJetMap_originAndBasisVectors`: the polynomials of degree at most two singular
-  at these points are the quadratic forms in the variables outside `S`.
-* `TauCeti.rank_firstJetMatrix_originAndBasisVectors`: the rank of their first-jet matrix in
-  degree two is `(card σ + 2).choose 2 - (card Sᶜ).multichoose 2`.
-* `TauCeti.firstJetMap_originAndBasisVectors_univ_injective`: no nonzero polynomial of degree at
-  most two is singular at the origin and at all basis vectors.
-* `TauCeti.exists_injective_firstJetMap_two_injective`: over an infinite field, at least `r + 1`
-  distinct points in `r ≥ 1` variables can be chosen with no singular polynomial of degree at most
-  two.
-* `TauCeti.exists_injective_rank_firstJetMatrix_two_eq`: over an infinite field, every number `q`
-  of distinct points in `r ≥ 1` variables is realized with rank
-  `(r + 2).choose 2 - (r + 2 - min q (r + 1)).choose 2` in degree two.
+* {forward}`TauCeti.ker_firstJetMap_originAndBasisVectors`: the polynomials of degree at most two
+  singular at these points are the quadratic forms in the variables outside $`S`.
+* {forward}`TauCeti.rank_firstJetMatrix_originAndBasisVectors`: the rank of their first-jet matrix
+  in degree two is
+  $`\binom{\operatorname{card} \sigma + 2}{2} - \operatorname{multichoose}(\operatorname{card} S^{c}, 2)`.
+* {forward}`TauCeti.firstJetMap_originAndBasisVectors_univ_injective`: no nonzero polynomial of
+  degree at most two is singular at the origin and at all basis vectors.
+* {forward}`TauCeti.exists_injective_firstJetMap_two_injective`: over an infinite field, at least
+  $`r + 1` distinct points in $`r \ge 1` variables can be chosen with no singular polynomial of
+  degree at most two.
+* {forward}`TauCeti.exists_injective_rank_firstJetMatrix_two_eq`: over an infinite field, every
+  number $`q` of distinct points in $`r \ge 1` variables is realized with rank
+  {forward_lean}`(r + 2).choose 2 - (r + 2 - min q (r + 1)).choose 2` in degree two.
 
 ## References
 
-* M. C. Brambilla, G. Ottaviani, *On the Alexander–Hirschowitz theorem*, J. Pure Appl. Algebra
+* M. C. Brambilla, G. Ottaviani, _On the Alexander–Hirschowitz theorem_, J. Pure Appl. Algebra
   212 (2008), no. 5, 1229–1251, §3.
 -/
 
@@ -81,8 +88,9 @@ variable [CommSemiring R]
 variable [DecidableEq σ]
 
 variable (R) in
-/-- The origin of `σ → R` together with the standard basis vectors `eⱼ = Pi.single j 1` for the
-variables `j ∈ S`, indexed by `Option S`: `none` is the origin and `some j` is `eⱼ`. -/
+/-- The origin of $`\sigma \to R` together with the standard basis vectors $`e_j` =
+{forward_lean}`(Pi.single j 1 : σ → R)` for the variables $`j \in S`, indexed by {lean}`Option S`:
+{name}`none` is the origin and {forward_lean}`some j` is $`e_j`. -/
 def originAndBasisVectors (S : Set σ) : Option S → σ → R :=
   fun i ↦ i.elim 0 fun j ↦ Pi.single (j : σ) 1
 
@@ -109,8 +117,9 @@ theorem originAndBasisVectors_injective [Nontrivial R] (S : Set σ) :
     exact congrArg some (Subtype.ext ((Pi.single_left_inj one_ne_zero).1 h))
 
 /-- A polynomial of total degree at most two is singular, that is vanishes together with all its
-first partial derivatives, at the origin and at the basis vectors `eⱼ` for `j ∈ S` exactly when it
-is a quadratic form in the variables outside `S`: its exponents have degree two and avoid `S`. -/
+first partial derivatives, at the origin and at the basis vectors $`e_j` for $`j \in S` exactly when
+it is a quadratic form in the variables outside {lean}`S`: its exponents have degree two and avoid
+{lean}`S`. -/
 theorem ker_firstJetMap_originAndBasisVectors (S : Set σ) :
     LinearMap.ker (firstJetMap (originAndBasisVectors R S) 2) =
       (restrictSupport R {s : σ →₀ ℕ | ↑s.support ⊆ Sᶜ ∧ s.degree = 2}).comap
@@ -182,16 +191,17 @@ section Field
 
 variable [Field k]
 
-/-- The polynomials of total degree at most two in `card σ` variables form a space of dimension
-`(card σ + 2).choose 2`. -/
+/-- The polynomials of total degree at most two in $`\operatorname{card} \sigma` variables form a
+space of dimension $`\binom{\operatorname{card} \sigma + 2}{2}`. -/
 private theorem finrank_restrictTotalDegree_two [Fintype σ] :
     Module.finrank k (restrictTotalDegree σ k 2) = (Fintype.card σ + 2).choose 2 := by
   rw [finrank_restrictTotalDegree, Nat.add_comm 2 (Fintype.card σ)]
   exact Nat.choose_symm_add
 
-/-- The rank of the first-jet matrix in degree two of the origin and the basis vectors `eⱼ`,
-`j ∈ S`, is the number `(card σ + 2).choose 2` of monomials of degree at most two minus the number
-`(card Sᶜ).multichoose 2` of quadratic monomials in the variables outside `S`. -/
+/-- The rank of the first-jet matrix in degree two of the origin and the basis vectors $`e_j`,
+$`j \in S`, is the number $`\binom{\operatorname{card} \sigma + 2}{2}` of monomials of degree at
+most two minus the number $`\operatorname{multichoose}(\operatorname{card} S^{c}, 2)` of quadratic
+monomials in the variables outside {lean}`S`. -/
 theorem rank_firstJetMatrix_originAndBasisVectors [Fintype σ] [DecidableEq σ] (S : Set σ) :
     (firstJetMatrix (originAndBasisVectors k S) 2).rank =
       (Fintype.card σ + 2).choose 2 - Sᶜ.ncard.multichoose 2 := by
@@ -208,8 +218,9 @@ theorem rank_firstJetMatrix_originAndBasisVectors [Fintype σ] [DecidableEq σ] 
   rw [rank_firstJetMatrix_eq_finrank_range]
   omega
 
-/-- Over an infinite field, at least `card σ + 1` distinct points in `card σ ≥ 1` variables can be
-chosen so that no nonzero polynomial of total degree at most two is singular at all of them. -/
+/-- Over an infinite field, at least $`\operatorname{card} \sigma + 1` distinct points in
+$`\operatorname{card} \sigma \ge 1` variables can be chosen so that no nonzero polynomial of total
+degree at most two is singular at all of them. -/
 theorem exists_injective_firstJetMap_two_injective [Infinite k] [Fintype ι] [Fintype σ]
     [Nonempty σ] (hι : Fintype.card σ + 1 ≤ Fintype.card ι) :
     ∃ P : ι → σ → k, Function.Injective P ∧ Function.Injective (firstJetMap P 2) := by
@@ -217,10 +228,11 @@ theorem exists_injective_firstJetMap_two_injective [Infinite k] [Fintype ι] [Fi
   exact exists_injective_firstJetMap_injective_of_card_le
     firstJetMap_originAndBasisVectors_univ_injective (by simpa using hι)
 
-/-- **Double points in degree two.** Over an infinite field, for `q = card ι` and `r = card σ ≥ 1`,
-there are `q` distinct points in `r` variables whose first-jet matrix in degree two has rank
-`(r + 2).choose 2 - (r + 2 - min q (r + 1)).choose 2`. This is the expected rank
-`min ((r + 2).choose 2) (q (r + 1))` unless `2 ≤ q ≤ r`, where it is smaller. -/
+/-- *Double points in degree two.* Over an infinite field, for $`q = \operatorname{card} \iota` and
+$`r = \operatorname{card} \sigma \ge 1`, there are $`q` distinct points in $`r` variables whose
+first-jet matrix in degree two has rank
+{forward_lean}`(r + 2).choose 2 - (r + 2 - min q (r + 1)).choose 2`. This is the expected rank
+$`\min\left(\binom{r + 2}{2}, q(r + 1)\right)` unless $`2 \le q \le r`, where it is smaller. -/
 theorem exists_injective_rank_firstJetMatrix_two_eq [Infinite k] [Fintype ι] [Fintype σ]
     [Nonempty σ] :
     ∃ P : ι → σ → k, Function.Injective P ∧

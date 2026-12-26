@@ -7,55 +7,60 @@ module
 
 public import TauCeti.RingTheory.MvPolynomial.JetInterpolation
 import TauCeti.LinearAlgebra.Matrix.Rank
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Maximal rank of double points and the number of points
 
-Let `P : ι → σ → k` be `q = card ι` points in `r = card σ` variables over a field, and let
-`N = (d + r).choose r` be the number of monomials of total degree at most `d`. The first-jet matrix
-`TauCeti.firstJetMatrix P d` has `q (r + 1)` rows and `N` columns, so its rank is at most
-`min N (q (r + 1))` (`TauCeti.rank_firstJetMatrix_le`). The points have *maximal rank* in degree
-`d` when this bound is attained. This is the conclusion of the Alexander–Hirschowitz theorem for
-`q` general double points: it means that the first-jet map `TauCeti.firstJetMap P d` is
-surjective (the points are well poised) when `q (r + 1) ≤ N`, and injective (no nonzero polynomial
-of degree at most `d` is singular at all the points) when `N ≤ q (r + 1)`
-(`TauCeti.rank_firstJetMatrix_eq_min_iff`).
+Let $`P : \iota \to \sigma \to k` be $`q = \operatorname{card} \iota` points in
+$`r = \operatorname{card} \sigma` variables over a field, and let $`N = \binom{d + r}{r}` be the
+number of monomials of total degree at most $`d`. The first-jet matrix
+{name}`TauCeti.firstJetMatrix` of $`P` and $`d` has $`q(r + 1)` rows and $`N` columns, so its rank
+is at most $`\min(N, q(r + 1))` ({name}`TauCeti.rank_firstJetMatrix_le`). The points have _maximal
+rank_ in degree $`d` when this bound is attained. This is the conclusion of the
+Alexander–Hirschowitz theorem for $`q` general double points: it means that the first-jet map
+{name}`TauCeti.firstJetMap` of $`P` and $`d` is surjective (the points are well poised) when
+$`q (r + 1) \le N`, and injective (no nonzero polynomial of degree at most $`d` is singular at all
+the points) when $`N \le q (r + 1)` ({forward}`TauCeti.rank_firstJetMatrix_eq_min_iff`).
 
-The two halves behave oppositely when points are added or removed. A subfamily of well-poised
-points is well poised, so a well-poised witness for `q` points gives one for every smaller number
-of points (`TauCeti.exists_injective_wellPoised_of_card_le`). Conversely, a polynomial singular at
-a family of points is singular at each subfamily, so injectivity passes to larger families, and
-when `σ → k` is infinite (e.g. an infinite field `k` with `σ` nonempty) distinct points can always
-be added (`TauCeti.exists_injective_firstJetMap_injective_of_card_le`). Consequently maximal rank
-for every number of points follows from maximal rank at the two *critical counts*
-`⌊N / (r + 1)⌋` and `⌈N / (r + 1)⌉`, the numbers `q` with
-`N < (q + 1) (r + 1)` and `q (r + 1) < N + (r + 1)`
-(`TauCeti.exists_injective_rank_firstJetMatrix_eq_min_of_critical`). This is the last step of the
-Horace method, which establishes maximal rank by induction at the critical counts only.
+The two halves behave oppositely when points are added or removed. A subfamily of well-poised points
+is well poised, so a well-poised witness for $`q` points gives one for every smaller number of
+points ({forward}`TauCeti.exists_injective_wellPoised_of_card_le`). Conversely, a polynomial
+singular at a family of points is singular at each subfamily, so injectivity passes to larger
+families, and when $`\sigma \to k` is infinite (e.g. an infinite field $`k` with $`\sigma` nonempty)
+distinct points can always be added
+({forward}`TauCeti.exists_injective_firstJetMap_injective_of_card_le`). Consequently maximal rank
+for every number of points follows from maximal rank at the two _critical counts_
+$`\lfloor N / (r + 1)\rfloor` and $`\lceil N / (r + 1)\rceil`, the numbers $`q` with
+$`N < (q + 1)(r + 1)` and $`q(r + 1) < N + (r + 1)`
+({forward}`TauCeti.exists_injective_rank_firstJetMatrix_eq_min_of_critical`). This is the last step
+of the Horace method, which establishes maximal rank by induction at the critical counts only.
 
 Finally, the rank of the first-jet matrix does not change under a homomorphism of fields
-(`TauCeti.rank_firstJetMatrix_map`), so a configuration with rational coordinates attaining a
-given rank attains it over every field of characteristic zero.
+({forward}`TauCeti.rank_firstJetMatrix_map`), so a configuration with rational coordinates attaining
+a given rank attains it over every field of characteristic zero.
 
 ## Main results
 
-* `TauCeti.rank_firstJetMatrix_map`: the rank of the first-jet matrix is invariant under field
-  homomorphisms applied to the coordinates.
-* `TauCeti.rank_firstJetMatrix_eq_min_iff`: the first-jet matrix has maximal rank iff the
+* {forward}`TauCeti.rank_firstJetMatrix_map`: the rank of the first-jet matrix is invariant under
+  field homomorphisms applied to the coordinates.
+* {forward}`TauCeti.rank_firstJetMatrix_eq_min_iff`: the first-jet matrix has maximal rank iff the
   first-jet map is surjective or injective.
-* `TauCeti.exists_injective_wellPoised_of_card_le`: distinct well-poised points give distinct
-  well-poised points in every smaller number.
-* `TauCeti.exists_injective_firstJetMap_injective_of_card_le`: when `σ → R` is infinite, points
-  with injective first-jet map give distinct such points in every larger number.
-* `TauCeti.exists_injective_rank_firstJetMatrix_eq_min`,
-  `TauCeti.exists_injective_rank_firstJetMatrix_eq_min_of_critical`: when `σ → k` is infinite,
-  maximal rank for every number of distinct points follows from a well-poised configuration and an
-  injective one whose sizes differ by at most one, in particular from maximal rank at the two
-  critical counts.
+* {forward}`TauCeti.exists_injective_wellPoised_of_card_le`: distinct well-poised points give
+  distinct well-poised points in every smaller number.
+* {forward}`TauCeti.exists_injective_firstJetMap_injective_of_card_le`: when $`\sigma \to R` is
+  infinite, points with injective first-jet map give distinct such points in every larger number.
+* {forward}`TauCeti.exists_injective_rank_firstJetMatrix_eq_min`,
+  {forward}`TauCeti.exists_injective_rank_firstJetMatrix_eq_min_of_critical`: when $`\sigma \to k`
+  is infinite, maximal rank for every number of distinct points follows from a well-poised
+  configuration and an injective one whose sizes differ by at most one, in particular from maximal
+  rank at the two critical counts.
 
 ## References
 
-* M. C. Brambilla, G. Ottaviani, *On the Alexander–Hirschowitz theorem*, J. Pure Appl. Algebra
+* M. C. Brambilla, G. Ottaviani, _On the Alexander–Hirschowitz theorem_, J. Pure Appl. Algebra
   212 (2008), no. 5, 1229–1251, §§1, 6.
 -/
 
@@ -80,7 +85,7 @@ theorem exists_injective_wellPoised_of_card_le [Fintype ι] [Fintype κ]
   obtain ⟨e⟩ := Function.Embedding.nonempty_of_card_le h
   exact ⟨P ∘ e, hP.comp e.injective, hw.comp_injective e.injective⟩
 
-/-- If the points are drawn from an infinite set `σ → R`, a family of points with injective
+/-- If the points are drawn from an infinite set $`\sigma \to R`, a family of points with injective
 first-jet map gives a family of distinct points with injective first-jet map of every larger
 size. -/
 theorem exists_injective_firstJetMap_injective_of_card_le [Infinite (σ → R)] [Fintype ι]
@@ -117,10 +122,11 @@ theorem rank_firstJetMatrix_map {L : Type*} [Field L] [Finite ι] [Finite σ] (�
     (firstJetMatrix (fun i s ↦ φ (P i s)) d).rank = (firstJetMatrix P d).rank := by
   rw [← firstJetMatrix_map, Matrix.rank_map]
 
-/-- **Maximal rank.** Over a field, the first-jet matrix of `card ι` points in `card σ` variables
-attains its upper bound `min ((d + card σ).choose (card σ)) (card ι * (card σ + 1))` iff the
-first-jet map is surjective (the points are well poised) or injective (no nonzero polynomial of
-total degree at most `d` is singular at all the points). -/
+/-- *Maximal rank.* Over a field, the first-jet matrix of $`\operatorname{card} \iota` points in
+$`\operatorname{card} \sigma` variables attains its upper bound
+{lean}`min ((d + Fintype.card σ).choose (Fintype.card σ)) (Fintype.card ι * (Fintype.card σ + 1))`
+iff the first-jet map is surjective (the points are well poised) or injective (no nonzero polynomial
+of total degree at most {lean}`d` is singular at all the points). -/
 theorem rank_firstJetMatrix_eq_min_iff [Fintype ι] [Fintype σ] :
     (firstJetMatrix P d).rank = min ((d + Fintype.card σ).choose (Fintype.card σ))
         (Fintype.card ι * (Fintype.card σ + 1)) ↔
@@ -132,11 +138,13 @@ theorem rank_firstJetMatrix_eq_min_iff [Fintype ι] [Fintype σ] :
   generalize Fintype.card ι * (Fintype.card σ + 1) = M at hle ⊢
   omega
 
-/-- **Maximal rank for every number of points.** Over a field `k` such that `σ → k` is infinite
-(e.g. an infinite field with `σ` nonempty), suppose there are well-poised points `P₀` and points
-`P₁` with injective first-jet map in degree `d`, and that `P₁` has at most one point more than
-`P₀`. Then for every number `card ι` of points there are distinct points of
-maximal rank `min ((d + card σ).choose (card σ)) (card ι * (card σ + 1))`. -/
+/-- *Maximal rank for every number of points.* Over a field {lean}`k` such that $`\sigma \to k` is
+infinite (e.g. an infinite field with {lean}`σ` nonempty), suppose there are well-poised points
+{lean}`P₀` and points {lean}`P₁` with injective first-jet map in degree {lean}`d`, and that
+{lean}`P₁` has at most one point more than {lean}`P₀`. Then for every number
+$`\operatorname{card} \iota` of points there are distinct points of maximal rank
+{lean}`min ((d + Fintype.card σ).choose (Fintype.card σ)) (Fintype.card ι * (Fintype.card σ + 1))`.
+-/
 theorem exists_injective_rank_firstJetMatrix_eq_min [Infinite (σ → k)] [Fintype σ]
     [Fintype ι₀] [Fintype ι₁] [Fintype ι] {P₀ : ι₀ → σ → k} {P₁ : ι₁ → σ → k}
     (hw : WellPoised P₀ d) (hinj : Function.Injective (firstJetMap P₁ d))
@@ -153,12 +161,13 @@ theorem exists_injective_rank_firstJetMatrix_eq_min [Infinite (σ → k)] [Finty
       exists_injective_firstJetMap_injective_of_card_le (κ := ι) hinj (by omega)
     exact ⟨P, hP, rank_firstJetMatrix_eq_min_iff.2 (.inr hPinj)⟩
 
-/-- **The critical counts suffice.** Over a field `k` such that `σ → k` is infinite (e.g. an
-infinite field with `σ` nonempty), write `r = card σ` and `N = (d + r).choose r`. If for both
-critical counts `q`, namely `⌊N / (r + 1)⌋` and `⌈N / (r + 1)⌉`, which are the `q` with
-`N < (q + 1) (r + 1)` and `q (r + 1) < N + (r + 1)`, there are `q` points whose first-jet matrix
-in degree `d` has maximal rank `min N (q (r + 1))`, then for every number `card ι` of points there
-are distinct such points. -/
+/-- *The critical counts suffice.* Over a field {lean}`k` such that $`\sigma \to k` is infinite
+(e.g. an infinite field with {lean}`σ` nonempty), write $`r = \operatorname{card} \sigma` and
+$`N = \binom{d + r}{r}`. If for both critical counts $`q`, namely $`\lfloor N / (r + 1)\rfloor` and
+$`\lceil N / (r + 1)\rceil`, which are the $`q` with $`N < (q + 1)(r + 1)` and
+$`q(r + 1) < N + (r + 1)`, there are $`q` points whose first-jet matrix in degree {lean}`d` has
+maximal rank $`\min(N, q(r + 1))`, then for every number $`\operatorname{card} \iota` of points
+there are distinct such points. -/
 theorem exists_injective_rank_firstJetMatrix_eq_min_of_critical [Infinite (σ → k)] [Fintype σ]
     (h : ∀ q : ℕ, (d + Fintype.card σ).choose (Fintype.card σ) < (q + 1) * (Fintype.card σ + 1) →
       q * (Fintype.card σ + 1) <

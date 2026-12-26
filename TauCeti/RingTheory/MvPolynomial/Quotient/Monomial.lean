@@ -11,24 +11,31 @@ public import Mathlib.RingTheory.MvPolynomial.Basic
 import Mathlib.LinearAlgebra.Dimension.DivisionRing
 import Mathlib.LinearAlgebra.Dimension.RankNullity
 import Mathlib.LinearAlgebra.Dimension.StrongRankCondition
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Independent monomials in a polynomial quotient over a field
 
-Let `I` be an ideal of `k[X_s : s ∈ σ]` over a field `k` and `S` a set of exponents. The classes
-modulo `I` of the monomials in `S` span a subspace of `k[X] ⧸ I`.
+Let $`I` be an ideal of $`k[X_s : s \in \sigma]` over a field $`k` and $`S` a set of exponents. The
+classes modulo $`I` of the monomials in $`S` span a subspace of $`k[X] / I`.
 
-* `TauCeti.eq_zero_of_ncard_le_finrank`: if `S` is finite and that subspace has dimension at least
-  the number of elements of `S`, then no nonzero polynomial supported on `S` lies in `I`.
-* `TauCeti.exists_linearIndependent_mk_monomial`: as many of the monomials in `S` as the dimension
-  (`Module.finrank`) of that subspace are independent modulo `I`.
+* {forward}`TauCeti.eq_zero_of_ncard_le_finrank`: if $`S` is finite and that subspace has dimension
+  at least the number of elements of $`S`, then no nonzero polynomial supported on $`S` lies in
+  $`I`.
+* {forward}`TauCeti.exists_linearIndependent_mk_monomial`: as many of the monomials in $`S` as the
+  dimension ({name}`Module.finrank`) of that subspace are independent modulo $`I`.
 
 ## References
 
-* Ported from leanprover-community/riemann-hypothesis at commit `bc0e48a9c6` (Apache 2.0,
-  descended from https://github.com/lsernau/grh-lean), file
-  `src/Lib/Shimura/ThetaModuli/FlatClosure.lean` (steps of
-  `New.Variety.ThetaNull.eq_map_and_flat_of_isCutOut`).
+* Ported from leanprover-community/riemann-hypothesis at commit [bc0e48a9c6][commit-bc0e48a9c6]
+  (Apache 2.0, descended from https://github.com/lsernau/grh-lean), file
+  [src/Lib/Shimura/ThetaModuli/FlatClosure.lean](https://github.com/leanprover-community/riemann-hypothesis/blob/bc0e48a9c6/src/Lib/Shimura/ThetaModuli/FlatClosure.lean)
+  (steps of [New.Variety.ThetaNull.eq\_map\_and\_flat\_of\_isCutOut][FlatClosure-461]).
+
+[commit-bc0e48a9c6]: https://github.com/leanprover-community/riemann-hypothesis/commit/bc0e48a9c669ade0e5ddea93cbacb03a83c353d5
+[FlatClosure-461]: https://github.com/leanprover-community/riemann-hypothesis/blob/bc0e48a9c669ade0e5ddea93cbacb03a83c353d5/src/Lib/Shimura/ThetaModuli/FlatClosure.lean#L461
 -/
 
 public section
@@ -39,8 +46,8 @@ namespace TauCeti
 
 variable {σ k : Type*} [Field k]
 
-/-- If the monomials in a finite set `S` span modulo `I` a space of dimension at least their
-number, then no nonzero polynomial supported on `S` lies in `I`. -/
+/-- If the monomials in a finite set {lean}`S` span modulo {lean}`I` a space of dimension at least
+their number, then no nonzero polynomial supported on {lean}`S` lies in {lean}`I`. -/
 theorem eq_zero_of_ncard_le_finrank {I : Ideal (MvPolynomial σ k)} {S : Set (σ →₀ ℕ)} [Finite S]
     (h_rank : S.ncard ≤ finrank k ((restrictSupport k S).map (mkₐ k I).toLinearMap))
     {s : MvPolynomial σ k} (hs : s ∈ restrictSupport k S) (hsI : s ∈ I) : s = 0 := by
@@ -53,8 +60,8 @@ theorem eq_zero_of_ncard_le_finrank {I : Ideal (MvPolynomial σ k)} {S : Set (σ
     exact hsI
   exact disjoint_def.mp h_disj s hs hs_ker
 
-/-- Among the monomials in a set `S` there are as many independent ones modulo `I` as the
-dimension (`Module.finrank`) of the space they span modulo `I`. -/
+/-- Among the monomials in a set {lean}`S` there are as many independent ones modulo {lean}`I` as
+the dimension ({name}`Module.finrank`) of the space they span modulo {lean}`I`. -/
 theorem exists_linearIndependent_mk_monomial (I : Ideal (MvPolynomial σ k)) (S : Set (σ →₀ ℕ)) :
     ∃ e : Fin (finrank k ((restrictSupport k S).map (mkₐ k I).toLinearMap)) → S,
       LinearIndependent k fun b ↦ mkₐ k I (monomial (e b : σ →₀ ℕ) 1) := by

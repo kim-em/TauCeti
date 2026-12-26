@@ -7,26 +7,29 @@ module
 
 public import TauCeti.RingTheory.MvPolynomial.Demazure.Basic
 
+set_option doc.verso true
+
 /-!
 # Iterated divided differences along a chain of variables
 
-For an injective chain of variables `v 0, v 1, …, v k`, `TauCeti.demazureChain R v` applies the
-divided differences `∂_(v 0, v 1)`, `∂_(v 1, v 2)`, …, `∂_(v (k-1), v k)` in this order. It is
-the polynomial operator of the crossing word `d_(k-1) ⋯ d_1 d_0` in the nilHecke algebra, and it
-computes the classical iterated divided difference of a one-variable polynomial.
+For an injective chain of variables $`v 0, v 1, \ldots, v k`, {forward}`TauCeti.demazureChain`
+applied to $`R` and $`v` applies the divided differences $`\partial_{(v(0), v(1))}`,
+$`\partial_{(v(1), v(2))}`, …, $`\partial_{(v(k-1), v(k))}` in this order. It is
+the polynomial operator of the crossing word $`d_{k-1} \cdots d_1 d_0` in the nilHecke algebra, and
+it computes the classical iterated divided difference of a one-variable polynomial.
 
-The main computation is that this operator sends `X (v 0) ^ j` to zero for `j < k` and
-`X (v 0) ^ k` to one. Consequently it sends a one-variable polynomial `g (X (v 0))` of degree at
-most `k` to the constant `g.coeff k`. In particular a monic polynomial of degree `k` becomes one;
-this is the polynomial step in the vanishing of cyclotomic nilHecke algebras of level below the
-number of strands. Everything holds over an arbitrary commutative ring.
+The main computation is that this operator sends $`X (v 0)^j` to zero for $`j < k` and
+$`X (v 0)^k` to one. Consequently it sends a one-variable polynomial $`g(X(v(0)))` of degree at
+most $`k` to the constant $`\operatorname{coeff}(g, k)`. In particular a monic polynomial of
+degree $`k` becomes one; this is the polynomial step in the vanishing of cyclotomic nilHecke
+algebras of level below the number of strands. Everything holds over an arbitrary commutative ring.
 
 ## References
 
 * S.-J. Kang and M. Kashiwara, *Categorification of highest weight modules via
   Khovanov–Lauda–Rouquier algebras*, §4, for the use of divided differences of dot
   polynomials in the finiteness of cyclotomic quotients.
-* A. Lascoux, *Symmetric functions and combinatorial operators on polynomials*, CBMS Regional
+* A. Lascoux, _Symmetric functions and combinatorial operators on polynomials_, CBMS Regional
   Conference Series in Mathematics 99 (2003), for iterated divided differences of powers of one
   variable.
 -/
@@ -40,9 +43,9 @@ open MvPolynomial Finset
 variable {R : Type*} [CommRing R] {σ : Type*} [DecidableEq σ]
 
 variable (R) in
-/-- The iterated divided difference along an injective chain of variables `v 0, …, v k`. It
-applies `∂_(v 0, v 1)` first and `∂_(v (k-1), v k)` last; on a single variable it is the
-identity. -/
+/-- The iterated divided difference along an injective chain of variables $`v 0, \ldots, v k`. It
+applies $`\partial_{(v(0), v(1))}` first and $`\partial_{(v(k-1), v(k))}` last; on a single
+variable it is the identity. -/
 noncomputable def demazureChain : {k : ℕ} → (Fin (k + 1) ↪ σ) →
     MvPolynomial σ R →ₗ[R] MvPolynomial σ R
   | 0, _ => LinearMap.id
@@ -59,7 +62,7 @@ theorem demazureChain_succ {k : ℕ} (v : Fin (k + 2) ↪ σ) :
     demazureChain R v = demazureChain R ((Fin.succEmb _).trans v) ∘ₗ
       demazure R (v.injective.ne zero_ne_one) := (rfl)
 
-/-- The pointwise form of `demazureChain_succ`. -/
+/-- The pointwise form of {name}`demazureChain_succ`. -/
 theorem demazureChain_succ_apply {k : ℕ} (v : Fin (k + 2) ↪ σ) (f : MvPolynomial σ R) :
     demazureChain R v f = demazureChain R ((Fin.succEmb _).trans v)
       (demazure R (v.injective.ne zero_ne_one) f) := (rfl)

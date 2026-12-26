@@ -10,6 +10,9 @@ public import TauCeti.RingTheory.MvPolynomial.Demazure.Perm
 public import TauCeti.RingTheory.MvPolynomial.WeightedHomogeneous
 public import TauCeti.RingTheory.MvPolynomial.Homogeneous.Basic
 public import Mathlib.RingTheory.MvPolynomial.Ideal
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Degrees of polynomial Demazure operators
@@ -18,22 +21,23 @@ Divided differences are homogeneous operators of degree minus the common weight 
 transposed variables. In particular, when every variable has degree two, they have degree
 minus two, as required for the graded polynomial action of the nilHecke algebra.
 
-`TauCeti.weightedHomogeneousComponent_demazure` describes this degree shift on every polynomial,
-not just on homogeneous inputs. The weights may lie in any cancellative commutative additive
-monoid, including the integers; the transposed variables must have equal weight. The ordinary
-homogeneous-component formula also gives a bound on total degree.
+{forward}`TauCeti.weightedHomogeneousComponent_demazure` describes this degree shift on every
+polynomial, not just on homogeneous inputs. The weights may lie in any cancellative commutative
+additive monoid, including the integers; the transposed variables must have equal weight. The
+ordinary homogeneous-component formula also gives a bound on total degree.
 
-The divided difference `∂_w` of a permutation lowers degree by the Coxeter length of `w`
-(`TauCeti.homogeneousComponent_demazurePerm`). Consequently, it maps the `(k + ℓ(w))`-th power of
-the ideal of the variables into the `k`-th power (`TauCeti.demazurePerm_mem_pow_idealOfVars`).
+The divided difference $`\partial_w` of a permutation lowers degree by the Coxeter length of $`w`
+({forward}`TauCeti.homogeneousComponent_demazurePerm`). Consequently, it maps the
+$`(k + \mathcal{l}(w))`-th power of the ideal of the variables into the $`k`-th power
+({forward}`TauCeti.demazurePerm_mem_pow_idealOfVars`).
 
 All results hold over arbitrary commutative rings, including rings with zero divisors.
 Cancellation uses regularity of the difference of distinct variables, following the argument
-for `SymmetricAlgebra.dividedDifference_mem_homogeneousSubmodule` with weighted gradings.
+for {name}`SymmetricAlgebra.dividedDifference_mem_homogeneousSubmodule` with weighted gradings.
 
 ## References
 
-* M. Khovanov and A. Lauda, *A diagrammatic approach to categorification of quantum groups I*,
+* M. Khovanov and A. Lauda, _A diagrammatic approach to categorification of quantum groups I_,
   §2.2, for the grading of the nilHecke polynomial action.
 -/
 
@@ -96,8 +100,8 @@ theorem homogeneousComponent_demazure (h : i ≠ j) (d : ℕ) (f : MvPolynomial 
   simpa only [homogeneousComponent, Pi.one_apply, add_comm 1 d] using
     weightedHomogeneousComponent_demazure h (w := (1 : σ → ℕ)) rfl d f
 
-/-- A divided difference of a homogeneous polynomial of degree `d + 1` is homogeneous of
-degree `d`. -/
+/-- A divided difference of a homogeneous polynomial of degree $`d + 1` is homogeneous of
+degree {lean}`d`. -/
 theorem demazure_isHomogeneous (h : i ≠ j) {d : ℕ} {f : MvPolynomial σ R}
     (hf : f.IsHomogeneous (d + 1)) : (demazure R h f).IsHomogeneous d := by
   simpa only [homogeneousComponent_demazure, homogeneousComponent_eq_self hf] using
@@ -128,8 +132,9 @@ open BraidGroup
 variable {n : ℕ}
 
 variable (R) in
-/-- Along any word in the adjacent divided differences, the homogeneous component of degree `d`
-of the output is the word applied to the component of degree `d` plus the word length. -/
+/-- Along any word in the adjacent divided differences, the homogeneous component of degree
+{lean}`d` of the output is the word applied to the component of degree {lean}`d` plus the word
+length. -/
 private theorem homogeneousComponent_list_prod_map_demazureSymmetric (ω : List (Fin (n - 1)))
     (d : ℕ) (f : MvPolynomial (Fin n) R) :
     homogeneousComponent d
@@ -143,9 +148,9 @@ private theorem homogeneousComponent_list_prod_map_demazureSymmetric (ω : List 
       homogeneousComponent_demazure, ih, List.length_cons]
     rw [add_right_comm, add_assoc]
 
-/-- **Divided differences of permutations are homogeneous of degree minus the length.** The
-homogeneous component of degree `d` of `∂_w f` is `∂_w` applied to the component of `f` of degree
-`d + ℓ(w)`. -/
+/-- *Divided differences of permutations are homogeneous of degree minus the length.* The
+homogeneous component of degree {lean}`d` of $`\partial_w(f)` is $`\partial_w` applied to the
+component of {lean}`f` of degree $`d + \mathcal{l}(w)`. -/
 theorem homogeneousComponent_demazurePerm (w : Equiv.Perm (Fin n)) (d : ℕ)
     (f : MvPolynomial (Fin n) R) :
     homogeneousComponent d (demazurePerm R w f) =
@@ -154,9 +159,11 @@ theorem homogeneousComponent_demazurePerm (w : Equiv.Perm (Fin n)) (d : ℕ)
   rw [demazurePerm_wordProd R hω, hω.eq]
   exact homogeneousComponent_list_prod_map_demazureSymmetric R ω d f
 
-/-- The divided difference `∂_w` of a permutation maps the `(k + ℓ(w))`-th power of the ideal of
-the variables into its `k`-th power. In particular, for `k = 1`, `∂_w f` has zero constant
-coefficient whenever every monomial of `f` has degree greater than `ℓ(w)`. -/
+/-- The divided difference $`\partial_w` of a permutation maps the $`(k + \mathcal{l}(w))`-th power
+of the ideal of the variables into its {lean}`k`-th power. In particular, for $`k = 1`,
+$`\partial_w(f)` has zero constant coefficient whenever every monomial of {lean}`f` has degree
+greater than $`\mathcal{l}(w)`.
+-/
 theorem demazurePerm_mem_pow_idealOfVars (w : Equiv.Perm (Fin n)) {k : ℕ}
     {f : MvPolynomial (Fin n) R}
     (hf : f ∈ idealOfVars (Fin n) R ^ (k + (permCoxeterSystem n).length w)) :

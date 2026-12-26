@@ -8,20 +8,22 @@ module
 public import TauCeti.RingTheory.MvPolynomial.Lazard.Evaluation
 import Mathlib.Data.Set.Finite.Lemmas
 
+set_option doc.verso true
+
 /-!
 # Uniform expansions along monomial curves
 
-Suppose the Taylor coefficients of a polynomial `p` below an exponent `v` in lexicographic
-order vanish at every point of a set `S`. An evaluator `c` separates `v` from all larger
+Suppose the Taylor coefficients of a polynomial $`p` below an exponent $`v` in lexicographic
+order vanish at every point of a set $`S`. An evaluator $`c` separates $`v` from all larger
 exponents by weighted degree. There is then a single polynomial remainder, with coefficients
-polynomial in the center `a`, such that on `S`
+polynomial in the center $`a`, such that on $`S`
 
-`p(a + y^c) = y^(weight c v) * (p_{a,v} + y * R(a,y))`.
+$`p(a + y^c) = y^{\operatorname{weight}(c, v)} \cdot (p_{a,v} + y \cdot R(a,y))`.
 
 The coefficient ring can itself be a polynomial ring in a further variable. In that case the
 identity retains that variable, even when ordinary specialization vanishes identically. The
 least removed Lazard exponent on a set supplies the required vanishing of lower coefficients;
-for nonzero `p`, the leading term at every point attaining that minimum is its nonzero Lazard
+for nonzero $`p`, the leading term at every point attaining that minimum is its nonzero Lazard
 evaluation.
 This uniform identity is used to deform Lazard evaluations into ordinary fibers.
 
@@ -42,11 +44,11 @@ section CommSemiring
 
 variable {σ R : Type*} [LinearOrder σ] [CommSemiring R]
 
-/-- If all Taylor coefficients lexicographically below `v` vanish on `S`, restriction to a
-monomial curve with evaluator `c` factors uniformly as `X^(weight c v)` times the sum of the
-coefficient at `v` and `X` times a remainder polynomial. The remainder is polynomial in the center
-and the curve parameter, not a separately chosen polynomial at each center. No nonvanishing
-of the coefficient at `v` is required. -/
+/-- If all Taylor coefficients lexicographically below {lean}`v` vanish on {lean}`S`, restriction to
+a monomial curve with evaluator {lean}`c` factors uniformly as $`X^{\operatorname{weight}(c, v)}`
+times the sum of the coefficient at {lean}`v` and {name}`X` times a remainder polynomial. The
+remainder is polynomial in the center and the curve parameter, not a separately chosen polynomial at
+each center. No nonvanishing of the coefficient at {lean}`v` is required. -/
 theorem exists_aeval_monomialCurve_eq_pow_mul
     (p : MvPolynomial σ R) {S : Set (σ → R)} {V : Set (σ →₀ ℕ)} {v : σ →₀ ℕ}
     {c : σ → ℕ} (hv : v ∈ V) (hc : TauCeti.IsLazardEvaluator V c)
@@ -105,13 +107,13 @@ section LazardExponent
 
 variable {R : Type*} [CommRing R] {n : ℕ}
 
-/-- On any nonempty set of base points, choose an evaluator for all removed Lazard exponents
-and a prescribed finite set `V` of other exponents, and the lexicographic minimum of the removed
-exponents. The polynomial admits a single remainder expansion on the whole set with that
-minimum as the common factored exponent. For `R = A[Z]`, the remainder retains `Z` as well as the
-center and the monomial-curve parameter. The coefficient at the minimum may vanish at points with
-a larger removed exponent. The extra set `V` allows the same curve to detect the valuations of
-leading coefficients, trailing coefficients, and discriminants. -/
+/-- On any nonempty set of base points, choose an evaluator for all removed Lazard exponents and a
+prescribed finite set {lean}`V` of other exponents, and the lexicographic minimum of the removed
+exponents. The polynomial admits a single remainder expansion on the whole set with that minimum as
+the common factored exponent. For $`R = A[Z]`, the remainder retains $`Z` as well as the center and
+the monomial-curve parameter. The coefficient at the minimum may vanish at points with a larger
+removed exponent. The extra set {lean}`V` allows the same curve to detect the valuations of leading
+coefficients, trailing coefficients, and discriminants. -/
 theorem exists_isLazardEvaluator_aeval_monomialCurve_eq_pow_mul
     (p : MvPolynomial (Fin n) R) {S : Set (Fin n → R)} (hS : S.Nonempty)
     {V : Set (Fin n →₀ ℕ)} (hV : V.Finite) :

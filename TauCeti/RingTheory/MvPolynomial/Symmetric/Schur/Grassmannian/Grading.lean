@@ -11,24 +11,26 @@ public import TauCeti.RingTheory.GradedAlgebra.Homogeneous.Quotient
 public import TauCeti.Combinatorics.Young.Rect.Partitions
 public import TauCeti.LinearAlgebra.DirectSum.Basis
 
+set_option doc.verso true
+
 /-!
 # The grading of the Grassmannian Schur quotient
 
-The ideal `(h_{m+1}, …, h_{m+n})` in the symmetric polynomials is homogeneous for
-any common weight `c` of the variables. Its quotient inherits this grading, and the
-rectangular Schur basis vector indexed by `μ` has degree `μ.card • c`.
+The ideal $`(h_{m+1}, \ldots, h_{m+n})` in the symmetric polynomials is homogeneous for
+any common weight $`c` of the variables. Its quotient inherits this grading, and the
+rectangular Schur basis vector indexed by $`\mu` has degree $`\operatorname{card}(\mu) \bullet c`.
 
-Each homogeneous piece is free over the coefficient ring, with basis the diagrams
-of that degree. Taking `c = 2 : ℤ` gives the coefficient grading in the Grassmannian
-matrix model of cyclotomic nilHecke algebras. The rank formula holds over every nonzero
-commutative coefficient ring, without a field hypothesis. The construction uses
-`GradedAlgebra.gradedAlgebraQuotientPiece` for the quotient grading and
-`Module.Basis.spanImageFiber` for the homogeneous bases.
+Each homogeneous piece is free over the coefficient ring, with basis the diagrams of that degree.
+Taking $`c = 2 : \mathbb{Z}` gives the coefficient grading in the Grassmannian matrix model of
+cyclotomic nilHecke algebras. The rank formula holds over every nonzero commutative coefficient
+ring, without a field hypothesis. The construction uses
+{name (full := TauCeti.GradedAlgebra.gradedAlgebraQuotientPiece)}`GradedAlgebra.gradedAlgebraQuotientPiece`
+for the quotient grading and {name}`Module.Basis.spanImageFiber` for the homogeneous bases.
 
 ## References
 
-* W. Fulton, *Young Tableaux*, §9.4, for the Grassmannian Schur presentation.
-* A. D. Lauda, *An introduction to diagrammatic algebra and categorified quantum sl₂*,
+* W. Fulton, _Young Tableaux_, §9.4, for the Grassmannian Schur presentation.
+* A. D. Lauda, _An introduction to diagrammatic algebra and categorified quantum sl₂_,
   §5.4, for its role in cyclotomic nilHecke algebras.
 -/
 
@@ -56,7 +58,7 @@ theorem isHomogeneous_grassmannianIdeal :
   rw [Subalgebra.mem_grading_iff, mem_weightedHomogeneousSubmodule, coe_symmetricHsymm]
   exact (isHomogeneous_hsymm (m + j + 1)).isWeightedHomogeneous_const c
 
-/-- The grading of the Grassmannian quotient with common variable weight `c`, obtained
+/-- The grading of the Grassmannian quotient with common variable weight {lean}`c`, obtained
 by taking the images of the homogeneous symmetric polynomials. -/
 def grassmannianGrading : M → Submodule R
     (symmetricSubalgebra (Fin n) R ⧸ grassmannianIdeal n m R) :=
@@ -72,8 +74,8 @@ theorem grassmannianGrading_def :
   (rfl)
 
 omit [DecidableEq M] in
-/-- A class has degree `d` exactly when it has a symmetric representative of weighted
-degree `d`. -/
+/-- A class has degree {lean}`d` exactly when it has a symmetric representative of weighted
+degree {lean}`d`. -/
 theorem mem_grassmannianGrading_iff (d : M)
     (x : symmetricSubalgebra (Fin n) R ⧸ grassmannianIdeal n m R) :
     x ∈ grassmannianGrading n m R c d ↔
@@ -149,7 +151,8 @@ theorem grassmannianDegreeBasis_repr_apply (d : M) (y : grassmannianGrading n m 
         grassmannianIdeal n m R) μ.val := by
   simp [grassmannianDegreeBasis]
 
-/-- The degree-`d` projection of a class keeps exactly its Schur coordinates of degree `d`. -/
+/-- The degree-{lean}`d` projection of a class keeps exactly its Schur coordinates of degree
+{lean}`d`. -/
 theorem grassmannianDegreeBasis_repr_decompose [DecidableEq M] (d : M)
     (x : symmetricSubalgebra (Fin n) R ⧸ grassmannianIdeal n m R)
     (μ : {μ : Set.Iic (YoungDiagram.rect n m) // μ.val.card • c = d}) :

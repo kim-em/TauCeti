@@ -15,94 +15,107 @@ import TauCeti.Data.Finsupp.Weight
 import TauCeti.LinearAlgebra.HermiteInterpolation
 import TauCeti.LinearAlgebra.Matrix.Rank
 import TauCeti.RingTheory.MvPolynomial.Finrank
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Interpolation of values and first derivatives by bounded-degree polynomials
 
-Let `P : ι → σ → R` be a family of points and `d` a degree bound. The first-jet map
-`TauCeti.firstJetMap P d` sends a polynomial `f` of total degree at most `d` to the family of its
-values `f (P i)` and first partial derivatives `∂ⱼ f (P i)` at the points, with the rows of a
-point indexed by `Option σ`: `none` selects the value and `some j` the `j`-th partial derivative.
-It is the jet evaluation map `MvPolynomial.jetEval` with the Hasse derivative orders `0` and `eⱼ`
-at each point. The family `P` is *well poised* in degree `d`, `TauCeti.WellPoised P d`, when every
-prescription of values and first derivatives at the points is attained, that is, when the first-jet
-map is surjective. This is Hermite interpolation with double points in several variables.
+Let $`P : \iota \to \sigma \to R` be a family of points and $`d` a degree bound. The first-jet map
+{forward}`TauCeti.firstJetMap` of $`P` and $`d` sends a polynomial $`f` of total degree at most $`d`
+to the family of its values $`f(P(i))` and first partial derivatives $`\partial_j f(P(i))` at the
+points, with the rows of a point indexed by {forward_lean}`Option σ`: {name}`none` selects the value
+and {forward_lean}`some j` the $`j`-th partial derivative. It is the jet evaluation map
+{name}`MvPolynomial.jetEval` with the Hasse derivative orders $`0` and $`e_j` at each point. The
+family $`P` is _well poised_ in degree $`d`, {forward}`TauCeti.WellPoised` of $`P` and $`d`, when
+every prescription of values and first derivatives at the points is attained, that is, when the
+first-jet map is surjective. This is Hermite interpolation with double points in several variables.
 
 Surjectivity splits into two steps: the values can be prescribed, by
-`TauCeti.firstJetValueMap`, and the derivatives of the polynomials vanishing at the points can be
-prescribed, by `TauCeti.firstJetDerivMap` on the kernel of the value map. In the monomial
-coordinates of `MvPolynomial.basisRestrictTotalDegree` the first-jet map is multiplication by the
-matrix `TauCeti.firstJetMatrix P d`, the jet matrix `MvPolynomial.jetMatrix` of these orders,
-whose `(i, none)` row lists the values `P i ^ α` of the monomials and whose `(i, some j)` row lists
-their derivatives `αⱼ P i ^ (α - eⱼ)`. Its rank equals
-`Module.finrank R (LinearMap.range (firstJetMap P d))` and is bounded above by
-`min ((d + card σ).choose (card σ)) (card ι * (card σ + 1))`. Over a field, the points are
-well poised exactly when this matrix has full row rank `|ι| (|σ| + 1)`.
+{forward}`TauCeti.firstJetValueMap`, and the derivatives of the polynomials vanishing at the points
+can be prescribed, by {forward}`TauCeti.firstJetDerivMap` on the kernel of the value map. In the
+monomial coordinates of {name}`MvPolynomial.basisRestrictTotalDegree` the first-jet map is
+multiplication by the matrix {forward}`TauCeti.firstJetMatrix` of $`P` and $`d`, the jet matrix
+{name}`MvPolynomial.jetMatrix` of these orders, whose {forward_lean}`(i, none)` row lists the values
+$`P i^{\alpha}` of the monomials and whose {forward_lean}`(i, some j)` row lists their derivatives
+$`\alpha_j P i^{\alpha - e_j}`. Its rank equals
+$`\operatorname{finrank}_R(\operatorname{range}(\operatorname{firstJetMap}(P, d)))` and is bounded
+above by
+$`\min\left(\binom{d + \operatorname{card} \sigma}{\operatorname{card} \sigma}, \operatorname{card} \iota \cdot (\operatorname{card} \sigma + 1)\right)`.
+Over a field, the points are well poised exactly when this matrix has full row rank
+$`|\iota| (|\sigma| + 1)`.
 
-In one variable (`[Unique σ]`), identifying `firstJetMap P d` with `Polynomial.hasseJet` of
-uniform multiplicity `2` via `MvPolynomial.uniqueAlgEquiv` yields Hermite interpolation for
-double points: over a commutative ring with unit node differences, `firstJetMap P d` is injective
-when `d + 1 ≤ 2 * card ι` and surjective when `2 * card ι ≤ d + 1`; under `[StrongRankCondition R]`
-(and in particular over any field for injective `P`), `firstJetMatrix P d` has exact rank
-`min (d + 1) (2 * card ι)`.
+In one variable ({forward_lean}`[Unique σ]`), identifying {forward}`TauCeti.firstJetMap` of $`P` and
+$`d` with {name}`Polynomial.hasseJet` of uniform multiplicity $`2` via
+{name}`MvPolynomial.uniqueAlgEquiv` yields Hermite interpolation for double points: over a
+commutative ring with unit node differences, {forward}`TauCeti.firstJetMap` of $`P` and $`d` is
+injective when $`d + 1 \le 2 \cdot \operatorname{card} \iota` and surjective when
+$`2 \cdot \operatorname{card} \iota \le d + 1`; under the hypothesis {name}`StrongRankCondition` on
+$`R` (and in particular over any field for injective $`P`), {forward}`TauCeti.firstJetMatrix` of
+$`P` and $`d` has exact rank $`\min(d + 1, 2 \cdot \operatorname{card} \iota)`.
 
 ## Main definitions
 
-* `TauCeti.firstJetMap P d`: values and first partial derivatives at the points `P i` of the
-  polynomials of total degree at most `d`.
-* `TauCeti.firstJetValueMap P d`, `TauCeti.firstJetDerivMap P d`: its value rows, and its
-  derivative rows on the polynomials vanishing at every point.
-* `TauCeti.firstJetMatrix P d`: the monomial matrix of the first-jet map.
-* `TauCeti.WellPoised P d`: the first-jet map is surjective.
+* {forward}`TauCeti.firstJetMap` of $`P` and $`d`: values and first partial derivatives at the
+  points $`P(i)` of the polynomials of total degree at most $`d`.
+* {forward}`TauCeti.firstJetValueMap` of $`P` and $`d`, {forward}`TauCeti.firstJetDerivMap` of $`P`
+  and $`d`: its value rows, and its derivative rows on the polynomials vanishing at every point.
+* {forward}`TauCeti.firstJetMatrix` of $`P` and $`d`: the monomial matrix of the first-jet map.
+* {forward}`TauCeti.WellPoised` of $`P` and $`d`: the first-jet map is surjective.
 
 ## Main results
 
-* `TauCeti.firstJetMap_surjective_iff`: the first-jet map is onto iff the value map is onto and
-  the derivative map on its kernel is onto; at well-poised points both are onto
-  (`TauCeti.WellPoised.firstJetValueMap_surjective`,
-  `TauCeti.WellPoised.firstJetDerivMap_surjective`).
-* `TauCeti.firstJetMatrix_mulVec`, `TauCeti.toLin_firstJetMatrix`: the matrix represents the
-  first-jet map in monomial coordinates.
-* `TauCeti.firstJetMap_surjective_iff_mulVec_surjective`: the first-jet map is onto iff
+* {forward}`TauCeti.firstJetMap_surjective_iff`: the first-jet map is onto iff the value map is onto
+  and the derivative map on its kernel is onto; at well-poised points both are onto
+  ({forward}`TauCeti.WellPoised.firstJetValueMap_surjective`,
+  {forward}`TauCeti.WellPoised.firstJetDerivMap_surjective`).
+* {forward}`TauCeti.firstJetMatrix_mulVec`, {forward}`TauCeti.toLin_firstJetMatrix`: the matrix
+  represents the first-jet map in monomial coordinates.
+* {forward}`TauCeti.firstJetMap_surjective_iff_mulVec_surjective`: the first-jet map is onto iff
   multiplication by its matrix is onto.
-* `TauCeti.rank_firstJetMatrix_eq_finrank_range`, `TauCeti.rank_firstJetMatrix_le`: matrix rank
-  equals the rank of the range of `firstJetMap P d` and is bounded by the row and column counts.
-* `TauCeti.wellPoised_iff`: the points are well poised iff the first-jet map is surjective.
-* `TauCeti.WellPoised.rank_firstJetMatrix`, `TauCeti.WellPoised.card_mul_le_choose`,
-  `TauCeti.wellPoised_iff_rank`: well-poisedness forces full row rank and the dimension bound, and
-  over a field is equivalent to full row rank `|ι| (|σ| + 1)`.
-* `TauCeti.firstJetMap_injective_iff_rank`: over a field, the first-jet map is injective iff the
-  first-jet matrix has full column rank `(d + |σ|).choose |σ|`.
-* `TauCeti.injective_of_det_submatrix_firstJetMatrix_ne_zero`,
-  `TauCeti.wellPoised_of_isUnit_det_submatrix_firstJetMatrix`: a configuration at which a maximal
-  minor of the first-jet matrix does not vanish consists of distinct points, and it is well poised
-  when that minor is a unit, for instance a nonzero element of a field.
-* `TauCeti.le_rank_firstJetMatrix_of_isUnit_submatrix`,
-  `TauCeti.rank_firstJetMatrix_eq_of_isUnit_submatrix`: integer rank witnesses. For a
-  configuration with natural coordinates, a square submatrix of size `t` of the first-jet matrix
-  that is invertible over some field, such as `ZMod p`, bounds the rank below by `t` over every
-  field of characteristic zero, and gives rank exactly `t` when `t` is the largest possible rank.
-* `TauCeti.firstJetMap_comp`, `TauCeti.firstJetValueMap_comp`, `TauCeti.firstJetDerivMap_comp`,
-  `TauCeti.rank_firstJetMatrix_comp_equiv`: reindexing the points.
-* `TauCeti.WellPoised.mono`, `TauCeti.WellPoised.comp_injective`,
-  `TauCeti.wellPoised_comp_equiv`: raising the degree and passing to a subfamily or a
+* {forward}`TauCeti.rank_firstJetMatrix_eq_finrank_range`,
+  {forward}`TauCeti.rank_firstJetMatrix_le`: matrix rank equals the rank of the range of
+  {forward}`TauCeti.firstJetMap` of $`P` and $`d`, and is bounded by the row and column counts.
+* {forward}`TauCeti.wellPoised_iff`: the points are well poised iff the first-jet map is surjective.
+* {forward}`TauCeti.WellPoised.rank_firstJetMatrix`,
+  {forward}`TauCeti.WellPoised.card_mul_le_choose`, {forward}`TauCeti.wellPoised_iff_rank`:
+  well-poisedness forces full row rank and the dimension bound, and over a field is equivalent to
+  full row rank $`|\iota| (|\sigma| + 1)`.
+* {forward}`TauCeti.firstJetMap_injective_iff_rank`: over a field, the first-jet map is injective
+  iff the first-jet matrix has full column rank $`\binom{d + |\sigma|}{|\sigma|}`.
+* {forward}`TauCeti.injective_of_det_submatrix_firstJetMatrix_ne_zero`,
+  {forward}`TauCeti.wellPoised_of_isUnit_det_submatrix_firstJetMatrix`: a configuration at which a
+  maximal minor of the first-jet matrix does not vanish consists of distinct points, and it is well
+  poised when that minor is a unit, for instance a nonzero element of a field.
+* {forward}`TauCeti.le_rank_firstJetMatrix_of_isUnit_submatrix`,
+  {forward}`TauCeti.rank_firstJetMatrix_eq_of_isUnit_submatrix`: integer rank witnesses. For a
+  configuration with natural coordinates, a square submatrix of size $`t` of the first-jet matrix
+  that is invertible over some field, such as {forward_lean}`ZMod p`, bounds the rank below by $`t`
+  over every field of characteristic zero, and gives rank exactly $`t` when $`t` is the largest
+  possible rank.
+* {forward}`TauCeti.firstJetMap_comp`, {forward}`TauCeti.firstJetValueMap_comp`,
+  {forward}`TauCeti.firstJetDerivMap_comp`, {forward}`TauCeti.rank_firstJetMatrix_comp_equiv`:
+  reindexing the points.
+* {forward}`TauCeti.WellPoised.mono`, {forward}`TauCeti.WellPoised.comp_injective`,
+  {forward}`TauCeti.wellPoised_comp_equiv`: raising the degree and passing to a subfamily or a
   reindexing of the points preserve well-poisedness.
-* `TauCeti.WellPoised.injective`: over a nontrivial commutative semiring, well-poised points are
-  distinct.
-* `TauCeti.wellPoised_of_isEmpty`, `TauCeti.wellPoised_of_subsingleton`,
-  `TauCeti.not_wellPoised_zero`: empty configurations are well poised in every degree, singleton
-  configurations (in finitely many variables over a commutative ring) are well poised in positive
-  degree, and over a nontrivial commutative semiring with at least one variable, no nonempty point
-  family is well poised in degree zero.
-* `TauCeti.firstJetMap_injective_of_unique`, `TauCeti.wellPoised_of_unique`,
-  `TauCeti.rank_firstJetMatrix_of_unique`, `TauCeti.wellPoised_iff_of_unique`,
-  `TauCeti.rank_firstJetMatrix_of_unique_of_injective`,
-  `TauCeti.wellPoised_iff_of_unique_of_injective`: univariate double-point Hermite interpolation
-  and exact rank `min (d + 1) (2 * card ι)`.
+* {forward}`TauCeti.WellPoised.injective`: over a nontrivial commutative semiring, well-poised
+  points are distinct.
+* {forward}`TauCeti.wellPoised_of_isEmpty`, {forward}`TauCeti.wellPoised_of_subsingleton`,
+  {forward}`TauCeti.not_wellPoised_zero`: empty configurations are well poised in every degree,
+  singleton configurations (in finitely many variables over a commutative ring) are well poised in
+  positive degree, and over a nontrivial commutative semiring with at least one variable, no
+  nonempty point family is well poised in degree zero.
+* {forward}`TauCeti.firstJetMap_injective_of_unique`, {forward}`TauCeti.wellPoised_of_unique`,
+  {forward}`TauCeti.rank_firstJetMatrix_of_unique`, {forward}`TauCeti.wellPoised_iff_of_unique`,
+  {forward}`TauCeti.rank_firstJetMatrix_of_unique_of_injective`,
+  {forward}`TauCeti.wellPoised_iff_of_unique_of_injective`: univariate double-point Hermite
+  interpolation and exact rank $`\min(d + 1, 2 \cdot \operatorname{card} \iota)`.
 
 ## References
 
-* J.-M. Couveignes, *Enumerating number fields*, Ann. of Math. 192 (2020), no. 2, 487–497, §3.
+* J.-M. Couveignes, _Enumerating number fields_, Ann. of Math. 192 (2020), no. 2, 487–497, §3.
 -/
 
 public section
@@ -119,10 +132,11 @@ section CommSemiring
 
 variable [CommSemiring R] (P : ι → σ → R) (d : ℕ)
 
-/-- The first-jet map of the points `P i` in degree `d`: a polynomial `f` of total degree at
-most `d` is sent to the family whose `(i, none)` entry is the value `f (P i)` and whose
-`(i, some j)` entry is the partial derivative `∂ⱼ f (P i)`. It is `MvPolynomial.jetEval` with the
-Hasse derivative orders `0` and `eⱼ`, curried in the row index. -/
+/-- The first-jet map of the points $`P(i)` in degree {lean}`d`: a polynomial $`f` of total degree
+at most {lean}`d` is sent to the family whose {forward_lean}`(i, none)` entry is the value
+$`f(P(i))` and whose {forward_lean}`(i, some j)` entry is the partial derivative
+$`\partial_j f(P(i))`. It is {name}`MvPolynomial.jetEval` with the Hasse derivative orders $`0` and
+$`e_j`, curried in the row index. -/
 noncomputable def firstJetMap : restrictTotalDegree σ R d →ₗ[R] ι → Option σ → R :=
   (LinearEquiv.curry R R ι (Option σ)).toLinearMap ∘ₗ
     jetEval {s : σ →₀ ℕ | s.degree ≤ d} (fun z ↦ P z.1) (fun z ↦ z.2.elim 0 (Finsupp.single · 1)) ∘ₗ
@@ -134,7 +148,7 @@ theorem firstJetMap_apply_none (f : restrictTotalDegree σ R d) (i : ι) :
     firstJetMap P d f i none = eval (P i) (f : MvPolynomial σ R) := by
   simp [firstJetMap]
 
-/-- The `j`-th derivative row of the first jet at a point. -/
+/-- The {lean}`j`-th derivative row of the first jet at a point. -/
 @[simp]
 theorem firstJetMap_apply_some (f : restrictTotalDegree σ R d) (i : ι) (j : σ) :
     firstJetMap P d f i (some j) = eval (P i) (pderiv j (f : MvPolynomial σ R)) := by
@@ -154,8 +168,8 @@ theorem firstJetMap_comp_inclusion {d e : ℕ} (h : d ≤ e) :
   ext f i z
   cases z <;> simp
 
-/-- A bounded-degree polynomial lies in the kernel of `firstJetMap P d` iff it and all of its
-first partial derivatives vanish at every `P i`. -/
+/-- A bounded-degree polynomial lies in the kernel of {lean}`firstJetMap P d` iff it and all of its
+first partial derivatives vanish at every $`P(i)`. -/
 theorem mem_ker_firstJetMap_iff (f : restrictTotalDegree σ R d) :
     f ∈ LinearMap.ker (firstJetMap P d) ↔
       ∀ i, eval (P i) (f : MvPolynomial σ R) = 0 ∧
@@ -163,12 +177,13 @@ theorem mem_ker_firstJetMap_iff (f : restrictTotalDegree σ R d) :
   simp only [LinearMap.mem_ker, funext_iff, Pi.zero_apply, Option.forall,
     firstJetMap_apply_none, firstJetMap_apply_some]
 
-/-- The value map of the points `P i` in degree `d`: a polynomial `f` of total degree at most `d`
-is sent to its values `f (P i)`. These are the `none` rows of `TauCeti.firstJetMap P d`. -/
+/-- The value map of the points $`P(i)` in degree {lean}`d`: a polynomial $`f` of total degree at
+most {lean}`d` is sent to its values $`f(P(i))`. These are the {name}`none` rows of
+{lean}`TauCeti.firstJetMap P d`. -/
 noncomputable def firstJetValueMap : restrictTotalDegree σ R d →ₗ[R] ι → R :=
   LinearMap.compLeft (LinearMap.proj none) ι ∘ₗ firstJetMap P d
 
-/-- The value map consists of the `none` rows of the first-jet map. -/
+/-- The value map consists of the {name}`none` rows of the first-jet map. -/
 theorem firstJetValueMap_apply_eq_firstJetMap (f : restrictTotalDegree σ R d) (i : ι) :
     firstJetValueMap P d f i = firstJetMap P d f i none := (rfl)
 
@@ -188,16 +203,17 @@ theorem mem_ker_firstJetValueMap {f : restrictTotalDegree σ R d} :
     f ∈ LinearMap.ker (firstJetValueMap P d) ↔ ∀ i, eval (P i) (f : MvPolynomial σ R) = 0 := by
   simp [funext_iff]
 
-/-- The derivative map of the points `P i` in degree `d`: a polynomial `f` of total degree at
-most `d` vanishing at every point is sent to its first partial derivatives `∂ⱼ f (P i)`. These are
-the `some` rows of `TauCeti.firstJetMap P d` on the kernel of `TauCeti.firstJetValueMap P d`. -/
+/-- The derivative map of the points $`P(i)` in degree {lean}`d`: a polynomial $`f` of total degree
+at most {lean}`d` vanishing at every point is sent to its first partial derivatives
+$`\partial_j f(P(i))`. These are the {name}`some` rows of {lean}`TauCeti.firstJetMap P d` on the
+kernel of {lean}`TauCeti.firstJetValueMap P d`. -/
 noncomputable def firstJetDerivMap :
     LinearMap.ker (firstJetValueMap P d) →ₗ[R] ι → σ → R :=
   LinearMap.compLeft (LinearMap.funLeft R R some) ι ∘ₗ firstJetMap P d ∘ₗ
     (LinearMap.ker (firstJetValueMap P d)).subtype
 
-/-- The derivative map consists of the `some` rows of the first-jet map on the kernel of the value
-map. -/
+/-- The derivative map consists of the {name}`some` rows of the first-jet map on the kernel of the
+value map. -/
 theorem firstJetDerivMap_apply_eq_firstJetMap (f : LinearMap.ker (firstJetValueMap P d)) (i : ι)
     (j : σ) : firstJetDerivMap P d f i j = firstJetMap P d f i (some j) := (rfl)
 
@@ -207,7 +223,7 @@ theorem firstJetDerivMap_apply (f : LinearMap.ker (firstJetValueMap P d)) (i : �
       eval (P i) (pderiv j ((f : restrictTotalDegree σ R d) : MvPolynomial σ R)) := by
   rw [firstJetDerivMap_apply_eq_firstJetMap, firstJetMap_apply_some]
 
-/-- A polynomial vanishing at the points `P i` vanishes at the points of a reindexed family. -/
+/-- A polynomial vanishing at the points $`P(i)` vanishes at the points of a reindexed family. -/
 theorem ker_firstJetValueMap_le_comp (e : κ → ι) :
     LinearMap.ker (firstJetValueMap P d) ≤ LinearMap.ker (firstJetValueMap (P ∘ e) d) := by
   rw [firstJetValueMap_comp]
@@ -224,8 +240,8 @@ theorem ker_firstJetValueMap_comp_of_surjective {e : κ → ι} (he : Function.S
   exact hf k
 
 /-- Reindexing the points reindexes the derivatives of the polynomials vanishing at the points. For
-a surjection `e`, the inclusion of kernels is the identification
-`TauCeti.ker_firstJetValueMap_comp_of_surjective`. -/
+a surjection {lean}`e`, the inclusion of kernels is the identification
+{name}`TauCeti.ker_firstJetValueMap_comp_of_surjective`. -/
 theorem firstJetDerivMap_comp (e : κ → ι) :
     firstJetDerivMap (P ∘ e) d ∘ₗ Submodule.inclusion (ker_firstJetValueMap_le_comp P d e) =
       LinearMap.funLeft R (σ → R) e ∘ₗ firstJetDerivMap P d := by
@@ -233,11 +249,12 @@ theorem firstJetDerivMap_comp (e : κ → ι) :
   funext k j
   simp
 
-/-- The monomial matrix of the first-jet map of the points `P i` in degree `d`. Its rows are
-indexed by a point and an element of `Option σ`, its columns by the exponents `α` of degree at
-most `d`; the `(i, none)` entry is `P i ^ α` and the `(i, some j)` entry is `αⱼ P i ^ (α - eⱼ)`,
-see `TauCeti.firstJetMatrix_apply_none` and `TauCeti.firstJetMatrix_apply_some`. It is
-`MvPolynomial.jetMatrix` with the Hasse derivative orders `0` and `eⱼ`. -/
+/-- The monomial matrix of the first-jet map of the points $`P(i)` in degree {lean}`d`. Its rows are
+indexed by a point and an element of {lean}`Option σ`, its columns by the exponents $`\alpha` of
+degree at most {lean}`d`; the {forward_lean}`(i, none)` entry is $`P i^{\alpha}` and the
+{forward_lean}`(i, some j)` entry is $`\alpha_j P i^{\alpha - e_j}`, see
+{forward}`TauCeti.firstJetMatrix_apply_none` and {forward}`TauCeti.firstJetMatrix_apply_some`. It is
+{name}`MvPolynomial.jetMatrix` with the Hasse derivative orders $`0` and $`e_j`. -/
 noncomputable def firstJetMatrix : Matrix (ι × Option σ) {s : σ →₀ ℕ // s.degree ≤ d} R :=
   jetMatrix {s : σ →₀ ℕ | s.degree ≤ d} (fun z ↦ P z.1) (fun z ↦ z.2.elim 0 (Finsupp.single · 1))
 
@@ -284,17 +301,17 @@ theorem firstJetMap_surjective_iff_mulVec_surjective [Fintype σ] [DecidableEq �
   rw [← Function.Surjective.of_comp_iff _ (basisRestrictTotalDegree σ R d).equivFun.surjective, h,
     EquivLike.comp_surjective]
 
-/-- Mapping the entries of `firstJetMatrix P d` along a ring homomorphism `φ : R →+* S` produces
-the first-jet matrix of the image configuration `fun i s ↦ φ (P i s)`. -/
+/-- Mapping the entries of {lean}`firstJetMatrix P d` along a ring homomorphism {lean}`φ : R →+* S`
+produces the first-jet matrix of the image configuration {lean}`fun i s ↦ φ (P i s)`. -/
 @[simp]
 theorem firstJetMatrix_map {S : Type*} [CommSemiring S] (φ : R →+* S) :
     (firstJetMatrix P d).map φ = firstJetMatrix (fun i s ↦ φ (P i s)) d := by
   simp only [firstJetMatrix]
   exact (jetMatrix_map _ _ _ φ).symm
 
-/-- In the monomial basis `basisRestrictTotalDegree σ R d` and the standard row basis
-`Pi.basisFun R (ι × Option σ)`, `firstJetMatrix P d` represents `firstJetMap P d` (up to
-uncurrying the target). -/
+/-- In the monomial basis {lean}`basisRestrictTotalDegree σ R d` and the standard row basis
+{lean}`Pi.basisFun R (ι × Option σ)`, {lean}`firstJetMatrix P d` represents {lean}`firstJetMap P d`
+(up to uncurrying the target). -/
 theorem toLin_firstJetMatrix [Finite ι] [Finite σ]
     [Fintype {s : σ →₀ ℕ // s.degree ≤ d}] [DecidableEq {s : σ →₀ ℕ // s.degree ≤ d}] :
     Matrix.toLin (basisRestrictTotalDegree σ R d) (Pi.basisFun R (ι × Option σ))
@@ -306,7 +323,8 @@ theorem toLin_firstJetMatrix [Finite ι] [Finite σ]
   ext ⟨i, z⟩ s
   simp [LinearMap.toMatrix_apply, firstJetMap_basisRestrictTotalDegree]
 
-/-- The rank of `firstJetMatrix P d` equals the `R`-rank of the range of `firstJetMap P d`. -/
+/-- The rank of {lean}`firstJetMatrix P d` equals the {lean}`R`-rank of the range of
+{lean}`firstJetMap P d`. -/
 theorem rank_firstJetMatrix_eq_finrank_range [Finite ι] [Finite σ] :
     (firstJetMatrix P d).rank = Module.finrank R (LinearMap.range (firstJetMap P d)) := by
   classical
@@ -316,8 +334,9 @@ theorem rank_firstJetMatrix_eq_finrank_range [Finite ι] [Finite σ] :
     toLin_firstJetMatrix, LinearMap.range_comp]
   exact (LinearEquiv.curry R R ι (Option σ)).symm.finrank_map_eq _
 
-/-- The rank of `firstJetMatrix P d` is bounded above by both the number of admissible monomials
-`(d + card σ).choose (card σ)` and the number of jet conditions `card ι * (card σ + 1)`. -/
+/-- The rank of {lean}`firstJetMatrix P d` is bounded above by both the number of admissible
+monomials {lean}`(d + Fintype.card σ).choose (Fintype.card σ)` and the number of jet conditions
+$`\operatorname{card} \iota \cdot (\operatorname{card} \sigma + 1)`. -/
 theorem rank_firstJetMatrix_le [StrongRankCondition R] [Fintype ι] [Fintype σ] :
     (firstJetMatrix P d).rank ≤
       min ((d + Fintype.card σ).choose (Fintype.card σ))
@@ -329,7 +348,8 @@ theorem rank_firstJetMatrix_le [StrongRankCondition R] [Fintype ι] [Fintype σ]
       rw [← Nat.card_eq_fintype_card, Finsupp.card_degree_le_eq_choose]
   · exact (Matrix.rank_le_card_height _).trans_eq (by rw [Fintype.card_prod, Fintype.card_option])
 
-/-- Reindexing the point family along an equivalence preserves the rank of `firstJetMatrix`. -/
+/-- Reindexing the point family along an equivalence preserves the rank of {name}`firstJetMatrix`.
+-/
 theorem rank_firstJetMatrix_comp_equiv (e : κ ≃ ι) :
     (firstJetMatrix (P ∘ e) d).rank = (firstJetMatrix P d).rank := by
   have h : firstJetMatrix (P ∘ e) d =
@@ -338,15 +358,15 @@ theorem rank_firstJetMatrix_comp_equiv (e : κ ≃ ι) :
     cases z <;> simp
   rw [h, Matrix.rank_reindex]
 
-/-- The points `P i` are *well poised* in degree `d` when every family of values and first
-partial derivatives at the points is attained by a polynomial of total degree at most `d`. -/
+/-- The points $`P(i)` are _well poised_ in degree {lean}`d` when every family of values and first
+partial derivatives at the points is attained by a polynomial of total degree at most {lean}`d`. -/
 def WellPoised : Prop :=
   Function.Surjective (firstJetMap P d)
 
 variable {P d}
 
 /-- Well-poisedness is surjectivity of the first-jet map. The definition of
-`TauCeti.WellPoised` is not exposed, so importing modules introduce and eliminate it here. -/
+{name}`TauCeti.WellPoised` is not exposed, so importing modules introduce and eliminate it here. -/
 theorem wellPoised_iff : WellPoised P d ↔ Function.Surjective (firstJetMap P d) :=
   Iff.rfl
 
@@ -405,7 +425,7 @@ theorem not_wellPoised_zero [Nontrivial R] [Nonempty ι] [Nonempty σ] : ¬WellP
   exact zero_ne_one hf'
 
 /-- Over a commutative semiring with the strong rank condition, a well-poised configuration has
-full row rank `card ι * (card σ + 1)`. -/
+full row rank $`\operatorname{card} \iota \cdot (\operatorname{card} \sigma + 1)`. -/
 theorem WellPoised.rank_firstJetMatrix [StrongRankCondition R] [Fintype ι] [Fintype σ]
     (h : WellPoised P d) :
     (firstJetMatrix P d).rank = Fintype.card ι * (Fintype.card σ + 1) := by
@@ -413,9 +433,10 @@ theorem WellPoised.rank_firstJetMatrix [StrongRankCondition R] [Fintype ι] [Fin
     (LinearEquiv.curry R R ι (Option σ)).symm.finrank_eq, Module.finrank_pi, Fintype.card_prod,
     Fintype.card_option]
 
-/-- Over a commutative semiring with the rank condition, a well-poised configuration of `card ι`
-points in `card σ` variables of degree `d` satisfies
-`card ι * (card σ + 1) ≤ (d + card σ).choose (card σ)`. -/
+/-- Over a commutative semiring with the rank condition, a well-poised configuration of
+$`\operatorname{card} \iota` points in $`\operatorname{card} \sigma` variables of degree {lean}`d`
+satisfies
+{lean}`Fintype.card ι * (Fintype.card σ + 1) ≤ (d + Fintype.card σ).choose (Fintype.card σ)`. -/
 theorem WellPoised.card_mul_le_choose [RankCondition R] [Fintype ι] [Fintype σ]
     (h : WellPoised P d) :
     Fintype.card ι * (Fintype.card σ + 1) ≤ (d + Fintype.card σ).choose (Fintype.card σ) := by
@@ -429,7 +450,7 @@ theorem WellPoised.card_mul_le_choose [RankCondition R] [Fintype ι] [Fintype σ
     ← Nat.card_eq_fintype_card (α := {s : σ →₀ ℕ // s.degree ≤ d}),
     Finsupp.card_degree_le_eq_choose] at hle
 
-/-- At well-poised points the values of the polynomials of total degree at most `d` can be
+/-- At well-poised points the values of the polynomials of total degree at most {lean}`d` can be
 prescribed. -/
 theorem WellPoised.firstJetValueMap_surjective (hP : WellPoised P d) :
     Function.Surjective (firstJetValueMap P d) := fun v ↦ by
@@ -437,7 +458,7 @@ theorem WellPoised.firstJetValueMap_surjective (hP : WellPoised P d) :
   exact ⟨f, funext fun i ↦ by simpa using congr_fun (congr_fun hf i) none⟩
 
 /-- At well-poised points the first partial derivatives of the polynomials of total degree at most
-`d` vanishing at every point can be prescribed. -/
+{lean}`d` vanishing at every point can be prescribed. -/
 theorem WellPoised.firstJetDerivMap_surjective (hP : WellPoised P d) :
     Function.Surjective (firstJetDerivMap P d) := fun w ↦ by
   obtain ⟨f, hf⟩ := hP fun i z ↦ z.elim 0 (w i)
@@ -471,7 +492,7 @@ theorem firstJetMap_surjective_iff :
     simp [hj]
 
 /-- A single point is well poised in every positive degree: the affine polynomial
-`a + ∑ⱼ bⱼ (Xⱼ - xⱼ)` has value `a` and gradient `b` at `x`. -/
+$`a + \sum_j b_j (X_j - x_j)` has value $`a` and gradient {lean}`b` at $`x`. -/
 theorem wellPoised_of_subsingleton [Finite σ] [Subsingleton ι] (P : ι → σ → R) (hd : 1 ≤ d) :
     WellPoised P d := by
   classical
@@ -498,8 +519,9 @@ theorem wellPoised_iff_rank {k : Type*} [Field k] [Fintype ι] [Fintype σ] {P :
   rw [WellPoised, firstJetMap_surjective_iff_mulVec_surjective,
     Matrix.mulVec_surjective_iff_rank_eq_card, Fintype.card_prod, Fintype.card_option]
 
-/-- Over a field, the first-jet map is injective iff the first-jet matrix has full column rank,
-the number `(d + card σ).choose (card σ)` of monomials of total degree at most `d`. -/
+/-- Over a field, the first-jet map is injective iff the first-jet matrix has full column rank, the
+number {lean}`(d + Fintype.card σ).choose (Fintype.card σ)` of monomials of total degree at most
+{lean}`d`. -/
 theorem firstJetMap_injective_iff_rank {k : Type*} [Field k] [Finite ι] [Fintype σ]
     {P : ι → σ → k} :
     Function.Injective (firstJetMap P d) ↔
@@ -548,10 +570,10 @@ theorem map_firstJetMatrix_intCast [CommRing R] (P : ι → σ → ℕ) (d : ℕ
   rw [firstJetMatrix_map]
   simp
 
-/-- **Integer rank witnesses for first jets.** If the first-jet matrix of a configuration with
-natural coordinates has a square submatrix of size `t` that is invertible over some field `S`, for
-instance `ZMod p` for a prime `p`, then its rank over every field of characteristic zero is at
-least `t`. -/
+/-- *Integer rank witnesses for first jets.* If the first-jet matrix of a configuration with natural
+coordinates has a square submatrix of size {lean}`t` that is invertible over some field {lean}`S`,
+for instance {forward_lean}`ZMod p` for a prime $`p`, then its rank over every field of
+characteristic zero is at least {lean}`t`. -/
 theorem le_rank_firstJetMatrix_of_isUnit_submatrix {K S : Type*} [Field K] [CharZero K] [Field S]
     [Finite ι] [Finite σ] (P : ι → σ → ℕ) (d : ℕ) {t : ℕ} (e : Fin t → ι × Option σ)
     (c : Fin t → {s : σ →₀ ℕ // s.degree ≤ d})
@@ -561,8 +583,9 @@ theorem le_rank_firstJetMatrix_of_isUnit_submatrix {K S : Type*} [Field K] [Char
   exact Matrix.le_rank_map_intCast_of_isUnit_submatrix _ e c h
 
 /-- If the first-jet matrix of a configuration with natural coordinates has a square submatrix of
-the largest possible size `t`, the bound of `TauCeti.rank_firstJetMatrix_le`, that is invertible
-over some field `S`, then its rank over every field of characteristic zero is `t`. -/
+the largest possible size {lean}`t`, the bound of {name}`TauCeti.rank_firstJetMatrix_le`, that is
+invertible over some field {lean}`S`, then its rank over every field of characteristic zero is
+{lean}`t`. -/
 theorem rank_firstJetMatrix_eq_of_isUnit_submatrix {K S : Type*} [Field K] [CharZero K] [Field S]
     [Fintype ι] [Fintype σ] (P : ι → σ → ℕ) (d : ℕ) {t : ℕ}
     (ht : min ((d + Fintype.card σ).choose (Fintype.card σ))
@@ -618,8 +641,9 @@ private theorem sum_const_two (ι : Type*) [Fintype ι] :
     ∑ _ : ι, 2 = 2 * Fintype.card ι := by
   rw [Finset.sum_const, Finset.card_univ, smul_eq_mul, mul_comm]
 
-/-- **Univariate Hermite injectivity** for double points over a commutative ring: when the node
-differences are units and `d + 1 ≤ 2 * card ι`, `firstJetMap P d` is injective. -/
+/-- *Univariate Hermite injectivity* for double points over a commutative ring: when the node
+differences are units and $`d + 1 \le 2 \cdot \operatorname{card} \iota`, {lean}`firstJetMap P d` is
+injective. -/
 theorem firstJetMap_injective_of_unique [CommRing R] [Unique σ] [Fintype ι] {P : ι → σ → R}
     (hP : Pairwise fun i j ↦ IsUnit (P i default - P j default)) {d : ℕ}
     (hd : d + 1 ≤ 2 * Fintype.card ι) :
@@ -641,8 +665,9 @@ theorem firstJetMap_injective_of_unique [CommRing R] [Unique σ] [Fintype ι] {P
     simpa [q] using congrArg Subtype.val hq0
   exact Subtype.ext ((uniqueAlgEquiv R σ).injective (hf0.trans (map_zero _).symm))
 
-/-- **Univariate Hermite surjectivity** for double points over a commutative ring: when the node
-differences are units and `2 * card ι ≤ d + 1`, `P` is well poised in degree `d`. -/
+/-- *Univariate Hermite surjectivity* for double points over a commutative ring: when the node
+differences are units and $`2 \cdot \operatorname{card} \iota \le d + 1`, {lean}`P` is well poised
+in degree {lean}`d`. -/
 theorem wellPoised_of_unique [CommRing R] [Unique σ] [Fintype ι] {P : ι → σ → R}
     (hP : Pairwise fun i j ↦ IsUnit (P i default - P j default)) {d : ℕ}
     (hd : 2 * Fintype.card ι ≤ d + 1) :
@@ -657,9 +682,10 @@ theorem wellPoised_of_unique [CommRing R] [Unique σ] [Fintype ι] {P : ι → �
   rw [wellPoised_iff, ← EquivLike.comp_surjective (firstJetMap P d) (firstJetRowsEquivFinTwo ι σ R)]
   exact Function.Surjective.of_comp hsurj
 
-/-- **Univariate Hermite interpolation rank.** Over any commutative ring with the strong rank
-condition, for univariate points `P : ι → σ → R` (`[Unique σ]`) whose pairwise differences are
-units, the monomial first-jet matrix in degree `d` has exact rank `min (d + 1) (2 * card ι)`. -/
+/-- *Univariate Hermite interpolation rank.* Over any commutative ring with the strong rank
+condition, for univariate points $`P : \iota \to \sigma \to R` ({lean}`[Unique σ]`) whose pairwise
+differences are units, the monomial first-jet matrix in degree {lean}`d` has exact rank
+$`\min(d + 1, 2 \cdot \operatorname{card} \iota)`. -/
 theorem rank_firstJetMatrix_of_unique [CommRing R] [StrongRankCondition R] [Unique σ] [Fintype ι]
     {P : ι → σ → R} (hP : Pairwise fun i j ↦ IsUnit (P i default - P j default)) (d : ℕ) :
     (firstJetMatrix P d).rank = min (d + 1) (2 * Fintype.card ι) := by
@@ -670,8 +696,9 @@ theorem rank_firstJetMatrix_of_unique [CommRing R] [StrongRankCondition R] [Uniq
   · rw [min_eq_right hge, (wellPoised_of_unique hP hge).rank_firstJetMatrix,
       Fintype.card_unique (α := σ), mul_comm]
 
-/-- Over any nontrivial commutative ring, univariate double points `P : ι → σ → R` (`[Unique σ]`)
-with pairwise unit differences are well poised in degree `d` if and only if `2 * card ι ≤ d + 1`. -/
+/-- Over any nontrivial commutative ring, univariate double points $`P : \iota \to \sigma \to R`
+({lean}`[Unique σ]`) with pairwise unit differences are well poised in degree {lean}`d` if and only
+if $`2 \cdot \operatorname{card} \iota \le d + 1`. -/
 theorem wellPoised_iff_of_unique [CommRing R] [Nontrivial R] [Unique σ] [Fintype ι]
     {P : ι → σ → R} (hP : Pairwise fun i j ↦ IsUnit (P i default - P j default)) (d : ℕ) :
     WellPoised P d ↔ 2 * Fintype.card ι ≤ d + 1 := by
@@ -686,15 +713,17 @@ private theorem pairwise_isUnit_sub_default_of_injective {k : Type*} [Field k] [
   fun _ _ hij ↦
     (sub_ne_zero.2 fun h ↦ hij (hP (funext fun s ↦ by rw [Unique.eq_default s, h]))).isUnit
 
-/-- Over any field, for distinct univariate points `P : ι → σ → k` (`[Unique σ]`), the monomial
-first-jet matrix in degree `d` has exact rank `min (d + 1) (2 * card ι)`. -/
+/-- Over any field, for distinct univariate points $`P : \iota \to \sigma \to k`
+({lean}`[Unique σ]`), the monomial first-jet matrix in degree {lean}`d` has exact rank
+$`\min(d + 1, 2 \cdot \operatorname{card} \iota)`. -/
 theorem rank_firstJetMatrix_of_unique_of_injective {k : Type*} [Field k] [Unique σ] [Fintype ι]
     {P : ι → σ → k} (hP : Function.Injective P) (d : ℕ) :
     (firstJetMatrix P d).rank = min (d + 1) (2 * Fintype.card ι) :=
   rank_firstJetMatrix_of_unique (pairwise_isUnit_sub_default_of_injective hP) d
 
-/-- Over any field, distinct univariate double points `P : ι → σ → k` (`[Unique σ]`) are
-well poised in degree `d` if and only if `2 * card ι ≤ d + 1`. -/
+/-- Over any field, distinct univariate double points $`P : \iota \to \sigma \to k`
+({lean}`[Unique σ]`) are well poised in degree {lean}`d` if and only if
+$`2 \cdot \operatorname{card} \iota \le d + 1`. -/
 theorem wellPoised_iff_of_unique_of_injective {k : Type*} [Field k] [Unique σ] [Fintype ι]
     {P : ι → σ → k} (hP : Function.Injective P) (d : ℕ) :
     WellPoised P d ↔ 2 * Fintype.card ι ≤ d + 1 :=

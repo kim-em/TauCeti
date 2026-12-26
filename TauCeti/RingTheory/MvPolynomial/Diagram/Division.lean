@@ -12,22 +12,31 @@ import TauCeti.Data.Finsupp.Fin
 import TauCeti.Data.Finsupp.Order
 import TauCeti.Data.Finsupp.Weight
 import TauCeti.RingTheory.MvPolynomial.Homogeneous.Basic
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Bierstone–Milman's finite-degree criterion for monotone diagrams
 
-Given a diagram `D : Set (σ →₀ ℕ)` on a finite linearly ordered variable set `σ`, a commutative
-semiring `A`, and homogeneous polynomials `H : D.diagramVertices → MvPolynomial σ A` of degrees
-`v.val.degree`, `D.diagramSpanSet H ℓ` is the degree-`ℓ` family of supported multiples
-`monomial β 1 * H v` (`β ∈ D.diagramBox v.val`, `v.val.degree + β.degree = ℓ`) and complementary
-monomials `monomial γ 1` (`γ ∉ D`, `γ.degree = ℓ`).
+Given a diagram {forward_lean}`D : Set (σ →₀ ℕ)` on a finite linearly ordered variable set
+$`\sigma`, a commutative semiring $`A`, and homogeneous polynomials
+$`H : \operatorname{diagramVertices}(D) \to \operatorname{MvPolynomial}(\sigma, A)` of degrees
+$`\operatorname{degree}(v)`, $`\operatorname{diagramSpanSet}(D, H, \ell)` is the
+degree-$`\mathcal{l}` family of supported multiples $`\operatorname{monomial}(\beta, 1) \cdot H(v)`
+($`\beta \in \operatorname{diagramBox}(D, v)`,
+$`\operatorname{degree}(v) + \operatorname{degree}(\beta) = \ell`) and complementary monomials
+$`\operatorname{monomial}(\gamma, 1)` ($`\gamma \notin D`, $`\operatorname{degree}(\gamma) = \ell`).
 
-**Theorem 8.1 (`Set.span_diagramSpanSet_eq_of_le`)** proves that over a commutative ring `A`, for
-upward-closed monotone `D`, spanning `homogeneousSubmodule σ A k` at some `k ≥ D.diagramCutoff`
-implies spanning in every degree `ℓ ≥ k`. We also cover boundary cases (`∅`, `Set.univ`, degrees
-below `D`, and `Set.Ici α` in one variable) and sharpness of `Set.diagramCutoff`
-(`TauCeti.exists_isMonotoneDiagram_forall_lt_diagramCutoff_and_span_ne`). For the block division
-endomorphism and cutoff determinant, see `TauCeti.RingTheory.MvPolynomial.Diagram.CutoffDet`.
+*Theorem 8.1 ({forward}`Set.span_diagramSpanSet_eq_of_le`)* proves that over a commutative ring
+$`A`, for upward-closed monotone $`D`, spanning $`\operatorname{homogeneousSubmodule}(\sigma, A, k)`
+at some $`k \ge \operatorname{diagramCutoff}(D)` implies spanning in every degree
+$`\mathcal{l} \ge k`. We also cover boundary cases ($`\emptyset`, {name}`Set.univ`, degrees below
+$`D`, and {forward_lean}`Set.Ici (α : σ →₀ ℕ)` in one variable) and sharpness of
+{name}`Set.diagramCutoff`
+({forward}`TauCeti.exists_isMonotoneDiagram_forall_lt_diagramCutoff_and_span_ne`). For the block
+division endomorphism and cutoff determinant, see
+{module -checked}`TauCeti.RingTheory.MvPolynomial.Diagram.CutoffDet`.
 
 ## References
 
@@ -46,8 +55,9 @@ section SpanSet
 
 variable {σ A : Type*} [Finite σ] [LinearOrder σ] [CommSemiring A]
 
-/-- Bierstone–Milman's degree-`ℓ` homogeneous division family
-`P(ℓ) = {Y^β H_v : β ∈ □_v, |v| + |β| = ℓ} ∪ {Y^γ : γ ∉ D, |γ| = ℓ}`. -/
+/-- Bierstone–Milman's degree-{lean}`ℓ` homogeneous division family
+$`P(\ell) = \{Y^\beta H_v : \beta \in \square_v, |v| + |\beta| = \ell\} \cup \{Y^\gamma : \gamma \notin D, |\gamma| = \ell\}`.
+-/
 def diagramSpanSet (D : Set (σ →₀ ℕ)) (H : D.diagramVertices → MvPolynomial σ A) (ℓ : ℕ) :
     Set (MvPolynomial σ A) :=
   {p | ∃ (v : D.diagramVertices) (β : σ →₀ ℕ),
@@ -82,8 +92,8 @@ theorem span_diagramSpanSet_le_homogeneousSubmodule {D : Set (σ →₀ ℕ)}
   Submodule.span_le.mpr fun _ hp ↦ (mem_homogeneousSubmodule ℓ _).mpr
     (isHomogeneous_of_mem_diagramSpanSet hH hp)
 
-/-- Changing coefficients along a ring homomorphism `φ : A →+* B` maps `D.diagramSpanSet H ℓ`
-onto `D.diagramSpanSet (MvPolynomial.map φ ∘ H) ℓ`. -/
+/-- Changing coefficients along a ring homomorphism {lean}`φ : A →+* B` maps
+{lean}`D.diagramSpanSet H ℓ` onto {lean}`D.diagramSpanSet (MvPolynomial.map φ ∘ H) ℓ`. -/
 theorem image_map_diagramSpanSet {B : Type*} [CommSemiring B] (φ : A →+* B)
     (D : Set (σ →₀ ℕ)) (H : D.diagramVertices → MvPolynomial σ A) (ℓ : ℕ) :
     MvPolynomial.map φ '' D.diagramSpanSet H ℓ =
@@ -101,8 +111,9 @@ theorem image_map_diagramSpanSet {B : Type*} [CommSemiring B] (φ : A →+* B)
         by rw [map_monomial, map_one]⟩
 
 omit [LinearOrder σ] in
-/-- Pull back a family of diagram generators `H : D.diagramVertices → MvPolynomial σ A` along an
-equivalence of variable sets `e : τ ≃ σ` to the preimage diagram `Finsupp.equivMapDomain e ⁻¹' D`.
+/-- Pull back a family of diagram generators {lean}`H : D.diagramVertices → MvPolynomial σ A` along
+an equivalence of variable sets $`e : \tau \simeq \sigma` to the preimage diagram
+{lean}`Finsupp.equivMapDomain e ⁻¹' D`.
 -/
 noncomputable def pullbackGenerators {τ : Type*} [Finite τ] (e : τ ≃ σ) (D : Set (σ →₀ ℕ))
     (H : D.diagramVertices → MvPolynomial σ A) :
@@ -111,8 +122,8 @@ noncomputable def pullbackGenerators {τ : Type*} [Finite τ] (e : τ ≃ σ) (D
     (mem_diagramVertices_preimage_equivMapDomain_iff e).mp v₀.property⟩)
 
 omit [LinearOrder σ] in
-/-- Applying `renameEquiv A e` to a pulled-back generator recovers the original generator at the
-pushed-forward vertex. -/
+/-- Applying {lean}`renameEquiv A e` to a pulled-back generator recovers the original generator at
+the pushed-forward vertex. -/
 theorem renameEquiv_pullbackGenerators {τ : Type*} [Finite τ] (e : τ ≃ σ) (D : Set (σ →₀ ℕ))
     (H : D.diagramVertices → MvPolynomial σ A)
     (v₀ : (Finsupp.equivMapDomain e ⁻¹' D).diagramVertices) :
@@ -121,7 +132,8 @@ theorem renameEquiv_pullbackGenerators {τ : Type*} [Finite τ] (e : τ ≃ σ) 
         (mem_diagramVertices_preimage_equivMapDomain_iff e).mp v₀.property⟩ :=
   (renameEquiv A e).apply_symm_apply _
 
-/-- Relabeling variables along an order isomorphism `e : τ ≃o σ` transports `diagramSpanSet`. -/
+/-- Relabeling variables along an order isomorphism $`e : \tau \simeq o \sigma` transports
+{name}`diagramSpanSet`. -/
 theorem image_renameEquiv_diagramSpanSet {τ : Type*} [Finite τ] [LinearOrder τ] (e : τ ≃o σ)
     (D : Set (σ →₀ ℕ)) (H : D.diagramVertices → MvPolynomial σ A) (ℓ : ℕ) :
     (renameEquiv A e.toEquiv) ''
@@ -153,8 +165,9 @@ theorem image_renameEquiv_diagramSpanSet {τ : Type*} [Finite τ] [LinearOrder �
       exact ⟨_, monomial_mem_diagramSpanSet hγ
         (by simpa [Finsupp.equivMapDomain_eq_mapDomain] using hdeg), hren γ₀⟩
 
-/-- If every element of `D` has degree strictly greater than `ℓ`, then `D.diagramSpanSet H ℓ`
-consists precisely of all monomials of degree `ℓ` (independently of `H`). -/
+/-- If every element of {lean}`D` has degree strictly greater than {lean}`ℓ`, then
+{lean}`D.diagramSpanSet H ℓ` consists precisely of all monomials of degree {lean}`ℓ` (independently
+of {lean}`H`). -/
 theorem diagramSpanSet_of_forall_lt_degree {D : Set (σ →₀ ℕ)} {ℓ : ℕ}
     (hD : ∀ γ ∈ D, ℓ < γ.degree) (H : D.diagramVertices → MvPolynomial σ A) :
     D.diagramSpanSet H ℓ = {p | ∃ γ : σ →₀ ℕ, γ.degree = ℓ ∧ p = monomial γ 1} := by
@@ -163,8 +176,8 @@ theorem diagramSpanSet_of_forall_lt_degree {D : Set (σ →₀ ℕ)} {ℓ : ℕ}
       (by omega)) (fun ⟨γ, _, h⟩ ↦ ⟨γ, h⟩),
     fun ⟨γ, hdeg, hp⟩ ↦ Or.inr ⟨γ, fun hm ↦ (hD γ hm).ne' hdeg, hdeg, hp⟩⟩
 
-/-- If every element of `D` has degree strictly greater than `ℓ`, then `D.diagramSpanSet H ℓ`
-spans `homogeneousSubmodule σ A ℓ` independently of `H`. -/
+/-- If every element of {lean}`D` has degree strictly greater than {lean}`ℓ`, then
+{lean}`D.diagramSpanSet H ℓ` spans {lean}`homogeneousSubmodule σ A ℓ` independently of {lean}`H`. -/
 theorem span_diagramSpanSet_of_forall_lt_degree {D : Set (σ →₀ ℕ)} {ℓ : ℕ}
     (hD : ∀ γ ∈ D, ℓ < γ.degree) (H : D.diagramVertices → MvPolynomial σ A) :
     Submodule.span A (D.diagramSpanSet H ℓ) = homogeneousSubmodule σ A ℓ := by
@@ -176,7 +189,8 @@ theorem diagramSpanSet_empty (H : (∅ : Set (σ →₀ ℕ)).diagramVertices �
     (∅ : Set (σ →₀ ℕ)).diagramSpanSet H ℓ = {p | ∃ γ : σ →₀ ℕ, γ.degree = ℓ ∧ p = monomial γ 1} :=
   diagramSpanSet_of_forall_lt_degree (fun _ ↦ False.elim) H
 
-/-- For `D = ∅`, the complementary monomials span every homogeneous degree independently of `H`. -/
+/-- For $`D = \emptyset`, the complementary monomials span every homogeneous degree independently of
+{lean}`H`. -/
 @[simp] theorem span_diagramSpanSet_empty
     (H : (∅ : Set (σ →₀ ℕ)).diagramVertices → MvPolynomial σ A) (ℓ : ℕ) :
     Submodule.span A ((∅ : Set (σ →₀ ℕ)).diagramSpanSet H ℓ) = homogeneousSubmodule σ A ℓ :=
@@ -385,12 +399,13 @@ private theorem homogeneousSubmodule_le_span_preimage_equivMapDomain_iff
   · obtain ⟨q', hq', heq⟩ := Submodule.mem_map.mp (hmap ▸ hle (hhom.mp hq))
     rwa [g.injective heq] at hq'
 
-/-- **Bierstone–Milman's Finite-Degree Criterion** (inclusion form, Theorem 8.1): for an
-upward-closed monotone diagram `D : Set (σ →₀ ℕ)` on a finite linearly ordered variable set `σ` and
-homogeneous polynomials `H v` of degree `v.val.degree` over a commutative ring `A`, if
-`homogeneousSubmodule σ A k ≤ Submodule.span A (D.diagramSpanSet H k)` at some
-`k ≥ D.diagramCutoff`, then `homogeneousSubmodule σ A ℓ ≤ Submodule.span A (D.diagramSpanSet H ℓ)`
-for every `ℓ ≥ k`. -/
+/-- *Bierstone–Milman's Finite-Degree Criterion* (inclusion form, Theorem 8.1): for an upward-closed
+monotone diagram {lean}`D : Set (σ →₀ ℕ)` on a finite linearly ordered variable set {lean}`σ` and
+homogeneous polynomials $`H(v)` of degree $`\operatorname{degree}(v)` over a commutative ring
+{lean}`A`, if {lean}`homogeneousSubmodule σ A k ≤ Submodule.span A (D.diagramSpanSet H k)` at some
+{lean}`k ≥ D.diagramCutoff`, then
+{lean}`homogeneousSubmodule σ A ℓ ≤ Submodule.span A (D.diagramSpanSet H ℓ)` for every
+$`\mathcal{l} \ge k`. -/
 theorem homogeneousSubmodule_le_span_diagramSpanSet_of_le {σ : Type*} [Finite σ] [LinearOrder σ]
     {D : Set (σ →₀ ℕ)} (hD_up : IsUpperSet D) (hD_mono : D.IsMonotoneDiagram)
     {H : D.diagramVertices → MvPolynomial σ A} (hH : ∀ v, (H v).IsHomogeneous v.val.degree)
@@ -408,12 +423,13 @@ theorem homogeneousSubmodule_le_span_diagramSpanSet_of_le {σ : Type*} [Finite �
       (by rwa [diagramCutoff_preimage_equivMapDomain e D])
       ((homogeneousSubmodule_le_span_preimage_equivMapDomain_iff e D H k).mpr hspan) hℓ)
 
-/-- **Bierstone–Milman's Finite-Degree Criterion** (Theorem 8.1): for an upward-closed monotone
-diagram `D : Set (σ →₀ ℕ)` on a finite linearly ordered variable set `σ` and homogeneous
-polynomials `H v` of degree `v.val.degree` over a commutative ring `A`, if
-`Submodule.span A (D.diagramSpanSet H k) = homogeneousSubmodule σ A k` at some
-`k ≥ D.diagramCutoff`, then `Submodule.span A (D.diagramSpanSet H ℓ) = homogeneousSubmodule σ A ℓ`
-for every `ℓ ≥ k`. -/
+/-- *Bierstone–Milman's Finite-Degree Criterion* (Theorem 8.1): for an upward-closed monotone
+diagram {lean}`D : Set (σ →₀ ℕ)` on a finite linearly ordered variable set {lean}`σ` and homogeneous
+polynomials $`H(v)` of degree $`\operatorname{degree}(v)` over a commutative ring {lean}`A`, if
+{lean}`Submodule.span A (D.diagramSpanSet H k) = homogeneousSubmodule σ A k` at some
+{lean}`k ≥ D.diagramCutoff`, then
+{lean}`Submodule.span A (D.diagramSpanSet H ℓ) = homogeneousSubmodule σ A ℓ` for every
+$`\mathcal{l} \ge k`. -/
 theorem span_diagramSpanSet_eq_of_le {σ : Type*} [Finite σ] [LinearOrder σ]
     {D : Set (σ →₀ ℕ)} (hD_up : IsUpperSet D) (hD_mono : D.IsMonotoneDiagram)
     {H : D.diagramVertices → MvPolynomial σ A} (hH : ∀ v, (H v).IsHomogeneous v.val.degree)
@@ -429,8 +445,9 @@ section BoundaryCases
 
 variable {σ A : Type*} [CommSemiring A] [Finite σ] [LinearOrder σ]
 
-/-- For `D = Set.univ`, `D.diagramSpanSet H ℓ` consists precisely of the multiples
-`monomial β 1 * H ⟨0, _⟩` with `β.degree = ℓ`. -/
+/-- For {forward_lean}`D = Set.univ`, $`\operatorname{diagramSpanSet}(D, H, \ell)` consists
+precisely of the multiples $`\operatorname{monomial}(\beta, 1) \cdot H(0)` with
+{forward_lean}`(β : σ →₀ ℕ).degree = ℓ`. -/
 theorem diagramSpanSet_univ
     (H : (Set.univ : Set (σ →₀ ℕ)).diagramVertices → MvPolynomial σ A) (ℓ : ℕ) :
     (Set.univ : Set (σ →₀ ℕ)).diagramSpanSet H ℓ =
@@ -443,9 +460,10 @@ theorem diagramSpanSet_univ
   have hv : v = ⟨0, by simp⟩ := Subtype.ext hv0
   exact ⟨β, by simpa [hv0] using hdeg, hv ▸ hp⟩
 
-/-- For `D = Set.univ` (the quadrant of the vertex `0`) and homogeneous `H v` of degree
-`v.val.degree`, `D.diagramSpanSet H 0` spans `homogeneousSubmodule σ A 0` if and only if the
-constant coefficient of `H ⟨0, _⟩` is a unit in `A`. -/
+/-- For {forward_lean}`D = Set.univ` (the quadrant of the vertex $`0`) and homogeneous $`H(v)` of
+degree $`\operatorname{degree}(v)`, $`\operatorname{diagramSpanSet}(D, H, 0)` spans
+{lean}`homogeneousSubmodule σ A 0` if and only if the constant coefficient of {lean}`H ⟨0, _⟩` is a
+unit in {lean}`A`. -/
 theorem span_diagramSpanSet_univ_zero_iff
     {H : (Set.univ : Set (σ →₀ ℕ)).diagramVertices → MvPolynomial σ A}
     (hH : ∀ v, (H v).IsHomogeneous v.val.degree) :
@@ -462,9 +480,11 @@ theorem span_diagramSpanSet_univ_zero_iff
   exact span_singleton_smul_monomial_eq_homogeneousSubmodule_iff (by simp)
     (fun γ h ↦ (Finsupp.degree_eq_zero_iff γ).mp h) _
 
-/-- For `D = Set.univ` and homogeneous `H v` of degree `v.val.degree`, `D.diagramSpanSet H ℓ`
-spans `homogeneousSubmodule σ A ℓ` in *all* degrees `ℓ : ℕ` if and only if
-`constantCoeff (H ⟨0, _⟩)` is a unit in `A`. -/
+/-- For {forward_lean}`D = Set.univ` and homogeneous $`H(v)` of degree $`\operatorname{degree}(v)`,
+$`\operatorname{diagramSpanSet}(D, H, \ell)` spans
+$`\operatorname{homogeneousSubmodule}(\sigma, A, \mathcal{l})` in _all_ degrees
+$`\mathcal{l} : \mathbb{N}` if and only if {lean}`constantCoeff (H ⟨0, _⟩)` is a unit in {lean}`A`.
+-/
 theorem forall_span_diagramSpanSet_univ_iff
     {H : (Set.univ : Set (σ →₀ ℕ)).diagramVertices → MvPolynomial σ A}
     (hH : ∀ v, (H v).IsHomogeneous v.val.degree) :
@@ -482,16 +502,18 @@ theorem forall_span_diagramSpanSet_univ_iff
     (Submodule.subset_span (monomial_mul_mem_diagramSpanSet v₀ (by simp [v₀])
       (by simp [v₀, hdeg])))
 
-/-- For any principal cone `Set.Ici α` and degree `ℓ < α.degree`, `diagramSpanSet` spans
-`homogeneousSubmodule σ A ℓ` unconditionally (independently of `H`). -/
+/-- For any principal cone {lean}`Set.Ici α` and degree {lean}`ℓ < α.degree`, {name}`diagramSpanSet`
+spans {lean}`homogeneousSubmodule σ A ℓ` unconditionally (independently of {lean}`H`). -/
 theorem span_diagramSpanSet_Ici_of_lt {α : σ →₀ ℕ} {ℓ : ℕ} (hℓ : ℓ < α.degree)
     (H : (Set.Ici α).diagramVertices → MvPolynomial σ A) :
     Submodule.span A ((Set.Ici α).diagramSpanSet H ℓ) = homogeneousSubmodule σ A ℓ :=
   span_diagramSpanSet_of_forall_lt_degree (fun _ hγ ↦ lt_of_lt_of_le hℓ (Finsupp.degree_mono hγ)) H
 
-/-- In a single variable (`[Unique σ]`), for the cone `D = Set.Ici α`, `α.degree ≤ ℓ`, and
-homogeneous `H v` of degree `v.val.degree`, `D.diagramSpanSet H ℓ` is the singleton
-`{monomial (Finsupp.single default ℓ) ((H ⟨α, _⟩).coeff α)}`. -/
+/-- In a single variable ({lean}`[Unique σ]`), for the cone $`D = \operatorname{Ici}(\alpha)`,
+{lean}`α.degree ≤ ℓ`, and homogeneous $`H(v)` of degree $`\operatorname{degree}(v)`,
+$`\operatorname{diagramSpanSet}(D, H, \ell)` is the singleton
+$`\{\operatorname{monomial}(\operatorname{single}(\operatorname{default}, \ell), \operatorname{coeff}(\alpha, H(\alpha)))\}`.
+-/
 theorem diagramSpanSet_Ici [Unique σ] {α : σ →₀ ℕ} {ℓ : ℕ} (haℓ : α.degree ≤ ℓ)
     {H : (Set.Ici α).diagramVertices → MvPolynomial σ A}
     (hH : ∀ v, (H v).IsHomogeneous v.val.degree) :
@@ -518,9 +540,11 @@ theorem diagramSpanSet_Ici [Unique σ] {α : σ →₀ ℕ} {ℓ : ℕ} (haℓ :
   · exact (hγ (by rw [Set.mem_Ici, Finsupp.unique_single_degree α,
       Finsupp.unique_single_degree γ, hdeg]; simpa [Finsupp.single_le_iff] using haℓ)).elim
 
-/-- In a single variable (`[Unique σ]`), for the cone `D = Set.Ici α`, `α.degree ≤ ℓ`, and
-homogeneous `H v` of degree `v.val.degree`, `D.diagramSpanSet H ℓ` spans
-`homogeneousSubmodule σ A ℓ` if and only if `(H ⟨α, _⟩).coeff α` is a unit in `A`. -/
+/-- In a single variable ({lean}`[Unique σ]`), for the cone $`D = \operatorname{Ici}(\alpha)`,
+{lean}`α.degree ≤ ℓ`, and homogeneous $`H(v)` of degree $`\operatorname{degree}(v)`,
+$`\operatorname{diagramSpanSet}(D, H, \ell)` spans {lean}`homogeneousSubmodule σ A ℓ` if and only if
+{lean}`(H ⟨α, _⟩).coeff α` is a unit in {lean}`A`.
+-/
 theorem span_diagramSpanSet_Ici_iff [Unique σ] {α : σ →₀ ℕ} {ℓ : ℕ} (haℓ : α.degree ≤ ℓ)
     {H : (Set.Ici α).diagramVertices → MvPolynomial σ A}
     (hH : ∀ v, (H v).IsHomogeneous v.val.degree) :
@@ -645,16 +669,18 @@ private theorem span_sharpDiagram_six_ne (A : Type*) [CommSemiring A] [Nontrivia
   · rw [Finsupp.degree_eq_sum, Fin.sum_univ_two] at hdeg
     exact absurd (by omega : 3 ≤ γ 1 ∨ 3 ≤ γ 0) hγ
 
-/-- Sharpness of `Set.diagramCutoff`: over any nontrivial commutative semiring `A`, there exist an
-upward-closed monotone diagram `D` on `Fin 2` with `0 < D.diagramCutoff` and homogeneous
-polynomials `H` of degrees `v.val.degree` such that `D.diagramSpanSet H k` spans
-`homogeneousSubmodule (Fin 2) A k` for every `k < D.diagramCutoff`, yet
-`D.diagramSpanSet H D.diagramCutoff` fails to span
-`homogeneousSubmodule (Fin 2) A D.diagramCutoff`.
+/-- Sharpness of {name}`Set.diagramCutoff`: over any nontrivial commutative semiring {lean}`A`,
+there exist an upward-closed monotone diagram $`D` on {lean}`Fin 2` with
+{forward_lean}`0 < (D : Set (Fin 2 →₀ ℕ)).diagramCutoff` and homogeneous polynomials $`H` of degrees
+$`\operatorname{degree}(v)` such that $`\operatorname{diagramSpanSet}(D, H, k)` spans
+$`\operatorname{homogeneousSubmodule}(\operatorname{Fin} 2, A, k)` for every
+{forward_lean}`k < (D : Set (Fin 2 →₀ ℕ)).diagramCutoff`, yet
+$`\operatorname{diagramSpanSet}(D, H, \operatorname{diagramCutoff}(D))` fails to span
+$`\operatorname{homogeneousSubmodule}(\operatorname{Fin} 2, A, \operatorname{diagramCutoff}(D))`.
 
-In the proof, this is witnessed by the concrete example `{γ : Fin 2 →₀ ℕ | 3 ≤ γ 1 ∨ 3 ≤ γ 0}`
-(which has vertices of degree `3` and cutoff `6`) with `H ⟨Finsupp.single 1 3, _⟩ = X 0 ^ 3` and
-`H ⟨Finsupp.single 0 3, _⟩ = X 1 ^ 3`. -/
+In the proof, this is witnessed by the concrete example {lean}`{γ : Fin 2 →₀ ℕ | 3 ≤ γ 1 ∨ 3 ≤ γ 0}`
+(which has vertices of degree $`3` and cutoff $`6`) with $`H(\operatorname{single}(1, 3)) = X(0)^3`
+and $`H(\operatorname{single}(0, 3)) = X(1)^3`. -/
 theorem exists_isMonotoneDiagram_forall_lt_diagramCutoff_and_span_ne
     (A : Type*) [CommSemiring A] [Nontrivial A] :
     ∃ (D : Set (Fin 2 →₀ ℕ)) (H : D.diagramVertices → MvPolynomial (Fin 2) A),

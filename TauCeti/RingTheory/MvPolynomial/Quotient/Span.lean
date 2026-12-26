@@ -10,6 +10,8 @@ public import TauCeti.RingTheory.MvPolynomial.Quotient.Basic
 public import TauCeti.RingTheory.Flat.Generators
 public import TauCeti.RingTheory.Support.BaseChange
 
+set_option doc.verso true
+
 /-!
 # Spanning loci for polynomial quotients
 
@@ -29,9 +31,9 @@ namespace MvPolynomial
 
 variable {n A B : Type*} [CommRing A] [CommRing B]
 
-/-- Spanning after base change. If the polynomial classes of `v` have finite cokernel over `A`,
-their images span `B[n] ⧸ I B[n]` over `B` if and only if the annihilator of that cokernel
-generates the unit ideal of `B`. -/
+/-- Spanning after base change. If the polynomial classes of {lean}`v` have finite cokernel over
+{lean}`A`, their images span $`B[n] / I B[n]` over {lean}`B` if and only if the annihilator of that
+cokernel generates the unit ideal of {lean}`B`. -/
 theorem _root_.RingHom.span_range_mk_map_eq_top_iff (φ : A →+* B) (I : Ideal (MvPolynomial n A))
     {ι : Type*} (v : ι → MvPolynomial n A)
     [Module.Finite A ((MvPolynomial n A ⧸ I) ⧸
@@ -58,9 +60,10 @@ theorem _root_.RingHom.span_range_mk_map_eq_top_iff (φ : A →+* B) (I : Ideal 
     Submodule.baseChange_eq_top_iff_subsingleton]
   exact TauCeti.Module.annihilator_map_eq_top_iff_subsingleton_tensorProduct.symm
 
-/-- Monomial spanning families exist locally. If `A[n] ⧸ I` is a finite flat `A`-module of rank `d`
-at the prime `p`, then there are `d` monomials whose images span `A[n] ⧸ I` near `p`: the
-annihilator of the cokernel of their images is not contained in `p`. -/
+/-- Monomial spanning families exist locally. If $`A[n] / I` is a finite flat {lean}`A`-module of
+rank {lean}`d` at the prime {lean}`p`, then there are {lean}`d` monomials whose images span
+$`A[n] / I` near {lean}`p`: the annihilator of the cokernel of their images is not contained in
+{lean}`p`. -/
 theorem _root_.Ideal.exists_monomials_annihilator_not_le (I : Ideal (MvPolynomial n A))
     [Module.Finite A (MvPolynomial n A ⧸ I)] [Module.Flat A (MvPolynomial n A ⧸ I)]
     (p : PrimeSpectrum A) {d : ℕ} (hp : Module.rankAtStalk (MvPolynomial n A ⧸ I) p = d) :

@@ -7,6 +7,9 @@ module
 
 public import TauCeti.RingTheory.MvPolynomial.Groebner.Basic
 import Mathlib.Data.Finsupp.PWO
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Reduced monic Gröbner bases
@@ -17,16 +20,16 @@ The restriction applies to the entire support, including the leading monomial.
 
 ## Main results
 
-* `MonomialOrder.IsReducedGroebnerBasis.eq`: two reduced monic Gröbner bases of the same ideal
-  are equal as sets. The proof first matches their minimal leading exponents, then uses
+* {forward}`MonomialOrder.IsReducedGroebnerBasis.eq`: two reduced monic Gröbner bases of the same
+  ideal are equal as sets. The proof first matches their minimal leading exponents, then uses
   cancellation of equal monic leading terms to identify the polynomials.
-* `MonomialOrder.IsGroebnerBasis.exists_isReducedGroebnerBasis`: an ideal with a Gröbner basis
-  whose nonzero members have unit leading coefficients has a reduced monic Gröbner basis. Its
-  elements are `X^a - r`, for `a` minimal for divisibility among the leading exponents of `I`
-  and `r` a remainder of `X^a`.
-* `MonomialOrder.existsUnique_isReducedGroebnerBasis`: over a field, every ideal has exactly
-  one reduced monic Gröbner basis.
-* `MonomialOrder.IsReducedGroebnerBasis.finite`: in finitely many variables a reduced monic
+* {forward}`MonomialOrder.IsGroebnerBasis.exists_isReducedGroebnerBasis`: an ideal with a Gröbner
+  basis whose nonzero members have unit leading coefficients has a reduced monic Gröbner basis. Its
+  elements are $`X^a - r`, for $`a` minimal for divisibility among the leading exponents of $`I` and
+  $`r` a remainder of $`X^a`.
+* {forward}`MonomialOrder.existsUnique_isReducedGroebnerBasis`: over a field, every ideal has
+  exactly one reduced monic Gröbner basis.
+* {forward}`MonomialOrder.IsReducedGroebnerBasis.finite`: in finitely many variables a reduced monic
   Gröbner basis is finite, by Dickson's lemma.
 
 Apart from finiteness, neither the variable type nor the bases need be finite. The coefficients
@@ -35,7 +38,7 @@ assume a field.
 
 ## References
 
-* D. Cox, J. Little, D. O'Shea, *Ideals, Varieties, and Algorithms*, Chapter 2, §7,
+* D. Cox, J. Little, D. O'Shea, _Ideals, Varieties, and Algorithms_, Chapter 2, §7,
   Theorem 5: existence and uniqueness of the reduced Gröbner basis.
 -/
 
@@ -52,7 +55,7 @@ section CommSemiring
 variable [CommSemiring R] {m : MonomialOrder σ}
   {G H : Set (MvPolynomial σ R)} {I : Ideal (MvPolynomial σ R)}
 
-/-- A reduced monic Gröbner basis of `I`: a Gröbner basis consisting of nonzero monic
+/-- A reduced monic Gröbner basis of {lean}`I`: a Gröbner basis consisting of nonzero monic
 polynomials, with every monomial of each element irreducible by all the other elements.
 The nonzero condition is explicit so that the definition also works over the zero ring. -/
 structure IsReducedGroebnerBasis (m : MonomialOrder σ) (G : Set (MvPolynomial σ R))
@@ -110,7 +113,8 @@ theorem IsReducedGroebnerBasis.eq_empty_iff (hG : m.IsReducedGroebnerBasis G I) 
     apply hG.ne_zero g hg
     simpa [h] using hG.isGroebnerBasis.subset hg
 
-/-- Over a nontrivial ring, `{1}` is a reduced monic Gröbner basis of the unit ideal. -/
+/-- Over a nontrivial ring, {lean}`({1} : Set (MvPolynomial σ R))` is a reduced monic Gröbner basis
+of the unit ideal. -/
 @[simp]
 theorem isReducedGroebnerBasis_singleton_one [Nontrivial R] (m : MonomialOrder σ) :
     m.IsReducedGroebnerBasis ({1} : Set (MvPolynomial σ R)) ⊤ := by
@@ -118,7 +122,7 @@ theorem isReducedGroebnerBasis_singleton_one [Nontrivial R] (m : MonomialOrder �
     ⟨by simp, fun _ _ _ ↦ ⟨1, rfl, one_ne_zero, by simp⟩⟩, by simp, by simp [monic_one], by simp⟩
   simp
 
-/-- **Finiteness of reduced Gröbner bases.** In finitely many variables a reduced monic
+/-- *Finiteness of reduced Gröbner bases.* In finitely many variables a reduced monic
 Gröbner basis is finite. -/
 theorem IsReducedGroebnerBasis.finite [Finite σ] (hG : m.IsReducedGroebnerBasis G I) :
     G.Finite := by
@@ -164,7 +168,7 @@ theorem IsReducedGroebnerBasis.eq_of_degree_eq (hG : m.IsReducedGroebnerBasis G 
       (hH.monic h hh).coeff_degree, sub_self]
   exact (mem_support_iff.mp (heq ▸ m.degree_mem_support hdiff)) hz
 
-/-- **Uniqueness of the reduced monic Gröbner basis.** Any two reduced monic Gröbner bases
+/-- *Uniqueness of the reduced monic Gröbner basis.* Any two reduced monic Gröbner bases
 of the same ideal are equal, over an arbitrary commutative coefficient ring. -/
 theorem IsReducedGroebnerBasis.eq (hG : m.IsReducedGroebnerBasis G I)
     (hH : m.IsReducedGroebnerBasis H I) : G = H := by
@@ -182,17 +186,18 @@ theorem IsReducedGroebnerBasis.eq_iff_ideal_eq (hG : m.IsReducedGroebnerBasis G 
   refine ⟨fun h ↦ ?_, fun h ↦ hG.eq (h ▸ hH)⟩
   rw [hG.isGroebnerBasis.ideal_eq_span, hH.isGroebnerBasis.ideal_eq_span, h]
 
-/-- Over a nontrivial ring, a reduced monic Gröbner basis is `{1}` exactly when its ideal is the
-unit ideal. -/
+/-- Over a nontrivial ring, a reduced monic Gröbner basis is {lean}`({1} : Set (MvPolynomial σ R))`
+exactly when its ideal is the unit ideal. -/
 theorem IsReducedGroebnerBasis.eq_singleton_one_iff [Nontrivial R]
     (hG : m.IsReducedGroebnerBasis G I) : G = {1} ↔ I = ⊤ :=
   hG.eq_iff_ideal_eq (isReducedGroebnerBasis_singleton_one m)
 
-/-- **Existence of the reduced monic Gröbner basis.** An ideal with a Gröbner basis whose
+/-- *Existence of the reduced monic Gröbner basis.* An ideal with a Gröbner basis whose
 nonzero members have unit leading coefficients has a reduced monic Gröbner basis.
 
-For each exponent `a` minimal, for divisibility, among the leading exponents of nonzero elements
-of `I`, the basis element is `X^a - r`, where `r` is a remainder of `X^a` on division by `G`. -/
+For each exponent $`a` minimal, for divisibility, among the leading exponents of nonzero elements of
+{lean}`I`, the basis element is $`X^a - r`, where $`r` is a remainder of $`X^a` on division by
+{lean}`G`. -/
 theorem IsGroebnerBasis.exists_isReducedGroebnerBasis (h : m.IsGroebnerBasis G I)
     (hG : ∀ g ∈ G, g ≠ 0 → IsUnit (m.leadingCoeff g)) :
     ∃ H, m.IsReducedGroebnerBasis H I := by

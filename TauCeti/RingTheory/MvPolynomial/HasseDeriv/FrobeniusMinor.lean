@@ -10,23 +10,26 @@ public import TauCeti.LinearAlgebra.Matrix.Determinant.IdealDivisibility
 import TauCeti.LinearAlgebra.Matrix.LDU
 import TauCeti.RingTheory.MvPolynomial.DerivativeIdealPow
 import TauCeti.RingTheory.MvPolynomial.HasseDeriv.JetEvaluation
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Frobenius divisibility of ordinary jet minors
 
-At points with `x ^ p ≡ y (mod p)`, a rectangular array of bivariate monomials admits a
-determinant-one row change that introduces powers of `X ^ p - Y`. The ordinary derivatives in
-`X` of this factor are divisible by `p`, with no restriction on the derivative order.
+At points with $`x^p \equiv y(\operatorname{mod}(p))`, a rectangular array of bivariate monomials
+admits a determinant-one row change that introduces powers of $`X^p - Y`. The ordinary derivatives
+in $`X` of this factor are divisible by $`p`, with no restriction on the derivative order.
 
-* `TauCeti.exists_det_one_mul_monomial_eq_frobenius` gives the row change after applying
-  any linear map to the polynomials, using `Matrix.BlockUnitriangular.det_eq_one`.
-* `TauCeti.pow_dvd_det_ordinaryJet_of_frobenius` bounds every full-row minor of the
+* {forward}`TauCeti.exists_det_one_mul_monomial_eq_frobenius` gives the row change after applying
+  any linear map to the polynomials, using {name}`Matrix.BlockUnitriangular.det_eq_one`.
+* {forward}`TauCeti.pow_dvd_det_ordinaryJet_of_frobenius` bounds every full-row minor of the
   original ordinary jet matrix, including after applying coordinate linear maps to its entries.
-  It uses `MvPolynomial.ordinaryJetAeval`,
-  `MvPolynomial.pow_dvd_aeval_iterate_pderiv_mul_X_pow_sub_X_pow` and
-  `Matrix.prod_dvd_det_of_dvd_row`.
+  It uses {name}`MvPolynomial.ordinaryJetAeval`,
+  {name}`MvPolynomial.pow_dvd_aeval_iterate_pderiv_mul_X_pow_sub_X_pow` and
+  {name}`Matrix.prod_dvd_det_of_dvd_row`.
 
-The row change and its divisibility are from Ben Green, *On Landau–Siegel zeros*,
+The row change and its divisibility are from Ben Green, _On Landau–Siegel zeros_,
 Hexagon 2610.00311 (2026), §§2–6.
 -/
 
@@ -38,8 +41,8 @@ namespace TauCeti
 
 variable {R : Type*} [CommRing R] {S : Type*} [CommRing S] [Algebra R S]
 
-/-- A determinant-one row operation replaces each monomial `X^i Y^j` in a rectangle by
-`X^(i - p*h) Y^j (X^p - Y)^h`, provided the latter stays in the rectangle.
+/-- A determinant-one row operation replaces each monomial $`X^i Y^j` in a rectangle by
+$`X^{i - p\cdot h} Y^j (X^p - Y)^h`, provided the latter stays in the rectangle.
 This holds after applying any linear map to the polynomial rows. See Green, *On Landau–Siegel
 zeros*. -/
 theorem exists_det_one_mul_monomial_eq_frobenius {ι : Type*} {m n : ℕ} (p : ℕ)
@@ -94,10 +97,10 @@ theorem exists_det_one_mul_monomial_eq_frobenius {ι : Type*} {m n : ℕ} (p : �
       Pi.smul_apply, smul_eq_mul, add_comm]
 
 /-- At points satisfying the Frobenius congruence, the determinant of any full-row ordinary jet
-minor is divisible by `p` to the sum of the row gains
-`min (i / p) (n - 1 - j)`. A column specifies a point in an `R`-algebra `S`, a jet order, and a
-linear projection back to `R`. This allows computing minors in `R` of coordinate arrays of jets
-evaluated in `S`. See Green, *On Landau–Siegel zeros*. -/
+minor is divisible by {lean}`p` to the sum of the row gains {forward_lean}`min (i / p) (n - 1 - j)`.
+A column specifies a point in an {lean}`R`-algebra {lean}`S`, a jet order, and a linear projection
+back to {lean}`R`. This allows computing minors in {lean}`R` of coordinate arrays of jets evaluated
+in {lean}`S`. See Green, _On Landau–Siegel zeros_. -/
 theorem pow_dvd_det_ordinaryJet_of_frobenius {m n : ℕ} {p : ℕ}
     (a : Fin m × Fin n → Fin 2 → S) (k : Fin m × Fin n → ℕ)
     (coord : Fin m × Fin n → S →ₗ[R] R) (ha : ∀ j, (p : S) ∣ a j 0 ^ p - a j 1) :

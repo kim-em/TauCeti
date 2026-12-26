@@ -6,50 +6,59 @@ Authors: The Tau Ceti contributors
 module
 
 public import TauCeti.RingTheory.MvPolynomial.Lazard.Evaluation
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Lazard valuations at points over a base point
 
-Let `f` be a polynomial in the variables `X₀, …, Xₙ` over a commutative ring `R`, and single out
-the last variable `Xₙ`, which is the least significant one for the lexicographic order. Moving it
-into the coefficients (`MvPolynomial.optionEquivRight` after renaming along `finSuccEquivLast`)
-turns `f` into a polynomial `g` in the base variables `X₀, …, Xₙ₋₁` with coefficients in `R[Xₙ]`.
-For a base point `α ∈ Rⁿ`, Lazard evaluation of `g` at the constant polynomials `C αᵢ` divides out
-the base variables and leaves a univariate polynomial `q = g.lazardEval (C ∘ α)`, the Lazard
-evaluation of `f` over `α`, which is nonzero when `f ≠ 0`; it records the removed base exponents
-`u = g.lazardExponent (C ∘ α)`.
+Let $`f` be a polynomial in the variables $`X_0, \ldots, X_n` over a commutative ring $`R`, and
+single out the last variable $`X_n`, which is the least significant one for the lexicographic order.
+Moving it into the coefficients ({name}`MvPolynomial.optionEquivRight` after renaming along
+{name}`finSuccEquivLast`) turns $`f` into a polynomial $`g` in the base variables
+$`X_0, \ldots, X_{n-1}` with coefficients in $`R[X_n]`. For a base point $`\alpha \in R^n`, Lazard
+evaluation of $`g` at the constant polynomials $`C \alpha_i` divides out the base variables and
+leaves a univariate polynomial $`q = ` {name}`MvPolynomial.lazardEval` of $`g` at $`C \circ \alpha`,
+the Lazard evaluation of $`f` over $`\alpha`, which is nonzero when $`f \ne 0`; it records the
+removed base exponents $`u = ` {name}`MvPolynomial.lazardExponent` of $`g` at $`C \circ \alpha`.
 
-This file describes the Lazard invariants of `f` at a point `(α, β)` above `α`. The vector of
-exponents removed by Lazard evaluation of `f`, and for `f ≠ 0` its Lazard valuation, is `u` with
-the root multiplicity of `β` in `q` appended as last entry (`MvPolynomial.lazardExponent_snoc`,
-`MvPolynomial.lazardValuation_snoc`). The Lazard evaluation of `f` at `(α, β)` is obtained from
-`q` by one more step of division: it is the trailing coefficient of the Taylor expansion of `q` at
-`β` (`MvPolynomial.lazardEval_snoc`); for `f ≠ 0` this is its lowest nonzero coefficient, and for
-`f = 0` both sides are `0`.
+This file describes the Lazard invariants of $`f` at a point $`(\alpha, \beta)` above $`\alpha`. The
+vector of exponents removed by Lazard evaluation of $`f`, and for $`f \ne 0` its Lazard valuation,
+is $`u` with the root multiplicity of $`\beta` in $`q` appended as last entry
+({forward}`MvPolynomial.lazardExponent_snoc`, {forward}`MvPolynomial.lazardValuation_snoc`). The
+Lazard evaluation of $`f` at $`(\alpha, \beta)` is obtained from $`q` by one more step of division:
+it is the trailing coefficient of the Taylor expansion of $`q` at $`\beta`
+({forward}`MvPolynomial.lazardEval_snoc`); for $`f \ne 0` this is its lowest nonzero coefficient,
+and for $`f = 0` both sides are $`0`.
 
-So, for `f ≠ 0`, at the points of a root section `β = θ(α)` of the Lazard evaluations `q`, the
-Lazard valuation of `f` is the removed base exponent vector followed by the multiplicity of the
-root, and in a sector between root sections it is the removed base exponent vector followed by
-`0`. Constancy of the removed base exponents and of the root multiplicities over a base set thus
-makes the Lazard valuation of a nonzero `f` constant on each section and sector above it. This is
-how Lazard's lifting theorem passes valuation-invariance from the base to the cylinder.
+So, for $`f \ne 0`, at the points of a root section $`\beta = \theta(\alpha)` of the Lazard
+evaluations $`q`, the Lazard valuation of $`f` is the removed base exponent vector followed by the
+multiplicity of the root, and in a sector between root sections it is the removed base exponent
+vector followed by $`0`. Constancy of the removed base exponents and of the root multiplicities over
+a base set thus makes the Lazard valuation of a nonzero $`f` constant on each section and sector
+above it. This is how Lazard's lifting theorem passes valuation-invariance from the base to the
+cylinder.
 
 ## Main results
 
-* `MvPolynomial.lazardExponent_snoc`, `MvPolynomial.lazardValuation_snoc`: at `(α, β)` the
-  removed exponents of `f`, and for `f ≠ 0` its Lazard valuation, are the removed exponents of `g`
-  at `α`, followed by the root multiplicity of `β` in the Lazard evaluation of `g` at `α`.
-* `MvPolynomial.lazardEval_snoc`: the Lazard evaluation of `f` at `(α, β)` is the trailing
-  coefficient of the Taylor expansion at `β` of the Lazard evaluation of `g` at `α`.
-* `MvPolynomial.lazardEval_optionEquivRight_rename_finSuccEquivLast_eq_map`,
-  `MvPolynomial.lazardEval_optionEquivRight_rename_finSuccEquivLast_eq_map_iff`: the Lazard
-  evaluation over `α` is the ordinary fibre of `f` over `α` exactly when that fibre is nonzero or
-  `f = 0`.
-* `MvPolynomial.coeff_lazardEval_optionEquivRight_rename_finSuccEquivLast`: the coefficients of
-  the Lazard evaluation of `g` at `α` are Taylor coefficients of `f` at `(α, 0)`.
-* `MvPolynomial.lazardValuation_map_constantCoeff_eq_iff`: `0` is not a root of the Lazard
-  evaluation of `g` at `α` exactly when the constant coefficients of `g` have Lazard valuation at
-  `α` equal to the removed base exponents.
+* {forward}`MvPolynomial.lazardExponent_snoc`, {forward}`MvPolynomial.lazardValuation_snoc`: at
+  $`(\alpha, \beta)` the removed exponents of $`f`, and for $`f \ne 0` its Lazard valuation, are the
+  removed exponents of $`g` at $`\alpha`, followed by the root multiplicity of $`\beta` in the
+  Lazard evaluation of $`g` at $`\alpha`.
+* {forward}`MvPolynomial.lazardEval_snoc`: the Lazard evaluation of $`f` at $`(\alpha, \beta)` is
+  the trailing coefficient of the Taylor expansion at $`\beta` of the Lazard evaluation of $`g` at
+  $`\alpha`.
+* {forward}`MvPolynomial.lazardEval_optionEquivRight_rename_finSuccEquivLast_eq_map`,
+  {forward}`MvPolynomial.lazardEval_optionEquivRight_rename_finSuccEquivLast_eq_map_iff`: the Lazard
+  evaluation over $`\alpha` is the ordinary fibre of $`f` over $`\alpha` exactly when that fibre is
+  nonzero or $`f = 0`.
+* {forward}`MvPolynomial.coeff_lazardEval_optionEquivRight_rename_finSuccEquivLast`: the
+  coefficients of the Lazard evaluation of $`g` at $`\alpha` are Taylor coefficients of $`f` at
+  $`(\alpha, 0)`.
+* {forward}`MvPolynomial.lazardValuation_map_constantCoeff_eq_iff`: $`0` is not a root of the Lazard
+  evaluation of $`g` at $`\alpha` exactly when the constant coefficients of $`g` have Lazard
+  valuation at $`\alpha` equal to the removed base exponents.
 
 ## References
 
@@ -65,10 +74,10 @@ namespace MvPolynomial
 
 variable {R : Type*} [CommRing R] {n : ℕ} {f : MvPolynomial (Fin (n + 1)) R}
 
-/-- The exponent obtained by appending the root multiplicity at `β` of the Lazard evaluation over
-`α` to the base exponents removed there characterizes the Lazard invariants of `f` at
-`Fin.snoc α β`: the Taylor coefficient of `f` at that exponent is nonzero, and those at
-lexicographically smaller exponents vanish. -/
+/-- The exponent obtained by appending the root multiplicity at {lean}`β` of the Lazard evaluation
+over {lean}`α` to the base exponents removed there characterizes the Lazard invariants of {lean}`f`
+at {forward_lean}`Fin.snoc α β`: the Taylor coefficient of {lean}`f` at that exponent is nonzero,
+and those at lexicographically smaller exponents vanish. -/
 private theorem coeff_taylor_snoc_lazardExponent_ne_zero_and (hf : f ≠ 0) (α : Fin n → R)
     (β : R) :
     (taylor (Fin.snoc α β) f).coeff
@@ -97,17 +106,18 @@ private theorem coeff_taylor_snoc_lazardExponent_ne_zero_and (hf : f ≠ 0) (α 
       exact Polynomial.coeff_eq_zero_of_lt_natTrailingDegree
         (by rwa [Polynomial.natTrailingDegree_taylor])
 
-/-- The Lazard evaluation of `f` over a base point `α`, after moving the last variable into the
-coefficients, vanishes exactly when `f` does. -/
+/-- The Lazard evaluation of {lean}`f` over a base point {lean}`α`, after moving the last variable
+into the coefficients, vanishes exactly when {lean}`f` does. -/
 theorem lazardEval_optionEquivRight_rename_finSuccEquivLast_eq_zero_iff (α : Fin n → R) :
     (optionEquivRight R (Fin n) (rename finSuccEquivLast f)).lazardEval (Polynomial.C ∘ α) = 0 ↔
       f = 0 := by
   rw [lazardEval_eq_zero_iff, EmbeddingLike.map_eq_zero_iff,
     rename_eq_zero_iff_of_injective _ finSuccEquivLast.injective]
 
-/-- **Agreement with ordinary specialization over a base point.** Where the ordinary fibre of `f`
-over `α`, the univariate polynomial `t ↦ f (Fin.snoc α t)`, is nonzero, the Lazard evaluation of
-`f` over `α` is that fibre. -/
+/-- *Agreement with ordinary specialization over a base point.* Where the ordinary fibre of
+{lean}`f` over {lean}`α`, the univariate polynomial
+$`t \mapsto f(\operatorname{snoc}(\alpha, t))`, is nonzero, the Lazard evaluation of {lean}`f`
+over {lean}`α` is that fibre. -/
 theorem lazardEval_optionEquivRight_rename_finSuccEquivLast_eq_map {α : Fin n → R}
     (h : (optionEquivLeft R (Fin n) (rename finSuccEquivLast f)).map (eval α) ≠ 0) :
     (optionEquivRight R (Fin n) (rename finSuccEquivLast f)).lazardEval (Polynomial.C ∘ α) =
@@ -115,9 +125,9 @@ theorem lazardEval_optionEquivRight_rename_finSuccEquivLast_eq_map {α : Fin n �
   rw [← eval_optionEquivRight] at h ⊢
   exact lazardEval_eq_eval h
 
-/-- The Lazard evaluation of `f` over a base point `α` is the ordinary fibre of `f` over `α`
-exactly when that fibre is nonzero or `f` is zero. A nonzero `f` whose fibre over `α` vanishes
-identically has a nonzero Lazard evaluation there. -/
+/-- The Lazard evaluation of {lean}`f` over a base point {lean}`α` is the ordinary fibre of
+{lean}`f` over {lean}`α` exactly when that fibre is nonzero or {lean}`f` is zero. A nonzero
+{lean}`f` whose fibre over {lean}`α` vanishes identically has a nonzero Lazard evaluation there. -/
 theorem lazardEval_optionEquivRight_rename_finSuccEquivLast_eq_map_iff {α : Fin n → R} :
     (optionEquivRight R (Fin n) (rename finSuccEquivLast f)).lazardEval (Polynomial.C ∘ α) =
         (optionEquivLeft R (Fin n) (rename finSuccEquivLast f)).map (eval α) ↔
@@ -128,18 +138,18 @@ theorem lazardEval_optionEquivRight_rename_finSuccEquivLast_eq_map_iff {α : Fin
     · exact lazardEval_optionEquivRight_rename_finSuccEquivLast_eq_map h
     · simp
 
-/-- If the ordinary fibre of `f` over `α` vanishes only when `f` is zero, then the Lazard
-evaluation of `f` over `α` agrees with that fibre. -/
+/-- If the ordinary fibre of {lean}`f` over {lean}`α` vanishes only when {lean}`f` is zero, then the
+Lazard evaluation of {lean}`f` over {lean}`α` agrees with that fibre. -/
 theorem lazardEval_optionEquivRight_rename_finSuccEquivLast_eq_map_of_nullified {α : Fin n → R}
     (hnull : (optionEquivLeft R (Fin n) (rename finSuccEquivLast f)).map (eval α) = 0 → f = 0) :
     (optionEquivRight R (Fin n) (rename finSuccEquivLast f)).lazardEval (Polynomial.C ∘ α) =
       (optionEquivLeft R (Fin n) (rename finSuccEquivLast f)).map (eval α) :=
   lazardEval_optionEquivRight_rename_finSuccEquivLast_eq_map_iff.2 ((ne_or_eq _ 0).imp_right hnull)
 
-/-- **Lazard evaluation at a point over a base point.** The exponents removed by Lazard
-evaluation of `f` at `Fin.snoc α β` are those removed over the base point `α`, after moving the
-last variable into the coefficients, followed by the multiplicity of `β` as a root of the
-resulting Lazard evaluation over `α`. -/
+/-- *Lazard evaluation at a point over a base point.* The exponents removed by Lazard evaluation of
+{lean}`f` at {forward_lean}`Fin.snoc α β` are those removed over the base point {lean}`α`, after
+moving the last variable into the coefficients, followed by the multiplicity of {lean}`β` as a root
+of the resulting Lazard evaluation over {lean}`α`. -/
 theorem lazardExponent_snoc (f : MvPolynomial (Fin (n + 1)) R) (α : Fin n → R) (β : R) :
     f.lazardExponent (Fin.snoc α β) =
       snoc ((optionEquivRight R (Fin n) (rename finSuccEquivLast f)).lazardExponent
@@ -150,11 +160,11 @@ theorem lazardExponent_snoc (f : MvPolynomial (Fin (n + 1)) R) (α : Fin n → R
   · simp
   exact (lazardExponent_eq_iff hf).2 (coeff_taylor_snoc_lazardExponent_ne_zero_and hf α β)
 
-/-- **The Lazard valuation at a point over a base point.** For `f ≠ 0`, the Lazard valuation of
-`f` at `Fin.snoc α β` is the vector of base exponents removed by Lazard evaluation over `α`, after
-moving the last variable into the coefficients, with the multiplicity of `β` as a root of the
-resulting Lazard evaluation over `α` appended. In particular it is the removed base exponents
-followed by `0` when `β` is not a root. -/
+/-- *The Lazard valuation at a point over a base point.* For $`f \ne 0`, the Lazard valuation of
+{lean}`f` at {forward_lean}`Fin.snoc α β` is the vector of base exponents removed by Lazard
+evaluation over {lean}`α`, after moving the last variable into the coefficients, with the
+multiplicity of {lean}`β` as a root of the resulting Lazard evaluation over {lean}`α` appended. In
+particular it is the removed base exponents followed by $`0` when {lean}`β` is not a root. -/
 theorem lazardValuation_snoc (hf : f ≠ 0) (α : Fin n → R) (β : R) :
     f.lazardValuation (Fin.snoc α β) =
       toLex (snoc ((optionEquivRight R (Fin n) (rename finSuccEquivLast f)).lazardExponent
@@ -163,10 +173,11 @@ theorem lazardValuation_snoc (hf : f ≠ 0) (α : Fin n → R) (β : R) :
           (Polynomial.C ∘ α)).rootMultiplicity β)) :=
   lazardValuation_eq_coe_iff.2 (coeff_taylor_snoc_lazardExponent_ne_zero_and hf α β)
 
-/-- The Lazard evaluation of `f` at `Fin.snoc α β` is the trailing coefficient of the Taylor
-expansion at `β` of the Lazard evaluation over the base point `α`, after moving the last variable
-into the coefficients. By `Polynomial.trailingCoeff_taylor`, this is one more step of Lazard's
-successive division: divide by the largest power of `Xₙ - β` and evaluate at `β`. -/
+/-- The Lazard evaluation of {lean}`f` at {forward_lean}`Fin.snoc α β` is the trailing coefficient
+of the Taylor expansion at {lean}`β` of the Lazard evaluation over the base point {lean}`α`, after
+moving the last variable into the coefficients. By {name}`Polynomial.trailingCoeff_taylor`, this is
+one more step of Lazard's successive division: divide by the largest power of $`X_n - \beta` and
+evaluate at {lean}`β`. -/
 theorem lazardEval_snoc (f : MvPolynomial (Fin (n + 1)) R) (α : Fin n → R) (β : R) :
     f.lazardEval (Fin.snoc α β) =
       (Polynomial.taylor β ((optionEquivRight R (Fin n) (rename finSuccEquivLast f)).lazardEval
@@ -175,11 +186,11 @@ theorem lazardEval_snoc (f : MvPolynomial (Fin (n + 1)) R) (α : Fin n → R) (�
     ← coeff_taylor_lazardExponent, lazardExponent_snoc, coeff_taylor_snoc,
     coeff_taylor_lazardExponent]
 
-/-- The coefficient of `Xₙ ^ k` in the Lazard evaluation of `f` over the base point `α`, after
-moving the last variable into the coefficients, is the Taylor coefficient of `f` at
-`Fin.snoc α 0` whose exponent is the vector of base exponents removed over `α` followed by `k`.
-So over a set of base points where the removed exponents are constant, the coefficients of the
-Lazard evaluations are polynomial functions of the base point. -/
+/-- The coefficient of $`X_n^k` in the Lazard evaluation of {lean}`f` over the base point {lean}`α`,
+after moving the last variable into the coefficients, is the Taylor coefficient of {lean}`f` at
+{lean}`(Fin.snoc α 0 : Fin (n + 1) → R)` whose exponent is the vector of base exponents removed over
+{lean}`α` followed by {lean}`k`. So over a set of base points where the removed exponents are
+constant, the coefficients of the Lazard evaluations are polynomial functions of the base point. -/
 theorem coeff_lazardEval_optionEquivRight_rename_finSuccEquivLast
     (f : MvPolynomial (Fin (n + 1)) R) (α : Fin n → R) (k : ℕ) :
     ((optionEquivRight R (Fin n) (rename finSuccEquivLast f)).lazardEval
@@ -232,8 +243,8 @@ theorem exists_polynomial_map_eq_lazardEval (f : MvPolynomial (Fin (n + 1)) R)
 
 section ConstantCoeff
 
-/-- The Taylor coefficients of the constant coefficients of `g`, taken coefficientwise, are the
-constant coefficients of the Taylor coefficients of `g` at the corresponding constant
+/-- The Taylor coefficients of the constant coefficients of {lean}`g`, taken coefficientwise, are
+the constant coefficients of the Taylor coefficients of {lean}`g` at the corresponding constant
 polynomials. -/
 theorem coeff_taylor_map_constantCoeff (g : MvPolynomial (Fin n) (Polynomial R)) (α : Fin n → R)
     (d : Fin n →₀ ℕ) :
@@ -242,10 +253,11 @@ theorem coeff_taylor_map_constantCoeff (g : MvPolynomial (Fin n) (Polynomial R))
   rw [← Polynomial.constantCoeff_apply, ← coeff_map, map_taylor]
   simp
 
-/-- **The root `0` of a Lazard evaluation.** Let `g` be a polynomial in the base variables with
-univariate polynomial coefficients. Its Lazard evaluation over `α` does not vanish at `0` exactly
-when the Lazard valuation at `α` of the polynomial of constant coefficients of `g` is the vector of
-base exponents removed by that evaluation. Otherwise this valuation is lexicographically larger. -/
+/-- *The root $`0` of a Lazard evaluation.* Let {lean}`g` be a polynomial in the base variables with
+univariate polynomial coefficients. Its Lazard evaluation over {lean}`α` does not vanish at $`0`
+exactly when the Lazard valuation at {lean}`α` of the polynomial of constant coefficients of
+{lean}`g` is the vector of base exponents removed by that evaluation. Otherwise this valuation is
+lexicographically larger. -/
 theorem lazardValuation_map_constantCoeff_eq_iff (g : MvPolynomial (Fin n) (Polynomial R))
     (α : Fin n → R) :
     (map Polynomial.constantCoeff g).lazardValuation α =

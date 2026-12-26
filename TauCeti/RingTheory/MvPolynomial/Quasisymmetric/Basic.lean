@@ -14,76 +14,87 @@ import TauCeti.Data.Finsupp.Weight
 import TauCeti.RingTheory.MvPolynomial.OrderAt
 import TauCeti.RingTheory.MvPowerSeries.Rename
 import Mathlib.SetTheory.Cardinal.Arithmetic
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Quasisymmetric polynomials
 
-A polynomial in a linearly ordered alphabet `σ` is *quasisymmetric* when, for every sequence of
-positive exponents `a_0, …, a_(k-1)`, the monomials `x_(φ 0)^(a_0) ⋯ x_(φ (k-1))^(a_(k-1))` have the
-same coefficient for every strictly increasing choice of letters `φ 0 < ⋯ < φ (k-1)`
-(`MvPolynomial.IsQuasisymmetric`). Symmetric polynomials are quasisymmetric, but not conversely:
-in two letters `x_0² x_1` is quasisymmetric and not symmetric.
+A polynomial in a linearly ordered alphabet $`\sigma` is _quasisymmetric_ when, for every sequence
+of positive exponents $`a_0, \ldots, a_{k-1}`, the monomials
+$`x_{\varphi 0}^{a_0} \cdots x_{\varphi (k-1)}^{a_{k-1}}` have the same coefficient for every
+strictly increasing choice of letters $`\varphi 0 < \cdots < \varphi (k-1)`
+({forward}`MvPolynomial.IsQuasisymmetric`). Symmetric polynomials are quasisymmetric, but not
+conversely: in two letters $`x_0^2 x_1` is quasisymmetric and not symmetric.
 
-Quasisymmetry has a second, coordinate-free form. For an order embedding `φ : Fin k ↪o σ`, Mathlib's
-`MvPolynomial.killCompl` sends `x_(φ i)` to `x_i` and every other letter to `0`. A polynomial is
-quasisymmetric exactly when all order embeddings of the same `Fin k` give the same image
-(`MvPolynomial.isQuasisymmetric_iff_killCompl`). Since each `killCompl` is an algebra map, the
-quasisymmetric polynomials form a subalgebra (`TauCeti.quasisymmetricSubalgebra`), and since
-order embeddings compose, discarding the letters outside the range of a strictly increasing map of
-alphabets preserves quasisymmetry (`MvPolynomial.IsQuasisymmetric.killCompl`). In particular,
-setting the last of `d + 1` variables to zero sends quasisymmetric polynomials to quasisymmetric
-polynomials, so that quasisymmetric polynomials in the alphabets `Fin d` can be assembled into
-families compatible under this map, as the stable symmetric functions are. The homogeneous
-components of a quasisymmetric polynomial are quasisymmetric as well.
+Quasisymmetry has a second, coordinate-free form. For an order embedding
+$`\varphi : \operatorname{Fin}(k) \hookrightarrow_{o} \sigma`, Mathlib's
+{name}`MvPolynomial.killCompl` sends $`x_{\varphi i}` to $`x_i` and every other letter to $`0`. A
+polynomial is quasisymmetric exactly when all order embeddings of the same {forward_lean}`Fin k`
+give the same image ({forward}`MvPolynomial.isQuasisymmetric_iff_killCompl`). Since each
+{forward (full := MvPolynomial.IsQuasisymmetric.killCompl)}`killCompl` is an algebra map, the
+quasisymmetric polynomials form a subalgebra ({forward}`TauCeti.quasisymmetricSubalgebra`), and
+since order embeddings compose, discarding the letters outside the range of a strictly increasing
+map of alphabets preserves quasisymmetry ({forward}`MvPolynomial.IsQuasisymmetric.killCompl`). In
+particular, setting the last of $`d + 1` variables to zero sends quasisymmetric polynomials to
+quasisymmetric polynomials, so that quasisymmetric polynomials in the alphabets
+{forward_lean}`Fin d` can be assembled into families compatible under this map, as the stable
+symmetric functions are. The homogeneous components of a quasisymmetric polynomial are
+quasisymmetric as well.
 
-Reversing the order of the alphabet preserves quasisymmetry too: for a strictly antitone
-surjection `f : σ → τ`, such as `Fin.rev`, renaming along `f` sends quasisymmetric polynomials to
-quasisymmetric polynomials (`MvPolynomial.IsQuasisymmetric.rename_of_strictAnti`). After reversing
-the variables `Fin (d + 1)`, setting the last variable to zero sets the first variable of the
+Reversing the order of the alphabet preserves quasisymmetry too: for a strictly antitone surjection
+$`f : \sigma \to \tau`, such as {name}`Fin.rev`, renaming along $`f` sends quasisymmetric
+polynomials to quasisymmetric polynomials
+({forward}`MvPolynomial.IsQuasisymmetric.rename_of_strictAnti`). After reversing the variables
+{forward_lean}`Fin (d + 1)`, setting the last variable to zero sets the first variable of the
 original polynomial to zero, and for a quasisymmetric polynomial this gives the same result as
 setting its last variable to zero. So on quasisymmetric polynomials, reversing the variables
 commutes with setting the last variable to zero
-(`MvPolynomial.IsQuasisymmetric.aeval_snoc_zero_rename_rev`), and reversing the variables in each
-alphabet `Fin d` carries compatible families of quasisymmetric polynomials to compatible families.
+({forward}`MvPolynomial.IsQuasisymmetric.aeval_snoc_zero_rename_rev`), and reversing the variables
+in each alphabet {forward_lean}`Fin d` carries compatible families of quasisymmetric polynomials to
+compatible families.
 
 ## Main definitions
 
-* `MvPolynomial.IsQuasisymmetric`: the coefficient of `∏ᵢ x_(φ i)^(aᵢ)`, for positive exponents
-  `a`, does not depend on the order embedding `φ : Fin k ↪o σ`.
-* `TauCeti.quasisymmetricSubalgebra`: the subalgebra of quasisymmetric polynomials.
-* `TauCeti.quasisymmetricHomogeneousSubmodule σ R n`: the quasisymmetric polynomials that are
-  homogeneous of degree `n`.
+* {forward}`MvPolynomial.IsQuasisymmetric`: the coefficient of $`\prod_i x_{\varphi(i)}^{a_i}`, for
+  positive exponents $`a`, does not depend on the order embedding
+  $`\varphi : \operatorname{Fin}(k) \hookrightarrow_{o} \sigma`.
+* {forward}`TauCeti.quasisymmetricSubalgebra`: the subalgebra of quasisymmetric polynomials.
+* {forward}`TauCeti.quasisymmetricHomogeneousSubmodule`: the quasisymmetric polynomials that are
+  homogeneous of degree $`n`.
 
 ## Main results
 
-* `MvPolynomial.isQuasisymmetric_iff`: the defining condition, for downstream use.
-* `MvPowerSeries.isQuasisymmetric_coe`: a polynomial is quasisymmetric exactly when it is
+* {forward}`MvPolynomial.isQuasisymmetric_iff`: the defining condition, for downstream use.
+* {forward}`MvPowerSeries.isQuasisymmetric_coe`: a polynomial is quasisymmetric exactly when it is
   quasisymmetric as a power series.
-* `MvPolynomial.isQuasisymmetric_iff_coeff_mapDomain`: the condition also holds for exponents that
-  are allowed to vanish.
-* `MvPolynomial.isQuasisymmetric_iff_killCompl`: the form through `MvPolynomial.killCompl`.
-* `MvPolynomial.IsSymmetric.isQuasisymmetric`: symmetric polynomials are quasisymmetric.
-* `TauCeti.symmetricSubalgebra_le_quasisymmetricSubalgebra`: the symmetric polynomials form a
-  subalgebra of the quasisymmetric polynomials.
-* `MvPolynomial.IsQuasisymmetric.killCompl`: discarding the letters outside the range of a strictly
-  increasing map preserves quasisymmetry.
-* `MvPolynomial.IsQuasisymmetric.aeval_snoc_zero`: setting the last variable to zero preserves
-  quasisymmetry.
-* `MvPolynomial.IsQuasisymmetric.rename_of_strictAnti`: reversing the order of the alphabet
+* {forward}`MvPolynomial.isQuasisymmetric_iff_coeff_mapDomain`: the condition also holds for
+  exponents that are allowed to vanish.
+* {forward}`MvPolynomial.isQuasisymmetric_iff_killCompl`: the form through
+  {name}`MvPolynomial.killCompl`.
+* {forward}`MvPolynomial.IsSymmetric.isQuasisymmetric`: symmetric polynomials are quasisymmetric.
+* {forward}`TauCeti.symmetricSubalgebra_le_quasisymmetricSubalgebra`: the symmetric polynomials form
+  a subalgebra of the quasisymmetric polynomials.
+* {forward}`MvPolynomial.IsQuasisymmetric.killCompl`: discarding the letters outside the range of a
+  strictly increasing map preserves quasisymmetry.
+* {forward}`MvPolynomial.IsQuasisymmetric.aeval_snoc_zero`: setting the last variable to zero
   preserves quasisymmetry.
-* `MvPolynomial.IsQuasisymmetric.aeval_snoc_zero_rename_rev`: on quasisymmetric polynomials,
-  reversing the variables commutes with setting the last variable to zero.
-* `MvPolynomial.IsQuasisymmetric.homogeneousComponent`: the homogeneous components of a
+* {forward}`MvPolynomial.IsQuasisymmetric.rename_of_strictAnti`: reversing the order of the alphabet
+  preserves quasisymmetry.
+* {forward}`MvPolynomial.IsQuasisymmetric.aeval_snoc_zero_rename_rev`: on quasisymmetric
+  polynomials, reversing the variables commutes with setting the last variable to zero.
+* {forward}`MvPolynomial.IsQuasisymmetric.homogeneousComponent`: the homogeneous components of a
   quasisymmetric polynomial are quasisymmetric.
-* `MvPolynomial.IsQuasisymmetric.eq_of_aeval_snoc_zero_eq`: a quasisymmetric polynomial of total
-  degree at most `d` in `d + 1` variables is determined by its value at `x_d = 0`.
+* {forward}`MvPolynomial.IsQuasisymmetric.eq_of_aeval_snoc_zero_eq`: a quasisymmetric polynomial of
+  total degree at most $`d` in $`d + 1` variables is determined by its value at $`x_d = 0`.
 
 ## References
 
-* I. M. Gessel, *Multipartite P-partitions and inner products of skew Schur functions*,
+* I. M. Gessel, _Multipartite P-partitions and inner products of skew Schur functions_,
   Contemporary Mathematics 34 (1984), where quasisymmetric functions are introduced.
-* R. P. Stanley, *Enumerative Combinatorics*, Volume 2, §7.19.
-* D. Grinberg and V. Reiner, *Hopf algebras in combinatorics*, Definition 5.1.1.
+* R. P. Stanley, _Enumerative Combinatorics_, Volume 2, §7.19.
+* D. Grinberg and V. Reiner, _Hopf algebras in combinatorics_, Definition 5.1.1.
 -/
 
 public section
@@ -94,11 +105,12 @@ open Finsupp
 
 variable {σ τ R S : Type*} [LinearOrder σ] [CommSemiring R] [CommSemiring S]
 
-/-- A polynomial in a linearly ordered alphabet is **quasisymmetric** when, for every sequence of
-positive exponents `a : Fin k → ℕ`, the monomial `∏ᵢ x_(φ i)^(aᵢ)` has the same coefficient for
-every order embedding `φ : Fin k ↪o σ`, that is, for every strictly increasing choice of letters
-(`MvPolynomial.isQuasisymmetric_iff`). This is the condition `MvPowerSeries.IsQuasisymmetric` on the
-polynomial as a power series. -/
+/-- A polynomial in a linearly ordered alphabet is *quasisymmetric* when, for every sequence of
+positive exponents {forward_lean}`(a : Fin k → ℕ)`, the monomial $`\prod_i x_{\varphi(i)}^{a_i}` has
+the same coefficient for every order embedding
+$`\varphi : \operatorname{Fin}(k) \hookrightarrow_{o} \sigma`, that is, for every strictly
+increasing choice of letters ({forward}`MvPolynomial.isQuasisymmetric_iff`). This is the condition
+{name}`MvPowerSeries.IsQuasisymmetric` on the polynomial as a power series. -/
 def IsQuasisymmetric (p : MvPolynomial σ R) : Prop :=
   (p : MvPowerSeries σ R).IsQuasisymmetric
 
@@ -108,26 +120,28 @@ theorem _root_.MvPowerSeries.isQuasisymmetric_coe {p : MvPolynomial σ R} :
     (p : MvPowerSeries σ R).IsQuasisymmetric ↔ p.IsQuasisymmetric :=
   Iff.rfl
 
-/-- The defining condition of `MvPolynomial.IsQuasisymmetric`: for positive exponents
-`a : Fin k → ℕ`, the coefficient of `∏ᵢ x_(φ i)^(aᵢ)` does not depend on the order embedding
-`φ : Fin k ↪o σ`. -/
+/-- The defining condition of {name}`MvPolynomial.IsQuasisymmetric`: for positive exponents
+{forward_lean}`(a : Fin k → ℕ)`, the coefficient of $`\prod_i x_{\varphi(i)}^{a_i}` does not depend
+on the order embedding $`\varphi : \operatorname{Fin}(k) \hookrightarrow_{o} \sigma`. -/
 theorem isQuasisymmetric_iff {p : MvPolynomial σ R} :
     p.IsQuasisymmetric ↔ ∀ (k : ℕ) (a : Fin k → ℕ), (∀ i, 0 < a i) → ∀ φ ψ : Fin k ↪o σ,
       p.coeff (∑ i, single (φ i) (a i)) = p.coeff (∑ i, single (ψ i) (a i)) := by
   simp only [← MvPowerSeries.isQuasisymmetric_coe, MvPowerSeries.isQuasisymmetric_iff, coeff_coe]
 
-/-- **Quasisymmetry with vanishing exponents**: a polynomial is quasisymmetric exactly when, for
-every exponent vector `s` on `Fin k`, whose entries may vanish, the coefficients at
-`s.mapDomain φ` agree for all order embeddings `φ : Fin k ↪o σ`. -/
+/-- *Quasisymmetry with vanishing exponents*: a polynomial is quasisymmetric exactly when, for every
+exponent vector $`s` on {forward_lean}`Fin k`, whose entries may vanish, the coefficients at
+$`\operatorname{mapDomain}_{\varphi}(s)` agree for all order embeddings
+$`\varphi : \operatorname{Fin}(k) \hookrightarrow_{o} \sigma`. -/
 theorem isQuasisymmetric_iff_coeff_mapDomain {p : MvPolynomial σ R} :
     p.IsQuasisymmetric ↔ ∀ (k : ℕ) (φ ψ : Fin k ↪o σ) (s : Fin k →₀ ℕ),
       p.coeff (s.mapDomain φ) = p.coeff (s.mapDomain ψ) := by
   simpa only [coeff_coe] using
     MvPowerSeries.isQuasisymmetric_coe.symm.trans MvPowerSeries.isQuasisymmetric_iff_coeff_mapDomain
 
-/-- **Quasisymmetry through `killCompl`**: a polynomial is quasisymmetric exactly when discarding
-the letters outside the range of an order embedding `φ : Fin k ↪o σ`, and renaming `x_(φ i)` to
-`x_i`, gives a result independent of `φ`. -/
+/-- *Quasisymmetry through {name}`killCompl`*: a polynomial is quasisymmetric exactly when
+discarding the letters outside the range of an order embedding
+$`\varphi : \operatorname{Fin}(k) \hookrightarrow_{o} \sigma`, and renaming $`x_{\varphi i}` to
+$`x_i`, gives a result independent of $`\varphi`. -/
 theorem isQuasisymmetric_iff_killCompl {p : MvPolynomial σ R} :
     p.IsQuasisymmetric ↔
       ∀ (k : ℕ) (φ ψ : Fin k ↪o σ), killCompl φ.injective p = killCompl ψ.injective p := by
@@ -138,14 +152,16 @@ namespace IsQuasisymmetric
 
 variable {p q : MvPolynomial σ R}
 
-/-- The coefficients of a quasisymmetric polynomial at `s.mapDomain φ` and `s.mapDomain ψ` agree,
-for order embeddings `φ ψ : Fin k ↪o σ` and any exponent vector `s` on `Fin k`. -/
+/-- The coefficients of a quasisymmetric polynomial at {lean}`s.mapDomain φ` and
+{lean}`s.mapDomain ψ` agree, for order embeddings
+$`\varphi, \psi : \operatorname{Fin}(k) \hookrightarrow_{o} \sigma` and any exponent vector
+{lean}`s` on {lean}`Fin k`. -/
 theorem coeff_mapDomain_eq (hp : p.IsQuasisymmetric) {k : ℕ} (φ ψ : Fin k ↪o σ)
     (s : Fin k →₀ ℕ) : p.coeff (s.mapDomain φ) = p.coeff (s.mapDomain ψ) :=
   isQuasisymmetric_iff_coeff_mapDomain.mp hp k φ ψ s
 
-/-- Discarding the letters outside the range of two order embeddings of the same `Fin k` turns a
-quasisymmetric polynomial into the same polynomial in `Fin k`. -/
+/-- Discarding the letters outside the range of two order embeddings of the same {lean}`Fin k` turns
+a quasisymmetric polynomial into the same polynomial in {lean}`Fin k`. -/
 theorem killCompl_eq (hp : p.IsQuasisymmetric) {k : ℕ} (φ ψ : Fin k ↪o σ) :
     killCompl φ.injective p = killCompl ψ.injective p :=
   isQuasisymmetric_iff_killCompl.mp hp k φ ψ
@@ -187,25 +203,25 @@ theorem map (hp : p.IsQuasisymmetric) (f : R →+* S) : (map f p).IsQuasisymmetr
   rw [coe_map]
   exact hp.map f
 
-/-- **Discarding letters preserves quasisymmetry**: for a strictly increasing map of alphabets
-`f : τ → σ`, discarding the letters outside the range of `f` and renaming `x_(f j)` to `x_j` sends
-quasisymmetric polynomials to quasisymmetric polynomials. -/
+/-- *Discarding letters preserves quasisymmetry*: for a strictly increasing map of alphabets
+$`f : \tau \to \sigma`, discarding the letters outside the range of {lean}`f` and renaming
+$`x_{f j}` to $`x_j` sends quasisymmetric polynomials to quasisymmetric polynomials. -/
 theorem killCompl [LinearOrder τ] (hp : p.IsQuasisymmetric) {f : τ → σ} (hf : StrictMono f) :
     (killCompl hf.injective p).IsQuasisymmetric := by
   rw [← MvPowerSeries.isQuasisymmetric_coe, ← MvPowerSeries.killCompl_coe ⟨f, hf.injective⟩]
   exact (MvPowerSeries.isQuasisymmetric_coe.mpr hp).killCompl (by simpa using hf)
 
-/-- **Setting the last variable to zero preserves quasisymmetry**: evaluating a quasisymmetric
-polynomial in `d + 1` variables at `x_0, …, x_(d-1), 0` gives a quasisymmetric polynomial in `d`
-variables. -/
+/-- *Setting the last variable to zero preserves quasisymmetry*: evaluating a quasisymmetric
+polynomial in $`d + 1` variables at $`x_0, \ldots, x_{d-1}, 0` gives a quasisymmetric polynomial in
+{lean}`d` variables. -/
 theorem aeval_snoc_zero {d : ℕ} {p : MvPolynomial (Fin (d + 1)) R} (hp : p.IsQuasisymmetric) :
     (aeval (Fin.snoc (X : Fin d → MvPolynomial (Fin d) R) 0) p).IsQuasisymmetric := by
   rw [aeval_snoc_X_zero_eq_killCompl]
   exact hp.killCompl Fin.strictMono_castSucc
 
-/-- **Reversing the alphabet preserves quasisymmetry**: for a strictly antitone surjection
-`f : σ → τ` of linearly ordered alphabets, such as `Fin.rev`, renaming `x_a` to `x_(f a)` sends
-quasisymmetric polynomials to quasisymmetric polynomials. -/
+/-- *Reversing the alphabet preserves quasisymmetry*: for a strictly antitone surjection
+$`f : \sigma \to \tau` of linearly ordered alphabets, such as {name}`Fin.rev`, renaming $`x_a` to
+$`x_{f a}` sends quasisymmetric polynomials to quasisymmetric polynomials. -/
 theorem rename_of_strictAnti [LinearOrder τ] (hp : p.IsQuasisymmetric) {f : σ → τ}
     (hf : StrictAnti f) (hf' : Function.Surjective f) : (rename f p).IsQuasisymmetric := by
   obtain ⟨e, rfl⟩ : ∃ e : σ ≃ τ, ⇑e = f :=
@@ -223,12 +239,13 @@ theorem rename_of_strictAnti [LinearOrder τ] (hp : p.IsQuasisymmetric) {f : σ 
       OrderEmbedding.coe_ofStrictMono, hχ]
   rw [key φ, key ψ, hp.coeff_mapDomain_eq]
 
-/-- **Reversing the alphabet commutes with setting the last variable to zero** on quasisymmetric
-polynomials: for `p` quasisymmetric in `d + 1` variables, reversing the order of the variables and
-then setting the last one to zero gives the reversal of `p` evaluated at `x_0, …, x_(d-1), 0`.
+/-- *Reversing the alphabet commutes with setting the last variable to zero* on quasisymmetric
+polynomials: for {lean}`p` quasisymmetric in $`d + 1` variables, reversing the order of the
+variables and then setting the last one to zero gives the reversal of {lean}`p` evaluated at
+$`x_0, \ldots, x_{d-1}, 0`.
 
-Without quasisymmetry this fails: in two variables, `x_0` reverses to `x_1`, which vanishes at
-`x_1 = 0`, while `x_0` itself does not. -/
+Without quasisymmetry this fails: in two variables, $`x_0` reverses to $`x_1`, which vanishes at
+$`x_1 = 0`, while $`x_0` itself does not. -/
 theorem aeval_snoc_zero_rename_rev {d : ℕ} {p : MvPolynomial (Fin (d + 1)) R}
     (hp : p.IsQuasisymmetric) :
     aeval (Fin.snoc (X : Fin d → MvPolynomial (Fin d) R) 0) (rename Fin.rev p) =
@@ -245,20 +262,20 @@ theorem homogeneousComponent (hp : p.IsQuasisymmetric) (n : ℕ) :
   rw [coe_homogeneousComponent]
   exact hp.homogeneousComponent n
 
-/-- **Moving a monomial along the alphabet**: a quasisymmetric polynomial has the same coefficient
-at an exponent vector `t` of degree `n` as at the monomial `∏ᵢ x_(φ i)^(aᵢ)` of the composition
-`(a_0, …, a_(k-1))` of `t` (`Composition.ofFinsupp`), along any order embedding
-`φ : Fin k ↪o σ`. -/
+/-- *Moving a monomial along the alphabet*: a quasisymmetric polynomial has the same coefficient at
+an exponent vector {lean}`t` of degree {lean}`n` as at the monomial $`\prod_i x_{\varphi(i)}^{a_i}`
+of the composition $`(a_0, \ldots, a_{k-1})` of {lean}`t` ({name}`Composition.ofFinsupp`), along any
+order embedding $`\varphi : \operatorname{Fin}(k) \hookrightarrow_{o} \sigma`. -/
 theorem coeff_eq_coeff_sum_single_ofFinsupp (hp : p.IsQuasisymmetric) {n : ℕ} {t : σ →₀ ℕ}
     (ht : t.degree = n) (φ : Fin (Composition.ofFinsupp t ht).length ↪o σ) :
     p.coeff t = p.coeff (∑ i, single (φ i) ((Composition.ofFinsupp t ht).blocksFun i)) := by
   simpa only [coeff_coe] using
     (MvPowerSeries.isQuasisymmetric_coe.mpr hp).coeff_eq_coeff_sum_single_ofFinsupp ht φ
 
-/-- **A quasisymmetric polynomial of total degree at most `d` in `d + 1` variables is determined by
-its value at `x_d = 0`.** Each of its monomials involves at most `d` letters, and by quasisymmetry
-its coefficient does not change when these letters are moved, in order, onto the first `d`
-letters. -/
+/-- *A quasisymmetric polynomial of total degree at most {lean}`d` in $`d + 1` variables is
+determined by its value at $`x_d = 0`.* Each of its monomials involves at most {lean}`d` letters,
+and by quasisymmetry its coefficient does not change when these letters are moved, in order, onto
+the first {lean}`d` letters. -/
 theorem eq_of_aeval_snoc_zero_eq {d : ℕ} {p q : MvPolynomial (Fin (d + 1)) R}
     (hp : p.IsQuasisymmetric) (hq : q.IsQuasisymmetric) (hpd : p.totalDegree ≤ d)
     (hqd : q.totalDegree ≤ d)
@@ -299,8 +316,9 @@ theorem sub (hp : p.IsQuasisymmetric) (hq : q.IsQuasisymmetric) : (p - q).IsQuas
 
 end IsQuasisymmetric
 
-/-- **Symmetric polynomials are quasisymmetric**: two order embeddings `φ ψ : Fin k ↪o σ` differ by
-a permutation of the alphabet, which does not change the coefficients of a symmetric polynomial. -/
+/-- *Symmetric polynomials are quasisymmetric*: two order embeddings
+$`\varphi, \psi : \operatorname{Fin}(k) \hookrightarrow_{o} \sigma` differ by a permutation of the
+alphabet, which does not change the coefficients of a symmetric polynomial. -/
 theorem IsSymmetric.isQuasisymmetric {p : MvPolynomial σ R} (hp : p.IsSymmetric) :
     p.IsQuasisymmetric := by
   refine isQuasisymmetric_iff_coeff_mapDomain.mpr fun k φ ψ s => ?_
@@ -325,7 +343,7 @@ open MvPolynomial
 variable (σ R : Type*) [LinearOrder σ] [CommSemiring R]
 
 /-- The subalgebra of quasisymmetric polynomials: the polynomials that lie in the subalgebra
-`MvPowerSeries.quasisymmetricSubalgebra` of quasisymmetric power series. -/
+{name}`MvPowerSeries.quasisymmetricSubalgebra` of quasisymmetric power series. -/
 noncomputable def quasisymmetricSubalgebra : Subalgebra R (MvPolynomial σ R) :=
   (MvPowerSeries.quasisymmetricSubalgebra σ R).comap (coeToMvPowerSeries.algHom R)
 
@@ -342,12 +360,12 @@ theorem symmetricSubalgebra_le_quasisymmetricSubalgebra :
   fun p hp => (mem_quasisymmetricSubalgebra p).mpr (IsSymmetric.isQuasisymmetric hp)
 
 variable (σ R) in
-/-- **The quasisymmetric polynomials of degree `n`**: those polynomials in the alphabet `σ` over
-`R` that are both quasisymmetric and homogeneous of degree `n`. -/
+/-- *The quasisymmetric polynomials of degree {lean}`n`*: those polynomials in the alphabet
+{lean}`σ` over {lean}`R` that are both quasisymmetric and homogeneous of degree {lean}`n`. -/
 noncomputable def quasisymmetricHomogeneousSubmodule (n : ℕ) : Submodule R (MvPolynomial σ R) :=
   (quasisymmetricSubalgebra σ R).toSubmodule ⊓ homogeneousSubmodule σ R n
 
-/-- Membership in `TauCeti.quasisymmetricHomogeneousSubmodule` is the conjunction of the two
+/-- Membership in {name}`TauCeti.quasisymmetricHomogeneousSubmodule` is the conjunction of the two
 conditions defining it. -/
 @[simp]
 theorem mem_quasisymmetricHomogeneousSubmodule {n : ℕ} {p : MvPolynomial σ R} :

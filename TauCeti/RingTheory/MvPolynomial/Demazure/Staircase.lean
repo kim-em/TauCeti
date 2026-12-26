@@ -8,6 +8,9 @@ module
 public import TauCeti.RingTheory.MvPolynomial.Demazure.Perm
 public import TauCeti.GroupTheory.Perm.LongestElement
 public import Mathlib.RingTheory.MvPolynomial.WeightedHomogeneous
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # The staircase normalization of the longest divided difference
@@ -19,15 +22,16 @@ This normalization is the polynomial calculation underlying the nilHecke divided
 idempotent.
 
 The longest divided difference is also alternating: renaming the variables by a permutation
-multiplies it by the sign (`TauCeti.demazurePerm_revPerm_rename`), so it kills every polynomial
-fixed by a transposition (`TauCeti.demazurePerm_revPerm_eq_zero_of_rename_swap`), in particular
-every monomial with a repeated exponent.
+multiplies it by the sign ({forward}`TauCeti.demazurePerm_revPerm_rename`), so it kills every
+polynomial fixed by a transposition
+({forward}`TauCeti.demazurePerm_revPerm_eq_zero_of_rename_swap`), in particular every monomial with
+a repeated exponent.
 
 ## References
 
-* M. Khovanov and A. Lauda, *A diagrammatic approach to categorification of quantum groups I*,
+* M. Khovanov and A. Lauda, _A diagrammatic approach to categorification of quantum groups I_,
   §2.2, for the longest divided difference and the nilHecke idempotent.
-* I. G. Macdonald, *Notes on Schubert polynomials*, Chapter II, for the antisymmetry of the
+* I. G. Macdonald, _Notes on Schubert polynomials_, Chapter II, for the antisymmetry of the
   longest divided difference.
 -/
 
@@ -39,7 +43,7 @@ namespace TauCeti
 
 open MvPolynomial BraidGroup
 
-/-- The sum of the staircase exponents is the sum of the first `n` natural numbers. -/
+/-- The sum of the staircase exponents is the sum of the first {lean}`n` natural numbers. -/
 theorem sum_staircase {n : ℕ} :
     ∑ i : Fin n, (n - (i.val + 1)) = ∑ i ∈ Finset.range n, i := by
   rw [Fin.sum_univ_eq_sum_range (fun i ↦ n - (i + 1)) n, ← Finset.sum_range_reflect]
@@ -47,7 +51,7 @@ theorem sum_staircase {n : ℕ} :
   rw [Finset.mem_range] at hi
   omega
 
-/-- The descending staircase monomial has degree `choose n 2` times the common weight
+/-- The descending staircase monomial has degree {lean}`Nat.choose n 2` times the common weight
 of its variables. -/
 theorem isWeightedHomogeneous_staircase (R : Type*) [CommSemiring R] {M : Type*}
     [AddCommMonoid M] (c : M) (n : ℕ) :
@@ -286,7 +290,7 @@ section Alternating
 variable {R : Type*} [CommRing R] {n : ℕ}
 
 /-- The longest divided difference factors through each adjacent divided difference, applied
-first: `∂_{w₀} = ∂_{w₀ s_r} ∂_r`. -/
+first: $`\partial_{w_0} = \partial_{w_0 s_r} \partial_r`. -/
 theorem demazurePerm_revPerm_eq_mul (r : Fin (n - 1)) :
     demazurePerm R (Fin.revPerm : Equiv.Perm (Fin n)) =
       demazurePerm R (Fin.revPerm * transposition r) *
@@ -314,8 +318,8 @@ private theorem demazurePerm_revPerm_rename_swap (r : Fin (n - 1)) (f : MvPolyno
   rw [demazurePerm_revPerm_eq_mul r, mul_apply_eq_comp, mul_apply_eq_comp,
     demazureSymmetric_apply, demazureSymmetric_apply, demazure_rename_swap, map_neg]
 
-/-- The longest divided difference is alternating: renaming the variables by a permutation `w`
-multiplies it by the sign of `w`. -/
+/-- The longest divided difference is alternating: renaming the variables by a permutation {lean}`w`
+multiplies it by the sign of {lean}`w`. -/
 theorem demazurePerm_revPerm_rename (w : Equiv.Perm (Fin n)) (f : MvPolynomial (Fin n) R) :
     demazurePerm R Fin.revPerm (rename w f) =
       Equiv.Perm.sign w • demazurePerm R Fin.revPerm f := by

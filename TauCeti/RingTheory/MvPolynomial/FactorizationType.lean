@@ -11,50 +11,54 @@ public import TauCeti.Algebra.MvPolynomial.Degrees
 import Mathlib.Algebra.BigOperators.Group.Finset.Basic
 import Mathlib.RingTheory.UniqueFactorizationDomain.Multiplicity
 import TauCeti.RingTheory.UniqueFactorizationDomain.NormalizedFactors
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # The factorization type of a multivariate polynomial
 
-Over a domain `R` with unique factorization, `MvPolynomial σ R` has unique factorization, so
-every nonzero polynomial `p` is, up to a unit, a product `∏ qᵢ ^ eᵢ` of pairwise non-associated
-irreducible polynomials `qᵢ`. Its *factorization type* `MvPolynomial.factorizationType p` is the
-multiset of the pairs `(totalDegree qᵢ, eᵢ)`, one for each class of associated irreducible
-factors.
+Over a domain $`R` with unique factorization, {name}`MvPolynomial` $`\sigma` $`R` has unique
+factorization, so every nonzero polynomial $`p` is, up to a unit, a product $`\prod_i q_i^{e_i}` of
+pairwise non-associated irreducible polynomials $`q_i`. Its _factorization type_
+{forward}`MvPolynomial.factorizationType` of $`p` is the multiset of the pairs
+$`(\operatorname{totalDegree}(q_i), e_i)`, one for each class of associated irreducible factors.
 
-For a binary form over a finite field `𝔽_p` the irreducible factors are themselves forms, whose
-degrees are the degrees over `𝔽_p` of the fields of definition of the zeros on `ℙ¹`, so the
-factorization type is the splitting symbol `(f₁^e₁ f₂^e₂ ⋯)` of Davenport and Heilbronn. The
-factorization type is invariant under multiplicative equivalences that preserve total degree,
-such as invertible linear changes of variables, which is what makes the splitting symbol of a
-binary cubic form an invariant of its `GL₂`-orbit.
+For a binary form over a finite field $`\mathbb{F}_p` the irreducible factors are themselves forms,
+whose degrees are the degrees over $`\mathbb{F}_p` of the fields of definition of the zeros on
+$`\mathbb{P}^1`, so the factorization type is the splitting symbol $`(f_1^{e_1} f_2^{e_2} \cdots)`
+of Davenport and Heilbronn. The factorization type is invariant under multiplicative equivalences
+that preserve total degree, such as invertible linear changes of variables, which is what makes the
+splitting symbol of a binary cubic form an invariant of its $`\operatorname{GL}_2`-orbit.
 
 ## Main definitions
 
-* `MvPolynomial.factorizationType p`: the multiset of pairs (total degree, multiplicity) of the
-  irreducible factors of `p`, counted up to associates.
+* {forward}`MvPolynomial.factorizationType` of $`p`: the multiset of pairs (total degree,
+  multiplicity) of the irreducible factors of $`p`, counted up to associates.
 
 ## Main results
 
-* `MvPolynomial.mem_factorizationType_iff`: the entries of the type of `p ≠ 0` are the pairs
-  (total degree, multiplicity in `p`) of the irreducible factors of `p`.
-* `MvPolynomial.factorizationType_of_isUnit`, `Associated.factorizationType_eq`: units have the
-  empty factorization type, and associated polynomials have the same one.
-* `MvPolynomial.factorizationType_mul`: the type of a product of relatively prime polynomials is
-  the sum of their types.
-* `MvPolynomial.factorizationType_pow_of_irreducible`: `qⁿ` has the type `{(deg q, n)}` for `q`
-  irreducible and `n ≠ 0`.
-* `MvPolynomial.factorizationType_map_mulEquiv`: a multiplicative equivalence preserving total
-  degree preserves the factorization type.
-* `MvPolynomial.sum_map_mul_factorizationType`: `∑ degree × multiplicity` is the total degree.
-* `MvPolynomial.pos_snd_of_mem_factorizationType` and, over a field,
-  `MvPolynomial.pos_fst_of_mem_factorizationType`: multiplicities and degrees are positive.
+* {forward}`MvPolynomial.mem_factorizationType_iff`: the entries of the type of $`p \ne 0` are the
+  pairs (total degree, multiplicity in $`p`) of the irreducible factors of $`p`.
+* {forward}`MvPolynomial.factorizationType_of_isUnit`, {forward}`Associated.factorizationType_eq`:
+  units have the empty factorization type, and associated polynomials have the same one.
+* {forward}`MvPolynomial.factorizationType_mul`: the type of a product of relatively prime
+  polynomials is the sum of their types.
+* {forward}`MvPolynomial.factorizationType_pow_of_irreducible`: $`q^n` has the type
+  $`\{(\deg q, n)\}` for $`q` irreducible and $`n \ne 0`.
+* {forward}`MvPolynomial.factorizationType_map_mulEquiv`: a multiplicative equivalence preserving
+  total degree preserves the factorization type.
+* {forward}`MvPolynomial.sum_map_mul_factorizationType`:
+  $`\sum \text{degree} \times \text{multiplicity}` is the total degree.
+* {forward}`MvPolynomial.pos_snd_of_mem_factorizationType` and, over a field,
+  {forward}`MvPolynomial.pos_fst_of_mem_factorizationType`: multiplicities and degrees are positive.
 
 ## References
 
-* H. Davenport and H. Heilbronn, *On the density of discriminants of cubic fields. II*,
-  Proc. Roy. Soc. London Ser. A **322** (1971), 405–420.
+* H. Davenport and H. Heilbronn, _On the density of discriminants of cubic fields. II_,
+  Proc. Roy. Soc. London Ser. A *322* (1971), 405–420.
 * M. Bhargava, A. Shankar and J. Tsimerman, *On the Davenport–Heilbronn theorems and second
-  order terms*, Invent. Math. **193** (2013), 439–499, §4.
+  order terms*, Invent. Math. *193* (2013), 439–499, §4.
 -/
 
 public section
@@ -121,13 +125,14 @@ end Profile
 variable [CommRing R] [IsDomain R] [UniqueFactorizationMonoid R]
   [CommRing S] [IsDomain S] [UniqueFactorizationMonoid S]
 
-/-- The **factorization type** of a multivariate polynomial `p`: the multiset of pairs
-`(totalDegree q, e)`, one for each class of associated irreducible factors `q` of `p`, where `e`
-is the multiplicity of `q` in `p`. Units and the zero polynomial have the empty type. -/
+/-- The *factorization type* of a multivariate polynomial {lean}`p`: the multiset of pairs
+$`(\operatorname{totalDegree}(q), e)`, one for each class of associated irreducible factors $`q` of
+{lean}`p`, where $`e` is the multiplicity of $`q` in {lean}`p`. Units and the zero polynomial have
+the empty type. -/
 noncomputable def factorizationType (p : MvPolynomial σ R) : Multiset (ℕ × ℕ) :=
   profile (normalizedFactors (Associates.mk p))
 
-/-- The factorization type in terms of the normalized factors of the class of `p` up to
+/-- The factorization type in terms of the normalized factors of the class of {lean}`p` up to
 associates: the pairs of the degree and the number of occurrences of each distinct factor. -/
 theorem factorizationType_def [DecidableEq (Associates (MvPolynomial σ R))]
     (p : MvPolynomial σ R) :
@@ -136,8 +141,8 @@ theorem factorizationType_def [DecidableEq (Associates (MvPolynomial σ R))]
   rw [factorizationType, profile]
   congr!
 
-/-- The entries of the factorization type of a nonzero polynomial `p` are the pairs of the total
-degree and the multiplicity in `p` of an irreducible factor of `p`. -/
+/-- The entries of the factorization type of a nonzero polynomial {lean}`p` are the pairs of the
+total degree and the multiplicity in {lean}`p` of an irreducible factor of {lean}`p`. -/
 theorem mem_factorizationType_iff {p : MvPolynomial σ R} (hp : p ≠ 0) {x : ℕ × ℕ} :
     x ∈ factorizationType p ↔
       ∃ q, Irreducible q ∧ q ∣ p ∧ (q.totalDegree, multiplicity q p) = x := by
@@ -165,7 +170,7 @@ theorem factorizationType_of_isUnit {p : MvPolynomial σ R} (hp : IsUnit p) :
     factorizationType p = 0 := by
   simp [factorizationType, profile, normalizedFactors_of_isUnit (Associates.isUnit_mk.mpr hp)]
 
-/-- The constant polynomial `1` has the empty factorization type. -/
+/-- The constant polynomial $`1` has the empty factorization type. -/
 @[simp]
 theorem factorizationType_one : factorizationType (1 : MvPolynomial σ R) = 0 :=
   factorizationType_of_isUnit isUnit_one
@@ -187,15 +192,16 @@ theorem factorizationType_mul {p q : MvPolynomial σ R} (h : IsRelPrime p q) :
     normalizedFactors_mul (Associates.mk_ne_zero.mpr hp) (Associates.mk_ne_zero.mpr hq),
     profile_add (disjoint_normalizedFactors (Associates.mk_isRelPrime_iff.mpr h))]
 
-/-- A positive power `qⁿ` of an irreducible polynomial has the factorization type
-`{(totalDegree q, n)}`. -/
+/-- A positive power $`q^n` of an irreducible polynomial has the factorization type
+{lean}`({(q.totalDegree, n)} : Multiset (ℕ × ℕ))`. -/
 theorem factorizationType_pow_of_irreducible {q : MvPolynomial σ R} (hq : Irreducible q)
     {n : ℕ} (hn : n ≠ 0) : factorizationType (q ^ n) = {(q.totalDegree, n)} := by
   rw [factorizationType, Associates.mk_pow, normalizedFactors_pow,
     normalizedFactors_irreducible (Associates.irreducible_mk.mpr hq), normalize_eq,
     profile_nsmul_singleton _ hn, Associates.totalDegree_mk]
 
-/-- An irreducible polynomial `q` has the factorization type `{(totalDegree q, 1)}`. -/
+/-- An irreducible polynomial {lean}`q` has the factorization type
+{lean}`({(q.totalDegree, 1)} : Multiset (ℕ × ℕ))`. -/
 theorem factorizationType_of_irreducible {q : MvPolynomial σ R} (hq : Irreducible q) :
     factorizationType q = {(q.totalDegree, 1)} := by
   simpa using factorizationType_pow_of_irreducible hq one_ne_zero
@@ -210,8 +216,8 @@ theorem factorizationType_map_mulEquiv (e : MvPolynomial σ R ≃* MvPolynomial 
   refine Associates.mk_surjective.forall.mpr fun q ↦ ?_
   rw [Associates.congr_mk, Associates.totalDegree_mk, Associates.totalDegree_mk, he]
 
-/-- The sum of `degree × multiplicity` over the factorization type of `p` is the total degree
-of `p`. -/
+/-- The sum of $`\text{degree} \times \text{multiplicity}` over the factorization type of {lean}`p`
+is the total degree of {lean}`p`. -/
 @[simp]
 theorem sum_map_mul_factorizationType (p : MvPolynomial σ R) :
     ((factorizationType p).map fun x ↦ x.1 * x.2).sum = p.totalDegree := by

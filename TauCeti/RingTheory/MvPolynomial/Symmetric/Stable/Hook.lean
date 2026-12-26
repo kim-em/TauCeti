@@ -7,33 +7,39 @@ module
 
 public import TauCeti.Combinatorics.Young.Frobenius.Coordinates
 public import TauCeti.RingTheory.MvPolynomial.Symmetric.Stable.Pieri
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # The Schur functions of hook diagrams
 
-The hook diagram `(a | b)` (`TauCeti.hookDiagram`) has one row of `a + 1` cells and `b` further
-cells in its first column. Its Schur function `s_(a|b)` in the ring `Λ_R` of symmetric functions is
-an alternating sum of products of one complete and one elementary symmetric function:
+The hook diagram $`(a \mid b)` ({name}`TauCeti.hookDiagram`) has one row of $`a + 1` cells and $`b`
+further cells in its first column. Its Schur function $`s_{a|b}` in the ring $`\Lambda_R` of
+symmetric functions is an alternating sum of products of one complete and one elementary symmetric
+function:
 
-`s_(a|b) = ∑_(k = 0)^b (-1)ᵏ h_(a+1+k) e_(b-k)`.
+$`s_{a|b} = \sum_{k = 0}^b (-1)^k h_{a+1+k} e_{b-k}`.
 
-The proof applies the Pieri rule to the column `e_(b+1) = s_(0|b)`: the diagrams interlaced by
-that column are the hooks `(a | b + 1)` and `(a + 1 | b)` of the right size
-(`TauCeti.interlacedBy_hookDiagram_zero_iff`), so `h_(a+1) e_(b+1) = s_(a|b+1) + s_(a+1|b)` over any
-commutative semiring, and the alternating sum telescopes. These hook Schur functions are the
-entries of Giambelli's determinant, which expresses `s_λ` through the Frobenius coordinates of `λ`.
+The proof applies the Pieri rule to the column $`e_{b+1} = s_{0|b}`: the diagrams interlaced by that
+column are the hooks $`(a \mid b + 1)` and $`(a + 1 \mid b)` of the right size
+({name}`TauCeti.interlacedBy_hookDiagram_zero_iff`), so $`h_{a+1} e_{b+1} = s_{a|b+1} + s_{a+1|b}`
+over any commutative semiring, and the alternating sum telescopes. These hook Schur functions are
+the entries of Giambelli's determinant, which expresses $`s_\lambda` through the Frobenius
+coordinates of $`\lambda`.
 
 ## Main results
 
-* `TauCeti.SymmetricFunction.of_stableHsymm_mul_of_stableEsymm`:
-  `h_(a+1) e_(b+1) = s_(a|b+1) + s_(a+1|b)`.
-* `TauCeti.SymmetricFunction.of_stableSchur_shapePartition_hookDiagram_zero`: `s_(a|0) = h_(a+1)`.
-* `TauCeti.SymmetricFunction.of_stableSchur_shapePartition_hookDiagram_eq_sum`:
-  `s_(a|b) = ∑_(k = 0)^b (-1)ᵏ h_(a+1+k) e_(b-k)`.
+* {forward}`TauCeti.SymmetricFunction.of_stableHsymm_mul_of_stableEsymm`:
+  $`h_{a+1} e_{b+1} = s_{a|b+1} + s_{a+1|b}`.
+* {forward}`TauCeti.SymmetricFunction.of_stableSchur_shapePartition_hookDiagram_zero`:
+  $`s_{a|0} = h_{a+1}`.
+* {forward}`TauCeti.SymmetricFunction.of_stableSchur_shapePartition_hookDiagram_eq_sum`:
+  $`s_{a|b} = \sum_{k = 0}^b (-1)^k h_{a+1+k} e_{b-k}`.
 
 ## References
 
-* [I. G. Macdonald, *Symmetric Functions and Hall Polynomials*][macdonald1995], Chapter I,
+* {cite "macdonald1995"}[I. G. Macdonald, _Symmetric Functions and Hall Polynomials_], Chapter I,
   Section 3, Example 9.
 -/
 
@@ -50,8 +56,8 @@ section CommSemiring
 variable {R : Type*} [CommSemiring R]
 
 variable (R) in
-/-- **The Pieri rule for a column**: `h_(a+1) e_(b+1) = s_(a|b+1) + s_(a+1|b)` in `Λ_R`, where
-`s_(a|b)` is the Schur function of the hook diagram `(a | b)`. -/
+/-- *The Pieri rule for a column*: $`h_{a+1} e_{b+1} = s_{a|b+1} + s_{a+1|b}` in $`\Lambda_R`, where
+$`s_{a|b}` is the Schur function of the hook diagram $`(a \mid b)`. -/
 theorem of_stableHsymm_mul_of_stableEsymm (a b : ℕ) :
     (DirectSum.of _ (a + 1) (stableHsymm R (a + 1)) : SymmetricFunction R) *
         DirectSum.of _ (b + 1) (stableEsymm R (b + 1)) =
@@ -86,7 +92,7 @@ theorem of_stableHsymm_mul_of_stableEsymm (a b : ℕ) :
   rw [of_stableSchur_toPartition, of_stableSchur_toPartition]
 
 variable (R) in
-/-- **The Schur function of a row**: `s_(a|0) = h_(a+1)` in `Λ_R`. -/
+/-- *The Schur function of a row*: $`s_{a|0} = h_{a+1}` in $`\Lambda_R`. -/
 theorem of_stableSchur_shapePartition_hookDiagram_zero (a : ℕ) :
     (DirectSum.of _ (hookDiagram a 0).card (stableSchur R (shapePartition (hookDiagram a 0))) :
         SymmetricFunction R) =
@@ -102,8 +108,8 @@ section CommRing
 
 variable (R : Type*) [CommRing R]
 
-/-- **The Schur function of a hook** as an alternating sum of products of complete and elementary
-symmetric functions: `s_(a|b) = ∑_(k = 0)^b (-1)ᵏ h_(a+1+k) e_(b-k)` in `Λ_R`. -/
+/-- *The Schur function of a hook* as an alternating sum of products of complete and elementary
+symmetric functions: $`s_{a|b} = \sum_{k = 0}^b (-1)^k h_{a+1+k} e_{b-k}` in $`\Lambda_R`. -/
 theorem of_stableSchur_shapePartition_hookDiagram_eq_sum (a b : ℕ) :
     (DirectSum.of _ (hookDiagram a b).card (stableSchur R (shapePartition (hookDiagram a b))) :
         SymmetricFunction R) =

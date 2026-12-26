@@ -6,63 +6,72 @@ Authors: The Tau Ceti contributors
 module
 
 public import TauCeti.RingTheory.MvPolynomial.Symmetric.Schur.Pieri
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Products of complete homogeneous symmetric polynomials in the Schur basis
 
 A product of complete homogeneous symmetric polynomials expands in the Schur polynomials with the
-Kostka numbers as coefficients: for a partition `ν`,
+Kostka numbers as coefficients: for a partition $`\nu`,
 
-`h_ν = h_{ν₁} ⋯ h_{ν_k} = ∑_μ K_{μν} s_μ`,
+$`h_{\nu} = h_{\nu_1} \cdots h_{\nu_k} = \sum_{\mu} K_{\mu\nu} s_{\mu}`,
 
-where `K_{μν}` is the number of semistandard tableaux of shape `μ` and content `ν`.  This is
-`TauCeti.hsymmPart_eq_sum_kostkaNumber_smul_schurPoly`, for Mathlib's `MvPolynomial.hsymmPart` in an
-arbitrary finite alphabet.  The same holds for an arbitrary ordered sequence of degrees in place of
-the parts of `ν`, with the Kostka number of a shape and a content that need not be weakly
-decreasing (`TauCeti.prod_hsymm_eq_sum_diagramKostkaNumber_smul_diagramSchurPoly`).
+where $`K_{\mu\nu}` is the number of semistandard tableaux of shape $`\mu` and content $`\nu`. This
+is {forward}`TauCeti.hsymmPart_eq_sum_kostkaNumber_smul_schurPoly`, for Mathlib's
+{name}`MvPolynomial.hsymmPart` in an arbitrary finite alphabet. The same holds for an arbitrary
+ordered sequence of degrees in place of the parts of $`\nu`, with the Kostka number of a shape and a
+content that need not be weakly decreasing
+({forward}`TauCeti.prod_hsymm_eq_sum_diagramKostkaNumber_smul_diagramSchurPoly`).
 
-Together with the monomial expansion `s_μ = ∑_ξ K_{μξ} m_ξ`
-(`TauCeti.schurPoly_eq_sum_kostkaNumber_smul_msymm`), the expansion computes the coefficients of
-`h_ν` in terms of Kostka numbers alone: the coefficient of `x^ξ` in `h_ν` is `∑_μ K_{μν} K_{μξ}`
-(`TauCeti.coeff_hsymmPart`, and `TauCeti.coeff_hsymmPart_partWeight` at partitions).  On the side
-of the symmetric groups `h_ν` corresponds to the permutation module `M^ν` and `s_μ` to the Specht
-module `S^μ` (classically, through the Frobenius characteristic map), so this is the
-symmetric-function half of Young's rule `M^ν ≅ ⊕_μ K_{μν} S^μ`.
+Together with the monomial expansion $`s_{\mu} = \sum_{\xi} K_{\mu\xi} m_{\xi}`
+({name (scope := "TauCeti.RingTheory.MvPolynomial.Symmetric.Schur.Monomial")}`TauCeti.schurPoly_eq_sum_kostkaNumber_smul_msymm`),
+the expansion computes the coefficients of $`h_{\nu}` in terms of Kostka numbers alone: the
+coefficient of $`x^{\xi}` in $`h_{\nu}` is $`\sum_{\mu} K_{\mu\nu} K_{\mu\xi}`
+({forward}`TauCeti.coeff_hsymmPart`, and {forward}`TauCeti.coeff_hsymmPart_partWeight` at
+partitions). On the side of the symmetric groups $`h_{\nu}` corresponds to the permutation module
+$`M^{\nu}` and $`s_{\mu}` to the Specht module $`S^{\mu}` (classically, through the Frobenius
+characteristic map), so this is the symmetric-function half of Young's rule
+$`M^{\nu} \cong \bigoplus_{\mu} K_{\mu\nu} S^{\mu}`.
 
 ## The argument
 
-The expansion is the Pieri rule `h_r · s_ν = ∑ s_μ` (`TauCeti.hsymm_mul_diagramSchurPoly`), the sum
-running over the shapes `μ` obtained from `ν` by adding a horizontal strip of `r` cells, iterated
-along a sequence of degrees `c₀, …, c_{k-1}`.  Each iteration adds one horizontal strip, so after
-`k` steps the coefficient of `s_μ` counts the chains `∅ = μ⁰ ⊆ μ¹ ⊆ ⋯ ⊆ μᵏ = μ` of shapes in which
-`μⁱ / μⁱ⁻¹` is a horizontal strip of `c_{i-1}` cells.  Such a chain is a semistandard tableau of
-shape `μ` and content `c`: the cells of `μⁱ / μⁱ⁻¹` are those carrying the letter `i - 1`.  The
-induction step reads this bijection one letter at a time, as the weight-refined branching rule for
-tableaux `TauCeti.BoundedSSYT.card_weight_eq_sum_interlacingShapes`, re-indexed by partitions:
-erasing the largest letter of a tableau leaves a tableau on a shape interlacing the original one,
-whose size is fixed by how often the erased letter occurred.
+The expansion is the Pieri rule $`h_r \cdot s_{\nu} = \sum s_{\mu}`
+({name}`TauCeti.hsymm_mul_diagramSchurPoly`), the sum running over the shapes $`\mu` obtained from
+$`\nu` by adding a horizontal strip of $`r` cells, iterated along a sequence of degrees
+$`c_0, \ldots, c_{k-1}`. Each iteration adds one horizontal strip, so after $`k` steps the
+coefficient of $`s_{\mu}` counts the chains
+$`\emptyset = \mu^0 \subseteq \mu^1 \subseteq \cdots \subseteq \mu^k = \mu` of shapes in which
+$`\mu^i / \mu^{i-1}` is a horizontal strip of $`c_{i-1}` cells. Such a chain is a semistandard
+tableau of shape $`\mu` and content $`c`: the cells of $`\mu^i / \mu^{i-1}` are those carrying the
+letter $`i - 1`. The induction step reads this bijection one letter at a time, as the weight-refined
+branching rule for tableaux {name}`TauCeti.BoundedSSYT.card_weight_eq_sum_interlacingShapes`,
+re-indexed by partitions: erasing the largest letter of a tableau leaves a tableau on a shape
+interlacing the original one, whose size is fixed by how often the erased letter occurred.
 
 ## Main results
 
-* `TauCeti.prod_hsymm_eq_sum_diagramKostkaNumber_smul_diagramSchurPoly`: **the expansion of
-  `h_{c₀} ⋯ h_{c_{k-1}}` in the Schur polynomials**, for an arbitrary sequence of degrees, and
-  `TauCeti.prod_hsymm_eq_sum_diagramKostkaNumber_smul_schurPoly`, the same in a finite alphabet,
-  and `TauCeti.prod_hsymm_eq_sum_coeff_schurPoly_smul_schurPoly`, with the exponents indexed by a
-  second finite alphabet and the Kostka numbers read off as coefficients of Schur polynomials.
-* `TauCeti.hsymmPart_eq_prod_hsymm_rowLen`: `h_ν` is the product of the `h_{νᵢ}` over the rows of
-  the Young diagram of `ν`.
-* `TauCeti.hsymmPart_eq_sum_kostkaNumber_smul_schurPoly`: **`h_ν = ∑_μ K_{μν} s_μ`** for a partition
-  `ν`, in a finite alphabet.
-* `TauCeti.coeff_hsymmPart`: the coefficient of `h_ν` at an arbitrary monomial `x^d` is
-  `∑_μ K_{μν} K_{μd}`, and `TauCeti.coeff_hsymmPart_partWeight`, the same at the monomial of a
-  partition `ξ`.
+* {forward}`TauCeti.prod_hsymm_eq_sum_diagramKostkaNumber_smul_diagramSchurPoly`: *the expansion of
+  $`h_{c_0} \cdots h_{c_{k-1}}` in the Schur polynomials*, for an arbitrary sequence of degrees, and
+  {forward}`TauCeti.prod_hsymm_eq_sum_diagramKostkaNumber_smul_schurPoly`, the same in a finite
+  alphabet, and {forward}`TauCeti.prod_hsymm_eq_sum_coeff_schurPoly_smul_schurPoly`, with the
+  exponents indexed by a second finite alphabet and the Kostka numbers read off as coefficients of
+  Schur polynomials.
+* {forward}`TauCeti.hsymmPart_eq_prod_hsymm_rowLen`: $`h_{\nu}` is the product of the $`h_{\nu_i}`
+  over the rows of the Young diagram of $`\nu`.
+* {forward}`TauCeti.hsymmPart_eq_sum_kostkaNumber_smul_schurPoly`:
+  *$`h_{\nu} = \sum_{\mu} K_{\mu\nu} s_{\mu}`* for a partition $`\nu`, in a finite alphabet.
+* {forward}`TauCeti.coeff_hsymmPart`: the coefficient of $`h_{\nu}` at an arbitrary monomial $`x^d`
+  is $`\sum_{\mu} K_{\mu\nu} K_{\mu d}`, and {forward}`TauCeti.coeff_hsymmPart_partWeight`, the same
+  at the monomial of a partition $`\xi`.
 
 ## References
 
-* [I. G. Macdonald, *Symmetric Functions and Hall Polynomials*][macdonald1995], Chapter I,
+* {cite "macdonald1995"}[I. G. Macdonald, _Symmetric Functions and Hall Polynomials_], Chapter I,
   Section 6.
-* R. P. Stanley, *Enumerative Combinatorics, Vol. 2*, Section 7.12.
-* [W. Fulton, *Young Tableaux*][fulton1997], Section 2.2.
+* R. P. Stanley, _Enumerative Combinatorics, Vol. 2_, Section 7.12.
+* {cite "fulton1997"}[W. Fulton, _Young Tableaux_], Section 2.2.
 -/
 
 public section
@@ -77,7 +86,7 @@ variable {R : Type*} [CommSemiring R]
 
 open scoped Classical in
 /-- The weight-refined branching rule, re-indexed by partitions: the shapes interlacing the shape of
-`μ` that contribute are the Young diagrams of the partitions of `|μ| - c k`. -/
+{lean}`μ` that contribute are the Young diagrams of the partitions of $`|\mu| - c k`. -/
 private theorem card_weight_eq_sum_partition {k n : ℕ} (c : Fin (k + 1) → ℕ)
     (μ : (n + c (Fin.last k)).Partition) :
     Nat.card {T : BoundedSSYT (k + 1) (ofPartition μ) // ⇑(BoundedSSYT.weight T) = c} =
@@ -106,7 +115,7 @@ private theorem card_weight_eq_sum_partition {k n : ℕ} (c : Fin (k + 1) → �
 open scoped Classical in
 /-- The expansion of a product of complete homogeneous symmetric polynomials in the Schur
 polynomials, with the coefficients written as numbers of bounded tableaux of a given weight, and
-the size `n` of the shapes a parameter fixed by a hypothesis. -/
+the size {lean}`n` of the shapes a parameter fixed by a hypothesis. -/
 private theorem prod_hsymm_eq_sum_card_smul (N : ℕ) :
     ∀ (k : ℕ) (c : Fin k → ℕ) (n : ℕ), ∑ i, c i = n →
       ∏ i, hsymm (Fin N) R (c i) = ∑ μ : n.Partition,
@@ -140,15 +149,15 @@ private theorem prod_hsymm_eq_sum_card_smul (N : ℕ) :
     refine sum_congr rfl fun μ _ => ?_
     rw [card_weight_eq_sum_partition, Nat.cast_sum, sum_smul, sum_filter]
 
-/-- **A product of complete homogeneous symmetric polynomials in the Schur basis.**  For a sequence
-of degrees `d₀, …, d_{k-1}` summing to `n`, in the alphabet `Fin N`,
+/-- *A product of complete homogeneous symmetric polynomials in the Schur basis.*  For a sequence
+of degrees $`d_0, \ldots, d_{k-1}` summing to {lean}`n`, in the alphabet {lean}`Fin N`,
 
-`h_{d₀} ⋯ h_{d_{k-1}} = ∑_μ K_{μ d} s_μ`,
+$`h_{d_0} \cdots h_{d_{k-1}} = \sum_{\mu} K_{\mu d} s_{\mu}`,
 
-the sum running over the partitions `μ` of `n`, where `K_{μ d}` is the number of semistandard
-tableaux of shape `μ` using the letter `i` exactly `dᵢ` times.  The degrees need not be weakly
-decreasing.  No bound relating `N` and `k` is needed: the shapes with more than `N` rows contribute
-nothing, their Schur polynomials vanishing in `N` variables. -/
+the sum running over the partitions $`\mu` of {lean}`n`, where $`K_{\mu d}` is the number of
+semistandard tableaux of shape $`\mu` using the letter $`i` exactly $`d_i` times. The degrees need
+not be weakly decreasing. No bound relating {lean}`N` and {lean}`k` is needed: the shapes with more
+than {lean}`N` rows contribute nothing, their Schur polynomials vanishing in {lean}`N` variables. -/
 theorem prod_hsymm_eq_sum_diagramKostkaNumber_smul_diagramSchurPoly {N k n : ℕ} (d : Fin k →₀ ℕ)
     (hd : d.degree = n) :
     ∏ i, hsymm (Fin N) R (d i) = ∑ μ : n.Partition,
@@ -159,10 +168,12 @@ theorem prod_hsymm_eq_sum_diagramKostkaNumber_smul_diagramSchurPoly {N k n : ℕ
   rw [← BoundedSSYT.card_weight_eq,
     Nat.card_congr (Equiv.subtypeEquivRight fun T => DFunLike.coe_fn_eq)]
 
-/-- **A product of complete homogeneous symmetric polynomials in the Schur basis**, in a finite
-alphabet `σ`: for a sequence of degrees `d₀, …, d_{k-1}` summing to `n`,
-`h_{d₀} ⋯ h_{d_{k-1}} = ∑_μ K_{μ d} s_μ`, the sum running over the partitions `μ` of `n`.  This is
-`TauCeti.prod_hsymm_eq_sum_diagramKostkaNumber_smul_diagramSchurPoly` with the alphabet renamed. -/
+/-- *A product of complete homogeneous symmetric polynomials in the Schur basis*, in a finite
+alphabet {lean}`σ`: for a sequence of degrees $`d_0, \ldots, d_{k-1}` summing to {lean}`n`,
+$`h_{d_0} \cdots h_{d_{k-1}} = \sum_{\mu} K_{\mu d} s_{\mu}`, the sum running over the partitions
+$`\mu` of {lean}`n`. This is
+{name}`TauCeti.prod_hsymm_eq_sum_diagramKostkaNumber_smul_diagramSchurPoly` with the alphabet
+renamed. -/
 theorem prod_hsymm_eq_sum_diagramKostkaNumber_smul_schurPoly {σ : Type*} [Fintype σ]
     [DecidableEq σ] {k n : ℕ} (d : Fin k →₀ ℕ) (hd : d.degree = n) :
     ∏ i, hsymm σ R (d i) = ∑ μ : n.Partition,
@@ -175,11 +186,12 @@ theorem prod_hsymm_eq_sum_diagramKostkaNumber_smul_schurPoly {σ : Type*} [Finty
   simp only [rename_hsymm, map_smul, ← schurPoly_eq_rename] at h
   exact h
 
-/-- For an exponent vector `l` on `σ` of total degree `n`, the product of the complete homogeneous
-symmetric polynomials `h_{lᵢ}` in the alphabet `τ` is `∑_{μ ⊢ n} c_μ s_μ`, where `c_μ` is the
-coefficient of `x^l` in the Schur polynomial `s_μ` in the alphabet `σ`: both are the Kostka number
-`K_{μ l}`.  This is `TauCeti.prod_hsymm_eq_sum_diagramKostkaNumber_smul_schurPoly` with the
-exponent vector indexed by `σ` rather than by its numbering. -/
+/-- For an exponent vector {lean}`l` on {lean}`σ` of total degree {lean}`n`, the product of the
+complete homogeneous symmetric polynomials $`h_{l_i}` in the alphabet {lean}`τ` is
+$`\sum_{\mu \vdash n} c_{\mu} s_{\mu}`, where $`c_{\mu}` is the coefficient of $`x^l` in the Schur
+polynomial $`s_{\mu}` in the alphabet {lean}`σ`: both are the Kostka number $`K_{\mu l}`. This is
+{name}`TauCeti.prod_hsymm_eq_sum_diagramKostkaNumber_smul_schurPoly` with the exponent vector
+indexed by {lean}`σ` rather than by its numbering. -/
 theorem prod_hsymm_eq_sum_coeff_schurPoly_smul_schurPoly {σ : Type*} [Fintype σ]
     (τ : Type*) [Fintype τ] [DecidableEq τ] {n : ℕ} {l : σ →₀ ℕ} (hl : l.degree = n) :
     ∏ i, hsymm τ R (l i) =
@@ -195,19 +207,19 @@ theorem prod_hsymm_eq_sum_coeff_schurPoly_smul_schurPoly {σ : Type*} [Fintype �
   rw [coeff_schurPoly, Finsupp.equivMapDomain_eq_mapDomain, ← Finsupp.mapDomain_comp,
     Function.comp_def]
 
-/-- **`h_μ` as a product over rows**: the product of the complete homogeneous symmetric
-polynomials of the parts of `μ` is the product of the `h_{μᵢ}` over the rows of the Young diagram
-of `μ`, one row for each part. -/
+/-- *$`h_{\mu}` as a product over rows*: the product of the complete homogeneous symmetric
+polynomials of the parts of {lean}`μ` is the product of the $`h_{\mu_i}` over the rows of the Young
+diagram of {lean}`μ`, one row for each part. -/
 theorem hsymmPart_eq_prod_hsymm_rowLen {σ : Type*} [Fintype σ] [DecidableEq σ] {n : ℕ}
     (μ : n.Partition) :
     hsymmPart σ R μ = ∏ i : Fin μ.parts.card, hsymm σ R ((ofPartition μ).rowLen i) := by
   rw [hsymmPart, YoungDiagram.prod_rowLen_ofPartition]
 
-/-- **`h_ν = ∑_μ K_{μν} s_μ`.**  In a finite alphabet, the product `h_ν = h_{ν₁} ⋯ h_{ν_k}` of the
-complete homogeneous symmetric polynomials over the parts of a partition `ν` of `n` expands in the
-Schur polynomials of the partitions of `n`, with the Kostka numbers `K_{μν}` as coefficients.  This
-is the symmetric-function form of Young's rule for the permutation modules of the symmetric
-groups. -/
+/-- *$`h_{\nu} = \sum_{\mu} K_{\mu\nu} s_{\mu}`.* In a finite alphabet, the product
+$`h_{\nu} = h_{\nu_1} \cdots h_{\nu_k}` of the complete homogeneous symmetric polynomials over the
+parts of a partition {lean}`ν` of {lean}`n` expands in the Schur polynomials of the partitions of
+{lean}`n`, with the Kostka numbers $`K_{\mu\nu}` as coefficients. This is the symmetric-function
+form of Young's rule for the permutation modules of the symmetric groups. -/
 theorem hsymmPart_eq_sum_kostkaNumber_smul_schurPoly (σ : Type*) [Fintype σ] [DecidableEq σ]
     {n : ℕ} (ν : n.Partition) :
     hsymmPart σ R ν = ∑ μ : n.Partition, (kostkaNumber μ ν : R) • schurPoly σ R μ := by
@@ -221,10 +233,10 @@ theorem hsymmPart_eq_sum_kostkaNumber_smul_schurPoly (σ : Type*) [Fintype σ] [
     mapDomain_rowLenWeight hN]
   simp only [kostkaNumber_def]
 
-/-- **The coefficients of `h_ν` are sums of products of Kostka numbers**: the coefficient of `h_ν`
-at an arbitrary exponent `d` is `∑_μ K_{μν} K_{μd}`, where `K_{μd}` is the Kostka number of the
-shape of `μ` and the content obtained from `d` by numbering the alphabet with `Fintype.equivFin`,
-as in `TauCeti.coeff_schurPoly`. -/
+/-- *The coefficients of $`h_{\nu}` are sums of products of Kostka numbers*: the coefficient of
+$`h_{\nu}` at an arbitrary exponent {lean}`d` is $`\sum_{\mu} K_{\mu\nu} K_{\mu d}`, where
+$`K_{\mu d}` is the Kostka number of the shape of $`\mu` and the content obtained from {lean}`d` by
+numbering the alphabet with {name}`Fintype.equivFin`, as in {name}`TauCeti.coeff_schurPoly`. -/
 theorem coeff_hsymmPart {σ : Type*} [Fintype σ] [DecidableEq σ] {n : ℕ} (ν : n.Partition)
     (d : σ →₀ ℕ) :
     (hsymmPart σ R ν).coeff d =
@@ -234,9 +246,9 @@ theorem coeff_hsymmPart {σ : Type*} [Fintype σ] [DecidableEq σ] {n : ℕ} (ν
   exact sum_congr rfl fun μ _ => by
     rw [AddMonoidAlgebra.coeff_smul_apply, coeff_schurPoly, smul_eq_mul]
 
-/-- **The coefficients of `h_ν` at partitions**: the coefficient of the monomial recording the parts
-of `ξ` in `h_ν` is `∑_μ K_{μν} K_{μξ}`.  The row bound is what makes the monomial record all of
-`ξ`, as in `TauCeti.coeff_schurPoly_partWeight`. -/
+/-- *The coefficients of $`h_{\nu}` at partitions*: the coefficient of the monomial recording the
+parts of {lean}`ξ` in $`h_{\nu}` is $`\sum_{\mu} K_{\mu\nu} K_{\mu\xi}`. The row bound is what makes
+the monomial record all of {lean}`ξ`, as in {name}`TauCeti.coeff_schurPoly_partWeight`. -/
 theorem coeff_hsymmPart_partWeight {σ : Type*} [Fintype σ] [DecidableEq σ] {n : ℕ}
     (ν ξ : n.Partition) (h : (ofPartition ξ).colLen 0 ≤ Fintype.card σ) :
     (hsymmPart σ R ν).coeff (partWeight σ ξ) =

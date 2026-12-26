@@ -10,38 +10,44 @@ public import TauCeti.RingTheory.MvPolynomial.Symmetric.Symmetrizer
 import TauCeti.Data.Fin.Basic
 import TauCeti.RingTheory.MvPolynomial.DifferenceLocalization
 import Mathlib.Tactic.LinearCombination
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # The longest divided difference is the symmetrizer
 
-The divided difference `∂_(w₀)` of the longest permutation `w₀ = Fin.revPerm` of `Fin n` is the
-polynomial symmetrizer `f ↦ (∑_w sign(w) w(f)) / ∏_(i < j) (X i - X j)`. Over an arbitrary
-commutative ring this is stated without division,
+The divided difference $`\partial_{w_0}` of the longest permutation {forward_lean}`w₀ = Fin.revPerm`
+of {forward_lean}`Fin n` is the polynomial symmetrizer
+$`f \mapsto \left(\sum_w \operatorname{sign}(w)\, w(f)\right) / \prod_{i < j} (X_i - X_j)`. Over an
+arbitrary commutative ring this is stated without division,
 
-`∏_(i < j) (X i - X j) * ∂_(w₀) f = ∑_w sign(w) w(f)`,
+$`\prod_{i < j} (X_i - X_j) \cdot \partial_{w_0} f = \sum_w \operatorname{sign}(w)\, w(f)`,
 
-in `TauCeti.alternant_mul_demazurePerm_revPerm`, and as the equality of `∂_(w₀)` with
-`TauCeti.symmetrizer` in `TauCeti.demazurePerm_revPerm_apply`. Thus the symmetrizer is computed
-by any reduced word of adjacent divided differences, and the properties of `TauCeti.symmetrizer`
-proved in its own module (antisymmetry in the input, symmetric values) apply to `∂_(w₀)`.
+in {forward}`TauCeti.alternant_mul_demazurePerm_revPerm`, and as the equality of $`\partial_{w_0}`
+with {name}`TauCeti.symmetrizer` in {forward}`TauCeti.demazurePerm_revPerm_apply`. Thus the
+symmetrizer is computed by any reduced word of adjacent divided differences, and the properties of
+{name}`TauCeti.symmetrizer` proved in its own module (antisymmetry in the input, symmetric values)
+apply to $`\partial_{w_0}`.
 
 The proof expands a product of adjacent divided differences in the localization at the variable
-differences as a combination `∑_v c_v v` of variable permutations, where the permutations are
-linearly independent. Composing `∂_(w₀)` with a simple transposition negates it, so `c_v` is
-`sign(v) c_1`. The coefficient of the top permutation of a reduced word is, up to sign, the
-inverse of the product of the positive roots `X (w b) - X (w a)` over the inversions `a < b` of
-`w`, and for `w₀` this product is the Vandermonde product. No domain, characteristic or
-nontriviality hypothesis on the coefficient ring is needed. The analogous formula for the
+differences as a combination $`\sum_v c_v v` of variable permutations, where the permutations are
+linearly independent. Composing $`\partial_{w_0}` with a simple transposition negates it, so $`c_v`
+is $`\operatorname{sign}(v) c_1`. The coefficient of the top permutation of a reduced word is, up to
+sign, the inverse of the product of the positive roots $`X(w(b)) - X(w(a))` over the inversions
+$`a < b` of $`w`, and for $`w_0` this product is the Vandermonde product. No domain, characteristic
+or nontriviality hypothesis on the coefficient ring is needed. The analogous formula for the
 isobaric Demazure operators on the group algebra of a weight lattice is
-`RootPairing.weylDenominator_mul_prod_map_demazureOperator`; it concerns different operators and is
-proved there over the integers by cancelling a factor `2`.
+{name (scope := "TauCeti.LinearAlgebra.RootSystem.Weyl.Demazure.LongestElement")}`RootPairing.weylDenominator_mul_prod_map_demazureOperator`;
+it concerns different operators and is proved there over the integers by cancelling a factor $`2`.
 
 ## References
 
-* M. Khovanov and A. Lauda, *A diagrammatic approach to categorification of quantum groups I*,
+* M. Khovanov and A. Lauda, _A diagrammatic approach to categorification of quantum groups I_,
   §2.2, for the longest divided difference.
-* I. G. Macdonald, *Notes on Schubert polynomials*, Publications du LACIM 6 (1991), Chapter II,
-  for the formula `∂_(w₀) = Δ⁻¹ ∑_w sign(w) w` in terms of the Vandermonde product `Δ`.
+* I. G. Macdonald, _Notes on Schubert polynomials_, Publications du LACIM 6 (1991), Chapter II, for
+  the formula $`\partial_{w_0} = \Delta^{-1} \sum_w \operatorname{sign}(w)\, w` in terms of the
+  Vandermonde product $`\Delta`.
 -/
 
 public section
@@ -54,8 +60,8 @@ open MvPolynomial BraidGroup Finset
 
 variable (R : Type*) [CommRing R] {n : ℕ}
 
-/-- The product of the positive roots inverted by `w`: one factor `X (w b) - X (w a)` for each
-inversion `a < b`, `w b < w a`. -/
+/-- The product of the positive roots inverted by {lean}`w`: one factor $`X(w(b)) - X(w(a))` for
+each inversion $`a < b`, $`w(b) < w(a)`. -/
 private def invertedRootProduct (w : Equiv.Perm (Fin n)) : MvPolynomial (Fin n) R :=
   ∏ p ∈ univ.inversions w, (X (w p.2) - X (w p.1))
 
@@ -73,7 +79,7 @@ private theorem invertedRootProduct_one : invertedRootProduct R (1 : Equiv.Perm 
   rw [invertedRootProduct, Equiv.Perm.coe_one, inversions_id, prod_empty]
 
 /-- For the longest permutation, the root product is the descending-staircase alternant, that is
-the Vandermonde product `∏_(i < j) (X i - X j)`. -/
+the Vandermonde product $`\prod_{i < j} (X i - X j)`. -/
 private theorem invertedRootProduct_revPerm :
     invertedRootProduct R (Fin.revPerm : Equiv.Perm (Fin n)) =
       alternant (Fin n) R (fun i => (Fin.rev i).val) := by
@@ -84,7 +90,7 @@ private theorem invertedRootProduct_revPerm :
   refine prod_nbij' (fun p ↦ (p.2.rev, p.1.rev)) (fun p ↦ (p.2.rev, p.1.rev)) ?_ ?_ ?_ ?_ ?_ <;>
     simp
 
-/-- The value at `v` of the inverse of the difference of the adjacent strands of `r`. -/
+/-- The value at {lean}`v` of the inverse of the difference of the adjacent strands of {lean}`r`. -/
 private def stepCoeff (r : Fin (n - 1)) (v : Equiv.Perm (Fin n)) :
     DifferenceLocalization R (Fin n) :=
   ↑(DifferenceLocalization.differenceUnit (R := R)
@@ -147,7 +153,7 @@ private theorem sum_mul_algebraMap_rename_demazure (r : Fin (n - 1))
 
 /-- A word in adjacent divided differences expands in the localization as a combination of
 variable permutations of length at most the length of the word; for a reduced word the top
-coefficient is the inverse root product, up to the sign `(-1) ^ length`. -/
+coefficient is the inverse root product, up to the sign $`(-1)^{\operatorname{length}}`. -/
 private theorem exists_expansion (ω : List (Fin (n - 1))) :
     ∃ c : Equiv.Perm (Fin n) → DifferenceLocalization R (Fin n),
       (∀ p, algebraMap (MvPolynomial (Fin n) R) (DifferenceLocalization R (Fin n))
@@ -228,8 +234,9 @@ private theorem demazurePerm_revPerm_rename_transposition (r : Fin (n - 1))
     demazureSymmetric_apply, demazureSymmetric_apply, transposition_eq_swap,
     demazure_rename_swap, map_neg]
 
-/-- In a permutation expansion of `∂_(w₀)`, the coefficients alternate: composing with a simple
-transposition negates `∂_(w₀)`, and the permutations are independent over the localization. -/
+/-- In a permutation expansion of $`\partial_{w_0}`, the coefficients alternate: composing with a
+simple transposition negates $`\partial_{w_0}`, and the permutations are independent over the
+localization. -/
 private theorem eq_sign_mul_of_expansion
     {c : Equiv.Perm (Fin n) → DifferenceLocalization R (Fin n)}
     (hD : ∀ q, algebraMap (MvPolynomial (Fin n) R) (DifferenceLocalization R (Fin n))
@@ -256,9 +263,9 @@ private theorem eq_sign_mul_of_expansion
   push_cast
   ring
 
-/-- **The longest divided difference is the symmetrizer**, in division-free form: multiplying
-`∂_(w₀) f` by the descending-staircase alternant `∏_(i < j) (X i - X j)` gives the signed sum
-`∑_w sign(w) w(f)` of the permutations of `f`. -/
+/-- *The longest divided difference is the symmetrizer*, in division-free form: multiplying
+$`\partial_{w_0} f` by the descending-staircase alternant $`\prod_{i < j} (X i - X j)` gives the
+signed sum $`\sum_w \operatorname{sign}(w)\, w(f)` of the permutations of $`f`. -/
 theorem alternant_mul_demazurePerm_revPerm (p : MvPolynomial (Fin n) R) :
     alternant (Fin n) R (fun i => (Fin.rev i).val) * demazurePerm R Fin.revPerm p =
       antisymmetrization (Fin n) R p := by
@@ -289,8 +296,8 @@ theorem alternant_mul_demazurePerm_revPerm (p : MvPolynomial (Fin n) R) :
   linear_combination ((Equiv.Perm.sign v : ℤ) : DifferenceLocalization R (Fin n)) *
     alg (rename v p) * hone
 
-/-- **The longest divided difference is the symmetrizer**: `∂_(w₀) f` is the exact quotient of
-`∑_w sign(w) w(f)` by the descending-staircase alternant. -/
+/-- *The longest divided difference is the symmetrizer*: $`\partial_{w_0} f` is the exact quotient
+of $`\sum_w \operatorname{sign}(w)\, w(f)` by the descending-staircase alternant. -/
 theorem demazurePerm_revPerm_apply (p : MvPolynomial (Fin n) R) :
     demazurePerm R Fin.revPerm p = symmetrizer n R p :=
   (symmetrizer_eq_iff.mpr (alternant_mul_demazurePerm_revPerm R p)).symm

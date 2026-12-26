@@ -10,55 +10,63 @@ public import TauCeti.RingTheory.MvPolynomial.Quasisymmetric.Stable.Shuffle
 public import TauCeti.RingTheory.MvPolynomial.Symmetric.Stable.Omega
 import Mathlib.LinearAlgebra.Basis.Bilinear
 import TauCeti.LinearAlgebra.Basis.Basic
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # The complementation involution of the quasisymmetric functions
 
-Over a commutative ring `R`, the fundamental quasisymmetric functions `F_α` form a basis of the
-ring `QSym_R` of quasisymmetric functions. The **complementation** `κ` is the linear automorphism of
-`QSym_R` sending `F_α` to `F_(αᶜ)`, where `αᶜ` is the complement of the composition `α`
-(`Composition.complement`): the composition whose interior boundaries are the interior points that
-are not boundaries of `α`. For instance `κ(F_(2,1)) = F_(1,2)`, and `κ(F_(n)) = F_(1, …, 1)` for
-`n > 0`. It preserves the degree, and in degree `n` it is the linear automorphism
-`TauCeti.stableQuasisymmetricComplement R n`.
+Over a commutative ring $`R`, the fundamental quasisymmetric functions $`F_{\alpha}` form a basis of
+the ring $`\operatorname{QSym}_R` of quasisymmetric functions. The *complementation* $`\kappa` is
+the linear automorphism of $`\operatorname{QSym}_R` sending $`F_{\alpha}` to $`F_{\alpha^c}`, where
+$`\alpha^c` is the complement of the composition $`\alpha` ({name}`Composition.complement`): the
+composition whose interior boundaries are the interior points that are not boundaries of $`\alpha`.
+For instance $`\kappa(F_{2,1}) = F_{1,2}`, and $`\kappa(F_n) = F_{1, \ldots, 1}` for $`n > 0`. It
+preserves the degree, and in degree $`n` it is the linear automorphism
+{forward}`TauCeti.stableQuasisymmetricComplement` for $`R` and $`n`.
 
 The complementation is an involutive algebra automorphism
-`TauCeti.QuasisymmetricFunction.complement R` of `QSym_R`, and it restricts to the involution `ω`
-on the symmetric functions, along the inclusion `ι : Λ_R → QSym_R`. Unlike the reversal `ρ`
-(`TauCeti.QuasisymmetricFunction.reverse`), which reverses the order of the variables in every
-finite alphabet and fixes the symmetric functions, `κ` is defined on the fundamental basis, and it
-does not fix the symmetric functions: `κ(ι h_2) = ι e_2`.
+{forward}`TauCeti.QuasisymmetricFunction.complement` for $`R` of $`\operatorname{QSym}_R`, and it
+restricts to the involution $`\omega` on the symmetric functions, along the inclusion
+$`\iota : \Lambda_R \to \operatorname{QSym}_R`. Unlike the reversal $`\rho`
+({name (scope := "TauCeti.RingTheory.MvPolynomial.Quasisymmetric.Stable.Reverse")}`TauCeti.QuasisymmetricFunction.reverse`),
+which reverses the order of the variables in every finite alphabet and fixes the symmetric
+functions, $`\kappa` is defined on the fundamental basis, and it does not fix the symmetric
+functions: $`\kappa(\iota h_2) = \iota e_2`.
 
 ## Main definitions
 
-* `TauCeti.stableQuasisymmetricComplement R n`: the complementation of the quasisymmetric functions
-  of degree `n`, as a linear automorphism.
-* `TauCeti.QuasisymmetricFunction.complement R`: the complementation `κ` of the ring of
-  quasisymmetric functions, as an algebra automorphism.
+* {forward}`TauCeti.stableQuasisymmetricComplement` for $`R` and $`n`: the complementation of the
+  quasisymmetric functions of degree $`n`, as a linear automorphism.
+* {forward}`TauCeti.QuasisymmetricFunction.complement` for $`R`: the complementation $`\kappa` of
+  the ring of quasisymmetric functions, as an algebra automorphism.
 
 ## Main results
 
-* `TauCeti.stableQuasisymmetricComplement_stableFundamentalQuasisymmetric`: `κ(F_α) = F_(αᶜ)`.
-* `TauCeti.QuasisymmetricFunction.complement_complement`: `κ` is an involution.
-* `TauCeti.QuasisymmetricFunction.complement_toQuasisymmetricFunction`: `κ` restricts to `ω` on the
-  symmetric functions, `κ (ι f) = ι (ω f)`.
+* {forward}`TauCeti.stableQuasisymmetricComplement_stableFundamentalQuasisymmetric`:
+  $`\kappa(F_{\alpha}) = F_{\alpha^c}`.
+* {forward}`TauCeti.QuasisymmetricFunction.complement_complement`: $`\kappa` is an involution.
+* {forward}`TauCeti.QuasisymmetricFunction.complement_toQuasisymmetricFunction`: $`\kappa` restricts
+  to $`\omega` on the symmetric functions, $`\kappa(\iota(f)) = \iota(\omega(f))`.
 
 ## Implementation notes
 
-Multiplicativity comes from the product rule for the `F_α` over shuffles, in
-`TauCeti.RingTheory.MvPolynomial.Quasisymmetric.Stable.Shuffle`: `F_α F_β` is the sum of the
-`F_(comp w)` over the shuffles `w` of two words `u` and `v` with distinct letters and descent
-compositions `α` and `β`. Reversing the order of the letters of an injective word complements its
-descent composition (`Composition.ofDescentSet_descentSet_toDual_comp`), and reversing the order of
-the letters of `u` and `v` reverses it in each of their shuffles, so `F_(αᶜ) F_(βᶜ)` is the sum of
-the `F_((comp w)ᶜ)`.
+Multiplicativity comes from the product rule for the $`F_{\alpha}` over shuffles, in
+{module}`TauCeti.RingTheory.MvPolynomial.Quasisymmetric.Stable.Shuffle`: $`F_{\alpha} F_{\beta}` is
+the sum of the $`F_{\operatorname{comp}(w)}` over the shuffles $`w` of two words $`u` and $`v` with
+distinct letters and descent compositions $`\alpha` and $`\beta`. Reversing the order of the letters
+of an injective word complements its descent composition
+({name}`Composition.ofDescentSet_descentSet_toDual_comp`), and reversing the order of the letters of
+$`u` and $`v` reverses it in each of their shuffles, so $`F_{\alpha^c} F_{\beta^c}` is the sum of
+the $`F_{\operatorname{comp}(w)^c}`.
 
 ## References
 
-* D. Grinberg and V. Reiner, *Hopf algebras in combinatorics*, Proposition 5.2.15, formula
-  (5.2.6): the product rule for the `F_α` as a sum over shuffles.
+* D. Grinberg and V. Reiner, _Hopf algebras in combinatorics_, Proposition 5.2.15, formula
+  (5.2.6): the product rule for the $`F_{\alpha}` as a sum over shuffles.
 * K. Luoto, S. Mykytiuk and S. van Willigenburg, *An Introduction to Quasisymmetric Schur
-  Functions*, §3.6, where the complementation is one of the automorphisms of `QSym`.
+  Functions*, §3.6, where the complementation is one of the automorphisms of $`\operatorname{QSym}`.
 -/
 
 public section
@@ -71,10 +79,10 @@ section Degree
 
 variable (R : Type*) [CommRing R] (n : ℕ)
 
-/-- **The complementation of the quasisymmetric functions of degree `n`**: the linear automorphism
-sending each fundamental quasisymmetric function `F_α` to `F_(αᶜ)`
-(`TauCeti.stableQuasisymmetricComplement_stableFundamentalQuasisymmetric`). It is its own inverse
-(`TauCeti.stableQuasisymmetricComplement_symm`). -/
+/-- *The complementation of the quasisymmetric functions of degree {lean}`n`*: the linear
+automorphism sending each fundamental quasisymmetric function $`F_{\alpha}` to $`F_{\alpha^c}`
+({forward}`TauCeti.stableQuasisymmetricComplement_stableFundamentalQuasisymmetric`). It is its own
+inverse ({forward}`TauCeti.stableQuasisymmetricComplement_symm`). -/
 noncomputable def stableQuasisymmetricComplement :
     stableQuasisymmetricSubmodule R n ≃ₗ[R] stableQuasisymmetricSubmodule R n :=
   (stableFundamentalQuasisymmetricBasis R n).equiv (stableFundamentalQuasisymmetricBasis R n)
@@ -82,8 +90,8 @@ noncomputable def stableQuasisymmetricComplement :
 
 variable {R n}
 
-/-- **The complementation sends `F_α` to `F_(αᶜ)`**, for the complement `αᶜ` of the composition
-`α`. -/
+/-- *The complementation sends $`F_{\alpha}` to $`F_{\alpha^c}`*, for the complement $`\alpha^c` of
+the composition {lean}`α`. -/
 @[simp]
 theorem stableQuasisymmetricComplement_stableFundamentalQuasisymmetric (α : Composition n) :
     stableQuasisymmetricComplement R n (stableFundamentalQuasisymmetric R α) =
@@ -91,8 +99,8 @@ theorem stableQuasisymmetricComplement_stableFundamentalQuasisymmetric (α : Com
   rw [← stableFundamentalQuasisymmetricBasis_apply, stableQuasisymmetricComplement,
     Module.Basis.equiv_apply, Involutive.coe_toPerm, stableFundamentalQuasisymmetricBasis_apply]
 
-/-- **The fundamental coordinates of a complementation**: the coordinate of `κ f` at `F_α` is the
-coordinate of `f` at `F_(αᶜ)`. -/
+/-- *The fundamental coordinates of a complementation*: the coordinate of $`\kappa f` at
+$`F_{\alpha}` is the coordinate of {lean}`f` at $`F_{\alpha^c}`. -/
 @[simp]
 theorem stableFundamentalQuasisymmetricBasis_repr_stableQuasisymmetricComplement
     (f : stableQuasisymmetricSubmodule R n) (α : Composition n) :
@@ -101,7 +109,7 @@ theorem stableFundamentalQuasisymmetricBasis_repr_stableQuasisymmetricComplement
   simp only [stableQuasisymmetricComplement, Module.Basis.repr_equiv_apply,
     Finsupp.equivMapDomain_apply, Involutive.toPerm_symm, Involutive.coe_toPerm]
 
-/-- The complementation of the quasisymmetric functions of degree `n` is an involution. -/
+/-- The complementation of the quasisymmetric functions of degree {lean}`n` is an involution. -/
 @[simp]
 theorem stableQuasisymmetricComplement_stableQuasisymmetricComplement
     (f : stableQuasisymmetricSubmodule R n) :
@@ -109,7 +117,7 @@ theorem stableQuasisymmetricComplement_stableQuasisymmetricComplement
   (stableFundamentalQuasisymmetricBasis R n).ext_elem fun α => by simp
 
 variable (R n) in
-/-- The complementation of the quasisymmetric functions of degree `n` is its own inverse. -/
+/-- The complementation of the quasisymmetric functions of degree {lean}`n` is its own inverse. -/
 @[simp]
 theorem stableQuasisymmetricComplement_symm :
     (stableQuasisymmetricComplement R n).symm = stableQuasisymmetricComplement R n :=
@@ -122,7 +130,8 @@ namespace QuasisymmetricFunction
 
 variable {R : Type*} [CommRing R] {n : ℕ}
 
-/-- The complementation of `QSym_R`, as a linear automorphism acting on each degree. -/
+/-- The complementation of $`\operatorname{QSym}_R`, as a linear automorphism acting on each degree.
+-/
 private noncomputable abbrev complementLinearEquiv :
     QuasisymmetricFunction R ≃ₗ[R] QuasisymmetricFunction R :=
   DirectSum.congrLinearEquiv (stableQuasisymmetricComplement R)
@@ -134,9 +143,10 @@ private theorem complementLinearEquiv_of (f : stableQuasisymmetricSubmodule R n)
     LinearEquiv.coe_toLinearMap]
 
 open Classical in
-/-- **The complementation of a product of two fundamental quasisymmetric functions**: for words `u`
-and `v` whose letters are all distinct, it is the product of the fundamental quasisymmetric
-functions of the descent compositions of `u` and `v` with the order of the letters reversed. -/
+/-- *The complementation of a product of two fundamental quasisymmetric functions*: for words
+{lean}`u` and {lean}`v` whose letters are all distinct, it is the product of the fundamental
+quasisymmetric functions of the descent compositions of {lean}`u` and {lean}`v` with the order of
+the letters reversed. -/
 private theorem complementLinearEquiv_of_mul_of {L : Type*} [LinearOrder L] {m : ℕ}
     {u : Fin m → L} {v : Fin n → L} (h : Injective (Sum.elim u v)) :
     complementLinearEquiv (R := R)
@@ -158,8 +168,8 @@ private theorem complementLinearEquiv_of_mul_of {L : Type*} [LinearOrder L] {m :
   rw [complementLinearEquiv_of, stableQuasisymmetricComplement_stableFundamentalQuasisymmetric,
     hdual, comp_assoc, Composition.ofDescentSet_descentSet_toDual_comp (h.comp w.val.injective)]
 
-/-- **The complementation is multiplicative on the fundamental quasisymmetric functions**:
-`κ(F_α F_β) = F_(αᶜ) F_(βᶜ)`. -/
+/-- *The complementation is multiplicative on the fundamental quasisymmetric functions*:
+$`\kappa(F_{\alpha} F_{\beta}) = F_{\alpha^c} F_{\beta^c}`. -/
 private theorem complementLinearEquiv_of_stableFundamentalQuasisymmetric_mul {m : ℕ}
     (α : Composition m) (β : Composition n) :
     complementLinearEquiv (R := R)
@@ -183,7 +193,8 @@ private theorem complementLinearEquiv_of_stableFundamentalQuasisymmetric_mul {m 
     Composition.ofDescentSet_descentSet_toDual_comp hv,
     (Fin.strictMono_castAdd n).descentSet_comp, (Fin.strictMono_natAdd m).descentSet_comp] at key
 
-/-- **The complementation of `QSym_R` is multiplicative**, as it is on the fundamental basis. -/
+/-- *The complementation of $`\operatorname{QSym}_R` is multiplicative*, as it is on the fundamental
+basis. -/
 private theorem complementLinearEquiv_mul (x y : QuasisymmetricFunction R) :
     complementLinearEquiv (x * y) = complementLinearEquiv x * complementLinearEquiv y := by
   -- Instance synthesis does not find these two instances for `QSym_R` by itself (although it finds
@@ -200,41 +211,43 @@ private theorem complementLinearEquiv_mul (x y : QuasisymmetricFunction R) :
     stableQuasisymmetricComplement_stableFundamentalQuasisymmetric]
 
 variable (R) in
-/-- **The complementation `κ` of the ring of quasisymmetric functions**: over a commutative ring,
-the algebra automorphism of `QSym_R` sending each fundamental quasisymmetric function `F_α` to
-`F_(αᶜ)` (`TauCeti.QuasisymmetricFunction.complement_of` and
-`TauCeti.stableQuasisymmetricComplement_stableFundamentalQuasisymmetric`). It is its own inverse
-(`TauCeti.QuasisymmetricFunction.complement_symm`). -/
+/-- *The complementation $`\kappa` of the ring of quasisymmetric functions*: over a commutative
+ring, the algebra automorphism of $`\operatorname{QSym}_R` sending each fundamental quasisymmetric
+function $`F_{\alpha}` to $`F_{\alpha^c}` ({forward}`TauCeti.QuasisymmetricFunction.complement_of`
+and {name}`TauCeti.stableQuasisymmetricComplement_stableFundamentalQuasisymmetric`). It is its own
+inverse ({forward}`TauCeti.QuasisymmetricFunction.complement_symm`). -/
 noncomputable def complement : QuasisymmetricFunction R ≃ₐ[R] QuasisymmetricFunction R :=
   .ofLinearEquiv complementLinearEquiv complementLinearEquiv_mul
 
-/-- `κ` acts on each degree by `TauCeti.stableQuasisymmetricComplement`. -/
+/-- $`\kappa` acts on each degree by {name}`TauCeti.stableQuasisymmetricComplement`. -/
 @[simp]
 theorem complement_apply (x : QuasisymmetricFunction R) (n : ℕ) :
     complement R x n = stableQuasisymmetricComplement R n (x n) := by
   rw [complement, AlgEquiv.ofLinearEquiv_apply, DirectSum.coe_congrLinearEquiv,
     DirectSum.lmap_apply, LinearEquiv.coe_toLinearMap]
 
-/-- `κ` sends a quasisymmetric function of degree `n` to its complementation in degree `n`. -/
+/-- $`\kappa` sends a quasisymmetric function of degree {lean}`n` to its complementation in degree
+{lean}`n`. -/
 @[simp]
 theorem complement_of (f : stableQuasisymmetricSubmodule R n) :
     complement R (DirectSum.of _ n f) =
       DirectSum.of _ n (stableQuasisymmetricComplement R n f) := by
   rw [complement, AlgEquiv.ofLinearEquiv_apply, complementLinearEquiv_of]
 
-/-- **`κ` is an involution.** -/
+/-- *$`\kappa` is an involution.* -/
 @[simp]
 theorem complement_complement (x : QuasisymmetricFunction R) : complement R (complement R x) = x :=
   DirectSum.ext fun n => by simp
 
 variable (R) in
-/-- `κ` is its own inverse. -/
+/-- $`\kappa` is its own inverse. -/
 @[simp]
 theorem complement_symm : (complement R).symm = complement R :=
   AlgEquiv.ext fun x => (AlgEquiv.symm_apply_eq _).mpr (complement_complement x).symm
 
-/-- **`κ` restricts to `ω` on the symmetric functions**: `κ (ι f) = ι (ω f)` for the inclusion
-`ι : Λ_R → QSym_R`. -/
+/-- *$`\kappa` restricts to $`\omega` on the symmetric functions*:
+$`\kappa(\iota(f)) = \iota(\omega(f))` for the inclusion
+$`\iota : \Lambda_R \to \operatorname{QSym}_R`. -/
 @[simp]
 theorem complement_toQuasisymmetricFunction (f : SymmetricFunction R) :
     complement R (SymmetricFunction.toQuasisymmetricFunction R f) =

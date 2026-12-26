@@ -8,37 +8,40 @@ module
 public import TauCeti.Combinatorics.Young.Partitions
 public import TauCeti.Combinatorics.Young.RimHook
 public import TauCeti.RingTheory.MvPolynomial.Symmetric.Schur.Bialternant
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # The Murnaghan–Nakayama rule for Schur polynomials
 
-Multiplying a Schur polynomial by a power sum adds rim hooks: for `r > 0`,
+Multiplying a Schur polynomial by a power sum adds rim hooks: for $`r > 0`,
 
-`p_r · s_ν = ∑_μ (-1) ^ ht(μ / ν) · s_μ`,
+$`p_r \cdot s_{\nu} = \sum_{\mu} (-1)^{\operatorname{ht}(\mu / \nu)} \cdot s_{\mu}`,
 
-the sum running over the diagrams `μ` for which `μ / ν` is a rim hook with `r` cells, and
-`ht(μ / ν)`, one less than the number of rows the hook meets, being its height.  This is
-`TauCeti.psum_mul_diagramSchurPoly` for Young diagrams in the alphabet `Fin N`, and
-`TauCeti.psum_mul_schurPoly` for partitions in an arbitrary finite alphabet.  Iterating it from
-`s_∅ = 1` along the parts of a partition `ρ` expands the power-sum product `p_ρ` in Schur
-polynomials; that expansion is the combinatorial half of the Murnaghan–Nakayama rule for the
-characters of the symmetric groups, whose other half is Frobenius's formula identifying the
-coefficients with character values.
+the sum running over the diagrams $`\mu` for which $`\mu / \nu` is a rim hook with $`r` cells, and
+$`ht(\mu / \nu)`, one less than the number of rows the hook meets, being its height. This is
+{forward}`TauCeti.psum_mul_diagramSchurPoly` for Young diagrams in the alphabet
+{forward_lean}`Fin N`, and {forward}`TauCeti.psum_mul_schurPoly` for partitions in an arbitrary
+finite alphabet. Iterating it from $`s_{\emptyset} = 1` along the parts of a partition $`\rho`
+expands the power-sum product $`p_{\rho}` in Schur polynomials; that expansion is the combinatorial
+half of the Murnaghan–Nakayama rule for the characters of the symmetric groups, whose other half is
+Frobenius's formula identifying the coefficients with character values.
 
 ## Main statements
 
-* `TauCeti.psum_mul_alternant_betaNumber`: the Murnaghan–Nakayama rule for alternants of
+* {forward}`TauCeti.psum_mul_alternant_betaNumber`: the Murnaghan–Nakayama rule for alternants of
   beta-numbers.
-* `TauCeti.psum_mul_diagramSchurPoly`: the Murnaghan–Nakayama rule for the Schur polynomial of a
-  Young diagram.
-* `TauCeti.psum_mul_schurPoly`: the Murnaghan–Nakayama rule for the Schur polynomial of a
+* {forward}`TauCeti.psum_mul_diagramSchurPoly`: the Murnaghan–Nakayama rule for the Schur polynomial
+  of a Young diagram.
+* {forward}`TauCeti.psum_mul_schurPoly`: the Murnaghan–Nakayama rule for the Schur polynomial of a
   partition in a finite alphabet.
 
 ## References
 
-* [I. G. Macdonald, *Symmetric Functions and Hall Polynomials*][macdonald1995], Chapter I,
+* {cite "macdonald1995"}[I. G. Macdonald, _Symmetric Functions and Hall Polynomials_], Chapter I,
   Section 3, Example 11.
-* R. P. Stanley, *Enumerative Combinatorics, Vol. 2*, Theorem 7.17.1.
+* R. P. Stanley, _Enumerative Combinatorics, Vol. 2_, Theorem 7.17.1.
 -/
 
 public section
@@ -52,11 +55,12 @@ open YoungDiagram (ofPartition card_ofPartition)
 variable {R : Type*} [CommRing R]
 
 open scoped Classical in
-/-- **The Murnaghan–Nakayama rule for alternants.**  Let `ν` be a Young diagram with at most `N`
-rows and `β` its beta-numbers relative to `N`, so that `a_β = s_ν · a_δ`.  For `r > 0`, multiplying
-`a_β` by the power sum `p_r` gives the signed sum of the alternants of the beta-numbers of the
-diagrams `μ` with at most `N` rows for which `μ / ν` is a rim hook with `r` cells, each weighted
-by `(-1)` to the height of its rim hook. -/
+/-- *The Murnaghan–Nakayama rule for alternants.* Let {lean}`ν` be a Young diagram with at most
+{lean}`N` rows and $`\beta` its beta-numbers relative to {lean}`N`, so that
+$`a_{\beta} = s_{\nu} \cdot a_{\delta}`. For $`r > 0`, multiplying $`a_{\beta}` by the power sum
+$`p_r` gives the signed sum of the alternants of the beta-numbers of the diagrams $`\mu` with at
+most {lean}`N` rows for which $`\mu / \nu` is a rim hook with {lean}`r` cells, each weighted by
+$`(-1)` to the height of its rim hook. -/
 theorem psum_mul_alternant_betaNumber {N : ℕ} (ν : YoungDiagram) (hν : ν.colLen 0 ≤ N) {r : ℕ}
     (hr : 0 < r) :
     psum (Fin N) R r * alternant (Fin N) R (fun j => ν.betaNumber N j) =
@@ -115,12 +119,13 @@ theorem psum_mul_alternant_betaNumber {N : ℕ} (ν : YoungDiagram) (hν : ν.co
     simp
 
 open scoped Classical in
-/-- **The Murnaghan–Nakayama rule for Schur polynomials.**  For `r > 0`, multiplying the Schur
-polynomial of a Young diagram `ν` in the alphabet `Fin N` by the power sum `p_r` gives the signed
-sum of the Schur polynomials of the diagrams `μ` for which `μ / ν` is a rim hook with `r` cells,
-each weighted by `(-1)` to the height of its rim hook:
-`p_r · s_ν = ∑_μ (-1) ^ ht(μ / ν) · s_μ`.  No bound on the number of rows is needed: the Schur
-polynomials of the diagrams with more than `N` rows vanish on both sides. -/
+/-- *The Murnaghan–Nakayama rule for Schur polynomials.* For $`r > 0`, multiplying the Schur
+polynomial of a Young diagram {lean}`ν` in the alphabet {lean}`Fin N` by the power sum $`p_r` gives
+the signed sum of the Schur polynomials of the diagrams $`\mu` for which $`\mu / \nu` is a rim hook
+with {lean}`r` cells, each weighted by $`(-1)` to the height of its rim hook:
+$`p_r \cdot s_{\nu} = \sum_{\mu} (-1)^{\operatorname{ht}(\mu / \nu)} \cdot s_{\mu}`. No bound on the
+number of rows is needed: the Schur polynomials of the diagrams with more than {lean}`N` rows vanish
+on both sides. -/
 theorem psum_mul_diagramSchurPoly {N : ℕ} (ν : YoungDiagram) {r : ℕ} (hr : 0 < r) :
     psum (Fin N) R r * diagramSchurPoly N R ν =
       ∑ μ : (ν.card + r).Partition with (ofPartition μ).IsRimHook ν,
@@ -151,11 +156,11 @@ theorem psum_mul_diagramSchurPoly {N : ℕ} (ν : YoungDiagram) {r : ℕ} (hr : 
     rw [diagramSchurPoly_eq_zero_of_lt_colLen hμN, mul_zero]
 
 open scoped Classical in
-/-- **The Murnaghan–Nakayama rule for Schur polynomials of partitions.**  In a finite alphabet
-`σ`, for a partition `ν` of `n` and `r > 0`,
-`p_r · s_ν = ∑_μ (-1) ^ ht(μ / ν) · s_μ`,
-the sum running over the partitions `μ` of `n + r` whose Young diagram contains that of `ν` with a
-rim hook as complement, `ht` being the height of that rim hook. -/
+/-- *The Murnaghan–Nakayama rule for Schur polynomials of partitions.* In a finite alphabet
+{lean}`σ`, for a partition {lean}`ν` of {lean}`n` and $`r > 0`,
+$`p_r \cdot s_{\nu} = \sum_{\mu} (-1)^{\operatorname{ht}(\mu / \nu)} \cdot s_{\mu}`, the sum running
+over the partitions $`\mu` of $`n + r` whose Young diagram contains that of {lean}`ν` with a rim
+hook as complement, $`\operatorname{ht}` being the height of that rim hook. -/
 theorem psum_mul_schurPoly {σ : Type*} [Fintype σ] {n : ℕ} (ν : n.Partition) {r : ℕ}
     (hr : 0 < r) :
     psum σ R r * schurPoly σ R ν =

@@ -8,65 +8,81 @@ module
 public import Mathlib.RingTheory.MvPolynomial.Groebner
 public import Mathlib.RingTheory.MvPolynomial.Ideal
 public import TauCeti.RingTheory.MvPolynomial.MonomialOrder
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Remainders and Gröbner bases
 
-Let `m` be a monomial order on `σ →₀ ℕ`. This file defines remainders on division by a set of
-multivariate polynomials, and Gröbner bases of an ideal, and proves that remainders on division by
-a Gröbner basis decide ideal membership.
+Let $`m` be a monomial order on {forward_lean}`σ →₀ ℕ`. This file defines remainders on division by
+a set of multivariate polynomials, and Gröbner bases of an ideal, and proves that remainders on
+division by a Gröbner basis decide ideal membership.
 
-* `MonomialOrder.IsRemainder m f B r`: `r` is a remainder of `f` on division by `B`, i.e.
-  `f = ∑ g_b * b + r` where `deg b + deg g_b ≤ deg f` for each `b`, and no monomial
-  of `r` is divisible by the leading monomial of a nonzero `b ∈ B`. The degree condition is
-  stated with `MonomialOrder.withBotDegree`, so that the zero polynomial has degree `⊥`. It bounds
-  the sum of the degrees of the two factors, which over a ring with zero divisors is stronger than
-  bounding the degree of the product `g_b * b`; the remainder condition only concerns
-  divisibility, not a comparison of degrees.
-* `MonomialOrder.IsGroebnerBasis m G I`: `G` is a subset of the ideal `I` whose leading terms
-  span the same ideal as the leading terms of all elements of `I`.
+* {forward}`MonomialOrder.IsRemainder` applied to $`m`, $`f`, $`B` and $`r`: $`r` is a remainder of
+  $`f` on division by $`B`, i.e. $`f = \sum g_b \cdot b + r` where $`\deg b + \deg g_b \le \deg f`
+  for each $`b`, and no monomial of $`r` is divisible by the leading monomial of a nonzero
+  $`b \in B`. The degree condition is stated with {name}`MonomialOrder.withBotDegree`, so that the
+  zero polynomial has degree $`\bot`. It bounds the sum of the degrees of the two factors, which
+  over a ring with zero divisors is stronger than bounding the degree of the product $`g_b \cdot b`;
+  the remainder condition only concerns divisibility, not a comparison of degrees.
+* {forward}`MonomialOrder.IsGroebnerBasis` applied to $`m`, $`G` and $`I`: $`G` is a subset of the
+  ideal $`I` whose leading terms span the same ideal as the leading terms of all elements of $`I`.
 
 ## Main results
 
-* `MonomialOrder.exists_isRemainder`: remainders exist when every nonzero divisor has a unit
-  leading coefficient; this is `MonomialOrder.div_set`.
-* `MonomialOrder.IsGroebnerBasis.exists_degree_le_degree`: the leading monomial of every nonzero
-  element of `I` is divisible by the leading monomial of a nonzero element of a Gröbner basis.
-* `MonomialOrder.isGroebnerBasis_iff_forall_exists_degree_le_degree`: the converse, for a family
-  whose nonzero members have unit leading coefficients.
-* `MonomialOrder.IsGroebnerBasis.image_leadingTerm`: the leading terms of such a Gröbner basis of
-  `I` form a Gröbner basis of the ideal of leading terms of `I`.
-* `MonomialOrder.IsGroebnerBasis.sub_mem_iff`: for remainders `r₁`, `r₂` of `f₁`, `f₂` on division
-  by a Gröbner basis of `I`, `f₁ - f₂ ∈ I` if and only if `r₁ = r₂`. In particular remainders on
-  division by a Gröbner basis are unique (`MonomialOrder.IsGroebnerBasis.eq_of_isRemainder`) and
-  a remainder vanishes exactly on `I` (`MonomialOrder.IsGroebnerBasis.remainder_eq_zero_iff_mem`).
-* `MonomialOrder.IsGroebnerBasis.isRemainder_zero_iff_mem`: `0` is a remainder of `f` on division
-  by a Gröbner basis of `I` if and only if `f ∈ I`, whatever the leading coefficients of the basis:
-  every element of `I` has a standard representation (Adams–Loustaunau, Theorem 4.1.12).
-* `MonomialOrder.IsGroebnerBasis.ideal_eq_span`: a Gröbner basis generates its ideal.
-* `MonomialOrder.isGroebnerBasis_iff_isRemainder_zero`: `G ⊆ I` is a Gröbner basis of `I` if and
-  only if every element of `I` has remainder `0` on division by `G`.
+* {forward}`MonomialOrder.exists_isRemainder`: remainders exist when every nonzero divisor has a
+  unit leading coefficient; this is {name}`MonomialOrder.div_set`.
+* {forward}`MonomialOrder.IsGroebnerBasis.exists_degree_le_degree`: the leading monomial of every
+  nonzero element of $`I` is divisible by the leading monomial of a nonzero element of a Gröbner
+  basis.
+* {forward}`MonomialOrder.isGroebnerBasis_iff_forall_exists_degree_le_degree`: the converse, for a
+  family whose nonzero members have unit leading coefficients.
+* {forward}`MonomialOrder.IsGroebnerBasis.image_leadingTerm`: the leading terms of such a Gröbner
+  basis of $`I` form a Gröbner basis of the ideal of leading terms of $`I`.
+* {forward}`MonomialOrder.IsGroebnerBasis.sub_mem_iff`: for remainders $`r_1`, $`r_2` of $`f_1`,
+  $`f_2` on division by a Gröbner basis of $`I`, $`f_1 - f_2 \in I` if and only if $`r_1 = r_2`. In
+  particular remainders on division by a Gröbner basis are unique
+  ({forward}`MonomialOrder.IsGroebnerBasis.eq_of_isRemainder`) and a remainder vanishes exactly on
+  $`I` ({forward}`MonomialOrder.IsGroebnerBasis.remainder_eq_zero_iff_mem`).
+* {forward}`MonomialOrder.IsGroebnerBasis.isRemainder_zero_iff_mem`: $`0` is a remainder of $`f` on
+  division by a Gröbner basis of $`I` if and only if $`f \in I`, whatever the leading coefficients
+  of the basis: every element of $`I` has a standard representation (Adams–Loustaunau, Theorem
+  4.1.12).
+* {forward}`MonomialOrder.IsGroebnerBasis.ideal_eq_span`: a Gröbner basis generates its ideal.
+* {forward}`MonomialOrder.isGroebnerBasis_iff_isRemainder_zero`: $`G \subseteq I` is a Gröbner basis
+  of $`I` if and only if every element of $`I` has remainder $`0` on division by $`G`.
 
 None of these results assume that the coefficients form a field: the statements needing division
 assume that the nonzero members of the divisor set have unit leading coefficients, which over a
-field is discharged by `MonomialOrder.isUnit_leadingCoeff`. The definitions make sense over a
-commutative semiring, and so do `exists_degree_le_degree`,
-`isGroebnerBasis_iff_forall_exists_degree_le_degree` and `image_leadingTerm`. The existence of
-remainders and the results on membership, uniqueness and generation (`exists_isRemainder`,
-`sub_mem_iff`, `remainder_eq_zero_iff_mem`, `ideal_eq_span`, `isGroebnerBasis_iff_isRemainder_zero`
+field is discharged by {name}`MonomialOrder.isUnit_leadingCoeff`. The definitions make sense over a
+commutative semiring, and so do
+{forward (full := MonomialOrder.IsGroebnerBasis.exists_degree_le_degree)}`exists_degree_le_degree`,
+{forward (full := MonomialOrder.isGroebnerBasis_iff_forall_exists_degree_le_degree)}`isGroebnerBasis_iff_forall_exists_degree_le_degree`
+and {forward (full := MonomialOrder.IsGroebnerBasis.image_leadingTerm)}`image_leadingTerm`. The
+existence of remainders and the results on membership, uniqueness and generation
+({forward (full := MonomialOrder.exists_isRemainder)}`exists_isRemainder`,
+{forward (full := MonomialOrder.IsGroebnerBasis.sub_mem_iff)}`sub_mem_iff`,
+{forward (full := MonomialOrder.IsGroebnerBasis.remainder_eq_zero_iff_mem)}`remainder_eq_zero_iff_mem`,
+{forward (full := MonomialOrder.IsGroebnerBasis.ideal_eq_span)}`ideal_eq_span`,
+{forward (full := MonomialOrder.isGroebnerBasis_iff_isRemainder_zero)}`isGroebnerBasis_iff_isRemainder_zero`
 and their relatives) are stated over a commutative ring, and need not hold over a semiring. For
-example, in `ℕ[x]` the set `{x + 1}` satisfies `IsGroebnerBasis` for the ideal `(x, x + 1)` (both
-leading-term ideals are `(x)`) but does not generate it, which refutes `ideal_eq_span` and
-`isGroebnerBasis_iff_isRemainder_zero`; and `x` has no remainder on division by `{x + 1}`, which
-refutes `exists_isRemainder`.
+example, in $`\mathbb{N}[x]` the set $`\{x + 1\}` satisfies
+{forward (full := MonomialOrder.IsGroebnerBasis)}`IsGroebnerBasis` for the ideal $`(x, x + 1)` (both
+leading-term ideals are $`(x)`) but does not generate it, which refutes
+{forward (full := MonomialOrder.IsGroebnerBasis.ideal_eq_span)}`ideal_eq_span` and
+{forward (full := MonomialOrder.isGroebnerBasis_iff_isRemainder_zero)}`isGroebnerBasis_iff_isRemainder_zero`;
+and $`x` has no remainder on division by $`\{x + 1\}`, which refutes
+{forward (full := MonomialOrder.exists_isRemainder)}`exists_isRemainder`.
 
 ## References
 
-The definitions `IsRemainder` and `IsGroebnerBasis` are those of Junyu Guo and Hao Shen in
-Mathlib pull request 29203, upstreamed from the WuProver Gröbner basis project.
+The definitions {forward (full := MonomialOrder.IsRemainder)}`IsRemainder` and
+{forward (full := MonomialOrder.IsGroebnerBasis)}`IsGroebnerBasis` are those of Junyu Guo and Hao
+Shen in Mathlib pull request 29203, upstreamed from the WuProver Gröbner basis project.
 
-* D. Cox, J. Little, D. O'Shea, *Ideals, Varieties, and Algorithms*, Chapter 2, §§5–6.
-* W. W. Adams, P. Loustaunau, *An Introduction to Gröbner Bases*, Graduate Studies in
+* D. Cox, J. Little, D. O'Shea, _Ideals, Varieties, and Algorithms_, Chapter 2, §§5–6.
+* W. W. Adams, P. Loustaunau, _An Introduction to Gröbner Bases_, Graduate Studies in
   Mathematics 3, American Mathematical Society, 1994, §4.1: Gröbner bases over rings and standard
   representations.
 -/
@@ -83,13 +99,13 @@ section CommSemiring
 
 variable [CommSemiring R]
 
-/-- `r` is a remainder of `f` on division by the set `B` for the monomial order `m`: there is a
-finitely supported family `g : B →₀ MvPolynomial σ R` such that
+/-- {lean}`r` is a remainder of {lean}`f` on division by the set {lean}`B` for the monomial order
+{lean}`m`: there is a finitely supported family $`g` of type {lean}`B →₀ MvPolynomial σ R` such that
 
-1. `f = ∑ g_b * b + r`;
-2. for each `b ∈ B`, `deg b + deg g_b ≤ deg f`, degrees being taken in `WithBot` so that the zero
-   polynomial has degree `⊥`;
-3. no monomial of `r` is divisible by the leading monomial of a nonzero `b ∈ B`. -/
+1. $`f = \sum g_b \cdot b + r`;
+2. for each $`b \in B`, $`\deg b + \deg g_b \le \deg f`, degrees being taken in {name}`WithBot` so
+   that the zero polynomial has degree $`\bot`;
+3. no monomial of {lean}`r` is divisible by the leading monomial of a nonzero $`b \in B`. -/
 def IsRemainder (f : MvPolynomial σ R) (B : Set (MvPolynomial σ R)) (r : MvPolynomial σ R) :
     Prop :=
   (∃ g : B →₀ MvPolynomial σ R,
@@ -98,16 +114,16 @@ def IsRemainder (f : MvPolynomial σ R) (B : Set (MvPolynomial σ R)) (r : MvPol
       m.toWithBotSyn (m.withBotDegree (g b)) ≤ m.toWithBotSyn (m.withBotDegree f)) ∧
   ∀ c ∈ r.support, ∀ b ∈ B, b ≠ 0 → ¬ m.degree b ≤ c
 
-/-- A subset `G` of an ideal `I` is a Gröbner basis of `I` for the monomial order `m` if the
-leading terms of the elements of `G` span the same ideal as the leading terms of all elements
-of `I`. -/
+/-- A subset {lean}`G` of an ideal {lean}`I` is a Gröbner basis of {lean}`I` for the monomial order
+{lean}`m` if the leading terms of the elements of {lean}`G` span the same ideal as the leading terms
+of all elements of {lean}`I`. -/
 def IsGroebnerBasis (G : Set (MvPolynomial σ R)) (I : Ideal (MvPolynomial σ R)) : Prop :=
   G ⊆ I ∧ Ideal.span (m.leadingTerm '' I) = Ideal.span (m.leadingTerm '' G)
 
 variable {m} {f r : MvPolynomial σ R} {B G G' : Set (MvPolynomial σ R)}
   {I : Ideal (MvPolynomial σ R)}
 
-/-- Unfolding lemma for `MonomialOrder.IsRemainder`. -/
+/-- Unfolding lemma for {name}`MonomialOrder.IsRemainder`. -/
 theorem isRemainder_iff : m.IsRemainder f B r ↔
     (∃ g : B →₀ MvPolynomial σ R,
       f = Finsupp.linearCombination _ (fun b : B ↦ (b : MvPolynomial σ R)) g + r ∧
@@ -116,8 +132,8 @@ theorem isRemainder_iff : m.IsRemainder f B r ↔
     ∀ c ∈ r.support, ∀ b ∈ B, b ≠ 0 → ¬ m.degree b ≤ c :=
   Iff.rfl
 
-/-- The division representation of a remainder: `f = ∑ g_b * b + r` with
-`deg b + deg g_b ≤ deg f` for each `b ∈ B`. -/
+/-- The division representation of a remainder: $`f = \sum g_b \cdot b + r` with
+$`\deg b + \deg g_b \le \deg f` for each $`b \in B`. -/
 theorem IsRemainder.exists_linearCombination (h : m.IsRemainder f B r) :
     ∃ g : B →₀ MvPolynomial σ R,
       f = Finsupp.linearCombination _ (fun b : B ↦ (b : MvPolynomial σ R)) g + r ∧
@@ -130,7 +146,7 @@ theorem IsRemainder.not_degree_le (h : m.IsRemainder f B r) {c : σ →₀ ℕ} 
     {b : MvPolynomial σ R} (hb : b ∈ B) (hb0 : b ≠ 0) : ¬ m.degree b ≤ c :=
   h.2 c hc b hb hb0
 
-/-- Removing `0` from the set of divisors does not change the remainders: the divisor `0`
+/-- Removing $`0` from the set of divisors does not change the remainders: the divisor $`0`
 contributes nothing to the division representation and is excluded from the support condition. -/
 @[simp]
 theorem isRemainder_sdiff_singleton_zero :
@@ -156,20 +172,21 @@ theorem isRemainder_sdiff_singleton_zero :
     have : (b : MvPolynomial σ R) = 0 := by_contra fun h ↦ hb ⟨⟨b, b.property, h⟩, rfl⟩
     simp [this]
 
-/-- Unfolding lemma for `MonomialOrder.IsGroebnerBasis`. -/
+/-- Unfolding lemma for {name}`MonomialOrder.IsGroebnerBasis`. -/
 theorem isGroebnerBasis_iff : m.IsGroebnerBasis G I ↔
     G ⊆ I ∧ Ideal.span (m.leadingTerm '' I) = Ideal.span (m.leadingTerm '' G) :=
   Iff.rfl
 
-/-- A subset of `I` whose leading terms span the ideal of leading terms of `I` is a Gröbner basis
-of `I`. -/
+/-- A subset of {lean}`I` whose leading terms span the ideal of leading terms of {lean}`I` is a
+Gröbner basis of {lean}`I`. -/
 theorem IsGroebnerBasis.mk (hGI : G ⊆ I)
     (hspan : Ideal.span (m.leadingTerm '' I) = Ideal.span (m.leadingTerm '' G)) :
     m.IsGroebnerBasis G I :=
   ⟨hGI, hspan⟩
 
-/-- For nonzero `p`, `q` and `f`, the `WithBot` degree bound `deg p + deg q ≤ deg f` used in
-`MonomialOrder.IsRemainder` is the corresponding bound on `MonomialOrder.degree`. -/
+/-- For nonzero {lean}`p`, {lean}`q` and {lean}`f`, the {name}`WithBot` degree bound
+$`\deg p + \deg q \le \deg f` used in {name}`MonomialOrder.IsRemainder` is the corresponding bound
+on {name}`MonomialOrder.degree`. -/
 theorem toWithBotSyn_withBotDegree_add_le_iff {p q : MvPolynomial σ R} (hp : p ≠ 0) (hq : q ≠ 0)
     (hf : f ≠ 0) :
     m.toWithBotSyn (m.withBotDegree p) + m.toWithBotSyn (m.withBotDegree q) ≤
@@ -177,7 +194,7 @@ theorem toWithBotSyn_withBotDegree_add_le_iff {p q : MvPolynomial σ R} (hp : p 
       m.toSyn (m.degree p) + m.toSyn (m.degree q) ≤ m.toSyn (m.degree f) := by
   simp [(m.withBotDegree_eq_coe_degree_iff _).2, toWithBotSyn_apply_coe, ← WithBot.coe_add, *]
 
-/-- The remainders of `0` are exactly `0`. -/
+/-- The remainders of $`0` are exactly $`0`. -/
 @[simp]
 theorem isRemainder_zero_left_iff : m.IsRemainder 0 B r ↔ r = 0 := by
   refine ⟨fun ⟨⟨g, hg, hdeg⟩, _⟩ ↦ ?_, fun hr ↦ ⟨⟨0, by simp [hr], by simp⟩, by simp [hr]⟩⟩
@@ -191,14 +208,14 @@ theorem isRemainder_zero_left_iff : m.IsRemainder 0 B r ↔ r = 0 := by
     zero_add] at hg
   exact hg.symm
 
-/-- A polynomial is a remainder of itself on division by `B` exactly when none of its monomials is
-divisible by the leading monomial of a nonzero element of `B`. -/
+/-- A polynomial is a remainder of itself on division by {lean}`B` exactly when none of its
+monomials is divisible by the leading monomial of a nonzero element of {lean}`B`. -/
 theorem isRemainder_self_iff :
     m.IsRemainder r B r ↔ ∀ c ∈ r.support, ∀ b ∈ B, b ≠ 0 → ¬ m.degree b ≤ c :=
   ⟨And.right, fun h ↦ ⟨⟨0, by simp, by simp⟩, h⟩⟩
 
-/-- If `0` is a remainder of `f` on division by `B`, then the leading term of `f` lies in the ideal
-spanned by the leading terms of `B`. -/
+/-- If $`0` is a remainder of {lean}`f` on division by {lean}`B`, then the leading term of {lean}`f`
+lies in the ideal spanned by the leading terms of {lean}`B`. -/
 theorem leadingTerm_mem_span_leadingTerm_of_isRemainder_zero (h : m.IsRemainder f B 0) :
     m.leadingTerm f ∈ Ideal.span (m.leadingTerm '' B) := by
   classical
@@ -227,8 +244,8 @@ theorem leadingTerm_mem_span_leadingTerm_of_isRemainder_zero (h : m.IsRemainder 
   · rw [notMem_support_iff.1 hb, map_zero]
     exact zero_mem _
 
-/-- Every monomial of an element of the ideal spanned by the leading terms of `G` is divisible by
-the leading monomial of a nonzero element of `G`. -/
+/-- Every monomial of an element of the ideal spanned by the leading terms of {lean}`G` is divisible
+by the leading monomial of a nonzero element of {lean}`G`. -/
 theorem exists_degree_le_of_mem_span_leadingTerm {p : MvPolynomial σ R}
     (hp : p ∈ Ideal.span (m.leadingTerm '' G)) {c : σ →₀ ℕ} (hc : c ∈ p.support) :
     ∃ g ∈ G, g ≠ 0 ∧ m.degree g ≤ c := by
@@ -241,15 +258,16 @@ theorem exists_degree_le_of_mem_span_leadingTerm {p : MvPolynomial σ R}
   obtain ⟨_, ⟨g, ⟨hgG, hg0⟩, rfl⟩, hgc⟩ := mem_ideal_span_monomial_image.1 (hle hp) c hc
   exact ⟨g, hgG, by simpa using hg0, hgc⟩
 
-/-- If `0` is a remainder of a nonzero `f` on division by `B`, then the leading monomial of `f` is
-divisible by the leading monomial of a nonzero element of `B`. -/
+/-- If $`0` is a remainder of a nonzero {lean}`f` on division by {lean}`B`, then the leading
+monomial of {lean}`f` is divisible by the leading monomial of a nonzero element of {lean}`B`. -/
 theorem exists_degree_le_degree_of_isRemainder_zero (h : m.IsRemainder f B 0) (hf : f ≠ 0) :
     ∃ b ∈ B, b ≠ 0 ∧ m.degree b ≤ m.degree f :=
   exists_degree_le_of_mem_span_leadingTerm (leadingTerm_mem_span_leadingTerm_of_isRemainder_zero h)
     (by rw [m.support_leadingTerm' hf]; exact Finset.mem_singleton_self _)
 
-/-- The coefficient of `X^D` in an element of the ideal spanned by the leading terms of `G` lies in
-the ideal of `R` spanned by the leading coefficients of those `g ∈ G` with `deg g ≤ D`. -/
+/-- The coefficient of $`X^D` in an element of the ideal spanned by the leading terms of {lean}`G`
+lies in the ideal of {lean}`R` spanned by the leading coefficients of those $`g \in G` with
+$`\deg g \le D`. -/
 theorem coeff_mem_span_leadingCoeff {p : MvPolynomial σ R}
     (hp : p ∈ Ideal.span (m.leadingTerm '' G)) (D : σ →₀ ℕ) :
     p.coeff D ∈ Ideal.span (m.leadingCoeff '' {g ∈ G | m.degree g ≤ D}) := by
@@ -271,11 +289,12 @@ theorem coeff_mem_span_leadingCoeff {p : MvPolynomial σ R}
     rw [Finset.mem_antidiagonal] at he
     exact fun g hg ↦ ⟨hg.1, hg.2.trans (he ▸ le_add_self)⟩
 
-/-- A Gröbner basis of `I` is contained in `I`. -/
+/-- A Gröbner basis of {lean}`I` is contained in {lean}`I`. -/
 theorem IsGroebnerBasis.subset (h : m.IsGroebnerBasis G I) : G ⊆ I :=
   h.1
 
-/-- The leading terms of a Gröbner basis of `I` span the ideal of leading terms of `I`. -/
+/-- The leading terms of a Gröbner basis of {lean}`I` span the ideal of leading terms of {lean}`I`.
+-/
 theorem IsGroebnerBasis.span_leadingTerm_image (h : m.IsGroebnerBasis G I) :
     Ideal.span (m.leadingTerm '' I) = Ideal.span (m.leadingTerm '' G) :=
   h.2
@@ -284,14 +303,15 @@ theorem IsGroebnerBasis.span_leadingTerm_image (h : m.IsGroebnerBasis G I) :
 theorem isGroebnerBasis_self (I : Ideal (MvPolynomial σ R)) : m.IsGroebnerBasis (I : Set _) I :=
   .mk subset_rfl rfl
 
-/-- Adjoining further elements of `I` to a Gröbner basis of `I` gives a Gröbner basis of `I`. -/
+/-- Adjoining further elements of {lean}`I` to a Gröbner basis of {lean}`I` gives a Gröbner basis of
+{lean}`I`. -/
 theorem IsGroebnerBasis.mono (h : m.IsGroebnerBasis G I) (hGG' : G ⊆ G') (hG'I : G' ⊆ I) :
     m.IsGroebnerBasis G' I :=
   .mk hG'I <| le_antisymm
     (h.span_leadingTerm_image.le.trans (Ideal.span_mono (Set.image_mono hGG')))
     (Ideal.span_mono (Set.image_mono hG'I))
 
-/-- Removing `0` does not change whether a set is a Gröbner basis. -/
+/-- Removing $`0` does not change whether a set is a Gröbner basis. -/
 @[simp]
 theorem isGroebnerBasis_sdiff_singleton_zero :
     m.IsGroebnerBasis (G \ {0}) I ↔ m.IsGroebnerBasis G I := by
@@ -299,8 +319,8 @@ theorem isGroebnerBasis_sdiff_singleton_zero :
     Set.sdiff_singleton_subset_iff, Set.insert_eq_of_mem (show (0 : MvPolynomial σ R) ∈ (I : Set _)
       from I.zero_mem)]
 
-/-- The leading monomial of every nonzero element of `I` is divisible by the leading monomial of a
-nonzero element of a Gröbner basis of `I`. -/
+/-- The leading monomial of every nonzero element of {lean}`I` is divisible by the leading monomial
+of a nonzero element of a Gröbner basis of {lean}`I`. -/
 theorem IsGroebnerBasis.exists_degree_le_degree (h : m.IsGroebnerBasis G I)
     {p : MvPolynomial σ R} (hp : p ∈ I) (hp0 : p ≠ 0) :
     ∃ g ∈ G, g ≠ 0 ∧ m.degree g ≤ m.degree p := by
@@ -309,17 +329,17 @@ theorem IsGroebnerBasis.exists_degree_le_degree (h : m.IsGroebnerBasis G I)
   rw [m.support_leadingTerm' hp0]
   exact Finset.mem_singleton_self _
 
-/-- No monomial of a remainder on division by a Gröbner basis of `I` is divisible by the leading
-monomial of a nonzero element of `I`. -/
+/-- No monomial of a remainder on division by a Gröbner basis of {lean}`I` is divisible by the
+leading monomial of a nonzero element of {lean}`I`. -/
 theorem IsGroebnerBasis.not_degree_le_of_isRemainder (h : m.IsGroebnerBasis G I)
     (hr : m.IsRemainder f G r) {c : σ →₀ ℕ} (hc : c ∈ r.support) {p : MvPolynomial σ R}
     (hp : p ∈ I) (hp0 : p ≠ 0) : ¬ m.degree p ≤ c := fun hle ↦
   let ⟨_, hg, hg0, hgp⟩ := h.exists_degree_le_degree hp hp0
   hr.not_degree_le hc hg hg0 (hgp.trans hle)
 
-/-- A subset `G` of `I` whose nonzero members have unit leading coefficients is a Gröbner basis of
-`I` if and only if the leading monomial of every nonzero element of `I` is divisible by the
-leading monomial of a nonzero element of `G`. -/
+/-- A subset {lean}`G` of {lean}`I` whose nonzero members have unit leading coefficients is a
+Gröbner basis of {lean}`I` if and only if the leading monomial of every nonzero element of {lean}`I`
+is divisible by the leading monomial of a nonzero element of {lean}`G`. -/
 theorem isGroebnerBasis_iff_forall_exists_degree_le_degree
     (hG : ∀ g ∈ G, g ≠ 0 → IsUnit (m.leadingCoeff g)) :
     m.IsGroebnerBasis G I ↔
@@ -339,8 +359,8 @@ theorem isGroebnerBasis_iff_forall_exists_degree_le_degree
   rw [Set.mem_preimage, SetLike.mem_coe, hlt]
   exact Ideal.mul_mem_left _ _ (Ideal.subset_span ⟨g, hgG, rfl⟩)
 
-/-- If the nonzero members of `G` have unit leading coefficients, then so do the nonzero leading
-terms of members of `G`. -/
+/-- If the nonzero members of {lean}`G` have unit leading coefficients, then so do the nonzero
+leading terms of members of {lean}`G`. -/
 theorem isUnit_leadingCoeff_of_mem_image_leadingTerm
     (hG : ∀ g ∈ G, g ≠ 0 → IsUnit (m.leadingCoeff g)) :
     ∀ p ∈ m.leadingTerm '' G, p ≠ 0 → IsUnit (m.leadingCoeff p) := by
@@ -348,8 +368,8 @@ theorem isUnit_leadingCoeff_of_mem_image_leadingTerm
   rw [leadingCoeff_leadingTerm]
   exact hG g hg (by rintro rfl; simp at hg0)
 
-/-- The leading terms of a Gröbner basis `G` of `I` whose nonzero members have unit leading
-coefficients form a Gröbner basis of the ideal of leading terms of `I`. -/
+/-- The leading terms of a Gröbner basis {lean}`G` of {lean}`I` whose nonzero members have unit
+leading coefficients form a Gröbner basis of the ideal of leading terms of {lean}`I`. -/
 theorem IsGroebnerBasis.image_leadingTerm (h : m.IsGroebnerBasis G I)
     (hG : ∀ g ∈ G, g ≠ 0 → IsUnit (m.leadingCoeff g)) :
     m.IsGroebnerBasis (m.leadingTerm '' G) (Ideal.span (m.leadingTerm '' I)) := by
@@ -376,8 +396,8 @@ theorem IsRemainder.sub_mem_span (h : m.IsRemainder f B r) : f - r ∈ Ideal.spa
   rw [hf, add_sub_cancel_right, Finsupp.linearCombination_apply]
   exact Submodule.sum_mem _ fun b _ ↦ Submodule.smul_mem _ _ (Ideal.subset_span b.property)
 
-/-- **Existence of remainders.** If every nonzero element of `B` has a unit leading coefficient,
-then every polynomial has a remainder on division by `B`. -/
+/-- *Existence of remainders.* If every nonzero element of {lean}`B` has a unit leading coefficient,
+then every polynomial has a remainder on division by {lean}`B`. -/
 theorem exists_isRemainder (hB : ∀ b ∈ B, b ≠ 0 → IsUnit (m.leadingCoeff b))
     (f : MvPolynomial σ R) : ∃ r, m.IsRemainder f B r := by
   classical
@@ -392,8 +412,9 @@ theorem exists_isRemainder (hB : ∀ b ∈ B, b ≠ 0 → IsUnit (m.leadingCoeff
     (hB b b.property.1 b.property.2).mem_nonZeroDivisors, withBotDegree_le_withBotDegree_iff]
   exact ⟨hdeg b, fun h ↦ absurd h hf⟩
 
-/-- **Remainders modulo a Gröbner basis.** If `r₁` and `r₂` are remainders of `f₁` and `f₂` on
-division by a Gröbner basis of `I`, then `f₁ - f₂ ∈ I` if and only if `r₁ = r₂`. -/
+/-- *Remainders modulo a Gröbner basis.* If {lean}`r₁` and {lean}`r₂` are remainders of {lean}`f₁`
+and {lean}`f₂` on division by a Gröbner basis of {lean}`I`, then $`f_1 - f_2 \in I` if and only if
+$`r_1 = r_2`. -/
 theorem IsGroebnerBasis.sub_mem_iff (h : m.IsGroebnerBasis G I) (h₁ : m.IsRemainder f₁ G r₁)
     (h₂ : m.IsRemainder f₂ G r₂) : f₁ - f₂ ∈ I ↔ r₁ = r₂ := by
   classical
@@ -410,20 +431,20 @@ theorem IsGroebnerBasis.sub_mem_iff (h : m.IsGroebnerBasis G I) (h₁ : m.IsRema
   · exact h₁.not_degree_le hc hgG hg0 hgd
   · exact h₂.not_degree_le hc hgG hg0 hgd
 
-/-- **Uniqueness of remainders.** Remainders on division by a Gröbner basis are unique. -/
+/-- *Uniqueness of remainders.* Remainders on division by a Gröbner basis are unique. -/
 theorem IsGroebnerBasis.eq_of_isRemainder (h : m.IsGroebnerBasis G I) (h₁ : m.IsRemainder f G r₁)
     (h₂ : m.IsRemainder f G r₂) : r₁ = r₂ :=
   (h.sub_mem_iff h₁ h₂).1 (by simp)
 
-/-- **Ideal membership.** A remainder on division by a Gröbner basis of `I` vanishes if and only
-if the divided polynomial lies in `I`. -/
+/-- *Ideal membership.* A remainder on division by a Gröbner basis of {lean}`I` vanishes if and only
+if the divided polynomial lies in {lean}`I`. -/
 theorem IsGroebnerBasis.remainder_eq_zero_iff_mem (h : m.IsGroebnerBasis G I)
     (hr : m.IsRemainder f G r) : r = 0 ↔ f ∈ I := by
   simpa using (h.sub_mem_iff hr (isRemainder_zero_left_iff.2 rfl)).symm
 
-/-- If `r` is a remainder of `X^a` on division by a Gröbner basis of `I`, and `a` is the leading
-exponent of a nonzero element of `I`, then `X^a - r` is a nonzero monic element of `I` with
-leading exponent `a`. -/
+/-- If {lean}`r` is a remainder of $`X^a` on division by a Gröbner basis of {lean}`I`, and {lean}`a`
+is the leading exponent of a nonzero element of {lean}`I`, then $`X^a - r` is a nonzero monic
+element of {lean}`I` with leading exponent {lean}`a`. -/
 theorem IsGroebnerBasis.monic_monomial_sub_of_isRemainder (h : m.IsGroebnerBasis G I)
     {a : σ →₀ ℕ} (hr : m.IsRemainder (monomial a 1) G r)
     {p : MvPolynomial σ R} (hp : p ∈ I) (hp0 : p ≠ 0) (hpa : m.degree p = a) :
@@ -445,8 +466,9 @@ theorem IsGroebnerBasis.monic_monomial_sub_of_isRemainder (h : m.IsGroebnerBasis
   exact ⟨hmem, hne, hdeg, by rw [Monic, leadingCoeff, hdeg, hcoeff]⟩
 
 variable (m) in
-/-- The polynomials `∑ g_b * b` over `b ∈ B` with `deg b + deg g_b ≤ d` for every `b`: the
-`R`-span of the monomial multiples of elements of `B` of degree at most `d`. -/
+/-- The polynomials $`\sum g_b \cdot b` over $`b \in B` with $`\deg b + \deg g_b \le d` for every
+$`b`: the {lean}`R`-span of the monomial multiples of elements of {lean}`B` of degree at most
+{lean}`d`. -/
 private def boundedSpan (B : Set (MvPolynomial σ R)) (d : WithBot m.syn) :
     Submodule R (MvPolynomial σ R) where
   carrier := {p | ∃ g : B →₀ MvPolynomial σ R,
@@ -465,19 +487,19 @@ private def boundedSpan (B : Set (MvPolynomial σ R)) (d : WithBot m.syn) :
     refine ⟨r • g, by rw [LinearMap.map_smul_of_tower], fun b ↦ le_trans ?_ (hg b)⟩
     exact add_le_add_right (m.withBotDegree_le_withBotDegree_of_support_subset support_smul) _
 
-/-- `boundedSpan m B d` is monotone in the bound `d`. -/
+/-- {lean}`boundedSpan m B d` is monotone in the bound {lean}`d`. -/
 private theorem boundedSpan_mono {d d' : WithBot m.syn} (hdd' : d ≤ d') :
     boundedSpan m B d ≤ boundedSpan m B d' := by
   rintro _ ⟨g, rfl, hg⟩
   exact ⟨g, rfl, fun b ↦ (hg b).trans hdd'⟩
 
-/-- An element of `boundedSpan m B d` lies in the ideal spanned by `B`. -/
+/-- An element of {lean}`boundedSpan m B d` lies in the ideal spanned by {lean}`B`. -/
 private theorem mem_span_of_mem_boundedSpan {d : WithBot m.syn} {p : MvPolynomial σ R}
     (hp : p ∈ boundedSpan m B d) : p ∈ Ideal.span B := by
   obtain ⟨g, rfl, -⟩ := hp
   exact (Finsupp.mem_span_iff_linearCombination _ _ _).2 ⟨g, rfl⟩
 
-/-- An element of `boundedSpan m B d` has degree at most `d`. -/
+/-- An element of {lean}`boundedSpan m B d` has degree at most {lean}`d`. -/
 private theorem withBotDegree_le_of_mem_boundedSpan {d : WithBot m.syn} {p : MvPolynomial σ R}
     (hp : p ∈ boundedSpan m B d) : m.toWithBotSyn (m.withBotDegree p) ≤ d := by
   obtain ⟨g, rfl, hg⟩ := hp
@@ -485,8 +507,9 @@ private theorem withBotDegree_le_of_mem_boundedSpan {d : WithBot m.syn} {p : MvP
   refine m.withBotDegree_sum_le.trans (Finset.sup_le fun b _ ↦ ?_)
   exact (m.toWithBotSyn_withBotDegree_mul_le _ _).trans ((add_comm _ _).trans_le (hg b))
 
-/-- An element of the ideal of `R` spanned by the leading coefficients of those `g ∈ G` with
-`deg g ≤ D` is the coefficient of `X^D` in an element of `boundedSpan m G D`. -/
+/-- An element of the ideal of {lean}`R` spanned by the leading coefficients of those $`g \in G`
+with $`\deg g \le D` is the coefficient of $`X^D` in an element of
+{lean}`boundedSpan m G (m.toSyn D)`. -/
 private theorem span_leadingCoeff_le_map_boundedSpan (D : σ →₀ ℕ) :
     Ideal.span (m.leadingCoeff '' {g ∈ G | m.degree g ≤ D}) ≤
       (boundedSpan m G (m.toSyn D)).map (lcoeff R D) := by
@@ -506,9 +529,9 @@ private theorem span_leadingCoeff_le_map_boundedSpan (D : σ →₀ ℕ) :
     · simp
   · simp [coeff_monomial_mul', tsub_tsub_cancel_of_le hgD, leadingCoeff]
 
-/-- **Standard representations** (Adams–Loustaunau, Theorem 4.1.12): every element `f` of `I` is
-`∑ g_b * b` over a Gröbner basis `G` of `I` with `deg b + deg g_b ≤ deg f` for every `b`.
-No condition on leading coefficients is needed. -/
+/-- *Standard representations* (Adams–Loustaunau, Theorem 4.1.12): every element {lean}`f` of
+{lean}`I` is $`\sum g_b \cdot b` over a Gröbner basis {lean}`G` of {lean}`I` with
+$`\deg b + \deg g_b \le \deg f` for every $`b`. No condition on leading coefficients is needed. -/
 private theorem IsGroebnerBasis.mem_boundedSpan (h : m.IsGroebnerBasis G I) (hf : f ∈ I) :
     f ∈ boundedSpan m G (m.toWithBotSyn (m.withBotDegree f)) := by
   classical
@@ -534,15 +557,16 @@ private theorem IsGroebnerBasis.mem_boundedSpan (h : m.IsGroebnerBasis G I) (hf 
   have := add_mem (boundedSpan_mono hdeg.le (ih _ hdeg (sub_mem hf hqI) rfl)) hq
   rwa [sub_add_cancel] at this
 
-/-- For a Gröbner basis `G` of `I`, `0` is a remainder of `f` on division by `G` exactly when
-`f ∈ I`. No condition on the leading coefficients of `G` is needed. -/
+/-- For a Gröbner basis {lean}`G` of {lean}`I`, $`0` is a remainder of {lean}`f` on division by
+{lean}`G` exactly when $`f \in I`. No condition on the leading coefficients of {lean}`G` is needed.
+-/
 theorem IsGroebnerBasis.isRemainder_zero_iff_mem (h : m.IsGroebnerBasis G I) :
     m.IsRemainder f G 0 ↔ f ∈ I := by
   refine ⟨fun hr ↦ (h.remainder_eq_zero_iff_mem hr).1 rfl, fun hf ↦ ?_⟩
   obtain ⟨g, hg, hdeg⟩ := h.mem_boundedSpan hf
   exact ⟨⟨g, by rwa [add_zero], hdeg⟩, by simp⟩
 
-/-- A Gröbner basis of `I` generates `I`. -/
+/-- A Gröbner basis of {lean}`I` generates {lean}`I`. -/
 theorem IsGroebnerBasis.ideal_eq_span (h : m.IsGroebnerBasis G I) : I = Ideal.span G := by
   refine le_antisymm (fun f hf ↦ ?_) (Ideal.span_le.2 h.subset)
   simpa using (h.isRemainder_zero_iff_mem.2 hf).sub_mem_span
@@ -554,8 +578,8 @@ theorem IsGroebnerBasis.existsUnique_isRemainder (h : m.IsGroebnerBasis G I)
     ∃! r, m.IsRemainder f G r :=
   (exists_isRemainder hG f).elim fun r hr ↦ ⟨r, hr, fun _ hr' ↦ h.eq_of_isRemainder hr' hr⟩
 
-/-- A subset `G` of `I` is a Gröbner basis of `I` if and only if every element of `I` has remainder
-`0` on division by `G`. -/
+/-- A subset {lean}`G` of {lean}`I` is a Gröbner basis of {lean}`I` if and only if every element of
+{lean}`I` has remainder $`0` on division by {lean}`G`. -/
 theorem isGroebnerBasis_iff_isRemainder_zero :
     m.IsGroebnerBasis G I ↔ G ⊆ I ∧ ∀ f ∈ I, m.IsRemainder f G 0 := by
   refine ⟨fun h ↦ ⟨h.subset, fun f ↦ h.isRemainder_zero_iff_mem.2⟩, fun ⟨hGI, h0⟩ ↦ .mk hGI ?_⟩

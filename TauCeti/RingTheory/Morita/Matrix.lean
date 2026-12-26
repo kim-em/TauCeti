@@ -9,26 +9,30 @@ public import Mathlib.RingTheory.Morita.Matrix
 public import TauCeti.LinearAlgebra.Matrix.Module
 public import Mathlib.LinearAlgebra.TensorProduct.Pi
 public import TauCeti.RingTheory.Morita.ModuleEnd
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Matrix Morita equivalence and evaluation
 
-For a module `M` over `Matrix ι ι R`, Mathlib's inverse matrix Morita functor selects
-`Eⱼⱼ M`. Evaluation at the standard vector `eⱼ` identifies this corner with the multiplicity
-space `Hom_(Matrix ι ι R)(R^ι, M)`. Under this identification Mathlib's counit
-`(Eⱼⱼ M)^ι → M` is evaluation: its value on `(vᵢ T(eⱼ))ᵢ` is `T(v)`.
+For a module $`M` over {forward_lean}`Matrix ι ι R`, Mathlib's inverse matrix Morita functor selects
+$`E_{jj} M`. Evaluation at the standard vector $`e_j` identifies this corner with the multiplicity
+space $`\operatorname{Hom}_{\operatorname{Matrix}(\iota, \iota, R)}(R^{\iota}, M)`. Under this
+identification Mathlib's counit $`(E_{jj} M)^{\iota} \to M` is evaluation: its value on
+$`(v_i T(e_j))_i` is $`T(v)`.
 
-The column module uses the scoped `Matrix.Module.matrixModule` action. The scalar action
-on `M` used by the native inverse functor is restriction along `Matrix.scalar`; it agrees
-with any given `R`-action satisfying the scalar tower law by
-`IsScalarTower.algebraMap_smul`. No finiteness assumption is imposed on `M`.
+The column module uses the scoped {name}`Matrix.Module.matrixModule` action. The scalar action
+on $`M` used by the native inverse functor is restriction along {name}`Matrix.scalar`; it agrees
+with any given $`R`-action satisfying the scalar tower law by
+{name}`IsScalarTower.algebraMap_smul`. No finiteness assumption is imposed on $`M`.
 
 ## References
 
-* Mathlib's `ModuleCat.matrixEquivalence`, `MatrixModCat.toModuleCat` and
-  `toModuleCatFromModuleCatLinearEquiv` supply the functors and counit used here.
-* T. Y. Lam, *Lectures on Modules and Rings*, GTM 189 (1999), Chapter 7.
-* H. B. Lawson and M.-L. Michelsohn, *Spin Geometry* (1989), Chapter I, §5.
+* Mathlib's {name}`ModuleCat.matrixEquivalence`, {name}`MatrixModCat.toModuleCat` and
+  {name}`toModuleCatFromModuleCatLinearEquiv` supply the functors and counit used here.
+* T. Y. Lam, _Lectures on Modules and Rings_, GTM 189 (1999), Chapter 7.
+* H. B. Lawson and M.-L. Michelsohn, _Spin Geometry_ (1989), Chapter I, §5.
 -/
 
 public section
@@ -61,7 +65,7 @@ local instance nativeScalarModule : Module R M := Module.compHom M (Matrix.scala
 local instance nativeScalarTower : IsScalarTower R (Matrix ι ι R) M :=
   isScalarTower_toModuleCat R M
 
-/-- Evaluation at `eⱼ`, with codomain the actual corner used by the native inverse functor. -/
+/-- Evaluation at $`e_j`, with codomain the actual corner used by the native inverse functor. -/
 def homToCorner (j : ι) : ((ι → R) →ₗ[Matrix ι ι R] M) →ₗ[R] toModuleCatObj R M j where
   toFun T := ⟨T (Pi.single j 1), T (Pi.single j 1), single_smul_map_single M T j j⟩
   map_add' _ _ := rfl
@@ -109,7 +113,7 @@ theorem cornerToHom_homToCorner (j : ι) (T : (ι → R) →ₗ[Matrix ι ι R] 
     _ = T v := by congr 1; ext i; simp [Pi.single_apply]
 
 /-- The multiplicity space of a matrix module is the corner selected by the native inverse
-Morita functor. Its forward map is evaluation at `eⱼ`; its inverse uses the native counit. -/
+Morita functor. Its forward map is evaluation at $`e_j`; its inverse uses the native counit. -/
 def homEquivCorner (j : ι) : ((ι → R) →ₗ[Matrix ι ι R] M) ≃ₗ[R] toModuleCatObj R M j :=
   LinearEquiv.ofLinearMap (homToCorner M j) (cornerToHom M j)
     (LinearMap.ext (homToCorner_cornerToHom M j))
@@ -145,7 +149,7 @@ theorem cornerToHom_apply_single (j k : ι) (x : toModuleCatObj R M j) :
   simp [cornerToHom_apply, Pi.single_apply]
 
 /-- Tensor coordinates for evaluation, using the actual corner of the native inverse functor.
-A pure tensor `v ⊗ T` has coordinates `vᵢ T(eⱼ)`. -/
+A pure tensor $`v \otimes T` has coordinates $`v_i T(e_j)`. -/
 def tensorEquivColumns (j : ι) :
     (ι → R) ⊗[R] ((ι → R) →ₗ[Matrix ι ι R] M) ≃ₗ[R] (ι → toModuleCatObj R M j) :=
   TensorProduct.congr (LinearEquiv.refl R _) (homEquivCorner M j) ≪≫ₗ

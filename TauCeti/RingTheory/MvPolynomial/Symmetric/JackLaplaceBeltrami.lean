@@ -14,27 +14,31 @@ import TauCeti.Algebra.BigOperators.Finset.Pairs
 import TauCeti.RingTheory.MvPolynomial.Demazure.Grading
 import TauCeti.RingTheory.MvPolynomial.HasseDeriv.WeightedHomogeneous
 import TauCeti.RingTheory.MvPolynomial.Symmetric.PDeriv
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # The Laplace–Beltrami operator of the Jack polynomials
 
-For a parameter `α` and finitely many variables `xᵢ`, Stanley's operator
+For a parameter $`\alpha` and finitely many variables $`x_i`, Stanley's operator
 
-`D(α) = (α / 2) ∑ᵢ xᵢ² ∂ᵢ² + ∑_{i ≠ j} xᵢ² / (xᵢ - xⱼ) ∂ᵢ`
+$`D(\alpha) = \frac{\alpha}{2} \sum_i x_i^2 \partial_i^2 + \sum_{i \ne j} \frac{x_i^2}{x_i - x_j} \partial_i`
 
-has the Jack polynomials `J_λ^(α)` as its eigenfunctions on symmetric polynomials. Its second
-term has apparent poles on the diagonals; on symmetric polynomials they are guaranteed to cancel.
-This file realises `D(α)` as an `R`-linear endomorphism of `MvPolynomial σ R` over any commutative
-ring, with no division by `2` or by `xᵢ - xⱼ`:
+has the Jack polynomials $`J_\lambda^{(\alpha)}` as its eigenfunctions on symmetric polynomials. Its
+second term has apparent poles on the diagonals; on symmetric polynomials they are guaranteed to
+cancel. This file realises $`D(\alpha)` as an $`R`-linear endomorphism of the polynomial ring
+{name}`MvPolynomial` in variables $`\sigma` over any commutative ring $`R`, with no division by
+$`2` or by $`x_i - x_j`:
 
-* `(1 / 2) ∂ᵢ²` is the second Hasse derivative `∂ᵢ^(2)`, which sends `xᵢ^m` to
-  `(m choose 2) xᵢ^(m - 2)`; `MvPolynomial.factorial_smul_hasseDeriv_single` gives
-  `2 • ∂ᵢ^(2) = ∂ᵢ²`.
-* the terms for `i` and `j` pair up: for symmetric `f`, `xⱼ² ∂ⱼ f` is the transposition of
-  `xᵢ² ∂ᵢ f`, so
-  `xᵢ² ∂ᵢ f / (xᵢ - xⱼ) + xⱼ² ∂ⱼ f / (xⱼ - xᵢ)` is the exact polynomial divided difference
-  `TauCeti.demazure` of `xᵢ² ∂ᵢ f`. The operator sums these over the pairs `i < j` of a linear
-  order on the variables.
+* $`\frac{1}{2} \partial_i^2` is the second Hasse derivative $`\partial_i^{(2)}`, which sends
+  $`x_i^m` to $`\binom{m}{2} x_i^{m - 2}`; {name}`MvPolynomial.factorial_smul_hasseDeriv_single`
+  gives $`2 \cdot \partial_i^{(2)} = \partial_i^2`.
+* the terms for $`i` and $`j` pair up: for symmetric $`f`, $`x_j^2 \partial_j f` is the
+  transposition of $`x_i^2 \partial_i f`, so
+  $`\frac{x_i^2 \partial_i f}{x_i - x_j} + \frac{x_j^2 \partial_j f}{x_j - x_i}` is the exact
+  polynomial divided difference {name}`TauCeti.demazure` of $`x_i^2 \partial_i f`. The operator sums
+  these over the pairs $`i < j` of a linear order on the variables.
 
 On a polynomial that is not symmetric the value may depend on the chosen order and need not be
 the rational expression above, which may then have poles; the restriction to symmetric
@@ -42,23 +46,27 @@ polynomials is intrinsic.
 
 ## Main definitions
 
-* `TauCeti.Jack.laplaceBeltrami α`: the operator `D(α)`, as a linear endomorphism.
+* {forward}`TauCeti.Jack.laplaceBeltrami` α: the operator $`D(\alpha)`, as a linear endomorphism.
 
 ## Main results
 
-* `TauCeti.Jack.laplaceBeltrami_isSymmetric`: `D(α)` sends symmetric polynomials to symmetric
-  polynomials.
-* `TauCeti.Jack.laplaceBeltrami_isHomogeneous`: `D(α)` preserves homogeneity and the degree.
-* `TauCeti.Jack.algebraMap_laplaceBeltrami`: on a symmetric polynomial, in a division ring in
-  which the variables have pairwise distinct images, `D(α) f` is Stanley's rational expression
-  `α ∑ᵢ xᵢ² ∂ᵢ^(2) f + ∑_{i ≠ j} xᵢ² ∂ᵢ f / (xᵢ - xⱼ)`. Its statement and its proof, which
-  clears each denominator with `TauCeti.X_sub_X_mul_demazure`, follow
-  `TauCeti.algebraMap_dunkl` for the Dunkl operators.
+* {forward}`TauCeti.Jack.laplaceBeltrami_isSymmetric`: $`D(\alpha)` sends symmetric polynomials to
+  symmetric polynomials.
+* {forward}`TauCeti.Jack.laplaceBeltrami_isHomogeneous`: $`D(\alpha)` preserves homogeneity and the
+  degree.
+* {forward}`TauCeti.Jack.algebraMap_laplaceBeltrami`: on a symmetric polynomial, in a division ring
+  in which the variables have pairwise distinct images, $`D(\alpha) f` is Stanley's rational
+  expression
+  $`\alpha \sum_i x_i^2 \partial_i^{(2)} f + \sum_{i \ne j} \frac{x_i^2 \partial_i f}{x_i - x_j}`.
+  Its statement and its proof, which clears each denominator with
+  {name}`TauCeti.X_sub_X_mul_demazure`, follow
+  {name (scope := "TauCeti.RingTheory.MvPolynomial.Dunkl")}`TauCeti.algebraMap_dunkl` for the Dunkl
+  operators.
 
 ## References
 
-* R. P. Stanley, *Some combinatorial properties of Jack symmetric functions*, Adv. Math. 77
-  (1989), 76–115, §3, for the operator `D(α)` and its Jack eigenfunctions.
+* R. P. Stanley, _Some combinatorial properties of Jack symmetric functions_, Adv. Math. 77
+  (1989), 76–115, §3, for the operator $`D(\alpha)` and its Jack eigenfunctions.
 -/
 
 public section
@@ -69,18 +77,20 @@ open MvPolynomial Finset
 
 variable {R σ : Type*} [CommRing R] [Fintype σ] [LinearOrder σ] [LocallyFiniteOrderTop σ]
 
-/-- Stanley's Laplace–Beltrami operator `D(α) = α ∑ᵢ xᵢ² ∂ᵢ^(2) + ∑_{i < j} Δᵢⱼ (xᵢ² ∂ᵢ)`,
-where `∂ᵢ^(2)` is the second Hasse derivative in `xᵢ` (so `(1/2) ∂ᵢ²` when `2` is invertible)
-and `Δᵢⱼ` is the polynomial divided difference `f ↦ (f - sᵢⱼ f) / (xᵢ - xⱼ)`. On symmetric
-polynomials it is `(α / 2) ∑ᵢ xᵢ² ∂ᵢ² + ∑_{i ≠ j} xᵢ² / (xᵢ - xⱼ) ∂ᵢ`
-(`TauCeti.Jack.algebraMap_laplaceBeltrami`). -/
+/-- Stanley's Laplace–Beltrami operator
+$`D(\alpha) = \alpha \sum_i x_i^2 \partial_i^{(2)} + \sum_{i < j} \Delta_{ij}(x_i^2 \partial_i)`,
+where $`\partial_i^{(2)}` is the second Hasse derivative in $`x_i` (so $`\frac{1}{2} \partial_i^2`
+when $`2` is invertible) and $`\Delta_{ij}` is the polynomial divided difference
+$`f \mapsto (f - s_{ij} f) / (x_i - x_j)`. On symmetric polynomials it is
+$`\frac{\alpha}{2} \sum_i x_i^2 \partial_i^2 + \sum_{i \ne j} \frac{x_i^2}{x_i - x_j} \partial_i`
+({forward}`TauCeti.Jack.algebraMap_laplaceBeltrami`). -/
 noncomputable def laplaceBeltrami (α : R) : Module.End R (MvPolynomial σ R) :=
   α • ∑ i, LinearMap.mulLeft R (X i ^ 2) ∘ₗ hasseDeriv (Finsupp.single i 2) +
     ∑ i, ∑ j ∈ Ioi i, (if h : i = j then 0 else demazure R h) ∘ₗ
       LinearMap.mulLeft R (X i ^ 2) ∘ₗ (pderiv i).toLinearMap
 
 /-- The value of the Laplace–Beltrami operator: the Hasse part plus the divided differences
-`Δᵢⱼ (xᵢ² ∂ᵢ f)` over the pairs `i < j`. -/
+$`\Delta_{ij}(x_i^2 \partial_i f)` over the pairs $`i < j`. -/
 theorem laplaceBeltrami_apply (α : R) (f : MvPolynomial σ R) :
     laplaceBeltrami α f = α • ∑ i, X i ^ 2 * hasseDeriv (Finsupp.single i 2) f +
       ∑ i, ∑ j ∈ Ioi i, if h : i = j then 0 else demazure R h (X i ^ 2 * pderiv i f) := by
@@ -93,20 +103,20 @@ theorem laplaceBeltrami_apply (α : R) (f : MvPolynomial σ R) :
 theorem laplaceBeltrami_C (α r : R) : laplaceBeltrami α (C r : MvPolynomial σ R) = 0 := by
   simp [laplaceBeltrami_apply, hasseDeriv_C (Finsupp.single_ne_zero.2 two_ne_zero)]
 
-/-- The Laplace–Beltrami operator kills `1`. -/
+/-- The Laplace–Beltrami operator kills $`1`. -/
 @[simp]
 theorem laplaceBeltrami_one (α : R) : laplaceBeltrami α (1 : MvPolynomial σ R) = 0 := by
   simpa using laplaceBeltrami_C (σ := σ) α 1
 
 omit [Fintype σ] [LocallyFiniteOrderTop σ] in
-/-- For a symmetric polynomial `f`, the transposition of `xᵢ` and `xⱼ` carries `xᵢ² ∂ᵢ f` to
-`xⱼ² ∂ⱼ f`. -/
+/-- For a symmetric polynomial {lean}`f`, the transposition of $`x_i` and $`x_j` carries
+$`x_i^2 \partial_i f` to $`x_j^2 \partial_j f`. -/
 private theorem rename_swap_X_sq_mul_pderiv {f : MvPolynomial σ R} (hf : f.IsSymmetric)
     (i j : σ) :
     rename (Equiv.swap i j) (X i ^ 2 * pderiv i f) = X j ^ 2 * pderiv j f := by
   rw [map_mul, map_pow, rename_X, hf.rename_pderiv, Equiv.swap_apply_left]
 
-/-- **Symmetry is preserved**: the Laplace–Beltrami operator sends symmetric polynomials to
+/-- *Symmetry is preserved*: the Laplace–Beltrami operator sends symmetric polynomials to
 symmetric polynomials. -/
 theorem laplaceBeltrami_isSymmetric (α : R) {f : MvPolynomial σ R} (hf : f.IsSymmetric) :
     (laplaceBeltrami α f).IsSymmetric := by
@@ -141,8 +151,8 @@ theorem laplaceBeltrami_isSymmetric (α : R) {f : MvPolynomial σ R} (hf : f.IsS
   simp only [map_sum]
   rw [hpair]
 
-/-- **Degree is preserved**: the Laplace–Beltrami operator sends a homogeneous polynomial of
-degree `n` to a homogeneous polynomial of degree `n`. -/
+/-- *Degree is preserved*: the Laplace–Beltrami operator sends a homogeneous polynomial of
+degree {lean}`n` to a homogeneous polynomial of degree {lean}`n`. -/
 theorem laplaceBeltrami_isHomogeneous (α : R) {f : MvPolynomial σ R} {n : ℕ}
     (hf : f.IsHomogeneous n) : (laplaceBeltrami α f).IsHomogeneous n := by
   obtain _ | m := n
@@ -169,9 +179,11 @@ theorem laplaceBeltrami_isHomogeneous (α : R) {f : MvPolynomial σ R} {n : ℕ}
       rw [Nat.add_sub_cancel, show 2 + m = m + 1 + 1 by omega] at hd
       exact demazure_isHomogeneous h hd
 
-/-- **Stanley's rational form**: in a division ring `K` receiving the polynomials, in which the
-variables have pairwise distinct images, the image of `D(α) f` for a symmetric polynomial `f` is
-`α ∑ᵢ xᵢ² ∂ᵢ^(2) f + ∑_{i ≠ j} xᵢ² ∂ᵢ f / (xᵢ - xⱼ)`, with division in `K`. -/
+/-- *Stanley's rational form*: in a division ring {lean}`K` receiving the polynomials, in which the
+variables have pairwise distinct images, the image of $`D(\alpha) f` for a symmetric polynomial
+{lean}`f` is
+$`\alpha \sum_i x_i^2 \partial_i^{(2)} f + \sum_{i \ne j} \frac{x_i^2 \partial_i f}{x_i - x_j}`,
+with division in {lean}`K`. -/
 theorem algebraMap_laplaceBeltrami {K : Type*} [DivisionRing K] [Algebra (MvPolynomial σ R) K]
     (hX : Function.Injective fun i : σ ↦ algebraMap (MvPolynomial σ R) K (X i)) (α : R)
     {f : MvPolynomial σ R} (hf : f.IsSymmetric) :

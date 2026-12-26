@@ -7,72 +7,81 @@ module
 
 public import TauCeti.Combinatorics.Young.Interlacing
 public import TauCeti.RingTheory.MvPolynomial.Symmetric.Schur.Basic
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # The branching rule for Schur polynomials
 
-A Schur polynomial in `n + 1` variables is a polynomial in its last variable whose terms are
-Schur polynomials in the first `n`, one term for each shape that **interlaces** its own:
+A Schur polynomial in $`n + 1` variables is a polynomial in its last variable whose terms are
+Schur polynomials in the first $`n`, one term for each shape that *interlaces* its own:
 
-`s_μ(x₀, …, x_n) = ∑_{ν ≺ μ} x_n ^ (|μ| - |ν|) · s_ν(x₀, …, x_{n-1})`.
+$`s_{\mu}(x_0, \ldots, x_n) = \sum_{\nu \prec \mu} x_n^{|\mu| - |\nu|} \cdot s_{\nu}(x_0, \ldots, x_{n-1})`.
 
-This is `TauCeti.diagramSchurPoly_eq_sum_interlacingShapes`, an identity of *polynomials* over an
-arbitrary commutative semiring.  The exponent of the last variable is forced: the cells of `μ` not
-in `ν` are exactly the cells carrying the top letter, so a shape `ν` contributes in degree
-`|μ| - |ν|` and in no other — the coefficient of `x_n ^ k` is thus the sum of the `s_ν` over the
-interlacing shapes `ν` of cardinality `|μ| - k`, of which there may be several.  Specializing the
-last variable recovers the identities of values that this grading refines:
-`TauCeti.eval_snoc_diagramSchurPoly` at an arbitrary value, and at `1` the multiplicity-free form
+This is {forward}`TauCeti.diagramSchurPoly_eq_sum_interlacingShapes`, an identity of _polynomials_
+over an arbitrary commutative semiring. The exponent of the last variable is forced: the cells of
+$`\mu` not in $`\nu` are exactly the cells carrying the top letter, so a shape $`\nu` contributes in
+degree $`|\mu| - |\nu|` and in no other — the coefficient of $`x_n^k` is thus the sum of the
+$`s_{\nu}` over the interlacing shapes $`\nu` of cardinality $`|\mu| - k`, of which there may be
+several. Specializing the last variable recovers the identities of values that this grading refines:
+{forward}`TauCeti.eval_snoc_diagramSchurPoly` at an arbitrary value, and at $`1` the
+multiplicity-free form
 
-`s_μ(x₀, …, x_{n-1}, 1) = ∑_{ν ≺ μ} s_ν(x₀, …, x_{n-1})`,
+$`s_{\mu}(x_0, \ldots, x_{n-1}, 1) = \sum_{\nu \prec \mu} s_{\nu}(x_0, \ldots, x_{n-1})`,
 
-both as an identity of polynomials (`TauCeti.aeval_snoc_one_diagramSchurPoly`) and, at a family of
-values, as `TauCeti.eval_diagramSchurPoly_of_apply_last_eq_one`.  At `0` instead every term of
-positive degree dies, leaving the single degree-zero term, the one for `ν = μ`, and one reads off
-the **stability** of Schur polynomials (`TauCeti.aeval_snoc_zero_diagramSchurPoly`): a shape has
-the same Schur polynomial in `n` and in `n + 1` variables, once the extra variable is set to zero
-— both being zero when the shape has more than `n` rows, so that no term at all survives.
+both as an identity of polynomials ({forward}`TauCeti.aeval_snoc_one_diagramSchurPoly`) and, at a
+family of values, as {forward}`TauCeti.eval_diagramSchurPoly_of_apply_last_eq_one`. At $`0` instead
+every term of positive degree dies, leaving the single degree-zero term, the one for $`\nu = \mu`,
+and one reads off the *stability* of Schur polynomials
+({forward}`TauCeti.aeval_snoc_zero_diagramSchurPoly`): a shape has the same Schur polynomial in $`n`
+and in $`n + 1` variables, once the extra variable is set to zero — both being zero when the shape
+has more than $`n` rows, so that no term at all survives.
 
-Over `ℂ`, and for a shape `μ` of at most `n + 1` rows — so that `μ` is the highest weight of a
-polynomial irreducible of `GLₙ₊₁` and `s_μ` its character — the specialization at `1` reads as the
-multiplicity-free branching rule for the restriction `GLₙ₊₁ ↓ GLₙ`: that irreducible restricts to
-the direct sum, each with multiplicity one, of the irreducibles whose highest weights interlace
-`μ`.  That reading is not proved here, and it does not transfer to positive characteristic: there
-the identity of characters no longer forces a direct-sum decomposition, because the representations
-of `GLₙ₊₁` are not semisimple in general.  The graded identity is the sharper statement the
-Gelfand-Tsetlin theory iterates, since it records not only which shapes occur but the weight of
-each occurrence.
+Over $`\mathbb{C}`, and for a shape $`\mu` of at most $`n + 1` rows — so that $`\mu` is the highest
+weight of a polynomial irreducible of $`\operatorname{GL}_{n+1}` and $`s_{\mu}` its character — the
+specialization at $`1` reads as the multiplicity-free branching rule for the restriction
+$`\operatorname{GL}_{n+1} \downarrow \operatorname{GL}_n`: that irreducible restricts to the direct
+sum, each with multiplicity one, of the irreducibles whose highest weights interlace $`\mu`. That
+reading is not proved here, and it does not transfer to positive characteristic: there the identity
+of characters no longer forces a direct-sum decomposition, because the representations of
+$`\operatorname{GL}_{n+1}` are not semisimple in general. The graded identity is the sharper
+statement the Gelfand-Tsetlin theory iterates, since it records not only which shapes occur but the
+weight of each occurrence.
 
-Nothing analytic happens here.  `TauCeti.diagramSchurPoly` is by construction the generating
+Nothing analytic happens here. {name}`TauCeti.diagramSchurPoly` is by construction the generating
 function of the bounded semistandard tableaux of its shape, so the identity is the sum-over-a-
-partition form of the bijection `TauCeti.BoundedSSYT.fiberEquiv` of
-`TauCeti.Combinatorics.Young.Interlacing`: a tableau in the `n + 1` letters `{0, …, n}` is a
-tableau in the `n` letters `{0, …, n - 1}` on an interlacing sub-shape, together with the cells
-carrying the top letter `n`.  Those cells are what the last variable counts.
+partition form of the bijection {name}`TauCeti.BoundedSSYT.fiberEquiv` of
+{module}`TauCeti.Combinatorics.Young.Interlacing`: a tableau in the $`n + 1` letters
+$`\{0, \ldots, n\}` is a tableau in the $`n` letters $`\{0, \ldots, n - 1\}` on an interlacing
+sub-shape, together with the cells carrying the top letter $`n`. Those cells are what the last
+variable counts.
 
 ## Main results
 
-* `TauCeti.BoundedSSYT.weight_restrict`: the weight form of `TauCeti.BoundedSSYT.content_restrict`,
-  that erasing the top letter of a tableau does not change how often any of the remaining letters
-  occurs, and `TauCeti.BoundedSSYT.card_add_weight_last`: the erased letter accounts for exactly
-  the cells the sub-shape drops.
-* `TauCeti.BoundedSSYT.weight_eq_mapDomain_add_single`: the resulting splitting of the weight of a
-  tableau into the weight of its restriction and the multiplicity of the top letter.
-* `TauCeti.BoundedSSYT.card_weight_eq_sum_interlacingShapes`: the counting form of that splitting,
-  the branching rule for the number of tableaux of a given weight.
-* `TauCeti.diagramSchurPoly_eq_sum_interlacingShapes`: **the branching rule**, as an identity of
-  polynomials graded by the last variable.
-* `TauCeti.aeval_snoc_diagramSchurPoly`: the substitution of an arbitrary value for the last
-  variable, in an arbitrary algebra, from which `TauCeti.eval_snoc_diagramSchurPoly`,
-  `TauCeti.aeval_snoc_one_diagramSchurPoly`, `TauCeti.eval_snoc_one_diagramSchurPoly` and
-  `TauCeti.eval_diagramSchurPoly_of_apply_last_eq_one` — the specializations at an arbitrary
-  value and at `1` — are read off.
-* `TauCeti.aeval_snoc_zero_diagramSchurPoly`: **stability**, the specialization at `0`.
+* {forward}`TauCeti.BoundedSSYT.weight_restrict`: the weight form of
+  {name}`TauCeti.BoundedSSYT.content_restrict`, that erasing the top letter of a tableau does not
+  change how often any of the remaining letters occurs, and
+  {forward}`TauCeti.BoundedSSYT.card_add_weight_last`: the erased letter accounts for exactly the
+  cells the sub-shape drops.
+* {forward}`TauCeti.BoundedSSYT.weight_eq_mapDomain_add_single`: the resulting splitting of the
+  weight of a tableau into the weight of its restriction and the multiplicity of the top letter.
+* {forward}`TauCeti.BoundedSSYT.card_weight_eq_sum_interlacingShapes`: the counting form of that
+  splitting, the branching rule for the number of tableaux of a given weight.
+* {forward}`TauCeti.diagramSchurPoly_eq_sum_interlacingShapes`: *the branching rule*, as an identity
+  of polynomials graded by the last variable.
+* {forward}`TauCeti.aeval_snoc_diagramSchurPoly`: the substitution of an arbitrary value for the
+  last variable, in an arbitrary algebra, from which {forward}`TauCeti.eval_snoc_diagramSchurPoly`,
+  {forward}`TauCeti.aeval_snoc_one_diagramSchurPoly`,
+  {forward}`TauCeti.eval_snoc_one_diagramSchurPoly` and
+  {forward}`TauCeti.eval_diagramSchurPoly_of_apply_last_eq_one` — the specializations at an
+  arbitrary value and at $`1` — are read off.
+* {forward}`TauCeti.aeval_snoc_zero_diagramSchurPoly`: *stability*, the specialization at $`0`.
 
 ## References
 
-* [W. Fulton, *Young Tableaux*][fulton1997], Section 2.2.
-* [I. G. Macdonald, *Symmetric Functions and Hall Polynomials*][macdonald1995], Chapter I,
+* {cite "fulton1997"}[W. Fulton, _Young Tableaux_], Section 2.2.
+* {cite "macdonald1995"}[I. G. Macdonald, _Symmetric Functions and Hall Polynomials_], Chapter I,
   Section 5, Example 3.
 -/
 
@@ -88,21 +97,21 @@ namespace BoundedSSYT
 
 variable {n : ℕ} {μ ν : _root_.YoungDiagram}
 
-/-- **Erasing the top letter changes no other multiplicity**, read on weights: the combinatorial
-statement is `TauCeti.BoundedSSYT.content_restrict`, and the weight of a bounded tableau is its
-content restricted to the alphabet.
+/-- *Erasing the top letter changes no other multiplicity*, read on weights: the combinatorial
+statement is {name}`TauCeti.BoundedSSYT.content_restrict`, and the weight of a bounded tableau is
+its content restricted to the alphabet.
 
-Not a `simp` lemma: `simp` already reduces the left-hand side by unfolding `weight` and applying
-the `simp` lemma `TauCeti.BoundedSSYT.content_restrict` it transports, so tagging it would only
-duplicate that route. -/
+Not a {tactic}`simp` lemma: {tactic}`simp` already reduces the left-hand side by unfolding
+{name}`weight` and applying the {tactic}`simp` lemma {name}`TauCeti.BoundedSSYT.content_restrict` it
+transports, so tagging it would only duplicate that route. -/
 theorem weight_restrict (T : BoundedSSYT (n + 1) μ) (hν : restrictShape T = ν) (i : Fin n) :
     weight (restrict T ν hν) i = weight T i.castSucc := by
   rw [weight_apply, weight_apply, Fin.val_castSucc, content_restrict T hν i.isLt]
 
-/-- **The top letter fills exactly the cells the sub-shape drops.**  Every cell of `μ` carries a
-letter, and the letters below the top one occupy precisely the cells of the sub-shape `ν`, so the
-multiplicity of the top letter makes up the difference `|μ| - |ν|`.  Stated as an addition, which
-is the form the exponent bookkeeping of the branching rule needs. -/
+/-- *The top letter fills exactly the cells the sub-shape drops.* Every cell of {lean}`μ` carries a
+letter, and the letters below the top one occupy precisely the cells of the sub-shape $`\nu`, so the
+multiplicity of the top letter makes up the difference $`|\mu| - |\nu|`. Stated as an addition,
+which is the form the exponent bookkeeping of the branching rule needs. -/
 theorem card_add_weight_last (T : BoundedSSYT (n + 1) μ) :
     (restrictShape T).card + weight T (Fin.last n) = μ.card := by
   have hsum : ∑ i, weight T i = μ.card := sum_weight T
@@ -111,9 +120,9 @@ theorem card_add_weight_last (T : BoundedSSYT (n + 1) μ) :
   exact congrArg (· + weight T (Fin.last n))
     (Finset.sum_congr rfl fun i _ => weight_restrict T rfl i)
 
-/-- **The weight of a tableau splits along the top letter**: it is the weight of the restriction,
-transported into the first `n` letters, together with the multiplicity of the top letter.  This is
-the exponent-vector form of the branching bijection, and is what turns the sum over tableaux
+/-- *The weight of a tableau splits along the top letter*: it is the weight of the restriction,
+transported into the first {lean}`n` letters, together with the multiplicity of the top letter. This
+is the exponent-vector form of the branching bijection, and is what turns the sum over tableaux
 defining a Schur polynomial into a sum of monomials in the last variable. -/
 theorem weight_eq_mapDomain_add_single (T : BoundedSSYT (n + 1) μ) (hν : restrictShape T = ν) :
     weight T = Finsupp.mapDomain Fin.castSucc (weight (restrict T ν hν))
@@ -130,11 +139,12 @@ theorem weight_eq_mapDomain_add_single (T : BoundedSSYT (n + 1) μ) (hν : restr
     rw [add_apply, Finsupp.mapDomain_apply_of_injective (Fin.castSucc_injective n),
       Finsupp.single_eq_of_ne hne, add_zero, weight_restrict T hν j]
 
-/-- **The weight-refined branching rule for tableaux.**  The tableaux of shape `μ` in the letters
-`{0, …, n}` with weight `c` are counted by the tableaux of weight `c` restricted to the letters
-`{0, …, n - 1}`, on the shapes `ν` interlacing `μ` with at most `n` rows whose size `|ν|` falls
-short of `|μ|` by the multiplicity `c n` of the top letter.  Summing over all weights recovers the
-unrefined count `TauCeti.BoundedSSYT.card_eq_sum_interlacingShapes`. -/
+/-- *The weight-refined branching rule for tableaux.* The tableaux of shape {lean}`μ` in the letters
+$`\{0, \ldots, n\}` with weight {lean}`c` are counted by the tableaux of weight {lean}`c` restricted
+to the letters $`\{0, \ldots, n - 1\}`, on the shapes $`\nu` interlacing {lean}`μ` with at most
+{lean}`n` rows whose size $`|\nu|` falls short of $`|\mu|` by the multiplicity
+{lean}`c (Fin.last n)` of the top letter. Summing over all weights recovers the unrefined count
+{name}`TauCeti.BoundedSSYT.card_eq_sum_interlacingShapes`. -/
 theorem card_weight_eq_sum_interlacingShapes (μ : YoungDiagram) (c : Fin (n + 1) → ℕ) :
     Nat.card {T : BoundedSSYT (n + 1) μ // ⇑(weight T) = c} =
       ∑ ν ∈ YoungDiagram.interlacingShapes n μ with ν.card + c (Fin.last n) = μ.card,
@@ -167,14 +177,15 @@ theorem card_weight_eq_sum_interlacingShapes (μ : YoungDiagram) (c : Fin (n + 1
 
 end BoundedSSYT
 
-/-- **The branching rule for Schur polynomials**, as an identity of polynomials over an arbitrary
-commutative semiring: `s_μ` in `n + 1` variables is the sum, over the shapes `ν` interlacing `μ`
-with at most `n` rows, of `s_ν` in the first `n` variables times the last variable raised to
-`|μ| - |ν|`.
+/-- *The branching rule for Schur polynomials*, as an identity of polynomials over an arbitrary
+commutative semiring: $`s_{\mu}` in $`n + 1` variables is the sum, over the shapes $`\nu`
+interlacing {lean}`μ` with at most {lean}`n` rows, of $`s_{\nu}` in the first {lean}`n` variables
+times the last variable raised to $`|\mu| - |\nu|`.
 
-Each interlacing shape occurs exactly once, in exactly one degree in the last variable.  Over `ℂ`,
-and for a shape `μ` of at most `n + 1` rows, setting the last variable to `1` is the character form
-of the multiplicity-free `GLₙ₊₁ ↓ GLₙ` branching rule. -/
+Each interlacing shape occurs exactly once, in exactly one degree in the last variable. Over
+$`\mathbb{C}`, and for a shape {lean}`μ` of at most $`n + 1` rows, setting the last variable to $`1`
+is the character form of the multiplicity-free
+$`\operatorname{GL}_{n+1} \downarrow \operatorname{GL}_n` branching rule. -/
 theorem diagramSchurPoly_eq_sum_interlacingShapes (n : ℕ) (μ : _root_.YoungDiagram) :
     diagramSchurPoly (n + 1) R μ
       = ∑ ν ∈ YoungDiagram.interlacingShapes n μ,
@@ -201,10 +212,11 @@ theorem diagramSchurPoly_eq_sum_interlacingShapes (n : ℕ) (μ : _root_.YoungDi
   exact Finset.sum_congr rfl fun ν _ => by
     rw [← Finset.mul_sum, ← map_sum, diagramSchurPoly_eq_sum]
 
-/-- **The branching rule, with the last variable substituted.**  Substituting a family of values in
-an `R`-algebra for the first `n` variables of `s_μ` and `t` for the last gives the sum of
-`t ^ (|μ| - |ν|) · s_ν` over the shapes `ν` interlacing `μ`.  The specializations below are the
-cases of an evaluation in `R` itself, and of the variables themselves for the first `n`. -/
+/-- *The branching rule, with the last variable substituted.* Substituting a family of values in an
+{lean}`R`-algebra for the first {lean}`n` variables of $`s_{\mu}` and {lean}`t` for the last gives
+the sum of $`t^{|\mu| - |\nu|} \cdot s_{\nu}` over the shapes $`\nu` interlacing {lean}`μ`. The
+specializations below are the cases of an evaluation in {lean}`R` itself, and of the variables
+themselves for the first {lean}`n`. -/
 theorem aeval_snoc_diagramSchurPoly {A : Type*} [CommSemiring A] [Algebra R A] (n : ℕ)
     (μ : _root_.YoungDiagram) (x : Fin n → A) (t : A) :
     aeval (Fin.snoc x t) (diagramSchurPoly (n + 1) R μ)
@@ -214,32 +226,35 @@ theorem aeval_snoc_diagramSchurPoly {A : Type*} [CommSemiring A] [Algebra R A] (
   refine Finset.sum_congr rfl fun ν _ => ?_
   rw [map_mul, map_pow, aeval_X, Fin.snoc_last, aeval_rename, Fin.snoc_comp_castSucc]
 
-/-- **The branching rule, evaluated at an arbitrary last value.**  Substituting `t` for the last
-variable of `s_μ` gives the sum of `t ^ (|μ| - |ν|) · s_ν` over the shapes `ν` interlacing `μ`. -/
+/-- *The branching rule, evaluated at an arbitrary last value.* Substituting {lean}`t` for the last
+variable of $`s_{\mu}` gives the sum of $`t^{|\mu| - |\nu|} \cdot s_{\nu}` over the shapes $`\nu`
+interlacing {lean}`μ`. -/
 theorem eval_snoc_diagramSchurPoly (n : ℕ) (μ : _root_.YoungDiagram) (x : Fin n → R) (t : R) :
     eval (Fin.snoc x t) (diagramSchurPoly (n + 1) R μ)
       = ∑ ν ∈ YoungDiagram.interlacingShapes n μ,
           t ^ (μ.card - ν.card) * eval x (diagramSchurPoly n R ν) := by
   simpa only [aeval_eq_eval] using aeval_snoc_diagramSchurPoly (R := R) n μ x t
 
-/-- **The branching rule with the last variable set to `1`, as an identity of polynomials.**  This
-is stronger than the identity of values `TauCeti.eval_diagramSchurPoly_of_apply_last_eq_one` below:
-over a general commutative semiring an identity holding at every family of values need not hold
-between the polynomials themselves. -/
+/-- *The branching rule with the last variable set to $`1`, as an identity of polynomials.* This is
+stronger than the identity of values {forward}`TauCeti.eval_diagramSchurPoly_of_apply_last_eq_one`
+below: over a general commutative semiring an identity holding at every family of values need not
+hold between the polynomials themselves. -/
 theorem aeval_snoc_one_diagramSchurPoly (n : ℕ) (μ : _root_.YoungDiagram) :
     aeval (Fin.snoc (X : Fin n → MvPolynomial (Fin n) R) 1) (diagramSchurPoly (n + 1) R μ)
       = ∑ ν ∈ YoungDiagram.interlacingShapes n μ, diagramSchurPoly n R ν := by
   rw [aeval_snoc_diagramSchurPoly]
   exact Finset.sum_congr rfl fun ν _ => by rw [one_pow, one_mul, aeval_X_left_apply]
 
-/-- **Stability of Schur polynomials.**  A shape has the same Schur polynomial in `n` and in
-`n + 1` variables, once the extra variable is set to `0`: only the shape itself survives the
-specialization, every other interlacing shape being smaller and so carrying a positive power of
-the vanishing variable.  A shape of more than `n` rows interlaces no shape of at most `n` rows
-that is as large, so there both sides vanish.
+/-- *Stability of Schur polynomials.* A shape has the same Schur polynomial in {lean}`n` and in
+$`n + 1` variables, once the extra variable is set to $`0`: only the shape itself survives the
+specialization, every other interlacing shape being smaller and so carrying a positive power of the
+vanishing variable. A shape of more than {lean}`n` rows interlaces no shape of at most {lean}`n`
+rows that is as large, so there both sides vanish.
 
-Not a `simp` lemma: substituting polynomials for the variables, `simp` rewrites `aeval` to
-`bind₁` by `MvPolynomial.aeval_eq_bind₁`, so this left-hand side is not in `simp`-normal form. -/
+Not a {tactic}`simp` lemma: substituting polynomials for the variables, {tactic}`simp` rewrites
+{name}`aeval` to {name (scope := "Mathlib.Algebra.MvPolynomial.Monad")}`MvPolynomial.bind₁` by
+{name (scope := "Mathlib.Algebra.MvPolynomial.Monad")}`MvPolynomial.aeval_eq_bind₁`, so this
+left-hand side is not in {tactic}`simp`-normal form. -/
 theorem aeval_snoc_zero_diagramSchurPoly (n : ℕ) (μ : _root_.YoungDiagram) :
     aeval (Fin.snoc (X : Fin n → MvPolynomial (Fin n) R) 0) (diagramSchurPoly (n + 1) R μ)
       = diagramSchurPoly n R μ := by
@@ -265,7 +280,7 @@ theorem aeval_snoc_zero_diagramSchurPoly (n : ℕ) (μ : _root_.YoungDiagram) :
     have := (YoungDiagram.mem_interlacingShapes.mp hν).2
     omega
 
-/-- **The branching rule for Schur polynomials**, evaluated at a family of values with a `1`
+/-- *The branching rule for Schur polynomials*, evaluated at a family of values with a $`1`
 appended. -/
 theorem eval_snoc_one_diagramSchurPoly (n : ℕ) (μ : _root_.YoungDiagram) (x : Fin n → R) :
     eval (Fin.snoc x 1) (diagramSchurPoly (n + 1) R μ)
@@ -273,9 +288,10 @@ theorem eval_snoc_one_diagramSchurPoly (n : ℕ) (μ : _root_.YoungDiagram) (x :
   rw [eval_snoc_diagramSchurPoly]
   exact Finset.sum_congr rfl fun ν _ => by rw [one_pow, one_mul]
 
-/-- **The branching rule for Schur polynomials**, at any evaluation sending the last variable
-to `1`: the value of `s_μ` in `n + 1` variables is the sum of the values of the `s_ν` in the first
-`n`, over the shapes `ν` interlacing `μ` with at most `n` rows, each occurring once. -/
+/-- *The branching rule for Schur polynomials*, at any evaluation sending the last variable to $`1`:
+the value of $`s_{\mu}` in $`n + 1` variables is the sum of the values of the $`s_{\nu}` in the
+first {lean}`n`, over the shapes $`\nu` interlacing {lean}`μ` with at most {lean}`n` rows, each
+occurring once. -/
 theorem eval_diagramSchurPoly_of_apply_last_eq_one (n : ℕ) (μ : _root_.YoungDiagram)
     (x : Fin (n + 1) → R) (hx : x (Fin.last n) = 1) :
     eval x (diagramSchurPoly (n + 1) R μ)

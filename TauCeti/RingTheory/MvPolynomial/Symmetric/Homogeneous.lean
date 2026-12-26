@@ -11,42 +11,48 @@ public import Mathlib.RingTheory.MvPolynomial.Symmetric.Defs
 import TauCeti.RingTheory.MvPolynomial.Homogeneous.Expand
 import TauCeti.RingTheory.MvPolynomial.Symmetric.Defs
 public import TauCeti.RingTheory.MvPolynomial.WeightedHomogeneous
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # The symmetric homogeneous polynomials of a fixed degree
 
-The symmetric polynomials of `Mathlib.RingTheory.MvPolynomial.Symmetric.Defs` are graded by total
-degree, each graded piece being the intersection of `MvPolynomial.symmetricSubalgebra` with the
-homogeneous polynomials `MvPolynomial.homogeneousSubmodule` of that degree.  This file names that
-intersection, `TauCeti.symmetricHomogeneousSubmodule`; it is the module the classical families of
-symmetric polynomials are bases of, one degree at a time: the monomial symmetric polynomials over
-any commutative semiring, and the Schur polynomials over a commutative ring.
+The symmetric polynomials of {module}`Mathlib.RingTheory.MvPolynomial.Symmetric.Defs` are graded by
+total degree, each graded piece being the intersection of {name}`MvPolynomial.symmetricSubalgebra`
+with the homogeneous polynomials {name}`MvPolynomial.homogeneousSubmodule` of that degree. This file
+names that intersection, {forward}`TauCeti.symmetricHomogeneousSubmodule`; it is the module the
+classical families of symmetric polynomials are bases of, one degree at a time: the monomial
+symmetric polynomials over any commutative semiring, and the Schur polynomials over a commutative
+ring.
 
 ## Main definitions
 
-* `TauCeti.symmetricHomogeneousSubmodule σ R n`: the polynomials in `σ` over `R` that are both
-  symmetric and homogeneous of degree `n`.
+* {forward}`TauCeti.symmetricHomogeneousSubmodule` $`\sigma` $`R` $`n`: the polynomials in
+  $`\sigma` over $`R` that are both symmetric and homogeneous of degree $`n`.
 
 ## Main results
 
-* `Multiset.prod_map_mem_symmetricHomogeneousSubmodule`: a multiset product of symmetric
+* {forward}`Multiset.prod_map_mem_symmetricHomogeneousSubmodule`: a multiset product of symmetric
   homogeneous factors is symmetric and homogeneous of degree the sum of their degrees.
 
-* `MvPolynomial.isHomogeneous_esymm`: the elementary symmetric polynomial `eₖ` is homogeneous of
-  degree `k`.
-* `MvPolynomial.isHomogeneous_hsymm`: the complete homogeneous symmetric polynomial `hₖ` is
-  homogeneous of degree `k`.
-* `TauCeti.esymmPart_mem_symmetricHomogeneousSubmodule`: the product `e_μ` of the elementary
-  symmetric polynomials of the parts of a partition `μ` of `n` is symmetric of degree `n`.
-* `MvPolynomial.IsHomogeneous.multiset_prod`, `MvPolynomial.IsHomogeneous.multiset_esymm`: the
-  product and the `n`th elementary symmetric function of a multiset of polynomials homogeneous of
-  degree `k` are homogeneous of degrees `card * k` and `n * k`.
-* `MvPolynomial.totalDegree_esymm_map_X_le`: the elementary symmetric polynomial of degree `r` of
-  the variables of `s` has total degree at most `r`.
-* `TauCeti.expand_mem_symmetricHomogeneousSubmodule`: the substitution `x_i ↦ x_iⁿ` of
-  `MvPolynomial.expand n` sends a symmetric polynomial homogeneous of degree `k` to a symmetric
-  polynomial homogeneous of degree `n * k`.
-* `MvPolynomial.IsSymmetric.weightedHomogeneousComponent`: when every variable has the same
+* {forward}`MvPolynomial.isHomogeneous_esymm`: the elementary symmetric polynomial $`e_k` is
+  homogeneous of degree $`k`.
+* {forward}`MvPolynomial.isHomogeneous_hsymm`: the complete homogeneous symmetric polynomial $`h_k`
+  is homogeneous of degree $`k`.
+* {forward}`TauCeti.esymmPart_mem_symmetricHomogeneousSubmodule`: the product $`e_{\mu}` of the
+  elementary symmetric polynomials of the parts of a partition $`\mu` of $`n` is symmetric of degree
+  $`n`.
+* {forward}`MvPolynomial.IsHomogeneous.multiset_prod`,
+  {forward}`MvPolynomial.IsHomogeneous.multiset_esymm`: the product and the $`n`th elementary
+  symmetric function of a multiset of polynomials homogeneous of degree $`k` are homogeneous of
+  degrees $`\operatorname{card} \cdot k` and $`n \cdot k`.
+* {forward}`MvPolynomial.totalDegree_esymm_map_X_le`: the elementary symmetric polynomial of degree
+  $`r` of the variables of $`s` has total degree at most $`r`.
+* {forward}`TauCeti.expand_mem_symmetricHomogeneousSubmodule`: the substitution $`x_i \mapsto x_i^n`
+  of {name}`MvPolynomial.expand` $`n` sends a symmetric polynomial homogeneous of degree $`k` to a
+  symmetric polynomial homogeneous of degree $`n \cdot k`.
+* {forward}`MvPolynomial.IsSymmetric.weightedHomogeneousComponent`: when every variable has the same
   weight, the weighted homogeneous components of a symmetric polynomial are symmetric.
 -/
 
@@ -58,24 +64,24 @@ open MvPolynomial
 
 variable (σ : Type*) (R : Type*) [CommSemiring R] (n : ℕ)
 
-/-- **The symmetric polynomials of degree `n`**: those polynomials in the alphabet `σ` over `R`
-that are both symmetric and homogeneous of degree `n`.  The monomial symmetric polynomials of the
-partitions of `n` are a basis of this module over any commutative semiring; the Schur polynomials
-of those partitions are a basis of it over a commutative ring. -/
+/-- *The symmetric polynomials of degree {lean}`n`*: those polynomials in the alphabet {lean}`σ`
+over {lean}`R` that are both symmetric and homogeneous of degree {lean}`n`. The monomial symmetric
+polynomials of the partitions of {lean}`n` are a basis of this module over any commutative semiring;
+the Schur polynomials of those partitions are a basis of it over a commutative ring. -/
 noncomputable def symmetricHomogeneousSubmodule : Submodule R (MvPolynomial σ R) :=
   (symmetricSubalgebra σ R).toSubmodule ⊓ homogeneousSubmodule σ R n
 
 variable {σ R n}
 
-/-- Membership in `TauCeti.symmetricHomogeneousSubmodule` is the conjunction of the two
+/-- Membership in {name}`TauCeti.symmetricHomogeneousSubmodule` is the conjunction of the two
 conditions defining it. -/
 @[simp]
 theorem mem_symmetricHomogeneousSubmodule {p : MvPolynomial σ R} :
     p ∈ symmetricHomogeneousSubmodule σ R n ↔ p.IsSymmetric ∧ p.IsHomogeneous n :=
   Iff.rfl
 
-/-- A multiset product of symmetric polynomials, the factor indexed by `i` homogeneous of degree
-`d i`, is symmetric and homogeneous of degree the sum of the degrees. -/
+/-- A multiset product of symmetric polynomials, the factor indexed by $`i` homogeneous of degree
+$`d(i)`, is symmetric and homogeneous of degree the sum of the degrees. -/
 theorem _root_.Multiset.prod_map_mem_symmetricHomogeneousSubmodule {ι : Type*} (s : Multiset ι)
     (d : ι → ℕ) (f : ι → MvPolynomial σ R)
     (hf : ∀ i ∈ s, f i ∈ symmetricHomogeneousSubmodule σ R (d i)) :
@@ -95,7 +101,7 @@ namespace MvPolynomial
 
 variable {σ R : Type*} [CommSemiring R]
 
-/-- The elementary symmetric polynomial `eₖ` is homogeneous of degree `k`. -/
+/-- The elementary symmetric polynomial $`e_k` is homogeneous of degree {lean}`k`. -/
 theorem isHomogeneous_esymm [Fintype σ] (k : ℕ) : (esymm σ R k).IsHomogeneous k := by
   rw [esymm_eq_sum_subtype]
   refine IsHomogeneous.sum _ _ _ fun t _ => ?_
@@ -103,7 +109,7 @@ theorem isHomogeneous_esymm [Fintype σ] (k : ℕ) : (esymm σ R k).IsHomogeneou
     fun i _ => isHomogeneous_X R i
   rwa [Finset.sum_const, smul_eq_mul, mul_one, t.property] at h
 
-/-- The complete homogeneous symmetric polynomial `hₖ` is homogeneous of degree `k`. -/
+/-- The complete homogeneous symmetric polynomial $`h_k` is homogeneous of degree {lean}`k`. -/
 theorem isHomogeneous_hsymm [Fintype σ] [DecidableEq σ] (k : ℕ) :
     (hsymm σ R k).IsHomogeneous k := by
   have h (t : Multiset σ) : ((t.map X).prod : MvPolynomial σ R).IsHomogeneous t.card := by
@@ -112,8 +118,8 @@ theorem isHomogeneous_hsymm [Fintype σ] [DecidableEq σ] (k : ℕ) :
     | cons a t ih => simpa [add_comm] using (isHomogeneous_X R a).mul ih
   exact IsHomogeneous.sum _ _ _ fun s _ => by simpa [s.property] using h s.val
 
-/-- A product of a multiset of polynomials homogeneous of degree `k` is homogeneous of degree
-`card u * k`. -/
+/-- A product of a multiset of polynomials homogeneous of degree {lean}`k` is homogeneous of degree
+$`\operatorname{card} u \cdot k`. -/
 theorem IsHomogeneous.multiset_prod {k : ℕ} (u : Multiset (MvPolynomial σ R))
     (hu : ∀ x ∈ u, x.IsHomogeneous k) : u.prod.IsHomogeneous (Multiset.card u * k) := by
   induction u using Multiset.induction_on with
@@ -123,8 +129,8 @@ theorem IsHomogeneous.multiset_prod {k : ℕ} (u : Multiset (MvPolynomial σ R))
     exact (hu a (Multiset.mem_cons_self a u)).mul
       (ih fun x hx => hu x (Multiset.mem_cons_of_mem hx))
 
-/-- The `n`th elementary symmetric function of a multiset of polynomials homogeneous of degree `k`
-is homogeneous of degree `n * k`. -/
+/-- The {lean}`n`th elementary symmetric function of a multiset of polynomials homogeneous of degree
+{lean}`k` is homogeneous of degree $`n \cdot k`. -/
 theorem IsHomogeneous.multiset_esymm {k : ℕ} (u : Multiset (MvPolynomial σ R))
     (hu : ∀ x ∈ u, x.IsHomogeneous k) (n : ℕ) : (u.esymm n).IsHomogeneous (n * k) := by
   rw [← mem_homogeneousSubmodule]
@@ -134,8 +140,8 @@ theorem IsHomogeneous.multiset_esymm {k : ℕ} (u : Multiset (MvPolynomial σ R)
   rw [mem_homogeneousSubmodule, ← hcard]
   exact IsHomogeneous.multiset_prod v fun x hx => hu x (Multiset.mem_of_le hvu hx)
 
-/-- The elementary symmetric polynomial of degree `r` in the variables of a finite set `s` has
-total degree at most `r`. -/
+/-- The elementary symmetric polynomial of degree {lean}`r` in the variables of a finite set
+{lean}`s` has total degree at most {lean}`r`. -/
 theorem totalDegree_esymm_map_X_le (s : Finset σ) (r : ℕ) :
     ((s.val.map X).esymm r : MvPolynomial σ R).totalDegree ≤ r := by
   have h := IsHomogeneous.multiset_esymm (s.val.map X) (fun x hx ↦ by
@@ -143,7 +149,7 @@ theorem totalDegree_esymm_map_X_le (s : Finset σ) (r : ℕ) :
     exact isHomogeneous_X R i) r
   simpa only [mul_one] using h.totalDegree_le
 
-/-- When every variable has the same weight `c`, each weighted homogeneous component of a
+/-- When every variable has the same weight {lean}`c`, each weighted homogeneous component of a
 symmetric polynomial is symmetric: permuting the variables preserves weights, so it commutes with
 taking components. -/
 theorem IsSymmetric.weightedHomogeneousComponent {M : Type*} [AddCommMonoid M]
@@ -158,16 +164,18 @@ end MvPolynomial
 
 namespace TauCeti
 
-/-- The substitution `x_i ↦ x_iⁿ` of `MvPolynomial.expand n` sends a symmetric polynomial
-homogeneous of degree `k` to a symmetric polynomial homogeneous of degree `n * k`. -/
+/-- The substitution $`x_i \mapsto x_i^n` of {name}`MvPolynomial.expand` $`n` sends a symmetric
+polynomial homogeneous of degree {lean}`k` to a symmetric polynomial homogeneous of degree
+$`n \cdot k`. -/
 theorem expand_mem_symmetricHomogeneousSubmodule {σ R : Type*} [CommSemiring R] (n : ℕ) {k : ℕ}
     {p : MvPolynomial σ R} (hp : p ∈ symmetricHomogeneousSubmodule σ R k) :
     MvPolynomial.expand n p ∈ symmetricHomogeneousSubmodule σ R (n * k) := by
   obtain ⟨hs, hh⟩ := mem_symmetricHomogeneousSubmodule.mp hp
   exact mem_symmetricHomogeneousSubmodule.mpr ⟨hs.expand n, hh.expand n⟩
 
-/-- **A product of elementary symmetric polynomials is symmetric and homogeneous**: for a
-partition `μ` of `n`, `e_μ = ∏ᵢ e_{μᵢ}` lies in `TauCeti.symmetricHomogeneousSubmodule σ R n`. -/
+/-- *A product of elementary symmetric polynomials is symmetric and homogeneous*: for a partition
+{lean}`μ` of {lean}`n`, $`e_{\mu} = \prod_i e_{\mu_i}` lies in
+{lean}`TauCeti.symmetricHomogeneousSubmodule σ R n`. -/
 theorem esymmPart_mem_symmetricHomogeneousSubmodule {σ R : Type*} [Fintype σ] [CommSemiring R]
     {n : ℕ} (μ : n.Partition) :
     MvPolynomial.esymmPart σ R μ ∈ symmetricHomogeneousSubmodule σ R n := by

@@ -10,28 +10,32 @@ public import Mathlib.RingTheory.Polynomial.IsIntegral
 public import Mathlib.RingTheory.Polynomial.UniqueFactorization
 public import TauCeti.RingTheory.Localization.LocalizationLocalization
 import TauCeti.RingTheory.Localization.Normal
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Polynomial rings over an integrally closed domain are integrally closed
 
-If `R` is an integrally closed domain, then so is the polynomial ring `MvPolynomial σ R` in any
-set of variables (Stacks, Lemma 10.37.8 (030A), for one variable). Mathlib provides the
-one-variable instance for `R[X]`; this file gives the multivariable one, by the same argument.
-Over the fraction field `K` of `R`, the ring `MvPolynomial σ K` is a unique factorization domain,
-hence integrally closed, and an element of `MvPolynomial σ K` integral over `MvPolynomial σ R`
-has coefficients integral over `R` (Mathlib's `MvPolynomial.isIntegral_iff_isIntegral_coeff`),
-hence in `R`.
+If $`R` is an integrally closed domain, then so is the polynomial ring
+$`\operatorname{MvPolynomial}(\sigma, R)` in any set of variables (Stacks, Lemma 10.37.8 (030A), for
+one variable). Mathlib provides the one-variable instance for $`R[X]`; this file gives the
+multivariable one, by the same argument. Over the fraction field $`K` of $`R`, the ring
+$`\operatorname{MvPolynomial}(\sigma, K)` is a unique factorization domain, hence integrally closed,
+and an element of $`\operatorname{MvPolynomial}(\sigma, K)` integral over
+$`\operatorname{MvPolynomial}(\sigma, R)` has coefficients integral over $`R` (Mathlib's
+{name}`MvPolynomial.isIntegral_iff_isIntegral_coeff`), hence in $`R`.
 
-The same holds for normal rings, those whose localizations at primes are integrally closed
-domains (Stacks, Definition 10.37.11 (00GV)): the local ring of `MvPolynomial σ R` at a prime `Q`
-over `q` is a localization of `MvPolynomial σ R_q`.
+The same holds for normal rings, those whose localizations at primes are integrally closed domains
+(Stacks, Definition 10.37.11 (00GV)): the local ring of $`\operatorname{MvPolynomial}(\sigma, R)` at
+a prime $`Q` over $`q` is a localization of $`\operatorname{MvPolynomial}(\sigma, R_q)`.
 
 ## Main results
 
-* `TauCeti.MvPolynomial.isIntegrallyClosed`: `MvPolynomial σ R` is integrally closed when `R` is an
-  integrally closed domain.
-* `TauCeti.MvPolynomial.forall_isDomain_and_isIntegrallyClosed`: a polynomial ring in any set of
-  variables over a normal ring is normal.
+* {forward}`TauCeti.MvPolynomial.isIntegrallyClosed`: $`\operatorname{MvPolynomial}(\sigma, R)` is
+  integrally closed when $`R` is an integrally closed domain.
+* {forward}`TauCeti.MvPolynomial.forall_isDomain_and_isIntegrallyClosed`: a polynomial ring in any
+  set of variables over a normal ring is normal.
 
 ## References
 
@@ -62,11 +66,11 @@ instance isIntegrallyClosed {σ R : Type*} [CommRing R] [IsDomain R] [IsIntegral
   exact IsIntegrallyClosed.isIntegral_iff.mp (isIntegral_iff_isIntegral_coeff.mp hf n)
 
 attribute [local instance] algebraMvPolynomial in
-/-- **A polynomial ring over a normal ring is normal.** If every localization of `R` at a prime is
-an integrally closed domain, then so is every localization at a prime of the polynomial ring
-`MvPolynomial σ R`, in any set of variables. For a prime `Q` over `q`, the local ring at `Q` is a
-localization at a prime of `MvPolynomial σ R_q`, an integrally closed domain. Stacks, Lemma 10.37.8
-(030A), for any number of variables. -/
+/-- *A polynomial ring over a normal ring is normal.* If every localization of {lean}`R` at a prime
+is an integrally closed domain, then so is every localization at a prime of the polynomial ring
+{lean}`MvPolynomial σ R`, in any set of variables. For a prime {lean}`Q` over $`q`, the local ring
+at {lean}`Q` is a localization at a prime of $`\operatorname{MvPolynomial}(\sigma, R_q)`, an
+integrally closed domain. Stacks, Lemma 10.37.8 (030A), for any number of variables. -/
 @[stacks 030A "normal rings, any number of variables"]
 theorem forall_isDomain_and_isIntegrallyClosed {σ R : Type*} [CommRing R]
     (hR : ∀ (p : Ideal R) [p.IsPrime],

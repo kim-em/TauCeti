@@ -10,26 +10,35 @@ public import Mathlib.RingTheory.FiniteType
 public import TauCeti.RingTheory.MvPolynomial.Diagram.Division
 public import TauCeti.RingTheory.MvPolynomial.Finrank
 import TauCeti.Data.Finsupp.Weight
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Homogeneous diagram division endomorphisms and finite-jet cutoff determinants
 
-For an upward-closed diagram `D : Set (σ →₀ ℕ)` on a finite linearly ordered `σ` and homogeneous
-polynomials `H : D.diagramVertices → MvPolynomial σ A` of degrees `v.val.degree`,
-`D.diagramDivisionEnd H hH ℓ` sends each monomial basis vector of `homogeneousSubmodule σ A ℓ` to
-the corresponding member of `D.diagramSpanSet H ℓ`. Over a commutative semiring with
-`OrzechProperty A`, spanning, bijectivity, and unique homogeneous supported division in degree
-`ℓ`—meaning a decomposition `∑ v, qr.1 v * H v + qr.2 = G` where each quotient `qr.1 v` is
-supported in `D.diagramBox v.val` in the matching degree `v.val.degree + β.degree = ℓ` and the
-homogeneous remainder `qr.2` is supported outside `D` in degree `ℓ`—are equivalent
-(`Set.bijective_diagramDivisionEnd_iff_span_eq`,
-`Set.existsUnique_homogeneous_division_iff_span_eq`). Over a commutative ring `A`, Cramer's rule
-identifies these with invertibility of `LinearMap.det (D.diagramDivisionEnd H hH ℓ)`
-(`Set.isUnit_det_diagramDivisionEnd_iff_span_eq`), and for monotone `D`,
-`Set.span_diagramSpanSet_eq_of_le` shows they hold in *every* degree iff `D.diagramCutoffDet H hH`
-is a unit (`Set.isUnit_diagramCutoffDet_iff_forall_span_eq`), which commutes with coefficient
-homomorphisms (`Set.map_diagramCutoffDet`) and therefore persists after any homomorphism
-inverting it (`Set.existsUnique_homogeneous_division_of_isUnit_map_diagramCutoffDet`).
+For an upward-closed diagram {forward_lean (ns := Set)}`(D : Set (σ →₀ ℕ))` on a finite linearly
+ordered $`\sigma` and homogeneous polynomials $`H(v)` in {name}`MvPolynomial` over σ and A,
+indexed by the vertices $`v` in {name}`Set.diagramVertices` of D, of degrees
+$`\operatorname{degree}(v)`, {forward}`Set.diagramDivisionEnd` applied to D, H, hH and ℓ sends each
+monomial basis vector of $`\operatorname{homogeneousSubmodule}(\sigma, A, \mathcal{l})` to the
+corresponding member of {name}`Set.diagramSpanSet` applied to D, H and ℓ. Over a commutative
+semiring with {name}`OrzechProperty` for A, spanning, bijectivity, and unique homogeneous supported
+division in degree $`\mathcal{l}`—meaning a decomposition
+$`\sum_v \mathrm{qr}_1(v) \cdot H(v) + \mathrm{qr}_2 = G` where each quotient $`\mathrm{qr}_1(v)` is
+supported in $`\operatorname{diagramBox}(D, v)` in the matching degree
+$`\operatorname{degree}(v) + \operatorname{degree}(\beta) = \mathcal{l}` and the homogeneous
+remainder $`\mathrm{qr}_2` is supported outside $`D` in degree $`\mathcal{l}`—are equivalent
+({forward}`Set.bijective_diagramDivisionEnd_iff_span_eq`,
+{forward}`Set.existsUnique_homogeneous_division_iff_span_eq`). Over a commutative ring $`A`,
+Cramer's rule identifies these with invertibility of the determinant {name}`LinearMap.det` of
+{forward}`Set.diagramDivisionEnd` applied to D, H, hH and ℓ
+({forward}`Set.isUnit_det_diagramDivisionEnd_iff_span_eq`), and for monotone $`D`,
+{name}`Set.span_diagramSpanSet_eq_of_le` shows they hold in _every_ degree iff
+{forward}`Set.diagramCutoffDet` applied to D, H and hH is a unit
+({forward}`Set.isUnit_diagramCutoffDet_iff_forall_span_eq`), which commutes with coefficient
+homomorphisms ({forward}`Set.map_diagramCutoffDet`) and therefore persists after any homomorphism
+inverting it ({forward}`Set.existsUnique_homogeneous_division_of_isUnit_map_diagramCutoffDet`).
 
 ## References
 
@@ -52,9 +61,11 @@ private noncomputable instance fintypeDegreeEqSubtype (ℓ : ℕ) :
     Fintype {δ : σ →₀ ℕ // δ.degree = ℓ} := Fintype.ofFinite _
 
 open scoped Classical in
-/-- The `A`-linear endomorphism of `homogeneousSubmodule σ A ℓ` associated to `D` and `H`, sending
-`monomial δ 1` to `monomial (δ - v.val) 1 * H v` when `δ ∈ D.diagramCell v.val` and fixing
-`monomial δ 1` outside all vertex cells. -/
+/-- The {lean}`A`-linear endomorphism of {lean}`homogeneousSubmodule σ A ℓ` associated to {lean}`D`
+and {lean}`H`, sending {forward_lean}`monomial δ 1` to
+$`\operatorname{monomial}(\delta - v, 1) \cdot H(v)` when
+$`\delta \in \operatorname{diagramCell}(D, v)` and fixing {forward_lean}`monomial δ 1` outside all
+vertex cells. -/
 noncomputable def diagramDivisionEnd (D : Set (σ →₀ ℕ))
     (H : D.diagramVertices → MvPolynomial σ A) (hH : ∀ v, (H v).IsHomogeneous v.val.degree)
     (ℓ : ℕ) : homogeneousSubmodule σ A ℓ →ₗ[A] homogeneousSubmodule σ A ℓ :=
@@ -87,8 +98,8 @@ theorem diagramDivisionEnd_homogeneousMonomialBasis_of_notMem_diagramCell
   have hnot : ¬ ∃ w : D.diagramVertices, s.val ∈ D.diagramCell w.val := fun ⟨w, hw⟩ ↦ hs w hw
   simp only [diagramDivisionEnd, Module.Basis.constr_basis, hnot, ↓reduceDIte]
 
-/-- For an upward-closed diagram `D`, `D.diagramDivisionEnd H hH ℓ` fixes every monomial basis
-vector whose exponent lies outside `D`. -/
+/-- For an upward-closed diagram {lean}`D`, {lean}`D.diagramDivisionEnd H hH ℓ` fixes every monomial
+basis vector whose exponent lies outside {lean}`D`. -/
 theorem diagramDivisionEnd_homogeneousMonomialBasis_of_notMem {D : Set (σ →₀ ℕ)}
     (hD_up : IsUpperSet D) {H : D.diagramVertices → MvPolynomial σ A}
     (hH : ∀ v, (H v).IsHomogeneous v.val.degree) {ℓ : ℕ}
@@ -98,7 +109,8 @@ theorem diagramDivisionEnd_homogeneousMonomialBasis_of_notMem {D : Set (σ →�
   diagramDivisionEnd_homogeneousMonomialBasis_of_notMem_diagramCell hH
     fun v ↦ notMem_diagramCell_of_notMem hD_up v.property hs
 
-/-- For the empty diagram `D = ∅`, `diagramDivisionEnd` is the identity endomorphism. -/
+/-- For the empty diagram $`D = \emptyset`, {name}`diagramDivisionEnd` is the identity endomorphism.
+-/
 @[simp] theorem diagramDivisionEnd_empty
     (H : (∅ : Set (σ →₀ ℕ)).diagramVertices → MvPolynomial σ A)
     (hH : ∀ v, (H v).IsHomogeneous v.val.degree) (ℓ : ℕ) :
@@ -137,8 +149,9 @@ private theorem injective_diagramIndexEquivInvFun {D : Set (σ →₀ ℕ)} (hD_
   · exact congrArg Sum.inr (Subtype.ext h)
 
 open scoped Classical in
-/-- Canonical equivalence reindexing degree-`ℓ` exponent vectors by the supported quotient boxes
-`D.diagramBox v.val` (`v ∈ D.diagramVertices`) and the degree-`ℓ` complement outside `D`. -/
+/-- Canonical equivalence reindexing degree-{lean}`ℓ` exponent vectors by the supported quotient
+boxes $`\operatorname{diagramBox}(D, v)` ($`v \in \operatorname{diagramVertices}(D)`) and the
+degree-{lean}`ℓ` complement outside {lean}`D`. -/
 noncomputable def diagramIndexEquiv {D : Set (σ →₀ ℕ)} (hD_up : IsUpperSet D) (ℓ : ℕ) :
     {δ : σ →₀ ℕ // δ.degree = ℓ} ≃
       ((v : D.diagramVertices) ×
@@ -160,21 +173,23 @@ noncomputable def diagramIndexEquiv {D : Set (σ →₀ ℕ)} (hD_up : IsUpperSe
   ⟨toFun, diagramIndexEquivInvFun D ℓ, hleft,
     fun _ ↦ injective_diagramIndexEquivInvFun hD_up ℓ (hleft _)⟩
 
-/-- The inverse of `Set.diagramIndexEquiv` sends a supported quotient index `(v, β)` to
-`v + β`. -/
+/-- The inverse of {name}`Set.diagramIndexEquiv` sends a supported quotient index $`(v, \beta)` to
+$`v + \beta`. -/
 @[simp] theorem diagramIndexEquiv_symm_inl {D : Set (σ →₀ ℕ)} (hD_up : IsUpperSet D) (ℓ : ℕ)
     (v : D.diagramVertices)
     (β : ↥{β ∈ D.diagramBox v.val | v.val.degree + β.degree = ℓ}) :
     (D.diagramIndexEquiv hD_up ℓ).symm (Sum.inl ⟨v, β⟩) =
       ⟨v.val + β.val, by rw [map_add, β.property.2]⟩ := by rfl
 
-/-- The inverse of `Set.diagramIndexEquiv` sends a remainder index `γ ∉ D` to `γ`. -/
+/-- The inverse of {name}`Set.diagramIndexEquiv` sends a remainder index $`\gamma \notin D` to
+{lean}`γ`. -/
 @[simp] theorem diagramIndexEquiv_symm_inr {D : Set (σ →₀ ℕ)} (hD_up : IsUpperSet D) (ℓ : ℕ)
     (γ : ↥{γ | γ ∉ D ∧ γ.degree = ℓ}) :
     (D.diagramIndexEquiv hD_up ℓ).symm (Sum.inr γ) = ⟨γ.val, γ.property.2⟩ := by rfl
 
-/-- For a degree-`ℓ` exponent `s` in the cell of `v`, `Set.diagramIndexEquiv` maps `s` to the
-quotient index `(v, s - v)`. (Not `@[simp]` because `v` cannot be inferred from the LHS.) -/
+/-- For a degree-{lean}`ℓ` exponent {lean}`s` in the cell of {lean}`v`,
+{name}`Set.diagramIndexEquiv` maps {lean}`s` to the quotient index $`(v, s - v)`. (Not
+{attr}`@[simp]` because {lean}`v` cannot be inferred from the LHS.) -/
 theorem diagramIndexEquiv_of_mem_diagramCell {D : Set (σ →₀ ℕ)} (hD_up : IsUpperSet D)
     (ℓ : ℕ) {v : D.diagramVertices} {s : {δ : σ →₀ ℕ // δ.degree = ℓ}}
     (hs : s.val ∈ D.diagramCell v.val) :
@@ -184,8 +199,9 @@ theorem diagramIndexEquiv_of_mem_diagramCell {D : Set (σ →₀ ℕ)} (hD_up : 
   ((D.diagramIndexEquiv hD_up ℓ).eq_symm_apply).mp <|
     Subtype.ext (add_tsub_cancel_of_le (le_of_mem_diagramCell hs)).symm
 
-/-- For `β ∈ D.diagramBox v.val` with `(v.val + β).degree = ℓ`, `Set.diagramIndexEquiv` maps
-`v.val + β` to `Sum.inl ⟨v, β⟩`. -/
+/-- For {lean}`β ∈ D.diagramBox v.val` with {lean}`(v.val + β).degree = ℓ`,
+{name}`Set.diagramIndexEquiv` maps {lean}`v.val + β` to {name}`Sum.inl` of the pair ({lean}`v`,
+{lean}`β`). -/
 @[simp] theorem diagramIndexEquiv_add {D : Set (σ →₀ ℕ)} (hD_up : IsUpperSet D) (ℓ : ℕ)
     (v : D.diagramVertices) {β : σ →₀ ℕ} (hβ : β ∈ D.diagramBox v.val)
     (hdeg : (v.val + β).degree = ℓ) :
@@ -193,15 +209,15 @@ theorem diagramIndexEquiv_of_mem_diagramCell {D : Set (σ →₀ ℕ)} (hD_up : 
       Sum.inl ⟨v, ⟨β, hβ, by simpa [map_add] using hdeg⟩⟩ :=
   ((D.diagramIndexEquiv hD_up ℓ).eq_symm_apply).mp rfl
 
-/-- For a degree-`ℓ` exponent `s` outside `D`, `Set.diagramIndexEquiv` maps `s` to the remainder
-index `s`. -/
+/-- For a degree-{lean}`ℓ` exponent {lean}`s` outside {lean}`D`, {name}`Set.diagramIndexEquiv` maps
+{lean}`s` to the remainder index {lean}`s`. -/
 @[simp] theorem diagramIndexEquiv_of_notMem {D : Set (σ →₀ ℕ)} (hD_up : IsUpperSet D)
     (ℓ : ℕ) {s : {δ : σ →₀ ℕ // δ.degree = ℓ}} (hs : s.val ∉ D) :
     D.diagramIndexEquiv hD_up ℓ s = Sum.inr ⟨s.val, hs, s.property⟩ :=
   ((D.diagramIndexEquiv hD_up ℓ).eq_symm_apply).mp rfl
 
-/-- Polynomial image of `D.diagramDivisionEnd H hH ℓ` on a `diagramIndexEquiv` supported quotient
-basis vector `(v, β)`: `monomial β.val 1 * H v`. -/
+/-- Polynomial image of {lean}`D.diagramDivisionEnd H hH ℓ` on a {name}`diagramIndexEquiv` supported
+quotient basis vector $`(v, \beta)`: {lean}`monomial β.val 1 * H v`. -/
 theorem coe_diagramDivisionEnd_diagramIndexEquiv_symm_inl {D : Set (σ →₀ ℕ)}
     (hD_up : IsUpperSet D) {H : D.diagramVertices → MvPolynomial σ A}
     (hH : ∀ v, (H v).IsHomogeneous v.val.degree) {ℓ : ℕ} (v : D.diagramVertices)
@@ -213,8 +229,8 @@ theorem coe_diagramDivisionEnd_diagramIndexEquiv_symm_inl {D : Set (σ →₀ �
     coe_diagramDivisionEnd_homogeneousMonomialBasis_of_mem_diagramCell hH v
       (add_mem_diagramCell_iff.mpr β.property.1), add_tsub_cancel_left]
 
-/-- Basis image of `D.diagramDivisionEnd H hH ℓ` on a `diagramIndexEquiv` remainder basis vector
-`γ ∉ D`. -/
+/-- Basis image of {lean}`D.diagramDivisionEnd H hH ℓ` on a {name}`diagramIndexEquiv` remainder
+basis vector $`\gamma \notin D`. -/
 theorem diagramDivisionEnd_diagramIndexEquiv_symm_inr {D : Set (σ →₀ ℕ)}
     (hD_up : IsUpperSet D) {H : D.diagramVertices → MvPolynomial σ A}
     (hH : ∀ v, (H v).IsHomogeneous v.val.degree) {ℓ : ℕ}
@@ -225,8 +241,8 @@ theorem diagramDivisionEnd_diagramIndexEquiv_symm_inr {D : Set (σ →₀ ℕ)}
   rw [diagramIndexEquiv_symm_inr,
     diagramDivisionEnd_homogeneousMonomialBasis_of_notMem hD_up hH γ.property.1]
 
-/-- Polynomial image of `D.diagramDivisionEnd H hH ℓ` on a `diagramIndexEquiv` remainder basis
-vector `γ ∉ D`: `monomial γ.val 1`. -/
+/-- Polynomial image of {lean}`D.diagramDivisionEnd H hH ℓ` on a {name}`diagramIndexEquiv` remainder
+basis vector $`\gamma \notin D`: {lean}`monomial γ.val 1`. -/
 theorem coe_diagramDivisionEnd_diagramIndexEquiv_symm_inr {D : Set (σ →₀ ℕ)}
     (hD_up : IsUpperSet D) {H : D.diagramVertices → MvPolynomial σ A}
     (hH : ∀ v, (H v).IsHomogeneous v.val.degree) {ℓ : ℕ}
@@ -237,8 +253,9 @@ theorem coe_diagramDivisionEnd_diagramIndexEquiv_symm_inr {D : Set (σ →₀ �
   rw [diagramDivisionEnd_diagramIndexEquiv_symm_inr, TauCeti.coe_homogeneousMonomialBasis]
 
 open scoped Classical in
-/-- Monomial-row and `diagramIndexEquiv`-column coefficient of `D.diagramDivisionEnd H hH ℓ` on a
-supported quotient column `(v, β)`: `(H v).coeff (s - β)` when `β ≤ s`, and `0` otherwise. -/
+/-- Monomial-row and {name}`diagramIndexEquiv`-column coefficient of
+{lean}`D.diagramDivisionEnd H hH ℓ` on a supported quotient column $`(v, \beta)`:
+{lean}`(H v).coeff (s - β)` when $`\beta \le s`, and $`0` otherwise. -/
 theorem coeff_diagramDivisionEnd_symm_inl {D : Set (σ →₀ ℕ)} (hD_up : IsUpperSet D)
     {H : D.diagramVertices → MvPolynomial σ A} (hH : ∀ v, (H v).IsHomogeneous v.val.degree)
     {ℓ : ℕ} (s : σ →₀ ℕ) (v : D.diagramVertices)
@@ -248,8 +265,9 @@ theorem coeff_diagramDivisionEnd_symm_inl {D : Set (σ →₀ ℕ)} (hD_up : IsU
       if β.val ≤ s then (H v).coeff (s - β.val) else 0 := by
   rw [coe_diagramDivisionEnd_diagramIndexEquiv_symm_inl, coeff_monomial_mul', one_mul]
 
-/-- Monomial-row and `diagramIndexEquiv`-column coefficient of `D.diagramDivisionEnd H hH ℓ` on a
-remainder column `γ ∉ D`: `1` if `γ = s` and `0` otherwise. -/
+/-- Monomial-row and {name}`diagramIndexEquiv`-column coefficient of
+{lean}`D.diagramDivisionEnd H hH ℓ` on a remainder column $`\gamma \notin D`: $`1` if $`\gamma = s`
+and $`0` otherwise. -/
 theorem coeff_diagramDivisionEnd_symm_inr {D : Set (σ →₀ ℕ)} (hD_up : IsUpperSet D)
     {H : D.diagramVertices → MvPolynomial σ A} (hH : ∀ v, (H v).IsHomogeneous v.val.degree)
     {ℓ : ℕ} (s : σ →₀ ℕ) (γ : ↥{γ | γ ∉ D ∧ γ.degree = ℓ}) :
@@ -260,8 +278,9 @@ theorem coeff_diagramDivisionEnd_symm_inr {D : Set (σ →₀ ℕ)} (hD_up : IsU
   exact if_congr eq_comm rfl rfl
 
 open scoped Classical in
-/-- Matrix entry of `D.diagramDivisionEnd H hH ℓ` in the monomial basis at row `s` and supported
-quotient column `(v, β)`: `(H v).coeff (s - β)` when `β ≤ s`, and `0` otherwise. -/
+/-- Matrix entry of {lean}`D.diagramDivisionEnd H hH ℓ` in the monomial basis at row {lean}`s` and
+supported quotient column $`(v, \beta)`: {lean}`(H v).coeff (s - β)` when $`\beta \le s`, and $`0`
+otherwise. -/
 theorem toMatrix_diagramDivisionEnd_symm_inl [Fintype {δ : σ →₀ ℕ // δ.degree = ℓ}]
     {D : Set (σ →₀ ℕ)} (hD_up : IsUpperSet D)
     {H : D.diagramVertices → MvPolynomial σ A} (hH : ∀ v, (H v).IsHomogeneous v.val.degree)
@@ -274,8 +293,8 @@ theorem toMatrix_diagramDivisionEnd_symm_inl [Fintype {δ : σ →₀ ℕ // δ.
   rw [LinearMap.toMatrix_apply, TauCeti.homogeneousMonomialBasis_repr_apply,
     coeff_diagramDivisionEnd_symm_inl]
 
-/-- Matrix entry of `D.diagramDivisionEnd H hH ℓ` in the monomial basis at row `s` and any
-column `t` outside `D`: `1` if `t.val = s.val` and `0` otherwise. -/
+/-- Matrix entry of {lean}`D.diagramDivisionEnd H hH ℓ` in the monomial basis at row {lean}`s` and
+any column {lean}`t` outside {lean}`D`: $`1` if {lean}`t.val = s.val` and $`0` otherwise. -/
 theorem toMatrix_diagramDivisionEnd_of_notMem [Fintype {δ : σ →₀ ℕ // δ.degree = ℓ}]
     {D : Set (σ →₀ ℕ)} (hD_up : IsUpperSet D)
     {H : D.diagramVertices → MvPolynomial σ A} (hH : ∀ v, (H v).IsHomogeneous v.val.degree)
@@ -288,8 +307,8 @@ theorem toMatrix_diagramDivisionEnd_of_notMem [Fintype {δ : σ →₀ ℕ // δ
     TauCeti.coe_homogeneousMonomialBasis, coeff_monomial]
   exact if_congr eq_comm rfl rfl
 
-/-- The square restriction of the matrix of `D.diagramDivisionEnd H hH ℓ` (in the homogeneous
-monomial basis) to degree-`ℓ` exponents lying in `D`. -/
+/-- The square restriction of the matrix of {lean}`D.diagramDivisionEnd H hH ℓ` (in the homogeneous
+monomial basis) to degree-{lean}`ℓ` exponents lying in {lean}`D`. -/
 noncomputable def diagramDivisionMatrix (D : Set (σ →₀ ℕ))
     (H : D.diagramVertices → MvPolynomial σ A) (hH : ∀ v, (H v).IsHomogeneous v.val.degree)
     (ℓ : ℕ) :
@@ -297,7 +316,7 @@ noncomputable def diagramDivisionMatrix (D : Set (σ →₀ ℕ))
   fun s t ↦ (D.diagramDivisionEnd H hH ℓ
     (TauCeti.homogeneousMonomialBasis ℓ ⟨t.val, t.property.2⟩) : MvPolynomial σ A).coeff s.val
 
-/-- Entry formula for `Set.diagramDivisionMatrix`. -/
+/-- Entry formula for {name}`Set.diagramDivisionMatrix`. -/
 theorem diagramDivisionMatrix_apply (D : Set (σ →₀ ℕ))
     (H : D.diagramVertices → MvPolynomial σ A) (hH : ∀ v, (H v).IsHomogeneous v.val.degree)
     (ℓ : ℕ) (s t : ↥{δ ∈ D | δ.degree = ℓ}) :
@@ -306,9 +325,9 @@ theorem diagramDivisionMatrix_apply (D : Set (σ →₀ ℕ))
         (TauCeti.homogeneousMonomialBasis ℓ ⟨t.val, t.property.2⟩) : MvPolynomial σ A).coeff
         s.val := by rw [diagramDivisionMatrix]
 
-/-- `Set.diagramDivisionMatrix` is the principal submatrix of
-`LinearMap.toMatrix (homogeneousMonomialBasis ℓ) (homogeneousMonomialBasis ℓ) (diagramDivisionEnd)`
-on degree-`ℓ` exponents in `D`. -/
+/-- {name}`Set.diagramDivisionMatrix` is the principal submatrix of
+{lean}`LinearMap.toMatrix (TauCeti.homogeneousMonomialBasis ℓ) (TauCeti.homogeneousMonomialBasis ℓ) (D.diagramDivisionEnd H hH ℓ)`
+on degree-{lean}`ℓ` exponents in {lean}`D`. -/
 theorem diagramDivisionMatrix_eq_submatrix (D : Set (σ →₀ ℕ))
     (H : D.diagramVertices → MvPolynomial σ A) (hH : ∀ v, (H v).IsHomogeneous v.val.degree)
     (ℓ : ℕ) [Fintype {δ : σ →₀ ℕ // δ.degree = ℓ}] :
@@ -321,7 +340,8 @@ theorem diagramDivisionMatrix_eq_submatrix (D : Set (σ →₀ ℕ))
     TauCeti.homogeneousMonomialBasis_repr_apply]
 
 open scoped Classical in
-/-- Entry formula for `Set.diagramDivisionMatrix` when column `t` lies in `D.diagramCell v.val`. -/
+/-- Entry formula for {name}`Set.diagramDivisionMatrix` when column {lean}`t` lies in
+{lean}`D.diagramCell v.val`. -/
 theorem diagramDivisionMatrix_of_mem_diagramCell {D : Set (σ →₀ ℕ)}
     {H : D.diagramVertices → MvPolynomial σ A} (hH : ∀ v, (H v).IsHomogeneous v.val.degree)
     {ℓ : ℕ} (s t : ↥{δ ∈ D | δ.degree = ℓ}) (v : D.diagramVertices)
@@ -332,8 +352,8 @@ theorem diagramDivisionMatrix_of_mem_diagramCell {D : Set (σ →₀ ℕ)}
     coe_diagramDivisionEnd_homogeneousMonomialBasis_of_mem_diagramCell hH v ht,
     coeff_monomial_mul', one_mul]
 
-/-- For an upward-closed diagram `D`, the image of `D.diagramDivisionEnd H hH ℓ` inside
-`MvPolynomial σ A` is `Submodule.span A (D.diagramSpanSet H ℓ)`. -/
+/-- For an upward-closed diagram {lean}`D`, the image of {lean}`D.diagramDivisionEnd H hH ℓ` inside
+{lean}`MvPolynomial σ A` is {lean}`Submodule.span A (D.diagramSpanSet H ℓ)`. -/
 theorem map_range_diagramDivisionEnd_eq_span {D : Set (σ →₀ ℕ)} (hD_up : IsUpperSet D)
     {H : D.diagramVertices → MvPolynomial σ A} (hH : ∀ v, (H v).IsHomogeneous v.val.degree)
     (ℓ : ℕ) :
@@ -356,8 +376,8 @@ theorem map_range_diagramDivisionEnd_eq_span {D : Set (σ →₀ ℕ)} (hD_up : 
   · rw [coe_diagramDivisionEnd_diagramIndexEquiv_symm_inr] at hi
     exact Or.inr ⟨γ.val, γ.property.1, γ.property.2, hi.symm⟩
 
-/-- For an upward-closed diagram `D`, `D.diagramDivisionEnd H hH ℓ` is surjective if and only if
-`D.diagramSpanSet H ℓ` spans `homogeneousSubmodule σ A ℓ`. -/
+/-- For an upward-closed diagram {lean}`D`, {lean}`D.diagramDivisionEnd H hH ℓ` is surjective if and
+only if {lean}`D.diagramSpanSet H ℓ` spans {lean}`homogeneousSubmodule σ A ℓ`. -/
 theorem surjective_diagramDivisionEnd_iff_span_eq {D : Set (σ →₀ ℕ)} (hD_up : IsUpperSet D)
     {H : D.diagramVertices → MvPolynomial σ A} (hH : ∀ v, (H v).IsHomogeneous v.val.degree)
     {ℓ : ℕ} :
@@ -367,9 +387,10 @@ theorem surjective_diagramDivisionEnd_iff_span_eq {D : Set (σ →₀ ℕ)} (hD_
     ← (Submodule.map_injective_of_injective (Submodule.injective_subtype _)).eq_iff,
     map_range_diagramDivisionEnd_eq_span hD_up hH ℓ, Submodule.map_top, Submodule.range_subtype]
 
-/-- The `A`-linear equivalence splitting `homogeneousSubmodule σ A ℓ` into supported quotient
-components in `D.diagramBox v.val` (`v ∈ D.diagramVertices`) and a remainder supported outside `D`,
-via `Set.diagramIndexEquiv`. -/
+/-- The {lean}`A`-linear equivalence splitting {lean}`homogeneousSubmodule σ A ℓ` into supported
+quotient components in $`\operatorname{diagramBox}(D, v)`
+($`v \in \operatorname{diagramVertices}(D)`) and a remainder supported outside {lean}`D`, via
+{name}`Set.diagramIndexEquiv`. -/
 noncomputable def diagramQREquiv {D : Set (σ →₀ ℕ)} (hD_up : IsUpperSet D) (ℓ : ℕ) :
     homogeneousSubmodule σ A ℓ ≃ₗ[A]
       ((v : D.diagramVertices) →
@@ -384,7 +405,8 @@ noncomputable def diagramQREquiv {D : Set (σ →₀ ℕ)} (hD_up : IsUpperSet D
           {β ∈ D.diagramBox v.val | v.val.degree + β.degree = ℓ}).equivFun.symm))
       (basisRestrictSupport A {γ | γ ∉ D ∧ γ.degree = ℓ}).equivFun.symm
 
-/-- Each quotient component of `Set.diagramQREquiv` reads off the coefficient at `v.val + β.val`. -/
+/-- Each quotient component of {name}`Set.diagramQREquiv` reads off the coefficient at
+{lean}`v.val + β.val`. -/
 @[simp] theorem coeff_diagramQREquiv_fst {D : Set (σ →₀ ℕ)} (hD_up : IsUpperSet D) {ℓ : ℕ}
     (P : homogeneousSubmodule σ A ℓ) (v : D.diagramVertices)
     (β : ↥{β ∈ D.diagramBox v.val | v.val.degree + β.degree = ℓ}) :
@@ -394,7 +416,8 @@ noncomputable def diagramQREquiv {D : Set (σ →₀ ℕ)} (hD_up : IsUpperSet D
   simp [diagramQREquiv, Sigma.curry, LinearEquiv.piCongrLeft'_apply,
     TauCeti.homogeneousMonomialBasis_repr_apply, Finsupp.single_apply]
 
-/-- The remainder component of `Set.diagramQREquiv` reads off the coefficient at `γ.val`. -/
+/-- The remainder component of {name}`Set.diagramQREquiv` reads off the coefficient at
+{lean}`γ.val`. -/
 @[simp] theorem coeff_diagramQREquiv_snd {D : Set (σ →₀ ℕ)} (hD_up : IsUpperSet D) {ℓ : ℕ}
     (P : homogeneousSubmodule σ A ℓ) (γ : ↥{γ | γ ∉ D ∧ γ.degree = ℓ}) :
     ((D.diagramQREquiv hD_up ℓ P).2 : MvPolynomial σ A).coeff γ.val =
@@ -403,8 +426,8 @@ noncomputable def diagramQREquiv {D : Set (σ →₀ ℕ)} (hD_up : IsUpperSet D
   simp [diagramQREquiv, LinearEquiv.piCongrLeft'_apply, TauCeti.homogeneousMonomialBasis_repr_apply,
     Finsupp.single_apply]
 
-/-- The inverse of `Set.diagramQREquiv` recovers the coefficient at `v.val + β.val` from the
-`v`-quotient component at `β.val`. -/
+/-- The inverse of {name}`Set.diagramQREquiv` recovers the coefficient at {lean}`v.val + β.val` from
+the {lean}`v`-quotient component at {lean}`β.val`. -/
 @[simp] theorem coeff_diagramQREquiv_symm_fst {D : Set (σ →₀ ℕ)} (hD_up : IsUpperSet D) {ℓ : ℕ}
     (qr : ((v : D.diagramVertices) →
       restrictSupport A {β ∈ D.diagramBox v.val | v.val.degree + β.degree = ℓ}) ×
@@ -415,8 +438,8 @@ noncomputable def diagramQREquiv {D : Set (σ →₀ ℕ)} (hD_up : IsUpperSet D
       (qr.1 v : MvPolynomial σ A).coeff β.val := by
   simpa using (coeff_diagramQREquiv_fst hD_up ((D.diagramQREquiv hD_up ℓ).symm qr) v β).symm
 
-/-- The inverse of `Set.diagramQREquiv` recovers the coefficient at a complement exponent `γ.val`
-from the remainder component. -/
+/-- The inverse of {name}`Set.diagramQREquiv` recovers the coefficient at a complement exponent
+{lean}`γ.val` from the remainder component. -/
 @[simp] theorem coeff_diagramQREquiv_symm_snd {D : Set (σ →₀ ℕ)} (hD_up : IsUpperSet D) {ℓ : ℕ}
     (qr : ((v : D.diagramVertices) →
       restrictSupport A {β ∈ D.diagramBox v.val | v.val.degree + β.degree = ℓ}) ×
@@ -427,8 +450,9 @@ from the remainder component. -/
       (qr.2 : MvPolynomial σ A).coeff γ.val := by
   simpa using (coeff_diagramQREquiv_snd hD_up ((D.diagramQREquiv hD_up ℓ).symm qr) γ).symm
 
-/-- Assembly formula for `Set.diagramDivisionEnd`: applying `D.diagramDivisionEnd H hH ℓ` to `P`
-combines the quotient components of `D.diagramQREquiv hD_up ℓ P` against `H` plus its remainder. -/
+/-- Assembly formula for {name}`Set.diagramDivisionEnd`: applying
+{lean}`D.diagramDivisionEnd H hH ℓ` to {lean}`P` combines the quotient components of
+{lean}`D.diagramQREquiv hD_up ℓ P` against {lean}`H` plus its remainder. -/
 theorem coe_diagramDivisionEnd_eq_diagramQREquiv {D : Set (σ →₀ ℕ)} (hD_up : IsUpperSet D)
     {H : D.diagramVertices → MvPolynomial σ A} (hH : ∀ v, (H v).IsHomogeneous v.val.degree)
     {ℓ : ℕ} (P : homogeneousSubmodule σ A ℓ) :
@@ -456,8 +480,8 @@ theorem coe_diagramDivisionEnd_eq_diagramQREquiv {D : Set (σ →₀ ℕ)} (hD_u
       rw [coe_diagramDivisionEnd_diagramIndexEquiv_symm_inr]
       simp [smul_monomial]
 
-/-- `diagramDivisionEnd` commutes with changing coefficients along any ring homomorphism
-`φ : A →+* B`. -/
+/-- {name}`diagramDivisionEnd` commutes with changing coefficients along any ring homomorphism
+{lean}`φ : A →+* B`. -/
 theorem mapHomogeneousSubmodule_diagramDivisionEnd {B : Type*} [CommSemiring B] (φ : A →+* B)
     {D : Set (σ →₀ ℕ)} {H : D.diagramVertices → MvPolynomial σ A}
     (hH : ∀ v, (H v).IsHomogeneous v.val.degree) (ℓ : ℕ) (P : homogeneousSubmodule σ A ℓ) :
@@ -488,8 +512,8 @@ private theorem coeff_map_diagramDivisionEnd_homogeneousMonomialBasis {B : Type*
     mapHomogeneousSubmodule_diagramDivisionEnd,
     TauCeti.mapHomogeneousSubmodule_homogeneousMonomialBasis]
 
-/-- Changing coefficients along `φ : A →+* B` maps `D.diagramDivisionMatrix H hH ℓ` entrywise
-to the division matrix of `MvPolynomial.map φ ∘ H`. -/
+/-- Changing coefficients along {lean}`φ : A →+* B` maps {lean}`D.diagramDivisionMatrix H hH ℓ`
+entrywise to the division matrix of {lean}`MvPolynomial.map φ ∘ H`. -/
 theorem map_diagramDivisionMatrix {B : Type*} [CommSemiring B] (φ : A →+* B)
     {D : Set (σ →₀ ℕ)} {H : D.diagramVertices → MvPolynomial σ A}
     (hH : ∀ v, (H v).IsHomogeneous v.val.degree) (ℓ : ℕ) :
@@ -506,9 +530,9 @@ section Orzech
 
 variable {σ A : Type*} [Finite σ] [LinearOrder σ] [CommSemiring A] [OrzechProperty A]
 
-/-- For an upward-closed diagram `D` over a commutative semiring with `OrzechProperty A`,
-`D.diagramDivisionEnd H hH ℓ` is bijective if and only if `D.diagramSpanSet H ℓ` spans
-`homogeneousSubmodule σ A ℓ`. -/
+/-- For an upward-closed diagram {lean}`D` over a commutative semiring with
+{lean}`OrzechProperty A`, {lean}`D.diagramDivisionEnd H hH ℓ` is bijective if and only if
+{lean}`D.diagramSpanSet H ℓ` spans {lean}`homogeneousSubmodule σ A ℓ`. -/
 theorem bijective_diagramDivisionEnd_iff_span_eq {D : Set (σ →₀ ℕ)} (hD_up : IsUpperSet D)
     {H : D.diagramVertices → MvPolynomial σ A}
     (hH : ∀ v, (H v).IsHomogeneous v.val.degree) {ℓ : ℕ} :
@@ -518,8 +542,9 @@ theorem bijective_diagramDivisionEnd_iff_span_eq {D : Set (σ →₀ ℕ)} (hD_u
     OrzechProperty.bijective_of_surjective_endomorphism _
       ((surjective_diagramDivisionEnd_iff_span_eq hD_up hH).mpr h)⟩
 
-/-- For an upward-closed diagram `D` over a commutative semiring with `OrzechProperty A`, spanning
-in degree `ℓ` is equivalent to unique homogeneous supported division in degree `ℓ`. -/
+/-- For an upward-closed diagram {lean}`D` over a commutative semiring with
+{lean}`OrzechProperty A`, spanning in degree {lean}`ℓ` is equivalent to unique homogeneous supported
+division in degree {lean}`ℓ`. -/
 theorem existsUnique_homogeneous_division_iff_span_eq {D : Set (σ →₀ ℕ)} (hD_up : IsUpperSet D)
     {H : D.diagramVertices → MvPolynomial σ A}
     (hH : ∀ v, (H v).IsHomogeneous v.val.degree) {ℓ : ℕ} :
@@ -560,9 +585,9 @@ section CommRing
 
 variable {σ A : Type*} [Finite σ] [LinearOrder σ] [CommRing A]
 
-/-- For an upward-closed diagram `D` over a commutative ring `A`, the determinant of the square
-restriction `D.diagramDivisionMatrix H hH ℓ` equals
-`LinearMap.det (D.diagramDivisionEnd H hH ℓ)`. -/
+/-- For an upward-closed diagram {lean}`D` over a commutative ring {lean}`A`, the determinant of the
+square restriction {lean}`D.diagramDivisionMatrix H hH ℓ` equals
+{lean}`LinearMap.det (D.diagramDivisionEnd H hH ℓ)`. -/
 theorem det_diagramDivisionMatrix {D : Set (σ →₀ ℕ)} (hD_up : IsUpperSet D)
     {H : D.diagramVertices → MvPolynomial σ A} (hH : ∀ v, (H v).IsHomogeneous v.val.degree)
     (ℓ : ℕ) [Fintype ↥{δ ∈ D | δ.degree = ℓ}]
@@ -603,9 +628,9 @@ theorem det_diagramDivisionMatrix {D : Set (σ →₀ ℕ)} (hD_up : IsUpperSet 
   rw [← LinearMap.det_toMatrix b, ← Matrix.det_reindex_self e M, hre,
     Matrix.det_fromBlocks_zero₁₂, Matrix.det_one, mul_one]
 
-/-- For an upward-closed diagram `D` over a commutative ring `A`, the determinant of
-`D.diagramDivisionEnd H hH ℓ` is a unit in `A` if and only if `D.diagramSpanSet H ℓ` spans
-`homogeneousSubmodule σ A ℓ`. -/
+/-- For an upward-closed diagram {lean}`D` over a commutative ring {lean}`A`, the determinant of
+{lean}`D.diagramDivisionEnd H hH ℓ` is a unit in {lean}`A` if and only if
+{lean}`D.diagramSpanSet H ℓ` spans {lean}`homogeneousSubmodule σ A ℓ`. -/
 theorem isUnit_det_diagramDivisionEnd_iff_span_eq {D : Set (σ →₀ ℕ)} (hD_up : IsUpperSet D)
     {H : D.diagramVertices → MvPolynomial σ A}
     (hH : ∀ v, (H v).IsHomogeneous v.val.degree) {ℓ : ℕ} :
@@ -614,8 +639,8 @@ theorem isUnit_det_diagramDivisionEnd_iff_span_eq {D : Set (σ →₀ ℕ)} (hD_
   rw [← LinearMap.isUnit_iff_isUnit_det, Module.End.isUnit_iff,
     bijective_diagramDivisionEnd_iff_span_eq hD_up hH]
 
-/-- Changing coefficients along `φ : A →+* B` maps the block determinant of
-`D.diagramDivisionEnd H hH ℓ` to the block determinant of `MvPolynomial.map φ ∘ H`. -/
+/-- Changing coefficients along {lean}`φ : A →+* B` maps the block determinant of
+{lean}`D.diagramDivisionEnd H hH ℓ` to the block determinant of {lean}`MvPolynomial.map φ ∘ H`. -/
 theorem map_det_diagramDivisionEnd {B : Type*} [CommRing B] (φ : A →+* B)
     {D : Set (σ →₀ ℕ)} {H : D.diagramVertices → MvPolynomial σ A}
     (hH : ∀ v, (H v).IsHomogeneous v.val.degree) (ℓ : ℕ) :
@@ -630,34 +655,35 @@ theorem map_det_diagramDivisionEnd {B : Type*} [CommRing B] (φ : A →+* B)
     TauCeti.homogeneousMonomialBasis_repr_apply, bA, bB]
   exact coeff_map_diagramDivisionEnd_homogeneousMonomialBasis φ hH s.val t
 
-/-- The finite-jet determinant product across degrees `ℓ ≤ D.diagramCutoff` controlling
-homogeneous supported division in *all* degrees for a monotone upward-closed diagram `D`
-(Bierstone–Milman, p. 282). -/
+/-- The finite-jet determinant product across degrees
+$`\mathcal{l} \le \operatorname{diagramCutoff}(D)` controlling homogeneous supported division in
+_all_ degrees for a monotone upward-closed diagram {lean}`D` (Bierstone–Milman, p. 282). -/
 noncomputable def diagramCutoffDet (D : Set (σ →₀ ℕ))
     (H : D.diagramVertices → MvPolynomial σ A) (hH : ∀ v, (H v).IsHomogeneous v.val.degree) : A :=
   ∏ ℓ ∈ Finset.range (D.diagramCutoff + 1), LinearMap.det (D.diagramDivisionEnd H hH ℓ)
 
-/-- Unfolding formula for `Set.diagramCutoffDet` as the product of block division determinants
-over degrees `ℓ ≤ D.diagramCutoff`. -/
+/-- Unfolding formula for {name}`Set.diagramCutoffDet` as the product of block division determinants
+over degrees $`\mathcal{l} \le \operatorname{diagramCutoff}(D)`. -/
 theorem diagramCutoffDet_def (D : Set (σ →₀ ℕ))
     (H : D.diagramVertices → MvPolynomial σ A) (hH : ∀ v, (H v).IsHomogeneous v.val.degree) :
     D.diagramCutoffDet H hH = ∏ ℓ ∈ Finset.range (D.diagramCutoff + 1),
       LinearMap.det (D.diagramDivisionEnd H hH ℓ) := by rw [diagramCutoffDet]
 
-/-- `D.diagramCutoffDet H hH` is a unit in `A` if and only if every block division determinant in
-degrees `ℓ ≤ D.diagramCutoff` is a unit in `A`. -/
+/-- {lean}`D.diagramCutoffDet H hH` is a unit in {lean}`A` if and only if every block division
+determinant in degrees $`\mathcal{l} \le \operatorname{diagramCutoff}(D)` is a unit in {lean}`A`. -/
 theorem isUnit_diagramCutoffDet_iff {D : Set (σ →₀ ℕ)}
     {H : D.diagramVertices → MvPolynomial σ A} (hH : ∀ v, (H v).IsHomogeneous v.val.degree) :
     IsUnit (D.diagramCutoffDet H hH) ↔
       ∀ ℓ ≤ D.diagramCutoff, IsUnit (LinearMap.det (D.diagramDivisionEnd H hH ℓ)) := by
   simp [diagramCutoffDet, IsUnit.prod_iff]
 
-/-- For the empty diagram `D = ∅`, `diagramCutoffDet` equals `1`. -/
+/-- For the empty diagram $`D = \emptyset`, {name}`diagramCutoffDet` equals $`1`. -/
 @[simp] theorem diagramCutoffDet_empty (H : (∅ : Set (σ →₀ ℕ)).diagramVertices → MvPolynomial σ A)
     (hH : ∀ v, (H v).IsHomogeneous v.val.degree) :
     (∅ : Set (σ →₀ ℕ)).diagramCutoffDet H hH = 1 := by simp [diagramCutoffDet]
 
-/-- For `D = Set.univ`, `diagramCutoffDet` equals the constant coefficient of `H ⟨0, _⟩`. -/
+/-- For {forward_lean}`D = Set.univ`, {name}`diagramCutoffDet` equals the constant coefficient of
+{lean}`H ⟨0, _⟩`. -/
 @[simp] theorem diagramCutoffDet_univ
     (H : (Set.univ : Set (σ →₀ ℕ)).diagramVertices → MvPolynomial σ A)
     (hH : ∀ v, (H v).IsHomogeneous v.val.degree) :
@@ -672,18 +698,19 @@ theorem isUnit_diagramCutoffDet_iff {D : Set (σ →₀ ℕ)}
     coe_diagramDivisionEnd_homogeneousMonomialBasis_of_mem_diagramCell hH
       (ℓ := 0) (v := ⟨0, by simp⟩) (s := z) (by simp), constantCoeff_eq]
 
-/-- Applying a ring homomorphism `φ : A →+* B` to `D.diagramCutoffDet H hH` gives the cutoff
-determinant product of the coefficient-mapped family `MvPolynomial.map φ ∘ H` over the same
-diagram `D`. -/
+/-- Applying a ring homomorphism {lean}`φ : A →+* B` to {lean}`D.diagramCutoffDet H hH` gives the
+cutoff determinant product of the coefficient-mapped family {lean}`MvPolynomial.map φ ∘ H` over the
+same diagram {lean}`D`. -/
 theorem map_diagramCutoffDet {B : Type*} [CommRing B] (φ : A →+* B) {D : Set (σ →₀ ℕ)}
     {H : D.diagramVertices → MvPolynomial σ A} (hH : ∀ v, (H v).IsHomogeneous v.val.degree) :
     φ (D.diagramCutoffDet H hH) =
       D.diagramCutoffDet (fun v ↦ MvPolynomial.map φ (H v)) (fun v ↦ (hH v).map φ) := by
   simp [diagramCutoffDet, map_prod, map_det_diagramDivisionEnd]
 
-/-- For an upward-closed monotone diagram `D`, the single finite-jet determinant product
-`D.diagramCutoffDet H hH` is a unit in `A` if and only if `D.diagramSpanSet H ℓ` spans
-`homogeneousSubmodule σ A ℓ` in *every* degree `ℓ : ℕ`. -/
+/-- For an upward-closed monotone diagram {lean}`D`, the single finite-jet determinant product
+{lean}`D.diagramCutoffDet H hH` is a unit in {lean}`A` if and only if {name}`Set.diagramSpanSet`
+applied to D, H and ℓ spans $`\operatorname{homogeneousSubmodule}(\sigma, A, \mathcal{l})` in
+_every_ degree $`\mathcal{l} : \mathbb{N}`. -/
 theorem isUnit_diagramCutoffDet_iff_forall_span_eq {D : Set (σ →₀ ℕ)}
     (hD_up : IsUpperSet D) (hD_mono : D.IsMonotoneDiagram)
     {H : D.diagramVertices → MvPolynomial σ A} (hH : ∀ v, (H v).IsHomogeneous v.val.degree) :
@@ -694,8 +721,9 @@ theorem isUnit_diagramCutoffDet_iff_forall_span_eq {D : Set (σ →₀ ℕ)}
   exact fun ℓ ↦ if hle : ℓ ≤ D.diagramCutoff then (hiff ℓ).mp (h ℓ hle) else
     span_diagramSpanSet_eq_of_le hD_up hD_mono hH le_rfl ((hiff _).mp (h _ le_rfl)) (by omega)
 
-/-- For an upward-closed monotone diagram `D`, `D.diagramCutoffDet H hH` is a unit in `A` if and
-only if unique homogeneous supported division holds in *every* degree `ℓ : ℕ`. -/
+/-- For an upward-closed monotone diagram {lean}`D`, {lean}`D.diagramCutoffDet H hH` is a unit in
+{lean}`A` if and only if unique homogeneous supported division holds in _every_ degree
+$`\mathcal{l} : \mathbb{N}`. -/
 theorem isUnit_diagramCutoffDet_iff_forall_existsUnique_division {D : Set (σ →₀ ℕ)}
     (hD_up : IsUpperSet D) (hD_mono : D.IsMonotoneDiagram)
     {H : D.diagramVertices → MvPolynomial σ A} (hH : ∀ v, (H v).IsHomogeneous v.val.degree) :
@@ -706,9 +734,10 @@ theorem isUnit_diagramCutoffDet_iff_forall_existsUnique_division {D : Set (σ �
   rw [isUnit_diagramCutoffDet_iff_forall_span_eq hD_up hD_mono hH]
   exact forall_congr' fun ℓ ↦ (existsUnique_homogeneous_division_iff_span_eq hD_up hH).symm
 
-/-- For an upward-closed monotone diagram `D`, after any ring homomorphism `φ : A →+* B` (such as
-`algebraMap A (Localization.Away _)`) that inverts `D.diagramCutoffDet H hH`, unique homogeneous
-supported division for `MvPolynomial.map φ ∘ H` holds in *every* degree `ℓ : ℕ`
+/-- For an upward-closed monotone diagram {lean}`D`, after any ring homomorphism {lean}`φ : A →+* B`
+(such as the map {name}`algebraMap` from A to a localization {name}`Localization.Away`) that inverts
+{lean}`D.diagramCutoffDet H hH`, unique homogeneous supported division for
+{lean}`MvPolynomial.map φ ∘ H` holds in _every_ degree $`\mathcal{l} : \mathbb{N}`
 (Bierstone–Milman, p. 282). -/
 theorem existsUnique_homogeneous_division_of_isUnit_map_diagramCutoffDet
     {B : Type*} [CommRing B] (φ : A →+* B) {D : Set (σ →₀ ℕ)}

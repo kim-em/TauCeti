@@ -10,76 +10,85 @@ public import TauCeti.Algebra.MvPolynomial.Monomial
 public import TauCeti.RingTheory.MvPolynomial.Symmetric.Complete.Basic
 public import TauCeti.RingTheory.MvPolynomial.Symmetric.Schur.Basic
 public import TauCeti.RingTheory.MvPolynomial.Symmetric.Schur.Branching
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # The Schur polynomial of a one-row shape
 
-A Young diagram with at most one row has one cell in each of its columns, and a semistandard
-tableau of that shape is exactly a weakly increasing list of letters, one per column: the entries
-of a row increase weakly rightwards, and there is no column condition to satisfy.  So a bounded
-tableau of a one-row shape is nothing but the **multiset** of the letters it uses, and its weight
-is the multiplicity function of that multiset.  Summing over the tableaux therefore sums the
-monomial `∏ᵢ xᵢ ^ (multiplicity of i)` over every multiset of letters of the right size, which is
-`MvPolynomial.hsymm`:
+A Young diagram with at most one row has one cell in each of its columns, and a semistandard tableau
+of that shape is exactly a weakly increasing list of letters, one per column: the entries of a row
+increase weakly rightwards, and there is no column condition to satisfy. So a bounded tableau of a
+one-row shape is nothing but the *multiset* of the letters it uses, and its weight is the
+multiplicity function of that multiset. Summing over the tableaux therefore sums the monomial
+$`\prod_i x_i^{\text{multiplicity of } i}` over every multiset of letters of the right size, which
+is {name}`MvPolynomial.hsymm`:
 
-`TauCeti.diagramSchurPoly N R μ = MvPolynomial.hsymm (Fin N) R μ.card` for `μ.colLen 0 ≤ 1`.
+$`\operatorname{diagramSchurPoly}(N, R, \mu) = \operatorname{hsymm}(\operatorname{Fin}(N), R, \operatorname{card}(\mu))`
+for {forward_lean (ns := TauCeti)}`(μ : YoungDiagram).colLen 0 ≤ 1`.
 
-For partitions this reads `s_{(n)} = h_n`, `TauCeti.schurPoly_indiscrete`, the shape `(n)` being
-Mathlib's `Nat.Partition.indiscrete` at the top of the dominance order: a single row of `n` cells
-for `n > 0`, and the empty diagram for `n = 0`.  It is the `1 × 1` instance of the Jacobi--Trudi
-identity, whose general form expresses `s_μ` as a determinant of complete homogeneous symmetric
-polynomials, and the character-level shadow of `𝕊^{(n)}(V) = Symⁿ V`.  It is dual to
-`TauCeti.schurPoly_ones`, the one-column identity `s_{(1ⁿ)} = e_n`.
+For partitions this reads $`s_{(n)} = h_n`, {forward}`TauCeti.schurPoly_indiscrete`, the shape
+$`(n)` being Mathlib's {name}`Nat.Partition.indiscrete` at the top of the dominance order: a single
+row of $`n` cells for $`n > 0`, and the empty diagram for $`n = 0`. It is the $`1 \times 1` instance
+of the Jacobi--Trudi identity, whose general form expresses $`s_{\mu}` as a determinant of complete
+homogeneous symmetric polynomials, and the character-level shadow of
+$`\mathbb{S}^{(n)}(V) = \operatorname{Sym}^n V`. It is dual to
+{name (scope := "TauCeti.RingTheory.MvPolynomial.Symmetric.Schur.Elementary")}`TauCeti.schurPoly_ones`,
+the one-column identity $`s_{(1^n)} = e_n`.
 
-The identification runs through `TauCeti.BoundedSSYT.rowMultisetEquiv`, the bijection between the
-bounded tableaux of a one-row shape and the multisets of letters of size the number of columns.
-Both directions are explicit: a tableau is sent to the multiset
-`TauCeti.BoundedSSYT.rowMultiset` of the entries of its row, and a multiset is sent back to the
-tableau `TauCeti.BoundedSSYT.ofRowMultiset` that lists it in increasing order, along the sorted
-word `Multiset.sort` produces.
+The identification runs through {forward}`TauCeti.BoundedSSYT.rowMultisetEquiv`, the bijection
+between the bounded tableaux of a one-row shape and the multisets of letters of size the number of
+columns. Both directions are explicit: a tableau is sent to the multiset
+{forward}`TauCeti.BoundedSSYT.rowMultiset` of the entries of its row, and a multiset is sent back to
+the tableau {forward}`TauCeti.BoundedSSYT.ofRowMultiset` that lists it in increasing order, along
+the sorted word {name}`Multiset.sort` produces.
 
 Unlike the one-column case, where the letters of a tableau are pairwise distinct and form a
-`Finset`, a row may repeat a letter, so the enumeration `Finset.orderEmbOfFin` is unavailable and
-the sorted word is what carries the construction.  Its two characterising properties, that it is
-weakly increasing and that it has the right multiset of letters, determine it
-(`List.Perm.eq_of_pairwise'`), which is how the round trip from a tableau back to itself is
+{name}`Finset`, a row may repeat a letter, so the enumeration {name}`Finset.orderEmbOfFin` is
+unavailable and the sorted word is what carries the construction. Its two characterising properties,
+that it is weakly increasing and that it has the right multiset of letters, determine it
+({name}`List.Perm.eq_of_pairwise'`), which is how the round trip from a tableau back to itself is
 proved.
 
-Stability is another corollary: setting the last of `n + 1` variables to `0` sends `h_d` in
-`n + 1` variables to `h_d` in `n` variables (`TauCeti.aeval_snoc_zero_hsymm`), because it does so
-for every Schur polynomial (`TauCeti.aeval_snoc_zero_diagramSchurPoly`).  The same holds for the
-integer-indexed `TauCeti.hsymmInt` (`TauCeti.aeval_snoc_zero_hsymmInt`).
+Stability is another corollary: setting the last of $`n + 1` variables to $`0` sends $`h_d` in
+$`n + 1` variables to $`h_d` in $`n` variables ({forward}`TauCeti.aeval_snoc_zero_hsymm`), because
+it does so for every Schur polynomial ({name}`TauCeti.aeval_snoc_zero_diagramSchurPoly`). The same
+holds for the integer-indexed {name}`TauCeti.hsymmInt`
+({forward}`TauCeti.aeval_snoc_zero_hsymmInt`).
 
 Symmetry is a corollary rather than an input: the one-row case falls out of
-`TauCeti.schurPoly_indiscrete` and the symmetry of the complete homogeneous symmetric polynomials,
-without the Bender--Knuth involution that `TauCeti.schurPoly_isSymmetric` needs in general.
+{forward}`TauCeti.schurPoly_indiscrete` and the symmetry of the complete homogeneous symmetric
+polynomials, without the Bender--Knuth involution that
+{name (scope := "TauCeti.RingTheory.MvPolynomial.Symmetric.Schur.Symmetric")}`TauCeti.schurPoly_isSymmetric`
+needs in general.
 
 ## Main definitions
 
-* `TauCeti.BoundedSSYT.rowEntry`: the letter a bounded tableau puts in a given column of its first
-  row.
-* `TauCeti.BoundedSSYT.rowMultiset`: the multiset of letters used by the first row of a bounded
-  tableau.
-* `TauCeti.BoundedSSYT.ofRowMultiset`: the one-row tableau listing a given multiset of letters in
-  increasing order.
-* `TauCeti.BoundedSSYT.rowMultisetEquiv`: the bijection between the bounded tableaux of a one-row
-  shape and the multisets of letters of size the number of columns.
+* {forward}`TauCeti.BoundedSSYT.rowEntry`: the letter a bounded tableau puts in a given column of
+  its first row.
+* {forward}`TauCeti.BoundedSSYT.rowMultiset`: the multiset of letters used by the first row of a
+  bounded tableau.
+* {forward}`TauCeti.BoundedSSYT.ofRowMultiset`: the one-row tableau listing a given multiset of
+  letters in increasing order.
+* {forward}`TauCeti.BoundedSSYT.rowMultisetEquiv`: the bijection between the bounded tableaux of a
+  one-row shape and the multisets of letters of size the number of columns.
 
 ## Main results
 
-* `TauCeti.BoundedSSYT.weight_eq_toFinsupp`: the weight of a one-row tableau is the multiplicity
-  function of the multiset of letters it uses.
-* `TauCeti.diagramSchurPoly_eq_hsymm_of_colLen_le_one`: the Schur polynomial of a one-row shape is
-  a complete homogeneous symmetric polynomial.
-* `TauCeti.schurPoly_indiscrete`: `s_{(n)} = h_n`.
-* `TauCeti.aeval_snoc_zero_hsymm`, `TauCeti.aeval_snoc_zero_hsymmInt`: stability of the complete
-  homogeneous symmetric polynomials under setting the last variable to `0`.
+* {forward}`TauCeti.BoundedSSYT.weight_eq_toFinsupp`: the weight of a one-row tableau is the
+  multiplicity function of the multiset of letters it uses.
+* {forward}`TauCeti.diagramSchurPoly_eq_hsymm_of_colLen_le_one`: the Schur polynomial of a one-row
+  shape is a complete homogeneous symmetric polynomial.
+* {forward}`TauCeti.schurPoly_indiscrete`: $`s_{(n)} = h_n`.
+* {forward}`TauCeti.aeval_snoc_zero_hsymm`, {forward}`TauCeti.aeval_snoc_zero_hsymmInt`: stability
+  of the complete homogeneous symmetric polynomials under setting the last variable to $`0`.
 
 ## References
 
-* [W. Fulton, *Young Tableaux*][fulton1997], Section 2.2.
-* [I. G. Macdonald, *Symmetric Functions and Hall Polynomials*][macdonald1995], Chapter I,
-  Section 3, where `s_{(n)} = h_n` sits beside `s_{(1ⁿ)} = e_n` as the first examples of a Schur
+* {cite "fulton1997"}[W. Fulton, _Young Tableaux_], Section 2.2.
+* {cite "macdonald1995"}[I. G. Macdonald, _Symmetric Functions and Hall Polynomials_], Chapter I,
+  Section 3, where $`s_{(n)} = h_n` sits beside $`s_{(1^n)} = e_n` as the first examples of a Schur
   function.
 -/
 
@@ -95,8 +104,8 @@ variable {N : ℕ} {μ : YoungDiagram}
 
 /-! ### The first row of a bounded tableau -/
 
-/-- The letter a bounded tableau puts in column `j` of its first row.  The shape enters only
-through the length `μ.rowLen 0` of its first row, so this reads the first row of any bounded
+/-- The letter a bounded tableau puts in column {lean}`j` of its first row.  The shape enters only
+through the length {lean}`μ.rowLen 0` of its first row, so this reads the first row of any bounded
 tableau; for a one-row shape it reads the whole tableau. -/
 def rowEntry (T : BoundedSSYT N μ) (j : Fin (μ.rowLen 0)) : Fin N :=
   ⟨T.val 0 j, entry_lt T (YoungDiagram.mem_iff_lt_rowLen.mpr j.isLt)⟩
@@ -106,7 +115,7 @@ theorem rowEntry_val (T : BoundedSSYT N μ) (j : Fin (μ.rowLen 0)) :
     (rowEntry T j : ℕ) = T.val 0 j :=
   (rfl)
 
-/-- **The first row of a bounded tableau increases weakly**, entries increasing weakly rightwards
+/-- *The first row of a bounded tableau increases weakly*, entries increasing weakly rightwards
 along every row of a semistandard tableau. -/
 theorem rowEntry_monotone (T : BoundedSSYT N μ) : Monotone (rowEntry T) := by
   intro j₁ j₂ hj
@@ -119,7 +128,7 @@ theorem rowEntry_monotone (T : BoundedSSYT N μ) : Monotone (rowEntry T) := by
 def rowMultiset (T : BoundedSSYT N μ) : Multiset (Fin N) :=
   Finset.univ.val.map (rowEntry T)
 
-/-- Defining formula for `rowMultiset`. -/
+/-- Defining formula for {name}`rowMultiset`. -/
 theorem rowMultiset_def (T : BoundedSSYT N μ) :
     rowMultiset T = Finset.univ.val.map (rowEntry T) :=
   (rfl)
@@ -130,7 +139,7 @@ theorem mem_rowMultiset {T : BoundedSSYT N μ} {x : Fin N} :
     x ∈ rowMultiset T ↔ ∃ j, rowEntry T j = x := by
   simp [rowMultiset]
 
-/-- **The first row of a bounded tableau uses one letter per column**, counted with
+/-- *The first row of a bounded tableau uses one letter per column*, counted with
 multiplicity. -/
 @[simp]
 theorem card_rowMultiset (T : BoundedSSYT N μ) :
@@ -154,7 +163,7 @@ private theorem filter_cells_eq_image (h : μ.colLen 0 ≤ 1) (T : BoundedSSYT N
   · rintro ⟨k, hk, rfl, rfl⟩
     exact ⟨⟨rfl, k.isLt⟩, congrArg Fin.val hk⟩
 
-/-- **The weight of a one-row tableau counts the letters of its row**: a letter is used as often
+/-- *The weight of a one-row tableau counts the letters of its row*: a letter is used as often
 as it occurs in the row. -/
 theorem weight_apply_eq_count (h : μ.colLen 0 ≤ 1) (T : BoundedSSYT N μ) (y : Fin N) :
     weight T y = Multiset.count y (rowMultiset T) := by
@@ -163,7 +172,7 @@ theorem weight_apply_eq_count (h : μ.colLen 0 ≤ 1) (T : BoundedSSYT N μ) (y 
     rowMultiset, Multiset.count_map]
   simp [Finset.card, Finset.filter_val, eq_comm]
 
-/-- **The weight of a one-row tableau is the multiplicity function of the letters of its row.** -/
+/-- *The weight of a one-row tableau is the multiplicity function of the letters of its row.* -/
 theorem weight_eq_toFinsupp (h : μ.colLen 0 ≤ 1) (T : BoundedSSYT N μ) :
     weight T = (rowMultiset T).toFinsupp := by
   ext y
@@ -171,12 +180,12 @@ theorem weight_eq_toFinsupp (h : μ.colLen 0 ≤ 1) (T : BoundedSSYT N μ) :
 
 /-! ### Recovering a one-row tableau from its letters -/
 
-/-- A multiset of letters, listed in increasing order and read as natural numbers: the first row
-of the tableau `TauCeti.BoundedSSYT.ofRowMultiset`.  Unlike the one-column case, a row may repeat
-a letter, so this is a genuine sorted word rather than the monotone enumeration of a set.  It is
-an implementation detail: the tableau it builds is characterised, representation-independently, by
-the round trips `TauCeti.BoundedSSYT.rowMultiset_ofRowMultiset` and
-`TauCeti.BoundedSSYT.ofRowMultiset_rowMultiset`. -/
+/-- A multiset of letters, listed in increasing order and read as natural numbers: the first row of
+the tableau {forward}`TauCeti.BoundedSSYT.ofRowMultiset`. Unlike the one-column case, a row may
+repeat a letter, so this is a genuine sorted word rather than the monotone enumeration of a set. It
+is an implementation detail: the tableau it builds is characterised, representation-independently,
+by the round trips {forward}`TauCeti.BoundedSSYT.rowMultiset_ofRowMultiset` and
+{forward}`TauCeti.BoundedSSYT.ofRowMultiset_rowMultiset`. -/
 private def rowList (s : Multiset (Fin N)) : List ℕ :=
   (s.map Fin.val).sort (· ≤ ·)
 
@@ -197,8 +206,8 @@ private theorem rowList_lt {s : Multiset (Fin N)} {x : ℕ} (hx : x ∈ rowList 
   obtain ⟨y, -, rfl⟩ := Multiset.mem_map.mp ((Multiset.mem_sort _).mp hx)
   exact y.isLt
 
-/-- **The one-row tableau listing a given multiset of letters in increasing order.**  The multiset
-must have one letter per column of the shape; that is the hypothesis `hs`.  There is no column
+/-- *The one-row tableau listing a given multiset of letters in increasing order.*  The multiset
+must have one letter per column of the shape; that is the hypothesis {lean}`hs`.  There is no column
 condition to check, a one-row shape having at most one cell per column. -/
 private def rowTableau (h : μ.colLen 0 ≤ 1) (s : Multiset (Fin N))
     (hs : Multiset.card s = μ.rowLen 0) : _root_.SemistandardYoungTableau μ where
@@ -230,7 +239,7 @@ private theorem rowTableau_apply (h : μ.colLen 0 ≤ 1) (s : Multiset (Fin N))
     rowTableau h s hs i j = if i = 0 then (rowList s).getD j 0 else 0 :=
   (rfl)
 
-/-- **The one-row tableau listing a given multiset of letters in increasing order**, as a bounded
+/-- *The one-row tableau listing a given multiset of letters in increasing order*, as a bounded
 tableau: the letters it uses come from the alphabet because they are letters of the alphabet. -/
 def ofRowMultiset (h : μ.colLen 0 ≤ 1) (s : Multiset (Fin N))
     (hs : Multiset.card s = μ.rowLen 0) : BoundedSSYT N μ :=
@@ -246,7 +255,7 @@ private theorem ofRowMultiset_apply (h : μ.colLen 0 ≤ 1) (s : Multiset (Fin N
     (ofRowMultiset h s hs).val i j = if i = 0 then (rowList s).getD j 0 else 0 :=
   rowTableau_apply h s hs i j
 
-/-- The first row of `TauCeti.BoundedSSYT.ofRowMultiset` reads off the sorted word. -/
+/-- The first row of {name}`TauCeti.BoundedSSYT.ofRowMultiset` reads off the sorted word. -/
 private theorem rowEntry_ofRowMultiset (h : μ.colLen 0 ≤ 1) (s : Multiset (Fin N))
     (hs : Multiset.card s = μ.rowLen 0) (j : Fin (μ.rowLen 0)) :
     (rowEntry (ofRowMultiset h s hs) j : ℕ) = (rowList s).getD (j : ℕ) 0 := by
@@ -259,8 +268,8 @@ private theorem ofFn_getD_rowList (s : Multiset (Fin N)) (hs : Multiset.card s =
   refine List.ext_getElem (by simp [hlen]) fun k hk hk' => ?_
   rw [List.getElem_ofFn, List.getD_eq_getElem _ _ hk']
 
-/-- **Listing a multiset of letters along a row uses exactly those letters**: the multiset of
-letters of `TauCeti.BoundedSSYT.ofRowMultiset h s hs` is `s` again. -/
+/-- *Listing a multiset of letters along a row uses exactly those letters*: the multiset of
+letters of {lean}`TauCeti.BoundedSSYT.ofRowMultiset h s hs` is {lean}`s` again. -/
 @[simp]
 theorem rowMultiset_ofRowMultiset (h : μ.colLen 0 ≤ 1) (s : Multiset (Fin N))
     (hs : Multiset.card s = μ.rowLen 0) : rowMultiset (ofRowMultiset h s hs) = s := by
@@ -273,7 +282,7 @@ theorem rowMultiset_ofRowMultiset (h : μ.colLen 0 ≤ 1) (s : Multiset (Fin N))
   rw [rowMultiset, Multiset.map_map, hentries, Fin.univ_val_map, ofFn_getD_rowList s hs,
     coe_rowList]
 
-/-- **The row of a one-row tableau is already sorted**, so it is the sorted word of its own
+/-- *The row of a one-row tableau is already sorted*, so it is the sorted word of its own
 multiset of letters. -/
 private theorem rowList_rowMultiset (T : BoundedSSYT N μ) :
     rowList (rowMultiset T) = List.ofFn fun j : Fin (μ.rowLen 0) => (T.val 0 j : ℕ) := by
@@ -284,8 +293,8 @@ private theorem rowList_rowMultiset (T : BoundedSSYT N μ) :
   · rw [← Multiset.coe_eq_coe, coe_rowList, rowMultiset, Multiset.map_map, Fin.univ_val_map]
     rfl
 
-/-- **A one-row tableau is determined by the letters it uses**: relisting the multiset of letters
-of the row of `T` in increasing order recovers `T`. -/
+/-- *A one-row tableau is determined by the letters it uses*: relisting the multiset of letters
+of the row of {lean}`T` in increasing order recovers {lean}`T`. -/
 @[simp]
 theorem ofRowMultiset_rowMultiset (h : μ.colLen 0 ≤ 1) (T : BoundedSSYT N μ) :
     ofRowMultiset h (rowMultiset T) (card_rowMultiset T) = T := by
@@ -303,7 +312,7 @@ theorem ofRowMultiset_rowMultiset (h : μ.colLen 0 ≤ 1) (T : BoundedSSYT N μ)
         hij ((YoungDiagram.mem_iff_of_colLen_le_one h).mpr ⟨rfl, hj⟩)
     · rw [ite_eq_right hi]
 
-/-- **The bounded tableaux of a one-row shape are the multisets of letters of the right size**: a
+/-- *The bounded tableaux of a one-row shape are the multisets of letters of the right size*: a
 tableau is the multiset of the letters of its row, and a multiset of letters is listed along the
 row in increasing order. -/
 def rowMultisetEquiv (h : μ.colLen 0 ≤ 1) : BoundedSSYT N μ ≃ Sym (Fin N) μ.card where
@@ -319,7 +328,7 @@ theorem rowMultisetEquiv_apply_coe (h : μ.colLen 0 ≤ 1) (T : BoundedSSYT N μ
     (rowMultisetEquiv h T : Multiset (Fin N)) = rowMultiset T :=
   (rfl)
 
-/-- The inverse of `rowMultisetEquiv` lists a multiset of letters along the row in increasing
+/-- The inverse of {name}`rowMultisetEquiv` lists a multiset of letters along the row in increasing
 order. -/
 @[simp]
 theorem rowMultisetEquiv_symm_apply (h : μ.colLen 0 ≤ 1) (s : Sym (Fin N) μ.card) :
@@ -327,7 +336,7 @@ theorem rowMultisetEquiv_symm_apply (h : μ.colLen 0 ≤ 1) (s : Sym (Fin N) μ.
       = ofRowMultiset h s.val (s.property.trans (YoungDiagram.card_eq_rowLen_of_colLen_le_one h)) :=
   (rfl)
 
-/-- **A one-row bounded tableau is determined by its weight.** -/
+/-- *A one-row bounded tableau is determined by its weight.* -/
 theorem weight_injective_of_colLen_le_one (h : μ.colLen 0 ≤ 1) :
     Function.Injective (weight (N := N) (μ := μ)) := by
   intro T U hw
@@ -340,7 +349,7 @@ end BoundedSSYT
 
 variable {N : ℕ} {R : Type*} [CommSemiring R] {μ : YoungDiagram}
 
-/-- **The Schur polynomial of a one-row shape is a complete homogeneous symmetric polynomial**:
+/-- *The Schur polynomial of a one-row shape is a complete homogeneous symmetric polynomial*:
 the tableaux of that shape are the multisets of letters of size the number of columns, each
 contributing the monomial on the letters it uses. -/
 theorem diagramSchurPoly_eq_hsymm_of_colLen_le_one (h : μ.colLen 0 ≤ 1) :
@@ -354,9 +363,9 @@ section Partition
 
 variable {σ : Type*} [Fintype σ] [DecidableEq σ]
 
-/-- **The Schur polynomial of the partition `(n)` is the `n`-th complete homogeneous symmetric
-polynomial**, `s_{(n)} = h_n`.  The diagram of `(n)` has at most one row: it is a single row of
-`n` cells for `n > 0`, and empty for `n = 0`. -/
+/-- *The Schur polynomial of the partition $`(n)` is the {lean}`n`-th complete homogeneous symmetric
+polynomial*, $`s_{(n)} = h_n`.  The diagram of $`(n)` has at most one row: it is a single row of
+{lean}`n` cells for $`n > 0`, and empty for $`n = 0`. -/
 @[simp]
 theorem schurPoly_indiscrete (n : ℕ) :
     schurPoly σ R (Nat.Partition.indiscrete n) = hsymm σ R n := by
@@ -369,10 +378,11 @@ end Partition
 
 /-! ### Stability -/
 
-/-- **Stability of the complete homogeneous symmetric polynomials**: setting the last of `n + 1`
-variables to `0` turns `h_d` in `n + 1` variables into `h_d` in `n` variables.
+/-- *Stability of the complete homogeneous symmetric polynomials*: setting the last of $`n + 1`
+variables to $`0` turns $`h_d` in $`n + 1` variables into $`h_d` in {lean}`n` variables.
 
-Not a `simp` lemma, for the reason recorded at `TauCeti.aeval_snoc_zero_diagramSchurPoly`. -/
+Not a {tactic}`simp` lemma, for the reason recorded at
+{name}`TauCeti.aeval_snoc_zero_diagramSchurPoly`. -/
 theorem aeval_snoc_zero_hsymm (n d : ℕ) :
     aeval (Fin.snoc (X : Fin n → MvPolynomial (Fin n) R) 0) (hsymm (Fin (n + 1)) R d) =
       hsymm (Fin n) R d := by
@@ -383,9 +393,9 @@ theorem aeval_snoc_zero_hsymm (n d : ℕ) :
       YoungDiagram.card_ofPartition]
   rw [h, h, aeval_snoc_zero_diagramSchurPoly]
 
-/-- **Stability of the integer-indexed complete homogeneous symmetric polynomials**: setting the
-last of `n + 1` variables to `0` turns `h_m` in `n + 1` variables into `h_m` in `n` variables, for
-every integer `m`. -/
+/-- *Stability of the integer-indexed complete homogeneous symmetric polynomials*: setting the last
+of $`n + 1` variables to $`0` turns $`h_m` in $`n + 1` variables into $`h_m` in {lean}`n` variables,
+for every integer {lean}`m`. -/
 theorem aeval_snoc_zero_hsymmInt (n : ℕ) (m : ℤ) :
     aeval (Fin.snoc (X : Fin n → MvPolynomial (Fin n) R) 0) (hsymmInt (Fin (n + 1)) R m) =
       hsymmInt (Fin n) R m := by

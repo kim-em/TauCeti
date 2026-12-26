@@ -10,6 +10,8 @@ public import Mathlib.Algebra.Polynomial.AlgebraMap
 public import Mathlib.RingTheory.Localization.Away.Basic
 import TauCeti.RingTheory.Localization.AlgHom
 
+set_option doc.verso true
+
 /-!
 # Interpolation inside a principal open of affine space
 

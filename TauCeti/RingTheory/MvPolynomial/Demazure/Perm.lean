@@ -8,26 +8,32 @@ module
 public import TauCeti.RingTheory.MvPolynomial.Demazure.Basic
 public import TauCeti.GroupTheory.Perm.Coxeter
 public import TauCeti.GroupTheory.Coxeter.NilCoxeter
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Permutation-indexed polynomial divided differences
 
-The product of adjacent polynomial Demazure operators along a reduced expression depends
-only on its permutation. `demazurePerm R w` is this operator, linear over the symmetric
-polynomials. A non-reduced expression gives zero, and composition obeys the nilCoxeter
-multiplication rule. These are the operators indexed by permutations in the nilHecke basis.
+The product of adjacent polynomial Demazure operators along a reduced expression depends only on its
+permutation. {forward}`MvPolynomial.demazurePerm` applied to $`R` and $`w` is this operator, linear
+over the symmetric polynomials. A non-reduced expression gives zero, and composition obeys the
+nilCoxeter multiplication rule. These are the operators indexed by permutations in the nilHecke
+basis.
 
-Operator products act by composition: the rightmost operator acts first. Adjacent generators
-are indexed by `Fin (n - 1)`, using the same strands as `permCoxeterSystem n`.
-No domain, characteristic, or nonzero-ring hypothesis is required.
+Operator products act by composition: the rightmost operator acts first. Adjacent generators are
+indexed by {forward_lean}`Fin (n - 1)`, using the same strands as
+{forward_lean (ns := TauCeti)}`permCoxeterSystem n`. No domain, characteristic, or nonzero-ring
+hypothesis is required.
 
 ## References
 
-* M. Khovanov and A. Lauda, *A diagrammatic approach to categorification of quantum groups I*,
+* M. Khovanov and A. Lauda, _A diagrammatic approach to categorification of quantum groups I_,
   §2.2, for the polynomial divided differences and their permutation indexing.
 
 Reduced-word independence and non-reduced vanishing use the general Coxeter results
-`TauCeti.existsUnique_reducedWordLift` and `CoxeterSystem.prod_map_eq_zero_of_not_isReduced`.
+{name}`TauCeti.existsUnique_reducedWordLift` and
+{name}`CoxeterSystem.prod_map_eq_zero_of_not_isReduced`.
 -/
 
 public section

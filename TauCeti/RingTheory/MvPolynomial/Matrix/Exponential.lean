@@ -8,14 +8,17 @@ module
 public import TauCeti.LinearAlgebra.Matrix.Exponential.Truncated
 public import TauCeti.RingTheory.MvPolynomial.Jacobian.Basic
 import TauCeti.Algebra.DualNumber.Matrix
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Polynomial coordinates of ordered products of matrix exponentials
 
-For a list of matrices `A a`, `List.expProdPoly` gives the polynomial coordinates of the
+For a list of matrices $`A(a)`, {forward}`List.expProdPoly` gives the polynomial coordinates of the
 ordered product of their truncated exponentials applied to a vector parametrized by a family
-`c` of vectors. Evaluation recovers the matrix-vector product, and
-`List.jacobiMatrixAt_expProdPoly_mulVec` computes its differential when the exponential
+$`c` of vectors. Evaluation recovers the matrix-vector product, and
+{forward}`List.jacobiMatrixAt_expProdPoly_mulVec` computes its differential when the exponential
 parameters vanish. The computation uses evaluation at dual numbers and requires each
 truncation degree to be at least two, so its constant and linear terms are retained.
 -/
@@ -30,8 +33,9 @@ section ExpProd
 
 variable {K ι α κ : Type*} [Field K] [Fintype ι] [DecidableEq ι] [Fintype κ]
 
-/-- The vector `(∏_{a ∈ l} exp(t_a A_a)) (∑_j s_j c_j)`, with the exponentials truncated below
-the degrees `d a`, for coefficients `t` and `s` in a commutative `K`-algebra `S`. -/
+/-- The vector $`(\prod_{a \in l} \exp(t_a A_a)) (\sum_j s_j c_j)`, with the exponentials truncated
+below the degrees $`d(a)`, for coefficients {lean}`t` and {lean}`s` in a commutative
+{lean}`K`-algebra {lean}`S`. -/
 noncomputable def expProdVec {S : Type*} [CommRing S] [Algebra K S] (l : List α)
     (A : α → Matrix ι ι K) (d : α → ℕ) (c : κ → ι → K) (t : α → S) (s : κ → S) : ι → S :=
   (l.map fun a ↦ expSeries (A a) (d a) (t a)).prod *ᵥ ∑ j, s j • fun i ↦ algebraMap K S (c j i)
@@ -59,13 +63,14 @@ theorem _root_.AlgHom.map_expProdVec {S S' : Type*} [CommRing S] [Algebra K S] [
   · ext i
     simp [map_sum]
 
-/-- The polynomial coordinates of `(t, s) ↦ (∏_{a ∈ l} exp(t_a A_a)) (∑_j s_j c_j)`. -/
+/-- The polynomial coordinates of
+$`(t, s) \mapsto (\prod_{a \in l} \exp(t_a A_a)) (\sum_j s_j c_j)`. -/
 noncomputable def expProdPoly (l : List α) (A : α → Matrix ι ι K) (d : α → ℕ)
     (c : κ → ι → K) (i : ι) : MvPolynomial (α ⊕ κ) K :=
   expProdVec l A d c (fun a ↦ X (Sum.inl a)) (fun j ↦ X (Sum.inr j)) i
 
 /-- The polynomial coordinates are obtained by substituting the two families of variables into
-`List.expProdVec`. -/
+{name}`List.expProdVec`. -/
 theorem expProdPoly_def (l : List α) (A : α → Matrix ι ι K) (d : α → ℕ)
     (c : κ → ι → K) (i : ι) :
     expProdPoly l A d c i =
@@ -85,9 +90,9 @@ theorem eval_expProdPoly (l : List α) (A : α → Matrix ι ι K) (d : α → �
   rw [expProdPoly, h, expProdVec]
   simp
 
-/-- **The differential of the parametrization at `t = 0`.** If every `d a` is at least `2`, the
-Jacobian matrix at a point with vanishing `t`-coordinates sends a tangent vector `w` to
-`(∑_{a ∈ l} w_a A_a) (∑_j s_j c_j) + ∑_j w_j c_j`. -/
+/-- *The differential of the parametrization at $`t = 0`.* If every $`d(a)` is at least $`2`, the
+Jacobian matrix at a point with vanishing $`t`-coordinates sends a tangent vector {lean}`w` to
+$`(\sum_{a \in l} w_a A_a) (\sum_j s_j c_j) + \sum_j w_j c_j`. -/
 theorem jacobiMatrixAt_expProdPoly_mulVec [Fintype α] (l : List α)
     (A : α → Matrix ι ι K) {d : α → ℕ} (hd : ∀ a, 2 ≤ d a) (c : κ → ι → K) (s : κ → K)
     (w : α ⊕ κ → K) :

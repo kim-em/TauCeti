@@ -11,43 +11,49 @@ public import Mathlib.RingTheory.LocalRing.ResidueField.Basic
 public import TauCeti.RingTheory.MvPolynomial.Homogeneous.Anisotropic
 import Mathlib.RingTheory.Polynomial.Quotient
 import TauCeti.RingTheory.LocalRing.ResidueField.Quotient
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
-# Diagonal forms of degree `n` and their Pfister multiples
+# Diagonal forms of degree $`n` and their Pfister multiples
 
-For coefficients `a : ι → R`, the diagonal form `⟨a⟩_n` of degree `n` is `∑ i, a i * X i ^ n`. For
-`t : κ → R`, the Pfister form `⟨⟨t⟩⟩_n` is the tensor product of the forms
-`⟨1, t j, …, t j ^ (n - 1)⟩_n`: the diagonal form whose coefficients are the monomials
-`∏ j, t j ^ e j` with exponents `e j < n`. For `n = 2` these are the diagonal quadratic forms and,
-in the convention `⟨⟨t⟩⟩ = x ^ 2 + t * y ^ 2`, the quadratic Pfister forms. In characteristic two
-cubic forms take their place: every element of a finite field of characteristic two is a square, so
-`⟨1, -b⟩_2` is never anisotropic over such a field, whereas `⟨1, -b⟩_3` can be.
+For coefficients $`a : \iota \to R`, the diagonal form $`\langle a\rangle_n` of degree $`n` is
+$`\sum_i a(i) \cdot X_i^n`. For $`t : \kappa \to R`, the Pfister form
+$`\langle\langle t\rangle\rangle_n` is the tensor product of the forms
+$`\langle1, t j, \ldots, t j^{n - 1}\rangle_n`: the diagonal form whose coefficients are the
+monomials $`\prod_j t(j)^{e(j)}` with exponents $`e(j) < n`. For $`n = 2` these are the diagonal
+quadratic forms and, in the convention $`\langle\langle t\rangle\rangle = x^2 + t \cdot y^2`, the
+quadratic Pfister forms. In characteristic two cubic forms take their place: every element of a
+finite field of characteristic two is a square, so $`\langle1, -b\rangle_2` is never anisotropic
+over such a field, whereas $`\langle1, -b\rangle_3` can be.
 
-The main result produces anisotropic forms from a uniformizer. If `⟨a⟩_n` has no nontrivial zero
-modulo `π`, then `⟨a⟩_n ⊗ ⟨⟨π⟩⟩_n` has no nontrivial zero. Over a discretely valued field this is
-because the values of the nonzero summands among the `π ^ j * ⟨a⟩_n (x j)` are pairwise distinct
-modulo `n`. The proof
-here divides a zero by `π` repeatedly, and so applies to every nonzero nonunit `π` of a domain in
-which divisibility is well founded.
+The main result produces anisotropic forms from a uniformizer. If $`\langle a\rangle_n` has no
+nontrivial zero modulo $`\pi`, then $`\langle a\rangle_n \otimes \langle\langle\pi\rangle\rangle_n`
+has no nontrivial zero. Over a discretely valued field this is because the values of the nonzero
+summands among the $`\pi^j \cdot \langle a\rangle_n(x_j)` are pairwise distinct modulo $`n`. The
+proof here divides a zero by $`\pi` repeatedly, and so applies to every nonzero nonunit $`\pi` of a
+domain in which divisibility is well founded.
 
 ## Main declarations
 
-* `TauCeti.diagonalForm`: the form `⟨a⟩_n`.
-* `TauCeti.pfisterCoeff`: the coefficients of `⟨⟨t⟩⟩_n`.
-* `TauCeti.anisotropic_diagonalForm_two_iff`: in degree two, anisotropy is that of Mathlib's
-  quadratic form `QuadraticMap.weightedSumSquares`.
-* `TauCeti.anisotropic_diagonalForm_one_neg_iff`: `⟨1, -b⟩_n` is anisotropic over a field exactly
-  when `b` is not an `n`-th power.
-* `TauCeti.anisotropic_diagonalForm_mul_pow`: if `⟨a⟩_n` is anisotropic modulo `π`, then
-  `⟨a⟩_n ⊗ ⟨⟨π⟩⟩_n` is anisotropic.
-* `TauCeti.anisotropic_diagonalForm_mul_pow_of_residue`: the case of a uniformizer of a discrete
-  valuation ring, over the fraction field.
-* `TauCeti.anisotropic_diagonalForm_mul_X_pow`: the case of the variable of a rational function
-  field.
+* {forward}`TauCeti.diagonalForm`: the form $`\langle a\rangle_n`.
+* {forward}`TauCeti.pfisterCoeff`: the coefficients of $`\langle\langle t\rangle\rangle_n`.
+* {forward}`TauCeti.anisotropic_diagonalForm_two_iff`: in degree two, anisotropy is that of
+  Mathlib's quadratic form {name}`QuadraticMap.weightedSumSquares`.
+* {forward}`TauCeti.anisotropic_diagonalForm_one_neg_iff`: $`\langle1, -b\rangle_n` is anisotropic
+  over a field exactly when $`b` is not an $`n`-th power.
+* {forward}`TauCeti.anisotropic_diagonalForm_mul_pow`: if $`\langle a\rangle_n` is anisotropic
+  modulo $`\pi`, then $`\langle a\rangle_n \otimes \langle\langle\pi\rangle\rangle_n` is
+  anisotropic.
+* {forward}`TauCeti.anisotropic_diagonalForm_mul_pow_of_residue`: the case of a uniformizer of a
+  discrete valuation ring, over the fraction field.
+* {forward}`TauCeti.anisotropic_diagonalForm_mul_X_pow`: the case of the variable of a rational
+  function field.
 
 ## References
 
-* B. Poonen, *Uniform first-order definitions in finitely generated fields*, Duke Math. J. 138
+* B. Poonen, _Uniform first-order definitions in finitely generated fields_, Duke Math. J. 138
   (2007), 1–21, Appendix A, Lemma A.4 (numbering of the first arXiv version).
 -/
 
@@ -63,7 +69,8 @@ section CommSemiring
 
 variable [CommSemiring R] [CommSemiring S]
 
-/-- The diagonal form `⟨a⟩_n = ∑ i, a i * X i ^ n` of degree `n`. -/
+/-- The diagonal form $`\langle a\rangle_n`, that is
+{lean}`(∑ i, C (a i) * X i ^ n : MvPolynomial ι R)` of degree {lean}`n`. -/
 noncomputable def diagonalForm (n : ℕ) (a : ι → R) : MvPolynomial ι R :=
   ∑ i, C (a i) * X i ^ n
 
@@ -111,8 +118,9 @@ section CommMonoid
 
 variable [CommMonoid R] [CommMonoid S]
 
-/-- The coefficients of the Pfister form `⟨⟨t⟩⟩_n` of degree `n`, the tensor product of the forms
-`⟨1, t j, …, t j ^ (n - 1)⟩_n`: the monomials in the `t j` with exponents less than `n`. -/
+/-- The coefficients of the Pfister form $`\langle\langle t\rangle\rangle_n` of degree {lean}`n`,
+the tensor product of the forms $`\langle1, t j, \ldots, t j^{n - 1}\rangle_n`: the monomials in the
+$`t(j)` with exponents less than {lean}`n`. -/
 def pfisterCoeff (n : ℕ) (t : κ → R) (e : κ → Fin n) : R :=
   ∏ j, t j ^ (e j : ℕ)
 
@@ -141,12 +149,13 @@ theorem pfisterCoeff_cons {d : ℕ} (s : R) (t : Fin d → R) (i : Fin n) (e : F
 end CommMonoid
 
 /-- In degree two, anisotropy of a diagonal form is anisotropy of the quadratic form
-`QuadraticMap.weightedSumSquares`. -/
+{name}`QuadraticMap.weightedSumSquares`. -/
 theorem anisotropic_diagonalForm_two_iff [CommSemiring R] (a : ι → R) :
     (diagonalForm 2 a).Anisotropic ↔ (QuadraticMap.weightedSumSquares R a).Anisotropic := by
   simp [anisotropic_iff, QuadraticMap.Anisotropic, QuadraticMap.weightedSumSquares_apply, sq]
 
-/-- Over a field, the form `⟨1, -b⟩_n` is anisotropic exactly when `b` is not an `n`-th power. -/
+/-- Over a field, the form $`\langle1, -b\rangle_n` is anisotropic exactly when {lean}`b` is not an
+{lean}`n`-th power. -/
 theorem anisotropic_diagonalForm_one_neg_iff {K : Type*} [Field K] (b : K) :
     (diagonalForm n ![1, -b]).Anisotropic ↔ ∀ c : K, c ^ n ≠ b := by
   refine ⟨fun h c hc ↦ ?_, fun h ↦ anisotropic_iff.mpr fun x hx ↦ ?_⟩
@@ -166,8 +175,9 @@ section IsDomain
 variable [CommRing R] [IsDomain R] [WfDvdMonoid R] {π : R}
 
 omit [WfDvdMonoid R] in
-/-- The descent step: if `⟨a⟩_n` is anisotropic modulo `π`, then `π` divides every coordinate of a
-zero of `⟨a⟩_n ⊗ ⟨⟨π⟩⟩_n`. -/
+/-- The descent step: if $`\langle a\rangle_n` is anisotropic modulo {lean}`π`, then {lean}`π`
+divides every coordinate of a zero of
+$`\langle a\rangle_n \otimes \langle\langle\pi\rangle\rangle_n`. -/
 private theorem dvd_of_sum_mul_pow_eq_zero (h0 : π ≠ 0) {a : ι → R}
     (h : (diagonalForm n fun i ↦ Ideal.Quotient.mk (Ideal.span {π}) (a i)).Anisotropic)
     {x : ι × Fin n → R} (hx : ∑ p, a p.1 * π ^ (p.2 : ℕ) * x p ^ n = 0) (k : Fin n) (i : ι) :
@@ -194,18 +204,20 @@ private theorem dvd_of_sum_mul_pow_eq_zero (h0 : π ≠ 0) {a : ι → R}
       simpa [Q] using Ideal.Quotient.eq_zero_iff_mem.mpr (Ideal.mem_span_singleton.mpr hk)) i
     exact Ideal.mem_span_singleton.mp (Ideal.Quotient.eq_zero_iff_mem.mp this)
 
-/-- **Anisotropy from a uniformizer.** Let `π` be a nonzero nonunit of a domain in which
-divisibility is well founded. If the diagonal form `⟨a⟩_n` has no nontrivial zero modulo `π`, then
-`⟨a⟩_n ⊗ ⟨⟨π⟩⟩_n` has no nontrivial zero. -/
+/-- *Anisotropy from a uniformizer.* Let {lean}`π` be a nonzero nonunit of a domain in which
+divisibility is well founded. If the diagonal form $`\langle a\rangle_n` has no nontrivial zero
+modulo {lean}`π`, then $`\langle a\rangle_n \otimes \langle\langle\pi\rangle\rangle_n` has no
+nontrivial zero. -/
 theorem anisotropic_diagonalForm_mul_pow (h0 : π ≠ 0) (hu : ¬IsUnit π) {a : ι → R}
     (h : (diagonalForm n fun i ↦ Ideal.Quotient.mk (Ideal.span {π}) (a i)).Anisotropic) :
     (diagonalForm n fun p : ι × Fin n ↦ a p.1 * π ^ (p.2 : ℕ)).Anisotropic :=
   (isHomogeneous_diagonalForm n _).anisotropic_of_forall_dvd h0 hu fun _ hx p ↦
     dvd_of_sum_mul_pow_eq_zero h0 h (by simpa using hx) p.2 p.1
 
-/-- Adjoining a slot to a Pfister multiple of a diagonal form: let `π` be a nonzero nonunit of a
-domain in which divisibility is well founded. If `⟨a⟩_n ⊗ ⟨⟨t⟩⟩_n` is anisotropic modulo `π`, then
-`⟨a⟩_n ⊗ ⟨⟨π, t⟩⟩_n` is anisotropic. -/
+/-- Adjoining a slot to a Pfister multiple of a diagonal form: let {lean}`π` be a nonzero nonunit of
+a domain in which divisibility is well founded. If
+$`\langle a\rangle_n \otimes \langle\langle t\rangle\rangle_n` is anisotropic modulo {lean}`π`, then
+$`\langle a\rangle_n \otimes \langle\langle\pi, t\rangle\rangle_n` is anisotropic. -/
 theorem anisotropic_diagonalForm_mul_pfisterCoeff_cons (h0 : π ≠ 0) (hu : ¬IsUnit π) {a : ι → R}
     {d : ℕ} {t : Fin d → R}
     (h : (diagonalForm n fun p : ι × (Fin d → Fin n) ↦
@@ -220,9 +232,11 @@ theorem anisotropic_diagonalForm_mul_pfisterCoeff_cons (h0 : π ≠ 0) (hu : ¬I
   ext p
   simp [e, Fin.consEquiv, mul_comm, mul_left_comm]
 
-/-- **Anisotropy over a discretely valued field.** Let `R` be a discrete valuation ring with
-uniformizer `π` and fraction field `K`. If the reduction of the diagonal form `⟨a⟩_n` to the residue
-field has no nontrivial zero, then `⟨a⟩_n ⊗ ⟨⟨π⟩⟩_n` has no nontrivial zero over `K`. -/
+/-- *Anisotropy over a discretely valued field.* Let {lean}`R` be a discrete valuation ring with
+uniformizer {lean}`π` and fraction field {lean}`K`. If the reduction of the diagonal form
+$`\langle a\rangle_n` to the residue field has no nontrivial zero, then
+$`\langle a\rangle_n \otimes \langle\langle\pi\rangle\rangle_n` has no nontrivial zero over
+{lean}`K`. -/
 theorem anisotropic_diagonalForm_mul_pow_of_residue {R : Type*} [CommRing R] [IsDomain R]
     [IsDiscreteValuationRing R] (K : Type*) [CommRing K] [Algebra R K] [IsFractionRing R K] {π : R}
     (hπ : Irreducible π) {a : ι → R}
@@ -235,8 +249,9 @@ theorem anisotropic_diagonalForm_mul_pow_of_residue {R : Type*} [CommRing R] [Is
   simpa using ((isHomogeneous_diagonalForm n _).anisotropic_map_algebraMap_iff K).mpr
     (anisotropic_diagonalForm_mul_pow hπ.ne_zero hπ.not_isUnit h')
 
-/-- **Anisotropy over a rational function field.** If a diagonal form `⟨a⟩_n` over a field `F` is
-anisotropic, then `⟨a⟩_n ⊗ ⟨⟨X⟩⟩_n` is anisotropic over the field of rational functions `F(X)`. -/
+/-- *Anisotropy over a rational function field.* If a diagonal form $`\langle a\rangle_n` over a
+field {lean}`F` is anisotropic, then $`\langle a\rangle_n \otimes \langle\langle X\rangle\rangle_n`
+is anisotropic over the field of rational functions $`F(X)`. -/
 theorem anisotropic_diagonalForm_mul_X_pow {F : Type*} [Field F] (K : Type*) [CommRing K]
     [Algebra (Polynomial F) K] [IsFractionRing (Polynomial F) K] {a : ι → F}
     (h : (diagonalForm n a).Anisotropic) :

@@ -9,6 +9,8 @@ public import TauCeti.RingTheory.Polynomial.SquarefreeBasis
 public import TauCeti.RingTheory.MvPolynomial.Lazard.Map
 import TauCeti.RingTheory.MvPolynomial.GCDMonoid
 
+set_option doc.verso true
+
 /-!
 # Lazard content and multiplicity reconstruction from squarefree bases
 
@@ -29,9 +31,9 @@ evaluations.
 
 S. McCallum, A. Parusiński, L. Paunescu, *Validity proof of Lazard's method for CAD
 construction*, Journal of Symbolic Computation 92 (2019), Sections 2 and 5.
-The factorizations are `Finset.IsSquarefreeBasis.exists_eq_C_content_mul_unit_mul_prod` and
-`Finset.IsSquarefreeBasis.exists_rootMultiplicity_eq_sum`;
-the multiplicative evaluation is `MvPolynomial.lazardEvalHom`.
+The factorizations are {name}`Finset.IsSquarefreeBasis.exists_eq_C_content_mul_unit_mul_prod` and
+{name}`Finset.IsSquarefreeBasis.exists_rootMultiplicity_eq_sum`;
+the multiplicative evaluation is {name}`MvPolynomial.lazardEvalHom`.
 -/
 
 public section
@@ -164,9 +166,9 @@ theorem rootMultiplicity_lazardEval_eq (hB : F.IsSquarefreeBasis B)
   rw [he a t, he a' t']
   exact Finset.sum_congr rfl fun b hb' ↦ congrArg (e b * ·) (hb b hb')
 
-/-- If every basis member divides a nonzero input, the union of the roots in `R` of the nonzero
-inputs' Lazard evaluations is exactly the union of the roots of the basis evaluations. Thus a
-complete basis stack also covers the input family, and every basis section is used by an input. -/
+/-- If every basis member divides a nonzero input, the union of the roots in {lean}`R` of the
+nonzero inputs' Lazard evaluations is exactly the union of the roots of the basis evaluations. Thus
+a complete basis stack also covers the input family, and every basis section is used by an input. -/
 theorem exists_isRoot_lazardEval_iff (hB : F.IsSquarefreeBasis B)
     (hdvd : ∀ b ∈ B, ∃ f ∈ F, f ≠ 0 ∧ b ∣ f) (a : Fin n → R) (t : R) :
     (∃ f ∈ F, f ≠ 0 ∧ ((swap f).lazardEval (Polynomial.C ∘ a)).IsRoot t) ↔

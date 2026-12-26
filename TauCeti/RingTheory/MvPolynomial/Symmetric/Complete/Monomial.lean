@@ -9,51 +9,59 @@ public import TauCeti.Combinatorics.Enumerative.Partition.NatMatrixCount
 public import TauCeti.RingTheory.MvPolynomial.Symmetric.Complete.Basic
 public import TauCeti.RingTheory.MvPolynomial.Symmetric.Schur.HsymmPart
 public import TauCeti.RingTheory.MvPolynomial.Symmetric.Schur.Monomial
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # The complete homogeneous symmetric polynomials in the monomial basis
 
-For a partition `μ` of `n`, the product `h_μ = h_{μ₁} ⋯ h_{μ_k}` of complete homogeneous symmetric
-polynomials expands in the monomial symmetric polynomials as
+For a partition $`\mu` of $`n`, the product $`h_{\mu} = h_{\mu_1} \cdots h_{\mu_k}` of complete
+homogeneous symmetric polynomials expands in the monomial symmetric polynomials as
 
-`h_μ = ∑_ν N_{μν} m_ν`,
+$`h_{\mu} = \sum_{\nu} N_{\mu\nu} m_{\nu}`,
 
-where `N_{μν}` (`Nat.Partition.natMatrixCount`) is the number of matrices of natural numbers whose
-row sums are the parts of `μ` and whose column sums are the parts of `ν`. In each factor `h_{μᵢ}`
-choose a monomial of degree `μᵢ`; recording its exponents as the `i`-th row of a matrix, the
-product of the chosen monomials is `x^e` exactly when the column sums of the matrix are `e`
-(`TauCeti.coeff_prod_hsymm`). This is the expansion in every finite alphabet, over every
-commutative semiring.
+where $`N_{\mu\nu}` ({name}`Nat.Partition.natMatrixCount`) is the number of matrices of natural
+numbers whose row sums are the parts of $`\mu` and whose column sums are the parts of $`\nu`. In
+each factor $`h_{\mu_i}` choose a monomial of degree $`\mu_i`; recording its exponents as the
+$`i`-th row of a matrix, the product of the chosen monomials is $`x^e` exactly when the column sums
+of the matrix are $`e` ({forward}`TauCeti.coeff_prod_hsymm`). This is the expansion in every finite
+alphabet, over every commutative semiring.
 
-Comparing with the expansion through the Schur polynomials, `h_μ = ∑_ξ K_{ξμ} s_ξ` and
-`s_ξ = ∑_ν K_{ξν} m_ν`, gives `N_{μν} = ∑_ξ K_{ξμ} K_{ξν}`
-(`Nat.Partition.natMatrixCount_eq_sum_kostkaNumber_mul`), the numerical shadow of the
+Comparing with the expansion through the Schur polynomials,
+$`h_{\mu} = \sum_{\xi} K_{\xi\mu} s_{\xi}` and $`s_{\xi} = \sum_{\nu} K_{\xi\nu} m_{\nu}`, gives
+$`N_{\mu\nu} = \sum_{\xi} K_{\xi\mu} K_{\xi\nu}`
+({forward}`Nat.Partition.natMatrixCount_eq_sum_kostkaNumber_mul`), the numerical shadow of the
 Robinson–Schensted–Knuth correspondence between matrices of natural numbers and pairs of
 semistandard tableaux of the same shape.
 
-Evaluating `h_n` at the monomials of degree `m`, each once, gives the polynomial whose
-coefficient of `x^e` counts the multisets of `n` multisets of `m` letters in which each letter `i`
-occurs `eᵢ` times in total (`TauCeti.coeff_aeval_hsymm_prod_map_X`). This is the plethysm `hₙ[hₘ]`
-in finitely many variables.
+Evaluating $`h_n` at the monomials of degree $`m`, each once, gives the polynomial whose coefficient
+of $`x^e` counts the multisets of $`n` multisets of $`m` letters in which each letter $`i` occurs
+$`e_i` times in total ({forward}`TauCeti.coeff_aeval_hsymm_prod_map_X`). This is the plethysm
+$`h_n[h_m]` in finitely many variables.
 
 ## Main results
 
-* `TauCeti.coeff_prod_hsymm`: the coefficient of `x^e` in `h_{r₁} ⋯ h_{r_k}` is the number, cast
-  to the coefficient semiring, of matrices of natural numbers with row sums `r` and column sums `e`.
-* `Nat.Partition.natMatrixCount_eq_sum_kostkaNumber_mul`: `N_{μν} = ∑_ξ K_{ξμ} K_{ξν}`.
-* `TauCeti.hsymmPart_eq_sum_natMatrixCount_smul_msymm`: **`h_μ = ∑_ν N_{μν} m_ν`**.
-* `TauCeti.hsymm_eq_sum_msymm`: `h_n = ∑_ν m_ν`, the sum of all monomials of degree `n`.
-* `TauCeti.coeff_hsymmPart_eq_natMatrixCount`: the coefficient of `h_μ` at any monomial `x^e` of
-  degree `n` is `N_{μν}` for the partition `ν` of the exponents of `e`.
-* `TauCeti.coeff_aeval_hsymm_prod_map_X`: the coefficients of `h_n` evaluated at the monomials of
-  degree `m` count multisets of `n` multisets of `m` letters.
+* {forward}`TauCeti.coeff_prod_hsymm`: the coefficient of $`x^e` in $`h_{r_1} \cdots h_{r_k}` is the
+  number, cast to the coefficient semiring, of matrices of natural numbers with row sums $`r` and
+  column sums $`e`.
+* {forward}`Nat.Partition.natMatrixCount_eq_sum_kostkaNumber_mul`:
+  $`N_{\mu\nu} = \sum_{\xi} K_{\xi\mu} K_{\xi\nu}`.
+* {forward}`TauCeti.hsymmPart_eq_sum_natMatrixCount_smul_msymm`:
+  *$`h_{\mu} = \sum_{\nu} N_{\mu\nu} m_{\nu}`*.
+* {forward}`TauCeti.hsymm_eq_sum_msymm`: $`h_n = \sum_{\nu} m_{\nu}`, the sum of all monomials of
+  degree $`n`.
+* {forward}`TauCeti.coeff_hsymmPart_eq_natMatrixCount`: the coefficient of $`h_{\mu}` at any
+  monomial $`x^e` of degree $`n` is $`N_{\mu\nu}` for the partition $`\nu` of the exponents of $`e`.
+* {forward}`TauCeti.coeff_aeval_hsymm_prod_map_X`: the coefficients of $`h_n` evaluated at the
+  monomials of degree $`m` count multisets of $`n` multisets of $`m` letters.
 
 ## References
 
-* [I. G. Macdonald, *Symmetric Functions and Hall Polynomials*][macdonald1995], Chapter I,
-  Section 6: the transition matrix from the `h_μ` to the `m_ν` and its factorization through the
-  Kostka matrix.
-* R. P. Stanley, *Enumerative Combinatorics, Vol. 2*, Proposition 7.5.1.
+* {cite "macdonald1995"}[I. G. Macdonald, _Symmetric Functions and Hall Polynomials_], Chapter I,
+  Section 6: the transition matrix from the $`h_{\mu}` to the $`m_{\nu}` and its factorization
+  through the Kostka matrix.
+* R. P. Stanley, _Enumerative Combinatorics, Vol. 2_, Proposition 7.5.1.
 -/
 
 public section
@@ -66,10 +74,10 @@ open YoungDiagram (ofPartition)
 
 variable {σ R : Type*} [Fintype σ] [DecidableEq σ] [CommSemiring R] {n : ℕ}
 
-/-- **The coefficients of a product of complete homogeneous symmetric polynomials count matrices**:
-the coefficient of `x^e` in `h_{r₁} ⋯ h_{r_k}` is the number, cast to the coefficient semiring `R`,
-of matrices of natural numbers whose `i`-th row sums to `rᵢ` and whose column sums are the exponents
-of `e`. -/
+/-- *The coefficients of a product of complete homogeneous symmetric polynomials count matrices*:
+the coefficient of $`x^e` in $`h_{r_1} \cdots h_{r_k}` is the number, cast to the coefficient
+semiring {lean}`R`, of matrices of natural numbers whose $`i`-th row sums to $`r_i` and whose column
+sums are the exponents of {lean}`e`. -/
 theorem coeff_prod_hsymm {ι : Type*} [Fintype ι] [DecidableEq ι] (r : ι → ℕ) (e : σ →₀ ℕ) :
     (∏ i, hsymm σ R (r i)).coeff e = #(marginMatrices r e) := by
   simp_rw [marginMatrices_def, hsymm_eq_sum_piAntidiag R, prod_univ_sum, coeff_sum, card_filter,
@@ -81,10 +89,10 @@ theorem coeff_prod_hsymm {ι : Type*} [Fintype ι] [DecidableEq ι] (r : ι → 
   refine if_congr ?_ rfl rfl
   simp [Finsupp.ext_iff, eq_comm]
 
-/-- **`hₙ` at the monomials of degree `m` counts multisets of multisets**: evaluate `h_n` at the
-monomials of degree `m` in the variables `σ`, each once, indexed by the multisets of `m` letters.
-The coefficient of `x^e` in the result is the number of multisets of `n` multisets of `m` letters
-in which each letter `i` occurs `eᵢ` times in total. -/
+/-- *$`h_n` at the monomials of degree {lean}`m` counts multisets of multisets*: evaluate $`h_n` at
+the monomials of degree {lean}`m` in the variables {lean}`σ`, each once, indexed by the multisets of
+{lean}`m` letters. The coefficient of $`x^e` in the result is the number of multisets of {lean}`n`
+multisets of {lean}`m` letters in which each letter $`i` occurs $`e_i` times in total. -/
 theorem coeff_aeval_hsymm_prod_map_X (m n : ℕ) (e : σ →₀ ℕ) :
     (aeval (fun s : Sym σ m => ((s : Multiset σ).map (X : σ → MvPolynomial σ R)).prod)
         (hsymm (Sym σ m) R n)).coeff e =
@@ -105,17 +113,17 @@ theorem coeff_aeval_hsymm_prod_map_X (m n : ℕ) (e : σ →₀ ℕ) :
   simp only [coeff_monomial, @eq_comm _ e, sum_boole, Nat.card_eq_fintype_card,
     Fintype.card_subtype]
 
-/-- The coefficient of `h_μ` at the monomial `x^ν` whose exponents are the parts of `ν`, in the
-alphabet with one letter per part of `ν`, is `N_{μν}`. -/
+/-- The coefficient of $`h_{\mu}` at the monomial $`x^{\nu}` whose exponents are the parts of
+{lean}`ν`, in the alphabet with one letter per part of {lean}`ν`, is $`N_{\mu\nu}`. -/
 private theorem coeff_hsymmPart_rowLenWeight (μ ν : n.Partition) :
     (hsymmPart (Fin ν.parts.card) R μ).coeff (rowLenWeight ν.parts.card (ofPartition ν)) =
       μ.natMatrixCount ν := by
   rw [hsymmPart_eq_prod_hsymm_rowLen, coeff_prod_hsymm, Nat.Partition.natMatrixCount_eq_card,
     funext (rowLenWeight_apply (N := ν.parts.card) (μ := ofPartition ν))]
 
-/-- **`N_{μν} = ∑_ξ K_{ξμ} K_{ξν}`**: the number of matrices of natural numbers with margins `μ`
-and `ν` is the number of pairs of semistandard tableaux of a common shape, with contents `μ` and
-`ν`. -/
+/-- *$`N_{\mu\nu} = \sum_{\xi} K_{\xi\mu} K_{\xi\nu}`*: the number of matrices of natural numbers
+with margins {lean}`μ` and {lean}`ν` is the number of pairs of semistandard tableaux of a common
+shape, with contents {lean}`μ` and {lean}`ν`. -/
 theorem _root_.Nat.Partition.natMatrixCount_eq_sum_kostkaNumber_mul (μ ν : n.Partition) :
     μ.natMatrixCount ν = ∑ ξ : n.Partition, kostkaNumber ξ μ * kostkaNumber ξ ν := by
   have hd := degree_rowLenWeight_ofPartition ν le_rfl
@@ -127,10 +135,11 @@ theorem _root_.Nat.Partition.natMatrixCount_eq_sum_kostkaNumber_mul (μ ν : n.P
     weightPartition_rowLenWeight ν le_rfl, Nat.cast_id, Nat.cast_id, smul_eq_mul]
 
 variable (σ R) in
-/-- **The monomial expansion of `h_μ`**: `h_μ = ∑_ν N_{μν} m_ν`, the coefficients being the
-numbers of matrices of natural numbers with row sums the parts of `μ` and column sums the parts of
-`ν`. The sum runs over every partition of `n`: those with more parts than the alphabet has letters
-contribute nothing, their monomial symmetric polynomial vanishing there. -/
+/-- *The monomial expansion of $`h_{\mu}`*: $`h_{\mu} = \sum_{\nu} N_{\mu\nu} m_{\nu}`, the
+coefficients being the numbers of matrices of natural numbers with row sums the parts of {lean}`μ`
+and column sums the parts of $`\nu`. The sum runs over every partition of {lean}`n`: those with more
+parts than the alphabet has letters contribute nothing, their monomial symmetric polynomial
+vanishing there. -/
 theorem hsymmPart_eq_sum_natMatrixCount_smul_msymm (μ : n.Partition) :
     hsymmPart σ R μ = ∑ ν : n.Partition, (μ.natMatrixCount ν : R) • msymm σ R ν := by
   simp_rw [hsymmPart_eq_sum_kostkaNumber_smul_schurPoly σ μ,
@@ -139,15 +148,16 @@ theorem hsymmPart_eq_sum_natMatrixCount_smul_msymm (μ : n.Partition) :
   exact sum_comm
 
 variable (σ R) in
-/-- **The complete homogeneous symmetric polynomial is the sum of the monomial symmetric
-polynomials**: `h_n = ∑_{ν ⊢ n} m_ν`, the monomials of degree `n` being grouped by the partition of
-their exponents. -/
+/-- *The complete homogeneous symmetric polynomial is the sum of the monomial symmetric
+polynomials*: $`h_n = \sum_{\nu \vdash n} m_{\nu}`, the monomials of degree {lean}`n` being grouped
+by the partition of their exponents. -/
 theorem hsymm_eq_sum_msymm (n : ℕ) : hsymm σ R n = ∑ ν : n.Partition, msymm σ R ν :=
   (Fintype.sum_fiberwise (fun s : Sym σ n => Nat.Partition.ofSym s)
     fun s => (s.val.map X).prod).symm
 
-/-- **The coefficients of `h_μ` are the numbers `N_{μν}`**: the coefficient of `h_μ` at a monomial
-`x^e` of degree `n` is `N_{μν}` for the partition `ν` of the exponents of `e`. -/
+/-- *The coefficients of $`h_{\mu}` are the numbers $`N_{\mu\nu}`*: the coefficient of $`h_{\mu}` at
+a monomial $`x^e` of degree {lean}`n` is $`N_{\mu\nu}` for the partition $`\nu` of the exponents of
+{lean}`e`. -/
 theorem coeff_hsymmPart_eq_natMatrixCount (μ : n.Partition) {e : σ →₀ ℕ} (he : e.degree = n) :
     (hsymmPart σ R μ).coeff e = μ.natMatrixCount (weightPartition e he) := by
   rw [hsymmPart_eq_sum_natMatrixCount_smul_msymm σ R μ, coeff_sum_smul_msymm R _ he]

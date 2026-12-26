@@ -9,30 +9,37 @@ public import TauCeti.Algebra.HopfAlgebra.ConnectedGraded
 public import TauCeti.RingTheory.MvPolynomial.Quasisymmetric.Stable.Bialgebra
 public import TauCeti.RingTheory.MvPolynomial.Symmetric.Stable.HopfAlgebra
 import TauCeti.Algebra.HopfAlgebra.Basic
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # The Hopf algebra of quasisymmetric functions
 
-Over a commutative ring `R`, the bialgebra `QSym_R` of quasisymmetric functions is connected graded
-for its grading by the summands `QSymⁿ` (`TauCeti.QuasisymmetricFunction.isHomogeneous_comul`,
-`TauCeti.QuasisymmetricFunction.algebraMap_summand_zero_surjective`). A connected graded bialgebra
-is a Hopf algebra (`TauCeti.HopfAlgebra.ofConnectedGraded`), so `QSym_R` is one, with antipode given
-by Takeuchi's formula (`TauCeti.HopfAlgebra.antipode_apply_of_mem`) and preserving degree.
+Over a commutative ring $`R`, the bialgebra $`\operatorname{QSym}_R` of quasisymmetric functions is
+connected graded for its grading by the summands $`\operatorname{QSym}^n`
+({name}`TauCeti.QuasisymmetricFunction.isHomogeneous_comul`,
+{name}`TauCeti.QuasisymmetricFunction.algebraMap_summand_zero_surjective`). A connected graded
+bialgebra is a Hopf algebra ({name}`TauCeti.HopfAlgebra.ofConnectedGraded`), so
+$`\operatorname{QSym}_R` is one, with antipode given by Takeuchi's formula
+({name}`TauCeti.HopfAlgebra.antipode_apply_of_mem`) and preserving degree.
 
-The inclusion `ι : Λ_R → QSym_R` is a morphism of bialgebras between Hopf algebras, so it commutes
-with the antipodes.
+The inclusion $`\iota : \Lambda_R \to \operatorname{QSym}_R` is a morphism of bialgebras between
+Hopf algebras, so it commutes with the antipodes.
 
 ## Main results
 
-* `TauCeti.QuasisymmetricFunction.instHopfAlgebra`: the Hopf algebra structure on `QSym_R`.
-* `TauCeti.QuasisymmetricFunction.antipode_of_mem_summand`: the antipode preserves degree.
-* `TauCeti.SymmetricFunction.antipode_toQuasisymmetricFunction`: `ι` commutes with the antipodes.
+* {forward}`TauCeti.QuasisymmetricFunction.instHopfAlgebra`: the Hopf algebra structure on
+  $`\operatorname{QSym}_R`.
+* {forward}`TauCeti.QuasisymmetricFunction.antipode_of_mem_summand`: the antipode preserves degree.
+* {forward}`TauCeti.SymmetricFunction.antipode_toQuasisymmetricFunction`: $`\iota` commutes with the
+  antipodes.
 
 ## References
 
-* D. Grinberg and V. Reiner, *Hopf algebras in combinatorics*, arXiv:1409.8356v7, Section 5.1:
-  the Hopf algebra `QSym`, a connected graded bialgebra (Proposition 5.1.7 for its coproduct), hence
-  a Hopf algebra by Proposition 1.4.16.
+* D. Grinberg and V. Reiner, _Hopf algebras in combinatorics_, arXiv:1409.8356v7, Section 5.1: the
+  Hopf algebra $`\operatorname{QSym}`, a connected graded bialgebra (Proposition 5.1.7 for its
+  coproduct), hence a Hopf algebra by Proposition 1.4.16.
 -/
 
 public section
@@ -45,16 +52,17 @@ namespace QuasisymmetricFunction
 
 variable (R : Type*) [CommRing R]
 
-/-- **The quasisymmetric functions form a Hopf algebra**: as a connected graded bialgebra, their
+/-- *The quasisymmetric functions form a Hopf algebra*: as a connected graded bialgebra, their
 antipode is the convolution inverse of the identity, given by Takeuchi's formula
-(`TauCeti.HopfAlgebra.antipode_apply_of_mem`). -/
+({name}`TauCeti.HopfAlgebra.antipode_apply_of_mem`). -/
 noncomputable instance instHopfAlgebra : _root_.HopfAlgebra R (QuasisymmetricFunction R) :=
   TauCeti.HopfAlgebra.ofConnectedGraded (B := QuasisymmetricFunction R)
     (𝒜 := summand R fun n => stableQuasisymmetricSubmodule R n) (isHomogeneous_comul R)
     (algebraMap_summand_zero_surjective R)
 
 variable {R} in
-/-- **The antipode preserves degree**: it sends `QSymⁿ` to `QSymⁿ`. -/
+/-- *The antipode preserves degree*: it sends $`\operatorname{QSym}^n` to $`\operatorname{QSym}^n`.
+-/
 theorem antipode_of_mem_summand {n : ℕ} (f : stableQuasisymmetricSubmodule R n) :
     HopfAlgebraStruct.antipode R (DirectSum.of _ n f : QuasisymmetricFunction R) ∈
       summand R (fun n => stableQuasisymmetricSubmodule R n) n :=
@@ -68,8 +76,8 @@ namespace SymmetricFunction
 
 variable (R : Type*) [CommRing R]
 
-/-- **The inclusion `ι : Λ_R → QSym_R` commutes with the antipodes**, being a morphism of
-bialgebras between Hopf algebras. -/
+/-- *The inclusion $`\iota : \Lambda_R \to \operatorname{QSym}_R` commutes with the antipodes*,
+being a morphism of bialgebras between Hopf algebras. -/
 @[simp]
 theorem antipode_toQuasisymmetricFunction (x : SymmetricFunction R) :
     HopfAlgebraStruct.antipode R (toQuasisymmetricFunction R x) =

@@ -12,59 +12,75 @@ public import Mathlib.RingTheory.Polynomial.Basic
 public import Mathlib.RingTheory.Ideal.Colon
 import Mathlib.Algebra.MvPolynomial.CommRing
 import TauCeti.RingTheory.Ideal.Operations.TriangularProduct
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Polynomials with restricted support
 
-Mathlib's `MvPolynomial.basisRestrictSupport R s` is the basis of `MvPolynomial.restrictSupport R s`
-indexed by `s`. This file records its coordinates (the coefficients) and its basis vectors (the
-monomials with coefficient `1`), and from them the basic theory of these finite polynomial spaces:
-coefficient extensionality, the rank, change of coefficients along a ring map, and the comparison
-with the native degree spaces.
+Mathlib's {name}`MvPolynomial.basisRestrictSupport` of $`R` and $`s` is the basis of
+{name}`MvPolynomial.restrictSupport` of $`R` and $`s`, indexed by $`s`. This file records its
+coordinates (the coefficients) and its basis vectors (the monomials with coefficient $`1`), and
+from them the basic theory of these finite polynomial spaces: coefficient extensionality, the
+rank, change of coefficients along a ring map, and the comparison with the native degree spaces.
 
 ## Main results
 
-* `MvPolynomial.eq_of_mem_restrictSupport_of_coeff_eq`: two polynomials supported on `s` with
-  the same coefficients on `s` are equal.
-* `MvPolynomial.mem_submodule_of_support`: a submodule containing every unit monomial in the
-  support of a polynomial contains the polynomial.
-* `MvPolynomial.finrank_restrictSupport`, `MvPolynomial.finrank_restrictSupport_finset`: the
-  rank of `restrictSupport R T` over a ring with the strong rank condition is the number of
-  exponents in `T`.
-* `MvPolynomial.mapRestrictSupport`: changing coefficients along `f : R →+* S`, as an
-  `f`-semilinear map `restrictSupport R s → restrictSupport S s` carrying the monomial basis to the
-  monomial basis.
-* `MvPolynomial.mem_restrictSupport_iff_degreeOf_le`: the degree box `{μ | ∀ i, μ i ≤ d i}`
-  supports exactly the polynomials with `degreeOf i ≤ d i`. Mathlib's `restrictDegree σ R m` is by
-  definition the box of the constant bound `m`. The total-degree ball is
-  `MvPolynomial.restrictTotalDegree_eq_restrictSupport`
-  (`TauCeti/RingTheory/MvPolynomial/RestrictTotalDegree.lean`).
-* `MvPolynomial.degreeOf_lt_of_mem_restrictSupport`: a support restriction bounding the exponent
-  of one variable bounds `degreeOf`. Conversely, `MvPolynomial.mem_restrictSupport_of_degreeOf_lt`
-  gives a support restriction from a strict partial-degree bound.
-* `MvPolynomial.uniqueAlgEquiv_mem_degreeLT_iff`, `MvPolynomial.map_restrictSupport_uniqueAlgEquiv`:
-  in one variable, the box `{μ | μ default < N}` corresponds to `Polynomial.degreeLT R N` under
-  `MvPolynomial.uniqueAlgEquiv`.
-* `MvPolynomial.X_mem_colon_restrictSupportIdeal`: if `i ∈ s` and `d i ≤ 1`, then `X i` multiplies
-  `∏_{j ∈ s} X j` into the ideal spanned by the monomials not dividing `X^d`.
-* `MvPolynomial.mem_restrictSupportIdeal_compl_Iic_iff`: that ideal consists of the polynomials
-  with no monomial dividing `X^d`.
-* `MvPolynomial.coeff_mul_prod_add_eq_ite`: for factors `Γ t * ∏_{ty j = t} X j + ζ t` whose
-  corrections `ζ t`, multiplied by the variables of the earlier types, have no monomial dividing
-  `∏_j X j`, the coefficients of `F` times their product at the monomials dividing `∏_j X j`
-  vanish, except the top one, which is the constant term of `F * ∏_t Γ t`.
-* `MvPolynomial.restrictSupport_inter`: `restrictSupport` on an intersection of exponent sets equals
-  the intersection of the corresponding `restrictSupport` submodules.
+* {forward}`MvPolynomial.eq_of_mem_restrictSupport_of_coeff_eq`: two polynomials supported on $`s`
+  with the same coefficients on $`s` are equal.
+* {forward}`MvPolynomial.mem_submodule_of_support`: a submodule containing every unit monomial in
+  the support of a polynomial contains the polynomial.
+* {forward}`MvPolynomial.finrank_restrictSupport`,
+  {forward}`MvPolynomial.finrank_restrictSupport_finset`: the rank of
+  $`\operatorname{restrictSupport}(R, T)` over a ring with the strong rank condition is the number
+  of exponents in $`T`.
+* {forward}`MvPolynomial.mapRestrictSupport`: changing coefficients along a ring homomorphism $`f`
+  from $`R` to $`S`, as an $`f`-semilinear map
+  $`\operatorname{restrictSupport}(R, s) \to \operatorname{restrictSupport}(S, s)` carrying the
+  monomial basis to the monomial basis.
+* {forward}`MvPolynomial.mem_restrictSupport_iff_degreeOf_le`: the degree box
+  $`\{\mu \mid \forall i,\ \mu(i) \le d(i)\}` supports exactly the polynomials with
+  $`\operatorname{degreeOf}(i) \le d(i)`. Mathlib's $`\operatorname{restrictDegree}(\sigma, R, m)`
+  is by definition the box of the constant bound $`m`. The total-degree ball is
+  {name (scope := "TauCeti.RingTheory.MvPolynomial.RestrictTotalDegree")}`MvPolynomial.restrictTotalDegree_eq_restrictSupport`
+  ({module -checked}`TauCeti.RingTheory.MvPolynomial.RestrictTotalDegree`).
+* {forward}`MvPolynomial.degreeOf_lt_of_mem_restrictSupport`: a support restriction bounding the
+  exponent of one variable bounds {name}`MvPolynomial.degreeOf`. Conversely,
+  {forward}`MvPolynomial.mem_restrictSupport_of_degreeOf_lt` gives a support restriction from a
+  strict partial-degree bound.
+* {forward}`MvPolynomial.uniqueAlgEquiv_mem_degreeLT_iff`,
+  {forward}`MvPolynomial.map_restrictSupport_uniqueAlgEquiv`: in one variable, the box
+  $`\{\mu \mid \mu(\operatorname{default}) < N\}` corresponds to {name}`Polynomial.degreeLT` of $`R`
+  and $`N` under {name}`MvPolynomial.uniqueAlgEquiv`.
+* {forward}`MvPolynomial.X_mem_colon_restrictSupportIdeal`: if $`i \in s` and $`d i \le 1`, then
+  $`X_i` multiplies $`\prod_{j \in s} X j` into the ideal spanned by the monomials not dividing
+  $`X^d`.
+* {forward}`MvPolynomial.mem_restrictSupportIdeal_compl_Iic_iff`: that ideal consists of the
+  polynomials with no monomial dividing $`X^d`.
+* {forward}`MvPolynomial.coeff_mul_prod_add_eq_ite`: for factors
+  $`\Gamma(t) \prod_{\operatorname{ty}(j) = t} X_j + \zeta(t)` whose corrections $`\zeta t`,
+  multiplied by the variables of the earlier types, have no monomial dividing $`\prod_j X j`, the
+  coefficients of $`F` times their product at the monomials dividing $`\prod_j X j` vanish, except
+  the top one, which is the constant term of $`F \cdot \prod_t \Gamma(t)`.
+* {forward}`MvPolynomial.restrictSupport_inter`:
+  {forward_lean (ns := MvPolynomial)}`restrictSupport` on an intersection of exponent sets equals
+  the intersection of the corresponding {forward_lean (ns := MvPolynomial)}`restrictSupport`
+  submodules.
 
 ## Provenance
 
-`MvPolynomial.X_mem_colon_restrictSupportIdeal` follows `New.Selmer.X_mem_colon_nonDivisorIdeal`
-in grh-lean (https://github.com/lsernau/grh-lean, at commit
-`72fead102f663d5c7a407964a13dc0cf9d977207`, Apache 2.0, Copyright 2026 Anthropic, PBC), file
-`src/New/Congruences/FirstOrder/FittingBlock.lean`, generalized from the monomial `∏_j X_j` to
-any exponent `d` with `d i ≤ 1`. `MvPolynomial.coeff_mul_prod_add_eq_ite` follows
-`New.Selmer.coeff_mul_prod_of_mem_colon` in the same file, for any assignment of types to the
+{forward}`MvPolynomial.X_mem_colon_restrictSupportIdeal` follows the source's lemma on the colon of
+the non-divisor ideal in grh-lean (https://github.com/lsernau/grh-lean, at commit
+[72fead102f663d5c7a407964a13dc0cf9d977207][grhlean-72fead1], Apache 2.0, Copyright 2026 Anthropic,
+PBC), file [src/New/Congruences/FirstOrder/FittingBlock.lean][FittingBlock], generalized from the
+monomial $`\prod_j X_j` to any exponent $`d` with $`d i \le 1`.
+{forward}`MvPolynomial.coeff_mul_prod_add_eq_ite` follows the source's lemma on coefficients of
+products by elements of the colon ideal in the same file, for any assignment of types to the
 variables.
+
+[grhlean-72fead1]: https://github.com/lsernau/grh-lean/tree/72fead102f663d5c7a407964a13dc0cf9d977207
+[FittingBlock]: https://github.com/lsernau/grh-lean/blob/72fead102f663d5c7a407964a13dc0cf9d977207/grh/src/New/Congruences/FirstOrder/FittingBlock.lean
 -/
 
 public section
@@ -73,7 +89,7 @@ namespace MvPolynomial
 
 variable {σ R : Type*} [CommSemiring R] {s : Set (σ →₀ ℕ)}
 
-/-- The coordinates of a polynomial in `basisRestrictSupport` are its coefficients. -/
+/-- The coordinates of a polynomial in {name}`basisRestrictSupport` are its coefficients. -/
 @[simp]
 theorem basisRestrictSupport_repr_apply (p : restrictSupport R s) (c : s) :
     (basisRestrictSupport R s).repr p c = (p : MvPolynomial σ R).coeff c :=
@@ -81,7 +97,7 @@ theorem basisRestrictSupport_repr_apply (p : restrictSupport R s) (c : s) :
   -- reads off coefficients.
   rfl
 
-/-- The basis vectors of `basisRestrictSupport` are the monomials with coefficient `1`. -/
+/-- The basis vectors of {name}`basisRestrictSupport` are the monomials with coefficient $`1`. -/
 @[simp]
 theorem basisRestrictSupport_apply_coe (c : s) :
     (basisRestrictSupport R s c : MvPolynomial σ R) = monomial (c : σ →₀ ℕ) 1 := by
@@ -91,13 +107,13 @@ theorem basisRestrictSupport_apply_coe (c : s) :
   refine (basisRestrictSupport R s).repr.injective (Finsupp.ext fun d ↦ ?_)
   simp [Finsupp.single_apply, coeff_monomial, Subtype.ext_iff]
 
-/-- The basis vector of `basisRestrictSupport` at `c` is the monomial `X ^ c` with coefficient `1`,
-as an element of `restrictSupport R s`. -/
+/-- The basis vector of {name}`basisRestrictSupport` at {lean}`c` is the monomial $`X^c` with
+coefficient $`1`, as an element of {lean}`restrictSupport R s`. -/
 theorem basisRestrictSupport_apply (c : s) :
     basisRestrictSupport R s c = ⟨monomial (c : σ →₀ ℕ) 1, by simp⟩ :=
   Subtype.ext (basisRestrictSupport_apply_coe c)
 
-/-- Two polynomials supported on `s` whose coefficients agree on `s` are equal. -/
+/-- Two polynomials supported on {lean}`s` whose coefficients agree on {lean}`s` are equal. -/
 theorem eq_of_mem_restrictSupport_of_coeff_eq {p q : MvPolynomial σ R}
     (hp : p ∈ restrictSupport R s) (hq : q ∈ restrictSupport R s)
     (h : ∀ μ ∈ s, p.coeff μ = q.coeff μ) : p = q := by
@@ -109,7 +125,7 @@ theorem eq_of_mem_restrictSupport_of_coeff_eq {p q : MvPolynomial σ R}
       exact hμ (hr (mem_support_iff.2 hc))
     rw [h0 hp, h0 hq]
 
-/-- Elements of `restrictSupport R s` are determined by their coefficients on `s`. -/
+/-- Elements of {lean}`restrictSupport R s` are determined by their coefficients on {lean}`s`. -/
 theorem restrictSupport_ext {p q : restrictSupport R s}
     (h : ∀ μ ∈ s, (p : MvPolynomial σ R).coeff μ = (q : MvPolynomial σ R).coeff μ) : p = q :=
   Subtype.ext <| eq_of_mem_restrictSupport_of_coeff_eq p.property q.property h
@@ -122,14 +138,16 @@ theorem mem_submodule_of_support {p : MvPolynomial σ R} {N : Submodule R (MvPol
   exact Submodule.span_le.2 (Set.image_subset_iff.2 h) hp
 
 variable (R s) in
-/-- The rank of `restrictSupport R s` is the number of exponents in `s` (`0` if `s` is infinite).
+/-- The rank of {lean}`restrictSupport R s` is the number of exponents in {lean}`s` ($`0` if
+{lean}`s` is infinite).
 -/
 theorem finrank_restrictSupport [StrongRankCondition R] :
     Module.finrank R (restrictSupport R s) = Nat.card s :=
   Module.finrank_eq_nat_card_basis (basisRestrictSupport R s)
 
 variable (R) in
-/-- The rank of the polynomials supported on a finite set `T` of exponents is `#T`. -/
+/-- The rank of the polynomials supported on a finite set {lean}`T` of exponents is {lean}`T.card`.
+-/
 @[simp]
 theorem finrank_restrictSupport_finset [StrongRankCondition R] (T : Finset (σ →₀ ℕ)) :
     Module.finrank R (restrictSupport R (T : Set (σ →₀ ℕ))) = T.card := by
@@ -141,8 +159,8 @@ theorem map_mem_restrictSupport {S : Type*} [CommSemiring S] (f : R →+* S)
   (mem_restrictSupport_iff S).2 ((Finset.coe_subset.2 (support_map_subset f p)).trans hp)
 
 variable (s) in
-/-- Changing the coefficients of the polynomials supported on `s` along a ring map
-`f : R →+* S`, as an `f`-semilinear map. -/
+/-- Changing the coefficients of the polynomials supported on {lean}`s` along a ring map
+{lean}`f : R →+* S`, as an {lean}`f`-semilinear map. -/
 noncomputable def mapRestrictSupport {S : Type*} [CommSemiring S] (f : R →+* S) :
     restrictSupport R s →ₛₗ[f] restrictSupport S s where
   toFun p := ⟨map f p, map_mem_restrictSupport f p.property⟩
@@ -160,22 +178,23 @@ theorem mapRestrictSupport_basisRestrictSupport {S : Type*} [CommSemiring S] (f 
     (c : s) : mapRestrictSupport s f (basisRestrictSupport R s c) = basisRestrictSupport S s c :=
   Subtype.ext <| by simp
 
-/-- The degree box `{μ | ∀ i, μ i ≤ d i}` supports exactly the polynomials of partial degrees
-`degreeOf i ≤ d i`. -/
+/-- The degree box $`\{\mu \mid \forall i,\ \mu(i) \le d(i)\}` supports exactly the polynomials of
+partial degrees $`\operatorname{degreeOf}(i) \le d(i)`. -/
 theorem mem_restrictSupport_iff_degreeOf_le {d : σ → ℕ} {p : MvPolynomial σ R} :
     p ∈ restrictSupport R {μ | ∀ i, μ i ≤ d i} ↔ ∀ i, p.degreeOf i ≤ d i := by
   simp only [mem_restrictSupport_iff, Set.subset_def, Finset.mem_coe, Set.mem_ofPred_eq,
     degreeOf_le_iff]
   exact ⟨fun h i μ hμ ↦ h μ hμ i, fun h μ hμ i ↦ h i μ hμ⟩
 
-/-- If every exponent in `s` has `i`-th entry below `B > 0`, then so does the `i`-th partial degree
-of every polynomial supported on `s`. -/
+/-- If every exponent in {lean}`s` has {lean}`i`-th entry below $`B > 0`, then so does the
+{lean}`i`-th partial degree of every polynomial supported on {lean}`s`. -/
 theorem degreeOf_lt_of_mem_restrictSupport {p : MvPolynomial σ R} (hp : p ∈ restrictSupport R s)
     {i : σ} {B : ℕ} (hB : 0 < B) (hs : ∀ μ ∈ s, μ i < B) : p.degreeOf i < B :=
   (degreeOf_lt_iff hB).2 fun μ hμ ↦ hs μ (hp hμ)
 
-/-- In one variable, the polynomials supported on the box `{μ | μ default < N}` are those whose
-image under `uniqueAlgEquiv` has degree below `N`. -/
+/-- In one variable, the polynomials supported on the box
+$`\{\mu \mid \mu(\operatorname{default}) < N\}` are those whose image under {name}`uniqueAlgEquiv`
+has degree below {lean}`N`. -/
 theorem uniqueAlgEquiv_mem_degreeLT_iff [Unique σ] {N : ℕ} {p : MvPolynomial σ R} :
     uniqueAlgEquiv R σ p ∈ Polynomial.degreeLT R N ↔
       p ∈ restrictSupport R {μ : σ →₀ ℕ | μ default < N} := by
@@ -191,8 +210,8 @@ theorem uniqueAlgEquiv_mem_degreeLT_iff [Unique σ] {N : ℕ} {p : MvPolynomial 
     simp only [Set.mem_ofPred_eq, Finsupp.single_eq_same] at this
     omega
 
-/-- In one variable, the box `{μ | μ default < N}` corresponds to `Polynomial.degreeLT R N` under
-`uniqueAlgEquiv`. -/
+/-- In one variable, the box $`\{\mu \mid \mu(\operatorname{default}) < N\}` corresponds to
+{lean}`Polynomial.degreeLT R N` under {name}`uniqueAlgEquiv`. -/
 theorem map_restrictSupport_uniqueAlgEquiv [Unique σ] (N : ℕ) :
     (restrictSupport R {μ : σ →₀ ℕ | μ default < N}).map (uniqueAlgEquiv R σ).toLinearMap =
       Polynomial.degreeLT R N := by
@@ -200,14 +219,16 @@ theorem map_restrictSupport_uniqueAlgEquiv [Unique σ] (N : ℕ) :
   rw [Submodule.mem_map_equiv, ← uniqueAlgEquiv_mem_degreeLT_iff]
   exact iff_of_eq (congrArg (· ∈ _) ((uniqueAlgEquiv R σ).apply_symm_apply q))
 
-/-- A polynomial of `n`-degree below `d` is supported on the exponents `μ` with `μ n < d`. -/
+/-- A polynomial of {lean}`n`-degree below {lean}`d` is supported on the exponents $`\mu` with
+$`\mu n < d`. -/
 theorem mem_restrictSupport_of_degreeOf_lt {n : σ} {d : ℕ} {F : MvPolynomial σ R}
     (hF : F.degreeOf n < d) : F ∈ restrictSupport R {μ : σ →₀ ℕ | μ n < d} :=
   (mem_restrictSupport_iff (R := R)).mpr fun μ hμ ↦
     (degreeOf_lt_iff ((Nat.zero_le _).trans_lt hF)).mp hF μ hμ
 
-/-- If `i ∈ s` and `d i ≤ 1`, then `X i` multiplies `∏_{j ∈ s} X j` into the ideal spanned by the
-monomials that do not divide `X^d`: the product is a monomial in which `X i` occurs twice. -/
+/-- If $`i \in s` and {lean}`d i ≤ 1`, then $`X_i` multiplies $`\prod_{j \in s} X j` into the ideal
+spanned by the monomials that do not divide $`X^d`: the product is a monomial in which $`X_i` occurs
+twice. -/
 theorem X_mem_colon_restrictSupportIdeal {d : σ →₀ ℕ} {s : Finset σ} {i : σ} (hi : i ∈ s)
     (hd : d i ≤ 1) :
     (X i : MvPolynomial σ R) ∈
@@ -224,8 +245,8 @@ theorem X_mem_colon_restrictSupportIdeal {d : σ →₀ ℕ} {s : Finset σ} {i 
   intro e he
   rwa [Finset.mem_singleton.1 (support_monomial_subset he)]
 
-/-- The ideal spanned by the monomials that do not divide `X^d` consists of the polynomials with
-no monomial dividing `X^d`. -/
+/-- The ideal spanned by the monomials that do not divide $`X^d` consists of the polynomials with
+no monomial dividing $`X^d`. -/
 theorem mem_restrictSupportIdeal_compl_Iic_iff {d : σ →₀ ℕ} {p : MvPolynomial σ R} :
     p ∈ restrictSupportIdeal R (Set.Iic d)ᶜ (IsLowerSet.Iic d).compl ↔ ∀ e ≤ d, p.coeff e = 0 := by
   rw [← Submodule.restrictScalars_mem R, restrictScalars_restrictSupportIdeal,
@@ -233,11 +254,12 @@ theorem mem_restrictSupportIdeal_compl_Iic_iff {d : σ →₀ ℕ} {p : MvPolyno
   refine ⟨fun h e he ↦ notMem_support_iff.1 fun hs ↦ h hs he, fun h e he hed ↦ ?_⟩
   exact mem_support_iff.1 he (h e hed)
 
-/-- **Leading coefficients of triangular products.** Let each variable `j` have a type `ty j`
-in a finite linear order, and let `ζ t` be corrections such that `ζ t * ∏_{ty j < t} X j` has no
-monomial dividing `∏_j X j`. Then, at every monomial `X^e` dividing `∏_j X j`, the coefficient of
-`F * ∏_t (Γ t * ∏_{ty j = t} X j + ζ t)` is `0`, except at `∏_j X j` itself, where it is the
-constant term of `F * ∏_t Γ t`. -/
+/-- *Leading coefficients of triangular products.* Let each variable $`j` have a type
+$`\operatorname{ty}(j)` in a finite linear order, and let $`\zeta t` be corrections such that
+$`\zeta(t) \prod_{\operatorname{ty}(j) < t} X_j` has no monomial dividing $`\prod_j X j`. Then, at
+every monomial $`X^e` dividing $`\prod_j X j`, the coefficient of
+$`F \cdot \prod_t \left(\Gamma(t) \prod_{\operatorname{ty}(j) = t} X_j + \zeta(t)\right)` is $`0`,
+except at $`\prod_j X j` itself, where it is the constant term of $`F \cdot \prod_t \Gamma(t)`. -/
 theorem coeff_mul_prod_add_eq_ite {R : Type*} [CommRing R] [Fintype σ] [DecidableEq σ]
     {T : Type*} [Fintype T] [LinearOrder T] (ty : σ → T) (F : MvPolynomial σ R)
     {Γ ζ : T → MvPolynomial σ R}

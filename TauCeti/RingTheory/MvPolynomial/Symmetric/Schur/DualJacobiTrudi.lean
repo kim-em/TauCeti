@@ -11,71 +11,83 @@ import TauCeti.Algebra.Ring.Parity
 import TauCeti.Combinatorics.Young.BoxShuffle
 import TauCeti.Combinatorics.Young.Diagram
 import TauCeti.RingTheory.MvPolynomial.Symmetric.Complete.ToeplitzMinor
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # The dual Jacobi--Trudi identity
 
-The Schur polynomial `s_μ` is a determinant of elementary symmetric polynomials indexed by the
-column lengths `μ'ⱼ` of `μ`:
+The Schur polynomial $`s_{\mu}` is a determinant of elementary symmetric polynomials indexed by the
+column lengths $`\mu'_j` of $`\mu`:
 
-`s_μ = det (e_{μ'ᵢ - i + j})_{0 ≤ i, j < r}`
+$`s_{\mu} = \det (e_{\mu'_i - i + j})_{0 \le i, j < r}`
 
-for every `r` at least the number of columns of `μ`, in any number of variables and over any
-commutative ring.  The indices are integers, and `e_m` is `0` for `m < 0`; this is
-`TauCeti.esymmInt`.  Combined with the Jacobi--Trudi identity
-`TauCeti.diagramSchurPoly_eq_det_hsymmInt`, it says that the determinant of complete homogeneous
-symmetric polynomials attached to the rows of `μ` equals the determinant of elementary symmetric
-polynomials attached to its columns, `YoungDiagram.det_hsymmInt_eq_det_esymmInt`; this form holds in
-any finite alphabet.  For a one-column shape the identity is `TauCeti.schurPoly_ones`,
-`s_{(1ⁿ)} = e_n`.
+for every $`r` at least the number of columns of $`\mu`, in any number of variables and over any
+commutative ring. The indices are integers, and $`e_m` is $`0` for $`m < 0`; this is
+{name}`TauCeti.esymmInt`. Combined with the Jacobi--Trudi identity
+{name}`TauCeti.diagramSchurPoly_eq_det_hsymmInt`, it says that the determinant of complete
+homogeneous symmetric polynomials attached to the rows of $`\mu` equals the determinant of
+elementary symmetric polynomials attached to its columns,
+{forward}`YoungDiagram.det_hsymmInt_eq_det_esymmInt`; this form holds in any finite alphabet. For a
+one-column shape the identity is
+{name (scope := "TauCeti.RingTheory.MvPolynomial.Symmetric.Schur.Elementary")}`TauCeti.schurPoly_ones`,
+$`s_{(1^n)} = e_n`.
 
-The determinant form holds for a pair of diagrams `μ` (`inner`) and `λ` (`outer`) as well:
-`det (h_{λᵢ - μⱼ - i + j})_{i, j < m} = det (e_{λ'ᵢ - μ'ⱼ - i + j})_{i, j < n}` whenever both fit
-in the box with `m` rows and `n` columns, `YoungDiagram.det_skew_hsymmInt_eq_det_skew_esymmInt`.
-For `μ ≤ λ` the two sides are the determinants of the skew Jacobi--Trudi identity and of its dual
-for the skew shape `λ / μ` (Macdonald (I.5.4), (I.5.5)), so this identity is the step from one to
-the other.  The straight case is `μ = ⊥`.
+The determinant form holds for a pair of diagrams $`\mu`
+({name (scope := "Mathlib.Analysis.InnerProductSpace.Defs")}`Inner.inner`) and $`\lambda`
+($`\operatorname{outer}`) as well:
+$`\det (h_{\lambda_i - \mu_j - i + j})_{i, j < m} = \det (e_{\lambda'_i - \mu'_j - i + j})_{i, j < n}`
+whenever both fit in the box with $`m` rows and $`n` columns,
+{forward}`YoungDiagram.det_skew_hsymmInt_eq_det_skew_esymmInt`. For $`\mu \le \lambda` the two sides
+are the determinants of the skew Jacobi--Trudi identity and of its dual for the skew shape
+$`\lambda / \mu` (Macdonald (I.5.4), (I.5.5)), so this identity is the step from one to the other.
+The straight case is $`\mu = \bot`.
 
 ## The proof
 
-The route is Macdonald's (I.2.9).  We describe it for one diagram `μ`; for a pair, the rows of the
-minor of `H` are shuffled by `inner` and its columns by `outer`, and the sign of each shuffle
-cancels the signs it contributes to the complementary minor of `E`.  Let `μ` fit in the box with
-`m` rows and `n` columns, and put `K = m + n`.
+The route is Macdonald's (I.2.9). We describe it for one diagram $`\mu`; for a pair, the rows of the
+minor of $`H` are shuffled by
+{name (scope := "Mathlib.Analysis.InnerProductSpace.Defs")}`Inner.inner` and its columns by
+$`\operatorname{outer}`, and the sign of each shuffle cancels the signs it contributes to the
+complementary minor of $`E`. Let $`\mu` fit in the box with $`m` rows and $`n` columns, and put
+$`K = m + n`.
 
-* The Toeplitz matrices `H = (h_{j - i})` and `E = ((-1)^{j - i} e_{j - i})` of size `K` are
-  inverse to each other (`TauCeti.hsymmToeplitz_mul_esymmToeplitz`) and have determinant `1`.
-* The `m` numbers `μ_{m-1-q} + q` and the `n` numbers `m + j - μ'ⱼ` are complementary in
-  `{0, …, K - 1}` (Macdonald (I.1.7)): the first family increases in `q`, the second in `j`, and
-  `m + j - μ'ⱼ < μᵢ + m - 1 - i` holds exactly when the cell `(i, j)` lies in `μ`, the reverse
-  strict inequality holding otherwise.  Listing the first family and then the second is therefore
-  a permutation of `{0, …, K - 1}`, `YoungDiagram.boxShufflePerm`, whose inversions are in
-  bijection with the cells of `μ`, so its sign is `(-1)^{|μ|}`
-  (`YoungDiagram.sign_boxShufflePerm`).
+* The Toeplitz matrices $`H = (h_{j - i})` and $`E = ((-1)^{j - i} e_{j - i})` of size $`K` are
+  inverse to each other ({name}`TauCeti.hsymmToeplitz_mul_esymmToeplitz`) and have determinant $`1`.
+* The $`m` numbers $`\mu_{m-1-q} + q` and the $`n` numbers $`m + j - \mu'_j` are complementary in
+  $`\{0, \ldots, K - 1\}` (Macdonald (I.1.7)): the first family increases in $`q`, the second in
+  $`j`, and $`m + j - \mu'_j < \mu_i + m - 1 - i` holds exactly when the cell $`(i, j)` lies in
+  $`\mu`, the reverse strict inequality holding otherwise. Listing the first family and then the
+  second is therefore a permutation of $`\{0, \ldots, K - 1\}`, {name}`YoungDiagram.boxShufflePerm`,
+  whose inversions are in bijection with the cells of $`\mu`, so its sign is $`(-1)^{|\mu|}`
+  ({name}`YoungDiagram.sign_boxShufflePerm`).
 * Jacobi's complementary-minor identity for the two Toeplitz matrices,
-  `TauCeti.det_submatrix_hsymmToeplitz`, applied with the shuffle `τ`, equates the minor of `H` on
-  the first `m` rows and the shuffled first `m` columns with `sign τ` times the complementary minor
-  of `E`.  The first is, after reversing the order of its rows and columns, the transpose of the
-  Jacobi--Trudi matrix `(h_{μᵢ - i + j})`.  The second is `((-1)^{μ'ⱼ - j + k} e_{μ'ⱼ - j + k})`,
-  whose determinant is `(-1)^{|μ|} det (e_{μ'ⱼ - j + k})` by
-  `TauCeti.det_submatrix_esymmToeplitz`, and the signs cancel.
+  {name}`TauCeti.det_submatrix_hsymmToeplitz`, applied with the shuffle $`\tau`, equates the minor
+  of $`H` on the first $`m` rows and the shuffled first $`m` columns with
+  $`\operatorname{sign}(\tau)` times the complementary minor of $`E`. The first is, after reversing
+  the order of its rows and columns, the transpose of the Jacobi--Trudi matrix
+  $`(h_{\mu_i - i + j})`. The second is $`((-1)^{\mu'_j - j + k} e_{\mu'_j - j + k})`, whose
+  determinant is $`(-1)^{|\mu|} \det (e_{\mu'_j - j + k})` by
+  {name}`TauCeti.det_submatrix_esymmToeplitz`, and the signs cancel.
 
 ## Main results
 
-* `YoungDiagram.det_skew_hsymmInt_eq_det_skew_esymmInt`: for `μ` and `λ` inside the `m × n`
-  box, `det (h_{λᵢ - μⱼ - i + j})_{i, j < m} = det (e_{λ'ᵢ - μ'ⱼ - i + j})_{i, j < n}`.
-* `YoungDiagram.det_hsymmInt_eq_det_esymmInt`: for `μ` inside the `m × n` box,
-  `det (h_{μᵢ - i + j})_{i, j < m} = det (e_{μ'ᵢ - i + j})_{i, j < n}`.
-* `TauCeti.diagramSchurPoly_eq_det_esymmInt`: **the dual Jacobi--Trudi identity** for the Schur
-  polynomial of a Young diagram.
-* `Nat.Partition.schurPoly_eq_det_esymmInt`: the dual Jacobi--Trudi identity for the Schur
+* {forward}`YoungDiagram.det_skew_hsymmInt_eq_det_skew_esymmInt`: for $`\mu` and $`\lambda` inside
+  the $`m \times n` box,
+  $`\det (h_{\lambda_i - \mu_j - i + j})_{i, j < m} = \det (e_{\lambda'_i - \mu'_j - i + j})_{i, j < n}`.
+* {forward}`YoungDiagram.det_hsymmInt_eq_det_esymmInt`: for $`\mu` inside the $`m \times n` box,
+  $`\det (h_{\mu_i - i + j})_{i, j < m} = \det (e_{\mu'_i - i + j})_{i, j < n}`.
+* {forward}`TauCeti.diagramSchurPoly_eq_det_esymmInt`: *the dual Jacobi--Trudi identity* for the
+  Schur polynomial of a Young diagram.
+* {forward}`Nat.Partition.schurPoly_eq_det_esymmInt`: the dual Jacobi--Trudi identity for the Schur
   polynomial of a partition.
 
 ## References
 
-* [I. G. Macdonald, *Symmetric Functions and Hall Polynomials*][macdonald1995], Chapter I,
+* {cite "macdonald1995"}[I. G. Macdonald, _Symmetric Functions and Hall Polynomials_], Chapter I,
   (1.7), (2.9), (3.5), (5.4), (5.5).
-* R. P. Stanley, *Enumerative Combinatorics, Vol. 2*, Corollary 7.16.2.
+* R. P. Stanley, _Enumerative Combinatorics, Vol. 2_, Corollary 7.16.2.
 -/
 
 public section
@@ -88,26 +100,27 @@ open TauCeti MvPolynomial Finset
 
 variable {R : Type*} [CommRing R] {σ : Type*} [Fintype σ] [DecidableEq σ]
 
-/-- The box shuffle of `μ` sends the index `q < m`, the image of `q` under the splitting `e` of
-`Fin (m + n)` as `Fin n ⊕ Fin m`, to `μ_{m-1-q} + q`. -/
+/-- The box shuffle of {lean}`μ` sends the index $`q < m`, the image of {lean}`q` under the
+splitting {lean}`e` of {lean}`Fin (m + n)` as {lean}`Fin n ⊕ Fin m`, to $`\mu_{m-1-q} + q`. -/
 private theorem boxShufflePerm_comp_inr (μ : YoungDiagram) {m n : ℕ} (hm : μ.colLen 0 ≤ m)
     (hn : μ.rowLen 0 ≤ n) (e : Fin n ⊕ Fin m ≃ Fin (m + n))
     (he : e = (Equiv.sumComm (Fin n) (Fin m)).trans finSumFinEquiv) (q : Fin m) :
     (((boxShufflePerm hm hn ∘ e ∘ Sum.inr) q : Fin (m + n)) : ℕ) = μ.rowLen (m - (q + 1)) + q := by
   simp [he, boxShufflePerm_apply_val, boxShuffle_def]
 
-/-- The box shuffle of `μ` sends the index `m + j`, the image of `j < n` under the splitting `e`
-of `Fin (m + n)` as `Fin n ⊕ Fin m`, to `m + j - μ'ⱼ`. -/
+/-- The box shuffle of {lean}`μ` sends the index $`m + j`, the image of $`j < n` under the splitting
+{lean}`e` of {lean}`Fin (m + n)` as {lean}`Fin n ⊕ Fin m`, to $`m + j - \mu'_j`. -/
 private theorem boxShufflePerm_comp_inl (μ : YoungDiagram) {m n : ℕ} (hm : μ.colLen 0 ≤ m)
     (hn : μ.rowLen 0 ≤ n) (e : Fin n ⊕ Fin m ≃ Fin (m + n))
     (he : e = (Equiv.sumComm (Fin n) (Fin m)).trans finSumFinEquiv) (j : Fin n) :
     (((boxShufflePerm hm hn ∘ e ∘ Sum.inl) j : Fin (m + n)) : ℕ) = m + j - μ.colLen j := by
   simp [he, boxShufflePerm_apply_val, boxShuffle_def]
 
-/-- The minor of the complete-symmetric Toeplitz matrix `H` on the first `m` rows shuffled by
-`inner` and the first `m` columns shuffled by `outer` is the skew Jacobi--Trudi matrix, reversed
-and transposed. Here `e` splits `Fin (m + n)` as `Fin n ⊕ Fin m`, so that the `Fin m` part is the
-first `m` indices. -/
+/-- The minor of the complete-symmetric Toeplitz matrix $`H` on the first {lean}`m` rows shuffled by
+{name (scope := "Mathlib.Analysis.InnerProductSpace.Defs")}`Inner.inner` and the first {lean}`m`
+columns shuffled by {lean}`outer` is the skew Jacobi--Trudi matrix, reversed and transposed. Here
+{lean}`e` splits {lean}`Fin (m + n)` as {lean}`Fin n ⊕ Fin m`, so that the {lean}`Fin m` part is the
+first {lean}`m` indices. -/
 private theorem submatrix_hsymmToeplitz_boxShufflePerm (inner outer : YoungDiagram) {m n : ℕ}
     (him : inner.colLen 0 ≤ m) (hin : inner.rowLen 0 ≤ n) (hom : outer.colLen 0 ≤ m)
     (hon : outer.rowLen 0 ≤ n) (e : Fin n ⊕ Fin m ≃ Fin (m + n))
@@ -125,9 +138,10 @@ private theorem submatrix_hsymmToeplitz_boxShufflePerm (inner outer : YoungDiagr
   omega
 
 omit [DecidableEq σ] in
-/-- The complementary minor of the elementary-symmetric Toeplitz matrix `E`, stripped of its
-signs, is the dual skew Jacobi--Trudi matrix, and the row signs `(-1)^{m + j - outer'ⱼ}` and the
-column signs `(-1)^{m + k - inner'ₖ}` leave `(-1)^{|outer| + |inner|}`. -/
+/-- The complementary minor of the elementary-symmetric Toeplitz matrix $`E`, stripped of its signs,
+is the dual skew Jacobi--Trudi matrix, and the row signs $`(-1)^{m + j - \operatorname{outer}'_j}`
+and the column signs $`(-1)^{m + k - \operatorname{inner}'_k}` leave
+$`(-1)^{|\operatorname{outer}| + |\operatorname{inner}|}`. -/
 private theorem complementary_minor_boxShufflePerm (inner outer : YoungDiagram) {m n : ℕ}
     (him : inner.colLen 0 ≤ m) (hin : inner.rowLen 0 ≤ n) (hom : outer.colLen 0 ≤ m)
     (hon : outer.rowLen 0 ≤ n) (e : Fin n ⊕ Fin m ≃ Fin (m + n))
@@ -160,13 +174,16 @@ private theorem complementary_minor_boxShufflePerm (inner outer : YoungDiagram) 
   congr 1
   omega
 
-/-- **The skew `h`-determinant of the rows equals the skew `e`-determinant of the columns.**  For
-Young diagrams `inner` and `outer` with at most `m` rows and at most `n` columns,
-`det (h_{λᵢ - μⱼ - i + j})_{i, j < m} = det (e_{λ'ᵢ - μ'ⱼ - i + j})_{i, j < n}`, where `λ` is
-`outer`, `μ` is `inner`, `λᵢ`, `μⱼ` are the row lengths, `λ'ᵢ`, `μ'ⱼ` the column lengths, and
-`h_k = e_k = 0` for `k < 0`.  No containment `inner ≤ outer` is assumed.  For `inner ≤ outer` the
-left side is the skew Jacobi--Trudi determinant of the skew shape `outer / inner`, so this is the
-passage from the skew Jacobi--Trudi identity to its dual form. -/
+/-- *The skew $`h`-determinant of the rows equals the skew $`e`-determinant of the columns.* For
+Young diagrams {name (scope := "Mathlib.Analysis.InnerProductSpace.Defs")}`Inner.inner` and
+{lean}`outer` with at most {lean}`m` rows and at most {lean}`n` columns,
+$`\det (h_{\lambda_i - \mu_j - i + j})_{i, j < m} = \det (e_{\lambda'_i - \mu'_j - i + j})_{i, j < n}`,
+where $`\lambda` is {lean}`outer`, $`\mu` is
+{name (scope := "Mathlib.Analysis.InnerProductSpace.Defs")}`Inner.inner`, $`\lambda_i`, $`\mu_j` are
+the row lengths, $`\lambda'_i`, $`\mu'_j` the column lengths, and $`h_k = e_k = 0` for $`k < 0`. No
+containment {lean}`inner ≤ outer` is assumed. For {lean}`inner ≤ outer` the left side is the skew
+Jacobi--Trudi determinant of the skew shape $`\operatorname{outer} / \operatorname{inner}`, so this
+is the passage from the skew Jacobi--Trudi identity to its dual form. -/
 theorem det_skew_hsymmInt_eq_det_skew_esymmInt (inner outer : YoungDiagram) {m n : ℕ}
     (him : inner.colLen 0 ≤ m) (hin : inner.rowLen 0 ≤ n) (hom : outer.colLen 0 ≤ m)
     (hon : outer.rowLen 0 ≤ n) :
@@ -192,12 +209,13 @@ theorem det_skew_hsymmInt_eq_det_skew_esymmInt (inner outer : YoungDiagram) {m n
   linear_combination (Matrix.of fun i j : Fin n =>
     esymmInt σ R ((outer.colLen i : ℤ) - inner.colLen j - (i : ℕ) + (j : ℕ))).det * hsq
 
-/-- **The `h`-determinant of the rows equals the `e`-determinant of the columns.**  For a Young
-diagram `μ` with at most `m` rows and at most `n` columns,
-`det (h_{μᵢ - i + j})_{i, j < m} = det (e_{μ'ᵢ - i + j})_{i, j < n}`, where `μᵢ` and `μ'ᵢ` are the
-row and column lengths, and `h_k = e_k = 0` for `k < 0`.  By the Jacobi--Trudi identity the left
-side is the Schur polynomial `s_μ`, so this is the dual Jacobi--Trudi identity in determinant
-form.  It is the case `inner = ⊥` of `YoungDiagram.det_skew_hsymmInt_eq_det_skew_esymmInt`. -/
+/-- *The $`h`-determinant of the rows equals the $`e`-determinant of the columns.* For a Young
+diagram {lean}`μ` with at most {lean}`m` rows and at most {lean}`n` columns,
+$`\det (h_{\mu_i - i + j})_{i, j < m} = \det (e_{\mu'_i - i + j})_{i, j < n}`, where $`\mu_i` and
+$`\mu'_i` are the row and column lengths, and $`h_k = e_k = 0` for $`k < 0`. By the Jacobi--Trudi
+identity the left side is the Schur polynomial $`s_{\mu}`, so this is the dual Jacobi--Trudi
+identity in determinant form. It is the case $`\operatorname{inner} = \bot` of
+{name}`YoungDiagram.det_skew_hsymmInt_eq_det_skew_esymmInt`. -/
 theorem det_hsymmInt_eq_det_esymmInt (μ : YoungDiagram) {m n : ℕ} (hm : μ.colLen 0 ≤ m)
     (hn : μ.rowLen 0 ≤ n) :
     (Matrix.of fun i j : Fin m => hsymmInt σ R ((μ.rowLen i : ℤ) - (i : ℕ) + (j : ℕ))).det =
@@ -211,11 +229,11 @@ namespace TauCeti
 
 variable {R : Type*} [CommRing R]
 
-/-- **The dual Jacobi--Trudi identity.**  The Schur polynomial of a Young diagram `μ` in the
-alphabet `Fin N` is the determinant `det (e_{μ'ᵢ - i + j})_{0 ≤ i, j < r}` of elementary symmetric
-polynomials, where `μ'ᵢ` is the length of the `i`-th column, for every `r` at least the number of
-columns of `μ`.  The index `μ'ᵢ - i + j` is an integer, and `e_m = 0` for `m < 0`
-(`TauCeti.esymmInt`). -/
+/-- *The dual Jacobi--Trudi identity.* The Schur polynomial of a Young diagram {lean}`μ` in the
+alphabet {lean}`Fin N` is the determinant $`\det (e_{\mu'_i - i + j})_{0 \le i, j < r}` of
+elementary symmetric polynomials, where $`\mu'_i` is the length of the $`i`-th column, for every
+{lean}`r` at least the number of columns of {lean}`μ`. The index $`\mu'_i - i + j` is an integer,
+and $`e_m = 0` for $`m < 0` ({name}`TauCeti.esymmInt`). -/
 theorem diagramSchurPoly_eq_det_esymmInt (N : ℕ) (μ : YoungDiagram) {r : ℕ}
     (hr : μ.rowLen 0 ≤ r) :
     diagramSchurPoly N R μ =
@@ -231,10 +249,10 @@ open TauCeti
 
 variable {R : Type*} [CommRing R] {σ : Type*} [Fintype σ]
 
-/-- **The dual Jacobi--Trudi identity for partitions.**  In a finite alphabet `σ`, the Schur
-polynomial of a partition `μ` is `det (e_{μ'ᵢ - i + j})_{0 ≤ i, j < r}`, where `μ'ᵢ` is the length
-of the `i`-th column of the Young diagram of `μ`, for every `r` at least the largest part of `μ`,
-and `e_m = 0` for `m < 0`. -/
+/-- *The dual Jacobi--Trudi identity for partitions.* In a finite alphabet {lean}`σ`, the Schur
+polynomial of a partition {lean}`μ` is $`\det (e_{\mu'_i - i + j})_{0 \le i, j < r}`, where
+$`\mu'_i` is the length of the $`i`-th column of the Young diagram of {lean}`μ`, for every {lean}`r`
+at least the largest part of {lean}`μ`, and $`e_m = 0` for $`m < 0`. -/
 theorem schurPoly_eq_det_esymmInt {n : ℕ} (μ : n.Partition) {r : ℕ}
     (hr : (YoungDiagram.ofPartition μ).rowLen 0 ≤ r) :
     schurPoly σ R μ =

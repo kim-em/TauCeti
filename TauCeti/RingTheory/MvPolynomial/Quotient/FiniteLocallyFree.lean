@@ -8,6 +8,8 @@ module
 public import TauCeti.RingTheory.MvPolynomial.Quotient.Basis
 public import TauCeti.RingTheory.RingHom.FiniteLocallyFree
 
+set_option doc.verso true
+
 /-!
 # Finite locally free polynomial quotients
 

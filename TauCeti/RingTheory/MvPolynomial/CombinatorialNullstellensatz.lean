@@ -16,36 +16,41 @@ import TauCeti.Order.WellQuasiOrder
 import TauCeti.RingTheory.MvPolynomial.Ideal.Pow
 import TauCeti.RingTheory.MvPolynomial.RestrictSupport
 import TauCeti.RingTheory.MvPolynomial.TaylorJet
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Weighted Combinatorial Nullstellensatz with multiplicity
 
 This file proves a weighted form of the Combinatorial Nullstellensatz with multiplicity over an
-arbitrary field `K`. Each variable `u : ι` is assigned a positive integer `κ u` and weight
-`1 / κ u`. The upper bound below shows that the multiplicity theorem's lower bound forces
-exactly `∏ u, κ u` distinct points. Given at least `∏ u, κ u` distinct points `z t : ι → K` at which
-each `X u ^ κ u` agrees with a polynomial `g u` whose monomials all have weight `< 1`, every
-nonzero polynomial `f : MvPolynomial ι K` that vanishes to order `d` at all points `z t`
-(meaning `f ∈ MvPolynomial.vanishingIdeal K {z t} ^ d`) has a monomial of weight at least `d`.
-The theorem `exists_eval_eq_linearMap_of_mem_span` supplies the weight-below-one equations from a
-span condition for use in this Nullstellensatz.
+arbitrary field $`K`. Each variable $`u : \iota` is assigned a positive integer $`\kappa u` and
+weight $`1 / \kappa u`. The upper bound below shows that the multiplicity theorem's lower bound
+forces exactly $`\prod_{u} \kappa(u)` distinct points. Given at least $`\prod_{u} \kappa(u)`
+distinct points $`z t : \iota \to K` at which each $`X u^{\kappa} u` agrees with a polynomial
+$`g(u)` whose monomials all have weight $`< 1`, every nonzero polynomial $`f`, an element of
+{name}`MvPolynomial` in variables indexed by $`\iota` over $`K` that vanishes to order $`d` at all
+points $`z(t)` (meaning $`f \in I^d`, where $`I` is {name}`MvPolynomial.vanishingIdeal` of
+$`\{z(t)\}` over $`K`) has a monomial of weight at least $`d`. The theorem
+{forward (full := TauCeti.exists_eval_eq_linearMap_of_mem_span)}`exists_eval_eq_linearMap_of_mem_span`
+supplies the weight-below-one equations from a span condition for use in this Nullstellensatz.
 
 ## Main results
 
-* `TauCeti.card_le_prod_of_eval_eq_pow`: at most `∏ u, κ u` distinct common zeros of the
-  weighted power relations, by weighted division and the Chinese remainder theorem.
-* `TauCeti.exists_le_weight_of_mem_vanishingIdeal_pow`: weighted Combinatorial Nullstellensatz
-  with multiplicity.
-* `TauCeti.exists_eval_eq_linearMap_of_mem_span`: a span condition yields low-weight polynomial
-  equations for the weighted Combinatorial Nullstellensatz.
+* {forward}`TauCeti.card_le_prod_of_eval_eq_pow`: at most $`\prod_{u} \kappa(u)` distinct common
+  zeros of the weighted power relations, by weighted division and the Chinese remainder theorem.
+* {forward}`TauCeti.exists_le_weight_of_mem_vanishingIdeal_pow`: weighted Combinatorial
+  Nullstellensatz with multiplicity.
+* {forward}`TauCeti.exists_eval_eq_linearMap_of_mem_span`: a span condition yields low-weight
+  polynomial equations for the weighted Combinatorial Nullstellensatz.
 
 ## References
 
-* L. Alpöge and L. Sernau, grh-lean (<https://github.com/lsernau/grh-lean>, Apache 2.0,
-  Copyright 2026 Anthropic, PBC), `src/Lib/General/Algebra/MultivariatePolynomials.lean`
-  (`New.exists_le_weight_of_mem_vanishingIdeal_pow`).
-* N. Alon, *Combinatorial Nullstellensatz*, Combin. Probab. Comput. **8** (1999), 7–29.
-* S. Ball and O. Serra, *Punctured combinatorial Nullstellensätze*, Combinatorica **29** (2009),
+* L. Alpöge and L. Sernau, grh-lean ({url}`https://github.com/lsernau/grh-lean`, Apache 2.0,
+  Copyright 2026 Anthropic, PBC), src/Lib/General/Algebra/MultivariatePolynomials.lean
+  (the source's weighted Nullstellensatz lemma).
+* N. Alon, _Combinatorial Nullstellensatz_, Combin. Probab. Comput. *8* (1999), 7–29.
+* S. Ball and O. Serra, _Punctured combinatorial Nullstellensätze_, Combinatorica *29* (2009),
   511–522.
 -/
 
@@ -61,27 +66,29 @@ section CommRing
 
 variable [CommRing K]
 
-/-- Basis element `X ^ α * ∏ u, (X u ^ κ u - g u) ^ (γ u)` used in the weighted division argument
-for the Combinatorial Nullstellensatz with multiplicity. -/
+/-- Basis element $`X^{\alpha} \prod_{u} (X(u)^{\kappa(u)} - g(u))^{\gamma(u)}` used in the weighted
+division argument for the Combinatorial Nullstellensatz with multiplicity. -/
 private noncomputable def weightedBasis (κ : ι → ℕ) (g : ι → MvPolynomial ι K)
     (α γ : ι →₀ ℕ) : MvPolynomial ι K :=
   monomial α 1 * aeval (fun u : ι ↦ X u ^ κ u - g u) (monomial γ (1 : K))
 
-/-- `weightedBasis κ g α 0` is the monomial `X ^ α`. -/
+/-- {lean}`weightedBasis κ g α 0` is the monomial $`X^{\alpha}`. -/
 private lemma weightedBasis_zero (κ : ι → ℕ) (g : ι → MvPolynomial ι K) (α : ι →₀ ℕ) :
     weightedBasis κ g α 0 = monomial α 1 := by
   simp only [weightedBasis, aeval_monomial, Finsupp.prod_zero_index, map_one, mul_one]
 
-/-- Multiplying `weightedBasis κ g β γ` by `X ^ δ` shifts its monomial part to `X ^ (δ + β)`. -/
+/-- Multiplying {lean}`weightedBasis κ g β γ` by $`X^{\delta}` shifts its monomial part to
+$`X^{\delta + \beta}`. -/
 private lemma monomial_mul_weightedBasis (κ : ι → ℕ) (g : ι → MvPolynomial ι K)
     (δ β γ : ι →₀ ℕ) :
     monomial δ 1 * weightedBasis κ g β γ = weightedBasis κ g (δ + β) γ := by
   rw [weightedBasis, weightedBasis, ← mul_assoc, monomial_mul_monomial, one_mul]
 
-/-- Weighted division by `ψ u = X u ^ κ u - g u`, where `u` has cost `1 / κ u` and every monomial
-of `g u` has cost `< 1`. If a submodule `N` contains `weightedBasis κ g α γ` whenever `α < κ` and
-`γ.degree + cost α ≤ r`, then it contains all `weightedBasis κ g α γ` with
-`γ.degree + cost α ≤ r`. -/
+/-- Weighted division by $`\psi u = X u^{\kappa} u - g u`, where $`u` has cost $`1 / \kappa u` and
+every monomial of $`g(u)` has cost $`< 1`. If a submodule {lean}`N` contains
+{lean}`weightedBasis κ g α γ` whenever $`\alpha < \kappa` and
+$`\deg \gamma + \operatorname{cost}(\alpha) \le r`, then it contains all
+{lean}`weightedBasis κ g α γ` with $`\deg \gamma + \operatorname{cost}(\alpha) \le r`. -/
 private lemma weightedBasis_mem_of_weight_le [Finite ι] {κ : ι → ℕ}
     (hκ : ∀ u : ι, 0 < κ u) {g : ι → MvPolynomial ι K}
     (hg : ∀ u : ι, ∀ α ∈ (g u).support, weight (fun u : ι ↦ (κ u : ℝ))⁻¹ α < 1)
@@ -120,8 +127,10 @@ private lemma weightedBasis_mem_of_weight_le [Finite ι] {κ : ι → ℕ}
   rw [Submodule.mem_comap, LinearMap.mulRight_apply, monomial_mul_weightedBasis]
   exact ih (δ + β) h_lt γ (by linarith)
 
-/-- A submodule `N` contains a polynomial `p` as soon as, for every monomial `X ^ α` of `p`, it
-contains `weightedBasis κ g β γ` whenever `β < κ` and `γ.degree + cost β ≤ cost α`. -/
+/-- A submodule {lean}`N` contains a polynomial {lean}`p` as soon as, for every monomial
+$`X^{\alpha}` of {lean}`p`, it contains {lean}`fun β γ ↦ weightedBasis κ g β γ` whenever
+$`\beta < \kappa` and $`\deg \gamma + \operatorname{cost}(\beta) \le \operatorname{cost}(\alpha)`.
+-/
 private lemma mem_of_forall_weightedBasis_mem [Finite ι] {κ : ι → ℕ}
     (hκ : ∀ u : ι, 0 < κ u) {g : ι → MvPolynomial ι K}
     (hg : ∀ u : ι, ∀ α ∈ (g u).support, weight (fun u : ι ↦ (κ u : ℝ))⁻¹ α < 1)
@@ -134,8 +143,8 @@ private lemma mem_of_forall_weightedBasis_mem [Finite ι] {κ : ι → ℕ}
   rw [← weightedBasis_zero κ g α]
   exact weightedBasis_mem_of_weight_le hκ hg (hN α hα) α 0 (by simp)
 
-/-- The evaluation of `weightedBasis κ g β γ` at `x` is zero if a relation indexed by the
-support of `γ` vanishes at `x`. -/
+/-- The evaluation of {lean}`weightedBasis κ g β γ` at {lean}`x` is zero if a relation indexed by
+the support of {lean}`γ` vanishes at {lean}`x`. -/
 private lemma eval_weightedBasis_eq_zero {κ : ι → ℕ} {g : ι → MvPolynomial ι K}
     (β γ : ι →₀ ℕ) (x : ι → K) (h : ∃ u ∈ γ.support, eval x (g u) = x u ^ κ u) :
     eval x (weightedBasis κ g β γ) = 0 := by
@@ -151,8 +160,8 @@ private lemma eval_weightedBasis_eq_zero {κ : ι → ℕ} {g : ι → MvPolynom
 
 end CommRing
 
-/-- The finite-family step of the weighted zero bound: after passing to the fraction field,
-weighted division spans the values at common zeros by the monomials with exponents below `κ`. -/
+/-- The finite-family step of the weighted zero bound: after passing to the fraction field, weighted
+division spans the values at common zeros by the monomials with exponents below {lean}`κ`. -/
 private theorem fintypeCard_le_prod_of_eval_eq_pow [CommRing K] [IsDomain K] [Fintype ι] [Fintype S]
     (g : ι → MvPolynomial ι K) (κ : ι → ℕ) (hκ : ∀ u, 0 < κ u)
     (z : S → ι → K) (hz : z.Injective)
@@ -196,12 +205,12 @@ private theorem fintypeCard_le_prod_of_eval_eq_pow [CommRing K] [IsDomain K] [Fi
   have hspan : span (FractionRing K) (Set.range v) = ⊤ := Submodule.eq_top_iff'.2 (hE.forall.2 hmem)
   simpa [Module.finrank_pi, Finset.card_finsupp] using finrank_le_of_span_eq_top hspan
 
-/-- Over an integral domain in finitely many variables, the relations `X u ^ κ u - g u` have
-at most `∏ u, κ u` distinct common zeros if every `κ u` is positive and each monomial of
-`g u` has weight less than `1` for the weights `1 / κ u`. The family of zeros need not be
+/-- Over an integral domain in finitely many variables, the relations $`X u^{\kappa} u - g u` have
+at most {lean}`∏ u, κ u` distinct common zeros if every $`\kappa u` is positive and each monomial of
+$`g(u)` has weight less than $`1` for the weights $`1 / \kappa u`. The family of zeros need not be
 assumed finite. This adapts the order-one case of Alpöge and Sernau's weighted-division spanning
 argument in grh-lean (https://github.com/lsernau/grh-lean, Apache 2.0, Copyright 2026 Anthropic,
-PBC), `New.exists_le_weight_of_mem_vanishingIdeal_pow`. -/
+PBC), the source's weighted Nullstellensatz lemma. -/
 theorem card_le_prod_of_eval_eq_pow [CommRing K] [IsDomain K] [Fintype ι]
     (g : ι → MvPolynomial ι K) (κ : ι → ℕ) (hκ : ∀ u, 0 < κ u)
     (z : S → ι → K) (hz : z.Injective)
@@ -221,11 +230,11 @@ theorem card_le_prod_of_eval_eq_pow [CommRing K] [IsDomain K] [Fintype ι]
     rw [Fintype.card_fin] at hcard
     omega
 
-/-- **Weighted Combinatorial Nullstellensatz with multiplicity.** Give each variable `u : ι` the
-weight `1 / κ u`. Take at least `∏ u, κ u` distinct points `z t : ι → K` at which each `X u ^ κ u`
-agrees with a polynomial `g u` whose monomials all have weight strictly less than `1`. Then every
-nonzero polynomial `f : MvPolynomial ι K` that vanishes to order `d` at all points `z t` has a
-monomial of weight at least `d`. -/
+/-- *Weighted Combinatorial Nullstellensatz with multiplicity.* Give each variable $`u : \iota` the
+weight $`1 / \kappa u`. Take at least {lean}`∏ u, κ u` distinct points $`z t : \iota \to K` at which
+each $`X u^{\kappa} u` agrees with a polynomial $`g(u)` whose monomials all have weight strictly
+less than $`1`. Then every nonzero polynomial {lean}`f : MvPolynomial ι K` that vanishes to order
+{lean}`d` at all points $`z(t)` has a monomial of weight at least {lean}`d`. -/
 theorem exists_le_weight_of_mem_vanishingIdeal_pow [Field K] [Fintype ι] [Fintype S] (κ : ι → ℕ)
     (hκ : ∀ u : ι, 0 < κ u) (z : S → ι → K) (hz_inj : z.Injective)
     (h_card : ∏ u : ι, κ u ≤ Fintype.card S) (g : ι → MvPolynomial ι K)
@@ -272,8 +281,8 @@ theorem exists_le_weight_of_mem_vanishingIdeal_pow [Field K] [Fintype ι] [Finty
       exact b_span β γ hβ ((Nat.cast_lt (α := ℝ)).1 (by linarith [h_low α hα]))
   exact hf_ne ((range_ker_disjoint h_indep).le_bot ⟨hf_span, mem_ker hf⟩)
 
-/-- A linear combination of vectors whose images under `a y` are powers of coordinates of
-`z y` of weight below one is represented by a polynomial of weight below one. -/
+/-- A linear combination of vectors whose images under $`a(y)` are powers of coordinates of
+$`z(y)` of weight below one is represented by a polynomial of weight below one. -/
 theorem exists_eval_eq_linearMap_of_mem_span {σ M Y L : Type*} [CommSemiring L]
     [AddCommMonoid M] [Module L M]
     {o : σ → ℕ} {z : Y → σ → L} {a : Y → M →ₗ[L] L} {S : Set M}

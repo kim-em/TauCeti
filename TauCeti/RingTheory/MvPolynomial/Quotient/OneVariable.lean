@@ -11,28 +11,35 @@ import Mathlib.RingTheory.Polynomial.Quotient
 import TauCeti.RingTheory.AdjoinRoot.Basic
 import TauCeti.RingTheory.AdjoinRoot.Minpoly
 import TauCeti.RingTheory.PowerBasis
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Principal quotients of a polynomial ring in one variable
 
-For a single variable, `MvPolynomial.quotientSpanAlgEquivAdjoinRoot` identifies the quotient by
-`(f)` with `AdjoinRoot p`, where `p = MvPolynomial.uniqueAlgEquiv R σ f`.
+For a single variable, {name}`MvPolynomial.quotientSpanAlgEquivAdjoinRoot` identifies the quotient
+by $`(f)` with {name}`AdjoinRoot` of $`p`, where $`p` the image of $`f` under
+{name}`MvPolynomial.uniqueAlgEquiv` (for $`R` and $`\sigma`).
 
 ## Main results
 
-* `MvPolynomial.quotientSpanPowerBasisOfMonic` and `MvPolynomial.quotientSpanPowerBasis` transport
-  Mathlib's power basis of `AdjoinRoot` for monic generators over a ring and nonzero generators
-  over a field. In both cases the basis consists of powers of the variable class.
-* `MvPolynomial.moduleFinite_quotient_span_singleton_iff` characterizes finiteness over a field.
-* `MvPolynomial.minpoly_mk_X_span_singleton` and
-  `MvPolynomial.charpoly_lmul_mk_X_span_singleton` identify the minimal polynomial of the variable
-  class and the characteristic polynomial of multiplication by it with the normalized generator.
-* `TauCeti.mvPolynomialQuotientSpanXSubCAlgEquiv` identifies the linear quotient with the base ring
-  by evaluation.
+* {forward}`MvPolynomial.quotientSpanPowerBasisOfMonic` and
+  {forward}`MvPolynomial.quotientSpanPowerBasis` transport Mathlib's power basis of
+  {name}`AdjoinRoot` for monic generators over a ring and nonzero generators over a field. In both
+  cases the basis consists of powers of the variable class.
+* {forward}`MvPolynomial.moduleFinite_quotient_span_singleton_iff` characterizes finiteness over a
+  field.
+* {forward}`MvPolynomial.minpoly_mk_X_span_singleton` and
+  {forward}`MvPolynomial.charpoly_lmul_mk_X_span_singleton` identify the minimal polynomial of the
+  variable class and the characteristic polynomial of multiplication by it with the normalized
+  generator.
+* {forward}`TauCeti.mvPolynomialQuotientSpanXSubCAlgEquiv` identifies the linear quotient with the
+  base ring by evaluation.
 
-The constructions use Mathlib's `AdjoinRoot.powerBasis'`, `AdjoinRoot.minpoly_root`,
-`finrank_quotient_span_eq_natDegree` and `Polynomial.quotientSpanXSubCAlgEquiv`, and Tau Ceti's
-`AdjoinRoot.minpoly_root_of_monic` and `PowerBasis.charpoly_lmul_gen`.
+The constructions use Mathlib's {name}`AdjoinRoot.powerBasis'`, {name}`AdjoinRoot.minpoly_root`,
+{name}`finrank_quotient_span_eq_natDegree` and {name}`Polynomial.quotientSpanXSubCAlgEquiv`, and Tau
+Ceti's {name}`AdjoinRoot.minpoly_root_of_monic` and {name}`PowerBasis.charpoly_lmul_gen`.
 -/
 
 public section
@@ -163,9 +170,9 @@ theorem moduleFinite_quotient_span_singleton_iff (f : MvPolynomial σ K) :
   exact Polynomial.not_finite (Module.Finite.equiv
     ((AlgEquiv.quotientBot K (MvPolynomial σ K)).trans (uniqueAlgEquiv K σ)).toLinearEquiv)
 
-/-- Over a field the quotient's `Module.finrank` is the generator's univariate degree.
-For `f = 0` the quotient is infinite-dimensional and
-`Module.finrank` returns `0` by convention. -/
+/-- Over a field the quotient's {name}`Module.finrank` is the generator's univariate degree.
+For $`f = 0` the quotient is infinite-dimensional and
+{name}`Module.finrank` returns $`0` by convention. -/
 theorem finrank_quotient_span_singleton (f : MvPolynomial σ K) :
     Module.finrank K (MvPolynomial σ K ⧸ Ideal.span {f}) = (uniqueAlgEquiv K σ f).natDegree := by
   rw [(quotientSpanAlgEquivAdjoinRoot f).toLinearEquiv.finrank_eq]
@@ -207,14 +214,15 @@ open MvPolynomial
 
 variable {σ R : Type*} [Unique σ] [CommRing R]
 
-/-- Evaluation at `b` identifies the one-variable quotient by `(x - b)` with the base ring. -/
+/-- Evaluation at {lean}`b` identifies the one-variable quotient by $`(x - b)` with the base ring.
+-/
 noncomputable def mvPolynomialQuotientSpanXSubCAlgEquiv (b : R) :
     (MvPolynomial σ R ⧸ Ideal.span {X default - C b}) ≃ₐ[R] R :=
   (Ideal.quotientEquivAlg _ _ (uniqueAlgEquiv R σ) (by
     rw [Ideal.map_span, Set.image_singleton, RingHom.coe_coe, uniqueAlgEquiv_X_sub_C])).trans
     (Polynomial.quotientSpanXSubCAlgEquiv b)
 
-/-- The evaluation equivalence sends a polynomial class to its value at `b`. -/
+/-- The evaluation equivalence sends a polynomial class to its value at {lean}`b`. -/
 @[simp]
 theorem mvPolynomialQuotientSpanXSubCAlgEquiv_mk (b : R) (g : MvPolynomial σ R) :
     mvPolynomialQuotientSpanXSubCAlgEquiv b (Ideal.Quotient.mk _ g) =
@@ -229,23 +237,24 @@ theorem mvPolynomialQuotientSpanXSubCAlgEquiv_symm_apply (b y : R) :
     (mvPolynomialQuotientSpanXSubCAlgEquiv (σ := σ) b).symm y = algebraMap R _ y :=
   (mvPolynomialQuotientSpanXSubCAlgEquiv (σ := σ) b).symm.commutes y
 
-/-- The quotient by `(x - b)` is a finite module over the base ring. -/
+/-- The quotient by $`(x - b)` is a finite module over the base ring. -/
 instance (b : R) : Module.Finite R (MvPolynomial σ R ⧸ Ideal.span {X default - C b}) :=
   .equiv (mvPolynomialQuotientSpanXSubCAlgEquiv (σ := σ) b).symm.toLinearEquiv
 
-/-- The quotient by `(x - b)` is a free module over the base ring. -/
+/-- The quotient by $`(x - b)` is a free module over the base ring. -/
 instance (b : R) : Module.Free R (MvPolynomial σ R ⧸ Ideal.span {X default - C b}) :=
   .of_basis ((Module.Basis.singleton (Fin 1) R).map
     (mvPolynomialQuotientSpanXSubCAlgEquiv (σ := σ) b).symm.toLinearEquiv)
 
-/-- The quotient by `(x - b)` has rank one. -/
+/-- The quotient by $`(x - b)` has rank one. -/
 theorem finrank_quotient_span_X_sub_C [StrongRankCondition R] (b : R) :
     Module.finrank R (MvPolynomial σ R ⧸ Ideal.span {X default - C b}) = 1 :=
   (mvPolynomialQuotientSpanXSubCAlgEquiv (σ := σ) b).toLinearEquiv.finrank_eq.trans
     (Module.finrank_self R)
 
-/-- Multiplication by the variable class in the quotient by `(x - b)` has characteristic
-polynomial `X - C b`, using the monic convention `det (X - m_x)`. -/
+/-- Multiplication by the variable class in the quotient by $`(x - b)` has characteristic polynomial
+{lean}`(Polynomial.X - Polynomial.C b : Polynomial R)`, using the monic convention
+$`\det (X - m_x)`. -/
 theorem charpoly_lmul_mk_X_span_X_sub_C (b : R) :
     (Algebra.lmul R (MvPolynomial σ R ⧸ Ideal.span {X default - C b})
         (Ideal.Quotient.mk _ (X default))).charpoly = Polynomial.X - Polynomial.C b := by

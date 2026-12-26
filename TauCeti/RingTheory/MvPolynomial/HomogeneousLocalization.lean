@@ -9,11 +9,13 @@ public import TauCeti.RingTheory.GradedAlgebra.HomogeneousLocalization.Basic
 public import TauCeti.RingTheory.MvPolynomial.Homogeneous.Basic
 public import Mathlib.RingTheory.MvPolynomial.Ideal
 
+set_option doc.verso true
+
 /-!
 # Normalized coordinates on polynomial projective charts
 
-The degree-zero localization of `R[Xᵢ]` at a variable is generated over `R` by the fractions
-`Xⱼ / Xᵢ`. This description holds for arbitrary coordinate sets. For a singleton coordinate
+The degree-zero localization of $`R[X_i]` at a variable is generated over $`R` by the fractions
+$`X_j / X_i`. This description holds for arbitrary coordinate sets. For a singleton coordinate
 set the chart is the coefficient ring itself. These computations describe the affine
 charts used by the Segre embedding.
 -/
@@ -30,14 +32,14 @@ attribute [local instance] _root_.MvPolynomial.gradedAlgebra
 
 variable {R σ : Type*} [CommRing R]
 
-/-- The normalized coordinate `Xⱼ / Xᵢ` on the standard projective chart `D₊(Xᵢ)`. -/
+/-- The normalized coordinate $`X_j / X_i` on the standard projective chart $`D_+(X_i)`. -/
 noncomputable def awayXRatio (i j : σ) :
     Away (homogeneousSubmodule σ R) (X i) :=
   Away.mk _ ((mem_homogeneousSubmodule _ _).mpr (isHomogeneous_X R i)) 1 (X j)
     ((mem_homogeneousSubmodule _ _).mpr (by simpa using isHomogeneous_X R j))
 
-/-- The normalized coordinate is the homogeneous fraction with numerator `Xⱼ`
-and denominator `Xᵢ`. -/
+/-- The normalized coordinate is the homogeneous fraction with numerator $`X_j`
+and denominator $`X_i`. -/
 theorem awayXRatio_def (i j : σ) :
     awayXRatio (R := R) i j =
       Away.mk _ ((mem_homogeneousSubmodule _ _).mpr (isHomogeneous_X R i)) 1 (X j)
@@ -64,7 +66,7 @@ theorem awayXRatio_self (i : σ) : awayXRatio (R := R) i i = 1 :=
       (⟨(X i) ^ 1, by use 1⟩ : Submonoid.powers (X i : MvPolynomial σ R)) = 1
     simp only [pow_one, Localization.mk_self_mk]
 
-/-- The normalized coordinate maps to `Xᵢ⁻¹ Xⱼ` in the full localization. -/
+/-- The normalized coordinate maps to $`X_i^{-1} X_j` in the full localization. -/
 theorem val_awayXRatio (i j : σ) :
     algebraMap (Away (homogeneousSubmodule σ R) (X i))
         (Localization.Away (X i : MvPolynomial σ R)) (awayXRatio i j) =
@@ -88,7 +90,7 @@ attribute [local instance] MvPolynomial.gradedAlgebra
 variable {R σ : Type*} [CommRing R]
 
 /-- A homogeneous polynomial evaluated at normalized coordinates is its
-homogeneous fraction with the corresponding power of `Xᵢ` as denominator. -/
+homogeneous fraction with the corresponding power of $`X_i` as denominator. -/
 theorem aeval_awayXRatio {n : ℕ} {p : MvPolynomial σ R}
     (hp : p.IsHomogeneous n) (i : σ) :
     MvPolynomial.aeval (awayXRatio (R := R) i) p =
@@ -192,7 +194,7 @@ attribute [local instance] _root_.MvPolynomial.gradedAlgebra
 
 variable {R B σ : Type*} [CommRing R] [CommRing B]
 
-/-- When `Xᵢ` maps to one, evaluation at normalized coordinates followed
+/-- When $`X_i` maps to one, evaluation at normalized coordinates followed
 by the degree-zero localization map recovers the original polynomial homomorphism. -/
 theorem lift_comp_aeval_awayXRatio (φ : MvPolynomial σ R →+* B) (i : σ)
     (h : φ (X i) = 1) :
@@ -215,7 +217,7 @@ theorem lift_comp_aeval_awayXRatio (φ : MvPolynomial σ R →+* B) (i : σ)
     rw [Away.lift_mk]
     simp only [hu, one_pow, inv_one, Units.val_one, mul_one]
 
-/-- A surjective polynomial homomorphism sending `Xᵢ` to one
+/-- A surjective polynomial homomorphism sending $`X_i` to one
 induces a surjective map from the standard projective chart. -/
 theorem lift_surjective_of_eval_surjective (φ : MvPolynomial σ R →+* B) (i : σ)
     (h : φ (X i) = 1) (hφ : Function.Surjective φ) :

@@ -9,30 +9,36 @@ public import Mathlib.RingTheory.MvPolynomial.DeterminantalIdeal
 public import TauCeti.Algebra.MvPolynomial.PolynomialOperator
 import TauCeti.RingTheory.Derivation.Determinant
 import TauCeti.RingTheory.MvPolynomial.DeterminantalIdeal
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Polarization operators on the generic minors
 
-Let `X = (X (a, v))` be the generic `m × n` matrix, with entries the variables of
-`MvPolynomial (m × n) R`. The **polarization operator** `∑ v, X (x, v) ∂ / ∂ X (y, v)`, a sum of
-the derivations `TauCeti.polynomialOperator`, replaces the variables of the row `y` by those of the
-row `x`; for the action of `gl m` on polynomials in the entries of `X` by substitution, it is the
-derivative of the matrix unit `E x y`.
+Let $`X = (X(a, v))` be the generic $`m \times n` matrix, with entries the variables of
+$`\operatorname{MvPolynomial}(m \times n, R)`. The *polarization operator*
+$`\sum_v X(x, v) \, \partial / \partial X(y, v)`, a sum of the derivations
+{name}`TauCeti.polynomialOperator`, replaces the variables of the row $`y` by those of the row $`x`;
+for the action of $`\operatorname{gl}(m)` on polynomials in the entries of $`X` by substitution, it
+is the derivative of the matrix unit $`E(x, y)`.
 
-On the generic minor `Matrix.mvPolynomialMinor R r c` on the rows `r` and the columns `c`, the
-polarization operator from the row `r j` to the row `r i` replaces the row `j` of the minor by its
-row `i`. So it fixes the minor when `i = j` and kills it otherwise, the result then having two
-equal rows (`Matrix.sum_polynomialOperator_mvPolynomialMinor`). This is the computation behind the
-highest weight vectors of the actions of `gl m` and `gl n` on polynomials in the entries of `X`
-that are products of minors.
+On the generic minor {name}`Matrix.mvPolynomialMinor` applied to $`R`, $`r` and $`c` on the rows
+$`r` and the columns $`c`, the polarization operator from the row $`r(j)` to the row $`r(i)`
+replaces the row $`j` of the minor by its row $`i`. So it fixes the minor when $`i = j` and kills it
+otherwise, the result then having two equal rows
+({forward}`Matrix.sum_polynomialOperator_mvPolynomialMinor`). This is the computation behind the
+highest weight vectors of the actions of $`\operatorname{gl}(m)` and $`\operatorname{gl}(n)` on
+polynomials in the entries of $`X` that are products of minors.
 
 ## Main results
 
-* `Matrix.sum_polynomialOperator_mvPolynomialMinor`: the polarization operators on a generic minor.
+* {forward}`Matrix.sum_polynomialOperator_mvPolynomialMinor`: the polarization operators on a
+  generic minor.
 
 ## References
 
-* H. Weyl, *The Classical Groups*, Princeton University Press (1939), Chapter II
+* H. Weyl, _The Classical Groups_, Princeton University Press (1939), Chapter II
   (polarization).
 -/
 
@@ -44,9 +50,10 @@ open MvPolynomial Finset TauCeti
 
 variable {R m n t : Type*} [CommRing R] [Fintype t] [DecidableEq t]
 
-/-- **Polarization of a generic minor.** The polarization operator
-`∑ v, X (r i, v) ∂ / ∂ X (r j, v)`, which replaces the row `r j` of the generic matrix by the row
-`r i`, fixes the minor on the rows `r` and the columns `c` when `i = j`, and kills it otherwise. -/
+/-- *Polarization of a generic minor.* The polarization operator
+$`\sum_v X(r(i), v) \, \partial / \partial X(r(j), v)`, which replaces the row {lean}`r j` of the
+generic matrix by the row {lean}`r i`, fixes the minor on the rows {lean}`r` and the columns
+{lean}`c` when $`i = j`, and kills it otherwise. -/
 theorem sum_polynomialOperator_mvPolynomialMinor [Fintype n] (r : t → m) (c : t → n) (i j : t) :
     ∑ v, polynomialOperator R (r i, v) (r j, v) (mvPolynomialMinor R r c) =
       if i = j then mvPolynomialMinor R r c else 0 := by

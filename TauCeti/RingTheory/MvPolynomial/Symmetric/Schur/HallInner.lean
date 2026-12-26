@@ -9,51 +9,56 @@ public import TauCeti.LinearAlgebra.BilinearForm.BasisToDual
 public import TauCeti.RingTheory.MvPolynomial.Symmetric.Complete.Basic
 public import TauCeti.RingTheory.MvPolynomial.Symmetric.Schur.Basis
 public import TauCeti.RingTheory.MvPolynomial.Symmetric.Schur.HsymmPart
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # The Hall inner product
 
-The **Hall inner product** is the symmetric bilinear form on the symmetric polynomials of degree
-`n` for which the Schur polynomials are orthonormal.  Macdonald introduces it instead as the form
-for which the complete homogeneous products `h_μ` and the monomial symmetric polynomials `m_ν` are
-dual bases, `⟨h_μ, m_ν⟩ = δ_{μν}`, and deduces the orthonormality of the Schur functions from the
-Cauchy identity.  Here the logic runs the other way: the form is defined by the Schur basis, and
-the duality of `h` and `m` is a theorem.  It follows from the two Kostka expansions
-`h_ν = ∑_λ K_{λν} s_λ` and `s_λ = ∑_ν K_{λν} m_ν`: pairing with `h_ν` reads off the coefficient
-of the sorted monomial `x^ν` (`TauCeti.hallInner_hsymmPart_left`).
+The *Hall inner product* is the symmetric bilinear form on the symmetric polynomials of degree $`n`
+for which the Schur polynomials are orthonormal. Macdonald introduces it instead as the form for
+which the complete homogeneous products $`h_{\mu}` and the monomial symmetric polynomials $`m_{\nu}`
+are dual bases, $`\langle h_{\mu}, m_{\nu} \rangle = \delta_{\mu\nu}`, and deduces the
+orthonormality of the Schur functions from the Cauchy identity. Here the logic runs the other way:
+the form is defined by the Schur basis, and the duality of $`h` and $`m` is a theorem. It follows
+from the two Kostka expansions $`h_{\nu} = \sum_{\lambda} K_{\lambda\nu} s_{\lambda}` and
+$`s_{\lambda} = \sum_{\nu} K_{\lambda\nu} m_{\nu}`: pairing with $`h_{\nu}` reads off the
+coefficient of the sorted monomial $`x^{\nu}` ({forward}`TauCeti.hallInner_hsymmPart_left`).
 
-The form lives on `TauCeti.symmetricHomogeneousSubmodule σ R n` for a finite alphabet `σ` and a
-commutative ring `R`, the module of which the Schur polynomials of the partitions of `n` with at
-most `Fintype.card σ` parts are a basis (`TauCeti.schurPolyBasis`).  When `σ` has at least `n`
-letters this module is the degree-`n` part of the ring of symmetric functions, and the form is the
-classical one.  With fewer letters the classical form does not descend to the quotient in which
-the Schur functions of the longer partitions vanish, those functions having norm `1`; instead it is
-the restriction of the classical form to the span of the surviving Schur functions, transported to
-the symmetric polynomials in `σ` along the isomorphism carrying each surviving Schur function to
-its specialization.
+The form lives on {name}`TauCeti.symmetricHomogeneousSubmodule` σ R n for a finite alphabet
+$`\sigma` and a commutative ring $`R`, the module of which the Schur polynomials of the partitions
+of $`n` with at most {name}`Fintype.card` σ parts are a basis ({name}`TauCeti.schurPolyBasis`). When
+$`\sigma` has at least $`n` letters this module is the degree-$`n` part of the ring of symmetric
+functions, and the form is the classical one. With fewer letters the classical form does not descend
+to the quotient in which the Schur functions of the longer partitions vanish, those functions having
+norm $`1`; instead it is the restriction of the classical form to the span of the surviving Schur
+functions, transported to the symmetric polynomials in $`\sigma` along the isomorphism carrying each
+surviving Schur function to its specialization.
 
-The power-sum orthogonality `⟨p_ρ, p_ρ'⟩ = z_ρ δ_{ρρ'}` and the isometry of the Frobenius
-characteristic need the character table of the symmetric group, and are proved in
-`TauCeti/RepresentationTheory/Symmetric/FrobeniusCharacteristic.lean`.
+The power-sum orthogonality $`\langle p_{\rho}, p_{\rho'} \rangle = z_{\rho} \delta_{\rho\rho'}` and
+the isometry of the Frobenius characteristic need the character table of the symmetric group, and
+are proved in {module -checked}`TauCeti.RepresentationTheory.Symmetric.FrobeniusCharacteristic`.
 
 ## Main definitions
 
-* `TauCeti.hallInner`: the Hall inner product on the symmetric polynomials of degree `n`.
+* {forward}`TauCeti.hallInner`: the Hall inner product on the symmetric polynomials of degree $`n`.
 
 ## Main results
 
-* `TauCeti.hallInner_schurPoly`: the Schur polynomials are orthonormal.
-* `TauCeti.hallInner_apply`: the form is the dot product of Schur coordinates.
-* `TauCeti.isSymm_hallInner` and `TauCeti.nondegenerate_hallInner`: it is symmetric and
-  nondegenerate.
-* `TauCeti.hallInner_hsymmPart_left`: pairing with `h_ν` reads off the coefficient of `x^ν`.
-* `TauCeti.hallInner_hsymmPart_msymm`: **the `h_μ` and the `m_ν` are dual bases**.
+* {forward}`TauCeti.hallInner_schurPoly`: the Schur polynomials are orthonormal.
+* {forward}`TauCeti.hallInner_apply`: the form is the dot product of Schur coordinates.
+* {forward}`TauCeti.isSymm_hallInner` and {forward}`TauCeti.nondegenerate_hallInner`: it is
+  symmetric and nondegenerate.
+* {forward}`TauCeti.hallInner_hsymmPart_left`: pairing with $`h_{\nu}` reads off the coefficient of
+  $`x^{\nu}`.
+* {forward}`TauCeti.hallInner_hsymmPart_msymm`: *the $`h_{\mu}` and the $`m_{\nu}` are dual bases*.
 
 ## References
 
-* [I. G. Macdonald, *Symmetric Functions and Hall Polynomials*][macdonald1995], Chapter I,
+* {cite "macdonald1995"}[I. G. Macdonald, _Symmetric Functions and Hall Polynomials_], Chapter I,
   Section 4, (4.5)–(4.8).
-* R. P. Stanley, *Enumerative Combinatorics, Vol. 2*, Section 7.9.
+* R. P. Stanley, _Enumerative Combinatorics, Vol. 2_, Section 7.9.
 -/
 
 public section
@@ -67,58 +72,60 @@ open MvPolynomial Finset
 variable {σ : Type*} [Fintype σ] {R : Type*} [CommRing R] {n : ℕ}
 
 variable (σ R n) in
-/-- **The Hall inner product** on the symmetric polynomials of degree `n` in the alphabet `σ`: the
-bilinear form in which the Schur polynomials of the partitions of `n` with at most `Fintype.card σ`
-parts are orthonormal (`TauCeti.hallInner_schurPoly`).  It is the dot product of the coordinates
-in the Schur basis (`TauCeti.hallInner_apply`), and the complete homogeneous products `h_μ` and
-the monomial symmetric polynomials `m_ν` are dual bases for it
-(`TauCeti.hallInner_hsymmPart_msymm`). -/
+/-- *The Hall inner product* on the symmetric polynomials of degree {lean}`n` in the alphabet
+{lean}`σ`: the bilinear form in which the Schur polynomials of the partitions of {lean}`n` with at
+most {lean}`Fintype.card σ` parts are orthonormal ({forward}`TauCeti.hallInner_schurPoly`). It is
+the dot product of the coordinates in the Schur basis ({forward}`TauCeti.hallInner_apply`), and the
+complete homogeneous products $`h_{\mu}` and the monomial symmetric polynomials $`m_{\nu}` are dual
+bases for it ({forward}`TauCeti.hallInner_hsymmPart_msymm`). -/
 noncomputable def hallInner : LinearMap.BilinForm R (symmetricHomogeneousSubmodule σ R n) :=
   (schurPolyBasis σ R n).toDual
 
-/-- **The Schur basis is orthonormal for the Hall inner product.**  It is not a `simp` lemma:
-`TauCeti.hallInner_schurPolyBasis_right` already reduces the left side to a Schur coordinate. -/
+/-- *The Schur basis is orthonormal for the Hall inner product.* It is not a {tactic}`simp` lemma:
+{forward}`TauCeti.hallInner_schurPolyBasis_right` already reduces the left side to a Schur
+coordinate. -/
 theorem hallInner_schurPolyBasis (μ ν : {ν : n.Partition // ν.parts.card ≤ Fintype.card σ}) :
     hallInner σ R n (schurPolyBasis σ R n μ) (schurPolyBasis σ R n ν) = if μ = ν then 1 else 0 :=
   Module.Basis.toDual_apply _ μ ν
 
-/-- **Pairing with a Schur polynomial on the right reads off the Schur coordinate.** -/
+/-- *Pairing with a Schur polynomial on the right reads off the Schur coordinate.* -/
 @[simp]
 theorem hallInner_schurPolyBasis_right (p : symmetricHomogeneousSubmodule σ R n)
     (μ : {ν : n.Partition // ν.parts.card ≤ Fintype.card σ}) :
     hallInner σ R n p (schurPolyBasis σ R n μ) = (schurPolyBasis σ R n).repr p μ :=
   Module.Basis.toDual_apply_left _ p μ
 
-/-- **Pairing with a Schur polynomial on the left reads off the Schur coordinate.** -/
+/-- *Pairing with a Schur polynomial on the left reads off the Schur coordinate.* -/
 @[simp]
 theorem hallInner_schurPolyBasis_left (μ : {ν : n.Partition // ν.parts.card ≤ Fintype.card σ})
     (p : symmetricHomogeneousSubmodule σ R n) :
     hallInner σ R n (schurPolyBasis σ R n μ) p = (schurPolyBasis σ R n).repr p μ :=
   Module.Basis.toDual_apply_right _ μ p
 
-/-- **The Hall inner product is the dot product of Schur coordinates.** -/
+/-- *The Hall inner product is the dot product of Schur coordinates.* -/
 theorem hallInner_apply (p q : symmetricHomogeneousSubmodule σ R n) :
     hallInner σ R n p q =
       ∑ μ, (schurPolyBasis σ R n).repr p μ * (schurPolyBasis σ R n).repr q μ :=
   Module.Basis.toDual_apply_eq_sum _ p q
 
-/-- **The Hall inner product is symmetric.** -/
+/-- *The Hall inner product is symmetric.* -/
 theorem hallInner_comm (p q : symmetricHomogeneousSubmodule σ R n) :
     hallInner σ R n p q = hallInner σ R n q p :=
   Module.Basis.toDual_comm _ p q
 
-/-- **The Hall inner product is a symmetric bilinear form.** -/
+/-- *The Hall inner product is a symmetric bilinear form.* -/
 theorem isSymm_hallInner : (hallInner σ R n).IsSymm :=
   Module.Basis.isSymm_toDual _
 
-/-- **The Hall inner product is nondegenerate**: a symmetric polynomial orthogonal to every Schur
-polynomial has all its Schur coordinates `0`. -/
+/-- *The Hall inner product is nondegenerate*: a symmetric polynomial orthogonal to every Schur
+polynomial has all its Schur coordinates $`0`. -/
 theorem nondegenerate_hallInner : (hallInner σ R n).Nondegenerate :=
   Module.Basis.nondegenerate_toDual _
 
-/-- **The Schur polynomials are orthonormal for the Hall inner product**, stated for partitions:
-`⟨s_λ, s_μ⟩ = δ_{λμ}` whenever `μ` has at most `Fintype.card σ` parts.  No bound on `λ` is needed:
-the Schur polynomial of a longer partition is `0`, and that partition differs from `μ`. -/
+/-- *The Schur polynomials are orthonormal for the Hall inner product*, stated for partitions:
+$`\langle s_{\lambda}, s_{\mu} \rangle = \delta_{\lambda\mu}` whenever {lean}`μ` has at most
+{lean}`Fintype.card σ` parts. No bound on $`\lambda` is needed: the Schur polynomial of a longer
+partition is $`0`, and that partition differs from {lean}`μ`. -/
 @[simp]
 theorem hallInner_schurPoly (l μ : n.Partition) (hμ : μ.parts.card ≤ Fintype.card σ) :
     hallInner σ R n ⟨schurPoly σ R l, schurPoly_mem_symmetricHomogeneousSubmodule l⟩
@@ -137,12 +144,13 @@ theorem hallInner_schurPoly (l μ : n.Partition) (hμ : μ.parts.card ≤ Fintyp
 
 variable [DecidableEq σ]
 
-/-- **Pairing with `h_ν` reads off the coefficient of `x^ν`**: for a partition `ν` with at most
-`Fintype.card σ` parts, the Hall inner product of `h_ν` with a symmetric polynomial of degree `n`
-is its coefficient at the sorted monomial `x^ν` recording the parts of `ν`, which is its
-coordinate in the monomial basis (`TauCeti.msymmBasis_repr_apply`).  On a Schur polynomial `s_μ`
-both sides are the Kostka number `K_{μν}`: the left by the expansion of `h_ν` in Schur polynomials,
-the right by the monomial expansion of `s_μ`. -/
+/-- *Pairing with $`h_{\nu}` reads off the coefficient of $`x^{\nu}`*: for a partition {lean}`ν`
+with at most {lean}`Fintype.card σ` parts, the Hall inner product of $`h_{\nu}` with a symmetric
+polynomial of degree {lean}`n` is its coefficient at the sorted monomial $`x^{\nu}` recording the
+parts of {lean}`ν`, which is its coordinate in the monomial basis
+({name}`TauCeti.msymmBasis_repr_apply`). On a Schur polynomial $`s_{\mu}` both sides are the Kostka
+number $`K_{\mu\nu}`: the left by the expansion of $`h_{\nu}` in Schur polynomials, the right by the
+monomial expansion of $`s_{\mu}`. -/
 @[simp]
 theorem hallInner_hsymmPart_left (ν : n.Partition) (hν : ν.parts.card ≤ Fintype.card σ)
     (p : symmetricHomogeneousSubmodule σ R n) :
@@ -157,12 +165,13 @@ theorem hallInner_hsymmPart_left (ν : n.Partition) (hν : ν.parts.card ≤ Fin
   congr 2
   exact Subtype.ext (coe_schurPolyBasis μ).symm
 
-/-- **The complete homogeneous products and the monomial symmetric polynomials are dual bases for
-the Hall inner product**: `⟨h_μ, m_ν⟩ = δ_{μν}` for partitions `μ` and `ν` of `n`, `μ` having at
-most `Fintype.card σ` parts.  This is Macdonald's definition of the Hall inner product.  No bound on
-`ν` is needed: the monomial symmetric polynomial of a longer partition is `0`, and that partition
-differs from `μ`.  It is not a `simp` lemma: `TauCeti.hallInner_hsymmPart_left` and
-`TauCeti.coeff_msymm_partWeight` already prove it. -/
+/-- *The complete homogeneous products and the monomial symmetric polynomials are dual bases for the
+Hall inner product*: $`\langle h_{\mu}, m_{\nu} \rangle = \delta_{\mu\nu}` for partitions {lean}`μ`
+and {lean}`ν` of {lean}`n`, {lean}`μ` having at most {lean}`Fintype.card σ` parts. This is
+Macdonald's definition of the Hall inner product. No bound on {lean}`ν` is needed: the monomial
+symmetric polynomial of a longer partition is $`0`, and that partition differs from {lean}`μ`. It is
+not a {tactic}`simp` lemma: {name}`TauCeti.hallInner_hsymmPart_left` and
+{name}`TauCeti.coeff_msymm_partWeight` already prove it. -/
 theorem hallInner_hsymmPart_msymm (μ ν : n.Partition) (hμ : μ.parts.card ≤ Fintype.card σ) :
     hallInner σ R n ⟨hsymmPart σ R μ, hsymmPart_mem_symmetricHomogeneousSubmodule μ⟩
         ⟨msymm σ R ν, msymm_mem_symmetricHomogeneousSubmodule ν⟩ =

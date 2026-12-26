@@ -14,60 +14,68 @@ import Mathlib.RingTheory.Polynomial.Vieta
 import Mathlib.Tactic.Ring
 import TauCeti.Data.Nat.Factorial.NatCast
 import TauCeti.RingTheory.MvPolynomial.Symmetric.Elementary
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Newton's identities for a multiset and the variation of Newton coefficients
 
-Mathlib states Newton's identities, `MvPolynomial.mul_esymm_eq_sum`, for the elementary symmetric
-and power-sum polynomials in a finite type of variables. This file evaluates them at the elements
-of a multiset, which is the form in which they apply to the roots of a polynomial: the elementary
-symmetric functions `Multiset.esymm` of a multiset are recovered recursively from its power sums
-`(s.map (· ^ j)).sum`, in any commutative ring in which the relevant integers can be inverted.
+Mathlib states Newton's identities, {name}`MvPolynomial.mul_esymm_eq_sum`, for the elementary
+symmetric and power-sum polynomials in a finite type of variables. This file evaluates them at the
+elements of a multiset, which is the form in which they apply to the roots of a polynomial: the
+elementary symmetric functions {name}`Multiset.esymm` of a multiset are recovered recursively from
+its power sums $`\sum_{x \in s} x^j`, in any commutative ring in which the relevant integers can be
+inverted.
 
-Consequently, if `(card s)!` is invertible in the scalars, any subalgebra containing the first
-`card s` power sums of `s` contains every elementary symmetric function and every power sum of `s`.
-This is how a statement about boundedly many power sums of the translates of an element under a
-finite group, as in Noether's bound on the degrees of generating invariants, controls all of them.
+Consequently, if $`(\operatorname{card} s)!` is invertible in the scalars, any subalgebra containing
+the first $`\operatorname{card} s` power sums of $`s` contains every elementary symmetric function
+and every power sum of $`s`. This is how a statement about boundedly many power sums of the
+translates of an element under a finite group, as in Noether's bound on the degrees of generating
+invariants, controls all of them.
 
-Newton's recursion `j b_j = ∑_{k=1}^{j} (-1)^(k-1) b_{j-k} M_k` defines numbers `b₀ = 1, b₁, …`
-from any sequence `M₁, M₂, …`, its *Newton coefficients*; for the power sums of a multiset they
-are its elementary symmetric functions. The last section computes how they vary with the `M_k`.
-Writing `δ` for a variation, for instance a derivative or a `\bar∂`-operator obeying the Leibniz
-rule, the generating function identity `∑ (-1)ʲ b_j tʲ = exp (-∑ M_k tᵏ / k)` predicts
+Newton's recursion $`j b_j = \sum_{k=1}^j (-1)^{k-1} b_{j-k} M_k` defines numbers
+$`b_0 = 1, b_1, \ldots` from any sequence $`M_1, M_2, \ldots`, its _Newton coefficients_; for the
+power sums of a multiset they are its elementary symmetric functions. The last section computes how
+they vary with the $`M_k`. Writing $`\delta` for a variation, for instance a derivative or a
+$`\bar\partial`-operator obeying the Leibniz rule, the generating function identity
+$`\sum_j (-1)^j b_j t^j = \exp\left(-\sum_k M_k t^k / k\right)` predicts
 
-`δ b_j = ∑_{k=1}^{j} (-1)^(k-1) b_{j-k} δM_k / k`.
+$`\delta b_j = \sum_{k=1}^j (-1)^{k-1} b_{j-k} \, \delta M_k / k`.
 
-`TauCeti.newton_variation_eq_sum` proves this without power series or exponentials: if `c_j`
-satisfies the recursion obtained by applying the Leibniz rule to Newton's recursion, with
-`δM_k = k e_k`, then `c_j = ∑_{k=1}^{j} (-1)^(k-1) b_{j-k} e_k`. The variations live in a
-module in which division by positive integers is unique, as derivatives of scalar functions
-over a field of characteristic zero do. The same
-recursion shows that the Newton coefficients are homogeneous: rescaling `M_k ↦ gᵏ M_k`, as a
-change of frame `W ↦ g W` does to the moments `M_k = ∫ Wᵏ`, rescales `b_j ↦ gʲ b_j`
-(`TauCeti.newton_eq_pow_mul`). These identities are the algebra behind the equation satisfied by
-the Newton coefficients of the moments of a family of measures in Taubes's analysis of
-Seiberg–Witten solutions near a pseudoholomorphic curve.
+{forward}`TauCeti.newton_variation_eq_sum` proves this without power series or exponentials: if
+$`c_j` satisfies the recursion obtained by applying the Leibniz rule to Newton's recursion, with
+$`\delta M_k = k e_k`, then $`c_j = \sum_{k=1}^j (-1)^{k-1} b_{j-k} e_k`. The variations live in a
+module in which division by positive integers is unique, as derivatives of scalar functions over a
+field of characteristic zero do. The same recursion shows that the Newton coefficients are
+homogeneous: rescaling $`M_k \mapsto g^k M_k`, as a change of frame $`W \mapsto g W` does to the
+moments $`M_k = \int W^k`, rescales $`b_j \mapsto g^j b_j` ({forward}`TauCeti.newton_eq_pow_mul`).
+These identities are the algebra behind the equation satisfied by the Newton coefficients of the
+moments of a family of measures in Taubes's analysis of Seiberg–Witten solutions near a
+pseudoholomorphic curve.
 
 ## Main results
 
-* `Multiset.mul_esymm_eq_sum`: **Newton's identities** for the elements of a multiset.
-* `Multiset.sum_map_pow_two_eq_esymm`, `Multiset.sum_map_pow_three_eq_esymm`: the power sums
-  `p₂ = e₁² - 2e₂` and `p₃ = e₁³ - 3e₁e₂ + 3e₃` of a multiset.
-* `Multiset.esymm_mem_of_sum_map_pow_mem`: the elementary symmetric functions of `s` lie in every
-  subalgebra containing its first `card s` power sums.
-* `Multiset.sum_map_pow_mem_of_sum_map_pow_mem`: so do all the power sums of `s`.
-* `Multiset.esymm_eq_zero_of_sum_map_pow_eq_zero`: if the first `j` power sums of `s` vanish
-  and division by positive integers is unique, then so does `s.esymm j`.
-* `Multiset.eq_replicate_card_zero_of_sum_map_pow_eq_zero`: in a domain of characteristic zero,
-  a multiset whose first `card s` power sums vanish consists of zeros.
-* `TauCeti.newton_variation_eq_sum`: the variation of the Newton coefficients of a sequence.
-* `TauCeti.newton_eq_pow_mul`: homogeneity of the Newton coefficients.
+* {forward}`Multiset.mul_esymm_eq_sum`: *Newton's identities* for the elements of a multiset.
+* {forward}`Multiset.sum_map_pow_two_eq_esymm`, {forward}`Multiset.sum_map_pow_three_eq_esymm`: the
+  power sums $`p_2 = e_1^2 - 2e_2` and $`p_3 = e_1^3 - 3e_1e_2 + 3e_3` of a multiset.
+* {forward}`Multiset.esymm_mem_of_sum_map_pow_mem`: the elementary symmetric functions of $`s` lie
+  in every subalgebra containing its first $`\operatorname{card} s` power sums.
+* {forward}`Multiset.sum_map_pow_mem_of_sum_map_pow_mem`: so do all the power sums of $`s`.
+* {forward}`Multiset.esymm_eq_zero_of_sum_map_pow_eq_zero`: if the first $`j` power sums of $`s`
+  vanish and division by positive integers is unique, then so does {name}`Multiset.esymm` of $`s` at
+  $`j`.
+* {forward}`Multiset.eq_replicate_card_zero_of_sum_map_pow_eq_zero`: in a domain of characteristic
+  zero, a multiset whose first $`\operatorname{card} s` power sums vanish consists of zeros.
+* {forward}`TauCeti.newton_variation_eq_sum`: the variation of the Newton coefficients of a
+  sequence.
+* {forward}`TauCeti.newton_eq_pow_mul`: homogeneity of the Newton coefficients.
 
 ## References
 
-* I. G. Macdonald, *Symmetric Functions and Hall Polynomials*, 2nd ed., Oxford (1995), Ch. I,
+* I. G. Macdonald, _Symmetric Functions and Hall Polynomials_, 2nd ed., Oxford (1995), Ch. I,
   §2.
-* C. H. Taubes, *SW ⇒ Gr: from the Seiberg–Witten equations to pseudo-holomorphic curves*,
+* C. H. Taubes, _SW ⇒ Gr: from the Seiberg–Witten equations to pseudo-holomorphic curves_,
   J. Amer. Math. Soc. 9 (1996), 845–918.
 -/
 
@@ -77,10 +85,10 @@ open Finset
 
 namespace TauCeti
 
-/-- **Newton's identities** for a multiset: `k` times the `k`-th elementary symmetric function of
-the elements of `s` is an explicit combination of the lower elementary symmetric functions and
-the power sums `(s.map (· ^ j)).sum`. This is `MvPolynomial.mul_esymm_eq_sum` evaluated at the
-elements of `s`. -/
+/-- *Newton's identities* for a multiset: {lean}`k` times the {lean}`k`-th elementary symmetric
+function of the elements of {lean}`s` is an explicit combination of the lower elementary symmetric
+functions and the power sums $`\sum_{x \in s} x^j`. This is {name}`MvPolynomial.mul_esymm_eq_sum`
+evaluated at the elements of {lean}`s`. -/
 theorem _root_.Multiset.mul_esymm_eq_sum {R : Type*} [CommRing R] (s : Multiset R) (k : ℕ) :
     k * s.esymm k = (-1) ^ (k + 1) *
       ∑ a ∈ antidiagonal k with a.1 < k, (-1) ^ a.1 * s.esymm a.1 * (s.map (· ^ a.2)).sum := by
@@ -96,7 +104,7 @@ theorem _root_.Multiset.mul_esymm_eq_sum {R : Type*} [CommRing R] (s : Multiset 
   exact h
 
 /-- The second power sum of a multiset in terms of its elementary symmetric functions:
-`p₂ = e₁² - 2e₂`. -/
+$`p_2 = e_1^2 - 2e_2`. -/
 theorem _root_.Multiset.sum_map_pow_two_eq_esymm {R : Type*} [CommRing R] (s : Multiset R) :
     (s.map (· ^ 2)).sum = s.esymm 1 ^ 2 - 2 * s.esymm 2 := by
   induction s using Multiset.induction_on with
@@ -106,7 +114,7 @@ theorem _root_.Multiset.sum_map_pow_two_eq_esymm {R : Type*} [CommRing R] (s : M
     ring
 
 /-- The third power sum of a multiset in terms of its elementary symmetric functions:
-`p₃ = e₁³ - 3e₁e₂ + 3e₃`. -/
+$`p_3 = e_1^3 - 3e_1e_2 + 3e_3`. -/
 theorem _root_.Multiset.sum_map_pow_three_eq_esymm {R : Type*} [CommRing R] (s : Multiset R) :
     (s.map (· ^ 3)).sum = s.esymm 1 ^ 3 - 3 * s.esymm 1 * s.esymm 2 + 3 * s.esymm 3 := by
   induction s using Multiset.induction_on with
@@ -116,8 +124,8 @@ theorem _root_.Multiset.sum_map_pow_three_eq_esymm {R : Type*} [CommRing R] (s :
     ring
 
 /-- In a commutative ring in which division by positive integers is unique, for instance a domain
-of characteristic zero, if the power sums `(s.map (· ^ i)).sum` of a multiset vanish for
-`1 ≤ i ≤ j`, then so does its `j`-th elementary symmetric function, for `j > 0`. -/
+of characteristic zero, if the power sums $`\sum_{x \in s} x^i` of a multiset vanish for
+$`1 \le i \le j`, then so does its {lean}`j`-th elementary symmetric function, for $`j > 0`. -/
 theorem _root_.Multiset.esymm_eq_zero_of_sum_map_pow_eq_zero {R : Type*} [CommRing R]
     [HasUniqueDiv R] {s : Multiset R} {j : ℕ}
     (h : ∀ i, 0 < i → i ≤ j → (s.map (· ^ i)).sum = 0) (hj : 0 < j) : s.esymm j = 0 := by
@@ -128,8 +136,8 @@ theorem _root_.Multiset.esymm_eq_zero_of_sum_map_pow_eq_zero {R : Type*} [CommRi
     rw [h a.2 (by omega) (by omega), mul_zero], mul_zero, ← nsmul_eq_mul, ← nsmul_zero j] at hrec
   exact (nsmul_right_inj hj.ne').1 hrec
 
-/-- In a domain of characteristic zero, a multiset whose power sums `(s.map (· ^ j)).sum` vanish
-for `1 ≤ j ≤ card s` consists of zeros only. -/
+/-- In a domain of characteristic zero, a multiset whose power sums $`\sum_{x \in s} x^j` vanish
+for $`1 \le j \le \operatorname{card} s` consists of zeros only. -/
 theorem _root_.Multiset.eq_replicate_card_zero_of_sum_map_pow_eq_zero {R : Type*} [CommRing R]
     [IsDomain R] [CharZero R] {s : Multiset R}
     (h : ∀ j, 0 < j → j ≤ Multiset.card s → (s.map (· ^ j)).sum = 0) :
@@ -150,9 +158,9 @@ section Subalgebra
 
 variable {K S : Type*} [CommRing K] [CommRing S] [Algebra K S] {T : Subalgebra K S}
 
-/-- If `(card s)!` is invertible in `K`, then the elementary symmetric functions of a multiset `s`
-lie in every `K`-subalgebra containing its power sums `(s.map (· ^ j)).sum` for
-`1 ≤ j ≤ card s`. -/
+/-- If $`(\operatorname{card} s)!` is invertible in {lean}`K`, then the elementary symmetric
+functions of a multiset {lean}`s` lie in every {lean}`K`-subalgebra containing its power sums
+$`\sum_{x \in s} x^j` for $`1 \le j \le \operatorname{card} s`. -/
 theorem _root_.Multiset.esymm_mem_of_sum_map_pow_mem (s : Multiset S)
     (hs : IsUnit ((Multiset.card s).factorial : K))
     (hT : ∀ j, 0 < j → j ≤ Multiset.card s → (s.map (· ^ j)).sum ∈ T) (k : ℕ) :
@@ -171,8 +179,9 @@ theorem _root_.Multiset.esymm_mem_of_sum_map_pow_mem (s : Multiset S)
   exact mul_mem (mul_mem (pow_mem (neg_mem (one_mem T)) _) (ih _ ha.2))
     (hT _ (by omega) (by omega))
 
-/-- If `(card s)!` is invertible in `K`, then every power sum `(s.map (· ^ k)).sum` of a multiset
-`s` lies in every `K`-subalgebra containing those for `1 ≤ k ≤ card s`. -/
+/-- If $`(\operatorname{card} s)!` is invertible in {lean}`K`, then every power sum
+{lean}`(s.map (· ^ k)).sum` of a multiset {lean}`s` lies in every {lean}`K`-subalgebra containing
+those for $`1 \le k \le \operatorname{card} s`. -/
 theorem _root_.Multiset.sum_map_pow_mem_of_sum_map_pow_mem (s : Multiset S)
     (hs : IsUnit ((Multiset.card s).factorial : K))
     (hT : ∀ j, 0 < j → j ≤ Multiset.card s → (s.map (· ^ j)).sum ∈ T) (k : ℕ) :
@@ -203,14 +212,14 @@ section Variation
 
 variable {A N : Type*} [CommRing A]
 
-/-- **The variation of the Newton coefficients.** Let `b` satisfy Newton's recursion
-`i b_i = ∑_{k=1}^{i} (-1)^(k-1) b_{i-k} M_k` for `i < j`, and let `c` satisfy the recursion
-obtained from it by the Leibniz rule, `c₀ = 0` and
+/-- *The variation of the Newton coefficients.* Let {lean}`b` satisfy Newton's recursion
+$`i b_i = \sum_{k=1}^i (-1)^{k-1} b_{i-k} M_k` for $`i < j`, and let {lean}`c` satisfy the recursion
+obtained from it by the Leibniz rule, $`c_0 = 0` and
 
-`i c_i = ∑_{k=1}^{i} (-1)^(k-1) (M_k c_{i-k} + b_{i-k} δM_k)`,  `δM_k = k e_k`,
+$`i c_i = \sum_{k=1}^i (-1)^{k-1} (M_k c_{i-k} + b_{i-k} \, \delta M_k)`,  $`\delta M_k = k e_k`,
 
-for `i ≤ j`. Then `c_j = ∑_{k=1}^{j} (-1)^(k-1) b_{j-k} e_k`, that is
-`δ b_j = ∑_{k=1}^{j} (-1)^(k-1) b_{j-k} δM_k / k`. -/
+for $`i \le j`. Then $`c_j = \sum_{k=1}^j (-1)^{k-1} b_{j-k} e_k`, that is
+$`\delta b_j = \sum_{k=1}^j (-1)^{k-1} b_{j-k} \, \delta M_k / k`. -/
 theorem newton_variation_eq_sum [AddCommGroup N] [Module A N] [HasUniqueDiv N]
     {b M : ℕ → A} {c e : ℕ → N} {j : ℕ}
     (hb : ∀ i < j, (i : A) * b i = ∑ k ∈ Icc 1 i, (-1) ^ (k - 1) * b (i - k) * M k)
@@ -260,9 +269,9 @@ theorem newton_variation_eq_sum [AddCommGroup N] [Module A N] [HasUniqueDiv N]
   congr 1
   ring
 
-/-- **Homogeneity of the Newton coefficients.** If `b` and `b'` both start at `1` and satisfy
-Newton's recursion for `M` and for the rescaled sequence `k ↦ gᵏ M_k` respectively, up to `j`,
-then `b'_j = gʲ b_j`. -/
+/-- *Homogeneity of the Newton coefficients.* If {lean}`b` and {lean}`b'` both start at $`1` and
+satisfy Newton's recursion for {lean}`M` and for the rescaled sequence $`k \mapsto g^k M_k`
+respectively, up to {lean}`j`, then $`b'_j = g^j b_j`. -/
 theorem newton_eq_pow_mul [HasUniqueDiv A] {b b' M : ℕ → A} (g : A) {j : ℕ} (hb₀ : b 0 = 1)
     (hb'₀ : b' 0 = 1)
     (hb : ∀ i ≤ j, (i : A) * b i = ∑ k ∈ Icc 1 i, (-1) ^ (k - 1) * b (i - k) * M k)

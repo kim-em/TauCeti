@@ -11,54 +11,63 @@ public import TauCeti.RingTheory.MvPolynomial.Rescale
 import Mathlib.Algebra.MvPolynomial.Coeff
 import TauCeti.Algebra.MvPolynomial.Fin.Two.Ordered
 import TauCeti.Algebra.Ring.Commutator.Binomial
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
-# The ordered product for the relation `xy = y(x + h)`
+# The ordered product for the relation $`xy = y(x + h)`
 
-Write `x = X 0` and `y = X 1` for the two variables of `MvPolynomial (Fin 2) S`, and fix a
-parameter `h : S`. If two elements `x`, `y` of an `S`-algebra satisfy `x y = y (x + h)`, then
-`x ^ b y ^ c = y ^ c (x + c h) ^ b`, so a product of two ordered monomials `y ^ a x ^ b` and
-`y ^ c x ^ d` is again a finite combination of ordered monomials:
+Write $`x = X(0)` and $`y = X(1)` for the two variables of {name}`MvPolynomial` in the variables
+$`\operatorname{Fin}(2)` with coefficients in $`S`, and fix a parameter $`h : S`. If two elements
+$`x`, $`y` of an $`S`-algebra satisfy $`x y = y (x + h)`, then $`x^b y^c = y^c (x + c h)^b`, so a
+product of two ordered monomials $`y^a x^b` and $`y^c x^d` is again a finite combination of ordered
+monomials:
 
-```text
+```
 (y ^ a x ^ b) ⋆ (y ^ c x ^ d) = ∑ n ∈ [0, b], (b choose n) c ^ n h ^ n y ^ (a + c) x ^ (b + d - n)
 ```
 
-At `h = 1` this is the multiplication of the enveloping algebra of the two-dimensional
-nonabelian Lie algebra `[x, y] = y`, transported to polynomials through the ordered monomials,
-which form its Poincaré–Birkhoff–Witt basis. At `h = t`, the deformation parameter, ordered
+At $`h = 1` this is the multiplication of the enveloping algebra of the two-dimensional
+nonabelian Lie algebra $`[x, y] = y`, transported to polynomials through the ordered monomials,
+which form its Poincaré–Birkhoff–Witt basis. At $`h = t`, the deformation parameter, ordered
 evaluation into the PBW Rees algebra carries the ordered product to the Rees multiplication. No
 factorial is divided, so everything holds over an arbitrary commutative semiring.
 
 ## Main definitions
 
-* `TauCeti.affineStar h`: the `S`-bilinear ordered product on `MvPolynomial (Fin 2) S`.
-* `TauCeti.orderedEval x y`: the `S`-linear map sending `y ^ a x ^ b` to `y ^ a * x ^ b`.
+* {forward}`TauCeti.affineStar` $`h`: the $`S`-bilinear ordered product on {name}`MvPolynomial`
+  in the variables {lean}`Fin 2` over $`S`.
+* {forward}`TauCeti.orderedEval` $`x` $`y`: the $`S`-linear map sending $`y^a x^b` to
+  $`y^a \cdot x^b`.
 
 ## Main results
 
-* `TauCeti.affineStar_X_one_pow_mul_X_zero_pow`: the product of two ordered monomials.
-* `TauCeti.affineStar_one_left`, `TauCeti.affineStar_one_right`: `1` is a two-sided unit.
-* `TauCeti.map_affineStar`: compatibility with a change of coefficients, which specializes the
-  parameter.
-* `TauCeti.rescale_affineStar`: rescaling the variables by `u` and `v` carries the ordered product
-  with parameter `u h` to the ordered product with parameter `h`.
-* `TauCeti.affineStar_zero`: at `h = 0` the ordered product is the commutative product.
-* `TauCeti.affineStar_eq_mul_add_of_mul_self_eq_zero`: if `ε ^ 2 = 0` then
-  `p ⋆ q = p q + ε (∂ₓ p) y (∂_y q)`; the first-order coefficient is not alternating, as
-  `TauCeti.affineStar_X_zero_X_one` and `TauCeti.affineStar_X_one_X_zero` show.
-* `TauCeti.orderedEval_affineStar`: if `x y = y (x + h)` in an `S`-algebra, ordered evaluation
-  turns the ordered product into the multiplication of the algebra.
-* `TauCeti.map_orderedEval`: ordered evaluation is natural in ring homomorphisms compatible with a
-  change of coefficients.
+* {forward}`TauCeti.affineStar_X_one_pow_mul_X_zero_pow`: the product of two ordered monomials.
+* {forward}`TauCeti.affineStar_one_left`, {forward}`TauCeti.affineStar_one_right`: $`1` is a
+  two-sided unit.
+* {forward}`TauCeti.map_affineStar`: compatibility with a change of coefficients, which specializes
+  the parameter.
+* {forward}`TauCeti.rescale_affineStar`: rescaling the variables by $`u` and $`v` carries the
+  ordered product with parameter $`u h` to the ordered product with parameter $`h`.
+* {forward}`TauCeti.affineStar_zero`: at $`h = 0` the ordered product is the commutative product.
+* {forward}`TauCeti.affineStar_eq_mul_add_of_mul_self_eq_zero`: if $`\varepsilon^2 = 0` then
+  $`p \star q = p q + \varepsilon (\partial_x p) y (\partial_y q)`; the first-order coefficient is
+  not alternating, as {forward}`TauCeti.affineStar_X_zero_X_one` and
+  {forward}`TauCeti.affineStar_X_one_X_zero` show.
+* {forward}`TauCeti.orderedEval_affineStar`: if $`x y = y (x + h)` in an $`S`-algebra, ordered
+  evaluation turns the ordered product into the multiplication of the algebra.
+* {forward}`TauCeti.map_orderedEval`: ordered evaluation is natural in ring homomorphisms compatible
+  with a change of coefficients.
 
-Associativity, `TauCeti.affineStar_assoc`, is proved in
-`TauCeti.Algebra.Lie.UniversalEnveloping.PBW.AffineLine`, through the Poincaré–Birkhoff–Witt
-basis of the enveloping algebra of `[x, y] = y`.
+Associativity,
+{name (scope := "TauCeti.Algebra.Lie.UniversalEnveloping.PBW.AffineLine")}`TauCeti.affineStar_assoc`,
+is proved in {module -checked}`TauCeti.Algebra.Lie.UniversalEnveloping.PBW.AffineLine`, through the
+Poincaré–Birkhoff–Witt basis of the enveloping algebra of $`[x, y] = y`.
 
 ## References
 
-* S. Gutt, *Deformation Quantization and Symmetries*, lectures, Würzburg (2019), Lecture 1, as
+* S. Gutt, _Deformation Quantization and Symmetries_, lectures, Würzburg (2019), Lecture 1, as
   background on star products on duals of Lie algebras.
 -/
 
@@ -70,22 +79,22 @@ namespace TauCeti
 
 variable {S : Type*} [CommSemiring S]
 
-/-- The ordered product of the basis monomials `y ^ (s 1) x ^ (s 0)` and `y ^ (t 1) x ^ (t 0)`. -/
+/-- The ordered product of the basis monomials $`y^{s 1} x^{s 0}` and $`y^{t 1} x^{t 0}`. -/
 private noncomputable def affineStarTerm (h : S) (s t : Fin 2 →₀ ℕ) : MvPolynomial (Fin 2) S :=
   ∑ n ∈ range (s 0 + 1),
     C ((s 0).choose n * t 1 ^ n * h ^ n : S) * (X 1 ^ (s 1 + t 1) * X 0 ^ (s 0 + t 0 - n))
 
-/-- The ordered product with parameter `h` on polynomials in `x = X 0` and `y = X 1`: the
-`S`-bilinear map with `(y ^ a x ^ b) ⋆ (y ^ c x ^ d)` equal to
-`∑ n ∈ [0, b], (b choose n) c ^ n h ^ n y ^ (a + c) x ^ (b + d - n)`, see
-`TauCeti.affineStar_X_one_pow_mul_X_zero_pow`. It is the multiplication of `x`, `y` with
-`x y = y (x + h)`, read through ordered monomials (`TauCeti.orderedEval_affineStar`). -/
+/-- The ordered product with parameter {lean}`h` on polynomials in $`x = X(0)` and $`y = X(1)`: the
+{lean}`S`-bilinear map with $`(y^a x^b) \star (y^c x^d)` equal to
+$`\sum_{n \in [0, b]} \binom{b}{n} c^n h^n y^{a + c} x^{b + d - n}`, see
+{forward}`TauCeti.affineStar_X_one_pow_mul_X_zero_pow`. It is the multiplication of $`x`, $`y` with
+$`x y = y (x + h)`, read through ordered monomials ({forward}`TauCeti.orderedEval_affineStar`). -/
 noncomputable def affineStar (h : S) :
     MvPolynomial (Fin 2) S →ₗ[S] MvPolynomial (Fin 2) S →ₗ[S] MvPolynomial (Fin 2) S :=
   (basisMonomials (Fin 2) S).constr S fun s ↦
     (basisMonomials (Fin 2) S).constr S fun t ↦ affineStarTerm h s t
 
-/-- **The ordered product of two ordered monomials.** -/
+/-- *The ordered product of two ordered monomials.* -/
 theorem affineStar_X_one_pow_mul_X_zero_pow (h : S) (a b c d : ℕ) :
     affineStar h (X 1 ^ a * X 0 ^ b) (X 1 ^ c * X 0 ^ d) =
       ∑ n ∈ range (b + 1),
@@ -95,7 +104,7 @@ theorem affineStar_X_one_pow_mul_X_zero_pow (h : S) (a b c d : ℕ) :
     Module.Basis.constr_basis, Module.Basis.constr_basis, affineStarTerm]
   simp
 
-/-- The constant `1` is a left unit for the ordered product. -/
+/-- The constant $`1` is a left unit for the ordered product. -/
 @[simp]
 theorem affineStar_one_left (h : S) (p : MvPolynomial (Fin 2) S) : affineStar h 1 p = p := by
   have h1 : (1 : MvPolynomial (Fin 2) S) = X 1 ^ 0 * X 0 ^ 0 := by simp
@@ -104,7 +113,7 @@ theorem affineStar_one_left (h : S) (p : MvPolynomial (Fin 2) S) : affineStar h 
   rw [h1, affineStar_X_one_pow_mul_X_zero_pow]
   simp
 
-/-- The constant `1` is a right unit for the ordered product. -/
+/-- The constant $`1` is a right unit for the ordered product. -/
 @[simp]
 theorem affineStar_one_right (h : S) (p : MvPolynomial (Fin 2) S) : affineStar h p 1 = p := by
   have h1 : (1 : MvPolynomial (Fin 2) S) = X 1 ^ 0 * X 0 ^ 0 := by simp
@@ -127,8 +136,8 @@ theorem affineStar_C_right (h r : S) (p : MvPolynomial (Fin 2) S) :
   rw [mul_comm, ← smul_eq_C_mul, ← mul_one (C r), ← smul_eq_C_mul, map_smul,
     affineStar_one_right]
 
-/-- **Specialization of the parameter.** A change of coefficients `φ` carries the ordered
-product with parameter `h` to the ordered product with parameter `φ h`. -/
+/-- *Specialization of the parameter.* A change of coefficients {lean}`φ` carries the ordered
+product with parameter {lean}`h` to the ordered product with parameter {lean}`φ h`. -/
 @[simp]
 theorem map_affineStar {S' : Type*} [CommSemiring S'] (φ : S →+* S') (h : S)
     (p q : MvPolynomial (Fin 2) S) :
@@ -144,8 +153,8 @@ theorem map_affineStar {S' : Type*} [CommSemiring S'] (φ : S →+* S') (h : S)
       | add q q' hq hq' => simp only [map_add, hq, hq']
       | X_pow c d => simp [affineStar_X_one_pow_mul_X_zero_pow]
 
-/-- The ordered product of two ordered monomials when `ε ^ 2 = 0`: only the terms `n = 0, 1` of
-`TauCeti.affineStar_X_one_pow_mul_X_zero_pow` survive. -/
+/-- The ordered product of two ordered monomials when $`\varepsilon^2 = 0`: only the terms
+$`n = 0, 1` of {name}`TauCeti.affineStar_X_one_pow_mul_X_zero_pow` survive. -/
 private theorem affineStar_X_one_pow_mul_X_zero_pow_of_mul_self_eq_zero {ε : S} (hε : ε * ε = 0)
     (a b c d : ℕ) :
     affineStar ε (X 1 ^ a * X 0 ^ b) (X 1 ^ c * X 0 ^ d) =
@@ -158,8 +167,10 @@ private theorem affineStar_X_one_pow_mul_X_zero_pow_of_mul_self_eq_zero {ε : S}
   simp [show b + 1 + d - 1 = b + d by omega]
   ring
 
-/-- **The first-order coefficient of the ordered product.** If `ε ^ 2 = 0`, the ordered product
-with parameter `ε` is the commutative product plus `ε` times `(∂ₓ p) y (∂_y q)`. -/
+/-- *The first-order coefficient of the ordered product.* If $`\varepsilon^2 = 0`, the ordered
+product with parameter {lean}`ε` is the commutative product plus {lean}`ε` times
+$`(\partial_x p) y (\partial_y q)`.
+-/
 theorem affineStar_eq_mul_add_of_mul_self_eq_zero {ε : S} (hε : ε * ε = 0)
     (p q : MvPolynomial (Fin 2) S) :
     affineStar ε p q = p * q + C ε * (pderiv 0 p * X 1 * pderiv 1 q) := by
@@ -180,20 +191,20 @@ theorem affineStar_eq_mul_add_of_mul_self_eq_zero {ε : S} (hε : ε * ε = 0)
     ring
   simpa [smul_eq_C_mul] using LinearMap.congr_fun₂ key p q
 
-/-- **At parameter zero the ordered product is the commutative product.** -/
+/-- *At parameter zero the ordered product is the commutative product.* -/
 @[simp]
 theorem affineStar_zero :
     affineStar (0 : S) = LinearMap.mul S (MvPolynomial (Fin 2) S) :=
   LinearMap.ext₂ fun p q ↦ by
     simpa using affineStar_eq_mul_add_of_mul_self_eq_zero (mul_zero (0 : S)) p q
 
-/-- The Rees relation in ordered form: `x ⋆ y = y x + h y`. -/
+/-- The Rees relation in ordered form: $`x \star y = y x + h y`. -/
 @[simp]
 theorem affineStar_X_zero_X_one (h : S) :
     affineStar h (X 0) (X 1) = X 1 * X 0 + C h * X 1 := by
   simpa [sum_range_succ, add_comm] using affineStar_X_one_pow_mul_X_zero_pow h 0 1 1 0
 
-/-- `y ⋆ x = y x`: an ordered monomial times `x` needs no reordering. -/
+/-- $`y \star x = y x`: an ordered monomial times $`x` needs no reordering. -/
 @[simp]
 theorem affineStar_X_one_X_zero (h : S) : affineStar h (X 1) (X 0) = X 1 * X 0 := by
   simpa using affineStar_X_one_pow_mul_X_zero_pow h 1 0 0 1
@@ -205,8 +216,8 @@ private theorem rescale_X_one_pow_mul_X_zero_pow (s : Fin 2 → S) (a b : ℕ) :
   simp only [map_mul, map_pow, rescale_X, mul_pow, smul_eq_C_mul]
   ring
 
-/-- **Rescaling the variables.** Rescaling `x` by `u` and `y` by `v` carries the ordered product
-with parameter `u h` to the ordered product with parameter `h`. -/
+/-- *Rescaling the variables.* Rescaling $`x` by {lean}`u` and $`y` by {lean}`v` carries the ordered
+product with parameter $`u h` to the ordered product with parameter {lean}`h`. -/
 theorem rescale_affineStar (u v h : S) (p q : MvPolynomial (Fin 2) S) :
     rescale ![u, v] (affineStar (u * h) p q) =
       affineStar h (rescale ![u, v] p) (rescale ![u, v] q) := by
@@ -229,9 +240,9 @@ section OrderedEval
 
 variable {A : Type*} [Semiring A] [Algebra S A]
 
-/-- Ordered evaluation: the `S`-linear map sending the ordered monomial `X 1 ^ a * X 0 ^ b` to
-`y ^ a * x ^ b`, with all powers of `y` to the left of all powers of `x`; so `X 0 ↦ x` and
-`X 1 ↦ y`. -/
+/-- Ordered evaluation: the {lean}`S`-linear map sending the ordered monomial $`X(1)^a \cdot X(0)^b`
+to $`y^a \cdot x^b`, with all powers of {lean}`y` to the left of all powers of {lean}`x`; so
+$`X 0 \mapsto x` and $`X 1 \mapsto y`. -/
 noncomputable def orderedEval (x y : A) : MvPolynomial (Fin 2) S →ₗ[S] A :=
   orderedProdEval ![y, x] ∘ₗ (rename (Equiv.swap 0 1)).toLinearMap
 
@@ -263,9 +274,9 @@ theorem orderedEval_X_zero (x y : A) : orderedEval x y (X 0 : MvPolynomial (Fin 
 theorem orderedEval_X_one (x y : A) : orderedEval x y (X 1 : MvPolynomial (Fin 2) S) = y := by
   simp [orderedEval]
 
-/-- **Ordered evaluation is multiplicative for the ordered product.** If `x y = y (x + h)` in an
-`S`-algebra, then ordered evaluation carries the ordered product with parameter `h` to the
-multiplication of the algebra. -/
+/-- *Ordered evaluation is multiplicative for the ordered product.* If $`x y = y (x + h)` in an
+{lean}`S`-algebra, then ordered evaluation carries the ordered product with parameter {lean}`h` to
+the multiplication of the algebra. -/
 theorem orderedEval_affineStar {x y : A} {h : S} (hxy : x * y = y * (x + algebraMap S A h))
     (p q : MvPolynomial (Fin 2) S) :
     orderedEval x y (affineStar h p q) = orderedEval x y p * orderedEval x y q := by
@@ -334,7 +345,8 @@ theorem orderedEval_mul_C (x y : A) (r : S) (p : MvPolynomial (Fin 2) S) :
     orderedEval x y (p * C r) = orderedEval x y p * algebraMap S A r := by
   rw [mul_comm, orderedEval_C_mul, Algebra.commutes]
 
-/-- Rescaling the variables by `s` before ordered evaluation rescales the evaluation points. -/
+/-- Rescaling the variables by {lean}`s` before ordered evaluation rescales the evaluation points.
+-/
 theorem orderedEval_rescale (x y : A) (s : Fin 2 → S) (p : MvPolynomial (Fin 2) S) :
     orderedEval x y (rescale s p) = orderedEval (s 0 • x) (s 1 • y) p := by
   have key : orderedEval x y ∘ₗ (rescale s).toLinearMap = orderedEval (s 0 • x) (s 1 • y) := by
@@ -344,9 +356,9 @@ theorem orderedEval_rescale (x y : A) (s : Fin 2 → S) (p : MvPolynomial (Fin 2
       smul_pow, smul_mul_smul_comm]
   exact LinearMap.congr_fun key p
 
-/-- **Naturality of ordered evaluation.** A ring homomorphism `ψ` compatible with a change of
-coefficients `φ` carries ordered evaluation at `x`, `y` to ordered evaluation at `ψ x`, `ψ y` of
-the polynomial with coefficients changed by `φ`. -/
+/-- *Naturality of ordered evaluation.* A ring homomorphism {lean}`ψ` compatible with a change of
+coefficients {lean}`φ` carries ordered evaluation at {lean}`x`, {lean}`y` to ordered evaluation at
+{lean}`ψ x`, {lean}`ψ y` of the polynomial with coefficients changed by {lean}`φ`. -/
 theorem map_orderedEval {S' B F : Type*} [CommSemiring S'] [Semiring B] [Algebra S' B]
     [FunLike F A B] [RingHomClass F A B] (φ : S →+* S') (ψ : F)
     (hψ : ∀ s, ψ (algebraMap S A s) = algebraMap S' B (φ s)) (x y : A)

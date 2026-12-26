@@ -10,53 +10,57 @@ public import Mathlib.RingTheory.MvPolynomial.WeightedHomogeneous
 public import TauCeti.RingTheory.MvPolynomial.Groebner.Finite
 public import TauCeti.RingTheory.MvPolynomial.Groebner.NormalForm
 public import TauCeti.RingTheory.MvPolynomial.Groebner.Reduced
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Gröbner bases of homogeneous ideals
 
-Let `w : σ → M` be a weight with values in an additive commutative monoid, which grades
-`MvPolynomial σ R` by `MvPolynomial.weightedHomogeneousSubmodule R w` (for `w = 1` this is the
-grading by total degree), and let `m` be any monomial order. The leading monomial of `f` lies in
-the weighted homogeneous component of `f` of weight `weight w (m.degree f)`, and that component
-has the same leading term as `f`
-(`MonomialOrder.leadingTerm_weightedHomogeneousComponent_weight_degree`). So for an ideal `I`
+Let $`w : \sigma \to M` be a weight with values in an additive commutative monoid, which grades
+$`\operatorname{MvPolynomial}(\sigma, R)` by {name}`MvPolynomial.weightedHomogeneousSubmodule` $`R`
+$`w` (for $`w = 1` this is the grading by total degree), and let $`m` be any monomial order. The
+leading monomial of $`f` lies in the weighted homogeneous component of $`f` of weight
+{name}`Finsupp.weight` $`w` applied to the {name}`MonomialOrder.degree` of $`f` for $`m`, and that
+component has the same leading term as $`f`
+({name}`MonomialOrder.leadingTerm_weightedHomogeneousComponent_weight_degree`). So for an ideal $`I`
 which is homogeneous for this grading, replacing each member of a Gröbner basis by this component
-gives a Gröbner basis of `I` consisting of weighted homogeneous polynomials, the reduced monic
-Gröbner basis of `I` consists of weighted homogeneous polynomials, and the normal form modulo `I`
+gives a Gröbner basis of $`I` consisting of weighted homogeneous polynomials, the reduced monic
+Gröbner basis of $`I` consists of weighted homogeneous polynomials, and the normal form modulo $`I`
 preserves weighted homogeneous components.
 
-Consequently the image of each weighted homogeneous piece in the quotient `MvPolynomial σ R ⧸ I`
-has a basis of the standard monomials of that weight. Since an ideal and its ideal of leading
-terms have the same standard monomials, this piece is linearly isomorphic to the corresponding
-piece for the ideal of leading terms: over a field, every graded piece of the quotient has the same
-dimension as for the initial monomial ideal. No monomial order is assumed to be compatible with
-the weight.
+Consequently the image of each weighted homogeneous piece in the quotient
+$`\operatorname{MvPolynomial}(\sigma, R) / I` has a basis of the standard monomials of that weight.
+Since an ideal and its ideal of leading terms have the same standard monomials, this piece is
+linearly isomorphic to the corresponding piece for the ideal of leading terms: over a field, every
+graded piece of the quotient has the same dimension as for the initial monomial ideal. No monomial
+order is assumed to be compatible with the weight.
 
 ## Main results
 
-* `MonomialOrder.IsGroebnerBasis.image_weightedHomogeneousComponent`: the weighted homogeneous
-  components containing the leading monomials of the members of a Gröbner basis of a homogeneous
-  ideal form a Gröbner basis of the same ideal.
-* `MonomialOrder.isHomogeneous_iff_exists_isGroebnerBasis_isWeightedHomogeneous`: an ideal is
-  homogeneous if and only if it has a Gröbner basis of weighted homogeneous polynomials, and
-  `MonomialOrder.exists_finset_isGroebnerBasis_isWeightedHomogeneous` provides a finite one over a
-  Noetherian ring in finitely many variables.
-* `MonomialOrder.IsReducedGroebnerBasis.isWeightedHomogeneous`: the members of the reduced monic
-  Gröbner basis of a homogeneous ideal are weighted homogeneous.
-* `MonomialOrder.IsGroebnerBasis.normalForm_weightedHomogeneousComponent`: the normal form
+* {forward}`MonomialOrder.IsGroebnerBasis.image_weightedHomogeneousComponent`: the weighted
+  homogeneous components containing the leading monomials of the members of a Gröbner basis of a
+  homogeneous ideal form a Gröbner basis of the same ideal.
+* {forward}`MonomialOrder.isHomogeneous_iff_exists_isGroebnerBasis_isWeightedHomogeneous`: an ideal
+  is homogeneous if and only if it has a Gröbner basis of weighted homogeneous polynomials, and
+  {forward}`MonomialOrder.exists_finset_isGroebnerBasis_isWeightedHomogeneous` provides a finite one
+  over a Noetherian ring in finitely many variables.
+* {forward}`MonomialOrder.IsReducedGroebnerBasis.isWeightedHomogeneous`: the members of the reduced
+  monic Gröbner basis of a homogeneous ideal are weighted homogeneous.
+* {forward}`MonomialOrder.IsGroebnerBasis.normalForm_weightedHomogeneousComponent`: the normal form
   commutes with weighted homogeneous components.
-* `MonomialOrder.IsGroebnerBasis.basisMapWeightedHomogeneousSubmodule`: the standard monomials of
-  weight `n` give a basis of the image of the weight `n` piece in the quotient.
-* `MonomialOrder.IsGroebnerBasis.mapWeightedHomogeneousSubmoduleEquivSpanLeadingTerm` and
-  `MonomialOrder.finrank_map_weightedHomogeneousSubmodule_span_leadingTerm`: these pieces are the
-  same for `I` and for its ideal of leading terms.
+* {forward}`MonomialOrder.IsGroebnerBasis.basisMapWeightedHomogeneousSubmodule`: the standard
+  monomials of weight $`n` give a basis of the image of the weight $`n` piece in the quotient.
+* {forward}`MonomialOrder.IsGroebnerBasis.mapWeightedHomogeneousSubmoduleEquivSpanLeadingTerm` and
+  {forward}`MonomialOrder.finrank_map_weightedHomogeneousSubmodule_span_leadingTerm`: these pieces
+  are the same for $`I` and for its ideal of leading terms.
 
 ## References
 
-* D. Cox, J. Little, D. O'Shea, *Ideals, Varieties, and Algorithms*, Chapter 8, §3, Theorem 2
+* D. Cox, J. Little, D. O'Shea, _Ideals, Varieties, and Algorithms_, Chapter 8, §3, Theorem 2
   (reduced Gröbner bases of homogeneous ideals), and Chapter 9, §3, Proposition 9 (the Hilbert
   function of an ideal and of its ideal of leading terms).
-* B. Sturmfels, *Gröbner Bases and Convex Polytopes*, University Lecture Series 8, AMS, 1996,
+* B. Sturmfels, _Gröbner Bases and Convex Polytopes_, University Lecture Series 8, AMS, 1996,
   Chapter 1.
 -/
 
@@ -76,9 +80,9 @@ variable [CommSemiring R]
 
 variable [DecidableEq M] {w} {G : Set (MvPolynomial σ R)} {I : Ideal (MvPolynomial σ R)}
 
-/-- Let `I` be homogeneous for the grading by the weight `w`. Replacing each member `g` of a
-Gröbner basis of `I` by its weighted homogeneous component of the weight of its leading monomial
-gives a Gröbner basis of `I`. -/
+/-- Let {lean}`I` be homogeneous for the grading by the weight {lean}`w`. Replacing each member $`g`
+of a Gröbner basis of {lean}`I` by its weighted homogeneous component of the weight of its leading
+monomial gives a Gröbner basis of {lean}`I`. -/
 theorem IsGroebnerBasis.image_weightedHomogeneousComponent
     (hI : I.IsHomogeneous (weightedHomogeneousSubmodule R w)) (h : m.IsGroebnerBasis G I) :
     m.IsGroebnerBasis ((fun g ↦ weightedHomogeneousComponent w (weight w (m.degree g)) g) '' G)
@@ -89,7 +93,7 @@ theorem IsGroebnerBasis.image_weightedHomogeneousComponent
   · rw [Set.image_image]
     simpa using h.span_leadingTerm_image
 
-/-- An ideal which is homogeneous for the grading by the weight `w` has a Gröbner basis
+/-- An ideal which is homogeneous for the grading by the weight {lean}`w` has a Gröbner basis
 consisting of weighted homogeneous polynomials. -/
 theorem exists_isGroebnerBasis_isWeightedHomogeneous
     (hI : I.IsHomogeneous (weightedHomogeneousSubmodule R w)) :
@@ -119,8 +123,8 @@ theorem IsGroebnerBasis.isHomogeneous (h : m.IsGroebnerBasis G I)
   rw [h.ideal_eq_span]
   exact Ideal.homogeneous_span _ _ hG
 
-/-- **Gröbner bases of homogeneous ideals.** An ideal is homogeneous for the grading by the weight
-`w` if and only if it has a Gröbner basis consisting of weighted homogeneous polynomials. -/
+/-- *Gröbner bases of homogeneous ideals.* An ideal is homogeneous for the grading by the weight
+{lean}`w` if and only if it has a Gröbner basis consisting of weighted homogeneous polynomials. -/
 theorem isHomogeneous_iff_exists_isGroebnerBasis_isWeightedHomogeneous :
     I.IsHomogeneous (weightedHomogeneousSubmodule R w) ↔
       ∃ G, m.IsGroebnerBasis G I ∧ ∀ g ∈ G, IsWeightedHomogeneous w g (weight w (m.degree g)) :=
@@ -128,7 +132,7 @@ theorem isHomogeneous_iff_exists_isGroebnerBasis_isWeightedHomogeneous :
     h.isHomogeneous fun g hg ↦ ⟨_, hG g hg⟩⟩
 
 /-- Over a Noetherian ring in finitely many variables, an ideal which is homogeneous for the
-grading by the weight `w` has a finite Gröbner basis consisting of weighted homogeneous
+grading by the weight {lean}`w` has a finite Gröbner basis consisting of weighted homogeneous
 polynomials. -/
 theorem exists_finset_isGroebnerBasis_isWeightedHomogeneous [IsNoetherianRing R] [Finite σ]
     (hI : I.IsHomogeneous (weightedHomogeneousSubmodule R w)) :
@@ -144,7 +148,7 @@ theorem exists_finset_isGroebnerBasis_isWeightedHomogeneous [IsNoetherianRing R]
     exact m.isWeightedHomogeneous_weightedHomogeneousComponent_weight_degree w g
 
 /-- The members of a reduced monic Gröbner basis of an ideal which is homogeneous for the grading by
-the weight `w` are weighted homogeneous. -/
+the weight {lean}`w` are weighted homogeneous. -/
 theorem IsReducedGroebnerBasis.isWeightedHomogeneous (hG : m.IsReducedGroebnerBasis G I)
     (hI : I.IsHomogeneous (weightedHomogeneousSubmodule R w)) {g : MvPolynomial σ R}
     (hg : g ∈ G) : IsWeightedHomogeneous w g (weight w (m.degree g)) := by
@@ -172,8 +176,8 @@ variable (h : m.IsGroebnerBasis G I) (hG : ∀ g ∈ G, g ≠ 0 → IsUnit (m.le
 
 include h hG hI
 
-/-- For an ideal which is homogeneous for the grading by the weight `w`, the normal form commutes
-with taking weighted homogeneous components. -/
+/-- For an ideal which is homogeneous for the grading by the weight {lean}`w`, the normal form
+commutes with taking weighted homogeneous components. -/
 theorem IsGroebnerBasis.normalForm_weightedHomogeneousComponent (n : M) (f : MvPolynomial σ R) :
     h.normalForm hG (weightedHomogeneousComponent w n f) =
       weightedHomogeneousComponent w n (h.normalForm hG f) := by
@@ -185,17 +189,17 @@ theorem IsGroebnerBasis.normalForm_weightedHomogeneousComponent (n : M) (f : MvP
   · rw [← map_sub]
     exact weightedHomogeneousComponent_mem_of_mem R w hI (h.sub_normalForm_mem hG f) n
 
-/-- For an ideal which is homogeneous for the grading by the weight `w`, the normal form of a
+/-- For an ideal which is homogeneous for the grading by the weight {lean}`w`, the normal form of a
 weighted homogeneous polynomial is weighted homogeneous of the same weight. -/
 theorem IsGroebnerBasis.isWeightedHomogeneous_normalForm {n : M} {f : MvPolynomial σ R}
     (hf : IsWeightedHomogeneous w f n) : IsWeightedHomogeneous w (h.normalForm hG f) n := by
   rw [← weightedHomogeneousComponent_eq_self hf, h.normalForm_weightedHomogeneousComponent hG hI]
   exact weightedHomogeneousComponent_isWeightedHomogeneous _ _
 
-/-- For an ideal `I` which is homogeneous for the grading by the weight `w`, the quotient map
-restricts to a linear isomorphism from the polynomials supported on the standard monomials of `I`
-of weight `n` onto the image in `MvPolynomial σ R ⧸ I` of the weighted homogeneous polynomials of
-weight `n`. -/
+/-- For an ideal {lean}`I` which is homogeneous for the grading by the weight {lean}`w`, the
+quotient map restricts to a linear isomorphism from the polynomials supported on the standard
+monomials of {lean}`I` of weight {lean}`n` onto the image in {lean}`MvPolynomial σ R ⧸ I` of the
+weighted homogeneous polynomials of weight {lean}`n`. -/
 noncomputable def IsGroebnerBasis.restrictSupportEquivMapWeightedHomogeneousSubmodule (n : M) :
     restrictSupport R (m.standardMonomials I ∩ {c | weight w c = n}) ≃ₗ[R]
       (weightedHomogeneousSubmodule R w n).map (Ideal.Quotient.mkₐ R I).toLinearMap :=
@@ -219,7 +223,7 @@ noncomputable def IsGroebnerBasis.restrictSupportEquivMapWeightedHomogeneousSubm
         rw [mem_restrictSupport_iff]
         exact fun c hc ↦ ⟨h₁ hc, h₂ (MvPolynomial.mem_support_iff.1 hc)⟩⟩
 
-/-- `MonomialOrder.IsGroebnerBasis.restrictSupportEquivMapWeightedHomogeneousSubmodule` is the
+/-- {name}`MonomialOrder.IsGroebnerBasis.restrictSupportEquivMapWeightedHomogeneousSubmodule` is the
 quotient map. -/
 @[simp]
 theorem IsGroebnerBasis.restrictSupportEquivMapWeightedHomogeneousSubmodule_apply_coe (n : M)
@@ -229,8 +233,8 @@ theorem IsGroebnerBasis.restrictSupportEquivMapWeightedHomogeneousSubmodule_appl
   (rfl)
 
 /-- The inverse of
-`MonomialOrder.IsGroebnerBasis.restrictSupportEquivMapWeightedHomogeneousSubmodule` sends the
-class of `f` to the normal form of `f`. -/
+{name}`MonomialOrder.IsGroebnerBasis.restrictSupportEquivMapWeightedHomogeneousSubmodule` sends the
+class of {lean}`f` to the normal form of {lean}`f`. -/
 @[simp]
 theorem IsGroebnerBasis.coe_restrictSupportEquivMapWeightedHomogeneousSubmodule_symm_mk (n : M)
     {f : MvPolynomial σ R}
@@ -247,16 +251,17 @@ theorem IsGroebnerBasis.coe_restrictSupportEquivMapWeightedHomogeneousSubmodule_
   exact ((h.normalForm_eq_iff hG).2
     ⟨restrictSupport_mono R Set.inter_subset_left r.property, Ideal.Quotient.eq.1 hr.symm⟩).symm
 
-/-- **The graded standard monomial basis.** For an ideal `I` which is homogeneous for the grading
-by the weight `w`, the images of the standard monomials of `I` of weight `n` form a basis of the
-image in `MvPolynomial σ R ⧸ I` of the weighted homogeneous polynomials of weight `n`. -/
+/-- *The graded standard monomial basis.* For an ideal {lean}`I` which is homogeneous for the
+grading by the weight {lean}`w`, the images of the standard monomials of {lean}`I` of weight
+{lean}`n` form a basis of the image in {lean}`MvPolynomial σ R ⧸ I` of the weighted homogeneous
+polynomials of weight {lean}`n`. -/
 noncomputable def IsGroebnerBasis.basisMapWeightedHomogeneousSubmodule (n : M) :
     Module.Basis ↥(m.standardMonomials I ∩ {c | weight w c = n}) R
       ((weightedHomogeneousSubmodule R w n).map (Ideal.Quotient.mkₐ R I).toLinearMap) :=
   (basisRestrictSupport R _).map (h.restrictSupportEquivMapWeightedHomogeneousSubmodule hG hI n)
 
-/-- The basis vectors of `MonomialOrder.IsGroebnerBasis.basisMapWeightedHomogeneousSubmodule` are
-the classes of the standard monomials. -/
+/-- The basis vectors of {name}`MonomialOrder.IsGroebnerBasis.basisMapWeightedHomogeneousSubmodule`
+are the classes of the standard monomials. -/
 @[simp]
 theorem IsGroebnerBasis.basisMapWeightedHomogeneousSubmodule_apply_coe (n : M)
     (c : ↥(m.standardMonomials I ∩ {c | weight w c = n})) :
@@ -265,8 +270,8 @@ theorem IsGroebnerBasis.basisMapWeightedHomogeneousSubmodule_apply_coe (n : M)
   simp [basisMapWeightedHomogeneousSubmodule]
 
 /-- The coordinates of a class in
-`MonomialOrder.IsGroebnerBasis.basisMapWeightedHomogeneousSubmodule` are the coefficients of the
-normal form of any representative. -/
+{name}`MonomialOrder.IsGroebnerBasis.basisMapWeightedHomogeneousSubmodule` are the coefficients of
+the normal form of any representative. -/
 @[simp]
 theorem IsGroebnerBasis.basisMapWeightedHomogeneousSubmodule_repr_mk (n : M)
     {f : MvPolynomial σ R}
@@ -277,10 +282,10 @@ theorem IsGroebnerBasis.basisMapWeightedHomogeneousSubmodule_repr_mk (n : M)
       (h.normalForm hG f).coeff c := by
   simp [basisMapWeightedHomogeneousSubmodule]
 
-/-- **The Hilbert function of the ideal of leading terms.** For an ideal `I` which is homogeneous
-for the grading by the weight `w`, the images of the weighted homogeneous polynomials of weight `n`
-in `MvPolynomial σ R ⧸ I` and in the quotient by the ideal of leading terms of `I` are linearly
-isomorphic. -/
+/-- *The Hilbert function of the ideal of leading terms.* For an ideal {lean}`I` which is
+homogeneous for the grading by the weight {lean}`w`, the images of the weighted homogeneous
+polynomials of weight {lean}`n` in {lean}`MvPolynomial σ R ⧸ I` and in the quotient by the ideal of
+leading terms of {lean}`I` are linearly isomorphic. -/
 noncomputable def IsGroebnerBasis.mapWeightedHomogeneousSubmoduleEquivSpanLeadingTerm (n : M) :
     (weightedHomogeneousSubmodule R w n).map (Ideal.Quotient.mkₐ R I).toLinearMap ≃ₗ[R]
       (weightedHomogeneousSubmodule R w n).map
@@ -290,8 +295,9 @@ noncomputable def IsGroebnerBasis.mapWeightedHomogeneousSubmoduleEquivSpanLeadin
     (h.image_leadingTerm hG).restrictSupportEquivMapWeightedHomogeneousSubmodule
       (isUnit_leadingCoeff_of_mem_image_leadingTerm hG) (isHomogeneous_span_leadingTerm w I) n
 
-/-- `MonomialOrder.IsGroebnerBasis.mapWeightedHomogeneousSubmoduleEquivSpanLeadingTerm` sends the
-class of `f` modulo `I` to the class of the normal form of `f` modulo the ideal of leading terms. -/
+/-- {name}`MonomialOrder.IsGroebnerBasis.mapWeightedHomogeneousSubmoduleEquivSpanLeadingTerm` sends
+the class of {lean}`f` modulo {lean}`I` to the class of the normal form of {lean}`f` modulo the
+ideal of leading terms. -/
 @[simp]
 theorem IsGroebnerBasis.mapWeightedHomogeneousSubmoduleEquivSpanLeadingTerm_apply_coe (n : M)
     {f : MvPolynomial σ R}
@@ -303,9 +309,9 @@ theorem IsGroebnerBasis.mapWeightedHomogeneousSubmoduleEquivSpanLeadingTerm_appl
   simp [mapWeightedHomogeneousSubmoduleEquivSpanLeadingTerm]
 
 /-- The inverse of
-`MonomialOrder.IsGroebnerBasis.mapWeightedHomogeneousSubmoduleEquivSpanLeadingTerm` sends the
-class of `f` modulo the ideal of leading terms to the class modulo `I` of the normal form of `f`
-for the leading terms of `G`. -/
+{name}`MonomialOrder.IsGroebnerBasis.mapWeightedHomogeneousSubmoduleEquivSpanLeadingTerm` sends the
+class of {lean}`f` modulo the ideal of leading terms to the class modulo {lean}`I` of the normal
+form of {lean}`f` for the leading terms of {lean}`G`. -/
 @[simp]
 theorem IsGroebnerBasis.mapWeightedHomogeneousSubmoduleEquivSpanLeadingTerm_symm_apply_coe (n : M)
     {f : MvPolynomial σ R}
@@ -326,9 +332,10 @@ section Field
 
 variable {k : Type*} [Field k] [DecidableEq M] {w} {I : Ideal (MvPolynomial σ k)}
 
-/-- Over a field, for an ideal `I` which is homogeneous for the grading by the weight `w`, the
-dimension of the image in `MvPolynomial σ k ⧸ I` of the weighted homogeneous polynomials of weight
-`n` is the number of standard monomials of `I` of weight `n`. -/
+/-- Over a field, for an ideal {lean}`I` which is homogeneous for the grading by the weight
+{lean}`w`, the dimension of the image in {lean}`MvPolynomial σ k ⧸ I` of the weighted homogeneous
+polynomials of weight {lean}`n` is the number of standard monomials of {lean}`I` of weight
+{lean}`n`. -/
 theorem finrank_map_weightedHomogeneousSubmodule (m : MonomialOrder σ)
     (hI : I.IsHomogeneous (weightedHomogeneousSubmodule k w)) (n : M) :
     Module.finrank k
@@ -337,8 +344,9 @@ theorem finrank_map_weightedHomogeneousSubmodule (m : MonomialOrder σ)
   Module.finrank_eq_nat_card_basis <| (isGroebnerBasis_self I).basisMapWeightedHomogeneousSubmodule
     (fun _ _ hg ↦ m.isUnit_leadingCoeff.2 hg) hI n
 
-/-- Over a field, an ideal `I` which is homogeneous for the grading by the weight `w` and its ideal
-of leading terms have quotients whose weighted homogeneous pieces have the same dimensions. -/
+/-- Over a field, an ideal {lean}`I` which is homogeneous for the grading by the weight {lean}`w`
+and its ideal of leading terms have quotients whose weighted homogeneous pieces have the same
+dimensions. -/
 theorem finrank_map_weightedHomogeneousSubmodule_span_leadingTerm
     (hI : I.IsHomogeneous (weightedHomogeneousSubmodule k w)) (n : M) :
     Module.finrank k ((weightedHomogeneousSubmodule k w n).map

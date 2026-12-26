@@ -7,6 +7,9 @@ module
 
 public import TauCeti.RingTheory.MvPolynomial.Symmetric.Schur.Basic
 import TauCeti.Algebra.Order.BigOperators.GroupWithZero.Finset
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Evaluation of tableau weights
@@ -16,8 +19,8 @@ the monomial of the highest-weight tableau dominates all the others, including a
 zero coordinates.
 
 The highest-weight tableau is also the unique bounded tableau whose weight is the row lengths of
-its shape (`TauCeti.BoundedSSYT.weight_highestWeight` and
-`TauCeti.BoundedSSYT.eq_highestWeight_of_weight_eq`).
+its shape ({forward}`TauCeti.BoundedSSYT.weight_highestWeight` and
+{forward}`TauCeti.BoundedSSYT.eq_highestWeight_of_weight_eq`).
 -/
 
 public section

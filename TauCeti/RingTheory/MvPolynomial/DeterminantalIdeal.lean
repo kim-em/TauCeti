@@ -13,24 +13,29 @@ public import TauCeti.LinearAlgebra.Matrix.MvPolynomial.Basic
 import TauCeti.Data.Fintype.Sort
 import TauCeti.LinearAlgebra.Matrix.Determinant.PluckerRelation
 import TauCeti.RingTheory.MvPolynomial.RegularSequence
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Alternating properties, sorted generators and Plücker relations for generic minors
 
-The generic minors `Matrix.mvPolynomialMinor` of `Matrix.mvPolynomialX` are homogeneous of degree
-`Fintype.card t`, alternate under row/column permutations, do not change when their rows and
-columns are reindexed together (for minors on the first `k` columns, also across a propositional
-equality `k = k'`), vanish on repeated indices, and satisfy the shuffle and exchange Plücker
-relations. Consequently, `MvPolynomial.determinantalIdeal` is homogeneous, spanned by minors on
-`OrderEmbedding`s for linearly ordered index types, and every sorted minor is monic under
-`renameEquiv R toLex` for `MonomialOrder.lex` with diagonal leading term.
+The generic minors {name}`Matrix.mvPolynomialMinor` of {name}`Matrix.mvPolynomialX` are homogeneous
+of degree $`\operatorname{card}(t)`, alternate under row/column permutations, do not change when
+their rows and columns are reindexed together (for minors on the first $`k` columns, also across a
+propositional equality $`k = k'`), vanish on repeated indices, and satisfy the shuffle and exchange
+Plücker relations. Consequently, {name}`MvPolynomial.determinantalIdeal` is homogeneous, spanned by
+minors on {name}`OrderEmbedding`s for linearly ordered index types, and every sorted minor is monic
+under {name}`MvPolynomial.renameEquiv` applied to $`R` and {name}`toLex` for
+{name}`MonomialOrder.lex` with diagonal leading term.
 
-A generic minor is the generic determinant of its size with the variables renamed along its rows
-and columns (`Matrix.mvPolynomialMinor_eq_rename`). So on injective rows and columns it is nonzero
-over any nontrivial commutative ring (`Matrix.mvPolynomialMinor_ne_zero`) and a non-zero-divisor
-over every commutative ring (`Matrix.mvPolynomialMinor_mem_nonZeroDivisors`), it is a polynomial in
-the variables of its rows and columns (`Matrix.mvPolynomialMinor_mem_supported`), and transposing
-the variables transposes it (`Matrix.rename_swap_mvPolynomialMinor`).
+A generic minor is the generic determinant of its size with the variables renamed along its rows and
+columns ({forward}`Matrix.mvPolynomialMinor_eq_rename`). So on injective rows and columns it is
+nonzero over any nontrivial commutative ring ({forward}`Matrix.mvPolynomialMinor_ne_zero`) and a
+non-zero-divisor over every commutative ring
+({forward}`Matrix.mvPolynomialMinor_mem_nonZeroDivisors`), it is a polynomial in the variables of
+its rows and columns ({forward}`Matrix.mvPolynomialMinor_mem_supported`), and transposing the
+variables transposes it ({forward}`Matrix.rename_swap_mvPolynomialMinor`).
 -/
 
 public section
@@ -43,7 +48,8 @@ section Alternating
 
 variable (R : Type*) [CommRing R] {m n t : Type*} [Fintype t] [DecidableEq t]
 
-/-- Every `t × t` minor of `Matrix.mvPolynomialX` is homogeneous of degree `Fintype.card t`. -/
+/-- Every $`t \times t` minor of {name}`Matrix.mvPolynomialX` is homogeneous of degree
+{lean}`Fintype.card t`. -/
 theorem isHomogeneous_mvPolynomialMinor (r : t → m) (c : t → n) :
     (mvPolynomialMinor R r c).IsHomogeneous (Fintype.card t) := by
   rw [mvPolynomialMinor_eq_det_submatrix, det_apply, ← mem_homogeneousSubmodule]
@@ -75,10 +81,10 @@ theorem mvPolynomialMinor_comp_equiv {t' : Type*} [Fintype t'] [DecidableEq t'] 
 
 variable {R}
 
-/-- Generic minors on the first columns agree when their lists of rows agree: the minor on the
-rows `r` and the first `k` columns is the minor on the rows `r'` and the first `k'` columns when
-`k = k'` (a propositional equality, such as one between two column lengths of a Young diagram)
-and `r` lists the same rows as `r'`. -/
+/-- Generic minors on the first columns agree when their lists of rows agree: the minor on the rows
+{lean}`r` and the first {lean}`k` columns is the minor on the rows {lean}`r'` and the first
+{lean}`k'` columns when $`k = k'` (a propositional equality, such as one between two column lengths
+of a Young diagram) and {lean}`r` lists the same rows as {lean}`r'`. -/
 theorem mvPolynomialMinor_castLE_congr {p k k' : ℕ} (hk : k = k') {r : Fin k → m}
     {r' : Fin k' → m} (hr : ∀ a : Fin k, r a = r' (Fin.cast hk a)) (h₁ : k ≤ p) (h₂ : k' ≤ p) :
     mvPolynomialMinor R r (Fin.castLE h₁) = mvPolynomialMinor R r' (Fin.castLE h₂) := by
@@ -154,9 +160,9 @@ theorem mvPolynomialMinor_mem_supported (r : t → m) (c : t → n) :
   obtain ⟨⟨i, j⟩, -, rfl⟩ := Finset.mem_image.1 hx
   exact ⟨⟨i, rfl⟩, ⟨j, rfl⟩⟩
 
-/-- Renaming the variables `X (i, j)` of the generic matrix as `X (j, i)` carries its minor on the
-rows `r` and the columns `c` to the minor of the transposed generic matrix on the rows `c` and the
-columns `r`. -/
+/-- Renaming the variables $`X(i, j)` of the generic matrix as $`X(j, i)` carries its minor on the
+rows {lean}`r` and the columns {lean}`c` to the minor of the transposed generic matrix on the rows
+{lean}`c` and the columns {lean}`r`. -/
 theorem rename_swap_mvPolynomialMinor (r : t → m) (c : t → n) :
     rename Prod.swap (mvPolynomialMinor R r c) = mvPolynomialMinor R c r := by
   rw [mvPolynomialMinor_eq_det_submatrix, mvPolynomialMinor_eq_det_submatrix, AlgHom.map_det,
@@ -171,8 +177,8 @@ section RenameToLex
 
 variable (R : Type*) [CommRing R] {m n t : Type*} [Fintype t]
 
-/-- Renaming the matrix variables along `toLex` expresses a generic minor as the corresponding
-determinant in `MvPolynomial (m ×ₗ n) R`. -/
+/-- Renaming the matrix variables along {name}`toLex` expresses a generic minor as the corresponding
+determinant in {lean}`MvPolynomial (m ×ₗ n) R`. -/
 theorem renameEquiv_toLex_mvPolynomialMinor [DecidableEq t] (r : t → m) (c : t → n) :
     renameEquiv R (toLex : m × n ≃ m ×ₗ n) (mvPolynomialMinor R r c) =
       ((of fun i j ↦ (X (toLex (i, j)) : MvPolynomial (m ×ₗ n) R)).submatrix r c).det := by
@@ -181,15 +187,15 @@ theorem renameEquiv_toLex_mvPolynomialMinor [DecidableEq t] (r : t → m) (c : t
 
 variable [LinearOrder t] [LinearOrder m] [LinearOrder n] [WellFoundedGT (m ×ₗ n)]
 
-/-- Under row-major `MonomialOrder.lex`, a sorted generic minor is monic. -/
+/-- Under row-major {name}`MonomialOrder.lex`, a sorted generic minor is monic. -/
 @[simp]
 theorem monic_rename_toLex_mvPolynomialMinor {r : t → m} {c : t → n} (hr : StrictMono r)
     (hc : StrictMono c) : MonomialOrder.lex.Monic (rename toLex (mvPolynomialMinor R r c)) :=
   (mvPolynomialMinor_eq_det_submatrix (R := R) r c) ▸
     monic_rename_toLex_det_submatrix_mvPolynomialX hr hc
 
-/-- Under row-major `MonomialOrder.lex`, the leading exponent of a sorted generic minor is its main
-diagonal. -/
+/-- Under row-major {name}`MonomialOrder.lex`, the leading exponent of a sorted generic minor is its
+main diagonal. -/
 @[simp]
 theorem degree_rename_toLex_mvPolynomialMinor [Nontrivial R] {r : t → m} {c : t → n}
     (hr : StrictMono r) (hc : StrictMono c) :
@@ -200,8 +206,8 @@ theorem degree_rename_toLex_mvPolynomialMinor [Nontrivial R] {r : t → m} {c : 
 
 variable {R}
 
-/-- Under row-major `MonomialOrder.lex`, the leading term of a sorted generic minor is the product
-of its diagonal entries. -/
+/-- Under row-major {name}`MonomialOrder.lex`, the leading term of a sorted generic minor is the
+product of its diagonal entries. -/
 @[simp]
 theorem leadingTerm_rename_toLex_mvPolynomialMinor {r : t → m} {c : t → n} (hr : StrictMono r)
     (hc : StrictMono c) :
@@ -219,9 +225,9 @@ variable (R : Type*) [CommRing R] {m n t t₁ t₂ : Type*} [Fintype t] [Decidab
   {ι₁ ι₂ κ₁ κ₂ : Type*} [Fintype κ₁] [Fintype κ₂] [DecidableEq κ₁] [DecidableEq κ₂]
 
 omit [DecidableEq t] in
-/-- **The shuffle relation** among minors of the generic matrix `Matrix.mvPolynomialX` on the
-columns `c ∘ j₁` and `c ∘ j₂`; see
-`Matrix.sum_sign_smul_det_submatrix_comp_mul_det_submatrix_comp_eq_zero`. -/
+/-- *The shuffle relation* among minors of the generic matrix {name}`Matrix.mvPolynomialX` on the
+columns $`c \circ j_1` and $`c \circ j_2`; see
+{name}`Matrix.sum_sign_smul_det_submatrix_comp_mul_det_submatrix_comp_eq_zero`. -/
 theorem sum_sign_smul_mvPolynomialMinor_comp_mul_mvPolynomialMinor_comp_eq_zero (c : t → n)
     (j₁ : t₁ → t) (j₂ : t₂ → t) (e₁ : t₁ ≃ ι₁ ⊕ κ₁) (e₂ : t₂ ≃ ι₂ ⊕ κ₂) (α : ι₁ → m) (β : ι₂ → m)
     (γ : κ₁ ⊕ κ₂ → m) (hcard : Fintype.card t < Fintype.card κ₁ + Fintype.card κ₂)
@@ -234,8 +240,8 @@ theorem sum_sign_smul_mvPolynomialMinor_comp_mul_mvPolynomialMinor_comp_eq_zero 
   exact sum_sign_smul_det_submatrix_comp_mul_det_submatrix_comp_eq_zero _ c j₁ j₂ e₁ e₂ α β γ
     hcard hT
 
-/-- **The shuffle relation** among minors of the generic matrix `Matrix.mvPolynomialX`; see
-`Matrix.sum_sign_smul_det_submatrix_mul_det_submatrix_eq_zero`. -/
+/-- *The shuffle relation* among minors of the generic matrix {name}`Matrix.mvPolynomialX`; see
+{name}`Matrix.sum_sign_smul_det_submatrix_mul_det_submatrix_eq_zero`. -/
 theorem sum_sign_smul_mvPolynomialMinor_mul_mvPolynomialMinor_eq_zero (c : t → n)
     (e₁ : t ≃ ι₁ ⊕ κ₁) (e₂ : t ≃ ι₂ ⊕ κ₂) (α : ι₁ → m) (β : ι₂ → m) (γ : κ₁ ⊕ κ₂ → m)
     (hcard : Fintype.card t < Fintype.card κ₁ + Fintype.card κ₂)
@@ -247,9 +253,9 @@ theorem sum_sign_smul_mvPolynomialMinor_mul_mvPolynomialMinor_eq_zero (c : t →
   sum_sign_smul_mvPolynomialMinor_comp_mul_mvPolynomialMinor_comp_eq_zero R c id id e₁ e₂ α β γ
     hcard hT
 
-/-- **The exchange relation** between a minor of the generic matrix `Matrix.mvPolynomialX` on the
-columns `c ∘ j` and one on the columns `c`; see
-`Matrix.det_submatrix_comp_mul_det_submatrix_eq_sum`. -/
+/-- *The exchange relation* between a minor of the generic matrix {name}`Matrix.mvPolynomialX` on
+the columns $`c \circ j` and one on the columns {lean}`c`; see
+{name}`Matrix.det_submatrix_comp_mul_det_submatrix_eq_sum`. -/
 theorem mvPolynomialMinor_comp_mul_mvPolynomialMinor_eq_sum (r : t₁ → m) (s : t → m) (c : t → n)
     (j : t₁ → t) (i : t₁) :
     mvPolynomialMinor R r (c ∘ j) * mvPolynomialMinor R s c =
@@ -258,8 +264,8 @@ theorem mvPolynomialMinor_comp_mul_mvPolynomialMinor_eq_sum (r : t₁ → m) (s 
   simp only [mvPolynomialMinor_eq_det_submatrix]
   exact det_submatrix_comp_mul_det_submatrix_eq_sum _ r s c j i
 
-/-- **The exchange relation** among minors of the generic matrix `Matrix.mvPolynomialX`; see
-`Matrix.det_submatrix_mul_det_submatrix_eq_sum`. -/
+/-- *The exchange relation* among minors of the generic matrix {name}`Matrix.mvPolynomialX`; see
+{name}`Matrix.det_submatrix_mul_det_submatrix_eq_sum`. -/
 theorem mvPolynomialMinor_mul_mvPolynomialMinor_eq_sum (r s : t → m) (c : t → n) (i : t) :
     mvPolynomialMinor R r c * mvPolynomialMinor R s c =
       ∑ k, mvPolynomialMinor R (Function.update r i (s k)) c *
@@ -274,7 +280,7 @@ namespace MvPolynomial
 
 variable (R : Type*) [CommRing R] (m n t : Type*) [Fintype t]
 
-/-- On linearly ordered index types, `determinantalIdeal` is spanned by the sorted minors. -/
+/-- On linearly ordered index types, {name}`determinantalIdeal` is spanned by the sorted minors. -/
 theorem determinantalIdeal_eq_span_orderEmbedding [LinearOrder t] [LinearOrder m] [LinearOrder n] :
     determinantalIdeal R m n t =
       Ideal.span {f | ∃ (r : t ↪o m) (c : t ↪o n), Matrix.mvPolynomialMinor R r c = f} := by
@@ -289,14 +295,15 @@ theorem determinantalIdeal_eq_span_orderEmbedding [LinearOrder t] [LinearOrder m
     · simp [Matrix.mvPolynomialMinor_eq_zero_of_not_injective_right r hc]
   · simp [Matrix.mvPolynomialMinor_eq_zero_of_not_injective_left hr c]
 
-/-- Transporting `determinantalIdeal` along `renameEquiv R toLex` gives the ideal generated by the
-`toLex`-renamed generic minors. -/
+/-- Transporting {name}`determinantalIdeal` along {lean}`renameEquiv R toLex` gives the ideal
+generated by the {name}`toLex`-renamed generic minors. -/
 theorem map_renameEquiv_toLex_determinantalIdeal [DecidableEq t] :
     Ideal.map (renameEquiv R (toLex : m × n ≃ m ×ₗ n)).toRingHom (determinantalIdeal R m n t) =
       Ideal.span (rename toLex '' determinantalMinors R m n t) := by
   rw [determinantalIdeal_eq_span_determinantalMinors, Ideal.map_span]; rfl
 
-/-- Pulling back the `toLex`-renamed determinantal ideal recovers `determinantalIdeal`. -/
+/-- Pulling back the {name}`toLex`-renamed determinantal ideal recovers {name}`determinantalIdeal`.
+-/
 @[simp]
 theorem comap_rename_toLex_span_determinantalMinors [DecidableEq t] :
     Ideal.comap (rename (R := R) (toLex : m × n → m ×ₗ n))

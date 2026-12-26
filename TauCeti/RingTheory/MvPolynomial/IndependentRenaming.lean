@@ -9,6 +9,8 @@ public import Mathlib.Data.Fintype.Perm
 public import TauCeti.LinearAlgebra.LinearIndependent.MonoidHom
 public import TauCeti.RingTheory.MvPolynomial.Prime
 
+set_option doc.verso true
+
 /-!
 # Independence of polynomial renaming operators
 
@@ -19,7 +21,7 @@ faithfulness of polynomial representations of quiver Hecke algebras.
 
 The proof uses the regularity of differences of distinct variables and Dedekind's character
 independence argument. No fraction field or domain hypothesis is needed. The representation
-theoretic application is described in Rouquier, *Quiver Hecke algebras and 2-Lie algebras*,
+theoretic application is described in Rouquier, _Quiver Hecke algebras and 2-Lie algebras_,
 §3.2.3, Propositions 3.7–3.8.
 -/
 

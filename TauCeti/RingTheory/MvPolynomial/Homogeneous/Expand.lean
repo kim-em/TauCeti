@@ -7,12 +7,16 @@ module
 
 public import Mathlib.Algebra.MvPolynomial.Expand
 public import Mathlib.RingTheory.MvPolynomial.Homogeneous
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
-# Homogeneity under `MvPolynomial.expand`
+# Homogeneity under {name}`MvPolynomial.expand`
 
-The substitution `x_i ↦ x_iⁿ` of `MvPolynomial.expand n` sends a polynomial homogeneous of degree
-`k` to one homogeneous of degree `n * k` (`MvPolynomial.IsHomogeneous.expand`).
+The substitution $`x_i \mapsto x_i^n` of {name}`MvPolynomial.expand` $`n` sends a polynomial
+homogeneous of degree $`k` to one homogeneous of degree $`n \cdot k`
+({forward}`MvPolynomial.IsHomogeneous.expand`).
 -/
 
 public section
@@ -21,8 +25,8 @@ namespace MvPolynomial
 
 variable {σ R : Type*} [CommSemiring R]
 
-/-- The substitution `x_i ↦ x_iⁿ` of `MvPolynomial.expand n` sends a polynomial homogeneous of
-degree `k` to one homogeneous of degree `n * k`. -/
+/-- The substitution $`x_i \mapsto x_i^n` of {name}`MvPolynomial.expand` $`n` sends a polynomial
+homogeneous of degree {lean}`k` to one homogeneous of degree $`n \cdot k`. -/
 theorem IsHomogeneous.expand {k : ℕ} {p : MvPolynomial σ R} (hp : p.IsHomogeneous k) (n : ℕ) :
     (expand n p).IsHomogeneous (n * k) := by
   rw [coe_expand]

@@ -9,56 +9,70 @@ public import Mathlib.RingTheory.MvPolynomial.Homogeneous
 public import Mathlib.RingTheory.MvPolynomial.Symmetric.FundamentalTheorem
 public import Mathlib.RingTheory.MvPolynomial.Symmetric.NewtonIdentities
 import TauCeti.RingTheory.MvPolynomial.Symmetric.FundamentalTheorem
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
-# Evaluating symmetric polynomials at the roots of `Z ^ n - X`
+# Evaluating symmetric polynomials at the roots of $`Z^n - X`
 
-By the fundamental theorem of symmetric polynomials (`MvPolynomial.esymmAlgEquiv`), every symmetric
-polynomial `P` in a finite alphabet `σ` of cardinality `n` over a commutative ring `R` is uniquely a
-polynomial in the elementary symmetric polynomials `e₁, …, eₙ`. If `P` is homogeneous of degree `m`,
-that polynomial in `e₁, …, eₙ` is weighted homogeneous of weight `m` when the variable standing for
-`eᵢ₊₁` is given weight `i + 1` (`MvPolynomial.isWeightedHomogeneous_esymmAlgEquiv_symm`).
+By the fundamental theorem of symmetric polynomials ({name}`MvPolynomial.esymmAlgEquiv`), every
+symmetric polynomial $`P` in a finite alphabet $`\sigma` of cardinality $`n` over a commutative ring
+$`R` is uniquely a polynomial in the elementary symmetric polynomials $`e_1, \ldots, e_n`. If $`P`
+is homogeneous of degree $`m`, that polynomial in $`e_1, \ldots, e_n` is weighted homogeneous of
+weight $`m` when the variable standing for $`e_{i+1}` is given weight $`i + 1`
+({name}`MvPolynomial.isWeightedHomogeneous_esymmAlgEquiv_symm`).
 
-Specialising `e₁, …, eₙ₋₁` to `0` and, when `0 < n`, `eₙ` to `(-1) ^ (n - 1) * X` defines an
-`R`-algebra homomorphism
-`MvPolynomial.symmetricSubalgebra.evalTopEsymm : symmetricSubalgebra σ R →ₐ[R] R[X]`
-(when `n = 0`, `symmetricSubalgebra σ R` consists of constants and `evalTopEsymm` is the canonical
-inclusion `R →ₐ[R] R[X]`). When `0 < n` and `Z ^ n - X = ∏_{j=1}^n (Z - ζⱼ)` splits, Vieta's
-formulas give `eₖ(ζ₁, …, ζₙ) = 0` for `1 ≤ k < n` and `eₙ(ζ₁, …, ζₙ) = (-1) ^ (n - 1) * X`, so
-`evalTopEsymm` is the algebraic specialisation `P(ζ₁, …, ζₙ) ∈ R[X]` defined without adjoining
-`n`-th roots to `R`.
+Specialising $`e_1, \ldots, e_{n-1}` to $`0` and, when $`0 < n`, $`e_n` to $`(-1)^{n - 1} \cdot X`
+defines an $`R`-algebra homomorphism $`\operatorname{evalTopEsymm}` from
+$`\operatorname{symmetricSubalgebra}(\sigma, R)` to $`R[X]` (when $`n = 0`,
+$`\operatorname{symmetricSubalgebra}(\sigma, R)` consists of constants and
+{forward (full := MvPolynomial.symmetricSubalgebra.evalTopEsymm)}`evalTopEsymm` is the canonical
+inclusion of $`R`-algebras from $`R` to $`R[X]`). When $`0 < n` and
+$`Z^n - X = \prod_{j=1}^n (Z - \zeta_j)` splits, Vieta's formulas give
+$`e_k(\zeta_1, \ldots, \zeta_n) = 0` for $`1 \le k < n` and
+$`e_n(\zeta_1, \ldots, \zeta_n) = (-1)^{n - 1} \cdot X`, so
+{forward (full := MvPolynomial.symmetricSubalgebra.evalTopEsymm)}`evalTopEsymm` is the algebraic
+specialisation $`P(\zeta_1, \ldots, \zeta_n) \in R[X]` defined without adjoining $`n`-th roots to
+$`R`.
 
-On a homogeneous symmetric polynomial of degree `m` (with `σ` nonempty), `evalTopEsymm` vanishes
-unless `n ∣ m`, and in degree `k * n` it produces a scalar multiple of `X ^ k`. By Newton's
-identities (`MvPolynomial.psum_eq_mul_esymm_sub_sum`), on the power sums `pₘ = ∑ᵢ Xᵢ ^ m`
-it evaluates to `n * X ^ (m / n)` when `n ∣ m` and `0` otherwise. Passing to homogeneous components
-of symmetric multivariate power series, this evaluation constructs Cartier's Frobenius operators
-`fₙ` on curves of formal group laws over arbitrary commutative rings.
+On a homogeneous symmetric polynomial of degree $`m` (with $`\sigma` nonempty),
+{forward (full := MvPolynomial.symmetricSubalgebra.evalTopEsymm)}`evalTopEsymm` vanishes unless
+$`n \mid m`, and in degree $`k \cdot n` it produces a scalar multiple of $`X^k`. By Newton's
+identities ({name}`MvPolynomial.psum_eq_mul_esymm_sub_sum`), on the power sums $`p_m = \sum_i X_i^m`
+it evaluates to $`n \cdot X^{m / n}` when $`n \mid m` and $`0` otherwise. Passing to homogeneous
+components of symmetric multivariate power series, this evaluation constructs Cartier's Frobenius
+operators $`f_n` on curves of formal group laws over arbitrary commutative rings.
 
 ## Main definitions
 
-* `MvPolynomial.symmetricSubalgebra.evalTopEsymm`: the `R`-algebra homomorphism
-  `symmetricSubalgebra σ R →ₐ[R] Polynomial R` sending `eₖ` (`1 ≤ k < n`) to `0` and, when
-  `0 < n`, `eₙ` to `(-1) ^ (n - 1) * X`, where `n = Fintype.card σ`.
+* {forward}`MvPolynomial.symmetricSubalgebra.evalTopEsymm`: the $`R`-algebra homomorphism from
+  $`\operatorname{symmetricSubalgebra}(\sigma, R)` to $`R[X]` sending $`e_k` ($`1 \le k < n`) to
+  $`0` and, when $`0 < n`, $`e_n` to $`(-1)^{n - 1} \cdot X`, where
+  $`n = \operatorname{card}(\sigma)`.
 
 ## Main results
 
-* `MvPolynomial.symmetricSubalgebra.coeff_evalTopEsymm_eq_zero`: for `P` homogeneous of degree `m`,
-  `(evalTopEsymm σ R P).coeff k = 0` whenever `k * Fintype.card σ ≠ m`.
-* `MvPolynomial.symmetricSubalgebra.evalTopEsymm_eq_zero_of_not_dvd` and
-  `MvPolynomial.symmetricSubalgebra.evalTopEsymm_eq_C_mul_X_pow`: `evalTopEsymm` vanishes in
-  degrees not divisible by `Fintype.card σ` and produces a monomial of degree `k` in degree
-  `k * Fintype.card σ`.
-* `MvPolynomial.symmetricSubalgebra.evalTopEsymm_psum`: `evalTopEsymm` maps `pₘ` to
-  `n * X ^ (m / n)` if `n ∣ m` and `0` otherwise.
-* `MvPolynomial.symmetricSubalgebra.map_evalTopEsymm`: `evalTopEsymm` commutes with ring
+* {forward}`MvPolynomial.symmetricSubalgebra.coeff_evalTopEsymm_eq_zero`: for $`P` homogeneous of
+  degree $`m`, $`\operatorname{coeff}(\operatorname{evalTopEsymm}(\sigma, R, P), k) = 0` whenever
+  $`k \cdot \operatorname{card}(\sigma) \ne m`.
+* {forward}`MvPolynomial.symmetricSubalgebra.evalTopEsymm_eq_zero_of_not_dvd` and
+  {forward}`MvPolynomial.symmetricSubalgebra.evalTopEsymm_eq_C_mul_X_pow`:
+  {forward (full := MvPolynomial.symmetricSubalgebra.evalTopEsymm)}`evalTopEsymm` vanishes in
+  degrees not divisible by $`\operatorname{card}(\sigma)` and produces a monomial of degree $`k` in
+  degree $`k \cdot \operatorname{card}(\sigma)`.
+* {forward}`MvPolynomial.symmetricSubalgebra.evalTopEsymm_psum`:
+  {forward (full := MvPolynomial.symmetricSubalgebra.evalTopEsymm)}`evalTopEsymm` maps $`p_m` to
+  $`n \cdot X^{m / n}` if $`n \mid m` and $`0` otherwise.
+* {forward}`MvPolynomial.symmetricSubalgebra.map_evalTopEsymm`:
+  {forward (full := MvPolynomial.symmetricSubalgebra.evalTopEsymm)}`evalTopEsymm` commutes with ring
   homomorphisms.
 
 ## References
 
-* P. Cartier, *Modules associés à un groupe formel commutatif. Courbes typiques*, C. R. Acad. Sci.
+* P. Cartier, _Modules associés à un groupe formel commutatif. Courbes typiques_, C. R. Acad. Sci.
   Paris Sér. A-B 265 (1967), A129–A132.
-* [M. Hazewinkel, *Formal Groups and Applications*][hazewinkel1978], Chapter III, §16.2.
+* {cite "hazewinkel1978"}[M. Hazewinkel, _Formal Groups and Applications_], Chapter III, §16.2.
 -/
 
 public section
@@ -73,10 +87,12 @@ section EvalTopEsymm
 
 variable (σ R : Type*) [Fintype σ] [CommRing R]
 
-/-- The `R`-algebra homomorphism `symmetricSubalgebra σ R →ₐ[R] Polynomial R` sending `eₖ` to `0`
-for `1 ≤ k < Fintype.card σ` and, when `σ` is nonempty, `e_{Fintype.card σ}` to
-`(-1) ^ (Fintype.card σ - 1) * X`. For nonempty `σ`, this is the algebraic evaluation of symmetric
-polynomials at the roots of `Z ^ (Fintype.card σ) - X`. -/
+/-- The {lean}`R`-algebra homomorphism {lean}`symmetricSubalgebra σ R →ₐ[R] Polynomial R` sending
+$`e_k` to $`0` for $`1 \le k < \operatorname{card}(\sigma)` and, when {lean}`σ` is nonempty,
+$`e_{\operatorname{card}(\sigma)}` to
+{lean}`(-1 : Polynomial R) ^ (Fintype.card σ - 1) * Polynomial.X`. For nonempty {lean}`σ`, this is
+the algebraic evaluation of symmetric polynomials at the roots of
+$`Z^{\operatorname{card}(\sigma)} - X`. -/
 noncomputable def evalTopEsymm : symmetricSubalgebra σ R →ₐ[R] Polynomial R :=
   (aeval fun i : Fin (Fintype.card σ) ↦
     if (i : ℕ) + 1 = Fintype.card σ then (-1 : Polynomial R) ^ (i : ℕ) * Polynomial.X else 0).comp
@@ -89,7 +105,7 @@ theorem evalTopEsymm_apply (p : symmetricSubalgebra σ R) :
       if (i : ℕ) + 1 = Fintype.card σ then (-1 : Polynomial R) ^ (i : ℕ) * Polynomial.X else 0)
       ((esymmAlgEquiv σ R rfl).symm p) := (rfl)
 
-/-- `evalTopEsymm` commutes with coefficient ring homomorphisms `f : R →+* S`. -/
+/-- {name}`evalTopEsymm` commutes with coefficient ring homomorphisms {lean}`f : R →+* S`. -/
 theorem map_evalTopEsymm {S : Type*} [CommRing S] (f : R →+* S) (p : symmetricSubalgebra σ R) :
     Polynomial.map f (evalTopEsymm σ R p) = evalTopEsymm σ S ⟨MvPolynomial.map f p,
         p.property.map f⟩ := by
@@ -100,8 +116,8 @@ theorem map_evalTopEsymm {S : Type*} [CommRing S] (f : R →+* S) (p : symmetric
   exact congrFun (congrArg₂ eval₂ (RingHom.ext fun _ ↦ by simp)
     (funext fun i ↦ by split_ifs <;> simp)) _
 
-/-- For `k > 0`, `evalTopEsymm` maps the `k`-th elementary symmetric polynomial to
-`(-1) ^ (n - 1) * X` when `k = n` (`n = Fintype.card σ`) and `0` otherwise. -/
+/-- For $`k > 0`, {name}`evalTopEsymm` maps the {lean}`k`-th elementary symmetric polynomial to
+$`(-1)^{n - 1} \cdot X` when $`k = n` ($`n = \operatorname{card}(\sigma)`) and $`0` otherwise. -/
 theorem evalTopEsymm_esymm_of_pos {k : ℕ} (hk : 0 < k) :
     evalTopEsymm σ R ⟨esymm σ R k, esymm_isSymmetric σ R k⟩ =
       if k = Fintype.card σ then (-1 : Polynomial R) ^ (Fintype.card σ - 1) * Polynomial.X
@@ -121,15 +137,15 @@ theorem evalTopEsymm_esymm_of_pos {k : ℕ} (hk : 0 < k) :
         Subtype.ext hzero
     simp [hsub, hgt.ne']
 
-/-- Any product in `symmetricSubalgebra σ R` containing `eₐ` with `0 < a` and `a ≠ Fintype.card σ`
-is killed by `evalTopEsymm`. -/
+/-- Any product in {lean}`symmetricSubalgebra σ R` containing $`e_a` with $`0 < a` and
+{lean}`a ≠ Fintype.card σ` is killed by {name}`evalTopEsymm`. -/
 private theorem evalTopEsymm_mul_esymm_mul_eq_zero {a : ℕ} (ha0 : 0 < a)
     (hane : a ≠ Fintype.card σ) (x y : symmetricSubalgebra σ R) :
     evalTopEsymm σ R (x * ⟨esymm σ R a, esymm_isSymmetric σ R a⟩ * y) = 0 := by
   rw [map_mul, map_mul, evalTopEsymm_esymm_of_pos ha0, ite_eq_right hane, mul_zero, zero_mul]
 
-/-- Newton's identity `pₘ = (-1)^(m+1) m eₘ - ∑_{0 < a₁ < m} (-1)^a₁ e_{a₁} p_{a₂}` for `m > 0`,
-evaluated by `evalTopEsymm`, with `evalTopEsymm eₘ` computed. -/
+/-- Newton's identity $`p_m = (-1)^{m+1} m e_m - \sum_{0 < a_1 < m} (-1)^a_1 e_{a_1} p_{a_2}` for
+$`m > 0`, evaluated by {name}`evalTopEsymm`, with {forward_lean}`evalTopEsymm eₘ` computed. -/
 private theorem evalTopEsymm_psum_eq_sub_sum {m : ℕ} (hm : 0 < m) :
     evalTopEsymm σ R ⟨psum σ R m, psum_isSymmetric σ R m⟩ =
       (-1) ^ (m + 1) * (m : Polynomial R) *
@@ -147,8 +163,9 @@ private theorem evalTopEsymm_psum_eq_sub_sum {m : ℕ} (hm : 0 < m) :
   rw [hnewton, map_sub, map_mul, map_mul, map_pow, map_neg, map_one, map_natCast, map_sum,
     evalTopEsymm_esymm_of_pos hm]
 
-/-- For `m ≤ n`, every summand `(-1) ^ a₁ e_{a₁} p_{a₂}` with `0 < a₁ < m` of Newton's identity
-for `pₘ` contains `e_{a₁}` with `0 < a₁ < n`, so `evalTopEsymm` sends the whole sum to `0`. -/
+/-- For $`m \le n`, every summand $`(-1)^a_1 e_{a_1} p_{a_2}` with $`0 < a_1 < m` of Newton's
+identity for $`p_m` contains $`e_{a_1}` with $`0 < a_1 < n`, so {name}`evalTopEsymm` sends the whole
+sum to $`0`. -/
 private theorem evalTopEsymm_sum_esymm_mul_psum_eq_zero {m : ℕ} (hm : m ≤ Fintype.card σ) :
     ∑ a ∈ antidiagonal m with a.1 ∈ Set.Ioo 0 m,
       evalTopEsymm σ R ((-1) ^ a.1 * ⟨esymm σ R a.1, esymm_isSymmetric σ R a.1⟩ *
@@ -161,8 +178,9 @@ section Nonempty
 
 variable [Nonempty σ]
 
-/-- On a polynomial `φ` weighted homogeneous of weight `m` for `i ↦ i + 1`, the specialisation of
-`evalTopEsymm` has zero `k`-th coefficient whenever `k * Fintype.card σ ≠ m`. -/
+/-- On a polynomial {lean}`φ` weighted homogeneous of weight {lean}`m` for $`i \mapsto i + 1`, the
+specialisation of {name}`evalTopEsymm` has zero {lean}`k`-th coefficient whenever
+{lean}`k * Fintype.card σ ≠ m`. -/
 private theorem coeff_aeval_topEsymm_eq_zero {φ : MvPolynomial (Fin (Fintype.card σ)) R} {m k : ℕ}
     (hφ : φ.IsWeightedHomogeneous (fun i : Fin (Fintype.card σ) ↦ (i : ℕ) + 1) m)
     (hk : k * Fintype.card σ ≠ m) :
@@ -205,15 +223,16 @@ private theorem coeff_aeval_topEsymm_eq_zero {φ : MvPolynomial (Fin (Fintype.ca
             simp [mul_assoc],
         Polynomial.coeff_C_mul, Polynomial.coeff_X_pow, ite_eq_right hkd, mul_zero]
 
-/-- If `p ∈ symmetricSubalgebra σ R` is homogeneous of degree `m` and `k * Fintype.card σ ≠ m`,
-then the coefficient of `X ^ k` in `evalTopEsymm σ R p` vanishes. -/
+/-- If $`p \in \operatorname{symmetricSubalgebra}(\sigma, R)` is homogeneous of degree {lean}`m` and
+{lean}`k * Fintype.card σ ≠ m`, then the coefficient of $`X^k` in {lean}`evalTopEsymm σ R p`
+vanishes. -/
 theorem coeff_evalTopEsymm_eq_zero {p : symmetricSubalgebra σ R} {m k : ℕ}
     (hp : (p : MvPolynomial σ R).IsHomogeneous m) (hk : k * Fintype.card σ ≠ m) :
     (evalTopEsymm σ R p).coeff k = 0 :=
   coeff_aeval_topEsymm_eq_zero (isWeightedHomogeneous_esymmAlgEquiv_symm rfl hp) hk
 
-/-- If `p ∈ symmetricSubalgebra σ R` is homogeneous of degree `m` and `Fintype.card σ` does not
-divide `m`, then `evalTopEsymm σ R p = 0`. -/
+/-- If $`p \in \operatorname{symmetricSubalgebra}(\sigma, R)` is homogeneous of degree {lean}`m` and
+{lean}`Fintype.card σ` does not divide {lean}`m`, then {lean}`evalTopEsymm σ R p = 0`. -/
 theorem evalTopEsymm_eq_zero_of_not_dvd {p : symmetricSubalgebra σ R} {m : ℕ}
     (hp : (p : MvPolynomial σ R).IsHomogeneous m) (hm : ¬ Fintype.card σ ∣ m) :
     evalTopEsymm σ R p = 0 := by
@@ -221,8 +240,8 @@ theorem evalTopEsymm_eq_zero_of_not_dvd {p : symmetricSubalgebra σ R} {m : ℕ}
   rw [Polynomial.coeff_zero]
   exact coeff_evalTopEsymm_eq_zero hp fun h ↦ hm ⟨k, by rw [mul_comm, h]⟩
 
-/-- If `p ∈ symmetricSubalgebra σ R` is homogeneous of degree `k * Fintype.card σ`, then
-`evalTopEsymm σ R p` is a scalar multiple of `X ^ k`. -/
+/-- If $`p \in \operatorname{symmetricSubalgebra}(\sigma, R)` is homogeneous of degree
+{lean}`k * Fintype.card σ`, then {lean}`evalTopEsymm σ R p` is a scalar multiple of $`X^k`. -/
 theorem evalTopEsymm_eq_C_mul_X_pow {p : symmetricSubalgebra σ R} {k : ℕ}
     (hp : (p : MvPolynomial σ R).IsHomogeneous (k * Fintype.card σ)) :
     evalTopEsymm σ R p = Polynomial.C ((evalTopEsymm σ R p).coeff k) * Polynomial.X ^ k := by
@@ -236,10 +255,10 @@ theorem evalTopEsymm_eq_C_mul_X_pow {p : symmetricSubalgebra σ R} {k : ℕ}
 
 end Nonempty
 
-/-- **Newton's formula for `evalTopEsymm` on power sums**: evaluating the power sum
-`pₘ = ∑ᵢ Xᵢ ^ m` at the roots of `Z ^ n - X` (`n = Fintype.card σ`) yields `n * X ^ (m / n)` if
-`n ∣ m` and `0` otherwise. For `m = 0` both sides are the constant `n`, and for an empty
-alphabet both are `0`. -/
+/-- *Newton's formula for {name}`evalTopEsymm` on power sums*: evaluating the power sum
+$`p_m = \sum_i X_i^m` at the roots of $`Z^n - X` ($`n = \operatorname{card}(\sigma)`) yields
+$`n \cdot X^{m / n}` if $`n \mid m` and $`0` otherwise. For $`m = 0` both sides are the constant
+$`n`, and for an empty alphabet both are $`0`. -/
 theorem evalTopEsymm_psum (m : ℕ) :
     evalTopEsymm σ R ⟨psum σ R m, psum_isSymmetric σ R m⟩ =
       if Fintype.card σ ∣ m then

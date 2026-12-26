@@ -7,6 +7,9 @@ module
 
 public import TauCeti.RingTheory.MvPolynomial.Groebner.Buchberger
 public import TauCeti.Data.Finsupp.MonomialOrder.Weight
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Finite comparison certificates for Gröbner bases
@@ -25,20 +28,20 @@ original order on all monomials, and no weight-initial form is identified with a
 
 ## Main results
 
-* `MonomialOrder.IsRemainder.exists_finset_comparisons`: finite comparisons preserving a zero
-  remainder and the leading exponents of its finite divisor set.
-* `MonomialOrder.IsGroebnerBasis.exists_finset_comparisons`: finite comparisons preserving a
-  finite Gröbner basis whose nonzero members have unit leading coefficients, and its leading-term
+* {forward}`MonomialOrder.IsRemainder.exists_finset_comparisons`: finite comparisons preserving a
+  zero remainder and the leading exponents of its finite divisor set.
+* {forward}`MonomialOrder.IsGroebnerBasis.exists_finset_comparisons`: finite comparisons preserving
+  a finite Gröbner basis whose nonzero members have unit leading coefficients, and its leading-term
   ideal.
-* `MonomialOrder.IsGroebnerBasis.exists_pos_weight_preserving`: a strictly positive integral
-  weight whose strict comparisons preserve a finite Gröbner basis whose nonzero members have unit
-  leading coefficients, and its leading-term ideal.
+* {forward}`MonomialOrder.IsGroebnerBasis.exists_pos_weight_preserving`: a strictly positive
+  integral weight whose strict comparisons preserve a finite Gröbner basis whose nonzero members
+  have unit leading coefficients, and its leading-term ideal.
 
 ## References
 
-* B. Sturmfels, *Gröbner Bases and Convex Polytopes*, AMS, 1996, Chapter 2
+* B. Sturmfels, _Gröbner Bases and Convex Polytopes_, AMS, 1996, Chapter 2
   (Gröbner cones and finite comparison inequalities).
-* D. Cox, J. Little, D. O'Shea, *Ideals, Varieties, and Algorithms*, Chapter 2, §6
+* D. Cox, J. Little, D. O'Shea, _Ideals, Varieties, and Algorithms_, Chapter 2, §6
   (Buchberger's criterion and standard representations).
 -/
 
@@ -155,7 +158,7 @@ theorem IsGroebnerBasis.exists_finset_comparisons (h : m.IsGroebnerBasis G I)
 /-- A finite Gröbner basis with unit leading coefficients admits a positive integral weight
 whose strict comparisons certify stability. Every monomial order respecting all strict weight
 comparisons has this Gröbner basis and its original leading-term ideal. See also
-`IsGroebnerBasis.exists_finset_comparisons` for the finite comparison certificate. -/
+{name}`IsGroebnerBasis.exists_finset_comparisons` for the finite comparison certificate. -/
 theorem IsGroebnerBasis.exists_pos_weight_preserving (h : m.IsGroebnerBasis G I)
     (hG : G.Finite) (hu : ∀ g ∈ G, g ≠ 0 → IsUnit (m.leadingCoeff g)) :
     ∃ w : σ → ℕ, (∀ i, 0 < w i) ∧

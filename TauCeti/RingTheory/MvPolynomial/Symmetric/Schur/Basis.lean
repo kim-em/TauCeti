@@ -10,87 +10,94 @@ public import Mathlib.LinearAlgebra.Matrix.Block
 public import TauCeti.RingTheory.MvPolynomial.Symmetric.Homogeneous
 public import TauCeti.RingTheory.MvPolynomial.Symmetric.Schur.Monomial
 import Mathlib.LinearAlgebra.Matrix.Nonsingular
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # The monomial and Schur bases of the symmetric homogeneous polynomials
 
-Let `σ` be a finite alphabet and `R` a commutative ring.  This file proves that the Schur
-polynomials `s_μ` of `TauCeti/RingTheory/MvPolynomial/Symmetric/Schur/Basic.lean` form an
-`R`-basis of the symmetric polynomials in `σ` that are homogeneous of degree `n`, indexed by the
-partitions of `n` with at most `Fintype.card σ` parts.  Taken over `ℤ`, this is the
-finite-alphabet, fixed-degree form of "the Schur functions are a `ℤ`-basis of the symmetric
-functions"; the stable symmetric-function ring, in which the unqualified statement lives, is not
-built here.
+Let $`\sigma` be a finite alphabet and $`R` a commutative ring. This file proves that the Schur
+polynomials $`s_{\mu}` of {module}`TauCeti.RingTheory.MvPolynomial.Symmetric.Schur.Basic` form an
+$`R`-basis of the symmetric polynomials in $`\sigma` that are homogeneous of degree $`n`, indexed by
+the partitions of $`n` with at most {name}`Fintype.card` $`\sigma` parts. Taken over
+$`\mathbb{Z}`, this is the finite-alphabet, fixed-degree form of "the Schur functions are a
+$`\mathbb{Z}`-basis of the symmetric functions"; the stable symmetric-function ring, in which the
+unqualified statement lives, is not built here.
 
 ## The index set
 
-Both `TauCeti.msymm_eq_zero_of_card_lt` and `TauCeti.schurPoly_eq_zero_iff` say that a partition
-with more parts than the alphabet has letters contributes nothing, so neither family is linearly
-independent when indexed by *all* partitions of `n`.  The bases below are therefore indexed by the
-subtype `{ν : n.Partition // ν.parts.card ≤ Fintype.card σ}`, which is exactly the range in which
-`TauCeti.partWeight` records a partition faithfully.
+Both {name}`TauCeti.msymm_eq_zero_of_card_lt` and {name}`TauCeti.schurPoly_eq_zero_iff` say that a
+partition with more parts than the alphabet has letters contributes nothing, so neither family is
+linearly independent when indexed by _all_ partitions of $`n`. The bases below are therefore indexed
+by the subtype of partitions $`\nu` in {name}`Nat.Partition` $`n` whose number of parts is at most
+{name}`Fintype.card` $`\sigma`, which is exactly the range in which {name}`TauCeti.partWeight`
+records a partition faithfully.
 
 ## The route
 
-Everything runs through a single linear map, `TauCeti.partWeightCoeff`, reading a symmetric
-homogeneous polynomial at the *sorted* monomials `TauCeti.partWeight σ ν`.  It is bijective: a
-symmetric polynomial has the same coefficient at a monomial and at its sorted rearrangement
-(`TauCeti.coeff_eq_coeff_partWeight`), so a symmetric homogeneous polynomial is determined by those
-coefficients; and the monomial symmetric polynomials, whose coefficients at sorted monomials are
-the Kronecker delta (`TauCeti.coeff_msymm_partWeight`), realize every prescription.  Reading that
-bijection as a coordinate system is the monomial basis `TauCeti.msymmBasis`.
+Everything runs through a single linear map, {forward}`TauCeti.partWeightCoeff`, reading a symmetric
+homogeneous polynomial at the _sorted_ monomials {name}`TauCeti.partWeight` $`\sigma` $`\nu`. It
+is bijective: a symmetric polynomial has the same coefficient at a monomial and at its sorted
+rearrangement ({forward}`TauCeti.coeff_eq_coeff_partWeight`), so a symmetric homogeneous polynomial
+is determined by those coefficients; and the monomial symmetric polynomials, whose coefficients at
+sorted monomials are the Kronecker delta ({name}`TauCeti.coeff_msymm_partWeight`), realize every
+prescription. Reading that bijection as a coordinate system is the monomial basis
+{forward}`TauCeti.msymmBasis`.
 
-The Schur basis is the monomial basis transported along the Kostka matrix.  In the monomial basis
-the coordinates of `s_μ` are the Kostka numbers `K_{μν}`
-(`TauCeti.msymmBasis_repr_schurPoly`), which vanish unless `μ` dominates `ν`
-(`TauCeti.kostkaNumber_eq_zero_of_not_dominates`) and equal `1` on the diagonal
-(`TauCeti.kostkaNumber_self`).  Since dominance refines the lexicographic linear order on
-partitions (`Nat.Partition.lex_le_of_dominates`), the Kostka matrix is triangular with `1`s on the
-diagonal for that linear order, so its determinant is `1` and it is a change of basis.  This is
-where the ring hypothesis enters: over `ℕ` the transition matrix is not invertible.
+The Schur basis is the monomial basis transported along the Kostka matrix. In the monomial basis the
+coordinates of $`s_{\mu}` are the Kostka numbers $`K_{\mu\nu}`
+({forward}`TauCeti.msymmBasis_repr_schurPoly`), which vanish unless $`\mu` dominates $`\nu`
+({name}`TauCeti.kostkaNumber_eq_zero_of_not_dominates`) and equal $`1` on the diagonal
+({name}`TauCeti.kostkaNumber_self`). Since dominance refines the lexicographic linear order on
+partitions ({name}`Nat.Partition.lex_le_of_dominates`), the Kostka matrix is triangular with $`1`s
+on the diagonal for that linear order, so its determinant is $`1` and it is a change of basis. This
+is where the ring hypothesis enters: over $`\mathbb{N}` the transition matrix is not invertible.
 
 ## Main definitions
 
-The module being based, `TauCeti.symmetricHomogeneousSubmodule σ R n`, carries no Schur content and
-is defined in `TauCeti/RingTheory/MvPolynomial/Symmetric/Homogeneous.lean`.
+The module being based, {name}`TauCeti.symmetricHomogeneousSubmodule` $`\sigma` $`R` $`n`,
+carries no Schur content and is defined in
+{module}`TauCeti.RingTheory.MvPolynomial.Symmetric.Homogeneous`.
 
-* `TauCeti.partWeightCoeff`: the coordinates of a symmetric homogeneous polynomial at the sorted
-  monomials.
-* `TauCeti.msymmBasis`: **the monomial basis**.
-* `TauCeti.schurPolyBasis`: **the Schur basis**.
-* `TauCeti.partitionEquivSchurIndex`: identifies partitions of `n` with the Schur basis index
-  when the alphabet has at least `n` letters.
+* {forward}`TauCeti.partWeightCoeff`: the coordinates of a symmetric homogeneous polynomial at the
+  sorted monomials.
+* {forward}`TauCeti.msymmBasis`: *the monomial basis*.
+* {forward}`TauCeti.schurPolyBasis`: *the Schur basis*.
+* {forward}`TauCeti.partitionEquivSchurIndex`: identifies partitions of $`n` with the Schur basis
+  index when the alphabet has at least $`n` letters.
 
 ## Main results
 
-* `TauCeti.coeff_eq_coeff_partWeight`: a symmetric polynomial has the same coefficient at a
-  monomial of degree `n` and at the sorted monomial of the partition of its exponents.
-* `TauCeti.partWeightCoeff_bijective`: **a symmetric homogeneous polynomial is exactly a
-  prescription of coefficients at the sorted monomials**.
-* `TauCeti.coe_msymmBasis` and `TauCeti.msymmBasis_repr_apply`: the monomial basis consists of the
-  monomial symmetric polynomials, and coordinates in it are coefficients at sorted monomials.
-* `TauCeti.msymmBasis_repr_schurPoly`: **the Kostka numbers are the change-of-basis matrix**, the
-  coordinates of `s_μ` in the monomial basis.
-* `TauCeti.schurPolyBasis` and `TauCeti.coe_schurPolyBasis`: **the Schur polynomials of the
-  partitions of `n` with at most `Fintype.card σ` parts are a basis of the symmetric homogeneous
-  polynomials of degree `n`.**
-* The symmetric homogeneous polynomials of degree `n` are a free and finite module.
-* `TauCeti.finrank_symmetricHomogeneousSubmodule`: the dimension in degree `n` is the number of
-  partitions of `n` with at most `Fintype.card σ` parts; it is the number of all partitions of `n`
-  in at least `n` letters and smaller in fewer.
-* `TauCeti.linearIndependent_diagramSchurPoly`: in `N` variables, the Schur polynomials of all the
-  Young diagrams with at most `N` rows, of every degree, are linearly independent.
-* `TauCeti.span_symmetricDiagramSchurPoly_eq_top`: the Schur polynomials span the symmetric
+* {forward}`TauCeti.coeff_eq_coeff_partWeight`: a symmetric polynomial has the same coefficient at a
+  monomial of degree $`n` and at the sorted monomial of the partition of its exponents.
+* {forward}`TauCeti.partWeightCoeff_bijective`: *a symmetric homogeneous polynomial is exactly a
+  prescription of coefficients at the sorted monomials*.
+* {forward}`TauCeti.coe_msymmBasis` and {forward}`TauCeti.msymmBasis_repr_apply`: the monomial basis
+  consists of the monomial symmetric polynomials, and coordinates in it are coefficients at sorted
+  monomials.
+* {forward}`TauCeti.msymmBasis_repr_schurPoly`: *the Kostka numbers are the change-of-basis matrix*,
+  the coordinates of $`s_{\mu}` in the monomial basis.
+* {forward}`TauCeti.schurPolyBasis` and {forward}`TauCeti.coe_schurPolyBasis`: *the Schur
+  polynomials of the partitions of $`n` with at most {name}`Fintype.card` $`\sigma` parts are a
+  basis of the symmetric homogeneous polynomials of degree $`n`.*
+* The symmetric homogeneous polynomials of degree $`n` are a free and finite module.
+* {forward}`TauCeti.finrank_symmetricHomogeneousSubmodule`: the dimension in degree $`n` is the
+  number of partitions of $`n` with at most {name}`Fintype.card` $`\sigma` parts; it is the number
+  of all partitions of $`n` in at least $`n` letters and smaller in fewer.
+* {forward}`TauCeti.linearIndependent_diagramSchurPoly`: in $`N` variables, the Schur polynomials of
+  all the Young diagrams with at most $`N` rows, of every degree, are linearly independent.
+* {forward}`TauCeti.span_symmetricDiagramSchurPoly_eq_top`: the Schur polynomials span the symmetric
   polynomials over a commutative ring, since they span each homogeneous degree.
-* `TauCeti.map_mem_of_forall_symmetricDiagramSchurPoly`: a linear map out of the symmetric
+* {forward}`TauCeti.map_mem_of_forall_symmetricDiagramSchurPoly`: a linear map out of the symmetric
   polynomials lands in a submodule once every Schur polynomial does.
 
 ## References
 
-* [I. G. Macdonald, *Symmetric Functions and Hall Polynomials*][macdonald1995], Chapter I,
+* {cite "macdonald1995"}[I. G. Macdonald, _Symmetric Functions and Hall Polynomials_], Chapter I,
   Sections 2 and 6: the monomial symmetric functions are a basis, the Kostka matrix is
   unitriangular for the dominance order, and hence the Schur functions are a basis.
-* R. P. Stanley, *Enumerative Combinatorics*, Volume 2, §7.10.
+* R. P. Stanley, _Enumerative Combinatorics_, Volume 2, §7.10.
 -/
 
 public section
@@ -99,8 +106,9 @@ namespace TauCeti
 
 open Finset MvPolynomial
 
-/-- For an alphabet with at least `n` letters, every partition of `n` indexes a Schur basis
-vector: a partition of `n` has at most `n` parts, so the subtype condition always holds. -/
+/-- For an alphabet with at least {lean}`n` letters, every partition of {lean}`n` indexes a Schur
+basis vector: a partition of {lean}`n` has at most {lean}`n` parts, so the subtype condition always
+holds. -/
 def partitionEquivSchurIndex (σ : Type*) [Fintype σ] (n : ℕ) (h : n ≤ Fintype.card σ) :
     n.Partition ≃ {μ : n.Partition // μ.parts.card ≤ Fintype.card σ} :=
   (Equiv.subtypeUnivEquiv fun μ : n.Partition => μ.card_parts_le.trans h).symm
@@ -124,13 +132,13 @@ variable {σ : Type*} {R : Type*} [CommSemiring R] {n : ℕ}
 
 variable [Fintype σ]
 
-/-- **A Schur polynomial is symmetric and homogeneous** of degree the natural number its partition
+/-- *A Schur polynomial is symmetric and homogeneous* of degree the natural number its partition
 partitions. -/
 theorem schurPoly_mem_symmetricHomogeneousSubmodule (μ : n.Partition) :
     schurPoly σ R μ ∈ symmetricHomogeneousSubmodule σ R n :=
   mem_symmetricHomogeneousSubmodule.mpr ⟨schurPoly_isSymmetric μ, isHomogeneous_schurPoly μ⟩
 
-/-- **A monomial symmetric polynomial is symmetric and homogeneous** of degree the natural number
+/-- *A monomial symmetric polynomial is symmetric and homogeneous* of degree the natural number
 its partition partitions. -/
 theorem msymm_mem_symmetricHomogeneousSubmodule [DecidableEq σ] (ν : n.Partition) :
     msymm σ R ν ∈ symmetricHomogeneousSubmodule σ R n :=
@@ -138,8 +146,8 @@ theorem msymm_mem_symmetricHomogeneousSubmodule [DecidableEq σ] (ν : n.Partiti
 
 /-! ### Coordinates at the sorted monomials -/
 
-/-- **A symmetric polynomial does not see the order of the exponents of a monomial**: its
-coefficient at a monomial of total degree `n` is its coefficient at the sorted monomial of the
+/-- *A symmetric polynomial does not see the order of the exponents of a monomial*: its
+coefficient at a monomial of total degree {lean}`n` is its coefficient at the sorted monomial of the
 partition of those exponents.  This is what makes the coordinates below complete. -/
 theorem coeff_eq_coeff_partWeight [DecidableEq σ] {p : MvPolynomial σ R} (hp : p.IsSymmetric)
     {d : σ →₀ ℕ} (hd : d.degree = n) :
@@ -149,10 +157,11 @@ theorem coeff_eq_coeff_partWeight [DecidableEq σ] {p : MvPolynomial σ R} (hp :
   exact (coeff_rename_mapDomain _ e.injective _ _).symm
 
 variable (σ R n) in
-/-- **The coordinates of a symmetric homogeneous polynomial**: its coefficients at the sorted
-monomials `TauCeti.partWeight σ ν`, one for each partition `ν` of `n` short enough for the alphabet
-to record.  `TauCeti.partWeightCoeff_bijective` says these coordinates determine the polynomial and
-may be prescribed arbitrarily, and `TauCeti.msymmBasis` is the resulting basis. -/
+/-- *The coordinates of a symmetric homogeneous polynomial*: its coefficients at the sorted
+monomials {lean}`TauCeti.partWeight σ` $`\nu`, one for each partition $`\nu` of {lean}`n` short
+enough for the alphabet to record. {forward}`TauCeti.partWeightCoeff_bijective` says these
+coordinates determine the polynomial and may be prescribed arbitrarily, and
+{forward}`TauCeti.msymmBasis` is the resulting basis. -/
 noncomputable def partWeightCoeff :
     symmetricHomogeneousSubmodule σ R n →ₗ[R]
       ({ν : n.Partition // ν.parts.card ≤ Fintype.card σ} →₀ R) :=
@@ -160,17 +169,18 @@ noncomputable def partWeightCoeff :
     LinearMap.pi fun ν => (lcoeff (R := R) (partWeight σ ν.val)).comp
       (symmetricHomogeneousSubmodule σ R n).subtype
 
-/-- The coordinates of `TauCeti.partWeightCoeff` are the coefficients at the sorted monomials.
-The body of `TauCeti.partWeightCoeff` is not exposed, so this is what a consumer rewrites with. -/
+/-- The coordinates of {name}`TauCeti.partWeightCoeff` are the coefficients at the sorted monomials.
+The body of {name}`TauCeti.partWeightCoeff` is not exposed, so this is what a consumer rewrites
+with. -/
 @[simp]
 theorem partWeightCoeff_apply (p : symmetricHomogeneousSubmodule σ R n)
     (ν : {ν : n.Partition // ν.parts.card ≤ Fintype.card σ}) :
     partWeightCoeff σ R n p ν = (p : MvPolynomial σ R).coeff (partWeight σ ν.val) := by
   simp [partWeightCoeff]
 
-/-- **A symmetric homogeneous polynomial is determined by its coefficients at the sorted
-monomials**: away from them symmetry moves each coefficient to a sorted one, and away from degree
-`n` homogeneity kills it. -/
+/-- *A symmetric homogeneous polynomial is determined by its coefficients at the sorted
+monomials*: away from them symmetry moves each coefficient to a sorted one, and away from degree
+{lean}`n` homogeneity kills it. -/
 theorem partWeightCoeff_injective : Function.Injective (partWeightCoeff σ R n) := by
   classical
   intro p q hpq
@@ -183,8 +193,8 @@ theorem partWeightCoeff_injective : Function.Injective (partWeightCoeff σ R n) 
   · rw [(mem_symmetricHomogeneousSubmodule.mp p.property).2.coeff_eq_zero hd,
       (mem_symmetricHomogeneousSubmodule.mp q.property).2.coeff_eq_zero hd]
 
-/-- **The coefficients at the sorted monomials may be prescribed arbitrarily**: the combination of
-the monomial symmetric polynomials with the prescribed coefficients realizes them, each `m_ν` being
+/-- *The coefficients at the sorted monomials may be prescribed arbitrarily*: the combination of the
+monomial symmetric polynomials with the prescribed coefficients realizes them, each $`m_{\nu}` being
 the indicator of its own sorted monomial. -/
 theorem partWeightCoeff_surjective : Function.Surjective (partWeightCoeff σ R n) := by
   classical
@@ -200,26 +210,26 @@ theorem partWeightCoeff_surjective : Function.Surjective (partWeightCoeff σ R n
       ite_eq_left rfl,
       smul_eq_mul, mul_one]
 
-/-- **A symmetric homogeneous polynomial is exactly a prescription of coefficients at the sorted
-monomials.** -/
+/-- *A symmetric homogeneous polynomial is exactly a prescription of coefficients at the sorted
+monomials.* -/
 theorem partWeightCoeff_bijective : Function.Bijective (partWeightCoeff σ R n) :=
   ⟨partWeightCoeff_injective, partWeightCoeff_surjective⟩
 
 /-! ### The monomial basis -/
 
 variable (σ R n) in
-/-- **The monomial basis**: the coordinates of `TauCeti.partWeightCoeff` read as a basis of the
-symmetric polynomials of degree `n`, indexed by the partitions of `n` with at most `Fintype.card σ`
-parts.  Its basis vectors are the monomial symmetric polynomials `m_ν`
-(`TauCeti.coe_msymmBasis`), which is what the name records. -/
+/-- *The monomial basis*: the coordinates of {name}`TauCeti.partWeightCoeff` read as a basis of the
+symmetric polynomials of degree {lean}`n`, indexed by the partitions of {lean}`n` with at most
+{lean}`Fintype.card σ` parts. Its basis vectors are the monomial symmetric polynomials $`m_{\nu}`
+({forward}`TauCeti.coe_msymmBasis`), which is what the name records. -/
 noncomputable def msymmBasis :
     Module.Basis {ν : n.Partition // ν.parts.card ≤ Fintype.card σ} R
       (symmetricHomogeneousSubmodule σ R n) :=
   .ofRepr (LinearEquiv.ofBijective _ (partWeightCoeff_bijective (σ := σ) (R := R) (n := n)))
 
-/-- **The coordinates in the monomial basis are the coefficients at the sorted monomials**: this is
+/-- *The coordinates in the monomial basis are the coefficients at the sorted monomials*: this is
 the normal form of a monomial-basis coordinate, and the elimination rule matching
-`TauCeti.coe_msymmBasis`. -/
+{forward}`TauCeti.coe_msymmBasis`. -/
 @[simp]
 theorem msymmBasis_repr_apply (p : symmetricHomogeneousSubmodule σ R n)
     (ν : {ν : n.Partition // ν.parts.card ≤ Fintype.card σ}) :
@@ -230,9 +240,9 @@ theorem msymmBasis_repr_apply (p : symmetricHomogeneousSubmodule σ R n)
       (hf := partWeightCoeff_bijective) p
   rw [h, partWeightCoeff_apply]
 
-/-- **The vectors of the monomial basis are the monomial symmetric polynomials**:
-`TauCeti.msymmBasis` is defined through its coordinates, and this reads its basis vectors back as
-the polynomials `m_ν` the name records. -/
+/-- *The vectors of the monomial basis are the monomial symmetric polynomials*:
+{name}`TauCeti.msymmBasis` is defined through its coordinates, and this reads its basis vectors back
+as the polynomials $`m_{\nu}` the name records. -/
 @[simp]
 theorem coe_msymmBasis [DecidableEq σ] (ν : {ν : n.Partition // ν.parts.card ≤ Fintype.card σ}) :
     ((msymmBasis σ R n ν : symmetricHomogeneousSubmodule σ R n) : MvPolynomial σ R)
@@ -246,10 +256,10 @@ theorem coe_msymmBasis [DecidableEq σ] (ν : {ν : n.Partition // ν.parts.card
     exact if_congr Subtype.ext_iff.symm rfl rfl
   exact congrArg Subtype.val ((msymmBasis σ R n).repr.injective h)
 
-/-- **The Kostka numbers are the coordinates of a Schur polynomial in the monomial basis**, which
-is the monomial expansion `TauCeti.schurPoly_eq_sum_kostkaNumber_smul_msymm` read as a change of
-basis.  It is not a `simp` lemma: `TauCeti.msymmBasis_repr_apply` already puts a coordinate of the
-monomial basis into its normal form as a coefficient. -/
+/-- *The Kostka numbers are the coordinates of a Schur polynomial in the monomial basis*, which is
+the monomial expansion {name}`TauCeti.schurPoly_eq_sum_kostkaNumber_smul_msymm` read as a change of
+basis. It is not a {tactic}`simp` lemma: {name}`TauCeti.msymmBasis_repr_apply` already puts a
+coordinate of the monomial basis into its normal form as a coefficient. -/
 theorem msymmBasis_repr_schurPoly (μ : n.Partition)
     (ν : {ν : n.Partition // ν.parts.card ≤ Fintype.card σ}) :
     (msymmBasis σ R n).repr ⟨schurPoly σ R μ, schurPoly_mem_symmetricHomogeneousSubmodule μ⟩ ν
@@ -261,35 +271,36 @@ theorem msymmBasis_repr_schurPoly (μ : n.Partition)
 /-! ### The dimension -/
 
 omit [Fintype σ] in
-/-- The symmetric polynomials of degree `n` in a finite alphabet form a free module, with the
-monomial basis `TauCeti.msymmBasis`. -/
+/-- The symmetric polynomials of degree {lean}`n` in a finite alphabet form a free module, with the
+monomial basis {name}`TauCeti.msymmBasis`. -/
 instance [Finite σ] : Module.Free R (symmetricHomogeneousSubmodule σ R n) :=
   have := Fintype.ofFinite σ
   .of_basis (msymmBasis σ R n)
 
 omit [Fintype σ] in
-/-- The symmetric polynomials of degree `n` in a finite alphabet form a finite module, spanned by
-the monomial basis `TauCeti.msymmBasis`. -/
+/-- The symmetric polynomials of degree {lean}`n` in a finite alphabet form a finite module, spanned
+by the monomial basis {name}`TauCeti.msymmBasis`. -/
 instance [Finite σ] : Module.Finite R (symmetricHomogeneousSubmodule σ R n) :=
   have := Fintype.ofFinite σ
   .of_basis (msymmBasis σ R n)
 
 variable (σ R n) in
-/-- **The dimension of the symmetric polynomials of degree `n`** in the alphabet `σ` is the number
-of partitions of `n` with at most `Fintype.card σ` parts, the index set of the monomial and Schur
-bases. -/
+/-- *The dimension of the symmetric polynomials of degree {lean}`n`* in the alphabet {lean}`σ` is
+the number of partitions of {lean}`n` with at most {lean}`Fintype.card σ` parts, the index set of
+the monomial and Schur bases. -/
 theorem finrank_symmetricHomogeneousSubmodule [Nontrivial R] :
     Module.finrank R (symmetricHomogeneousSubmodule σ R n) =
       Fintype.card {ν : n.Partition // ν.parts.card ≤ Fintype.card σ} :=
   Module.finrank_eq_card_basis (msymmBasis σ R n)
 
-/-- **In at least `n` letters the dimension in degree `n` is the number of partitions of `n`.** -/
+/-- *In at least {lean}`n` letters the dimension in degree {lean}`n` is the number of partitions of
+{lean}`n`.* -/
 theorem finrank_symmetricHomogeneousSubmodule_of_le [Nontrivial R] (h : n ≤ Fintype.card σ) :
     Module.finrank R (symmetricHomogeneousSubmodule σ R n) = Fintype.card n.Partition := by
   rw [finrank_symmetricHomogeneousSubmodule, Fintype.card_congr (partitionEquivSchurIndex σ n h)]
 
-/-- **In fewer than `n` letters the dimension in degree `n` is less than the number of partitions
-of `n`**, the partition `1ⁿ` having more parts than the alphabet has letters. -/
+/-- *In fewer than {lean}`n` letters the dimension in degree {lean}`n` is less than the number of
+partitions of {lean}`n`*, the partition $`1^n` having more parts than the alphabet has letters. -/
 theorem finrank_symmetricHomogeneousSubmodule_lt [Nontrivial R] (h : Fintype.card σ < n) :
     Module.finrank R (symmetricHomogeneousSubmodule σ R n) < Fintype.card n.Partition := by
   rw [finrank_symmetricHomogeneousSubmodule]
@@ -313,9 +324,9 @@ private noncomputable def schurPolyElem
   ⟨schurPoly σ R μ.val, schurPoly_mem_symmetricHomogeneousSubmodule μ.val⟩
 
 open scoped PartitionLex in
-/-- **The Kostka matrix is triangular with `1`s on the diagonal**, hence a change of basis:
-`K_{μν}` vanishes unless `μ` dominates `ν`, dominance refines the lexicographic linear order, and
-`K_{μμ}` is `1`. -/
+/-- *The Kostka matrix is triangular with $`1`s on the diagonal*, hence a change of basis:
+$`K_{\mu\nu}` vanishes unless $`\mu` dominates $`\nu`, dominance refines the lexicographic linear
+order, and $`K_{\mu\mu}` is $`1`. -/
 private theorem isUnit_det_schurPolyElem :
     IsUnit ((msymmBasis σ R n).det (schurPolyElem σ R n)) := by
   have hentry : ∀ ν μ : {ν : n.Partition // ν.parts.card ≤ Fintype.card σ},
@@ -334,24 +345,25 @@ private theorem isUnit_det_schurPolyElem :
   exact isUnit_one
 
 variable (σ R n) in
-/-- **The Schur basis**: the Schur polynomials `s_μ`, for the partitions `μ` of `n` with at most
-`Fintype.card σ` parts, are a basis of the symmetric polynomials in `σ` of degree `n`.  Taken over
-`ℤ`, this is the finite-alphabet, fixed-degree form of "the Schur functions are a `ℤ`-basis of the
-symmetric functions".  The basis vectors are read off by `TauCeti.coe_schurPolyBasis`.
+/-- *The Schur basis*: the Schur polynomials $`s_{\mu}`, for the partitions $`\mu` of {lean}`n` with
+at most {lean}`Fintype.card σ` parts, are a basis of the symmetric polynomials in {lean}`σ` of
+degree {lean}`n`. Taken over $`\mathbb{Z}`, this is the finite-alphabet, fixed-degree form of "the
+Schur functions are a $`\mathbb{Z}`-basis of the symmetric functions". The basis vectors are read
+off by {forward}`TauCeti.coe_schurPolyBasis`.
 
-A commutative *ring* is needed: the transition matrix from the monomial basis is the Kostka matrix,
+A commutative _ring_ is needed: the transition matrix from the monomial basis is the Kostka matrix,
 which is unitriangular and so invertible over any commutative ring, but its inverse has negative
-entries, and over a semiring such as `ℕ` the Schur polynomials do not span. -/
+entries, and over a semiring such as $`\mathbb{N}` the Schur polynomials do not span. -/
 noncomputable def schurPolyBasis :
     Module.Basis {ν : n.Partition // ν.parts.card ≤ Fintype.card σ} R
       (symmetricHomogeneousSubmodule σ R n) :=
   .mk ((Module.Basis.is_basis_iff_det _).mpr isUnit_det_schurPolyElem).1
     ((Module.Basis.is_basis_iff_det _).mpr isUnit_det_schurPolyElem).2.ge
 
-/-- **The vectors of the Schur basis are the Schur polynomials**: `TauCeti.schurPolyBasis` is
+/-- *The vectors of the Schur basis are the Schur polynomials*: {name}`TauCeti.schurPolyBasis` is
 produced from the invertibility of the Kostka matrix rather than from a formula, and this reads its
-basis vectors back as the polynomials `s_μ`.  It is what makes the basis usable: a statement about
-`TauCeti.schurPolyBasis` becomes a statement about `TauCeti.schurPoly`. -/
+basis vectors back as the polynomials $`s_{\mu}`. It is what makes the basis usable: a statement
+about {name}`TauCeti.schurPolyBasis` becomes a statement about {name}`TauCeti.schurPoly`. -/
 @[simp]
 theorem coe_schurPolyBasis (μ : {ν : n.Partition // ν.parts.card ≤ Fintype.card σ}) :
     ((schurPolyBasis σ R n μ : symmetricHomogeneousSubmodule σ R n) : MvPolynomial σ R)
@@ -360,10 +372,11 @@ theorem coe_schurPolyBasis (μ : {ν : n.Partition // ν.parts.card ≤ Fintype.
   rw [h]
   rfl
 
-/-- **The coordinates of a Schur expansion**: if a symmetric homogeneous polynomial is a combination
-`∑_λ c_λ s_λ` of the Schur polynomials of *all* partitions of `n`, its coordinate in the Schur
-basis at a partition the alphabet records is `c_μ`.  The partitions with more parts than the
-alphabet has letters contribute nothing, their Schur polynomials vanishing. -/
+/-- *The coordinates of a Schur expansion*: if a symmetric homogeneous polynomial is a combination
+$`\sum_{\lambda} c_{\lambda} s_{\lambda}` of the Schur polynomials of _all_ partitions of {lean}`n`,
+its coordinate in the Schur basis at a partition the alphabet records is $`c_{\mu}`. The partitions
+with more parts than the alphabet has letters contribute nothing, their Schur polynomials vanishing.
+-/
 theorem schurPolyBasis_repr_of_coe_eq_sum {p : symmetricHomogeneousSubmodule σ R n}
     {c : n.Partition → R} (hp : (p : MvPolynomial σ R) = ∑ l, c l • schurPoly σ R l)
     (μ : {ν : n.Partition // ν.parts.card ≤ Fintype.card σ}) :
@@ -376,8 +389,8 @@ theorem schurPolyBasis_repr_of_coe_eq_sum {p : symmetricHomogeneousSubmodule σ 
       fun l => by rw [schurPoly_eq_zero_of_card_lt _ (not_le.mp l.property), smul_zero], add_zero]
   rw [h, Module.Basis.repr_sum_self]
 
-/-- In an alphabet with at least `n` letters, the Schur polynomials of all partitions of
-`n` are linearly independent. Thus their coefficients in a finite expansion are unique. -/
+/-- In an alphabet with at least {lean}`n` letters, the Schur polynomials of all partitions of
+{lean}`n` are linearly independent. Thus their coefficients in a finite expansion are unique. -/
 theorem linearIndependent_schurPoly (h : n ≤ Fintype.card σ) :
     LinearIndependent R (schurPoly σ R : n.Partition → MvPolynomial σ R) := by
   let f (μ : n.Partition) : {ν : n.Partition // ν.parts.card ≤ Fintype.card σ} :=
@@ -387,8 +400,9 @@ theorem linearIndependent_schurPoly (h : n ≤ Fintype.card σ) :
     ((schurPolyBasis σ R n).linearIndependent.comp f hf).map'
       (symmetricHomogeneousSubmodule σ R n).subtype (Submodule.ker_subtype _)
 
-/-- The Schur polynomials of a fixed degree `d` and at most `N` rows are linearly independent,
-being the Schur basis `TauCeti.schurPolyBasis` of the symmetric polynomials of degree `d`. -/
+/-- The Schur polynomials of a fixed degree {lean}`d` and at most {lean}`N` rows are linearly
+independent, being the Schur basis {name}`TauCeti.schurPolyBasis` of the symmetric polynomials of
+degree {lean}`d`. -/
 private theorem linearIndependent_diagramSchurPoly_card (N d : ℕ) :
     LinearIndependent R fun μ : {μ : {μ : YoungDiagram // μ.colLen 0 ≤ N} // μ.val.card = d} =>
       diagramSchurPoly N R μ.val.val := by
@@ -405,10 +419,10 @@ private theorem linearIndependent_diagramSchurPoly_card (N d : ℕ) :
   convert hli.comp e e.injective with μ
   simp [e, coe_schurPolyBasis, YoungDiagram.equivPartition]
 
-/-- **The Schur polynomials are linearly independent**: in `N` variables, the Schur polynomials of
-the Young diagrams with at most `N` rows are linearly independent over every commutative ring.
-The diagrams with more rows have Schur polynomial zero
-(`TauCeti.diagramSchurPoly_eq_zero_of_lt_colLen`). -/
+/-- *The Schur polynomials are linearly independent*: in {lean}`N` variables, the Schur polynomials
+of the Young diagrams with at most {lean}`N` rows are linearly independent over every commutative
+ring. The diagrams with more rows have Schur polynomial zero
+({name}`TauCeti.diagramSchurPoly_eq_zero_of_lt_colLen`). -/
 theorem linearIndependent_diagramSchurPoly {N : ℕ} :
     LinearIndependent R fun μ : {μ : YoungDiagram // μ.colLen 0 ≤ N} => diagramSchurPoly N R μ := by
   rw [linearIndependent_iff']
@@ -427,10 +441,10 @@ theorem linearIndependent_diagramSchurPoly {N : ℕ} :
     (s.subtype fun ν => ν.val.card = μ.val.card) (fun ν => g ν.val) h ⟨μ, rfl⟩
     (by simpa using hμ)
 
-/-- **The Schur polynomials span the symmetric polynomials**: every symmetric polynomial in `N`
-variables is an `R`-linear combination of Schur polynomials. Each homogeneous component of a
+/-- *The Schur polynomials span the symmetric polynomials*: every symmetric polynomial in {lean}`N`
+variables is an {lean}`R`-linear combination of Schur polynomials. Each homogeneous component of a
 symmetric polynomial is symmetric, so it is a combination of Schur polynomials of its degree by the
-Schur basis `TauCeti.schurPolyBasis`. -/
+Schur basis {name}`TauCeti.schurPolyBasis`. -/
 theorem span_symmetricDiagramSchurPoly_eq_top {N : ℕ} :
     Submodule.span R (Set.range (symmetricDiagramSchurPoly N R)) = ⊤ := by
   classical
@@ -462,9 +476,9 @@ theorem span_symmetricDiagramSchurPoly_eq_top {N : ℕ} :
     (Submodule.subset_span ⟨YoungDiagram.ofPartition ν.val, ?_⟩)
   simp [schurPoly_eq_rename]
 
-/-- A linear map out of the symmetric polynomials in `N` variables takes values in a submodule `T`
-once it sends every Schur polynomial into `T`, since the Schur polynomials span
-(`TauCeti.span_symmetricDiagramSchurPoly_eq_top`). -/
+/-- A linear map out of the symmetric polynomials in {lean}`N` variables takes values in a submodule
+{lean}`T` once it sends every Schur polynomial into {lean}`T`, since the Schur polynomials span
+({name}`TauCeti.span_symmetricDiagramSchurPoly_eq_top`). -/
 theorem map_mem_of_forall_symmetricDiagramSchurPoly {N : ℕ} {M : Type*} [AddCommMonoid M]
     [Module R M] (f : symmetricSubalgebra (Fin N) R →ₗ[R] M) {T : Submodule R M}
     (h : ∀ μ, f (symmetricDiagramSchurPoly N R μ) ∈ T) (y : symmetricSubalgebra (Fin N) R) :

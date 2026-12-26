@@ -8,6 +8,8 @@ module
 public import Mathlib.RingTheory.Valuation.ValuationSubring
 public import TauCeti.RingTheory.LocalRing.MvPolynomial
 
+set_option doc.verso true
+
 /-!
 # Evaluating polynomial combinations over valuation rings
 
@@ -17,9 +19,11 @@ field has an integral evaluation point where its value attains the maximum coeff
 The point can also be chosen where an auxiliary polynomial of nonzero reduction has unit value.
 This allows a determinant factor to be included without losing the bound.
 
-The selection statement is motivated by `New.exists_norm_le_norm_sum_mul_eval` in
-`grh/src/New/Derivatives/Divisibility/Count.lean` of
+The selection statement is motivated by the source's selection lemma in
+[grh/src/New/Derivatives/Divisibility/Count.lean][Count] of
 [lsernau/grh-lean](https://github.com/lsernau/grh-lean/tree/72fead102f663d5c7a407964a13dc0cf9d977207).
+
+[Count]: https://github.com/lsernau/grh-lean/blob/72fead102f663d5c7a407964a13dc0cf9d977207/grh/src/New/Derivatives/Divisibility/Count.lean
 -/
 
 public section
@@ -33,8 +37,8 @@ open MvPolynomial
 /-- Suppose the reductions of a finite family of integral polynomials are linearly independent
 and the residue field is infinite. A linear combination with field coefficients admits an
 integral evaluation point where its value under the multiplicative valuation is the maximum of the
-scalar coefficient values. For an empty family that maximum is `0`. The same point can be chosen
-where `g` takes a unit value, provided `g` has nonzero reduction. -/
+scalar coefficient values. For an empty family that maximum is $`0`. The same point can be chosen
+where {lean}`g` takes a unit value, provided {lean}`g` has nonzero reduction. -/
 theorem exists_isUnit_eval_and_map_sum_mul_eval_eq_sup {K Γ σ ι : Type*} [Field K]
     [LinearOrderedCommGroupWithZero Γ] [Fintype ι] (v : Valuation K Γ)
     [Infinite (ResidueField v.valuationSubring)]

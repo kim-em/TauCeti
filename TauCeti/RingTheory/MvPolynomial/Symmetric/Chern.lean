@@ -7,18 +7,21 @@ module
 
 public import TauCeti.Algebra.Polynomial.Chern
 public import TauCeti.RingTheory.MvPolynomial.Symmetric.Complete.Elementary
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Chern coefficients and elementary symmetric polynomials
 
 Substituting the elementary symmetric polynomials for a finite Chern coefficient family
-recovers `TauCeti.esymmInt` at every integer index. This includes the negative indices in
+recovers {name}`TauCeti.esymmInt` at every integer index. This includes the negative indices in
 dual Jacobi–Trudi determinants, where the value must be zero.
 
-The inverse of the total elementary Chern polynomial has coefficients `(-1)^n h_n`.
-`RingHom.chernPolynomial_mul_mk_signed_hsymm` transports this identity under any
+The inverse of the total elementary Chern polynomial has coefficients $`(-1)^n h_n`.
+{forward}`RingHom.chernPolynomial_mul_mk_signed_hsymm` transports this identity under any
 specialization of the symmetric functions. It follows from the elementary-complete
-generating-function identity of Macdonald, *Symmetric Functions and Hall Polynomials*,
+generating-function identity of Macdonald, _Symmetric Functions and Hall Polynomials_,
 Chapter I, (2.6′).
 -/
 

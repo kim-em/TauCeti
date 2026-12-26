@@ -8,6 +8,8 @@ module
 public import TauCeti.RingTheory.MvPolynomial.Lazard.Valuation
 public import TauCeti.RingTheory.Polynomial.Resultant.Product
 
+set_option doc.verso true
+
 /-!
 # Lazard valuations of discriminants of polynomial products
 
@@ -17,8 +19,8 @@ constancy of the valuation of the product discriminant. Neither the factors nor 
 polynomials need have nonzero values at the base points. This algebraic reduction supplies the
 discriminant condition when applying a single-polynomial Lazard lifting theorem to a product.
 
-As with ambient order, the proof specializes `Finset.map_discr_prod_eq` using the
-multiplicativity of `MvPolynomial.lazardValuation`.
+As with ambient order, the proof specializes {name}`Finset.map_discr_prod_eq` using the
+multiplicativity of {name}`MvPolynomial.lazardValuation`.
 
 ## References
 
@@ -34,8 +36,8 @@ namespace Finset
 
 variable {σ R ι : Type*} [LinearOrder σ] [WellFoundedGT σ] [CommRing R] [IsDomain R]
 
-/-- If individual discriminants and pairwise resultants have the same Lazard valuations at
-`a` and `b`, so does the discriminant of the product. The factors need not be monic and may
+/-- If individual discriminants and pairwise resultants have the same Lazard valuations at {lean}`a`
+and {lean}`b`, so does the discriminant of the product. The factors need not be monic and may
 specialize to zero at either point. Empty products are included. -/
 theorem lazardValuation_discr_prod_eq (s : Finset ι)
     (f : ι → Polynomial (MvPolynomial σ R))

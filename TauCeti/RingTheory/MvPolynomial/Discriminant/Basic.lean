@@ -8,6 +8,8 @@ module
 public import TauCeti.RingTheory.MvPolynomial.OrderAt
 public import TauCeti.RingTheory.Polynomial.Resultant.Product
 
+set_option doc.verso true
+
 /-!
 # Ambient order of discriminants of polynomial products
 
@@ -18,12 +20,12 @@ data implies constancy of the product discriminant's order, even when they vanis
 base set. No condition is placed on the specialized degrees or leading coefficients.
 
 This is the algebraic reduction from a family of polynomial root sections to the roots
-of its product. It specializes `Finset.map_discr_prod_eq` using the multiplicativity
-of `MvPolynomial.orderAt`.
+of its product. It specializes {name}`Finset.map_discr_prod_eq` using the multiplicativity
+of {name}`MvPolynomial.orderAt`.
 
 ## References
 
-S. McCallum, *An improved projection operation for cylindrical algebraic decomposition*,
+S. McCallum, _An improved projection operation for cylindrical algebraic decomposition_,
 Springer (1998), Section 2.
 -/
 
@@ -36,7 +38,7 @@ namespace Finset
 variable {σ R ι : Type*} [CommRing R] [IsDomain R]
 
 /-- If individual discriminants and pairwise resultants have the same ambient orders at
-`a` and `b`, so does the discriminant of the product. The factors need not be monic and
+{lean}`a` and {lean}`b`, so does the discriminant of the product. The factors need not be monic and
 may specialize to zero at either point. Empty products are included. -/
 theorem orderAt_discr_prod_eq (s : Finset ι) (f : ι → Polynomial (MvPolynomial σ R))
     (hdeg : ∀ i ∈ s, 0 < (f i).natDegree) (a b : σ → R)

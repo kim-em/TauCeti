@@ -8,45 +8,51 @@ module
 public import TauCeti.RingTheory.MvPolynomial.JetInterpolation
 import Mathlib.Tactic.NormNum.Prime
 import TauCeti.RingTheory.MvPolynomial.JetInterpolation.Certificate
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Double points of cubics and quartics near the exceptional counts
 
 In degrees three and four, a few counts of double points lie next to the exceptions of the
-Alexander–Hirschowitz theorem, the quartics through `5` points of the plane, `9` points of
-three-space and `14` points of four-space, and the cubics through `7` points of four-space.
-Brambilla and Ottaviani start the Horace induction in degrees three and four from these
-neighbouring counts and from a few small cubic cases in the plane and in three-space: at each of
-them, some configuration of double points has the expected rank.
-This file proves these facts in affine first-jet form. For each listed quadruple `(r, d, q, ρ)`,
-there are `q` distinct points of `kʳ`, over every field `k` of characteristic zero, whose first-jet
-matrix in degree `d` has rank `ρ = min ((r + d).choose d) (q (r + 1))`, the largest rank the
-matrix can have (`TauCeti.rank_firstJetMatrix_le`):
+Alexander–Hirschowitz theorem, the quartics through $`5` points of the plane, $`9` points of
+three-space and $`14` points of four-space, and the cubics through $`7` points of four-space.
+Brambilla and Ottaviani start the Horace induction in degrees three and four from these neighbouring
+counts and from a few small cubic cases in the plane and in three-space: at each of them, some
+configuration of double points has the expected rank. This file proves these facts in affine
+first-jet form. For each listed quadruple $`(r, d, q, \rho)`, there are $`q` distinct points of
+$`k^r`, over every field $`k` of characteristic zero, whose first-jet matrix in degree $`d` has rank
+$`\rho = \min\left(\binom{r + d}{d}, q (r + 1)\right)`, the largest rank the matrix can have
+({name}`TauCeti.rank_firstJetMatrix_le`):
 
-* cubics, with `(r, q) = (2, 3), (2, 4), (3, 5)`, small cases in the plane and in three-space, and
-  `(r, q) = (4, 6), (4, 8)`, the neighbours of the exception `(4, 7)`, with `ρ = 9, 10, 20, 30, 35`;
-* quartics, with `(r, q) = (2, 4), (2, 6), (3, 8), (3, 10), (4, 13), (4, 15)`, the neighbours of
-  the exceptions `(2, 5)`, `(3, 9)` and `(4, 14)`, with `ρ = 12, 15, 32, 35, 65, 70`.
+* cubics, with $`(r, q) = (2, 3), (2, 4), (3, 5)`, small cases in the plane and in three-space, and
+  $`(r, q) = (4, 6), (4, 8)`, the neighbours of the exception $`(4, 7)`, with
+  $`\rho = 9, 10, 20, 30, 35`;
+* quartics, with $`(r, q) = (2, 4), (2, 6), (3, 8), (3, 10), (4, 13), (4, 15)`, the neighbours of
+  the exceptions $`(2, 5)`, $`(3, 9)` and $`(4, 14)`, with $`\rho = 12, 15, 32, 35, 65, 70`.
 
-The points have natural coordinates at most `3`. Their first-jet matrix `A` has natural entries,
-and the bound `ρ ≤ rank A` is witnessed modulo the prime `101`: a square submatrix of size `ρ` of
-`A` is invertible over `ZMod 101`, so `A` has rank exactly `ρ` over every field of characteristic
-zero (`TauCeti.rank_firstJetMatrix_eq_of_isUnit_submatrix`). The submatrix keeps all the jet rows
+The points have natural coordinates at most $`3`. Their first-jet matrix $`A` has natural entries,
+and the bound $`\rho \le \operatorname{rank} A` is witnessed modulo the prime $`101`: a square
+submatrix of size $`\rho` of $`A` is invertible over {lean}`ZMod 101`, so $`A` has rank exactly
+$`\rho` over every field of characteristic zero
+({name}`TauCeti.rank_firstJetMatrix_eq_of_isUnit_submatrix`). The submatrix keeps all the jet rows
 when there are at most as many conditions as monomials, and all the monomial columns otherwise.
 
-The pivot columns and the inverse modulo `101` of the submatrix are computed by the unverified
-row reduction `TauCeti.InverseCertificate.compute`; only the identity `C * B = 1` between the
-packed matrices of the inverse `C` and the submatrix `B`, checked by `decide +kernel`, enters the
-proofs, through `TauCeti.JetCertificate.exists_rank_eq_of_cert_rows` and
-`TauCeti.JetCertificate.exists_rank_eq_of_cert_cols`.
+The pivot columns and the inverse modulo $`101` of the submatrix are computed by the unverified row
+reduction {name}`TauCeti.InverseCertificate.compute`; only the identity $`C \cdot B = 1` between the
+packed matrices of the inverse $`C` and the submatrix $`B`, checked by {tactic}`decide +kernel`,
+enters the proofs, through {name}`TauCeti.JetCertificate.exists_rank_eq_of_cert_rows` and
+{name}`TauCeti.JetCertificate.exists_rank_eq_of_cert_cols`.
 
 ## Main results
 
-* `TauCeti.exists_injective_rank_firstJetMatrix_eq_of_mem`: the eleven configurations above.
+* {forward}`TauCeti.exists_injective_rank_firstJetMatrix_eq_of_mem`: the eleven configurations
+  above.
 
 ## References
 
-* M. C. Brambilla, G. Ottaviani, *On the Alexander–Hirschowitz theorem*, J. Pure Appl. Algebra
+* M. C. Brambilla, G. Ottaviani, _On the Alexander–Hirschowitz theorem_, J. Pure Appl. Algebra
   212 (2008), no. 5, 1229–1251, §§2, 5, 6.
 -/
 
@@ -195,14 +201,15 @@ private theorem exists_rank_eq_4415 :
   exists_rank_eq_of_cert_cols 101 (by norm_num) pts4415 cert4415 (by decide +kernel)
     (by decide +kernel) (by decide +kernel)
 
-/-- Over every field of characteristic zero, for each listed quadruple `(r, d, q, ρ)` there are
-`q` distinct points of `Kʳ` whose first-jet matrix in degree `d` has rank `ρ`. In every case
-`ρ = min ((r + d).choose d) (q (r + 1))`: when `ρ = q (r + 1)` the values and first derivatives
-at the points can be prescribed in degree at most `d`, and when `ρ = (r + d).choose d` no nonzero
-polynomial of degree at most `d` vanishes together with its first derivatives at all of them. The
-quartic counts and the cubic counts in four-space are the neighbours of the exceptional counts of
-the Alexander–Hirschowitz theorem in degrees three and four; the cubic counts in the plane and in
-three-space are small cases of the induction for cubics (Brambilla–Ottaviani, §§5, 6). -/
+/-- Over every field of characteristic zero, for each listed quadruple $`(r, d, q, \rho)` there are
+$`q` distinct points of $`K^r` whose first-jet matrix in degree $`d` has rank $`\rho`. In every case
+$`\rho = \min\left(\binom{r + d}{d}, q (r + 1)\right)`: when $`\rho = q (r + 1)` the values and
+first derivatives at the points can be prescribed in degree at most $`d`, and when
+$`\rho = \binom{r + d}{d}` no nonzero polynomial of degree at most $`d` vanishes together with its
+first derivatives at all of them. The quartic counts and the cubic counts in four-space are the
+neighbours of the exceptional counts of the Alexander–Hirschowitz theorem in degrees three and four;
+the cubic counts in the plane and in three-space are small cases of the induction for cubics
+(Brambilla–Ottaviani, §§5, 6). -/
 theorem exists_injective_rank_firstJetMatrix_eq_of_mem :
     ∀ t ∈ [(2, 3, 3, 9), (2, 3, 4, 10), (3, 3, 5, 20), (4, 3, 6, 30), (4, 3, 8, 35),
       (2, 4, 4, 12), (2, 4, 6, 15), (3, 4, 8, 32), (3, 4, 10, 35), (4, 4, 13, 65),

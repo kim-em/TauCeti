@@ -8,43 +8,51 @@ module
 public import Mathlib.RingTheory.Ideal.Quotient.Operations
 public import TauCeti.RingTheory.MvPolynomial.FirstJet
 public import TauCeti.RingTheory.TrivSqZeroExt
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Double points in affine space
 
-For finitely many points `Pᵢ : σ → R`, `TauCeti.doubleIdeal P` is the square `(⋂ᵢ 𝔪_{Pᵢ})²` of the
-ideal of polynomials vanishing at all of them, `𝔪_P = ker (eval P)`. The quotient
-`R[X] ⧸ doubleIdeal P` is the coordinate ring of the affine scheme of the doubled points `2Pᵢ`.
+For finitely many points $`P_i : \sigma \to R`, {forward}`TauCeti.doubleIdeal` of $`P` is the square
+$`(\bigcap_i \mathfrak{m}_{P_i})^2` of the ideal of polynomials vanishing at all of them,
+$`\mathfrak{m}_P = \ker(\operatorname{eval}(P))`. The quotient
+$`R[X] / \operatorname{doubleIdeal}(P)` is the coordinate ring of the affine scheme of the doubled
+points $`2P_i`.
 
-Over a field and for distinct points, the ideals `𝔪_{Pᵢ}` are pairwise coprime, so `doubleIdeal P`
-is the intersection `⋂ᵢ 𝔪_{Pᵢ}²` of the squared point ideals, and the Chinese remainder theorem
-splits the quotient into the local factors `k[X] ⧸ 𝔪_{Pᵢ}²`. For finitely many variables, each
-factor is the algebra of first jets `TrivSqZeroExt k (σ → k)` (`TauCeti.ker_jetAlgebra`), so
-`k[X] ⧸ doubleIdeal P ≃ₐ[k] ∏ᵢ TrivSqZeroExt k (σ → k)`, sending the class of `f` to its values
+Over a field and for distinct points, the ideals $`\mathfrak{m}_{P_i}` are pairwise coprime, so
+{forward}`TauCeti.doubleIdeal` of $`P` is the intersection $`\bigcap_i \mathfrak{m}_{P_i}^2` of the
+squared point ideals, and the Chinese remainder theorem splits the quotient into the local factors
+$`k[X] / \mathfrak{m}_{P_i}^2`. For finitely many variables, each factor is the algebra of first
+jets $`\operatorname{TrivSqZeroExt}(k, \sigma \to k)` ({name}`TauCeti.ker_jetAlgebra`), so
+$`k[X] / \operatorname{doubleIdeal}(P)` is isomorphic as a $`k`-algebra to
+$`\prod_i \operatorname{TrivSqZeroExt}(k, \sigma \to k)`, sending the class of $`f` to its values
 and gradients at the points. In particular values and first derivatives at distinct points can be
-prescribed independently by some polynomial, and with `r` variables and `n` points the quotient
-has dimension `n (r + 1)`, the length of `n` distinct double points in `r`-space. The product of
+prescribed independently by some polynomial, and with $`r` variables and $`n` points the quotient
+has dimension $`n(r + 1)`, the length of $`n` distinct double points in $`r`-space. The product of
 square-zero algebras keeps the nilpotents: it is not the product of the residue fields.
 
 ## Main definitions
 
-* `TauCeti.doubleIdeal P`: the square of the ideal of the points `Pᵢ`.
-* `TauCeti.doublePointQuotientEquiv`: for distinct points over a field, the quotient by
-  `doubleIdeal P` is the product of the first-jet algebras at the points.
+* {forward}`TauCeti.doubleIdeal` of $`P`: the square of the ideal of the points $`P_i`.
+* {forward}`TauCeti.doublePointQuotientEquiv`: for distinct points over a field, the quotient by
+  {forward}`TauCeti.doubleIdeal` of $`P` is the product of the first-jet algebras at the points.
 
 ## Main results
 
-* `TauCeti.doubleIdeal_eq_iInf`: for distinct points over a field, `doubleIdeal P = ⋂ᵢ 𝔪_{Pᵢ}²`.
-* `TauCeti.mem_doubleIdeal_iff`: a polynomial lies in `doubleIdeal P` exactly when its value and
-  first partial derivatives vanish at every point.
-* `TauCeti.exists_forall_jetAlgebra_eq`: first jets at distinct points can be prescribed
+* {forward}`TauCeti.doubleIdeal_eq_iInf`: for distinct points over a field,
+  $`\operatorname{doubleIdeal}(P) = \bigcap_i \mathfrak{m}_{P_i}^2`.
+* {forward}`TauCeti.mem_doubleIdeal_iff`: a polynomial lies in {forward}`TauCeti.doubleIdeal` of
+  $`P` exactly when its value and first partial derivatives vanish at every point.
+* {forward}`TauCeti.exists_forall_jetAlgebra_eq`: first jets at distinct points can be prescribed
   independently.
-* `TauCeti.finrank_quotient_doubleIdeal`: `n` distinct double points in `r`-space have length
-  `n (r + 1)`.
+* {forward}`TauCeti.finrank_quotient_doubleIdeal`: $`n` distinct double points in $`r`-space have
+  length $`n(r + 1)`.
 
 ## References
 
-* J.-M. Couveignes, *Enumerating number fields*, Ann. of Math. 192 (2020), 487–497, §3.
+* J.-M. Couveignes, _Enumerating number fields_, Ann. of Math. 192 (2020), 487–497, §3.
 -/
 
 public section
@@ -55,8 +63,8 @@ open MvPolynomial Function
 
 variable {σ ι : Type*}
 
-/-- The ideal of the doubled points `2Pᵢ`: the square of the ideal of polynomials vanishing at
-every point `Pᵢ`. Repetitions among the points are allowed. -/
+/-- The ideal of the doubled points $`2P_i`: the square of the ideal of polynomials vanishing at
+every point $`P_i`. Repetitions among the points are allowed. -/
 noncomputable def doubleIdeal {R : Type*} [CommSemiring R] (P : ι → σ → R) :
     Ideal (MvPolynomial σ R) :=
   (⨅ i, RingHom.ker (eval (P i))) ^ 2
@@ -97,7 +105,7 @@ theorem doubleIdeal_eq_iInf_ker_jetAlgebra [Finite ι] (hP : Function.Injective 
       ⨅ i, RingHom.ker (jetAlgebra (P i) : MvPolynomial σ k →+* TrivSqZeroExt k (σ → k)) := by
   simp only [doubleIdeal_eq_iInf hP, ker_jetAlgebra]
 
-/-- **Simultaneous first-jet interpolation.** At finitely many distinct points in finitely many
+/-- *Simultaneous first-jet interpolation.* At finitely many distinct points in finitely many
 variables over a field, any values and gradients are the values and gradients of a single
 polynomial. -/
 theorem exists_forall_jetAlgebra_eq [Finite ι] (hP : Function.Injective P)
@@ -113,8 +121,9 @@ theorem exists_forall_jetAlgebra_eq [Finite ι] (hP : Function.Injective P)
   exact hf i
 
 /-- For finitely many distinct points in finitely many variables over a field, the coordinate ring
-of the doubled points is the product of the first-jet algebras at the points: the class of `f` is
-sent to the values and gradients of `f` at the points (`TauCeti.doublePointQuotientEquiv_mk`). -/
+of the doubled points is the product of the first-jet algebras at the points: the class of $`f` is
+sent to the values and gradients of $`f` at the points
+({forward}`TauCeti.doublePointQuotientEquiv_mk`). -/
 noncomputable def doublePointQuotientEquiv [Finite ι] (hP : Function.Injective P) :
     (MvPolynomial σ k ⧸ doubleIdeal P) ≃ₐ[k] (ι → TrivSqZeroExt k (σ → k)) :=
   (Ideal.quotientEquivAlgOfEq k <| by
@@ -126,8 +135,8 @@ noncomputable def doublePointQuotientEquiv [Finite ι] (hP : Function.Injective 
         obtain ⟨f, hf⟩ := exists_forall_jetAlgebra_eq hP y
         exact ⟨f, funext hf⟩)
 
-/-- The class of `f` modulo the ideal of the doubled points corresponds to the first jets of `f`
-at the points. -/
+/-- The class of {lean}`f` modulo the ideal of the doubled points corresponds to the first jets of
+{lean}`f` at the points. -/
 @[simp]
 theorem doublePointQuotientEquiv_mk [Finite ι] (hP : Function.Injective P)
     (f : MvPolynomial σ k) :
@@ -145,8 +154,8 @@ theorem mem_doubleIdeal_iff [Finite σ] [Finite ι] (hP : Function.Injective P)
   classical
   simp [doubleIdeal_eq_iInf_ker_jetAlgebra hP, RingHom.mem_ker, jetAlgebra_eq_zero_iff]
 
-/-- **Length of distinct double points.** Over a field, `n` distinct doubled points in affine
-`r`-space have length `n (r + 1)`: the quotient by their ideal has dimension `n (r + 1)`. -/
+/-- *Length of distinct double points.* Over a field, $`n` distinct doubled points in affine
+$`r`-space have length $`n(r + 1)`: the quotient by their ideal has dimension $`n(r + 1)`. -/
 theorem finrank_quotient_doubleIdeal [Fintype ι] [Fintype σ] (hP : Function.Injective P) :
     Module.finrank k (MvPolynomial σ k ⧸ doubleIdeal P) =
       Fintype.card ι * (Fintype.card σ + 1) := by

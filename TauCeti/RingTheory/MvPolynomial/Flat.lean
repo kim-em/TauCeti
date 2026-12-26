@@ -14,41 +14,48 @@ import Mathlib.Algebra.MvPolynomial.Equiv
 import Mathlib.RingTheory.MvPolynomial.Basic
 import TauCeti.Algebra.MvPolynomial.Variables
 import TauCeti.RingTheory.RingHom.FaithfullyFlat
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Faithful flatness of renaming and monic substitutions in polynomial rings
 
-For any injective map `f : τ → σ` between variable index types over a commutative ring `R`,
-splitting `σ` into `Set.range f` and its complement identifies `MvPolynomial σ R` with a
-multivariate polynomial algebra over `MvPolynomial τ R`. Since every polynomial algebra is free as
-a module over its base ring, renaming variables along `f` defines a faithfully flat ring
-homomorphism.
+For any injective map $`f : \tau \to \sigma` between variable index types over a commutative ring
+$`R`, splitting $`\sigma` into {forward_lean}`Set.range f` and its complement identifies
+$`\operatorname{MvPolynomial}(\sigma, R)` with a multivariate polynomial algebra over
+$`\operatorname{MvPolynomial}(\tau, R)`. Since every polynomial algebra is free as a module over its
+base ring, renaming variables along $`f` defines a faithfully flat ring homomorphism.
 
-Substituting `X i ^ n + w` for one variable `X i`, where `0 < n` and `w` does not involve `X i`, is
-also faithfully flat. Through this substitution, `MvPolynomial σ R` is the algebra
-`R'[T] ⧸ (T ^ n + w - X i)` over `R' = MvPolynomial σ R`, with `T` sent to `X i`; it is free of
-rank `n` over `R'`, the relation being monic in `T`. Iterated, such substitutions describe
-Frobenius lifts of the shape `X i ↦ X i ^ p + p * X j`, as on free `δ`-rings.
+Substituting $`X i^n + w` for one variable $`X_i`, where $`0 < n` and $`w` does not involve $`X_i`,
+is also faithfully flat. Through this substitution, $`\operatorname{MvPolynomial}(\sigma, R)` is the
+algebra $`R'[T] / (T^n + w - X i)` over $`R' = \operatorname{MvPolynomial}(\sigma, R)`, with $`T`
+sent to $`X_i`; it is free of rank $`n` over $`R'`, the relation being monic in $`T`. Iterated, such
+substitutions describe Frobenius lifts of the shape $`X_i \mapsto X_i^p + p X_j`, as on free
+$`\delta`-rings.
 
 ## Main results
 
-* `MvPolynomial.faithfullyFlat_rename`, `MvPolynomial.flat_rename`: for any injective map
-  `f : τ → σ`, renaming variables gives a faithfully flat ring homomorphism
-  `MvPolynomial τ R →+* MvPolynomial σ R`.
-* `MvPolynomial.adjoinRootEquivOfNotMemVars`: for `i ∉ w.vars`, the ring isomorphism
-  `R'[T] ⧸ (T ^ n + w - X i) ≃+* MvPolynomial σ R` over `R' = MvPolynomial σ R` sending `T` to
-  `X i`, under which the structure map is the substitution of `X i ^ n + w` for `X i`; its
-  inverse sends `X i` to `T` and fixes every other variable.
-* `MvPolynomial.faithfullyFlat_aeval_update_X_pow_add`: substituting `X i ^ n + w` for `X i`, with
-  `0 < n` and `i ∉ w.vars`, is a faithfully flat endomorphism of `MvPolynomial σ R`.
+* {forward}`MvPolynomial.faithfullyFlat_rename`, {forward}`MvPolynomial.flat_rename`: for any
+  injective map $`f : \tau \to \sigma`, renaming variables gives a faithfully flat ring homomorphism
+  from $`\operatorname{MvPolynomial}(\tau, R)` to $`\operatorname{MvPolynomial}(\sigma, R)`.
+* {forward}`MvPolynomial.adjoinRootEquivOfNotMemVars`: for $`i \notin \operatorname{vars}(w)`, the
+  ring isomorphism $`R'[T] / (T^n + w - X_i) \simeq_{+*} \operatorname{MvPolynomial}(\sigma, R)`
+  over $`R' = \operatorname{MvPolynomial}(\sigma, R)` sending $`T` to
+  {forward_lean (ns := MvPolynomial)}`X i`, under which the structure map is the substitution of
+  $`X i^n + w` for $`X_i`; its inverse sends $`X_i` to $`T` and fixes every other
+  variable.
+* {forward}`MvPolynomial.faithfullyFlat_aeval_update_X_pow_add`: substituting $`X i^n + w` for
+  $`X_i`, with $`0 < n` and $`i \notin \operatorname{vars}(w)`, is a faithfully flat
+  endomorphism of $`\operatorname{MvPolynomial}(\sigma, R)`.
 -/
 
 public section
 
 namespace MvPolynomial
 
-/-- Renaming variables along an injective map `f : τ → σ` defines a faithfully flat ring
-homomorphism `MvPolynomial τ R →+* MvPolynomial σ R`. -/
+/-- Renaming variables along an injective map $`f : \tau \to \sigma` defines a faithfully flat ring
+homomorphism {lean}`MvPolynomial τ R →+* MvPolynomial σ R`. -/
 theorem faithfullyFlat_rename {R σ τ : Type*} [CommRing R] {f : τ → σ}
     (hf : Function.Injective f) :
     (MvPolynomial.rename f : MvPolynomial τ R →ₐ[R] MvPolynomial σ R).toRingHom.FaithfullyFlat := by
@@ -73,8 +80,8 @@ theorem faithfullyFlat_rename {R σ τ : Type*} [CommRing R] {f : τ → σ}
   rw [heq]
   exact hφ₀.comp (.of_bijective ψ.bijective)
 
-/-- Renaming variables along an injective map `f : τ → σ` defines a flat ring homomorphism
-`MvPolynomial τ R →+* MvPolynomial σ R`. -/
+/-- Renaming variables along an injective map $`f : \tau \to \sigma` defines a flat ring
+homomorphism {lean}`MvPolynomial τ R →+* MvPolynomial σ R`. -/
 theorem flat_rename {R σ τ : Type*} [CommRing R] {f : τ → σ} (hf : Function.Injective f) :
     (MvPolynomial.rename f : MvPolynomial τ R →ₐ[R] MvPolynomial σ R).toRingHom.Flat :=
   (faithfullyFlat_rename hf).flat
@@ -83,15 +90,16 @@ section AdjoinRoot
 
 variable {R σ : Type*} [CommRing R] [DecidableEq σ] {i : σ} {w : MvPolynomial σ R}
 
-/-- `X i` is a root of `T ^ n + (w - X i)` after substituting `X i ^ n + w` for `X i`. -/
+/-- $`X_i` is a root of $`T^n + (w - X i)` after substituting {lean}`X i ^ n + w` for $`X_i`. -/
 private theorem eval₂_aeval_update_X_pow_add (hw : i ∉ w.vars) (n : ℕ) :
     (Polynomial.X ^ n + Polynomial.C (w - X i)).eval₂
       (aeval (Function.update X i (X i ^ n + w))).toRingHom (X i) = 0 := by
   simp [aeval_eq_self_of_forall_mem_vars (f := Function.update X i (X i ^ n + w)) fun j hj ↦
     Function.update_of_ne (show j ≠ i from fun h ↦ hw (h ▸ hj)) _ _]
 
-/-- The ring homomorphism `MvPolynomial σ R →+* R'[T] ⧸ (T ^ n + w - X i)` over
-`R' = MvPolynomial σ R` sending `X i` to `T` and every other variable `X j` to `X j`. -/
+/-- The ring homomorphism from $`\operatorname{MvPolynomial}(\sigma, R)` to
+$`R'[T] / (T^n + w - X_i)` over $`R' = \operatorname{MvPolynomial}(\sigma, R)` sending $`X_i` to
+$`T` and every other variable $`X_j` to $`X_j`. -/
 private noncomputable def toAdjoinRoot (i : σ) (w : MvPolynomial σ R) (n : ℕ) :
     MvPolynomial σ R →+* AdjoinRoot (Polynomial.X ^ n + Polynomial.C (w - X i)) :=
   eval₂Hom ((AdjoinRoot.of _).comp C) (Function.update (fun j ↦ AdjoinRoot.of _ (X j)) i
@@ -114,7 +122,7 @@ private theorem lift_comp_toAdjoinRoot (hw : i ∉ w.vars) (n : ℕ) :
     simp [toAdjoinRoot_X_self]
   · simp [toAdjoinRoot_X_of_ne n hj, Function.update_of_ne hj]
 
-/-- In `S[T] ⧸ (T ^ n + (a - b))`, the class of `T` satisfies `T ^ n + a = b`. -/
+/-- In $`S[T] / (T^n + (a - b))`, the class of $`T` satisfies $`T^n + a = b`. -/
 private theorem root_pow_add_of {S : Type*} [CommRing S] (a b : S) (n : ℕ) :
     AdjoinRoot.root (Polynomial.X ^ n + Polynomial.C (a - b)) ^ n + AdjoinRoot.of _ a =
       AdjoinRoot.of _ b := by
@@ -140,46 +148,46 @@ private theorem toAdjoinRoot_comp_lift (hw : i ∉ w.vars) (n : ℕ) :
     simp [hofw, toAdjoinRoot_X_self, root_pow_add_of]
   · simp [Function.update_of_ne hj, toAdjoinRoot_X_of_ne n hj]
 
-/-- If `w` does not involve the variable `X i`, then `MvPolynomial σ R` is isomorphic to
-`R'[T] ⧸ (T ^ n + w - X i)` over `R' = MvPolynomial σ R`, with `T` sent to `X i`, where
-`MvPolynomial σ R` is an `R'`-algebra by substituting `X i ^ n + w` for `X i`
-(`MvPolynomial.adjoinRootEquivOfNotMemVars_of`). -/
+/-- If {lean}`w` does not involve the variable $`X_i`, then {lean}`MvPolynomial σ R` is isomorphic
+to $`R'[T] / (T^n + w - X i)` over $`R' = \operatorname{MvPolynomial}(\sigma, R)`, with $`T` sent to
+$`X_i`, where {lean}`MvPolynomial σ R` is an $`R'`-algebra by substituting {lean}`X i ^ n + w` for
+$`X_i` ({forward}`MvPolynomial.adjoinRootEquivOfNotMemVars_of`). -/
 noncomputable def adjoinRootEquivOfNotMemVars (hw : i ∉ w.vars) (n : ℕ) :
     AdjoinRoot (Polynomial.X ^ n + Polynomial.C (w - X i)) ≃+* MvPolynomial σ R :=
   RingEquiv.ofRingHom _ _ (lift_comp_toAdjoinRoot hw n) (toAdjoinRoot_comp_lift hw n)
 
-/-- `MvPolynomial.adjoinRootEquivOfNotMemVars` sends the adjoined root `T` to `X i`. -/
+/-- {name}`MvPolynomial.adjoinRootEquivOfNotMemVars` sends the adjoined root $`T` to $`X_i`. -/
 @[simp]
 theorem adjoinRootEquivOfNotMemVars_root (hw : i ∉ w.vars) (n : ℕ) :
     adjoinRootEquivOfNotMemVars hw n (AdjoinRoot.root _) = X i :=
   AdjoinRoot.lift_root (eval₂_aeval_update_X_pow_add hw n)
 
-/-- `MvPolynomial.adjoinRootEquivOfNotMemVars` sends the class of a constant `q` to the result of
-substituting `X i ^ n + w` for `X i` in `q`. -/
+/-- {name}`MvPolynomial.adjoinRootEquivOfNotMemVars` sends the class of a constant {lean}`q` to the
+result of substituting {lean}`X i ^ n + w` for $`X_i` in {lean}`q`. -/
 @[simp]
 theorem adjoinRootEquivOfNotMemVars_of (hw : i ∉ w.vars) (n : ℕ) (q : MvPolynomial σ R) :
     adjoinRootEquivOfNotMemVars hw n (AdjoinRoot.of _ q) =
       aeval (Function.update X i (X i ^ n + w)) q :=
   AdjoinRoot.lift_of (eval₂_aeval_update_X_pow_add hw n)
 
-/-- Through `MvPolynomial.adjoinRootEquivOfNotMemVars`, the structure map of
-`R'[T] ⧸ (T ^ n + w - X i)` over `R' = MvPolynomial σ R` is the substitution of `X i ^ n + w` for
-`X i`. -/
+/-- Through {name}`MvPolynomial.adjoinRootEquivOfNotMemVars`, the structure map of
+$`R'[T] / (T^n + w - X i)` over $`R' = \operatorname{MvPolynomial}(\sigma, R)` is the substitution
+of {lean}`X i ^ n + w` for $`X_i`. -/
 theorem adjoinRootEquivOfNotMemVars_comp_algebraMap (hw : i ∉ w.vars) (n : ℕ) :
     (adjoinRootEquivOfNotMemVars hw n).toRingHom.comp (algebraMap _ _) =
       (aeval (Function.update X i (X i ^ n + w)) :
         MvPolynomial σ R →ₐ[R] MvPolynomial σ R).toRingHom :=
   RingHom.ext (adjoinRootEquivOfNotMemVars_of hw n)
 
-/-- The inverse of `MvPolynomial.adjoinRootEquivOfNotMemVars` sends `X i` to the adjoined root
-`T`. -/
+/-- The inverse of {name}`MvPolynomial.adjoinRootEquivOfNotMemVars` sends $`X_i` to the adjoined
+root $`T`. -/
 @[simp]
 theorem adjoinRootEquivOfNotMemVars_symm_X_self (hw : i ∉ w.vars) (n : ℕ) :
     (adjoinRootEquivOfNotMemVars hw n).symm (X i) = AdjoinRoot.root _ :=
   toAdjoinRoot_X_self n
 
-/-- The inverse of `MvPolynomial.adjoinRootEquivOfNotMemVars` sends a variable `X j` with `j ≠ i`
-to the class of the constant `X j`. -/
+/-- The inverse of {name}`MvPolynomial.adjoinRootEquivOfNotMemVars` sends a variable $`X_j` with
+$`j \ne i` to the class of the constant $`X_j`. -/
 @[simp]
 theorem adjoinRootEquivOfNotMemVars_symm_X_of_ne (hw : i ∉ w.vars) (n : ℕ) {j : σ} (hj : j ≠ i) :
     (adjoinRootEquivOfNotMemVars hw n).symm (X j) = AdjoinRoot.of _ (X j) :=
@@ -187,8 +195,8 @@ theorem adjoinRootEquivOfNotMemVars_symm_X_of_ne (hw : i ∉ w.vars) (n : ℕ) {
 
 end AdjoinRoot
 
-/-- Let `w` be a polynomial not involving the variable `X i`, and let `0 < n`. Substituting
-`X i ^ n + w` for `X i` is a faithfully flat endomorphism of `MvPolynomial σ R`. -/
+/-- Let {lean}`w` be a polynomial not involving the variable $`X_i`, and let $`0 < n`. Substituting
+{lean}`X i ^ n + w` for $`X_i` is a faithfully flat endomorphism of {lean}`MvPolynomial σ R`. -/
 theorem faithfullyFlat_aeval_update_X_pow_add {R σ : Type*} [CommRing R] [DecidableEq σ]
     {i : σ} {w : MvPolynomial σ R} (hw : i ∉ w.vars) {n : ℕ} (hn : n ≠ 0) :
     (aeval (Function.update X i (X i ^ n + w)) :

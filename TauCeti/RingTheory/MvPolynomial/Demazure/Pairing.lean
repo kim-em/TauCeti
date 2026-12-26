@@ -12,39 +12,46 @@ import Mathlib.Order.PiLex
 import Mathlib.Order.Prod.Lex.Basic
 import TauCeti.Algebra.Order.BigOperators.Sum.RangeCard
 import TauCeti.LinearAlgebra.Matrix.Triangular
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # The perfect pairing of the longest divided difference
 
-Let `Λ` be the symmetric polynomials in `n` variables over a commutative ring `R`, and let
-`∂_{w₀}` be the divided difference of the longest permutation `w₀ = Fin.revPerm`. Since `∂_{w₀}`
-is `Λ`-linear with values in `Λ`, the formula `(f, g) ↦ ∂_{w₀}(f g)` is a `Λ`-bilinear pairing on
+Let $`\Lambda` be the symmetric polynomials in $`n` variables over a commutative ring $`R`, and let
+$`\partial_{w_0}` be the divided difference of the longest permutation
+{forward_lean}`w₀ = Fin.revPerm`. Since $`\partial_{w_0}` is $`\Lambda`-linear with values in
+$`\Lambda`, the formula $`(f, g) \mapsto \partial_{w_0}(f g)` is a $`\Lambda`-bilinear pairing on
 the polynomial ring. This file proves that it is a perfect pairing over every commutative ring,
-including rings with zero divisors. It is the pairing through which polynomials are identified
-with their `Λ`-dual, and from which the nilHecke algebra is identified with the
-`Λ`-endomorphisms of the polynomial ring.
+including rings with zero divisors. It is the pairing through which polynomials are identified with
+their $`\Lambda`-dual, and from which the nilHecke algebra is identified with the
+$`\Lambda`-endomorphisms of the polynomial ring.
 
-The proof computes the Gram matrix of the Artin monomials `x^a`, with `a i < n - i`, against
-the complementary monomials `x^{δ - b}`, where `δ i = n - 1 - i` is the descending staircase.
-Composing `∂_{w₀}` with a permutation of the variables multiplies it by the sign, so `∂_{w₀}`
-kills every polynomial fixed by a transposition, in particular every monomial with a repeated
-exponent. Exponent vectors without repetition have at least the staircase degree, so the Gram
-entry at `(a, b)` vanishes when `x^a` has smaller degree than `x^b`, and also when they have the
-same degree and `a` exceeds `b` lexicographically. The diagonal entries are `∂_{w₀}(x^δ) = 1`.
-Hence the Gram matrix is unitriangular and has determinant one; no division is needed.
+The proof computes the Gram matrix of the Artin monomials $`x^a`, with $`a_i < n - i`, against the
+complementary monomials $`x^{\delta - b}`, where $`\delta i = n - 1 - i` is the descending
+staircase. Composing $`\partial_{w_0}` with a permutation of the variables multiplies it by the
+sign, so $`\partial_{w_0}` kills every polynomial fixed by a transposition, in particular every
+monomial with a repeated exponent. Exponent vectors without repetition have at least the staircase
+degree, so the Gram entry at $`(a, b)` vanishes when $`x^a` has smaller degree than $`x^b`, and also
+when they have the same degree and $`a` exceeds $`b` lexicographically. The diagonal entries are
+$`\partial_{w_0}(x^\delta) = 1`. Hence the Gram matrix is unitriangular and has determinant one; no
+division is needed.
 
 ## Main results
 
-* `TauCeti.longestDemazure`: `∂_{w₀}` as a `Λ`-linear functional with values in `Λ`.
-* `TauCeti.isPerfPair_longestDemazure`: the pairing `(f, g) ↦ ∂_{w₀}(f g)` is perfect.
-* `TauCeti.demazurePerm_revPerm_demazurePerm_mul`: for this pairing, the divided difference
-  `∂_w` is adjoint to `∂_{w⁻¹}`.
+* {forward}`TauCeti.longestDemazure`: $`\partial_{w_0}` as a $`\Lambda`-linear functional with
+  values in $`\Lambda`.
+* {forward}`TauCeti.isPerfPair_longestDemazure`: the pairing $`(f, g) \mapsto \partial_{w_0}(f g)`
+  is perfect.
+* {forward}`TauCeti.demazurePerm_revPerm_demazurePerm_mul`: for this pairing, the divided difference
+  $`\partial_w` is adjoint to $`\partial_{w^{-1}}`.
 
 ## References
 
-* M. Khovanov and A. Lauda, *A diagrammatic approach to categorification of quantum groups I*,
+* M. Khovanov and A. Lauda, _A diagrammatic approach to categorification of quantum groups I_,
   §2.2 (the pairing on polynomials over symmetric polynomials).
-* I. G. Macdonald, *Notes on Schubert polynomials*, Chapter II (the antisymmetry of the longest
+* I. G. Macdonald, _Notes on Schubert polynomials_, Chapter II (the antisymmetry of the longest
   divided difference and the duality it induces).
 -/
 
@@ -60,7 +67,7 @@ variable {R : Type*} [CommRing R] {n : ℕ}
 
 /-! ### The Gram matrix of the Artin monomials -/
 
-/-- The exponent of `x^a x^{δ - b}` in the Gram matrix of the Artin monomials. -/
+/-- The exponent of $`x^a x^{\delta - b}` in the Gram matrix of the Artin monomials. -/
 private def gramExponent (a b : ArtinExponent n) (i : Fin n) : ℕ :=
   a i + (n - i.val - (b i + 1))
 
@@ -79,7 +86,8 @@ private theorem gramExponent_self (a : ArtinExponent n) (i : Fin n) :
   simp only [gramExponent]
   omega
 
-/-- Adding the exponents of `x^b` to those of `x^a x^{δ - b}` gives those of `x^a x^δ`. -/
+/-- Adding the exponents of $`x^b` to those of $`x^a x^{\delta - b}` gives those of
+$`x^a x^{\delta}`. -/
 private theorem sum_gramExponent_add (a b : ArtinExponent n) :
     ∑ i, gramExponent a b i + ∑ i, (b i : ℕ) =
       ∑ i, (a i : ℕ) + ∑ i : Fin n, (n - (i.val + 1)) := by
@@ -89,7 +97,7 @@ private theorem sum_gramExponent_add (a b : ArtinExponent n) :
   simp only [gramExponent]
   omega
 
-/-- Below the diagonal for `gramKey`, the Gram exponent has a repeated entry. -/
+/-- Below the diagonal for {name}`gramKey`, the Gram exponent has a repeated entry. -/
 private theorem not_injective_gramExponent {a b : ArtinExponent n}
     (hab : gramKey a < gramKey b) : ¬Function.Injective (gramExponent a b) := by
   intro he
@@ -124,7 +132,7 @@ private theorem not_injective_gramExponent {a b : ArtinExponent n}
 
 variable (R n)
 
-/-- The longest divided difference `∂_{w₀}`, as a linear functional over the symmetric
+/-- The longest divided difference $`\partial_{w_0}`, as a linear functional over the symmetric
 polynomials with values in the symmetric polynomials. -/
 def longestDemazure :
     MvPolynomial (Fin n) R →ₗ[symmetricSubalgebra (Fin n) R] symmetricSubalgebra (Fin n) R where
@@ -134,13 +142,13 @@ def longestDemazure :
 
 variable {R n}
 
-/-- The value of `longestDemazure` is the longest divided difference. -/
+/-- The value of {name}`longestDemazure` is the longest divided difference. -/
 @[simp]
 theorem coe_longestDemazure_apply (f : MvPolynomial (Fin n) R) :
     (longestDemazure R n f : MvPolynomial (Fin n) R) = demazurePerm R Fin.revPerm f :=
   (rfl)
 
-/-- The monomials complementary to the Artin monomials: `x^{δ - b}` at `b`. -/
+/-- The monomials complementary to the Artin monomials: $`x^{\delta - b}` at $`b`. -/
 private def complementBasis :
     Basis (ArtinExponent n) (symmetricSubalgebra (Fin n) R) (MvPolynomial (Fin n) R) :=
   (artinMonomialBasis R n).reindex (Equiv.piCongrRight fun _ ↦ Fin.revPerm)
@@ -149,7 +157,8 @@ private theorem complementBasis_apply (b : ArtinExponent n) :
     complementBasis (R := R) b = ∏ i : Fin n, X i ^ (n - i.val - (b i + 1)) := by
   simp [complementBasis, Equiv.piCongrRight_symm_apply, Fin.val_rev]
 
-/-- The Gram matrix of `(f, g) ↦ ∂_{w₀}(f g)` in the Artin and complementary monomials. -/
+/-- The Gram matrix of $`(f, g) \mapsto \partial_{w_0}(f g)` in the Artin and complementary
+monomials. -/
 private def gramMatrix :
     Matrix (ArtinExponent n) (ArtinExponent n) (symmetricSubalgebra (Fin n) R) :=
   LinearMap.toMatrix₂ (artinMonomialBasis R n) complementBasis
@@ -174,9 +183,9 @@ private theorem det_gramMatrix : (gramMatrix (R := R) (n := n)).det = 1 := by
   · obtain rfl := gramKey_injective heq
     simp only [gramExponent_self, demazurePerm_revPerm_staircase, ite_true, OneMemClass.coe_one]
 
-/-- **The longest divided difference gives a perfect pairing.** Over every commutative ring, the
-pairing `(f, g) ↦ ∂_{w₀}(f g)` on polynomials, with values in the symmetric polynomials, is a
-perfect pairing of modules over the symmetric polynomials. -/
+/-- *The longest divided difference gives a perfect pairing.* Over every commutative ring, the
+pairing $`(f, g) \mapsto \partial_{w_0}(f g)` on polynomials, with values in the symmetric
+polynomials, is a perfect pairing of modules over the symmetric polynomials. -/
 instance isPerfPair_longestDemazure :
     ((LinearMap.mul (symmetricSubalgebra (Fin n) R) (MvPolynomial (Fin n) R)).compr₂
       (longestDemazure R n)).IsPerfPair :=
@@ -186,7 +195,8 @@ instance isPerfPair_longestDemazure :
 
 /-! ### Divided differences are adjoint for the pairing -/
 
-/-- An adjacent divided difference is self-adjoint for the pairing `(f, g) ↦ ∂_{w₀}(f g)`. -/
+/-- An adjacent divided difference is self-adjoint for the pairing
+$`(f, g) \mapsto \partial_{w_0}(f g)`. -/
 theorem demazurePerm_revPerm_demazure_mul (r : Fin (n - 1)) (f g : MvPolynomial (Fin n) R) :
     demazurePerm R Fin.revPerm (demazure R (strand_ne_strandSucc r) f * g) =
       demazurePerm R Fin.revPerm (f * demazure R (strand_ne_strandSucc r) g) := by
@@ -208,8 +218,8 @@ private theorem demazurePerm_revPerm_prod_mul (ω : List (Fin (n - 1)))
       List.map_nil, List.prod_append, List.prod_nil, mul_one, mul_apply_eq_comp,
       demazureSymmetric_apply, demazurePerm_revPerm_demazure_mul, ih]
 
-/-- **Adjointness of divided differences.** For the pairing `(f, g) ↦ ∂_{w₀}(f g)`, the adjoint
-of the divided difference `∂_w` is `∂_{w⁻¹}`. -/
+/-- *Adjointness of divided differences.* For the pairing $`(f, g) \mapsto \partial_{w_0}(f g)`, the
+adjoint of the divided difference $`\partial_w` is $`\partial_{w^{-1}}`. -/
 theorem demazurePerm_revPerm_demazurePerm_mul (w : Equiv.Perm (Fin n))
     (f g : MvPolynomial (Fin n) R) :
     demazurePerm R Fin.revPerm (demazurePerm R w f * g) =

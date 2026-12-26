@@ -10,47 +10,53 @@ public import Mathlib.RingTheory.MvPolynomial.Homogeneous
 public import TauCeti.RingTheory.MvPolynomial.PolynomialVectorFields
 import Mathlib.LinearAlgebra.FiniteDimensional.Lemmas
 import TauCeti.RingTheory.MvPolynomial.Finrank
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # The Raviart–Thomas space
 
-For variables indexed by a type `σ` (`d = card σ` of them) and `k : ℕ`, the **Raviart–Thomas
-space** `TauCeti.raviartThomas σ R k` is `RT_k = P_k^d + x H_k`, the polynomial vector fields
-`p + x q` with `p ∈ P_k^d = TauCeti.polyFieldsTotalDegreeLE σ R k` (components of total degree at
-most `k`) and `q ∈ H_k` homogeneous of degree `k`, where `x q = TauCeti.xMul q` has components
-`X i * q` (Ern and Guermond, Definition 14.4, p. 163, for `d ≥ 2`; the definition and the results
-hold for `d ≥ 1`).
+For variables indexed by a type $`\sigma` ($`d = \operatorname{card} \sigma` of them) and
+$`k : \mathbb{N}`, the *Raviart–Thomas space* {forward}`TauCeti.raviartThomas` applied to σ, R and k
+is $`RT_k = P_k^d + x H_k`, the polynomial vector fields $`p + x q` with $`p \in P_k^d`, where
+$`P_k^d` is {name}`TauCeti.polyFieldsTotalDegreeLE` of $`\sigma`, $`R` and $`k` (components of total
+degree at most $`k`) and $`q \in H_k` homogeneous of degree $`k`, where $`x q`, given by
+{name}`TauCeti.xMul` of $`q`, has components $`X(i) \cdot q` (Ern and Guermond, Definition 14.4, p.
+163, for $`d \ge 2`; the definition and the results hold for $`d \ge 1`).
 
 ## Main results
 
-* `TauCeti.exists_sum_mul_eval_eq_of_mem_raviartThomas`: over any commutative semiring, for
-  `v ∈ RT_k` and coefficients `n`, `c`, there is a polynomial `r` of total degree at most `k` with
-  `∑ₗ nₗ vₗ(x) = r(x)` at every point `x` with `∑ₗ nₗ xₗ = c`.
-* `TauCeti.finrank_raviartThomas`: over a field and for `d ≥ 1`,
-  `dim RT_k = d C(k + d, d) + C(k + d - 1, d - 1)` (Ern and Guermond, Lemma 14.6, p. 163, which
-  writes it as `(k + d + 1) C(k + d - 1, k)`).
-* `TauCeti.map_polyDivergence_raviartThomas`: over a field of characteristic zero and for
-  `d ≥ 1`, the divergence `TauCeti.polyDivergence` maps `RT_k` onto `P_k`, and a divergence-free
-  field of `RT_k` lies in `P_k^d` (Ern and Guermond, Lemma 14.9, p. 164).
+* {forward}`TauCeti.exists_sum_mul_eval_eq_of_mem_raviartThomas`: over any commutative semiring, for
+  $`v \in RT_k` and coefficients $`n`, $`c`, there is a polynomial $`r` of total degree at most $`k`
+  with $`\sum_l n_l v_l(x) = r(x)` at every point $`x` with $`\sum_l n_l x_l = c`.
+* {forward}`TauCeti.finrank_raviartThomas`: over a field and for $`d \ge 1`,
+  $`\dim RT_k = d\, C(k + d, d) + C(k + d - 1, d - 1)` (Ern and Guermond, Lemma 14.6, p. 163, which
+  writes it as $`(k + d + 1)\, C(k + d - 1, k)`).
+* {forward}`TauCeti.map_polyDivergence_raviartThomas`: over a field of characteristic zero and for
+  $`d \ge 1`, the divergence {name}`TauCeti.polyDivergence` maps $`RT_k` onto $`P_k`, and a
+  divergence-free field of $`RT_k` lies in $`P_k^d` (Ern and Guermond, Lemma 14.9, p. 164).
 
-Along the way: `TauCeti.mem_raviartThomas`, `P_k^d ≤ RT_k ≤ P_{k+1}^d` and the directness of the
-sum (`TauCeti.disjoint_polyFieldsTotalDegreeLE_map_xMul`).
+Along the way: {forward}`TauCeti.mem_raviartThomas`, $`P_k^d \le RT_k \le P_{k+1}^d` and the
+directness of the sum ({forward}`TauCeti.disjoint_polyFieldsTotalDegreeLE_map_xMul`).
 
 ## Implementation notes
 
-The sum is direct because the components of `x q` are homogeneous of degree `k + 1`. Both
-divergence statements use the Euler identity `div (x q) = (j + d) q` for `q` homogeneous of degree
-`j` (`MvPolynomial.IsHomogeneous.polyDivergence_xMul`): a polynomial `r ∈ P_k` is the divergence of
-`∑_{j ≤ k} x r_j / (j + d)`, with `r_j` its homogeneous components; and for `v = p + x q` the
-degree-`k` component of `div v` is `(k + d) q`, since `div p` has total degree below `k`.
+The sum is direct because the components of $`x q` are homogeneous of degree $`k + 1`. Both
+divergence statements use the Euler identity $`\operatorname{div}(x(q)) = (j + d)(q)` for $`q`
+homogeneous of degree $`j` ({name}`MvPolynomial.IsHomogeneous.polyDivergence_xMul`): a polynomial
+$`r \in P_k` is the divergence of $`\sum_{j \le k} x r_j / (j + d)`, with $`r_j` its homogeneous
+components; and for $`v = p + x q` the degree-$`k` component of $`\operatorname{div}(v)` is
+$`(k + d) q`, since $`\operatorname{div}(p)` has total degree below $`k`.
 
-The surjectivity argument follows `NASC.exists_raviartThomas_div_eq` in
-`NASC/FiniteElements/SobolevAndPolynomialSpaces.lean` of B. Braams, `lean-NASC`
-(<https://github.com/bjbraams/lean-NASC>).
+The surjectivity argument follows the source's lemma on the divergence of Raviart–Thomas fields in
+[NASC/FiniteElements/SobolevAndPolynomialSpaces.lean](https://github.com/bjbraams/lean-NASC/blob/main/NASC/FiniteElements/SobolevAndPolynomialSpaces.lean)
+of B. Braams, [lean-NASC](https://github.com/bjbraams/lean-NASC)
+({url}`https://github.com/bjbraams/lean-NASC`).
 
 ## References
 
-* A. Ern and J.-L. Guermond, *Finite Elements I: Approximation and Interpolation*, Springer,
+* A. Ern and J.-L. Guermond, _Finite Elements I: Approximation and Interpolation_, Springer,
   2021, §14.1, pp. 162–164.
 -/
 
@@ -60,9 +66,9 @@ namespace TauCeti
 
 open MvPolynomial
 
-/-- The **Raviart–Thomas space** `RT_k = P_k^d + x H_k` of polynomial vector fields: the sum of
-the fields with components of total degree at most `k` and the fields `x q` with `q` homogeneous
-of degree `k`. -/
+/-- The *Raviart–Thomas space* $`RT_k = P_k^d + x H_k` of polynomial vector fields: the sum of the
+fields with components of total degree at most {lean}`k` and the fields $`x q` with $`q` homogeneous
+of degree {lean}`k`. -/
 noncomputable def raviartThomas (σ R : Type*) [CommSemiring R] (k : ℕ) :
     Submodule R (σ → MvPolynomial σ R) :=
   polyFieldsTotalDegreeLE σ R k ⊔ (homogeneousSubmodule σ R k).map xMul
@@ -78,8 +84,8 @@ instance [Finite σ] (k : ℕ) : Module.Finite R (raviartThomas σ R k) := by
   rw [raviartThomas_def]
   exact Module.Finite.of_fg (Submodule.FG.sup .of_finite .of_finite)
 
-/-- A field lies in `RT_k` if and only if it is `p + x q` with `p ∈ P_k^d` and `q` homogeneous of
-degree `k`. -/
+/-- A field lies in $`RT_k` if and only if it is $`p + x q` with $`p \in P_k^d` and $`q` homogeneous
+of degree {lean}`k`. -/
 theorem mem_raviartThomas {k : ℕ} {v : σ → MvPolynomial σ R} :
     v ∈ raviartThomas σ R k ↔
       ∃ p ∈ polyFieldsTotalDegreeLE σ R k, ∃ q : MvPolynomial σ R, q.IsHomogeneous k ∧
@@ -99,9 +105,9 @@ theorem xMul_mem_raviartThomas {k : ℕ} {q : MvPolynomial σ R} (hq : q.IsHomog
     xMul q ∈ raviartThomas σ R k :=
   Submodule.mem_sup_right (Submodule.mem_map_of_mem ((mem_homogeneousSubmodule k q).2 hq))
 
-/-- **Normal traces of Raviart–Thomas fields**, over any commutative semiring: for `v ∈ RT_k`
-and coefficients `n` and `c`, the combination `∑ₗ nₗ vₗ(x)` agrees with one polynomial `r` of
-total degree at most `k` at every point `x` with `∑ₗ nₗ xₗ = c`. -/
+/-- *Normal traces of Raviart–Thomas fields*, over any commutative semiring: for $`v \in RT_k` and
+coefficients {lean}`n` and {lean}`c`, the combination $`\sum_l n_l v_l(x)` agrees with one
+polynomial $`r` of total degree at most {lean}`k` at every point $`x` with $`\sum_l n_l x_l = c`. -/
 theorem exists_sum_mul_eval_eq_of_mem_raviartThomas [Fintype σ]
     {k : ℕ} {v : σ → MvPolynomial σ R} (hv : v ∈ raviartThomas σ R k) (n : σ → R) (c : R) :
     ∃ r ∈ restrictTotalDegree σ R k, ∀ x : σ → R, ∑ l, n l * x l = c →
@@ -117,8 +123,9 @@ theorem exists_sum_mul_eval_eq_of_mem_raviartThomas [Fintype σ]
   congr 1
   exact Finset.sum_congr rfl fun l _ ↦ by ring
 
-/-- `RT_k ⊆ P_{k+1}^d`: the Raviart–Thomas space has total degree at most `k + 1` (the other
-inclusion `P_k^d ⊆ RT_k` is `TauCeti.polyFieldsTotalDegreeLE_le_raviartThomas`). -/
+/-- $`RT_k \subseteq P_{k+1}^d`: the Raviart–Thomas space has total degree at most $`k + 1` (the
+other inclusion $`P_k^d \subseteq RT_k` is
+{name}`TauCeti.polyFieldsTotalDegreeLE_le_raviartThomas`). -/
 theorem raviartThomas_le_polyFieldsTotalDegreeLE_succ (k : ℕ) :
     raviartThomas σ R k ≤ polyFieldsTotalDegreeLE σ R (k + 1) := by
   refine sup_le (polyFieldsTotalDegreeLE_mono k.le_succ) ?_
@@ -126,8 +133,9 @@ theorem raviartThomas_le_polyFieldsTotalDegreeLE_succ (k : ℕ) :
   exact mem_polyFieldsTotalDegreeLE.2 fun i ↦
     ((mem_homogeneousSubmodule k q).1 hq).xMul i |>.totalDegree_le
 
-/-- The sum `P_k^d + x H_k` is direct: a field `x q` with `q` homogeneous of degree `k` has
-components homogeneous of degree `k + 1`, so it has total degree at most `k` only if it is `0`. -/
+/-- The sum $`P_k^d + x H_k` is direct: a field $`x q` with $`q` homogeneous of degree {lean}`k` has
+components homogeneous of degree $`k + 1`, so it has total degree at most {lean}`k` only if it is
+$`0`. -/
 theorem disjoint_polyFieldsTotalDegreeLE_map_xMul (k : ℕ) :
     Disjoint (polyFieldsTotalDegreeLE σ R k) ((homogeneousSubmodule σ R k).map xMul) := by
   rw [Submodule.disjoint_def]
@@ -138,8 +146,9 @@ theorem disjoint_polyFieldsTotalDegreeLE_map_xMul (k : ℕ) :
   have := mem_polyFieldsTotalDegreeLE.1 hp i
   omega
 
-/-- **Dimension of the Raviart–Thomas space**: with `d ≥ 1` variables over a field,
-`dim RT_k = d C(k + d, d) + C(k + d - 1, d - 1)`, the dimension of `P_k^d` plus that of `H_k`. -/
+/-- *Dimension of the Raviart–Thomas space*: with $`d \ge 1` variables over a field,
+$`\dim RT_k = d\, C(k + d, d) + C(k + d - 1, d - 1)`, the dimension of $`P_k^d` plus that of $`H_k`.
+-/
 theorem finrank_raviartThomas {K : Type*} [Field K] [Fintype σ] [Nonempty σ] (k : ℕ) :
     Module.finrank K (raviartThomas σ K k) = Fintype.card σ * (k + Fintype.card σ).choose
       (Fintype.card σ) + (k + Fintype.card σ - 1).choose (Fintype.card σ - 1) := by
@@ -156,7 +165,7 @@ theorem finrank_raviartThomas {K : Type*} [Field K] [Fintype σ] [Nonempty σ] (
     finrank_polyFieldsTotalDegreeLE, h₂] at h
   rw [raviartThomas_def, h]
 
-/-- The divergence maps `RT_k` into `P_k`. -/
+/-- The divergence maps $`RT_k` into $`P_k`. -/
 theorem map_polyDivergence_raviartThomas_le [Fintype σ] (k : ℕ) :
     (raviartThomas σ R k).map polyDivergence ≤ restrictTotalDegree σ R k := by
   rw [Submodule.map_le_iff_le_comap, raviartThomas_def]
@@ -167,9 +176,9 @@ theorem map_polyDivergence_raviartThomas_le [Fintype σ] (k : ℕ) :
     exact Submodule.smul_of_tower_mem _ _
       ((mem_restrictTotalDegree σ k q).2 ((mem_homogeneousSubmodule k q).1 hq).totalDegree_le)
 
-/-- Over a field of characteristic zero with `d ≥ 1` variables, every polynomial of total degree
-at most `k` is the divergence of a field of `RT_k`: its homogeneous component `r_j` of degree
-`j ≤ k` is the divergence of `x r_j / (j + d)`. -/
+/-- Over a field of characteristic zero with $`d \ge 1` variables, every polynomial of total degree
+at most {lean}`k` is the divergence of a field of $`RT_k`: its homogeneous component $`r_j` of
+degree $`j \le k` is the divergence of $`x r_j / (j + d)`. -/
 theorem restrictTotalDegree_le_map_polyDivergence_raviartThomas {K : Type*} [Field K]
     [CharZero K] [Fintype σ] [Nonempty σ] (k : ℕ) :
     restrictTotalDegree σ K k ≤ (raviartThomas σ K k).map polyDivergence := by
@@ -191,9 +200,10 @@ theorem restrictTotalDegree_le_map_polyDivergence_raviartThomas {K : Type*} [Fie
       ((mem_restrictTotalDegree σ k r).1 hr))) fun j _ hj ↦ homogeneousComponent_eq_zero j r
         (by simpa using hj), sum_homogeneousComponent]
 
-/-- **The divergence on the Raviart–Thomas space.** Over a field of characteristic zero with
-`d ≥ 1` variables, the divergence maps `RT_k` onto `P_k`, and a divergence-free field of `RT_k`
-lies in `P_k^d`: for `v = p + x q`, the degree-`k` component of `div v` is `(k + d) q`. -/
+/-- *The divergence on the Raviart–Thomas space.* Over a field of characteristic zero with
+$`d \ge 1` variables, the divergence maps $`RT_k` onto $`P_k`, and a divergence-free field of
+$`RT_k` lies in $`P_k^d`: for $`v = p + x q`, the degree-{lean}`k` component of
+$`\operatorname{div}(v)` is $`(k + d) q`. -/
 theorem map_polyDivergence_raviartThomas {K : Type*} [Field K] [CharZero K] [Fintype σ]
     [Nonempty σ] (k : ℕ) :
     (raviartThomas σ K k).map polyDivergence = restrictTotalDegree σ K k ∧

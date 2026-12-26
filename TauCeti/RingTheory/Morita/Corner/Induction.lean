@@ -18,40 +18,47 @@ set_option doc.verso true
 /-!
 # Induction along a ring homomorphism into a corner ring
 
-Let $`e` be an idempotent of a ring $`B` and let `φ : A →+* eBe` be a unital ring homomorphism into
-its corner ring ({name}`IsIdempotentElem.Corner`). Composing with the inclusion `eBe ⊆ B` gives a
-_nonunital_ map $`A \to B` sending $`1` to $`e`. Induction and restriction for algebras whose units
-decompose into idempotents are defined along such maps, for instance the concatenation maps
-$`R(\nu) \otimes R(\nu') \to R(\nu + \nu')` of quiver Hecke algebras. The construction applies to an
-arbitrary homomorphism $`\varphi`; injectivity is never used.
+Let $`e` be an idempotent of a ring $`B` and let $`\varphi : A \to eBe` be a unital ring
+homomorphism into its corner ring ({name}`IsIdempotentElem.Corner`). Composing with the inclusion
+$`eBe \subseteq B` gives a _nonunital_ map $`A \to B` sending $`1` to $`e`. Induction and
+restriction for algebras whose units decompose into idempotents are defined along such maps, for
+instance the concatenation maps $`R(\nu) \otimes R(\nu') \to R(\nu + \nu')` of quiver Hecke
+algebras. The construction applies to an arbitrary homomorphism $`\varphi`; injectivity is never
+used.
 
-* *Restriction* sends a $`B`-module $`M` to its piece `eM`, an `eBe`-module
+* *Restriction* sends a $`B`-module $`M` to its piece $`eM`, an $`eBe`-module
   ({name}`IsIdempotentElem.cornerFunctor`), regarded as an $`A`-module through $`\varphi`.
-* *Induction* sends an $`A`-module $`N` to `Be ⊗_A N` ({forward}`IsIdempotentElem.Induction`), where
-  the left ideal `Be` is a $`(B, A)`-bimodule, $`A` acting on the right through $`\varphi`
-  ({forward}`IsIdempotentElem.InductionBimodule`).
+* *Induction* sends an $`A`-module $`N` to $`Be \otimes_A N`
+  ({forward}`IsIdempotentElem.Induction`), where the left ideal $`Be` is a $`(B, A)`-bimodule, $`A`
+  acting on the right through $`\varphi` ({forward}`IsIdempotentElem.InductionBimodule`).
 
 Induction is left adjoint to restriction ({forward}`IsIdempotentElem.Induction.adjunction`): a
-$`B`-linear map `f : Be ⊗_A N → M` corresponds to the $`A`-linear map $`n \mapsto f(e \otimes n)`
-into `eM`, and an $`A`-linear map `g : N → eM` to $`b \otimes n \mapsto b \cdot g n`. This is
-Frobenius reciprocity for non-unital homomorphisms. For $`e = 1` it recovers extension of scalars
-(`TauCeti.BalancedExtension.adjunction`), and for $`\varphi` the identity of `eBe` it is the left
-adjoint `N ↦ Be ⊗_{eBe} N` of the corner functor.
+$`B`-linear map $`f : Be \otimes_A N \to M` corresponds to the $`A`-linear map
+$`n \mapsto f(e \otimes n)` into $`eM`, and an $`A`-linear map $`g : N \to eM` to
+$`b \otimes n \mapsto b \cdot g n`. This is Frobenius reciprocity for non-unital homomorphisms. For
+$`e = 1` it recovers extension of scalars
+({name (scope := "TauCeti.Algebra.Category.ModuleCat.BalancedExtension")}`TauCeti.BalancedExtension.adjunction`),
+and for $`\varphi` the identity of $`eBe` it is the left adjoint $`N \mapsto Be \otimes_{eBe} N` of
+the corner functor.
 
 ## Main definitions
 
-* `IsIdempotentElem.InductionBimodule he φ`: the left ideal `Be` as a $`(B, A)`-bimodule.
-* `IsIdempotentElem.Induction he φ N`: the induced module `Be ⊗_A N`, a $`B`-module.
-* `IsIdempotentElem.Induction.tmul he φ b n`: the tensor $`be \otimes n`.
-* {forward}`IsIdempotentElem.Induction.lift`: the $`B`-linear map `Be ⊗_A N → M` induced by a
-  $`\varphi`-semilinear map `N → eM`.
-* `IsIdempotentElem.Induction.functor he φ`: induction as a functor `ModuleCat A ⥤ ModuleCat B`.
-* `IsIdempotentElem.Induction.adjunction he φ`: induction is left adjoint to
-  `he.cornerFunctor ⋙ ModuleCat.restrictScalars φ`.
-* {forward}`IsIdempotentElem.Induction.baseModule`: the $`k`-module structure of `Be ⊗_A N` through
-  `algebraMap k B`, for a $`k`-algebra $`B`.
-* `IsIdempotentElem.Induction.spanSingletonEquiv he φ hf`: the module induced from the left
-  ideal `Af` of an idempotent $`f` is the left ideal $`B \varphi(f)`.
+* {forward}`IsIdempotentElem.InductionBimodule` applied to he and φ: the left ideal $`Be` as a
+  $`(B, A)`-bimodule.
+* {forward}`IsIdempotentElem.Induction` applied to he, φ and N: the induced module
+  $`Be \otimes_A N`, a $`B`-module.
+* {forward}`IsIdempotentElem.Induction.tmul` applied to he, φ, b and n: the tensor $`be \otimes n`.
+* {forward}`IsIdempotentElem.Induction.lift`: the $`B`-linear map $`Be \otimes_A N \to M` induced by
+  a $`\varphi`-semilinear map $`N \to eM`.
+* {forward}`IsIdempotentElem.Induction.functor` applied to he and φ: induction as a functor
+  $`\operatorname{ModuleCat}(A) \to \operatorname{ModuleCat}(B)`.
+* {forward}`IsIdempotentElem.Induction.adjunction` applied to he and φ: induction is left adjoint to
+  the composite of {name}`IsIdempotentElem.cornerFunctor` and
+  {name}`ModuleCat.restrictScalars` along φ.
+* {forward}`IsIdempotentElem.Induction.baseModule`: the $`k`-module structure of $`Be \otimes_A N`
+  through {name}`algebraMap` from $`k` to $`B`, for a $`k`-algebra $`B`.
+* {forward}`IsIdempotentElem.Induction.spanSingletonEquiv` applied to he, φ and hf: the module
+  induced from the left ideal $`Af` of an idempotent $`f` is the left ideal $`B \varphi(f)`.
 
 ## Main results
 
@@ -78,10 +85,10 @@ namespace IsIdempotentElem
 variable {A : Type u₁} {B : Type u₂} [Ring A] [Ring B] {e : B} (he : IsIdempotentElem e)
   (φ : A →+* he.Corner)
 
-/-- The left ideal `Be` of an idempotent {lean}`e`, as a $`(B, A)`-bimodule through a ring
-homomorphism `φ : A →+* eBe`: {lean}`B` acts on the left by multiplication, and {lean}`A` on the
-right by $`x \cdot a = x \cdot \varphi(a)`. It is a type synonym so that the right action is not an
-instance on the ideal itself. -/
+/-- The left ideal $`Be` of an idempotent {lean}`e`, as a $`(B, A)`-bimodule through a ring
+homomorphism $`\varphi : A \to eBe`: {lean}`B` acts on the left by multiplication, and {lean}`A` on
+the right by $`x \cdot a = x \cdot \varphi(a)`. It is a type synonym so that the right action is not
+an instance on the ideal itself. -/
 @[expose]
 def InductionBimodule (_φ : A →+* he.Corner) : Type u₂ := (Ideal.span {e} : Ideal B)
 
@@ -95,7 +102,7 @@ instance : Module B (he.InductionBimodule φ) :=
 
 variable {he φ}
 
-/-- The identification of {lean}`he.InductionBimodule φ` with the left ideal `Be`. -/
+/-- The identification of {lean}`he.InductionBimodule φ` with the left ideal $`Be`. -/
 def toIdeal : he.InductionBimodule φ ≃ₗ[B] (Ideal.span {e} : Ideal B) := LinearEquiv.refl _ _
 
 /-- The underlying element of {lean}`B`. -/
@@ -108,7 +115,7 @@ theorem coe_toIdeal (x : he.InductionBimodule φ) : (toIdeal x : B) = x.val := (
 theorem val_toIdeal_symm (x : (Ideal.span {e} : Ideal B)) :
     ((toIdeal (φ := φ)).symm x).val = (x : B) := (rfl)
 
-/-- The element $`b \cdot e` of `Be`. -/
+/-- The element $`b \cdot e` of $`Be`. -/
 def mk (b : B) : he.InductionBimodule φ :=
   toIdeal.symm ⟨b * e, Ideal.mul_mem_left _ b (Ideal.mem_span_singleton_self e)⟩
 
@@ -119,7 +126,7 @@ theorem val_mk (b : B) : (mk b : he.InductionBimodule φ).val = b * e := (rfl)
 theorem ext {x y : he.InductionBimodule φ} (h : x.val = y.val) : x = y :=
   toIdeal.injective (Subtype.ext h)
 
-/-- The idempotent {lean}`e` is a right unit for every element of `Be`. -/
+/-- The idempotent {lean}`e` is a right unit for every element of $`Be`. -/
 @[simp]
 theorem val_mul_self (x : he.InductionBimodule φ) : x.val * e = x.val :=
   (TauCeti.mem_span_singleton_iff_mul_eq_self he).1 (toIdeal x).property
@@ -147,7 +154,7 @@ instance : SMul Aᵐᵒᵖ (he.InductionBimodule φ) where
   smul a x := toIdeal.symm ⟨x.val * (φ a.unop).val,
     (TauCeti.mem_span_singleton_iff_mul_eq_self he).2 (by rw [mul_assoc, he.corner_val_mul])⟩
 
-/-- {lean}`A` acts on `Be` on the right through {lean}`φ`. -/
+/-- {lean}`A` acts on $`Be` on the right through {lean}`φ`. -/
 @[simp]
 theorem val_op_smul (a : A) (x : he.InductionBimodule φ) :
     (op a • x).val = x.val * (φ a).val := (rfl)
@@ -181,8 +188,9 @@ instance : SMulCommClass B Aᵐᵒᵖ (he.InductionBimodule φ) where
 
 end InductionBimodule
 
-/-- The module `Be ⊗_A N` induced from a left {lean}`A`-module {lean}`N` along a ring homomorphism
-`φ : A →+* eBe` into a corner ring. It is a left {lean}`B`-module through the first factor. -/
+/-- The module $`Be \otimes_A N` induced from a left {lean}`A`-module {lean}`N` along a ring
+homomorphism $`\varphi : A \to eBe` into a corner ring. It is a left {lean}`B`-module through the
+first factor. -/
 abbrev Induction (N : Type v) [AddCommGroup N] [Module A N] : Type (max u₂ v) :=
   TauCeti.BalancedTensorProduct ℤ A (he.InductionBimodule φ) N
 
@@ -190,14 +198,15 @@ namespace Induction
 
 variable (N : Type v) [AddCommGroup N] [Module A N]
 
-/-- The left {lean}`B`-module structure of `Be ⊗_A N`, by multiplication on the first factor. -/
+/-- The left {lean}`B`-module structure of $`Be \otimes_A N`, by multiplication on the first factor.
+-/
 instance : Module B (he.Induction φ N) :=
   TauCeti.BalancedTensorProduct.leftModule (k := ℤ) (A := A) (M := he.InductionBimodule φ)
     (N := N) B
 
 variable {N}
 
-/-- The tensor $`be \otimes n` in `Be ⊗_A N`. -/
+/-- The tensor $`be \otimes n` in $`Be \otimes_A N`. -/
 def tmul (b : B) (n : N) : he.Induction φ N :=
   TauCeti.BalancedTensorProduct.tmul ℤ A (InductionBimodule.mk b) n
 
@@ -242,7 +251,7 @@ theorem tmul_smul (b : B) (a : A) (n : N) :
   congr 1
   exact InductionBimodule.ext (by simp [mul_assoc])
 
-/-- {lean}`B` acts on `Be ⊗_A N` by left multiplication on the first factor. -/
+/-- {lean}`B` acts on $`Be \otimes_A N` by left multiplication on the first factor. -/
 @[simp]
 theorem smul_tmul (b b' : B) (n : N) : b • tmul he φ b' n = tmul he φ (b * b') n := by
   rw [tmul_def, tmul_def]
@@ -260,7 +269,7 @@ theorem one_tmul_smul (a : A) (n : N) :
     tmul he φ 1 (a • n) = (φ a).val • tmul he φ 1 n := by
   rw [tmul_smul, one_mul, tmul_eq_smul_one_tmul]
 
-/-- Induction on `Be ⊗_A N` by pure tensors and addition. -/
+/-- Induction on $`Be \otimes_A N` by pure tensors and addition. -/
 @[elab_as_elim]
 theorem induction_on {C : he.Induction φ N → Prop} (x : he.Induction φ N)
     (tmul : ∀ b n, C (Induction.tmul he φ b n)) (add : ∀ x y, C x → C y → C (x + y)) : C x :=
@@ -269,7 +278,8 @@ theorem induction_on {C : he.Induction φ N → Prop} (x : he.Induction φ N)
 
 variable {Q : Type w} [AddCommGroup Q] [Module B Q]
 
-/-- {lean}`B`-linear maps out of `Be ⊗_A N` agree once they agree on the tensors $`e \otimes n`. -/
+/-- {lean}`B`-linear maps out of $`Be \otimes_A N` agree once they agree on the tensors
+$`e \otimes n`. -/
 @[ext high]
 theorem hom_ext {f g : he.Induction φ N →ₗ[B] Q}
     (h : ∀ n, f (tmul he φ 1 n) = g (tmul he φ 1 n)) : f = g := by
@@ -278,14 +288,14 @@ theorem hom_ext {f g : he.Induction φ N →ₗ[B] Q}
   | tmul b n => rw [tmul_eq_smul_one_tmul, map_smul, map_smul, h]
   | add x y hx hy => rw [map_add, map_add, hx, hy]
 
-/-- The tensor $`e \otimes n` lies in the piece `e • (Be ⊗_A N)`. -/
+/-- The tensor $`e \otimes n` lies in the piece $`e \cdot (Be \otimes_A N)`. -/
 theorem tmul_one_mem_smul_top (n : N) :
     tmul he φ 1 n ∈ e • (⊤ : Submodule ℤ (he.Induction φ N)) :=
   he.mem_smul_top_iff_smul_eq_self.2 (by rw [smul_tmul, mul_one, tmul_self])
 
 variable (he φ N) in
-/-- The {lean}`φ`-semilinear map $`n \mapsto e \otimes n` into the piece `e • (Be ⊗_A N)`, the unit
-of the adjunction between induction and restriction. -/
+/-- The {lean}`φ`-semilinear map $`n \mapsto e \otimes n` into the piece
+$`e \cdot (Be \otimes_A N)`, the unit of the adjunction between induction and restriction. -/
 def includeRight : N →ₛₗ[φ] ↥(e • (⊤ : Submodule ℤ (he.Induction φ N))) where
   toFun n := ⟨tmul he φ 1 n, tmul_one_mem_smul_top n⟩
   map_add' n n' := Subtype.ext (tmul_add 1 n n')
@@ -332,8 +342,8 @@ private theorem liftAux_balanced (g : N →ₛₗ[φ] ↥(e • (⊤ : Submodule
   rw [liftAux_apply, liftAux_apply, InductionBimodule.val_op_smul, map_smulₛₗ, Corner.coe_smul,
     mul_smul]
 
-/-- The {lean}`B`-linear map `Be ⊗_A N → Q`, $`be \otimes n \mapsto be \cdot g n`, induced by a
-{lean}`φ`-semilinear map `g : N → eQ`. -/
+/-- The {lean}`B`-linear map $`Be \otimes_A N \to Q`, $`be \otimes n \mapsto be \cdot g n`, induced
+by a {lean}`φ`-semilinear map $`g : N \to eQ`. -/
 def lift (g : N →ₛₗ[φ] ↥(e • (⊤ : Submodule ℤ Q))) : he.Induction φ N →ₗ[B] Q where
   toFun := TauCeti.BalancedTensorProduct.lift (liftAux g) (liftAux_balanced g)
   map_add' := map_add _
@@ -349,14 +359,15 @@ theorem lift_tmul (g : N →ₛₗ[φ] ↥(e • (⊤ : Submodule ℤ Q))) (b : 
   rw [liftAux_apply, InductionBimodule.val_mk, mul_smul,
     he.smul_eq_self_of_mem_smul_top (g n).property]
 
-/-- Every {lean}`B`-linear map out of `Be ⊗_A N` sends $`e \otimes n` into the piece $`e \cdot Q`.
+/-- Every {lean}`B`-linear map out of $`Be \otimes_A N` sends $`e \otimes n` into the piece
+$`e \cdot Q`.
 -/
 theorem apply_tmul_one_mem_smul_top (f : he.Induction φ N →ₗ[B] Q) (n : N) :
     f (tmul he φ 1 n) ∈ e • (⊤ : Submodule ℤ Q) :=
   he.mem_smul_top_iff_smul_eq_self.2 (by rw [← map_smul, smul_tmul, mul_one, tmul_self])
 
-/-- *The universal property of induction.* {lean}`B`-linear maps `Be ⊗_A N → Q` correspond to
-{lean}`φ`-semilinear maps `N → eQ`, by restriction along $`n \mapsto e \otimes n`. -/
+/-- *The universal property of induction.* {lean}`B`-linear maps $`Be \otimes_A N \to Q` correspond
+to {lean}`φ`-semilinear maps $`N \to eQ`, by restriction along $`n \mapsto e \otimes n`. -/
 def liftEquiv : (N →ₛₗ[φ] ↥(e • (⊤ : Submodule ℤ Q))) ≃ (he.Induction φ N →ₗ[B] Q) where
   toFun := lift
   invFun f :=
@@ -380,8 +391,8 @@ section Map
 variable {N' N'' : Type*} [AddCommGroup N'] [Module A N'] [AddCommGroup N''] [Module A N'']
 
 variable (he φ) in
-/-- The {lean}`B`-linear map `Be ⊗_A N → Be ⊗_A N'`, $`be \otimes n \mapsto be \otimes g n`, induced
-by an {lean}`A`-linear map. -/
+/-- The {lean}`B`-linear map $`Be \otimes_A N \to Be \otimes_A N'`,
+$`be \otimes n \mapsto be \otimes g n`, induced by an {lean}`A`-linear map. -/
 def map (g : N →ₗ[A] N') : he.Induction φ N →ₗ[B] he.Induction φ N' :=
   lift ((includeRight he φ N').comp g)
 
@@ -408,8 +419,9 @@ section MapCorner
 variable {f : B} {hf : IsIdempotentElem f} {ψ : A →+* hf.Corner}
 
 variable (he φ hf ψ) in
-/-- The {lean}`B`-linear map `Be ⊗_A N → Bf ⊗_A N`, `be ⊗ n ↦ bez ⊗ n`, given by right
-multiplication by an element {lean}`z` intertwining {lean}`φ` and {lean}`ψ`. -/
+/-- The {lean}`B`-linear map $`Be \otimes_A N \to Bf \otimes_A N`,
+$`be \otimes n \mapsto bez \otimes n`, given by right multiplication by an element {lean}`z`
+intertwining {lean}`φ` and {lean}`ψ`. -/
 def mapCorner (z : B) (hz : ∀ a, (φ a).val * z = z * (ψ a).val) :
     he.Induction φ N →ₗ[B] hf.Induction ψ N :=
   lift
@@ -421,8 +433,8 @@ def mapCorner (z : B) (hz : ∀ a, (φ a).val * z = z * (ψ a).val) :
       map_smul' a n := Subtype.ext (by
         simp only [IsIdempotentElem.Corner.coe_smul, tmul_smul, smul_tmul, hz a]) }
 
-/-- The map attached to an intertwiner {lean}`z` sends $`be \otimes n` to `bzf ⊗ n` (equivalently
-`bez ⊗ n`); here {lean}`tmul hf ψ (b * z) n` denotes `bzf ⊗ n`. -/
+/-- The map attached to an intertwiner {lean}`z` sends $`be \otimes n` to $`bzf \otimes n`
+(equivalently $`bez \otimes n`); here {lean}`tmul hf ψ (b * z) n` denotes $`bzf \otimes n`. -/
 @[simp]
 theorem mapCorner_tmul (z : B) (hz : ∀ a, (φ a).val * z = z * (ψ a).val) (b : B) (n : N) :
     mapCorner he φ hf ψ z hz (tmul he φ b n) = tmul hf ψ (b * z) n := by
@@ -452,8 +464,8 @@ end MapCorner
 
 variable (he φ)
 
-/-- *Induction* `N ↦ Be ⊗_A N` along a ring homomorphism `φ : A →+* eBe` into a corner ring, as
-a functor {lean}`ModuleCat A ⥤ ModuleCat B`. -/
+/-- *Induction* $`N \mapsto Be \otimes_A N` along a ring homomorphism $`\varphi : A \to eBe` into a
+corner ring, as a functor {lean}`ModuleCat A ⥤ ModuleCat B`. -/
 -- Exposed so that elements of `(functor he φ).obj N` can be written as tensors in `Be ⊗_A N`.
 @[expose]
 noncomputable def functor : ModuleCat.{v} A ⥤ ModuleCat.{max u₂ v} B where
@@ -514,8 +526,9 @@ private theorem adjunctionHomEquiv_symm_apply_tmul {N : ModuleCat.{max u₂ v} A
       b • (e • (⊤ : Submodule ℤ M)).subtype (g n) :=
   lift_tmul _ b n
 
-/-- *Frobenius reciprocity*: induction `N ↦ Be ⊗_A N` along `φ : A →+* eBe` is left adjoint to
-restriction `M ↦ eM`, the piece `eM` being an {lean}`A`-module through {lean}`φ`. -/
+/-- *Frobenius reciprocity*: induction $`N \mapsto Be \otimes_A N` along $`\varphi : A \to eBe` is
+left adjoint to restriction $`M \mapsto eM`, the piece $`eM` being an {lean}`A`-module through
+{lean}`φ`. -/
 noncomputable def adjunction :
     functor.{u₁, u₂, max u₂ v} he φ ⊣
       he.cornerFunctor.{max u₂ v} ⋙ ModuleCat.restrictScalars.{max u₂ v} φ :=
@@ -536,7 +549,7 @@ particular it is right exact. -/
 instance : (functor.{u₁, u₂, max u₂ v} he φ).IsLeftAdjoint :=
   (adjunction.{u₁, u₂, v} he φ).isLeftAdjoint
 
-/-- Frobenius reciprocity sends `f : Be ⊗_A N → M` to $`n \mapsto f(e \otimes n)`. Not
+/-- Frobenius reciprocity sends $`f : Be \otimes_A N \to M` to $`n \mapsto f(e \otimes n)`. Not
 {attr}`@[simp]`: the type of its left-hand side mentions the composite restriction functor, which
 {tactic}`simp` unfolds. -/
 theorem coe_adjunction_homEquiv_apply {N : ModuleCat.{max u₂ v} A} {M : ModuleCat.{max u₂ v} B}
@@ -546,8 +559,8 @@ theorem coe_adjunction_homEquiv_apply {N : ModuleCat.{max u₂ v} A} {M : Module
   rw [adjunction, Adjunction.mkOfHomEquiv_homEquiv]
   exact coe_adjunctionHomEquiv_apply he φ f n
 
-/-- The inverse of Frobenius reciprocity sends `g : N → eM` to $`be \otimes n \mapsto be \cdot g n`.
-Not {attr}`@[simp]`, for the same reason. -/
+/-- The inverse of Frobenius reciprocity sends $`g : N \to eM` to
+$`be \otimes n \mapsto be \cdot g n`. Not {attr}`@[simp]`, for the same reason. -/
 theorem adjunction_homEquiv_symm_apply_tmul {N : ModuleCat.{max u₂ v} A}
     {M : ModuleCat.{max u₂ v} B}
     (g : N ⟶ (ModuleCat.restrictScalars φ).obj (he.cornerFunctor.obj M)) (b : B) (n : N) :
@@ -559,14 +572,14 @@ section BaseModule
 
 variable (k : Type*) [CommSemiring k] [Algebra k B]
 
-/-- The {lean}`k`-module structure of the induced module `Be ⊗_A N`, through the left action of
-{lean}`B`. It is not an instance: for $`k = \mathbb{Z}` it would compete with the additive group
+/-- The {lean}`k`-module structure of the induced module $`Be \otimes_A N`, through the left action
+of {lean}`B`. It is not an instance: for $`k = \mathbb{Z}` it would compete with the additive group
 structure. -/
 abbrev baseModule (N : Type*) [AddCommGroup N] [Module A N] : Module k (he.Induction φ N) :=
   Module.compHom _ (algebraMap k B)
 
 attribute [local instance] baseModule in
-/-- {lean}`k` acts on `Be ⊗_A N` through {lean}`B`. -/
+/-- {lean}`k` acts on $`Be \otimes_A N` through {lean}`B`. -/
 theorem baseModule_isScalarTower (N : Type*) [AddCommGroup N] [Module A N] :
     IsScalarTower k B (he.Induction φ N) :=
   IsScalarTower.of_compHom k B _
@@ -580,7 +593,8 @@ section SpanSingleton
 variable {he φ} {f : A} (hf : IsIdempotentElem f)
 include hf
 
-/-- The {lean}`φ`-semilinear map `Af → e • B φ(f)`, $`x \mapsto \varphi(x)`, read in {lean}`B`. -/
+/-- The {lean}`φ`-semilinear map $`Af \to e \cdot B\varphi(f)`, $`x \mapsto \varphi(x)`, read in
+{lean}`B`. -/
 private def spanSingletonToSmulTop : (Ideal.span {f} : Ideal A) →ₛₗ[φ]
     ↥(e • (⊤ : Submodule ℤ (Ideal.span {(φ f).val} : Ideal B))) where
   toFun x := ⟨⟨(φ x.val).val, (TauCeti.mem_span_singleton_iff_mul_eq_self
@@ -596,11 +610,12 @@ private theorem coe_coe_spanSingletonToSmulTop (x : (Ideal.span {f} : Ideal A)) 
       (φ x.val).val := (rfl)
 
 variable (he φ) in
-/-- *Induction of a principal idempotent ideal.* Along a ring homomorphism `φ : A →+* eBe` into a
-corner ring, the module `Be ⊗_A Af` induced from the left ideal `Af` of an idempotent {lean}`f` is
-the left ideal $`B \varphi(f)`, by $`be \otimes x \mapsto be \varphi(x)`. For {lean}`φ` the identity
-of `eBe` and $`f = e` it is `Be ⊗_{eBe} eBe ≅ Be`. Along concatenation of quiver Hecke algebras it
-identifies induction products of idempotent projectives, such as `P(𝐢) ∘ P(𝐣) ≅ P(𝐢𝐣)`. -/
+/-- *Induction of a principal idempotent ideal.* Along a ring homomorphism $`\varphi : A \to eBe`
+into a corner ring, the module $`Be \otimes_A Af` induced from the left ideal $`Af` of an idempotent
+{lean}`f` is the left ideal $`B \varphi(f)`, by $`be \otimes x \mapsto be \varphi(x)`. For {lean}`φ`
+the identity of $`eBe` and $`f = e` it is $`Be \otimes_{eBe} eBe \cong Be`. Along concatenation of
+quiver Hecke algebras it identifies induction products of idempotent projectives, such as
+$`P(\mathbf{i}) \circ P(\mathbf{j}) \cong P(\mathbf{i}\mathbf{j})`. -/
 noncomputable def spanSingletonEquiv :
     he.Induction φ (Ideal.span {f} : Ideal A) ≃ₗ[B] (Ideal.span {(φ f).val} : Ideal B) :=
   LinearEquiv.ofLinearMap (lift (spanSingletonToSmulTop hf))
@@ -634,21 +649,21 @@ theorem spanSingletonEquiv_symm_apply (y : (Ideal.span {(φ f).val} : Ideal B)) 
 
 variable (he φ) {g : B} (hg : (φ f).val = g)
 
-/-- Induction of the principal ideal `Af`, with the image of {lean}`f` identified with {lean}`g`:
-`Be ⊗_A Af ≅ Bg`. -/
+/-- Induction of the principal ideal $`Af`, with the image of {lean}`f` identified with {lean}`g`:
+$`Be \otimes_A Af \cong Bg`. -/
 noncomputable def spanSingletonEquivOfEq :
     he.Induction φ (Ideal.span {f} : Ideal A) ≃ₗ[B] (Ideal.span {g} : Ideal B) :=
   (spanSingletonEquiv he φ hf).trans
     (LinearEquiv.ofEq _ _ (by rw [← hg]))
 
-/-- Induction of `Af` with image generator {lean}`g` sends $`be \otimes x` to $`be \varphi(x)`. -/
+/-- Induction of $`Af` with image generator {lean}`g` sends $`be \otimes x` to $`be \varphi(x)`. -/
 @[simp]
 theorem coe_spanSingletonEquivOfEq_tmul (b : B) (x : (Ideal.span {f} : Ideal A)) :
     (spanSingletonEquivOfEq he φ hf hg (tmul he φ b x) : B) = b * (φ x.val).val := by
   rw [spanSingletonEquivOfEq, LinearEquiv.trans_apply, LinearEquiv.coe_ofEq_apply,
     coe_spanSingletonEquiv_tmul]
 
-/-- The inverse of induction of `Af` with image generator {lean}`g` sends `y ∈ Bg` to
+/-- The inverse of induction of $`Af` with image generator {lean}`g` sends $`y \in Bg` to
 $`y \otimes f`. -/
 @[simp]
 theorem spanSingletonEquivOfEq_symm_apply (y : (Ideal.span {g} : Ideal B)) :
@@ -663,8 +678,8 @@ section FiniteProjective
 
 variable {he φ} {N : Type v} [AddCommGroup N] [Module A N]
 
-/-- Induction preserves finite generation: `Be ⊗_A N` is generated over {lean}`B` by the tensors
-$`e \otimes n` for $`n` running over generators of {lean}`N`. -/
+/-- Induction preserves finite generation: $`Be \otimes_A N` is generated over {lean}`B` by the
+tensors $`e \otimes n` for $`n` running over generators of {lean}`N`. -/
 instance finite [Module.Finite A N] : Module.Finite B (he.Induction φ N) := by
   classical
   obtain ⟨S, hS⟩ := Module.Finite.fg_top (R := A) (M := N)

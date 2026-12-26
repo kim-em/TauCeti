@@ -9,107 +9,124 @@ public import Mathlib.RingTheory.MvPolynomial.Ideal
 public import TauCeti.Algebra.MvPolynomial.Monomial
 public import TauCeti.RingTheory.MvPolynomial.Expand
 import TauCeti.RingTheory.MvPolynomial.Ideal
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Cartier operators and the Frobenius trace of a polynomial ring
 
-For `0 < n` and an exponent `r : σ →₀ ℕ`, the **Cartier operator**
-`MvPolynomial.cartier R n r` selects the coefficients of a polynomial at the exponents
-`n • d + r` and reindexes them by `d`: `(cartier R n r f).coeff d = f.coeff (n • d + r)`. It is
-`R`-linear. At the residues `β` modulo `n` these operators are the coordinates of the monomial
-basis of `R[X_i]` over `R[X_i ^ n]` (`MvPolynomial.basisExpand_repr_apply`). So when
-every entry of `r` is below `n`, the Cartier operator at `r` is linear over the image of
-`expand n` (`MvPolynomial.cartier_expand_mul`), and for finitely many variables these
-components rebuild a polynomial from its residues modulo `n`:
-`f = ∑_β X ^ β * expand n (cartier R n β f)`, with `β` running over the exponents with entries
-below `n` (`MvPolynomial.sum_monomial_mul_expand_cartier`).
+For $`0 < n` and an exponent $`r`, a finitely supported function from $`\sigma` to $`\mathbb{N}`,
+the *Cartier operator* {forward}`MvPolynomial.cartier` applied to $`R`, $`n` and $`r` selects the
+coefficients of a polynomial at the exponents $`n \cdot d + r` and reindexes them by $`d`:
+$`\operatorname{coeff}_d(\operatorname{cartier}(R, n, r, f)) = \operatorname{coeff}_{n \cdot d + r}(f)`.
+It is $`R`-linear. At the residues $`\beta` modulo $`n` these operators are the coordinates of the
+monomial basis of $`R[X_i]` over $`R[X_i^n]` ({forward}`MvPolynomial.basisExpand_repr_apply`). So
+when every entry of $`r` is below $`n`, the Cartier operator at $`r` is linear over the image of
+$`\operatorname{expand}(n)` ({forward}`MvPolynomial.cartier_expand_mul`), and for finitely many
+variables these components rebuild a polynomial from its residues modulo $`n`:
+$`f = \sum_\beta X^\beta \cdot \operatorname{expand}(n, \operatorname{cartier}(R, n, \beta, f))`,
+with $`\beta` running over the exponents with entries below $`n`
+({forward}`MvPolynomial.sum_monomial_mul_expand_cartier`).
 
 For finitely many variables, multiplication followed by Cartier at the top offset
-`(n - 1, …, n - 1)` gives a perfect pairing over `expand n`. The complementary residue
-monomials recover the polynomial representing any functional on the residue basis.
+$`(n - 1, \ldots, n - 1)` gives a perfect pairing over $`\operatorname{expand}(n)`. The
+complementary residue monomials recover the polynomial representing any functional on the residue
+basis.
 
-Now let `R` be a perfect ring of exponential characteristic `p`, let `σ` be finite, and write
-`ρ = (p - 1, …, p - 1)`. The **Frobenius trace** `MvPolynomial.frobeniusTrace σ R p` of
-`R[X_i]` is the Cartier operator at the residue `ρ` followed by the inverse Frobenius of `R` on
-the coefficients:
+Now let $`R` be a perfect ring of exponential characteristic $`p`, let $`\sigma` be finite, and
+write $`\rho = (p - 1, \ldots, p - 1)`. The *Frobenius trace*
+$`\operatorname{frobeniusTrace}(\sigma, R, p)` of $`R[X_i]` is the Cartier operator at the residue
+$`\rho` followed by the inverse Frobenius of $`R` on the coefficients:
 
-`frobeniusTrace σ R p (∑_e a_e X ^ e) = ∑_d a_{p • d + ρ} ^ (1 / p) X ^ d`.
+$`\operatorname{frobeniusTrace}(\sigma, R, p, \sum_e a_e X^e) = \sum_d a_{p \cdot d + \rho}^{1 / p} X^d`.
 
-It keeps exactly the monomials whose exponents are all congruent to `p - 1` modulo `p`, and it is
-`p⁻¹`-linear: `frobeniusTrace σ R p (g ^ p * f) = g * frobeniusTrace σ R p f`. Under the
-trivialization of the canonical bundle of affine space by `dX₁ ∧ ⋯ ∧ dXₙ` it is the Cartier
-trace `F_* ω → ω` of the Frobenius morphism, and it sends the anticanonical section
-`(X₁ ⋯ Xₙ) ^ (p - 1)` to `1`.
+It keeps exactly the monomials whose exponents are all congruent to $`p - 1` modulo $`p`, and it is
+$`p^{-1}`-linear:
+$`\operatorname{frobeniusTrace}(\sigma, R, p, g^p \cdot f) = g \cdot \operatorname{frobeniusTrace}(\sigma, R, p, f)`.
+Under the trivialization of the canonical bundle of affine space by
+$`dX_1 \wedge \cdots \wedge dX_n` it is the Cartier trace $`F_* \omega \to \omega` of the Frobenius
+morphism, and it sends the anticanonical section $`(X_1 \cdots X_n)^{p - 1}` to $`1`.
 
-Every `p⁻¹`-linear additive endomorphism `φ` of `R[X_i]` is `f ↦ frobeniusTrace σ R p (h * f)`
-for a unique polynomial `h`, namely `h = TauCeti.MvPolynomial.frobeniusTraceDual p φ`
-(`MvPolynomial.frobeniusTrace_frobeniusTraceDual_mul`,
-`MvPolynomial.frobeniusTraceDual_frobeniusTrace_comp_mulLeft`,
-`TauCeti.MvPolynomial.existsUnique_eq_frobeniusTrace_mul`). This is the affine-space case of the
-identification `Hom(F_* O, O) ≅ F_* (ω ^ (1 - p))`, under which the trace generates the
-homomorphisms out of the Frobenius pushforward. For `h = (X₁ ⋯ Xₙ) ^ (p - 1)` the resulting map
-`f ↦ ∑_d a_{p • d} ^ (1 / p) X ^ d` is the standard Frobenius splitting of affine space: it fixes
-`1`, is `p⁻¹`-linear, and maps each ideal generated by a set of variables into itself
-(`TauCeti.MvPolynomial.frobeniusTrace_prod_X_pow_mul_mem_ideal_span_X_image`). These are the
-local calculations on the affine root-coordinate charts of flag varieties, on which their
+Every $`p^{-1}`-linear additive endomorphism $`\varphi` of $`R[X_i]` is
+$`f \mapsto \operatorname{frobeniusTrace}(\sigma, R, p, h \cdot f)` for a unique polynomial $`h`,
+namely $`h = \operatorname{frobeniusTraceDual}(p, \varphi)`
+({forward}`MvPolynomial.frobeniusTrace_frobeniusTraceDual_mul`,
+{forward}`MvPolynomial.frobeniusTraceDual_frobeniusTrace_comp_mulLeft`,
+{forward}`TauCeti.MvPolynomial.existsUnique_eq_frobeniusTrace_mul`). This is the affine-space case
+of the identification $`\operatorname{Hom}(F_* O, O) \cong F_*(\omega^{1 - p})`, under which the
+trace generates the homomorphisms out of the Frobenius pushforward. For
+$`h = (X_1 \cdots X_n)^{p - 1}` the resulting map $`f \mapsto \sum_d a_{p \cdot d}^{1 / p} X^d` is
+the standard Frobenius splitting of affine space: it fixes $`1`, is $`p^{-1}`-linear, and maps each
+ideal generated by a set of variables into itself
+({forward}`TauCeti.MvPolynomial.frobeniusTrace_prod_X_pow_mul_mem_ideal_span_X_image`). These are
+the local calculations on the affine root-coordinate charts of flag varieties, on which their
 Frobenius splittings are built from anticanonical sections.
 
 ## Main definitions
 
-* `MvPolynomial.cartier R n r`: the coefficients at the exponents `n • d + r`, as an
-  `R`-linear map.
-* `TauCeti.MvPolynomial.cartierDual n a`: the polynomial representing the prescribed values
-  `a` on residue monomials under the top-offset pairing.
-* `MvPolynomial.frobeniusTrace σ R p`: the Frobenius trace of a polynomial ring in finitely
-  many variables over a perfect ring.
-* `TauCeti.MvPolynomial.frobeniusTraceDual p φ`: the polynomial `h` with
-  `φ f = frobeniusTrace σ R p (h * f)` for a `p⁻¹`-linear additive endomorphism `φ`.
+* {forward}`MvPolynomial.cartier` applied to $`R`, $`n` and $`r`: the coefficients at the exponents
+  $`n \cdot d + r`, as an $`R`-linear map.
+* {forward}`TauCeti.MvPolynomial.cartierDual` applied to $`n` and $`a`: the polynomial representing
+  the prescribed values $`a` on residue monomials under the top-offset pairing.
+* $`\operatorname{frobeniusTrace}(\sigma, R, p)`: the Frobenius trace of a polynomial ring in
+  finitely many variables over a perfect ring.
+* $`\operatorname{frobeniusTraceDual}(p, \varphi)`: the polynomial $`h` with
+  $`\varphi(f) = \operatorname{frobeniusTrace}(\sigma, R, p, h \cdot f)` for a $`p^{-1}`-linear
+  additive endomorphism $`\varphi`.
 
 ## Main results
 
-* `MvPolynomial.basisExpand_repr_apply`: the Cartier operators at the residues modulo `n`
-  are the coordinates in `TauCeti.MvPolynomial.basisExpand`.
-* `MvPolynomial.cartier_expand_mul`: `cartier R n r (expand n g * f) = g * cartier R n r f`
-  for a residue `r`.
-* `MvPolynomial.sum_monomial_mul_expand_cartier`: the decomposition of a polynomial into
+* {forward}`MvPolynomial.basisExpand_repr_apply`: the Cartier operators at the residues modulo $`n`
+  are the coordinates in {name}`TauCeti.MvPolynomial.basisExpand`.
+* {forward}`MvPolynomial.cartier_expand_mul`:
+  $`\operatorname{cartier}(R, n, r, \operatorname{expand}(n, g) \cdot f) = g \cdot \operatorname{cartier}(R, n, r, f)`
+  for a residue $`r`.
+* {forward}`MvPolynomial.sum_monomial_mul_expand_cartier`: the decomposition of a polynomial into
   its Cartier components.
-* `MvPolynomial.cartier_cartierDual_mul`, `MvPolynomial.cartierDual_cartier_mul_monomial`:
-  the evaluation and reconstruction laws for the top-offset pairing.
-* `TauCeti.MvPolynomial.exists_eq_cartier_mul`: an additive map that is linear along `expand n`,
-  with values in a surjective image of `R[X_i]`, is the top-offset pairing with some polynomial.
-* `MvPolynomial.mem_map_expand_of_forall_cartier_mul_mem`: ideal membership of all top-offset
-  tests gives membership in the expanded ideal.
-* `MvPolynomial.cartier_zero_mem_span_prod_X`: the zero-offset operator preserves the ideal
+* {forward}`MvPolynomial.cartier_cartierDual_mul`,
+  {forward}`MvPolynomial.cartierDual_cartier_mul_monomial`: the evaluation and reconstruction laws
+  for the top-offset pairing.
+* {forward}`TauCeti.MvPolynomial.exists_eq_cartier_mul`: an additive map that is linear along
+  $`\operatorname{expand}(n)`, with values in a surjective image of $`R[X_i]`, is the top-offset
+  pairing with some polynomial.
+* {forward}`MvPolynomial.mem_map_expand_of_forall_cartier_mul_mem`: ideal membership of all
+  top-offset tests gives membership in the expanded ideal.
+* {forward}`MvPolynomial.cartier_zero_mem_span_prod_X`: the zero-offset operator preserves the ideal
   generated by the product of the variables.
-* `MvPolynomial.pow_prod_X_dvd_of_cartier_top_mul`: ideal membership of all top-offset tests
-  implies divisibility by the power of the product of the variables.
-* `MvPolynomial.frobeniusTrace_pow_mul`, `MvPolynomial.frobeniusTrace_C_mul`: the
-  trace is `p⁻¹`-linear, and so is `f ↦ frobeniusTrace σ R p (h * f)`
-  (`MvPolynomial.frobeniusTrace_mul_pow_mul`).
-* `TauCeti.MvPolynomial.frobeniusTrace_prod_X_pow`: the trace sends `(X₁ ⋯ Xₙ) ^ (p - 1)` to `1`.
-* `MvPolynomial.frobeniusTrace_frobeniusTraceDual_mul`: `φ` is
-  `f ↦ frobeniusTrace σ R p (frobeniusTraceDual p φ * f)`.
-* `MvPolynomial.frobeniusTraceDual_frobeniusTrace_comp_mulLeft`: conversely, `frobeniusTraceDual`
-  recovers `h` from `f ↦ frobeniusTrace σ R p (h * f)`.
-* `TauCeti.MvPolynomial.existsUnique_eq_frobeniusTrace_mul`: **every `p⁻¹`-linear additive
-  endomorphism is `f ↦ frobeniusTrace σ R p (h * f)` for a unique `h`.**
-* `MvPolynomial.coeff_frobeniusTrace_prod_X_pow_mul`: the splitting
-  `f ↦ frobeniusTrace σ R p ((X₁ ⋯ Xₙ) ^ (p - 1) * f)` takes the `p`-th roots of the coefficients
-  at the exponents divisible by `p`.
-* `TauCeti.MvPolynomial.frobeniusTrace_prod_X_pow_mul_mem_ideal_span_X_image`: that splitting
-  maps the ideal generated by any set of variables into itself.
+* {forward}`MvPolynomial.pow_prod_X_dvd_of_cartier_top_mul`: ideal membership of all top-offset
+  tests implies divisibility by the power of the product of the variables.
+* {forward}`MvPolynomial.frobeniusTrace_pow_mul`, {forward}`MvPolynomial.frobeniusTrace_C_mul`: the
+  trace is $`p^{-1}`-linear, and so is
+  $`f \mapsto \operatorname{frobeniusTrace}(\sigma, R, p, h \cdot f)`
+  ({forward}`MvPolynomial.frobeniusTrace_mul_pow_mul`).
+* {forward}`TauCeti.MvPolynomial.frobeniusTrace_prod_X_pow`: the trace sends
+  $`(X_1 \cdots X_n)^{p - 1}` to $`1`.
+* {forward}`MvPolynomial.frobeniusTrace_frobeniusTraceDual_mul`: $`\varphi` is
+  $`f \mapsto \operatorname{frobeniusTrace}(\sigma, R, p, \operatorname{frobeniusTraceDual}(p, \varphi) \cdot f)`.
+* {forward}`MvPolynomial.frobeniusTraceDual_frobeniusTrace_comp_mulLeft`: conversely,
+  {forward (full := TauCeti.MvPolynomial.frobeniusTraceDual)}`frobeniusTraceDual` recovers $`h` from
+  $`f \mapsto \operatorname{frobeniusTrace}(\sigma, R, p, h \cdot f)`.
+* {forward}`TauCeti.MvPolynomial.existsUnique_eq_frobeniusTrace_mul`: *every $`p^{-1}`-linear
+  additive endomorphism is $`f \mapsto \operatorname{frobeniusTrace}(\sigma, R, p, h \cdot f)` for a
+  unique $`h`.*
+* {forward}`MvPolynomial.coeff_frobeniusTrace_prod_X_pow_mul`: the splitting
+  $`f \mapsto \operatorname{frobeniusTrace}(\sigma, R, p, (X_1 \cdots X_n)^{p - 1} \cdot f)` takes
+  the $`p`-th roots of the coefficients at the exponents divisible by $`p`.
+* {forward}`TauCeti.MvPolynomial.frobeniusTrace_prod_X_pow_mul_mem_ideal_span_X_image`: that
+  splitting maps the ideal generated by any set of variables into itself.
 
 ## References
 
-* M. Brion and S. Kumar, *Frobenius splitting methods in geometry and representation theory*,
+* M. Brion and S. Kumar, _Frobenius splitting methods in geometry and representation theory_,
   Progress in Mathematics 231, Birkhäuser, 2005, Chapter 1 (the trace map of the Frobenius
   morphism and the Frobenius splitting of affine space).
-* P. Cartier, *Une nouvelle opération sur les formes différentielles*, C. R. Acad. Sci. Paris 244
+* P. Cartier, _Une nouvelle opération sur les formes différentielles_, C. R. Acad. Sci. Paris 244
   (1957), 426–428.
 
-Declarations taking a polynomial, explicitly or as the domain of the map they define, live in
-the root `MvPolynomial` namespace, so that dot notation on the polynomial elaborates; the others
-live in `TauCeti.MvPolynomial`.
+Declarations taking a polynomial, explicitly or as the domain of the map they define, live in the
+root {name}`MvPolynomial` namespace, so that dot notation on the polynomial elaborates; the others
+live in the TauCeti.MvPolynomial namespace.
 -/
 
 public section
@@ -129,9 +146,9 @@ section Cartier
 variable (n : ℕ) [NeZero n]
 
 variable (R) in
-/-- The **Cartier operator** of modulus `n` and offset `r`: it keeps the coefficients of a
-polynomial at the exponents `n • d + r`, moved to the exponents `d`
-(`MvPolynomial.coeff_cartier`). -/
+/-- The *Cartier operator* of modulus {lean}`n` and offset {lean}`r`: it keeps the coefficients of a
+polynomial at the exponents $`n \cdot d + r`, moved to the exponents $`d`
+({forward}`MvPolynomial.coeff_cartier`). -/
 noncomputable def _root_.MvPolynomial.cartier (r : σ →₀ ℕ) :
     MvPolynomial σ R →ₗ[R] MvPolynomial σ R :=
   (AddMonoidAlgebra.coeffLinearEquiv R).symm.toLinearMap ∘ₗ
@@ -140,13 +157,13 @@ noncomputable def _root_.MvPolynomial.cartier (r : σ →₀ ℕ) :
 
 variable {n}
 
-/-- The coefficient of the Cartier operator at `d` is the coefficient at `n • d + r`. -/
+/-- The coefficient of the Cartier operator at {lean}`d` is the coefficient at $`n \cdot d + r`. -/
 @[simp]
 theorem _root_.MvPolynomial.coeff_cartier (r : σ →₀ ℕ) (f : MvPolynomial σ R) (d : σ →₀ ℕ) :
     (cartier R n r f).coeff d = f.coeff (n • d + r) :=
   (rfl)
 
-/-- The Cartier operator moves the monomial at `n • d + r` to `d`. -/
+/-- The Cartier operator moves the monomial at $`n \cdot d + r` to {lean}`d`. -/
 @[simp]
 theorem cartier_monomial_nsmul_add_self (r d : σ →₀ ℕ) (a : R) :
     cartier R n r (monomial (n • d + r) a) = monomial d a := by
@@ -154,8 +171,8 @@ theorem cartier_monomial_nsmul_add_self (r d : σ →₀ ℕ) (a : R) :
   ext c
   simp [coeff_monomial, (nsmul_add_injective n r).eq_iff]
 
-/-- For residues `s` and `r` modulo `n`, the Cartier operator at `r` kills the monomials at
-`n • d + s` with `s ≠ r`. -/
+/-- For residues {lean}`s` and {lean}`r` modulo {lean}`n`, the Cartier operator at {lean}`r` kills
+the monomials at $`n \cdot d + s` with $`s \ne r`. -/
 theorem cartier_monomial_nsmul_add [DecidableEq σ] {r s : σ →₀ ℕ} (hr : ∀ i, r i < n)
     (hs : ∀ i, s i < n) (d : σ →₀ ℕ) (a : R) :
     cartier R n r (monomial (n • d + s) a) = if s = r then monomial d a else 0 := by
@@ -164,9 +181,9 @@ theorem cartier_monomial_nsmul_add [DecidableEq σ] {r s : σ →₀ ℕ} (hr : 
   · ext c
     simp [coeff_monomial, nsmul_add_eq_nsmul_add_iff n hr hs, Ne.symm h]
 
-/-- **The Cartier operators at the residues modulo `n` are the coordinates in the monomial basis
-along `expand n`.** The `letI` names the module structure along `expand n`, as in
-`MvPolynomial.coeff_basisExpand_repr`. -/
+/-- *The Cartier operators at the residues modulo {lean}`n` are the coordinates in the monomial
+basis along $`\operatorname{expand}(n)`.* The {tactic}`letI` names the module structure along
+$`\operatorname{expand}(n)`, as in {name}`MvPolynomial.coeff_basisExpand_repr`. -/
 theorem _root_.MvPolynomial.basisExpand_repr_apply (f : MvPolynomial σ R) (β : σ →₀ Fin n) :
     letI : Module (MvPolynomial σ R) (MvPolynomial σ R) :=
       (expand n : MvPolynomial σ R →ₐ[R] _).toRingHom.toAlgebra.toModule
@@ -174,7 +191,7 @@ theorem _root_.MvPolynomial.basisExpand_repr_apply (f : MvPolynomial σ R) (β :
   ext d
   rw [coeff_basisExpand_repr, coeff_cartier]
 
-/-- **The Cartier operator at a residue is linear over the image of `expand n`.** -/
+/-- *The Cartier operator at a residue is linear over the image of $`\operatorname{expand}(n)`.* -/
 theorem _root_.MvPolynomial.cartier_expand_mul {r : σ →₀ ℕ} (hr : ∀ i, r i < n)
     (g f : MvPolynomial σ R) :
     cartier R n r (expand n g * f) = g * cartier R n r f := by
@@ -187,9 +204,9 @@ theorem _root_.MvPolynomial.cartier_expand_mul {r : σ →₀ ℕ} (hr : ∀ i, 
   rw [RingHom.smul_toAlgebra, smul_apply, smul_eq_mul] at h
   rwa [← basisExpand_repr_apply, ← basisExpand_repr_apply]
 
-/-- **Decomposition into Cartier components.** In finitely many variables, a polynomial is the
-sum over the residues `β` modulo `n` of `X ^ β` times the expansion of its Cartier component at
-`β`. -/
+/-- *Decomposition into Cartier components.* In finitely many variables, a polynomial is the sum
+over the residues $`\beta` modulo {lean}`n` of $`X^{\beta}` times the expansion of its Cartier
+component at $`\beta`. -/
 theorem _root_.MvPolynomial.sum_monomial_mul_expand_cartier [Fintype σ] [DecidableEq σ]
     (f : MvPolynomial σ R) :
     ∑ β : σ →₀ Fin n, monomial (β.mapRange Fin.val (Fin.val_zero n)) 1 *
@@ -201,7 +218,8 @@ theorem _root_.MvPolynomial.sum_monomial_mul_expand_cartier [Fintype σ] [Decida
   rw [basisExpand_repr_apply, basisExpand_apply, RingHom.smul_toAlgebra, AlgHom.toRingHom_eq_coe,
     RingHom.coe_coe, mul_comm]
 
-/-- Multiplying by the monomial at `s - r` shifts the Cartier offset from `r` to `s`. -/
+/-- Multiplying by the monomial at $`s - r` shifts the Cartier offset from {lean}`r` to {lean}`s`.
+-/
 theorem _root_.MvPolynomial.cartier_monomial_tsub_mul (f : MvPolynomial σ R)
     {r s : σ →₀ ℕ} (h : r ≤ s) :
     cartier R n s (monomial (s - r) 1 * f) = cartier R n r f := by
@@ -210,7 +228,8 @@ theorem _root_.MvPolynomial.cartier_monomial_tsub_mul (f : MvPolynomial σ R)
     rw [add_left_comm, tsub_add_cancel_of_le h]
   rw [coeff_cartier, coeff_cartier, hd, coeff_monomial_mul, one_mul]
 
-/-- Multiplication by `(∏ i, X i) ^ (n - 1)` shifts the zero Cartier offset to the top offset. -/
+/-- Multiplication by {lean}`(∏ i, (X i : MvPolynomial σ R)) ^ (n - 1)` shifts the zero Cartier
+offset to the top offset. -/
 theorem _root_.MvPolynomial.cartier_prod_X_pow_mul [Fintype σ] (f : MvPolynomial σ R) :
     cartier R n (equivFunOnFinite.symm fun _ ↦ n - 1) ((∏ i, X i) ^ (n - 1) * f) =
       cartier R n 0 f := by
@@ -233,9 +252,9 @@ section TopOffset
 local notation "ρ" => (equivFunOnFinite.symm fun _ : σ ↦ n - 1)
 local notation "res" => (fun β : σ →₀ Fin n ↦ β.mapRange Fin.val (Fin.val_zero n))
 
-/-- If every top-offset Cartier test `g ↦ cartier R n ρ (f * g)` takes values in `I`, then
-`f` belongs to the ideal generated by `expand n '' I`. Here `ρ` has every coordinate equal to
-`n - 1`. -/
+/-- If every top-offset Cartier test $`g \mapsto \operatorname{cartier}(R, n, \rho, f \cdot g)`
+takes values in {lean}`I`, then {lean}`f` belongs to the ideal generated by
+$`\operatorname{expand}(n) '' I`. Here $`\rho` has every coordinate equal to $`n - 1`. -/
 theorem _root_.MvPolynomial.mem_map_expand_of_forall_cartier_mul_mem [Finite σ]
     (f : MvPolynomial σ R) (I : Ideal (MvPolynomial σ R)) (hf : ∀ g, cartier R n ρ (f * g) ∈ I) :
     f ∈ I.map (expand n : MvPolynomial σ R →ₐ[R] _).toRingHom := by
@@ -250,7 +269,7 @@ theorem _root_.MvPolynomial.mem_map_expand_of_forall_cartier_mul_mem [Finite σ]
   rwa [mul_comm, cartier_monomial_tsub_mul f β.mapRange_finVal_le_sub_one] at h
 
 /-- If every top-offset Cartier test lands in the product-of-variables ideal, then the tested
-polynomial is divisible by the `n`-th power of the product of the variables. -/
+polynomial is divisible by the {lean}`n`-th power of the product of the variables. -/
 theorem _root_.MvPolynomial.pow_prod_X_dvd_of_cartier_top_mul [Fintype σ]
     (f : MvPolynomial σ R)
     (hf : ∀ g, cartier R n ρ (f * g) ∈ Ideal.span {∏ i : σ, (X i : MvPolynomial σ R)}) :
@@ -265,11 +284,12 @@ variable [Finite σ]
 
 variable (n) in
 /-- The polynomial dual to the given values on the residue monomials under the top-offset
-Cartier pairing along `expand n`. -/
+Cartier pairing along $`\operatorname{expand}(n)`. -/
 noncomputable def cartierDual (a : (σ →₀ Fin n) → MvPolynomial σ R) : MvPolynomial σ R :=
   ∑ᶠ γ, expand n (a γ) * monomial (ρ - res γ) 1
 
-/-- The top-offset Cartier pairing with `cartierDual n a` gives `a β` on residue monomial `β`. -/
+/-- The top-offset Cartier pairing with {lean}`cartierDual n a` gives {lean}`a β` on residue
+monomial {lean}`β`. -/
 @[simp]
 theorem cartier_cartierDual_mul_monomial (a : (σ →₀ Fin n) → MvPolynomial σ R) (β : σ →₀ Fin n) :
     cartier R n ρ (cartierDual n a * monomial (res β) 1) = a β := by
@@ -288,8 +308,8 @@ theorem cartier_cartierDual_mul_monomial (a : (σ →₀ Fin n) → MvPolynomial
     cartier_expand_mul (equivFunOnFinite_symm_sub_one_lt (NeZero.ne n)), h,
     mul_ite, mul_one, mul_zero, Finset.sum_ite_eq', Finset.mem_univ, ite_true]
 
-/-- The top-offset Cartier pairing with `cartierDual n a` applies the functional with values `a`
-to the Cartier coordinates along `expand n`. -/
+/-- The top-offset Cartier pairing with {lean}`cartierDual n a` applies the functional with values
+{lean}`a` to the Cartier coordinates along $`\operatorname{expand}(n)`. -/
 theorem _root_.MvPolynomial.cartier_cartierDual_mul (f : MvPolynomial σ R)
     (a : (σ →₀ Fin n) → MvPolynomial σ R) :
     cartier R n ρ (cartierDual n a * f) = ∑ᶠ β, cartier R n (res β) f * a β := by
@@ -301,10 +321,11 @@ theorem _root_.MvPolynomial.cartier_cartierDual_mul (f : MvPolynomial σ R)
     cartier_expand_mul (equivFunOnFinite_symm_sub_one_lt (NeZero.ne n)),
     cartier_cartierDual_mul_monomial]
 
-/-- **Representing functionals by the top-offset Cartier pairing.** Let `π` be a surjective ring
-map out of `R[X_i]` and `φ` an additive map out of `R[X_i]` that is linear along `expand n`, in
-the sense that `φ (expand n a * g) = π a * φ g`. Then `φ` is the top-offset Cartier pairing with
-some polynomial, followed by `π`. -/
+/-- *Representing functionals by the top-offset Cartier pairing.* Let {lean}`π` be a surjective ring
+map out of $`R[X_i]` and {lean}`φ` an additive map out of $`R[X_i]` that is linear along
+$`\operatorname{expand}(n)`, in the sense that
+$`\varphi(\operatorname{expand}(n, a) \cdot g) = \pi(a) \cdot \varphi(g)`. Then {lean}`φ` is the
+top-offset Cartier pairing with some polynomial, followed by {lean}`π`. -/
 theorem exists_eq_cartier_mul {B : Type*} [CommSemiring B] {π : MvPolynomial σ R →+* B}
     (hπ : Function.Surjective π) (φ : MvPolynomial σ R →+ B)
     (hφ : ∀ a g, φ (expand n a * g) = π a * φ g) :
@@ -350,10 +371,10 @@ section FrobeniusTrace
 variable (p : ℕ) [ExpChar R p] [PerfectRing R p]
 
 variable (σ R) in
-/-- The Frobenius trace of `R[X_i]` for a perfect ring `R` of exponential characteristic `p` and
-finitely many variables: it keeps the monomials whose exponents are all congruent to `p - 1`
-modulo `p`, and takes the `p`-th roots of their coefficients
-(`MvPolynomial.coeff_frobeniusTrace`). -/
+/-- The Frobenius trace of $`R[X_i]` for a perfect ring {name}`R` of exponential characteristic
+{lean}`p` and finitely many variables: it keeps the monomials whose exponents are all congruent to
+$`p - 1` modulo {lean}`p`, and takes the {lean}`p`-th roots of their coefficients
+({forward}`MvPolynomial.coeff_frobeniusTrace`). -/
 noncomputable def _root_.MvPolynomial.frobeniusTrace [Finite σ] :
     MvPolynomial σ R →+ MvPolynomial σ R :=
   have : NeZero p := ⟨expChar_ne_zero R p⟩
@@ -372,8 +393,8 @@ private theorem _root_.MvPolynomial.frobeniusTrace_apply (f : MvPolynomial σ R)
       map (frobeniusEquiv R p).symm (cartier R p (equivFunOnFinite.symm fun _ ↦ p - 1) f) :=
   (rfl)
 
-/-- The coefficient of the Frobenius trace at `d` is the `p`-th root of the coefficient at
-`p • d + ρ`. -/
+/-- The coefficient of the Frobenius trace at {lean}`d` is the {lean}`p`-th root of the coefficient
+at $`p \cdot d + \rho`. -/
 @[simp]
 theorem _root_.MvPolynomial.coeff_frobeniusTrace (f : MvPolynomial σ R) (d : σ →₀ ℕ) :
     (frobeniusTrace σ R p f).coeff d =
@@ -381,7 +402,7 @@ theorem _root_.MvPolynomial.coeff_frobeniusTrace (f : MvPolynomial σ R) (d : σ
   have : NeZero p := ⟨expChar_ne_zero R p⟩
   simp [frobeniusTrace_apply, coeff_map]
 
-/-- **The Frobenius trace is `p⁻¹`-linear.** -/
+/-- *The Frobenius trace is $`p^{-1}`-linear.* -/
 theorem _root_.MvPolynomial.frobeniusTrace_pow_mul (g f : MvPolynomial σ R) :
     frobeniusTrace σ R p (g ^ p * f) = g * frobeniusTrace σ R p f := by
   have : NeZero p := ⟨expChar_ne_zero R p⟩
@@ -395,7 +416,8 @@ theorem _root_.MvPolynomial.frobeniusTrace_C_mul (c : R) (f : MvPolynomial σ R)
     frobeniusTrace σ R p (C c * f) = C ((frobeniusEquiv R p).symm c) * frobeniusTrace σ R p f := by
   rw [← frobeniusTrace_pow_mul, ← C_pow, frobeniusEquiv_symm_pow_p]
 
-/-- The twisted trace `f ↦ frobeniusTrace p (h * f)` is `p⁻¹`-linear. -/
+/-- The twisted trace $`f \mapsto \operatorname{frobeniusTrace}(p, h \cdot f)` is $`p^{-1}`-linear.
+-/
 theorem _root_.MvPolynomial.frobeniusTrace_mul_pow_mul (h g f : MvPolynomial σ R) :
     frobeniusTrace σ R p (h * (g ^ p * f)) = g * frobeniusTrace σ R p (h * f) := by
   rw [mul_left_comm, frobeniusTrace_pow_mul]
@@ -406,8 +428,8 @@ section Fintype
 
 variable [Fintype σ]
 
-/-- The Frobenius trace of a monomial whose exponent is `p • d + s` with all entries of `s` below
-`p`: it vanishes unless all entries of `s` are `p - 1`. -/
+/-- The Frobenius trace of a monomial whose exponent is $`p \cdot d + s` with all entries of
+{lean}`s` below {lean}`p`: it vanishes unless all entries of {lean}`s` are $`p - 1`. -/
 theorem frobeniusTrace_monomial_nsmul_add {s : σ →₀ ℕ} (hs : ∀ i, s i < p) (d : σ →₀ ℕ) (a : R) :
     frobeniusTrace σ R p (monomial (p • d + s) a) =
       if ∀ i, s i = p - 1 then monomial d ((frobeniusEquiv R p).symm a) else 0 := by
@@ -420,7 +442,7 @@ theorem frobeniusTrace_monomial_nsmul_add {s : σ →₀ ℕ} (hs : ∀ i, s i <
   simp only [this]
   split_ifs <;> simp
 
-/-- **The Frobenius trace sends the anticanonical section `(X₁ ⋯ Xₙ) ^ (p - 1)` to `1`.** -/
+/-- *The Frobenius trace sends the anticanonical section $`(X_1 \cdots X_n)^{p - 1}` to $`1`.* -/
 @[simp]
 theorem frobeniusTrace_prod_X_pow : frobeniusTrace σ R p ((∏ i, X i) ^ (p - 1)) = 1 := by
   have : NeZero p := ⟨expChar_ne_zero R p⟩
@@ -429,8 +451,8 @@ theorem frobeniusTrace_prod_X_pow : frobeniusTrace σ R p ((∏ i, X i) ^ (p - 1
       (s := equivFunOnFinite.symm fun _ ↦ p - 1)
       (equivFunOnFinite_symm_sub_one_lt (expChar_ne_zero R p)) 0 1
 
-/-- The splitting `f ↦ frobeniusTrace p ((X₁ ⋯ Xₙ) ^ (p - 1) * f)` takes the `p`-th roots of the
-coefficients at the exponents divisible by `p`. -/
+/-- The splitting $`f \mapsto \operatorname{frobeniusTrace}(p, (X_1 \cdots X_n)^{p - 1} \cdot f)`
+takes the {lean}`p`-th roots of the coefficients at the exponents divisible by {lean}`p`. -/
 theorem _root_.MvPolynomial.coeff_frobeniusTrace_prod_X_pow_mul (f : MvPolynomial σ R)
     (d : σ →₀ ℕ) :
     (frobeniusTrace σ R p ((∏ i, X i) ^ (p - 1) * f)).coeff d =
@@ -439,9 +461,9 @@ theorem _root_.MvPolynomial.coeff_frobeniusTrace_prod_X_pow_mul (f : MvPolynomia
   rw [frobeniusTrace_apply, cartier_prod_X_pow_mul, coeff_map, coeff_cartier, add_zero]
   rfl
 
-/-- **The standard splitting of affine space is compatible with the coordinate subspaces**: the
-map `f ↦ frobeniusTrace p ((X₁ ⋯ Xₙ) ^ (p - 1) * f)` sends the ideal generated by any set of
-variables into itself. -/
+/-- *The standard splitting of affine space is compatible with the coordinate subspaces*: the map
+$`f \mapsto \operatorname{frobeniusTrace}(p, (X_1 \cdots X_n)^{p - 1} \cdot f)` sends the ideal
+generated by any set of variables into itself. -/
 theorem frobeniusTrace_prod_X_pow_mul_mem_ideal_span_X_image {s : Set σ} {f : MvPolynomial σ R}
     (hf : f ∈ Ideal.span (X '' s)) :
     frobeniusTrace σ R p ((∏ i, X i) ^ (p - 1) * f) ∈ Ideal.span (X '' s) := by
@@ -452,8 +474,8 @@ theorem frobeniusTrace_prod_X_pow_mul_mem_ideal_span_X_image {s : Set σ} {f : M
   obtain ⟨i, hi, hmi⟩ := hf _ hm
   exact ⟨i, hi, fun h ↦ hmi (by simp [h])⟩
 
-/-- A `p⁻¹`-linear additive map is determined by its values on the monomials with exponents below
-`p`. -/
+/-- A $`p^{-1}`-linear additive map is determined by its values on the monomials with exponents
+below {lean}`p`. -/
 private theorem _root_.MvPolynomial.eq_sum_of_map_pow_mul [DecidableEq σ] [NeZero p]
     (ψ : MvPolynomial σ R →+ MvPolynomial σ R) (hψ : ∀ g f, ψ (g ^ p * f) = g * ψ f)
     (f : MvPolynomial σ R) :
@@ -470,17 +492,21 @@ section FiniteDual
 variable [Finite σ]
 
 variable (p) in
-/-- The polynomial `∑_γ φ (X ^ γ) ^ p * X ^ (ρ - γ)`, with `γ` running over the residues modulo
-`p`, that represents a `p⁻¹`-linear additive endomorphism `φ` of `R[X_i]` through the Frobenius
-trace (`MvPolynomial.frobeniusTrace_frobeniusTraceDual_mul`). It is dual to the basis
-`X ^ β`, `β < p`, of `R[X_i]` over the subring of `p`-th powers. -/
+/-- The polynomial $`\sum_\gamma \varphi(X^\gamma)^p \cdot X^{\rho - \gamma}`, with $`\gamma`
+running over the residues modulo {lean}`p`, that represents a $`p^{-1}`-linear additive endomorphism
+{lean}`φ` of $`R[X_i]` through the Frobenius trace
+({forward}`MvPolynomial.frobeniusTrace_frobeniusTraceDual_mul`). It is dual to the basis
+$`X^{\beta}`, $`\beta < p`, of $`R[X_i]` over the subring of {lean}`p`-th powers.
+-/
 noncomputable def frobeniusTraceDual (φ : MvPolynomial σ R →+ MvPolynomial σ R) :
     MvPolynomial σ R :=
   have : NeZero p := ⟨expChar_ne_zero R p⟩
   cartierDual p fun γ ↦ map (frobenius R p) (φ (monomial (γ.mapRange Fin.val (Fin.val_zero p)) 1))
 
-/-- **The Frobenius trace represents every `p⁻¹`-linear additive endomorphism**: such a `φ` is
-`f ↦ frobeniusTrace p (frobeniusTraceDual p φ * f)`. -/
+/-- *The Frobenius trace represents every $`p^{-1}`-linear additive endomorphism*: such a {lean}`φ`
+is
+$`f \mapsto \operatorname{frobeniusTrace}(p, \operatorname{frobeniusTraceDual}(p, \varphi) \cdot f)`.
+-/
 theorem _root_.MvPolynomial.frobeniusTrace_frobeniusTraceDual_mul
     {φ : MvPolynomial σ R →+ MvPolynomial σ R}
     (hφ : ∀ g f, φ (g ^ p * f) = g * φ f) (f : MvPolynomial σ R) :
@@ -493,7 +519,8 @@ theorem _root_.MvPolynomial.frobeniusTrace_frobeniusTraceDual_mul
   simp only [map_sum, map_mul, MvPolynomial.map_map, frobeniusEquiv_symm_comp_frobenius,
     MvPolynomial.map_id]
 
-/-- **`frobeniusTraceDual` inverts `h ↦ (f ↦ frobeniusTrace p (h * f))`.** -/
+/-- *{name}`frobeniusTraceDual` inverts
+$`h \mapsto (f \mapsto \operatorname{frobeniusTrace}(p, h \cdot f))`.* -/
 @[simp]
 theorem _root_.MvPolynomial.frobeniusTraceDual_frobeniusTrace_comp_mulLeft (h : MvPolynomial σ R) :
     frobeniusTraceDual p ((frobeniusTrace σ R p).comp (AddMonoidHom.mulLeft h)) = h := by
@@ -502,7 +529,8 @@ theorem _root_.MvPolynomial.frobeniusTraceDual_frobeniusTrace_comp_mulLeft (h : 
     frobeniusTrace_apply, MvPolynomial.map_map, frobenius_comp_frobeniusEquiv_symm,
     MvPolynomial.map_id] using (cartierDual_cartier_mul_monomial (n := p) h)
 
-/-- A polynomial `h` is determined by the map `f ↦ frobeniusTrace p (h * f)`. -/
+/-- A polynomial {lean}`h` is determined by the map
+$`f \mapsto \operatorname{frobeniusTrace}(p, h \cdot f)`. -/
 theorem eq_of_forall_frobeniusTrace_mul_eq {h h' : MvPolynomial σ R}
     (hh : ∀ f, frobeniusTrace σ R p (h * f) = frobeniusTrace σ R p (h' * f)) : h = h' := by
   have he : (frobeniusTrace σ R p).comp (AddMonoidHom.mulLeft h) =
@@ -512,9 +540,10 @@ theorem eq_of_forall_frobeniusTrace_mul_eq {h h' : MvPolynomial σ R}
 
 end FiniteDual
 
-/-- **Every `p⁻¹`-linear additive endomorphism of `R[X_i]` is `f ↦ frobeniusTrace p (h * f)` for
-a unique polynomial `h`.** This is the affine-space case of `Hom(F_* O, O) ≅ F_* (ω ^ (1 - p))`;
-the polynomial is `TauCeti.MvPolynomial.frobeniusTraceDual p φ`. -/
+/-- *Every $`p^{-1}`-linear additive endomorphism of $`R[X_i]` is
+$`f \mapsto \operatorname{frobeniusTrace}(p, h \cdot f)` for a unique polynomial $`h`.* This is the
+affine-space case of $`\operatorname{Hom}(F_* O, O) \cong F_*(\omega^{1 - p})`; the polynomial is
+{lean}`TauCeti.MvPolynomial.frobeniusTraceDual p φ`. -/
 theorem existsUnique_eq_frobeniusTrace_mul [Finite σ] (φ : MvPolynomial σ R →+ MvPolynomial σ R)
     (hφ : ∀ g f, φ (g ^ p * f) = g * φ f) :
     ∃! h : MvPolynomial σ R, ∀ f, φ f = frobeniusTrace σ R p (h * f) := by

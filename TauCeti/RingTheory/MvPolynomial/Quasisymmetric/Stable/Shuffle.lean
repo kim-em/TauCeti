@@ -7,37 +7,43 @@ module
 
 public import TauCeti.RingTheory.MvPolynomial.Quasisymmetric.PPartition.Fundamental
 public import TauCeti.RingTheory.MvPolynomial.Quasisymmetric.Stable.Fundamental
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # The product rule for the fundamental quasisymmetric functions
 
-Let `u` and `v` be words of lengths `m` and `n` in a linear order such that the letters of `u` and
-of `v` together are distinct. In the ring `QSym_R` of quasisymmetric functions over a commutative
-semiring `R`, the product of the fundamental quasisymmetric functions of the descent compositions of
-`u` and `v` is the sum of those of the descent compositions of the shuffles of `u` and `v`. In
-particular, for permutations `u` of `Fin m` and `v` of `Fin n` the sum is over the shuffles of `u`
-with `v` shifted by `m`. Every composition is the descent composition of a permutation
-(`Composition.exists_perm_ofDescentSet_descentSet_eq`), so this computes every product `F_α F_β`.
+Let $`u` and $`v` be words of lengths $`m` and $`n` in a linear order such that the letters of $`u`
+and of $`v` together are distinct. In the ring $`\operatorname{QSym}_R` of quasisymmetric functions
+over a commutative semiring $`R`, the product of the fundamental quasisymmetric functions of the
+descent compositions of $`u` and $`v` is the sum of those of the descent compositions of the
+shuffles of $`u` and $`v`. In particular, for permutations $`u` of {forward_lean}`Fin m` and $`v` of
+{forward_lean}`Fin n` the sum is over the shuffles of $`u` with $`v` shifted by $`m`. Every
+composition is the descent composition of a permutation
+({name}`Composition.exists_perm_ofDescentSet_descentSet_eq`), so this computes every product
+$`F_{\alpha} F_{\beta}`.
 
-A shuffle is given by a bijection `w : Fin (m + n) ≃ Fin m ⊕ Fin n` whose inverse is strictly
-monotone, that is, increasing on `Fin m` and on `Fin n`: the letter in position `i` of the shuffle
-is the letter of `u` or of `v` in position `w i`. For instance, the shuffles of the permutation `0`
-of `Fin 1` with itself are the words `0 1` and `1 0`, so `F_(1) F_(1) = F_(2) + F_(1,1)`.
+A shuffle is given by a bijection $`w` of type {forward_lean}`Fin (m + n) ≃ Fin m ⊕ Fin n` whose
+inverse is strictly monotone, that is, increasing on {forward_lean}`Fin m` and on
+{forward_lean}`Fin n`: the letter in position $`i` of the shuffle is the letter of $`u` or of $`v`
+in position $`w(i)`. For instance, the shuffles of the permutation $`0` of {lean}`Fin 1` with itself
+are the words $`0\,1` and $`1\,0`, so $`F_1 F_1 = F_2 + F_{1,1}`.
 
 ## Main results
 
-In the namespace `TauCeti.QuasisymmetricFunction`:
+In the namespace {name}`TauCeti.QuasisymmetricFunction`:
 
-* `of_stableFundamentalQuasisymmetric_mul_of_stableFundamentalQuasisymmetric`: the
-  product rule for words with distinct letters.
-* `of_stableFundamentalQuasisymmetric_mul_of_stableFundamentalQuasisymmetric_perm`: the
-  product rule for permutations.
+* {forward (full := TauCeti.QuasisymmetricFunction.of_stableFundamentalQuasisymmetric_mul_of_stableFundamentalQuasisymmetric)}`of_stableFundamentalQuasisymmetric_mul_of_stableFundamentalQuasisymmetric`:
+  the product rule for words with distinct letters.
+* {forward (full := TauCeti.QuasisymmetricFunction.of_stableFundamentalQuasisymmetric_mul_of_stableFundamentalQuasisymmetric_perm)}`of_stableFundamentalQuasisymmetric_mul_of_stableFundamentalQuasisymmetric_perm`:
+  the product rule for permutations.
 
 ## References
 
-* I. M. Gessel, *Multipartite P-partitions and inner products of skew Schur functions*,
+* I. M. Gessel, _Multipartite P-partitions and inner products of skew Schur functions_,
   Contemporary Mathematics 34 (1984).
-* D. Grinberg and V. Reiner, *Hopf algebras in combinatorics*, Proposition 5.2.15.
+* D. Grinberg and V. Reiner, _Hopf algebras in combinatorics_, Proposition 5.2.15.
 -/
 
 public section
@@ -51,11 +57,12 @@ open Function
 variable {R : Type*} [CommSemiring R] {m n : ℕ}
 
 open Classical in
-/-- **The product rule for the fundamental quasisymmetric functions**: for words `u` and `v` whose
-letters are all distinct, the product of the fundamental quasisymmetric functions of their descent
-compositions is the sum of those of the descent compositions of the shuffles of `u` and `v`. A
-shuffle is given by a bijection `w : Fin (m + n) ≃ Fin m ⊕ Fin n` that lists the positions of `u`,
-and those of `v`, in increasing order; its word is `Sum.elim u v ∘ w`. -/
+/-- *The product rule for the fundamental quasisymmetric functions*: for words {lean}`u` and
+{lean}`v` whose letters are all distinct, the product of the fundamental quasisymmetric functions of
+their descent compositions is the sum of those of the descent compositions of the shuffles of
+{lean}`u` and {lean}`v`. A shuffle is given by a bijection $`w` of type
+{forward_lean}`Fin (m + n) ≃ Fin m ⊕ Fin n` that lists the positions of {lean}`u`, and those of
+{lean}`v`, in increasing order; its word is {forward_lean}`Sum.elim u v ∘ w`. -/
 theorem of_stableFundamentalQuasisymmetric_mul_of_stableFundamentalQuasisymmetric
     {L : Type*} [LinearOrder L] {u : Fin m → L} {v : Fin n → L} (h : Injective (Sum.elim u v)) :
     (DirectSum.of _ m
@@ -69,12 +76,13 @@ theorem of_stableFundamentalQuasisymmetric_mul_of_stableFundamentalQuasisymmetri
   ext_specialization fun d => by simp [fundamentalQuasisymmetric_mul h]
 
 open Classical in
-/-- **The product rule for the fundamental quasisymmetric functions, for permutations**: for
-permutations `u` of `Fin m` and `v` of `Fin n` with descent compositions `α` and `β`, the product
-`F_α F_β` is the sum of the fundamental quasisymmetric functions of the descent compositions of the
-shuffles of the word of `u` with the word of `v` shifted by `m`. The shuffle given by `w` is the
-word `finSumFinEquiv ∘ Sum.map u v ∘ w`, since `finSumFinEquiv` is the inclusion of the first `m`
-letters on `Fin m` and the shift by `m` on `Fin n`. -/
+/-- *The product rule for the fundamental quasisymmetric functions, for permutations*: for
+permutations {lean}`u` of {lean}`Fin m` and {lean}`v` of {lean}`Fin n` with descent compositions
+$`\alpha` and $`\beta`, the product $`F_{\alpha} F_{\beta}` is the sum of the fundamental
+quasisymmetric functions of the descent compositions of the shuffles of the word of {lean}`u` with
+the word of {lean}`v` shifted by {lean}`m`. The shuffle given by $`w` is the word
+{forward_lean}`finSumFinEquiv ∘ Sum.map u v ∘ w`, since {name}`finSumFinEquiv` is the inclusion of
+the first {lean}`m` letters on {lean}`Fin m` and the shift by {lean}`m` on {lean}`Fin n`. -/
 theorem of_stableFundamentalQuasisymmetric_mul_of_stableFundamentalQuasisymmetric_perm
     (u : Equiv.Perm (Fin m)) (v : Equiv.Perm (Fin n)) :
     (DirectSum.of _ m

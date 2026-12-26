@@ -13,52 +13,59 @@ public import TauCeti.RingTheory.MvPolynomial.Localization.AwayProdX.Basic
 public import TauCeti.RingTheory.MvPolynomial.Localization.Rename
 public import TauCeti.RingTheory.MvPolynomial.Symmetric.Elementary
 public import TauCeti.RingTheory.MvPolynomial.Symmetric.FundamentalTheorem
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Symmetric Laurent polynomials
 
-Let `S` be a localization of `R[X_σ]` away from the product `∏ i, X i` of all the variables, for
-a finite type `σ`: the ring of Laurent polynomials `R[X_σ^{±1}]`. This product is fixed by every
-permutation of the variables, so renaming the variables extends to `S`
-(`TauCeti.laurentRenameEquiv`, a case of `TauCeti.localizationRenameEquiv`). On the Laurent ring
-`TauCeti.LaurentRing R σ` this is the reindexing `TauCeti.LaurentRing.renameEquiv`
-(`TauCeti.laurentRenameEquiv_laurentRing`). The symmetric Laurent polynomials
-`TauCeti.symmetricLaurentSubalgebra σ R S` are the elements fixed by every such permutation.
+Let $`S` be a localization of $`R[X_{\sigma}]` away from the product $`\prod_i X_i` of all the
+variables, for a finite type $`\sigma`: the ring of Laurent polynomials $`R[X_{\sigma}^{\pm1}]`.
+This product is fixed by every permutation of the variables, so renaming the variables extends to
+$`S` ({forward}`TauCeti.laurentRenameEquiv`, a case of {name}`TauCeti.localizationRenameEquiv`). On
+the Laurent ring {name}`TauCeti.LaurentRing` over $`R` in the variables $`\sigma` this is the
+reindexing {name}`TauCeti.LaurentRing.renameEquiv`
+({forward}`TauCeti.laurentRenameEquiv_laurentRing`). The symmetric Laurent polynomials
+{name}`TauCeti.symmetricLaurentSubalgebra` of $`S` are the elements fixed by every such
+permutation.
 
-A Laurent polynomial `x` can be written `x = p / (∏ i, X i) ^ n` with `p` a polynomial. Since
-the denominator is symmetric and regular, `x` is symmetric exactly when the numerator `p` is.
-Consequently the symmetric Laurent polynomials are the localization of the symmetric
-polynomials away from the top elementary symmetric polynomial `e_N = ∏ i, X i`, where `N` is the
-number of variables. Combined with the fundamental theorem of symmetric polynomials
-(`MvPolynomial.esymmAlgEquiv`), this identifies them with `R[e_1, …, e_{N-1}, e_N^{±1}]`: the
-polynomial ring in `N` variables with the last variable inverted. Everything works over an
-arbitrary commutative (semi)ring `R` of coefficients; the last identification uses the
-fundamental theorem, which Mathlib proves over commutative rings.
+A Laurent polynomial $`x` can be written $`x = p / (\prod_i X_i)^n` with $`p` a polynomial. Since
+the denominator is symmetric and regular, $`x` is symmetric exactly when the numerator $`p` is.
+Consequently the symmetric Laurent polynomials are the localization of the symmetric polynomials
+away from the top elementary symmetric polynomial $`e_N = \prod_i X_i`, where $`N` is the number of
+variables. Combined with the fundamental theorem of symmetric polynomials
+({name}`MvPolynomial.esymmAlgEquiv`), this identifies them with
+$`R[e_1, \ldots, e_{N-1}, e_N^{\pm1}]`: the polynomial ring in $`N` variables with the last variable
+inverted. Everything works over an arbitrary commutative (semi)ring $`R` of coefficients; the last
+identification uses the fundamental theorem, which Mathlib proves over commutative rings.
 
-The Laurent polynomial ring is the group algebra of the cocharacter lattice `ℤ^N` of `GL_N`, and
-the symmetric Laurent polynomials are its invariants under the Weyl group `S_N`. By Bernstein's
-theorem these invariants form the centre of the affine Hecke algebra of `GL_N` (Macdonald,
-(4.2.10)); this file only treats the commutative algebra of the invariant ring.
+The Laurent polynomial ring is the group algebra of the cocharacter lattice $`\mathbb{Z}^N` of
+$`\operatorname{GL}_N`, and the symmetric Laurent polynomials are its invariants under the Weyl
+group $`S_N`. By Bernstein's theorem these invariants form the centre of the affine Hecke algebra of
+$`\operatorname{GL}_N` (Macdonald, (4.2.10)); this file only treats the commutative algebra of the
+invariant ring.
 
 ## Main definitions
 
-* `TauCeti.laurentRenameEquiv`: a permutation of the variables, acting on Laurent polynomials.
-* `TauCeti.symmetricLaurentSubalgebra`: the subalgebra of symmetric Laurent polynomials.
-* `TauCeti.symmetricLaurentEquiv`: the isomorphism `R[e_1, …, e_{N-1}, e_N^{±1}]` with the
-  symmetric Laurent polynomials, sending the `i`-th variable to `e_{i+1}`.
+* {forward}`TauCeti.laurentRenameEquiv`: a permutation of the variables, acting on Laurent
+  polynomials.
+* {forward}`TauCeti.symmetricLaurentSubalgebra`: the subalgebra of symmetric Laurent polynomials.
+* {forward}`TauCeti.symmetricLaurentEquiv`: the isomorphism $`R[e_1, \ldots, e_{N-1}, e_N^{\pm1}]`
+  with the symmetric Laurent polynomials, sending the $`i`-th variable to $`e_{i+1}`.
 
 ## Main results
 
-* `TauCeti.mem_symmetricLaurentSubalgebra_iff_exists`: a Laurent polynomial is symmetric exactly
-  when its numerator over a power of `∏ i, X i` is a symmetric polynomial.
-* `TauCeti.isLocalization_symmetricLaurentSubalgebra`: the symmetric Laurent polynomials are the
-  localization of the symmetric polynomials away from `e_N`.
+* {forward}`TauCeti.mem_symmetricLaurentSubalgebra_iff_exists`: a Laurent polynomial is symmetric
+  exactly when its numerator over a power of $`\prod_i X_i` is a symmetric polynomial.
+* {forward}`TauCeti.isLocalization_symmetricLaurentSubalgebra`: the symmetric Laurent polynomials
+  are the localization of the symmetric polynomials away from $`e_N`.
 
 ## References
 
-* I. G. Macdonald, *Affine Hecke Algebras and Orthogonal Polynomials*, Cambridge Tracts in
+* I. G. Macdonald, _Affine Hecke Algebras and Orthogonal Polynomials_, Cambridge Tracts in
   Mathematics 157 (2003), (4.2.10).
-* I. G. Macdonald, *Symmetric Functions and Hall Polynomials*, 2nd ed. (1995), Chapter I, (2.4),
+* I. G. Macdonald, _Symmetric Functions and Hall Polynomials_, 2nd ed. (1995), Chapter I, (2.4),
   for the fundamental theorem of symmetric polynomials.
 -/
 
@@ -76,9 +83,9 @@ variable {σ : Type*} [Fintype σ] (R : Type*) [CommSemiring R] (S : Type*) [Com
   [Algebra (MvPolynomial σ R) S] [Algebra R S] [IsScalarTower R (MvPolynomial σ R) S]
   [IsLocalization.Away (∏ i, X i : MvPolynomial σ R) S]
 
-/-- A permutation of the variables, extended to the Laurent polynomial ring `S`: the
-localization of `R[X_σ]` away from the product of all the variables. This is
-`TauCeti.localizationRenameEquiv` for the powers of `∏ i, X i`. -/
+/-- A permutation of the variables, extended to the Laurent polynomial ring {lean}`S`: the
+localization of $`R[X_{\sigma}]` away from the product of all the variables. This is
+{name}`TauCeti.localizationRenameEquiv` for the powers of $`\prod_i X_i`. -/
 abbrev laurentRenameEquiv (e : Equiv.Perm σ) : S ≃ₐ[R] S :=
   localizationRenameEquiv (Submonoid.powers (∏ i, X i : MvPolynomial σ R)) S
     (map_renameEquiv_powers_prod_X R) e
@@ -91,8 +98,8 @@ theorem laurentRenameEquiv_algebraMap_prod_X (e : Equiv.Perm σ) :
       algebraMap (MvPolynomial σ R) S (∏ i, X i) := by
   rw [localizationRenameEquiv_algebraMap, isSymmetric_prod_X σ R e]
 
-/-- On the Laurent ring `TauCeti.LaurentRing R σ`, the extended permutation is the reindexing
-`TauCeti.LaurentRing.renameEquiv` of the variables. -/
+/-- On the Laurent ring {lean}`TauCeti.LaurentRing R σ`, the extended permutation is the reindexing
+{name}`TauCeti.LaurentRing.renameEquiv` of the variables. -/
 theorem laurentRenameEquiv_laurentRing (e : Equiv.Perm σ) :
     laurentRenameEquiv R (LaurentRing R σ) e = LaurentRing.renameEquiv R e := by
   apply AlgEquiv.coe_toAlgHom_injective
@@ -103,8 +110,8 @@ theorem laurentRenameEquiv_laurentRing (e : Equiv.Perm σ) :
   simp
 
 variable (σ R S) in
-/-- The symmetric Laurent polynomials: the elements of the Laurent polynomial ring `S` fixed by
-every permutation of the variables. -/
+/-- The symmetric Laurent polynomials: the elements of the Laurent polynomial ring {lean}`S` fixed
+by every permutation of the variables. -/
 def symmetricLaurentSubalgebra : Subalgebra R S where
   carrier := {x | ∀ e : Equiv.Perm σ, laurentRenameEquiv R S e x = x}
   mul_mem' {x y} hx hy e := by rw [map_mul, hx e, hy e]
@@ -125,7 +132,7 @@ theorem algebraMap_mem_symmetricLaurentSubalgebra_iff {p : MvPolynomial σ R} :
   -- `IsSymmetric` is by definition invariance under every renaming by a permutation.
   rfl
 
-/-- **Symmetric Laurent polynomials have symmetric numerators.** A Laurent polynomial is
+/-- *Symmetric Laurent polynomials have symmetric numerators.* A Laurent polynomial is
 symmetric exactly when it is a symmetric polynomial divided by a power of the product of all
 the variables. -/
 theorem mem_symmetricLaurentSubalgebra_iff_exists {x : S} :
@@ -169,8 +176,8 @@ instance : IsScalarTower R (symmetricSubalgebra σ R) (symmetricLaurentSubalgebr
   IsScalarTower.of_algebraMap_eq fun r ↦ Subtype.ext <| by
     simp [IsScalarTower.algebraMap_apply R (MvPolynomial σ R) S]
 
-/-- **The symmetric Laurent polynomials are the localization of the symmetric polynomials away
-from the top elementary symmetric polynomial** `e_N = ∏ i, X i`. -/
+/-- *The symmetric Laurent polynomials are the localization of the symmetric polynomials away
+from the top elementary symmetric polynomial* $`e_N = \prod_i X_i`. -/
 instance isLocalization_symmetricLaurentSubalgebra :
     IsLocalization.Away (symmetricEsymm σ R (Fintype.card σ))
       (symmetricLaurentSubalgebra σ R S) := by
@@ -203,18 +210,18 @@ variable {σ : Type*} [Fintype σ] {R : Type*} [CommRing R] (S : Type*) [CommSem
   [Algebra (MvPolynomial σ R) S] [Algebra R S] [IsScalarTower R (MvPolynomial σ R) S]
   [IsLocalization.Away (∏ i, X i : MvPolynomial σ R) S] {n : ℕ}
 
-/-- **Symmetric Laurent polynomials in `N = n + 1` variables are `R[e_1, …, e_n, e_N^{±1}]`.**
-The localization of the polynomial ring `R[X_0, …, X_n]` away from its last variable is
-isomorphic to the symmetric Laurent polynomials, the variable `X_i` going to the elementary
-symmetric polynomial `e_{i+1}`. -/
+/-- *Symmetric Laurent polynomials in $`N = n + 1` variables are
+$`R[e_1, \ldots, e_n, e_N^{\pm1}]`.* The localization of the polynomial ring $`R[X_0, \ldots, X_n]`
+away from its last variable is isomorphic to the symmetric Laurent polynomials, the variable $`X_i`
+going to the elementary symmetric polynomial $`e_{i+1}`. -/
 def symmetricLaurentEquiv (hn : Fintype.card σ = n + 1) :
     Localization.Away (X (Fin.last n) : MvPolynomial (Fin (n + 1)) R) ≃ₐ[R]
       symmetricLaurentSubalgebra σ R S :=
   IsLocalization.algEquivOfAlgEquiv _ _ (esymmAlgEquiv σ R hn)
     (map_esymmAlgEquiv_powers_X_last hn)
 
-/-- The isomorphism `R[e_1, …, e_n, e_N^{±1}] ≃ R[X_σ^{±1}]^{S_N}` evaluates polynomials at the
-elementary symmetric polynomials `e_1, …, e_N`. -/
+/-- The isomorphism $`R[e_1, \ldots, e_n, e_N^{\pm1}] \simeq R[X_{\sigma}^{\pm1}]^{S_N}` evaluates
+polynomials at the elementary symmetric polynomials $`e_1, \ldots, e_N`. -/
 @[simp]
 theorem coe_symmetricLaurentEquiv_algebraMap (hn : Fintype.card σ = n + 1)
     (p : MvPolynomial (Fin (n + 1)) R) :
@@ -224,8 +231,8 @@ theorem coe_symmetricLaurentEquiv_algebraMap (hn : Fintype.card σ = n + 1)
   rw [symmetricLaurentEquiv, IsLocalization.algEquivOfAlgEquiv_eq,
     coe_algebraMap_symmetricLaurentSubalgebra, esymmAlgEquiv_apply, esymmAlgHom_apply]
 
-/-- The isomorphism `R[e_1, …, e_n, e_N^{±1}] ≃ R[X_σ^{±1}]^{S_N}` sends the variable `X_i` to the
-elementary symmetric polynomial `e_{i+1}`. -/
+/-- The isomorphism $`R[e_1, \ldots, e_n, e_N^{\pm1}] \simeq R[X_{\sigma}^{\pm1}]^{S_N}` sends the
+variable $`X_i` to the elementary symmetric polynomial $`e_{i+1}`. -/
 theorem coe_symmetricLaurentEquiv_algebraMap_X (hn : Fintype.card σ = n + 1) (i : Fin (n + 1)) :
     (symmetricLaurentEquiv S hn (algebraMap (MvPolynomial (Fin (n + 1)) R)
         (Localization.Away (X (Fin.last n) : MvPolynomial (Fin (n + 1)) R)) (X i)) : S) =

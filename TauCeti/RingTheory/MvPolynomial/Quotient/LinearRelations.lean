@@ -8,24 +8,28 @@ module
 public import Mathlib.Algebra.MvPolynomial.Equiv
 public import TauCeti.RingTheory.AdjoinRoot.Basic
 import TauCeti.RingTheory.AdjoinRoot.RegularSequence
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
-# Quotients by relations of the form `a Xᵢ - gᵢ`
+# Quotients by relations of the form $`a X_i - g_i`
 
 Adjoining the root of the first relation to the coefficients eliminates one variable.
-The same relations also let a power of `a` clear all variables from a polynomial class.
+The same relations also let a power of $`a` clear all variables from a polynomial class.
 The denominator-clearing argument generalizes
-`AdjoinRoot.exists_of_pow_mul_eq_of_C_mul_X_sub_C` from `RingTheory.AdjoinRoot.Basic`.
+{name}`AdjoinRoot.exists_of_pow_mul_eq_of_C_mul_X_sub_C`
+from {module}`TauCeti.RingTheory.AdjoinRoot.Basic`.
 
 ## Main results
 
-* `MvPolynomial.quotLinearRelationsSuccEquiv`: eliminates the first relation `a X₀ - g₀` by
-  adjoining its root to the coefficient ring.
-* `MvPolynomial.exists_pow_mul_eq_algebraMap_quot_linearRelations`: multiplying any class in
-  `R[X₀, …, X_{m-1}] ⧸ (a Xᵢ - gᵢ)` by a sufficient power of `a` gives a constant.
-* `RingTheory.Sequence.IsWeaklyRegular.isSMulRegular_mvPolynomial_quot_C_mul_X_sub_C`: if
-  `a, g₀, …, g_{m-1}` is a weakly regular sequence on `R`, then `a` is a nonzerodivisor on
-  `R[X₀, …, X_{m-1}] ⧸ (a Xᵢ - gᵢ)`.
+* {forward}`MvPolynomial.quotLinearRelationsSuccEquiv`: eliminates the first relation $`a X_0 - g_0`
+  by adjoining its root to the coefficient ring.
+* {forward}`MvPolynomial.exists_pow_mul_eq_algebraMap_quot_linearRelations`: multiplying any class
+  in $`R[X_0, \ldots, X_{m-1}] / (a X_i - g_i)` by a sufficient power of $`a` gives a constant.
+* {forward}`RingTheory.Sequence.IsWeaklyRegular.isSMulRegular_mvPolynomial_quot_C_mul_X_sub_C`: if
+  $`a, g_0, \ldots, g_{m-1}` is a weakly regular sequence on $`R`, then $`a` is a nonzerodivisor on
+  $`R[X_0, \ldots, X_{m-1}] / (a X_i - g_i)`.
 -/
 
 public section
@@ -106,7 +110,7 @@ private theorem map_succQuotMap_span (a : R) {m : ℕ} (g : Fin (m + 1) → R) :
   · rintro _ ⟨j, rfl⟩
     exact subset_span ⟨j.succ, succQuotMap_apply_C_mul_X_sub_C_succ a (g 0) (g j.succ) j⟩
 
-/-- Eliminate the first variable relation `a X₀ - g₀` by adjoining its root to the coefficients,
+/-- Eliminate the first variable relation $`a X_0 - g_0` by adjoining its root to the coefficients,
 leaving the other relations in the remaining variables. -/
 noncomputable def quotLinearRelationsSuccEquiv (a : R) {m : ℕ} (g : Fin (m + 1) → R) :
     let R₁ := AdjoinRoot (Polynomial.C a * Polynomial.X - Polynomial.C (g 0))
@@ -150,7 +154,8 @@ theorem quotLinearRelationsSuccEquiv_mk_X_zero (a : R) {m : ℕ} (g : Fin (m + 1
   rw [quotLinearRelationsSuccEquiv_mk]
   simp [succQuotMap, mapAlgHom_apply, AdjoinRoot.mkₐ_toRingHom, AdjoinRoot.mk_X]
 
-/-- After eliminating the first variable relation, variable `i.succ` becomes variable `i`. -/
+/-- After eliminating the first variable relation, variable {lean}`i.succ` becomes variable
+{lean}`i`. -/
 @[simp]
 theorem quotLinearRelationsSuccEquiv_mk_X_succ (a : R) {m : ℕ} (g : Fin (m + 1) → R) (i : Fin m) :
     quotLinearRelationsSuccEquiv a g (Ideal.Quotient.mk _ (X i.succ)) =
@@ -158,8 +163,8 @@ theorem quotLinearRelationsSuccEquiv_mk_X_succ (a : R) {m : ℕ} (g : Fin (m + 1
   rw [quotLinearRelationsSuccEquiv_mk]
   simp [succQuotMap, mapAlgHom_apply]
 
-/-- In a polynomial quotient with relations `a Xᵢ = gᵢ`, multiplying any element by a
-sufficient power of `a` gives a constant. -/
+/-- In a polynomial quotient with relations $`a X_i = g_i`, multiplying any element by a
+sufficient power of {lean}`a` gives a constant. -/
 theorem exists_pow_mul_eq_algebraMap_quot_linearRelations (a : R) {m : ℕ} (g : Fin m → R)
     (x : MvPolynomial (Fin m) R ⧸
       span (Set.range fun i : Fin m ↦ C a * X i - C (g i))) :
@@ -206,9 +211,9 @@ namespace RingTheory.Sequence.IsWeaklyRegular
 
 open MvPolynomial RingTheory.Sequence
 
-/-- **`a` is regular on `R[X₀, …, X_{m-1}] ⧸ (a Xᵢ - gᵢ)`.** If `a, g₀, …, g_{m-1}` is a weakly
-regular sequence on `R`, then multiplication by `a` is injective on the quotient
-`R[X₀, …, X_{m-1}] ⧸ (a Xᵢ - gᵢ)`. -/
+/-- *{lean}`a` is regular on $`R[X_0, \ldots, X_{m-1}] / (a X_i - g_i)`.* If
+$`a, g_0, \ldots, g_{m-1}` is a weakly regular sequence on {lean}`R`, then multiplication by
+{lean}`a` is injective on the quotient $`R[X_0, \ldots, X_{m-1}] / (a X_i - g_i)`. -/
 theorem isSMulRegular_mvPolynomial_quot_C_mul_X_sub_C
     {m : ℕ} {R : Type*} [CommRing R] {a : R} {g : Fin m → R}
     (h : IsWeaklyRegular R (a :: List.ofFn g)) :

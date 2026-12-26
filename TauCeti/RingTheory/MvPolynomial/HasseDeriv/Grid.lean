@@ -17,46 +17,54 @@ import Mathlib.Data.Int.Interval
 import Mathlib.Data.Rat.Floor
 import Mathlib.RingTheory.MvPolynomial.Basic
 import TauCeti.Algebra.MvPolynomial.Equiv
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Nonvanishing of multivariate Hasse jets on rectangular grids
 
-Singling out the first variable `X₀` of `MvPolynomial (Fin (n + 1)) R` via
-`MvPolynomial.finSuccEquiv` turns the Hasse derivative `∂^(k e₀)` into the univariate Hasse
-derivative `Polynomial.hasseDeriv k`, and evaluating at `C a` commutes with Hasse differentiation
-`∂^d` in the remaining `n` variables to produce
-`(finSuccEquiv R n (hasseDeriv (Finsupp.cons k d) P)).eval (C a)` without increasing the partial
-degrees in `X₁, …, Xₙ`.
+Singling out the first variable $`X_0` of {name}`MvPolynomial` in the variables {name}`Fin`
+$`(n + 1)` over $`R` via {name}`MvPolynomial.finSuccEquiv` turns the Hasse derivative
+$`\partial^{k e_0}` into the univariate Hasse derivative {name}`Polynomial.hasseDeriv` of order
+$`k`, and evaluating at $`C(a)` commutes with Hasse differentiation $`\partial^d` in the remaining
+$`n` variables to produce the evaluation at $`C(a)` of
+$`\operatorname{finSuccEquiv}(\partial^{\operatorname{cons}(k, d)} P)` without increasing the
+partial degrees in $`X_1, \ldots, X_n`.
 
-Iterating this single-variable reduction across `Fin n` and lifting along
-`MvPolynomial.exists_fin_rename` shows that over any integral domain, a nonzero polynomial
-`P : MvPolynomial σ R` whose partial degrees satisfy `P.degreeOf j < #(S j) * (k j + 1)` has a
-nonzero Hasse jet of multi-order `d ≤ k` at a point of the product grid `∏ⱼ S j`
-(`MvPolynomial.exists_eval_hasseDeriv_ne_zero_of_degreeOf_lt`). In characteristic zero,
-specializing `S j` to the integer interval `[-⌊B j⌋₊, ⌊B j⌋₊]` gives Evertse's rectangular
-integer-grid jet nonvanishing lemma (`MvPolynomial.exists_int_eval_hasseDeriv_ne_zero`).
+Iterating this single-variable reduction across {forward_lean}`Fin n` and lifting along
+{name}`MvPolynomial.exists_fin_rename` shows that over any integral domain, a nonzero polynomial
+$`P` in {name}`MvPolynomial` $`\sigma` $`R` whose partial degrees satisfy
+$`\operatorname{degreeOf}(j, P) < \#(S(j)) \cdot (k(j) + 1)` has a nonzero Hasse jet of multi-order
+$`d \le k` at a point of the product grid $`\prod_j S(j)`
+({forward}`MvPolynomial.exists_eval_hasseDeriv_ne_zero_of_degreeOf_lt`). In characteristic zero,
+specializing $`S(j)` to the integer interval $`[-\lfloor B j\rfloor_+, \lfloor B j\rfloor_+]` gives
+Evertse's rectangular integer-grid jet nonvanishing lemma
+({forward}`MvPolynomial.exists_int_eval_hasseDeriv_ne_zero`).
 
 ## Main results
 
-* `MvPolynomial.coeff_finSuccEquiv_hasseDeriv_cons`,
-  `MvPolynomial.finSuccEquiv_hasseDeriv_single_zero`: singling out `X₀` intertwines `hasseDeriv`
-  with `Polynomial.hasseDeriv` in `X₀` and coefficientwise `hasseDeriv` in the remaining variables.
-* `MvPolynomial.hasseDeriv_eval_C_finSuccEquiv_hasseDeriv_single_zero`,
-  `MvPolynomial.eval_cons_hasseDeriv_cons`: evaluating `X₀` at `a` after `∂^(k e₀)` commutes with
-  `hasseDeriv d` in the remaining variables.
-* `MvPolynomial.degreeOf_eval_C_finSuccEquiv_hasseDeriv_single_zero_le`: applying `∂^(k e₀)` and
-  evaluating `X₀` at `a` bounds the residual degree in `Xⱼ` by `P.degreeOf j.succ`.
-* `MvPolynomial.exists_eval_C_finSuccEquiv_hasseDeriv_single_zero_ne_zero`,
-  `MvPolynomial.exists_int_eval_C_finSuccEquiv_hasseDeriv_single_zero_ne_zero`: the single-variable
-  finite-grid and integer-grid reduction steps in `X₀`.
-* `MvPolynomial.exists_eval_hasseDeriv_ne_zero_of_degreeOf_lt`: finite-grid Hasse jet nonvanishing
-  over an integral domain, for an arbitrary variable index type `σ`.
-* `MvPolynomial.exists_int_eval_hasseDeriv_ne_zero`: rectangular integer-grid Hasse jet nonvanishing
-  over a domain of characteristic zero (Evertse, Lemma 25).
+* {forward}`MvPolynomial.coeff_finSuccEquiv_hasseDeriv_cons`,
+  {forward}`MvPolynomial.finSuccEquiv_hasseDeriv_single_zero`: singling out $`X_0` intertwines
+  {name}`MvPolynomial.hasseDeriv` with {name}`Polynomial.hasseDeriv` in $`X_0` and coefficientwise
+  {name}`MvPolynomial.hasseDeriv` in the remaining variables.
+* {forward}`MvPolynomial.hasseDeriv_eval_C_finSuccEquiv_hasseDeriv_single_zero`,
+  {forward}`MvPolynomial.eval_cons_hasseDeriv_cons`: evaluating $`X_0` at $`a` after
+  $`\partial^{k e_0}` commutes with $`\operatorname{hasseDeriv}(d)` in the remaining variables.
+* {forward}`MvPolynomial.degreeOf_eval_C_finSuccEquiv_hasseDeriv_single_zero_le`: applying
+  $`\partial^{k e_0}` and evaluating $`X_0` at $`a` bounds the residual degree in $`X_j` by
+  {name}`MvPolynomial.degreeOf` of $`P` at {name}`Fin.succ` $`j`.
+* {forward}`MvPolynomial.exists_eval_C_finSuccEquiv_hasseDeriv_single_zero_ne_zero`,
+  {forward}`MvPolynomial.exists_int_eval_C_finSuccEquiv_hasseDeriv_single_zero_ne_zero`: the
+  single-variable finite-grid and integer-grid reduction steps in $`X_0`.
+* {forward}`MvPolynomial.exists_eval_hasseDeriv_ne_zero_of_degreeOf_lt`: finite-grid Hasse jet
+  nonvanishing over an integral domain, for an arbitrary variable index type $`\sigma`.
+* {forward}`MvPolynomial.exists_int_eval_hasseDeriv_ne_zero`: rectangular integer-grid Hasse jet
+  nonvanishing over a domain of characteristic zero (Evertse, Lemma 25).
 
 ## References
 
-* J.-H. Evertse, *An improvement of the quantitative subspace theorem*, Compositio Math. 101
+* J.-H. Evertse, _An improvement of the quantitative subspace theorem_, Compositio Math. 101
   (1996), §7, Lemma 25.
 -/
 
@@ -70,8 +78,10 @@ section FinSucc
 
 variable {R : Type*} [CommSemiring R] {n : ℕ}
 
-/-- Singling out `X₀` turns `hasseDeriv (Finsupp.cons k d)` into `Polynomial.hasseDeriv k` in `X₀`
-followed by `hasseDeriv d` on each coefficient in the remaining variables. -/
+/-- Singling out $`X_0` turns {lean}`hasseDeriv (R := R) (Finsupp.cons k d)` into
+{name}`Polynomial.hasseDeriv` of order $`k` in $`X_0` followed by $`\operatorname{hasseDeriv}(d)`
+on each coefficient in the remaining variables.
+-/
 theorem coeff_finSuccEquiv_hasseDeriv_cons (k : ℕ) (d : Fin n →₀ ℕ)
     (P : MvPolynomial (Fin (n + 1)) R) (i : ℕ) :
     (finSuccEquiv R n (hasseDeriv (Finsupp.cons k d) P)).coeff i =
@@ -88,8 +98,8 @@ theorem coeff_finSuccEquiv_hasseDeriv_cons (k : ℕ) (d : Fin n →₀ ℕ)
     simp
   rw [hadd, hprod, Nat.cast_mul, mul_assoc]
 
-/-- Singling out `X₀` turns the pure Hasse derivative `∂^(k e₀)` into the univariate Hasse
-derivative `Polynomial.hasseDeriv k`. -/
+/-- Singling out $`X_0` turns the pure Hasse derivative $`\partial^{k e_0}` into the univariate
+Hasse derivative {name}`Polynomial.hasseDeriv` of order $`k`. -/
 @[simp]
 theorem finSuccEquiv_hasseDeriv_single_zero (k : ℕ) (P : MvPolynomial (Fin (n + 1)) R) :
     finSuccEquiv R n (hasseDeriv (Finsupp.single 0 k) P) =
@@ -98,8 +108,9 @@ theorem finSuccEquiv_hasseDeriv_single_zero (k : ℕ) (P : MvPolynomial (Fin (n 
   have h := congrArg (fun g ↦ g.coeff m) (coeff_finSuccEquiv_hasseDeriv_cons k 0 P i)
   simpa [Finsupp.cons_zero_eq_single_zero] using h
 
-/-- Evaluating `X₀ = a` after taking `∂^(k e₀)` and then differentiating by `∂^d` in the remaining
-variables agrees with differentiating by `Finsupp.cons k d` and then evaluating `X₀ = a`. -/
+/-- Evaluating $`X_0 = a` after taking $`\partial^{k e_0}` and then differentiating by $`\partial^d`
+in the remaining variables agrees with differentiating by {lean}`Finsupp.cons k d` and then
+evaluating $`X_0 = a`. -/
 theorem hasseDeriv_eval_C_finSuccEquiv_hasseDeriv_single_zero (a : R) (k : ℕ)
     (d : Fin n →₀ ℕ) (P : MvPolynomial (Fin (n + 1)) R) :
     hasseDeriv d ((finSuccEquiv R n (hasseDeriv (Finsupp.single 0 k) P)).eval (C a)) =
@@ -115,8 +126,9 @@ theorem hasseDeriv_eval_C_finSuccEquiv_hasseDeriv_single_zero (a : R) (k : ℕ)
   rw [hcoeff, ← map_pow, mul_comm (Q₁.coeff i), ← smul_eq_C_mul, LinearMap.map_smul,
     smul_eq_C_mul, mul_comm]
 
-/-- The jet `∂^(Finsupp.cons k d) P` at `Fin.cons a x` equals the jet `∂^d` at `x` of the residual
-polynomial obtained by applying `∂^(k e₀)` and setting `X₀ = a`. -/
+/-- The jet {lean}`hasseDeriv (Finsupp.cons k d) P` at {forward_lean}`Fin.cons a x` equals the
+jet $`\partial^d` at {lean}`x` of the residual polynomial obtained by applying
+$`\partial^{k e_0}` and setting $`X_0 = a`. -/
 theorem eval_cons_hasseDeriv_cons (a : R) (x : Fin n → R) (k : ℕ) (d : Fin n →₀ ℕ)
     (P : MvPolynomial (Fin (n + 1)) R) :
     eval (Fin.cons a x) (hasseDeriv (Finsupp.cons k d) P) =
@@ -127,8 +139,8 @@ theorem eval_cons_hasseDeriv_cons (a : R) (x : Fin n → R) (k : ℕ) (d : Fin n
   funext i
   cases i using Fin.cases <;> simp
 
-/-- Applying `∂^(k e₀)` and specializing `X₀ = a` bounds the residual degree in `Xⱼ` by
-`P.degreeOf j.succ`. -/
+/-- Applying $`\partial^{k e_0}` and specializing $`X_0 = a` bounds the residual degree in $`X_j` by
+{lean}`P.degreeOf j.succ`. -/
 theorem degreeOf_eval_C_finSuccEquiv_hasseDeriv_single_zero_le (a : R) (k : ℕ)
     (P : MvPolynomial (Fin (n + 1)) R) (j : Fin n) :
     ((finSuccEquiv R n (hasseDeriv (Finsupp.single 0 k) P)).eval (C a)).degreeOf j ≤
@@ -142,9 +154,10 @@ section FiniteGrid
 
 variable {R : Type*} [CommRing R] [IsDomain R]
 
-/-- **Single-variable finite-grid reduction step.** Over an integral domain, if `P ≠ 0` has degree
-in `X₀` strictly less than `#S * (k + 1)`, some Hasse derivative `∂^(i e₀) P` with `i ≤ k` remains
-nonzero as a polynomial in the remaining variables after setting `X₀ = a` for some `a ∈ S`. -/
+/-- *Single-variable finite-grid reduction step.* Over an integral domain, if $`P \ne 0` has degree
+in $`X_0` strictly less than {lean}`#S * (k + 1)`, some Hasse derivative $`\partial^{i e_0} P` with
+$`i \le k` remains nonzero as a polynomial in the remaining variables after setting $`X_0 = a` for
+some $`a \in S`. -/
 theorem exists_eval_C_finSuccEquiv_hasseDeriv_single_zero_ne_zero {n : ℕ}
     {P : MvPolynomial (Fin (n + 1)) R} (hP : P ≠ 0) {S : Finset R} {k : ℕ}
     (hdeg : P.degreeOf 0 < #S * (k + 1)) :
@@ -189,10 +202,10 @@ private theorem exists_eval_hasseDeriv_ne_zero_of_degreeOf_lt_fin :
       | succ j => exact hd j
     · rwa [eval_cons_hasseDeriv_cons]
 
-/-- **Multivariate Hasse-jet nonvanishing on a finite product grid.** Over an integral domain, if
-`P ≠ 0` satisfies `P.degreeOf j < #(S j) * (k j + 1)` in every variable `j`, then some Hasse
-derivative `∂^d P` with `d ≤ k` does not vanish at some point `a ∈ ∏ⱼ S j`. No finiteness
-assumption on the variable index type `σ` is needed. -/
+/-- *Multivariate Hasse-jet nonvanishing on a finite product grid.* Over an integral domain, if
+$`P \ne 0` satisfies $`\operatorname{degreeOf}(j, P) < \#(S(j)) \cdot (k(j) + 1)` in every variable
+$`j`, then some Hasse derivative $`\partial^d P` with $`d \le k` does not vanish at some point
+$`a \in \prod_j S(j)`. No finiteness assumption on the variable index type {lean}`σ` is needed. -/
 theorem exists_eval_hasseDeriv_ne_zero_of_degreeOf_lt {σ : Type*} {P : MvPolynomial σ R}
     (hP : P ≠ 0) {S : σ → Finset R} {k : σ → ℕ}
     (hdeg : ∀ j, P.degreeOf j < #(S j) * (k j + 1)) :
@@ -232,10 +245,10 @@ section IntGrid
 variable {R K : Type*} [CommRing R] [IsDomain R] [CharZero R]
   [DivisionSemiring K] [LinearOrder K] [IsStrictOrderedRing K] [FloorSemiring K]
 
-/-- **Single-variable integer-grid reduction step** (Evertse, Lemma 25, inductive step). Over a
-domain of characteristic zero, if `P ≠ 0`, `P.degreeOf 0 ≤ s`, and `0 < B`, there exist `z : ℤ`
-with `z.natAbs ≤ B` and `k : ℕ` with `k ≤ s / B` such that specializing `X₀ = z` in `∂^(k e₀) P`
-leaves a nonzero polynomial in the remaining variables. -/
+/-- *Single-variable integer-grid reduction step* (Evertse, Lemma 25, inductive step). Over a domain
+of characteristic zero, if $`P \ne 0`, {lean}`P.degreeOf 0 ≤ s`, and $`0 < B`, there exist
+$`z : \mathbb{Z}` with $`|z| \le B` and $`k : \mathbb{N}` with $`k \le s / B` such that specializing
+$`X_0 = z` in $`\partial^{k e_0} P` leaves a nonzero polynomial in the remaining variables. -/
 theorem exists_int_eval_C_finSuccEquiv_hasseDeriv_single_zero_ne_zero {n : ℕ}
     {P : MvPolynomial (Fin (n + 1)) R} (hP : P ≠ 0) {s : ℕ} (hs : P.degreeOf 0 ≤ s)
     {B : K} (hB : 0 < B) :
@@ -247,11 +260,12 @@ theorem exists_int_eval_C_finSuccEquiv_hasseDeriv_single_zero_ne_zero {n : ℕ}
   refine ⟨z, k, hz, hk, ?_⟩
   simpa [finSuccEquiv_hasseDeriv_single_zero] using hne
 
-/-- **Multivariate Hasse-jet nonvanishing on a rectangular integer grid** (Evertse, Lemma 25).
-Over a domain of characteristic zero, let `P : MvPolynomial σ R` be nonzero with partial degrees
-`P.degreeOf j ≤ s j`, and let `B j > 0` for every variable `j`. Then there exist `z : σ → ℤ` and
-`d : σ →₀ ℕ` with `(z j).natAbs ≤ B j`, `d j ≤ s j / B j`, and `eval z (hasseDeriv d P) ≠ 0`.
-This includes nonzero constants and empty variable index types. -/
+/-- *Multivariate Hasse-jet nonvanishing on a rectangular integer grid* (Evertse, Lemma 25). Over a
+domain of characteristic zero, let {lean}`P : MvPolynomial σ R` be nonzero with partial degrees
+{lean}`∀ j, P.degreeOf j ≤ s j`, and let {lean}`∀ j, B j > 0` for every variable $`j`. Then there
+exist $`z : \sigma \to \mathbb{Z}` and $`d` of type {lean}`σ →₀ ℕ` with $`|z(j)| \le B(j)`,
+$`d j \le s j / B j`, and {forward_lean}`eval z (hasseDeriv d P) ≠ 0`. This includes nonzero
+constants and empty variable index types. -/
 theorem exists_int_eval_hasseDeriv_ne_zero {σ : Type*} {P : MvPolynomial σ R} (hP : P ≠ 0)
     {s : σ → ℕ} (hs : ∀ j, P.degreeOf j ≤ s j) {B : σ → K} (hB : ∀ j, 0 < B j) :
     ∃ (z : σ → ℤ) (d : σ →₀ ℕ),

@@ -7,41 +7,49 @@ module
 
 public import Mathlib.Analysis.RCLike.Basic
 public import TauCeti.RingTheory.MvPolynomial.JetPairing.Basic
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # The real part of the Fischer pairing
 
-Over `K = ℝ` or `ℂ` (`RCLike K`), the **Fischer pairing** of two polynomials is
-`⟨P, Q⟩ = (conj P)(∂) Q (0) = ∑ d, d! conj (P_d) Q_d`, the jet pairing of `conj P` with `Q`. Its
-real part `MvPolynomial.fischerRe P Q` is a symmetric, positive definite real bilinear form on
-polynomials for which multiplication by `X i` is adjoint to `∂ / ∂ X i` on both sides. This is
-what the unitarity arguments on the Fock module need: a sum of values `fischerRe Q Q` vanishes
-only if every `Q` does.
+Over $`K = \mathbb{R}` or $`\mathbb{C}` ({forward_lean}`RCLike K`), the *Fischer pairing* of two
+polynomials is
+$`\langle P, Q\rangle = (\operatorname{conj} P)(\partial) Q (0) = \sum_d d!\, \operatorname{conj}(P_d) Q_d`,
+the jet pairing of $`\operatorname{conj}(P)` with $`Q`. Its real part
+{forward}`MvPolynomial.fischerRe` of $`P` and $`Q` is a symmetric, positive definite real bilinear
+form on polynomials for which multiplication by $`X i` is adjoint to $`\partial / \partial X i` on
+both sides. This is what the unitarity arguments on the Fock module need: a sum of values
+{forward}`MvPolynomial.fischerRe` of $`Q` with itself vanishes only if every $`Q` does.
 
 ## Main definitions
 
-* `MvPolynomial.fischerRe P Q`: the real part of the Fischer pairing.
+* {forward}`MvPolynomial.fischerRe` of $`P` and $`Q`: the real part of the Fischer pairing.
 
 ## Main results
 
-* `MvPolynomial.fischerRe_eq_sum`, `MvPolynomial.fischerRe_comm`: the coefficient formula and
-  symmetry.
-* `MvPolynomial.fischerRe_X_mul_left`, `MvPolynomial.fischerRe_X_mul_right`: `X i` is adjoint to
-  `∂ / ∂ X i`.
-* `MvPolynomial.fischerRe_self_nonneg`, `MvPolynomial.fischerRe_self_eq_zero`: positivity.
-* `MvPolynomial.pderiv_eq_zero_of_fischerRe_sum_X_mul_pderiv`: a polynomial `P` with
-  `⟨E P, E P + k P⟩ = 0`, for an Euler operator `E` and `k ≥ 0`, does not depend on the variables
-  of `E`.
+* {forward}`MvPolynomial.fischerRe_eq_sum`, {forward}`MvPolynomial.fischerRe_comm`: the coefficient
+  formula and symmetry.
+* {forward}`MvPolynomial.fischerRe_X_mul_left`, {forward}`MvPolynomial.fischerRe_X_mul_right`:
+  $`X i` is adjoint to $`\partial / \partial X i`.
+* {forward}`MvPolynomial.fischerRe_self_nonneg`, {forward}`MvPolynomial.fischerRe_self_eq_zero`:
+  positivity.
+* {forward}`MvPolynomial.pderiv_eq_zero_of_fischerRe_sum_X_mul_pderiv`: a polynomial $`P` with
+  $`\langle E P, E P + k P\rangle = 0`, for an Euler operator $`E` and $`k \ge 0`, does not depend
+  on the variables of $`E`.
 
 ## References
 
-* E. Fischer, *Über die Differentiationsprozesse der Algebra*, J. Reine Angew. Math. 148 (1918),
+* E. Fischer, _Über die Differentiationsprozesse der Algebra_, J. Reine Angew. Math. 148 (1918),
   1--78.
 * The Fischer inner product of leanprover-community/riemann-hypothesis at bc0e48a9c6 (Apache 2.0,
-  descended from https://github.com/lsernau/grh-lean, Copyright 2026 Anthropic, PBC),
-  `New.fockPairing` and `inner_X_mul` in `src/Lib/DiscreteSeries/Theta/FockDualPair.lean` and
-  `src/Lib/Weil/Fock/Basic.lean`; here only its real part is used, so no inner product space
-  structure on polynomials is needed.
+  descended from https://github.com/lsernau/grh-lean, Copyright 2026 Anthropic, PBC), the source's
+  Fock pairing and its lemma that multiplication by a variable is adjoint to differentiation in
+  [src/Lib/DiscreteSeries/Theta/FockDualPair.lean](https://github.com/leanprover-community/riemann-hypothesis/blob/bc0e48a9c6/src/Lib/DiscreteSeries/Theta/FockDualPair.lean)
+  and
+  [src/Lib/Weil/Fock/Basic.lean](https://github.com/leanprover-community/riemann-hypothesis/blob/bc0e48a9c6/src/Lib/Weil/Fock/Basic.lean);
+  here only its real part is used, so no inner product space structure on polynomials is needed.
 -/
 
 public section
@@ -52,8 +60,9 @@ open Finset
 
 variable {σ K : Type*} [RCLike K]
 
-/-- The real part of the **Fischer pairing** `(conj P)(∂) Q (0)` of two polynomials: the real part
-of the jet pairing of `P` with conjugated coefficients against `Q`, as a real bilinear form. -/
+/-- The real part of the *Fischer pairing* $`(\operatorname{conj} P)(\partial) Q (0)` of two
+polynomials: the real part of the jet pairing of $`P` with conjugated coefficients against $`Q`, as
+a real bilinear form. -/
 noncomputable def fischerRe : LinearMap.BilinForm ℝ (MvPolynomial σ K) :=
   LinearMap.mk₂ ℝ (fun P Q ↦ RCLike.re (jetPairing (map (starRingEnd K) P) (Q : MvPowerSeries σ K)))
     (fun _ _ _ ↦ by simp) (fun r P Q ↦ by
@@ -64,13 +73,15 @@ noncomputable def fischerRe : LinearMap.BilinForm ℝ (MvPolynomial σ K) :=
       rw [RCLike.real_smul_eq_coe_smul (K := K), MvPolynomial.coe_smul, map_smul, smul_eq_mul,
         RCLike.re_ofReal_mul, smul_eq_mul])
 
-/-- `fischerRe` unfolded: the real part of the jet pairing of `conj P` against `Q`. -/
+/-- {name}`fischerRe` unfolded: the real part of the jet pairing of $`\operatorname{conj}(P)`
+against {lean}`Q`. -/
 theorem fischerRe_apply (P Q : MvPolynomial σ K) :
     fischerRe P Q = RCLike.re (jetPairing (map (starRingEnd K) P) (Q : MvPowerSeries σ K)) := by
   rw [fischerRe, LinearMap.mk₂_apply]
 
-/-- The Fischer pairing in coefficients: `∑ d ∈ s, d! re (conj P_d Q_d)` over any finite set `s`
-of exponents containing the support of `P`. -/
+/-- The Fischer pairing in coefficients:
+$`\sum_{d \in s} d!\, \operatorname{re}(\operatorname{conj}(P_d) Q_d)` over any finite set {lean}`s`
+of exponents containing the support of {lean}`P`. -/
 theorem fischerRe_eq_sum (P Q : MvPolynomial σ K) {s : Finset (σ →₀ ℕ)} (hs : P.support ⊆ s) :
     fischerRe P Q = ∑ d ∈ s, ((d.prod fun _ n ↦ n.factorial : ℕ) : ℝ) *
       RCLike.re (starRingEnd K (P.coeff d) * Q.coeff d) := by
@@ -91,7 +102,7 @@ theorem fischerRe_comm (P Q : MvPolynomial σ K) : fischerRe P Q = fischerRe Q P
   rw [← RCLike.conj_re (starRingEnd K (P.coeff d) * Q.coeff d), map_mul, RCLike.conj_conj,
     mul_comm (P.coeff d)]
 
-/-- The Fischer pairing of a polynomial with itself is `∑ d, d! ‖P_d‖²`. -/
+/-- The Fischer pairing of a polynomial with itself is $`\sum_d d!\, \|P_d\|^2`. -/
 theorem fischerRe_self (P : MvPolynomial σ K) :
     fischerRe P P =
       ∑ d ∈ P.support, ((d.prod fun _ n ↦ n.factorial : ℕ) : ℝ) * ‖P.coeff d‖ ^ 2 := by
@@ -116,27 +127,28 @@ theorem fischerRe_self_eq_zero {P : MvPolynomial σ K} : fischerRe P P = 0 ↔ P
       (pow_pos (norm_pos_iff.2 hd) 2)
   exact h_pos.ne' (h d (mem_support_iff.2 hd))
 
-/-- **Multiplication by a variable is adjoint to differentiation**, on the left:
-`⟨X i P, Q⟩ = ⟨P, ∂ Q / ∂ X i⟩`. -/
+/-- *Multiplication by a variable is adjoint to differentiation*, on the left:
+$`\langle X i P, Q\rangle = \langle P, \partial Q / \partial X i\rangle`. -/
 theorem fischerRe_X_mul_left (i : σ) (P Q : MvPolynomial σ K) :
     fischerRe (X i * P) Q = fischerRe P (pderiv i Q) := by
   rw [fischerRe_apply, map_mul, map_X, mul_comm, jetPairing_mul_X, MvPowerSeries.pderiv_coe,
     fischerRe_apply]
 
-/-- **Multiplication by a variable is adjoint to differentiation**, on the right:
-`⟨P, X i Q⟩ = ⟨∂ P / ∂ X i, Q⟩`. -/
+/-- *Multiplication by a variable is adjoint to differentiation*, on the right:
+$`\langle P, X i Q\rangle = \langle\partial P / \partial X i, Q\rangle`. -/
 theorem fischerRe_X_mul_right (i : σ) (P Q : MvPolynomial σ K) :
     fischerRe P (X i * Q) = fischerRe (pderiv i P) Q := by
   rw [fischerRe_comm, fischerRe_X_mul_left, fischerRe_comm]
 
-/-- The Fischer pairing of `∑ i ∈ T, X i ∂ P / ∂ X i` with `P` is
-`∑ i ∈ T, ⟨∂ P / ∂ X i, ∂ P / ∂ X i⟩`. -/
+/-- The Fischer pairing of $`\sum_{i \in T} X_i \, \partial P / \partial X_i` with {lean}`P` is
+$`\sum_{i \in T} \langle \partial P / \partial X_i, \partial P / \partial X_i\rangle`. -/
 theorem fischerRe_sum_X_mul_pderiv_left (T : Finset σ) (P : MvPolynomial σ K) :
     fischerRe (∑ i ∈ T, X i * pderiv i P) P = ∑ i ∈ T, fischerRe (pderiv i P) (pderiv i P) := by
   simp only [map_sum, LinearMap.sum_apply, fischerRe_X_mul_left]
 
-/-- Let `E = ∑ i ∈ T, X i ∂ / ∂ X i` be the Euler operator of a finite set `T` of variables. If
-`⟨E P, E P + k P⟩ = 0` for some real `k ≥ 0`, then `P` does not depend on the variables of `T`. -/
+/-- Let $`E = \sum_{i \in T} X_i \, \partial / \partial X_i` be the Euler operator of a finite set
+{lean}`T` of variables. If $`\langle E P, E P + k P\rangle = 0` for some real $`k \ge 0`, then
+{lean}`P` does not depend on the variables of {lean}`T`. -/
 theorem pderiv_eq_zero_of_fischerRe_sum_X_mul_pderiv {T : Finset σ} {P : MvPolynomial σ K}
     {k : ℝ} (hk : 0 ≤ k)
     (h : fischerRe (∑ i ∈ T, X i * pderiv i P)

@@ -7,54 +7,60 @@ module
 
 public import TauCeti.RingTheory.MvPolynomial.Quasisymmetric.Monomial
 public import TauCeti.RingTheory.MvPolynomial.Symmetric.Stable.Basic
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # The quasisymmetric functions of a fixed degree
 
-A quasisymmetric function of degree `n` over a commutative semiring `R` is a quasisymmetric
-polynomial of degree `n` "in infinitely many variables". As for the symmetric functions
-(`TauCeti.stableSymmetricSubmodule`), this file realizes it as a **compatible family**: one
-quasisymmetric polynomial `f_d`, homogeneous of degree `n`, in each finite alphabet `Fin d`, such
-that setting the last of `d + 1` variables to zero turns `f_{d+1}` into `f_d`. These families
-form the `R`-submodule `TauCeti.stableQuasisymmetricSubmodule R n` of the product of the
-polynomial rings `MvPolynomial (Fin d) R`.
+A quasisymmetric function of degree $`n` over a commutative semiring $`R` is a quasisymmetric
+polynomial of degree $`n` "in infinitely many variables". As for the symmetric functions
+({name}`TauCeti.stableSymmetricSubmodule`), this file realizes it as a *compatible family*: one
+quasisymmetric polynomial $`f_d`, homogeneous of degree $`n`, in each finite alphabet
+{forward_lean}`Fin d`, such that setting the last of $`d + 1` variables to zero turns $`f_{d+1}`
+into $`f_d`. These families form an $`R`-submodule of the product of the polynomial rings
+{name}`MvPolynomial` in the variables {forward_lean}`Fin d` over $`R`, namely
+{forward}`TauCeti.stableQuasisymmetricSubmodule` of $`R` and $`n`.
 
-A compatible family is determined by its member in any alphabet with at least `n` letters
-(`TauCeti.stableQuasisymmetricProj_injective`): a monomial of degree `n` involves at most `n`
-letters, and by quasisymmetry its coefficient does not change when these letters are moved, in
-order, onto the first `n` letters (`MvPolynomial.IsQuasisymmetric.eq_of_aeval_snoc_zero_eq`). This
-holds over every commutative semiring, and needs no basis.
+A compatible family is determined by its member in any alphabet with at least $`n` letters
+({forward}`TauCeti.stableQuasisymmetricProj_injective`): a monomial of degree $`n` involves at most
+$`n` letters, and by quasisymmetry its coefficient does not change when these letters are moved, in
+order, onto the first $`n` letters ({name}`MvPolynomial.IsQuasisymmetric.eq_of_aeval_snoc_zero_eq`).
+This holds over every commutative semiring, and needs no basis.
 
-The monomial quasisymmetric polynomials `M_α` are stable under setting the last variable to zero,
-so each composition `α` of `n` gives a compatible family, the **monomial quasisymmetric function**
-`TauCeti.stableMonomialQuasisymmetric R α`. Every symmetric function of degree `n` is a
-quasisymmetric function of degree `n`, through the injective linear map
-`TauCeti.stableSymmetricToQuasisymmetric R n`.
+The monomial quasisymmetric polynomials $`M_{\alpha}` are stable under setting the last variable to
+zero, so each composition $`\alpha` of $`n` gives a compatible family, the *monomial quasisymmetric
+function* {forward}`TauCeti.stableMonomialQuasisymmetric` of $`R` and $`\alpha`. Every symmetric
+function of degree $`n` is a quasisymmetric function of degree $`n`, through the injective linear
+map {forward}`TauCeti.stableSymmetricToQuasisymmetric` of $`R` and $`n`.
 
 ## Main definitions
 
-* `TauCeti.stableQuasisymmetricSubmodule R n`: the compatible families of quasisymmetric
-  polynomials of degree `n`, that is, the quasisymmetric functions of degree `n`.
-* `TauCeti.stableQuasisymmetricProj R n d`: the projection to the alphabet `Fin d`.
-* `TauCeti.stableMonomialQuasisymmetric R α`: the monomial quasisymmetric function `M_α`.
-* `TauCeti.stableSymmetricToQuasisymmetric R n`: a symmetric function of degree `n` as a
-  quasisymmetric function of degree `n`.
+* {forward}`TauCeti.stableQuasisymmetricSubmodule` of $`R` and $`n`: the compatible families of
+  quasisymmetric polynomials of degree $`n`, that is, the quasisymmetric functions of degree $`n`.
+* {forward}`TauCeti.stableQuasisymmetricProj` of $`R`, $`n` and $`d`: the projection to the alphabet
+  {forward_lean}`Fin d`.
+* {forward}`TauCeti.stableMonomialQuasisymmetric` of $`R` and $`\alpha`: the monomial
+  quasisymmetric function $`M_{\alpha}`.
+* {forward}`TauCeti.stableSymmetricToQuasisymmetric` of $`R` and $`n`: a symmetric function of
+  degree $`n` as a quasisymmetric function of degree $`n`.
 
 ## Main results
 
-* `TauCeti.stableQuasisymmetricSubmodule_ext`: a quasisymmetric function is determined by its
-  projections to all finite alphabets.
-* `TauCeti.stableQuasisymmetricProj_injective`: it is determined by its projection to any
-  alphabet with at least `n` letters.
-* `TauCeti.stableSymmetricToQuasisymmetric_injective`: a symmetric function is determined by the
-  quasisymmetric function it defines.
+* {forward}`TauCeti.stableQuasisymmetricSubmodule_ext`: a quasisymmetric function is determined by
+  its projections to all finite alphabets.
+* {forward}`TauCeti.stableQuasisymmetricProj_injective`: it is determined by its projection to any
+  alphabet with at least $`n` letters.
+* {forward}`TauCeti.stableSymmetricToQuasisymmetric_injective`: a symmetric function is determined
+  by the quasisymmetric function it defines.
 
 ## References
 
-* I. M. Gessel, *Multipartite P-partitions and inner products of skew Schur functions*,
+* I. M. Gessel, _Multipartite P-partitions and inner products of skew Schur functions_,
   Contemporary Mathematics 34 (1984), where quasisymmetric functions are introduced.
-* R. P. Stanley, *Enumerative Combinatorics*, Volume 2, §7.19.
-* D. Grinberg and V. Reiner, *Hopf algebras in combinatorics*, §5.1.
+* R. P. Stanley, _Enumerative Combinatorics_, Volume 2, §7.19.
+* D. Grinberg and V. Reiner, _Hopf algebras in combinatorics_, §5.1.
 -/
 
 public section
@@ -65,12 +71,12 @@ open MvPolynomial
 
 variable (R : Type*) [CommSemiring R] (n : ℕ)
 
-/-- **The quasisymmetric functions of degree `n`**: the families `(f_d)_d` of polynomials, one in
-each finite alphabet `Fin d`, that are quasisymmetric and homogeneous of degree `n`, and that are
-compatible under setting the last variable to zero,
-`f_{d+1}(x₀, …, x_{d-1}, 0) = f_d(x₀, …, x_{d-1})`. It is the product over `d` of the
-quasisymmetric homogeneous polynomials of degree `n`, cut down by the equalizers of the
-compatibility maps; `TauCeti.mem_stableQuasisymmetricSubmodule` unfolds the membership. -/
+/-- *The quasisymmetric functions of degree {lean}`n`*: the families $`(f_d)_d` of polynomials, one
+in each finite alphabet {forward_lean}`Fin d`, that are quasisymmetric and homogeneous of degree
+{lean}`n`, and that are compatible under setting the last variable to zero,
+$`f_{d+1}(x_0, \ldots, x_{d-1}, 0) = f_d(x_0, \ldots, x_{d-1})`. It is the product over $`d` of the
+quasisymmetric homogeneous polynomials of degree {lean}`n`, cut down by the equalizers of the
+compatibility maps; {forward}`TauCeti.mem_stableQuasisymmetricSubmodule` unfolds the membership. -/
 noncomputable def stableQuasisymmetricSubmodule :
     Submodule R (∀ d : ℕ, MvPolynomial (Fin d) R) :=
   Submodule.pi Set.univ (fun d => quasisymmetricHomogeneousSubmodule (Fin d) R n) ⊓
@@ -81,9 +87,9 @@ noncomputable def stableQuasisymmetricSubmodule :
 
 variable {R n}
 
-/-- A family of polynomials is a quasisymmetric function of degree `n` exactly when each member is
-quasisymmetric and homogeneous of degree `n`, and setting the last variable to zero turns each
-member into the previous one. -/
+/-- A family of polynomials is a quasisymmetric function of degree {lean}`n` exactly when each
+member is quasisymmetric and homogeneous of degree {lean}`n`, and setting the last variable to zero
+turns each member into the previous one. -/
 @[simp]
 theorem mem_stableQuasisymmetricSubmodule {f : ∀ d : ℕ, MvPolynomial (Fin d) R} :
     f ∈ stableQuasisymmetricSubmodule R n ↔ ∀ d, (f d).IsQuasisymmetric ∧ (f d).IsHomogeneous n ∧
@@ -94,47 +100,48 @@ theorem mem_stableQuasisymmetricSubmodule {f : ∀ d : ℕ, MvPolynomial (Fin d)
     Function.eval, AlgHom.toLinearMap_apply, ← forall_and, and_assoc]
 
 variable (R n) in
-/-- The projection of the quasisymmetric functions of degree `n` to the polynomials in the
-alphabet `Fin d`: the member of a compatible family in `d` variables. -/
+/-- The projection of the quasisymmetric functions of degree {lean}`n` to the polynomials in the
+alphabet {lean}`Fin d`: the member of a compatible family in {lean}`d` variables. -/
 noncomputable def stableQuasisymmetricProj (d : ℕ) :
     stableQuasisymmetricSubmodule R n →ₗ[R] MvPolynomial (Fin d) R :=
   (LinearMap.proj d).comp (stableQuasisymmetricSubmodule R n).subtype
 
-/-- The projection to `d` variables reads off the member of the family in `d` variables. -/
+/-- The projection to {lean}`d` variables reads off the member of the family in {lean}`d` variables.
+-/
 theorem stableQuasisymmetricProj_apply (d : ℕ) (f : stableQuasisymmetricSubmodule R n) :
     stableQuasisymmetricProj R n d f = (f : ∀ d : ℕ, MvPolynomial (Fin d) R) d :=
   (rfl)
 
-/-- The projection to `d` variables of a compatible family given by its members. -/
+/-- The projection to {lean}`d` variables of a compatible family given by its members. -/
 @[simp]
 theorem stableQuasisymmetricProj_mk (d : ℕ) (f : ∀ d : ℕ, MvPolynomial (Fin d) R)
     (hf : f ∈ stableQuasisymmetricSubmodule R n) : stableQuasisymmetricProj R n d ⟨f, hf⟩ = f d :=
   (rfl)
 
-/-- The projection of a quasisymmetric function to `d` variables is quasisymmetric. -/
+/-- The projection of a quasisymmetric function to {lean}`d` variables is quasisymmetric. -/
 theorem isQuasisymmetric_stableQuasisymmetricProj (d : ℕ)
     (f : stableQuasisymmetricSubmodule R n) : (stableQuasisymmetricProj R n d f).IsQuasisymmetric :=
   (mem_stableQuasisymmetricSubmodule.mp f.property d).1
 
-/-- The projection of a quasisymmetric function of degree `n` to `d` variables is homogeneous of
-degree `n`. -/
+/-- The projection of a quasisymmetric function of degree {lean}`n` to {lean}`d` variables is
+homogeneous of degree {lean}`n`. -/
 theorem isHomogeneous_stableQuasisymmetricProj (d : ℕ) (f : stableQuasisymmetricSubmodule R n) :
     (stableQuasisymmetricProj R n d f).IsHomogeneous n :=
   (mem_stableQuasisymmetricSubmodule.mp f.property d).2.1
 
-/-- Setting the last variable to zero in the projection to `d + 1` variables gives the projection
-to `d` variables.
+/-- Setting the last variable to zero in the projection to $`d + 1` variables gives the projection
+to {lean}`d` variables.
 
-Not a `simp` lemma: `simp` rewrites `aeval` to `bind₁` by `MvPolynomial.aeval_eq_bind₁`, so this
-left-hand side is not in `simp`-normal form. -/
+Not a {tactic}`simp` lemma: {tactic}`simp` rewrites {name}`aeval` to {name}`bind₁` by
+{name}`MvPolynomial.aeval_eq_bind₁`, so this left-hand side is not in {tactic}`simp`-normal form. -/
 theorem aeval_snoc_zero_stableQuasisymmetricProj (d : ℕ) (f : stableQuasisymmetricSubmodule R n) :
     aeval (Fin.snoc (X : Fin d → MvPolynomial (Fin d) R) 0)
         (stableQuasisymmetricProj R n (d + 1) f) = stableQuasisymmetricProj R n d f :=
   (mem_stableQuasisymmetricSubmodule.mp f.property d).2.2
 
-/-- **The projections are compatible along every inclusion of alphabets**: discarding all but the
-first `d` of `e ≥ d` variables (setting the others to zero) turns the projection to `e` variables
-into the projection to `d` variables. -/
+/-- *The projections are compatible along every inclusion of alphabets*: discarding all but the
+first {lean}`d` of $`e \ge d` variables (setting the others to zero) turns the projection to
+{lean}`e` variables into the projection to {lean}`d` variables. -/
 theorem killCompl_stableQuasisymmetricProj {d e : ℕ} (h : d ≤ e)
     (f : stableQuasisymmetricSubmodule R n) :
     killCompl (Fin.castLE_injective h) (stableQuasisymmetricProj R n e f) =
@@ -147,9 +154,10 @@ theorem stableQuasisymmetricSubmodule_ext {f g : stableQuasisymmetricSubmodule R
     (h : ∀ d, stableQuasisymmetricProj R n d f = stableQuasisymmetricProj R n d g) : f = g :=
   Subtype.ext (funext h)
 
-/-- **A quasisymmetric function of degree `n` is determined by its projection to any alphabet with
-at least `n` letters.** In a larger alphabet every monomial of degree `n` involves at most `n`
-letters, and its coefficient is the coefficient of a monomial in the first `n` letters. -/
+/-- *A quasisymmetric function of degree {lean}`n` is determined by its projection to any alphabet
+with at least {lean}`n` letters.* In a larger alphabet every monomial of degree {lean}`n` involves
+at most {lean}`n` letters, and its coefficient is the coefficient of a monomial in the first
+{lean}`n` letters. -/
 theorem stableQuasisymmetricProj_injective {d : ℕ} (hn : n ≤ d) :
     Function.Injective (stableQuasisymmetricProj R n d) := by
   intro f g hfg
@@ -165,16 +173,17 @@ theorem stableQuasisymmetricProj_injective {d : ℕ} (hn : n ≤ d) :
 section Monomial
 
 variable (R) in
-/-- **The monomial quasisymmetric function** `M_α` of a composition `α` of `n`: the compatible
-family of the monomial quasisymmetric polynomials of `α` in all finite alphabets. -/
+/-- *The monomial quasisymmetric function* $`M_{\alpha}` of a composition {lean}`α` of {lean}`n`:
+the compatible family of the monomial quasisymmetric polynomials of {lean}`α` in all finite
+alphabets. -/
 noncomputable def stableMonomialQuasisymmetric (α : Composition n) :
     stableQuasisymmetricSubmodule R n :=
   ⟨fun d => monomialQuasisymmetric (Fin d) R α, mem_stableQuasisymmetricSubmodule.mpr fun d =>
     ⟨isQuasisymmetric_monomialQuasisymmetric α, isHomogeneous_monomialQuasisymmetric α,
       aeval_snoc_zero_monomialQuasisymmetric d α⟩⟩
 
-/-- The projection of a monomial quasisymmetric function to `d` variables is the monomial
-quasisymmetric polynomial in `d` variables. -/
+/-- The projection of a monomial quasisymmetric function to {lean}`d` variables is the monomial
+quasisymmetric polynomial in {lean}`d` variables. -/
 @[simp]
 theorem stableQuasisymmetricProj_stableMonomialQuasisymmetric (d : ℕ) (α : Composition n) :
     stableQuasisymmetricProj R n d (stableMonomialQuasisymmetric R α) =
@@ -195,8 +204,8 @@ private theorem coe_stableSymmetricProj_mem_stableQuasisymmetricSubmodule
     aeval_snoc_zero_stableSymmetricProj d f⟩
 
 variable (R n) in
-/-- **A symmetric function of degree `n` is a quasisymmetric function of degree `n`**: its members
-are symmetric, hence quasisymmetric, polynomials of degree `n`. -/
+/-- *A symmetric function of degree {lean}`n` is a quasisymmetric function of degree {lean}`n`*: its
+members are symmetric, hence quasisymmetric, polynomials of degree {lean}`n`. -/
 noncomputable def stableSymmetricToQuasisymmetric :
     stableSymmetricSubmodule R n →ₗ[R] stableQuasisymmetricSubmodule R n :=
   LinearMap.codRestrict _
@@ -212,7 +221,7 @@ theorem stableQuasisymmetricProj_stableSymmetricToQuasisymmetric (d : ℕ)
       stableSymmetricProj R n d f :=
   (rfl)
 
-/-- **A symmetric function is determined by the quasisymmetric function it defines.** -/
+/-- *A symmetric function is determined by the quasisymmetric function it defines.* -/
 theorem stableSymmetricToQuasisymmetric_injective :
     Function.Injective (stableSymmetricToQuasisymmetric R n) := fun f g h =>
   stableSymmetricSubmodule_ext fun d => Subtype.ext <| by

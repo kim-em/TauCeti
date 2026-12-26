@@ -13,48 +13,51 @@ import Mathlib.Algebra.MvPolynomial.NoZeroDivisors
 import Mathlib.RingTheory.Ideal.KrullsHeightTheorem
 import TauCeti.Algebra.MvPolynomial.Units
 import TauCeti.RingTheory.KrullDimension.FiniteType
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Common zeros of few polynomials, and irreducibility of nonsingular hypersurfaces
 
-Let `K` be an algebraically closed field and `σ` a finite type. Fewer than `#σ` polynomials that
-vanish at the origin of `K^σ` have another common zero there
-(`MvPolynomial.exists_ne_zero_forall_aeval_eq_zero`). This is the dimension theorem: their zero
-set has dimension at least `#σ` minus their number, so it is not the single point `0`. In
-projective language, with `#σ = n + 1`, at most `n` hypersurfaces of `ℙⁿ` have a common point.
-The proof is Krull's height theorem together with the Nullstellensatz: if `0` were the only
-common zero, the maximal ideal of the origin, of height `#σ`, would be a minimal prime over the
-ideal the polynomials generate.
+Let $`K` be an algebraically closed field and $`\sigma` a finite type. Fewer than $`\#\sigma`
+polynomials that vanish at the origin of $`K^{\sigma}` have another common zero there
+({forward}`MvPolynomial.exists_ne_zero_forall_aeval_eq_zero`). This is the dimension theorem: their
+zero set has dimension at least $`\#\sigma` minus their number, so it is not the single point $`0`.
+In projective language, with $`\#\sigma = n + 1`, at most $`n` hypersurfaces of $`\mathbb{P}^n` have
+a common point. The proof is Krull's height theorem together with the Nullstellensatz: if $`0` were
+the only common zero, the maximal ideal of the origin, of height $`\#\sigma`, would be a minimal
+prime over the ideal the polynomials generate.
 
-In particular two hypersurfaces of `ℙⁿ`, for `n ≥ 2`, always meet. At a common point of the
-factors of a product `a * b`, the product and all its partial derivatives vanish. So a projective
-hypersurface `G = 0` of dimension at least one whose points over `K` are all nonsingular is
-irreducible (`TauCeti.irreducible_of_isHomogeneous`), since the factors of a homogeneous
-polynomial are homogeneous. This is the form used by the scheme `Proj (k[X₀, …, Xₙ] ⧸ (G))`, which
-is integral for irreducible `G`. Function fields use the affine form: the equation of `G = 0` in a
-standard affine chart is irreducible over `K` (`TauCeti.irreducible_map_dehomogenize`), unless it
-is a unit. A factorization in the chart lifts to a factorization of `G` up to a power of the
-omitted coordinate, by homogenization. For a nonsingular plane curve `G = 0` with a point
-`(x : y : 1)` in a function field, this makes `G(X₀, X₁, 1)` the irreducible relation between `x`
-and `y`.
+In particular two hypersurfaces of $`\mathbb{P}^n`, for $`n \ge 2`, always meet. At a common point
+of the factors of a product $`a \cdot b`, the product and all its partial derivatives vanish. So a
+projective hypersurface $`G = 0` of dimension at least one whose points over $`K` are all
+nonsingular is irreducible ({forward}`TauCeti.irreducible_of_isHomogeneous`), since the factors of a
+homogeneous polynomial are homogeneous. This is the form used by the scheme
+$`\operatorname{Proj} (k[X_0, \ldots, X_n] / (G))`, which is integral for irreducible $`G`. Function
+fields use the affine form: the equation of $`G = 0` in a standard affine chart is irreducible over
+$`K` ({forward}`TauCeti.irreducible_map_dehomogenize`), unless it is a unit. A factorization in the
+chart lifts to a factorization of $`G` up to a power of the omitted coordinate, by homogenization.
+For a nonsingular plane curve $`G = 0` with a point $`(x : y : 1)` in a function field, this makes
+$`G(X_0, X_1, 1)` the irreducible relation between $`x` and $`y`.
 
 ## Main results
 
-* `MvPolynomial.exists_ne_zero_forall_aeval_eq_zero`: fewer than `#σ` polynomials vanishing at
-  the origin of `K^σ` have a nonzero common zero.
-* `MvPolynomial.exists_ne_zero_aeval_mul_eq_zero_and_aeval_pderiv_eq_zero`: in at least three
-  variables, a product of two polynomials vanishing at the origin is singular at some point other
-  than the origin.
-* `TauCeti.irreducible_map_dehomogenize`: the affine equation of a nonsingular projective
+* {forward}`MvPolynomial.exists_ne_zero_forall_aeval_eq_zero`: fewer than $`\#\sigma` polynomials
+  vanishing at the origin of $`K^{\sigma}` have a nonzero common zero.
+* {forward}`MvPolynomial.exists_ne_zero_aeval_mul_eq_zero_and_aeval_pderiv_eq_zero`: in at least
+  three variables, a product of two polynomials vanishing at the origin is singular at some point
+  other than the origin.
+* {forward}`TauCeti.irreducible_map_dehomogenize`: the affine equation of a nonsingular projective
   hypersurface of dimension at least one is irreducible over an algebraically closed field.
-* `TauCeti.irreducible_of_isHomogeneous`: a nonsingular homogeneous polynomial of positive degree
-  in at least three variables is irreducible.
+* {forward}`TauCeti.irreducible_of_isHomogeneous`: a nonsingular homogeneous polynomial of positive
+  degree in at least three variables is irreducible.
 
 ## References
 
-* R. Hartshorne, *Algebraic Geometry*, GTM 52, Springer, 1977, Chapter I, Proposition 7.1 and
+* R. Hartshorne, _Algebraic Geometry_, GTM 52, Springer, 1977, Chapter I, Proposition 7.1 and
   Theorem 7.2 (the affine and projective dimension theorems).
-* W. Fulton, *Algebraic Curves*, Section 5.3, for the irreducibility of a nonsingular projective
+* W. Fulton, _Algebraic Curves_, Section 5.3, for the irreducibility of a nonsingular projective
   plane curve.
 -/
 
@@ -65,9 +68,10 @@ namespace MvPolynomial
 variable {k K σ : Type*} [Field k] [Field K] [Algebra k K] [IsAlgClosed K] [Finite σ]
 
 omit [Field k] [Algebra k K] in
-/-- **The dimension theorem at the origin**: let `K` be an algebraically closed field and an
-algebra over a commutative semiring `k`. Fewer than `#σ` polynomials in `k[X_σ]` vanishing at the
-origin have a common zero in `K^σ` other than the origin. -/
+/-- *The dimension theorem at the origin*: let {lean}`K` be an algebraically closed field and an
+algebra over a commutative semiring {lean}`k`. Fewer than $`\#\sigma` polynomials in
+$`k[X_{\sigma}]` vanishing at the origin have a common zero in $`K^{\sigma}` other than the origin.
+-/
 theorem exists_ne_zero_forall_aeval_eq_zero {k : Type*} [CommSemiring k] [Algebra k K]
     {s : Finset (MvPolynomial σ k)} (hs : s.card < Nat.card σ)
     (h0 : ∀ p ∈ s, constantCoeff p = 0) :
@@ -109,10 +113,10 @@ theorem exists_ne_zero_forall_aeval_eq_zero {k : Type*} [CommSemiring k] [Algebr
   rw [← hpm, height_eq_natCard_of_isMaximal] at h1
   exact ht.not_ge (by exact_mod_cast h1)
 
-/-- **A reducible cone is singular away from its vertex**: let `K` be an algebraically closed
-extension of `k` and `σ` have at least three elements. If `a, b ∈ k[X_σ]` vanish at the origin,
-then at some point of `K^σ` other than the origin, `a * b` and all its partial derivatives
-vanish. -/
+/-- *A reducible cone is singular away from its vertex*: let {lean}`K` be an algebraically closed
+extension of {lean}`k` and {lean}`σ` have at least three elements. If $`a, b \in k[X_{\sigma}]`
+vanish at the origin, then at some point of $`K^{\sigma}` other than the origin, $`a \cdot b` and
+all its partial derivatives vanish. -/
 theorem exists_ne_zero_aeval_mul_eq_zero_and_aeval_pderiv_eq_zero (hσ : 2 < Nat.card σ)
     {a b : MvPolynomial σ k} (ha : constantCoeff a = 0) (hb : constantCoeff b = 0) :
     ∃ x : σ → K, x ≠ 0 ∧ aeval x (a * b) = 0 ∧ ∀ i, aeval x (pderiv i (a * b)) = 0 := by
@@ -131,15 +135,15 @@ open MvPolynomial
 
 variable {n d : ℕ} {k K : Type*} [Field k] [Field K] [Algebra k K] [IsAlgClosed K]
 
-/-- **A nonsingular projective hypersurface is irreducible in its affine charts**: let
-`G ∈ k[X₀, …, Xₙ]` be homogeneous with `n ≥ 2`, and suppose that at every point of `G = 0` over an
-algebraically closed extension `K` of `k` some partial derivative of `G` is nonzero. Then the
-equation of `G = 0` in the `i`-th standard affine chart is irreducible over `K`, unless it is a
-unit.
+/-- *A nonsingular projective hypersurface is irreducible in its affine charts*: let
+$`G \in k[X_0, \ldots, X_n]` be homogeneous with $`n \ge 2`, and suppose that at every point of
+$`G = 0` over an algebraically closed extension {lean}`K` of {lean}`k` some partial derivative of
+{lean}`G` is nonzero. Then the equation of $`G = 0` in the {lean}`i`-th standard affine chart is
+irreducible over {lean}`K`, unless it is a unit.
 
-Both hypotheses on the dimension and on units are needed: `X₀ X₁ (X₀ - X₁)` is nonsingular in
-`ℙ¹`, while its equation `X₀ (X₀ - 1)` in the chart `X₁ ≠ 0` is reducible; and the line `X₂ = 0`
-has the unit `1` as its equation in the chart `X₂ ≠ 0`. -/
+Both hypotheses on the dimension and on units are needed: $`X_0 X_1 (X_0 - X_1)` is nonsingular in
+$`\mathbb{P}^1`, while its equation $`X_0 (X_0 - 1)` in the chart $`X_1 \ne 0` is reducible; and the
+line $`X_2 = 0` has the unit $`1` as its equation in the chart $`X_2 \ne 0`. -/
 theorem irreducible_map_dehomogenize (hn : 2 ≤ n) {G : MvPolynomial (Fin (n + 1)) k}
     (hG : G.IsHomogeneous d)
     (hsm : ∀ b : Fin (n + 1) → K, b ≠ 0 → aeval b G = 0 → ∃ l, aeval b (pderiv l G) ≠ 0)
@@ -188,13 +192,14 @@ theorem irreducible_map_dehomogenize (hn : 2 ≤ n) {G : MvPolynomial (Fin (n + 
   obtain ⟨l, hl⟩ := hsm' x hx (by rw [hGP]; exact hx0)
   exact hl (by rw [hGP]; exact hxd l)
 
-/-- **A nonsingular projective hypersurface is irreducible**: let `G ∈ k[X₀, …, Xₙ]` be homogeneous
-of positive degree with `n ≥ 2`, and suppose that at every point of `G = 0` over an algebraically
-closed extension `K` of `k` some partial derivative of `G` is nonzero. Then `G` is irreducible.
+/-- *A nonsingular projective hypersurface is irreducible*: let $`G \in k[X_0, \ldots, X_n]` be
+homogeneous of positive degree with $`n \ge 2`, and suppose that at every point of $`G = 0` over an
+algebraically closed extension {lean}`K` of {lean}`k` some partial derivative of {lean}`G` is
+nonzero. Then {lean}`G` is irreducible.
 
-Taking `k = K` and the polynomial `G` with coefficients mapped to `K`, a nonsingular `G` is
-absolutely irreducible. Both hypotheses on the dimension and on the degree are needed: the
-binary form `X₀ X₁` is nonsingular in `ℙ¹`, and a nonzero constant is a unit. -/
+Taking $`k = K` and the polynomial {lean}`G` with coefficients mapped to {lean}`K`, a nonsingular
+{lean}`G` is absolutely irreducible. Both hypotheses on the dimension and on the degree are needed:
+the binary form $`X_0 X_1` is nonsingular in $`\mathbb{P}^1`, and a nonzero constant is a unit. -/
 theorem irreducible_of_isHomogeneous (hn : 2 ≤ n) {G : MvPolynomial (Fin (n + 1)) k}
     (hG : G.IsHomogeneous d) (hd : d ≠ 0)
     (hsm : ∀ b : Fin (n + 1) → K, b ≠ 0 → aeval b G = 0 → ∃ l, aeval b (pderiv l G) ≠ 0) :

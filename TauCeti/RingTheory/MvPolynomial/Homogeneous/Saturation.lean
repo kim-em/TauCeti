@@ -12,42 +12,52 @@ public import Mathlib.RingTheory.Noetherian.Defs
 import Mathlib.RingTheory.Noetherian.Basic
 import Mathlib.RingTheory.Polynomial.Basic
 import TauCeti.RingTheory.MvPolynomial.Homogeneous.Basic
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Cancellation and saturation for homogeneous spans in high degree
 
-Let `k` be a Noetherian commutative ring, `F` a commutative `k`-algebra (commutative semiring),
-and `x : ι → F` a finite family whose `k`-linear span contains `1`. By
-`TauCeti.map_homogeneousSubmodule_aeval_eq_span_range_pow` in
-`TauCeti.RingTheory.MvPolynomial.Homogeneous.Basic`, the `m`-th power
-`Submodule.span k (Set.range x) ^ m` is the image of the degree-`m` homogeneous polynomials in
-`MvPolynomial ι k` under `MvPolynomial.aeval x`.
+Let $`k` be a Noetherian commutative ring, $`F` a commutative $`k`-algebra (commutative semiring),
+and $`x : \iota \to F` a finite family whose $`k`-linear span contains $`1`. By
+{name}`TauCeti.map_homogeneousSubmodule_aeval_eq_span_range_pow` in
+{module}`TauCeti.RingTheory.MvPolynomial.Homogeneous.Basic`, the $`m`-th power
+$`\operatorname{span}_k(\operatorname{range}(x))^m` is the image of the degree-$`m` homogeneous
+polynomials in $`k[X_i : i \in \iota]` ({name}`MvPolynomial`) under {name}`MvPolynomial.aeval` at
+$`x`.
 
-We prove that for all sufficiently large degrees `D : ℕ`:
-* **Cancellation** (`TauCeti.eventually_mem_span_range_pow_of_mul`): if `f * x j` lies in
-  `span k (Set.range x) ^ (D + 1)` for every `j : ι`, then `f` lies in `span k (Set.range x) ^ D`.
-* **Saturation** (`TauCeti.eventually_mem_span_range_pow_of_mul_pow`): if for each `i : ι` there
-  exists `N : ℕ` with `f * x i ^ N ∈ span k (Set.range x) ^ (D + N)`, then `f` lies in
-  `span k (Set.range x) ^ D`.
+We prove that for all sufficiently large degrees $`D : \mathbb{N}`:
+* *Cancellation* ({forward}`TauCeti.eventually_mem_span_range_pow_of_mul`): if $`f \cdot x(j)` lies
+  in $`\operatorname{span}_k(\operatorname{range}(x))^{D + 1}` for every $`j : \iota`, then $`f`
+  lies in $`\operatorname{span}_k(\operatorname{range}(x))^D`.
+* *Saturation* ({forward}`TauCeti.eventually_mem_span_range_pow_of_mul_pow`): if for each
+  $`i : \iota` there exists $`N : \mathbb{N}` with
+  $`f \cdot x(i)^N \in \operatorname{span}_k(\operatorname{range}(x))^{D + N}`, then $`f` lies in
+  $`\operatorname{span}_k(\operatorname{range}(x))^D`.
 
 This is the algebraic saturation lemma underlying Serre's theorem on global sections of high tensor
 powers of a very ample line bundle.
 
 ## Main results
 
-* `TauCeti.eventually_mem_span_range_pow_of_mul`: degree-`1` cancellation for
-  `Submodule.span k (Set.range x) ^ D` for all sufficiently large `D`.
-* `TauCeti.eventually_mem_span_range_pow_of_mul_pow`: arbitrary-power saturation for
-  `Submodule.span k (Set.range x) ^ D` for all sufficiently large `D`.
+* {forward}`TauCeti.eventually_mem_span_range_pow_of_mul`: degree-$`1` cancellation for
+  $`\operatorname{span}_k(\operatorname{range}(x))^D` for all sufficiently large $`D`.
+* {forward}`TauCeti.eventually_mem_span_range_pow_of_mul_pow`: arbitrary-power saturation for
+  $`\operatorname{span}_k(\operatorname{range}(x))^D` for all sufficiently large $`D`.
 
 ## Provenance
 
-Adapted from `eventually_mem_formSpan_of_mul` and `eventually_mem_formSpan_of_mul_pow` in
-`src/Lib/General/Geometry/SerreTheorem.lean` of [grh-lean](https://github.com/lsernau/grh-lean)
-(commit `72fead1`, Apache 2.0, Copyright 2026 Anthropic, PBC), generalized to independent universes
-`{k F ι : Type*}`, commutative semirings `F`, restated directly in terms of
-`Submodule.span k (Set.range x) ^ D`, and weakened from `x r = 1` to
-`(1 : F) ∈ Submodule.span k (Set.range x)`.
+Adapted from the source's cancellation lemma and the source's saturation lemma in
+[src/Lib/General/Geometry/SerreTheorem.lean][SerreTheorem] of
+[grh-lean](https://github.com/lsernau/grh-lean) (commit [72fead1][grhlean-72fead1], Apache 2.0,
+Copyright 2026 Anthropic, PBC), generalized to independent universes for $`k`, $`F` and $`\iota`,
+commutative semirings $`F`, restated directly in terms of
+$`\operatorname{span}_k(\operatorname{range}(x))^D`,
+and weakened from $`x(r) = 1` to $`(1 : F) \in \operatorname{span}_k(\operatorname{range}(x))`.
+
+[SerreTheorem]: https://github.com/lsernau/grh-lean/blob/72fead102f663d5c7a407964a13dc0cf9d977207/grh/src/Lib/General/Geometry/SerreTheorem.lean
+[grhlean-72fead1]: https://github.com/lsernau/grh-lean/tree/72fead102f663d5c7a407964a13dc0cf9d977207
 -/
 
 public section
@@ -63,11 +73,11 @@ private theorem mul_mem_span_range_pow_succ {k F ι : Type*} [CommSemiring k] [C
   rw [pow_succ]
   exact Submodule.mul_mem_mul hg (Submodule.subset_span ⟨j, rfl⟩)
 
-/-- **High-degree cancellation for homogeneous spans.** Let `k` be a Noetherian commutative ring,
-`F` a commutative `k`-algebra (commutative semiring), and `x : ι → F` a finite family whose
-`k`-span contains `1`. For all sufficiently large `D : ℕ`, if
-`f * x j ∈ span k (Set.range x) ^ (D + 1)` for every `j : ι`, then
-`f ∈ span k (Set.range x) ^ D`. -/
+/-- *High-degree cancellation for homogeneous spans.* Let {lean}`k` be a Noetherian commutative
+ring, {lean}`F` a commutative {lean}`k`-algebra (commutative semiring), and $`x : \iota \to F` a
+finite family whose {lean}`k`-span contains $`1`. For all sufficiently large $`D : \mathbb{N}`, if
+$`f \cdot x(j) \in \operatorname{span}_k(\operatorname{range}(x))^{D + 1}` for every $`j : \iota`,
+then $`f \in \operatorname{span}_k(\operatorname{range}(x))^D`. -/
 theorem eventually_mem_span_range_pow_of_mul {k F ι : Type*} [CommRing k] [IsNoetherianRing k]
     [Finite ι] [CommSemiring F] [Algebra k F] (x : ι → F)
     (h1 : (1 : F) ∈ Submodule.span k (Set.range x)) :
@@ -119,10 +129,12 @@ theorem eventually_mem_span_range_pow_of_mul {k F ι : Type*} [CommRing k] [IsNo
   rw [← hc (D + 1) (by omega)] at hp_mem
   simpa [hp, Polynomial.coeff_C_mul_X_pow] using (hp_mem (D + 1)).2 (by omega)
 
-/-- **High-degree saturation for homogeneous spans.** Let `k` be a Noetherian commutative ring,
-`F` a commutative `k`-algebra (commutative semiring), and `x : ι → F` a finite family whose
-`k`-span contains `1`. For all sufficiently large `D : ℕ`, if for each `i : ι` there exists `N : ℕ`
-such that `f * x i ^ N ∈ span k (Set.range x) ^ (D + N)`, then `f ∈ span k (Set.range x) ^ D`. -/
+/-- *High-degree saturation for homogeneous spans.* Let {lean}`k` be a Noetherian commutative ring,
+{lean}`F` a commutative {lean}`k`-algebra (commutative semiring), and $`x : \iota \to F` a finite
+family whose {lean}`k`-span contains $`1`. For all sufficiently large $`D : \mathbb{N}`, if for each
+$`i : \iota` there exists $`N : \mathbb{N}` such that
+$`f \cdot x(i)^N \in \operatorname{span}_k(\operatorname{range}(x))^{D + N}`, then
+$`f \in \operatorname{span}_k(\operatorname{range}(x))^D`. -/
 theorem eventually_mem_span_range_pow_of_mul_pow {k F ι : Type*} [CommRing k] [IsNoetherianRing k]
     [Finite ι] [CommSemiring F] [Algebra k F] (x : ι → F)
     (h1 : (1 : F) ∈ Submodule.span k (Set.range x)) :

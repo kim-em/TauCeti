@@ -8,31 +8,35 @@ module
 public import TauCeti.RingTheory.MvPolynomial.Symmetric.AdjoinVariable
 public import TauCeti.RingTheory.MvPolynomial.Symmetric.Symmetrizer
 public import TauCeti.Algebra.Algebra.Frobenius.IsAdjoinRoot
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # The relative trace for adjoining a variable to symmetric polynomials
 
-Let `Λ` be the symmetric polynomials in `n` variables, and let `B = Λ[X a]`.
-The coefficient of `X a ^ (n - 1)` in the power basis defines a `Λ`-linear
-functional on `B`. Its multiplication pairing is perfect over every commutative
+Let $`\Lambda` be the symmetric polynomials in $`n` variables, and let $`B = \Lambda[X a]`.
+The coefficient of $`X a^{n - 1}` in the power basis defines a $`\Lambda`-linear
+functional on $`B`. Its multiplication pairing is perfect over every commutative
 coefficient ring, including rings with zero divisors.
 
-The dual power basis is explicit: its `i`-th vector is the evaluation at `X a`
-of the symmetric root polynomial with its lowest `i + 1` coefficients removed.
-Multiplying an element of `Λ[X 0]` by the descending staircase in the remaining
+The dual power basis is explicit: its $`i`-th vector is the evaluation at $`X(a)`
+of the symmetric root polynomial with its lowest $`i + 1` coefficients removed.
+Multiplying an element of $`\Lambda[X 0]` by the descending staircase in the remaining
 variables and applying the full polynomial symmetrizer gives exactly this relative
 trace. These are the individual steps in the trace pairing for the complete flag
-extension of the symmetric polynomials. No division by `n!` or by a variable
+extension of the symmetric polynomials. No division by $`n!` or by a variable
 difference is required.
 
-The construction reuses `AdjoinRoot.lastCoeff` and its perfect pairing through
-`symmetricVariableIsAdjoinRoot`, rather than reproving duality for monic quotients.
+The construction reuses {name}`AdjoinRoot.lastCoeff` and its perfect pairing through
+{forward_lean (ns := TauCeti)}`symmetricVariableIsAdjoinRoot`, rather than reproving duality for
+monic quotients.
 
 ## References
 
 * M. Khovanov and A. Lauda, *A diagrammatic approach to categorification of quantum
   groups I*, §2.2 (the polynomial module over symmetric polynomials).
-* I. G. Macdonald, *Symmetric Functions and Hall Polynomials*, Chapter I, §2
+* I. G. Macdonald, _Symmetric Functions and Hall Polynomials_, Chapter I, §2
   (the elementary symmetric relation).
 -/
 
@@ -47,8 +51,8 @@ namespace TauCeti
 variable {R : Type*} [CommRing R] {n : ℕ}
 
 variable (R) in
-/-- The relative trace on the algebra obtained by adjoining `X a` to symmetric
-polynomials: the last coordinate in the power basis `1, X a, …, X a ^ (n - 1)`. -/
+/-- The relative trace on the algebra obtained by adjoining $`X(a)` to symmetric
+polynomials: the last coordinate in the power basis $`1, X a, \ldots, X a^{n - 1}`. -/
 def symmetricVariableTrace (a : Fin n) :
     Algebra.adjoin (symmetricSubalgebra (Fin n) R) {(X a : MvPolynomial (Fin n) R)} →ₗ[
       symmetricSubalgebra (Fin n) R] symmetricSubalgebra (Fin n) R :=
@@ -113,7 +117,7 @@ theorem symmetricVariableTrace_aeval (a : Fin n)
       (S := Algebra.adjoin (symmetricSubalgebra (Fin n) R) {(X a : MvPolynomial (Fin n) R)})
       (symmetricVariableIsAdjoinRoot R a) p
 
-/-- The relative multiplication pairing on `Λ[X a]` is perfect over `Λ`, with no
+/-- The relative multiplication pairing on $`\Lambda[X a]` is perfect over $`\Lambda`, with no
 nonzero-ring, domain or separability hypothesis. -/
 instance isPerfPair_symmetricVariableTrace (a : Fin n) :
     ((LinearMap.mul (symmetricSubalgebra (Fin n) R) _).compr₂
@@ -125,7 +129,7 @@ instance isPerfPair_symmetricVariableTrace (a : Fin n) :
       (symmetricVariableIsAdjoinRoot R a)
 
 variable (R) in
-/-- The basis trace-dual to `1, X a, …, X a ^ (n - 1)` in the symmetric-variable
+/-- The basis trace-dual to $`1, X a, \ldots, X a^{n - 1}` in the symmetric-variable
 extension. Its vectors are the evaluated Horner tails of the symmetric root polynomial. -/
 def symmetricVariableDualBasis (a : Fin n) :
     Basis (Fin n) (symmetricSubalgebra (Fin n) R)

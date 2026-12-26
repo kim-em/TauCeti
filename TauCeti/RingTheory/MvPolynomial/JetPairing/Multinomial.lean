@@ -12,19 +12,24 @@ public import TauCeti.RingTheory.MvPolynomial.LinearSubst
 import TauCeti.RingTheory.LocalRing.Multinomial
 import TauCeti.RingTheory.MvPolynomial.JetPairing.LinearSubstitution
 
+set_option doc.verso true
+
 /-!
 # Integral transpose pairings for linear substitution
 
 Over a ring with torsion-free additive group, a symmetric form diagonal on monomials makes
 substitutions by a matrix and its transpose adjoint if the product of each weight with its
-multinomial coefficient is constant within each degree. If the ring is local and the prime `p`
-is not a unit, one prime power clears the multinomial denominators through degree `p ^ f`;
+multinomial coefficient is constant within each degree. If the ring is local and the prime $`p`
+is not a unit, one prime power clears the multinomial denominators through degree $`p^f`;
 the weights in larger degrees can be taken to be zero.
 
-The normalization follows `New.Average.exists_isAdjointWeight` and uses the factorial transpose
-identity corresponding to `New.Average.prod_factorial_mul_coeff_linSubst` in
-`grh/src/New/UpperBound/ElementaryDivisors/InvariantAverage.lean` of
+The normalization follows the source's adjoint-weight existence lemma and uses the factorial
+transpose identity corresponding to the source's lemma on factorials times coefficients of a linear
+substitution in [grh/src/New/UpperBound/ElementaryDivisors/InvariantAverage.lean][InvariantAverage]
+of
 [lsernau/grh-lean](https://github.com/lsernau/grh-lean/tree/72fead102f663d5c7a407964a13dc0cf9d977207/grh).
+
+[InvariantAverage]: https://github.com/lsernau/grh-lean/blob/72fead102f663d5c7a407964a13dc0cf9d977207/grh/src/New/UpperBound/ElementaryDivisors/InvariantAverage.lean
 -/
 
 public section
@@ -70,8 +75,8 @@ theorem MvPolynomial.monomialDiagonalPairing_linearSubst {σ R : Type*} [Fintype
     simpa [B, coe_basisMonomials] using weighted_coeff_linearSubst hw A a b
   exact LinearMap.congr_fun₂ h P Q
 
-/-- In a local ring with torsion-free additive group where `p` is not a unit, a uniform power
-of `p` clears the multinomial denominators through degree `p ^ f`. The resulting diagonal
+/-- In a local ring with torsion-free additive group where {lean}`p` is not a unit, a uniform power
+of {lean}`p` clears the multinomial denominators through degree $`p^f`. The resulting diagonal
 pairing makes linear substitution adjoint to substitution by the transpose. Its weights are
 zero above the cutoff. -/
 theorem Nat.Prime.exists_multinomial_adjoint_weights {σ R : Type*} [Fintype σ] [CommRing R]

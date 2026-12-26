@@ -10,99 +10,105 @@ public import TauCeti.Algebra.MvPolynomial.Rename
 public import TauCeti.Data.Finsupp.Multiset
 public import TauCeti.RingTheory.MvPolynomial.Symmetric.Schur.Symmetric
 import TauCeti.Data.Fintype.Fiber
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # The monomial expansion of a Schur polynomial
 
-The Schur polynomial `s_μ` is a sum of one monomial per semistandard tableau, so its coefficient at
-an exponent vector `d` is the Kostka number counting the tableaux of shape `μ` and content `d`
-(`TauCeti.coeff_schurPoly`).  That content is a *function* on the alphabet, while the Kostka
-numbers `TauCeti.kostkaNumber` are indexed by a *partition*: the two differ by sorting the
-exponents into decreasing order.  This file closes that gap and reads off the expansion of a Schur
-polynomial in the monomial symmetric polynomials `MvPolynomial.msymm`,
+The Schur polynomial $`s_{\mu}` is a sum of one monomial per semistandard tableau, so its
+coefficient at an exponent vector $`d` is the Kostka number counting the tableaux of shape $`\mu`
+and content $`d` ({name}`TauCeti.coeff_schurPoly`). That content is a _function_ on the alphabet,
+while the Kostka numbers {name}`TauCeti.kostkaNumber` are indexed by a _partition_: the two differ
+by sorting the exponents into decreasing order. This file closes that gap and reads off the
+expansion of a Schur polynomial in the monomial symmetric polynomials {name}`MvPolynomial.msymm`,
 
-`s_μ = ∑_{ν ⊢ n} K_{μν} m_ν`,
+$`s_{\mu} = \sum_{\nu \vdash n} K_{\mu\nu} m_{\nu}`,
 
 with the Kostka numbers as its coefficients.
 
-The bridge is the symmetry of `s_μ`.  Sorting the exponents of a monomial is a permutation of the
-alphabet, and a permutation of the alphabet does not change the coefficients of a symmetric
-polynomial, so the coefficient of `s_μ` at an arbitrary exponent vector of total degree `n` is its
-coefficient at the sorted one, which `TauCeti.coeff_schurPoly_partWeight` already computes as a
-Kostka number.  Concretely, `TauCeti.weightPartition` records the multiset of nonzero exponents of
-a monomial, `TauCeti.exists_perm_mapDomain_eq_partWeight` produces the permutation that sorts them,
-and `TauCeti.coeff_schurPoly_eq_kostkaNumber` is the resulting coefficient formula.
+The bridge is the symmetry of $`s_{\mu}`. Sorting the exponents of a monomial is a permutation of
+the alphabet, and a permutation of the alphabet does not change the coefficients of a symmetric
+polynomial, so the coefficient of $`s_{\mu}` at an arbitrary exponent vector of total degree $`n` is
+its coefficient at the sorted one, which {name}`TauCeti.coeff_schurPoly_partWeight` already computes
+as a Kostka number. Concretely, {forward}`TauCeti.weightPartition` records the multiset of nonzero
+exponents of a monomial, {forward}`TauCeti.exists_perm_mapDomain_eq_partWeight` produces the
+permutation that sorts them, and {forward}`TauCeti.coeff_schurPoly_eq_kostkaNumber` is the resulting
+coefficient formula.
 
-The sum runs over *all* partitions of `n`, with no bound relating the number of parts of `ν` to the
-size of the alphabet: a partition with more parts than the alphabet has letters contributes nothing
-because its monomial symmetric polynomial vanishes there (`TauCeti.msymm_eq_zero_of_card_lt`).
-Over a nontrivial commutative semiring, it vanishes only in this case (`TauCeti.msymm_eq_zero_iff`),
-exactly as the Schur polynomial itself vanishes for such a shape
-(`TauCeti.schurPoly_eq_zero_iff`).
+The sum runs over _all_ partitions of $`n`, with no bound relating the number of parts of $`\nu` to
+the size of the alphabet: a partition with more parts than the alphabet has letters contributes
+nothing because its monomial symmetric polynomial vanishes there
+({forward}`TauCeti.msymm_eq_zero_of_card_lt`). Over a nontrivial commutative semiring, it vanishes
+only in this case ({forward}`TauCeti.msymm_eq_zero_iff`), exactly as the Schur polynomial itself
+vanishes for such a shape ({name}`TauCeti.schurPoly_eq_zero_iff`).
 
 ## Main definitions
 
-* `TauCeti.weightSym`: the multiset of letters of a monomial of total degree `n`, as an element of
-  `Sym σ n`.
-* `TauCeti.weightPartition`: the partition of `n` recording the multiset of nonzero exponents of a
-  monomial of total degree `n`.
+* {forward}`TauCeti.weightSym`: the multiset of letters of a monomial of total degree $`n`, as an
+  element of $`\operatorname{Sym} \sigma n`.
+* {forward}`TauCeti.weightPartition`: the partition of $`n` recording the multiset of nonzero
+  exponents of a monomial of total degree $`n`.
 
 ## Main results
 
-* `TauCeti.exists_perm_mapDomain_eq_partWeight`: a monomial of total degree `n` is a permutation of
-  the alphabet away from the sorted monomial `TauCeti.partWeight` of its
-  `TauCeti.weightPartition`.
-* `TauCeti.exists_perm_mapDomain_eq_of_weightPartition_eq`: over any alphabet, two monomials with
-  the same partition of exponents differ by a permutation of the alphabet.
-  `TauCeti.exists_perm_mapDomain_eq_of_sigma_eq` is the same statement for the index
-  `⟨s.degree, weightPartition s rfl⟩ : Σ n, n.Partition` of a monomial, which renaming the letters
-  injectively does not change (`TauCeti.sigma_mk_weightPartition_mapDomain`,
-  `TauCeti.sigma_mk_weightPartition_embDomain`).
-* `TauCeti.coeff_msymm`: a monomial symmetric polynomial has coefficient `1` at the monomials of
-  its shape and `0` at every other monomial.
-  `TauCeti.coeff_msymm_eq_ite` states this with no hypothesis on the degree, using
-  `TauCeti.degree_eq_of_map_support_eq`: the shape of a monomial determines its degree.
-* `TauCeti.eq_sum_smul_msymm_of_coeff`: a homogeneous polynomial whose coefficients depend only on
-  the partition of the exponents is the corresponding combination of monomial symmetric
+* {forward}`TauCeti.exists_perm_mapDomain_eq_partWeight`: a monomial of total degree $`n` is a
+  permutation of the alphabet away from the sorted monomial {name}`TauCeti.partWeight` of its
+  {forward}`TauCeti.weightPartition`.
+* {forward}`TauCeti.exists_perm_mapDomain_eq_of_weightPartition_eq`: over any alphabet, two
+  monomials with the same partition of exponents differ by a permutation of the alphabet.
+  {forward}`TauCeti.exists_perm_mapDomain_eq_of_sigma_eq` is the same statement for the index
+  $`\langle \deg(s), \operatorname{weightPartition}(s) \rangle : \Sigma\, n, \operatorname{Partition}(n)`
+  of a monomial, which renaming the letters injectively does not change
+  ({forward}`TauCeti.sigma_mk_weightPartition_mapDomain`,
+  {forward}`TauCeti.sigma_mk_weightPartition_embDomain`).
+* {forward}`TauCeti.coeff_msymm`: a monomial symmetric polynomial has coefficient $`1` at the
+  monomials of its shape and $`0` at every other monomial. {forward}`TauCeti.coeff_msymm_eq_ite`
+  states this with no hypothesis on the degree, using
+  {forward}`TauCeti.degree_eq_of_map_support_eq`: the shape of a monomial determines its degree.
+* {forward}`TauCeti.eq_sum_smul_msymm_of_coeff`: a homogeneous polynomial whose coefficients depend
+  only on the partition of the exponents is the corresponding combination of monomial symmetric
   polynomials.
-* `TauCeti.msymm_eq_zero_iff`: over a nontrivial coefficient semiring, a monomial symmetric
+* {forward}`TauCeti.msymm_eq_zero_iff`: over a nontrivial coefficient semiring, a monomial symmetric
   polynomial vanishes exactly when its partition has more parts than the alphabet has letters.
-* `TauCeti.coeff_schurPoly_eq_kostkaNumber`: **the coefficient of `s_μ` at any monomial of degree
-  `n` is a Kostka number**, that of `μ` and the partition of the monomial's exponents.
-* `TauCeti.schurPoly_eq_sum_kostkaNumber_smul_msymm`: **the monomial expansion**
-  `s_μ = ∑_ν K_{μν} m_ν`, writing a Schur polynomial as the combination of the monomial symmetric
-  polynomials whose coefficients are the Kostka numbers.  This is the expansion only: neither family
-  is linearly independent as indexed here, both containing zero terms whenever the partition has
-  more parts than the alphabet has letters.  Restricted to the partitions the alphabet does record
-  they *are* bases, and the Kostka numbers a genuine change-of-basis matrix, which is
-  `TauCeti/RingTheory/MvPolynomial/Symmetric/Schur/Basis.lean`.
-* `TauCeti.degree_partWeight`, `TauCeti.weightPartition_partWeight` and
-  `TauCeti.coeff_msymm_partWeight`: the sorted monomial of a partition the alphabet records has
-  degree `n` and shape that partition, so `m_ν` is the indicator of its own sorted monomial.  This
-  is what makes the monomial symmetric polynomials independent.
-* `TauCeti.coeff_sum_smul_msymm`: the coefficient of `∑_ν c ν • m_ν` at a monomial of degree `n`
-  is `c` at the partition of its exponents.
-* `TauCeti.prod_map_weightPartition_parts`: a product over the parts of the partition of the
-  exponents of a monomial is the product over the letters of the alphabet.
-* `TauCeti.isHomogeneous_msymm`: a monomial symmetric polynomial is homogeneous.
-* `TauCeti.weightPartition_mapDomain`, `TauCeti.weightPartition_rowLenWeight`: renaming the letters
-  injectively keeps the partition of the exponents, and the exponents of `x₀^{ν₀} x₁^{ν₁} ⋯` have
-  partition `ν`.
-* `TauCeti.aeval_snoc_zero_msymm`: **stability**, setting the last variable to zero turns `m_ν` in
-  `d + 1` variables into `m_ν` in `d` variables.
-* `MvPolynomial.map_msymm`: changing the coefficients fixes `m_ν`.
+* {forward}`TauCeti.coeff_schurPoly_eq_kostkaNumber`: *the coefficient of $`s_{\mu}` at any monomial
+  of degree $`n` is a Kostka number*, that of $`\mu` and the partition of the monomial's exponents.
+* {forward}`TauCeti.schurPoly_eq_sum_kostkaNumber_smul_msymm`: *the monomial expansion*
+  $`s_{\mu} = \sum_{\nu} K_{\mu\nu} m_{\nu}`, writing a Schur polynomial as the combination of the
+  monomial symmetric polynomials whose coefficients are the Kostka numbers. This is the expansion
+  only: neither family is linearly independent as indexed here, both containing zero terms whenever
+  the partition has more parts than the alphabet has letters. Restricted to the partitions the
+  alphabet does record they _are_ bases, and the Kostka numbers a genuine change-of-basis matrix,
+  which is {module -checked}`TauCeti.RingTheory.MvPolynomial.Symmetric.Schur.Basis`.
+* {forward}`TauCeti.degree_partWeight`, {forward}`TauCeti.weightPartition_partWeight` and
+  {forward}`TauCeti.coeff_msymm_partWeight`: the sorted monomial of a partition the alphabet records
+  has degree $`n` and shape that partition, so $`m_{\nu}` is the indicator of its own sorted
+  monomial. This is what makes the monomial symmetric polynomials independent.
+* {forward}`TauCeti.coeff_sum_smul_msymm`: the coefficient of $`\sum_{\nu} c \nu \cdot m_{\nu}` at a
+  monomial of degree $`n` is $`c` at the partition of its exponents.
+* {forward}`TauCeti.prod_map_weightPartition_parts`: a product over the parts of the partition of
+  the exponents of a monomial is the product over the letters of the alphabet.
+* {forward}`TauCeti.isHomogeneous_msymm`: a monomial symmetric polynomial is homogeneous.
+* {forward}`TauCeti.weightPartition_mapDomain`, {forward}`TauCeti.weightPartition_rowLenWeight`:
+  renaming the letters injectively keeps the partition of the exponents, and the exponents of
+  $`x_0^{\nu_0} x_1^{\nu_1} \cdots` have partition $`\nu`.
+* {forward}`TauCeti.aeval_snoc_zero_msymm`: *stability*, setting the last variable to zero turns
+  $`m_{\nu}` in $`d + 1` variables into $`m_{\nu}` in $`d` variables.
+* {forward}`MvPolynomial.map_msymm`: changing the coefficients fixes $`m_{\nu}`.
 
 ## Implementation notes
 
-One general fact is used and kept `private` here rather than stated for its own sake: that two
-families on a finite type taking the same multiset of values differ by a permutation of the index
-type.  It is the shape of the sorting argument in this file and has no other consumer yet.
+One general fact is used and kept {name (full := Lean.Parser.Command.private)}`private` here rather
+than stated for its own sake: that two families on a finite type taking the same multiset of values
+differ by a permutation of the index type. It is the shape of the sorting argument in this file and
+has no other consumer yet.
 
 ## References
 
-* [W. Fulton, *Young Tableaux*][fulton1997], Section 2.2, where `s_λ = ∑_μ K_{λμ} m_μ` is read off
-  the tableau definition.
-* R. P. Stanley, *Enumerative Combinatorics*, Volume 2, §7.10.
+* {cite "fulton1997"}[W. Fulton, _Young Tableaux_], Section 2.2, where
+  $`s_{\lambda} = \sum_{\mu} K_{\lambda\mu} m_{\mu}` is read off the tableau definition.
+* R. P. Stanley, _Enumerative Combinatorics_, Volume 2, §7.10.
 -/
 
 public section
@@ -115,8 +121,8 @@ variable {σ : Type*} [Fintype σ] [DecidableEq σ] {n : ℕ}
 
 /-! ### The partition of the exponents of a monomial -/
 
-/-- **The multiset of letters of a monomial** of total degree `n`, read as an element of
-`Sym σ n`: the letter `x` occurs as often as the exponent of `x` prescribes. -/
+/-- *The multiset of letters of a monomial* of total degree {lean}`n`, read as an element of
+{lean}`Sym σ n`: the letter $`x` occurs as often as the exponent of $`x` prescribes. -/
 noncomputable def weightSym (d : σ →₀ ℕ) (h : d.degree = n) : Sym σ n :=
   ⟨d.toMultiset, (Finsupp.card_toMultiset_eq_degree d).trans h⟩
 
@@ -126,8 +132,8 @@ theorem coe_weightSym (d : σ →₀ ℕ) (h : d.degree = n) :
     (weightSym d h : Multiset σ) = d.toMultiset :=
   (rfl)
 
-/-- **The partition of the exponents of a monomial** of total degree `n`: its parts are the nonzero
-exponents, so it is the shape of the monomial once its exponents are sorted decreasingly. -/
+/-- *The partition of the exponents of a monomial* of total degree {lean}`n`: its parts are the
+nonzero exponents, so it is the shape of the monomial once its exponents are sorted decreasingly. -/
 noncomputable def weightPartition (d : σ →₀ ℕ) (h : d.degree = n) : n.Partition :=
   Nat.Partition.ofSym (weightSym d h)
 
@@ -146,7 +152,8 @@ theorem weightPartition_parts (d : σ →₀ ℕ) (h : d.degree = n) :
   exact Multiset.map_congr rfl fun a _ => Finsupp.count_toMultiset d a
 
 omit [Fintype σ] in
-/-- **The partition of the exponents of a squarefree monomial** `∏_{i ∈ S} xᵢ` is `(1^#S)`. -/
+/-- *The partition of the exponents of a squarefree monomial* $`\prod_{i \in S} x_i` is
+{lean}`(1^#S)`. -/
 theorem weightPartition_sum_single_one (S : Finset σ)
     (h : (∑ i ∈ S, Finsupp.single i 1 : σ →₀ ℕ).degree = n) :
     weightPartition (∑ i ∈ S, Finsupp.single i 1) h = Nat.Partition.ones n := by
@@ -168,15 +175,16 @@ theorem card_parts_weightPartition_le (d : σ →₀ ℕ) (h : d.degree = n) :
   exact Finset.card_le_univ d.support
 
 omit [Fintype σ] [DecidableEq σ] in
-/-- **An exponent vector whose nonzero exponents are the parts of a partition of `n` has degree
-`n`.** -/
+/-- *An exponent vector whose nonzero exponents are the parts of a partition of {lean}`n` has degree
+{lean}`n`.* -/
 theorem degree_eq_of_map_support_eq {d : σ →₀ ℕ} (ν : n.Partition)
     (h : d.support.val.map d = ν.parts) : d.degree = n := by
   rw [Finsupp.degree_apply, Finset.sum_eq_multiset_sum, h, ν.parts_sum]
 
-/-- **A product over the parts of the partition of the exponents is a product over the letters**:
-for `φ : ℕ → M` with `φ 0 = 1`, the product of `φ` over the parts of the partition of the exponents
-of `d` is `∏ₓ φ (d x)`, each letter not occurring in `d` contributing `φ 0 = 1`. -/
+/-- *A product over the parts of the partition of the exponents is a product over the letters*: for
+$`\varphi : \mathbb{N} \to M` with {lean}`φ 0 = 1`, the product of {lean}`φ` over the parts of the
+partition of the exponents of {lean}`d` is $`\prod_x \varphi(d(x))`, each letter not occurring in
+{lean}`d` contributing {lean}`φ 0 = 1`. -/
 theorem prod_map_weightPartition_parts {M : Type*} [CommMonoid M] {φ : ℕ → M} (hφ : φ 0 = 1)
     (d : σ →₀ ℕ) (h : d.degree = n) :
     ((weightPartition d h).parts.map φ).prod = ∏ x, φ (d x) := by
@@ -184,7 +192,7 @@ theorem prod_map_weightPartition_parts {M : Type*} [CommMonoid M] {φ : ℕ → 
   exact Finsupp.prod_fintype d (fun _ k => φ k) fun _ => hφ
 
 omit [Fintype σ] in
-/-- **Renaming the letters injectively does not change the partition of the exponents** of a
+/-- *Renaming the letters injectively does not change the partition of the exponents* of a
 monomial: the nonzero exponents are carried along with their letters. -/
 theorem weightPartition_mapDomain {τ : Type*} [DecidableEq τ] {f : σ → τ}
     (hf : Function.Injective f) (d : σ →₀ ℕ) (h : (d.mapDomain f).degree = n) :
@@ -198,7 +206,7 @@ theorem weightPartition_mapDomain {τ : Type*} [DecidableEq τ] {f : σ → τ}
 /-! ### Sorting the exponents of a monomial -/
 
 omit [DecidableEq σ] in
-/-- **The exponents of a monomial**, as a multiset: the exponents of the letters that occur,
+/-- *The exponents of a monomial*, as a multiset: the exponents of the letters that occur,
 together with a zero for each letter that does not. -/
 private theorem map_univ_val (d : σ →₀ ℕ) :
     Multiset.map d univ.val
@@ -216,7 +224,7 @@ private theorem map_univ_val (d : σ →₀ ℕ) :
   rw [hval, Multiset.map_add, hzero]
 
 omit [DecidableEq σ] in
-/-- **The exponents of a sorted monomial**, as a multiset: the parts of the partition, together
+/-- *The exponents of a sorted monomial*, as a multiset: the parts of the partition, together
 with a zero for each letter beyond them.  The hypothesis is what keeps every part inside the
 alphabet. -/
 private theorem map_univ_val_partWeight (ν : n.Partition)
@@ -253,9 +261,9 @@ private theorem map_univ_val_partWeight (ν : n.Partition)
         List.getD_eq_default _ _ hi]
   rw [hreindex, hlist, ← Multiset.coe_add, Multiset.sort_eq, Multiset.coe_replicate, hlen]
 
-/-- **A monomial of total degree `n` is a rearrangement of the sorted monomial of its shape**: some
-permutation of the alphabet carries it to the exponent vector `TauCeti.partWeight` recording the
-parts of its `TauCeti.weightPartition`. -/
+/-- *A monomial of total degree {lean}`n` is a rearrangement of the sorted monomial of its shape*:
+some permutation of the alphabet carries it to the exponent vector {name}`TauCeti.partWeight`
+recording the parts of its {name}`TauCeti.weightPartition`. -/
 theorem exists_perm_mapDomain_eq_partWeight (d : σ →₀ ℕ) (h : d.degree = n) :
     ∃ e : Equiv.Perm σ, Finsupp.mapDomain e d = partWeight σ (weightPartition d h) := by
   obtain ⟨e, he⟩ := Function.exists_perm_of_map_univ_eq (u := ⇑d)
@@ -268,7 +276,7 @@ theorem exists_perm_mapDomain_eq_partWeight (d : σ →₀ ℕ) (h : d.degree = 
   rw [Function.comp_apply, Equiv.apply_symm_apply] at hy
   exact hy.symm
 
-/-- **Two monomials with the same partition of exponents are rearrangements of each other**: some
+/-- *Two monomials with the same partition of exponents are rearrangements of each other*: some
 permutation of the alphabet, which need not be finite, carries the one exponent vector to the
 other. -/
 theorem exists_perm_mapDomain_eq_of_weightPartition_eq {α : Type*} [DecidableEq α]
@@ -302,28 +310,29 @@ theorem exists_perm_mapDomain_eq_of_weightPartition_eq {α : Type*} [DecidableEq
 
 /-! ### The partition of the exponents as a sigma index
 
-The monomial basis of the symmetric functions is indexed by `Σ n, n.Partition`, and a monomial `s`
-contributes to the index `⟨s.degree, weightPartition s rfl⟩`. The following lemmas move this index
+The monomial basis of the symmetric functions is indexed by {lean}`Σ n : ℕ, n.Partition`, and a
+monomial $`s` contributes to the index
+$`\langle \deg(s), \operatorname{weightPartition}(s) \rangle`. The following lemmas move this index
 along equalities of degrees, which the dependent pair absorbs. -/
 
-/-- The index of a monomial `s` in `Σ n, n.Partition` may be written with any proof that `s` has
-degree `n`. -/
+/-- The index of a monomial {lean}`s` in {lean}`Σ n : ℕ, n.Partition` may be written with any proof
+that {lean}`s` has degree {lean}`n`. -/
 theorem sigma_mk_weightPartition_eq {α : Type*} [DecidableEq α] (s : α →₀ ℕ) {n : ℕ}
     (h : s.degree = n) :
     (⟨s.degree, weightPartition s rfl⟩ : Σ n : ℕ, n.Partition) = ⟨n, weightPartition s h⟩ := by
   subst h
   rfl
 
-/-- **Renaming the letters injectively does not change the index of a monomial** in
-`Σ n, n.Partition`. -/
+/-- *Renaming the letters injectively does not change the index of a monomial* in
+{lean}`Σ n : ℕ, n.Partition`. -/
 theorem sigma_mk_weightPartition_mapDomain {α β : Type*} [DecidableEq α] [DecidableEq β]
     {f : α → β} (hf : Function.Injective f) (s : α →₀ ℕ) :
     (⟨(s.mapDomain f).degree, weightPartition (s.mapDomain f) rfl⟩ : Σ n : ℕ, n.Partition) =
       ⟨s.degree, weightPartition s rfl⟩ := by
   rw [sigma_mk_weightPartition_eq _ (Finsupp.degree_mapDomain f s), weightPartition_mapDomain hf]
 
-/-- **Extending by zero along an embedding does not change the index of a monomial** in
-`Σ n, n.Partition`. -/
+/-- *Extending by zero along an embedding does not change the index of a monomial* in
+{lean}`Σ n : ℕ, n.Partition`. -/
 theorem sigma_mk_weightPartition_embDomain {α β : Type*} [DecidableEq α] [DecidableEq β]
     (f : α ↪ β) (s : α →₀ ℕ) :
     (⟨(s.embDomain f).degree, weightPartition (s.embDomain f) rfl⟩ : Σ n : ℕ, n.Partition) =
@@ -332,8 +341,8 @@ theorem sigma_mk_weightPartition_embDomain {α β : Type*} [DecidableEq α] [Dec
   rw [← Finsupp.embDomain_eq_mapDomain] at h
   exact h
 
-/-- **Two monomials with the same index in `Σ n, n.Partition` are rearrangements of each other**:
-some permutation of the alphabet carries the one exponent vector to the other. -/
+/-- *Two monomials with the same index in {lean}`Σ n : ℕ, n.Partition` are rearrangements of each
+other*: some permutation of the alphabet carries the one exponent vector to the other. -/
 theorem exists_perm_mapDomain_eq_of_sigma_eq {α : Type*} [DecidableEq α] {s₁ s₂ : α →₀ ℕ}
     (h : (⟨s₁.degree, weightPartition s₁ rfl⟩ : Σ n : ℕ, n.Partition) =
       ⟨s₂.degree, weightPartition s₂ rfl⟩) :
@@ -346,7 +355,7 @@ theorem exists_perm_mapDomain_eq_of_sigma_eq {α : Type*} [DecidableEq α] {s₁
 
 variable (R : Type*) [CommSemiring R]
 
-/-- **A monomial symmetric polynomial is homogeneous**: it has no monomial whose total degree is
+/-- *A monomial symmetric polynomial is homogeneous*: it has no monomial whose total degree is
 not that of its partition. -/
 @[simp]
 theorem coeff_msymm_eq_zero_of_degree_ne (ν : n.Partition) {d : σ →₀ ℕ} (h : d.degree ≠ n) :
@@ -358,9 +367,9 @@ theorem coeff_msymm_eq_zero_of_degree_ne (ν : n.Partition) {d : σ →₀ ℕ} 
   exact h (by rw [← Finsupp.card_toMultiset_eq_degree, Multiset.toFinsupp_toMultiset]; exact
       s.val.property)
 
-/-- **The coefficients of a monomial symmetric polynomial are `0` and `1`**: `m_ν` is the sum of
-the monomials of total degree `n` whose nonzero exponents are the parts of `ν`, each occurring
-once. -/
+/-- *The coefficients of a monomial symmetric polynomial are $`0` and $`1`*: $`m_{\nu}` is the sum
+of the monomials of total degree {lean}`n` whose nonzero exponents are the parts of {lean}`ν`, each
+occurring once. -/
 @[simp]
 theorem coeff_msymm (ν : n.Partition) {d : σ →₀ ℕ} (h : d.degree = n) :
     (msymm σ R ν).coeff d = if weightPartition d h = ν then 1 else 0 := by
@@ -382,9 +391,9 @@ theorem coeff_msymm (ν : n.Partition) {d : σ →₀ ℕ} (h : d.degree = n) :
     exact (congrArg (fun t : Sym σ n => Nat.Partition.ofSym t)
       ((hinj s.val).mp hcoeff)).symm.trans s.property
 
-/-- **The coefficients of a monomial symmetric polynomial**, with no hypothesis on the degree: the
-coefficient of `m_ν` at `x^d` is `1` when the nonzero exponents of `d` are the parts of `ν`, and
-`0` otherwise. -/
+/-- *The coefficients of a monomial symmetric polynomial*, with no hypothesis on the degree: the
+coefficient of $`m_{\nu}` at $`x^d` is $`1` when the nonzero exponents of {lean}`d` are the parts of
+{lean}`ν`, and $`0` otherwise. -/
 theorem coeff_msymm_eq_ite (ν : n.Partition) (d : σ →₀ ℕ) :
     (msymm σ R ν).coeff d = if d.support.val.map d = ν.parts then 1 else 0 := by
   by_cases hd : d.degree = n
@@ -393,19 +402,20 @@ theorem coeff_msymm_eq_ite (ν : n.Partition) (d : σ →₀ ℕ) :
   · rw [coeff_msymm_eq_zero_of_degree_ne R ν hd, eq_comm, ite_eq_right_iff]
     exact fun h => absurd (degree_eq_of_map_support_eq ν h) hd
 
-/-- **The coefficients of a combination of monomial symmetric polynomials**: at a monomial `x^d` of
-degree `n`, the coefficient of `∑_ν c ν • m_ν` is `c` at the partition of the exponents of `d`, the
-only `m_ν` not vanishing there. -/
+/-- *The coefficients of a combination of monomial symmetric polynomials*: at a monomial $`x^d` of
+degree {lean}`n`, the coefficient of $`\sum_{\nu} c \nu \cdot m_{\nu}` is {lean}`c` at the partition
+of the exponents of {lean}`d`, the only $`m_{\nu}` not vanishing there. -/
 theorem coeff_sum_smul_msymm (c : n.Partition → R) {d : σ →₀ ℕ} (h : d.degree = n) :
     (∑ ν : n.Partition, c ν • msymm σ R ν).coeff d = c (weightPartition d h) := by
   simp only [coeff_sum, AddMonoidAlgebra.coeff_smul_apply, coeff_msymm R _ h, smul_eq_mul,
     mul_ite, mul_one, mul_zero, Finset.sum_ite_eq, Finset.mem_univ, ite_true]
 
 variable {R} in
-/-- **A homogeneous polynomial whose coefficients depend only on the partition of the exponents is
-a combination of monomial symmetric polynomials**: if `p` is homogeneous of degree `n` and its
-coefficient at each monomial `x^d` of degree `n` is `c` at the partition of the exponents of `d`,
-then `p = ∑_ν c ν • m_ν`, the sum running over every partition of `n`. -/
+/-- *A homogeneous polynomial whose coefficients depend only on the partition of the exponents is a
+combination of monomial symmetric polynomials*: if {lean}`p` is homogeneous of degree {lean}`n` and
+its coefficient at each monomial $`x^d` of degree {lean}`n` is {lean}`c` at the partition of the
+exponents of $`d`, then $`p = \sum_{\nu} c \nu \cdot m_{\nu}`, the sum running over every partition
+of {lean}`n`. -/
 theorem eq_sum_smul_msymm_of_coeff {p : MvPolynomial σ R} (hp : p.IsHomogeneous n)
     (c : n.Partition → R)
     (h : ∀ (d : σ →₀ ℕ) (hd : d.degree = n), p.coeff d = c (weightPartition d hd)) :
@@ -418,8 +428,8 @@ theorem eq_sum_smul_msymm_of_coeff {p : MvPolynomial σ R} (hp : p.IsHomogeneous
     exact (Finset.sum_eq_zero fun ν _ => by
       rw [coeff_msymm_eq_zero_of_degree_ne R ν hd, mul_zero]).symm
 
-/-- **A monomial symmetric polynomial vanishes when its partition has more parts than the alphabet
-has letters**: no monomial in that alphabet uses that many distinct letters. -/
+/-- *A monomial symmetric polynomial vanishes when its partition has more parts than the alphabet
+has letters*: no monomial in that alphabet uses that many distinct letters. -/
 @[simp]
 theorem msymm_eq_zero_of_card_lt (ν : n.Partition) (h : Fintype.card σ < ν.parts.card) :
     msymm σ R ν = 0 := by
@@ -428,7 +438,7 @@ theorem msymm_eq_zero_of_card_lt (ν : n.Partition) (h : Fintype.card σ < ν.pa
   obtain ⟨t, rfl⟩ := s
   exact le_of_eq_of_le (Multiset.card_map _ _) (Finset.card_le_univ (t : Multiset σ).toFinset)
 
-/-- **A monomial symmetric polynomial is homogeneous** of degree the natural number its partition
+/-- *A monomial symmetric polynomial is homogeneous* of degree the natural number its partition
 partitions: every monomial occurring in it has the parts of the partition as its exponents. -/
 theorem isHomogeneous_msymm (ν : n.Partition) : (msymm σ R ν).IsHomogeneous n := by
   intro d hd
@@ -439,19 +449,19 @@ theorem isHomogeneous_msymm (ν : n.Partition) : (msymm σ R ν).IsHomogeneous n
 /-! ### The sorted monomial of a partition -/
 
 omit [DecidableEq σ] in
-/-- **The sorted monomial of a partition of `n` has total degree `n`**, its exponents being the
-parts of the partition padded with zeros.  The hypothesis is what keeps every part inside the
-alphabet: a longer partition would be truncated. -/
+/-- *The sorted monomial of a partition of {lean}`n` has total degree {lean}`n`*, its exponents
+being the parts of the partition padded with zeros. The hypothesis is what keeps every part inside
+the alphabet: a longer partition would be truncated. -/
 theorem degree_partWeight (ν : n.Partition) (hν : ν.parts.card ≤ Fintype.card σ) :
     (partWeight σ ν).degree = n := by
   rw [Finsupp.degree_eq_sum, Finset.sum_eq_multiset_sum, map_univ_val_partWeight ν hν,
     Multiset.sum_add, Multiset.sum_replicate, smul_zero, add_zero]
   exact ν.parts_sum
 
-/-- **Sorting the exponents of an already sorted monomial changes nothing**: the partition of the
-exponents of `TauCeti.partWeight σ ν` is `ν` itself.  Together with `TauCeti.coeff_msymm` this
-says that the monomial symmetric polynomials take the value `1` at their own sorted monomial and
-`0` at every other one. -/
+/-- *Sorting the exponents of an already sorted monomial changes nothing*: the partition of the
+exponents of {lean}`TauCeti.partWeight σ ν` is {lean}`ν` itself. Together with
+{name}`TauCeti.coeff_msymm` this says that the monomial symmetric polynomials take the value $`1` at
+their own sorted monomial and $`0` at every other one. -/
 theorem weightPartition_partWeight (ν : n.Partition)
     (h : (partWeight σ ν).degree = n) : weightPartition (partWeight σ ν) h = ν := by
   -- The degree of `partWeight σ ν` is `n` only if no part is truncated.
@@ -480,8 +490,8 @@ theorem weightPartition_partWeight (ν : n.Partition)
     Multiset.filter_eq_self.mpr hpos,
     Multiset.filter_eq_self.mpr fun a ha => ν.parts_pos ha] at this
 
-/-- **A monomial symmetric polynomial is the indicator of its own sorted monomial**: `m_ν` has
-coefficient `1` at the sorted monomial of `ν` and `0` at the sorted monomial of any other
+/-- *A monomial symmetric polynomial is the indicator of its own sorted monomial*: $`m_{\nu}` has
+coefficient $`1` at the sorted monomial of {lean}`ν` and $`0` at the sorted monomial of any other
 partition.  This is the statement that the monomial symmetric polynomials are dual to the sorted
 monomials, and the reason they are linearly independent. -/
 @[simp]
@@ -489,8 +499,8 @@ theorem coeff_msymm_partWeight (ν ξ : n.Partition) (hξ : ξ.parts.card ≤ Fi
     (msymm σ R ν).coeff (partWeight σ ξ) = if ξ = ν then 1 else 0 := by
   rw [coeff_msymm R ν (degree_partWeight ξ hξ), weightPartition_partWeight ξ]
 
-/-- Over a nontrivial commutative semiring, `msymm σ R ν` is zero exactly when
-`ν.parts.card` exceeds the size of the alphabet. -/
+/-- Over a nontrivial commutative semiring, {lean}`msymm σ R ν` is zero exactly when
+{lean}`ν.parts.card` exceeds the size of the alphabet. -/
 @[simp]
 theorem msymm_eq_zero_iff [Nontrivial R] (ν : n.Partition) :
     msymm σ R ν = 0 ↔ Fintype.card σ < ν.parts.card := by
@@ -503,16 +513,17 @@ theorem msymm_eq_zero_iff [Nontrivial R] (ν : n.Partition) :
   exact zero_ne_one hcoeff
 
 omit [Fintype σ] [DecidableEq σ] in
-/-- **The monomial `x₀^{ν₀} x₁^{ν₁} ⋯` has total degree `n`** in an alphabet `Fin N` with at least
-as many letters as the partition `ν` of `n` has parts. -/
+/-- *The monomial $`x_0^{\nu_0} x_1^{\nu_1} \cdots` has total degree {lean}`n`* in an alphabet
+{lean}`Fin N` with at least as many letters as the partition {lean}`ν` of {lean}`n` has parts. -/
 theorem degree_rowLenWeight_ofPartition {N : ℕ} (ν : n.Partition) (hν : ν.parts.card ≤ N) :
     (rowLenWeight N (YoungDiagram.ofPartition ν)).degree = n := by
   rw [degree_rowLenWeight (by rwa [YoungDiagram.colLen_zero_ofPartition]),
     YoungDiagram.card_ofPartition]
 
-/-- **The partition of the exponents of `x₀^{ν₀} x₁^{ν₁} ⋯` is `ν`**: in an alphabet `Fin N` with
-at least as many letters as `ν` has parts, the exponent vector `TauCeti.rowLenWeight` of the
-diagram of `ν` lists the parts of `ν` in decreasing order. -/
+/-- *The partition of the exponents of $`x_0^{\nu_0} x_1^{\nu_1} \cdots` is {lean}`ν`*: in an
+alphabet {lean}`Fin N` with at least as many letters as {lean}`ν` has parts, the exponent vector
+{name}`TauCeti.rowLenWeight` of the diagram of {lean}`ν` lists the parts of {lean}`ν` in decreasing
+order. -/
 theorem weightPartition_rowLenWeight {N : ℕ} (ν : n.Partition) (hν : ν.parts.card ≤ N)
     (h : (rowLenWeight N (YoungDiagram.ofPartition ν)).degree = n) :
     weightPartition (rowLenWeight N (YoungDiagram.ofPartition ν)) h = ν := by
@@ -541,10 +552,12 @@ theorem weightPartition_rowLenWeight {N : ℕ} (ν : n.Partition) (hν : ν.part
 
 /-! ### Stability -/
 
-/-- **Stability of the monomial symmetric polynomials**: setting the last of `d + 1` variables to
-`0` turns `m_ν` in `d + 1` variables into `m_ν` in `d` variables.
+/-- *Stability of the monomial symmetric polynomials*: setting the last of $`d + 1` variables to
+$`0` turns $`m_{\nu}` in $`d + 1` variables into $`m_{\nu}` in {lean}`d` variables.
 
-Not a `simp` lemma, for the reason recorded at `TauCeti.aeval_snoc_zero_diagramSchurPoly`. -/
+Not a {tactic}`simp` lemma, for the reason recorded at
+{name (scope := "TauCeti.RingTheory.MvPolynomial.Symmetric.Schur.Branching")}`TauCeti.aeval_snoc_zero_diagramSchurPoly`.
+-/
 theorem aeval_snoc_zero_msymm (d : ℕ) (ν : n.Partition) :
     aeval (Fin.snoc (X : Fin d → MvPolynomial (Fin d) R) 0) (msymm (Fin (d + 1)) R ν) =
       msymm (Fin d) R ν := by
@@ -560,8 +573,8 @@ theorem aeval_snoc_zero_msymm (d : ℕ) (ν : n.Partition) :
 
 variable (μ : n.Partition)
 
-/-- **The coefficient of a Schur polynomial at any monomial of degree `n` is a Kostka number**:
-that of the shape `μ` and the partition of the monomial's exponents.  The exponents need not be
+/-- *The coefficient of a Schur polynomial at any monomial of degree {lean}`n` is a Kostka number*:
+that of the shape {lean}`μ` and the partition of the monomial's exponents. The exponents need not be
 sorted, since sorting them is a permutation of the alphabet, which a symmetric polynomial does not
 see. -/
 @[simp]
@@ -574,11 +587,12 @@ theorem coeff_schurPoly_eq_kostkaNumber {d : σ →₀ ℕ} (h : d.degree = n) :
   rw [← hsymm, he, coeff_schurPoly_partWeight μ _
     (by rw [YoungDiagram.colLen_zero_ofPartition]; exact card_parts_weightPartition_le d h)]
 
-/-- **The monomial expansion of a Schur polynomial**: `s_μ = ∑_ν K_{μν} m_ν`, expanding `s_μ` in
-the monomial symmetric polynomials with the Kostka numbers as its coefficients.  The sum runs over
-every partition of `n`: those with more parts than the alphabet has letters contribute nothing,
-their monomial symmetric polynomial vanishing there.  (Being an expansion, this does not by itself
-say that the Kostka numbers are a change-of-basis matrix: no basis result is proved here.) -/
+/-- *The monomial expansion of a Schur polynomial*: $`s_{\mu} = \sum_{\nu} K_{\mu\nu} m_{\nu}`,
+expanding $`s_{\mu}` in the monomial symmetric polynomials with the Kostka numbers as its
+coefficients. The sum runs over every partition of {lean}`n`: those with more parts than the
+alphabet has letters contribute nothing, their monomial symmetric polynomial vanishing there. (Being
+an expansion, this does not by itself say that the Kostka numbers are a change-of-basis matrix: no
+basis result is proved here.) -/
 theorem schurPoly_eq_sum_kostkaNumber_smul_msymm :
     schurPoly σ R μ = ∑ ν : n.Partition, (kostkaNumber μ ν : R) • msymm σ R ν :=
   eq_sum_smul_msymm_of_coeff (isHomogeneous_schurPoly μ) _ fun _ hd =>
@@ -588,7 +602,7 @@ end TauCeti
 
 namespace MvPolynomial
 
-/-- **Changing the coefficients fixes the monomial symmetric polynomials.** -/
+/-- *Changing the coefficients fixes the monomial symmetric polynomials.* -/
 @[simp]
 theorem map_msymm {σ R S : Type*} [Fintype σ] [DecidableEq σ] [CommSemiring R] [CommSemiring S]
     {n : ℕ} (μ : n.Partition) (f : R →+* S) : map f (msymm σ R μ) = msymm σ S μ := by

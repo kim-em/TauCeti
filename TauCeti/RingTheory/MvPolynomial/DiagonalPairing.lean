@@ -9,6 +9,8 @@ public import Mathlib.LinearAlgebra.BilinearForm.Properties
 public import Mathlib.RingTheory.MvPolynomial.Basic
 import TauCeti.RingTheory.MvPolynomial.Basic
 
+set_option doc.verso true
+
 /-!
 # Monomial-diagonal pairings
 
@@ -22,7 +24,7 @@ namespace MvPolynomial
 
 variable {σ R : Type*} [CommSemiring R]
 
-/-- The bilinear pairing in which the monomials are orthogonal with diagonal weights `w`. -/
+/-- The bilinear pairing in which the monomials are orthogonal with diagonal weights {lean}`w`. -/
 noncomputable def monomialDiagonalPairing (w : (σ →₀ ℕ) → R) :
     LinearMap.BilinForm R (MvPolynomial σ R) :=
   (basisMonomials σ R).constr R fun d ↦ w d • lcoeff R d

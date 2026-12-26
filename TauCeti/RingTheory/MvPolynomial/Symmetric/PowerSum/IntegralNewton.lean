@@ -8,37 +8,43 @@ module
 public import Mathlib.RingTheory.MvPolynomial.Symmetric.Defs
 import TauCeti.RingTheory.MvPolynomial.Symmetric.Elementary
 import Mathlib.Tactic.Ring
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Integral Newton polynomials in power sums
 
-`integralNewtonPolynomial j m` is the integral recurrence
-`P₀,ₘ = 1`, `Pⱼ₊₁,ₘ = Xₘ Pⱼ,₁ - j Pⱼ,ₘ₊₁`.
-At power sums, `Pⱼ,₁` evaluates to `j!` times the elementary symmetric function.
-Unlike `esymmPsumPoly`, this family uses no division and is meaningful over every commutative ring;
+{forward}`TauCeti.integralNewtonPolynomial` $`j` $`m` is the integral recurrence $`P_{0,m} = 1`,
+$`P_{j+1,m} = X_m P_{j,1} - j P_{j,m+1}`. At power sums, $`P_{j,1}` evaluates to $`j!` times the
+elementary symmetric function. Unlike the division-based family expressing elementary symmetric
+functions in power sums, this family uses no division and is meaningful over every commutative ring;
 the extra index supports the geometric-power evaluations in
-`TauCeti.RingTheory.TraceFunctional.Newton`. This family recovers factorially scaled elementary
-symmetric functions from power sums, whereas `newtonMvPolynomial` expresses power sums in
-elementary symmetric functions.
+{module -checked}`TauCeti.RingTheory.TraceFunctional.Newton`. This family recovers factorially
+scaled elementary symmetric functions from power sums, whereas the Newton polynomial family
+expresses power sums in elementary symmetric functions.
 
 ## Main declarations
 
-* `TauCeti.integralNewtonPolynomial`, `TauCeti.integralNewtonPolynomial_zero` and
-  `TauCeti.integralNewtonPolynomial_succ` define and characterize the recurrence.
-* `TauCeti.map_integralNewtonPolynomial` changes its coefficient ring.
-* `Multiset.eval_integralNewtonPolynomial` evaluates it at power sums.
+* {forward}`TauCeti.integralNewtonPolynomial`, {forward}`TauCeti.integralNewtonPolynomial_zero` and
+  {forward}`TauCeti.integralNewtonPolynomial_succ` define and characterize the recurrence.
+* {forward}`TauCeti.map_integralNewtonPolynomial` changes its coefficient ring.
+* {forward}`Multiset.eval_integralNewtonPolynomial` evaluates it at power sums.
 
 ## Provenance
 
-`TauCeti.integralNewtonPolynomial` and its multiset evaluation adapt `New.newtonPoly` and
-`New.eval_newtonPoly` in
-`src/Lib/GaloisRep/Pseudocharacter/Pseudorepresentations.lean` in grh-lean
-(https://github.com/lsernau/grh-lean, commit `72fead1`, Apache 2.0,
-Copyright 2026 Anthropic, PBC). The commutative-ring generality is new here.
+{forward}`TauCeti.integralNewtonPolynomial` and its multiset evaluation adapt the source's Newton
+polynomial definition and the source's lemma evaluating it in
+[src/Lib/GaloisRep/Pseudocharacter/Pseudorepresentations.lean][Pseudorepresentations] in grh-lean
+(https://github.com/lsernau/grh-lean, commit [72fead1][grhlean-72fead1], Apache 2.0, Copyright 2026
+Anthropic, PBC). The commutative-ring generality is new here.
 
 ## References
 
-* I. G. Macdonald, *Symmetric Functions and Hall Polynomials*, 2nd ed. (1995), Chapter I, §2.
+* I. G. Macdonald, _Symmetric Functions and Hall Polynomials_, 2nd ed. (1995), Chapter I, §2.
+
+[Pseudorepresentations]: https://github.com/lsernau/grh-lean/blob/72fead102f663d5c7a407964a13dc0cf9d977207/grh/src/Lib/GaloisRep/Pseudocharacter/Pseudorepresentations.lean
+[grhlean-72fead1]: https://github.com/lsernau/grh-lean/tree/72fead102f663d5c7a407964a13dc0cf9d977207
 -/
 
 public section
@@ -49,8 +55,8 @@ namespace TauCeti
 
 variable {k : Type*} [CommRing k]
 
-/-- The integral Newton recurrence `P₀,ₘ = 1`, `Pⱼ₊₁,ₘ = Xₘ Pⱼ,₁ - j Pⱼ,ₘ₊₁`.
-Evaluating `Pⱼ,₁` at power sums gives `j!` times the `j`-th elementary symmetric function. -/
+/-- The integral Newton recurrence $`P_{0,m} = 1`, $`P_{j+1,m} = X_m P_{j,1} - j P_{j,m+1}`.
+Evaluating $`P_{j,1}` at power sums gives $`j!` times the $`j`-th elementary symmetric function. -/
 noncomputable def integralNewtonPolynomial : ℕ → ℕ → MvPolynomial ℕ k :=
   Nat.rec 1 fun j b m ↦ X m * b 1 - j • b (m + 1)
 
@@ -60,7 +66,7 @@ lemma integralNewtonPolynomial_zero (m : ℕ) :
     integralNewtonPolynomial 0 m = (1 : MvPolynomial ℕ k) :=
   (rfl)
 
-/-- The recursion that defines `integralNewtonPolynomial`. -/
+/-- The recursion that defines {name}`integralNewtonPolynomial`. -/
 lemma integralNewtonPolynomial_succ (j m : ℕ) :
     integralNewtonPolynomial (j + 1) m =
       (X m * integralNewtonPolynomial j 1 -

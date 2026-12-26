@@ -13,6 +13,8 @@ import TauCeti.LinearAlgebra.Matrix.Triangular
 import Mathlib.Tactic.LinearCombination
 import Mathlib.Tactic.Ring
 
+set_option doc.verso true
+
 /-!
 # Independence of permutation divided differences
 
@@ -28,9 +30,9 @@ field or localization is required.
 
 ## References
 
-* M. Khovanov and A. Lauda, *A diagrammatic approach to categorification of quantum groups I*,
+* M. Khovanov and A. Lauda, _A diagrammatic approach to categorification of quantum groups I_,
   §2.2–2.3, for the divided differences and triangular independence argument.
-* R. Rouquier, *Quiver Hecke algebras and 2-Lie algebras*, §3.2.3, Propositions 3.7–3.8.
+* R. Rouquier, _Quiver Hecke algebras and 2-Lie algebras_, §3.2.3, Propositions 3.7–3.8.
 -/
 
 public section

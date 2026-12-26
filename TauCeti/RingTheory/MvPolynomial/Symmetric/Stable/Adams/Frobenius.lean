@@ -8,24 +8,28 @@ module
 public import TauCeti.RingTheory.MvPolynomial.Symmetric.Stable.Adams.Basic
 public import TauCeti.RingTheory.MvPolynomial.Symmetric.Stable.Monomial
 import TauCeti.RingTheory.MvPolynomial.Expand
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # The Adams operations lift Frobenius
 
-Over `ℤ`, the Adams operation `ψ_p` of `TauCeti.SymmetricFunction.adams` for a prime `p` lifts the
-Frobenius of `Λ / p Λ`: `ψ_p f ≡ f^p` modulo `p Λ`. Every monomial coordinate of `ψ_p f - f^p` is
-a coefficient of `expand p g - g^p` for the specialization `g` of `f` to a finite alphabet, and
-these are divisible by `p`.
+Over $`\mathbb{Z}`, the Adams operation $`\psi_p` of {name}`TauCeti.SymmetricFunction.adams` for a
+prime $`p` lifts the Frobenius of $`\Lambda / p \Lambda`: $`\psi_p f \equiv f^p` modulo
+$`p \Lambda`. Every monomial coordinate of $`\psi_p f - f^p` is a coefficient of
+$`\operatorname{expand}(p, g) - g^p` for the specialization $`g` of $`f` to a finite alphabet, and
+these are divisible by $`p`.
 
 ## Main results
 
-* `TauCeti.SymmetricFunction.natCast_dvd_adams_sub_pow`: over `ℤ`, `ψ_p f - f^p` lies in `p Λ`
-  for a prime `p`.
+* {forward}`TauCeti.SymmetricFunction.natCast_dvd_adams_sub_pow`: over $`\mathbb{Z}`,
+  $`\psi_p f - f^p` lies in $`p \Lambda` for a prime $`p`.
 
 ## References
 
-* D. Grinberg and V. Reiner, *Hopf algebras in combinatorics*, arXiv:1409.8356, Exercises 2.9.9
-  and 2.9.10: the congruence `ψ_p f ≡ f^p` modulo `p`.
+* D. Grinberg and V. Reiner, _Hopf algebras in combinatorics_, arXiv:1409.8356, Exercises 2.9.9
+  and 2.9.10: the congruence $`\psi_p f \equiv f^p` modulo $`p`.
 -/
 
 public section
@@ -36,8 +40,8 @@ open _root_.MvPolynomial
 
 namespace SymmetricFunction
 
-/-- A symmetric function over `ℤ` whose coordinates in a basis are all divisible by `p` is
-divisible by `p`. -/
+/-- A symmetric function over $`\mathbb{Z}` whose coordinates in a basis are all divisible by
+{lean}`p` is divisible by {lean}`p`. -/
 private theorem natCast_dvd_of_forall_dvd_repr {ι : Type*}
     (b : Module.Basis ι ℤ (SymmetricFunction ℤ)) (p : ℕ) {y : SymmetricFunction ℤ}
     (h : ∀ i, (p : ℤ) ∣ b.repr y i) : (p : SymmetricFunction ℤ) ∣ y := by
@@ -49,8 +53,8 @@ private theorem natCast_dvd_of_forall_dvd_repr {ι : Type*}
   refine ⟨b.repr.symm c, ?_⟩
   rw [← b.repr.symm_apply_apply y, ← hc, hpc, map_smul, natCast_zsmul, nsmul_eq_mul]
 
-/-- **The Adams operation lifts Frobenius**: over `ℤ`, `ψ_p f - f^p` lies in `p Λ` for every prime
-`p` and every symmetric function `f`. -/
+/-- *The Adams operation lifts Frobenius*: over $`\mathbb{Z}`, $`\psi_p f - f^p` lies in
+$`p \Lambda` for every prime {lean}`p` and every symmetric function $`f`. -/
 theorem natCast_dvd_adams_sub_pow (p : ℕ) [Fact p.Prime] (x : SymmetricFunction ℤ) :
     (p : SymmetricFunction ℤ) ∣ adams ℤ p x - x ^ p := by
   refine natCast_dvd_of_forall_dvd_repr (monomialBasis ℤ) p fun μ => ?_

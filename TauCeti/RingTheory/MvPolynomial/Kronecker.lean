@@ -10,56 +10,64 @@ public import Mathlib.LinearAlgebra.LinearIndependent.Basic
 public import Mathlib.RingTheory.MvPolynomial.Basic
 public import TauCeti.RingTheory.MvPolynomial.HasseDeriv.Taylor
 public import TauCeti.RingTheory.MvPolynomial.Lazard.Valuation
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # The Kronecker substitution
 
-For a weight `e : σ → ℕ`, the *Kronecker substitution* `Xₛ ↦ T ^ eₛ` turns a multivariate
-polynomial into a polynomial in one variable `T`, sending the monomial `c X^μ` to
-`c T ^ (weight e μ)` (`MvPolynomial.aeval_X_pow_left_monomial`). It is injective on the
-polynomials supported in any set of exponent vectors on which `weight e` is injective, and every
-finite set of exponent vectors admits such a weight.
-Consequently a finite family of multivariate polynomials can be carried to a family of univariate
-polynomials while preserving linear independence. This reduces statements about several
+For a weight $`e : \sigma \to \mathbb{N}`, the _Kronecker substitution_ $`X_s \mapsto T^e_s` turns a
+multivariate polynomial into a polynomial in one variable $`T`, sending the monomial $`c X^{\mu}` to
+$`c T^{\operatorname{weight}(e, \mu)}` ({name}`MvPolynomial.aeval_X_pow_left_monomial`). It is
+injective on the polynomials supported in any set of exponent vectors on which
+$`\operatorname{weight}(e)` is injective, and every finite set of exponent vectors admits such a
+weight. Consequently a finite family of multivariate polynomials can be carried to a family of
+univariate polynomials while preserving linear independence. This reduces statements about several
 variables, such as the generalized Wronskian criterion, to the one-variable case.
 
-Translating `T` to `T + a` turns the substitution into `Xₛ ↦ (T + a) ^ eₛ - a ^ eₛ` applied to
-the Taylor expansion of `f` at `(a ^ eₛ)ₛ`. This gives a chain rule: Hasse derivatives of the
-image of `f`, evaluated at `a`, are linear combinations of the Hasse derivatives of `f`
-evaluated at `(a ^ eₛ)ₛ`.
+Translating $`T` to $`T + a` turns the substitution into $`X_s \mapsto (T + a)^e_s - a^e_s` applied
+to the Taylor expansion of $`f` at $`(a^e_s)_s`. This gives a chain rule: Hasse derivatives of the
+image of $`f`, evaluated at $`a`, are linear combinations of the Hasse derivatives of $`f` evaluated
+at $`(a^e_s)_s`.
 
 ## Main results
 
-* `Finsupp.exists_injOn_weight`: every finite set of exponent vectors is separated by
-  `weight e` for some `e : σ → ℕ`.
-* `MvPolynomial.coeff_aeval_X_pow_weight`: if `weight e` is injective on a set containing the
-  support of `f` and `μ`, the coefficient of `T ^ (weight e μ)` is that of `X^μ` in `f`.
-* `MvPolynomial.injOn_aeval_X_pow`, `MvPolynomial.linearIndependent_aeval_X_pow`: the
-  substitution is injective on such polynomials and preserves linear independence of families
+* {forward}`Finsupp.exists_injOn_weight`: every finite set of exponent vectors is separated by
+  $`\operatorname{weight}(e)` for some $`e : \sigma \to \mathbb{N}`.
+* {forward}`MvPolynomial.coeff_aeval_X_pow_weight`: if $`\operatorname{weight}(e)` is injective on a
+  set containing the support of $`f` and $`\mu`, the coefficient of
+  $`T^{\operatorname{weight}(e, \mu)}` is that of $`X^{\mu}` in $`f`.
+* {forward}`MvPolynomial.injOn_aeval_X_pow`, {forward}`MvPolynomial.linearIndependent_aeval_X_pow`:
+  the substitution is injective on such polynomials and preserves linear independence of families
   supported there.
-* `MvPolynomial.taylor_aeval_X_pow`: the substitution intertwines the Taylor expansions at `a`
-  and at `(a ^ eₛ)ₛ`.
-* `MvPolynomial.eval_hasseDeriv_aeval_X_pow`: the chain rule for the substitution; the `k`-th
-  Hasse derivative of the image only involves Hasse derivatives `∂^ν f` with `|ν| ≤ k`
-  (`MvPolynomial.coeff_aeval_X_add_C_pow_sub_C_eq_zero`).
+* {forward}`MvPolynomial.taylor_aeval_X_pow`: the substitution intertwines the Taylor expansions at
+  $`a` and at $`(a^e_s)_s`.
+* {forward}`MvPolynomial.eval_hasseDeriv_aeval_X_pow`: the chain rule for the substitution; the
+  $`k`-th Hasse derivative of the image only involves Hasse derivatives $`\partial^{\nu} f` with
+  $`|\nu| \le k` ({forward}`MvPolynomial.coeff_aeval_X_add_C_pow_sub_C_eq_zero`).
 
 ## Implementation notes
 
 The variables may form an arbitrary type. A separating weight is a Lazard evaluator
-(`TauCeti.exists_isLazardEvaluator`, `TauCeti.IsLazardEvaluator.weight_injOn`) for a linear
-order on the variables chosen locally from a well-ordering; the statement does not depend on
+({name}`TauCeti.exists_isLazardEvaluator`, {name}`TauCeti.IsLazardEvaluator.weight_injOn`) for a
+linear order on the variables chosen locally from a well-ordering; the statement does not depend on
 that order.
 
 ## References
 
-* L. Pottmeyer, *Diophantine Approximation*, lecture notes (version of 17 January 2022), §3.3,
-  Exercise 3.5, which uses the weights `eⱼ = Bʲ` for `B` larger than all partial degrees.
-* E. Bombieri and W. Gubler, *Heights in Diophantine Geometry*, Cambridge University Press
+* L. Pottmeyer, _Diophantine Approximation_, lecture notes (version of 17 January 2022), §3.3,
+  Exercise 3.5, which uses the weights $`e_j = B^j` for $`B` larger than all partial degrees.
+* E. Bombieri and W. Gubler, _Heights in Diophantine Geometry_, Cambridge University Press
   (2006), proof of Proposition 6.3.10.
-* The injectivity of the substitution on separated supports and its use for linear independence
-  are adapted from Ralf Stephan's `DiophantineApproximation/GeneralizedWronskian.lean`
-  in [`rwst/Subspace-Theorems`](https://github.com/rwst/Subspace-Theorems), commit
-  `5cff93ceb4b69b2048473301411763febe96bb3f` (Apache 2.0).
+* The injectivity of the substitution on separated supports and its use for linear independence are
+  adapted from Ralf Stephan's
+  [DiophantineApproximation/GeneralizedWronskian.lean][GeneralizedWronskian] in
+  [rwst/Subspace-Theorems](https://github.com/rwst/Subspace-Theorems), commit
+  [5cff93ceb4b69b2048473301411763febe96bb3f][SubspaceTheorems-5cff93c] (Apache 2.0).
+
+[GeneralizedWronskian]: https://github.com/rwst/Subspace-Theorems/blob/5cff93ceb4b69b2048473301411763febe96bb3f/DiophantineApproximation/GeneralizedWronskian.lean
+[SubspaceTheorems-5cff93c]: https://github.com/rwst/Subspace-Theorems/tree/5cff93ceb4b69b2048473301411763febe96bb3f
 -/
 
 public section
@@ -70,8 +78,9 @@ namespace Finsupp
 
 variable {σ : Type*}
 
-/-- Every finite set of exponent vectors is separated by a single weight: some `e : σ → ℕ`
-makes `weight e` injective on it. No order on the variables is needed. -/
+/-- Every finite set of exponent vectors is separated by a single weight: some
+$`e : \sigma \to \mathbb{N}` makes $`\operatorname{weight}(e)` injective on it. No order on the
+variables is needed. -/
 theorem exists_injOn_weight (T : Finset (σ →₀ ℕ)) :
     ∃ e : σ → ℕ, Set.InjOn (weight e) (T : Set (σ →₀ ℕ)) := by
   let _ : LinearOrder σ := WellOrderingRel.isWellOrder.linearOrder
@@ -90,9 +99,10 @@ section CommSemiring
 
 variable [CommSemiring R]
 
-/-- If `weight e` is injective on a set `T` containing the support of `f` and the exponent `μ`,
-then after the Kronecker substitution `Xₛ ↦ T ^ eₛ` the coefficient of `T ^ (weight e μ)` is the
-coefficient of `X^μ` in `f`. -/
+/-- If $`\operatorname{weight}(e)` is injective on a set {lean}`T` containing the support of
+{lean}`f` and the exponent {lean}`μ`, then after the Kronecker substitution $`X_s \mapsto T^e_s` the
+coefficient of $`T^{\operatorname{weight}(e, \mu)}` is the coefficient of $`X^{\mu}` in {lean}`f`.
+-/
 theorem coeff_aeval_X_pow_weight {e : σ → ℕ} {T : Set (σ →₀ ℕ)} (he : Set.InjOn (weight e) T)
     {f : MvPolynomial σ R} (hf : ↑f.support ⊆ T) {μ : σ →₀ ℕ} (hμ : μ ∈ T) :
     (aeval (fun s ↦ (Polynomial.X : Polynomial R) ^ e s) f).coeff (weight e μ) = f.coeff μ := by
@@ -104,8 +114,8 @@ theorem coeff_aeval_X_pow_weight {e : σ → ℕ} {T : Set (σ →₀ ℕ)} (he 
     absurd (he hμ (hf hν) h).symm hne) fun h ↦ by simp [notMem_support_iff.mp h]]
   simp
 
-/-- The Kronecker substitution `Xₛ ↦ T ^ eₛ` is injective on the polynomials supported in a set
-of exponent vectors on which `weight e` is injective. -/
+/-- The Kronecker substitution $`X_s \mapsto T^e_s` is injective on the polynomials supported in a
+set of exponent vectors on which $`\operatorname{weight}(e)` is injective. -/
 theorem injOn_aeval_X_pow {e : σ → ℕ} {T : Set (σ →₀ ℕ)} (he : Set.InjOn (weight e) T) :
     Set.InjOn (aeval fun s ↦ (Polynomial.X : Polynomial R) ^ e s)
       (restrictSupport R T : Set (MvPolynomial σ R)) := by
@@ -116,8 +126,9 @@ theorem injOn_aeval_X_pow {e : σ → ℕ} {T : Set (σ →₀ ℕ)} (he : Set.I
   · rw [← coeff_aeval_X_pow_weight he hf hμ, ← coeff_aeval_X_pow_weight he hg hμ, h]
   · rw [notMem_support_iff.mp fun h ↦ hμ (hf h), notMem_support_iff.mp fun h ↦ hμ (hg h)]
 
-/-- The Kronecker substitution `Xₛ ↦ T ^ eₛ` preserves linear independence of a family of
-polynomials supported in a set of exponent vectors on which `weight e` is injective. -/
+/-- The Kronecker substitution $`X_s \mapsto T^e_s` preserves linear independence of a family of
+polynomials supported in a set of exponent vectors on which $`\operatorname{weight}(e)` is
+injective. -/
 theorem linearIndependent_aeval_X_pow {ι : Type*} {e : σ → ℕ} {T : Set (σ →₀ ℕ)}
     (he : Set.InjOn (weight e) T) {φ : ι → MvPolynomial σ R} (hφT : ∀ i, ↑(φ i).support ⊆ T)
     (hφ : LinearIndependent R φ) :
@@ -134,8 +145,9 @@ section CommRing
 
 variable [CommRing R]
 
-/-- Translating `T` to `T + a` after the Kronecker substitution `Xₛ ↦ T ^ eₛ` is the same as
-translating `X` to `X + (a ^ eₛ)ₛ` and then substituting `Xₛ ↦ (T + a) ^ eₛ - a ^ eₛ`. -/
+/-- Translating $`T` to $`T + a` after the Kronecker substitution $`X_s \mapsto T^e_s` is the same
+as translating {name}`X` to $`X + (a^e_s)_s` and then substituting
+$`X_s \mapsto (T + a)^e_s - a^e_s`. -/
 theorem taylor_aeval_X_pow (e : σ → ℕ) (a : R) (f : MvPolynomial σ R) :
     Polynomial.taylor a (aeval (fun s ↦ (Polynomial.X : Polynomial R) ^ e s) f) =
       aeval (fun s ↦ (Polynomial.X + Polynomial.C a) ^ e s - Polynomial.C (a ^ e s))
@@ -146,8 +158,8 @@ theorem taylor_aeval_X_pow (e : σ → ℕ) (a : R) (f : MvPolynomial σ R) :
     algHom_ext fun s ↦ by simp [taylor_X]
   simpa using DFunLike.congr_fun h f
 
-/-- The translated Kronecker substitution `Xₛ ↦ (T + a) ^ eₛ - a ^ eₛ` sends `X^ν` to a multiple
-of `T ^ |ν|`, so the coefficients of `T ^ k` with `k < |ν|` vanish. -/
+/-- The translated Kronecker substitution $`X_s \mapsto (T + a)^e_s - a^e_s` sends $`X^{\nu}` to a
+multiple of $`T^{|\nu|}`, so the coefficients of $`T^k` with $`k < |\nu|` vanish. -/
 theorem coeff_aeval_X_add_C_pow_sub_C_eq_zero (e : σ → ℕ) (a : R) (ν : σ →₀ ℕ) {k : ℕ}
     (hk : k < ν.degree) :
     (aeval (fun s ↦ (Polynomial.X + Polynomial.C a) ^ e s - Polynomial.C (a ^ e s))
@@ -158,9 +170,10 @@ theorem coeff_aeval_X_add_C_pow_sub_C_eq_zero (e : σ → ℕ) (a : R) (ν : σ 
   rw [Polynomial.X_dvd_iff, Polynomial.coeff_zero_eq_eval_zero]
   simp
 
-/-- **The chain rule for the Kronecker substitution.** The `k`-th Hasse derivative of the image of
-`f` under `Xₛ ↦ T ^ eₛ`, evaluated at `a`, is a linear combination of the Hasse derivatives
-`∂^ν f` evaluated at `(a ^ eₛ)ₛ`, with coefficients independent of `f`. -/
+/-- *The chain rule for the Kronecker substitution.* The {lean}`k`-th Hasse derivative of the image
+of {lean}`f` under $`X_s \mapsto T^e_s`, evaluated at {lean}`a`, is a linear combination of the
+Hasse derivatives $`\partial^{\nu} f` evaluated at $`(a^e_s)_s`, with coefficients independent of
+{lean}`f`. -/
 theorem eval_hasseDeriv_aeval_X_pow (e : σ → ℕ) (a : R) (f : MvPolynomial σ R) (k : ℕ)
     {T : Finset (σ →₀ ℕ)} (hT : (taylor (fun s ↦ a ^ e s) f).support ⊆ T) :
     (Polynomial.hasseDeriv k (aeval (fun s ↦ (Polynomial.X : Polynomial R) ^ e s) f)).eval a =

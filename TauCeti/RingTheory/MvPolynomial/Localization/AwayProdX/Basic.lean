@@ -7,14 +7,18 @@ module
 
 public import Mathlib.Algebra.MvPolynomial.Basic
 public import Mathlib.RingTheory.Localization.Away.Basic
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Localizing multivariate polynomials away from a product of variables
 
-Localizing `R[X_σ]` away from a product `∏_{i ∈ s} X i` of variables gives the ring of Laurent
-polynomials in the variables indexed by `s`. A product of variables is a non-zero-divisor over
-every commutative semiring (`MvPolynomial.isRegular_prod_X`), so the polynomial ring embeds into
-this localization (`MvPolynomial.algebraMap_injective_of_isLocalizationAway_prod_X`).
+Localizing $`R[X_{\sigma}]` away from a product $`\prod_{i \in s} X i` of variables gives the ring
+of Laurent polynomials in the variables indexed by $`s`. A product of variables is a
+non-zero-divisor over every commutative semiring ({name}`MvPolynomial.isRegular_prod_X`), so the
+polynomial ring embeds into this localization
+({forward}`MvPolynomial.algebraMap_injective_of_isLocalizationAway_prod_X`).
 -/
 
 public section
@@ -24,7 +28,7 @@ namespace MvPolynomial
 variable {σ R : Type*} [CommSemiring R] (S : Type*) [CommSemiring S]
   [Algebra (MvPolynomial σ R) S]
 
-/-- **A polynomial ring embeds into its localization away from a product of variables.** -/
+/-- *A polynomial ring embeds into its localization away from a product of variables.* -/
 theorem algebraMap_injective_of_isLocalizationAway_prod_X (s : Finset σ)
     [IsLocalization.Away (∏ i ∈ s, X i : MvPolynomial σ R) S] :
     Function.Injective (algebraMap (MvPolynomial σ R) S) :=

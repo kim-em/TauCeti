@@ -7,41 +7,48 @@ module
 
 public import TauCeti.Algebra.MvPolynomial.Funext
 public import TauCeti.RingTheory.MvPolynomial.Dehomogenization
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Good shear directions over infinite integral domains
 
-For any finite family of polynomials in `n + 1` variables over a nontrivial commutative semiring
-without zero divisors, the product of the dehomogenizations of the top homogeneous components of
-its nonzero members is a nonzero polynomial `P` in `n` variables whose nonvanishing at
-`a : Fin n → R` characterizes simultaneous good shear directions `i.insertNth 1 a`
-(`TauCeti.exists_ne_zero_and_eval_ne_zero_iff_forall_eval_insertNth_homogeneousComponent_ne_zero`).
+For any finite family of polynomials in $`n + 1` variables over a nontrivial commutative semiring
+without zero divisors, the product of the dehomogenizations of the top homogeneous components of its
+nonzero members is a nonzero polynomial $`P` in $`n` variables whose nonvanishing at
+$`a : \operatorname{Fin}(n) \to R` characterizes simultaneous good shear directions
+{name}`Fin.insertNth` applied to $`i`, $`1` and $`a`
+({forward}`TauCeti.exists_ne_zero_and_eval_ne_zero_iff_forall_eval_insertNth_homogeneousComponent_ne_zero`).
 
-Over an infinite integral domain `R`, combining this characterization with
-`MvPolynomial.exists_eval_ne_zero` shows that any finite family of polynomials in `n + 1` variables
-admits a simultaneous shear direction `i.insertNth 1 a` on which the top homogeneous component of
-each nonzero member is nonzero
-(`TauCeti.exists_forall_eval_insertNth_homogeneousComponent_ne_zero`).
+Over an infinite integral domain $`R`, combining this characterization with
+{name}`MvPolynomial.exists_eval_ne_zero` shows that any finite family of polynomials in $`n + 1`
+variables admits a simultaneous shear direction {name}`Fin.insertNth` applied to $`i`, $`1` and $`a`
+on which the top homogeneous component of each nonzero member is nonzero
+({forward}`TauCeti.exists_forall_eval_insertNth_homogeneousComponent_ne_zero`).
 
-Together with `MvPolynomial.coeff_shearToPolynomial_totalDegree` and
-`MvPolynomial.leadingCoeff_shearToPolynomial_of_eval_ne_zero`, such a shear turns every nonzero
-member of the family into a univariate polynomial in the distinguished coordinate whose leading
-coefficient is a nonzero constant in `R`. This is the algebraic generic-direction lemma underlying
-linear Noether normalization over infinite fields, without any topological assumptions on `R`
-(compare `TauCeti.dense_setOf_forall_eval_insertNth_homogeneousComponent_ne_zero`).
+Together with
+{name (scope := "TauCeti.RingTheory.MvPolynomial.LineRestriction")}`MvPolynomial.coeff_shearToPolynomial_totalDegree`
+and
+{name (scope := "TauCeti.RingTheory.MvPolynomial.LineRestriction")}`MvPolynomial.leadingCoeff_shearToPolynomial_of_eval_ne_zero`,
+such a shear turns every nonzero member of the family into a univariate polynomial in the
+distinguished coordinate whose leading coefficient is a nonzero constant in $`R`. This is the
+algebraic generic-direction lemma underlying linear Noether normalization over infinite fields,
+without any topological assumptions on $`R` (compare
+{name (scope := "TauCeti.Topology.Algebra.MvPolynomial.GenericShear")}`TauCeti.dense_setOf_forall_eval_insertNth_homogeneousComponent_ne_zero`).
 
 ## Main results
 
-* `TauCeti.exists_ne_zero_and_eval_ne_zero_iff_forall_eval_insertNth_homogeneousComponent_ne_zero`:
+* {forward}`TauCeti.exists_ne_zero_and_eval_ne_zero_iff_forall_eval_insertNth_homogeneousComponent_ne_zero`:
   simultaneous good shear directions are cut out by the nonvanishing of a single nonzero polynomial.
-* `TauCeti.exists_forall_eval_insertNth_homogeneousComponent_ne_zero`: simultaneous good shear
-  directions exist for any finite family of polynomials over an infinite domain.
-* `TauCeti.exists_eval_insertNth_homogeneousComponent_ne_zero`: specialization to a single nonzero
-  polynomial.
+* {forward}`TauCeti.exists_forall_eval_insertNth_homogeneousComponent_ne_zero`: simultaneous good
+  shear directions exist for any finite family of polynomials over an infinite domain.
+* {forward}`TauCeti.exists_eval_insertNth_homogeneousComponent_ne_zero`: specialization to a single
+  nonzero polynomial.
 
 ## References
 
-* J. S. Milne, *Algebraic Geometry*, Lemma 2.46.
+* J. S. Milne, _Algebraic Geometry_, Lemma 2.46.
 * [Stacks Project, Tag 00OY](https://stacks.math.columbia.edu/tag/00OY)
 -/
 
@@ -51,10 +58,11 @@ namespace TauCeti
 
 open MvPolynomial
 
-/-- For any finite family of polynomials in `n + 1` variables over a nontrivial commutative semiring
-without zero divisors, there is a nonzero polynomial `P` in `n` variables whose nonvanishing at
-`a : Fin n → R` characterizes simultaneous nonvanishing of the top homogeneous components of all
-nonzero members at `i.insertNth 1 a`. -/
+/-- For any finite family of polynomials in $`n + 1` variables over a nontrivial commutative
+semiring without zero divisors, there is a nonzero polynomial $`P` in {lean}`n` variables whose
+nonvanishing at $`a : \operatorname{Fin}(n) \to R` characterizes simultaneous nonvanishing of the
+top homogeneous components of all nonzero members at {name}`Fin.insertNth` applied to $`i`, $`1` and
+$`a`. -/
 theorem exists_ne_zero_and_eval_ne_zero_iff_forall_eval_insertNth_homogeneousComponent_ne_zero
     {ι R : Type*} [Finite ι] [CommSemiring R] [Nontrivial R] [NoZeroDivisors R] {n : ℕ}
     (p : ι → MvPolynomial (Fin (n + 1)) R) (i : Fin (n + 1)) :
@@ -76,9 +84,9 @@ theorem exists_ne_zero_and_eval_ne_zero_iff_forall_eval_insertNth_homogeneousCom
   refine forall_congr' fun k ↦ ?_
   by_cases hk : p k = 0 <;> simp [H, hk]
 
-/-- Over an infinite integral domain, any finite family of polynomials in `n + 1` variables admits
-a simultaneous shear parameter `a : Fin n → R` on which the top homogeneous part of every nonzero
-member is nonzero at `i.insertNth 1 a`. -/
+/-- Over an infinite integral domain, any finite family of polynomials in $`n + 1` variables admits
+a simultaneous shear parameter $`a : \operatorname{Fin}(n) \to R` on which the top homogeneous part
+of every nonzero member is nonzero at {name}`Fin.insertNth` applied to $`i`, $`1` and $`a`. -/
 theorem exists_forall_eval_insertNth_homogeneousComponent_ne_zero
     {ι R : Type*} [Finite ι] [CommRing R] [IsDomain R] [Infinite R] {n : ℕ}
     (p : ι → MvPolynomial (Fin (n + 1)) R) (i : Fin (n + 1)) :
@@ -89,8 +97,9 @@ theorem exists_forall_eval_insertNth_homogeneousComponent_ne_zero
   obtain ⟨a, ha⟩ := exists_eval_ne_zero hP
   exact ⟨a, (hiff a).mp ha⟩
 
-/-- Over an infinite integral domain, a nonzero polynomial `p` in `n + 1` variables admits a shear
-parameter `a : Fin n → R` at which its top homogeneous component is nonzero at `i.insertNth 1 a`. -/
+/-- Over an infinite integral domain, a nonzero polynomial {lean}`p` in $`n + 1` variables admits a
+shear parameter $`a : \operatorname{Fin}(n) \to R` at which its top homogeneous component is nonzero
+at {name}`Fin.insertNth` applied to $`i`, $`1` and $`a`. -/
 theorem exists_eval_insertNth_homogeneousComponent_ne_zero
     {R : Type*} [CommRing R] [IsDomain R] [Infinite R] {n : ℕ}
     {p : MvPolynomial (Fin (n + 1)) R} (hp : p ≠ 0) (i : Fin (n + 1)) :

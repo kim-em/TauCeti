@@ -8,50 +8,57 @@ module
 public import TauCeti.Combinatorics.Enumerative.Composition.Complement
 public import TauCeti.RingTheory.MvPolynomial.Quasisymmetric.Stable.HopfAlgebra
 import Mathlib.RingTheory.HopfAlgebra.Convolution
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # The antipode of the quasisymmetric functions on the monomial and fundamental bases
 
-Over a commutative ring `R`, the antipode `S` of the Hopf algebra `QSym_R` sends the monomial
-quasisymmetric function of a composition `α = (a_0, …, a_(k-1))` of `n` to
+Over a commutative ring $`R`, the antipode $`S` of the Hopf algebra $`\operatorname{QSym}_R` sends
+the monomial quasisymmetric function of a composition $`\alpha = (a_0, \ldots, a_{k-1})` of $`n` to
 
-`S(M_α) = (-1)^k ∑_γ M_γ`,
+$`S(M_{\alpha}) = (-1)^k \sum_{\gamma} M_{\gamma}`,
 
-the sum over the compositions `γ` of `n` coarser than the reversed composition
-`αʳ = (a_(k-1), …, a_0)`, that is, those whose boundaries are among the boundaries of `αʳ`
-(`TauCeti.QuasisymmetricFunction.antipode_of_stableMonomialQuasisymmetric`). For instance
-`S(M_((1,1))) = M_((1,1)) + M_((2))`, which is `S(e_2) = h_2` under the inclusion of the symmetric
-functions.
+the sum over the compositions $`\gamma` of $`n` coarser than the reversed composition
+$`\alpha^r = (a_{k-1}, \ldots, a_0)`, that is, those whose boundaries are among the boundaries of
+$`\alpha^r` ({forward}`TauCeti.QuasisymmetricFunction.antipode_of_stableMonomialQuasisymmetric`).
+For instance $`S(M_{(1,1)}) = M_{(1,1)} + M_{(2)}`, which is $`S(e_2) = h_2` under the inclusion of
+the symmetric functions.
 
-The right-hand side defines a linear map `T` on the basis `M_α`. Since
-`Δ M_α = ∑_(i = 0)^k M_((a_0, …, a_(i-1))) ⊗ M_((a_i, …, a_(k-1)))`, the convolution `T * id`
-sends `M_α` to `∑_(i = 0)^k (-1)^i (∑_γ M_γ) M_((a_i, …, a_(k-1)))`, the inner sum over the
-coarsenings `γ` of `(a_(i-1), …, a_0)`. In every finite alphabet this is `1` for `n = 0` and `0`
-otherwise (`TauCeti.sum_neg_one_pow_smul_sum_monomialQuasisymmetric_mul_drop`), so `T` is a left
+The right-hand side defines a linear map $`T` on the basis $`M_{\alpha}`. Since
+$`\Delta M_{\alpha} = \sum_{i = 0}^k M_{(a_0, \ldots, a_{i-1})} \otimes M_{(a_i, \ldots, a_{k-1})}`,
+the convolution $`T \cdot \operatorname{id}` sends $`M_{\alpha}` to
+$`\sum_{i = 0}^k (-1)^i \left(\sum_{\gamma} M_{\gamma}\right) M_{(a_i, \ldots, a_{k-1})}`, the inner
+sum over the coarsenings $`\gamma` of $`(a_{i-1}, \ldots, a_0)`. In every finite alphabet this is
+$`1` for $`n = 0` and $`0` otherwise
+({name}`TauCeti.sum_neg_one_pow_smul_sum_monomialQuasisymmetric_mul_drop`), so $`T` is a left
 convolution inverse of the identity and hence the antipode
-(`HopfAlgebra.eq_antipode_of_convMul_id_eq_one`).
+({name}`HopfAlgebra.eq_antipode_of_convMul_id_eq_one`).
 
-On the fundamental basis the antipode is `S(F_α) = (-1)ⁿ F_(αᵗ)`, with `αᵗ` the conjugate of `α`
-(`TauCeti.QuasisymmetricFunction.antipode_of_stableFundamentalQuasisymmetric`). For instance
-`S(F_((2))) = F_((1,1))`, which is `S(h_2) = e_2`. Expanding `F_α = ∑ M_β` over the refinements `β`
-of `α` and applying the formula for `S(M_β)`, the coefficient of `M_γ` is the signed count
-`∑ (-1)^ℓ(β)` of the common refinements `β` of `α` and `γʳ`. This is `(-1)ⁿ` if `γʳ` refines the
-complement `αᶜ`, that is, if `γ` refines `αᵗ = (αᶜ)ʳ`, and `0` otherwise
-(`Composition.sum_neg_one_pow_length_common_refinement`).
+On the fundamental basis the antipode is $`S(F_{\alpha}) = (-1)^n F_{\alpha^t}`, with $`\alpha^t`
+the conjugate of $`\alpha`
+({forward}`TauCeti.QuasisymmetricFunction.antipode_of_stableFundamentalQuasisymmetric`). For
+instance $`S(F_{(2)}) = F_{(1,1)}`, which is $`S(h_2) = e_2`. Expanding
+$`F_{\alpha} = \sum M_{\beta}` over the refinements $`\beta` of $`\alpha` and applying the formula
+for $`S(M_{\beta})`, the coefficient of $`M_{\gamma}` is the signed count $`\sum (-1)^{\ell(\beta)}`
+of the common refinements $`\beta` of $`\alpha` and $`\gamma^r`. This is $`(-1)^n` if $`\gamma^r`
+refines the complement $`\alpha^c`, that is, if $`\gamma` refines $`\alpha^t = (\alpha^c)^r`, and
+$`0` otherwise ({name}`Composition.sum_neg_one_pow_length_common_refinement`).
 
 ## Main results
 
-* `TauCeti.QuasisymmetricFunction.antipode_of_stableMonomialQuasisymmetric`: the antipode of
-  `M_α`.
-* `TauCeti.QuasisymmetricFunction.antipode_of_stableFundamentalQuasisymmetric`: the antipode of
-  `F_α`.
+* {forward}`TauCeti.QuasisymmetricFunction.antipode_of_stableMonomialQuasisymmetric`: the antipode
+  of $`M_{\alpha}`.
+* {forward}`TauCeti.QuasisymmetricFunction.antipode_of_stableFundamentalQuasisymmetric`: the
+  antipode of $`F_{\alpha}`.
 
 ## References
 
 * C. Malvenuto and C. Reutenauer, *Duality between quasi-symmetric functions and the Solomon
   descent algebra*, J. Algebra 177 (1995), 967–982.
-* R. Ehrenborg, *On posets and Hopf algebras*, Adv. Math. 119 (1996), 1–25.
-* D. Grinberg and V. Reiner, *Hopf algebras in combinatorics*, arXiv:1409.8356v7,
+* R. Ehrenborg, _On posets and Hopf algebras_, Adv. Math. 119 (1996), 1–25.
+* D. Grinberg and V. Reiner, _Hopf algebras in combinatorics_, arXiv:1409.8356v7,
   Theorem 5.1.11 and Proposition 5.2.15.
 -/
 
@@ -65,9 +72,10 @@ namespace QuasisymmetricFunction
 
 variable {R : Type*} [CommRing R] {n : ℕ}
 
-/-- **The antipode of a monomial quasisymmetric function**: for a composition `α` of `n` with `k`
-parts, `S(M_α) = (-1)^k ∑_γ M_γ`, the sum over the compositions `γ` of `n` coarser than the
-reversed composition `αʳ`, that is, those whose boundaries are among the boundaries of `αʳ`. -/
+/-- *The antipode of a monomial quasisymmetric function*: for a composition {lean}`α` of {lean}`n`
+with $`k` parts, $`S(M_{\alpha}) = (-1)^k \sum_{\gamma} M_{\gamma}`, the sum over the compositions
+$`\gamma` of {lean}`n` coarser than the reversed composition $`\alpha^r`, that is, those whose
+boundaries are among the boundaries of $`\alpha^r`. -/
 @[simp]
 theorem antipode_of_stableMonomialQuasisymmetric (α : Composition n) :
     HopfAlgebraStruct.antipode R
@@ -107,8 +115,9 @@ theorem antipode_of_stableMonomialQuasisymmetric (α : Composition n) :
   refine sum_congr rfl fun i hi => ?_
   rw [Composition.length_take, min_eq_left (Nat.lt_succ_iff.mp (mem_range.mp hi)), smul_mul_assoc]
 
-/-- **The antipode of a fundamental quasisymmetric function**: for a composition `α` of `n`,
-`S(F_α) = (-1)ⁿ F_(αᵗ)`, where `αᵗ` is the conjugate of `α`, the reverse of its complement. -/
+/-- *The antipode of a fundamental quasisymmetric function*: for a composition {lean}`α` of
+{lean}`n`, $`S(F_{\alpha}) = (-1)^n F_{\alpha^t}`, where $`\alpha^t` is the conjugate of {lean}`α`,
+the reverse of its complement. -/
 @[simp]
 theorem antipode_of_stableFundamentalQuasisymmetric (α : Composition n) :
     HopfAlgebraStruct.antipode R

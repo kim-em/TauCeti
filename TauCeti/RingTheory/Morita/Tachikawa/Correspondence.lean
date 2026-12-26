@@ -11,56 +11,67 @@ public import TauCeti.RingTheory.Morita.Progenerator
 import TauCeti.Algebra.Category.FGModuleCat.Generator.Endomorphism
 import TauCeti.Algebra.Category.ModuleCat.Injective.AdditiveClosure
 import TauCeti.Algebra.Category.ModuleCat.RestrictScalars
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # The Morita-Tachikawa correspondence: injectivity on marked pairs
 
-Let `A` and `A'` be Artin algebras over a commutative Artinian ring `R`, with generator-cogenerators
-`M` of `mod A` and `M'` of `mod A'`. If the endomorphism algebras `Module.End A M` and
-`Module.End A' M'` are isomorphic as `R`-algebras, then an `R`-linear equivalence
-`mod A ≌ mod A'` carries `M` to `M'` (`TauCeti.exists_linear_equivalence_of_algEquiv_end`). With
-the two directions in `TauCeti.RingTheory.Morita.Tachikawa.Basic`, this makes
-`(A, M) ↦ Module.End A M` a bijection from such pairs, up to equivalence, onto the Artin algebras of
-dominant dimension at least two, up to isomorphism.
+Let $`A` and $`A'` be Artin algebras over a commutative Artinian ring $`R`, with
+generator-cogenerators $`M` of $`\operatorname{mod}(A)` and $`M'` of $`\operatorname{mod}(A')`. If
+the endomorphism algebras $`\operatorname{End}_A(M)` and $`\operatorname{End}_{A'}(M')` are
+isomorphic as $`R`-algebras, then an $`R`-linear equivalence
+$`\operatorname{mod}(A) \simeq \operatorname{mod}(A')` carries $`M` to $`M'`
+({forward}`TauCeti.exists_linear_equivalence_of_algEquiv_end`). With the two directions in
+{module -checked}`TauCeti.RingTheory.Morita.Tachikawa.Basic`, this makes
+$`(A, M) \mapsto \operatorname{End}_A(M)` a bijection from such pairs, up to equivalence, onto the
+Artin algebras of dominant dimension at least two, up to isomorphism.
 
-Write `Γ = Module.End A M`, acting on `M` by evaluation. The proof recovers `A` and `M` from `Γ`:
+Write $`\Gamma = \operatorname{End}_A(M)`, acting on $`M` by evaluation. The proof recovers $`A` and
+$`M` from $`\Gamma`:
 
-1. `M` is finitely generated, projective and injective over `Γ`, and `A ≅ Module.End Γ M` by the
-   double centralizer property of a generator (`TauCeti.algEquivEndEndOfIsGenerator`).
-2. Through `e`, the module `M'` becomes a `Γ`-module `Y`, again finitely generated, projective and
-   injective, with `A' ≅ Module.End Γ Y`.
-3. Over `Γ`, the finitely generated projective-injective modules are the retracts of finite powers
-   of `M` (`TauCeti.exists_comp_eq_id_pi_of_projective_of_injective`). The same holds for `Y`
-   (`RingHom.exists_comp_eq_id_pi_restrictScalars`), so each of `M` and `Y` is a retract of a
-   finite power of the other.
-4. Two modules `X` and `Y` with this property have Morita equivalent endomorphism rings, by an
-   equivalence carrying `X` to `Y` (`TauCeti.exists_moritaEquivalence_moduleEnd_of_comp_eq_id`).
-   Both `Module.End Γ X` and `Module.End Γ Y` are corners of `C = Module.End Γ (X × Y)`, at full
-   idempotents, and the corner functors send the `C`-module `X × Y` to `X` and to `Y`.
+1. $`M` is finitely generated, projective and injective over $`\Gamma`, and
+   $`A \cong \operatorname{End}_\Gamma(M)` by the double centralizer property of a generator
+   ({name}`TauCeti.algEquivEndEndOfIsGenerator`).
+2. Through $`e`, the module $`M'` becomes a $`\Gamma`-module $`Y`, again finitely generated,
+   projective and injective, with $`A' \cong \operatorname{End}_\Gamma(Y)`.
+3. Over $`\Gamma`, the finitely generated projective-injective modules are the retracts of finite
+   powers of $`M` ({name}`TauCeti.exists_comp_eq_id_pi_of_projective_of_injective`). The same holds
+   for $`Y` ({name}`RingHom.exists_comp_eq_id_pi_restrictScalars`), so each of $`M` and $`Y` is a
+   retract of a finite power of the other.
+4. Two modules $`X` and $`Y` with this property have Morita equivalent endomorphism rings, by an
+   equivalence carrying $`X` to $`Y`
+   ({name}`TauCeti.exists_moritaEquivalence_moduleEnd_of_comp_eq_id`). Both
+   $`\operatorname{End}_\Gamma(X)` and $`\operatorname{End}_\Gamma(Y)` are corners of
+   $`C = \operatorname{End}_\Gamma(X \times Y)`, at full idempotents, and the corner functors send
+   the $`C`-module $`X \times Y` to $`X` and to $`Y`.
 
-The multiplicities of `M` are kept: `M` goes to `M'` itself, not only `add M` to `add M'`.
+The multiplicities of $`M` are kept: $`M` goes to $`M'` itself, not only $`\operatorname{add}(M)` to
+$`\operatorname{add}(M')`.
 
 ## Main results
 
-* `TauCeti.exists_moritaEquivalence_functor_obj_iso_of_algEquiv_end`: the correspondence at the
-  level of all modules.
-* `TauCeti.exists_linear_equivalence_of_algEquiv_end`: **the Morita-Tachikawa correspondence,
-  injectivity on marked pairs**.
+* {forward}`TauCeti.exists_moritaEquivalence_functor_obj_iso_of_algEquiv_end`: the correspondence at
+  the level of all modules.
+* {forward}`TauCeti.exists_linear_equivalence_of_algEquiv_end`: *the Morita-Tachikawa
+  correspondence, injectivity on marked pairs*.
 
 ## Implementation notes
 
-`TauCeti.RingTheory.Idempotents.Corner.Retract` identifies the endomorphism ring of a retract with
-a corner of the endomorphism ring (`TauCeti.cornerEndRetractAlgEquiv`), not only of its opposite.
-The modules `M` and `Y` themselves must be tracked, as modules over `Module.End Γ M` and
-`Module.End Γ Y` acting by evaluation, so step 4 uses these corners. The corner functor of
-`IsIdempotentElem.cornerEquivalence` is explicit, `V ↦ eV`, which computes the image of the
-`C`-module `X × Y` (`TauCeti.smulTopRetractAddEquiv`).
+{module}`TauCeti.RingTheory.Idempotents.Corner.Retract` identifies the endomorphism ring of a
+retract with a corner of the endomorphism ring ({name}`TauCeti.cornerEndRetractAlgEquiv`), not only
+of its opposite. The modules $`M` and $`Y` themselves must be tracked, as modules over
+$`\operatorname{End}_\Gamma(M)` and $`\operatorname{End}_\Gamma(Y)` acting by evaluation, so step 4
+uses these corners. The corner functor of {name}`IsIdempotentElem.cornerEquivalence` is explicit,
+$`V \mapsto eV`, which computes the image of the $`C`-module $`X \times Y`
+({name}`TauCeti.smulTopRetractAddEquiv`).
 
 ## References
 
-* B. J. Müller, *The classification of algebras by dominant dimension*, Canad. J. Math. 20 (1968),
+* B. J. Müller, _The classification of algebras by dominant dimension_, Canad. J. Math. 20 (1968),
   398–409, Theorem 2.
-* M. Auslander, I. Reiten, S. O. Smalø, *Representation Theory of Artin Algebras*, Cambridge
+* M. Auslander, I. Reiten, S. O. Smalø, _Representation Theory of Artin Algebras_, Cambridge
   Studies in Advanced Mathematics 36, CUP (1995), Section VI.5.
 -/
 
@@ -83,9 +94,10 @@ variable (R : Type*) [CommRing R] [IsArtinianRing R] {A A' : Type u} [Ring A] [A
 
 variable (M M') in
 attribute [local instance] RingHomInvPair.of_ringEquiv RingHomInvPair.of_ringEquiv_symm in
-/-- **The Morita-Tachikawa correspondence on all modules.** If two generator-cogenerators `M` and
-`M'`, of `mod A` and `mod A'`, have `R`-algebra isomorphic endomorphism rings, a Morita equivalence
-between `A` and `A'` carries `M` to `M'`. -/
+/-- *The Morita-Tachikawa correspondence on all modules.* If two generator-cogenerators {lean}`M`
+and {lean}`M'`, of $`\operatorname{mod}(A)` and $`\operatorname{mod}(A')`, have {lean}`R`-algebra
+isomorphic endomorphism rings, a Morita equivalence between {lean}`A` and {lean}`A'` carries
+{lean}`M` to {lean}`M'`. -/
 theorem exists_moritaEquivalence_functor_obj_iso_of_algEquiv_end
     (hM : IsGeneratorCogenerator M) (hM' : IsGeneratorCogenerator M')
     (e : Module.End A M.obj ≃ₐ[R] Module.End A' M'.obj) :
@@ -139,11 +151,13 @@ theorem exists_moritaEquivalence_functor_obj_iso_of_algEquiv_end
     ⟨(MoritaEquivalence.ofAlgEquiv β).eqv.functor.mapIso (F.eqv.functor.mapIso I₁ ≪≫ I) ≪≫ I₂⟩⟩
 
 variable (M M') in
-/-- **The Morita-Tachikawa correspondence, injectivity on marked pairs.** Let `M` and `M'` be
-generator-cogenerators of `mod A` and `mod A'`, for Artin algebras `A` and `A'` over a commutative
-Artinian ring `R`. If their endomorphism rings are isomorphic as `R`-algebras, an `R`-linear
-equivalence of the categories `mod A` and `mod A'` carries `M` to `M'`. The `R`-algebra structure
-on `Module.End A M.obj` comes from the action of `R` on `M` through `A`. -/
+/-- *The Morita-Tachikawa correspondence, injectivity on marked pairs.* Let {lean}`M` and {lean}`M'`
+be generator-cogenerators of $`\operatorname{mod}(A)` and $`\operatorname{mod}(A')`, for Artin
+algebras {lean}`A` and {lean}`A'` over a commutative Artinian ring {lean}`R`. If their endomorphism
+rings are isomorphic as {lean}`R`-algebras, an {lean}`R`-linear equivalence of the categories
+$`\operatorname{mod}(A)` and $`\operatorname{mod}(A')` carries {lean}`M` to {lean}`M'`. The
+{lean}`R`-algebra structure on {lean}`Module.End A M.obj` comes from the action of {lean}`R` on
+{lean}`M` through {lean}`A`. -/
 theorem exists_linear_equivalence_of_algEquiv_end (hM : IsGeneratorCogenerator M)
     (hM' : IsGeneratorCogenerator M') (e : Module.End A M.obj ≃ₐ[R] Module.End A' M'.obj) :
     ∃ F : FGModuleCat.{u} A ≌ FGModuleCat.{u} A', F.functor.Linear R ∧

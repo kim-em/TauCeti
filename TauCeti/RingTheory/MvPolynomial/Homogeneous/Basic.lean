@@ -23,105 +23,129 @@ import TauCeti.Algebra.MvPolynomial.Division
 import TauCeti.Algebra.MvPolynomial.Rename
 import TauCeti.Data.Finsupp.Weight
 import TauCeti.LinearAlgebra.Span.Basic
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Scaling the variables of a homogeneous polynomial
 
-Evaluating a homogeneous polynomial of degree `n` after multiplying every variable by `a`
-multiplies its value by `a ^ n`. This permits normalizing linear substitutions without
+Evaluating a homogeneous polynomial of degree $`n` after multiplying every variable by $`a`
+multiplies its value by $`a^n`. This permits normalizing linear substitutions without
 expanding the polynomial.
 
-The results live in `MvPolynomial.IsHomogeneous`, so a homogeneity proof supports dot
-notation such as `hp.eval₂_const_mul` and `hp.aeval_smul_of_algebra`, the latter for a scalar
-algebra that may differ from the coefficient algebra; Mathlib supplies `hp.aeval_smul` and
-`hp.eval_smul` themselves. For `a = -1` this gives `hp.eval_neg`, and `hp.eval_neg_of_even` in
-even degree; without zero divisors, `hp.eval_smul_ne_zero_iff` records that scaling the point by a
+The results live in {name}`MvPolynomial.IsHomogeneous`, so a homogeneity proof supports dot
+notation, as with {forward}`MvPolynomial.IsHomogeneous.eval₂_const_mul` and
+{forward}`MvPolynomial.IsHomogeneous.aeval_smul_of_algebra`, the latter for a scalar algebra that
+may differ from the coefficient algebra; Mathlib supplies
+{name}`MvPolynomial.IsHomogeneous.aeval_smul` and {name}`MvPolynomial.IsHomogeneous.eval_smul`
+themselves. For $`a = -1` this gives {forward}`MvPolynomial.IsHomogeneous.eval_neg`, and
+{forward}`MvPolynomial.IsHomogeneous.eval_neg_of_even` in even degree; without zero divisors,
+{forward}`MvPolynomial.IsHomogeneous.eval_smul_ne_zero_iff` records that scaling the point by a
 nonzero scalar does not change whether the value vanishes. In the same way
-`hp.coeff_single_eq_eval` reads the coefficient of `X_j ^ n` off the value at the `j`-th basis
-vector, `hp.eval_single_one_pderiv` expresses the value of `∂ₐ p` there as the coefficient of
-`X_j ^ n X_a` times the exponent of `X_a` in that monomial (so it equals the coefficient for
-`a ≠ j`), `hp.aeval_eq_sum_finsuppAntidiag` expands a value as a sum over the exponent
-vectors of degree `n`, `hp.constantCoeff_eq_zero` records that the constant coefficient vanishes in
-positive degree, `hp.natDegree_aeval_le` bounds by `n` the degree of a substitution of
-polynomials of degree at most one (for a binary form, `hp.natDegree_aeval_X_one_le` specializes
-this to the dehomogenization `F(X, 1)`), `hp.homogeneousComponent_mul_right` records that
-multiplying on the right by a homogeneous polynomial of degree `d` shifts homogeneous components
-by `d`, and `hp.not_dvd_X` records that without zero divisors a homogeneous polynomial of degree at
-least two divides no variable. Without zero divisors, the factors of a homogeneous product are
-homogeneous when the other factor is nonzero (`hp.of_mul_left`, `hp.of_mul_right`), and mapping
-coefficients along an additive monoid homomorphism preserves homogeneity
-(`hp.addMonoidAlgebra_map`).
-`TauCeti.eval_coe_homogeneousSubmodule_eq_sum` restates the expansion of values for `eval` on
-elements of `homogeneousSubmodule`.
+{forward}`MvPolynomial.IsHomogeneous.coeff_single_eq_eval` reads the coefficient of $`X_j^n` off
+the value at the $`j`-th basis vector, {forward}`MvPolynomial.IsHomogeneous.eval_single_one_pderiv`
+expresses the value of $`\partial_a p` there as the coefficient of $`X_j^n X_a` times the exponent
+of $`X_a` in that monomial (so it equals the coefficient for $`a \ne j`),
+{forward}`MvPolynomial.IsHomogeneous.aeval_eq_sum_finsuppAntidiag` expands a value as a sum over the
+exponent vectors of degree $`n`, {forward}`MvPolynomial.IsHomogeneous.constantCoeff_eq_zero`
+records that the constant coefficient vanishes in positive degree,
+{forward}`MvPolynomial.IsHomogeneous.natDegree_aeval_le` bounds by $`n` the degree of a
+substitution of polynomials of degree at most one (for a binary form,
+{forward}`MvPolynomial.IsHomogeneous.natDegree_aeval_X_one_le` specializes this to the
+dehomogenization $`F(X, 1)`), {forward}`MvPolynomial.IsHomogeneous.homogeneousComponent_mul_right`
+records that multiplying on the right by a homogeneous polynomial of degree $`d` shifts homogeneous
+components by $`d`, and {forward}`MvPolynomial.IsHomogeneous.not_dvd_X` records that without zero
+divisors a homogeneous polynomial of degree at least two divides no variable. Without zero
+divisors, the factors of a homogeneous product are homogeneous when the other factor is nonzero
+({forward}`MvPolynomial.IsHomogeneous.of_mul_left`,
+{forward}`MvPolynomial.IsHomogeneous.of_mul_right`), and mapping coefficients along an additive
+monoid homomorphism preserves homogeneity
+({forward}`MvPolynomial.IsHomogeneous.addMonoidAlgebra_map`).
+{forward}`TauCeti.eval_coe_homogeneousSubmodule_eq_sum` restates the expansion of values for
+{name}`MvPolynomial.eval` on elements of
+{forward_lean (ns := MvPolynomial.IsHomogeneous)}`homogeneousSubmodule`.
 
-At the tuple `(C (g i) * X)` of a polynomial ring over an algebra, a form of degree `n` takes the
-value `C (p(g)) * X ^ n` (`hp.aeval_C_mul_X`).
+At the tuple $`(C(g(i)) \cdot X)` of a polynomial ring over an algebra, a form of degree $`n` takes
+the value $`C(p(g)) \cdot X^n` ({forward}`MvPolynomial.IsHomogeneous.aeval_C_mul_X`).
 
-The file also records `MvPolynomial.isHomogeneous_coeff_prod_X_sub_C`: the coefficients of a
-product of linear factors `X - C Ψ` with homogeneous `Ψ` of degree `m` are homogeneous, and
-`TauCeti.sum_smul_X_pow_mem_homogeneousSubmodule`: the `n`-th power of a linear form is
-homogeneous of degree `n`, and `TauCeti.map_homogeneousSubmodule_aeval_eq_span_range_pow`
-(adapted from `New.ThetaTori.map_homogeneousSubmodule_eq_formSpan` in
-`src/Lib/Shimura/ThetaNormality/NormalGeneration.lean` of `lsernau/grh-lean`, commit `72fead1`,
-Apache 2.0, Copyright 2026 Anthropic, PBC): the image of degree-`m` homogeneous polynomials under
-`MvPolynomial.aeval x` is `Submodule.span k (Set.range x) ^ m`. Conversely,
-`MvPolynomial.homogeneousComponent_one_eq_sum` writes the
-degree-one component of a polynomial in finitely many variables as the linear form
-`∑ i, c i • X i` whose coefficients `c i` are the coefficients of the variables `X i`, and
-`MvPolynomial.coeff_single_add_single_homogeneousComponent_one_mul` reads the coefficient of
-`X a * X b` off a product of two degree-one components. The degree-`n` component of a product is
-the sum of the products of the components of complementary degrees
-(`MvPolynomial.homogeneousComponent_mul`; for `n = 2`, `MvPolynomial.homogeneousComponent_two_mul`).
-The top component of a nonzero polynomial is nonzero
-(`MvPolynomial.homogeneousComponent_totalDegree_ne_zero`), and a polynomial of total degree at
-most `m` is the sum of its components of degree at most `m`
-(`MvPolynomial.sum_homogeneousComponent_of_totalDegree_le`). With no variables every homogeneous
-polynomial of positive degree is zero (`MvPolynomial.homogeneousSubmodule_succ_eq_bot_of_isEmpty`),
-and in finitely many variables a degree-`n` homogeneous polynomial has at most `card σ ^ n`
-monomials (`MvPolynomial.card_support_le_pow_of_isHomogeneous`). Furthermore,
-a submodule contains `homogeneousSubmodule σ R d` iff it contains every degree-`d` monomial
-(`MvPolynomial.homogeneousSubmodule_le_iff`), when `μ` is the unique exponent of degree `ℓ` then
-`{c • monomial μ 1}` spans `homogeneousSubmodule σ R ℓ` iff `c` is a unit
-(`MvPolynomial.span_singleton_smul_monomial_eq_homogeneousSubmodule_iff`), and in one variable a
-homogeneous polynomial of degree `d` is a multiple of the unique degree-`d` monomial
-(`MvPolynomial.IsHomogeneous.eq_monomial_single_default`). Killing variables outside the range of
-an injection preserves homogeneity (`MvPolynomial.IsHomogeneous.killCompl`), and when the
-injection omits a single variable `i`, every homogeneous polynomial of degree `d + 1` splits as
-`rename f (p.killCompl hf) + X i * q`
-(`MvPolynomial.IsHomogeneous.exists_eq_rename_killCompl_add_X_mul`), specializing to `Fin.succ`
-(`exists_eq_rename_succ_add_X_zero_mul`) and `Fin.castSucc`
-(`exists_eq_rename_castSucc_add_mul_X_last`).
-Finally, `MvPolynomial.eval_eq_sum_homogeneousComponent_of_eval_smul` averages over the `n`-th
-roots of unity: if scaling the point by every `n`-th root of unity `ζ ^ j` scales the value by
-`(ζ ^ j) ^ a`, only the homogeneous components of degree congruent to `a` modulo `n` contribute.
+The file also records {forward}`MvPolynomial.isHomogeneous_coeff_prod_X_sub_C`: the coefficients of
+a product of linear factors $`X - C \Psi` with homogeneous $`\Psi` of degree $`m` are homogeneous,
+and {forward}`TauCeti.sum_smul_X_pow_mem_homogeneousSubmodule`: the $`n`-th power of a linear form
+is homogeneous of degree $`n`, and
+{forward}`TauCeti.map_homogeneousSubmodule_aeval_eq_span_range_pow` (adapted from the source's
+theorem on the image of homogeneous submodules as a span of forms in
+[src/Lib/Shimura/ThetaNormality/NormalGeneration.lean](https://github.com/lsernau/grh-lean/blob/72fead1/src/Lib/Shimura/ThetaNormality/NormalGeneration.lean)
+of [lsernau/grh-lean](https://github.com/lsernau/grh-lean), commit [72fead1](https://github.com/lsernau/grh-lean/commit/72fead1), Apache 2.0, Copyright
+2026 Anthropic, PBC): the image of degree-$`m` homogeneous polynomials under
+{name}`MvPolynomial.aeval` at $`x` is $`\operatorname{span}_k(\operatorname{range}(x))^m`.
+Conversely, {forward}`MvPolynomial.homogeneousComponent_one_eq_sum` writes the degree-one component
+of a polynomial in finitely many variables as the linear form $`\sum_i c(i) \cdot X(i)` whose
+coefficients $`c(i)` are the coefficients of the variables $`X(i)`, and
+{forward}`MvPolynomial.coeff_single_add_single_homogeneousComponent_one_mul` reads the coefficient
+of $`X(a) \cdot X(b)` off a product of two degree-one components. The degree-$`n` component of a
+product is the sum of the products of the components of complementary degrees
+({forward}`MvPolynomial.homogeneousComponent_mul`; for $`n = 2`,
+{forward}`MvPolynomial.homogeneousComponent_two_mul`). The top component of a nonzero polynomial is
+nonzero ({forward}`MvPolynomial.homogeneousComponent_totalDegree_ne_zero`), and a polynomial of
+total degree at most $`m` is the sum of its components of degree at most $`m`
+({forward}`MvPolynomial.sum_homogeneousComponent_of_totalDegree_le`). With no variables every
+homogeneous polynomial of positive degree is zero
+({forward}`MvPolynomial.homogeneousSubmodule_succ_eq_bot_of_isEmpty`), and in finitely many
+variables a degree-$`n` homogeneous polynomial has at most $`\operatorname{card} \sigma^n` monomials
+({forward}`MvPolynomial.card_support_le_pow_of_isHomogeneous`). Furthermore, a submodule contains
+$`\operatorname{homogeneousSubmodule}(\sigma, R, d)` iff it contains every degree-$`d` monomial
+({forward}`MvPolynomial.homogeneousSubmodule_le_iff`), when $`\mu` is the unique exponent of degree
+$`\mathcal{l}` then $`\{c \cdot \operatorname{monomial}(\mu, 1)\}` spans
+$`\operatorname{homogeneousSubmodule}(\sigma, R, \mathcal{l})` iff $`c` is a unit
+({forward}`MvPolynomial.span_singleton_smul_monomial_eq_homogeneousSubmodule_iff`), and in one
+variable a homogeneous polynomial of degree $`d` is a multiple of the unique degree-$`d` monomial
+({forward}`MvPolynomial.IsHomogeneous.eq_monomial_single_default`). Killing variables outside the
+range of an injection preserves homogeneity ({forward}`MvPolynomial.IsHomogeneous.killCompl`), and
+when the injection omits a single variable $`i`, every homogeneous polynomial of degree $`d + 1`
+splits as $`\operatorname{rename}(f, \operatorname{killCompl}(hf, p)) + X(i) \cdot q`
+({forward}`MvPolynomial.IsHomogeneous.exists_eq_rename_killCompl_add_X_mul`), specializing to
+{name}`Fin.succ`
+({forward (full := MvPolynomial.IsHomogeneous.exists_eq_rename_succ_add_X_zero_mul)}`exists_eq_rename_succ_add_X_zero_mul`)
+and {name}`Fin.castSucc`
+({forward (full := MvPolynomial.IsHomogeneous.exists_eq_rename_castSucc_add_mul_X_last)}`exists_eq_rename_castSucc_add_mul_X_last`).
+Finally, {forward}`MvPolynomial.eval_eq_sum_homogeneousComponent_of_eval_smul` averages over the
+$`n`-th roots of unity: if scaling the point by every $`n`-th root of unity $`\zeta^j` scales the
+value by $`(\zeta^j)^a`, only the homogeneous components of degree congruent to $`a` modulo $`n`
+contribute.
 
-For an ideal `I` generated by a family `a`, `Ideal.mem_mul_span_pow_iff_exists_isHomogeneous`
-describes `K * Iᵛ` as the values at `a` of the homogeneous polynomials of degree `ν` with
-coefficients in `K`. If `a` is quasi-regular, `Ideal.mem_span_pow_of_mul_mem_span_pow` lifts a
-nonzerodivisor modulo `I` to a nonzerodivisor modulo every power of `I`, and `hp.eval_mem_pow`
-records that a degree-`ν` form takes values in `Iᵛ` on families in `I`. A homogeneous polynomial
-of positive degree splits as `G + H * X_last`, with `G` free of the last variable
-(`hp.exists_eq_rename_castSucc_add_mul_X_last`). These are the polynomial descriptions of ideal
-powers used for associated graded rings.
+For an ideal $`I` generated by a family $`a`,
+{forward}`Ideal.mem_mul_span_pow_iff_exists_isHomogeneous` describes $`K \cdot I^v` as the values at
+$`a` of the homogeneous polynomials of degree $`\nu` with coefficients in $`K`. If $`a` is
+quasi-regular, {forward}`Ideal.mem_span_pow_of_mul_mem_span_pow` lifts a nonzerodivisor modulo $`I`
+to a nonzerodivisor modulo every power of $`I`, and
+{forward}`MvPolynomial.IsHomogeneous.eval_mem_pow` records that a degree-$`\nu` form takes values
+in $`I^v` on families in $`I`. A homogeneous polynomial of positive degree splits as
+$`G + H \cdot X_{\mathrm{last}}`, with $`G` free of the last variable
+({forward}`MvPolynomial.IsHomogeneous.exists_eq_rename_castSucc_add_mul_X_last`).
+These are the polynomial descriptions of ideal powers used for associated graded rings.
 
 Along any surjective ring homomorphism, every homogeneous polynomial over the codomain lifts to a
-homogeneous polynomial of the same degree (`hp.exists_map_eq`). Acting on a graded module by the
-evaluation of a homogeneous polynomial of degree `i` at elements that shift the grading by `r`
-shifts the grading by `i • r` (`hp.aeval_smul_mem`). Finally, `MvPolynomial.homogenizeWith` forms
-the truncated degree-`d` homogenization `∑ m ≤ d, L ^ (d - m) * homogeneousComponent m p` with
-respect to a degree-`1` form `L`, with defining equation `MvPolynomial.homogenizeWith_def`,
-homogeneity `MvPolynomial.isHomogeneous_homogenizeWith`, and dehomogenization
-`MvPolynomial.apply_homogenizeWith_eq_of_map_eq_one`.
+homogeneous polynomial of the same degree ({forward}`MvPolynomial.IsHomogeneous.exists_map_eq`).
+Acting on a graded module by the evaluation of a homogeneous polynomial of degree $`i` at elements
+that shift the grading by $`r` shifts the grading by $`i \cdot r`
+({forward}`MvPolynomial.IsHomogeneous.aeval_smul_mem`). Finally,
+{forward}`MvPolynomial.homogenizeWith` forms the truncated degree-$`d` homogenization
+$`\sum_{m \le d} L^{d - m} \cdot \operatorname{homogeneousComponent}(m, p)` with respect to a
+degree-$`1` form $`L`, with defining equation {forward}`MvPolynomial.homogenizeWith_def`,
+homogeneity {forward}`MvPolynomial.isHomogeneous_homogenizeWith`, and dehomogenization
+{forward}`MvPolynomial.apply_homogenizeWith_eq_of_map_eq_one`.
 -/
 
 public section
 
 namespace MvPolynomial.IsHomogeneous
 
-/-- Scaling all variables by `a` scales the value of a degree-`n` homogeneous polynomial
-by `a ^ n`, after any change of coefficient ring.
+/-- Scaling all variables by {lean}`a` scales the value of a degree-{lean}`n` homogeneous polynomial
+by $`a^n`, after any change of coefficient ring.
 
-This is not a global `simp` lemma: the degree `n` cannot be inferred from its left-hand side. -/
+This is not a global {tactic}`simp` lemma: the degree {lean}`n` cannot be inferred from its
+left-hand side. -/
 theorem eval₂_const_mul {σ R S : Type*} [CommSemiring R] [CommSemiring S]
     {p : MvPolynomial σ R} {n : ℕ} (hp : p.IsHomogeneous n)
     (f : R →+* S) (g : σ → S) (a : S) :
@@ -146,8 +170,8 @@ theorem aeval_smul_of_algebra {σ R S A : Type*}
   simpa only [_root_.MvPolynomial.aeval_def, Algebra.smul_def, map_pow] using
     hp.eval₂_const_mul (algebraMap R A) g (algebraMap S A a)
 
-/-- At the tuple `(C (g i) * X)` of a polynomial ring, a homogeneous polynomial of degree `n`
-takes the value `C (p(g)) * X ^ n`. -/
+/-- At the tuple $`(C(g(i)) \cdot X)` of a polynomial ring, a homogeneous polynomial of degree
+{lean}`n` takes the value $`C(p(g)) \cdot X^n`. -/
 theorem aeval_C_mul_X {σ R A : Type*} [CommSemiring R] [CommSemiring A] [Algebra R A]
     {p : MvPolynomial σ R} {n : ℕ} (hp : p.IsHomogeneous n) (g : σ → A) :
     _root_.MvPolynomial.aeval (fun i ↦ Polynomial.C (g i) * Polynomial.X) p =
@@ -160,27 +184,28 @@ theorem aeval_C_mul_X {σ R A : Type*} [CommSemiring R] [CommSemiring A] [Algebr
   simpa [Polynomial.algebraMap_eq, Function.comp_def] using
     _root_.MvPolynomial.aeval_algebraMap_apply (Polynomial A) g p
 
-/-- At `-x`, a homogeneous polynomial of degree `n` takes `(-1) ^ n` times its value at `x`. -/
+/-- At $`-x`, a homogeneous polynomial of degree {lean}`n` takes $`(-1)^n` times its value at
+{lean}`x`. -/
 theorem eval_neg {σ R : Type*} [CommRing R] {p : MvPolynomial σ R} {n : ℕ}
     (hp : p.IsHomogeneous n) (x : σ → R) :
     _root_.MvPolynomial.eval (-x) p = (-1) ^ n * _root_.MvPolynomial.eval x p := by
   simpa using hp.eval_smul (-1) x
 
-/-- A homogeneous polynomial of even degree takes the same value at `x` and `-x`. -/
+/-- A homogeneous polynomial of even degree takes the same value at {lean}`x` and $`-x`. -/
 theorem eval_neg_of_even {σ R : Type*} [CommRing R] {p : MvPolynomial σ R} {n : ℕ}
     (hp : p.IsHomogeneous n) (hn : Even n) (x : σ → R) :
     _root_.MvPolynomial.eval (-x) p = _root_.MvPolynomial.eval x p := by
   rw [hp.eval_neg, hn.neg_one_pow, one_mul]
 
-/-- Without zero divisors, a homogeneous polynomial vanishes at `s • x`, for a nonzero scalar `s`,
-exactly when it vanishes at `x`. -/
+/-- Without zero divisors, a homogeneous polynomial vanishes at $`s \cdot x`, for a nonzero scalar
+{lean}`s`, exactly when it vanishes at {lean}`x`. -/
 theorem eval_smul_ne_zero_iff {σ R : Type*} [CommSemiring R] [NoZeroDivisors R]
     {p : MvPolynomial σ R} {n : ℕ} (hp : p.IsHomogeneous n) {s : R} (hs : s ≠ 0) (x : σ → R) :
     _root_.MvPolynomial.eval (s • x) p ≠ 0 ↔ _root_.MvPolynomial.eval x p ≠ 0 := by
   rw [hp.eval_smul, mul_ne_zero_iff, and_iff_right (pow_ne_zero _ hs)]
 
-/-- The coefficient of `X_j ^ n` in a homogeneous polynomial of degree `n` is its value at the
-`j`-th basis vector: every other monomial involves a variable other than `X_j`. -/
+/-- The coefficient of $`X_j^n` in a homogeneous polynomial of degree {lean}`n` is its value at the
+{lean}`j`-th basis vector: every other monomial involves a variable other than $`X_j`. -/
 theorem coeff_single_eq_eval {σ R : Type*} [CommSemiring R] [DecidableEq σ]
     {p : MvPolynomial σ R} {n : ℕ} (hp : p.IsHomogeneous n) (j : σ) :
     p.coeff (Finsupp.single j n) = _root_.MvPolynomial.eval (Pi.single j 1) p := by
@@ -205,9 +230,10 @@ theorem coeff_single_eq_eval {σ R : Type*} [CommSemiring R] [DecidableEq σ]
   · intro h
     simp [_root_.MvPolynomial.notMem_support_iff.mp h]
 
-/-- The partial derivative `∂ₐ p` of a homogeneous polynomial `p` of degree `n + 1` at the `j`-th
-basis vector is the coefficient of `X_j ^ n X_a` times the exponent `single j n a + 1` of `X_a` in
-that monomial. For `a ≠ j` this is the coefficient itself; for `a = j` the factor is `n + 1`. -/
+/-- The partial derivative $`\partial_a p` of a homogeneous polynomial {lean}`p` of degree $`n + 1`
+at the {lean}`j`-th basis vector is the coefficient of $`X_j^n X_a` times the exponent
+{lean}`Finsupp.single j n a + 1` of $`X_a` in that monomial. For $`a \ne j` this is the coefficient
+itself; for $`a = j` the factor is $`n + 1`. -/
 theorem eval_single_one_pderiv {σ R : Type*} [CommSemiring R] [DecidableEq σ]
     {p : MvPolynomial σ R} {n : ℕ} (hp : p.IsHomogeneous (n + 1)) (j a : σ) :
     _root_.MvPolynomial.eval (Pi.single j 1) (_root_.MvPolynomial.pderiv a p) =
@@ -223,9 +249,9 @@ theorem constantCoeff_eq_zero {σ R : Type*} [CommSemiring R]
   rw [_root_.MvPolynomial.constantCoeff_eq]
   exact hp.coeff_eq_zero (by simpa using hn.symm)
 
-/-- Substituting polynomials of degree at most one for the variables of a homogeneous
-polynomial of degree `n` gives a polynomial of degree at most `n`. For instance, the
-dehomogenization `F(X, 1)` of a binary form `F` of degree `n` has degree at most `n`. -/
+/-- Substituting polynomials of degree at most one for the variables of a homogeneous polynomial of
+degree {lean}`n` gives a polynomial of degree at most {lean}`n`. For instance, the dehomogenization
+$`F(X, 1)` of a binary form $`F` of degree {lean}`n` has degree at most {lean}`n`. -/
 theorem natDegree_aeval_le {σ R : Type*} [CommSemiring R]
     {p : MvPolynomial σ R} {n : ℕ} (hp : p.IsHomogeneous n) {v : σ → Polynomial R}
     (hv : ∀ i, (v i).natDegree ≤ 1) : (_root_.MvPolynomial.aeval v p).natDegree ≤ n := by
@@ -238,16 +264,17 @@ theorem natDegree_aeval_le {σ R : Type*} [CommSemiring R]
   refine Finset.sum_le_sum fun i _ ↦ (Polynomial.natDegree_pow_le).trans ?_
   simpa using Nat.mul_le_mul_left (s i) (hv i)
 
-/-- The dehomogenization `F(X, 1)` of a binary form `F` of degree `m` has degree at most `m`. -/
+/-- The dehomogenization $`F(X, 1)` of a binary form {lean}`F` of degree {lean}`m` has degree at
+most {lean}`m`. -/
 theorem natDegree_aeval_X_one_le {R : Type*} [CommSemiring R]
     {F : MvPolynomial (Fin 2) R} {m : ℕ} (hF : F.IsHomogeneous m) :
     (_root_.MvPolynomial.aeval ![Polynomial.X, 1] F : Polynomial R).natDegree ≤ m :=
   hF.natDegree_aeval_le fun i ↦ by fin_cases i <;> simp [Polynomial.natDegree_X_le]
 
 attribute [local instance] gradedAlgebra in
-/-- Multiplying by a polynomial homogeneous of degree `d` shifts homogeneous components by `d`:
-the degree-`n` component of `a * t` is `homogeneousComponent (n - d) a * t` when `d ≤ n`, and
-vanishes otherwise. -/
+/-- Multiplying by a polynomial homogeneous of degree {lean}`d` shifts homogeneous components by
+{lean}`d`: the degree-{lean}`n` component of $`a \cdot t` is
+{lean}`homogeneousComponent (n - d) a * t` when $`d \le n`, and vanishes otherwise. -/
 theorem homogeneousComponent_mul_right {σ R : Type*} [CommSemiring R]
     {t : MvPolynomial σ R} {d : ℕ} (ht : t.IsHomogeneous d) (a : MvPolynomial σ R) (n : ℕ) :
     homogeneousComponent n (a * t) =
@@ -259,9 +286,9 @@ theorem homogeneousComponent_mul_right {σ R : Type*} [CommSemiring R]
   simpa only [key] using DirectSum.coe_decompose_mul_of_right_mem (homogeneousSubmodule σ R) n
     (a := a) ((mem_homogeneousSubmodule d t).mpr ht)
 
-/-- The value of a homogeneous polynomial of degree `n` in finitely many variables is the sum, over
-the exponent vectors `l` of total degree `n`, of its coefficient at `l` times the corresponding
-monomial in the values: no monomial of any other degree occurs. -/
+/-- The value of a homogeneous polynomial of degree {lean}`n` in finitely many variables is the sum,
+over the exponent vectors $`l` of total degree {lean}`n`, of its coefficient at $`l` times the
+corresponding monomial in the values: no monomial of any other degree occurs. -/
 theorem aeval_eq_sum_finsuppAntidiag {σ R S : Type*} [Fintype σ] [DecidableEq σ]
     [CommSemiring R] [CommSemiring S] [Algebra R S] {p : MvPolynomial σ R} {n : ℕ}
     (hp : p.IsHomogeneous n) (f : σ → S) :
@@ -353,8 +380,9 @@ open MvPolynomial
 
 variable {σ R : Type*} [CommSemiring R]
 
-/-- A homogeneous polynomial of degree `n` in finitely many variables evaluates as the sum, over
-the exponent vectors `l` of degree `n`, of its coefficient at `l` times `∏ i, v i ^ l i`. -/
+/-- A homogeneous polynomial of degree {lean}`n` in finitely many variables evaluates as the sum,
+over the exponent vectors $`l` of degree {lean}`n`, of its coefficient at $`l` times
+$`\prod_i v(i)^{l(i)}`. -/
 theorem eval_coe_homogeneousSubmodule_eq_sum [Fintype σ] [DecidableEq σ] {n : ℕ}
     (p : homogeneousSubmodule σ R n) (v : σ → R) :
     eval v (p : MvPolynomial σ R) = ∑ l ∈ Finset.univ.finsuppAntidiag n,
@@ -378,7 +406,7 @@ theorem isHomogeneous_prod_X {ι : Type*} [Fintype ι] (c : ι → σ) :
   simpa using IsHomogeneous.prod Finset.univ (fun i ↦ (X (c i) : MvPolynomial σ R)) (fun _ ↦ 1)
     fun i _ ↦ isHomogeneous_X R (c i)
 
-/-- A product of `d` variables is homogeneous of degree `d`. -/
+/-- A product of {lean}`d` variables is homogeneous of degree {lean}`d`. -/
 theorem isHomogeneous_prod_fin_X {d : ℕ} (c : Fin d → σ) :
     (∏ i, X (c i) : MvPolynomial σ R).IsHomogeneous d := by
   simpa using isHomogeneous_prod_X (R := R) c
@@ -401,8 +429,8 @@ theorem homogeneousComponent_totalDegree_ne_zero (p : MvPolynomial σ R) (hp : p
   simpa only [weightInitialForm_def, weightedTotalDegree_one] using
     (weightInitialForm_eq_zero_iff (1 : σ → ℕ) p).not.mpr hp
 
-/-- A polynomial of total degree at most `m` is the sum of its homogeneous components of degree
-at most `m`. -/
+/-- A polynomial of total degree at most {lean}`m` is the sum of its homogeneous components of
+degree at most {lean}`m`. -/
 theorem sum_homogeneousComponent_of_totalDegree_le {φ : MvPolynomial σ R} {m : ℕ}
     (h : φ.totalDegree ≤ m) :
     ∑ d ∈ Finset.range (m + 1), homogeneousComponent d φ = φ := by
@@ -410,8 +438,8 @@ theorem sum_homogeneousComponent_of_totalDegree_le {φ : MvPolynomial σ R} {m :
   refine (Finset.sum_subset (Finset.range_subset_range.2 (by omega)) fun d _ hd ↦ ?_).symm
   exact homogeneousComponent_eq_zero d φ (by simpa using hd)
 
-/-- If the top homogeneous component of a polynomial of degree at most `n + 1` vanishes,
-then its degree is at most `n`. -/
+/-- If the top homogeneous component of a polynomial of degree at most $`n + 1` vanishes,
+then its degree is at most {lean}`n`. -/
 theorem totalDegree_le_of_homogeneousComponent_eq_zero {φ : MvPolynomial σ R} {n : ℕ}
     (h : φ.totalDegree ≤ n + 1) (htop : homogeneousComponent (n + 1) φ = 0) :
     φ.totalDegree ≤ n := by
@@ -420,14 +448,15 @@ theorem totalDegree_le_of_homogeneousComponent_eq_zero {φ : MvPolynomial σ R} 
     (homogeneousComponent_isHomogeneous j φ).totalDegree_le.trans
       (Nat.lt_succ_iff.1 (Finset.mem_range.1 hj))
 
-/-- Truncated degree-`d` homogenization of `p` with respect to `L`: the sum
-`∑ m ∈ Finset.range (d + 1), L ^ (d - m) * p.homogeneousComponent m`. Components of `p` of degree
-strictly greater than `d` are dropped; when `p.totalDegree ≤ d` and `L` is homogeneous of degree
-`1`, this is the degree-`d` homogenization of `p` with respect to `L`. -/
+/-- Truncated degree-{lean}`d` homogenization of {lean}`p` with respect to {lean}`L`: the sum
+{lean}`∑ m ∈ Finset.range (d + 1), L ^ (d - m) * p.homogeneousComponent m`. Components of {lean}`p`
+of degree strictly greater than {lean}`d` are dropped; when {lean}`p.totalDegree ≤ d` and {lean}`L`
+is homogeneous of degree $`1`, this is the degree-{lean}`d` homogenization of {lean}`p` with respect
+to {lean}`L`. -/
 noncomputable def homogenizeWith (p L : MvPolynomial σ R) (d : ℕ) : MvPolynomial σ R :=
   ∑ m ∈ Finset.range (d + 1), L ^ (d - m) * p.homogeneousComponent m
 
-/-- Defining sum formula for `MvPolynomial.homogenizeWith`. -/
+/-- Defining sum formula for {name}`MvPolynomial.homogenizeWith`. -/
 theorem homogenizeWith_def (p L : MvPolynomial σ R) (d : ℕ) :
     p.homogenizeWith L d = ∑ m ∈ Finset.range (d + 1), L ^ (d - m) * p.homogeneousComponent m :=
   (rfl)
@@ -445,8 +474,8 @@ theorem homogenizeWith_smul (c : R) (p L : MvPolynomial σ R) (d : ℕ) :
     (c • p).homogenizeWith L d = c • p.homogenizeWith L d := by
   simp [homogenizeWith_def, Finset.smul_sum]
 
-/-- If `L` is homogeneous of degree `1`, then `p.homogenizeWith L d` is homogeneous of degree
-`d`. -/
+/-- If {lean}`L` is homogeneous of degree $`1`, then $`\operatorname{homogenizeWith}(p, L, d)` is
+homogeneous of degree {lean}`d`. -/
 theorem isHomogeneous_homogenizeWith {p L : MvPolynomial σ R} {d : ℕ} (hL : L.IsHomogeneous 1) :
     (p.homogenizeWith L d).IsHomogeneous d :=
   IsHomogeneous.sum _ _ _ fun m hm ↦ by
@@ -455,7 +484,8 @@ theorem isHomogeneous_homogenizeWith {p L : MvPolynomial σ R} {d : ℕ} (hL : L
       omega
     simpa only [hdeg] using (hL.pow (d - m)).mul (homogeneousComponent_isHomogeneous m p)
 
-/-- If `p` is already homogeneous of degree `d`, then `p.homogenizeWith L d = p`. -/
+/-- If {lean}`p` is already homogeneous of degree {lean}`d`, then {lean}`p.homogenizeWith L d = p`.
+-/
 @[simp]
 theorem homogenizeWith_of_isHomogeneous {p L : MvPolynomial σ R} {d : ℕ}
     (hp : p.IsHomogeneous d) :
@@ -469,16 +499,16 @@ theorem homogenizeWith_of_isHomogeneous {p L : MvPolynomial σ R} {d : ℕ}
   · intro hd
     exact (hd (Finset.mem_range.mpr (Nat.lt_succ_self d))).elim
 
-/-- When `L` is homogeneous of degree `1`, the degree-`k` homogeneous component of
-`p.homogenizeWith L d` is `p.homogenizeWith L d` if `k = d` and `0` otherwise. -/
+/-- When {lean}`L` is homogeneous of degree $`1`, the degree-{lean}`k` homogeneous component of
+{lean}`p.homogenizeWith L d` is {lean}`p.homogenizeWith L d` if $`k = d` and $`0` otherwise. -/
 @[simp]
 theorem homogeneousComponent_homogenizeWith {p L : MvPolynomial σ R} {d k : ℕ}
     (hL : L.IsHomogeneous 1) :
     homogeneousComponent k (p.homogenizeWith L d) = if k = d then p.homogenizeWith L d else 0 :=
   homogeneousComponent_of_mem (isHomogeneous_homogenizeWith hL)
 
-/-- Any `R`-algebra map sending `L` to `1` agrees on `p.homogenizeWith L d` and `p` when
-`p.totalDegree ≤ d`. -/
+/-- Any {lean}`R`-algebra map sending {lean}`L` to $`1` agrees on {lean}`p.homogenizeWith L d` and
+{lean}`p` when {lean}`p.totalDegree ≤ d`. -/
 @[simp]
 theorem apply_homogenizeWith_eq_of_map_eq_one {S : Type*} [CommSemiring S] [Algebra R S]
     {p L : MvPolynomial σ R} {d : ℕ} (φ : MvPolynomial σ R →ₐ[R] S) (hL : φ L = 1)
@@ -488,7 +518,7 @@ theorem apply_homogenizeWith_eq_of_map_eq_one {S : Type*} [CommSemiring S] [Alge
   rw [← map_sum, sum_homogeneousComponent_of_totalDegree_le hd]
 
 /-- The degree-one component of a polynomial in finitely many variables is the linear form whose
-coefficient of `X i` is the coefficient of `X i` in the polynomial. -/
+coefficient of $`X(i)` is the coefficient of $`X(i)` in the polynomial. -/
 theorem homogeneousComponent_one_eq_sum [Fintype σ] (φ : MvPolynomial σ R) :
     homogeneousComponent 1 φ = ∑ i, φ.coeff (Finsupp.single i 1) • X i := by
   classical
@@ -504,9 +534,11 @@ theorem homogeneousComponent_one_eq_sum [Fintype σ] (φ : MvPolynomial σ R) :
     rintro rfl
     simp at hd
 
-/-- In the product of the degree-one components of `φ` and `ψ`, the coefficient of `X a * X b`
-for distinct variables `a` and `b` is `φ_a ψ_b + φ_b ψ_a`, where `φ_a` is the coefficient of `X a`
-in `φ`. -/
+/-- In the product of the degree-one components of {lean}`φ` and {lean}`ψ`, the coefficient of
+$`X(a) \cdot X(b)` for distinct variables {lean}`a` and {lean}`b` is
+$`\varphi_a \psi_b + \varphi_b \psi_a`, where $`\varphi_a` is the coefficient of
+{lean}`(X a : MvPolynomial σ R)` in {lean}`φ`.
+-/
 theorem coeff_single_add_single_homogeneousComponent_one_mul {a b : σ} (hab : a ≠ b)
     (φ ψ : MvPolynomial σ R) :
     (homogeneousComponent 1 φ * homogeneousComponent 1 ψ).coeff
@@ -534,8 +566,8 @@ theorem coeff_single_add_single_homogeneousComponent_one_mul {a b : σ} (hab : a
   · simp [add_comm]
 
 attribute [local instance] gradedAlgebra in
-/-- The homogeneous component of degree `n` of a product is the sum, over the pairs `(i, j)` with
-`i + j = n`, of the products of the components of degrees `i` and `j` of the factors. -/
+/-- The homogeneous component of degree {lean}`n` of a product is the sum, over the pairs $`(i, j)`
+with $`i + j = n`, of the products of the components of degrees $`i` and $`j` of the factors. -/
 theorem homogeneousComponent_mul (n : ℕ) (φ ψ : MvPolynomial σ R) :
     homogeneousComponent n (φ * ψ) =
       ∑ ij ∈ Finset.antidiagonal n, homogeneousComponent ij.1 φ * homogeneousComponent ij.2 ψ := by
@@ -545,8 +577,9 @@ theorem homogeneousComponent_mul (n : ℕ) (φ ψ : MvPolynomial σ R) :
     decomposition.decompose'_apply φ i
   simp only [← key, DirectSum.decompose_mul, DirectSum.coe_mul_apply_eq_sum_antidiagonal]
 
-/-- The degree-two component of a product: `φ₀ ψ₂ + φ₁ ψ₁ + φ₂ ψ₀`, writing `φᵢ` for the
-component of degree `i` of `φ`, the constant components being the constant coefficients. -/
+/-- The degree-two component of a product:
+$`\varphi_0 \psi_2 + \varphi_1 \psi_1 + \varphi_2 \psi_0`, writing $`\varphi_i` for the component of
+degree $`i` of {lean}`φ`, the constant components being the constant coefficients. -/
 theorem homogeneousComponent_two_mul (φ ψ : MvPolynomial σ R) :
     homogeneousComponent 2 (φ * ψ) =
       φ.coeff 0 • homogeneousComponent 2 ψ +
@@ -567,8 +600,8 @@ theorem homogeneousSubmodule_succ_eq_bot_of_isEmpty [IsEmpty σ] (n : ℕ) :
   rw [Submodule.mem_bot, eq_C_of_isEmpty p,
     ((mem_homogeneousSubmodule _ _).1 hp).coeff_eq_zero (by simp), map_zero]
 
-/-- A homogeneous polynomial of degree `n` in finitely many variables has at most
-`card σ ^ n` monomials. -/
+/-- A homogeneous polynomial of degree {lean}`n` in finitely many variables has at most
+$`\operatorname{card} \sigma^n` monomials. -/
 theorem card_support_le_pow_of_isHomogeneous [Fintype σ] {p : MvPolynomial σ R} {n : ℕ}
     (hp : p.IsHomogeneous n) :
     p.support.card ≤ Fintype.card σ ^ n := by
@@ -582,8 +615,8 @@ theorem card_support_le_pow_of_isHomogeneous [Fintype σ] {p : MvPolynomial σ R
   exact (Finset.card_le_card hsub).trans
     (by simpa using Finset.card_finsuppAntidiag_le_pow (Finset.univ : Finset σ) n)
 
-/-- A submodule contains `homogeneousSubmodule σ R d` if and only if it contains every monomial
-`monomial α 1` of degree `d`. -/
+/-- A submodule contains {lean}`homogeneousSubmodule σ R d` if and only if it contains every
+monomial {forward_lean}`monomial α 1` of degree {lean}`d`. -/
 theorem homogeneousSubmodule_le_iff {d : ℕ} {N : Submodule R (MvPolynomial σ R)} :
     homogeneousSubmodule σ R d ≤ N ↔
       ∀ α : σ →₀ ℕ, α.degree = d → monomial α (1 : R) ∈ N := by
@@ -592,8 +625,9 @@ theorem homogeneousSubmodule_le_iff {d : ℕ} {N : Submodule R (MvPolynomial σ 
   exact ⟨fun h α hα ↦ h ⟨α, hα, (single_eq_monomial (R := R) α 1).symm⟩,
     fun h _ ⟨α, hα, hp⟩ ↦ hp ▸ by simpa [single_eq_monomial] using h α hα⟩
 
-/-- If `μ` is the unique exponent vector of degree `ℓ`, then `{c • monomial μ 1}` spans
-`homogeneousSubmodule σ R ℓ` if and only if `c` is a unit in `R`. -/
+/-- If {lean}`μ` is the unique exponent vector of degree {lean}`ℓ`, then
+$`\{c \cdot \operatorname{monomial}(\mu, 1)\}` spans {lean}`homogeneousSubmodule σ R ℓ` if and only
+if {lean}`c` is a unit in {lean}`R`. -/
 theorem span_singleton_smul_monomial_eq_homogeneousSubmodule_iff {ℓ : ℕ} {μ : σ →₀ ℕ}
     (hμ : μ.degree = ℓ) (huniq : ∀ γ : σ →₀ ℕ, γ.degree = ℓ → γ = μ) (c : R) :
     Submodule.span R {c • monomial μ (1 : R)} = homogeneousSubmodule σ R ℓ ↔ IsUnit c := by
@@ -607,23 +641,24 @@ theorem span_singleton_smul_monomial_eq_homogeneousSubmodule_iff {ℓ : ℕ} {μ
     classical
     simpa [smul_monomial] using congrArg (fun q : MvPolynomial σ R ↦ q.coeff μ) ha) c
 
-/-- Every homogeneous polynomial of degree `0` is the constant polynomial of its constant
+/-- Every homogeneous polynomial of degree $`0` is the constant polynomial of its constant
 coefficient. -/
 theorem IsHomogeneous.eq_C_constantCoeff {p : MvPolynomial σ R} (hp : p.IsHomogeneous 0) :
     p = C (constantCoeff p) := by
   rw [constantCoeff_eq, ← totalDegree_eq_zero_iff_eq_C]
   rwa [totalDegree_zero_iff_isHomogeneous]
 
-/-- In a single variable, every homogeneous polynomial of degree `d` is a scalar multiple of the
-unique degree-`d` monomial `monomial (Finsupp.single default d) 1`. -/
+/-- In a single variable, every homogeneous polynomial of degree {lean}`d` is a scalar multiple of
+the unique degree-{lean}`d` monomial
+{lean}`(monomial (Finsupp.single default d) 1 : MvPolynomial σ R)`. -/
 theorem IsHomogeneous.eq_monomial_single_default [Unique σ] {d : ℕ} {p : MvPolynomial σ R}
     (hp : p.IsHomogeneous d) :
     p = monomial (Finsupp.single (default : σ) d) (p.coeff (Finsupp.single default d)) :=
   hp.eq_monomial_of_unique_weight fun γ hγ ↦
     (Finsupp.unique_single_degree γ).trans (by rw [Finsupp.degree_eq_weight_one, ← Pi.one_def, hγ])
 
-/-- Killing the variables outside the range of an injective index map `f : σ → τ` preserves
-homogeneity of degree `d`. -/
+/-- Killing the variables outside the range of an injective index map $`f : \sigma \to \tau`
+preserves homogeneity of degree {lean}`d`. -/
 theorem IsHomogeneous.killCompl {τ : Type*} {f : σ → τ} (hf : Function.Injective f) {d : ℕ}
     {p : MvPolynomial τ R} (hp : p.IsHomogeneous d) :
     (p.killCompl hf).IsHomogeneous d := fun s hs ↦ by
@@ -631,9 +666,10 @@ theorem IsHomogeneous.killCompl {τ : Type*} {f : σ → τ} (hf : Function.Inje
     rw [Finsupp.degree_eq_weight_one]; exact hp (by rwa [coeff_killCompl] at hs)
   rwa [Finsupp.degree_mapDomain, Finsupp.degree_eq_weight_one] at hdeg
 
-/-- For a homogeneous polynomial `p` of degree `d + e` and an exponent `μ` of degree `e`,
-`p.divMonomial μ` discards terms not divisible by `monomial μ 1` and divides the remaining terms
-by `monomial μ 1`, yielding a homogeneous polynomial of degree `d`. -/
+/-- For a homogeneous polynomial {lean}`p` of degree $`d + e` and an exponent {lean}`μ` of degree
+{lean}`e`, {lean}`p.divMonomial μ` discards terms not divisible by {lean}`monomial μ 1` and divides
+the remaining terms by {lean}`monomial μ 1`, yielding a homogeneous polynomial of degree {lean}`d`.
+-/
 theorem IsHomogeneous.divMonomial {d e : ℕ} {p : MvPolynomial σ R}
     (hp : p.IsHomogeneous (d + e)) {μ : σ →₀ ℕ} (hμ : μ.degree = e) :
     (p.divMonomial μ).IsHomogeneous d := fun γ hγ ↦ by
@@ -645,15 +681,17 @@ theorem IsHomogeneous.divMonomial {d e : ℕ} {p : MvPolynomial σ R}
   rw [Pi.one_def, ← Finsupp.degree_eq_weight_one]
   exact Nat.add_left_cancel hdeg
 
-/-- Taking the monomial remainder `p.modMonomial μ` (discarding terms divisible by `monomial μ 1`)
-preserves homogeneity of degree `d` for any monomial exponent `μ`. -/
+/-- Taking the monomial remainder {lean}`p.modMonomial μ` (discarding terms divisible by
+{lean}`monomial μ 1`) preserves homogeneity of degree {lean}`d` for any monomial exponent {lean}`μ`.
+-/
 theorem IsHomogeneous.modMonomial {d : ℕ} {p : MvPolynomial σ R}
     (hp : p.IsHomogeneous d) (μ : σ →₀ ℕ) : (p.modMonomial μ).IsHomogeneous d := fun _ hs ↦
   hp (coeff_modMonomial_of_mem_support (mem_support_iff.mpr hs) ▸ hs)
 
-/-- If an injective map `f : σ → τ` has image `{i}ᶜ` (omitting only the variable `i : τ`), every
-homogeneous polynomial `p` of degree `d + 1` in `τ` decomposes as
-`rename f (p.killCompl hf) + X i * q` for some homogeneous polynomial `q` of degree `d`. -/
+/-- If an injective map $`f : \sigma \to \tau` has image {lean}`({i}ᶜ : Set τ)` (omitting only the
+variable $`i : \tau`), every homogeneous polynomial {lean}`p` of degree $`d + 1` in {lean}`τ`
+decomposes as $`\operatorname{rename}(f, \operatorname{killCompl}(hf, p)) + X(i) \cdot q` for some
+homogeneous polynomial $`q` of degree {lean}`d`. -/
 theorem IsHomogeneous.exists_eq_rename_killCompl_add_X_mul {τ : Type*} {f : σ → τ}
     (hf : Function.Injective f) {i : τ} (hrange : Set.range f = {i}ᶜ) {d : ℕ}
     {p : MvPolynomial τ R} (hp : p.IsHomogeneous (d + 1)) :
@@ -662,9 +700,9 @@ theorem IsHomogeneous.exists_eq_rename_killCompl_add_X_mul {τ : Type*} {f : σ 
     rw [← modMonomial_single_one_eq_rename_killCompl hf hrange p,
       modMonomial_add_divMonomial_single]⟩
 
-/-- Every homogeneous polynomial `p` of degree `d + 1` in `n + 1` variables decomposes as the lift
-along `Fin.succ` of `p.killCompl (Fin.succ_injective n)` plus `X 0 * q` for a homogeneous `q` of
-degree `d`. -/
+/-- Every homogeneous polynomial {lean}`p` of degree $`d + 1` in $`n + 1` variables decomposes as
+the lift along {name}`Fin.succ` of {lean}`p.killCompl (Fin.succ_injective n)` plus $`X(0) \cdot q`
+for a homogeneous $`q` of degree {lean}`d`. -/
 theorem IsHomogeneous.exists_eq_rename_succ_add_X_zero_mul {n d : ℕ}
     {p : MvPolynomial (Fin (n + 1)) R} (hp : p.IsHomogeneous (d + 1)) :
     ∃ q : MvPolynomial (Fin (n + 1)) R, q.IsHomogeneous d ∧
@@ -675,9 +713,10 @@ end CommSemiring
 
 section Field
 
-/-- **Averaging over the `n`-th roots of unity.** If scaling the point `x` by every `n`-th root of
-unity `ζ ^ j` scales the value of `P` by `(ζ ^ j) ^ a`, then the value of `P` at `x` is the sum of
-the values of its homogeneous components of degree congruent to `a` modulo `n`. -/
+/-- *Averaging over the {lean}`n`-th roots of unity.* If scaling the point {lean}`x` by every
+{lean}`n`-th root of unity $`\zeta^j` scales the value of {lean}`P` by $`(\zeta^j)^a`, then the
+value of {lean}`P` at {lean}`x` is the sum of the values of its homogeneous components of degree
+congruent to {lean}`a` modulo {lean}`n`. -/
 theorem eval_eq_sum_homogeneousComponent_of_eval_smul {K : Type*} [Field K]
     (P : MvPolynomial σ K) {n : ℕ} [NeZero n] {ζ : K} (hζ : IsPrimitiveRoot ζ n) (a : ℤ)
     (x : σ → K) (hx : ∀ j : ℕ, eval ((ζ ^ j) • x) P = (ζ ^ j) ^ a * eval x P) :
@@ -719,8 +758,9 @@ section CommRing
 
 variable [CommRing R]
 
-/-- The coefficient of `X ^ k` in a product of linear factors `X - C Ψ`, whose constant terms `Ψ`
-are all homogeneous of degree `m`, is homogeneous of degree `m * (s.card - k)`. -/
+/-- The coefficient of $`X^k` in a product of linear factors $`X - C \Psi`, whose constant terms
+{lean}`Ψ` are all homogeneous of degree {lean}`m`, is homogeneous of degree
+{lean}`m * (s.card - k)`. -/
 theorem isHomogeneous_coeff_prod_X_sub_C {ι : Type*} (s : Finset ι)
     (Ψ : ι → MvPolynomial σ R) {m : ℕ} (hΨ : ∀ i ∈ s, (Ψ i).IsHomogeneous m) (k : ℕ) :
     ((∏ i ∈ s, (Polynomial.X - Polynomial.C (Ψ i))).coeff k).IsHomogeneous
@@ -765,7 +805,7 @@ namespace TauCeti
 
 open MvPolynomial
 
-/-- The `n`-th power of a linear form is homogeneous of degree `n`. -/
+/-- The {lean}`n`-th power of a linear form is homogeneous of degree {lean}`n`. -/
 theorem sum_smul_X_pow_mem_homogeneousSubmodule {σ R : Type*} [Fintype σ] [CommSemiring R]
     (x : σ → R) (n : ℕ) :
     (∑ i, x i • X i : MvPolynomial σ R) ^ n ∈ homogeneousSubmodule σ R n := by
@@ -774,8 +814,8 @@ theorem sum_smul_X_pow_mem_homogeneousSubmodule {σ R : Type*} [Fintype σ] [Com
       Submodule.smul_mem _ _ ((mem_homogeneousSubmodule 1 _).mpr (isHomogeneous_X R i))
   simpa using ((mem_homogeneousSubmodule 1 _).mp h1).pow n
 
-/-- The image of the degree-`m` homogeneous polynomials under `MvPolynomial.aeval x` is the `m`-th
-power of the submodule spanned by `Set.range x`. -/
+/-- The image of the degree-{lean}`m` homogeneous polynomials under {name}`MvPolynomial.aeval` at
+$`x` is the {lean}`m`-th power of the submodule spanned by {lean}`Set.range x`. -/
 theorem map_homogeneousSubmodule_aeval_eq_span_range_pow {k F ι : Type*} [CommSemiring k]
     [CommSemiring F] [Algebra k F] (x : ι → F) (m : ℕ) :
     (homogeneousSubmodule ι k m).map (aeval x).toLinearMap =
@@ -789,9 +829,9 @@ namespace Ideal
 
 open MvPolynomial
 
-/-- An element of `K * Iᵛ`, where `I` is generated by the family `a`, is exactly the value at `a`
-of a homogeneous polynomial of degree `ν` whose coefficients lie in `K`. For `K = ⊤` this is
-`Ideal.mem_span_pow_iff_exists_isHomogeneous`. -/
+/-- An element of $`K \cdot I^v`, where $`I` is generated by the family {lean}`a`, is exactly the
+value at {lean}`a` of a homogeneous polynomial of degree {lean}`ν` whose coefficients lie in
+{lean}`K`. For $`K = \top` this is {name}`Ideal.mem_span_pow_iff_exists_isHomogeneous`. -/
 theorem mem_mul_span_pow_iff_exists_isHomogeneous {ι R : Type*} [CommSemiring R] (K : Ideal R)
     (a : ι → R) (ν : ℕ) (y : R) :
     y ∈ K * span (Set.range a) ^ ν ↔
@@ -812,9 +852,10 @@ theorem mem_mul_span_pow_iff_exists_isHomogeneous {ι R : Type*} [CommSemiring R
     rw [Finsupp.degree_eq_weight_one]
     exact hF (mem_support_iff.mp he)
 
-/-- Let `J` be the ideal generated by a family `a` that is quasi-regular, in the sense that a
-homogeneous polynomial `F` of degree `ν` with `F(a) ∈ Jᵛ⁺¹` has all its coefficients in `J`. If `x`
-is a nonzerodivisor modulo `J`, then `x` is a nonzerodivisor modulo every power `Jᵘ`. -/
+/-- Let $`J` be the ideal generated by a family {lean}`a` that is quasi-regular, in the sense that a
+homogeneous polynomial $`F` of degree $`\nu` with $`F(a) \in J^{v+1}` has all its coefficients in
+$`J`. If {lean}`x` is a nonzerodivisor modulo $`J`, then {lean}`x` is a nonzerodivisor modulo every
+power $`J^u`. -/
 theorem mem_span_pow_of_mul_mem_span_pow {ι R : Type*} [CommSemiring R] {a : ι → R}
     (hQ : ∀ {ν : ℕ} {F : MvPolynomial ι R}, F.IsHomogeneous ν →
       F.eval a ∈ span (Set.range a) ^ (ν + 1) → ∀ e, F.coeff e ∈ span (Set.range a))
@@ -832,16 +873,16 @@ theorem mem_span_pow_of_mul_mem_span_pow {ι R : Type*} [CommSemiring R] {a : ι
 
 end Ideal
 
-/-- The value of a homogeneous polynomial of degree `ν` at a family of elements of an ideal `I`
-lies in `Iᵛ`. -/
+/-- The value of a homogeneous polynomial of degree {lean}`ν` at a family of elements of an ideal
+{lean}`I` lies in $`I^v`. -/
 theorem MvPolynomial.IsHomogeneous.eval_mem_pow {ι R : Type*} [CommSemiring R] {I : Ideal R}
     {a : ι → R} (ha : ∀ i, a i ∈ I) {ν : ℕ} {F : MvPolynomial ι R} (hF : F.IsHomogeneous ν) :
     F.eval a ∈ I ^ ν :=
   Ideal.pow_right_mono (Ideal.span_le.mpr (Set.range_subset_iff.mpr ha)) ν
     ((Ideal.mem_span_pow_iff_exists_isHomogeneous a _).mpr ⟨F, hF, rfl⟩)
 
-/-- Every monomial in the support of a homogeneous polynomial of degree `ν`, evaluated at a family
-of elements of an ideal `I`, lies in `I ^ ν`. -/
+/-- Every monomial in the support of a homogeneous polynomial of degree {lean}`ν`, evaluated at a
+family of elements of an ideal {lean}`I`, lies in $`I^{\nu}`. -/
 theorem MvPolynomial.IsHomogeneous.prod_pow_mem_pow {ι R : Type*} [CommSemiring R] [Fintype ι]
     {I : Ideal R} {t : ι → R} (ht : ∀ i, t i ∈ I) {ν : ℕ} {F : MvPolynomial ι R}
     (hF : F.IsHomogeneous ν) {e : ι →₀ ℕ} (he : e ∈ F.support) :
@@ -851,8 +892,9 @@ theorem MvPolynomial.IsHomogeneous.prod_pow_mem_pow {ι R : Type*} [CommSemiring
   rw [← hdeg, ← Finset.prod_pow_eq_pow_sum]
   exact Ideal.prod_mem_prod fun j _ ↦ Ideal.pow_mem_pow (ht j) (e j)
 
-/-- A homogeneous polynomial of degree `ν + 1` in `n + 1` variables is `G + H * X_last`, with `G`
-homogeneous of degree `ν + 1` in the first `n` variables and `H` homogeneous of degree `ν`. -/
+/-- A homogeneous polynomial of degree $`\nu + 1` in $`n + 1` variables is
+$`G + H \cdot X_{\mathrm{last}}`, with $`G` homogeneous of degree $`\nu + 1` in the first {lean}`n`
+variables and $`H` homogeneous of degree {lean}`ν`. -/
 theorem MvPolynomial.IsHomogeneous.exists_eq_rename_castSucc_add_mul_X_last {R : Type*}
     [CommSemiring R] {n ν : ℕ} {F : MvPolynomial (Fin (n + 1)) R} (hF : F.IsHomogeneous (ν + 1)) :
     ∃ G : MvPolynomial (Fin n) R, G.IsHomogeneous (ν + 1) ∧ ∃ H, H.IsHomogeneous ν ∧
@@ -874,8 +916,8 @@ theorem MvPolynomial.IsHomogeneous.exists_map_eq {A B σ : Type*} [CommSemiring 
     MvPolynomial.homogeneousComponent_isHomogeneous i r, ?_⟩
   rw [MvPolynomial.map_homogeneousComponent, MvPolynomial.homogeneousComponent_eq_self hq]
 
-/-- Evaluating a homogeneous polynomial of degree `i` at elements that shift a module grading by
-`r` shifts the grading by `i • r`. -/
+/-- Evaluating a homogeneous polynomial of degree {lean}`i` at elements that shift a module grading
+by {lean}`r` shifts the grading by $`i \cdot r`. -/
 theorem MvPolynomial.IsHomogeneous.aeval_smul_mem {A B σ M ι : Type*} [CommSemiring A]
     [CommSemiring B] [Algebra A B] [AddCommMonoid M] [Module A M] [Module B M]
     [IsScalarTower A B M] [AddCommMonoid ι] {f : σ → B} {ℳ : ι → Submodule A M} {r : ι}

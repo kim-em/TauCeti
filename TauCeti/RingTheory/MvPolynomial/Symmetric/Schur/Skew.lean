@@ -8,52 +8,58 @@ module
 public import TauCeti.Combinatorics.Young.SkewTableau.Interlacing
 public import TauCeti.Combinatorics.Young.SkewTableau.Kostka
 public import TauCeti.RingTheory.MvPolynomial.Symmetric.Schur.Basic
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Skew Schur polynomials
 
-The skew Schur polynomial of `outer / inner` is the weight generating function of its
-semistandard tableaux in a finite alphabet. This file supplies the tableau-sum definition over
+The skew Schur polynomial of $`\mathit{outer} / \mathit{inner}` is the weight generating function of
+its semistandard tableaux in a finite alphabet. This file supplies the tableau-sum definition over
 any commutative semiring, its coefficients and homogeneity, its agreement with the native Schur
 polynomial on straight shapes, and stability under setting the last variable to zero. The weight
 monomial of a tableau is the product of the variables given by its entries
-(`TauCeti.BoundedSkewSSYT.monomial_weight_eq_prod_X`).
-These identities allow straight and skew tableau generating functions to be used together.
+({forward}`TauCeti.BoundedSkewSSYT.monomial_weight_eq_prod_X`). These identities allow straight and
+skew tableau generating functions to be used together.
 
-Containment is built into the tableau type: if `inner ≤ outer` fails the polynomial is zero.
-For `inner = outer` there is one empty tableau, contributing `1`, including in zero variables;
-in zero variables there is no other (`TauCeti.skewSchurPoly_zero`).
+Containment is built into the tableau type: if $`\mathit{inner} \le \mathit{outer}` fails the
+polynomial is zero. For $`\mathit{inner} = \mathit{outer}` there is one empty tableau, contributing
+$`1`, including in zero variables; in zero variables there is no other
+({forward}`TauCeti.skewSchurPoly_zero`).
 
 Splitting off the largest letter of the skew tableaux, that is splitting the alphabet at its last
-letter (`TauCeti.BoundedSkewSSYT.sum_eq_sum_Icc`), gives the branching rule for the coefficients
-(`TauCeti.coeff_skewSchurPoly_succ`): the coefficient of `x^a` in `n + 1` variables is the sum,
-over the diagrams `ν` with `outer / ν` a horizontal strip of `a n` cells, of the coefficient of the
-first `n` exponents of `a` in the skew Schur polynomial of `ν / inner` in `n` variables. This is the
-recursion that identifies the skew Schur polynomials with the specializations of the skew Schur
-functions.
+letter ({name}`TauCeti.BoundedSkewSSYT.sum_eq_sum_Icc`), gives the branching rule for the
+coefficients ({forward}`TauCeti.coeff_skewSchurPoly_succ`): the coefficient of $`x^a` in $`n + 1`
+variables is the sum, over the diagrams $`\nu` with $`\mathit{outer} / \nu` a horizontal strip of
+$`a(n)` cells, of the coefficient of the first $`n` exponents of $`a` in the skew Schur polynomial
+of $`\nu / \mathit{inner}` in $`n` variables. This is the recursion that identifies the skew Schur
+polynomials with the specializations of the skew Schur functions.
 
-The file closes with the splitting of the alphabet. Cutting a tableau in `d + e` letters at the
-letter `d` (`TauCeti.BoundedSkewSSYT.sum_eq_sum_Icc`) gives
-`s_(λ/μ)(x, y) = ∑_ν s_(ν/μ)(x) s_(λ/ν)(y)`, the sum over the diagrams `μ ≤ ν ≤ λ`, for the
-alphabets `x` of `d` letters and `y` of `e` letters. In particular
-`s_λ(x, y) = ∑_(ν ≤ λ) s_ν(x) s_(λ/ν)(y)`. These are the identities that the comultiplication of
-the symmetric functions, which also splits the alphabet, turns into coproduct formulas for Schur
-and skew Schur functions.
+The file closes with the splitting of the alphabet. Cutting a tableau in $`d + e` letters at the
+letter $`d` ({name}`TauCeti.BoundedSkewSSYT.sum_eq_sum_Icc`) gives
+$`s_{\lambda/\mu}(x, y) = \sum_\nu s_{\nu/\mu}(x) s_{\lambda/\nu}(y)`, the sum over the diagrams
+$`\mu \le \nu \le \lambda`, for the alphabets $`x` of $`d` letters and $`y` of $`e` letters. In
+particular $`s_\lambda(x, y) = \sum_{\nu \le \lambda} s_\nu(x) s_{\lambda/\nu}(y)`. These are the
+identities that the comultiplication of the symmetric functions, which also splits the alphabet,
+turns into coproduct formulas for Schur and skew Schur functions.
 
 ## Main results
 
-* `TauCeti.coeff_skewSchurPoly_eq_skewKostkaNumber`: the coefficient of `x^d` is the skew Kostka
-  number of `d`, the number of semistandard tableaux of shape `outer / inner` and content `d`.
-* `TauCeti.skewSchurPoly_add_eq_sum`: the skew Schur polynomial in the letters `Fin (d + e)` as a
-  sum of products of skew Schur polynomials in the first `d` and the last `e` letters.
-* `TauCeti.rename_finSumFinEquiv_symm_skewSchurPoly`,
-  `TauCeti.rename_finSumFinEquiv_symm_diagramSchurPoly`: the same identity on the disjoint alphabet
-  `Fin d ⊕ Fin e`, for skew and for straight shapes.
+* {forward}`TauCeti.coeff_skewSchurPoly_eq_skewKostkaNumber`: the coefficient of $`x^d` is the skew
+  Kostka number of $`d`, the number of semistandard tableaux of shape
+  $`\mathit{outer} / \mathit{inner}` and content $`d`.
+* {forward}`TauCeti.skewSchurPoly_add_eq_sum`: the skew Schur polynomial in the letters
+  {forward_lean}`Fin (d + e)` as a sum of products of skew Schur polynomials in the first $`d` and
+  the last $`e` letters.
+* {forward}`TauCeti.rename_finSumFinEquiv_symm_skewSchurPoly`,
+  {forward}`TauCeti.rename_finSumFinEquiv_symm_diagramSchurPoly`: the same identity on the disjoint
+  alphabet {forward_lean}`Fin d ⊕ Fin e`, for skew and for straight shapes.
 
 ## References
 
-* W. Fulton, *Young Tableaux*, Cambridge University Press (1997), §5.1.
-* I. G. Macdonald, *Symmetric Functions and Hall Polynomials*, second edition, Chapter I, §5,
+* W. Fulton, _Young Tableaux_, Cambridge University Press (1997), §5.1.
+* I. G. Macdonald, _Symmetric Functions and Hall Polynomials_, second edition, Chapter I, §5,
   including the splitting of the alphabet.
 -/
 
@@ -116,7 +122,7 @@ theorem weight_botEquiv (T : BoundedSkewSSYT n ⊥ outer) :
     SemistandardYoungTableau.content_apply, SkewSemistandardYoungTableau.content_apply,
     botEquiv_apply, YoungDiagram.cells_bot, Finset.sdiff_empty]
 
-/-- **The number of bounded skew tableaux of a given weight is a skew Kostka number**: that of the
+/-- *The number of bounded skew tableaux of a given weight is a skew Kostka number*: that of the
 weight extended by zero. Boundedness is no extra condition on a tableau of that content, since the
 letter on a skew cell occurs in the content, where the extension by zero vanishes outside the
 alphabet. -/
@@ -161,26 +167,29 @@ theorem monomial_weight_eq_prod_X {R : Type*} [CommSemiring R]
 
 variable {d e : ℕ} {ν : YoungDiagram}
 
-/-- The lower part of a tableau split at `d` carries the weight of the first `d` letters.
+/-- The lower part of a tableau split at {lean}`d` carries the weight of the first {lean}`d`
+letters.
 
-Not a `simp` lemma: `simp` proves it from `TauCeti.BoundedSkewSSYT.weight_apply` and
-`TauCeti.BoundedSkewSSYT.content_lowerPart`. -/
+Not a {tactic}`simp` lemma: {tactic}`simp` proves it from
+{name}`TauCeti.BoundedSkewSSYT.weight_apply` and {name}`TauCeti.BoundedSkewSSYT.content_lowerPart`.
+-/
 theorem weight_lowerPart (T : BoundedSkewSSYT (d + e) inner outer)
     (hν : T.val.splitShape d = ν) (i : Fin d) :
     (lowerPart T ν hν).weight i = T.weight (Fin.castAdd e i) := by
   simp [weight_apply, content_lowerPart _ _ i.isLt]
 
-/-- The upper part of a tableau split at `d` carries the weight of the last `e` letters.
+/-- The upper part of a tableau split at {lean}`d` carries the weight of the last {lean}`e` letters.
 
-Not a `simp` lemma: `simp` proves it from `TauCeti.BoundedSkewSSYT.weight_apply` and
-`TauCeti.BoundedSkewSSYT.content_upperPart`. -/
+Not a {tactic}`simp` lemma: {tactic}`simp` proves it from
+{name}`TauCeti.BoundedSkewSSYT.weight_apply` and {name}`TauCeti.BoundedSkewSSYT.content_upperPart`.
+-/
 theorem weight_upperPart (T : BoundedSkewSSYT (d + e) inner outer)
     (hν : T.val.splitShape d = ν) (j : Fin e) :
     (upperPart T ν hν).weight j = T.weight (Fin.natAdd d j) := by
   simp [weight_apply]
 
-/-- **The weight of a tableau split at `d`** is the weight of its lower part on the first `d`
-letters plus the weight of its upper part on the last `e` letters. -/
+/-- *The weight of a tableau split at {lean}`d`* is the weight of its lower part on the first
+{lean}`d` letters plus the weight of its upper part on the last {lean}`e` letters. -/
 theorem weight_eq_mapDomain_lowerPart_add_mapDomain_upperPart
     (T : BoundedSkewSSYT (d + e) inner outer) (hν : T.val.splitShape d = ν) :
     T.weight = Finsupp.mapDomain (Fin.castAdd e) (lowerPart T ν hν).weight +
@@ -198,8 +207,8 @@ end BoundedSkewSSYT
 
 variable (n : ℕ) (R : Type*) [CommSemiring R] (inner outer : YoungDiagram)
 
-/-- The skew Schur polynomial of `outer / inner` in `n` variables: one weight monomial
-for each bounded semistandard skew tableau. -/
+/-- The skew Schur polynomial of $`\mathit{outer} / \mathit{inner}` in {lean}`n` variables: one
+weight monomial for each bounded semistandard skew tableau. -/
 noncomputable def skewSchurPoly : MvPolynomial (Fin n) R :=
   ∑ T : BoundedSkewSSYT n inner outer, monomial T.weight 1
 
@@ -219,9 +228,9 @@ theorem coeff_skewSchurPoly (d : Fin n →₀ ℕ) :
   simp [skewSchurPoly_eq_sum, coeff_monomial, Nat.card_eq_fintype_card,
     Fintype.card_subtype, Finset.sum_boole, eq_comm]
 
-/-- **The coefficients of a skew Schur polynomial are skew Kostka numbers**: the coefficient of
-`x^d` is the number of semistandard tableaux of shape `outer / inner` whose content is `d`
-extended by zero. -/
+/-- *The coefficients of a skew Schur polynomial are skew Kostka numbers*: the coefficient of $`x^d`
+is the number of semistandard tableaux of shape $`\mathit{outer} / \mathit{inner}` whose content is
+{lean}`d` extended by zero. -/
 theorem coeff_skewSchurPoly_eq_skewKostkaNumber (d : Fin n →₀ ℕ) :
     (skewSchurPoly n R inner outer).coeff d =
       (skewKostkaNumber inner outer (Finsupp.mapDomain Fin.val d) : R) := by
@@ -279,8 +288,10 @@ theorem skewSchurPoly_bot : skewSchurPoly n R ⊥ outer = diagramSchurPoly n R o
 /-- Setting the last variable to zero discards exactly the tableaux using the last letter,
 leaving the skew Schur polynomial in the smaller alphabet.
 
-Not a `simp` lemma: substituting polynomials for the variables, `simp` rewrites `aeval` to
-`bind₁` by `MvPolynomial.aeval_eq_bind₁`, so this left-hand side is not in `simp`-normal form. -/
+Not a {tactic}`simp` lemma: substituting polynomials for the variables, {tactic}`simp` rewrites
+{name}`aeval` to {name (scope := "Mathlib.Algebra.MvPolynomial.Monad")}`MvPolynomial.bind₁` by
+{name (scope := "Mathlib.Algebra.MvPolynomial.Monad")}`MvPolynomial.aeval_eq_bind₁`, so this
+left-hand side is not in {tactic}`simp`-normal form. -/
 theorem aeval_snoc_zero_skewSchurPoly :
     aeval (Fin.snoc (X : Fin n → MvPolynomial (Fin n) R) 0)
       (skewSchurPoly (n + 1) R inner outer) = skewSchurPoly n R inner outer := by
@@ -312,9 +323,9 @@ theorem aeval_snoc_zero_skewSchurPoly :
     rw [hx, aeval_X_left_apply]
 
 open scoped Classical in
-/-- **With no letters there is only the empty skew shape**: in zero variables the skew Schur
-polynomial of `outer / inner` is `1` when the two diagrams agree and `0` otherwise, since a skew
-cell would need a letter. -/
+/-- *With no letters there is only the empty skew shape*: in zero variables the skew Schur
+polynomial of $`\mathit{outer} / \mathit{inner}` is $`1` when the two diagrams agree and $`0`
+otherwise, since a skew cell would need a letter. -/
 theorem skewSchurPoly_zero :
     skewSchurPoly 0 R inner outer = if inner = outer then 1 else 0 := by
   split_ifs with h
@@ -331,9 +342,9 @@ namespace BoundedSkewSSYT
 
 variable {n : ℕ}
 
-/-- **The top letter fills exactly the cells outside the split shape**: splitting a skew tableau in
-the letters `{0, …, n}` at its top letter `n`, the multiplicity of `n` is `|outer| - |ν|`, where
-`ν` is the split shape. -/
+/-- *The top letter fills exactly the cells outside the split shape*: splitting a skew tableau in
+the letters $`\{0, \ldots, n\}` at its top letter {lean}`n`, the multiplicity of {lean}`n` is
+$`|\mathit{outer}| - |\nu|`, where $`\nu` is the split shape. -/
 theorem card_splitShape_add_weight_last {inner outer : YoungDiagram}
     (T : BoundedSkewSSYT (n + 1) inner outer) :
     (T.val.splitShape n).card + T.weight (Fin.last n) = outer.card := by
@@ -345,13 +356,14 @@ theorem card_splitShape_add_weight_last {inner outer : YoungDiagram}
   rw [hlast] at hV
   omega
 
-/-- **The weight-refined branching rule for skew tableaux.** The skew tableaux of shape
-`outer / inner` in the letters `{0, …, n}` with weight `c` are counted by the skew tableaux of
-shape `ν / inner` with weight `c` restricted to the letters `{0, …, n - 1}`, over the shapes `ν`
-interlacing `outer` whose size falls short of `|outer|` by the multiplicity `c n` of the top
-letter. This splits the alphabet at the top letter (`TauCeti.BoundedSkewSSYT.sum_eq_sum_Icc`); the
-upper parts are the skew tableaux in one letter, which exist, uniquely, exactly on the horizontal
-strips (`TauCeti.BoundedSkewSSYT.card_one`). -/
+/-- *The weight-refined branching rule for skew tableaux.* The skew tableaux of shape
+$`\mathit{outer} / \mathit{inner}` in the letters $`\{0, \ldots, n\}` with weight {lean}`c` are
+counted by the skew tableaux of shape $`\nu / \mathit{inner}` with weight {lean}`c` restricted to
+the letters $`\{0, \ldots, n - 1\}`, over the shapes $`\nu` interlacing {lean}`outer` whose size
+falls short of $`|\mathit{outer}|` by the multiplicity $`c(n)` of the top letter. This splits the
+alphabet at the top letter ({name}`TauCeti.BoundedSkewSSYT.sum_eq_sum_Icc`); the upper parts are the
+skew tableaux in one letter, which exist, uniquely, exactly on the horizontal strips
+({name}`TauCeti.BoundedSkewSSYT.card_one`). -/
 theorem card_weight_eq_sum_interlacingShapes (inner outer : YoungDiagram)
     (c : Fin (n + 1) → ℕ) :
     Nat.card {T : BoundedSkewSSYT (n + 1) inner outer // ⇑T.weight = c} =
@@ -407,10 +419,11 @@ theorem card_weight_eq_sum_interlacingShapes (inner outer : YoungDiagram)
 
 end BoundedSkewSSYT
 
-/-- **The branching rule for the coefficients of skew Schur polynomials.** The coefficient of
-`x^a` in the skew Schur polynomial of `outer / inner` in `n + 1` variables is the sum, over the
-shapes `ν` interlacing `outer` with `|ν| + a n = |outer|`, of the coefficient of `x^a` with its
-last exponent dropped in the skew Schur polynomial of `ν / inner` in `n` variables. -/
+/-- *The branching rule for the coefficients of skew Schur polynomials.* The coefficient of $`x^a`
+in the skew Schur polynomial of $`\mathit{outer} / \mathit{inner}` in $`n + 1` variables is the sum,
+over the shapes $`\nu` interlacing {lean}`outer` with $`|\nu| + a(n) = |\mathit{outer}|`, of the
+coefficient of $`x^a` with its last exponent dropped in the skew Schur polynomial of
+$`\nu / \mathit{inner}` in {lean}`n` variables. -/
 theorem coeff_skewSchurPoly_succ (a : Fin (n + 1) →₀ ℕ) :
     (skewSchurPoly (n + 1) R inner outer).coeff a =
       ∑ ν ∈ YoungDiagram.interlacingShapes (outer.colLen 0) outer with
@@ -426,10 +439,11 @@ section Split
 
 variable (R) (d e : ℕ)
 
-/-- **A skew Schur polynomial in two consecutive alphabets.** In the letters `x₀, …, x_(d+e-1)`,
-the skew Schur polynomial of `outer / inner` is the sum, over the diagrams `ν` between `inner` and
-`outer`, of the skew Schur polynomial of `ν / inner` in the first `d` letters times that of
-`outer / ν` in the last `e` letters. -/
+/-- *A skew Schur polynomial in two consecutive alphabets.* In the letters
+$`x_0, \ldots, x_{d+e-1}`, the skew Schur polynomial of $`\mathit{outer} / \mathit{inner}` is the
+sum, over the diagrams $`\nu` between {lean}`inner` and {lean}`outer`, of the skew Schur polynomial
+of $`\nu / \mathit{inner}` in the first {lean}`d` letters times that of $`\mathit{outer} / \nu` in
+the last {lean}`e` letters. -/
 theorem skewSchurPoly_add_eq_sum (inner outer : YoungDiagram) :
     skewSchurPoly (d + e) R inner outer =
       ∑ ν ∈ Finset.Icc inner outer, rename (Fin.castAdd e) (skewSchurPoly d R inner ν) *
@@ -452,9 +466,10 @@ theorem skewSchurPoly_add_eq_sum (inner outer : YoungDiagram) :
       simp only [skewSchurPoly_eq_sum, map_sum, Finset.sum_mul_sum, rename_monomial,
         monomial_mul_monomial, mul_one]
 
-/-- **A skew Schur polynomial in two disjoint alphabets**: on the alphabet `Fin d ⊕ Fin e`, the
-skew Schur polynomial of `outer / inner` is `∑_ν s_(ν/inner)(x) s_(outer/ν)(y)`, the sum over the
-diagrams `ν` between `inner` and `outer`. -/
+/-- *A skew Schur polynomial in two disjoint alphabets*: on the alphabet {lean}`Fin d ⊕ Fin e`, the
+skew Schur polynomial of $`\mathit{outer} / \mathit{inner}` is
+$`\sum_\nu s_{\nu/\mathit{inner}}(x) s_{\mathit{outer}/\nu}(y)`, the sum over the diagrams $`\nu`
+between {lean}`inner` and {lean}`outer`. -/
 theorem rename_finSumFinEquiv_symm_skewSchurPoly (inner outer : YoungDiagram) :
     rename finSumFinEquiv.symm (skewSchurPoly (d + e) R inner outer) =
       ∑ ν ∈ Finset.Icc inner outer, rename Sum.inl (skewSchurPoly d R inner ν) *
@@ -465,8 +480,8 @@ theorem rename_finSumFinEquiv_symm_skewSchurPoly (inner outer : YoungDiagram) :
     funext finSumFinEquiv_symm_apply_natAdd
   simp only [skewSchurPoly_add_eq_sum, map_sum, map_mul, rename_rename, hl, hr]
 
-/-- **A Schur polynomial in two disjoint alphabets**: on the alphabet `Fin d ⊕ Fin e`,
-`s_μ(x, y) = ∑_(ν ≤ μ) s_ν(x) s_(μ/ν)(y)`. -/
+/-- *A Schur polynomial in two disjoint alphabets*: on the alphabet {lean}`Fin d ⊕ Fin e`,
+$`s_{\mu}(x, y) = \sum_{\nu \le \mu} s_{\nu}(x) s_{\mu/\nu}(y)`. -/
 theorem rename_finSumFinEquiv_symm_diagramSchurPoly (μ : YoungDiagram) :
     rename finSumFinEquiv.symm (diagramSchurPoly (d + e) R μ) =
       ∑ ν ∈ Finset.Icc ⊥ μ, rename Sum.inl (diagramSchurPoly d R ν) *

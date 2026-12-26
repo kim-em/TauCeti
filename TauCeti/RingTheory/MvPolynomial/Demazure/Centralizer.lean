@@ -9,6 +9,8 @@ public import TauCeti.RingTheory.MvPolynomial.Demazure.Basic
 public import TauCeti.RingTheory.MvPolynomial.End
 public import TauCeti.RingTheory.MvPolynomial.Symmetric.Adjacent
 
+set_option doc.verso true
+
 /-!
 # The centralizer of polynomial nilHecke operators
 
@@ -24,7 +26,7 @@ under its transposition, already by evaluation at one.
 
 ## References
 
-* M. Khovanov and A. Lauda, *A diagrammatic approach to categorification of quantum groups I*,
+* M. Khovanov and A. Lauda, _A diagrammatic approach to categorification of quantum groups I_,
   §2.2, for the polynomial nilHecke action and its symmetric-polynomial centre.
 -/
 

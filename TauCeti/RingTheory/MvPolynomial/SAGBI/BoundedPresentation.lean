@@ -7,49 +7,59 @@ module
 
 public import TauCeti.RingTheory.MvPolynomial.Initial.Degeneration
 public import TauCeti.RingTheory.MvPolynomial.SAGBI.Weight
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Flat weight presentations under bounded relation certificates
 
-Given variable weights `w : σ → ℕ` on `MvPolynomial σ R` and presentation weights `d : ι → ℕ` on
-`MvPolynomial ι R`, suppose `c : ι → MvPolynomial σ R` and `d : ι → ℕ` carry *bounded relation
-certificates*: each `c i` has `w`-weight at most `d i` with weight-`d i` homogeneous component
-`g i`, `d`-homogeneous polynomials `r j` of weight `e j` generate `RingHom.ker (aeval g)`, and
-polynomials `Q j` of `d`-weight strictly below `e j` satisfy `aeval c (Q j) = aeval c (r j)`.
+Given variable weights $`w : \sigma \to \mathbb{N}` on $`\operatorname{MvPolynomial}(\sigma, R)` and
+presentation weights $`d : \iota \to \mathbb{N}` on $`\operatorname{MvPolynomial}(\iota, R)`,
+suppose $`c : \iota \to \operatorname{MvPolynomial}(\sigma, R)` and $`d : \iota \to \mathbb{N}`
+carry *bounded relation certificates*: each $`c(i)` has $`w`-weight at most $`d(i)` with
+weight-$`d(i)` homogeneous component $`g(i)`, $`d`-homogeneous polynomials $`r(j)` of weight $`e(j)`
+generate $`\ker(\operatorname{aeval}(g))`, and polynomials $`Q(j)` of $`d`-weight strictly below
+$`e(j)` satisfy $`\operatorname{aeval}(c)(Q(j)) = \operatorname{aeval}(c)(r(j))`.
 
-Combining `TauCeti.MvPolynomial.ker_weightReesAeval_eq_weightReesIdeal` with
-`TauCeti.MvPolynomial.ker_weightReesAeval_eq_span` and the ideal degeneration results of
-`TauCeti.RingTheory.MvPolynomial.Initial.Degeneration` yields, over any commutative ring `R`:
+Combining {name}`TauCeti.MvPolynomial.ker_weightReesAeval_eq_weightReesIdeal` with
+{name}`TauCeti.MvPolynomial.ker_weightReesAeval_eq_span` and the ideal degeneration results of
+{module}`TauCeti.RingTheory.MvPolynomial.Initial.Degeneration` yields, over any commutative ring
+$`R`:
 
-* **Weight-initial presentation ideal**: `(RingHom.ker (aeval c)).weightInitialIdeal d =
-  RingHom.ker (aeval g)` (`TauCeti.MvPolynomial.weightInitialIdeal_ker_aeval`), and setting `t = 0`
-  in the homogenized lifted relations recovers `RingHom.ker (aeval g)`.
-* **General-fibre presentation ideal**: the lifted relations `r j - Q j` generate
-  `RingHom.ker (aeval c)` (`TauCeti.MvPolynomial.ker_aeval_eq_span_sub`), recovered by setting
-  `t = 1` in the homogenized lifted relations.
-* **`R[t]`-algebra Rees presentation**: for any subalgebra `A = Algebra.adjoin R (Set.range c)`,
-  `weightReesAevalLift` is surjective (`TauCeti.MvPolynomial.weightReesAevalLift_surjective`), so
-  the quotient of `(MvPolynomial ι R)[t]` by the homogenized lifted relations is isomorphic as an
-  `R[t]`-algebra to `A.weightReesAlgebra w`
-  (`TauCeti.MvPolynomial.quotientSpanWeightHomogenizationEquiv`), and over a field `k` this
-  explicit quotient is flat over `k[t]`
-  (`TauCeti.MvPolynomial.flat_quotient_span_weightHomogenization`).
+* *Weight-initial presentation ideal*:
+  $`\operatorname{weightInitialIdeal}(\ker(\operatorname{aeval}(c)), d) = \ker(\operatorname{aeval}(g))`
+  ({forward}`TauCeti.MvPolynomial.weightInitialIdeal_ker_aeval`), and setting $`t = 0` in the
+  homogenized lifted relations recovers $`\ker(\operatorname{aeval}(g))`.
+* *General-fibre presentation ideal*: the lifted relations $`r(j) - Q(j)` generate
+  $`\ker(\operatorname{aeval}(c))` ({forward}`TauCeti.MvPolynomial.ker_aeval_eq_span_sub`),
+  recovered by setting $`t = 1` in the homogenized lifted relations.
+* *$`R[t]`-algebra Rees presentation*: for any subalgebra $`A = R[\operatorname{range}(c)]`
+  (the {name}`Algebra.adjoin` of the range of $`c`),
+  {name}`TauCeti.MvPolynomial.weightReesAevalLift` is surjective
+  ({name}`TauCeti.MvPolynomial.weightReesAevalLift_surjective`), so the quotient of
+  $`(\operatorname{MvPolynomial}(\iota, R))[t]` by the homogenized lifted relations is isomorphic as
+  an $`R[t]`-algebra to {name}`Subalgebra.weightReesAlgebra` of $`A` with weights $`w`
+  ({forward}`TauCeti.MvPolynomial.quotientSpanWeightHomogenizationEquiv`), and over a field $`k`
+  this explicit quotient is flat over $`k[t]`
+  ({forward}`TauCeti.MvPolynomial.flat_quotient_span_weightHomogenization`).
 
 ## Main declarations
 
-* `TauCeti.MvPolynomial.weightReesIdeal_ker_aeval_eq_span`,
-  `TauCeti.MvPolynomial.weightInitialIdeal_ker_aeval`,
-  `TauCeti.MvPolynomial.ker_aeval_eq_span_sub`: the weight Rees ideal, `t = 0` initial ideal, and
-  `t = 1` presentation kernel under bounded relation certificates.
-* `TauCeti.MvPolynomial.quotientSpanWeightHomogenizationEquiv`,
-  `TauCeti.MvPolynomial.flat_quotient_span_weightHomogenization`: the homogenized `R[t]`-algebra
-  presentation of `A.weightReesAlgebra w` and its `k[t]`-flatness over a field.
+* {forward}`TauCeti.MvPolynomial.weightReesIdeal_ker_aeval_eq_span`,
+  {forward}`TauCeti.MvPolynomial.weightInitialIdeal_ker_aeval`,
+  {forward}`TauCeti.MvPolynomial.ker_aeval_eq_span_sub`: the weight Rees ideal, $`t = 0` initial
+  ideal, and $`t = 1` presentation kernel under bounded relation certificates.
+* {forward}`TauCeti.MvPolynomial.quotientSpanWeightHomogenizationEquiv`,
+  {forward}`TauCeti.MvPolynomial.flat_quotient_span_weightHomogenization`: the homogenized
+  $`R[t]`-algebra presentation of $`\operatorname{weightReesAlgebra}(A, w)` and its $`k[t]`-flatness
+  over a field.
 
 ## References
 
-* B. Sturmfels, *Gröbner Bases and Convex Polytopes*, University Lecture Series 8, AMS, 1996,
+* B. Sturmfels, _Gröbner Bases and Convex Polytopes_, University Lecture Series 8, AMS, 1996,
   Chapter 11.
-* L. Robbiano, M. Sweedler, *Subalgebra bases*, in *Commutative Algebra (Salvador, 1988)*,
+* L. Robbiano, M. Sweedler, _Subalgebra bases_, in _Commutative Algebra (Salvador, 1988)_,
   Lecture Notes in Mathematics 1430, Springer, 1990, 61–87.
 -/
 
@@ -78,16 +88,16 @@ variable {A : Subalgebra R (MvPolynomial σ R)} (hA : A = Algebra.adjoin R (Set.
   (hQc : ∀ j, aeval c (Q j) = aeval c (r j))
 include hc hg hJ hr hQ hQc
 
-/-- Under bounded relation certificates, the weight Rees ideal of `RingHom.ker (aeval c)` is
-generated by the homogenizations in degree `e j` of the lifted relations `r j - Q j`. -/
+/-- Under bounded relation certificates, the weight Rees ideal of $`\ker(\operatorname{aeval}(c))`
+is generated by the homogenizations in degree $`e(j)` of the lifted relations $`r(j) - Q(j)`. -/
 theorem weightReesIdeal_ker_aeval_eq_span :
     (RingHom.ker (aeval (R := R) c : MvPolynomial ι R →+* MvPolynomial σ R)).weightReesIdeal d =
       Ideal.span (Set.range fun j ↦ weightHomogenization R d (e j) (r j - Q j)) := by
   rw [← ker_weightReesAeval_eq_weightReesIdeal, ker_weightReesAeval_eq_span hc hg hJ hr hQ hQc]
 
-/-- **Weight-initial ideal of the presentation kernel.** Under bounded relation certificates, the
-`d`-weight-initial ideal of `RingHom.ker (aeval c)` is the presentation kernel
-`RingHom.ker (aeval g)` of the initial forms. -/
+/-- *Weight-initial ideal of the presentation kernel.* Under bounded relation certificates, the
+{lean}`d`-weight-initial ideal of $`\ker(\operatorname{aeval}(c))` is the presentation kernel
+$`\ker(\operatorname{aeval}(g))` of the initial forms. -/
 theorem weightInitialIdeal_ker_aeval :
     (RingHom.ker (aeval (R := R) c : MvPolynomial ι R →+* MvPolynomial σ R)).weightInitialIdeal d =
       RingHom.ker (aeval (R := R) g : MvPolynomial ι R →+* MvPolynomial σ R) := by
@@ -96,8 +106,8 @@ theorem weightInitialIdeal_ker_aeval :
     weightReesIdeal_ker_aeval_eq_span hc hg hJ hr hQ hQc,
     map_constantCoeff_span_weightHomogenization_sub hr hQ, ← hJ]
 
-/-- **Presentation kernel from bounded weight certificates.** Under bounded relation certificates,
-the lifted relations `r j - Q j` generate `RingHom.ker (aeval c)`. -/
+/-- *Presentation kernel from bounded weight certificates.* Under bounded relation certificates,
+the lifted relations $`r(j) - Q(j)` generate $`\ker(\operatorname{aeval}(c))`. -/
 theorem ker_aeval_eq_span_sub :
     RingHom.ker (aeval (R := R) c : MvPolynomial ι R →+* MvPolynomial σ R) =
       Ideal.span (Set.range fun j ↦ r j - Q j) := by
@@ -107,9 +117,11 @@ theorem ker_aeval_eq_span_sub :
     weightReesIdeal_ker_aeval_eq_span hc hg hJ hr hQ hQc,
     map_evalRingHom_one_span_weightHomogenization]
 
-/-- **`R[t]`-algebra Rees presentation.** Under bounded relation certificates for a family `c`
-generating `A`, the quotient of `(MvPolynomial ι R)[t]` by the homogenized lifted relations is
-isomorphic as an `R[t]`-algebra to the induced weight Rees algebra `A.weightReesAlgebra w`. -/
+/-- *$`R[t]`-algebra Rees presentation.* Under bounded relation certificates for a family {lean}`c`
+generating {lean}`A`, the quotient of $`(\operatorname{MvPolynomial}(\iota, R))[t]` by the
+homogenized lifted relations is isomorphic as an $`R[t]`-algebra to the induced weight Rees algebra
+{lean}`A.weightReesAlgebra w`.
+-/
 noncomputable def quotientSpanWeightHomogenizationEquiv :
     ((MvPolynomial ι R)[X] ⧸
       Ideal.span (Set.range fun j ↦ weightHomogenization R d (e j) (r j - Q j))) ≃ₐ[R[X]]
@@ -161,9 +173,9 @@ theorem quotientSpanWeightHomogenizationEquiv_symm_X :
 
 end
 
-/-- **Flatness of the explicit homogenized presentation over a field.** Under bounded relation
-certificates over a field `k`, the quotient of `(MvPolynomial ι k)[t]` by the homogenized lifted
-relations is flat over `k[t]`. -/
+/-- *Flatness of the explicit homogenized presentation over a field.* Under bounded relation
+certificates over a field {lean}`k`, the quotient of $`(\operatorname{MvPolynomial}(\iota, k))[t]`
+by the homogenized lifted relations is flat over $`k[t]`. -/
 theorem flat_quotient_span_weightHomogenization {k : Type*} [Field k]
     {c g : ι → MvPolynomial σ k} {r Q : J → MvPolynomial ι k}
     (hc : ∀ i, c i ∈ weightFiltration k w (d i))

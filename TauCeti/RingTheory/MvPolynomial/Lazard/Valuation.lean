@@ -12,64 +12,69 @@ public import TauCeti.Data.Finsupp.MapDomain
 public import TauCeti.Data.Finsupp.Weight
 public import TauCeti.RingTheory.MvPolynomial.OrderAt
 import Mathlib.Algebra.MvPolynomial.Polynomial
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # The Lazard valuation of a multivariate polynomial at a point
 
-Fix a linear order on the variables `σ`, well-founded for `>` (for instance `Fin n`). The
-*Lazard valuation* `p.lazardValuation a` of a polynomial `p` at a point `a` is the
-lexicographically least exponent of a nonzero Taylor coefficient of `p` at `a`, that is, of a
-nonzero coefficient of the translate `taylor a p = p(X + a)`, and `⊤` when `p = 0`. The
-lexicographic order is Mathlib's order on `Lex (σ →₀ ℕ)`, in which the least variable is the
-most significant; this is the order in which Lazard evaluation divides out the powers of the
-`Xᵢ - aᵢ`. It is Mathlib's `MvPowerSeries.lexOrder` of the Taylor
-shift, just as the order of vanishing `MvPolynomial.orderAt` is the order of the Taylor shift;
-the two invariants differ in that the Lazard valuation retains the whole lexicographically
-leading exponent rather than only a total degree. The Lazard valuation is additive on products
-over a domain, it is zero exactly where `p` does not vanish, and its coordinates are bounded by
-the degrees of `p`, so a fixed polynomial takes only finitely many Lazard valuations.
-It transports along Taylor shifts, after translating the point, and along injective coefficient
-maps. Renaming the variables along a strictly monotone map relabels it; other renamings change
-the lexicographic order and need not.
+Fix a linear order on the variables $`\sigma`, well-founded for $`>` (for instance
+{forward_lean}`Fin n`). The _Lazard valuation_ {forward}`MvPolynomial.lazardValuation` $`(p, a)`,
+written p.lazardValuation a, of a polynomial $`p` at a point $`a` is the lexicographically least
+exponent of a nonzero Taylor coefficient of $`p` at $`a`, that is, of a nonzero coefficient of the
+translate $`\operatorname{taylor}(a, p) = p(X + a)`, and $`\top` when $`p = 0`. The lexicographic
+order is Mathlib's order on {forward_lean}`Lex (σ →₀ ℕ)`, in which the least variable is the most
+significant; this is the order in which Lazard evaluation divides out the powers of the
+$`X_i - a_i`. It is Mathlib's {name}`MvPowerSeries.lexOrder` of the Taylor shift, just as the order
+of vanishing {name}`MvPolynomial.orderAt` is the order of the Taylor shift; the two invariants
+differ in that the Lazard valuation retains the whole lexicographically leading exponent rather than
+only a total degree. The Lazard valuation is additive on products over a domain, it is zero exactly
+where $`p` does not vanish, and its coordinates are bounded by the degrees of $`p`, so a fixed
+polynomial takes only finitely many Lazard valuations. It transports along Taylor shifts, after
+translating the point, and along injective coefficient maps. Renaming the variables along a strictly
+monotone map relabels it; other renamings change the lexicographic order and need not.
 
-Valuations turn into orders of vanishing along monomial curves. An *evaluator* for a set `V` of
-exponents is a weight vector `c : σ → ℕ`, positive everywhere, such that for every `v ∈ V` and
-every variable `i`, the `c`-weight of the coordinates of `v` less significant than `i` is less
-than `c i` (`TauCeti.IsLazardEvaluator`). Such weights turn the lexicographic comparison of an
-exponent in `V` with any other exponent into a comparison of `c`-weights
-(`TauCeti.IsLazardEvaluator.weight_lt_weight`). Every finite set of exponents has an evaluator
-(`TauCeti.exists_isLazardEvaluator`). Consequently, if the Lazard valuation `v` of `p` at `a`
-lies in `V`, then along the monomial curve `y ↦ a + y ^ c` with coordinates `aᵢ + y ^ cᵢ`
-(`MvPolynomial.monomialCurve`) the polynomial `p` restricts to a nonzero polynomial in `y`
-whose order of vanishing at `y = 0` is the `c`-weight `∑ i, cᵢ vᵢ` of `v`, with lowest
-coefficient the Taylor coefficient of `p` at `a` of exponent `v`
-(`MvPolynomial.natTrailingDegree_aeval_monomialCurve`). This is how Lazard's method for
-cylindrical algebraic decomposition converts constancy of Lazard valuations into constancy of
-orders of vanishing of one-variable restrictions.
+Valuations turn into orders of vanishing along monomial curves. An _evaluator_ for a set $`V` of
+exponents is a weight vector $`c : \sigma \to \mathbb{N}`, positive everywhere, such that for every
+$`v \in V` and every variable $`i`, the $`c`-weight of the coordinates of $`v` less significant than
+$`i` is less than $`c(i)` ({forward}`TauCeti.IsLazardEvaluator`). Such weights turn the
+lexicographic comparison of an exponent in $`V` with any other exponent into a comparison of
+$`c`-weights ({forward}`TauCeti.IsLazardEvaluator.weight_lt_weight`). Every finite set of exponents
+has an evaluator ({forward}`TauCeti.exists_isLazardEvaluator`). Consequently, if the Lazard
+valuation $`v` of $`p` at $`a` lies in $`V`, then along the monomial curve $`y \mapsto a + y^c` with
+coordinates $`a_i + y^c_i` ({forward}`MvPolynomial.monomialCurve`) the polynomial $`p` restricts to
+a nonzero polynomial in $`y` whose order of vanishing at $`y = 0` is the $`c`-weight
+$`\sum_i c_i v_i` of $`v`, with lowest coefficient the Taylor coefficient of $`p` at $`a` of
+exponent $`v` ({forward}`MvPolynomial.natTrailingDegree_aeval_monomialCurve`). This is how Lazard's
+method for cylindrical algebraic decomposition converts constancy of Lazard valuations into
+constancy of orders of vanishing of one-variable restrictions.
 
 ## Main definitions
 
-* `MvPolynomial.lazardValuation`: the Lazard valuation of `p` at `a`.
-* `TauCeti.IsLazardEvaluator`: `c` is an evaluator for the set of exponents `V`.
-* `MvPolynomial.monomialCurve`: the monomial curve `y ↦ a + y ^ c`.
+* {forward}`MvPolynomial.lazardValuation`: the Lazard valuation of $`p` at $`a`.
+* {forward}`TauCeti.IsLazardEvaluator`: $`c` is an evaluator for the set of exponents $`V`.
+* {forward}`MvPolynomial.monomialCurve`: the monomial curve $`y \mapsto a + y^c`.
 
 ## Main results
 
-* `MvPolynomial.lazardValuation_eq_coe_iff`: the characterization of the Lazard valuation by
-  Taylor coefficients.
-* `MvPolynomial.lazardValuation_mul`: over a domain, the Lazard valuation is additive on
+* {forward}`MvPolynomial.lazardValuation_eq_coe_iff`: the characterization of the Lazard valuation
+  by Taylor coefficients.
+* {forward}`MvPolynomial.lazardValuation_mul`: over a domain, the Lazard valuation is additive on
   products.
-* `MvPolynomial.lazardValuation_eq_zero_iff`: the valuation is zero exactly where `p` does not
-  vanish.
-* `MvPolynomial.finite_range_lazardValuation`, `MvPolynomial.finite_setOf_lazardValuation_eq`:
-  a polynomial has only finitely many Lazard valuations.
-* `MvPolynomial.lazardValuation_taylor`, `MvPolynomial.lazardValuation_map`: the valuation is
-  unchanged by Taylor shifts, after translating the point, and by injective coefficient maps.
-* `MvPolynomial.lazardValuation_rename`: renaming along a strictly monotone map of the variables
-  relabels the valuation.
-* `TauCeti.exists_isLazardEvaluator`: every finite set of exponents has an evaluator.
-* `MvPolynomial.natTrailingDegree_aeval_monomialCurve`: the order of `y ↦ p (a + y ^ c)` at `0`
-  is the `c`-weight of the Lazard valuation of `p` at `a`.
+* {forward}`MvPolynomial.lazardValuation_eq_zero_iff`: the valuation is zero exactly where $`p` does
+  not vanish.
+* {forward}`MvPolynomial.finite_range_lazardValuation`,
+  {forward}`MvPolynomial.finite_setOf_lazardValuation_eq`: a polynomial has only finitely many
+  Lazard valuations.
+* {forward}`MvPolynomial.lazardValuation_taylor`, {forward}`MvPolynomial.lazardValuation_map`: the
+  valuation is unchanged by Taylor shifts, after translating the point, and by injective coefficient
+  maps.
+* {forward}`MvPolynomial.lazardValuation_rename`: renaming along a strictly monotone map of the
+  variables relabels the valuation.
+* {forward}`TauCeti.exists_isLazardEvaluator`: every finite set of exponents has an evaluator.
+* {forward}`MvPolynomial.natTrailingDegree_aeval_monomialCurve`: the order of
+  $`y \mapsto p (a + y^c)` at $`0` is the $`c`-weight of the Lazard valuation of $`p` at $`a`.
 
 ## References
 
@@ -88,16 +93,17 @@ namespace TauCeti
 
 variable {σ : Type*} [LinearOrder σ] {V W : Set (σ →₀ ℕ)} {c : σ → ℕ}
 
-/-- `c` is an *evaluator* for the set of exponents `V`: every weight `c i` is positive and, for
-every `v ∈ V` and every variable `i`, the `c`-weight `∑ j > i, c j * v j` of the coordinates of
-`v` less significant than `i` is less than `c i`. -/
+/-- {lean}`c` is an _evaluator_ for the set of exponents {lean}`V`: every weight $`c(i)` is positive
+and, for every $`v \in V` and every variable $`i`, the {lean}`c`-weight
+$`\sum_{j > i} c(j) \cdot v(j)` of the coordinates of $`v` less significant than $`i` is less than
+$`c(i)`. -/
 structure IsLazardEvaluator (V : Set (σ →₀ ℕ)) (c : σ → ℕ) : Prop where
   pos : ∀ i, 0 < c i
   weight_filter_lt : ∀ v ∈ V, ∀ i, weight c (v.filter (i < ·)) < c i
 
 namespace IsLazardEvaluator
 
-/-- An evaluator for `W` is an evaluator for every subset of `W`. -/
+/-- An evaluator for {lean}`W` is an evaluator for every subset of {lean}`W`. -/
 theorem mono (hc : IsLazardEvaluator W c) (h : V ⊆ W) : IsLazardEvaluator V c :=
   ⟨hc.pos, fun v hv ↦ hc.weight_filter_lt v (h hv)⟩
 
@@ -107,8 +113,8 @@ theorem smul (hc : IsLazardEvaluator V c) {k : ℕ} (hk : 0 < k) : IsLazardEvalu
   rw [weight_smul_left, Pi.smul_apply, smul_eq_mul, smul_eq_mul]
   exact Nat.mul_lt_mul_of_pos_left (hc.weight_filter_lt v hv i) hk
 
-/-- An evaluator for `V` turns the lexicographic comparison of an exponent in `V` with any
-other exponent into a comparison of `c`-weights. -/
+/-- An evaluator for {lean}`V` turns the lexicographic comparison of an exponent in {lean}`V` with
+any other exponent into a comparison of {lean}`c`-weights. -/
 theorem weight_lt_weight (hc : IsLazardEvaluator V c) {v u : σ →₀ ℕ} (hv : v ∈ V)
     (h : toLex v < toLex u) : weight c v < weight c u := by
   obtain ⟨i, heq, hlt⟩ := Finsupp.Lex.lt_iff.1 h
@@ -193,9 +199,9 @@ section Substitution
 
 variable {σ R : Type*} [CommSemiring R]
 
-/-- The monomial curve `y ↦ a + y ^ c`, given by its coordinates `aᵢ + y ^ cᵢ` as polynomials in
-`y`. Substituting it into a multivariate polynomial `p` with `aeval` restricts `p` to the
-curve. -/
+/-- The monomial curve $`y \mapsto a + y^c`, given by its coordinates $`a_i + y^c_i` as polynomials
+in $`y`. Substituting it into a multivariate polynomial $`p` with {name}`aeval` restricts $`p` to
+the curve. -/
 noncomputable def monomialCurve (a : σ → R) (c : σ → ℕ) : σ → Polynomial R :=
   fun i ↦ Polynomial.C (a i) + Polynomial.X ^ c i
 
@@ -204,8 +210,8 @@ theorem monomialCurve_apply (a : σ → R) (c : σ → ℕ) (i : σ) :
     monomialCurve a c i = Polynomial.C (a i) + Polynomial.X ^ c i :=
   (rfl)
 
-/-- Substituting `y ^ cᵢ` for each variable `Xᵢ` sends the monomial `X ^ m` to `y` to the power
-of the `c`-weight of `m`. -/
+/-- Substituting $`y^c_i` for each variable $`X_i` sends the monomial $`X^m` to $`y` to the power
+of the {lean}`c`-weight of {lean}`m`. -/
 theorem aeval_X_pow_left_monomial (c : σ → ℕ) (m : σ →₀ ℕ) (r : R) :
     aeval (fun i ↦ (Polynomial.X : Polynomial R) ^ c i) (monomial m r) =
       Polynomial.monomial (weight c m) r := by
@@ -214,8 +220,8 @@ theorem aeval_X_pow_left_monomial (c : σ → ℕ) (m : σ →₀ ℕ) (r : R) :
   simp only [Finsupp.prod, ← pow_mul, Finset.prod_pow_eq_pow_sum, weight_apply, Finsupp.sum,
     smul_eq_mul, mul_comm]
 
-/-- Restricting `p` to the curve `y ↦ a + y ^ c`, with coordinates `aᵢ + y ^ cᵢ`, amounts to
-substituting `y ^ cᵢ` for each variable in the Taylor shift of `p` at `a`. -/
+/-- Restricting {lean}`p` to the curve $`y \mapsto a + y^c`, with coordinates $`a_i + y^c_i`,
+amounts to substituting $`y^c_i` for each variable in the Taylor shift of {lean}`p` at {lean}`a`. -/
 theorem aeval_monomialCurve (a : σ → R) (c : σ → ℕ) (p : MvPolynomial σ R) :
     aeval (monomialCurve a c) p =
       aeval (fun i ↦ (Polynomial.X : Polynomial R) ^ c i) (taylor a p) := by
@@ -224,9 +230,9 @@ theorem aeval_monomialCurve (a : σ → R) (c : σ → ℕ) (p : MvPolynomial σ
   ext i : 1
   simp [Polynomial.algebraMap_eq, add_comm]
 
-/-- The coefficients of the restriction of `p` to the curve `y ↦ a + y ^ c`: the coefficient
-of `y ^ k` is the sum of the Taylor coefficients of `p` at `a` with exponents of `c`-weight
-`k`. -/
+/-- The coefficients of the restriction of {lean}`p` to the curve $`y \mapsto a + y^c`: the
+coefficient of $`y^k` is the sum of the Taylor coefficients of {lean}`p` at {lean}`a` with exponents
+of {lean}`c`-weight {lean}`k`. -/
 theorem coeff_aeval_monomialCurve (a : σ → R) (c : σ → ℕ) (p : MvPolynomial σ R) (k : ℕ) :
     (aeval (monomialCurve a c) p).coeff k =
       ∑ m ∈ (taylor a p).support with weight c m = k, (taylor a p).coeff m := by
@@ -235,8 +241,8 @@ theorem coeff_aeval_monomialCurve (a : σ → R) (c : σ → ℕ) (p : MvPolynom
     Finsupp.single_apply, Finset.sum_filter, eq_comm (a := k)]
 
 /-- Substituting the monomial curve into the coefficient-mapped rotated polynomial and evaluating at
-the distinguished variable is the same as substituting the curve into the coefficients of `p`.
-Here `f` is the coefficient homomorphism. -/
+the distinguished variable is the same as substituting the curve into the coefficients of {lean}`p`.
+Here {lean}`f` is the coefficient homomorphism. -/
 theorem aeval_monomialCurve_map_optionEquivRight_eval {S : Type*} [CommSemiring S] (f : R →+* S)
     (p : Polynomial (MvPolynomial σ R)) (s : σ → S) (d : ℕ) (c : σ → ℕ) (y : S) :
     (aeval (monomialCurve (Polynomial.C ∘ s) (d • c)) (map (Polynomial.mapRingHom f)
@@ -263,9 +269,9 @@ section CommSemiring
 
 variable [CommSemiring R] {p q : MvPolynomial σ R} {a : σ → R} {v : σ →₀ ℕ}
 
-/-- The Lazard valuation of `p` at `a`: the lexicographically least exponent of a nonzero
-Taylor coefficient of `p` at `a`, and `⊤` if there is none. In the lexicographic order on
-`Lex (σ →₀ ℕ)` the least variable is the most significant. -/
+/-- The Lazard valuation of {lean}`p` at {lean}`a`: the lexicographically least exponent of a
+nonzero Taylor coefficient of {lean}`p` at {lean}`a`, and $`\top` if there is none. In the
+lexicographic order on {lean}`Lex (σ →₀ ℕ)` the least variable is the most significant. -/
 noncomputable def lazardValuation (p : MvPolynomial σ R) (a : σ → R) :
     WithTop (Lex (σ →₀ ℕ)) :=
   (taylor a p : MvPowerSeries σ R).lexOrder
@@ -274,12 +280,14 @@ theorem lazardValuation_def (p : MvPolynomial σ R) (a : σ → R) :
     p.lazardValuation a = (taylor a p : MvPowerSeries σ R).lexOrder :=
   (rfl)
 
-/-- The Taylor coefficient of `p` at `a` whose exponent is the Lazard valuation is nonzero. -/
+/-- The Taylor coefficient of {lean}`p` at {lean}`a` whose exponent is the Lazard valuation is
+nonzero. -/
 theorem coeff_taylor_ne_zero_of_lazardValuation_eq (h : p.lazardValuation a = toLex v) :
     (taylor a p).coeff v ≠ 0 := by
   simpa using MvPowerSeries.coeff_ne_zero_of_lexOrder h.symm
 
-/-- The Taylor coefficients of `p` at `a` with exponents below the Lazard valuation vanish. -/
+/-- The Taylor coefficients of {lean}`p` at {lean}`a` with exponents below the Lazard valuation
+vanish. -/
 theorem coeff_taylor_eq_zero_of_lt_lazardValuation (h : toLex v < p.lazardValuation a) :
     (taylor a p).coeff v = 0 := by
   simpa using MvPowerSeries.coeff_eq_zero_of_lt_lexOrder h
@@ -288,14 +296,15 @@ theorem lazardValuation_le_of_coeff_taylor_ne_zero (h : (taylor a p).coeff v ≠
     p.lazardValuation a ≤ toLex v :=
   MvPowerSeries.lexOrder_le_of_coeff_ne_zero (by simpa using h)
 
-/-- The Lazard valuation of `p` at `a` is at least `w` exactly when every Taylor coefficient of
-`p` at `a` with exponent below `w` vanishes. -/
+/-- The Lazard valuation of {lean}`p` at {lean}`a` is at least {lean}`w` exactly when every Taylor
+coefficient of {lean}`p` at {lean}`a` with exponent below {lean}`w` vanishes. -/
 theorem le_lazardValuation_iff {w : WithTop (Lex (σ →₀ ℕ))} :
     w ≤ p.lazardValuation a ↔ ∀ d : σ →₀ ℕ, toLex d < w → (taylor a p).coeff d = 0 := by
   simp [lazardValuation_def, MvPowerSeries.le_lexOrder_iff]
 
-/-- The Lazard valuation of `p` at `a` is `v` exactly when the Taylor coefficient of `p` at `a`
-with exponent `v` is nonzero and those with lexicographically smaller exponents vanish. -/
+/-- The Lazard valuation of {lean}`p` at {lean}`a` is {lean}`v` exactly when the Taylor coefficient
+of {lean}`p` at {lean}`a` with exponent {lean}`v` is nonzero and those with lexicographically
+smaller exponents vanish. -/
 theorem lazardValuation_eq_coe_iff :
     p.lazardValuation a = toLex v ↔
       (taylor a p).coeff v ≠ 0 ∧ ∀ d : σ →₀ ℕ, toLex d < toLex v → (taylor a p).coeff d = 0 := by
@@ -304,8 +313,8 @@ theorem lazardValuation_eq_coe_iff :
   refine (lazardValuation_le_of_coeff_taylor_ne_zero h.1).antisymm (le_lazardValuation_iff.2 ?_)
   exact fun d hd ↦ h.2 d (WithTop.coe_lt_coe.1 hd)
 
-/-- A nonzero Taylor coefficient of `p` at `a` with exponent other than the Lazard valuation has
-a lexicographically larger exponent. -/
+/-- A nonzero Taylor coefficient of {lean}`p` at {lean}`a` with exponent other than the Lazard
+valuation has a lexicographically larger exponent. -/
 theorem toLex_lt_of_coeff_taylor_ne_zero (h : p.lazardValuation a = toLex v)
     {d : σ →₀ ℕ} (hd : (taylor a p).coeff d ≠ 0) (hdv : d ≠ v) : toLex v < toLex d :=
   lt_of_le_of_ne (WithTop.coe_le_coe.1 (h ▸ lazardValuation_le_of_coeff_taylor_ne_zero hd))
@@ -321,14 +330,16 @@ theorem zero_le_lazardValuation (p : MvPolynomial σ R) (a : σ → R) :
   exact le_lazardValuation_iff.2 fun d hd ↦
     absurd hd (WithTop.coe_le_coe.2 (toLex_monotone (zero_le : (0 : σ →₀ ℕ) ≤ d))).not_gt
 
-/-- The Lazard valuation of `p` at `a` is zero exactly when `p` does not vanish at `a`. -/
+/-- The Lazard valuation of {lean}`p` at {lean}`a` is zero exactly when {lean}`p` does not vanish at
+{lean}`a`. -/
 theorem lazardValuation_eq_zero_iff : p.lazardValuation a = 0 ↔ eval a p ≠ 0 := by
   rw [← constantCoeff_taylor, constantCoeff_eq]
   refine ⟨fun h ↦ coeff_taylor_ne_zero_of_lazardValuation_eq
     (by rw [h, toLex_zero, WithTop.coe_zero]), fun h ↦ (zero_le_lazardValuation p a).antisymm' ?_⟩
   simpa using lazardValuation_le_of_coeff_taylor_ne_zero h
 
-/-- The Lazard valuation of `p` at `a` is positive exactly when `p` vanishes at `a`. -/
+/-- The Lazard valuation of {lean}`p` at {lean}`a` is positive exactly when {lean}`p` vanishes at
+{lean}`a`. -/
 theorem lazardValuation_pos_iff : 0 < p.lazardValuation a ↔ eval a p = 0 := by
   rw [(zero_le_lazardValuation p a).lt_iff_ne, ne_comm, Ne, lazardValuation_eq_zero_iff, not_not]
 
@@ -346,8 +357,8 @@ theorem min_lazardValuation_le_lazardValuation_add (p q : MvPolynomial σ R) (a 
   simpa [lazardValuation_def] using
     MvPowerSeries.min_lexOrder_le (φ := (taylor a p : MvPowerSeries σ R)) (ψ := taylor a q)
 
-/-- If `p` has strictly smaller Lazard valuation at `a` than `q`, then `p + q` has the Lazard
-valuation of `p`. -/
+/-- If {lean}`p` has strictly smaller Lazard valuation at {lean}`a` than {lean}`q`, then $`p + q`
+has the Lazard valuation of {lean}`p`. -/
 theorem lazardValuation_add_of_lt (h : p.lazardValuation a < q.lazardValuation a) :
     (p + q).lazardValuation a = p.lazardValuation a := by
   refine le_antisymm ?_ ((min_eq_left h.le).symm.trans_le
@@ -370,7 +381,7 @@ theorem lazardValuation_mul [NoZeroDivisors R] (p q : MvPolynomial σ R) (a : σ
     (p * q).lazardValuation a = p.lazardValuation a + q.lazardValuation a := by
   simpa [lazardValuation_def] using MvPowerSeries.lexOrder_mul _ _
 
-/-- Over a domain, the Lazard valuation of `p ^ n` is `n` times that of `p`. -/
+/-- Over a domain, the Lazard valuation of $`p^n` is {lean}`n` times that of {lean}`p`. -/
 theorem lazardValuation_pow [NoZeroDivisors R] [Nontrivial R] (p : MvPolynomial σ R)
     (a : σ → R) (n : ℕ) : (p ^ n).lazardValuation a = n • p.lazardValuation a := by
   induction n with
@@ -388,7 +399,7 @@ theorem lazardValuation_prod [NoZeroDivisors R] [Nontrivial R] {ι : Type*}
   | insert i s hi ih =>
     rw [Finset.prod_insert hi, lazardValuation_mul, Finset.sum_insert hi, ih]
 
-/-- Each coordinate of the Lazard valuation of `p` is at most the degree of `p` in that
+/-- Each coordinate of the Lazard valuation of {lean}`p` is at most the degree of {lean}`p` in that
 variable. -/
 theorem lazardValuation_apply_le_degreeOf (h : p.lazardValuation a = toLex v) (i : σ) :
     v i ≤ p.degreeOf i :=
@@ -415,8 +426,8 @@ theorem finite_setOf_lazardValuation_eq (p : MvPolynomial σ R) :
   ((finite_range_lazardValuation p).preimage
     (WithTop.coe_injective.comp toLex.injective).injOn).subset fun _ ⟨a, ha⟩ ↦ ⟨a, ha⟩
 
-/-- The Lazard valuation of the Taylor shift of `p` at `a` is the Lazard valuation of `p` at the
-translated point. -/
+/-- The Lazard valuation of the Taylor shift of {lean}`p` at {lean}`a` is the Lazard valuation of
+{lean}`p` at the translated point. -/
 @[simp]
 theorem lazardValuation_taylor (a b : σ → R) (p : MvPolynomial σ R) :
     (taylor a p).lazardValuation b = p.lazardValuation (b + a) := by
@@ -431,9 +442,9 @@ theorem lazardValuation_map {S : Type*} [CommSemiring S] {f : R →+* S}
   simp only [le_lazardValuation_iff, ← map_taylor, coeff_map, map_eq_zero_iff f hf]
 
 /-- Renaming the variables along a strictly monotone map relabels the Lazard valuation: the
-lexicographically least exponent of a nonzero Taylor coefficient of `rename f p` at `b` is the
-image under `f` of that of `p` at `b ∘ f`. Monotonicity is needed because the lexicographic order
-depends on the order of the variables. -/
+lexicographically least exponent of a nonzero Taylor coefficient of {lean}`rename f p` at {lean}`b`
+is the image under {lean}`f` of that of {lean}`p` at $`b \circ f`. Monotonicity is needed because
+the lexicographic order depends on the order of the variables. -/
 theorem lazardValuation_rename {τ : Type*} [LinearOrder τ] [WellFoundedGT τ] {f : σ → τ}
     (hf : StrictMono f) (p : MvPolynomial σ R) (b : τ → R) :
     (rename f p).lazardValuation b =
@@ -460,7 +471,7 @@ section CommRing
 
 variable [CommRing R] {p : MvPolynomial σ R} {a : σ → R}
 
-/-- Only the zero polynomial has Lazard valuation `⊤`. -/
+/-- Only the zero polynomial has Lazard valuation $`\top`. -/
 @[simp]
 theorem lazardValuation_eq_top_iff : p.lazardValuation a = ⊤ ↔ p = 0 := by
   simp [lazardValuation_def, coe_eq_zero_iff]
@@ -477,7 +488,8 @@ theorem exists_lazardValuation_eq (hp : p ≠ 0) (a : σ → R) :
     ∃ v : σ →₀ ℕ, p.lazardValuation a = toLex v :=
   MvPowerSeries.exists_finsupp_eq_lexOrder_of_ne_zero (by simpa [coe_eq_zero_iff] using hp)
 
-/-- The Lazard valuation of the coordinate function `Xᵢ - aᵢ` at `a` is the exponent of `Xᵢ`. -/
+/-- The Lazard valuation of the coordinate function $`X_i - a_i` at {lean}`a` is the exponent of
+$`X_i`. -/
 theorem lazardValuation_X_sub_C [Nontrivial R] (a : σ → R) (i : σ) :
     (X i - C (a i) : MvPolynomial σ R).lazardValuation a = toLex (single i 1) := by
   classical
@@ -495,17 +507,17 @@ variable [CommSemiring R]
 
 variable {V : Set (σ →₀ ℕ)} {c : σ → ℕ} {p : MvPolynomial σ R} {a : σ → R} {v : σ →₀ ℕ}
 
-/-- If the Lazard valuation `v` of `p` at `a` lies in `V` and `c` is an evaluator for `V`, then
-every other exponent of a nonzero Taylor coefficient of `p` at `a` has larger `c`-weight than
-`v`. -/
+/-- If the Lazard valuation {lean}`v` of {lean}`p` at {lean}`a` lies in {lean}`V` and {lean}`c` is
+an evaluator for {lean}`V`, then every other exponent of a nonzero Taylor coefficient of {lean}`p`
+at {lean}`a` has larger {lean}`c`-weight than {lean}`v`. -/
 theorem weight_lt_weight_of_coeff_taylor_ne_zero (h : p.lazardValuation a = toLex v) (hv : v ∈ V)
     (hc : TauCeti.IsLazardEvaluator V c) {m : σ →₀ ℕ} (hm : (taylor a p).coeff m ≠ 0)
     (hmv : m ≠ v) : weight c v < weight c m :=
   hc.weight_lt_weight hv (toLex_lt_of_coeff_taylor_ne_zero h hm hmv)
 
-/-- If the Lazard valuation `v` of `p` at `a` lies in `V` and `c` is an evaluator for `V`, then
-the restriction of `p` to the curve `y ↦ a + y ^ c` has no terms of degree below the `c`-weight
-of `v`. -/
+/-- If the Lazard valuation {lean}`v` of {lean}`p` at {lean}`a` lies in {lean}`V` and {lean}`c` is
+an evaluator for {lean}`V`, then the restriction of {lean}`p` to the curve $`y \mapsto a + y^c` has
+no terms of degree below the {lean}`c`-weight of {lean}`v`. -/
 theorem coeff_aeval_monomialCurve_eq_zero_of_lt_weight (h : p.lazardValuation a = toLex v)
     (hv : v ∈ V) (hc : TauCeti.IsLazardEvaluator V c) {k : ℕ} (hk : k < weight c v) :
     (aeval (monomialCurve a c) p).coeff k = 0 := by
@@ -516,9 +528,10 @@ theorem coeff_aeval_monomialCurve_eq_zero_of_lt_weight (h : p.lazardValuation a 
   · exact absurd hm.2 hk.ne'
   · exact absurd (weight_lt_weight_of_coeff_taylor_ne_zero h hv hc hm.1 hmv) (hm.2 ▸ hk).not_gt
 
-/-- If the Lazard valuation `v` of `p` at `a` lies in `V` and `c` is an evaluator for `V`, then
-the coefficient of `y` to the `c`-weight of `v` in the restriction of `p` to the curve
-`y ↦ a + y ^ c` is the Taylor coefficient of `p` at `a` with exponent `v`. -/
+/-- If the Lazard valuation {lean}`v` of {lean}`p` at {lean}`a` lies in {lean}`V` and {lean}`c` is
+an evaluator for {lean}`V`, then the coefficient of $`y` to the {lean}`c`-weight of {lean}`v` in the
+restriction of {lean}`p` to the curve $`y \mapsto a + y^c` is the Taylor coefficient of {lean}`p` at
+{lean}`a` with exponent {lean}`v`. -/
 theorem coeff_aeval_monomialCurve_weight (h : p.lazardValuation a = toLex v) (hv : v ∈ V)
     (hc : TauCeti.IsLazardEvaluator V c) :
     (aeval (monomialCurve a c) p).coeff (weight c v) =
@@ -529,18 +542,18 @@ theorem coeff_aeval_monomialCurve_weight (h : p.lazardValuation a = toLex v) (hv
   rw [Finset.mem_filter, mem_support_iff] at hm
   exact absurd hm.2 (weight_lt_weight_of_coeff_taylor_ne_zero h hv hc hm.1 hmv).ne'
 
-/-- If the Lazard valuation of `p` at `a` lies in a set with evaluator `c`, then `p` does not
-vanish identically on the curve `y ↦ a + y ^ c`. -/
+/-- If the Lazard valuation of {lean}`p` at {lean}`a` lies in a set with evaluator {lean}`c`, then
+{lean}`p` does not vanish identically on the curve $`y \mapsto a + y^c`. -/
 theorem aeval_monomialCurve_ne_zero (h : p.lazardValuation a = toLex v) (hv : v ∈ V)
     (hc : TauCeti.IsLazardEvaluator V c) :
     aeval (monomialCurve a c) p ≠ 0 := fun h₀ ↦
   coeff_taylor_ne_zero_of_lazardValuation_eq h <| by
     rw [← coeff_aeval_monomialCurve_weight h hv hc, h₀, Polynomial.coeff_zero]
 
-/-- **Lazard valuations along monomial curves.** If the Lazard valuation `v` of `p` at `a` lies
-in `V` and `c` is an evaluator for `V`, then the restriction `y ↦ p (a + y ^ c)` of `p` to the
-curve with coordinates `aᵢ + y ^ cᵢ` vanishes at `y = 0` to order exactly the `c`-weight
-`∑ i, cᵢ vᵢ` of `v`. -/
+/-- *Lazard valuations along monomial curves.* If the Lazard valuation {lean}`v` of {lean}`p` at
+{lean}`a` lies in {lean}`V` and {lean}`c` is an evaluator for {lean}`V`, then the restriction
+$`y \mapsto p (a + y^c)` of {lean}`p` to the curve with coordinates $`a_i + y^c_i` vanishes at
+$`y = 0` to order exactly the {lean}`c`-weight $`\sum_i c_i v_i` of {lean}`v`. -/
 theorem natTrailingDegree_aeval_monomialCurve (h : p.lazardValuation a = toLex v) (hv : v ∈ V)
     (hc : TauCeti.IsLazardEvaluator V c) :
     (aeval (monomialCurve a c) p).natTrailingDegree =
@@ -551,9 +564,9 @@ theorem natTrailingDegree_aeval_monomialCurve (h : p.lazardValuation a = toLex v
   rw [coeff_aeval_monomialCurve_weight h hv hc]
   exact coeff_taylor_ne_zero_of_lazardValuation_eq h
 
-/-- If the Lazard valuation `v` of `p` at `a` lies in `V` and `c` is an evaluator for `V`, then
-the lowest coefficient of `y ↦ p (a + y ^ c)` is the Taylor coefficient of `p` at `a` with
-exponent `v`. -/
+/-- If the Lazard valuation {lean}`v` of {lean}`p` at {lean}`a` lies in {lean}`V` and {lean}`c` is
+an evaluator for {lean}`V`, then the lowest coefficient of $`y \mapsto p (a + y^c)` is the Taylor
+coefficient of {lean}`p` at {lean}`a` with exponent {lean}`v`. -/
 theorem trailingCoeff_aeval_monomialCurve (h : p.lazardValuation a = toLex v) (hv : v ∈ V)
     (hc : TauCeti.IsLazardEvaluator V c) :
     (aeval (monomialCurve a c) p).trailingCoeff =

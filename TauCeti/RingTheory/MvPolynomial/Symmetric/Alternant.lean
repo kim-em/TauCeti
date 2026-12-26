@@ -13,94 +13,109 @@ import Mathlib.RingTheory.MvPolynomial.Tower
 import TauCeti.Algebra.BigOperators.Fin
 import TauCeti.GroupTheory.Perm.FiberSubgroup
 import TauCeti.RingTheory.MvPolynomial.Symmetric.Complete.Basic
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Alternants
 
-For a finite alphabet `σ` and an exponent vector `α : σ → ℕ`, the **alternant**
+For a finite alphabet $`\sigma` and an exponent vector $`\alpha : \sigma \to \mathbb{N}`, the
+*alternant*
 
-`a_α = det (X_i ^ α_j)_{i, j ∈ σ}`
+$`a_{\alpha} = \det(X_i^{\alpha_j})_{i, j \in \sigma}`
 
-is the determinant of the matrix whose row `i` records the powers of the variable `X_i` and whose
-column `j` records a single exponent `α_j`.  It is the antisymmetric counterpart of a monomial
-symmetric polynomial: expanding the determinant, `a_α` is the signed sum of the monomials
-`∏ᵢ X_{τ i} ^ α_i` over the permutations `τ` of `σ`.
+is the determinant of the matrix whose row $`i` records the powers of the variable $`X_i` and whose
+column $`j` records a single exponent $`\alpha_j`. It is the antisymmetric counterpart of a monomial
+symmetric polynomial: expanding the determinant, $`a_{\alpha}` is the signed sum of the monomials
+$`\prod_i X_{\tau(i)}^{\alpha_i}` over the permutations $`\tau` of $`\sigma`.
 
-Alternants are the numerators of Jacobi's bialternant formula `s_λ = a_{λ+δ} / a_δ` for the Schur
-polynomials, and the carriers of Frobenius's formula for the characters of the symmetric group,
-`p_ν · a_δ = ∑_λ χ^λ(ν) · a_{λ+δ}`.  The identity that makes the latter compute is the
-multiplication rule for power sums proved here,
+Alternants are the numerators of Jacobi's bialternant formula
+$`s_{\lambda} = a_{\lambda+\delta} / a_{\delta}` for the Schur polynomials, and the carriers of
+Frobenius's formula for the characters of the symmetric group,
+$`p_{\nu} \cdot a_{\delta} = \sum_{\lambda} \chi^{\lambda}(\nu) \cdot a_{\lambda+\delta}`. The
+identity that makes the latter compute is the multiplication rule for power sums proved here,
 
-`p_r · a_α = ∑_j a_{α + r e_j}`,
+$`p_r \cdot a_{\alpha} = \sum_j a_{\alpha + r e_j}`,
 
-`TauCeti.psum_mul_alternant`: multiplying by a power sum raises one exponent at a time.  Rewriting
-each `a_{α + r e_j}` in terms of a strictly decreasing exponent vector — it vanishes when an
-exponent repeats (`TauCeti.alternant_eq_zero_of_not_injective`) and otherwise changes by the sign
-of the sorting permutation (`TauCeti.alternant_comp_perm`) — is the move of one bead on the abacus
-of beta-numbers, which is how the Murnaghan-Nakayama rule arises from it.
+{forward}`TauCeti.psum_mul_alternant`: multiplying by a power sum raises one exponent at a time.
+Rewriting each $`a_{\alpha + r e_j}` in terms of a strictly decreasing exponent vector — it vanishes
+when an exponent repeats ({forward}`TauCeti.alternant_eq_zero_of_not_injective`) and otherwise
+changes by the sign of the sorting permutation ({forward}`TauCeti.alternant_comp_perm`) — is the
+move of one bead on the abacus of beta-numbers, which is how the Murnaghan-Nakayama rule arises from
+it.
 
 The companion rule for elementary symmetric polynomials,
 
-`e_r · a_α = ∑_{|T| = r} a_{α + 1_T}`,
+$`e_r \cdot a_{\alpha} = \sum_{|T| = r} a_{\alpha + 1_T}`,
 
-`TauCeti.esymm_mul_alternant`, raises `r` *distinct* exponents by one each instead.  On beta-numbers
-that adds a vertical strip, and since the shifted exponents stay in their original order, no sorting
-sign appears: that is the dual Pieri rule.
+{forward}`TauCeti.esymm_mul_alternant`, raises $`r` _distinct_ exponents by one each instead. On
+beta-numbers that adds a vertical strip, and since the shifted exponents stay in their original
+order, no sorting sign appears: that is the dual Pieri rule.
 
 ## Main definitions
 
-* `TauCeti.alternant σ R α`: the alternant `det (X_i ^ α_j)` in `MvPolynomial σ R`.
+* {forward}`TauCeti.alternant` (applied to $`\sigma`, $`R` and $`\alpha`): the alternant
+  $`\det(X_i^{\alpha_j})` in $`\operatorname{MvPolynomial}(\sigma, R)`.
 
 ## Main statements
 
-* `TauCeti.eval_alternant`: the value of `a_α` at `x` is `det (x_i ^ α_j)`.
-* `TauCeti.alternant_eq_sum`: the Leibniz expansion of the alternant as a signed sum of monomials,
-  and `TauCeti.coeff_alternant` with `TauCeti.coeff_alternant_of_injective` its coefficients.
-* `TauCeti.alternant_ne_zero_of_injective`: an alternant of pairwise distinct exponents is
+* {forward}`TauCeti.eval_alternant`: the value of $`a_{\alpha}` at $`x` is $`\det(x_i^{\alpha_j})`.
+* {forward}`TauCeti.alternant_eq_sum`: the Leibniz expansion of the alternant as a signed sum of
+  monomials, and {forward}`TauCeti.coeff_alternant` with
+  {forward}`TauCeti.coeff_alternant_of_injective` its coefficients.
+* {forward}`TauCeti.alternant_ne_zero_of_injective`: an alternant of pairwise distinct exponents is
   nonzero.
-* `TauCeti.det_X_pow_ne_zero`: the determinant of powers of variables is nonzero when the
+* {forward}`TauCeti.det_X_pow_ne_zero`: the determinant of powers of variables is nonzero when the
   exponents are distinct by row and the variables are distinct by column.
-* `TauCeti.isHomogeneous_alternant`: `a_α` is homogeneous of degree `∑ i, α i`.
-* `TauCeti.rename_alternant`: `a_α` is antisymmetric, permuting the variables by `e` multiplying
-  it by `sign e`.
-* `TauCeti.alternant_comp_perm` and `TauCeti.alternant_eq_zero_of_not_injective`: permuting the
-  exponents multiplies `a_α` by the sign, and a repeated exponent kills it.
-* `TauCeti.alternant_add_const`: shifting every exponent by `c` multiplies `a_α` by
-  `(∏ i, X i) ^ c`.
-* `TauCeti.alternant_fin_val_eq_vandermonde`: for the exponents `0, 1, …, n - 1` the alternant
-  is the Vandermonde product `∏_{i < j} (X_j - X_i)`.
-* `TauCeti.rename_equiv_alternant` and `TauCeti.alternant_card_lt_eq_prod`: renaming along a
-  bijection of alphabets, and the Vandermonde product for an arbitrary injective order `l`: the
-  alternant of the exponents `#{b | l b < l a}` is `∏ (X a - X b)` over the pairs `l b < l a`.
-* `TauCeti.sum_sign_smul_prod_X_pow_eq_prod_rename_alternant` and
-  `TauCeti.sum_sign_smul_prod_X_pow_card_lt_eq_prod`: the signed sum over the permutations
-  preserving the fibers of a map `f` is the product of the alternants of the fibers, and so, for
-  the exponents `#{b | f b = f a ∧ l b < l a}`, the Vandermonde product within the fibers.
-* `TauCeti.aeval_pow_alternant`: at the geometric progression `1, q, …, q ^ (n - 1)` the
-  alternant `a_α` is the Vandermonde product `∏_{i < j < n} (q ^ α_j - q ^ α_i)`.
-* `TauCeti.sum_sign_smul_prod_pow_eq_prod_det` and `TauCeti.sum_sign_smul_prod_pow_card_lt_eq_prod`:
-  the same identities evaluated at a point `x : σ → R`.
-* `MvPolynomial.rename_vandermonde` and `MvPolynomial.vandermonde_ne_zero`: the Vandermonde
-  product is antisymmetric, and nonzero over a nontrivial ring.
-* `MvPolynomial.X_sub_X_dvd_vandermonde`: the difference of two distinct variables divides the
-  Vandermonde product.
-* `TauCeti.prodVandermonde`: the product of the Vandermonde polynomials of the label fibres.
-* `TauCeti.psum_mul_alternant`: the power-sum multiplication rule `p_r · a_α = ∑_j a_{α + r e_j}`.
-* `TauCeti.psum_mul_alternant_eq_sum_filter`: for `r > 0`, only the exponent moves onto a free
-  position contribute to `p_r · a_α`.
-* `TauCeti.hsymm_mul_alternant`: the complete-homogeneous multiplication rule
-  `h_r · a_α = ∑_{|γ| = r} a_{α + γ}`.
-* `TauCeti.sum_monomial_mul_alternant`: the multiplication rule for a symmetric polynomial
-  `f = ∑_i c_i x^{d_i}`, `f · a_α = ∑_i c_i · a_{α + d_i}`.
-* `TauCeti.esymm_mul_alternant`: the elementary-symmetric multiplication rule
-  `e_r · a_α = ∑_{|T| = r} a_{α + 1_T}`.
+* {forward}`TauCeti.isHomogeneous_alternant`: $`a_{\alpha}` is homogeneous of degree
+  $`\sum_i \alpha(i)`.
+* {forward}`TauCeti.rename_alternant`: $`a_{\alpha}` is antisymmetric, permuting the variables by
+  $`e` multiplying it by $`\operatorname{sign}(e)`.
+* {forward}`TauCeti.alternant_comp_perm` and {forward}`TauCeti.alternant_eq_zero_of_not_injective`:
+  permuting the exponents multiplies $`a_{\alpha}` by the sign, and a repeated exponent kills it.
+* {forward}`TauCeti.alternant_add_const`: shifting every exponent by $`c` multiplies $`a_{\alpha}`
+  by $`\left(\prod_i X_i\right)^c`.
+* {forward}`TauCeti.alternant_fin_val_eq_vandermonde`: for the exponents $`0, 1, \ldots, n - 1` the
+  alternant is the Vandermonde product $`\prod_{i < j} (X_j - X_i)`.
+* {forward}`TauCeti.rename_equiv_alternant` and {forward}`TauCeti.alternant_card_lt_eq_prod`:
+  renaming along a bijection of alphabets, and the Vandermonde product for an arbitrary injective
+  order $`l`: the alternant of the exponents $`\#\{b \mid l(b) < l(a)\}` is $`\prod (X_a - X_b)`
+  over the pairs $`l(b) < l(a)`.
+* {forward}`TauCeti.sum_sign_smul_prod_X_pow_eq_prod_rename_alternant` and
+  {forward}`TauCeti.sum_sign_smul_prod_X_pow_card_lt_eq_prod`: the signed sum over the permutations
+  preserving the fibers of a map $`f` is the product of the alternants of the fibers, and so, for
+  the exponents $`\#\{b \mid f(b) = f(a) \land l(b) < l(a)\}`, the Vandermonde product within the
+  fibers.
+* {forward}`TauCeti.aeval_pow_alternant`: at the geometric progression $`1, q, \ldots, q^{n - 1}`
+  the alternant $`a_{\alpha}` is the Vandermonde product
+  $`\prod_{i < j < n} (q^{\alpha}_j - q^{\alpha}_i)`.
+* {forward}`TauCeti.sum_sign_smul_prod_pow_eq_prod_det` and
+  {forward}`TauCeti.sum_sign_smul_prod_pow_card_lt_eq_prod`: the same identities evaluated at a
+  point $`x : \sigma \to R`.
+* {forward}`MvPolynomial.rename_vandermonde` and {forward}`MvPolynomial.vandermonde_ne_zero`: the
+  Vandermonde product is antisymmetric, and nonzero over a nontrivial ring.
+* {forward}`MvPolynomial.X_sub_X_dvd_vandermonde`: the difference of two distinct variables divides
+  the Vandermonde product.
+* {forward}`TauCeti.prodVandermonde`: the product of the Vandermonde polynomials of the label
+  fibres.
+* {forward}`TauCeti.psum_mul_alternant`: the power-sum multiplication rule
+  $`p_r \cdot a_{\alpha} = \sum_j a_{\alpha + r e_j}`.
+* {forward}`TauCeti.psum_mul_alternant_eq_sum_filter`: for $`r > 0`, only the exponent moves onto a
+  free position contribute to $`p_r \cdot a_{\alpha}`.
+* {forward}`TauCeti.hsymm_mul_alternant`: the complete-homogeneous multiplication rule
+  $`h_r \cdot a_{\alpha} = \sum_{|\gamma| = r} a_{\alpha + \gamma}`.
+* {forward}`TauCeti.sum_monomial_mul_alternant`: the multiplication rule for a symmetric polynomial
+  $`f = \sum_i c_i x^{d_i}`, $`f \cdot a_{\alpha} = \sum_i c_i \cdot a_{\alpha + d_i}`.
+* {forward}`TauCeti.esymm_mul_alternant`: the elementary-symmetric multiplication rule
+  $`e_r \cdot a_{\alpha} = \sum_{|T| = r} a_{\alpha + 1_T}`.
 
 ## References
 
-* [I. G. Macdonald, *Symmetric Functions and Hall Polynomials*][macdonald1995], Chapter I,
+* {cite "macdonald1995"}[I. G. Macdonald, _Symmetric Functions and Hall Polynomials_], Chapter I,
   Section 3 (alternants and the bialternant formula) and Section 7 (the characters of the
   symmetric groups).
-* R. P. Stanley, *Enumerative Combinatorics, Vol. 2*, Sections 7.15 (the classical definition of
+* R. P. Stanley, _Enumerative Combinatorics, Vol. 2_, Sections 7.15 (the classical definition of
   Schur functions and the Pieri rules) and 7.17 (the Murnaghan-Nakayama rule).
 -/
 
@@ -112,20 +127,22 @@ open MvPolynomial Equiv Finset
 
 variable (σ : Type*) [Fintype σ] [DecidableEq σ] (R : Type*) [CommRing R]
 
-/-- The **alternant** `a_α = det (X_i ^ α_j)` of an exponent vector `α : σ → ℕ`: the determinant of
-the matrix whose entry in row `i` and column `j` is the variable `X_i` raised to the exponent
-`α_j`. -/
+/-- The *alternant* $`a_{\alpha} = \det(X_i^{\alpha_j})` of an exponent vector
+$`\alpha : \sigma \to \mathbb{N}`: the determinant of the matrix whose entry in row $`i` and column
+$`j` is the variable $`X_i` raised to the exponent $`\alpha_j`. -/
 noncomputable def alternant (α : σ → ℕ) : MvPolynomial σ R :=
   (Matrix.of fun i j => (X i : MvPolynomial σ R) ^ α j).det
 
 variable {σ R}
 
-/-- The alternant `a_α` is the determinant of the matrix whose `(i, j)` entry is `X i ^ α j`. -/
+/-- The alternant $`a_{\alpha}` is the determinant of the matrix whose $`(i, j)` entry is
+$`X i^{\alpha} j`. -/
 theorem alternant_def (α : σ → ℕ) :
     alternant σ R α = (Matrix.of fun i j => (X i : MvPolynomial σ R) ^ α j).det :=
   (rfl)
 
-/-- Evaluating the alternant `a_α` at `x` gives the determinant `det (x i ^ α j)`. -/
+/-- Evaluating the alternant $`a_{\alpha}` at {lean}`x` gives the determinant
+$`\det(x(i)^{\alpha(j)})`. -/
 theorem eval_alternant (x : σ → R) (α : σ → ℕ) :
     eval x (alternant σ R α) = (Matrix.of fun i j => x i ^ α j).det := by
   rw [alternant_def, RingHom.map_det]
@@ -142,14 +159,15 @@ theorem map_alternant (α : σ → ℕ) {S : Type*} [CommRing S] (f : R →+* S)
   ext i j
   simp
 
-/-- **The Leibniz expansion of an alternant**: `a_α` is the signed sum, over the permutations `τ`
-of the alphabet, of the monomials `∏ᵢ X_{τ i} ^ α_i`. -/
+/-- *The Leibniz expansion of an alternant*: $`a_{\alpha}` is the signed sum, over the permutations
+$`\tau` of the alphabet, of the monomials $`\prod_i X_{\tau(i)}^{\alpha_i}`. -/
 theorem alternant_eq_sum (α : σ → ℕ) :
     alternant σ R α = ∑ τ : Perm σ, Perm.sign τ • ∏ i, (X (τ i) : MvPolynomial σ R) ^ α i := by
   simp only [alternant_def, Matrix.det_apply, Matrix.of_apply]
 
-/-- The coefficient of the monomial `x^d` in the alternant `a_α` is the signed count of the
-permutations `τ` that carry `d` to `α`, in the sense that `d (τ i) = α i` for every `i`. -/
+/-- The coefficient of the monomial $`x^d` in the alternant $`a_{\alpha}` is the signed count of the
+permutations $`\tau` that carry {lean}`d` to {lean}`α`, in the sense that $`d(\tau(i)) = \alpha(i)`
+for every $`i`. -/
 theorem coeff_alternant (α : σ → ℕ) (d : σ →₀ ℕ) :
     (alternant σ R α).coeff d =
       ∑ τ ∈ univ.filter (fun τ : Perm σ => ⇑d ∘ ⇑τ = α), ((Perm.sign τ : ℤ) : R) := by
@@ -172,7 +190,7 @@ theorem coeff_alternant (α : σ → ℕ) (d : σ →₀ ℕ) :
   by_cases h : ⇑d ∘ ⇑τ = α <;> simp [hiff, h]
 
 /-- For an alternant of pairwise distinct exponents, the coefficient of the monomial
-`∏ᵢ X_i ^ α (τ i)` is the sign of `τ`. -/
+$`\prod_i X_i^{\alpha(\tau(i))}` is the sign of {lean}`τ`. -/
 theorem coeff_alternant_of_injective {α : σ → ℕ} (hα : Function.Injective α) (τ : Perm σ) :
     (alternant σ R α).coeff (Finsupp.equivFunOnFinite.symm (α ∘ τ)) =
       ((Perm.sign τ : ℤ) : R) := by
@@ -189,8 +207,8 @@ theorem coeff_alternant_of_injective {α : σ → ℕ} (hα : Function.Injective
     funext i
     simp
 
-/-- **An alternant of pairwise distinct exponents is nonzero**: the monomial `∏ᵢ X_i ^ α i`
-occurs in it with coefficient `1`. -/
+/-- *An alternant of pairwise distinct exponents is nonzero*: the monomial
+$`\prod_i X_i^{\alpha(i)}` occurs in it with coefficient $`1`. -/
 theorem alternant_ne_zero_of_injective [Nontrivial R] {α : σ → ℕ} (hα : Function.Injective α) :
     alternant σ R α ≠ 0 := by
   intro h
@@ -222,8 +240,8 @@ theorem isHomogeneous_alternant (α : σ → ℕ) :
   rw [Units.smul_def, zsmul_eq_mul, ← map_intCast (C : R →+* MvPolynomial σ R)]
   exact (IsHomogeneous.prod _ _ _ fun i _ => isHomogeneous_X_pow (τ i) (α i)).C_mul _
 
-/-- **Alternants are antisymmetric**: renaming the variables along a permutation `e` multiplies
-an alternant by the sign of `e`. -/
+/-- *Alternants are antisymmetric*: renaming the variables along a permutation {lean}`e` multiplies
+an alternant by the sign of {lean}`e`. -/
 @[simp]
 theorem rename_alternant (e : Perm σ) (α : σ → ℕ) :
     rename e (alternant σ R α) = Perm.sign e • alternant σ R α := by
@@ -247,7 +265,8 @@ theorem alternant_eq_zero_of_not_injective {α : σ → ℕ} (hα : ¬ Function.
   obtain ⟨i, j, hij, hne⟩ := hα
   exact Matrix.det_zero_of_column_eq hne fun k => by simp [hij]
 
-/-- Raising every exponent of an alternant by `c` multiplies it by `(∏ i, X i) ^ c`. -/
+/-- Raising every exponent of an alternant by {lean}`c` multiplies it by
+$`\left(\prod_i X_i\right)^c`. -/
 theorem alternant_add_const (α : σ → ℕ) (c : ℕ) :
     alternant σ R (fun j => α j + c) = (∏ i, (X i : MvPolynomial σ R)) ^ c * alternant σ R α := by
   have hmat : (Matrix.of fun i j => (X i : MvPolynomial σ R) ^ (α j + c)) =
@@ -257,14 +276,14 @@ theorem alternant_add_const (α : σ → ℕ) (c : ℕ) :
     simp [Matrix.diagonal_mul, pow_add, mul_comm]
   rw [alternant_def, alternant_def, hmat, Matrix.det_mul, Matrix.det_diagonal, prod_pow]
 
-/-- **The Vandermonde alternant**: for the exponents `0, 1, …, n - 1` the alternant is the
-Vandermonde product `∏_{i < j} (X_j - X_i)`. -/
+/-- *The Vandermonde alternant*: for the exponents $`0, 1, \ldots, n - 1` the alternant is the
+Vandermonde product $`\prod_{i < j} (X_j - X_i)`. -/
 theorem alternant_fin_val_eq_vandermonde (n : ℕ) :
     alternant (Fin n) R (fun j => (j : ℕ)) = ∏ i : Fin n, ∏ j ∈ Ioi i, (X j - X i) :=
   Matrix.det_vandermonde (X : Fin n → MvPolynomial (Fin n) R)
 
-/-- Renaming the variables along a bijection `e` of alphabets turns the alternant of `α` into
-the alternant of `α ∘ e.symm`. -/
+/-- Renaming the variables along a bijection {lean}`e` of alphabets turns the alternant of {lean}`α`
+into the alternant of {lean}`α ∘ e.symm`. -/
 @[simp]
 theorem rename_equiv_alternant {τ : Type*} [Fintype τ] [DecidableEq τ] (e : τ ≃ σ)
     (α : τ → ℕ) : rename e (alternant τ R α) = alternant σ R (α ∘ e.symm) := by
@@ -273,9 +292,9 @@ theorem rename_equiv_alternant {τ : Type*} [Fintype τ] [DecidableEq τ] (e : �
   ext i j
   simp
 
-/-- **The Vandermonde alternant for an arbitrary order.** Let `l` be an injective map of the
-alphabet into a linear order, and `δ a` the number of letters `b` with `l b < l a`. Then the
-alternant `a_δ` is the product of `X a - X b` over the pairs with `l b < l a`. -/
+/-- *The Vandermonde alternant for an arbitrary order.* Let {lean}`l` be an injective map of the
+alphabet into a linear order, and $`\delta a` the number of letters $`b` with $`l(b) < l(a)`. Then
+the alternant $`a_{\delta}` is the product of $`X_a - X_b` over the pairs with $`l(b) < l(a)`. -/
 theorem alternant_card_lt_eq_prod {β : Type*} [LinearOrder β] {l : σ → β}
     (hl : Function.Injective l) :
     alternant σ R (fun a => #{b | l b < l a}) =
@@ -310,10 +329,11 @@ theorem alternant_card_lt_eq_prod {β : Type*} [LinearOrder β] {l : σ → β}
   rw [hfilter, Finset.prod_map]
   simp
 
-/-- **Signed sums over the permutations preserving the fibers of a map.** For `f` on the alphabet
-and exponents `e`, the signed sum of the monomials `∏ a, X (w a) ^ e a` over the permutations `w`
-preserving the fibers of `f` (`TauCeti.fiberSubgroup f`) is the product, over the values `k` of
-`f`, of the alternants of the fibers `{a // f a = k}` with the exponents `e`, renamed into `σ`. -/
+/-- *Signed sums over the permutations preserving the fibers of a map.* For {lean}`f` on the
+alphabet and exponents {lean}`e`, the signed sum of the monomials $`\prod_a X_{w(a)}^{e(a)}` over
+the permutations $`w` preserving the fibers of {lean}`f` ({lean}`TauCeti.fiberSubgroup f`) is the
+product, over the values $`k` of {lean}`f`, of the alternants of the fibers $`\{a \mid f(a) = k\}`
+with the exponents {lean}`e`, renamed into {lean}`σ`. -/
 theorem sum_sign_smul_prod_X_pow_eq_prod_rename_alternant {ι : Type*} [DecidableEq ι]
     (f : σ → ι) (e : σ → ℕ) :
     ∑ w ∈ ({w | ∀ a, f (w a) = f a} : Finset (Perm σ)),
@@ -340,12 +360,12 @@ theorem sum_sign_smul_prod_X_pow_eq_prod_rename_alternant {ι : Type*} [Decidabl
   refine Matrix.ext fun i j ↦ ?_
   simp [M, Matrix.toSquareBlock, i.property, j.property]
 
-/-- **The Vandermonde alternant within the fibers of a map.** Let `f` be a map on the alphabet,
-`l` be a map into a linear order that is injective on each fiber of `f`, and `δ a` the number of
-letters `b` in the fiber of `a` with `l b < l a`. Then the signed sum of the monomials
-`∏ a, X (w a) ^ δ a` over the permutations `w` preserving the fibers of `f`
-(`TauCeti.fiberSubgroup f`) is the product of `X a - X b` over the pairs in a common fiber with
-`l b < l a`. -/
+/-- *The Vandermonde alternant within the fibers of a map.* Let {lean}`f` be a map on the alphabet,
+{lean}`l` be a map into a linear order that is injective on each fiber of {lean}`f`, and $`\delta a`
+the number of letters $`b` in the fiber of $`a` with $`l(b) < l(a)`. Then the signed sum of the
+monomials $`\prod_a X_{w(a)}^{\delta(a)}` over the permutations $`w` preserving the fibers of
+{lean}`f` ({lean}`TauCeti.fiberSubgroup f`) is the product of $`X_a - X_b` over the pairs in a
+common fiber with $`l(b) < l(a)`. -/
 theorem sum_sign_smul_prod_X_pow_card_lt_eq_prod {ι β : Type*} [DecidableEq ι] [LinearOrder β]
     (f : σ → ι) {l : σ → β} (hl : ∀ a b, f a = f b → l a = l b → a = b) :
     ∑ w ∈ ({w | ∀ a, f (w a) = f a} : Finset (Perm σ)),
@@ -376,9 +396,9 @@ theorem sum_sign_smul_prod_X_pow_card_lt_eq_prod {ι β : Type*} [DecidableEq ι
   refine Finset.prod_congr rfl fun a _ ↦ ?_
   simp only [← h_map, Finset.prod_map, Function.Embedding.coe_subtype]
 
-/-- **The fiber factorization at a point.** For any `x : σ → R`, the signed sum over the
-permutations preserving the fibers of `f` of `∏ a, x (w a) ^ e a` is the product over the fibers
-of `f` of the determinants `det (x i ^ e j)` of the fibers. -/
+/-- *The fiber factorization at a point.* For any $`x : \sigma \to R`, the signed sum over the
+permutations preserving the fibers of {lean}`f` of $`\prod_a x(w(a))^{e(a)}` is the product over the
+fibers of {lean}`f` of the determinants $`\det(x(i)^{e(j)})` of the fibers. -/
 theorem sum_sign_smul_prod_pow_eq_prod_det {ι : Type*} [DecidableEq ι] (f : σ → ι) (e : σ → ℕ)
     (x : σ → R) :
     ∑ w ∈ ({w | ∀ a, f (w a) = f a} : Finset (Perm σ)), Perm.sign w • ∏ a, x (w a) ^ e a =
@@ -387,10 +407,10 @@ theorem sum_sign_smul_prod_pow_eq_prod_det {ι : Type*} [DecidableEq ι] (f : σ
     eval_alternant, Function.comp_apply] using
     congrArg (eval x) (sum_sign_smul_prod_X_pow_eq_prod_rename_alternant (R := R) f e)
 
-/-- **The denominator formula within the fibers at a point.** For `l` injective on each fiber of
-`f` and `x : σ → R`, the signed sum over the permutations preserving the fibers of
-`∏ a, x (w a) ^ #{b | f b = f a ∧ l b < l a}` is `∏ (x a - x b)` over the pairs in a common fiber
-with `l b < l a`. -/
+/-- *The denominator formula within the fibers at a point.* For {lean}`l` injective on each fiber of
+{lean}`f` and $`x : \sigma \to R`, the signed sum over the permutations preserving the fibers of
+$`\prod_a x(w(a))^{\#\{b \mid f(b) = f(a) \land l(b) < l(a)\}}` is $`\prod (x(a) - x(b))` over the
+pairs in a common fiber with $`l(b) < l(a)`. -/
 theorem sum_sign_smul_prod_pow_card_lt_eq_prod {ι β : Type*} [DecidableEq ι] [LinearOrder β]
     (f : σ → ι) {l : σ → β} (hl : ∀ a b, f a = f b → l a = l b → a = b) (x : σ → R) :
     ∑ w ∈ ({w | ∀ a, f (w a) = f a} : Finset (Perm σ)),
@@ -409,7 +429,7 @@ theorem alternant_rev_fin_val_eq_sign_smul (n : ℕ) :
   simp only [Function.comp_apply, Fin.revPerm_apply]
 
 /-- The descending-staircase alternant is the Vandermonde product with differences
-`X i - X j` for `i < j`. -/
+$`X_i - X_j` for $`i < j`. -/
 theorem alternant_rev_fin_val_eq_vandermonde (n : ℕ) :
     alternant (Fin n) R (fun i => (Fin.rev i).val) =
       ∏ i : Fin n, ∏ j ∈ Ioi i, (X i - X j) := by
@@ -430,9 +450,10 @@ theorem alternant_rev_fin_val_eq_vandermonde (n : ℕ) :
   · intro x _
     rfl
 
-/-- **An alternant at a geometric progression.** Evaluating `a_α` at `1, q, …, q ^ (n - 1)`, in any
-`R`-algebra, gives the determinant `det ((q ^ α_j) ^ i)`, the transposed Vandermonde determinant of
-the powers `q ^ α_j`: `a_α(1, q, …, q ^ (n - 1)) = ∏_{i < j < n} (q ^ α_j - q ^ α_i)`. -/
+/-- *An alternant at a geometric progression.* Evaluating $`a_{\alpha}` at
+$`1, q, \ldots, q^{n - 1}`, in any {lean}`R`-algebra, gives the determinant
+$`\det ((q^{\alpha}_j)^i)`, the transposed Vandermonde determinant of the powers $`q^{\alpha}_j`:
+$`a_{\alpha}(1, q, \ldots, q^{n - 1}) = \prod_{i < j < n} (q^{\alpha}_j - q^{\alpha}_i)`. -/
 theorem aeval_pow_alternant {n : ℕ} {A : Type*} [CommRing A] [Algebra R A] (q : A)
     (α : ℕ → ℕ) :
     aeval (fun i : Fin n => q ^ (i : ℕ)) (alternant (Fin n) R fun j => α j) =
@@ -446,9 +467,9 @@ theorem aeval_pow_alternant {n : ℕ} {A : Type*} [CommRing A] [Algebra R A] (q 
   rw [hmat, Matrix.det_vandermonde,
     Fin.prod_prod_Ioi_eq_prod_range_prod_Ico n fun i j => q ^ α j - q ^ α i]
 
-/-- **The power-sum multiplication rule for alternants**: multiplying `a_α` by the power sum
-`p_r = ∑ᵢ X_i ^ r` gives the sum of the alternants obtained from `α` by raising a single exponent
-by `r`, `p_r · a_α = ∑_j a_{α + r e_j}`. -/
+/-- *The power-sum multiplication rule for alternants*: multiplying $`a_{\alpha}` by the power sum
+$`p_r = \sum_i X_i^r` gives the sum of the alternants obtained from {lean}`α` by raising a single
+exponent by {lean}`r`, $`p_r \cdot a_{\alpha} = \sum_j a_{\alpha + r e_j}`. -/
 theorem psum_mul_alternant (r : ℕ) (α : σ → ℕ) :
     psum σ R r * alternant σ R α =
       ∑ j, alternant σ R (Function.update α j (α j + r)) := by
@@ -465,8 +486,8 @@ theorem psum_mul_alternant (r : ℕ) (α : σ → ℕ) :
   rw [sum_congr rfl fun j _ => hcol j, Matrix.sum_det_updateRow_mul_row, Matrix.det_transpose,
     psum, alternant_def]
 
-/-- Multiplying an alternant by `p_r`, `r > 0`, only needs the exponent moves onto a free position:
-a move onto an occupied position repeats an exponent, and its alternant vanishes. -/
+/-- Multiplying an alternant by $`p_r`, $`r > 0`, only needs the exponent moves onto a free
+position: a move onto an occupied position repeats an exponent, and its alternant vanishes. -/
 theorem psum_mul_alternant_eq_sum_filter {r : ℕ} (hr : 0 < r) (α : σ → ℕ)
     [DecidablePred fun j => ∀ i, α i ≠ α j + r] :
     psum σ R r * alternant σ R α =
@@ -483,9 +504,10 @@ theorem psum_mul_alternant_eq_sum_filter {r : ℕ} (hr : 0 < r) (α : σ → ℕ
   refine hj (alternant_eq_zero_of_not_injective fun hinj => hij (hinj ?_))
   rw [Function.update_of_ne hij, Function.update_self, hi]
 
-/-- **The complete-homogeneous multiplication rule for alternants**: multiplying `a_α` by the
-complete homogeneous symmetric polynomial `h_r` gives the sum of the alternants obtained from `α` by
-adding an exponent vector of total degree `r`, `h_r · a_α = ∑_{|γ| = r} a_{α + γ}`.
+/-- *The complete-homogeneous multiplication rule for alternants*: multiplying $`a_{\alpha}` by the
+complete homogeneous symmetric polynomial $`h_r` gives the sum of the alternants obtained from
+{lean}`α` by adding an exponent vector of total degree {lean}`r`,
+$`h_r \cdot a_{\alpha} = \sum_{|\gamma| = r} a_{\alpha + \gamma}`.
 
 Unlike the power-sum rule, the shifts here are not supported at a single index, so the terms with a
 repeated exponent do not account for all the cancellation: the surviving terms still have to be
@@ -526,10 +548,10 @@ theorem hsymm_mul_alternant (r : ℕ) (α : σ → ℕ) :
   rw [← Finset.prod_mul_distrib]
   exact Finset.prod_congr rfl fun i _ => by rw [← pow_add, Nat.add_comm]
 
-/-- **The multiplication rule for alternants and symmetric polynomials**: if
-`f = ∑_i c_i x^{d_i}` is symmetric, multiplying `a_α` by `f` gives the sum of the alternants
-obtained from `α` by adding each exponent vector `d_i`, weighted by its coefficient,
-`f · a_α = ∑_i c_i · a_{α + d_i}`.
+/-- *The multiplication rule for alternants and symmetric polynomials*: if $`f = \sum_i c_i x^{d_i}`
+is symmetric, multiplying $`a_{\alpha}` by $`f` gives the sum of the alternants obtained from
+{lean}`α` by adding each exponent vector $`d_i`, weighted by its coefficient,
+$`f \cdot a_{\alpha} = \sum_i c_i \cdot a_{\alpha + d_i}`.
 
 The monomials need not be distinct, so the identity applies directly to a symmetric polynomial
 given as a generating function, such as a Schur polynomial as a sum over tableaux. -/
@@ -553,13 +575,13 @@ theorem sum_monomial_mul_alternant {ι : Type*} (s : Finset ι) (d : ι → σ �
   rw [mul_smul_comm, key, smul_sum]
   exact sum_congr rfl fun i _ => smul_comm _ _ _
 
-/-- **The elementary-symmetric multiplication rule for alternants**: multiplying `a_α` by the
-elementary symmetric polynomial `e_r = ∑_{|T| = r} ∏_{i ∈ T} X_i` gives the sum of the alternants
-obtained from `α` by raising by one each of the `r` exponents indexed by an `r`-element set,
-`e_r · a_α = ∑_{|T| = r} a_{α + 1_T}`.
+/-- *The elementary-symmetric multiplication rule for alternants*: multiplying $`a_{\alpha}` by the
+elementary symmetric polynomial $`e_r = \sum_{|T| = r} \prod_{i \in T} X_i` gives the sum of the
+alternants obtained from {lean}`α` by raising by one each of the {lean}`r` exponents indexed by an
+{lean}`r`-element set, $`e_r \cdot a_{\alpha} = \sum_{|T| = r} a_{\alpha + 1_T}`.
 
 Unlike the power-sum rule, this raises no exponent twice, so the shifted exponent vectors are the
-translates of `α` by the indicator of a set. -/
+translates of {lean}`α` by the indicator of a set. -/
 theorem esymm_mul_alternant (r : ℕ) (α : σ → ℕ) :
     esymm σ R r * alternant σ R α =
       ∑ T ∈ powersetCard r (univ : Finset σ),
@@ -580,15 +602,15 @@ open Equiv Finset
 
 variable {R : Type*} [CommRing R] {n : ℕ}
 
-/-- **The Vandermonde product is antisymmetric**: renaming the variables along a permutation `e`
-multiplies `∏_{i < j} (X j - X i)` by the sign of `e`. -/
+/-- *The Vandermonde product is antisymmetric*: renaming the variables along a permutation {lean}`e`
+multiplies $`\prod_{i < j} (X j - X i)` by the sign of {lean}`e`. -/
 theorem rename_vandermonde (e : Perm (Fin n)) :
     rename e (∏ i : Fin n, ∏ j ∈ Ioi i, (X j - X i : MvPolynomial (Fin n) R)) =
       Perm.sign e • ∏ i : Fin n, ∏ j ∈ Ioi i, (X j - X i) := by
   rw [← TauCeti.alternant_fin_val_eq_vandermonde, TauCeti.rename_alternant]
 
-/-- **The Vandermonde product is nonzero** over a nontrivial ring: it is the alternant of the
-pairwise distinct exponents `0, 1, …, n - 1`. -/
+/-- *The Vandermonde product is nonzero* over a nontrivial ring: it is the alternant of the
+pairwise distinct exponents $`0, 1, \ldots, n - 1`. -/
 theorem vandermonde_ne_zero [Nontrivial R] :
     ∏ i : Fin n, ∏ j ∈ Ioi i, (X j - X i : MvPolynomial (Fin n) R) ≠ 0 := by
   rw [← TauCeti.alternant_fin_val_eq_vandermonde]
@@ -651,7 +673,7 @@ theorem rename_prodVandermonde {w : Perm (Φ × Fin N)} (hw : ∀ v, (w v).1 = v
   rw [prodVandermonde, map_prod, prod_congr rfl fun τ _ ↦ h τ, Perm.sign_prodCongrRight]
   simp only [Units.smul_def, zsmul_eq_mul, prod_mul_distrib, Units.coe_prod, Int.cast_prod]
 
-/-- The product of Vandermonde products is homogeneous of degree `|Φ| · N (N - 1) / 2`. -/
+/-- The product of Vandermonde products is homogeneous of degree $`|\Phi| \cdot N (N - 1) / 2`. -/
 theorem isHomogeneous_prodVandermonde :
     (prodVandermonde Φ N R).IsHomogeneous (Fintype.card Φ * (N * (N - 1) / 2)) := by
   have hδ : (alternant (Fin N) R Fin.val).IsHomogeneous (N * (N - 1) / 2) := by

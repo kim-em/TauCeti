@@ -15,78 +15,85 @@ import Mathlib.Algebra.Ring.Action.Field
 import TauCeti.LinearAlgebra.AffineSpace.AffineEquiv
 import TauCeti.LinearAlgebra.AffineSpace.AffineMap
 import TauCeti.RingTheory.Localization.AsSubring
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Difference operators with rational coefficients
 
-Let `K` be a domain and `σ` a finite type. A *difference operator with rational coefficients* on
-`σ → K` is a finite sum `∑ q_e e` of affine substitutions `e` of `σ → K` with rational function
-coefficients `q_e`, acting on a function `f` by `∑ q_e (f ∘ e⁻¹)`. Composing operators follows the
-multiplication of the skew group algebra
-`SkewMonoidAlgebra (FractionRing (MvPolynomial σ K)) ((σ → K) ≃ᵃ[K] (σ → K))`, for the action of the
-affine group on rational functions extending its action on polynomials
-(`MvPolynomial.instMulSemiringActionAffineEquivFractionRing`). Translations by a lattice and a
-finite reflection group acting on the dual of a Cartan subalgebra give the difference operators of
-Beuzart-Plessis, Liu, Zhang and Zhu; with the convention used there a translation `t` acts by
-`f ↦ f (· - t)` (`MvPolynomial.eval_constVAdd_smul`).
+Let $`K` be a domain and $`\sigma` a finite type. A _difference operator with rational coefficients_
+on $`\sigma \to K` is a finite sum $`\sum q_e e` of affine substitutions $`e` of $`\sigma \to K`
+with rational function coefficients $`q_e`, acting on a function $`f` by
+$`\sum q_e (f \circ e^{-1})`. Composing operators follows the multiplication of the skew group
+algebra
+$`\operatorname{SkewMonoidAlgebra}(\operatorname{FractionRing}(\operatorname{MvPolynomial}(\sigma, K)), (\sigma \to K) \simeq^{a}_{K} (\sigma \to K))`,
+for the action of the affine group on rational functions extending its action on polynomials
+({forward}`MvPolynomial.instMulSemiringActionAffineEquivFractionRing`). Translations by a lattice
+and a finite reflection group acting on the dual of a Cartan subalgebra give the difference
+operators of Beuzart-Plessis, Liu, Zhang and Zhu; with the convention used there a translation $`t`
+acts by $`f \mapsto f (\cdot - t)` ({name}`MvPolynomial.eval_constVAdd_smul`).
 
 The operators mapping polynomials to polynomials form the subring
-`MvPolynomial.polynomialPreservingOperators σ K`. It contains each operator `single e p` with a
-polynomial coefficient `p`, more generally every operator whose coefficients are polynomials
-(`MvPolynomial.mem_polynomialPreservingOperators_of_forall_coeff_mem`), and the divided
-difference `(1 - s) / ℓ` of an affine reflection `s` with equation `ℓ`
-(`MvPolynomial.dividedDifference_mem_polynomialPreservingOperators`): the reflection fixes the
-zero set of `ℓ` pointwise, so `ℓ` divides `p - p ∘ s` for every polynomial `p`. In one variable
-with `s z = -z` and `ℓ z = z` this is the operator `f ↦ (f (z) - f (-z)) / z`, which sends `z`
-to `2` and constants to `0`, whereas division by `z` alone does not preserve polynomials.
+{forward}`MvPolynomial.polynomialPreservingOperators` of $`σ` and $`K`. It contains each operator
+$`\operatorname{single}(e, p)` with a polynomial coefficient $`p`, more generally every operator
+whose coefficients are polynomials
+({forward}`MvPolynomial.mem_polynomialPreservingOperators_of_forall_coeff_mem`), and the divided
+difference $`(1 - s) / \mathcal{l}` of an affine reflection $`s` with equation $`\mathcal{l}`
+({forward}`MvPolynomial.dividedDifference_mem_polynomialPreservingOperators`): the reflection fixes
+the zero set of $`\mathcal{l}` pointwise, so $`\mathcal{l}` divides $`p - p \circ s` for every
+polynomial $`p`. In one variable with $`s(z) = -z` and $`\mathcal{l} z = z` this is the operator
+$`f \mapsto (f (z) - f (-z)) / z`, which sends $`z` to $`2` and constants to $`0`, whereas division
+by $`z` alone does not preserve polynomials.
 
-For a subgroup `G` of the affine group, such as lattice translations combined with a finite
-reflection group, the operators of interest only use substitutions from `G` and only divide by
-equations of affine reflections in `G`. When `2 ≠ 0` in `K`, the products of these equations,
-`MvPolynomial.reflectionDenominators G`, are nonzero, and the rational functions with such
-denominators form the localization `MvPolynomial.reflectionLocalization G` of the polynomial ring.
-Conjugation by `G` permutes the reflections of `G`, so this localization is stable under `G`, and
-the operators supported in `G` with coefficients in it form the subring
-`MvPolynomial.reflectionOperators G`. Each of them is `d⁻¹` times an operator with polynomial
-coefficients for a single product `d` of reflection equations
-(`MvPolynomial.mem_reflectionOperators_iff_exists_mul_coeff_mem`), and it contains the divided
-differences of the reflections in `G` (`MvPolynomial.dividedDifference_mem_reflectionOperators`).
-Its polynomial-preserving elements are
-`MvPolynomial.reflectionOperators G ⊓ MvPolynomial.polynomialPreservingOperators σ K`.
+For a subgroup $`G` of the affine group, such as lattice translations combined with a finite
+reflection group, the operators of interest only use substitutions from $`G` and only divide by
+equations of affine reflections in $`G`. When $`2 \ne 0` in $`K`, the products of these equations,
+{forward}`MvPolynomial.reflectionDenominators` of $`G`, are nonzero, and the rational functions with
+such denominators form the localization {forward}`MvPolynomial.reflectionLocalization` of $`G`
+of the polynomial ring. Conjugation by $`G` permutes the reflections of $`G`, so this localization
+is stable under $`G`, and the operators supported in $`G` with coefficients in it form the subring
+{forward}`MvPolynomial.reflectionOperators` of $`G`. Each of them is $`d^{-1}` times an operator
+with polynomial coefficients for a single product $`d` of reflection equations
+({forward}`MvPolynomial.mem_reflectionOperators_iff_exists_mul_coeff_mem`), and it contains the
+divided differences of the reflections in $`G`
+({forward}`MvPolynomial.dividedDifference_mem_reflectionOperators`). Its polynomial-preserving
+elements are the intersection of {forward}`MvPolynomial.reflectionOperators` of $`G` with
+{forward}`MvPolynomial.polynomialPreservingOperators` of $`σ` and $`K`.
 
 ## Main definitions
 
-* `MvPolynomial.instMulSemiringActionAffineEquivFractionRing`: the affine group of `σ → K` acts on
-  `FractionRing (MvPolynomial σ K)`.
-* `MvPolynomial.polynomialPreservingOperators σ K`: the difference operators with rational
-  coefficients that map polynomials to polynomials.
-* `MvPolynomial.reflectionDenominators G`: the submonoid of polynomials generated by the equations
-  of the affine reflections in `G`.
-* `MvPolynomial.reflectionLocalization G`: the rational functions with denominators in
-  `MvPolynomial.reflectionDenominators G`, a localization of the polynomial ring.
-* `MvPolynomial.reflectionOperators G`: the operators supported in `G` with coefficients in
-  `MvPolynomial.reflectionLocalization G`.
+* {forward}`MvPolynomial.instMulSemiringActionAffineEquivFractionRing`: the affine group of
+  $`\sigma \to K` acts on $`\operatorname{FractionRing}(\operatorname{MvPolynomial}(\sigma, K))`.
+* {forward}`MvPolynomial.polynomialPreservingOperators` of $`σ` and $`K`: the difference operators
+  with rational coefficients that map polynomials to polynomials.
+* {forward}`MvPolynomial.reflectionDenominators` of $`G`: the submonoid of polynomials generated by
+  the equations of the affine reflections in $`G`.
+* {forward}`MvPolynomial.reflectionLocalization` of $`G`: the rational functions with denominators
+  in {forward}`MvPolynomial.reflectionDenominators` of $`G`, a localization of the polynomial ring.
+* {forward}`MvPolynomial.reflectionOperators` of $`G`: the operators supported in $`G` with
+  coefficients in {forward}`MvPolynomial.reflectionLocalization` of $`G`.
 
 ## Main results
 
-* `MvPolynomial.single_algebraMap_mem_polynomialPreservingOperators`: an operator `single e p`
-  with a polynomial coefficient `p` preserves polynomials.
-* `MvPolynomial.mem_polynomialPreservingOperators_of_forall_coeff_mem`: an operator whose
+* {forward}`MvPolynomial.single_algebraMap_mem_polynomialPreservingOperators`: an operator
+  $`\operatorname{single}(e, p)` with a polynomial coefficient $`p` preserves polynomials.
+* {forward}`MvPolynomial.mem_polynomialPreservingOperators_of_forall_coeff_mem`: an operator whose
   coefficients are all polynomials preserves polynomials.
-* `MvPolynomial.dividedDifference_mem_polynomialPreservingOperators`: the divided difference of an
-  affine reflection preserves polynomials.
-* `MvPolynomial.smul_mem_reflectionLocalization`: the coefficient localization is stable under
-  `G`.
-* `MvPolynomial.mem_reflectionOperators_iff_exists_mul_coeff_mem`: the operators of
-  `MvPolynomial.reflectionOperators G` are those supported in `G` whose coefficients become
-  polynomials after multiplication by one product of reflection equations.
-* `MvPolynomial.dividedDifference_mem_reflectionOperators`: the divided difference of an affine
-  reflection in `G` lies in `MvPolynomial.reflectionOperators G`.
+* {forward}`MvPolynomial.dividedDifference_mem_polynomialPreservingOperators`: the divided
+  difference of an affine reflection preserves polynomials.
+* {forward}`MvPolynomial.smul_mem_reflectionLocalization`: the coefficient localization is stable
+  under $`G`.
+* {forward}`MvPolynomial.mem_reflectionOperators_iff_exists_mul_coeff_mem`: the operators of
+  {forward}`MvPolynomial.reflectionOperators` of $`G` are those supported in $`G` whose coefficients
+  become polynomials after multiplication by one product of reflection equations.
+* {forward}`MvPolynomial.dividedDifference_mem_reflectionOperators`: the divided difference of an
+  affine reflection in $`G` lies in {forward}`MvPolynomial.reflectionOperators` of $`G`.
 
 ## References
 
 * R. Beuzart-Plessis, Y. Liu, W. Zhang, X. Zhu, *Isolation of cuspidal spectrum, with application
-  to the Gan–Gross–Prasad conjecture*, Ann. of Math. (2) **194** (2021), §2.4, the notation
+  to the Gan–Gross–Prasad conjecture*, Ann. of Math. (2) *194* (2021), §2.4, the notation
   before Lemma 2.20 and Lemma 2.23.
 -/
 
@@ -98,8 +105,8 @@ namespace MvPolynomial
 
 variable {σ K : Type*} [CommRing K] [IsDomain K] [Fintype σ] [DecidableEq σ]
 
-/-- The affine group of `σ → K` acts on rational functions in `σ` by extending its action on
-polynomials, `e • p = p ∘ e⁻¹`. -/
+/-- The affine group of $`\sigma \to K` acts on rational functions in {lean}`σ` by extending its
+action on polynomials, $`e \cdot p = p \circ e^{-1}`. -/
 noncomputable instance instMulSemiringActionAffineEquivFractionRing :
     MulSemiringAction ((σ → K) ≃ᵃ[K] (σ → K)) (FractionRing (MvPolynomial σ K)) :=
   IsFractionRing.mulSemiringAction _ (MvPolynomial σ K) _
@@ -112,9 +119,9 @@ theorem affineEquiv_smul_algebraMap (e : (σ → K) ≃ᵃ[K] (σ → K)) (p : M
   IsFractionRing.ringEquivOfRingEquiv_algebraMap _ p
 
 variable (σ K) in
-/-- The difference operators with rational coefficients that map polynomials to polynomials:
-the elements of the skew group algebra of the affine group of `σ → K` over the rational functions
-whose action preserves the polynomials. -/
+/-- The difference operators with rational coefficients that map polynomials to polynomials: the
+elements of the skew group algebra of the affine group of $`\sigma \to K` over the rational
+functions whose action preserves the polynomials. -/
 noncomputable def polynomialPreservingOperators :
     Subring (SkewMonoidAlgebra (FractionRing (MvPolynomial σ K)) ((σ → K) ≃ᵃ[K] (σ → K))) :=
   preservingSubring (algebraMap (MvPolynomial σ K) (FractionRing (MvPolynomial σ K))).range
@@ -153,7 +160,8 @@ theorem mem_polynomialPreservingOperators_of_forall_coeff_mem
     D ∈ polynomialPreservingOperators σ K :=
   mem_preservingSubring_of_forall_coeff_mem (fun e _ ↦ affineEquiv_smul_mem_range_algebraMap e) hD
 
-/-- An operator `single e (p : K(σ))` with a polynomial coefficient preserves polynomials. -/
+/-- An operator {lean}`single e (algebraMap _ (FractionRing (MvPolynomial σ K)) p)` with a
+polynomial coefficient preserves polynomials. -/
 theorem single_algebraMap_mem_polynomialPreservingOperators (e : (σ → K) ≃ᵃ[K] (σ → K))
     (p : MvPolynomial σ K) :
     single e (algebraMap _ (FractionRing (MvPolynomial σ K)) p) ∈
@@ -164,8 +172,8 @@ theorem single_algebraMap_mem_polynomialPreservingOperators (e : (σ → K) ≃�
   split_ifs
   exacts [⟨p, rfl⟩, zero_mem _]
 
-/-- If `s⁻¹` moves each point `x` by `-ℓ x • v`, the divided difference `(1 - s) / ℓ` preserves
-polynomials. -/
+/-- If $`s^{-1}` moves each point $`x` by $`-\mathcal{l} x \cdot v`, the divided difference
+$`(1 - s) / \mathcal{l}` preserves polynomials. -/
 theorem dividedDifference_mem_polynomialPreservingOperators_of_symm_apply
     (ℓ : (σ → K) →ᵃ[K] K) (v : σ → K) {s : (σ → K) ≃ᵃ[K] (σ → K)}
     (hs : ∀ x, s.symm x = x - ℓ x • v) :
@@ -178,9 +186,9 @@ theorem dividedDifference_mem_polynomialPreservingOperators_of_symm_apply
   refine ⟨algebraMap _ _ q, ⟨q, rfl⟩, ?_⟩
   rw [affineEquiv_smul_algebraMap, ← map_sub, ← map_mul, affineEquiv_smul_def, hq]
 
-/-- **Divided differences of affine reflections preserve polynomials.** If `s` is the affine
-reflection `x ↦ x - ℓ x • v` with `ℓ.linear v = 2`, then `(1 - s) / ℓ` maps polynomials to
-polynomials. -/
+/-- *Divided differences of affine reflections preserve polynomials.* If {lean}`s` is the affine
+reflection $`x \mapsto x - \mathcal{l} x \cdot v` with {lean}`ℓ.linear v = 2`, then
+$`(1 - s) / \mathcal{l}` maps polynomials to polynomials. -/
 theorem dividedDifference_mem_polynomialPreservingOperators (ℓ : (σ → K) →ᵃ[K] K) (v : σ → K)
     (hv : ℓ.linear v = 2) {s : (σ → K) ≃ᵃ[K] (σ → K)} (hs : ∀ x, s x = x - ℓ x • v) :
     dividedDifference s (algebraMap _ (FractionRing (MvPolynomial σ K)) ℓ.toMvPolynomial) ∈
@@ -195,10 +203,11 @@ section Reflection
 
 variable (G : Subgroup ((σ → K) ≃ᵃ[K] (σ → K)))
 
-/-- The denominators allowed in the difference operators attached to a group `G` of affine
-substitutions: the submonoid of polynomials generated by the equations of the affine reflections
-in `G`, that is by the polynomials of the affine functionals `ℓ` for which some `s ∈ G` acts by
-`s x = x - ℓ x • v` with `ℓ.linear v = 2`. -/
+/-- The denominators allowed in the difference operators attached to a group {lean}`G` of affine
+substitutions: the submonoid of polynomials generated by the equations of the affine reflections in
+{lean}`G`, that is by the polynomials of the affine functionals $`\mathcal{l}` for which some
+$`s \in G` acts by $`s x = x - \mathcal{l} x \cdot v` with the linear part of $`\mathcal{l}` sending
+$`v` to $`2`. -/
 noncomputable def reflectionDenominators : Submonoid (MvPolynomial σ K) :=
   Submonoid.closure {p | ∃ (ℓ : (σ → K) →ᵃ[K] K) (v : σ → K), ℓ.linear v = 2 ∧
     (∃ s ∈ G, ∀ x, s x = x - ℓ x • v) ∧ ℓ.toMvPolynomial = p}
@@ -206,8 +215,8 @@ noncomputable def reflectionDenominators : Submonoid (MvPolynomial σ K) :=
 variable {G}
 
 omit [IsDomain K] in
-/-- The equation `ℓ` of an affine reflection `s ∈ G`, `s x = x - ℓ x • v` with
-`ℓ.linear v = 2`, is an allowed denominator. -/
+/-- The equation {lean}`ℓ` of an affine reflection $`s \in G`, $`s x = x - \mathcal{l} x \cdot v`
+with {lean}`ℓ.linear v = 2`, is an allowed denominator. -/
 theorem _root_.AffineMap.toMvPolynomial_mem_reflectionDenominators (ℓ : (σ → K) →ᵃ[K] K)
     (v : σ → K) (hv : ℓ.linear v = 2) {s : (σ → K) ≃ᵃ[K] (σ → K)} (hsG : s ∈ G)
     (hs : ∀ x, s x = x - ℓ x • v) : ℓ.toMvPolynomial ∈ reflectionDenominators G :=
@@ -215,7 +224,7 @@ theorem _root_.AffineMap.toMvPolynomial_mem_reflectionDenominators (ℓ : (σ �
 
 omit [IsDomain K] in
 /-- The allowed denominators are contained in a submonoid exactly when the equation of every
-affine reflection in `G` belongs to it. -/
+affine reflection in {lean}`G` belongs to it. -/
 theorem reflectionDenominators_le_iff {S : Submonoid (MvPolynomial σ K)} :
     reflectionDenominators G ≤ S ↔ ∀ (ℓ : (σ → K) →ᵃ[K] K) (v : σ → K), ℓ.linear v = 2 →
       ∀ s ∈ G, (∀ x, s x = x - ℓ x • v) → ℓ.toMvPolynomial ∈ S := by
@@ -226,8 +235,8 @@ theorem reflectionDenominators_le_iff {S : Submonoid (MvPolynomial σ K)} :
     exact h ℓ v hv s hsG hs
 
 omit [IsDomain K] in
-/-- The allowed denominators are stable under the action of `G`: the action of `g ∈ G` sends the
-equation of a reflection `s` to the equation of `g * s * g⁻¹`. -/
+/-- The allowed denominators are stable under the action of {lean}`G`: the action of $`g \in G`
+sends the equation of a reflection $`s` to the equation of $`g \cdot s \cdot g^{-1}`. -/
 theorem smul_mem_reflectionDenominators {g : (σ → K) ≃ᵃ[K] (σ → K)} (hg : g ∈ G)
     {p : MvPolynomial σ K} (hp : p ∈ reflectionDenominators G) :
     g • p ∈ reflectionDenominators G := by
@@ -245,7 +254,7 @@ theorem smul_mem_reflectionDenominators {g : (σ → K) ≃ᵃ[K] (σ → K)} (h
 variable [NeZero (2 : K)]
 
 variable (G) in
-/-- When `2 ≠ 0`, the equation of an affine reflection is a nonzero polynomial, so the allowed
+/-- When $`2 \ne 0`, the equation of an affine reflection is a nonzero polynomial, so the allowed
 denominators are nonzero divisors. -/
 theorem reflectionDenominators_le_nonZeroDivisors :
     reflectionDenominators G ≤ nonZeroDivisors (MvPolynomial σ K) := by
@@ -257,33 +266,34 @@ theorem reflectionDenominators_le_nonZeroDivisors :
 
 variable (G) in
 /-- The rational functions whose denominators are products of equations of affine reflections in
-`G`, as a subalgebra of the field of rational functions: the localization of the polynomial ring
-at `MvPolynomial.reflectionDenominators G`. -/
+{lean}`G`, as a subalgebra of the field of rational functions: the localization of the polynomial
+ring at {lean}`MvPolynomial.reflectionDenominators G`. -/
 noncomputable def reflectionLocalization :
     Subalgebra (MvPolynomial σ K) (FractionRing (MvPolynomial σ K)) :=
   Localization.subalgebra.ofField _ (reflectionDenominators G)
     (reflectionDenominators_le_nonZeroDivisors G)
 
-/-- The coefficient algebra `MvPolynomial.reflectionLocalization G` is the localization of the
-polynomial ring at the reflection equations of `G`. -/
+/-- The coefficient algebra {lean}`MvPolynomial.reflectionLocalization G` is the localization of the
+polynomial ring at the reflection equations of {lean}`G`. -/
 instance : IsLocalization (reflectionDenominators G) (reflectionLocalization G) :=
   Localization.subalgebra.isLocalization_ofField _ _ _
 
-/-- A rational function lies in `MvPolynomial.reflectionLocalization G` exactly when it is a
-polynomial divided by a product of equations of affine reflections in `G`. -/
+/-- A rational function lies in {lean}`MvPolynomial.reflectionLocalization G` exactly when it is a
+polynomial divided by a product of equations of affine reflections in {lean}`G`. -/
 theorem mem_reflectionLocalization_iff {x : FractionRing (MvPolynomial σ K)} :
     x ∈ reflectionLocalization G ↔ ∃ p, ∃ d ∈ reflectionDenominators G,
       x = algebraMap (MvPolynomial σ K) _ p * (algebraMap (MvPolynomial σ K) _ d)⁻¹ :=
   Localization.subalgebra.mem_ofField_iff _ _
 
-/-- The inverse of an allowed denominator lies in `MvPolynomial.reflectionLocalization G`. -/
+/-- The inverse of an allowed denominator lies in {lean}`MvPolynomial.reflectionLocalization G`. -/
 theorem inv_algebraMap_mem_reflectionLocalization {d : MvPolynomial σ K}
     (hd : d ∈ reflectionDenominators G) :
     (algebraMap (MvPolynomial σ K) (FractionRing (MvPolynomial σ K)) d)⁻¹ ∈
       reflectionLocalization G :=
   mem_reflectionLocalization_iff.2 ⟨1, d, hd, by rw [map_one, one_mul]⟩
 
-/-- The coefficient algebra `MvPolynomial.reflectionLocalization G` is stable under `G`. -/
+/-- The coefficient algebra {lean}`MvPolynomial.reflectionLocalization G` is stable under {lean}`G`.
+-/
 theorem smul_mem_reflectionLocalization {g : (σ → K) ≃ᵃ[K] (σ → K)} (hg : g ∈ G)
     {x : FractionRing (MvPolynomial σ K)} (hx : x ∈ reflectionLocalization G) :
     g • x ∈ reflectionLocalization G := by
@@ -292,16 +302,16 @@ theorem smul_mem_reflectionLocalization {g : (σ → K) ≃ᵃ[K] (σ → K)} (h
   exact mem_reflectionLocalization_iff.2 ⟨g • p, g • d, smul_mem_reflectionDenominators hg hd, rfl⟩
 
 variable (G) in
-/-- The difference operators of a group `G` of affine substitutions with denominators products
-of reflection equations: the operators `∑ q_e e` with every `e ∈ G` and every coefficient `q_e`
-a polynomial divided by a product of equations of affine reflections in `G`. -/
+/-- The difference operators of a group {lean}`G` of affine substitutions with denominators products
+of reflection equations: the operators $`\sum q_e e` with every $`e \in G` and every coefficient
+$`q_e` a polynomial divided by a product of equations of affine reflections in {lean}`G`. -/
 noncomputable def reflectionOperators :
     Subring (SkewMonoidAlgebra (FractionRing (MvPolynomial σ K)) ((σ → K) ≃ᵃ[K] (σ → K))) :=
   skewSubring (reflectionLocalization G).toSubring G.toSubmonoid
     fun _ hg _ hx ↦ smul_mem_reflectionLocalization hg hx
 
-/-- An operator lies in `MvPolynomial.reflectionOperators G` exactly when all its coefficients
-lie in `MvPolynomial.reflectionLocalization G` and it is supported in `G`. -/
+/-- An operator lies in {lean}`MvPolynomial.reflectionOperators G` exactly when all its coefficients
+lie in {lean}`MvPolynomial.reflectionLocalization G` and it is supported in {lean}`G`. -/
 @[simp]
 theorem mem_reflectionOperators
     {D : SkewMonoidAlgebra (FractionRing (MvPolynomial σ K)) ((σ → K) ≃ᵃ[K] (σ → K))} :
@@ -309,15 +319,16 @@ theorem mem_reflectionOperators
       (∀ e, D.coeff e ∈ reflectionLocalization G) ∧ ∀ e, D.coeff e ≠ 0 → e ∈ G :=
   mem_skewSubring
 
-/-- The operator `single e q` with `e ∈ G` and `q ∈ MvPolynomial.reflectionLocalization G` lies in
-`MvPolynomial.reflectionOperators G`. -/
+/-- The operator {lean}`single e q` with $`e \in G` and
+{lean}`q ∈ MvPolynomial.reflectionLocalization G` lies in
+{lean}`MvPolynomial.reflectionOperators G`. -/
 theorem single_mem_reflectionOperators {e : (σ → K) ≃ᵃ[K] (σ → K)} (he : e ∈ G)
     {q : FractionRing (MvPolynomial σ K)} (hq : q ∈ reflectionLocalization G) :
     single e q ∈ reflectionOperators G :=
   single_mem_skewSubring he hq
 
-/-- An operator supported in `G` whose coefficients are all polynomials lies in
-`MvPolynomial.reflectionOperators G`. -/
+/-- An operator supported in {lean}`G` whose coefficients are all polynomials lies in
+{lean}`MvPolynomial.reflectionOperators G`. -/
 theorem mem_reflectionOperators_of_forall_coeff_mem
     {D : SkewMonoidAlgebra (FractionRing (MvPolynomial σ K)) ((σ → K) ≃ᵃ[K] (σ → K))}
     (hD : ∀ e, D.coeff e ∈
@@ -328,10 +339,10 @@ theorem mem_reflectionOperators_of_forall_coeff_mem
   rw [← hp]
   exact Subalgebra.algebraMap_mem _ p
 
-/-- **Common denominators.** An operator supported in `G` lies in
-`MvPolynomial.reflectionOperators G` exactly when multiplying all its coefficients by a single
-product `d` of reflection equations of `G` makes them polynomials, that is when it is `d⁻¹`
-times an operator with polynomial coefficients. -/
+/-- *Common denominators.* An operator supported in {lean}`G` lies in
+{lean}`MvPolynomial.reflectionOperators G` exactly when multiplying all its coefficients by a single
+product $`d` of reflection equations of {lean}`G` makes them polynomials, that is when it is
+$`d^{-1}` times an operator with polynomial coefficients. -/
 theorem mem_reflectionOperators_iff_exists_mul_coeff_mem
     {D : SkewMonoidAlgebra (FractionRing (MvPolynomial σ K)) ((σ → K) ≃ᵃ[K] (σ → K))} :
     D ∈ reflectionOperators G ↔ (∀ e, D.coeff e ≠ 0 → e ∈ G) ∧
@@ -358,10 +369,10 @@ theorem mem_reflectionOperators_iff_exists_mul_coeff_mem
     refine mem_reflectionLocalization_iff.2 ⟨p, d, hd, ?_⟩
     rw [hp, mul_comm, inv_mul_cancel_left₀ hd0]
 
-/-- **Divided differences of affine reflections have reflection-equation denominators.** If
-`s ∈ G` is the affine reflection `x ↦ x - ℓ x • v` with `ℓ.linear v = 2`, then `(1 - s) / ℓ` lies
-in `MvPolynomial.reflectionOperators G`; it also preserves polynomials, by
-`MvPolynomial.dividedDifference_mem_polynomialPreservingOperators`. -/
+/-- *Divided differences of affine reflections have reflection-equation denominators.* If $`s \in G`
+is the affine reflection $`x \mapsto x - \mathcal{l} x \cdot v` with {lean}`ℓ.linear v = 2`, then
+$`(1 - s) / \mathcal{l}` lies in {lean}`MvPolynomial.reflectionOperators G`; it also preserves
+polynomials, by {name}`MvPolynomial.dividedDifference_mem_polynomialPreservingOperators`. -/
 theorem dividedDifference_mem_reflectionOperators (ℓ : (σ → K) →ᵃ[K] K) (v : σ → K)
     (hv : ℓ.linear v = 2) {s : (σ → K) ≃ᵃ[K] (σ → K)} (hsG : s ∈ G)
     (hs : ∀ x, s x = x - ℓ x • v) :
@@ -383,7 +394,7 @@ section Examples
 
 open MvPolynomial
 
-/-- The reflection `z ↦ -z` of the line, with equation `ℓ z = z` and `v = 2`. -/
+/-- The reflection $`z \mapsto -z` of the line, with equation $`\mathcal{l} z = z` and $`v = 2`. -/
 private noncomputable abbrev negLine : (Unit → ℚ) ≃ᵃ[ℚ] (Unit → ℚ) :=
   (LinearEquiv.neg ℚ).toAffineEquiv
 
@@ -411,7 +422,7 @@ private theorem algebraMap_X_ne_zero :
     algebraMap _ (FractionRing (MvPolynomial Unit ℚ)) (X () : MvPolynomial Unit ℚ) ≠ 0 :=
   (IsFractionRing.injective _ _).ne_iff' (map_zero _) |>.mpr (X_ne_zero ())
 
-/-- The rational function `1 / z` is not a polynomial. -/
+/-- The rational function $`1 / z` is not a polynomial. -/
 private theorem inv_algebraMap_X_notMem_range :
     (algebraMap (MvPolynomial Unit ℚ) (FractionRing (MvPolynomial Unit ℚ)) (X ()))⁻¹ ∉
       (algebraMap (MvPolynomial Unit ℚ) (FractionRing (MvPolynomial Unit ℚ))).range := by

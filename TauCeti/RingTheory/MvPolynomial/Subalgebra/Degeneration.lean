@@ -8,48 +8,58 @@ module
 public import TauCeti.RingTheory.GradedAlgebra.CoeffSubalgebra.UnitFiber
 public import TauCeti.RingTheory.MvPolynomial.Subalgebra.Symbol
 import TauCeti.RingTheory.TensorProduct.BaseChange.Eval
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Fibres of the subalgebra weight Rees algebra
 
-For a subalgebra `A` of `MvPolynomial σ R` over a commutative ring `R` and nonnegative integral
-weights `w : σ → ℕ`, `TauCeti.RingTheory.MvPolynomial.Subalgebra.Symbol` constructs the symbol map
-`A.weightReesSymbol w : A.weightReesAlgebra w →ₐ[R] MvPolynomial σ R`, its corestriction
-`A.weightReesSymbolToInitial w : A.weightReesAlgebra w →ₐ[R] A.weightInitialAlgebra w`, and its
-kernel `Subalgebra.ker_weightReesSymbol`.
+For a subalgebra $`A` of $`\operatorname{MvPolynomial}(\sigma, R)` over a commutative ring $`R` and
+nonnegative integral weights $`w : \sigma \to \mathbb{N}`,
+{module}`TauCeti.RingTheory.MvPolynomial.Subalgebra.Symbol` constructs the symbol map
+{name}`Subalgebra.weightReesSymbol` $`A` $`w`, an $`R`-algebra homomorphism from
+{name}`Subalgebra.weightReesAlgebra` $`A` $`w` to $`\operatorname{MvPolynomial}(\sigma, R)`, its
+corestriction {name}`Subalgebra.weightReesSymbolToInitial` $`A` $`w` with target
+{name}`Subalgebra.weightInitialAlgebra` $`A` $`w`, and its kernel
+{name}`Subalgebra.ker_weightReesSymbol`.
 
-This file identifies the special fibre at `t = 0` and the fibres at units of `R` of the induced
-Rees algebra `A.weightReesAlgebra w` over `R[t]` (exhausting all `k`-rational fibres when `R` is
-a field `k`):
+This file identifies the special fibre at $`t = 0` and the fibres at units of $`R` of the induced
+Rees algebra {name}`Subalgebra.weightReesAlgebra` $`A` $`w` over $`R[t]` (exhausting all
+$`k`-rational fibres when $`R` is a field $`k`):
 
-* **Special fibre at `t = 0`**: quotienting by `t`
-  (`Subalgebra.quotientSpanXWeightReesAlgebraEquiv`) and tensor base change `R ⊗[R[t]] -` along
-  evaluation at `0` (`Subalgebra.baseChangeZeroWeightReesAlgebraEquiv`) both recover
-  `A.weightInitialAlgebra w` via `Subalgebra.weightReesSymbolToInitial`.
-* **General fibre at units**: for every unit `a` of `R`, the generic unit-fibre comparisons
-  `TauCeti.coeffSubalgebra.quotientSpanXSubAlgebraMapEquiv` and
-  `TauCeti.coeffSubalgebra.baseChangeEvalEquiv` apply directly to `A.weightReesAlgebra w` (using
-  `A.weightFiltration_mono w` and `A.iSup_weightFiltration w`). At `t = 1`, quotienting by `t - 1`
-  (`Subalgebra.quotientSpanXSubOneWeightReesAlgebraEquiv`) and tensor base change along evaluation
-  at `1` (`Subalgebra.baseChangeOneWeightReesAlgebraEquiv`) recover `A` with explicit lifts given
-  by `weightedTotalDegree w`.
+* *Special fibre at $`t = 0`*: quotienting by $`t`
+  ({forward}`Subalgebra.quotientSpanXWeightReesAlgebraEquiv`) and tensor base change
+  $`R \otimes_{R[t}] -` along evaluation at $`0`
+  ({forward}`Subalgebra.baseChangeZeroWeightReesAlgebraEquiv`) both recover
+  {name}`Subalgebra.weightInitialAlgebra` $`A` $`w` via
+  {name}`Subalgebra.weightReesSymbolToInitial`.
+* *General fibre at units*: for every unit $`a` of $`R`, the generic unit-fibre comparisons
+  {name}`TauCeti.coeffSubalgebra.quotientSpanXSubAlgebraMapEquiv` and
+  {name}`TauCeti.coeffSubalgebra.baseChangeEvalEquiv` apply directly to
+  {name}`Subalgebra.weightReesAlgebra` $`A` $`w` (using {name}`Subalgebra.weightFiltration_mono` and
+  {name}`Subalgebra.iSup_weightFiltration` for $`A` and $`w`). At $`t = 1`, quotienting by $`t - 1`
+  ({forward}`Subalgebra.quotientSpanXSubOneWeightReesAlgebraEquiv`) and tensor base change along
+  evaluation at $`1` ({forward}`Subalgebra.baseChangeOneWeightReesAlgebraEquiv`) recover $`A` with
+  explicit lifts given by $`\operatorname{weightedTotalDegree}(w)`.
 
-Over a field `k`, `A.weightReesAlgebra w` is flat over `k[t]` (`Subalgebra.flat_weightReesAlgebra`),
-and `a = 0` versus `a ≠ 0` identifies every `k`-rational fibre and base change of the degeneration,
-without any finite-generation or SAGBI assumption on `A`.
+Over a field $`k`, {name}`Subalgebra.weightReesAlgebra` $`A` $`w` is flat over $`k[t]`
+({name}`Subalgebra.flat_weightReesAlgebra`), and $`a = 0` versus $`a \ne 0` identifies every
+$`k`-rational fibre and base change of the degeneration, without any finite-generation or SAGBI
+assumption on $`A`.
 
 ## Main definitions
 
-* `Subalgebra.quotientSpanXWeightReesAlgebraEquiv`,
-  `Subalgebra.baseChangeZeroWeightReesAlgebraEquiv`: the special fibre at `t = 0`.
-* `Subalgebra.quotientSpanXSubOneWeightReesAlgebraEquiv`,
-  `Subalgebra.baseChangeOneWeightReesAlgebraEquiv`: the fibre at `t = 1`.
+* {forward}`Subalgebra.quotientSpanXWeightReesAlgebraEquiv`,
+  {forward}`Subalgebra.baseChangeZeroWeightReesAlgebraEquiv`: the special fibre at $`t = 0`.
+* {forward}`Subalgebra.quotientSpanXSubOneWeightReesAlgebraEquiv`,
+  {forward}`Subalgebra.baseChangeOneWeightReesAlgebraEquiv`: the fibre at $`t = 1`.
 
 ## References
 
-* B. Sturmfels, *Gröbner Bases and Convex Polytopes*, University Lecture Series 8, AMS, 1996,
+* B. Sturmfels, _Gröbner Bases and Convex Polytopes_, University Lecture Series 8, AMS, 1996,
   Chapter 11.
-* D. Eisenbud, *Commutative Algebra with a View Toward Algebraic Geometry*, GTM 150, §15.8.
+* D. Eisenbud, _Commutative Algebra with a View Toward Algebraic Geometry_, GTM 150, §15.8.
 -/
 
 public section
@@ -63,8 +73,8 @@ section Fibres
 
 variable {σ R : Type*} [CommRing R] (A : Subalgebra R (MvPolynomial σ R)) (w : σ → ℕ)
 
-/-- **Special fibre at `t = 0`, quotient form.** Quotienting `A.weightReesAlgebra w` by the Rees
-parameter gives the weight-initial algebra of `A`. -/
+/-- *Special fibre at $`t = 0`, quotient form.* Quotienting {lean}`A.weightReesAlgebra w` by the
+Rees parameter gives the weight-initial algebra of {lean}`A`. -/
 noncomputable def quotientSpanXWeightReesAlgebraEquiv :
     (A.weightReesAlgebra w ⧸
       Ideal.span {coeffSubalgebra.X (A.weightFiltration w) (A.one_mem_weightFiltration_one w)})
@@ -104,8 +114,9 @@ theorem quotientSpanXWeightReesAlgebraEquiv_symm_weightInitialForm
   rw [AlgEquiv.symm_apply_eq, quotientSpanXWeightReesAlgebraEquiv_mk,
     weightReesSymbolToInitial_monomial_weightedTotalDegree]
 
-/-- **Special fibre at `t = 0`, base-change form.** Tensor base change of `A.weightReesAlgebra w`
-along evaluation `R[t] → R` at `0` recovers the weight-initial algebra of `A`. -/
+/-- *Special fibre at $`t = 0`, base-change form.* Tensor base change of
+{lean}`A.weightReesAlgebra w` along evaluation $`R[t] \to R` at $`0` recovers the weight-initial
+algebra of {lean}`A`. -/
 noncomputable def baseChangeZeroWeightReesAlgebraEquiv :
     letI := Algebra.compHom R (Polynomial.evalRingHom (0 : R))
     (R ⊗[R[X]] A.weightReesAlgebra w) ≃ₐ[R] A.weightInitialAlgebra w :=
@@ -155,8 +166,8 @@ theorem baseChangeZeroWeightReesAlgebraEquiv_symm_weightInitialForm
   rw [AlgEquiv.symm_apply_eq, baseChangeZeroWeightReesAlgebraEquiv_tmul, one_smul,
     weightReesSymbolToInitial_monomial_weightedTotalDegree]
 
-/-- **Fibre at `t = 1`, quotient form.** Quotienting `A.weightReesAlgebra w` by `t - 1` recovers
-`A`. -/
+/-- *Fibre at $`t = 1`, quotient form.* Quotienting {lean}`A.weightReesAlgebra w` by $`t - 1`
+recovers {lean}`A`. -/
 noncomputable def quotientSpanXSubOneWeightReesAlgebraEquiv :
     (A.weightReesAlgebra w ⧸
       Ideal.span {coeffSubalgebra.X (A.weightFiltration w) (A.one_mem_weightFiltration_one w) - 1})
@@ -191,8 +202,8 @@ theorem quotientSpanXSubOneWeightReesAlgebraEquiv_symm_apply (f : A) :
           (mem_weightFiltration_iff_weightedTotalDegree_le.mpr le_rfl))) :=
   coeffSubalgebra.quotientSpanXSubOneEquiv_symm_of_mem _ _ _ _ _
 
-/-- **Fibre at `t = 1`, base-change form.** Tensor base change of `A.weightReesAlgebra w` along
-evaluation `R[t] → R` at `1` recovers `A`. -/
+/-- *Fibre at $`t = 1`, base-change form.* Tensor base change of {lean}`A.weightReesAlgebra w` along
+evaluation $`R[t] \to R` at $`1` recovers {lean}`A`. -/
 noncomputable def baseChangeOneWeightReesAlgebraEquiv :
     letI := Algebra.compHom R (Polynomial.evalRingHom (1 : R))
     (R ⊗[R[X]] A.weightReesAlgebra w) ≃ₐ[R] A :=

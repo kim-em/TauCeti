@@ -8,6 +8,8 @@ module
 public import Mathlib.Algebra.MvPolynomial.Rename
 public import TauCeti.GroupTheory.Perm.Coxeter
 
+set_option doc.verso true
+
 /-!
 # Equivariant polynomial families
 

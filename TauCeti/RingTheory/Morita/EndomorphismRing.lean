@@ -17,63 +17,70 @@ import TauCeti.Algebra.Category.ModuleCat.AdditiveClosure
 import TauCeti.Algebra.Category.ModuleCat.CartanMap.Morita
 import TauCeti.Algebra.Category.ModuleCat.End
 import TauCeti.RingTheory.Morita.Progenerator
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Morita equivalence of endomorphism rings
 
-This file compares the Morita classes of endomorphism rings `Module.End A M` with those of the
-algebras `A`. Throughout, `R` is a commutative semiring and the `R`-algebra structure on
-`Module.End A M`, for `M : ModuleCat A`, comes from the action of `R` on `M` through `A` (the scoped
-`ModuleCat.Algebra` instances).
+This file compares the Morita classes of endomorphism rings $`\operatorname{End}_A(M)` with those of
+the algebras $`A`. Throughout, $`R` is a commutative semiring and the $`R`-algebra structure on
+$`\operatorname{End}_A(M)`, for $`M` in {name}`ModuleCat` $`A`, comes from the action of $`R` on
+$`M` through $`A` (the scoped ModuleCat.Algebra instances).
 
-* An `R`-linear fully faithful functor between module categories, for instance a Morita equivalence,
-  identifies the endomorphism algebras of `M` and of its image
-  (`CategoryTheory.Functor.FullyFaithful.moduleEndAlgEquiv`).
+* An $`R`-linear fully faithful functor between module categories, for instance a Morita
+  equivalence, identifies the endomorphism algebras of $`M` and of its image
+  ({name}`CategoryTheory.Functor.FullyFaithful.moduleEndAlgEquiv`).
 * Two modules each in the additive closure of the other have Morita equivalent endomorphism rings
-  (`TauCeti.isMoritaEquivalent_moduleEnd_of_additiveClosure`). In particular any two additive
-  generators of `mod A = FGModuleCat A` do
-  (`TauCeti.IsAdditiveGenerator.isMoritaEquivalent_moduleEnd`).
-* Over a commutative Artinian ring `R`, let `M` and `M'` be generator-cogenerators of `mod A` and
-  `mod A'` for Artin algebras `A` and `A'`. If `Module.End A M` and `Module.End A' M'` are Morita
-  equivalent, so are `A` and `A'` (`TauCeti.isMoritaEquivalent_of_isMoritaEquivalent_end`).
+  ({forward}`TauCeti.isMoritaEquivalent_moduleEnd_of_additiveClosure`). In particular any two
+  additive generators of $`\operatorname{mod}(A)` (that is, {name}`FGModuleCat` $`A`) do
+  ({forward}`TauCeti.IsAdditiveGenerator.isMoritaEquivalent_moduleEnd`).
+* Over a commutative Artinian ring $`R`, let $`M` and $`M'` be generator-cogenerators of
+  $`\operatorname{mod}(A)` and $`\operatorname{mod}(A')` for Artin algebras $`A` and $`A'`. If
+  $`\operatorname{End}_A(M)` and $`\operatorname{End}_{A'}(M')` are Morita equivalent, so are $`A`
+  and $`A'` ({forward}`TauCeti.isMoritaEquivalent_of_isMoritaEquivalent_end`).
 
-Together these give **the Auslander correspondence on Morita classes**
-(`TauCeti.isMoritaEquivalent_end_iff`): for additive generators `M` of `mod A` and `M'` of
-`mod A'`, the endomorphism rings are Morita equivalent exactly when `A` and `A'` are. So
-`A ↦ Module.End A M` is well defined and injective on Morita classes of representation-finite Artin
-algebras.
+Together these give *the Auslander correspondence on Morita classes*
+({forward}`TauCeti.isMoritaEquivalent_end_iff`): for additive generators $`M` of
+$`\operatorname{mod}(A)` and $`M'` of $`\operatorname{mod}(A')`, the endomorphism rings are Morita
+equivalent exactly when $`A` and $`A'` are. So $`A \mapsto \operatorname{End}_A(M)` is well defined
+and injective on Morita classes of representation-finite Artin algebras.
 
 ## Proof of the converse
 
-Write `Γ = Module.End A M` and `Γ' = Module.End A' M'`, and let `G` be a Morita equivalence from
-`Γ` to `Γ'`. The `Γ`-module `M` is finitely generated, projective and injective, so `G M` is a
-finitely generated projective-injective `Γ'`-module, hence in the additive closure of `M'`
-(`ModuleCat.additiveClosure_of_projective_of_injective`). Symmetrically `G⁻¹ M'` is in the additive
-closure of `M`, so `M' ≅ G (G⁻¹ M')` is in the additive closure of `G M`. Hence
-`Module.End Γ' (G M)` and `Module.End Γ' M'` are Morita equivalent, by the linking lemma
-`TauCeti.exists_moritaEquivalence_moduleEnd_of_comp_eq_id`. Finally `A ≅ Module.End Γ M ≅
-Module.End Γ' (G M)` and `Module.End Γ' M' ≅ A'`, by the double centralizer property of a generator
-(`TauCeti.algEquivEndEndOfIsGenerator`).
+Write $`\Gamma = \operatorname{End}_A(M)` and $`\Gamma' = \operatorname{End}_{A'}(M')`, and let $`G`
+be a Morita equivalence from $`\Gamma` to $`\Gamma'`. The $`\Gamma`-module $`M` is finitely
+generated, projective and injective, so $`G(M)` is a finitely generated projective-injective
+$`\Gamma'`-module, hence in the additive closure of $`M'`
+({name}`ModuleCat.additiveClosure_of_projective_of_injective`). Symmetrically $`G^{-1} M'` is in the
+additive closure of $`M`, so $`M' \cong G(G^{-1}(M'))` is in the additive closure of $`G(M)`. Hence
+$`\operatorname{End}_{\Gamma'}(G(M))` and $`\operatorname{End}_{\Gamma'}(M')` are Morita equivalent,
+by the linking lemma {name}`TauCeti.exists_moritaEquivalence_moduleEnd_of_comp_eq_id`. Finally
+$`A \cong \operatorname{End}_{\Gamma}(M) \cong \operatorname{End}_{\Gamma'}(G(M))` and
+$`\operatorname{End}_{\Gamma'}(M') \cong A'`, by the double centralizer property of a generator
+({name}`TauCeti.algEquivEndEndOfIsGenerator`).
 
-This adapts the proof of `TauCeti.exists_moritaEquivalence_functor_obj_iso_of_algEquiv_end`
-(`TauCeti/RingTheory/Morita/Tachikawa/Correspondence.lean`), which runs the same chain for an
-`R`-algebra isomorphism `Module.End A M ≃ₐ[R] Module.End A' M'`, to a Morita equivalence between
-the endomorphism algebras.
+This adapts the proof of
+{name (scope := "TauCeti.RingTheory.Morita.Tachikawa.Correspondence")}`TauCeti.exists_moritaEquivalence_functor_obj_iso_of_algEquiv_end`
+({module -checked}`TauCeti.RingTheory.Morita.Tachikawa.Correspondence`), which runs the same chain
+for an $`R`-algebra isomorphism $`\operatorname{End}_A(M) \simeq_{R} \operatorname{End}_{A'}(M')`,
+to a Morita equivalence between the endomorphism algebras.
 
 ## Main results
 
-* `TauCeti.isMoritaEquivalent_moduleEnd_of_additiveClosure` and
-  `TauCeti.IsAdditiveGenerator.isMoritaEquivalent_moduleEnd`: modules with the same additive
-  closure have Morita equivalent endomorphism rings.
-* `TauCeti.isMoritaEquivalent_of_isMoritaEquivalent_end`: Morita equivalent endomorphism rings of
-  generator-cogenerators come from Morita equivalent Artin algebras.
-* `TauCeti.isMoritaEquivalent_end_iff`: **the Auslander correspondence on Morita classes**.
+* {forward}`TauCeti.isMoritaEquivalent_moduleEnd_of_additiveClosure` and
+  {forward}`TauCeti.IsAdditiveGenerator.isMoritaEquivalent_moduleEnd`: modules with the same
+  additive closure have Morita equivalent endomorphism rings.
+* {forward}`TauCeti.isMoritaEquivalent_of_isMoritaEquivalent_end`: Morita equivalent endomorphism
+  rings of generator-cogenerators come from Morita equivalent Artin algebras.
+* {forward}`TauCeti.isMoritaEquivalent_end_iff`: *the Auslander correspondence on Morita classes*.
 
 ## References
 
-* M. Auslander, I. Reiten, S. O. Smalø, *Representation Theory of Artin Algebras*, Cambridge
+* M. Auslander, I. Reiten, S. O. Smalø, _Representation Theory of Artin Algebras_, Cambridge
   Studies in Advanced Mathematics 36, CUP (1995), §II.2 and §VI.5.
-* M. Auslander, *Representation dimension of Artin algebras*, Queen Mary College Mathematics Notes,
+* M. Auslander, _Representation dimension of Artin algebras_, Queen Mary College Mathematics Notes,
   London (1971).
 -/
 
@@ -90,9 +97,9 @@ section AdditiveClosure
 
 variable (R : Type*) [CommSemiring R] {A : Type*} [Ring A] [Algebra R A]
 
-/-- **Modules with the same additive closure have Morita equivalent endomorphism rings.** If each
-of two `A`-modules `X` and `Y` lies in the additive closure of the other, then `Module.End A X`
-and `Module.End A Y` are Morita equivalent. -/
+/-- *Modules with the same additive closure have Morita equivalent endomorphism rings.* If each of
+two {lean}`A`-modules {lean}`X` and {lean}`Y` lies in the additive closure of the other, then
+{lean}`Module.End A X` and {lean}`Module.End A Y` are Morita equivalent. -/
 theorem isMoritaEquivalent_moduleEnd_of_additiveClosure {X Y : ModuleCat.{u} A}
     (hX : additiveClosure Y X) (hY : additiveClosure X Y) :
     IsMoritaEquivalent R (Module.End A X) (Module.End A Y) := by
@@ -101,9 +108,9 @@ theorem isMoritaEquivalent_moduleEnd_of_additiveClosure {X Y : ModuleCat.{u} A}
   obtain ⟨F, -⟩ := exists_moritaEquivalence_moduleEnd_of_comp_eq_id R hrs hrs'
   exact ⟨⟨F⟩⟩
 
-/-- **Two additive generators have Morita equivalent endomorphism rings.** If `M` and `M₁` are
-additive generators of `mod A = FGModuleCat A`, then `Module.End A M` and `Module.End A M₁` are
-Morita equivalent. -/
+/-- *Two additive generators have Morita equivalent endomorphism rings.* If {lean}`M` and {lean}`M₁`
+are additive generators of $`\operatorname{mod}(A)` (that is, {name}`FGModuleCat` $`A`), then
+{lean}`Module.End A M` and {lean}`Module.End A M₁` are Morita equivalent. -/
 theorem IsAdditiveGenerator.isMoritaEquivalent_moduleEnd {M M₁ : FGModuleCat.{u} A}
     (hM : IsAdditiveGenerator M) (hM₁ : IsAdditiveGenerator M₁) :
     IsMoritaEquivalent R (Module.End A M.obj) (Module.End A M₁.obj) :=
@@ -118,9 +125,10 @@ section MoritaInvariance
 variable (R : Type*) [CommSemiring R] {A A' : Type u} [Ring A] [Algebra R A] [Ring A']
   [Algebra R A']
 
-/-- **Morita equivalent rings have Morita equivalent additive-generator endomorphism rings.** If
-`A` and `A'` are Morita equivalent over `R`, and `M`, `M'` are additive generators of `mod A` and
-`mod A'`, then `Module.End A M` and `Module.End A' M'` are Morita equivalent. -/
+/-- *Morita equivalent rings have Morita equivalent additive-generator endomorphism rings.* If
+{lean}`A` and {lean}`A'` are Morita equivalent over {lean}`R`, and {lean}`M`, {lean}`M'` are
+additive generators of $`\operatorname{mod}(A)` and $`\operatorname{mod}(A')`, then
+{lean}`Module.End A M` and {lean}`Module.End A' M'` are Morita equivalent. -/
 theorem IsAdditiveGenerator.isMoritaEquivalent_moduleEnd_of_isMoritaEquivalent
     {M : FGModuleCat.{u} A} {M' : FGModuleCat.{u} A'} (hM : IsAdditiveGenerator M)
     (hM' : IsAdditiveGenerator M') (h : IsMoritaEquivalent R A A') :
@@ -145,10 +153,11 @@ section ArtinAlgebra
 variable (R : Type*) [CommRing R] [IsArtinianRing R] {A A' : Type u} [Ring A] [Algebra R A]
   [Module.Finite R A] [Ring A'] [Algebra R A'] [Module.Finite R A']
 
-/-- **Morita equivalent endomorphism rings of generator-cogenerators.** Let `M` and `M'` be
-generator-cogenerators of `mod A` and `mod A'`, for Artin algebras `A` and `A'` over a commutative
-Artinian ring `R`. If `Module.End A M` and `Module.End A' M'` are Morita equivalent, then so are
-`A` and `A'`. -/
+/-- *Morita equivalent endomorphism rings of generator-cogenerators.* Let {lean}`M` and {lean}`M'`
+be generator-cogenerators of $`\operatorname{mod}(A)` and $`\operatorname{mod}(A')`, for Artin
+algebras {lean}`A` and {lean}`A'` over a commutative Artinian ring {lean}`R`. If
+{lean}`Module.End A M` and {lean}`Module.End A' M'` are Morita equivalent, then so are {lean}`A` and
+{lean}`A'`. -/
 theorem isMoritaEquivalent_of_isMoritaEquivalent_end {M : FGModuleCat.{u} A}
     {M' : FGModuleCat.{u} A'} (hM : IsGeneratorCogenerator M) (hM' : IsGeneratorCogenerator M')
     (h : IsMoritaEquivalent R (Module.End A M.obj) (Module.End A' M'.obj)) :
@@ -184,11 +193,13 @@ theorem isMoritaEquivalent_of_isMoritaEquivalent_end {M : FGModuleCat.{u} A}
       ((isMoritaEquivalent_moduleEnd_of_additiveClosure R hP hP').trans R
         (.of_algEquiv R (algEquivEndEndOfIsGenerator A' M'.obj R).symm)))
 
-/-- **The Auslander correspondence on Morita classes.** For additive generators `M` of `mod A` and
-`M'` of `mod A'`, for Artin algebras `A` and `A'` over a commutative Artinian ring `R`, the
-endomorphism rings `Module.End A M` and `Module.End A' M'` are Morita equivalent exactly when `A`
-and `A'` are. The direction `←` makes `A ↦ Module.End A M` well defined on Morita classes, also for
-two additive generators of the same `mod A`; the direction `→` makes it injective. -/
+/-- *The Auslander correspondence on Morita classes.* For additive generators {lean}`M` of
+$`\operatorname{mod}(A)` and {lean}`M'` of $`\operatorname{mod}(A')`, for Artin algebras {lean}`A`
+and {lean}`A'` over a commutative Artinian ring {lean}`R`, the endomorphism rings
+{lean}`Module.End A M` and {lean}`Module.End A' M'` are Morita equivalent exactly when {lean}`A` and
+{lean}`A'` are. The direction $`\Leftarrow` makes $`A \mapsto \operatorname{End}_A(M)` well defined
+on Morita classes, also for two additive generators of the same $`\operatorname{mod}(A)`; the
+direction $`\Rightarrow` makes it injective. -/
 theorem isMoritaEquivalent_end_iff (M : FGModuleCat.{u} A) (M' : FGModuleCat.{u} A')
     (hM : IsAdditiveGenerator M) (hM' : IsAdditiveGenerator M') :
     IsMoritaEquivalent R (Module.End A M.obj) (Module.End A' M'.obj) ↔

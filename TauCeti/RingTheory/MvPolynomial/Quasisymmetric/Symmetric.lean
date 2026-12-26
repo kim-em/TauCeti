@@ -8,41 +8,46 @@ module
 public import TauCeti.RingTheory.MvPolynomial.Quasisymmetric.Monomial
 public import TauCeti.RingTheory.MvPolynomial.Symmetric.Complete.Monomial
 import TauCeti.Combinatorics.Enumerative.Composition
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Symmetric polynomials in the monomial quasisymmetric polynomials
 
-Symmetric polynomials are quasisymmetric (`MvPolynomial.IsSymmetric.isQuasisymmetric`), so in a
-finite linearly ordered alphabet they expand in the monomial quasisymmetric polynomials `M_α`.
-This file computes that expansion for the monomial symmetric polynomials: for a partition `μ` of
-`n`,
+Symmetric polynomials are quasisymmetric ({name}`MvPolynomial.IsSymmetric.isQuasisymmetric`), so in
+a finite linearly ordered alphabet they expand in the monomial quasisymmetric polynomials
+$`M_{\alpha}`. This file computes that expansion for the monomial symmetric polynomials: for a
+partition $`\mu` of $`n`,
 
-`m_μ = ∑_α M_α`,
+$`m_{\mu} = \sum_{\alpha} M_{\alpha}`,
 
-the sum over the compositions `α` of `n` whose parts, rearranged, are the parts of `μ`
-(`TauCeti.msymm_eq_sum_monomialQuasisymmetric`). A monomial of `m_μ` is
-`∏ᵢ x_(φ i)^(aᵢ)` for a strictly increasing `φ` and a composition `α = (a_0, …, a_(k-1))`
-rearranging `μ`, and that composition is determined by the monomial, so each monomial of `m_μ`
-occurs in exactly one `M_α`.
+the sum over the compositions $`\alpha` of $`n` whose parts, rearranged, are the parts of $`\mu`
+({forward}`TauCeti.msymm_eq_sum_monomialQuasisymmetric`). A monomial of $`m_{\mu}` is
+$`\prod_i x_{\varphi(i)}^{a_i}` for a strictly increasing $`\varphi` and a composition
+$`\alpha = (a_0, \ldots, a_{k-1})` rearranging $`\mu`, and that composition is determined by the
+monomial, so each monomial of $`m_{\mu}` occurs in exactly one $`M_{\alpha}`.
 
-Summing over all partitions of `n`, the complete homogeneous symmetric polynomial is the sum of all
-the `M_α` with `α` a composition of `n` (`TauCeti.hsymm_eq_sum_monomialQuasisymmetric`).
+Summing over all partitions of $`n`, the complete homogeneous symmetric polynomial is the sum of all
+the $`M_{\alpha}` with $`\alpha` a composition of $`n`
+({forward}`TauCeti.hsymm_eq_sum_monomialQuasisymmetric`).
 
-These are the identities, in each finite alphabet, that describe the images `ι(m_μ)` and
-`ι(h_n)` of the monomial and complete homogeneous symmetric functions under the inclusion `ι` of
-the symmetric functions into the quasisymmetric functions. For example,
-`m_((2,1)) = M_((2,1)) + M_((1,2))` and `h_2 = M_((2)) + M_((1,1))`.
+These are the identities, in each finite alphabet, that describe the images $`\iota(m_{\mu})` and
+$`\iota(h_n)` of the monomial and complete homogeneous symmetric functions under the inclusion
+$`\iota` of the symmetric functions into the quasisymmetric functions. For example,
+$`m_{(2,1)} = M_{(2,1)} + M_{(1,2)}` and $`h_2 = M_{(2)} + M_{(1,1)}`.
 
 ## Main results
 
-* `TauCeti.msymm_eq_sum_monomialQuasisymmetric`: `m_μ = ∑_α M_α` over the compositions `α` whose
-  multiset of parts is that of `μ`.
-* `TauCeti.hsymm_eq_sum_monomialQuasisymmetric`: `h_n = ∑_α M_α` over all compositions `α` of `n`.
+* {forward}`TauCeti.msymm_eq_sum_monomialQuasisymmetric`: $`m_{\mu} = \sum_{\alpha} M_{\alpha}` over
+  the compositions $`\alpha` whose multiset of parts is that of $`\mu`.
+* {forward}`TauCeti.hsymm_eq_sum_monomialQuasisymmetric`: $`h_n = \sum_{\alpha} M_{\alpha}` over all
+  compositions $`\alpha` of $`n`.
 
 ## References
 
-* R. P. Stanley, *Enumerative Combinatorics*, Volume 2, §7.19.
-* D. Grinberg and V. Reiner, *Hopf algebras in combinatorics*, §5.1.
+* R. P. Stanley, _Enumerative Combinatorics_, Volume 2, §7.19.
+* D. Grinberg and V. Reiner, _Hopf algebras in combinatorics_, §5.1.
 -/
 
 public section
@@ -53,9 +58,9 @@ open Finsupp MvPolynomial
 
 variable (σ R : Type*) [Fintype σ] [LinearOrder σ] [CommSemiring R] {n : ℕ}
 
-/-- **The monomial symmetric polynomial in the monomial quasisymmetric polynomials**:
-`m_μ = ∑_α M_α`, the sum over the compositions `α` of `n` whose parts, rearranged, form the
-partition `μ`. -/
+/-- *The monomial symmetric polynomial in the monomial quasisymmetric polynomials*:
+$`m_{\mu} = \sum_{\alpha} M_{\alpha}`, the sum over the compositions $`\alpha` of {lean}`n` whose
+parts, rearranged, form the partition {lean}`μ`. -/
 theorem msymm_eq_sum_monomialQuasisymmetric (μ : n.Partition) :
     msymm σ R μ =
       ∑ α : Composition n with Nat.Partition.ofComposition n α = μ,
@@ -72,8 +77,8 @@ theorem msymm_eq_sum_monomialQuasisymmetric (μ : n.Partition) :
     exact (Finset.sum_eq_zero fun α _ =>
       (isHomogeneous_monomialQuasisymmetric α).coeff_eq_zero ht).symm
 
-/-- **The complete homogeneous symmetric polynomial in the monomial quasisymmetric polynomials**:
-`h_n = ∑_α M_α`, the sum over all compositions `α` of `n`. -/
+/-- *The complete homogeneous symmetric polynomial in the monomial quasisymmetric polynomials*:
+$`h_n = \sum_{\alpha} M_{\alpha}`, the sum over all compositions $`\alpha` of {lean}`n`. -/
 theorem hsymm_eq_sum_monomialQuasisymmetric (n : ℕ) :
     hsymm σ R n = ∑ α : Composition n, monomialQuasisymmetric σ R α := by
   classical

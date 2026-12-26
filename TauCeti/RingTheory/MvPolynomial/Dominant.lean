@@ -16,16 +16,19 @@ import TauCeti.RingTheory.FiniteType.AlgHom
 import TauCeti.RingTheory.FiniteType.FaithfullyFlatPoints
 import TauCeti.RingTheory.Spectrum.Prime.Topology
 import TauCeti.Topology.Constructible.Basic
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Dominant polynomial maps
 
-Let `p : ι → R[X_j : j ∈ σ]` be a polynomial map, and suppose that its Jacobian matrix
-`TauCeti.jacobiMatrixAt p v` is surjective at one point `v`. Then the components of `p` are
-algebraically independent: no nonzero polynomial `q` in the variables `ι` satisfies `q(p) = 0`.
-This holds over every commutative ring. Over an infinite domain, where polynomials are determined
-by their values, it says that a polynomial vanishing on the image of `p` is zero, so the image of
-`p` is Zariski dense.
+Let $`p : \iota \to R[X_j : j \in \sigma]` be a polynomial map, and suppose that its Jacobian matrix
+{name}`TauCeti.jacobiMatrixAt` of $`p` is surjective at one point $`v`. Then the components of $`p`
+are algebraically independent: no nonzero polynomial $`q` in the variables $`\iota` satisfies
+$`q(p) = 0`. This holds over every commutative ring. Over an infinite domain, where polynomials are
+determined by their values, it says that a polynomial vanishing on the image of $`p` is zero, so the
+image of $`p` is Zariski dense.
 
 This is the density statement behind the injectivity half of Chevalley's restriction theorem: an
 invariant polynomial function on a semisimple Lie algebra that vanishes on a Cartan subalgebra
@@ -34,26 +37,27 @@ differential is surjective at a regular point, and is therefore zero.
 
 Over an algebraically closed field, a dominant polynomial map is more than Zariski dense: its image
 contains a nonempty principal open set. By Chevalley's theorem
-(`PrimeSpectrum.isConstructible_comap_image`) the image of `Spec K[X_j] → Spec K[Y_i]` is
-constructible, and it is dense because the pullback `aeval p` is injective, so it contains a
-nonempty basic open set `D(g)`. The Nullstellensatz then lifts each closed point of `D(g)` to a
-`K`-point. Applied to the polynomial parametrizations of the conjugates of two Cartan subalgebras,
-this gives a point common to both families of conjugates, which is how Cartan subalgebras are shown
-to be conjugate.
+({name}`PrimeSpectrum.isConstructible_comap_image`) the image of
+$`\operatorname{Spec} K[X_j] \to \operatorname{Spec} K[Y_i]` is constructible, and it is dense
+because the pullback $`\operatorname{aeval}(p)` is injective, so it contains a nonempty basic
+open set $`D(g)`. The Nullstellensatz then lifts each closed point of $`D(g)` to a $`K`-point.
+Applied to the polynomial parametrizations of the conjugates of two Cartan subalgebras, this gives
+a point common to both families of conjugates, which is how Cartan subalgebras are
+shown to be conjugate.
 
 ## Main results
 
-* `TauCeti.algebraicIndependent_of_mulVec_surjective_jacobiMatrixAt`: a polynomial family whose
-  Jacobian matrix is surjective at some point is algebraically independent.
-* `TauCeti.eq_zero_of_forall_eval_eq_zero_of_mulVec_surjective_jacobiMatrixAt`: over an infinite
-  domain, a polynomial vanishing on the image of such a polynomial map is zero.
-* `AlgebraicIndependent.exists_ne_zero_setOf_eval_ne_zero_subset_range`: over an algebraically
-  closed field, the image of a polynomial map with algebraically independent components contains
-  the complement of the zero locus of a nonzero polynomial.
+* {forward}`TauCeti.algebraicIndependent_of_mulVec_surjective_jacobiMatrixAt`: a polynomial family
+  whose Jacobian matrix is surjective at some point is algebraically independent.
+* {forward}`TauCeti.eq_zero_of_forall_eval_eq_zero_of_mulVec_surjective_jacobiMatrixAt`: over an
+  infinite domain, a polynomial vanishing on the image of such a polynomial map is zero.
+* {forward}`AlgebraicIndependent.exists_ne_zero_setOf_eval_ne_zero_subset_range`: over an
+  algebraically closed field, the image of a polynomial map with algebraically independent
+  components contains the complement of the zero locus of a nonzero polynomial.
 
 ## References
 
-* The Stacks Project, Tag 00FV, *Hilbert Nullstellensatz*.
+* The Stacks Project, Tag 00FV, _Hilbert Nullstellensatz_.
 -/
 
 public section
@@ -64,9 +68,9 @@ open MvPolynomial Matrix
 
 variable {R σ ι : Type*} [CommRing R]
 
-/-- **A polynomial family whose Jacobian matrix is surjective at a point is algebraically
-independent.** If the Jacobian matrix of `p : ι → R[X_j : j ∈ σ]` is surjective at one point `v`,
-then a polynomial `q` in the variables `ι` with `q(p) = 0` is zero. -/
+/-- *A polynomial family whose Jacobian matrix is surjective at a point is algebraically
+independent.* If the Jacobian matrix of $`p : \iota \to R[X_j : j \in \sigma]` is surjective at one
+point {lean}`v`, then a polynomial $`q` in the variables {lean}`ι` with $`q(p) = 0` is zero. -/
 theorem algebraicIndependent_of_mulVec_surjective_jacobiMatrixAt [Fintype σ] [Finite ι]
     {p : ι → MvPolynomial σ R} {v : σ → R} (hJ : (jacobiMatrixAt p v).mulVec.Surjective) :
     AlgebraicIndependent R p := by
@@ -102,9 +106,9 @@ theorem algebraicIndependent_of_mulVec_surjective_jacobiMatrixAt [Fintype σ] [F
   rw [AlgHom.comp_apply, hzero, map_zero, AlgHom.id_apply] at h
   exact hqk h.symm
 
-/-- **A polynomial vanishing on the image of a polynomial map with surjective differential at a
-point is zero.** Over an infinite domain, if `q(p(x)) = 0` at every point `x` and the Jacobian
-matrix of `p` is surjective at one point `v`, then `q = 0`. -/
+/-- *A polynomial vanishing on the image of a polynomial map with surjective differential at a
+point is zero.* Over an infinite domain, if $`q(p(x)) = 0` at every point $`x` and the Jacobian
+matrix of {lean}`p` is surjective at one point {lean}`v`, then $`q = 0`. -/
 theorem eq_zero_of_forall_eval_eq_zero_of_mulVec_surjective_jacobiMatrixAt [IsDomain R]
     [Infinite R] [Fintype σ] [Finite ι] {p : ι → MvPolynomial σ R} {v : σ → R}
     (hJ : (jacobiMatrixAt p v).mulVec.Surjective) {q : MvPolynomial ι R}
@@ -122,10 +126,10 @@ open MvPolynomial
 
 variable {K σ ι : Type*} [Field K] [IsAlgClosed K]
 
-/-- **The image of a dominant polynomial map contains a nonempty principal open set.** Over an
-algebraically closed field `K`, if the components of `p : ι → K[X_j : j ∈ σ]` are algebraically
-independent, then there is a nonzero polynomial `g` in the variables `ι` such that every point
-`y` with `g(y) ≠ 0` is a value `p(x)` of the polynomial map `p`. -/
+/-- *The image of a dominant polynomial map contains a nonempty principal open set.* Over an
+algebraically closed field {lean}`K`, if the components of $`p : \iota \to K[X_j : j \in \sigma]`
+are algebraically independent, then there is a nonzero polynomial $`g` in the variables {lean}`ι`
+such that every point $`y` with $`g(y) \ne 0` is a value $`p(x)` of the polynomial map {lean}`p`. -/
 theorem exists_ne_zero_setOf_eval_ne_zero_subset_range [Finite σ] [Finite ι]
     {p : ι → MvPolynomial σ K} (hp : AlgebraicIndependent K p) :
     ∃ g : MvPolynomial ι K, g ≠ 0 ∧

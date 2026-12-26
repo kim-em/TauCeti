@@ -10,52 +10,58 @@ public import TauCeti.RingTheory.MvPolynomial.Quasisymmetric.Stable.Fundamental
 public import TauCeti.RingTheory.MvPolynomial.Symmetric.Stable.PrincipalSpecialization
 import TauCeti.Combinatorics.Enumerative.PPartition.GeneratingFunction
 import TauCeti.RingTheory.MvPolynomial.PrincipalSpecialization
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # The stable principal specialization of quasisymmetric functions
 
-The principal specializations `x_i = q^i` of the members `f_d` in the alphabets `Fin d` of a
-quasisymmetric function `f` agree in the degrees below `d`, so they have a limit
-`ps_q(f) = f(1, q, q², …)` in `R⟦q⟧`. This is an algebra homomorphism
-`ps_q : QSym_R → R⟦q⟧`, over every commutative semiring `R`, and along the inclusion
-`ι : Λ_R → QSym_R` it restricts to the stable principal specialization of the symmetric
-functions.
+The principal specializations $`x_i = q^i` of the members $`f_d` in the alphabets
+{forward_lean}`Fin d` of a quasisymmetric function $`f` agree in the degrees below $`d`, so they
+have a limit $`ps_q(f) = f(1, q, q^2, \ldots)` in $`R[\![q]\!]`. This is an algebra homomorphism
+$`ps_q : \operatorname{QSym}_R \to R[\![q]\!]`, over every commutative semiring $`R`, and along the
+inclusion $`\iota : \Lambda_R \to \operatorname{QSym}_R` it restricts to the stable principal
+specialization of the symmetric functions.
 
 The value on a fundamental quasisymmetric function is the generating function of weakly increasing
-sequences. For a set `D` of zero-indexed descent positions, `F_D` is the sum of the monomials
-`x_(f 0) ⋯ x_(f (n-1))` over the weakly increasing `f` that increase strictly after each position
-in `D`, so `ps_q(F_D)` counts the sequences `f : Fin n → ℕ` of this kind by their size
-`∑_i f i`, and Stanley's count of these sequences gives
+sequences. For a set $`D` of zero-indexed descent positions, $`F_D` is the sum of the monomials
+$`x_{f 0} \cdots x_{f (n-1)}` over the weakly increasing $`f` that increase strictly after each
+position in $`D`, so $`ps_q(F_D)` counts the sequences $`f : \operatorname{Fin}(n) \to \mathbb{N}`
+of this kind by their size $`\sum_i f i`, and Stanley's count of these sequences gives
 
-`ps_q(F_D) · ∏_(k=1)^n (1 - q^k) = q^(comaj(D))`,
+$`ps_q(F_D) \cdot \prod_{k=1}^n (1 - q^k) = q^{\operatorname{comaj}(D)}`,
 
-where `comaj(D) = ∑_(i ∈ D) (n - 1 - i)` is the comajor index (`TauCeti.comaj`). For the
-composition `α` with descent set `D`, this is `q` to the sum of the `n - s` over the partial sums
-`s` of `α` strictly between `0` and `n`. Applied to Gessel's expansion of a Schur function in the
-`F_α`, it turns the sum of the `q^(comaj(T))` over the standard tableaux `T` into the stable
-principal specialization of the Schur function.
+where $`\operatorname{comaj}(D) = \sum_{i \in D} (n - 1 - i)` is the comajor index
+({name}`TauCeti.comaj`). For the composition $`\alpha` with descent set $`D`, this is $`q` to the
+sum of the $`n - s` over the partial sums $`s` of $`\alpha` strictly between $`0` and $`n`. Applied
+to Gessel's expansion of a Schur function in the $`F_{\alpha}`, it turns the sum of the
+$`q^{\operatorname{comaj}(T)}` over the standard tableaux $`T` into the stable principal
+specialization of the Schur function.
 
 ## Main definitions
 
-The declarations are in the namespace `TauCeti.QuasisymmetricFunction`.
+The declarations are in the namespace {name}`TauCeti.QuasisymmetricFunction`.
 
-* `stablePrincipalSpecialization R`: the algebra homomorphism `ps_q` from the quasisymmetric
-  functions over `R` to `R⟦q⟧`.
+* {forward (full := TauCeti.QuasisymmetricFunction.stablePrincipalSpecialization)}`stablePrincipalSpecialization`
+  applied to $`R`: the algebra homomorphism $`ps_q` from the quasisymmetric functions over $`R` to
+  $`R[\![q]\!]`.
 
 ## Main results
 
-* `coeff_stablePrincipalSpecialization`: for `k < d`, the coefficient of `q^k` in `ps_q(f)` is the
-  coefficient of `q^k` in `f(1, q, …, q^(d-1))`.
-* `stablePrincipalSpecialization_comp_toQuasisymmetricFunction`: `ps_q ∘ ι` is the stable
-  principal specialization of the symmetric functions.
-* `stablePrincipalSpecialization_of_stableFundamentalQuasisymmetric_mul_prod`:
-  `ps_q(F_D) · ∏_(k=1)^n (1 - q^k) = q^(comaj(D))`, over a commutative ring.
+* {forward (full := TauCeti.QuasisymmetricFunction.coeff_stablePrincipalSpecialization)}`coeff_stablePrincipalSpecialization`:
+  for $`k < d`, the coefficient of $`q^k` in $`ps_q(f)` is the coefficient of $`q^k` in
+  $`f(1, q, \ldots, q^{d-1})`.
+* {forward (full := TauCeti.QuasisymmetricFunction.stablePrincipalSpecialization_comp_toQuasisymmetricFunction)}`stablePrincipalSpecialization_comp_toQuasisymmetricFunction`:
+  $`ps_q \circ \iota` is the stable principal specialization of the symmetric functions.
+* {forward (full := TauCeti.QuasisymmetricFunction.stablePrincipalSpecialization_of_stableFundamentalQuasisymmetric_mul_prod)}`stablePrincipalSpecialization_of_stableFundamentalQuasisymmetric_mul_prod`:
+  $`ps_q(F_D) \cdot \prod_{k=1}^n (1 - q^k) = q^{\operatorname{comaj}(D)}`, over a commutative ring.
 
 ## References
 
-* I. M. Gessel, *Multipartite P-partitions and inner products of skew Schur functions*,
+* I. M. Gessel, _Multipartite P-partitions and inner products of skew Schur functions_,
   Contemporary Mathematics 34 (1984).
-* R. P. Stanley, *Enumerative Combinatorics*, Volume 2, §7.19: the principal specialization of
+* R. P. Stanley, _Enumerative Combinatorics_, Volume 2, §7.19: the principal specialization of
   the fundamental quasisymmetric functions.
 -/
 
@@ -72,23 +78,24 @@ section CommSemiring
 variable {R : Type*} [CommSemiring R]
 
 variable (R) in
-/-- **The stable principal specialization** `ps_q(f) = f(1, q, q², …)` of quasisymmetric
-functions: the coefficient of `q^k` is the coefficient of `q^k` in `f(1, q, …, q^(d-1))` for any
-`d > k` (`TauCeti.QuasisymmetricFunction.coeff_stablePrincipalSpecialization`). -/
+/-- *The stable principal specialization* $`ps_q(f) = f(1, q, q^2, \ldots)` of quasisymmetric
+functions: the coefficient of $`q^k` is the coefficient of $`q^k` in $`f(1, q, \ldots, q^{d-1})` for
+any $`d > k` ({forward}`TauCeti.QuasisymmetricFunction.coeff_stablePrincipalSpecialization`). -/
 noncomputable def stablePrincipalSpecialization : QuasisymmetricFunction R →ₐ[R] PowerSeries R :=
   limitPrincipalSpecialization (specialization R) aeval_snoc_zero_specialization
 
-/-- **The stable principal specialization is the limit of the principal specializations**: for
-`k < d`, the coefficient of `q^k` in `ps_q(f)` is the coefficient of `q^k` in the value
-`f(1, q, …, q^(d-1))` of the specialization of `f` to `d` variables. -/
+/-- *The stable principal specialization is the limit of the principal specializations*: for
+$`k < d`, the coefficient of $`q^k` in $`ps_q(f)` is the coefficient of $`q^k` in the value
+$`f(1, q, \ldots, q^{d-1})` of the specialization of {lean}`f` to {lean}`d` variables. -/
 theorem coeff_stablePrincipalSpecialization (f : QuasisymmetricFunction R) {k d : ℕ} (hk : k < d) :
     PowerSeries.coeff k (stablePrincipalSpecialization R f) =
       (aeval (fun i : Fin d => (Polynomial.X : Polynomial R) ^ (i : ℕ))
         (specialization R d f)).coeff k :=
   coeff_limitPrincipalSpecialization _ f hk
 
-/-- **`ps_q` restricts to the stable principal specialization of the symmetric functions**: for a
-symmetric function `x`, `ps_q(ι(x))` is the stable principal specialization of `x`. -/
+/-- *$`ps_q` restricts to the stable principal specialization of the symmetric functions*: for a
+symmetric function {lean}`x`, $`ps_q(\iota(x))` is the stable principal specialization of {lean}`x`.
+-/
 @[simp]
 theorem stablePrincipalSpecialization_toQuasisymmetricFunction (x : SymmetricFunction R) :
     stablePrincipalSpecialization R (SymmetricFunction.toQuasisymmetricFunction R x) =
@@ -98,7 +105,7 @@ theorem stablePrincipalSpecialization_toQuasisymmetricFunction (x : SymmetricFun
     SymmetricFunction.specialization_toQuasisymmetricFunction,
     SymmetricFunction.coeff_stablePrincipalSpecialization _ k.lt_succ_self]
 
-/-- **`ps_q ∘ ι` is the stable principal specialization of the symmetric functions**. -/
+/-- *$`ps_q \circ \iota` is the stable principal specialization of the symmetric functions*. -/
 theorem stablePrincipalSpecialization_comp_toQuasisymmetricFunction :
     (stablePrincipalSpecialization R).comp (SymmetricFunction.toQuasisymmetricFunction R) =
       SymmetricFunction.stablePrincipalSpecialization R :=
@@ -111,9 +118,10 @@ section CommRing
 variable {R : Type*} [CommRing R]
 
 open Finset in
-/-- **The stable principal specialization of `F_α`**: for a set `D` of zero-indexed descent
-positions and the composition `α = Composition.ofDescentSet n D` of `n` cut after them,
-`ps_q(F_α) · ∏_(k=1)^n (1 - q^k) = q^(comaj(D))`, where `comaj(D) = ∑_(i ∈ D) (n - 1 - i)`. -/
+/-- *The stable principal specialization of $`F_{\alpha}`*: for a set {lean}`D` of zero-indexed
+descent positions and the composition $`\alpha` = {lean}`Composition.ofDescentSet n D` of {lean}`n`
+cut after them, $`ps_q(F_{\alpha}) \cdot \prod_{k=1}^n (1 - q^k) = q^{\operatorname{comaj}(D)}`,
+where $`\operatorname{comaj}(D) = \sum_{i \in D} (n - 1 - i)`. -/
 theorem stablePrincipalSpecialization_of_stableFundamentalQuasisymmetric_mul_prod (n : ℕ)
     (D : Finset ℕ) :
     stablePrincipalSpecialization R

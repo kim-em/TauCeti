@@ -6,44 +6,49 @@ Authors: The Tau Ceti contributors
 module
 
 public import TauCeti.RingTheory.MvPolynomial.Symmetric.Schur.Bialternant
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Prepending full columns to a shape
 
-Lengthening every one of the first `N` rows of a Young diagram by the same amount `c` —
-equivalently, prepending `c` columns of full height `N` — multiplies its Schur polynomial in `N`
-variables by `(x₀ ⋯ x_{N-1})^c`:
+Lengthening every one of the first $`N` rows of a Young diagram by the same amount $`c` —
+equivalently, prepending $`c` columns of full height $`N` — multiplies its Schur polynomial in $`N`
+variables by $`(x_0 \cdots x_{N-1})^c`:
 
-`s_ν(x) = (∏ᵢ xᵢ)^c · s_μ(x)` whenever `ν_j = μ_j + c` for every `j < N`.
+$`s_{\nu}(x) = (\prod_i x_i)^c \cdot s_{\mu}(x)` whenever $`\nu_j = \mu_j + c` for every $`j < N`.
 
 The reason is visible on the tableau side — the prepended columns of a semistandard tableau in the
-alphabet `{0, …, N - 1}` are forced to be `0, 1, …, N - 1` from top to bottom, contributing the
-monomial `(x₀ ⋯ x_{N-1})^c` and leaving a tableau of the shorter shape — but the proof here is the
-one-line bialternant computation: adding `c` to every row length adds `c` to every beta-number
-(`YoungDiagram.betaNumber`), and raising every exponent of an alternant by `c` multiplies it by
-`(∏ᵢ xᵢ)^c` (`TauCeti.alternant_add_const`).  Cancelling the Vandermonde alternant, which is
-nonzero because the staircase exponents are distinct, gives the identity.
+alphabet $`\{0, \ldots, N - 1\}` are forced to be $`0, 1, \ldots, N - 1` from top to bottom,
+contributing the monomial $`(x_0 \cdots x_{N-1})^c` and leaving a tableau of the shorter shape — but
+the proof here is the one-line bialternant computation: adding $`c` to every row length adds $`c` to
+every beta-number ({name}`YoungDiagram.betaNumber`), and raising every exponent of an alternant by
+$`c` multiplies it by $`(\prod_i x_i)^c` ({name}`TauCeti.alternant_add_const`). Cancelling the
+Vandermonde alternant, which is nonzero because the staircase exponents are distinct, gives the
+identity.
 
-Both row bounds are needed, the hypothesis on the row lengths saying nothing about the rows past
-the first `N` of either shape.  A shape taller than `N` has vanishing Schur polynomial in `N`
-variables (`TauCeti.diagramSchurPoly_eq_zero_of_lt_colLen`), so dropping either bound lets one side
-of the identity vanish while the other does not: without the bound on `ν` the left-hand side can
-vanish and the right-hand side not, and without the bound on `μ` the right-hand side can vanish and
-the left-hand side not.
+Both row bounds are needed, the hypothesis on the row lengths saying nothing about the rows past the
+first $`N` of either shape. A shape taller than $`N` has vanishing Schur polynomial in $`N`
+variables ({name}`TauCeti.diagramSchurPoly_eq_zero_of_lt_colLen`), so dropping either bound lets one
+side of the identity vanish while the other does not: without the bound on $`\nu` the left-hand side
+can vanish and the right-hand side not, and without the bound on $`\mu` the right-hand side can
+vanish and the left-hand side not.
 
-This is the polynomial shadow of the determinant twist of a `GL N`-representation: a full column
-block contributes a factor of the determinant character, and
-`TauCeti.char_rationalWeylRep_weightOfShape_diagonal` reads the identity below that way.
+This is the polynomial shadow of the determinant twist of a $`\operatorname{GL} N`-representation: a
+full column block contributes a factor of the determinant character, and
+{name (scope := "TauCeti.RepresentationTheory.ClassicalGroups.WeylModule.Laurent")}`TauCeti.char_rationalWeylRep_weightOfShape_diagonal`
+reads the identity below that way.
 
 ## Main results
 
-* `TauCeti.diagramSchurPoly_eq_prod_X_pow_mul_of_rowLen_eq_add`: **prepending `c` full columns
-  multiplies the Schur polynomial by `(∏ᵢ xᵢ)^c`**.
+* {forward}`TauCeti.diagramSchurPoly_eq_prod_X_pow_mul_of_rowLen_eq_add`: *prepending $`c` full
+  columns multiplies the Schur polynomial by $`(\prod_i x_i)^c`*.
 
 ## References
 
-* [I. G. Macdonald, *Symmetric Functions and Hall Polynomials*][macdonald1995], Chapter I, Section
-  3, Example 1, where the same shift of the bialternant numerator is read off.
+* {cite "macdonald1995"}[I. G. Macdonald, _Symmetric Functions and Hall Polynomials_], Chapter I,
+  Section 3, Example 1, where the same shift of the bialternant numerator is read off.
 -/
 
 public section
@@ -54,15 +59,16 @@ namespace TauCeti
 
 variable {N c : ℕ} {μ ν : YoungDiagram}
 
-/-- Adding `c` to the first `N` row lengths adds `c` to the first `N` beta-numbers. -/
+/-- Adding {lean}`c` to the first {lean}`N` row lengths adds {lean}`c` to the first {lean}`N`
+beta-numbers. -/
 private theorem betaNumber_eq_add (h : ∀ j < N, ν.rowLen j = μ.rowLen j + c) :
     (fun j : Fin N => ν.betaNumber N j) = fun j : Fin N => μ.betaNumber N j + c := by
   funext j
   rw [YoungDiagram.betaNumber_def, YoungDiagram.betaNumber_def, h j j.isLt]
   omega
 
-/-- The integer case of `TauCeti.diagramSchurPoly_eq_prod_X_pow_mul_of_rowLen_eq_add`, where the
-Vandermonde alternant may be cancelled. -/
+/-- The integer case of {forward}`TauCeti.diagramSchurPoly_eq_prod_X_pow_mul_of_rowLen_eq_add`,
+where the Vandermonde alternant may be cancelled. -/
 private theorem diagramSchurPoly_int_eq_prod_X_pow_mul (hμ : μ.colLen 0 ≤ N) (hν : ν.colLen 0 ≤ N)
     (h : ∀ j < N, ν.rowLen j = μ.rowLen j + c) :
     diagramSchurPoly N ℤ ν
@@ -72,9 +78,11 @@ private theorem diagramSchurPoly_int_eq_prod_X_pow_mul (hμ : μ.colLen 0 ≤ N)
   rw [diagramSchurPoly_mul_alternant N ν hν, betaNumber_eq_add h, alternant_add_const,
     mul_assoc, diagramSchurPoly_mul_alternant N μ hμ]
 
-/-- **Prepending `c` columns of full height `N` multiplies a Schur polynomial by `(∏ᵢ xᵢ)^c`.**  If
-`ν` and `μ` both have at most `N` rows and `ν_j = μ_j + c` for every `j < N`, then
-`s_ν = (x₀ ⋯ x_{N-1})^c · s_μ` in `N` variables. -/
+/-- *Prepending {lean}`c` columns of full height {lean}`N` multiplies a Schur polynomial by
+$`(\prod_i x_i)^c`.* If {lean}`ν` and {lean}`μ` both have at most {lean}`N` rows and
+$`\nu_j = \mu_j + c` for every $`j < N`, then $`s_{\nu} = (x_0 \cdots x_{N-1})^c \cdot s_{\mu}` in
+{lean}`N` variables.
+-/
 theorem diagramSchurPoly_eq_prod_X_pow_mul_of_rowLen_eq_add (R : Type*) [CommSemiring R]
     (hμ : μ.colLen 0 ≤ N) (hν : ν.colLen 0 ≤ N) (h : ∀ j < N, ν.rowLen j = μ.rowLen j + c) :
     diagramSchurPoly N R ν

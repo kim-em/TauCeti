@@ -8,17 +8,20 @@ module
 public import TauCeti.RingTheory.MvPolynomial.ZeroLocus
 public import Mathlib.Algebra.Polynomial.Roots
 public import Mathlib.RingTheory.Noetherian.Basic
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Algebraic sets in a coordinate system
 
-An algebraic set is the common zero set of polynomials in the given
-coordinates. The coordinate map need not be injective. The ideal
-`coordVanishingIdeal` consists of the polynomials that vanish on the set.
-Algebraic sets are closed under intersections and polynomial preimages.
-The predicate `HasAlgebraicTranslates c` says that each two-sided translation
-pulls back algebraic sets to algebraic sets in the coordinates `c`. This property
-allows the minimal algebraic support argument to translate a minimal set.
+An algebraic set is the common zero set of polynomials in the given coordinates. The coordinate map
+need not be injective. The ideal
+{forward (full := TauCeti.coordVanishingIdeal)}`coordVanishingIdeal` consists of the polynomials
+that vanish on the set. Algebraic sets are closed under intersections and polynomial preimages. The
+predicate {forward (full := TauCeti.HasAlgebraicTranslates)}`HasAlgebraicTranslates` applied to $`c`
+says that each two-sided translation pulls back algebraic sets to algebraic sets in the coordinates
+$`c`. This property allows the minimal algebraic support argument to translate a minimal set.
 
 Over a domain, a polynomial path that meets an algebraic set at infinitely
 many times lies in that set.
@@ -38,7 +41,7 @@ namespace TauCeti
 
 variable {G ι R : Type*} [CommSemiring R]
 
-/-- A set cut out by polynomial equations in the coordinates `c`. -/
+/-- A set cut out by polynomial equations in the coordinates {lean}`c`. -/
 def IsAlgebraicSet (c : G → ι → R) (S : Set G) : Prop :=
   ∀ x : G, (∀ p : MvPolynomial ι R, (∀ y ∈ S, eval (c y) p = 0) → eval (c x) p = 0) → x ∈ S
 
@@ -50,7 +53,7 @@ theorem isAlgebraicSet_iff :
       ∀ x : G, (∀ p : MvPolynomial ι R, (∀ y ∈ S, eval (c y) p = 0) → eval (c x) p = 0) →
         x ∈ S := Iff.rfl
 
-/-- The ideal of all polynomials that vanish on the coordinate image of `S`. -/
+/-- The ideal of all polynomials that vanish on the coordinate image of {lean}`S`. -/
 noncomputable def coordVanishingIdeal (c : G → ι → R) (S : Set G) : Ideal (MvPolynomial ι R) :=
   ⨅ x ∈ S, RingHom.ker (eval (c x))
 

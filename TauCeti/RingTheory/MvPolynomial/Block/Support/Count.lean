@@ -11,6 +11,9 @@ public import TauCeti.RingTheory.MvPolynomial.MultiHomogeneous.Basic
 import TauCeti.Algebra.Order.Antidiag.Moments
 import TauCeti.Combinatorics.Enumerative.AntidiagLargeDeviation
 import TauCeti.Probability.Distributions.Uniform.Finite.Hoeffding
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Weighted support counts for multihomogeneous polynomials
@@ -19,20 +22,21 @@ A uniformly chosen monomial of fixed multidegree has independent exponent vector
 blocks. In each block, weighting the normalized exponents gives a random convex combination
 of the weights with mean equal to their arithmetic mean. Hoeffding's inequality then bounds
 the number of high-weight monomials, uniformly in the positive block degrees.
-The mean calculation uses `Finset.card_mul_sum_finsuppAntidiag_apply` via
-`TauCeti.mean_normalized_sum_finsuppAntidiag`, and the concentration step uses
-`TauCeti.Probability.ncard_setOf_sum_sub_mean_ge_le_card_mul_exp`.
+The mean calculation uses {name}`Finset.card_mul_sum_finsuppAntidiag_apply` via
+{name}`TauCeti.mean_normalized_sum_finsuppAntidiag`, and the concentration step uses
+{name}`TauCeti.Probability.ncard_setOf_sum_sub_mean_ge_le_card_mul_exp`.
 
 In Evertse and Ferretti's auxiliary-polynomial construction, each high-weight monomial in a
-specified coordinate system imposes one linear condition on the polynomial's coefficients.
-The simultaneous count bounds the number of equations over all the coordinate systems.
-We also transfer the budgeted antidiagonal lower-tail bound
-`Finset.exists_bound_mul_card_filter_piFinset_finsuppAntidiag_sum_apply_div_le_lt` to
-`MvPolynomial.multiMons` in `TauCeti.exists_bound_mul_card_filter_multiMons_sum_div_le_lt`.
+specified coordinate system imposes one linear condition on the polynomial's coefficients. The
+simultaneous count bounds the number of equations over all the coordinate systems. We also transfer
+the budgeted antidiagonal lower-tail bound
+{name}`Finset.exists_bound_mul_card_filter_piFinset_finsuppAntidiag_sum_apply_div_le_lt` to
+{name}`MvPolynomial.multiMons` in
+{forward}`TauCeti.exists_bound_mul_card_filter_multiMons_sum_div_le_lt`.
 
 ## References
 
-* J.-H. Evertse and R. G. Ferretti, *A further improvement of the quantitative Subspace theorem*,
+* J.-H. Evertse and R. G. Ferretti, _A further improvement of the quantitative Subspace theorem_,
   Ann. of Math. 177 (2013), §13, Lemma 13.3 and the equation count in Lemma 13.5.
 -/
 
@@ -47,8 +51,9 @@ namespace TauCeti
 variable {κ ι : Type*} [Fintype κ] [Fintype ι]
 
 /-- The monomials whose total normalized weight exceeds the sum of the block means by more than
-`Fintype.card κ * γ * ε` form a fraction at most `exp (-card κ * ε² / 2)` of the multidegree
-monomials. The weights in each block may vary independently, with absolute values at most `γ`. -/
+{lean}`Fintype.card κ * γ * ε` form a fraction at most
+$`\exp(-\operatorname{card} \kappa \cdot \varepsilon^2 / 2)` of the multidegree monomials. The
+weights in each block may vary independently, with absolute values at most {lean}`γ`. -/
 theorem card_filter_multiMons_weight_gt_le [DecidableEq κ] [DecidableEq ι] [Nonempty ι]
     {r : κ → ℕ} (hr : ∀ h, 0 < r h) {w : κ → ι → ℝ} {γ ε : ℝ}
     (hγ : 0 ≤ γ) (hw : ∀ h i, |w h i| ≤ γ) (hε : 0 ≤ ε) :
@@ -140,10 +145,11 @@ theorem two_mul_sum_card_filter_multiMons_weight_gt_le [DecidableEq κ] [Decidab
         _ ≤ _ := mul_le_of_le_one_right (Nat.cast_nonneg _)
           (div_le_one_of_le₀ hbudget (exp_pos _).le)
 
-/-- Budgeted lower-tail count for multidegree monomials: if `c ≥ 0`, `η ≥ 0`, and
-`4 * Real.log c < Fintype.card ι * (Fintype.card ι + 1) * η ^ 2 * Fintype.card κ`, then for all
-sufficiently large block degrees `d` and every coordinate `i : ι`, `c` copies of the lower-tail
-monomials in `multiMons ι d` number strictly less than `#(multiMons ι d)`. -/
+/-- Budgeted lower-tail count for multidegree monomials: if $`c \ge 0`, $`\eta \ge 0`, and
+{lean}`4 * Real.log c < Fintype.card ι * (Fintype.card ι + 1) * η ^ 2 * Fintype.card κ`, then for
+all sufficiently large block degrees $`d` and every coordinate $`i : \iota`, {lean}`c` copies of the
+lower-tail monomials in $`\operatorname{multiMons}(\iota, d)` number strictly less than
+$`\#\operatorname{multiMons}(\iota, d)`. -/
 theorem exists_bound_mul_card_filter_multiMons_sum_div_le_lt [DecidableEq κ] [DecidableEq ι]
     {c η : ℝ} (hc : 0 ≤ c) (hη : 0 ≤ η)
     (hm : 4 * Real.log c < Fintype.card ι * (Fintype.card ι + 1) * η ^ 2 * Fintype.card κ) :

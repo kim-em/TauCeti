@@ -14,84 +14,101 @@ import Mathlib.LinearAlgebra.TensorProduct.Basis
 import TauCeti.Data.Fin.Tuple.Basic
 import TauCeti.Order.Sum.Fin
 import TauCeti.RingTheory.MvPolynomial.Basic
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # The bialgebra of quasisymmetric functions
 
-The ring `QSym_R` of quasisymmetric functions over a commutative semiring `R` is a bialgebra. Its
-comultiplication cuts compositions: for `α = (a_0, …, a_(k-1))`,
+The ring $`\operatorname{QSym}_R` of quasisymmetric functions over a commutative semiring $`R` is a
+bialgebra. Its comultiplication cuts compositions: for $`\alpha = (a_0, \ldots, a_{k-1})`,
 
-`Δ M_α = ∑_(i = 0)^k M_((a_0, …, a_(i-1))) ⊗ M_((a_i, …, a_(k-1)))`,
+$`\Delta M_{\alpha} = \sum_{i = 0}^k M_{(a_0, \ldots, a_{i-1})} \otimes M_{(a_i, \ldots, a_{k-1})}`,
 
 and its counit takes the constant term. Equivalently, the comultiplication splits an alphabet into
-an initial and a final segment: specializing the two tensor factors of `Δ(x)` to the alphabets
-`Fin d` and `Fin e` gives `x` in the `d + e` variables of the first alphabet followed by the second
-(`TauCeti.QuasisymmetricFunction.splitSpecialization_comul`). These split specializations jointly
-determine an element of `QSym_R ⊗ QSym_R`, because their coefficients are its coordinates in the
-basis `M_α ⊗ M_β`. Since splitting an alphabet is a ring homomorphism, so is `Δ`; coassociativity
-and the counit laws are read off from the cuts of a composition.
+an initial and a final segment: specializing the two tensor factors of $`\Delta(x)` to the alphabets
+{forward_lean}`Fin d` and {forward_lean}`Fin e` gives $`x` in the $`d + e` variables of the first
+alphabet followed by the second
+({forward}`TauCeti.QuasisymmetricFunction.splitSpecialization_comul`). These split specializations
+jointly determine an element of $`\operatorname{QSym}_R \otimes \operatorname{QSym}_R`, because
+their coefficients are its coordinates in the basis $`M_{\alpha} \otimes M_{\beta}`. Since splitting
+an alphabet is a ring homomorphism, so is $`\Delta`; coassociativity and the counit laws are read
+off from the cuts of a composition.
 
-On the fundamental quasisymmetric functions, `Δ F_α = ∑ F_β ⊗ F_γ` over the pairs `(β, γ)` whose
-concatenation `β · γ` or near-concatenation `β ⊙ γ` is `α`. There is one such pair for each
-`j = 0, …, n`, obtained by cutting `α` at `j`.
+On the fundamental quasisymmetric functions,
+$`\Delta F_{\alpha} = \sum F_{\beta} \otimes F_{\gamma}` over the pairs $`(\beta, \gamma)` whose
+concatenation $`\beta \cdot \gamma` or near-concatenation $`\beta \odot \gamma` is $`\alpha`. There
+is one such pair for each $`j = 0, \ldots, n`, obtained by cutting $`\alpha` at $`j`.
 
-The comultiplication preserves degree, and every quasisymmetric function of degree `0` is a scalar:
-`QSym_R` is a connected graded bialgebra for its grading by the summands
-`DirectSum.summand R (fun n => TauCeti.stableQuasisymmetricSubmodule R n)`.
+The comultiplication preserves degree, and every quasisymmetric function of degree $`0` is a scalar:
+$`\operatorname{QSym}_R` is a connected graded bialgebra for its grading by the summands
+{name}`DirectSum.summand` of $`R` and the family sending $`n` to
+{name}`TauCeti.stableQuasisymmetricSubmodule` of $`R` and $`n`.
 
-Because `Δ` splits the alphabet, the convolution product of the evaluations at two families `a` and
-`b` is the evaluation at the concatenated family `(a, b)`, and the specialization to `d + e`
-variables is the convolution product of the specializations to the first `d` and to the last `e`
-variables.
+Because $`\Delta` splits the alphabet, the convolution product of the evaluations at two families
+$`a` and $`b` is the evaluation at the concatenated family $`(a, b)`, and the specialization to
+$`d + e` variables is the convolution product of the specializations to the first $`d` and to the
+last $`e` variables.
 
-For symmetric functions the order of the two segments is irrelevant and `Δ` is the comultiplication
-of `Λ_R`: over a commutative ring the inclusion `ι : Λ_R → QSym_R` is a morphism of bialgebras.
+For symmetric functions the order of the two segments is irrelevant and $`\Delta` is the
+comultiplication of $`\Lambda_R`: over a commutative ring the inclusion
+$`\iota : \Lambda_R \to \operatorname{QSym}_R` is a morphism of bialgebras.
 
 ## Main definitions
 
-* `TauCeti.QuasisymmetricFunction.instBialgebra`: the bialgebra structure on `QSym_R`.
-* `TauCeti.QuasisymmetricFunction.splitSpecialization R d e`: the specialization of
-  `QSym_R ⊗ QSym_R` to the two alphabets `Fin d` and `Fin e`.
-* `TauCeti.SymmetricFunction.toQuasisymmetricFunctionBialgHom R`: the inclusion `ι` as a morphism of
-  bialgebras.
+* {forward}`TauCeti.QuasisymmetricFunction.instBialgebra`: the bialgebra structure on
+  $`\operatorname{QSym}_R`.
+* {forward}`TauCeti.QuasisymmetricFunction.splitSpecialization` applied to $`R`, $`d` and $`e`: the
+  specialization of $`\operatorname{QSym}_R \otimes \operatorname{QSym}_R` to the two alphabets
+  {forward_lean}`Fin d` and {forward_lean}`Fin e`.
+* {forward}`TauCeti.SymmetricFunction.toQuasisymmetricFunctionBialgHom` applied to $`R`: the
+  inclusion $`\iota` as a morphism of bialgebras.
 
 ## Main results
 
-* `TauCeti.QuasisymmetricFunction.comul_of_stableMonomialQuasisymmetric`: the coproduct of `M_α`.
-* `TauCeti.QuasisymmetricFunction.comul_of_stableFundamentalQuasisymmetric`: the coproduct of `F_α`.
-* `TauCeti.QuasisymmetricFunction.C_counit`, `TauCeti.QuasisymmetricFunction.counit_of_ne_zero`: the
-  counit is the specialization to the empty alphabet, and vanishes in positive degree.
-* `TauCeti.QuasisymmetricFunction.splitSpecialization_comul`: the comultiplication splits the
-  alphabet.
-* `TauCeti.QuasisymmetricFunction.coeff_splitSpecialization`,
-  `TauCeti.QuasisymmetricFunction.ext_splitSpecialization`: the coefficients of the split
-  specializations, which determine an element of `QSym_R ⊗ QSym_R`.
-* `TauCeti.QuasisymmetricFunction.toConv_eval_elim0`,
-  `TauCeti.QuasisymmetricFunction.toConv_eval_mul_toConv_eval`,
-  `TauCeti.QuasisymmetricFunction.toConv_specialization_add`: evaluations and specializations under
-  the convolution product.
-* `TauCeti.QuasisymmetricFunction.isHomogeneous_comul`,
-  `TauCeti.QuasisymmetricFunction.algebraMap_summand_zero_surjective`: `QSym_R` is a connected
-  graded bialgebra.
-* `TauCeti.SymmetricFunction.comul_toQuasisymmetricFunction`,
-  `TauCeti.SymmetricFunction.counit_toQuasisymmetricFunction`: `ι` commutes with the
+* {forward}`TauCeti.QuasisymmetricFunction.comul_of_stableMonomialQuasisymmetric`: the coproduct of
+  $`M_{\alpha}`.
+* {forward}`TauCeti.QuasisymmetricFunction.comul_of_stableFundamentalQuasisymmetric`: the coproduct
+  of $`F_{\alpha}`.
+* {forward}`TauCeti.QuasisymmetricFunction.C_counit`,
+  {forward}`TauCeti.QuasisymmetricFunction.counit_of_ne_zero`: the counit is the specialization to
+  the empty alphabet, and vanishes in positive degree.
+* {forward}`TauCeti.QuasisymmetricFunction.splitSpecialization_comul`: the comultiplication splits
+  the alphabet.
+* {forward}`TauCeti.QuasisymmetricFunction.coeff_splitSpecialization`,
+  {forward}`TauCeti.QuasisymmetricFunction.ext_splitSpecialization`: the coefficients of the split
+  specializations, which determine an element of
+  $`\operatorname{QSym}_R \otimes \operatorname{QSym}_R`.
+* {forward}`TauCeti.QuasisymmetricFunction.toConv_eval_elim0`,
+  {forward}`TauCeti.QuasisymmetricFunction.toConv_eval_mul_toConv_eval`,
+  {forward}`TauCeti.QuasisymmetricFunction.toConv_specialization_add`: evaluations and
+  specializations under the convolution product.
+* {forward}`TauCeti.QuasisymmetricFunction.isHomogeneous_comul`,
+  {forward}`TauCeti.QuasisymmetricFunction.algebraMap_summand_zero_surjective`:
+  $`\operatorname{QSym}_R` is a connected graded bialgebra.
+* {forward}`TauCeti.SymmetricFunction.comul_toQuasisymmetricFunction`,
+  {forward}`TauCeti.SymmetricFunction.counit_toQuasisymmetricFunction`: $`\iota` commutes with the
   comultiplications and the counits.
 
 ## References
 
-* I. M. Gessel, *Multipartite P-partitions and inner products of skew Schur functions*,
+* I. M. Gessel, _Multipartite P-partitions and inner products of skew Schur functions_,
   Contemporary Mathematics 34 (1984).
 * C. Malvenuto and C. Reutenauer, *Duality between quasi-symmetric functions and the Solomon
   descent algebra*, J. Algebra 177 (1995), 967–982.
-* D. Grinberg and V. Reiner, *Hopf algebras in combinatorics*, Proposition 5.1.7 for the bialgebra
-  `QSym` and the coproduct of `M_α`, and Proposition 5.2.15 for the coproduct of `F_α`.
+* D. Grinberg and V. Reiner, _Hopf algebras in combinatorics_, Proposition 5.1.7 for the bialgebra
+  $`\operatorname{QSym}` and the coproduct of $`M_{\alpha}`, and Proposition 5.2.15 for the
+  coproduct of $`F_{\alpha}`.
 
 The statements follow those for the symmetric functions in
-`TauCeti.RingTheory.MvPolynomial.Symmetric.Stable.Bialgebra` and, for the grading,
-`TauCeti.RingTheory.MvPolynomial.Symmetric.Stable.GradedBialgebra`. The statements and proofs on
-evaluations and convolution follow `TauCeti.SymmetricFunction.toConv_eval_elim0`,
-`TauCeti.SymmetricFunction.toConv_eval_mul_toConv_eval` and
-`TauCeti.SymmetricFunction.toConv_specialization_add`.
+{module}`TauCeti.RingTheory.MvPolynomial.Symmetric.Stable.Bialgebra` and, for the grading,
+{module -checked}`TauCeti.RingTheory.MvPolynomial.Symmetric.Stable.GradedBialgebra`. The statements
+and proofs on evaluations and convolution follow
+{name (scope := "TauCeti.RingTheory.MvPolynomial.Symmetric.Stable.Specialization")}`TauCeti.SymmetricFunction.toConv_eval_elim0`,
+{name (scope := "TauCeti.RingTheory.MvPolynomial.Symmetric.Stable.Specialization")}`TauCeti.SymmetricFunction.toConv_eval_mul_toConv_eval`
+and
+{name (scope := "TauCeti.RingTheory.MvPolynomial.Symmetric.Stable.Specialization")}`TauCeti.SymmetricFunction.toConv_specialization_add`.
 -/
 
 public section
@@ -108,16 +125,16 @@ variable (R : Type*) [CommSemiring R] {n : ℕ}
 
 /-! ### Two alphabets -/
 
-/-- **The specialization of `QSym_R ⊗ QSym_R` to two disjoint alphabets**: the first tensor factor
-is specialized to the alphabet `Fin d` and the second to `Fin e`, both read in the polynomials on
-`Fin d ⊕ Fin e`. -/
+/-- *The specialization of $`\operatorname{QSym}_R \otimes \operatorname{QSym}_R` to two disjoint
+alphabets*: the first tensor factor is specialized to the alphabet {lean}`Fin d` and the second to
+{lean}`Fin e`, both read in the polynomials on {lean}`Fin d ⊕ Fin e`. -/
 noncomputable def splitSpecialization (d e : ℕ) :
     QuasisymmetricFunction R ⊗[R] QuasisymmetricFunction R →ₐ[R] MvPolynomial (Fin d ⊕ Fin e) R :=
   Algebra.TensorProduct.productMap ((rename Sum.inl).comp (specialization R d))
     ((rename Sum.inr).comp (specialization R e))
 
-/-- The split specialization of a pure tensor `x ⊗ y` is the product of `x` in the first alphabet
-and `y` in the second. -/
+/-- The split specialization of a pure tensor $`x \otimes y` is the product of {lean}`x` in the
+first alphabet and {lean}`y` in the second. -/
 @[simp]
 theorem splitSpecialization_tmul (d e : ℕ) (x y : QuasisymmetricFunction R) :
     splitSpecialization R d e (x ⊗ₜ y) =
@@ -126,10 +143,11 @@ theorem splitSpecialization_tmul (d e : ℕ) (x y : QuasisymmetricFunction R) :
 
 variable {R}
 
-/-- **The coefficients of a split specialization are monomial coordinates**: the coefficient of
-`x^s y^t` in the specialization of `z` to the alphabets `Fin d` and `Fin e` is the coordinate of `z`
-in the basis `M_α ⊗ M_β` of `QSym_R ⊗ QSym_R`, for `α` and `β` the compositions of the nonzero
-exponents of `s` and of `t`, read in the order of the variables. -/
+/-- *The coefficients of a split specialization are monomial coordinates*: the coefficient of
+$`x^s y^t` in the specialization of {lean}`z` to the alphabets {lean}`Fin d` and {lean}`Fin e` is
+the coordinate of {lean}`z` in the basis $`M_{\alpha} \otimes M_{\beta}` of
+$`\operatorname{QSym}_R \otimes \operatorname{QSym}_R`, for $`\alpha` and $`\beta` the compositions
+of the nonzero exponents of {lean}`s` and of {lean}`t`, read in the order of the variables. -/
 theorem coeff_splitSpecialization {d e : ℕ}
     (z : QuasisymmetricFunction R ⊗[R] QuasisymmetricFunction R) (s : Fin d →₀ ℕ)
     (t : Fin e →₀ ℕ) :
@@ -143,8 +161,9 @@ theorem coeff_splitSpecialization {d e : ℕ}
   | add z z' hz hz' =>
     rw [map_add, map_add, AddMonoidAlgebra.coeff_add, add_apply, add_apply, hz, hz']
 
-/-- **The split specializations determine an element of `QSym_R ⊗ QSym_R`**: two elements agreeing
-on the alphabets `Fin d ⊕ Fin d` for every `d` are equal. -/
+/-- *The split specializations determine an element of
+$`\operatorname{QSym}_R \otimes \operatorname{QSym}_R`*: two elements agreeing on the alphabets
+{forward_lean}`Fin d ⊕ Fin d` for every $`d` are equal. -/
 theorem ext_splitSpecialization {x y : QuasisymmetricFunction R ⊗[R] QuasisymmetricFunction R}
     (h : ∀ d, splitSpecialization R d d x = splitSpecialization R d d y) : x = y := by
   refine ((monomialBasis R).tensorProduct (monomialBasis R)).repr.injective
@@ -161,17 +180,19 @@ theorem ext_splitSpecialization {x y : QuasisymmetricFunction R ⊗[R] Quasisymm
 /-! ### The comultiplication and the counit -/
 
 variable (R) in
-/-- The comultiplication `Δ M_α = ∑ᵢ M_(a_0, …, a_(i-1)) ⊗ M_(a_i, …, a_(k-1))` and the counit of
-the quasisymmetric functions, the specialization to the empty alphabet. -/
+/-- The comultiplication
+$`\Delta M_{\alpha} = \sum_i M_{(a_0, \ldots, a_{i-1})} \otimes M_{(a_i, \ldots, a_{k-1})}` and the
+counit of the quasisymmetric functions, the specialization to the empty alphabet. -/
 noncomputable instance instCoalgebraStruct : CoalgebraStruct R (QuasisymmetricFunction R) where
   comul := (monomialBasis R).constr ℕ fun α => ∑ i ∈ range (α.2.length + 1),
     DirectSum.of _ _ (stableMonomialQuasisymmetric R (α.2.take i)) ⊗ₜ[R]
       DirectSum.of _ _ (stableMonomialQuasisymmetric R (α.2.drop i))
   counit := ((isEmptyAlgEquiv R (Fin 0)).toAlgHom.comp (specialization R 0)).toLinearMap
 
-/-- **The coproduct of a monomial quasisymmetric function** is the sum over the ways to cut its
-composition in two: for `α = (a_0, …, a_(k-1))`,
-`Δ M_α = ∑_(i = 0)^k M_((a_0, …, a_(i-1))) ⊗ M_((a_i, …, a_(k-1)))`. -/
+/-- *The coproduct of a monomial quasisymmetric function* is the sum over the ways to cut its
+composition in two: for $`\alpha = (a_0, \ldots, a_{k-1})`,
+$`\Delta M_{\alpha} = \sum_{i = 0}^k M_{(a_0, \ldots, a_{i-1})} \otimes M_{(a_i, \ldots, a_{k-1})}`.
+-/
 @[simp]
 theorem comul_of_stableMonomialQuasisymmetric (α : Composition n) :
     Coalgebra.comul (R := R) (A := QuasisymmetricFunction R)
@@ -184,14 +205,14 @@ theorem comul_of_stableMonomialQuasisymmetric (α : Composition n) :
   rw [← monomialBasis_apply ⟨n, α⟩]
   exact (monomialBasis R).constr_basis ℕ _ _
 
-/-- **The counit is the specialization to the empty alphabet**: as a constant polynomial in no
-variables, the counit of `x` is `x` specialized to `Fin 0`. -/
+/-- *The counit is the specialization to the empty alphabet*: as a constant polynomial in no
+variables, the counit of {lean}`x` is {lean}`x` specialized to {lean}`Fin 0`. -/
 theorem C_counit (x : QuasisymmetricFunction R) :
     C (Coalgebra.counit (R := R) x) = specialization R 0 x := by
   rw [← isEmptyAlgEquiv_symm_apply (R := R) (σ := Fin 0)]
   exact (isEmptyAlgEquiv R (Fin 0)).symm_apply_apply _
 
-/-- **The counit vanishes in positive degree.** -/
+/-- *The counit vanishes in positive degree.* -/
 @[simp]
 theorem counit_of_ne_zero (hn : n ≠ 0) (f : stableQuasisymmetricSubmodule R n) :
     Coalgebra.counit (R := R) (A := QuasisymmetricFunction R) (DirectSum.of _ n f) = 0 := by
@@ -199,9 +220,10 @@ theorem counit_of_ne_zero (hn : n ≠ 0) (f : stableQuasisymmetricSubmodule R n)
   rw [C_counit, specialization_of, C_0, eq_C_of_isEmpty (stableQuasisymmetricProj R n 0 f),
     (isHomogeneous_stableQuasisymmetricProj 0 f).coeff_eq_zero (by simpa using hn.symm), C_0]
 
-/-- **The comultiplication splits the alphabet** into an initial and a final segment: specializing
-the two tensor factors of `Δ(x)` to the alphabets `Fin d` and `Fin e` gives `x` specialized to the
-alphabet `Fin (d + e)`, with its first `d` letters read in `Fin d` and its last `e` in `Fin e`. -/
+/-- *The comultiplication splits the alphabet* into an initial and a final segment: specializing the
+two tensor factors of $`\Delta(x)` to the alphabets {lean}`Fin d` and {lean}`Fin e` gives {lean}`x`
+specialized to the alphabet {lean}`Fin (d + e)`, with its first {lean}`d` letters read in
+{lean}`Fin d` and its last {lean}`e` in {lean}`Fin e`. -/
 theorem splitSpecialization_comul (d e : ℕ) (x : QuasisymmetricFunction R) :
     splitSpecialization R d e (Coalgebra.comul x) =
       rename finSumFinEquiv.symm (specialization R (d + e) x) := by
@@ -219,7 +241,8 @@ theorem splitSpecialization_comul (d e : ℕ) (x : QuasisymmetricFunction R) :
 
 /-! ### The coalgebra and bialgebra laws -/
 
-/-- `M_α`, as an element of `QSym_R`, depends only on the blocks of `α`. -/
+/-- $`M_{\alpha}`, as an element of $`\operatorname{QSym}_R`, depends only on the blocks of
+{lean}`α`. -/
 private theorem of_stableMonomialQuasisymmetric_congr {m : ℕ} {α : Composition m}
     {β : Composition n} (h : α.blocks = β.blocks) :
     (DirectSum.of _ m (stableMonomialQuasisymmetric R α) : QuasisymmetricFunction R) =
@@ -227,19 +250,20 @@ private theorem of_stableMonomialQuasisymmetric_congr {m : ℕ} {α : Compositio
   have h' : (⟨m, α⟩ : Σ n, Composition n) = ⟨n, β⟩ := Composition.sigma_eq_iff_blocks_eq.mpr h
   rw [← monomialBasis_apply ⟨m, α⟩, h', monomialBasis_apply]
 
-/-- `M_α` is `1` when `α` has no blocks, in whichever form its degree `0` is given. -/
+/-- $`M_{\alpha}` is $`1` when {lean}`α` has no blocks, in whichever form its degree $`0` is given.
+-/
 private theorem of_stableMonomialQuasisymmetric_of_blocks_eq_nil {α : Composition n}
     (h : α.blocks = []) :
     (DirectSum.of _ n (stableMonomialQuasisymmetric R α) : QuasisymmetricFunction R) = 1 :=
   (of_stableMonomialQuasisymmetric_congr (β := Composition.ones 0) (by simp [h])).trans
     (of_stableMonomialQuasisymmetric_zero _)
 
-/-- The counit of `1` is `1`, stated before the bialgebra structure is available. -/
+/-- The counit of $`1` is $`1`, stated before the bialgebra structure is available. -/
 private theorem counit_one_aux :
     Coalgebra.counit (R := R) (1 : QuasisymmetricFunction R) = 1 :=
   C_injective (Fin 0) R (by rw [C_counit, map_one, map_one])
 
-/-- The counit of `M_α` vanishes unless `α` is the empty composition. -/
+/-- The counit of $`M_{\alpha}` vanishes unless {lean}`α` is the empty composition. -/
 private theorem counit_of_stableMonomialQuasisymmetric_of_blocks_ne_nil {α : Composition n}
     (h : α.blocks ≠ []) :
     Coalgebra.counit (R := R) (A := QuasisymmetricFunction R)
@@ -307,15 +331,16 @@ private theorem lTensor_counit_comp_comul_aux :
   exact List.ne_nil_of_length_pos (by rw [Composition.blocks_length, α.length_drop]; omega)
 
 variable (R) in
-/-- **The coalgebra of quasisymmetric functions**, with `Δ M_α` the sum of the `M_β ⊗ M_γ` over the
-ways to cut `α` into `β` followed by `γ`. -/
+/-- *The coalgebra of quasisymmetric functions*, with $`\Delta M_{\alpha}` the sum of the
+$`M_{\beta} \otimes M_{\gamma}` over the ways to cut $`\alpha` into $`\beta` followed by $`\gamma`.
+-/
 noncomputable instance instCoalgebra : Coalgebra R (QuasisymmetricFunction R) where
   coassoc := by exact coassoc_aux
   rTensor_counit_comp_comul := by exact rTensor_counit_comp_comul_aux
   lTensor_counit_comp_comul := by exact lTensor_counit_comp_comul_aux
 
 variable (R) in
-/-- **The bialgebra of quasisymmetric functions**: the comultiplication and the counit, which split
+/-- *The bialgebra of quasisymmetric functions*: the comultiplication and the counit, which split
 and empty the alphabet, are algebra homomorphisms. -/
 noncomputable instance instBialgebra : Bialgebra R (QuasisymmetricFunction R) :=
   .mk' R (QuasisymmetricFunction R) (by exact counit_one_aux)
@@ -330,15 +355,16 @@ section Convolution
 
 variable {A : Type*} [CommSemiring A] [Algebra R A]
 
-/-- **The evaluation at the empty family is the identity of the convolution monoid**: it is the
+/-- *The evaluation at the empty family is the identity of the convolution monoid*: it is the
 counit. -/
 @[simp]
 theorem toConv_eval_elim0 : WithConv.toConv (eval R (Fin.elim0 : Fin 0 → A)) = 1 :=
   WithConv.ext <| AlgHom.ext fun x => by
     rw [WithConv.ofConv_toConv, eval_apply, ← C_counit, aeval_C, AlgHom.convOne_apply]
 
-/-- **The convolution of two evaluations is the evaluation at the concatenated family**:
-`eval_a ∗ eval_b = eval_(a, b)`, since the comultiplication splits the alphabet. -/
+/-- *The convolution of two evaluations is the evaluation at the concatenated family*:
+$`\operatorname{eval}_a \ast \operatorname{eval}_b = \operatorname{eval}_{(a, b)}`, since the
+comultiplication splits the alphabet. -/
 theorem toConv_eval_mul_toConv_eval {d e : ℕ} (a : Fin d → A) (b : Fin e → A) :
     WithConv.toConv (eval R a) * WithConv.toConv (eval R b) =
       WithConv.toConv (eval R (Fin.append a b)) := by
@@ -351,8 +377,9 @@ theorem toConv_eval_mul_toConv_eval {d e : ℕ} (a : Fin d → A) (b : Fin e →
     WithConv.ofConv_toConv, eval_apply, aeval_rename, Fin.sumElim_comp_finSumFinEquiv_symm]
 
 variable (R) in
-/-- **The specializations split along the alphabet**: the specialization to `d + e` variables is the
-convolution product of the specializations to the first `d` and to the last `e` variables. -/
+/-- *The specializations split along the alphabet*: the specialization to $`d + e` variables is the
+convolution product of the specializations to the first {lean}`d` and to the last {lean}`e`
+variables. -/
 theorem toConv_specialization_add (d e : ℕ) :
     WithConv.toConv (specialization R (d + e)) =
       WithConv.toConv ((rename (Fin.castAdd e)).comp (specialization R d)) *
@@ -367,8 +394,8 @@ end Convolution
 
 /-! ### The coproduct of the fundamental quasisymmetric functions -/
 
-/-- The coproduct of `M_α` as a sum over the boundaries `j` of `α`, at which `α` is cut into a
-composition of `j` and a composition of `n - j`. -/
+/-- The coproduct of $`M_{\alpha}` as a sum over the boundaries $`j` of {lean}`α`, at which
+{lean}`α` is cut into a composition of $`j` and a composition of $`n - j`. -/
 private theorem comul_of_stableMonomialQuasisymmetric_eq_sum_boundaries (α : Composition n) :
     Coalgebra.comul (R := R) (A := QuasisymmetricFunction R)
         (DirectSum.of _ n (stableMonomialQuasisymmetric R α)) =
@@ -386,8 +413,9 @@ private theorem comul_of_stableMonomialQuasisymmetric_eq_sum_boundaries (α : Co
   · exact (Composition.restrictLeft_append _ _).symm.trans (congrArg Composition.restrictLeft h)
   · exact (Composition.restrictRight_append _ _).symm.trans (congrArg Composition.restrictRight h)
 
-/-- The terms of `Δ F_α = ∑_β Δ M_β`, over the refinements `β` of `α`, in which `β` is cut at `m`
-add up to `F_(α') ⊗ F_(α'')`, for `α'` and `α''` the pieces of `α` cut at `m`. -/
+/-- The terms of $`\Delta F_{\alpha} = \sum_{\beta} \Delta M_{\beta}`, over the refinements $`\beta`
+of {lean}`α`, in which $`\beta` is cut at {lean}`m` add up to $`F_{\alpha'} \otimes F_{\alpha''}`,
+for $`\alpha'` and $`\alpha''` the pieces of {lean}`α` cut at {lean}`m`. -/
 private theorem sum_tmul_of_stableMonomialQuasisymmetric {m k : ℕ} (α : Composition n)
     (h : n = m + k) (j : Fin (n + 1)) (hj : (j : ℕ) = m) :
     ∑ β : Composition n with α.boundaries ⊆ β.boundaries ∧ j ∈ β.boundaries,
@@ -408,11 +436,13 @@ private theorem sum_tmul_of_stableMonomialQuasisymmetric {m k : ℕ} (α : Compo
     TensorProduct.sum_tmul, TensorProduct.tmul_sum]
   exact sum_comm
 
-/-- **The coproduct of a fundamental quasisymmetric function**: `Δ F_α = ∑_(j = 0)^n F_β ⊗ F_γ`,
-where `β` and `γ` are the compositions of `j` and of `n - j` into which `α` is cut at `j`. These are
-the pairs with `β · γ = α`, when `j` is a boundary of `α`
-(`Composition.restrictLeft_append_restrictRight`), or `β ⊙ γ = α`, when `j` lies inside a block,
-which is then cut in two (`Composition.restrictLeft_nearAppend_restrictRight`). -/
+/-- *The coproduct of a fundamental quasisymmetric function*:
+$`\Delta F_{\alpha} = \sum_{j = 0}^n F_{\beta} \otimes F_{\gamma}`, where $`\beta` and $`\gamma` are
+the compositions of $`j` and of $`n - j` into which {lean}`α` is cut at $`j`. These are the pairs
+with $`\beta \cdot \gamma = \alpha`, when $`j` is a boundary of {lean}`α`
+({name}`Composition.restrictLeft_append_restrictRight`), or $`\beta \odot \gamma = \alpha`, when
+$`j` lies inside a block, which is then cut in two
+({name}`Composition.restrictLeft_nearAppend_restrictRight`). -/
 theorem comul_of_stableFundamentalQuasisymmetric (α : Composition n) :
     Coalgebra.comul (R := R) (A := QuasisymmetricFunction R)
         (DirectSum.of _ n (stableFundamentalQuasisymmetric R α)) =
@@ -436,8 +466,9 @@ theorem comul_of_stableFundamentalQuasisymmetric (α : Composition n) :
 open _root_.DirectSum
 
 variable (R) in
-/-- **The comultiplication of the quasisymmetric functions preserves degree**: it sends `QSymⁿ` to
-the sum of the `QSymⁱ ⊗ QSymʲ` with `i + j = n`. -/
+/-- *The comultiplication of the quasisymmetric functions preserves degree*: it sends
+$`\operatorname{QSym}^n` to the sum of the $`\operatorname{QSym}^i \otimes \operatorname{QSym}^j`
+with $`i + j = n`. -/
 theorem isHomogeneous_comul :
     LinearMap.IsHomogeneous (Coalgebra.comul (R := R) (A := QuasisymmetricFunction R))
       (summand R fun n => stableQuasisymmetricSubmodule R n)
@@ -465,7 +496,7 @@ theorem isHomogeneous_comul :
   rwa [Nat.add_sub_cancel' (α.sizeUpTo_le i)] at h
 
 variable (R) in
-/-- **The quasisymmetric functions are connected**: every quasisymmetric function of degree `0` is
+/-- *The quasisymmetric functions are connected*: every quasisymmetric function of degree $`0` is
 a scalar. -/
 theorem algebraMap_summand_zero_surjective :
     Function.Surjective
@@ -503,7 +534,8 @@ private theorem splitSpecialization_map_toQuasisymmetricFunction (d e : ℕ)
     Algebra.TensorProduct.ext' fun x y => by simp
   exact DFunLike.congr_fun h z
 
-/-- **The inclusion `ι : Λ_R → QSym_R` commutes with the comultiplication.** -/
+/-- *The inclusion $`\iota : \Lambda_R \to \operatorname{QSym}_R` commutes with the
+comultiplication.* -/
 @[simp]
 theorem comul_toQuasisymmetricFunction (x : SymmetricFunction R) :
     Coalgebra.comul (R := R) (toQuasisymmetricFunction R x) =
@@ -513,29 +545,29 @@ theorem comul_toQuasisymmetricFunction (x : SymmetricFunction R) :
     rw [QuasisymmetricFunction.splitSpecialization_comul, specialization_toQuasisymmetricFunction,
       splitSpecialization_map_toQuasisymmetricFunction, splitSpecialization_comul]
 
-/-- **The inclusion `ι : Λ_R → QSym_R` commutes with the counit.** -/
+/-- *The inclusion $`\iota : \Lambda_R \to \operatorname{QSym}_R` commutes with the counit.* -/
 @[simp]
 theorem counit_toQuasisymmetricFunction (x : SymmetricFunction R) :
     Coalgebra.counit (R := R) (toQuasisymmetricFunction R x) = Coalgebra.counit (R := R) x :=
   C_injective (Fin 0) R (by
     rw [C_counit, QuasisymmetricFunction.C_counit, specialization_toQuasisymmetricFunction])
 
-/-- **The inclusion `ι : Λ_R → QSym_R` as a morphism of bialgebras.** -/
+/-- *The inclusion $`\iota : \Lambda_R \to \operatorname{QSym}_R` as a morphism of bialgebras.* -/
 noncomputable def toQuasisymmetricFunctionBialgHom :
     SymmetricFunction R →ₐc[R] QuasisymmetricFunction R :=
   BialgHom.ofAlgHom (toQuasisymmetricFunction R)
     (AlgHom.ext fun x => counit_toQuasisymmetricFunction R x)
     (AlgHom.ext fun x => (comul_toQuasisymmetricFunction R x).symm)
 
-/-- The bialgebra morphism `TauCeti.SymmetricFunction.toQuasisymmetricFunctionBialgHom` is the
-inclusion `ι`. -/
+/-- The bialgebra morphism {name}`TauCeti.SymmetricFunction.toQuasisymmetricFunctionBialgHom` is the
+inclusion $`\iota`. -/
 @[simp]
 theorem toQuasisymmetricFunctionBialgHom_apply (x : SymmetricFunction R) :
     toQuasisymmetricFunctionBialgHom R x = toQuasisymmetricFunction R x :=
   (rfl)
 
 /-- The algebra homomorphism underlying
-`TauCeti.SymmetricFunction.toQuasisymmetricFunctionBialgHom` is the inclusion `ι`. -/
+{name}`TauCeti.SymmetricFunction.toQuasisymmetricFunctionBialgHom` is the inclusion $`\iota`. -/
 @[simp]
 theorem toQuasisymmetricFunctionBialgHom_toAlgHom :
     (toQuasisymmetricFunctionBialgHom R : SymmetricFunction R →ₐ[R] QuasisymmetricFunction R) =

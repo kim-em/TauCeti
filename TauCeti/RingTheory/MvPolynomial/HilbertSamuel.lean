@@ -10,22 +10,25 @@ public import TauCeti.RingTheory.LocalRing.HilbertSamuel
 public import TauCeti.RingTheory.MvPolynomial.LocalOrder
 import TauCeti.RingTheory.Length
 import TauCeti.RingTheory.MvPolynomial.Ideal.Point
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # The Hilbert–Samuel function at a rational point in Taylor jets
 
-Let `I` be an ideal of polynomials over a field `K` and `x` a rational point of affine space.
-The Hilbert–Samuel function of `I` at `x` is that of the extension of `I` to the local ring of
-affine space at `x`, measured by lengths over that local ring. Since the residue field there is
-`K`, these lengths are dimensions over `K`; since the quotient by `I + 𝔪_x ^ (n + 1)` is already
-local, nothing is lost by localizing; and the Taylor shift at `x` moves `𝔪_x` to the ideal of the
-origin. Hence the value at `n` is `dim_K K[X] ⧸ (I(X + x) + (X) ^ (n + 1))`, the codimension of `I`
-in Taylor jets of degree `n` at `x`
-(`Ideal.localQuotientHilbertSamuel_map_algebraMap_atPrime_pointToPoint`). By
-`Ideal.finrank_jetQuotient_add_finrank_jetImage`, it is the number of monomials of degree at most
-`n` minus the rank at `x` of the degree-`n` Samuel matrix of any generators of `I`. This turns
-comparisons of Hilbert–Samuel functions at different points into rank conditions on Samuel
-matrices.
+Let $`I` be an ideal of polynomials over a field $`K` and $`x` a rational point of affine space. The
+Hilbert–Samuel function of $`I` at $`x` is that of the extension of $`I` to the local ring of affine
+space at $`x`, measured by lengths over that local ring. Since the residue field there is $`K`,
+these lengths are dimensions over $`K`; since the quotient by $`I + \mathfrak{m}_x^{n + 1}` is
+already local, nothing is lost by localizing; and the Taylor shift at $`x` moves $`\mathfrak{m}_x`
+to the ideal of the origin. Hence the value at $`n` is $`\dim_K K[X] / (I(X + x) + (X)^{n + 1})`,
+the codimension of $`I` in Taylor jets of degree $`n` at $`x`
+({forward}`Ideal.localQuotientHilbertSamuel_map_algebraMap_atPrime_pointToPoint`). By
+{name (scope := "TauCeti.RingTheory.MvPolynomial.SamuelJet.Basic")}`Ideal.finrank_jetQuotient_add_finrank_jetImage`,
+it is the number of monomials of degree at most $`n` minus the rank at $`x` of the degree-$`n`
+Samuel matrix of any generators of $`I`. This turns comparisons of Hilbert–Samuel functions at
+different points into rank conditions on Samuel matrices.
 
 ## References
 
@@ -43,10 +46,11 @@ open MvPolynomial
 variable {σ K : Type*} [Field K]
 
 open IsLocalRing in
-/-- **The Hilbert–Samuel function at a rational point in Taylor jets.** Let `I` be an ideal of
-polynomials over a field `K` and `x` a rational point. The Hilbert–Samuel function of `I` in the
-local ring of affine space at `x` takes at `n` the value `dim_K K[X] ⧸ (I(X + x) + (X)^(n + 1))`,
-the codimension of `I` in Taylor jets of degree `n` at `x`. -/
+/-- *The Hilbert–Samuel function at a rational point in Taylor jets.* Let {lean}`I` be an ideal of
+polynomials over a field {lean}`K` and {lean}`x` a rational point. The Hilbert–Samuel function of
+{lean}`I` in the local ring of affine space at {lean}`x` takes at {lean}`n` the value
+$`\dim_K K[X] / (I(X + x) + (X)^{n + 1})`, the codimension of {lean}`I` in Taylor jets of degree
+{lean}`n` at {lean}`x`. -/
 theorem localQuotientHilbertSamuel_map_algebraMap_atPrime_pointToPoint [Finite σ]
     (I : Ideal (MvPolynomial σ K)) (x : σ → K) (n : ℕ) :
     (I.map (algebraMap (MvPolynomial σ K)

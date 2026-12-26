@@ -9,6 +9,8 @@ public import TauCeti.RingTheory.MvPolynomial.StronglyDvd
 
 import Mathlib.FieldTheory.Finite.Polynomial
 
+set_option doc.verso true
+
 /-!
 # Multivariate polynomials that are squares modulo four
 

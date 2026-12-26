@@ -8,14 +8,17 @@ module
 public import Mathlib.Algebra.MvPolynomial.Eval
 public import Mathlib.RingTheory.Localization.FractionRing
 public import Mathlib.RingTheory.Localization.Integer
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Clearing denominators of multivariate polynomials
 
-Let `R` be a domain with fraction field `E`. A nonzero polynomial over `E` in any family of
+Let $`R` be a domain with fraction field $`E`. A nonzero polynomial over $`E` in any family of
 variables becomes, after multiplication by a common denominator of its coefficients, a nonzero
-polynomial over `R` with the same zero locus on `R`-points
-(`MvPolynomial.exists_ne_zero_eval_algebraMap_eq_zero_iff_eval_eq_zero`).
+polynomial over $`R` with the same zero locus on $`R`-points
+({forward}`MvPolynomial.exists_ne_zero_eval_algebraMap_eq_zero_iff_eval_eq_zero`).
 -/
 
 public section
@@ -27,8 +30,8 @@ namespace MvPolynomial
 variable (R : Type*) {E ι : Type*} [CommRing R] [IsDomain R] [Field E] [Algebra R E]
   [IsFractionRing R E]
 
-/-- **Clearing denominators.** A nonzero polynomial over the fraction field `E` of a domain `R`
-has a nonzero multiple over `R` with the same zero locus on `R`-points. -/
+/-- *Clearing denominators.* A nonzero polynomial over the fraction field {lean}`E` of a domain
+{lean}`R` has a nonzero multiple over {lean}`R` with the same zero locus on {lean}`R`-points. -/
 theorem exists_ne_zero_eval_algebraMap_eq_zero_iff_eval_eq_zero (P : MvPolynomial ι E)
     (hP : P ≠ 0) :
     ∃ Q : MvPolynomial ι R, Q ≠ 0 ∧

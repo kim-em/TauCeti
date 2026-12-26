@@ -9,57 +9,66 @@ public import TauCeti.RingTheory.MvPolynomial.Symmetric.Complete.Elementary
 public import TauCeti.RingTheory.MvPolynomial.Symmetric.Complete.PowerSum
 import TauCeti.RingTheory.MvPolynomial.Symmetric.PowerSum.Elementary
 import TauCeti.RingTheory.PowerSeries.Derivative
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Ram's deformed power sums
 
-Fix a commutative ring `R` and a parameter `Q ∈ R`, and write `[b]_Q = 1 + Q + ⋯ + Q ^ (b - 1)`.
-Ram's symmetric polynomials `q_m` are defined by the generating function
+Fix a commutative ring $`R` and a parameter $`Q \in R`, and write
+$`[b]_Q = 1 + Q + \cdots + Q^{b - 1}`. Ram's symmetric polynomials $`q_m` are defined by the
+generating function
 
-`1 + (Q - 1) ∑_{m ≥ 1} q_m tᵐ = ∏ᵢ (1 - xᵢ t) / (1 - Q xᵢ t)`.
+$`1 + (Q - 1) \sum_{m \ge 1} q_m t^m = \prod_i \frac{1 - x_i t}{1 - Q x_i t}`.
 
-Expanding the right side as `(∑ₐ (-1)ᵃ eₐ tᵃ)(∑_b Q ^ b h_b t ^ b)` and using
-`∑_{a + b = m} (-1)ᵃ eₐ h_b = 0` for `m ≥ 1` gives the formula
+Expanding the right side as $`\left(\sum_a (-1)^a e_a t^a\right)\left(\sum_b Q^b h_b t^b\right)` and
+using $`\sum_{a + b = m} (-1)^a e_a h_b = 0` for $`m \ge 1` gives the formula
 
-`q_m = ∑_{a + b = m} (-1)ᵃ [b]_Q eₐ h_b`,
+$`q_m = \sum_{a + b = m} (-1)^a [b]_Q e_a h_b`,
 
-which involves no division by `Q - 1`. This file takes it as the definition
-(`TauCeti.ramPsum`), so that `q_m` makes sense over every commutative ring and at every parameter,
-`Q = 1` included, and proves the generating function
-(`TauCeti.ramPsum_generating_function`). At `Q = 1` the polynomial `q_m` is the power sum `p_m`
-for `m ≥ 1` (`TauCeti.ramPsum_one_left`), and in general the logarithmic derivative of the
-generating function gives the Newton-type recursion
+which involves no division by $`Q - 1`. This file takes it as the definition
+({forward}`TauCeti.ramPsum`), so that $`q_m` makes sense over every commutative ring and at every
+parameter, $`Q = 1` included, and proves the generating function
+({forward}`TauCeti.ramPsum_generating_function`). At $`Q = 1` the polynomial $`q_m` is the power sum
+$`p_m` for $`m \ge 1` ({forward}`TauCeti.ramPsum_one_left`), and in general the logarithmic
+derivative of the generating function gives the Newton-type recursion
 
-`m q_m = [m]_Q p_m + (Q - 1) ∑_{j + k = m, 0 < j} [j]_Q p_j q_k`
+$`m q_m = [m]_Q p_m + (Q - 1) \sum_{j + k = m, 0 < j} [j]_Q p_j q_k`
 
-(`TauCeti.natCast_mul_ramPsum`), so that over a `ℚ`-algebra `q_m` is a polynomial in the power
-sums `p₁, …, p_m` (`TauCeti.ramPsum_mem_adjoin_psum`). For a partition `μ`, `q_μ` is the product
-of the `q_(μᵢ)` (`TauCeti.ramPsumPart`). In Ram's Frobenius formula the Hall pairings
-`⟨q_μ, s_λ⟩` with the Schur functions are the values of the irreducible characters of the type-A
-Hecke algebras on the cycle-block elements. The small cases are `q₁ = p₁` and
-`q₂ = Q h₂ - e₂ = ((Q + 1) p₂ + (Q - 1) p₁²) / 2`, and in one variable `q_m = Q ^ (m - 1) x ^ m`.
+({forward}`TauCeti.natCast_mul_ramPsum`), so that over a $`\mathbb{Q}`-algebra $`q_m` is a
+polynomial in the power sums $`p_1, \ldots, p_m` ({forward}`TauCeti.ramPsum_mem_adjoin_psum`). For a
+partition $`\mu`, $`q_{\mu}` is the product of the $`q_{\mu_i}` ({forward}`TauCeti.ramPsumPart`). In
+Ram's Frobenius formula the Hall pairings $`\langle q_{\mu}, s_{\lambda} \rangle` with the Schur
+functions are the values of the irreducible characters of the type-A Hecke algebras on the
+cycle-block elements. The small cases are $`q_1 = p_1` and
+$`q_2 = Q h_2 - e_2 = ((Q + 1) p_2 + (Q - 1) p_1^2) / 2`, and in one variable
+$`q_m = Q^{m - 1} x^m`.
 
 ## Main definitions
 
-* `TauCeti.ramPsum σ R Q m`: Ram's polynomial `q_m`.
-* `TauCeti.ramPsumPart σ R Q μ`: the product `q_μ = ∏ᵢ q_(μᵢ)` over the parts of a partition `μ`.
+* {name}`TauCeti.ramPsum`: Ram's polynomial $`q_m`.
+* {name}`TauCeti.ramPsumPart`: the product $`q_{\mu} = \prod_i q_{\mu_i}` over the parts of a
+  partition $`\mu`.
 
 ## Main results
 
-* `TauCeti.ramPsum_generating_function`: the generating function of the `q_m`.
-* `TauCeti.ramPsum_one_left`, `TauCeti.ramPsumPart_one_left`: at `Q = 1`, `q_m = p_m` and
-  `q_μ = p_μ`.
-* `TauCeti.natCast_mul_ramPsum`: the Newton-type recursion expressing `q_m` through the power sums.
-* `TauCeti.ramPsum_mem_adjoin_psum`: over a `ℚ`-algebra, `q_m` is a polynomial in `p₁, …, p_m`.
-* `TauCeti.ramPsum_one_right`, `TauCeti.ramPsum_two`, `TauCeti.two_mul_ramPsum_two`,
-  `TauCeti.ramPsum_of_unique`: the small cases.
+* {forward}`TauCeti.ramPsum_generating_function`: the generating function of the $`q_m`.
+* {forward}`TauCeti.ramPsum_one_left`, {forward}`TauCeti.ramPsumPart_one_left`: at $`Q = 1`,
+  $`q_m = p_m` and $`q_{\mu} = p_{\mu}`.
+* {forward}`TauCeti.natCast_mul_ramPsum`: the Newton-type recursion expressing $`q_m` through the
+  power sums.
+* {forward}`TauCeti.ramPsum_mem_adjoin_psum`: over a $`\mathbb{Q}`-algebra, $`q_m` is a polynomial
+  in $`p_1, \ldots, p_m`.
+* {forward}`TauCeti.ramPsum_one_right`, {forward}`TauCeti.ramPsum_two`,
+  {forward}`TauCeti.two_mul_ramPsum_two`, {forward}`TauCeti.ramPsum_of_unique`: the small cases.
 
 ## References
 
-* A. Ram, *A Frobenius formula for the characters of the Hecke algebras*, Invent. Math. 106
+* A. Ram, _A Frobenius formula for the characters of the Hecke algebras_, Invent. Math. 106
   (1991), 461–488, the generating function in the proof of Theorem 4.13(b).
-* [I. G. Macdonald, *Symmetric Functions and Hall Polynomials*][macdonald1995], Chapter I,
-  Section 2, for the generating functions of `e`, `h` and `p`.
+* {cite "macdonald1995"}[I. G. Macdonald, _Symmetric Functions and Hall Polynomials_], Chapter I,
+  Section 2, for the generating functions of $`e`, $`h` and $`p`.
 -/
 
 public section
@@ -72,29 +81,30 @@ section Defs
 
 variable (σ : Type*) [Fintype σ] [DecidableEq σ] (R : Type*) [CommRing R]
 
-/-- **Ram's deformed power sum** `q_m = ∑_{a + b = m} (-1)ᵃ [b]_Q eₐ h_b`, where
-`[b]_Q = 1 + Q + ⋯ + Q ^ (b - 1)`. Its generating function is
-`1 + (Q - 1) ∑_{m ≥ 1} q_m tᵐ = ∏ᵢ (1 - xᵢ t) / (1 - Q xᵢ t)`
-(`TauCeti.ramPsum_generating_function`), and at `Q = 1` it is the power sum `p_m` for `m ≥ 1`
-(`TauCeti.ramPsum_one_left`). -/
+/-- *Ram's deformed power sum* $`q_m = \sum_{a + b = m} (-1)^a [b]_Q e_a h_b`, where
+$`[b]_Q = 1 + Q + \cdots + Q^{b - 1}`. Its generating function is
+$`1 + (Q - 1) \sum_{m \ge 1} q_m t^m = \prod_i \frac{1 - x_i t}{1 - Q x_i t}`
+({forward}`TauCeti.ramPsum_generating_function`), and at $`Q = 1` it is the power sum $`p_m` for
+$`m \ge 1` ({forward}`TauCeti.ramPsum_one_left`). -/
 noncomputable def ramPsum (Q : R) (m : ℕ) : MvPolynomial σ R :=
   ∑ x ∈ antidiagonal m, MvPolynomial.C ((-1) ^ x.1 * ∑ i ∈ range x.2, Q ^ i) *
     (MvPolynomial.esymm σ R x.1 * MvPolynomial.hsymm σ R x.2)
 
-/-- The defining formula of `q_m`. -/
+/-- The defining formula of $`q_m`. -/
 theorem ramPsum_def (Q : R) (m : ℕ) :
     ramPsum σ R Q m = ∑ x ∈ antidiagonal m, MvPolynomial.C ((-1) ^ x.1 * ∑ i ∈ range x.2, Q ^ i) *
       (MvPolynomial.esymm σ R x.1 * MvPolynomial.hsymm σ R x.2) := (rfl)
 
-/-- The product `q_μ = ∏ᵢ q_(μᵢ)` of Ram's deformed power sums over the parts of a partition `μ`. -/
+/-- The product $`q_{\mu} = \prod_i q_{\mu_i}` of Ram's deformed power sums over the parts of a
+partition {lean}`μ`. -/
 noncomputable def ramPsumPart (Q : R) {n : ℕ} (μ : n.Partition) : MvPolynomial σ R :=
   (μ.parts.map (ramPsum σ R Q)).prod
 
-/-- The defining formula of `q_μ`. -/
+/-- The defining formula of $`q_{\mu}`. -/
 theorem ramPsumPart_def (Q : R) {n : ℕ} (μ : n.Partition) :
     ramPsumPart σ R Q μ = (μ.parts.map (ramPsum σ R Q)).prod := (rfl)
 
-/-- `q₀ = 0`. -/
+/-- $`q_0 = 0`. -/
 @[simp]
 theorem ramPsum_zero_right (Q : R) : ramPsum σ R Q 0 = 0 := by
   simp [ramPsum]
@@ -105,20 +115,20 @@ theorem map_ramPsum {S : Type*} [CommRing S] (f : R →+* S) (Q : R) (m : ℕ) :
     MvPolynomial.map f (ramPsum σ R Q m) = ramPsum σ S (f Q) m := by
   simp [ramPsum, MvPolynomial.map_esymm, MvPolynomial.map_hsymm]
 
-/-- Coefficient change commutes with the products `q_μ`. -/
+/-- Coefficient change commutes with the products $`q_{\mu}`. -/
 @[simp]
 theorem map_ramPsumPart {S : Type*} [CommRing S] (f : R →+* S) (Q : R) {n : ℕ}
     (μ : n.Partition) :
     MvPolynomial.map f (ramPsumPart σ R Q μ) = ramPsumPart σ S (f Q) μ := by
   simp [ramPsumPart, map_multiset_prod, Multiset.map_map]
 
-/-- Renaming the variables along a bijection carries `q_m` to `q_m`. -/
+/-- Renaming the variables along a bijection carries $`q_m` to $`q_m`. -/
 @[simp]
 theorem rename_ramPsum {τ : Type*} [Fintype τ] [DecidableEq τ] (e : σ ≃ τ) (Q : R) (m : ℕ) :
     MvPolynomial.rename e (ramPsum σ R Q m) = ramPsum τ R Q m := by
   simp [ramPsum, MvPolynomial.rename_esymm, MvPolynomial.rename_hsymm]
 
-/-- Renaming the variables along a bijection carries `q_μ` to `q_μ`. -/
+/-- Renaming the variables along a bijection carries $`q_{\mu}` to $`q_{\mu}`. -/
 @[simp]
 theorem rename_ramPsumPart {τ : Type*} [Fintype τ] [DecidableEq τ] (e : σ ≃ τ) (Q : R) {n : ℕ}
     (μ : n.Partition) :
@@ -129,12 +139,12 @@ theorem rename_ramPsumPart {τ : Type*} [Fintype τ] [DecidableEq τ] (e : σ �
 theorem ramPsum_isSymmetric (Q : R) (m : ℕ) : (ramPsum σ R Q m).IsSymmetric :=
   fun e ↦ rename_ramPsum σ R e Q m
 
-/-- The products `q_μ` are symmetric. -/
+/-- The products $`q_{\mu}` are symmetric. -/
 theorem ramPsumPart_isSymmetric (Q : R) {n : ℕ} (μ : n.Partition) :
     (ramPsumPart σ R Q μ).IsSymmetric :=
   fun e ↦ rename_ramPsumPart σ R e Q μ
 
-/-- Ram's deformed power sum `q_m` is homogeneous of degree `m`. -/
+/-- Ram's deformed power sum $`q_m` is homogeneous of degree {lean}`m`. -/
 theorem isHomogeneous_ramPsum (Q : R) (m : ℕ) :
     (ramPsum σ R Q m).IsHomogeneous m := by
   rw [ramPsum_def]
@@ -143,7 +153,7 @@ theorem isHomogeneous_ramPsum (Q : R) (m : ℕ) :
   exact ((MvPolynomial.isHomogeneous_esymm x.1).mul
     (MvPolynomial.isHomogeneous_hsymm x.2)).C_mul _
 
-/-- The product `q_μ` for a partition of `n` is homogeneous of degree `n`. -/
+/-- The product $`q_{\mu}` for a partition of {lean}`n` is homogeneous of degree {lean}`n`. -/
 theorem isHomogeneous_ramPsumPart (Q : R) {n : ℕ} (μ : n.Partition) :
     (ramPsumPart σ R Q μ).IsHomogeneous n := by
   rw [ramPsumPart_def]
@@ -153,7 +163,7 @@ theorem isHomogeneous_ramPsumPart (Q : R) {n : ℕ} (μ : n.Partition) :
         ⟨ramPsum_isSymmetric σ R Q k, isHomogeneous_ramPsum σ R Q k⟩)).2
   simpa only [Multiset.map_id, μ.parts_sum] using h
 
-/-- The product `q_μ` belongs to the degree-`n` symmetric homogeneous submodule. -/
+/-- The product $`q_{\mu}` belongs to the degree-{lean}`n` symmetric homogeneous submodule. -/
 theorem ramPsumPart_mem_symmetricHomogeneousSubmodule (Q : R) {n : ℕ} (μ : n.Partition) :
     ramPsumPart σ R Q μ ∈ symmetricHomogeneousSubmodule σ R n :=
   mem_symmetricHomogeneousSubmodule.mpr
@@ -167,8 +177,8 @@ section Generating
 
 variable {σ : Type*} [Fintype σ] [DecidableEq σ] {R : Type*} [CommRing R]
 
-/-- The generating series `1 + (Q - 1) ∑ q_m tᵐ` is the product of the generating series of the
-signed `eₐ` and of the `Qᵇ h_b`. -/
+/-- The generating series $`1 + (Q - 1) \sum q_m t^m` is the product of the generating series of the
+signed $`e_a` and of the $`Q^b h_b`. -/
 private theorem one_add_mk_ramPsum_eq (Q : R) :
     1 + C (MvPolynomial.C (Q - 1)) * mk (ramPsum σ R Q) =
       (mk fun n ↦ (-1 : MvPolynomial σ R) ^ n * MvPolynomial.esymm σ R n) *
@@ -190,9 +200,9 @@ private theorem one_add_mk_ramPsum_eq (Q : R) :
   simp only [map_add, map_mul, map_one, map_pow, map_neg, map_sub]
   ring
 
-/-- **The generating function of Ram's deformed power sums**:
-`(1 + (Q - 1) ∑ q_m tᵐ) ∏ᵢ (1 - Q xᵢ t) = ∏ᵢ (1 - xᵢ t)`, that is,
-`1 + (Q - 1) ∑_{m ≥ 1} q_m tᵐ = ∏ᵢ (1 - xᵢ t) / (1 - Q xᵢ t)`. -/
+/-- *The generating function of Ram's deformed power sums*:
+$`\left(1 + (Q - 1) \sum q_m t^m\right) \prod_i (1 - Q x_i t) = \prod_i (1 - x_i t)`, that is,
+$`1 + (Q - 1) \sum_{m \ge 1} q_m t^m = \prod_i \frac{1 - x_i t}{1 - Q x_i t}`. -/
 theorem ramPsum_generating_function (Q : R) :
     (1 + C (MvPolynomial.C (Q - 1)) * mk (ramPsum σ R Q)) *
         ∏ i, (1 - C (MvPolynomial.C Q * MvPolynomial.X i) * X) =
@@ -216,8 +226,8 @@ section PowerSum
 
 variable {σ : Type*} [Fintype σ] [DecidableEq σ] {R : Type*} [CommRing R]
 
-/-- The generating series of the `q_m` is the product of the generating series of the signed `eₐ`
-and of the `[b]_Q h_b`. -/
+/-- The generating series of the $`q_m` is the product of the generating series of the signed $`e_a`
+and of the $`[b]_Q h_b`. -/
 private theorem mk_ramPsum_eq (Q : R) :
     mk (ramPsum σ R Q) = (mk fun n ↦ (-1 : MvPolynomial σ R) ^ n * MvPolynomial.esymm σ R n) *
       mk fun n ↦ MvPolynomial.C (∑ i ∈ range n, Q ^ i) * MvPolynomial.hsymm σ R n := by
@@ -227,10 +237,10 @@ private theorem mk_ramPsum_eq (Q : R) :
   simp only [coeff_mk, map_mul, map_pow, map_neg, map_one]
   ring
 
-/-- The logarithmic derivative of the generating series `K(t)` of the `[b]_Q h_b`:
-`t K'(t) = P(t) K(t) + H(Q t) W(t)`, where `P` and `W` are the generating series of the `p_n` and
-of the `[n]_Q p_n`. Coefficientwise this is Newton's identity for the `h_n` combined with
-`[a + b]_Q = [a]_Q + Qᵃ [b]_Q`. -/
+/-- The logarithmic derivative of the generating series $`K(t)` of the $`[b]_Q h_b`:
+$`t K'(t) = P(t) K(t) + H(Q t) W(t)`, where $`P` and $`W` are the generating series of the $`p_n`
+and of the $`[n]_Q p_n`. Coefficientwise this is Newton's identity for the $`h_n` combined with
+$`[a + b]_Q = [a]_Q + Q^a [b]_Q`. -/
 private theorem X_mul_derivative_mk_geom_sum_mul_hsymm (Q : R) :
     X * d⁄dX (mk fun n ↦ MvPolynomial.C (∑ i ∈ range n, Q ^ i) * MvPolynomial.hsymm σ R n) =
       (mk fun n ↦ if n = 0 then 0 else MvPolynomial.psum σ R n) *
@@ -260,8 +270,8 @@ private theorem X_mul_derivative_mk_geom_sum_mul_hsymm (Q : R) :
     simp only [map_add, map_mul, map_pow]
     ring
 
-/-- **The logarithmic derivative of the generating function of Ram's deformed power sums**:
-`t F'(t) = (1 + (Q - 1) F(t)) W(t)` for `F(t) = ∑ q_m tᵐ` and `W(t) = ∑ [n]_Q p_n tⁿ`. -/
+/-- *The logarithmic derivative of the generating function of Ram's deformed power sums*:
+$`t F'(t) = (1 + (Q - 1) F(t)) W(t)` for $`F(t) = \sum q_m t^m` and $`W(t) = \sum [n]_Q p_n t^n`. -/
 theorem X_mul_derivative_mk_ramPsum (Q : R) :
     X * d⁄dX (mk (ramPsum σ R Q)) =
       (1 + C (MvPolynomial.C (Q - 1)) * mk (ramPsum σ R Q)) *
@@ -273,9 +283,9 @@ theorem X_mul_derivative_mk_ramPsum (Q : R) :
   linear_combination (mk fun n ↦ (-1 : MvPolynomial σ R) ^ n * MvPolynomial.esymm σ R n) * hK +
     (mk fun n ↦ MvPolynomial.C (∑ i ∈ range n, Q ^ i) * MvPolynomial.hsymm σ R n) * hE
 
-/-- **The Newton-type recursion for Ram's deformed power sums**:
-`m q_m = [m]_Q p_m + (Q - 1) ∑_{j + k = m} q_j [k]_Q p_k`. The terms with `j = 0` or `k = 0`
-vanish, since `q₀ = 0` and `[0]_Q = 0`. -/
+/-- *The Newton-type recursion for Ram's deformed power sums*:
+$`m q_m = [m]_Q p_m + (Q - 1) \sum_{j + k = m} q_j [k]_Q p_k`. The terms with $`j = 0` or $`k = 0`
+vanish, since $`q_0 = 0` and $`[0]_Q = 0`. -/
 theorem natCast_mul_ramPsum (Q : R) (m : ℕ) :
     (m : MvPolynomial σ R) * ramPsum σ R Q m =
       MvPolynomial.C (∑ i ∈ range m, Q ^ i) * MvPolynomial.psum σ R m +
@@ -287,7 +297,7 @@ theorem natCast_mul_ramPsum (Q : R) (m : ℕ) :
     coeff_mul, coeff_mk] at h
   simpa only [coeff_mk] using h
 
-/-- **Ram's deformed power sums at `Q = 1` are the power sums**: `q_m = p_m` for `m ≠ 0`. -/
+/-- *Ram's deformed power sums at $`Q = 1` are the power sums*: $`q_m = p_m` for $`m \ne 0`. -/
 theorem ramPsum_one_left {m : ℕ} (hm : m ≠ 0) : ramPsum σ R 1 m = MvPolynomial.psum σ R m := by
   have hK : (mk fun n ↦ MvPolynomial.C (∑ i ∈ range n, (1 : R) ^ i) *
       MvPolynomial.hsymm σ R n) = X * d⁄dX (mk fun n ↦ MvPolynomial.hsymm σ R n) := by
@@ -298,7 +308,7 @@ theorem ramPsum_one_left {m : ℕ} (hm : m ≠ 0) : ramPsum σ R 1 m = MvPolynom
     mk_hsymm_mul_mk_neg_one_pow_mul_esymm_eq_one, one_mul] at h
   simpa [hm] using h
 
-/-- At `Q = 1` the products `q_μ` are the power-sum products `p_μ`. -/
+/-- At $`Q = 1` the products $`q_{\mu}` are the power-sum products $`p_{\mu}`. -/
 @[simp]
 theorem ramPsumPart_one_left {n : ℕ} (μ : n.Partition) :
     ramPsumPart σ R 1 μ = MvPolynomial.psumPart σ R μ := by
@@ -306,8 +316,8 @@ theorem ramPsumPart_one_left {n : ℕ} (μ : n.Partition) :
   congr 1
   exact Multiset.map_congr rfl fun m hm ↦ ramPsum_one_left (μ.parts_pos hm).ne'
 
-/-- **Ram's deformed power sums are polynomials in the power sums.** Over a `ℚ`-algebra, `q_m`
-lies in the subalgebra generated by `p₁, …, p_m`. -/
+/-- *Ram's deformed power sums are polynomials in the power sums.* Over a $`\mathbb{Q}`-algebra,
+$`q_m` lies in the subalgebra generated by $`p_1, \ldots, p_m`. -/
 theorem ramPsum_mem_adjoin_psum [Algebra ℚ R] (Q : R) (m : ℕ) :
     ramPsum σ R Q m ∈ Algebra.adjoin R (MvPolynomial.psum σ R '' Set.Icc 1 m) := by
   induction m using Nat.strong_induction_on with
@@ -340,12 +350,12 @@ section Small
 
 variable {σ : Type*} [Fintype σ] [DecidableEq σ] {R : Type*} [CommRing R]
 
-/-- `q₁ = p₁`. -/
+/-- $`q_1 = p_1`. -/
 @[simp]
 theorem ramPsum_one_right (Q : R) : ramPsum σ R Q 1 = MvPolynomial.psum σ R 1 := by
   simp [ramPsum, Finset.Nat.antidiagonal_succ, MvPolynomial.hsymm_one, MvPolynomial.psum_one]
 
-/-- `q₂ = Q h₂ - e₂`, that is `Q s_(2) - s_(1,1)`. -/
+/-- $`q_2 = Q h_2 - e_2`, that is $`Q s_2 - s_{1,1}`. -/
 theorem ramPsum_two (Q : R) :
     ramPsum σ R Q 2 = MvPolynomial.C Q * MvPolynomial.hsymm σ R 2 - MvPolynomial.esymm σ R 2 := by
   -- The `h`--`e` convolution in degree two: `e₂ - h₁ e₁ + h₂ = 0`.
@@ -359,7 +369,7 @@ theorem ramPsum_two (Q : R) :
     mul_zero, MvPolynomial.C_0, zero_mul, add_zero] at hconv ⊢
   linear_combination hconv
 
-/-- `2 q₂ = (Q + 1) p₂ + (Q - 1) p₁²`, the case `m = 2` of the Newton-type recursion. -/
+/-- $`2 q_2 = (Q + 1) p_2 + (Q - 1) p_1^2`, the case $`m = 2` of the Newton-type recursion. -/
 theorem two_mul_ramPsum_two (Q : R) :
     2 * ramPsum σ R Q 2 = MvPolynomial.C (Q + 1) * MvPolynomial.psum σ R 2 +
       MvPolynomial.C (Q - 1) * MvPolynomial.psum σ R 1 ^ 2 := by
@@ -373,7 +383,7 @@ theorem two_mul_ramPsum_two (Q : R) :
   simp only [map_add, map_sub, map_one, MvPolynomial.psum_one]
   linear_combination h
 
-/-- **In one variable**, `q_m = Q ^ (m - 1) xᵐ` for `m ≠ 0`. -/
+/-- *In one variable*, $`q_m = Q^{m - 1} x^m` for $`m \ne 0`. -/
 theorem ramPsum_of_unique [Unique σ] (Q : R) {m : ℕ} (hm : m ≠ 0) :
     ramPsum σ R Q m = MvPolynomial.C (Q ^ (m - 1)) * MvPolynomial.X default ^ m := by
   obtain ⟨k, rfl⟩ := Nat.exists_eq_succ_of_ne_zero hm

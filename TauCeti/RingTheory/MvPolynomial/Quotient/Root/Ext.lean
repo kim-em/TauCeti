@@ -10,28 +10,36 @@ public import TauCeti.RingTheory.MvPolynomial.Quotient.Root.Trace
 import Mathlib.RingTheory.RegularLocalRing.Polynomial
 import TauCeti.Algebra.Category.ModuleCat.RestrictScalars
 import TauCeti.Algebra.Homology.Ext.Basic
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Higher Ext of the root stages of a normal-crossing hypersurface
 
-Let `A = 𝔽_p[tᵢ : i ∈ σ] / (∏ᵢ tᵢ)` for a finite nonempty coordinate type `σ`. The root stage
-`MonomialRootAlgebra.rootModule m` is `A` with scalars restricted along the `m`-fold Frobenius.
-This file identifies it with the module restricted along `iterateFrobenius`
-(`MonomialRootAlgebra.rootModuleIso`). Hence it is Gorenstein-projective over `A`, and its
-positive Ext groups into any projective `A`-module vanish
-(`MonomialRootAlgebra.subsingleton_ext_rootModule`).
+Let $`A = \mathbb{F}_p[t_i : i \in \sigma] / (\prod_i t_i)` for a finite nonempty coordinate type
+$`\sigma`. The root stage
+{name (full := TauCeti.MonomialRootAlgebra.rootModule)}`MonomialRootAlgebra.rootModule` $`m` is $`A`
+with scalars restricted along the $`m`-fold Frobenius. This file identifies it with the module
+restricted along {name}`iterateFrobenius`
+({forward (full := TauCeti.MonomialRootAlgebra.rootModuleIso)}`MonomialRootAlgebra.rootModuleIso`).
+Hence it is Gorenstein-projective over $`A`, and its positive Ext groups into any projective
+$`A`-module vanish
+({forward (full := TauCeti.MonomialRootAlgebra.subsingleton_ext_rootModule)}`MonomialRootAlgebra.subsingleton_ext_rootModule`).
 
-With target `A` itself, this vanishing and the perfect projection pairing
-`MonomialRootAlgebra.projectionPairing` say that the projection trace identifies the root stage
-with its derived `A`-linear dual `RHom_A(A_m, A)`. The theorem
-`MonomialRootAlgebra.monomial_root_duality` states this derived duality: an `A`-linear map
-`τ : A_m → A`, given on coordinate monomials by dividing exponents by `p ^ m` when all are
-divisible and by zero otherwise, whose multiplication adjoint `x ↦ (y ↦ τ (x y))` is bijective,
-together with the vanishing of `Extᵏ_A(A_m, A)` for `k > 0`.
+With target $`A` itself, this vanishing and the perfect projection pairing
+{name (full := TauCeti.MonomialRootAlgebra.projectionPairing)}`MonomialRootAlgebra.projectionPairing`
+say that the projection trace identifies the root stage with its derived $`A`-linear dual
+$`\operatorname{RHom}_A(A_m, A)`. The theorem
+{forward (full := TauCeti.MonomialRootAlgebra.monomial_root_duality)}`MonomialRootAlgebra.monomial_root_duality`
+states this derived duality: an $`A`-linear map $`\tau : A_m \to A`, given on coordinate monomials
+by dividing exponents by $`p^m` when all are divisible and by zero otherwise, whose multiplication
+adjoint $`x \mapsto (y \mapsto \tau(x y))` is bijective, together with the vanishing of
+$`\operatorname{Ext}^k_A(A_m, A)` for $`k > 0`.
 
 ## Reference
 
-* B. Zavyalov, *Mod-p Poincaré Duality in p-adic Analytic Geometry*,
+* B. Zavyalov, _Mod-p Poincaré Duality in p-adic Analytic Geometry_,
   [Theorem 4.3.2](https://arxiv.org/abs/2111.01830v3).
 -/
 
@@ -48,22 +56,22 @@ variable {p : ℕ} {σ : Type*} [Fintype σ] [Nonempty σ] [Fact p.Prime]
 local notation "A" => MonomialRootAlgebra (ZMod p) σ
 local notation "π" => Ideal.Quotient.mk (Ideal.span {∏ i : σ, (X i : MvPolynomial σ (ZMod p))})
 
-/-- The `m`-th root stage is the hypersurface ring with scalars restricted along the `m`-fold
-Frobenius, as an object of `ModuleCat`. -/
+/-- The {lean}`m`-th root stage is the hypersurface ring with scalars restricted along the
+{lean}`m`-fold Frobenius, as an object of {name}`ModuleCat`. -/
 noncomputable def rootModuleIso (m : ℕ) :
     rootModule (p := p) (σ := σ) m ≅
       (ModuleCat.restrictScalars (iterateFrobenius A p m)).obj (ModuleCat.of A A) :=
   (RingHom.restrictScalarsIsoOfAddEquiv (iterateFrobenius A p m) (Z := ModuleCat.of A A)
     (toRoot m) fun b z ↦ by rw [smul_toRoot, iterateFrobenius_def, smul_eq_mul]).symm
 
-/-- The isomorphism `rootModuleIso` sends a root-stage element to its underlying quotient
+/-- The isomorphism {name}`rootModuleIso` sends a root-stage element to its underlying quotient
 class. -/
 @[simp]
 theorem rootModuleIso_hom_toRoot (m : ℕ) (a : A) :
     (rootModuleIso (p := p) (σ := σ) m).hom (toRoot m a) = a :=
   (RingHom.restrictScalarsIsoOfAddEquiv_inv_apply _ _ _ _).trans ((toRoot m).symm_apply_apply a)
 
-/-- The inverse of `rootModuleIso` regards a quotient class as a root-stage element. -/
+/-- The inverse of {name}`rootModuleIso` regards a quotient class as a root-stage element. -/
 @[simp]
 theorem rootModuleIso_inv_apply (m : ℕ) (a : A) :
     (rootModuleIso (p := p) (σ := σ) m).inv a = toRoot m a :=
@@ -71,7 +79,7 @@ theorem rootModuleIso_inv_apply (m : ℕ) (a : A) :
 
 /-- All positive Ext groups from a root stage of the normal-crossing hypersurface into a
 projective module vanish. With target the hypersurface ring itself, this is the vanishing of
-`Extᵏ_A(A_m, A)` for `k > 0`. -/
+$`\operatorname{Ext}^k_A(A_m, A)` for $`k > 0`. -/
 theorem subsingleton_ext_rootModule (m : ℕ) (Q : ModuleCat A) [Module.Projective A Q]
     {k : ℕ} (hk : 0 < k) :
     Subsingleton (Abelian.Ext (rootModule (p := p) (σ := σ) m) Q k) := by
@@ -80,12 +88,13 @@ theorem subsingleton_ext_rootModule (m : ℕ) (Q : ModuleCat A) [Module.Projecti
   have := subsingleton_ext_restrictScalars_iterateFrobenius_quotient p (ZMod p) hw m Q hk
   exact (extAddEquivOfIso (rootModuleIso m) (Iso.refl Q) k).toEquiv.subsingleton
 
-/-- **Derived duality of the root stages** of `A = 𝔽_p[tᵢ : i ∈ σ] / (∏ᵢ tᵢ)`. For every `m`
-there is an `A`-linear map `τ : A_m → A` sending `t ^ e` to `t ^ (e / p ^ m)` when `p ^ m`
-divides every exponent and to zero otherwise, whose multiplication adjoint
-`x ↦ (y ↦ τ (x y))` is bijective, and `Extᵏ_A(A_m, A) = 0` for every `k > 0`. Thus
-multiplication followed by `τ` identifies `A_m` with `RHom_A(A_m, A)`. The map `τ` is
-`MonomialRootAlgebra.projectionTrace` and the adjoint is `MonomialRootAlgebra.projectionPairing`.
+/-- *Derived duality of the root stages* of $`A = \mathbb{F}_p[t_i : i \in \sigma] / (\prod_i t_i)`.
+For every {lean}`m` there is an $`A`-linear map $`\tau : A_m \to A` sending $`t^e` to $`t^{e / p^m}`
+when $`p^m` divides every exponent and to zero otherwise, whose multiplication adjoint
+$`x \mapsto (y \mapsto \tau(x y))` is bijective, and $`\operatorname{Ext}^k_A(A_m, A) = 0` for every
+$`k > 0`. Thus multiplication followed by $`\tau` identifies $`A_m` with
+$`\operatorname{RHom}_A(A_m, A)`. The map $`\tau` is {name}`MonomialRootAlgebra.projectionTrace` and
+the adjoint is {name}`MonomialRootAlgebra.projectionPairing`.
 -/
 theorem monomial_root_duality (m : ℕ) :
     ∃ τ : rootStage (p := p) (σ := σ) m →ₗ[A] A,

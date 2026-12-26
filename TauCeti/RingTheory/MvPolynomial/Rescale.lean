@@ -7,34 +7,40 @@ module
 
 public import Mathlib.Algebra.MvPolynomial.Equiv
 public import Mathlib.RingTheory.Ideal.Maps
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Rescaling the variables of a multivariate polynomial
 
-For `a : σ → R`, `MvPolynomial.rescale a` is the `R`-algebra endomorphism of `MvPolynomial σ R`
-sending each variable `X i` to `a i * X i`. It multiplies the coefficient of the monomial `X^n`
-by `∏ i, a i ^ n i`, so supports can only shrink, and it is the polynomial counterpart of
-Mathlib's `MvPowerSeries.rescale`. When every `a i` is a unit, rescaling by `a` is an algebra
-automorphism with inverse the rescaling by the inverses, `MvPolynomial.rescaleEquiv`; then
-contracting an ideal along `rescale a` is the same as extending it along the inverse rescaling.
+For $`a : \sigma \to R`, {forward}`MvPolynomial.rescale` $`a` is the $`R`-algebra endomorphism of
+$`\operatorname{MvPolynomial}(\sigma, R)` sending each variable $`X(i)` to $`a(i) \cdot X(i)`. It
+multiplies the coefficient of the monomial $`X^n` by $`\prod_i a(i)^{n(i)}`, so supports can only
+shrink, and it is the polynomial counterpart of Mathlib's
+{name (scope := "Mathlib.RingTheory.MvPowerSeries.Substitution")}`MvPowerSeries.rescale`. When every
+$`a(i)` is a unit, rescaling by $`a` is an algebra automorphism with inverse the rescaling by the
+inverses, {forward}`MvPolynomial.rescaleEquiv`; then contracting an ideal along
+{forward}`MvPolynomial.rescale` $`a` is the same as extending it along the inverse rescaling.
 
-Such diagonal changes of variables relate algebra maps `X i ↦ f i` and `X i ↦ a i * f i`
-(`MvPolynomial.aeval_rescale`), for instance a presentation of a subalgebra by generators to the
-presentation by rescaled generators.
+Such diagonal changes of variables relate algebra maps $`X i \mapsto f i` and
+$`X(i) \mapsto a(i) \cdot f(i)` ({forward}`MvPolynomial.aeval_rescale`), for instance a presentation
+of a subalgebra by generators to the presentation by rescaled generators.
 
 ## Main declarations
 
-* `MvPolynomial.rescale`: the endomorphism `X i ↦ a i * X i`.
-* `MvPolynomial.coeff_rescale`: the coefficient of `X^n` is multiplied by `∏ i, a i ^ n i`.
-* `MvPolynomial.aeval_rescale`: evaluating a rescaled polynomial at `x` is evaluating it at
-  `a i • x i`.
-* `MvPolynomial.rescale_mul`: rescalings compose multiplicatively.
-* `MvPolynomial.rescale_rename`: rescaling commutes with renaming the variables.
-* `MvPolynomial.rescaleEquiv`: for units `u`, rescaling by `u` as an algebra automorphism, with
-  inverse `MvPolynomial.rescaleEquiv u⁻¹`.
-* `MvPolynomial.comap_rescale`, `MvPolynomial.comap_mapAlgHom_rescale`: contraction along the
-  rescaling by `a` (and its coefficientwise lift to polynomials) is extension along the rescaling
-  by an inverse family `b`.
+* {forward}`MvPolynomial.rescale`: the endomorphism $`X(i) \mapsto a(i) \cdot X(i)`.
+* {forward}`MvPolynomial.coeff_rescale`: the coefficient of $`X^n` is multiplied by
+  $`\prod_i a(i)^{n(i)}`.
+* {forward}`MvPolynomial.aeval_rescale`: evaluating a rescaled polynomial at $`x` is evaluating it
+  at $`a i \cdot x i`.
+* {forward}`MvPolynomial.rescale_mul`: rescalings compose multiplicatively.
+* {forward}`MvPolynomial.rescale_rename`: rescaling commutes with renaming the variables.
+* {forward}`MvPolynomial.rescaleEquiv`: for units $`u`, rescaling by $`u` as an algebra
+  automorphism, with inverse {name}`MvPolynomial.rescaleEquiv` of $`u^{-1}`.
+* {forward}`MvPolynomial.comap_rescale`, {forward}`MvPolynomial.comap_mapAlgHom_rescale`:
+  contraction along the rescaling by $`a` (and its coefficientwise lift to polynomials) is extension
+  along the rescaling by an inverse family $`b`.
 -/
 
 public section
@@ -45,8 +51,8 @@ namespace MvPolynomial
 
 variable {σ R : Type*} [CommSemiring R]
 
-/-- The `R`-algebra endomorphism of `MvPolynomial σ R` rescaling the variables, `X i ↦ a i * X i`.
-It sends `p(X)` to `p(a X)`. -/
+/-- The {lean}`R`-algebra endomorphism of {lean}`MvPolynomial σ R` rescaling the variables,
+$`X(i) \mapsto a(i) \cdot X(i)`. It sends $`p(X)` to $`p(a X)`. -/
 noncomputable def rescale (a : σ → R) : MvPolynomial σ R →ₐ[R] MvPolynomial σ R :=
   aeval fun i ↦ C (a i) * X i
 
@@ -57,7 +63,8 @@ theorem rescale_eq_aeval (a : σ → R) : rescale a = aeval fun i ↦ C (a i) * 
 theorem rescale_X (a : σ → R) (i : σ) : rescale a (X i) = C (a i) * X i :=
   aeval_X _ _
 
-/-- Evaluating a rescaled polynomial at `x` is evaluating the polynomial at `a i • x i`. -/
+/-- Evaluating a rescaled polynomial at {lean}`x` is evaluating the polynomial at $`a i \cdot x i`.
+-/
 theorem aeval_rescale {S : Type*} [CommSemiring S] [Algebra R S] (a : σ → R) (x : σ → S)
     (p : MvPolynomial σ R) : aeval x (rescale a p) = aeval (fun i ↦ a i • x i) p := by
   rw [← AlgHom.comp_apply]
@@ -65,7 +72,7 @@ theorem aeval_rescale {S : Type*} [CommSemiring S] [Algebra R S] (a : σ → R) 
   refine algHom_ext fun i ↦ ?_
   simp [Algebra.smul_def]
 
-/-- Rescaling the monomial `r X^n` multiplies its coefficient by `∏ i, a i ^ n i`. -/
+/-- Rescaling the monomial $`r X^n` multiplies its coefficient by $`\prod_i a(i)^{n(i)}`. -/
 @[simp]
 theorem rescale_monomial (a : σ → R) (n : σ →₀ ℕ) (r : R) :
     rescale a (monomial n r) = monomial n ((n.prod fun i k ↦ a i ^ k) * r) := by
@@ -73,7 +80,7 @@ theorem rescale_monomial (a : σ → R) (n : σ →₀ ℕ) (r : R) :
     map_prod, map_pow, aeval_X, mul_pow, Finset.prod_mul_distrib]
   ring
 
-/-- Rescaling multiplies the coefficient of `X^n` by `∏ i, a i ^ n i`. -/
+/-- Rescaling multiplies the coefficient of $`X^n` by $`\prod_i a(i)^{n(i)}`. -/
 @[simp]
 theorem coeff_rescale (a : σ → R) (p : MvPolynomial σ R) (n : σ →₀ ℕ) :
     (rescale a p).coeff n = (n.prod fun i k ↦ a i ^ k) * p.coeff n := by
@@ -105,14 +112,15 @@ theorem rescale_rescale (a b : σ → R) (p : MvPolynomial σ R) :
 theorem rescale_mul (a b : σ → R) : rescale (a * b) = (rescale b).comp (rescale a) :=
   AlgHom.ext fun p ↦ (rescale_rescale a b p).symm
 
-/-- Rescaling commutes with renaming: rescaling `rename e p` by `a` is renaming the rescaling of
-`p` by `a ∘ e`. -/
+/-- Rescaling commutes with renaming: rescaling {lean}`rename e p` by {lean}`a` is renaming the
+rescaling of {lean}`p` by $`a \circ e`. -/
 theorem rescale_rename {τ : Type*} (e : σ → τ) (a : τ → R) (p : MvPolynomial σ R) :
     rescale a (rename e p) = rename e (rescale (a ∘ e) p) := by
   rw [← AlgHom.comp_apply, ← AlgHom.comp_apply]
   exact DFunLike.congr_fun (algHom_ext fun i ↦ by simp) p
 
-/-- Rescaling by `a` and then by `b` is the identity when `a i * b i = 1` for every `i`. -/
+/-- Rescaling by {lean}`a` and then by {lean}`b` is the identity when $`a(i) \cdot b(i) = 1` for
+every $`i`. -/
 theorem rescale_rescale_of_mul_eq_one {a b : σ → R} (h : ∀ i, a i * b i = 1)
     (p : MvPolynomial σ R) : rescale b (rescale a p) = p := by
   have hab : a * b = 1 := funext fun i ↦ by rw [Pi.mul_apply, Pi.one_apply, h]
@@ -140,17 +148,17 @@ theorem rescaleEquiv_symm (u : σ → Rˣ) :
     (rescaleEquiv u).symm = rescaleEquiv (R := R) u⁻¹ :=
   (rfl)
 
-/-- If `a i * b i = 1` for every `i`, then the contraction of an ideal along the rescaling by `a`
-is its extension along the rescaling by `b`. -/
+/-- If $`a(i) \cdot b(i) = 1` for every $`i`, then the contraction of an ideal along the rescaling
+by {lean}`a` is its extension along the rescaling by {lean}`b`. -/
 theorem comap_rescale {a b : σ → R} (h : ∀ i, a i * b i = 1) (I : Ideal (MvPolynomial σ R)) :
     I.comap (rescale a) = I.map (rescale b : MvPolynomial σ R →+* MvPolynomial σ R) := by
   have h' (i : σ) : b i * a i = 1 := by rw [mul_comm, h]
   exact le_antisymm (Ideal.comap_le_map_of_inverse _ _ _ (rescale_rescale_of_mul_eq_one h))
     (Ideal.map_le_comap_of_inverse _ _ _ (rescale_rescale_of_mul_eq_one h'))
 
-/-- If `a i * b i = 1` for every `i`, then contracting an ideal of `(MvPolynomial σ R)[X]` along
-the coefficientwise rescaling by `a` equals extending it along the coefficientwise rescaling by
-`b`. -/
+/-- If $`a(i) \cdot b(i) = 1` for every $`i`, then contracting an ideal of
+{lean}`(MvPolynomial σ R)[X]` along the coefficientwise rescaling by {lean}`a` equals extending it
+along the coefficientwise rescaling by {lean}`b`. -/
 theorem comap_mapAlgHom_rescale {a b : σ → R} (h : ∀ i, a i * b i = 1)
     (I : Ideal (MvPolynomial σ R)[X]) :
     I.comap (Polynomial.mapAlgHom (rescale a)) =

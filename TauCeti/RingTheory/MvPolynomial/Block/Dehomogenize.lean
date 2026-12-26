@@ -10,50 +10,64 @@ public import TauCeti.RingTheory.MvPolynomial.Dehomogenization
 public import TauCeti.RingTheory.MvPolynomial.MultiHomogeneous.Basic
 public import TauCeti.RingTheory.MvPolynomial.RestrictSupport
 import TauCeti.RingTheory.MvPolynomial.WeightedHomogeneous
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Dehomogenization of two-coordinate blocks
 
-When each block `h : κ` carries two coordinates `(h, 0)` and `(h, 1)`, setting every homogenizing
-coordinate `X (h, 0)` to `1` and keeping `X (h, 1)` as `X h` defines the algebra map
-`MvPolynomial.blockDehomogenize : MvPolynomial (κ × Fin 2) R →ₐ[R] MvPolynomial κ R`, compatible
-with evaluation (`MvPolynomial.aeval_blockDehomogenize`, `MvPolynomial.eval_blockDehomogenize`),
-coefficient maps (`MvPolynomial.map_blockDehomogenize`), and coordinate-`1` inclusion
-(`MvPolynomial.blockDehomogenize_rename_one`). On a single block it agrees with
-`TauCeti.dehomogenize 0` (`MvPolynomial.blockDehomogenize_fin_one`), and after identifying `κ ⊕ κ`
-with `κ × Fin 2` it is the evaluation `X (.inl h) ↦ 1, X (.inr h) ↦ X h`
-(`MvPolynomial.blockDehomogenize_rename_sumElim`) inverse to `MvPolynomial.blockHomogenize id e` on
-multihomogeneous polynomials of multidegree `e`.
+When each block $`h : \kappa` carries two coordinates $`(h, 0)` and $`(h, 1)`, setting every
+homogenizing coordinate $`X(h, 0)` to $`1` and keeping $`X(h, 1)` as $`X(h)` defines the
+$`R`-algebra map {forward}`MvPolynomial.blockDehomogenize` from polynomials over $`R` in the
+variables $`\kappa \times \operatorname{Fin} 2` to polynomials over $`R` in the variables
+$`\kappa`, compatible with evaluation ({forward}`MvPolynomial.aeval_blockDehomogenize`,
+{forward}`MvPolynomial.eval_blockDehomogenize`), coefficient maps
+({forward}`MvPolynomial.map_blockDehomogenize`), and coordinate-$`1` inclusion
+({forward}`MvPolynomial.blockDehomogenize_rename_one`). On a single block it agrees with
+{name}`TauCeti.dehomogenize` at $`0` ({forward}`MvPolynomial.blockDehomogenize_fin_one`), and after
+identifying $`\kappa \oplus \kappa` with {forward_lean}`κ × Fin 2` it is the evaluation
+$`X(\operatorname{inl}(h)) \mapsto 1,\ X(\operatorname{inr}(h)) \mapsto X(h)`
+({forward}`MvPolynomial.blockDehomogenize_rename_sumElim`) inverse to
+{name}`MvPolynomial.blockHomogenize` applied to {name}`id` and $`e` on multihomogeneous
+polynomials of multidegree $`e`.
 
-For any polynomial `P`, every exponent in `(blockDehomogenize P).support` is the coordinate-`1`
-restriction of an exponent in `P.support`
-(`MvPolynomial.exists_mem_support_of_mem_support_blockDehomogenize`). When `P` is multihomogeneous
-of any multidegree `e : κ → ℕ`, the homogenizing exponent `n (h, 0) = e h - n (h, 1)` is determined
-by the affine exponent `n (h, 1)`, so `blockDehomogenize` preserves coefficients at multidegree-`e`
-exponents (`MvPolynomial.IsMultiHomogeneous.coeff_blockDehomogenize`), is injective on
-multihomogeneous polynomials of fixed multidegree (`MvPolynomial.blockDehomogenize_injOn`),
-preserves the set of nonzero coefficients
-(`MvPolynomial.IsMultiHomogeneous.exists_coeff_eq_of_mem_support_blockDehomogenize`,
-`MvPolynomial.IsMultiHomogeneous.exists_coeff_blockDehomogenize_eq_of_mem_support`) and nonvanishing
-(`MvPolynomial.IsMultiHomogeneous.blockDehomogenize_eq_zero`), and bounds the partial degrees by `e`
-(`MvPolynomial.IsMultiHomogeneous.degreeOf_blockDehomogenize_le`).
+For any polynomial $`P`, every exponent in the support ({name}`MvPolynomial.support`) of
+{forward}`MvPolynomial.blockDehomogenize` applied to $`P` is the coordinate-$`1` restriction of an
+exponent in {name}`MvPolynomial.support` of $`P`
+({forward}`MvPolynomial.exists_mem_support_of_mem_support_blockDehomogenize`). When $`P` is
+multihomogeneous of any multidegree $`e : \kappa \to \mathbb{N}`, the homogenizing exponent
+$`n(h, 0) = e(h) - n(h, 1)` is determined by the affine exponent $`n(h, 1)`, so
+{forward (full := MvPolynomial.blockDehomogenize)}`blockDehomogenize` preserves coefficients at
+multidegree-$`e` exponents ({forward}`MvPolynomial.IsMultiHomogeneous.coeff_blockDehomogenize`), is
+injective on multihomogeneous polynomials of fixed multidegree
+({forward}`MvPolynomial.blockDehomogenize_injOn`), preserves the set of nonzero coefficients
+({forward}`MvPolynomial.IsMultiHomogeneous.exists_coeff_eq_of_mem_support_blockDehomogenize`,
+{forward}`MvPolynomial.IsMultiHomogeneous.exists_coeff_blockDehomogenize_eq_of_mem_support`) and
+nonvanishing ({forward}`MvPolynomial.IsMultiHomogeneous.blockDehomogenize_eq_zero`), and bounds the
+partial degrees by $`e` ({forward}`MvPolynomial.IsMultiHomogeneous.degreeOf_blockDehomogenize_le`).
 
 For finitely many blocks the two directions are inverse linear isomorphisms: block homogenization,
-written in the coordinates `κ × Fin 2`, is multihomogeneous of multidegree `e`
-(`MvPolynomial.isMultiHomogeneous_rename_blockHomogenize`) and dehomogenizes back to every
-polynomial of partial degrees at most `e`
-(`MvPolynomial.blockDehomogenize_rename_blockHomogenize`). Together with injectivity this gives
-`MvPolynomial.blockDehomogenizeEquiv e`, from the multihomogeneous polynomials of multidegree `e`
-onto `restrictSupport R {m | ∀ h, m h ≤ e h}`.
+written in the coordinates {forward_lean}`κ × Fin 2`, is multihomogeneous of multidegree $`e`
+({forward}`MvPolynomial.isMultiHomogeneous_rename_blockHomogenize`) and dehomogenizes back to every
+polynomial of partial degrees at most $`e`
+({forward}`MvPolynomial.blockDehomogenize_rename_blockHomogenize`). Together with injectivity this
+gives {forward}`MvPolynomial.blockDehomogenizeEquiv` applied to $`e`, from the multihomogeneous
+polynomials of multidegree $`e` onto {name}`MvPolynomial.restrictSupport` of $`R` and
+$`\{m \mid \forall h,\ m(h) \le e(h)\}`.
 
 ## References
 
-* E. Bombieri and W. Gubler, *Heights in Diophantine Geometry*, Cambridge University Press
+* E. Bombieri and W. Gubler, _Heights in Diophantine Geometry_, Cambridge University Press
   (2006), proof of Lemma 7.5.19.
-* Ralf Stephan, `DiophantineApproximation/FormIndex.lean`,
-  `DiophantineApproximation/FormSpecialization.lean`, and
-  `DiophantineApproximation/GeneralizedRothLemma.lean` in `rwst/Subspace-Theorems`, commit
-  `09835cb23557ae5ae0cf55a9c4ab9055f5d60338` (Apache 2.0).
+* Ralf Stephan,
+  [DiophantineApproximation/FormIndex.lean](https://github.com/rwst/Subspace-Theorems/blob/09835cb23557ae5ae0cf55a9c4ab9055f5d60338/DiophantineApproximation/FormIndex.lean),
+  [DiophantineApproximation/FormSpecialization.lean](https://github.com/rwst/Subspace-Theorems/blob/09835cb23557ae5ae0cf55a9c4ab9055f5d60338/DiophantineApproximation/FormSpecialization.lean),
+  and
+  [DiophantineApproximation/GeneralizedRothLemma.lean](https://github.com/rwst/Subspace-Theorems/blob/09835cb23557ae5ae0cf55a9c4ab9055f5d60338/DiophantineApproximation/GeneralizedRothLemma.lean)
+  in [rwst/Subspace-Theorems](https://github.com/rwst/Subspace-Theorems), commit
+  [09835cb23557ae5ae0cf55a9c4ab9055f5d60338](https://github.com/rwst/Subspace-Theorems/commit/09835cb23557ae5ae0cf55a9c4ab9055f5d60338)
+  (Apache 2.0).
 -/
 
 public section
@@ -64,12 +78,12 @@ open Finset
 
 variable {R κ : Type*} [CommSemiring R]
 
-/-- Setting the homogenizing variable `X (h, 0)` of each two-variable block `h` to `1` and sending
-the affine variable `X (h, 1)` to `X h`. -/
+/-- Setting the homogenizing variable $`X(h, 0)` of each two-variable block $`h` to $`1` and sending
+the affine variable $`X(h, 1)` to $`X(h)`. -/
 noncomputable def blockDehomogenize : MvPolynomial (κ × Fin 2) R →ₐ[R] MvPolynomial κ R :=
   aeval fun p ↦ ![1, X p.1] p.2
 
-/-- Defining evaluation formula for `blockDehomogenize`. -/
+/-- Defining evaluation formula for {name}`blockDehomogenize`. -/
 theorem blockDehomogenize_def :
     blockDehomogenize (R := R) (κ := κ) = aeval fun p ↦ ![1, X p.1] p.2 :=
   (rfl)
@@ -84,8 +98,9 @@ theorem blockDehomogenize_X_one (h : κ) :
     blockDehomogenize (X (h, 1) : MvPolynomial (κ × Fin 2) R) = X h := by
   simp [blockDehomogenize_def]
 
-/-- Evaluating `blockDehomogenize P` at `a : κ → S` evaluates `P` with each homogenizing coordinate
-`(h, 0)` set to `1` and each affine coordinate `(h, 1)` set to `a h`. -/
+/-- Evaluating {lean}`blockDehomogenize P` at $`a : \kappa \to S` evaluates {lean}`P` with each
+homogenizing coordinate $`(h, 0)` set to $`1` and each affine coordinate $`(h, 1)` set to $`a(h)`.
+-/
 @[simp]
 theorem aeval_blockDehomogenize {S : Type*} [CommSemiring S] [Algebra R S] (a : κ → S)
     (P : MvPolynomial (κ × Fin 2) R) :
@@ -95,14 +110,14 @@ theorem aeval_blockDehomogenize {S : Type*} [CommSemiring S] [Algebra R S] (a : 
   ext ⟨h, i⟩ : 1
   fin_cases i <;> simp
 
-/-- Pointwise evaluation of `blockDehomogenize P` at `a : κ → R` evaluates `P` at
-`p ↦ ![1, a p.1] p.2`. -/
+/-- Pointwise evaluation of {lean}`blockDehomogenize P` at $`a : \kappa \to R` evaluates {lean}`P`
+at {lean}`fun p : κ × Fin 2 ↦ ![1, a p.1] p.2`. -/
 @[simp]
 theorem eval_blockDehomogenize (a : κ → R) (P : MvPolynomial (κ × Fin 2) R) :
     eval a (blockDehomogenize P) = eval (fun p ↦ ![1, a p.1] p.2) P := by
   simpa only [aeval_eq_eval] using aeval_blockDehomogenize a P
 
-/-- Changing coefficients along a ring homomorphism commutes with `blockDehomogenize`. -/
+/-- Changing coefficients along a ring homomorphism commutes with {name}`blockDehomogenize`. -/
 @[simp]
 theorem map_blockDehomogenize {S : Type*} [CommSemiring S] (f : R →+* S)
     (P : MvPolynomial (κ × Fin 2) R) :
@@ -113,8 +128,8 @@ theorem map_blockDehomogenize {S : Type*} [CommSemiring S] (f : R →+* S)
   ext ⟨h, i⟩
   fin_cases i <;> simp
 
-/-- Embedding `MvPolynomial κ R` into the coordinate-`1` variables and applying `blockDehomogenize`
-is the identity. -/
+/-- Embedding {lean}`MvPolynomial κ R` into the coordinate-$`1` variables and applying
+{name}`blockDehomogenize` is the identity. -/
 @[simp]
 theorem blockDehomogenize_rename_one (F : MvPolynomial κ R) :
     blockDehomogenize (rename (·, (1 : Fin 2)) F) = F := by
@@ -123,16 +138,18 @@ theorem blockDehomogenize_rename_one (F : MvPolynomial κ R) :
   ext h : 1
   simp
 
-/-- On `κ ⊕ κ`, renaming `.inl h ↦ (h, 0)` and `.inr h ↦ (h, 1)` and applying `blockDehomogenize`
-is the evaluation `Sum.elim (fun _ ↦ 1) X` used in `MvPolynomial.blockHomogenize`. -/
+/-- On $`\kappa \oplus \kappa`, renaming $`\operatorname{inl}(h) \mapsto (h, 0)` and
+$`\operatorname{inr}(h) \mapsto (h, 1)` and applying {name}`blockDehomogenize` is the evaluation
+{lean}`(Sum.elim (fun _ ↦ 1) X : κ ⊕ κ → MvPolynomial κ R)` used in
+{name}`MvPolynomial.blockHomogenize`. -/
 theorem blockDehomogenize_rename_sumElim (F : MvPolynomial (κ ⊕ κ) R) :
     blockDehomogenize (rename (Sum.elim (·, 0) (·, 1)) F) = aeval (Sum.elim (fun _ ↦ 1) X) F := by
   suffices blockDehomogenize.comp (rename (R := R) (Sum.elim (·, 0) (·, 1))) =
       aeval (Sum.elim (fun _ ↦ 1) X) from AlgHom.congr_fun this F
   ext (h | h) : 1 <;> simp
 
-/-- On a single two-variable block `Fin 1 × Fin 2`, `blockDehomogenize` agrees with
-`TauCeti.dehomogenize 0` after dropping the unique block index. -/
+/-- On a single two-variable block {lean}`Fin 1 × Fin 2`, {name}`blockDehomogenize` agrees with
+{name}`TauCeti.dehomogenize` at $`0` after dropping the unique block index. -/
 theorem blockDehomogenize_fin_one (P : MvPolynomial (Fin 1 × Fin 2) R) :
     blockDehomogenize P = TauCeti.dehomogenize 0 (rename Prod.snd P) := by
   suffices blockDehomogenize (R := R) (κ := Fin 1) =
@@ -141,8 +158,8 @@ theorem blockDehomogenize_fin_one (P : MvPolynomial (Fin 1 × Fin 2) R) :
   fin_cases h
   fin_cases i <;> simp
 
-/-- `blockDehomogenize` drops the coordinate-`0` exponents of a monomial and keeps its
-coordinate-`1` exponents. -/
+/-- {name}`blockDehomogenize` drops the coordinate-$`0` exponents of a monomial and keeps its
+coordinate-$`1` exponents. -/
 @[simp]
 theorem blockDehomogenize_monomial (n : κ × Fin 2 →₀ ℕ) (c : R) :
     blockDehomogenize (monomial n c) =
@@ -162,8 +179,8 @@ theorem blockDehomogenize_monomial (n : κ × Fin 2 →₀ ℕ) (c : R) :
   rw [← monomial_mul_monomial, ← rename_monomial, ← rename_monomial,
     map_mul, h0, one_mul, blockDehomogenize_rename_one]
 
-/-- Every exponent in the support of `blockDehomogenize P` agrees with the coordinate-`1` exponents
-of some exponent in the support of `P`. -/
+/-- Every exponent in the support of {lean}`blockDehomogenize P` agrees with the coordinate-$`1`
+exponents of some exponent in the support of {lean}`P`. -/
 theorem exists_mem_support_of_mem_support_blockDehomogenize {P : MvPolynomial (κ × Fin 2) R}
     {m : κ →₀ ℕ} (hm : m ∈ (blockDehomogenize P).support) :
     ∃ n ∈ P.support, ∀ h, m h = n (h, 1) := by
@@ -188,9 +205,9 @@ private theorem add_eq_of_mem_support (hP : IsMultiHomogeneous e P)
   have := isMultiHomogeneous_iff.mp hP n (mem_support_iff.mp hn) h
   rwa [Fin.sum_univ_two] at this
 
-/-- For `P` multihomogeneous of multidegree `e` and any exponent `n` of multidegree `e`, the
-coefficient of `P` at `n` equals the coefficient of `blockDehomogenize P` at the coordinate-`1`
-restriction of `n`. -/
+/-- For {lean}`P` multihomogeneous of multidegree {lean}`e` and any exponent {lean}`n` of
+multidegree {lean}`e`, the coefficient of {lean}`P` at {lean}`n` equals the coefficient of
+{lean}`blockDehomogenize P` at the coordinate-$`1` restriction of {lean}`n`. -/
 theorem IsMultiHomogeneous.coeff_blockDehomogenize (hP : IsMultiHomogeneous e P)
     {n : κ × Fin 2 →₀ ℕ} (hn : ∀ h, n (h, 0) + n (h, 1) = e h) :
     (blockDehomogenize P).coeff (n.comapDomain (·, 1) (Prod.mk_left_injective 1).injOn) =
@@ -214,9 +231,9 @@ theorem IsMultiHomogeneous.coeff_blockDehomogenize (hP : IsMultiHomogeneous e P)
   · intro hnot
     simp [notMem_support_iff.mp hnot]
 
-/-- `blockDehomogenize` is injective on multihomogeneous polynomials of any fixed multidegree `e`:
-a multihomogeneous polynomial in two-coordinate blocks is determined by its multidegree and its
-dehomogenization. -/
+/-- {name}`blockDehomogenize` is injective on multihomogeneous polynomials of any fixed multidegree
+{lean}`e`: a multihomogeneous polynomial in two-coordinate blocks is determined by its multidegree
+and its dehomogenization. -/
 theorem blockDehomogenize_injOn (e : κ → ℕ) :
     Set.InjOn (blockDehomogenize (R := R) (κ := κ)) {P | IsMultiHomogeneous e P} := by
   intro P hP Q hQ h
@@ -229,8 +246,8 @@ theorem blockDehomogenize_injOn (e : κ → ℕ) :
     have hsum : ∑ i, n (h', i) ≠ e h' := by rwa [Fin.sum_univ_two]
     rw [IsMultiHomogeneous.coeff_eq_zero hP hsum, IsMultiHomogeneous.coeff_eq_zero hQ hsum]
 
-/-- Every nonzero coefficient of `blockDehomogenize P` is a coefficient of `P`, when `P` is
-multihomogeneous. -/
+/-- Every nonzero coefficient of {lean}`blockDehomogenize P` is a coefficient of {lean}`P`, when
+{lean}`P` is multihomogeneous. -/
 theorem IsMultiHomogeneous.exists_coeff_eq_of_mem_support_blockDehomogenize
     (hP : IsMultiHomogeneous e P) {m : κ →₀ ℕ} (hm : m ∈ (blockDehomogenize P).support) :
     ∃ n ∈ P.support, (blockDehomogenize P).coeff m = P.coeff n := by
@@ -240,8 +257,8 @@ theorem IsMultiHomogeneous.exists_coeff_eq_of_mem_support_blockDehomogenize
     simpa using hmn h
   exact ⟨n, hn, hm_eq ▸ hP.coeff_blockDehomogenize (add_eq_of_mem_support hP hn)⟩
 
-/-- Every nonzero coefficient of a multihomogeneous polynomial `P` occurs as a nonzero coefficient
-of `blockDehomogenize P` at the corresponding affine exponent. -/
+/-- Every nonzero coefficient of a multihomogeneous polynomial {lean}`P` occurs as a nonzero
+coefficient of {lean}`blockDehomogenize P` at the corresponding affine exponent. -/
 theorem IsMultiHomogeneous.exists_coeff_blockDehomogenize_eq_of_mem_support
     (hP : IsMultiHomogeneous e P) {n : κ × Fin 2 →₀ ℕ} (hn : n ∈ P.support) :
     ∃ m ∈ (blockDehomogenize P).support,
@@ -262,8 +279,8 @@ theorem IsMultiHomogeneous.blockDehomogenize_eq_zero (hP : IsMultiHomogeneous e 
 grind_pattern IsMultiHomogeneous.blockDehomogenize_eq_zero =>
   IsMultiHomogeneous e P, blockDehomogenize P
 
-/-- Dehomogenizing a multihomogeneous polynomial of multidegree `e` gives a polynomial of degree at
-most `e h` in each variable `h`. -/
+/-- Dehomogenizing a multihomogeneous polynomial of multidegree {lean}`e` gives a polynomial of
+degree at most {lean}`e h` in each variable {lean}`h`. -/
 theorem IsMultiHomogeneous.degreeOf_blockDehomogenize_le (hP : IsMultiHomogeneous e P) (h : κ) :
     (blockDehomogenize P).degreeOf h ≤ e h := by
   rw [degreeOf_le_iff]
@@ -277,8 +294,8 @@ section Equiv
 variable [Fintype κ]
 
 variable (e) in
-/-- Block homogenization, written in the coordinates `κ × Fin 2`, is multihomogeneous of
-multidegree `e`. -/
+/-- Block homogenization, written in the coordinates {lean}`κ × Fin 2`, is multihomogeneous of
+multidegree {lean}`e`. -/
 theorem isMultiHomogeneous_rename_blockHomogenize (f : MvPolynomial κ R) :
     IsMultiHomogeneous e (rename (Sum.elim (·, (0 : Fin 2)) (·, 1)) (blockHomogenize id e f)) := by
   refine isMultiHomogeneous_iff_forall_isWeightedHomogeneous.2 fun h ↦ ?_
@@ -287,7 +304,7 @@ theorem isMultiHomogeneous_rename_blockHomogenize (f : MvPolynomial κ R) :
   cases v <;> exact isWeightedHomogeneous_X R _ _
 
 omit [DecidableEq κ] in
-/-- Dehomogenizing the block homogenization of a polynomial of partial degrees at most `e`
+/-- Dehomogenizing the block homogenization of a polynomial of partial degrees at most {lean}`e`
 recovers it. -/
 theorem blockDehomogenize_rename_blockHomogenize {f : MvPolynomial κ R}
     (hf : f ∈ restrictSupport R {m : κ →₀ ℕ | ∀ h, m h ≤ e h}) :
@@ -298,10 +315,10 @@ theorem blockDehomogenize_rename_blockHomogenize {f : MvPolynomial κ R}
   exact (mem_restrictSupport_iff R).1 hf hm h
 
 variable (R e) in
-/-- **Dehomogenization of two-coordinate blocks as a linear isomorphism.** The polynomials in the
-variables `X (h, 0)`, `X (h, 1)` that are multihomogeneous of multidegree `e` correspond to the
-polynomials in the variables `X h` of partial degree at most `e h` in each `X h`. The map sets
-every homogenizing coordinate `X (h, 0)` to `1`, and its inverse is block homogenization. -/
+/-- *Dehomogenization of two-coordinate blocks as a linear isomorphism.* The polynomials in the
+variables $`X(h, 0)`, $`X(h, 1)` that are multihomogeneous of multidegree {lean}`e` correspond to
+the polynomials in the variables $`X(h)` of partial degree at most $`e(h)` in each $`X(h)`. The map
+sets every homogenizing coordinate $`X(h, 0)` to $`1`, and its inverse is block homogenization. -/
 noncomputable def blockDehomogenizeEquiv :
     multiHomogeneousSubmodule R (Fin 2) e ≃ₗ[R]
       restrictSupport R {m : κ →₀ ℕ | ∀ h, m h ≤ e h} where
@@ -334,8 +351,8 @@ theorem coe_blockDehomogenizeEquiv_symm_apply
       rename (Sum.elim (·, (0 : Fin 2)) (·, 1)) (blockHomogenize id e (f : MvPolynomial κ R)) :=
   (rfl)
 
-/-- The block homogenization of the monomial `X^m`, `m ≤ e`, is
-`∏ i, X (i, 1) ^ m i * X (i, 0) ^ (e i - m i)`. -/
+/-- The block homogenization of the monomial $`X^m`, $`m \le e`, is
+{lean}`(∏ i, X (i, (1 : Fin 2)) ^ m i * X (i, 0) ^ (e i - m i) : MvPolynomial (κ × Fin 2) R)`. -/
 theorem coe_blockDehomogenizeEquiv_symm_monomial {m : κ →₀ ℕ} (hm : ∀ h, m h ≤ e h) :
     (((blockDehomogenizeEquiv R e).symm ⟨monomial m 1, by simp [hm]⟩ :
         multiHomogeneousSubmodule R (Fin 2) e) : MvPolynomial (κ × Fin 2) R) =

@@ -17,59 +17,70 @@ import TauCeti.LinearAlgebra.LinearIndependent.Evaluation
 import TauCeti.RingTheory.MvPolynomial.Finrank
 import TauCeti.RingTheory.MvPolynomial.Quotient.Flat
 import TauCeti.RingTheory.MvPolynomial.Quotient.Monomial
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Flat families of ideals cut out by points
 
-Let `k` be a field and `σ` a set of variables. An ideal `I` of `k[X_s : s ∈ σ]` is *cut out in the
-chart `c` by points `p a ∈ k ^ σ`, with ranks `n` up to `i`* (`TauCeti.IsCutOut r i n c p I`) if
-`X c - 1 ∈ I`, for every `j` the forms of degree `r ^ j` modulo `I` have `Module.finrank` equal to
-`n j` (which is `0` for an infinite-dimensional space, so the ranks are meaningful for finite `σ`),
-and for `j ≤ i` a form of degree `r ^ j` lies in `I` if and only if it vanishes at all the `p a`.
+Let $`k` be a field and $`\sigma` a set of variables. An ideal $`I` of $`k[X_s : s \in \sigma]` is
+*cut out in the chart $`c` by points $`p a \in k^{\sigma}`, with ranks $`n` up to $`i`*
+({forward}`TauCeti.IsCutOut` of $`r, i, n, c, p, I`) if $`X c - 1 \in I`, for every $`j` the forms
+of degree $`r^j` modulo $`I` have {name}`Module.finrank` equal to $`n(j)`
+(which is $`0` for an infinite-dimensional space, so the ranks are meaningful for finite $`\sigma`),
+and for $`j \le i` a form of degree $`r^j` lies in $`I`
+if and only if it vanishes at all the $`p(a)`.
 
-The main result, `TauCeti.IsCutOut.eq_map_and_flat`, says that such ideals form flat families.
-Let `σ` be finite, `φ : A →+* k` a local homomorphism, `ψ b : A →+* K` ring maps to a field with no
-common nonzero kernel element, `1 < r`, `i` a degree bound for `n`
-(`TauCeti.IsDegreeBound σ r n i`) and `P a ∈ A ^ σ` points. If `I₀` is cut out in the chart `c` by
-the `φ ∘ P a` and each `I b` by the `ψ b ∘ P a`, all with ranks `n` up to `i`, and `T` is the ideal
-of polynomials over `A` whose image under each `ψ b` lies in `I b`, then `I₀` is the image of `T`
-under `φ` and `A[X] ⧸ T` is flat over `A`.
+The main result, {forward}`TauCeti.IsCutOut.eq_map_and_flat`, says that such ideals form flat
+families. Let $`\sigma` be finite, $`\varphi` from $`A` to $`k` a local homomorphism, $`\psi(b)`
+from $`A` to $`K` ring maps to a field with no common nonzero kernel element, $`1 < r`, $`i` a
+degree bound for $`n` ({forward_lean}`TauCeti.IsDegreeBound σ r n i`) and $`P a \in A^{\sigma}`
+points. If $`I_0` is cut out in the chart $`c` by the $`\varphi \circ P a` and each $`I(b)` by the
+$`\psi b \circ P a`, all with ranks $`n` up to $`i`, and $`T` is the ideal of polynomials over $`A`
+whose image under each $`\psi b` lies in $`I(b)`, then $`I_0` is the image of $`T` under $`\varphi`
+and $`A[X] / T` is flat over $`A`.
 
 The proof fixes a monomial order and calls an exponent leading if it leads the nonzero reduction
-along `φ` of a form in `T` whose reduction lies in `I₀`. Division by forms with given leading
-exponents (`TauCeti.map_homogeneousSubmodule_eq_map_restrictSupport`) shows that the remaining
-standard monomials of degree `d` span the forms of degree `d` modulo any ideal containing the image
-of `T`. The determinants `TauCeti.cofactorForm` of monomials against their values at the points lie
-in `T`, and show that there are at most `n j` standard monomials of degree `r ^ j` for `j ≤ i`
-(`TauCeti.IsCutOut.ncard_sdiff_reducedLeadingExponents_le`), hence for all `j` by the degree bound.
-Comparing with the ranks, the standard monomials are independent modulo `I₀` and modulo `T`
-(`TauCeti.eq_zero_of_mem_restrictSupport_sdiff_reducedLeadingExponents`), which gives both claims;
-flatness follows from `TauCeti.flat_of_exists_restrictSupport_of_eq_zero`. Homogenization by the
-coordinate `X c` (`TauCeti.exists_isHomogeneous_sub_one_dvd_sub`, applied in
-`TauCeti.exists_mem_restrictSupport_sdiff_reducedLeadingExponents_mkₐ_eq`) passes from forms of
-degree `r ^ j` to all polynomials of total degree at most `j`. The cofactor forms are in
-`TauCeti.RingTheory.MvPolynomial.Evaluation.CofactorForm`, and the division step and the reduced
-leading exponents in `TauCeti.RingTheory.MvPolynomial.Groebner.ReducedNormalForm`.
+along $`\varphi` of a form in $`T` whose reduction lies in $`I_0`. Division by forms with given
+leading exponents ({name}`TauCeti.map_homogeneousSubmodule_eq_map_restrictSupport`) shows that the
+remaining standard monomials of degree $`d` span the forms of degree $`d` modulo any ideal
+containing the image of $`T`. The determinants {name}`TauCeti.cofactorForm` of monomials against
+their values at the points lie in $`T`, and show that there are at most $`n(j)` standard monomials
+of degree $`r^j` for $`j \le i`
+({forward}`TauCeti.IsCutOut.ncard_sdiff_reducedLeadingExponents_le`), hence for all $`j` by the
+degree bound. Comparing with the ranks, the standard monomials are independent modulo $`I_0` and
+modulo $`T` ({name}`TauCeti.eq_zero_of_mem_restrictSupport_sdiff_reducedLeadingExponents`), which
+gives both claims; flatness follows from {name}`TauCeti.flat_of_exists_restrictSupport_of_eq_zero`.
+Homogenization by the coordinate $`X(c)`
+({name (scope := "TauCeti.RingTheory.MvPolynomial.Homogeneous.LinearForm")}`TauCeti.exists_isHomogeneous_sub_one_dvd_sub`,
+applied in {name}`TauCeti.exists_mem_restrictSupport_sdiff_reducedLeadingExponents_mkₐ_eq`) passes
+from forms of degree $`r^j` to all polynomials of total degree at most $`j`. The cofactor forms are
+in {module}`TauCeti.RingTheory.MvPolynomial.Evaluation.CofactorForm`, and the division step and the
+reduced leading exponents in {module}`TauCeti.RingTheory.MvPolynomial.Groebner.ReducedNormalForm`.
 
 ## Main declarations
 
-* `TauCeti.IsCutOut`: an ideal cut out in a chart by points, with prescribed ranks.
-* `TauCeti.chartIdeal`: the ideal of a set of vectors in a chart, the vanishing ideal of the
-  vectors `v / v c` with `v c ≠ 0`.
-* `TauCeti.IsCutOut.det_eq_zero_iff`: monomials of degree `r ^ j`, `j ≤ i`, are dependent modulo
-  such an ideal iff all their minors at the points vanish.
-* `TauCeti.IsCutOut.map_cofactorForm_mem`: the cofactor forms at the points lie in the ideal.
-* `TauCeti.IsCutOut.ncard_sdiff_reducedLeadingExponents_le`: the count of standard monomials.
-* `TauCeti.IsCutOut.eq_map_and_flat`: ideals cut out by images of the same points form a flat
-  family.
+* {forward}`TauCeti.IsCutOut`: an ideal cut out in a chart by points, with prescribed ranks.
+* {forward}`TauCeti.chartIdeal`: the ideal of a set of vectors in a chart, the vanishing ideal of
+  the vectors $`v / v(c)` with $`v c \ne 0`.
+* {forward}`TauCeti.IsCutOut.det_eq_zero_iff`: monomials of degree $`r^j`, $`j \le i`, are dependent
+  modulo such an ideal iff all their minors at the points vanish.
+* {forward}`TauCeti.IsCutOut.map_cofactorForm_mem`: the cofactor forms at the points lie in the
+  ideal.
+* {forward}`TauCeti.IsCutOut.ncard_sdiff_reducedLeadingExponents_le`: the count of standard
+  monomials.
+* {forward}`TauCeti.IsCutOut.eq_map_and_flat`: ideals cut out by images of the same points form a
+  flat family.
 
 ## References
 
-* Ported from leanprover-community/riemann-hypothesis at commit `bc0e48a9c6` (Apache 2.0,
-  descended from https://github.com/lsernau/grh-lean), file
-  `src/Lib/Shimura/ThetaModuli/FlatClosure.lean` (`New.Variety.ThetaNull.IsCutOut`,
-  `New.Variety.ThetaNull.eq_map_and_flat_of_isCutOut` and the lemmas before it). The degree
-  bound is `TauCeti.IsDegreeBound` in place of the source's `IsCutDegree`.
+* Ported from leanprover-community/riemann-hypothesis at commit
+  [bc0e48a9c6](https://github.com/leanprover-community/riemann-hypothesis/commit/bc0e48a9c6)
+  (Apache 2.0, descended from https://github.com/lsernau/grh-lean), file
+  [src/Lib/Shimura/ThetaModuli/FlatClosure.lean](https://github.com/leanprover-community/riemann-hypothesis/blob/bc0e48a9c6/src/Lib/Shimura/ThetaModuli/FlatClosure.lean)
+  (the source's cut-out structure, the source's main flatness theorem and the lemmas before it). The
+  degree bound is {name}`TauCeti.IsDegreeBound` in place of the source's degree-bound predicate.
 -/
 
 public section
@@ -84,37 +95,41 @@ variable {ι κ σ A k K : Type*} [CommRing A] [Field k]
 
 /-! ### Ideals cut out by points -/
 
-/-- An ideal `I` of polynomials over the field `k` in the variables `σ` is *cut out in the chart
-`c` by the points `p a ∈ k ^ σ`, with ranks `n` up to `i`*: `X c - 1 ∈ I`, for every `j` the forms
-of degree `r ^ j` modulo `I` have `Module.finrank` equal to `n j` (which is `0` for an
-infinite-dimensional space, so the ranks are meaningful for finite `σ`), and for `j ≤ i` a form of
-degree `r ^ j` lies in `I` iff it vanishes at all the points `p a`. -/
+/-- An ideal {lean}`I` of polynomials over the field {lean}`k` in the variables {lean}`σ` is *cut
+out in the chart {lean}`c` by the points $`p a \in k^{\sigma}`, with ranks {lean}`n` up to
+{lean}`i`*: {lean}`X c - 1 ∈ I`, for every $`j` the forms of degree $`r^j` modulo {lean}`I` have
+{name}`Module.finrank` equal to $`n(j)` (which is $`0` for an infinite-dimensional space, so the
+ranks are meaningful for finite {lean}`σ`), and for $`j \le i` a form of degree $`r^j` lies in
+{lean}`I` iff it vanishes at all the points $`p(a)`. -/
 structure IsCutOut (r i : ℕ) (n : ℕ → ℕ) (c : σ) (p : ι → σ → k)
     (I : Ideal (MvPolynomial σ k)) : Prop where
-  /-- The coordinate `X c` is `1` modulo `I`: the ideal lives in the affine chart `c`. -/
+  /-- The coordinate $`X(c)` is $`1` modulo {lean}`I`: the ideal lives in the affine chart
+  {lean}`c`.
+-/
   X_sub_one_mem : X c - 1 ∈ I
-  /-- The forms of degree `r ^ j` modulo `I` have `Module.finrank` equal to `n j` (which is `0` for
-  an infinite-dimensional space). -/
+  /-- The forms of degree $`r^j` modulo {lean}`I` have {name}`Module.finrank` equal to {lean}`n j`
+  (which is $`0` for an infinite-dimensional space). -/
   finrank_map_homogeneousSubmodule (j : ℕ) :
     finrank k ((homogeneousSubmodule σ k (r ^ j)).map (mkₐ k I).toLinearMap) = n j
-  /-- For `j ≤ i`, a form of degree `r ^ j` lies in `I` iff it vanishes at all the points. -/
+  /-- For $`j \le i`, a form of degree $`r^j` lies in {lean}`I` iff it vanishes at all the points.
+-/
   mem_iff_forall_eval_eq_zero (j : ℕ) (hj : j ≤ i) (f : MvPolynomial σ k)
     (hf : f ∈ homogeneousSubmodule σ k (r ^ j)) : f ∈ I ↔ ∀ a : ι, eval (p a) f = 0
 
-/-- The ideal of a set `Z ⊆ k ^ σ` in the chart `c`: the vanishing ideal of the vectors `v / v c`,
-`v ∈ Z` with `v c ≠ 0`. -/
+/-- The ideal of a set $`Z \subseteq k^{\sigma}` in the chart {lean}`c`: the vanishing ideal of the
+vectors $`v / v(c)`, $`v \in Z` with $`v c \ne 0`. -/
 def chartIdeal (Z : Set (σ → k)) (c : σ) : Ideal (MvPolynomial σ k) :=
   vanishingIdeal k ((fun v j ↦ v j / v c) '' {v ∈ Z | v c ≠ 0})
 
-/-- A polynomial lies in the ideal of `Z` in the chart `c` iff it vanishes at `v / v c` for every
-`v ∈ Z` with `v c ≠ 0`. -/
+/-- A polynomial lies in the ideal of {lean}`Z` in the chart {lean}`c` iff it vanishes at
+$`v / v(c)` for every $`v \in Z` with $`v c \ne 0`. -/
 @[simp]
 theorem mem_chartIdeal {Z : Set (σ → k)} {c : σ} {f : MvPolynomial σ k} :
     f ∈ chartIdeal Z c ↔ ∀ v ∈ Z, v c ≠ 0 → eval (fun j ↦ v j / v c) f = 0 := by
   simp only [chartIdeal, mem_vanishingIdeal_iff, Set.forall_mem_image, Set.mem_sep_iff, and_imp,
     aeval_eq_eval]
 
-/-- The ideal of a set in the chart `c` contains `X c - 1`. -/
+/-- The ideal of a set in the chart {lean}`c` contains {lean}`(X c - 1 : MvPolynomial σ k)`. -/
 theorem X_sub_one_mem_chartIdeal {Z : Set (σ → k)} {c : σ} : X c - 1 ∈ chartIdeal Z c :=
   mem_chartIdeal.2 fun v _ hv ↦ by simp [div_self hv]
 
@@ -123,10 +138,10 @@ theorem chartIdeal_anti_mono {Z Z' : Set (σ → k)} {c : σ} (h : Z ⊆ Z') :
     chartIdeal Z' c ≤ chartIdeal Z c :=
   vanishingIdeal_anti_mono (Set.image_mono fun _ hv ↦ ⟨h hv.1, hv.2⟩)
 
-/-- Let `I` be cut out in the chart `c` by the points `p a`, with ranks `n` up to `i`. Monomials
-`μ b`, `b < q`, of a degree `r ^ j` with `j ≤ i` are dependent modulo `I` iff the `q × q`
-determinant of their values at `q` of the points vanishes for every choice of the points
-(repetitions allowed). -/
+/-- Let {lean}`I` be cut out in the chart {lean}`c` by the points $`p(a)`, with ranks {lean}`n` up
+to {lean}`i`. Monomials $`\mu b`, $`b < q`, of a degree $`r^j` with $`j \le i` are dependent modulo
+{lean}`I` iff the $`q \times q` determinant of their values at {lean}`q` of the points vanishes for
+every choice of the points (repetitions allowed). -/
 theorem IsCutOut.det_eq_zero_iff {r i j q : ℕ} {n : ℕ → ℕ} {c : σ} {p : ι → σ → k}
     {I : Ideal (MvPolynomial σ k)} (hI : IsCutOut r i n c p I) (hj : j ≤ i)
     {μ : Fin q → σ →₀ ℕ} (hμ : ∀ b, (μ b).degree = r ^ j) :
@@ -144,9 +159,10 @@ theorem IsCutOut.det_eq_zero_iff {r i j q : ℕ} {n : ℕ → ℕ} {c : σ} {p :
     (v := fun b x ↦ eval (p x) (monomial (μ b) 1))).trans ?_
   simp only [Fintype.linearIndependent_iff, h_rel]
 
-/-- Let `I` be cut out in the chart `c` by the points `ρ ∘ P a`, with ranks `n` up to `i`, and let
-`j ≤ i`. The image under `ρ` of the cofactor form of `n j + 1` monomials of degree `r ^ j` at
-`n j` of the points `P a` lies in `I`. -/
+/-- Let {lean}`I` be cut out in the chart {lean}`c` by the points $`\rho \circ P a`, with ranks
+{lean}`n` up to {lean}`i`, and let $`j \le i`. The image under {lean}`ρ` of the cofactor form of
+{lean}`n j + 1` monomials of degree $`r^j` at {lean}`n j` of the points $`P(a)` lies in {lean}`I`.
+-/
 theorem IsCutOut.map_cofactorForm_mem [Finite σ] {ρ : A →+* k} {r i j : ℕ} {n : ℕ → ℕ} {c : σ}
     {P : ι → σ → A} {I : Ideal (MvPolynomial σ k)} (hI : IsCutOut r i n c (fun a ↦ ρ ∘ P a) I)
     (hj : j ≤ i) (a : Fin (n j) → ι) {μ : Fin (n j + 1) → σ →₀ ℕ}
@@ -167,12 +183,13 @@ theorem IsCutOut.map_cofactorForm_mem [Finite σ] {ρ : A →+* k} {r i j : ℕ}
   rw [map_cofactorForm, eval_cofactorForm, h_pts]
   exact (hI.det_eq_zero_iff hj hμ).mpr h_dep (vecCons x a)
 
-/-- Let `φ : A →+* k` be a ring map to a field and `I₀` cut out in the chart `c` by the points
-`φ ∘ P a`, with ranks `n` up to `i`, and let `j ≤ i`. If `T` contains the cofactor form of any
-`n j + 1` monomials of degree `r ^ j` at any `n j` of the `P a`, then at most `n j` monomials of
-degree `r ^ j` are not reduced leading exponents of `T ⊓ φ⁻¹ I₀`, the polynomials in `T` whose
-reduction lies in `I₀` (hence also at most `n j` are not reduced leading exponents of `T`, by
-`TauCeti.reducedLeadingExponents_mono`). -/
+/-- Let {lean}`φ : A →+* k` be a ring map to a field and {lean}`I₀` cut out in the chart {lean}`c`
+by the points $`\varphi \circ P a`, with ranks {lean}`n` up to {lean}`i`, and let $`j \le i`. If
+{lean}`T` contains the cofactor form of any {lean}`n j + 1` monomials of degree $`r^j` at any
+{lean}`n j` of the $`P(a)`, then at most {lean}`n j` monomials of degree $`r^j` are not reduced
+leading exponents of $`T \sqcap \varphi^{-1} I_0`, the polynomials in {lean}`T` whose reduction lies
+in {lean}`I₀` (hence also at most {lean}`n j` are not reduced leading exponents of {lean}`T`, by
+{name}`TauCeti.reducedLeadingExponents_mono`). -/
 theorem IsCutOut.ncard_sdiff_reducedLeadingExponents_le [Finite σ] (φ : A →+* k)
     (T : Ideal (MvPolynomial σ A)) (o : MonomialOrder σ) {r i j : ℕ} {n : ℕ → ℕ} {c : σ}
     {P : ι → σ → A} {I₀ : Ideal (MvPolynomial σ k)} (hI₀ : IsCutOut r i n c (fun a ↦ φ ∘ P a) I₀)
@@ -235,11 +252,13 @@ theorem IsCutOut.ncard_sdiff_reducedLeadingExponents_le [Finite σ] (φ : A →+
     exact isHomogeneous_cofactorForm _ fun l ↦ (hμ l).1
   exact h_not_lead <| mem_reducedLeadingExponents.mpr ⟨g, hg_mem, rfl, hg_form, h_top⟩
 
-/-- Let `φ : A →+* k` be a local homomorphism to a field, `ψ b : A →+* K` ring maps to a field
-with no common nonzero kernel element, `1 < r`, and `i` a degree bound for the counts `n`. If `I₀`
-is cut out in the chart `c` by the points `φ ∘ P a` and each `I b` by the points `ψ b ∘ P a`, all
-with ranks `n` up to `i`, and `T` is the ideal of polynomials `f` over `A` with `f.map (ψ b) ∈ I b`
-for every `b`, then `I₀` is the image of `T` under `φ` and `A[X] ⧸ T` is flat over `A`. -/
+/-- Let {lean}`φ : A →+* k` be a local homomorphism to a field, $`\psi(b)` from $`A` to $`K` ring
+maps to a field with no common nonzero kernel element, $`1 < r`, and {lean}`i` a degree bound for
+the counts {lean}`n`. If {lean}`I₀` is cut out in the chart {lean}`c` by the points
+$`\varphi \circ P a` and each $`I(b)` by the points $`\psi b \circ P a`, all with ranks {lean}`n` up
+to {lean}`i`, and {lean}`T` is the ideal of polynomials $`f` over {lean}`A` with
+$`\operatorname{map}(\psi(b))(f) \in I(b)` for every $`b`, then {lean}`I₀` is the image of {lean}`T`
+under {lean}`φ` and $`A[X] / T` is flat over {lean}`A`. -/
 theorem IsCutOut.eq_map_and_flat [Finite σ] [Field K] {φ : A →+* k} [IsLocalHom φ]
     {ψ : κ → A →+* K} {r i : ℕ} {n : ℕ → ℕ} {c : σ} {P : ι → σ → A}
     {I₀ : Ideal (MvPolynomial σ k)} {I : κ → Ideal (MvPolynomial σ K)}

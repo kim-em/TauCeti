@@ -13,31 +13,36 @@ public import Mathlib.RingTheory.UniqueFactorizationDomain.Defs
 import Mathlib.RingTheory.Localization.Integer
 import Mathlib.RingTheory.UniqueFactorizationDomain.Multiplicity
 import TauCeti.RingTheory.LocalRing.ResidueField.Quotient
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Anisotropic forms of arbitrary degree
 
-A polynomial in several variables is *anisotropic* when it has no nontrivial zero. For a
-quadratic form this is `QuadraticMap.Anisotropic`; here the degree is arbitrary, as is needed for
-the cubic forms that replace quadratic forms over fields of characteristic two.
+A polynomial in several variables is _anisotropic_ when it has no nontrivial zero. For a quadratic
+form this is
+{name (scope := "Mathlib.LinearAlgebra.QuadraticForm.Basic")}`QuadraticMap.Anisotropic`; here the
+degree is arbitrary, as is needed for the cubic forms that replace quadratic forms over fields of
+characteristic two.
 
 For a homogeneous polynomial, anisotropy does not change on passing to the total ring of fractions.
-Over a domain in which divisibility is well founded, it can be tested modulo a nonunit `π`: a zero
-whose coordinates are all divisible by a nonzero `π` can be divided by `π`, and only the origin
-survives this process indefinitely.
+Over a domain in which divisibility is well founded, it can be tested modulo a nonunit $`\pi`: a
+zero whose coordinates are all divisible by a nonzero $`\pi` can be divided by $`\pi`, and only the
+origin survives this process indefinitely.
 
 ## Main declarations
 
-* `MvPolynomial.Anisotropic`: there is no nontrivial zero.
-* `MvPolynomial.IsHomogeneous.anisotropic_map_algebraMap_iff`: a form is anisotropic exactly when it
-  is anisotropic over the total ring of fractions.
-* `MvPolynomial.IsHomogeneous.anisotropic_of_forall_dvd`: over a domain with well-founded
-  divisibility, a form is anisotropic if a nonzero nonunit `π` divides every coordinate of every
+* {forward}`MvPolynomial.Anisotropic`: there is no nontrivial zero.
+* {forward}`MvPolynomial.IsHomogeneous.anisotropic_map_algebraMap_iff`: a form is anisotropic
+  exactly when it is anisotropic over the total ring of fractions.
+* {forward}`MvPolynomial.IsHomogeneous.anisotropic_of_forall_dvd`: over a domain with well-founded
+  divisibility, a form is anisotropic if a nonzero nonunit $`\pi` divides every coordinate of every
   zero.
-* `MvPolynomial.IsHomogeneous.anisotropic_of_quotient_span_singleton`: over a domain with
-  well-founded divisibility, a form that is anisotropic modulo a nonunit `π` is anisotropic.
-* `MvPolynomial.Anisotropic.map_residue_quotient`: anisotropy over the residue field of a local ring
-  `R` passes to the residue field of a local quotient `R ⧸ I`.
+* {forward}`MvPolynomial.IsHomogeneous.anisotropic_of_quotient_span_singleton`: over a domain with
+  well-founded divisibility, a form that is anisotropic modulo a nonunit $`\pi` is anisotropic.
+* {forward}`MvPolynomial.Anisotropic.map_residue_quotient`: anisotropy over the residue field of a
+  local ring $`R` passes to the residue field of a local quotient $`R / I`.
 -/
 
 public section
@@ -50,7 +55,7 @@ section CommSemiring
 
 variable [CommSemiring R] [CommSemiring S]
 
-/-- A polynomial is *anisotropic* when it has no nontrivial zero: every zero is the origin. -/
+/-- A polynomial is _anisotropic_ when it has no nontrivial zero: every zero is the origin. -/
 def Anisotropic (f : MvPolynomial σ R) : Prop :=
   ∀ x : σ → R, eval x f = 0 → x = 0
 
@@ -110,8 +115,8 @@ section IsDomain
 
 variable [CommSemiring R] [IsDomain R] [WfDvdMonoid R] {f : MvPolynomial σ R} {n : ℕ}
 
-/-- **Infinite descent for forms.** Over a domain in which divisibility is well founded, if a
-nonzero nonunit `π` divides every coordinate of every zero of a form, then the form is
+/-- *Infinite descent for forms.* Over a domain in which divisibility is well founded, if a
+nonzero nonunit {lean}`π` divides every coordinate of every zero of a form, then the form is
 anisotropic. -/
 theorem IsHomogeneous.anisotropic_of_forall_dvd (hf : f.IsHomogeneous n) {π : R}
     (h0 : π ≠ 0) (hu : ¬IsUnit π) (h : ∀ x : σ → R, eval x f = 0 → ∀ i, π ∣ x i) :
@@ -136,7 +141,7 @@ section CommRing
 variable [CommRing R] [IsDomain R] [WfDvdMonoid R] {f : MvPolynomial σ R} {n : ℕ}
 
 /-- A form over a domain in which divisibility is well founded is anisotropic if it is
-anisotropic modulo some nonunit `π`. -/
+anisotropic modulo some nonunit {lean}`π`. -/
 theorem IsHomogeneous.anisotropic_of_quotient_span_singleton
     (hf : f.IsHomogeneous n) {π : R} (hu : ¬IsUnit π)
     (h : (map (Ideal.Quotient.mk (Ideal.span {π})) f).Anisotropic) : f.Anisotropic := by
@@ -152,8 +157,8 @@ section IsLocalRing
 
 open IsLocalRing
 
-/-- The reduction of a polynomial to the residue field of `R ⧸ I` is anisotropic if its reduction to
-the residue field of `R` is: the two residue fields are isomorphic. -/
+/-- The reduction of a polynomial to the residue field of $`R / I` is anisotropic if its reduction
+to the residue field of {lean}`R` is: the two residue fields are isomorphic. -/
 theorem Anisotropic.map_residue_quotient [CommRing R] [IsLocalRing R] {I : Ideal R}
     [IsLocalRing (R ⧸ I)] {f : MvPolynomial σ R}
     (h : (map (residue R) f).Anisotropic) :

@@ -8,6 +8,8 @@ module
 public import Mathlib.Algebra.GCDMonoid.Basic
 public import Mathlib.Algebra.MvPolynomial.Basic
 
+set_option doc.verso true
+
 /-!
 # Coefficient rings of multivariate polynomial GCD monoids
 

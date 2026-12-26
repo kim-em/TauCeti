@@ -8,17 +8,19 @@ module
 public import TauCeti.RingTheory.Morita.AlgEquiv
 import TauCeti.RingTheory.Morita.Progenerator
 
+set_option doc.verso true
+
 /-!
 # Morita equivalence of opposite algebras
 
 An equivalence of left module categories also gives an equivalence of right module categories.
 This allows one to transfer two-sided conditions one side at a time.
 
-By `TauCeti.isMoritaEquivalent_iff_exists_progenerator`, the second algebra is the opposite
+By {name}`TauCeti.isMoritaEquivalent_iff_exists_progenerator`, the second algebra is the opposite
 of the endomorphism ring of a progenerator over the first. The same module is a progenerator
-over that endomorphism ring, and `TauCeti.algEquivEndEndOfIsGenerator` identifies its double
+over that endomorphism ring, and {name}`TauCeti.algEquivEndEndOfIsGenerator` identifies its double
 centralizer with the first algebra. This is the progenerator description of Morita equivalence
-as in T. Y. Lam, *Lectures on Modules and Rings*, §18.
+as in T. Y. Lam, _Lectures on Modules and Rings_, §18.
 -/
 
 public section
@@ -39,7 +41,7 @@ private theorem mulOpposite_of_same_universe {A B : Type u} [Ring A] [Ring B] [A
   have hP := isMoritaEquivalent_moduleEnd_mulOpposite R (A := Module.End A P) P
   exact (of_algEquiv R f).trans R ((hP.symm R).trans R (of_algEquiv R g.symm))
 
-/-- **The opposite algebras of Morita equivalent algebras are Morita equivalent** over the
+/-- *The opposite algebras of Morita equivalent algebras are Morita equivalent* over the
 same commutative base. -/
 theorem mulOpposite {A : Type u} {B : Type v} [Ring A] [Ring B] [Algebra R A] [Algebra R B]
     (h : IsMoritaEquivalent R A B) : IsMoritaEquivalent R Aᵐᵒᵖ Bᵐᵒᵖ := by

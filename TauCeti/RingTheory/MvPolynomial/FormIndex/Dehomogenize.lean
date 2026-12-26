@@ -8,38 +8,48 @@ module
 public import TauCeti.RingTheory.MvPolynomial.Block.Dehomogenize
 public import TauCeti.RingTheory.MvPolynomial.FormIndex.Basic
 public import TauCeti.RingTheory.MvPolynomial.WeightedIndex
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Dehomogenization of two-coordinate blocks and the weighted index
 
-Over any commutative ring `R`, along the affine-chart linear forms `M h = ![-α h, 1]`
-(`X (h, 1) - α h X (h, 0)`), the division-free shift `X (h, 1) ↦ X (h, 1) + α h X (h, 0)` is inverse
-to `substForm M (fun _ ↦ 1)` and after dehomogenizing via `MvPolynomial.blockDehomogenize`
-(`TauCeti.RingTheory.MvPolynomial.Block.Dehomogenize`) computes the Taylor shift
-`taylor α (blockDehomogenize P)`. Over a field `K`, this shift coincides with
-`substFormInv M (fun _ ↦ 1)` (`MvPolynomial.blockDehomogenize_substFormInv`).
-Consequently, over any commutative ring `R`:
+Over any commutative ring $`R`, along the affine-chart linear forms $`M(h) = (-\alpha(h), 1)`
+($`X (h, 1) - \alpha h X (h, 0)`), the division-free shift
+$`X (h, 1) \mapsto X (h, 1) + \alpha h X (h, 0)` is inverse to {name}`MvPolynomial.substForm` at
+$`M` with the constant index $`h \mapsto 1`, and after dehomogenizing via
+{name}`MvPolynomial.blockDehomogenize`
+({module}`TauCeti.RingTheory.MvPolynomial.Block.Dehomogenize`) computes the Taylor shift
+$`\operatorname{taylor}(\alpha, \operatorname{blockDehomogenize}(P))`. Over a field $`K`, this shift
+coincides with {name}`MvPolynomial.substFormInv` at $`M` with the constant index $`h \mapsto 1`
+({forward}`MvPolynomial.blockDehomogenize_substFormInv`). Consequently, over any commutative ring
+$`R`:
 
-* For arbitrary `P`, `formIndex d (fun h ↦ ![-α h, 1]) P ≤ weightedIndex d α (blockDehomogenize P)`
-  (`MvPolynomial.formIndex_le_weightedIndex_blockDehomogenize`), because dehomogenization can only
-  cancel terms.
-* When `P` is multihomogeneous of any multidegree `e`, the shift preserves multihomogeneity,
-  so applying `blockDehomogenize` after the shift causes no cancellation between distinct monomials,
-  giving the exact equality
-  `formIndex d (fun h ↦ ![-α h, 1]) P = weightedIndex d α (blockDehomogenize P)`
-  (`MvPolynomial.IsMultiHomogeneous.formIndex_eq_weightedIndex_blockDehomogenize`). Over a field,
-  rescaling the forms extends this to any forms `M h` with `M h 1 ≠ 0`, at the point
-  `fun h ↦ -M h 0 / M h 1`
-  (`MvPolynomial.IsMultiHomogeneous.formIndex_eq_weightedIndex_blockDehomogenize_of_ne_zero`).
+* For arbitrary $`P`,
+  $`\operatorname{formIndex}(d, h \mapsto (-\alpha(h), 1), P) \le \operatorname{weightedIndex}(d, \alpha, \operatorname{blockDehomogenize}(P))`
+  ({forward}`MvPolynomial.formIndex_le_weightedIndex_blockDehomogenize`), because dehomogenization
+  can only cancel terms.
+* When $`P` is multihomogeneous of any multidegree $`e`, the shift preserves multihomogeneity, so
+  applying {name}`MvPolynomial.blockDehomogenize` after the shift causes no cancellation between
+  distinct monomials, giving the exact equality
+  $`\operatorname{formIndex}(d, h \mapsto (-\alpha(h), 1), P) = \operatorname{weightedIndex}(d, \alpha, \operatorname{blockDehomogenize}(P))`
+  ({forward}`MvPolynomial.IsMultiHomogeneous.formIndex_eq_weightedIndex_blockDehomogenize`). Over a
+  field, rescaling the forms extends this to any forms $`M h` with $`M h 1 \ne 0`, at the point
+  $`h \mapsto -M h 0 / M h 1`
+  ({forward}`MvPolynomial.IsMultiHomogeneous.formIndex_eq_weightedIndex_blockDehomogenize_of_ne_zero`).
 
 ## References
 
-* E. Bombieri and W. Gubler, *Heights in Diophantine Geometry*, Cambridge University Press
+* E. Bombieri and W. Gubler, _Heights in Diophantine Geometry_, Cambridge University Press
   (2006), proof of Lemma 7.5.19.
-* Ralf Stephan, `DiophantineApproximation/FormIndex.lean`,
-  `DiophantineApproximation/FormSpecialization.lean`, and
-  `DiophantineApproximation/GeneralizedRothLemma.lean` in `rwst/Subspace-Theorems`, commit
-  `09835cb23557ae5ae0cf55a9c4ab9055f5d60338` (Apache 2.0).
+* Ralf Stephan,
+  [DiophantineApproximation/FormIndex.lean](https://github.com/rwst/Subspace-Theorems/blob/09835cb23557ae5ae0cf55a9c4ab9055f5d60338/DiophantineApproximation/FormIndex.lean),
+  [DiophantineApproximation/FormSpecialization.lean](https://github.com/rwst/Subspace-Theorems/blob/09835cb23557ae5ae0cf55a9c4ab9055f5d60338/DiophantineApproximation/FormSpecialization.lean),
+  and
+  [DiophantineApproximation/GeneralizedRothLemma.lean](https://github.com/rwst/Subspace-Theorems/blob/09835cb23557ae5ae0cf55a9c4ab9055f5d60338/DiophantineApproximation/GeneralizedRothLemma.lean)
+  in [rwst/Subspace-Theorems](https://github.com/rwst/Subspace-Theorems), commit
+  09835cb23557ae5ae0cf55a9c4ab9055f5d60338 (Apache 2.0).
 -/
 
 public section
@@ -53,8 +63,8 @@ section CommRing
 
 variable {R κ : Type*} [CommRing R]
 
-/-- Division-free inverse to `substForm (fun h ↦ ![-α h, 1]) (fun _ ↦ 1)` over any commutative
-ring: sends `X (h, 1)` to `X (h, 1) + α h X (h, 0)` and fixes `X (h, 0)`. -/
+/-- Division-free inverse to {lean}`substForm (fun h ↦ ![-α h, 1]) (fun _ ↦ 1)` over any commutative
+ring: sends $`X(h, 1)` to $`X (h, 1) + \alpha h X (h, 0)` and fixes $`X(h, 0)`. -/
 private noncomputable def affineShift (α : κ → R) :
     MvPolynomial (κ × Fin 2) R →ₐ[R] MvPolynomial (κ × Fin 2) R :=
   aeval fun p ↦ if p.2 = 1 then X p + C (α p.1) * X (p.1, 0) else X p
@@ -121,8 +131,9 @@ private theorem formIndex_affine_eq_iInf (d : κ → ℕ) (α : κ → R)
   rw [formIndex_def]
   exact iSup₂_le fun _ ht ↦ le_iInf₂ ((hmem _).mp ht)
 
-/-- For any polynomial `P` over a commutative ring, the index along the forms
-`X (h, 1) - α h X (h, 0)` is at most the weighted index at `α` of `blockDehomogenize P`. -/
+/-- For any polynomial {lean}`P` over a commutative ring, the index along the forms
+$`X (h, 1) - \alpha h X (h, 0)` is at most the weighted index at {lean}`α` of
+{lean}`blockDehomogenize P`. -/
 theorem formIndex_le_weightedIndex_blockDehomogenize (d : κ → ℕ) (α : κ → R)
     (P : MvPolynomial (κ × Fin 2) R) :
     formIndex d (fun h ↦ ![-α h, 1]) P ≤ weightedIndex d α (blockDehomogenize P) := by
@@ -135,9 +146,10 @@ theorem formIndex_le_weightedIndex_blockDehomogenize (d : κ → ℕ) (α : κ �
   rw [Finsupp.weight_apply, Finsupp.sum_fintype _ _ (by simp)]
   exact Finset.sum_congr rfl fun h _ ↦ by simp [hmn h, div_eq_mul_inv]
 
-/-- **Reduction of `formIndex` to `weightedIndex` by dehomogenization.** When `P` is
-multihomogeneous of any multidegree `e : κ → ℕ` over a commutative ring, its index along
-`X (h, 1) - α h X (h, 0)` equals the weighted index of `blockDehomogenize P` at `α`. -/
+/-- *Reduction of {name}`formIndex` to {name}`weightedIndex` by dehomogenization.* When {lean}`P` is
+multihomogeneous of any multidegree $`e : \kappa \to \mathbb{N}` over a commutative ring, its index
+along $`X (h, 1) - \alpha h X (h, 0)` equals the weighted index of {lean}`blockDehomogenize P` at
+{lean}`α`. -/
 theorem IsMultiHomogeneous.formIndex_eq_weightedIndex_blockDehomogenize [DecidableEq κ]
     {e : κ → ℕ} {P : MvPolynomial (κ × Fin 2) R} (hP : IsMultiHomogeneous e P) (d : κ → ℕ)
     (α : κ → R) :
@@ -159,8 +171,8 @@ section Field
 
 variable {K κ : Type*} [Field K]
 
-/-- Dehomogenizing after `substFormInv` along the affine-chart forms `M h = ![-α h, 1]` computes
-the Taylor shift at `α` of `blockDehomogenize P`. -/
+/-- Dehomogenizing after {name}`substFormInv` along the affine-chart forms $`M(h) = (-\alpha(h), 1)`
+computes the Taylor shift at {lean}`α` of {lean}`blockDehomogenize P`. -/
 theorem blockDehomogenize_substFormInv (α : κ → K) (P : MvPolynomial (κ × Fin 2) K) :
     blockDehomogenize (substFormInv (fun h ↦ ![-α h, 1]) (fun _ ↦ 1) P) =
       taylor α (blockDehomogenize P) := by
@@ -174,9 +186,9 @@ theorem blockDehomogenize_substFormInv (α : κ → K) (P : MvPolynomial (κ × 
     rw [substFormInv_X_self (M := fun h ↦ ![-α h, 1]) (i₀ := fun _ ↦ 1) h]
     simp [herase, taylor_apply]
 
-/-- **Form index via dehomogenization for general forms.** For a multihomogeneous polynomial `P`
-in two-variable blocks and linear forms `M h` with `M h 1 ≠ 0`, `formIndex d M P` equals the
-weighted index of `blockDehomogenize P` at `fun h ↦ -M h 0 / M h 1`. -/
+/-- *Form index via dehomogenization for general forms.* For a multihomogeneous polynomial {lean}`P`
+in two-variable blocks and linear forms $`M h` with $`M h 1 \ne 0`, {lean}`formIndex d M P` equals
+the weighted index of {lean}`blockDehomogenize P` at {lean}`fun h ↦ -M h 0 / M h 1`. -/
 theorem IsMultiHomogeneous.formIndex_eq_weightedIndex_blockDehomogenize_of_ne_zero [Fintype κ]
     [DecidableEq κ] {e : κ → ℕ} {P : MvPolynomial (κ × Fin 2) K} (hP : IsMultiHomogeneous e P)
     (d : κ → ℕ) {M : κ → Fin 2 → K} (hM : ∀ h, M h 1 ≠ 0) :

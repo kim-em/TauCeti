@@ -10,13 +10,15 @@ public import TauCeti.RingTheory.MvPolynomial.RestrictTotalDegree
 import Mathlib.Combinatorics.Nullstellensatz
 import Mathlib.FieldTheory.Finite.Polynomial
 
+set_option doc.verso true
+
 /-!
 # Polynomial interpolation on a simplex lattice
 
-A polynomial of total degree at most `k` in finitely many variables is determined by
+A polynomial of total degree at most $`k` in finitely many variables is determined by
 its values at the points indexed by nonnegative exponent vectors of degree at most
-`k`. The coordinates may be taken from arbitrary sequences, provided the first
-`k + 1` entries of each sequence are distinct.
+$`k`. The coordinates may be taken from arbitrary sequences, provided the first
+$`k + 1` entries of each sequence are distinct.
 
 This is the algebraic unisolvence argument for Lagrange interpolation on a simplex:
 a monomial of highest total degree supplies a Cartesian subgrid of the simplex
@@ -26,11 +28,11 @@ as uniqueness of interpolation.
 
 ## References
 
-* A. Ern and J.-L. Guermond, *Finite Elements I: Approximation and Interpolation*, Springer,
+* A. Ern and J.-L. Guermond, _Finite Elements I: Approximation and Interpolation_, Springer,
   2021: Proposition 7.12 (source of the unisolvence statement; the proof here does not follow
   their factorization argument but applies the combinatorial Nullstellensatz on a subgrid).
-* N. Alon, *Combinatorial Nullstellensatz*, Combinatorics, Probability and Computing
-  **8** (1999), 7–29, Theorem 2 (via Mathlib's combinatorial Nullstellensatz).
+* N. Alon, _Combinatorial Nullstellensatz_, Combinatorics, Probability and Computing
+  *8* (1999), 7–29, Theorem 2 (via Mathlib's combinatorial Nullstellensatz).
 -/
 
 public section
@@ -41,9 +43,9 @@ namespace MvPolynomial
 
 variable {σ K : Type*} [Finite σ]
 
-/-- A nonzero polynomial of total degree at most `k` takes a nonzero value at a
-node of the simplex lattice. The coordinates of a node indexed by `s` are
-`a i (s i)`, where each coordinate sequence is injective up to index `k`. -/
+/-- A nonzero polynomial of total degree at most {lean}`k` takes a nonzero value at a
+node of the simplex lattice. The coordinates of a node indexed by $`s` are
+$`a(i, s(i))`, where each coordinate sequence is injective up to index {lean}`k`. -/
 theorem exists_eval_ne_zero_on_simplex_lattice [CommRing K] [IsDomain K]
     {k : ℕ} (a : σ → ℕ → K) (ha : ∀ i, Set.InjOn (a i) (Set.Iic k))
     {p : MvPolynomial σ K} (hp : p ≠ 0) (hk : p.totalDegree ≤ k) :
@@ -73,7 +75,7 @@ theorem exists_eval_ne_zero_on_simplex_lattice [CommRing K] [IsDomain K]
     rwa [heq]
 
 /-- Evaluation on the simplex lattice is a bijection between polynomials of total degree
-at most `k` and scalar data indexed by the exponent vectors of degree at most `k`. -/
+at most {lean}`k` and scalar data indexed by the exponent vectors of degree at most {lean}`k`. -/
 theorem eval_simplex_lattice_bijective [Field K] (k : ℕ)
     (a : σ → ℕ → K) (ha : ∀ i, Set.InjOn (a i) (Set.Iic k)) :
     Bijective (fun p : restrictTotalDegree σ K k ↦
@@ -102,8 +104,8 @@ theorem eval_simplex_lattice_bijective [Field K] (k : ℕ)
   exact ⟨he, (LinearMap.injective_iff_surjective_of_finrank_eq_finrank hd).mp he⟩
 
 /-- Evaluation at the normalized lattice nodes of the reference simplex is bijective.
-A node is indexed by a tuple of length `d + 1` summing to `k`; its coordinates
-are the last `d` entries divided by `k`. At degree zero this evaluates constants
+A node is indexed by a tuple of length $`d + 1` summing to {lean}`k`; its coordinates
+are the last {lean}`d` entries divided by {lean}`k`. At degree zero this evaluates constants
 at the origin (the unique node). -/
 theorem eval_antidiagonalTuple_bijective [Field K] [CharZero K] (d k : ℕ) :
     Bijective (fun p : restrictTotalDegree (Fin d) K k ↦

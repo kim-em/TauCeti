@@ -7,76 +7,88 @@ module
 
 public import TauCeti.RingTheory.MvPolynomial.Groebner.NormalForm
 public import TauCeti.RingTheory.MvPolynomial.Groebner.Reduced
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Gröbner bases under a change of coefficients
 
-Let `m` be a monomial order on `σ →₀ ℕ` and let `φ : R →+* S` be a ring homomorphism, for
-instance a field extension `k → K` or a reduction `ℤ → 𝔽_p`. Let `G` be a Gröbner basis of an
-ideal `I` of `R[σ]` whose nonzero members have unit leading coefficients, for instance a monic
-Gröbner basis. The image of a unit is a unit, which is nonzero when `S` is nontrivial, so the
-coefficient map `MvPolynomial.map φ` preserves the leading monomials and leading terms of the
-nonzero members of `G`, although it may shrink the support of every other polynomial.
+Let $`m` be a monomial order on {forward_lean}`σ →₀ ℕ` and let $`\varphi` from $`R` to $`S` be a
+ring homomorphism, for instance a field extension $`k \to K` or a reduction
+$`\mathbb{Z} \to \mathbb{F}_p`. Let $`G` be a Gröbner basis of an ideal $`I` of $`R[\sigma]` whose
+nonzero members have unit leading coefficients, for instance a monic Gröbner basis. The image of a
+unit is a unit, which is nonzero when $`S` is nontrivial, so the coefficient map
+{name}`MvPolynomial.map` applied to $`\varphi` preserves the leading monomials and leading terms
+of the nonzero members of $`G`, although it may shrink the support of every other polynomial.
 
-The image `map φ '' G` is a Gröbner basis of the extended ideal `I.map (map φ)`, for every `φ`.
-The proof extends the standard-monomial basis of `R[σ] ⧸ I` along `φ`: the `S`-linear map on
-`S[σ]` sending `X^a` to the image of the normal form of `X^a` modulo `I` kills the extended
-ideal and fixes the polynomials supported on the standard monomials of `I`, so no nonzero
-element of the extended ideal is supported on standard monomials. A remainder on division by
-`map φ '' G` is supported on standard monomials, so it vanishes for elements of the extended
-ideal.
+The image $`\operatorname{map}(\varphi)(G)` is a Gröbner basis of the extended ideal
+$`\operatorname{map}(\operatorname{map}(\varphi))(I)`, for every $`\varphi`. The proof extends the
+standard-monomial basis of $`R[\sigma] / I` along $`\varphi`: the $`S`-linear map on $`S[\sigma]`
+sending $`X^a` to the image of the normal form of $`X^a` modulo $`I` kills the extended ideal and
+fixes the polynomials supported on the standard monomials of $`I`, so no nonzero element of the
+extended ideal is supported on standard monomials. A remainder on division by
+$`\operatorname{map}(\varphi)(G)` is supported on standard monomials, so it vanishes for elements of
+the extended ideal.
 
-So the ideal of leading terms of the extended ideal is the extension of the ideal of leading
-terms of `I`, and, when `S` is nontrivial, the standard monomials of `I` and of its extension
-agree, the normal form of the image of `f` modulo the extended ideal is the image of the normal
-form of `f` modulo `I`, the quotient map `R[σ] ⧸ I → S[σ] ⧸ I.map (map φ)` sends the
+So the ideal of leading terms of the extended ideal is the extension of the ideal of leading terms
+of $`I`, and, when $`S` is nontrivial, the standard monomials of $`I` and of its extension agree,
+the normal form of the image of $`f` modulo the extended ideal is the image of the normal form of
+$`f` modulo $`I`, the quotient map
+$`R[\sigma] / I \to S[\sigma] / \operatorname{map}(\operatorname{map}(\varphi))(I)` sends the
 standard-monomial basis to the standard-monomial basis, and the image of a reduced monic Gröbner
-basis is a reduced monic Gröbner basis. Over a field every ideal is a Gröbner basis of itself
-with unit leading coefficients, so these statements apply to every ideal. For weight-initial
-ideals, see `MonomialOrder.IsGroebnerBasis.weightInitialIdeal_map` and
-`Ideal.weightInitialIdeal_map`.
+basis is a reduced monic Gröbner basis. Over a field every ideal is a Gröbner basis of itself with
+unit leading coefficients, so these statements apply to every ideal. For weight-initial ideals, see
+{name (scope := "TauCeti.RingTheory.MvPolynomial.Initial.Groebner")}`MonomialOrder.IsGroebnerBasis.weightInitialIdeal_map`
+and
+{name (scope := "TauCeti.RingTheory.MvPolynomial.Initial.Groebner")}`Ideal.weightInitialIdeal_map`.
 
 Without the hypothesis on the leading coefficients, the coefficient map need not preserve leading
-monomials: over `ℤ`, the leading term of `2 X 0 + X 1` for the lexicographic order is `2 X 0`,
-while its image over `ZMod 2` is `X 1`.
+monomials: over $`\mathbb{Z}`, the leading term of $`2 X_0 + X_1` for the lexicographic order is
+$`2 X_0`, while its image over {lean}`ZMod 2` is $`X_1`.
 
-When `φ` is injective, the coefficient map preserves all supports, and more holds: remainders map
-to remainders, the extended ideal contracts back to `I` when `I` has a Gröbner basis whose
-nonzero members have unit leading coefficients, and conversely a subset `G ⊆ I` whose nonzero
-members have unit leading coefficients (for instance a set of monic polynomials) is a (reduced
-monic) Gröbner basis of `I` as soon as its image is one of the extended ideal.
+When $`\varphi` is injective, the coefficient map preserves all supports, and more holds: remainders
+map to remainders, the extended ideal contracts back to $`I` when $`I` has a Gröbner basis whose
+nonzero members have unit leading coefficients, and conversely a subset $`G \subseteq I` whose
+nonzero members have unit leading coefficients (for instance a set of monic polynomials) is a
+(reduced monic) Gröbner basis of $`I` as soon as its image is one of the extended ideal.
 
 ## Main results
 
-* `MonomialOrder.IsGroebnerBasis.map`: the image of a Gröbner basis of `I` whose nonzero members
-  have unit leading coefficients is a Gröbner basis of `I.map (map φ)`.
-* `MonomialOrder.IsGroebnerBasis.span_leadingTerm_map` and, over a field,
-  `MonomialOrder.span_leadingTerm_map`: the ideal of leading terms of the extension of `I` is the
-  extension of the ideal of leading terms of `I`.
-* `MonomialOrder.IsGroebnerBasis.standardMonomials_map` and, over a field,
-  `MonomialOrder.standardMonomials_map`: the extended ideal has the same standard monomials as
-  `I`.
-* `MonomialOrder.IsGroebnerBasis.normalForm_map`: normal forms commute with the coefficient map.
-* `MonomialOrder.IsGroebnerBasis.quotientMap_basisQuotient`: the induced map of quotients sends
-  the standard-monomial basis to the standard-monomial basis.
-* `MonomialOrder.IsReducedGroebnerBasis.map`: the image of a reduced monic Gröbner basis is a
-  reduced monic Gröbner basis of the extended ideal.
-* `MonomialOrder.IsRemainder.map`: for injective `φ`, if `r` is a remainder of `f` on division by
-  `B`, then `map φ r` is a remainder of `map φ f` on division by `map φ '' B`.
-* `MonomialOrder.isGroebnerBasis_map_iff` and `MonomialOrder.isReducedGroebnerBasis_map_iff`: for
-  injective `φ`, a subset `G ⊆ I` whose nonzero members have unit leading coefficients is a
-  Gröbner basis of `I` if and only if its image is one of the extended ideal, and a subset
-  `G ⊆ I` is a reduced monic Gröbner basis of `I` if and only if its image is one of the extended
-  ideal.
-* `MonomialOrder.IsGroebnerBasis.comap_map_eq`: for injective `φ`, an ideal with a Gröbner basis
-  whose nonzero members have unit leading coefficients is the contraction of its extension.
-* `MonomialOrder.isGroebnerBasis_map_iff_of_field` and
-  `MonomialOrder.isReducedGroebnerBasis_map_iff_of_field`: over a field, a set of polynomials is a
-  (reduced monic) Gröbner basis of `I` if and only if its image is one of the extended ideal.
+* {forward}`MonomialOrder.IsGroebnerBasis.map`: the image of a Gröbner basis of $`I` whose nonzero
+  members have unit leading coefficients is a Gröbner basis of
+  $`\operatorname{map}(\operatorname{map}(\varphi))(I)`.
+* {forward}`MonomialOrder.IsGroebnerBasis.span_leadingTerm_map` and, over a field,
+  {forward}`MonomialOrder.span_leadingTerm_map`: the ideal of leading terms of the extension of $`I`
+  is the extension of the ideal of leading terms of $`I`.
+* {forward}`MonomialOrder.IsGroebnerBasis.standardMonomials_map` and, over a field,
+  {forward}`MonomialOrder.standardMonomials_map`: the extended ideal has the same standard monomials
+  as $`I`.
+* {forward}`MonomialOrder.IsGroebnerBasis.normalForm_map`: normal forms commute with the coefficient
+  map.
+* {forward}`MonomialOrder.IsGroebnerBasis.quotientMap_basisQuotient`: the induced map of quotients
+  sends the standard-monomial basis to the standard-monomial basis.
+* {forward}`MonomialOrder.IsReducedGroebnerBasis.map`: the image of a reduced monic Gröbner basis is
+  a reduced monic Gröbner basis of the extended ideal.
+* {forward}`MonomialOrder.IsRemainder.map`: for injective $`\varphi`, if $`r` is a remainder of $`f`
+  on division by $`B`, then $`\operatorname{map}(\varphi)(r)` is a remainder of
+  $`\operatorname{map}(\varphi)(f)` on division by $`\operatorname{map}(\varphi)(B)`.
+* {forward}`MonomialOrder.isGroebnerBasis_map_iff` and
+  {forward}`MonomialOrder.isReducedGroebnerBasis_map_iff`: for injective $`\varphi`, a subset
+  $`G \subseteq I` whose nonzero members have unit leading coefficients is a Gröbner basis of $`I`
+  if and only if its image is one of the extended ideal, and a subset $`G \subseteq I` is a reduced
+  monic Gröbner basis of $`I` if and only if its image is one of the extended ideal.
+* {forward}`MonomialOrder.IsGroebnerBasis.comap_map_eq`: for injective $`\varphi`, an ideal with a
+  Gröbner basis whose nonzero members have unit leading coefficients is the contraction of its
+  extension.
+* {forward}`MonomialOrder.isGroebnerBasis_map_iff_of_field` and
+  {forward}`MonomialOrder.isReducedGroebnerBasis_map_iff_of_field`: over a field, a set of
+  polynomials is a (reduced monic) Gröbner basis of $`I` if and only if its image is one of the
+  extended ideal.
 
 ## References
 
-* D. Cox, J. Little, D. O'Shea, *Ideals, Varieties, and Algorithms*, Chapter 2, §6, Theorem 6
+* D. Cox, J. Little, D. O'Shea, _Ideals, Varieties, and Algorithms_, Chapter 2, §6, Theorem 6
   (Buchberger's criterion), which shows that over a field a Gröbner basis computation only
   involves the field of definition of the generators.
 -/
@@ -94,8 +106,8 @@ section CommSemiring
 variable [CommSemiring R] [CommSemiring S] {φ : R →+* S} {f r : MvPolynomial σ R}
   {B : Set (MvPolynomial σ R)}
 
-/-- An injective coefficient map carries a remainder of `f` on division by `B` to a remainder of
-the image of `f` on division by the image of `B`. -/
+/-- An injective coefficient map carries a remainder of {lean}`f` on division by {lean}`B` to a
+remainder of the image of {lean}`f` on division by the image of {lean}`B`. -/
 theorem IsRemainder.map (hφ : Function.Injective φ) (h : m.IsRemainder f B r) :
     m.IsRemainder (MvPolynomial.map φ f) (MvPolynomial.map φ '' B) (MvPolynomial.map φ r) := by
   classical
@@ -139,8 +151,8 @@ section NormalFormMap
 variable (φ : R →+* S) (h : m.IsGroebnerBasis G I)
   (hG : ∀ g ∈ G, g ≠ 0 → IsUnit (m.leadingCoeff g))
 
-/-- The `S`-linear map on `S[σ]` sending `X^a` to the image of the normal form of `X^a` modulo
-`I`: the extension along `φ` of the normal form modulo `I`. -/
+/-- The {lean}`S`-linear map on $`S[\sigma]` sending $`X^a` to the image of the normal form of
+$`X^a` modulo {lean}`I`: the extension along {lean}`φ` of the normal form modulo {lean}`I`. -/
 private noncomputable def normalFormMap : MvPolynomial σ S →ₗ[S] MvPolynomial σ S :=
   (basisMonomials σ S).constr S fun a ↦ map φ (h.normalForm hG (monomial a 1))
 
@@ -180,7 +192,8 @@ private theorem normalFormMap_eq_zero_of_mem {p : MvPolynomial σ S}
   | add x y _ _ hx hy => intro a; rw [mul_add, map_add, hx, hy, add_zero]
   | smul b x _ hx => intro a; rw [smul_eq_mul, ← mul_assoc]; exact hx _
 
-/-- The extended normal form fixes the polynomials supported on the standard monomials of `I`. -/
+/-- The extended normal form fixes the polynomials supported on the standard monomials of {lean}`I`.
+-/
 private theorem normalFormMap_eq_self {p : MvPolynomial σ S}
     (hp : p ∈ restrictSupport S (m.standardMonomials I)) : normalFormMap φ h hG p = p := by
   rw [p.as_sum, map_sum]
@@ -190,16 +203,17 @@ private theorem normalFormMap_eq_self {p : MvPolynomial σ S}
   simp [normalFormMap_monomial, h.normalForm_of_mem_restrictSupport hG hstd, smul_monomial]
 
 include h hG in
-/-- No nonzero element of the extended ideal is supported on the standard monomials of `I`. -/
+/-- No nonzero element of the extended ideal is supported on the standard monomials of {lean}`I`. -/
 private theorem eq_zero_of_mem_map_of_mem_restrictSupport {p : MvPolynomial σ S}
     (hpI : p ∈ I.map (map φ)) (hp : p ∈ restrictSupport S (m.standardMonomials I)) : p = 0 := by
   rw [← normalFormMap_eq_self φ h hG hp, normalFormMap_eq_zero_of_mem φ h hG hpI]
 
 end NormalFormMap
 
-/-- **Base change of Gröbner bases.** A coefficient map `φ : R →+* S` carries a Gröbner basis of
-`I` whose nonzero members have unit leading coefficients, for instance a monic Gröbner basis, to a
-Gröbner basis of the extended ideal `I.map (map φ)`. The map `φ` need not be injective. -/
+/-- *Base change of Gröbner bases.* A coefficient map {lean}`φ : R →+* S` carries a Gröbner basis of
+{lean}`I` whose nonzero members have unit leading coefficients, for instance a monic Gröbner basis,
+to a Gröbner basis of the extended ideal {lean}`I.map (map φ)`. The map {lean}`φ` need not be
+injective. -/
 theorem IsGroebnerBasis.map (φ : R →+* S) (h : m.IsGroebnerBasis G I)
     (hG : ∀ g ∈ G, g ≠ 0 → IsUnit (m.leadingCoeff g)) :
     m.IsGroebnerBasis (map φ '' G) (I.map (map φ)) := by
@@ -222,9 +236,9 @@ theorem IsGroebnerBasis.map (φ : R →+* S) (h : m.IsGroebnerBasis G I)
       (m.map_ne_zero_of_leadingCoeff_ne_zero φ (hu.map φ).ne_zero)
   rwa [← eq_zero_of_mem_map_of_mem_restrictSupport φ h hG hrI hrs]
 
-/-- **Leading terms of an extended ideal.** If `I` has a Gröbner basis whose nonzero members have
-unit leading coefficients, then the ideal of leading terms of the extension of `I` along a
-coefficient map `φ` is the extension of the ideal of leading terms of `I`. -/
+/-- *Leading terms of an extended ideal.* If {lean}`I` has a Gröbner basis whose nonzero members
+have unit leading coefficients, then the ideal of leading terms of the extension of {lean}`I` along
+a coefficient map {lean}`φ` is the extension of the ideal of leading terms of {lean}`I`. -/
 theorem IsGroebnerBasis.span_leadingTerm_map (φ : R →+* S) (h : m.IsGroebnerBasis G I)
     (hG : ∀ g ∈ G, g ≠ 0 → IsUnit (m.leadingCoeff g)) :
     Ideal.span (m.leadingTerm '' (I.map (MvPolynomial.map φ) : Set (MvPolynomial σ S))) =
@@ -238,9 +252,9 @@ theorem IsGroebnerBasis.span_leadingTerm_map (φ : R →+* S) (h : m.IsGroebnerB
   · simp
   exact m.leadingTerm_map_of_leadingCoeff_ne_zero φ (hG g hg hg0 |>.map φ).ne_zero
 
-/-- **Standard monomials of an extended ideal.** If `I` has a Gröbner basis whose nonzero members
-have unit leading coefficients, then the extension of `I` along a coefficient map `φ` to a
-nontrivial ring has the same standard monomials as `I`. -/
+/-- *Standard monomials of an extended ideal.* If {lean}`I` has a Gröbner basis whose nonzero
+members have unit leading coefficients, then the extension of {lean}`I` along a coefficient map
+{lean}`φ` to a nontrivial ring has the same standard monomials as {lean}`I`. -/
 theorem IsGroebnerBasis.standardMonomials_map [Nontrivial S] (φ : R →+* S)
     (h : m.IsGroebnerBasis G I)
     (hG : ∀ g ∈ G, g ≠ 0 → IsUnit (m.leadingCoeff g)) :
@@ -261,13 +275,14 @@ section NormalForm
 
 variable {φ : R →+* S} {H : Set (MvPolynomial σ S)}
 
-/-- **Normal forms commute with a change of coefficients.** Let `G` be a Gröbner basis of `I` and
-`H` a Gröbner basis of the extended ideal `I.map (map φ)`, both with nonzero members having unit
-leading coefficients. Then the normal form modulo the extended ideal of the image of `f` is the
-image of the normal form of `f` modulo `I`.
+/-- *Normal forms commute with a change of coefficients.* Let {lean}`G` be a Gröbner basis of
+{lean}`I` and {lean}`H` a Gröbner basis of the extended ideal {lean}`I.map (map φ)`, both with
+nonzero members having unit leading coefficients. Then the normal form modulo the extended ideal of
+the image of {lean}`f` is the image of the normal form of {lean}`f` modulo {lean}`I`.
 
-For instance `H` may be `map φ '' G` (`MonomialOrder.IsGroebnerBasis.map`). Over a field `k`, this
-applies to every ideal, with `G = I` (`MonomialOrder.isGroebnerBasis_self`). -/
+For instance {lean}`H` may be {lean}`map φ '' G` ({name}`MonomialOrder.IsGroebnerBasis.map`). Over a
+field $`k`, this applies to every ideal, with $`G = I` ({name}`MonomialOrder.isGroebnerBasis_self`).
+-/
 theorem IsGroebnerBasis.normalForm_map (h : m.IsGroebnerBasis G I)
     (hG : ∀ g ∈ G, g ≠ 0 → IsUnit (m.leadingCoeff g))
     (h' : m.IsGroebnerBasis H (I.map (MvPolynomial.map φ)))
@@ -281,11 +296,12 @@ theorem IsGroebnerBasis.normalForm_map (h : m.IsGroebnerBasis G I)
   · rw [← map_sub]
     exact Ideal.mem_map_of_mem _ (h.sub_normalForm_mem hG f)
 
-/-- **The standard-monomial basis under a change of coefficients.** In the setting of
-`MonomialOrder.IsGroebnerBasis.normalForm_map`, if `S` is nontrivial, the map
-`R[σ] ⧸ I → S[σ] ⧸ I.map (map φ)` induced by `φ` sends the basis vector of a standard monomial `c`
-of `I` to the basis vector of `c`, which is a standard monomial of the extended ideal
-(`MonomialOrder.IsGroebnerBasis.standardMonomials_map`). -/
+/-- *The standard-monomial basis under a change of coefficients.* In the setting of
+{name}`MonomialOrder.IsGroebnerBasis.normalForm_map`, if {lean}`S` is nontrivial, the map
+$`R[\sigma] / I \to S[\sigma] / \operatorname{map}(\operatorname{map}(\varphi))(I)` induced by
+{lean}`φ` sends the basis vector of a standard monomial {lean}`c` of {lean}`I` to the basis vector
+of {lean}`c`, which is a standard monomial of the extended ideal
+({name}`MonomialOrder.IsGroebnerBasis.standardMonomials_map`). -/
 theorem IsGroebnerBasis.quotientMap_basisQuotient [Nontrivial S] (h : m.IsGroebnerBasis G I)
     (hG : ∀ g ∈ G, g ≠ 0 → IsUnit (m.leadingCoeff g))
     (h' : m.IsGroebnerBasis H (I.map (MvPolynomial.map φ)))
@@ -296,11 +312,11 @@ theorem IsGroebnerBasis.quotientMap_basisQuotient [Nontrivial S] (h : m.IsGroebn
 
 end NormalForm
 
-/-- **Reduced Gröbner bases under a change of coefficients.** A coefficient map `φ` to a
-nontrivial ring carries a reduced monic Gröbner basis of `I` to a reduced monic Gröbner basis of
-the extended ideal `I.map (map φ)`. By uniqueness (`MonomialOrder.IsReducedGroebnerBasis.eq`), if
-`I.map (map φ)` has a reduced monic Gröbner basis, for instance over a field, it is the image of
-that of `I`. -/
+/-- *Reduced Gröbner bases under a change of coefficients.* A coefficient map {lean}`φ` to a
+nontrivial ring carries a reduced monic Gröbner basis of {lean}`I` to a reduced monic Gröbner basis
+of the extended ideal {lean}`I.map (map φ)`. By uniqueness
+({name}`MonomialOrder.IsReducedGroebnerBasis.eq`), if {lean}`I.map (map φ)` has a reduced monic
+Gröbner basis, for instance over a field, it is the image of that of {lean}`I`. -/
 theorem IsReducedGroebnerBasis.map [Nontrivial S] (φ : R →+* S)
     (h : m.IsReducedGroebnerBasis G I) :
     m.IsReducedGroebnerBasis (MvPolynomial.map φ '' G) (I.map (MvPolynomial.map φ)) := by
@@ -329,9 +345,9 @@ end BaseChange
 
 variable {φ : R →+* S}
 
-/-- Let `φ` be an injective coefficient map and let `G ⊆ I` have nonzero members with unit leading
-coefficients. Then `G` is a Gröbner basis of `I` if and only if `map φ '' G` is a Gröbner basis of
-the extended ideal `I.map (map φ)`. -/
+/-- Let {lean}`φ` be an injective coefficient map and let $`G \subseteq I` have nonzero members with
+unit leading coefficients. Then {lean}`G` is a Gröbner basis of {lean}`I` if and only if
+{lean}`map φ '' G` is a Gröbner basis of the extended ideal {lean}`I.map (map φ)`. -/
 theorem isGroebnerBasis_map_iff (hφ : Function.Injective φ)
     (hG : ∀ g ∈ G, g ≠ 0 → IsUnit (m.leadingCoeff g)) (hGI : G ⊆ I) :
     m.IsGroebnerBasis (map φ '' G) (I.map (map φ)) ↔ m.IsGroebnerBasis G I := by
@@ -342,10 +358,10 @@ theorem isGroebnerBasis_map_iff (hφ : Function.Injective φ)
   rw [m.degree_map_of_injective hφ, m.degree_map_of_injective hφ] at hle
   exact ⟨g, hg, fun h ↦ hg0 (by rw [h, map_zero]), hle⟩
 
-/-- **Contraction of an extended ideal.** If `I` has a Gröbner basis whose nonzero members have
-unit leading coefficients, then the extension of `I` along an injective coefficient map `φ`
-contracts back to `I`: a polynomial over `R` lying in the ideal generated by `I` over `S` already
-lies in `I`. -/
+/-- *Contraction of an extended ideal.* If {lean}`I` has a Gröbner basis whose nonzero members have
+unit leading coefficients, then the extension of {lean}`I` along an injective coefficient map
+{lean}`φ` contracts back to {lean}`I`: a polynomial over {lean}`R` lying in the ideal generated by
+{lean}`I` over {lean}`S` already lies in {lean}`I`. -/
 theorem IsGroebnerBasis.comap_map_eq (hφ : Function.Injective φ) (h : m.IsGroebnerBasis G I)
     (hG : ∀ g ∈ G, g ≠ 0 → IsUnit (m.leadingCoeff g)) :
     (I.map (MvPolynomial.map φ)).comap (MvPolynomial.map φ) = I := by
@@ -356,28 +372,28 @@ theorem IsGroebnerBasis.comap_map_eq (hφ : Function.Injective φ) (h : m.IsGroe
   rw [map_eq_zero_iff _ (map_injective φ hφ)] at hr0
   exact (h.remainder_eq_zero_iff_mem hr).1 hr0
 
-/-- **Leading terms under extension of a field of coefficients.** For a field `k` and a ring
-homomorphism `φ : k →+* S`, for instance a field extension, the ideal of
-leading terms of the extension of an ideal `I` of `k[σ]` is the extension of the ideal of leading
-terms of `I`. -/
+/-- *Leading terms under extension of a field of coefficients.* For a field {lean}`k` and a ring
+homomorphism {lean}`φ : k →+* S`, for instance a field extension, the ideal of leading terms of the
+extension of an ideal {lean}`I` of $`k[\sigma]` is the extension of the ideal of leading terms of
+{lean}`I`. -/
 theorem span_leadingTerm_map {k : Type*} [Field k] (φ : k →+* S)
     (I : Ideal (MvPolynomial σ k)) :
     Ideal.span (m.leadingTerm '' (I.map (map φ) : Set (MvPolynomial σ S))) =
       (Ideal.span (m.leadingTerm '' I)).map (map φ) :=
   (isGroebnerBasis_self I).span_leadingTerm_map φ fun _ _ ↦ m.isUnit_leadingCoeff.2
 
-/-- **Standard monomials under extension of a field of coefficients.** For a field `k` and a ring
-homomorphism `φ : k →+* S` to a nontrivial ring, for instance a field extension, the extension of
-an ideal `I` of `k[σ]` has the same standard monomials as `I`. -/
+/-- *Standard monomials under extension of a field of coefficients.* For a field {lean}`k` and a
+ring homomorphism {lean}`φ : k →+* S` to a nontrivial ring, for instance a field extension, the
+extension of an ideal {lean}`I` of $`k[\sigma]` has the same standard monomials as {lean}`I`. -/
 @[simp]
 theorem standardMonomials_map {k : Type*} [Field k] [Nontrivial S] (φ : k →+* S)
     (I : Ideal (MvPolynomial σ k)) :
     m.standardMonomials (I.map (map φ)) = m.standardMonomials I :=
   (isGroebnerBasis_self I).standardMonomials_map φ fun _ _ ↦ m.isUnit_leadingCoeff.2
 
-/-- Let `φ` be an injective coefficient map. A subset `G ⊆ I` is a reduced monic Gröbner basis of
-`I` if and only if its image is a reduced monic Gröbner basis of the extended ideal
-`I.map (map φ)`. -/
+/-- Let {lean}`φ` be an injective coefficient map. A subset $`G \subseteq I` is a reduced monic
+Gröbner basis of {lean}`I` if and only if its image is a reduced monic Gröbner basis of the extended
+ideal {lean}`I.map (map φ)`. -/
 theorem isReducedGroebnerBasis_map_iff (hφ : Function.Injective φ) (hGI : G ⊆ I) :
     m.IsReducedGroebnerBasis (MvPolynomial.map φ '' G) (I.map (MvPolynomial.map φ)) ↔
       m.IsReducedGroebnerBasis G I := by
@@ -404,11 +420,12 @@ theorem isReducedGroebnerBasis_map_iff (hφ : Function.Injective φ) (hGI : G �
       simp
     · exact h.map φ
 
-/-- **Gröbner bases under extension of a field of coefficients.** For a field `k` and a ring
-homomorphism `φ : k →+* S` to a nontrivial ring, for instance a field extension, a set `G` of
-polynomials over `k` is a Gröbner basis of an ideal `I` if and only if its image is a Gröbner basis
-of the extended ideal `I.map (map φ)`. Unlike `MonomialOrder.isGroebnerBasis_map_iff`, this does
-not assume `G ⊆ I`, since the extended ideal contracts back to `I`. -/
+/-- *Gröbner bases under extension of a field of coefficients.* For a field {lean}`k` and a ring
+homomorphism {lean}`φ : k →+* S` to a nontrivial ring, for instance a field extension, a set
+{lean}`G` of polynomials over {lean}`k` is a Gröbner basis of an ideal {lean}`I` if and only if its
+image is a Gröbner basis of the extended ideal {lean}`I.map (map φ)`. Unlike
+{name}`MonomialOrder.isGroebnerBasis_map_iff`, this does not assume $`G \subseteq I`, since the
+extended ideal contracts back to {lean}`I`. -/
 theorem isGroebnerBasis_map_iff_of_field {k : Type*} [Field k] [Nontrivial S] (φ : k →+* S)
     {G : Set (MvPolynomial σ k)} {I : Ideal (MvPolynomial σ k)} :
     m.IsGroebnerBasis (map φ '' G) (I.map (map φ)) ↔ m.IsGroebnerBasis G I := by
@@ -419,10 +436,10 @@ theorem isGroebnerBasis_map_iff_of_field {k : Type*} [Field k] [Nontrivial S] (�
     fun _ _ hg ↦ m.isUnit_leadingCoeff.2 hg]
   exact Set.image_subset_iff.1 h.subset
 
-/-- **Reduced Gröbner bases under extension of a field of coefficients.** For a field `k` and a
-ring homomorphism `φ : k →+* S` to a nontrivial ring, a set `G` of polynomials over `k` is a
-reduced monic Gröbner basis of `I` if and only if its image is a reduced monic Gröbner basis of the
-extended ideal `I.map (map φ)`. -/
+/-- *Reduced Gröbner bases under extension of a field of coefficients.* For a field {lean}`k` and a
+ring homomorphism {lean}`φ : k →+* S` to a nontrivial ring, a set {lean}`G` of polynomials over
+{lean}`k` is a reduced monic Gröbner basis of {lean}`I` if and only if its image is a reduced monic
+Gröbner basis of the extended ideal {lean}`I.map (map φ)`. -/
 theorem isReducedGroebnerBasis_map_iff_of_field {k : Type*} [Field k] [Nontrivial S]
     (φ : k →+* S) {G : Set (MvPolynomial σ k)} {I : Ideal (MvPolynomial σ k)} :
     m.IsReducedGroebnerBasis (map φ '' G) (I.map (map φ)) ↔ m.IsReducedGroebnerBasis G I :=

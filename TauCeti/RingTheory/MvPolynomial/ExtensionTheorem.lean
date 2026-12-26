@@ -8,46 +8,54 @@ module
 public import Mathlib.RingTheory.Nullstellensatz
 import Mathlib.RingTheory.Polynomial.Resultant.Basic
 import TauCeti.Algebra.MvPolynomial.Equiv
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # The extension theorem of elimination theory
 
-Let `K` be an algebraically closed field and `S` a set of polynomials in `x₀, x₁, …, xₙ` over `K`.
-A common zero `a = (a₁, …, aₙ)` of the first elimination ideal `⟨S⟩ ∩ K[x₁, …, xₙ]` need not be
-the projection of a common zero of `S`. The extension theorem says that it is one as soon as the
-leading coefficient in `x₀` of some member of `S`, a polynomial in `x₁, …, xₙ`, does not vanish
-at `a`. The set `S` may be infinite, and no Gröbner basis is involved.
+Let $`K` be an algebraically closed field and $`S` a set of polynomials in $`x_0, x_1, \ldots, x_n`
+over $`K`. A common zero $`a = (a_1, \ldots, a_n)` of the first elimination ideal
+$`\langle S\rangle \cap K[x_1, \ldots, x_n]` need not be the projection of a common zero of $`S`.
+The extension theorem says that it is one as soon as the leading coefficient in $`x_0` of some
+member of $`S`, a polynomial in $`x_1, \ldots, x_n`, does not vanish at $`a`. The set $`S` may be
+infinite, and no Gröbner basis is involved.
 
-The variable that is eliminated is `X 0`, and `K[x₁, …, xₙ]` is embedded in `K[x₀, …, xₙ]` by
-`MvPolynomial.rename Fin.succ`, so the elimination ideal is the preimage of `Ideal.span S` under
-that map. The leading coefficient in `x₀` is taken through `MvPolynomial.finSuccEquiv`.
+The variable that is eliminated is {name}`MvPolynomial.X` $`0`, and $`K[x_1, \ldots, x_n]` is
+embedded in $`K[x_0, \ldots, x_n]` by {name}`MvPolynomial.rename` applied to {name}`Fin.succ`, so
+the elimination ideal is the preimage of $`\operatorname{span}(S)` under that map. The leading
+coefficient in $`x_0` is taken through {name}`MvPolynomial.finSuccEquiv`.
 
-The theorem is a statement about ideals `I` of `A[X]` for a commutative ring `A` with a
-homomorphism `φ` to `K`, and it is proved in this form: if `φ` vanishes on the constants that lie
-in `I`, and `φ` does not vanish at the leading coefficient of some member of `I`, then the members
-of `I`, with their coefficients mapped to `K`, have a common root in `K`. With `A = K[x₁, …, xₙ]`
-and `φ` the evaluation at `a` this is the extension theorem; other choices of `A` and `φ` cover
-coefficients in a subring of `K` and arbitrary families of parameters.
+The theorem is a statement about ideals $`I` of $`A[X]` for a commutative ring $`A` with a
+homomorphism $`\varphi` to $`K`, and it is proved in this form: if $`\varphi` vanishes on the
+constants that lie in $`I`, and $`\varphi` does not vanish at the leading coefficient of some member
+of $`I`, then the members of $`I`, with their coefficients mapped to $`K`, have a common root in
+$`K`. With $`A = K[x_1, \ldots, x_n]` and $`\varphi` the evaluation at $`a` this is the extension
+theorem; other choices of $`A` and $`\varphi` cover coefficients in a subring of $`K` and arbitrary
+families of parameters.
 
 ## Main results
 
-* `Polynomial.exists_eval₂_eq_zero_of_comap_C_le_ker`: the extension theorem for an ideal of
-  `A[X]` and a ring homomorphism from `A` to an algebraically closed field.
-* `MvPolynomial.exists_extension`: the extension theorem for polynomials in `n + 1` variables.
-* `MvPolynomial.exists_extension_of_isUnit_leadingCoeff`: if the leading coefficient in `x₀` of
-  some member of `S` is a nonzero constant, every zero of the elimination ideal extends.
-* `MvPolynomial.zeroLocus_comap_rename_succ_eq_union`: the geometric extension theorem, which
-  describes the zero set of the elimination ideal as the union of the projection of the zero set
-  of `S` and the part on which all the leading coefficients vanish.
+* {forward}`Polynomial.exists_eval₂_eq_zero_of_comap_C_le_ker`: the extension theorem for an ideal
+  of $`A[X]` and a ring homomorphism from $`A` to an algebraically closed field.
+* {forward}`MvPolynomial.exists_extension`: the extension theorem for polynomials in $`n + 1`
+  variables.
+* {forward}`MvPolynomial.exists_extension_of_isUnit_leadingCoeff`: if the leading coefficient in
+  $`x_0` of some member of $`S` is a nonzero constant, every zero of the elimination ideal extends.
+* {forward}`MvPolynomial.zeroLocus_comap_rename_succ_eq_union`: the geometric extension theorem,
+  which describes the zero set of the elimination ideal as the union of the projection of the zero
+  set of $`S` and the part on which all the leading coefficients vanish.
 
 ## References
 
-* D. Cox, J. Little and D. O'Shea, *Ideals, Varieties, and Algorithms*, 4th ed., Springer, 2015,
+* D. Cox, J. Little and D. O'Shea, _Ideals, Varieties, and Algorithms_, 4th ed., Springer, 2015,
   §3.1, Theorem 3, p. 125, and Corollary 4, p. 126; §3.2, Theorem 2, p. 130; §3.5, Theorem 3,
   p. 159; §3.6, Theorem 8, pp. 169–170.
 
-The use of the resultant, and the statement for `n + 1` variables, are adapted from
-B. Braams, `lean-POLY`, <https://github.com/bjbraams/lean-POLY>, `POLY/Groebner/Extension.lean`.
+The use of the resultant, and the statement for $`n + 1` variables, are adapted from B. Braams,
+[bjbraams/lean-POLY](https://github.com/bjbraams/lean-POLY),
+{url}`https://github.com/bjbraams/lean-POLY`, the file POLY/Groebner/Extension.lean.
 -/
 
 public section
@@ -56,8 +64,8 @@ namespace Polynomial
 
 variable {A K : Type*} [CommRing A] [Field K] {φ : A →+* K} {I : Ideal A[X]}
 
-/-- If `g` has an image of least degree in `K[X]` among the members of the ideal `I` of `A[X]`
-with nonzero image, then that image divides the image of every member of `I`. -/
+/-- If {lean}`g` has an image of least degree in $`K[X]` among the members of the ideal {lean}`I` of
+$`A[X]` with nonzero image, then that image divides the image of every member of {lean}`I`. -/
 private theorem map_dvd_map_of_minimalFor {g : A[X]}
     (hg : MinimalFor (fun p : A[X] ↦ p ∈ I ∧ p.map φ ≠ 0) (fun p ↦ (p.map φ).degree) g)
     {p : A[X]} (hp : p ∈ I) : g.map φ ∣ p.map φ := by
@@ -91,10 +99,11 @@ private theorem map_dvd_map_of_minimalFor {g : A[X]}
   rw [hq, dvd_sub_left ((dvd_mul_left _ _).mul_left _)] at h
   exact ((isUnit_C.2 hb.isUnit).dvd_mul_left).1 h
 
-/-- **The extension theorem, over a coefficient ring.** Let `I` be an ideal of `A[X]` and `φ` a
-ring homomorphism from `A` to an algebraically closed field `K` that vanishes on the constants
-in `I`. If `φ` does not vanish at the leading coefficient of some `f ∈ I`, then the members of
-`I`, with their coefficients mapped to `K` by `φ`, have a common root in `K`. -/
+/-- *The extension theorem, over a coefficient ring.* Let {lean}`I` be an ideal of $`A[X]` and
+{lean}`φ` a ring homomorphism from {lean}`A` to an algebraically closed field {lean}`K` that
+vanishes on the constants in {lean}`I`. If {lean}`φ` does not vanish at the leading coefficient of
+some $`f \in I`, then the members of {lean}`I`, with their coefficients mapped to {lean}`K` by
+{lean}`φ`, have a common root in {lean}`K`. -/
 theorem exists_eval₂_eq_zero_of_comap_C_le_ker [IsAlgClosed K]
     (hI : I.comap C ≤ RingHom.ker φ) {f : A[X]} (hf : f ∈ I) (hlc : φ f.leadingCoeff ≠ 0) :
     ∃ x : K, ∀ p ∈ I, p.eval₂ φ x = 0 := by
@@ -124,10 +133,11 @@ namespace MvPolynomial
 
 variable {K : Type*} [Field K] [IsAlgClosed K] {n : ℕ}
 
-/-- **The extension theorem.** Over an algebraically closed field, let `a` be a common zero of the
-first elimination ideal of `Ideal.span S`. If the leading coefficient in `X 0` of some member of
-`S` does not vanish at `a`, then there is `a₀` such that `(a₀, a)` is a common zero of
-`Ideal.span S` (Cox–Little–O'Shea, §3.1, Theorem 3, p. 125, and §3.6, Theorem 8, p. 169). -/
+/-- *The extension theorem.* Over an algebraically closed field, let {lean}`a` be a common zero of
+the first elimination ideal of {lean}`Ideal.span S`. If the leading coefficient in
+{name}`MvPolynomial.X` $`0` of some member of {lean}`S` does not vanish at {lean}`a`, then there is
+$`a_0` such that $`(a_0, a)` is a common zero of {lean}`Ideal.span S` (Cox–Little–O'Shea, §3.1,
+Theorem 3, p. 125, and §3.6, Theorem 8, p. 169). -/
 theorem exists_extension {S : Set (MvPolynomial (Fin (n + 1)) K)} {a : Fin n → K}
     (ha : ∀ f ∈ (Ideal.span S).comap (rename (R := K) (Fin.succ (n := n))), eval a f = 0)
     (hc : ∃ f ∈ S, eval a (finSuccEquiv K n f).leadingCoeff ≠ 0) :
@@ -148,9 +158,10 @@ theorem exists_extension {S : Set (MvPolynomial (Fin (n + 1)) K)} {a : Fin n →
   rw [eval_eq_eval_mv_eval', Polynomial.eval_map]
   exact h _ ((hmem p).2 hp)
 
-/-- If the leading coefficient in `X 0` of some member of `S` is a unit, that is, a nonzero
-constant, then every common zero of the first elimination ideal of `Ideal.span S` extends to a
-common zero of `Ideal.span S` (Cox–Little–O'Shea, §3.1, Corollary 4, p. 126). -/
+/-- If the leading coefficient in {name}`MvPolynomial.X` $`0` of some member of {lean}`S` is a unit,
+that is, a nonzero constant, then every common zero of the first elimination ideal of
+{lean}`Ideal.span S` extends to a common zero of {lean}`Ideal.span S` (Cox–Little–O'Shea, §3.1,
+Corollary 4, p. 126). -/
 theorem exists_extension_of_isUnit_leadingCoeff {S : Set (MvPolynomial (Fin (n + 1)) K)}
     {a : Fin n → K}
     (ha : ∀ f ∈ (Ideal.span S).comap (rename (R := K) (Fin.succ (n := n))), eval a f = 0)
@@ -159,10 +170,11 @@ theorem exists_extension_of_isUnit_leadingCoeff {S : Set (MvPolynomial (Fin (n +
   let ⟨f, hfS, hf⟩ := hc
   exists_extension ha ⟨f, hfS, (hf.map (eval a)).ne_zero⟩
 
-/-- **The geometric extension theorem.** Over an algebraically closed field, the zero set of the
-first elimination ideal of `Ideal.span S` is the union of the projection of the zero set of `S`
-along the first coordinate and the part of it on which the leading coefficients in `X 0` of all
-members of `S` vanish (Cox–Little–O'Shea, §3.2, Theorem 2, p. 130). -/
+/-- *The geometric extension theorem.* Over an algebraically closed field, the zero set of the first
+elimination ideal of {lean}`Ideal.span S` is the union of the projection of the zero set of
+{lean}`S` along the first coordinate and the part of it on which the leading coefficients in
+{name}`MvPolynomial.X` $`0` of all members of {lean}`S` vanish (Cox–Little–O'Shea, §3.2, Theorem 2,
+p. 130). -/
 theorem zeroLocus_comap_rename_succ_eq_union (S : Set (MvPolynomial (Fin (n + 1)) K)) :
     zeroLocus (k := K) K ((Ideal.span S).comap (rename (R := K) (Fin.succ (n := n)))) =
       Fin.tail '' zeroLocus K (Ideal.span S) ∪

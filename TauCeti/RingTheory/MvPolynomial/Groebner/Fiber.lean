@@ -9,6 +9,8 @@ public import TauCeti.RingTheory.MvPolynomial.Groebner.Map
 public import TauCeti.RingTheory.MvPolynomial.Quotient.Fiber
 import TauCeti.RingTheory.Spectrum.Prime.Point
 
+set_option doc.verso true
+
 /-!
 # Gröbner bases under field-valued specialization
 
@@ -16,10 +18,10 @@ For a polynomial ideal over a parameter ring, the fibre at a prime is the extens
 to its residue field, as in the introduction to Michael Wibmer, *Gröbner bases for
 families of affine or projective schemes* (arXiv:math/0608019v1).
 
-The coefficient extension results of `Groebner.Map` compare this fibre with any
-field-valued specialization having that kernel. In particular a candidate set may
-be tested over residue fields alone, even when the choice of candidates depends
-on parameter conditions. No finiteness assumption on the variables is needed.
+The coefficient extension results of {module}`TauCeti.RingTheory.MvPolynomial.Groebner.Map` compare
+this fibre with any field-valued specialization having that kernel. In particular a candidate set
+may be tested over residue fields alone, even when the choice of candidates depends on parameter
+conditions. No finiteness assumption on the variables is needed.
 -/
 
 public section
@@ -99,10 +101,10 @@ theorem isGroebnerBasis_map_iff_fiberIdeal (G : Set (MvPolynomial σ A))
   rw [← him, ← he, ← I.map_fiberIdeal]
   exact isGroebnerBasis_map_iff_of_field ψ
 
-/-- A family of candidate sets works on prescribed subsets of the spectrum iff it
-works at every point `φ : A →+* L` whose kernel satisfies the corresponding condition,
-where the field `L` lies in the same universe as `A`. For individual points over fields
-in arbitrary universes, see `isGroebnerBasis_map_iff_fiberIdeal`. -/
+/-- A family of candidate sets works on prescribed subsets of the spectrum iff it works at every
+point $`\varphi`, a ring homomorphism from $`A` to $`L`, whose kernel satisfies the corresponding
+condition, where the field $`L` lies in the same universe as {lean}`A`. For individual points over
+fields in arbitrary universes, see {name}`isGroebnerBasis_map_iff_fiberIdeal`. -/
 theorem forall_isGroebnerBasis_fiberIdeal_iff {ι : Type*}
     (U : ι → Set (PrimeSpectrum A)) (G : ι → Set (MvPolynomial σ A)) :
     (∀ i, ∀ q ∈ U i, m.IsGroebnerBasis

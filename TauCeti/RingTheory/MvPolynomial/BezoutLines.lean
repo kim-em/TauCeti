@@ -14,50 +14,55 @@ import TauCeti.LinearAlgebra.AffineSpace.Transverse
 import TauCeti.RingTheory.MvPolynomial.Evaluation.Span
 import Mathlib.Algebra.Module.Submodule.Union
 import Mathlib.Algebra.MvPolynomial.CommRing
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # The Bézout bound for lines
 
-Two polynomials `P, Q` in three variables over an infinite field `K` without a common factor of
-positive degree have at most `deg P · deg Q` common lines: at most that many lines of `K³` lie in
-`Z(P) ∩ Z(Q)`. Consequently an irreducible `P` divides every polynomial `f` vanishing on more
-than `deg P · deg f` lines of `Z(P)`, and in particular every `f` vanishing on infinitely many
-lines of `Z(P)`.
+Two polynomials $`P, Q` in three variables over an infinite field $`K` without a common factor of
+positive degree have at most $`\deg P \cdot \deg Q` common lines: at most that many lines of $`K^3`
+lie in $`Z(P) \cap Z(Q)`. Consequently an irreducible $`P` divides every polynomial $`f` vanishing
+on more than $`\deg P \cdot \deg f` lines of $`Z(P)`, and in particular every $`f` vanishing on
+infinitely many lines of $`Z(P)`.
 
-A line of `K³` is an affine subspace whose direction has dimension `1`, and `Z(P)` is the zero
-locus `zeroLocus K (Ideal.span {P})` of the ideal `(P)`.
+A line of $`K^3` is an affine subspace whose direction has dimension $`1`, and $`Z(P)` is the zero
+locus {name}`MvPolynomial.zeroLocus` $`K` applied to {name}`Ideal.span` $`\{P\}` of the ideal
+$`(P)`.
 
 ## Main results
 
-* `MvPolynomial.card_lines_subset_inter_le`: the Bézout bound for lines.
-* `MvPolynomial.finite_setOf_lines_subset_inter`, `MvPolynomial.ncard_setOf_lines_subset_inter_le`:
-  the same bound for the set of all common lines.
-* `MvPolynomial.dvd_of_lines_subset`, `MvPolynomial.dvd_of_setOf_lines_infinite`: an irreducible
-  `P` divides a polynomial vanishing on more than `deg P · deg f` lines, or on infinitely many
-  lines, of `Z(P)`.
+* {forward}`MvPolynomial.card_lines_subset_inter_le`: the Bézout bound for lines.
+* {forward}`MvPolynomial.finite_setOf_lines_subset_inter`,
+  {forward}`MvPolynomial.ncard_setOf_lines_subset_inter_le`: the same bound for the set of all
+  common lines.
+* {forward}`MvPolynomial.dvd_of_lines_subset`, {forward}`MvPolynomial.dvd_of_setOf_lines_infinite`:
+  an irreducible $`P` divides a polynomial vanishing on more than $`\deg P \cdot \deg f` lines, or
+  on infinitely many lines, of $`Z(P)`.
 
 ## Strategy
 
-The proof compares two bounds for the rank of evaluation at a finite set `X ⊆ Z(P) ∩ Z(Q)` on the
-space `V_m` of polynomials of total degree at most `m`.
+The proof compares two bounds for the rank of evaluation at a finite set
+$`X \subseteq Z(P) \cap Z(Q)` on the space $`V_m` of polynomials of total degree at most $`m`.
 
-* Upper bound. Evaluation at `X` kills `P V_{m - D} + Q V_{m - E}`, where `D = deg P` and
-  `E = deg Q`, and the intersection of these two subspaces lies in `P Q V_{m - D - E}` because
-  `P` and `Q` are relatively prime. In three variables and for `m ≥ D + E` the rank is
-  therefore at most `D E m + 2 D E` (`MvPolynomial.finrank_map_restrictTotalDegree_add_le` in
-  `TauCeti.RingTheory.MvPolynomial.Finrank`, stated in any finite number of variables).
-* Lower bound. Given `L` lines and `N` values of a linear form that is nonconstant on each line,
-  avoiding the values at the points where two of the lines meet, the `L N` points of the lines at
-  these values are separated by products of `L - 1 + N - 1` affine forms. So evaluation at them
-  maps `V_{L + N}` onto `K^X`, of dimension `L N`.
+* Upper bound. Evaluation at $`X` kills $`P V_{m - D} + Q V_{m - E}`, where $`D = \deg P` and
+  $`E = \deg Q`, and the intersection of these two subspaces lies in $`P Q V_{m - D - E}` because
+  $`P` and $`Q` are relatively prime. In three variables and for $`m \ge D + E` the rank is
+  therefore at most $`D E m + 2 D E` ({name}`MvPolynomial.finrank_map_restrictTotalDegree_add_le` in
+  {module}`TauCeti.RingTheory.MvPolynomial.Finrank`, stated in any finite number of variables).
+* Lower bound. Given $`L` lines and $`N` values of a linear form that is nonconstant on each line,
+  avoiding the values at the points where two of the lines meet, the $`L N` points of the lines at
+  these values are separated by products of $`L - 1 + N - 1` affine forms. So evaluation at them
+  maps $`V_{L + N}` onto $`K^X`, of dimension $`L N`.
 
-For `L > D E` and `N` large the lower bound beats the upper one.
+For $`L > D E` and $`N` large the lower bound beats the upper one.
 
 ## References
 
-* L. Guth, *The polynomial method*, lecture notes for MIT 18.S997 (Fall 2012), lecture
-  *Bezout theorem*, Lemmas 1.5 and 4.2 and Theorem 4.1.
-* L. Guth and N. H. Katz, *On the Erdős distinct distances problem in the plane*,
+* L. Guth, _The polynomial method_, lecture notes for MIT 18.S997 (Fall 2012), lecture
+  _Bezout theorem_, Lemmas 1.5 and 4.2 and Theorem 4.1.
+* L. Guth and N. H. Katz, _On the Erdős distinct distances problem in the plane_,
   Ann. of Math. 181 (2015), Lemma 3.1.
 -/
 
@@ -73,11 +78,12 @@ variable {K : Type*} [Field K]
 
 variable {σ : Type*} [Finite σ]
 
-/-- Given finitely many lines in `Kⁿ` and `N`, there are a polynomial `Φ` of total degree at most
-`1`, a set `H` of `N` values, and on each line `ℓ`, for each value `h`, a point `pt ℓ h` at which
-`Φ` takes the value `h`, such that for `h ∈ H` the points `pt ℓ h` on distinct lines are distinct.
-Take for `Φ` a linear form that does not vanish on the direction of any of the lines, and for `H`
-values avoiding those of `Φ` at the points where two of the lines meet. -/
+/-- Given finitely many lines in $`K^n` and {lean}`N`, there are a polynomial $`\Phi` of total
+degree at most $`1`, a set $`H` of {lean}`N` values, and on each line $`\mathcal{l}`, for each value
+$`h`, a point $`pt \mathcal{l} h` at which $`\Phi` takes the value $`h`, such that for $`h \in H`
+the points $`pt \mathcal{l} h` on distinct lines are distinct. Take for $`\Phi` a linear form that
+does not vanish on the direction of any of the lines, and for $`H` values avoiding those of $`\Phi`
+at the points where two of the lines meet. -/
 private theorem exists_levels_on_lines [Infinite K]
     {S : Finset (AffineSubspace K (σ → K))} (hS : ∀ ℓ ∈ S, finrank K ℓ.direction = 1) (N : ℕ) :
     ∃ (Φ : MvPolynomial σ K) (H : Finset K) (pt : S → K → σ → K),
@@ -107,10 +113,11 @@ private theorem exists_levels_on_lines [Infinite K]
   exact hHbad hh (Set.mem_iUnion.mpr ⟨ℓ, Set.mem_iUnion.mpr ⟨ℓ', Set.mem_iUnion.mpr ⟨hℓ,
     pt ℓ h, ⟨hptmem ℓ h, he ▸ hptmem ℓ' h⟩, hptval ℓ h⟩⟩⟩)
 
-/-- Given `L` lines in `Kⁿ` and `N`, there are `L N` points on the lines, each of them separated
-from the others by a polynomial of total degree at most `L + N`. With the points `pt ℓ h` of
-`exists_levels_on_lines`, the point `pt ℓ h` is separated by the product of `Φ - h'` over
-`h' ∈ H`, `h' ≠ h`, and of affine forms vanishing at the points `pt ℓ' h`, `ℓ' ≠ ℓ`. -/
+/-- Given $`L` lines in $`K^n` and {lean}`N`, there are $`L N` points on the lines, each of them
+separated from the others by a polynomial of total degree at most $`L + N`. With the points
+$`pt \mathcal{l} h` of {name}`exists_levels_on_lines`, the point $`pt \mathcal{l} h` is separated by
+the product of $`\Phi - h'` over $`h' \in H`, $`h' \ne h`, and of affine forms vanishing at the
+points $`pt \mathcal{l}' h`, $`\mathcal{l}' \ne \mathcal{l}`. -/
 private theorem exists_finset_separated [Infinite K]
     {S : Finset (AffineSubspace K (σ → K))} (hS : ∀ ℓ ∈ S, finrank K ℓ.direction = 1) (N : ℕ) :
     ∃ X : Finset (σ → K), #X = #S * N ∧ (∀ x ∈ X, ∃ ℓ ∈ S, x ∈ ℓ) ∧
@@ -164,9 +171,9 @@ private theorem exists_finset_separated [Infinite K]
   · refine mul_eq_zero_of_right _ (prod_eq_zero (mem_erase.mpr ⟨hhh, hh'⟩) ?_)
     rw [eval_sub, hΦ, eval_C, sub_self]
 
-/-- **The Bézout bound for lines.** Over an infinite field, if `P, Q ∈ K[x₁, x₂, x₃]` have no
-common factor of positive degree, then at most `deg P · deg Q` lines of `K³` lie in
-`Z(P) ∩ Z(Q)`. -/
+/-- *The Bézout bound for lines.* Over an infinite field, if $`P, Q \in K[x_1, x_2, x_3]` have no
+common factor of positive degree, then at most $`\deg P \cdot \deg Q` lines of $`K^3` lie in
+$`Z(P) \cap Z(Q)`. -/
 theorem card_lines_subset_inter_le [Infinite K] (P Q : MvPolynomial (Fin 3) K)
     (hPQ : IsRelPrime P Q) {S : Finset (AffineSubspace K (Fin 3 → K))}
     (hS : ∀ ℓ ∈ S, finrank K ℓ.direction = 1)
@@ -209,8 +216,8 @@ theorem finite_setOf_lines_subset_inter [Infinite K] (P Q : MvPolynomial (Fin 3)
   omega
 
 /-- The Bézout bound for lines, for the set of all common lines: over an infinite field, two
-polynomials `P, Q` in three variables without a common factor of positive degree have at most
-`deg P · deg Q` common lines. -/
+polynomials $`P, Q` in three variables without a common factor of positive degree have at most
+$`\deg P \cdot \deg Q` common lines. -/
 theorem ncard_setOf_lines_subset_inter_le [Infinite K] (P Q : MvPolynomial (Fin 3) K)
     (hPQ : IsRelPrime P Q) :
     {ℓ : AffineSubspace K (Fin 3 → K) | finrank K ℓ.direction = 1 ∧
@@ -222,8 +229,9 @@ theorem ncard_setOf_lines_subset_inter_le [Infinite K] (P Q : MvPolynomial (Fin 
   exact card_lines_subset_inter_le P Q hPQ (fun ℓ hℓ ↦ (hfin.mem_toFinset.mp hℓ).1)
     fun ℓ hℓ ↦ (hfin.mem_toFinset.mp hℓ).2
 
-/-- Over an infinite field, an irreducible polynomial `P` in three variables divides every
-polynomial `f` that vanishes on more than `deg P · deg f` lines contained in `Z(P)`. -/
+/-- Over an infinite field, an irreducible polynomial {lean}`P` in three variables divides every
+polynomial {lean}`f` that vanishes on more than $`\deg P \cdot \deg f` lines contained in $`Z(P)`.
+-/
 theorem dvd_of_lines_subset [Infinite K] (P f : MvPolynomial (Fin 3) K) (hP : Irreducible P)
     {S : Finset (AffineSubspace K (Fin 3 → K))}
     (hS : ∀ ℓ ∈ S, finrank K ℓ.direction = 1)
@@ -233,8 +241,8 @@ theorem dvd_of_lines_subset [Infinite K] (P f : MvPolynomial (Fin 3) K) (hP : Ir
   by_contra h
   exact (card_lines_subset_inter_le P f (hP.isRelPrime_iff_not_dvd.mpr h) hS hSf).not_gt hcard
 
-/-- Over an infinite field, an irreducible polynomial `P` in three variables divides every
-polynomial `f` that vanishes on infinitely many lines contained in `Z(P)`. -/
+/-- Over an infinite field, an irreducible polynomial {lean}`P` in three variables divides every
+polynomial {lean}`f` that vanishes on infinitely many lines contained in $`Z(P)`. -/
 theorem dvd_of_setOf_lines_infinite [Infinite K] (P f : MvPolynomial (Fin 3) K)
     (hP : Irreducible P)
     (h : {ℓ : AffineSubspace K (Fin 3 → K) | finrank K ℓ.direction = 1 ∧

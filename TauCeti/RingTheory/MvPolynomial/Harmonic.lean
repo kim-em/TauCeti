@@ -14,120 +14,135 @@ public import TauCeti.RingTheory.MvPolynomial.Homogeneous.Basic
 import Mathlib.Algebra.MvPolynomial.Equiv
 import Mathlib.Algebra.Polynomial.Monic
 import Mathlib.Tactic.LinearCombination
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Harmonic polynomials and the Fischer decomposition
 
-For finitely many variables `X₁, …, Xₙ`, the Laplacian of a polynomial is `Δ p = ∑ᵢ ∂²p/∂Xᵢ²`
-and `r² = ∑ᵢ Xᵢ²` is the polynomial giving the squared Euclidean norm. A polynomial is harmonic
-when its Laplacian vanishes. This file develops the finite algebra of harmonic homogeneous
-polynomials that underlies spherical harmonics: over `ℝ`, a harmonic homogeneous polynomial of
-degree `d` in `n` variables restricts to an eigenfunction of the Laplacian of the unit sphere
-`S^(n-1)`, with eigenvalue `d(d + n - 2)`. That restriction is not treated here.
+For finitely many variables $`X_1, \ldots, X_n`, the Laplacian of a polynomial is
+$`\Delta p = \sum_i \partial^2 p / \partial X_i^2` and $`r^2 = \sum_i X_i^2` is the polynomial
+giving the squared Euclidean norm. A polynomial is harmonic when its Laplacian vanishes. This file
+develops the finite algebra of harmonic homogeneous polynomials that underlies spherical harmonics:
+over $`\mathbb{R}`, a harmonic homogeneous polynomial of degree $`d` in $`n` variables restricts to
+an eigenfunction of the Laplacian of the unit sphere $`S^{n-1}`, with eigenvalue $`d(d + n - 2)`.
+That restriction is not treated here.
 
-Writing `P_d` for the homogeneous polynomials of degree `d` and `H_d ⊆ P_d` for the harmonic
-ones, the Laplacian maps `P_d` to `P_(d-2)`, and for `q ∈ P_e` the product rule and Euler's
-identity give
+Writing $`P_d` for the homogeneous polynomials of degree $`d` and $`H_d \subseteq P_d` for the
+harmonic ones, the Laplacian maps $`P_d` to $`P_{d-2}`, and for $`q \in P_e` the product rule and
+Euler's identity give
 
-`Δ (r² q) = r² Δ q + (2n + 4e) q`,
+$`\Delta (r^2 q) = r^2 \Delta q + (2n + 4e) q`,
 
-and hence, for `h ∈ H_l`, `Δ (r^(2(k+1)) h) = 2(k+1)(2l + n + 2k) r^(2k) h`.
-With at least one variable and coefficients in which multiplication by a positive integer is
-injective, the operator `q ↦ Δ (r² q)` has trivial kernel (`Δ (r² q) = 0 → q = 0`), so a harmonic
-polynomial divisible by `r²` is zero. Over a field of characteristic zero it is injective, hence
-bijective on `P_e`, which yields the
-**Fischer decomposition**
+and hence, for $`h \in H_l`, $`\Delta (r^{2(k+1)} h) = 2(k+1)(2l + n + 2k) r^{2k} h`. With at least
+one variable and coefficients in which multiplication by a positive integer is injective, the
+operator $`q \mapsto \Delta (r^2 q)` has trivial kernel ($`\Delta (r^2 q) = 0 \to q = 0`), so a
+harmonic polynomial divisible by $`r^2` is zero. Over a field of characteristic zero it is
+injective, hence bijective on $`P_e`, which yields the *Fischer decomposition*
 
-`P_(e+2) = H_(e+2) ⊕ r² P_e`,
+$`P_{e+2} = H_{e+2} \oplus r^2 P_e`,
 
-and the dimension formula `dim H_(e+2) = dim P_(e+2) - dim P_e`. Since every polynomial of degree
-at most one is harmonic, `H_d = P_d` for `d ≤ 1`. Iterating the decomposition writes every
-homogeneous polynomial as a sum of harmonic ones multiplied by powers of `r²`.
+and the dimension formula $`\dim H_{e+2} = \dim P_{e+2} - \dim P_e`. Since every polynomial of
+degree at most one is harmonic, $`H_d = P_d` for $`d \le 1`. Iterating the decomposition writes
+every homogeneous polynomial as a sum of harmonic ones multiplied by powers of $`r^2`.
 
-The Laplacian is defined as a linear map on polynomials rather than through the analytic
-notation class `Laplacian`, so that this file stays purely algebraic.
+The Laplacian is defined as a linear map on polynomials rather than through the analytic notation
+class {name (scope := "Mathlib.Analysis.InnerProductSpace.Laplacian")}`Laplacian`, so that this file
+stays purely algebraic.
 
 ## Main definitions
 
-* `MvPolynomial.laplacian`: the Laplacian `∑ᵢ ∂²/∂Xᵢ²` on polynomials in finitely many variables.
-* `MvPolynomial.normSq`: the polynomial `r² = ∑ᵢ Xᵢ²`.
-* `MvPolynomial.harmonicSubmodule σ R d`: the harmonic homogeneous polynomials of degree `d`.
-* `MvPolynomial.mapHarmonicSubmodule`: the induced additive map on `harmonicSubmodule` from
-  applying an additive monoid homomorphism coefficientwise.
-* `MvPolynomial.fischerEquiv σ K d`: the linear equivalence
-  `(Π k : Fin (d / 2 + 1), H_(d - 2k)) ≃ₗ[K] P_d` given by the iterated Fischer decomposition.
+* {forward}`MvPolynomial.laplacian`: the Laplacian $`\sum_i \partial^2 / \partial X_i^2` on
+  polynomials in finitely many variables.
+* {forward}`MvPolynomial.normSq`: the polynomial $`r^2 = \sum_i X_i^2`.
+* {forward}`MvPolynomial.harmonicSubmodule` (with arguments σ, R and d): the harmonic homogeneous
+  polynomials of degree $`d`.
+* {forward}`MvPolynomial.mapHarmonicSubmodule`: the induced additive map on
+  {forward (full := MvPolynomial.harmonicSubmodule)}`harmonicSubmodule` from applying an additive
+  monoid homomorphism coefficientwise.
+* {forward}`MvPolynomial.fischerEquiv` (with arguments σ, K and d): the linear equivalence
+  $`\left(\prod_{k \in \operatorname{Fin}(d / 2 + 1)} H_{d - 2k}\right) \simeq_{K} P_d` given by the
+  iterated Fischer decomposition.
 
 ## Main results
 
-* `MvPolynomial.laplacian_mul`: the product rule `Δ (p q) = Δ p q + 2 ∑ᵢ ∂ᵢp ∂ᵢq + p Δ q`.
-* `MvPolynomial.laplacian_rename`: renaming the variables injectively commutes with `Δ`.
-* `MvPolynomial.pderiv_pderiv_X_pow`: `∂ᵢ² (Xᵢʲ) = j (j - 1) Xᵢ^(j-2)`.
-* `MvPolynomial.laplacian_X_pow_mul`: `Δ (Xᵢʲ h) = j (j - 1) Xᵢ^(j-2) h` for `h` harmonic and
-  independent of `Xᵢ`.
-* `MvPolynomial.laplacian_addMonoidAlgebra_map`,
-  `MvPolynomial.addMonoidAlgebra_map_mem_harmonicSubmodule`, `MvPolynomial.map_laplacian`,
-  `MvPolynomial.map_normSq`, and `MvPolynomial.map_mem_harmonicSubmodule`: additive monoid
-  homomorphisms commute with `Δ` and preserve `H_d`, and ring homomorphisms also preserve `r²`.
-* `MvPolynomial.finSuccEquiv'_normSq`: singling out the variable `Xₚ`, `r²` is `Xₚ²` plus the
-  squared norm in the other variables.
-* `MvPolynomial.IsHomogeneous.laplacian`: the Laplacian lowers the degree by two.
-* `MvPolynomial.laplacian_normSq_mul`: `Δ (r² q) = r² Δ q + (2n + 4e) q` for `q ∈ P_e`.
-* `MvPolynomial.IsHomogeneous.laplacian_normSq_pow_mul`:
-  `Δ (r^(2a) q) = r^(2a) Δ q + 2a(2e + n + 2(a - 1)) r^(2(a-1)) q` for `q ∈ P_e`, and
-  `MvPolynomial.laplacian_normSq_pow_mul`: `Δ (r^(2(k+1)) h) = 2(k+1)(2l + n + 2k) r^(2k) h`
-  for `h ∈ H_l`.
-* `MvPolynomial.IsHomogeneous.laplacian_normSq_pow_mul_X_pow_mul`: the Laplacian of
-  `r^(2a) Xᵢʲ h` for `h ∈ H_k` independent of `Xᵢ`.
-* `MvPolynomial.eq_zero_of_normSq_mul_eq_zero`,
-  `MvPolynomial.eq_zero_of_laplacian_normSq_mul_eq_zero`, and
-  `MvPolynomial.exists_laplacian_normSq_mul_eq`: with at least one variable, `r² q = 0 → q = 0`
-  over any commutative semiring, `Δ (r² q) = 0 → q = 0` under `HasUniqueDiv R`, and
-  `q ↦ Δ (r² q)` is bijective on `P_e` over a field of characteristic zero.
-* `MvPolynomial.harmonicSubmodule_sup_map_mulLeft_normSq` and
-  `MvPolynomial.disjoint_ker_laplacian_range_mulLeft_normSq`: the Fischer decomposition
-  `P_(e+2) = H_(e+2) ⊕ r² P_e`.
-* `MvPolynomial.sum_normSq_pow_mul_eq_zero_iff`, `MvPolynomial.eq_of_sum_normSq_pow_mul_eq`:
-  linear independence and uniqueness of expansions `∑_{k ≤ n} r^(2k) h_k` with harmonic `h_k`.
-* `MvPolynomial.homogeneousSubmodule_eq_iSup_map_mulLeft_normSq_pow`,
-  `MvPolynomial.existsUnique_sum_normSq_pow_mul_eq`: existence and uniqueness of the iterated
-  Fischer decomposition `p = ∑_{k ≤ d/2} r^(2k) h_k` with `h_k ∈ H_(d-2k)`.
-* `MvPolynomial.finrank_harmonicSubmodule_add_finrank`,
-  `MvPolynomial.finrank_harmonicSubmodule_add_two`,
-  `MvPolynomial.finrank_harmonicSubmodule_of_le_one`,
-  `MvPolynomial.finrank_harmonicSubmodule`,
-  `MvPolynomial.finrank_harmonicSubmodule_succ_eq_multichoose_add`, and
-  `MvPolynomial.finrank_harmonicSubmodule_eq_choose_sub`: the dimension of `H_d`, in terms of
-  multichoose numbers and binomial coefficients `C(m + d, d) - C(m + d - 2, d - 2)`.
-* `MvPolynomial.finrank_harmonicSubmodule_mul`: the factorial formula for the dimension of
-  `H_d` in at least three variables, after clearing denominators;
-  `MvPolynomial.finrank_harmonicSubmodule_mul_of_ne_zero`: the same formula in at least two
-  variables, for `d ≠ 0`.
-* `MvPolynomial.finrank_harmonicSubmodule_succ`: the branching of dimensions
-  `dim H_l(m + 1) = ∑_{k ≤ l} dim H_k(m)` for `m ≥ 1` variables.
-* `MvPolynomial.X_add_C_mul_X_pow_mem_harmonicSubmodule`: if `a ^ 2 = -1`, then
-  `(X₀ + a X₁)^l` is harmonic.
-* `MvPolynomial.harmonicSubmodule_fin_two_eq_span`: over a field of characteristic zero with
-  `a ^ 2 = -1`, `H_l` in two variables is spanned by `(X₀ + a X₁)^l` and `(X₀ - a X₁)^l`.
-* `MvPolynomial.finrank_harmonicSubmodule_of_card_eq_two`,
-  `MvPolynomial.finrank_harmonicSubmodule_pos` and
-  `MvPolynomial.strictMono_finrank_harmonicSubmodule`: `dim H_d = 2` in two variables for
-  `d ≠ 0`, `dim H_d > 0` in at least two variables, and `dim H_d` is strictly increasing in `d`
-  in at least three variables.
+* {forward}`MvPolynomial.laplacian_mul`: the product rule
+  $`\Delta (p q) = \Delta p \, q + 2 \sum_i \partial_i p \, \partial_i q + p \, \Delta q`.
+* {forward}`MvPolynomial.laplacian_rename`: renaming the variables injectively commutes with
+  $`\Delta`.
+* {forward}`MvPolynomial.pderiv_pderiv_X_pow`: $`\partial_i^2 (X_i^j) = j (j - 1) X_i^{j-2}`.
+* {forward}`MvPolynomial.laplacian_X_pow_mul`: $`\Delta (X_i^j h) = j (j - 1) X_i^{j-2} h` for $`h`
+  harmonic and independent of $`X_i`.
+* {forward}`MvPolynomial.laplacian_addMonoidAlgebra_map`,
+  {forward}`MvPolynomial.addMonoidAlgebra_map_mem_harmonicSubmodule`,
+  {forward}`MvPolynomial.map_laplacian`, {forward}`MvPolynomial.map_normSq`, and
+  {forward}`MvPolynomial.map_mem_harmonicSubmodule`: additive monoid homomorphisms commute with
+  $`\Delta` and preserve $`H_d`, and ring homomorphisms also preserve $`r^2`.
+* {forward}`MvPolynomial.finSuccEquiv'_normSq`: singling out the variable $`X_p`, $`r^2` is $`X_p^2`
+  plus the squared norm in the other variables.
+* {forward}`MvPolynomial.IsHomogeneous.laplacian`: the Laplacian lowers the degree by two.
+* {forward}`MvPolynomial.laplacian_normSq_mul`: $`\Delta (r^2 q) = r^2 \Delta q + (2n + 4e) q` for
+  $`q \in P_e`.
+* {forward}`MvPolynomial.IsHomogeneous.laplacian_normSq_pow_mul`:
+  $`\Delta (r^{2a} q) = r^{2a} \Delta q + 2a(2e + n + 2(a - 1)) r^{2(a-1)} q` for $`q \in P_e`, and
+  {forward}`MvPolynomial.laplacian_normSq_pow_mul`:
+  $`\Delta (r^{2(k+1)} h) = 2(k+1)(2l + n + 2k) r^{2k} h` for $`h \in H_l`.
+* {forward}`MvPolynomial.IsHomogeneous.laplacian_normSq_pow_mul_X_pow_mul`: the Laplacian of
+  $`r^{2a} X_i^j h` for $`h \in H_k` independent of $`X_i`.
+* {forward}`MvPolynomial.eq_zero_of_normSq_mul_eq_zero`,
+  {forward}`MvPolynomial.eq_zero_of_laplacian_normSq_mul_eq_zero`, and
+  {forward}`MvPolynomial.exists_laplacian_normSq_mul_eq`: with at least one variable,
+  $`r^2 q = 0 \to q = 0` over any commutative semiring, $`\Delta (r^2 q) = 0 \to q = 0` under
+  {name}`HasUniqueDiv` for $`R`, and $`q \mapsto \Delta (r^2 q)` is bijective on $`P_e` over a field
+  of characteristic zero.
+* {forward}`MvPolynomial.harmonicSubmodule_sup_map_mulLeft_normSq` and
+  {forward}`MvPolynomial.disjoint_ker_laplacian_range_mulLeft_normSq`: the Fischer decomposition
+  $`P_{e+2} = H_{e+2} \oplus r^2 P_e`.
+* {forward}`MvPolynomial.sum_normSq_pow_mul_eq_zero_iff`,
+  {forward}`MvPolynomial.eq_of_sum_normSq_pow_mul_eq`: linear independence and uniqueness of
+  expansions $`\sum_{k \le n} r^{2k} h_k` with harmonic $`h_k`.
+* {forward}`MvPolynomial.homogeneousSubmodule_eq_iSup_map_mulLeft_normSq_pow`,
+  {forward}`MvPolynomial.existsUnique_sum_normSq_pow_mul_eq`: existence and uniqueness of the
+  iterated Fischer decomposition $`p = \sum_{k \le d/2} r^{2k} h_k` with $`h_k \in H_{d-2k}`.
+* {forward}`MvPolynomial.finrank_harmonicSubmodule_add_finrank`,
+  {forward}`MvPolynomial.finrank_harmonicSubmodule_add_two`,
+  {forward}`MvPolynomial.finrank_harmonicSubmodule_of_le_one`,
+  {forward}`MvPolynomial.finrank_harmonicSubmodule`,
+  {forward}`MvPolynomial.finrank_harmonicSubmodule_succ_eq_multichoose_add`, and
+  {forward}`MvPolynomial.finrank_harmonicSubmodule_eq_choose_sub`: the dimension of $`H_d`, in terms
+  of multichoose numbers and binomial coefficients $`C(m + d, d) - C(m + d - 2, d - 2)`.
+* {forward}`MvPolynomial.finrank_harmonicSubmodule_mul`: the factorial formula for the dimension of
+  $`H_d` in at least three variables, after clearing denominators;
+  {forward}`MvPolynomial.finrank_harmonicSubmodule_mul_of_ne_zero`: the same formula in at least two
+  variables, for $`d \ne 0`.
+* {forward}`MvPolynomial.finrank_harmonicSubmodule_succ`: the branching of dimensions
+  $`\dim H_l(m + 1) = \sum_{k \le l} \dim H_k(m)` for $`m \ge 1` variables.
+* {forward}`MvPolynomial.X_add_C_mul_X_pow_mem_harmonicSubmodule`: if $`a^2 = -1`, then
+  $`(X_0 + a X_1)^l` is harmonic.
+* {forward}`MvPolynomial.harmonicSubmodule_fin_two_eq_span`: over a field of characteristic zero
+  with $`a^2 = -1`, $`H_l` in two variables is spanned by $`(X_0 + a X_1)^l` and $`(X_0 - a X_1)^l`.
+* {forward}`MvPolynomial.finrank_harmonicSubmodule_of_card_eq_two`,
+  {forward}`MvPolynomial.finrank_harmonicSubmodule_pos` and
+  {forward}`MvPolynomial.strictMono_finrank_harmonicSubmodule`: $`\dim H_d = 2` in two variables for
+  $`d \ne 0`, $`\dim H_d > 0` in at least two variables, and $`\dim H_d` is strictly increasing in
+  $`d` in at least three variables.
 
 ## References
 
-* S. Axler, P. Bourdon and W. Ramey, *Harmonic Function Theory*, 2nd ed., Springer GTM 137
+* S. Axler, P. Bourdon and W. Ramey, _Harmonic Function Theory_, 2nd ed., Springer GTM 137
   (2001), Chapter 5 (harmonic polynomials and the decomposition of homogeneous polynomials).
-* E. M. Stein and G. Weiss, *Introduction to Fourier Analysis on Euclidean Spaces*, Princeton
+* E. M. Stein and G. Weiss, _Introduction to Fourier Analysis on Euclidean Spaces_, Princeton
   University Press (1971), Chapter IV, Section 2 (spherical harmonics).
-* N. Ja. Vilenkin and A. U. Klimyk, *Representation of Lie Groups and Special Functions*, Vol. 2,
+* N. Ja. Vilenkin and A. U. Klimyk, _Representation of Lie Groups and Special Functions_, Vol. 2,
   Kluwer (1993), §9.3.1 (1)–(5), pp. 44–46 (the branching of dimensions).
 
-`MvPolynomial.pderiv_rename_eq_zero_of_notMem_range`, `MvPolynomial.laplacian_rename`,
-`MvPolynomial.laplacian_X_pow_mul`, `MvPolynomial.IsHomogeneous.laplacian_normSq_pow_mul`,
-`MvPolynomial.IsHomogeneous.laplacian_normSq_pow_mul_X_pow_mul` and
-`MvPolynomial.finrank_harmonicSubmodule_succ` are adapted from B. Braams, `lean-SFVK`
-(<https://github.com/bjbraams/lean-SFVK>), file `SFVK/Spheres/Branching.lean`.
+{forward}`MvPolynomial.pderiv_rename_eq_zero_of_notMem_range`,
+{forward}`MvPolynomial.laplacian_rename`, {forward}`MvPolynomial.laplacian_X_pow_mul`,
+{forward}`MvPolynomial.IsHomogeneous.laplacian_normSq_pow_mul`,
+{forward}`MvPolynomial.IsHomogeneous.laplacian_normSq_pow_mul_X_pow_mul` and
+{forward}`MvPolynomial.finrank_harmonicSubmodule_succ` are adapted from B. Braams, lean-SFVK
+({url}`https://github.com/bjbraams/lean-SFVK`), file SFVK/Spheres/Branching.lean.
 -/
 
 public section
@@ -140,7 +155,8 @@ section Laplacian
 
 variable [Fintype σ]
 
-/-- The **Laplacian** `Δ p = ∑ᵢ ∂²p/∂Xᵢ²` of a polynomial in finitely many variables. -/
+/-- The *Laplacian* $`\Delta p = \sum_i \partial^2 p / \partial X_i^2` of a polynomial in finitely
+many variables. -/
 noncomputable def laplacian : MvPolynomial σ R →ₗ[R] MvPolynomial σ R :=
   ∑ i, (pderiv i).toLinearMap ∘ₗ (pderiv i).toLinearMap
 
@@ -152,7 +168,8 @@ theorem laplacian_apply (p : MvPolynomial σ R) :
 theorem laplacian_C (a : R) : laplacian (C a : MvPolynomial σ R) = 0 := by
   simp [laplacian_apply]
 
-/-- The **product rule** for the Laplacian: `Δ (p q) = Δ p q + 2 ∑ᵢ ∂ᵢp ∂ᵢq + p Δ q`. -/
+/-- The *product rule* for the Laplacian:
+$`\Delta (p q) = \Delta p \, q + 2 \sum_i \partial_i p \, \partial_i q + p \, \Delta q`. -/
 theorem laplacian_mul (p q : MvPolynomial σ R) :
     laplacian (p * q) =
       laplacian p * q + 2 * ∑ i, pderiv i p * pderiv i q + p * laplacian q := by
@@ -210,7 +227,7 @@ theorem pderiv_rename_eq_zero_of_notMem_range {τ : Type*} {f : σ → τ} {t : 
   exact ht ⟨i, rfl⟩
 
 /-- Renaming the variables along an injective map commutes with the Laplacian: the variables
-outside the range do not occur in `rename f p`. -/
+outside the range do not occur in {lean}`rename f p`. -/
 theorem laplacian_rename {τ : Type*} [Fintype τ] {f : σ → τ} (hf : Function.Injective f)
     (p : MvPolynomial σ R) : laplacian (rename f p) = rename f (laplacian p) := by
   rw [laplacian_apply, laplacian_apply, map_sum]
@@ -220,7 +237,7 @@ theorem laplacian_rename {τ : Type*} [Fintype τ] {f : σ → τ} (hf : Functio
 
 omit [Fintype σ] in
 /-- The second partial derivative of a power of the same variable:
-`∂ᵢ² (Xᵢʲ) = j (j - 1) Xᵢ^(j-2)`. -/
+$`\partial_i^2 (X_i^j) = j (j - 1) X_i^{j-2}`. -/
 theorem pderiv_pderiv_X_pow (i : σ) (j : ℕ) :
     pderiv i (pderiv i (X i ^ j : MvPolynomial σ R)) = (j * (j - 1)) • X i ^ (j - 2) := by
   rcases j with _ | _ | j
@@ -230,8 +247,8 @@ theorem pderiv_pderiv_X_pow (i : σ) (j : ℕ) :
       zero_add, nsmul_eq_mul]
     simp only [Nat.add_sub_cancel, Nat.reduceSubDiff, Nat.cast_mul, mul_assoc]
 
-/-- The Laplacian of `Xᵢʲ h` for a harmonic `h` that does not depend on `Xᵢ`:
-`Δ (Xᵢʲ h) = j (j - 1) Xᵢ^(j-2) h`. -/
+/-- The Laplacian of $`X_i^j h` for a harmonic {lean}`h` that does not depend on $`X_i`:
+$`\Delta (X_i^j h) = j (j - 1) X_i^{j-2} h`. -/
 theorem laplacian_X_pow_mul (i : σ) {h : MvPolynomial σ R} (hh : laplacian h = 0)
     (hi : pderiv i h = 0) (j : ℕ) :
     laplacian (X i ^ j * h) = (j * (j - 1)) • (X i ^ (j - 2) * h) := by
@@ -254,7 +271,7 @@ section NormSq
 
 variable (σ R)
 
-/-- The polynomial `r² = ∑ᵢ Xᵢ²` giving the squared Euclidean norm. -/
+/-- The polynomial $`r^2 = \sum_i X_i^2` giving the squared Euclidean norm. -/
 noncomputable def normSq [Fintype σ] : MvPolynomial σ R :=
   ∑ i, X i ^ 2
 
@@ -277,19 +294,19 @@ theorem isHomogeneous_normSq : (normSq σ R).IsHomogeneous 2 :=
   IsHomogeneous.sum _ _ _ fun i _ ↦ (isHomogeneous_X R i).pow 2
 
 variable {R} in
-/-- Singling out the variable `Xₚ` of `n + 1` variables, the squared norm is `Xₚ² + r²`, where `r²`
-is the squared norm in the remaining `n` variables. -/
+/-- Singling out the variable $`X_p` of $`n + 1` variables, the squared norm is $`X_p^2 + r^2`,
+where $`r^2` is the squared norm in the remaining {lean}`n` variables. -/
 theorem finSuccEquiv'_normSq {n : ℕ} (p : Fin (n + 1)) :
     finSuccEquiv' R p (normSq (Fin (n + 1)) R) =
       Polynomial.X ^ 2 + Polynomial.C (normSq (Fin n) R) := by
   simp [normSq_def, Fin.sum_univ_succAbove _ p]
 
-/-- With no variables, `r² = 0`. -/
+/-- With no variables, $`r^2 = 0`. -/
 @[simp]
 theorem normSq_eq_zero_of_isEmpty [IsEmpty σ] : normSq σ R = 0 := by
   simp [normSq_def]
 
-/-- `normSq` is a nonzero polynomial as soon as there is a variable. -/
+/-- {name}`normSq` is a nonzero polynomial as soon as there is a variable. -/
 theorem normSq_ne_zero [Nontrivial R] [Nonempty σ] : normSq σ R ≠ 0 := by
   classical
   obtain ⟨i⟩ := ‹Nonempty σ›
@@ -314,8 +331,8 @@ theorem laplacian_normSq : laplacian (normSq σ R) = 2 * (Fintype.card σ : MvPo
 
 variable {R}
 
-/-- **The Laplacian of `r² q`**: for `q` homogeneous of degree `e` in `n` variables,
-`Δ (r² q) = r² Δ q + (2n + 4e) q`. -/
+/-- *The Laplacian of $`r^2 q`*: for {lean}`q` homogeneous of degree {lean}`e` in $`n` variables,
+$`\Delta (r^2 q) = r^2 \Delta q + (2n + 4e) q`. -/
 theorem laplacian_normSq_mul {q : MvPolynomial σ R} {e : ℕ} (hq : q.IsHomogeneous e) :
     laplacian (normSq σ R * q) =
       normSq σ R * laplacian q + (2 * Fintype.card σ + 4 * e) • q := by
@@ -325,9 +342,9 @@ theorem laplacian_normSq_mul {q : MvPolynomial σ R} {e : ℕ} (hq : q.IsHomogen
   simp only [nsmul_eq_mul, Nat.cast_add, Nat.cast_mul, Nat.cast_ofNat]
   ring
 
-/-- **The Laplacian of `r^(2a) q`**: for `q` homogeneous of degree `e` in `n` variables,
-`Δ (r^(2a) q) = r^(2a) Δ q + 2a(2e + n + 2(a - 1)) r^(2(a-1)) q`. For `a = 0` the second term
-vanishes. -/
+/-- *The Laplacian of $`r^{2a} q`*: for {lean}`q` homogeneous of degree {lean}`e` in $`n` variables,
+$`\Delta (r^{2a} q) = r^{2a} \Delta q + 2a(2e + n + 2(a - 1)) r^{2(a-1)} q`. For $`a = 0` the second
+term vanishes. -/
 theorem IsHomogeneous.laplacian_normSq_pow_mul {q : MvPolynomial σ R} {e : ℕ}
     (hq : q.IsHomogeneous e) (a : ℕ) :
     laplacian (normSq σ R ^ a * q) = normSq σ R ^ a * laplacian q +
@@ -346,9 +363,9 @@ theorem IsHomogeneous.laplacian_normSq_pow_mul {q : MvPolynomial σ R} {e : ℕ}
       push_cast
       ring
 
-/-- **The Laplacian of `r^(2a) Xᵢʲ h`**: for `h` harmonic and homogeneous of degree `k` in `n`
-variables and independent of `Xᵢ`,
-`Δ (r^(2a) Xᵢʲ h) = 2a(2(j + k) + n + 2(a - 1)) r^(2(a-1)) Xᵢʲ h + j(j - 1) r^(2a) Xᵢ^(j-2) h`.
+/-- *The Laplacian of $`r^{2a} X_i^j h`*: for {lean}`h` harmonic and homogeneous of degree {lean}`k`
+in $`n` variables and independent of $`X_i`,
+$`\Delta (r^{2a} X_i^j h) = 2a(2(j + k) + n + 2(a - 1)) r^{2(a-1)} X_i^j h + j(j - 1) r^{2a} X_i^{j-2} h`.
 -/
 theorem IsHomogeneous.laplacian_normSq_pow_mul_X_pow_mul {h : MvPolynomial σ R} {k : ℕ}
     (hh : h.IsHomogeneous k) (hΔ : laplacian h = 0) {i : σ} (hi : pderiv i h = 0) (a j : ℕ) :
@@ -362,16 +379,16 @@ theorem IsHomogeneous.laplacian_normSq_pow_mul_X_pow_mul {h : MvPolynomial σ R}
     add_comm]
   simp only [mul_assoc]
 
-/-- **The Laplacian of `r^(2(k+1)) h`**: for `h` harmonic and homogeneous of degree `l` in `n`
-variables, `Δ (r^(2(k+1)) h) = 2(k+1)(2l + n + 2k) r^(2k) h`. -/
+/-- *The Laplacian of $`r^{2(k+1)} h`*: for {lean}`h` harmonic and homogeneous of degree {lean}`l`
+in $`n` variables, $`\Delta (r^{2(k+1)} h) = 2(k+1)(2l + n + 2k) r^{2k} h`. -/
 theorem laplacian_normSq_pow_mul {h : MvPolynomial σ R} {l : ℕ} (hh : h.IsHomogeneous l)
     (hΔ : laplacian h = 0) (k : ℕ) :
     laplacian (normSq σ R ^ (k + 1) * h) =
       (2 * (k + 1) * (2 * l + Fintype.card σ + 2 * k)) • (normSq σ R ^ k * h) := by
   rw [hh.laplacian_normSq_pow_mul, hΔ, mul_zero, zero_add, Nat.add_sub_cancel]
 
-/-- With at least one variable, `r² = ∑ᵢ Xᵢ²` is a non-zero-divisor over any commutative semiring:
-if `r² q = 0`, then `q = 0`. -/
+/-- With at least one variable, $`r^2 = \sum_i X_i^2` is a non-zero-divisor over any commutative
+semiring: if $`r^2 q = 0`, then $`q = 0`. -/
 theorem eq_zero_of_normSq_mul_eq_zero [Nonempty σ] {q : MvPolynomial σ R}
     (h : normSq σ R * q = 0) : q = 0 := by
   classical
@@ -396,8 +413,8 @@ section Harmonic
 
 variable (σ R) [Fintype σ]
 
-/-- The **harmonic homogeneous polynomials** of degree `d`: the homogeneous polynomials of degree
-`d` whose Laplacian vanishes. -/
+/-- The *harmonic homogeneous polynomials* of degree {lean}`d`: the homogeneous polynomials of
+degree {lean}`d` whose Laplacian vanishes. -/
 noncomputable def harmonicSubmodule (d : ℕ) : Submodule R (MvPolynomial σ R) :=
   homogeneousSubmodule σ R d ⊓ LinearMap.ker laplacian
 
@@ -435,7 +452,8 @@ noncomputable def mapHarmonicSubmodule {S : Type*} [CommSemiring S] (f : R →+ 
   map_zero' := Subtype.ext (AddMonoidAlgebra.map_zero f)
   map_add' p q := Subtype.ext (AddMonoidAlgebra.map_add f p.val q.val)
 
-/-- Coercing `mapHarmonicSubmodule f d p` to a polynomial applies `AddMonoidAlgebra.map f`. -/
+/-- Coercing {lean}`mapHarmonicSubmodule f d p` to a polynomial applies
+{lean}`AddMonoidAlgebra.map f`. -/
 @[simp]
 theorem coe_mapHarmonicSubmodule_apply {S : Type*} [CommSemiring S] (f : R →+ S) {d : ℕ}
     (p : harmonicSubmodule σ R d) :
@@ -453,16 +471,17 @@ theorem harmonicSubmodule_eq_of_le_one {d : ℕ} (hd : d ≤ 1) :
     harmonicSubmodule σ R d = homogeneousSubmodule σ R d :=
   inf_eq_left.2 fun _ hp ↦ IsHomogeneous.laplacian_eq_zero_of_le_one hp hd
 
-/-- **The dimension of the harmonic polynomials** of degree `d ≤ 1` in `n` variables is
-`n.multichoose d`, the dimension of all homogeneous polynomials of degree `d`. -/
+/-- *The dimension of the harmonic polynomials* of degree $`d \le 1` in $`n` variables is
+$`\operatorname{multichoose}(n, d)`, the dimension of all homogeneous polynomials of degree
+{lean}`d`. -/
 theorem finrank_harmonicSubmodule_of_le_one [StrongRankCondition R] {d : ℕ} (hd : d ≤ 1) :
     Module.finrank R (harmonicSubmodule σ R d) = (Fintype.card σ).multichoose d := by
   rw [harmonicSubmodule_eq_of_le_one hd, TauCeti.finrank_homogeneousSubmodule_eq_multichoose]
 
 end Harmonic
 
-/-- For a square root `a` of `-1`, the power `(X₀ + a X₁)^l` of the isotropic linear form
-`X₀ + a X₁` is a harmonic homogeneous polynomial of degree `l` in two variables. -/
+/-- For a square root {lean}`a` of $`-1`, the power $`(X_0 + a X_1)^l` of the isotropic linear form
+$`X_0 + a X_1` is a harmonic homogeneous polynomial of degree {lean}`l` in two variables. -/
 theorem X_add_C_mul_X_pow_mem_harmonicSubmodule {R : Type*} [CommRing R] {a : R}
     (ha : a ^ 2 = -1) (l : ℕ) :
     (X 0 + C a * X 1 : MvPolynomial (Fin 2) R) ^ l ∈ harmonicSubmodule (Fin 2) R l := by
@@ -489,8 +508,8 @@ section Injective
 
 variable [Fintype σ] [HasUniqueDiv R]
 
-/-- If `Δ (r² q) + m q = 0` for `q` homogeneous and `m` a natural number, then `q = 0`: the
-operator `q ↦ Δ (r² q)` has no eigenvalue `-m`. -/
+/-- If $`\Delta (r^2 q) + m q = 0` for {lean}`q` homogeneous and {lean}`m` a natural number, then
+$`q = 0`: the operator $`q \mapsto \Delta (r^2 q)` has no eigenvalue $`-m`. -/
 private theorem eq_zero_of_laplacian_normSq_mul_add_nsmul_eq_zero [Nonempty σ] {e : ℕ} :
     ∀ {q : MvPolynomial σ R} {m : ℕ}, q.IsHomogeneous e →
       laplacian (normSq σ R * q) + m • q = 0 → q = 0 := by
@@ -512,9 +531,9 @@ private theorem eq_zero_of_laplacian_normSq_mul_add_nsmul_eq_zero [Nonempty σ] 
   exact @ih (e - 2) (by omega) _ N hq.laplacian <| by
     simpa only [map_add, map_nsmul, map_zero] using congrArg laplacian h
 
-/-- **Trivial kernel of `q ↦ Δ (r² q)`**: with at least one variable and coefficients in which
-multiplication by a positive integer is injective (for instance a field of characteristic zero),
-if `Δ (r² q) = 0`, then `q = 0`. When `R` is a ring this gives injectivity. -/
+/-- *Trivial kernel of $`q \mapsto \Delta (r^2 q)`*: with at least one variable and coefficients in
+which multiplication by a positive integer is injective (for instance a field of characteristic
+zero), if $`\Delta (r^2 q) = 0`, then $`q = 0`. When {lean}`R` is a ring this gives injectivity. -/
 theorem eq_zero_of_laplacian_normSq_mul_eq_zero [Nonempty σ] {q : MvPolynomial σ R}
     (h : laplacian (normSq σ R * q) = 0) : q = 0 := by
   -- The operator preserves the degree, so it vanishes on each homogeneous component of `q`.
@@ -537,7 +556,7 @@ theorem eq_zero_of_laplacian_normSq_mul_eq_zero [Nonempty σ] {q : MvPolynomial 
   rw [← sum_homogeneousComponent q]
   exact Finset.sum_eq_zero fun d _ ↦ hc d
 
-/-- **The Fischer decomposition**, disjointness: a harmonic polynomial divisible by `r²` is
+/-- *The Fischer decomposition*, disjointness: a harmonic polynomial divisible by $`r^2` is
 zero. -/
 theorem disjoint_ker_laplacian_range_mulLeft_normSq :
     Disjoint (LinearMap.ker (laplacian : MvPolynomial σ R →ₗ[R] MvPolynomial σ R))
@@ -548,10 +567,10 @@ theorem disjoint_ker_laplacian_range_mulLeft_normSq :
   rintro _ hΔ ⟨q, rfl⟩
   rw [LinearMap.mulLeft_apply, eq_zero_of_laplacian_normSq_mul_eq_zero hΔ, mul_zero]
 
-/-- **Linear independence of harmonic powers of `r²`**: with at least one variable over a
-commutative semiring with `HasUniqueDiv`, if harmonic polynomials `h_k` (`0 ≤ k ≤ n`) satisfy
-`∑_{k ≤ n} r^(2k) h_k = 0`, then every `h_k` is zero. With no variables this fails: `r² = 0`, so
-for `n ≥ 1` the component `h₁` is unconstrained. -/
+/-- *Linear independence of harmonic powers of $`r^2`*: with at least one variable over a
+commutative semiring with {name}`HasUniqueDiv`, if harmonic polynomials $`h_k` ($`0 \le k \le n`)
+satisfy $`\sum_{k \le n} r^{2k} h_k = 0`, then every $`h_k` is zero. With no variables this fails:
+$`r^2 = 0`, so for $`n \ge 1` the component $`h_1` is unconstrained. -/
 theorem sum_normSq_pow_mul_eq_zero_iff [Nonempty σ]
     {n : ℕ} {h : ℕ → MvPolynomial σ R} (hh : ∀ k ≤ n, laplacian (h k) = 0) :
     ∑ k ∈ Finset.Iic n, normSq σ R ^ k * h k = 0 ↔ ∀ k ≤ n, h k = 0 := by
@@ -576,9 +595,9 @@ theorem sum_normSq_pow_mul_eq_zero_iff [Nonempty σ]
     · exact hh0
     · exact htail j (Nat.le_of_succ_le_succ hj)
 
-/-- **Uniqueness of harmonic expansions in powers of `r²`**: with at least one variable over a
-commutative ring with `HasUniqueDiv`, the harmonic components `h_k` (`0 ≤ k ≤ n`) in
-`∑_{k ≤ n} r^(2k) h_k` are uniquely determined by the sum. -/
+/-- *Uniqueness of harmonic expansions in powers of $`r^2`*: with at least one variable over a
+commutative ring with {name}`HasUniqueDiv`, the harmonic components $`h_k` ($`0 \le k \le n`) in
+$`\sum_{k \le n} r^{2k} h_k` are uniquely determined by the sum. -/
 theorem eq_of_sum_normSq_pow_mul_eq {R : Type*} [CommRing R] [HasUniqueDiv R] [Nonempty σ]
     {n : ℕ} {h h' : ℕ → MvPolynomial σ R}
     (hh : ∀ k ≤ n, laplacian (h k) = 0)
@@ -604,9 +623,9 @@ instance (d : ℕ) : FiniteDimensional K (harmonicSubmodule σ K d) :=
 
 variable [CharZero K] [Nonempty σ]
 
-/-- **Surjectivity of `q ↦ Δ (r² q)`**: over a field of characteristic zero and with at least one
-variable, every homogeneous polynomial `p` of degree `e` is `Δ (r² q)` for a homogeneous
-polynomial `q` of degree `e`. -/
+/-- *Surjectivity of $`q \mapsto \Delta (r^2 q)`*: over a field of characteristic zero and with at
+least one variable, every homogeneous polynomial {lean}`p` of degree {lean}`e` is $`\Delta (r^2 q)`
+for a homogeneous polynomial $`q` of degree {lean}`e`. -/
 theorem exists_laplacian_normSq_mul_eq {p : MvPolynomial σ K} {e : ℕ} (hp : p.IsHomogeneous e) :
     ∃ q : MvPolynomial σ K, q.IsHomogeneous e ∧ laplacian (normSq σ K * q) = p := by
   -- The operator `q ↦ Δ (r² q)` on the finite-dimensional space of homogeneous polynomials of
@@ -621,9 +640,9 @@ theorem exists_laplacian_normSq_mul_eq {p : MvPolynomial σ K} {e : ℕ} (hp : p
   exact ⟨q, q.property, congrArg Subtype.val hq⟩
 
 omit [Nonempty σ] in
-/-- **The Fischer decomposition**: every homogeneous polynomial of degree `e + 2` is the sum of a
-harmonic one and `r²` times a homogeneous polynomial of degree `e`. The sum is direct by
-`MvPolynomial.disjoint_ker_laplacian_range_mulLeft_normSq`. -/
+/-- *The Fischer decomposition*: every homogeneous polynomial of degree $`e + 2` is the sum of a
+harmonic one and $`r^2` times a homogeneous polynomial of degree {lean}`e`. The sum is direct by
+{name}`MvPolynomial.disjoint_ker_laplacian_range_mulLeft_normSq`. -/
 theorem harmonicSubmodule_sup_map_mulLeft_normSq (e : ℕ) :
     harmonicSubmodule σ K (e + 2) ⊔
         (homogeneousSubmodule σ K e).map (LinearMap.mulLeft K (normSq σ K)) =
@@ -642,8 +661,8 @@ theorem harmonicSubmodule_sup_map_mulLeft_normSq (e : ℕ) :
   · simp [hΔ]
 
 omit [Nonempty σ] in
-/-- **The harmonic decomposition**: every homogeneous polynomial of degree `d` is a sum
-`∑_{k ≤ d/2} r^(2k) h_k` with each `h_k` harmonic and homogeneous of degree `d - 2k`. -/
+/-- *The harmonic decomposition*: every homogeneous polynomial of degree {lean}`d` is a sum
+$`\sum_{k \le d/2} r^{2k} h_k` with each $`h_k` harmonic and homogeneous of degree $`d - 2k`. -/
 theorem homogeneousSubmodule_eq_iSup_map_mulLeft_normSq_pow (d : ℕ) :
     homogeneousSubmodule σ K d =
       ⨆ k ≤ d / 2,
@@ -724,9 +743,9 @@ private theorem fischerLinearMap_bijective (d : ℕ) :
     Function.Bijective (fischerLinearMap σ K d) :=
   ⟨fischerLinearMap_injective d, fischerLinearMap_surjective d⟩
 
-/-- **The iterated Fischer decomposition as a linear equivalence**: over a field of characteristic
-zero and with at least one variable, `(h_k)_{k ≤ d/2} ↦ ∑_{k ≤ d/2} r^(2k) h_k` is a linear
-isomorphism from `∏_{k ≤ d/2} H_(d - 2k)` onto `P_d`. -/
+/-- *The iterated Fischer decomposition as a linear equivalence*: over a field of characteristic
+zero and with at least one variable, $`(h_k)_{k \le d/2} \mapsto \sum_{k \le d/2} r^{2k} h_k` is a
+linear isomorphism from $`\prod_{k \le d/2} H_{d - 2k}` onto $`P_d`. -/
 noncomputable def fischerEquiv (σ K : Type*) [Field K] [CharZero K] [Fintype σ] [Nonempty σ]
     (d : ℕ) :
     (Π k : Fin (d / 2 + 1), harmonicSubmodule σ K (d - 2 * k)) ≃ₗ[K]
@@ -740,8 +759,9 @@ theorem coe_fischerEquiv_apply (d : ℕ)
       ∑ k : Fin (d / 2 + 1), normSq σ K ^ (k : ℕ) * (h k : MvPolynomial σ K) := by
   rw [fischerEquiv, LinearEquiv.ofBijective_apply, coe_fischerLinearMap_apply]
 
-/-- Every homogeneous polynomial of degree `d` over a field of characteristic zero (with at least
-one variable) decomposes uniquely as `∑_{k ≤ d/2} r^(2k) h_k` with `h_k ∈ H_(d - 2k)`. -/
+/-- Every homogeneous polynomial of degree {lean}`d` over a field of characteristic zero (with at
+least one variable) decomposes uniquely as $`\sum_{k \le d/2} r^{2k} h_k` with
+$`h_k \in H_{d - 2k}`. -/
 theorem existsUnique_sum_normSq_pow_mul_eq {d : ℕ} {p : MvPolynomial σ K}
     (hp : p.IsHomogeneous d) :
     ∃! h : Π k : Fin (d / 2 + 1), harmonicSubmodule σ K (d - 2 * k),
@@ -749,7 +769,7 @@ theorem existsUnique_sum_normSq_pow_mul_eq {d : ℕ} {p : MvPolynomial σ K}
   simpa only [Subtype.ext_iff, coe_fischerEquiv_apply] using
     (fischerEquiv σ K d).bijective.existsUnique ⟨p, hp⟩
 
-/-- **The dimension of the harmonic polynomials**: `dim H_(e+2) + dim P_e = dim P_(e+2)`. -/
+/-- *The dimension of the harmonic polynomials*: $`\dim H_{e+2} + \dim P_e = \dim P_{e+2}`. -/
 theorem finrank_harmonicSubmodule_add_finrank (e : ℕ) :
     Module.finrank K (harmonicSubmodule σ K (e + 2)) +
         Module.finrank K (homogeneousSubmodule σ K e) =
@@ -766,10 +786,11 @@ theorem finrank_harmonicSubmodule_add_finrank (e : ℕ) :
     add_zero, ← (Submodule.equivMapOfInjective _ hinj _).finrank_eq, eq_comm] at h
 
 omit [Nonempty σ] in
-/-- **The dimension of the harmonic polynomials** of degree `e + 2` in `n` variables is
-`n.multichoose (e + 2) - n.multichoose e`, that is `C(n + e + 1, e + 2) - C(n + e - 1, e)` for
-`n ≥ 1`. With no variables both sides are `0`; for `e = 0` the right side is then `0 - 1`, which
-is `0` by truncated subtraction in `ℕ`. -/
+/-- *The dimension of the harmonic polynomials* of degree $`e + 2` in $`n` variables is
+$`\operatorname{multichoose}(n, e + 2) - \operatorname{multichoose}(n, e)`, that is
+$`C(n + e + 1, e + 2) - C(n + e - 1, e)` for $`n \ge 1`. With no variables both sides are $`0`; for
+$`e = 0` the right side is then $`0 - 1`, which is $`0` by truncated subtraction in $`\mathbb{N}`.
+-/
 theorem finrank_harmonicSubmodule_add_two (e : ℕ) :
     Module.finrank K (harmonicSubmodule σ K (e + 2)) =
       (Fintype.card σ).multichoose (e + 2) - (Fintype.card σ).multichoose e := by
@@ -781,8 +802,9 @@ theorem finrank_harmonicSubmodule_add_two (e : ℕ) :
   omega
 
 omit [Nonempty σ] in
-/-- **The dimension of the harmonic polynomials** of any degree `d` in `n` variables is
-`n.multichoose d - (if 2 ≤ d then n.multichoose (d - 2) else 0)`. -/
+/-- *The dimension of the harmonic polynomials* of any degree {lean}`d` in $`n` variables is
+$`\operatorname{multichoose}(n, d) - (\text{if } 2 \le d \text{ then } \operatorname{multichoose}(n, d - 2) \text{ else } 0)`.
+-/
 theorem finrank_harmonicSubmodule (d : ℕ) :
     Module.finrank K (harmonicSubmodule σ K d) =
       (Fintype.card σ).multichoose d -
@@ -793,9 +815,9 @@ theorem finrank_harmonicSubmodule (d : ℕ) :
   · rw [Nat.sub_zero, finrank_harmonicSubmodule_of_le_one (by omega)]
 
 omit [Nonempty σ] in
-/-- In `m + 1` variables over a characteristic-zero field, the dimension of
-`harmonicSubmodule σ K (d + 1)` is the sum of the multichoose numbers in `m` variables
-for degrees `d + 1` and `d`. -/
+/-- In $`m + 1` variables over a characteristic-zero field, the dimension of
+{lean}`harmonicSubmodule σ K (d + 1)` is the sum of the multichoose numbers in {lean}`m` variables
+for degrees $`d + 1` and {lean}`d`. -/
 theorem finrank_harmonicSubmodule_succ_eq_multichoose_add {m : ℕ}
     (hσ : Fintype.card σ = m + 1) (d : ℕ) :
     Module.finrank K (harmonicSubmodule σ K (d + 1)) =
@@ -811,9 +833,10 @@ theorem finrank_harmonicSubmodule_succ_eq_multichoose_add {m : ℕ}
       ← add_assoc, Nat.add_sub_cancel]
 
 omit [Nonempty σ] in
-/-- **Binomial dimension of the harmonic polynomials**: in `m + 1` variables (`m ≥ 0`), the space
-`H_d` of harmonic homogeneous polynomials of degree `d` over a field of characteristic zero has
-dimension `C(m + d, d) - C(m + d - 2, d - 2)`, where the subtracted term is `0` for `d < 2`. -/
+/-- *Binomial dimension of the harmonic polynomials*: in $`m + 1` variables ($`m \ge 0`), the space
+$`H_d` of harmonic homogeneous polynomials of degree {lean}`d` over a field of characteristic zero
+has dimension $`C(m + d, d) - C(m + d - 2, d - 2)`, where the subtracted term is $`0` for $`d < 2`.
+-/
 theorem finrank_harmonicSubmodule_eq_choose_sub {m : ℕ} (hσ : Fintype.card σ = m + 1) (d : ℕ) :
     Module.finrank K (harmonicSubmodule σ K d) =
       (m + d).choose d - if 2 ≤ d then (m + d - 2).choose (d - 2) else 0 := by
@@ -827,9 +850,9 @@ theorem finrank_harmonicSubmodule_eq_choose_sub {m : ℕ} (hσ : Fintype.card σ
 
 omit [Nonempty σ] in
 open scoped Nat in
-/-- In `n ≥ 3` variables over a characteristic-zero field, the dimension of
-`harmonicSubmodule σ K l` is `(2l + n - 2)(l + n - 3)! / ((n - 2)! l!)`,
-stated after clearing denominators in `ℕ`. -/
+/-- In $`n \ge 3` variables over a characteristic-zero field, the dimension of
+{lean}`harmonicSubmodule σ K l` is $`(2l + n - 2)(l + n - 3)! / ((n - 2)! \, l!)`,
+stated after clearing denominators in $`\mathbb{N}`. -/
 theorem finrank_harmonicSubmodule_mul
     (hn : 3 ≤ Fintype.card σ) (l : ℕ) :
     Module.finrank K (harmonicSubmodule σ K l) * ((Fintype.card σ - 2)! * l !) =
@@ -858,9 +881,9 @@ theorem finrank_harmonicSubmodule_mul
         rw [hsucc, Nat.factorial_succ, hfactorial, hcoeff]
         ring
 
-/-- **Branching of the dimension**: in `m + 1 ≥ 2` variables over a field of characteristic
-zero, `dim H_l(m + 1) = ∑_{k ≤ l} dim H_k(m)`, where `H_d(n)` is the space of harmonic
-homogeneous polynomials of degree `d` in `n` variables. -/
+/-- *Branching of the dimension*: in $`m + 1 \ge 2` variables over a field of characteristic
+zero, $`\dim H_l(m + 1) = \sum_{k \le l} \dim H_k(m)`, where $`H_d(n)` is the space of harmonic
+homogeneous polynomials of degree $`d` in $`n` variables. -/
 theorem finrank_harmonicSubmodule_succ {m : ℕ} (hm : 1 ≤ m) (l : ℕ) :
     Module.finrank K (harmonicSubmodule (Fin (m + 1)) K l) =
       ∑ k ∈ Finset.range (l + 1), Module.finrank K (harmonicSubmodule (Fin m) K k) := by
@@ -884,7 +907,7 @@ theorem finrank_harmonicSubmodule_succ {m : ℕ} (hm : 1 ≤ m) (l : ℕ) :
 
 omit [Nonempty σ] in
 /-- In two variables over a field of characteristic zero, the harmonic homogeneous polynomials of
-a positive degree form a plane: `dim H_d = 2` for `d ≠ 0`. -/
+a positive degree form a plane: $`\dim H_d = 2` for $`d \ne 0`. -/
 theorem finrank_harmonicSubmodule_of_card_eq_two (hσ : Fintype.card σ = 2) {d : ℕ} (hd : d ≠ 0) :
     Module.finrank K (harmonicSubmodule σ K d) = 2 := by
   obtain ⟨e, rfl⟩ := Nat.exists_eq_succ_of_ne_zero hd
@@ -893,10 +916,10 @@ theorem finrank_harmonicSubmodule_of_card_eq_two (hσ : Fintype.card σ = 2) {d 
 
 omit [Nonempty σ] in
 open scoped Nat in
-/-- In `n ≥ 2` variables over a field of characteristic zero and for `l ≠ 0`, the dimension of
-`harmonicSubmodule σ K l` is `(2 l + n - 2) (l + n - 3)! / ((n - 2)! l!)`, stated after clearing
-denominators in `ℕ`. For `n ≥ 3` the formula also holds for `l = 0`
-(`MvPolynomial.finrank_harmonicSubmodule_mul`); for `n = 2` it does not. -/
+/-- In $`n \ge 2` variables over a field of characteristic zero and for $`l \ne 0`, the dimension of
+{lean}`harmonicSubmodule σ K l` is $`(2 l + n - 2) (l + n - 3)! / ((n - 2)! \, l!)`, stated after
+clearing denominators in $`\mathbb{N}`. For $`n \ge 3` the formula also holds for $`l = 0`
+({name}`MvPolynomial.finrank_harmonicSubmodule_mul`); for $`n = 2` it does not. -/
 theorem finrank_harmonicSubmodule_mul_of_ne_zero {l : ℕ} (hn : 2 ≤ Fintype.card σ) (hl : l ≠ 0) :
     Module.finrank K (harmonicSubmodule σ K l) * ((Fintype.card σ - 2)! * l !) =
       (2 * l + Fintype.card σ - 2) * (l + Fintype.card σ - 3)! := by
@@ -908,7 +931,7 @@ theorem finrank_harmonicSubmodule_mul_of_ne_zero {l : ℕ} (hn : 2 ≤ Fintype.c
 
 omit [CharZero K] [Nonempty σ] in
 /-- In at least two variables over a field, there are nonzero harmonic homogeneous polynomials
-of every degree: `0 < dim H_d`. -/
+of every degree: $`0 < \dim H_d`. -/
 theorem finrank_harmonicSubmodule_pos (hσ : 2 ≤ Fintype.card σ) (d : ℕ) :
     0 < Module.finrank K (harmonicSubmodule σ K d) := by
   obtain ⟨m, hm⟩ : ∃ m, Fintype.card σ = m + 2 := ⟨Fintype.card σ - 2, by omega⟩
@@ -938,7 +961,7 @@ theorem finrank_harmonicSubmodule_pos (hσ : 2 ≤ Fintype.card σ) (d : ℕ) :
 
 omit [Nonempty σ] in
 /-- In at least three variables over a field of characteristic zero, the dimension of the
-harmonic homogeneous polynomials of degree `d` is strictly increasing in `d`. -/
+harmonic homogeneous polynomials of degree $`d` is strictly increasing in $`d`. -/
 theorem strictMono_finrank_harmonicSubmodule (hσ : 3 ≤ Fintype.card σ) :
     StrictMono fun d ↦ Module.finrank K (harmonicSubmodule σ K d) := by
   obtain ⟨m, hm⟩ : ∃ m, Fintype.card σ = m + 2 + 1 := ⟨Fintype.card σ - 3, by omega⟩
@@ -955,9 +978,9 @@ theorem strictMono_finrank_harmonicSubmodule (hσ : 3 ≤ Fintype.card σ) :
 
 end Fischer
 
-/-- Over a field of characteristic zero with a square root `a` of `-1`, the harmonic homogeneous
-polynomials of degree `l` in two variables are spanned by `(X₀ + a X₁)^l` and `(X₀ - a X₁)^l`.
-For `l = 0` both generators are `1`. -/
+/-- Over a field of characteristic zero with a square root {lean}`a` of $`-1`, the harmonic
+homogeneous polynomials of degree {lean}`l` in two variables are spanned by $`(X_0 + a X_1)^l` and
+$`(X_0 - a X_1)^l`. For $`l = 0` both generators are $`1`. -/
 theorem harmonicSubmodule_fin_two_eq_span
     {K : Type*} [Field K] [CharZero K] {a : K} (ha : a ^ 2 = -1) (l : ℕ) :
     harmonicSubmodule (Fin 2) K l =

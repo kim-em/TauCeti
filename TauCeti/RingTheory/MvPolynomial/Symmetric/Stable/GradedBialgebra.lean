@@ -10,26 +10,30 @@ public import TauCeti.RingTheory.GradedAlgebra.DirectSum
 public import TauCeti.RingTheory.MvPolynomial.Symmetric.Stable.Bialgebra
 import TauCeti.RingTheory.GradedAlgebra.TensorProduct
 import TauCeti.RingTheory.MvPolynomial.WeightedHomogeneous
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # The symmetric functions as a connected graded bialgebra
 
-The ring `Λ_R` of symmetric functions over a commutative ring `R` is the direct sum of its
-homogeneous components `Λⁿ`, and is graded by them, as an internal direct sum of its summands
-`DirectSum.summand R (fun n => TauCeti.stableSymmetricSubmodule R n)`. This file shows that the
-bialgebra structure of `Λ_R` makes it a connected graded bialgebra for this grading.
+The ring $`\Lambda_R` of symmetric functions over a commutative ring $`R` is the direct sum of its
+homogeneous components $`\Lambda^n`, and is graded by them, as an internal direct sum of its
+summands $`\Lambda^n`, given by {name}`TauCeti.stableSymmetricSubmodule` of $`R` and $`n`, through
+{name}`DirectSum.summand`. This file shows that the bialgebra structure of $`\Lambda_R` makes it a
+connected graded bialgebra for this grading.
 
 ## Main results
 
-* `TauCeti.SymmetricFunction.isHomogeneous_comul`: the comultiplication preserves degree.
-* `TauCeti.SymmetricFunction.algebraMap_summand_zero_surjective`: every symmetric function of
-  degree `0` is a scalar.
+* {forward}`TauCeti.SymmetricFunction.isHomogeneous_comul`: the comultiplication preserves degree.
+* {forward}`TauCeti.SymmetricFunction.algebraMap_summand_zero_surjective`: every symmetric function
+  of degree $`0` is a scalar.
 
-That the counit vanishes in positive degree is `TauCeti.SymmetricFunction.counit_of_ne_zero`.
+That the counit vanishes in positive degree is {name}`TauCeti.SymmetricFunction.counit_of_ne_zero`.
 
 ## References
 
-* D. Grinberg, V. Reiner, *Hopf algebras in combinatorics*, arXiv:1409.8356v7, Section 2.3.
+* D. Grinberg, V. Reiner, _Hopf algebras in combinatorics_, arXiv:1409.8356v7, Section 2.3.
 -/
 
 public section
@@ -42,8 +46,8 @@ namespace TauCeti.SymmetricFunction
 
 variable (R : Type*) [CommRing R]
 
-/-- **The comultiplication of the symmetric functions preserves degree**: it sends `Λⁿ` to the sum
-of the `Λⁱ ⊗ Λʲ` with `i + j = n`. -/
+/-- *The comultiplication of the symmetric functions preserves degree*: it sends $`\Lambda^n` to the
+sum of the $`\Lambda^i \otimes \Lambda^j` with $`i + j = n`. -/
 theorem isHomogeneous_comul :
     LinearMap.IsHomogeneous (Coalgebra.comul (R := R) (A := SymmetricFunction R))
       (summand R fun n => stableSymmetricSubmodule R n)
@@ -65,7 +69,7 @@ theorem isHomogeneous_comul :
   exact InternalGrading.tmul_mem_tensorProduct_ofDecomposition _ _ (of_mem_summand _ _)
     (of_mem_summand _ _)
 
-/-- **The symmetric functions are connected**: every symmetric function of degree `0` is a
+/-- *The symmetric functions are connected*: every symmetric function of degree $`0` is a
 scalar. -/
 theorem algebraMap_summand_zero_surjective :
     Function.Surjective

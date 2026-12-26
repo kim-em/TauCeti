@@ -12,45 +12,58 @@ public import TauCeti.RingTheory.MvPolynomial.LinearSubst
 import Mathlib.Algebra.Field.ZMod
 import Mathlib.Algebra.MvPolynomial.Funext
 import TauCeti.RingTheory.MvPolynomial.Block.Subst
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Hyperplane derivative characterization of the index along linear forms
 
-Over a field `K`, Bombieri and Gubler define `formIndex d M P` ideal-theoretically via powers of the
-linear forms `M h (X h) = ∑ i, M h i • X (h, i)` (`TauCeti.RingTheory.MvPolynomial.FormIndex.Basic`)
-and immediately note that it coincides with the smallest `(1 / d h)`-weighted order of a Hasse
-derivative `hasseDeriv I P` that does not vanish identically on the product of kernels
-`∏ h, ker (M h)`. This file proves both directions of that characterization in arbitrary
+Over a field $`K`, Bombieri and Gubler define $`\operatorname{formIndex}(d, M, P)`
+ideal-theoretically via powers of the linear forms $`M(h)(X(h)) = \sum_i M(h, i) \cdot X(h, i)`
+({module}`TauCeti.RingTheory.MvPolynomial.FormIndex.Basic`) and immediately note that it coincides
+with the smallest $`(1 / d(h))`-weighted order of a Hasse derivative
+$`\operatorname{hasseDeriv}(I, P)` that does not vanish identically on the product of kernels
+$`\prod_h \ker(M(h))`. This file proves both directions of that characterization in arbitrary
 characteristic (using Hasse derivatives rather than naive partial derivatives) and connects
-`substForm` and `substFormInv` with `MvPolynomial.blockLinearForm` and `MvPolynomial.linearSubst`:
+{name}`MvPolynomial.substForm` and {name}`MvPolynomial.substFormInv` with
+{name}`MvPolynomial.blockLinearForm` and {name}`MvPolynomial.linearSubst`:
 
-* `MvPolynomial.taylor_map_mem_formIdeal` and
-  `MvPolynomial.aeval_hasseDeriv_eq_zero_of_lt_formIndex`: over any commutative semiring `R`, for
-  any `R`-algebra `A` and any tuple `y : κ × ι → A` satisfying `∑ i, M h i • y (h, i) = 0` in every
-  block `h`, translating by `y` preserves `formIdeal`, so every Hasse derivative `hasseDeriv I P`
-  of weighted order `∑ h, (∑ i, I (h, i)) / d h < formIndex d M P` vanishes at `y`.
-* `MvPolynomial.exists_aeval_blockLinearForm_hasseDeriv_ne_zero_of_formIndex_ne_top`: conversely,
-  over a field `K`, for nonzero linear forms `M` (`∀ h, M h ≠ 0`), whenever `formIndex d M P ≠ ⊤`
-  and the columns of `B h : ι → τ → K` span `ker (M h)` in each block, there exists `I` of exact
-  weighted order `∑ h, (∑ i, I (h, i)) / d h = formIndex d M P` such that
-  `aeval (blockLinearForm B) (hasseDeriv I P) ≠ 0`.
-* `MvPolynomial.exists_sum_div_eq_formIndex_and_eval_hasseDeriv_ne_zero`,
-  `MvPolynomial.exists_eval_hasseDeriv_ne_zero_of_formIndex_ne_top`, and
-  `MvPolynomial.le_formIndex_iff_forall_eval_hasseDeriv_eq_zero`: over an infinite field `K`, for
-  nonzero linear forms `M` (`∀ h, M h ≠ 0`), any `P ≠ 0` (for arbitrary weights `d`, in
-  particular whenever `formIndex d M P ≠ ⊤`) yields a point `x : κ × ι → K` in the product of
-  kernels `∏ h, ker (M h)` at which `hasseDeriv I P` is nonzero, and characterizes
-  `t ≤ formIndex d M P` by pointwise vanishing of low-order Hasse derivatives on the product of
-  kernels `∏ h, ker (M h)`. Over a finite field, even
-  a nonzero homogeneous polynomial of `formIndex` zero can vanish at every rational point of the
-  product of kernels (see the `ZMod 2` example at the end of the file).
+* {forward}`MvPolynomial.taylor_map_mem_formIdeal` and
+  {forward}`MvPolynomial.aeval_hasseDeriv_eq_zero_of_lt_formIndex`: over any commutative semiring
+  $`R`, for any $`R`-algebra $`A` and any tuple $`y : \kappa \times \iota \to A` satisfying
+  $`\sum_i M(h, i) \cdot y(h, i) = 0` in every block $`h`, translating by $`y` preserves
+  {name}`MvPolynomial.formIdeal`, so every Hasse derivative $`\operatorname{hasseDeriv}(I, P)` of
+  weighted order $`\sum_h \left(\sum_i I(h, i)\right) / d(h) < \operatorname{formIndex}(d, M, P)`
+  vanishes at $`y`.
+* {forward}`MvPolynomial.exists_aeval_blockLinearForm_hasseDeriv_ne_zero_of_formIndex_ne_top`:
+  conversely, over a field $`K`, for nonzero linear forms $`M` ($`\forall h, M(h) \ne 0`), whenever
+  $`\operatorname{formIndex}(d, M, P) \ne \top` and the columns of $`B h : \iota \to \tau \to K`
+  span $`\ker(M(h))` in each block, there exists $`I` of exact weighted order
+  $`\sum_h \left(\sum_i I(h, i)\right) / d(h) = \operatorname{formIndex}(d, M, P)` such that
+  $`\operatorname{aeval}(\operatorname{blockLinearForm}(B))(\operatorname{hasseDeriv}(I, P)) \ne 0`.
+* {forward}`MvPolynomial.exists_sum_div_eq_formIndex_and_eval_hasseDeriv_ne_zero`,
+  {forward}`MvPolynomial.exists_eval_hasseDeriv_ne_zero_of_formIndex_ne_top`, and
+  {forward}`MvPolynomial.le_formIndex_iff_forall_eval_hasseDeriv_eq_zero`: over an infinite field
+  $`K`, for nonzero linear forms $`M` ($`\forall h, M(h) \ne 0`), any $`P \ne 0` (for arbitrary
+  weights $`d`, in particular whenever $`\operatorname{formIndex}(d, M, P) \ne \top`) yields a point
+  $`x : \kappa \times \iota \to K` in the product of kernels $`\prod_h \ker(M(h))` at which
+  $`\operatorname{hasseDeriv}(I, P)` is nonzero, and characterizes
+  $`t \le \operatorname{formIndex}(d, M, P)` by pointwise vanishing of low-order Hasse derivatives
+  on the product of kernels $`\prod_h \ker(M(h))`. Over a finite field, even a nonzero homogeneous
+  polynomial of {name}`MvPolynomial.formIndex` zero can vanish at every rational point of the
+  product of kernels (see the {lean}`ZMod 2` example at the end of the file).
 
 ## References
 
-* E. Bombieri and W. Gubler, *Heights in Diophantine Geometry*, Cambridge University Press
+* E. Bombieri and W. Gubler, _Heights in Diophantine Geometry_, Cambridge University Press
   (2006), §7.5, Definition 7.5.17 and p. 221.
-* Ralf Stephan, `DiophantineApproximation/FormIndexSubspace.lean` in `rwst/Subspace-Theorems`,
-  commit `09835cb23557ae5ae0cf55a9c4ab9055f5d60338` (Apache 2.0).
+* Ralf Stephan,
+  [DiophantineApproximation/FormIndexSubspace.lean](https://github.com/rwst/Subspace-Theorems/blob/09835cb23557ae5ae0cf55a9c4ab9055f5d60338/DiophantineApproximation/FormIndexSubspace.lean)
+  in [rwst/Subspace-Theorems](https://github.com/rwst/Subspace-Theorems), commit
+  [09835cb23557ae5ae0cf55a9c4ab9055f5d60338][Commit] (Apache 2.0).
+
+[Commit]: https://github.com/rwst/Subspace-Theorems/commit/09835cb23557ae5ae0cf55a9c4ab9055f5d60338
 -/
 
 public section
@@ -66,15 +79,15 @@ section LinearSubst
 
 variable [CommSemiring R] [Fintype ι] [DecidableEq ι]
 
-/-- `substForm M i₀` is a block-linear substitution (`MvPolynomial.blockLinearForm`). -/
+/-- {lean}`substForm M i₀` is a block-linear substitution ({name}`MvPolynomial.blockLinearForm`). -/
 theorem substForm_eq_aeval_blockLinearForm (M : κ → ι → R) (i₀ : κ → ι) :
     substForm M i₀ =
       aeval (blockLinearForm fun h l a ↦ if l = i₀ h then M h a else if l = a then 1 else 0) := by
   ext ⟨h, l⟩ : 1
   obtain rfl | hl := eq_or_ne l (i₀ h) <;> simp [blockLinearForm_apply, *]
 
-/-- `substForm M i₀` is a linear substitution (`MvPolynomial.linearSubst`) by a block-diagonal
-matrix. -/
+/-- {lean}`substForm M i₀` is a linear substitution ({name}`MvPolynomial.linearSubst`) by a
+block-diagonal matrix. -/
 theorem substForm_eq_linearSubst [Fintype κ] [DecidableEq κ] (M : κ → ι → R) (i₀ : κ → ι) :
     substForm M i₀ =
       linearSubst (Matrix.of fun p q : κ × ι ↦
@@ -82,7 +95,8 @@ theorem substForm_eq_linearSubst [Fintype κ] [DecidableEq κ] (M : κ → ι �
         else 0) := by
   rw [substForm_eq_aeval_blockLinearForm, aeval_blockLinearForm_eq_linearSubst]
 
-/-- `substFormInv M i₀` is a block-linear substitution (`MvPolynomial.blockLinearForm`). -/
+/-- {lean}`substFormInv M i₀` is a block-linear substitution ({name}`MvPolynomial.blockLinearForm`).
+-/
 theorem substFormInv_eq_aeval_blockLinearForm [Field K] (M : κ → ι → K) (i₀ : κ → ι) :
     substFormInv M i₀ =
       aeval (blockLinearForm fun h l a ↦
@@ -100,8 +114,8 @@ theorem substFormInv_eq_aeval_blockLinearForm [Field K] (M : κ → ι → K) (i
     simp only [ne_of_mem_erase ha, ↓reduceIte, C_neg, C_mul, neg_mul, mul_assoc]
   · simp [hl, blockLinearForm_apply]
 
-/-- `substFormInv M i₀` is a linear substitution (`MvPolynomial.linearSubst`) by a block-diagonal
-matrix. -/
+/-- {lean}`substFormInv M i₀` is a linear substitution ({name}`MvPolynomial.linearSubst`) by a
+block-diagonal matrix. -/
 theorem substFormInv_eq_linearSubst [Field K] [Fintype κ] [DecidableEq κ] (M : κ → ι → K)
     (i₀ : κ → ι) :
     substFormInv M i₀ =
@@ -119,8 +133,10 @@ section Vanishing
 
 variable [CommSemiring R] [Fintype κ] [Fintype ι]
 
-/-- Translating by any tuple `y : κ × ι → A` annihilated by every linear form `M h` maps
-`formIdeal t d M` into `formIdeal t d (fun h i ↦ algebraMap R A (M h i))`. -/
+/-- Translating by any tuple $`y : \kappa \times \iota \to A` annihilated by every linear form
+$`M(h)` maps $`\operatorname{formIdeal}(t, d, M)` into
+$`\operatorname{formIdeal}(t, d, (h, i) \mapsto \operatorname{algebraMap}_{R,A}(M(h, i)))`.
+-/
 theorem taylor_map_mem_formIdeal {A : Type*} [CommSemiring A] [Algebra R A]
     {t : ℝ≥0∞} {d : κ → ℕ} {M : κ → ι → R} {P : MvPolynomial (κ × ι) R}
     (hP : P ∈ formIdeal t d M) {y : κ × ι → A} (hy : ∀ h, ∑ i, M h i • y (h, i) = 0) :
@@ -133,9 +149,10 @@ theorem taylor_map_mem_formIdeal {A : Type*} [CommSemiring A] [Algebra R A]
   simp only [map_sum, map_mul, algHom_C, algebraMap_eq, taylor_X, mul_add, Finset.sum_add_distrib]
   simp only [← C_mul, ← map_sum, hy', C_0, add_zero]
 
-/-- **Vanishing of low-order Hasse derivatives on the product of kernels.** For any `R`-algebra `A`
-and any tuple `y : κ × ι → A` annihilated by every linear form `M h`, every Hasse derivative
-`hasseDeriv I P` of `(1 / d h)`-weighted order strictly below `formIndex d M P` vanishes at `y`. -/
+/-- *Vanishing of low-order Hasse derivatives on the product of kernels.* For any {lean}`R`-algebra
+{lean}`A` and any tuple $`y : \kappa \times \iota \to A` annihilated by every linear form $`M(h)`,
+every Hasse derivative {lean}`hasseDeriv I P` of $`(1 / d(h))`-weighted order strictly below
+{lean}`formIndex d M P` vanishes at {lean}`y`. -/
 theorem aeval_hasseDeriv_eq_zero_of_lt_formIndex {A : Type*} [CommSemiring A] [Algebra R A]
     {d : κ → ℕ} {M : κ → ι → R} {P : MvPolynomial (κ × ι) R}
     {I : κ × ι →₀ ℕ} (hI : ∑ h, (∑ i, I (h, i) : ℝ≥0∞) / d h < formIndex d M P)
@@ -145,8 +162,8 @@ theorem aeval_hasseDeriv_eq_zero_of_lt_formIndex {A : Type*} [CommSemiring A] [A
   rw [aeval_def, eval₂_eq_eval_map, ← hasseDeriv_map, ← coeff_taylor]
   exact coeff_eq_zero_of_mem_formIdeal (taylor_map_mem_formIdeal hPs hy) hIs
 
-/-- Pointwise vanishing on the product of kernels `∏ h, ker (M h)` of Hasse derivatives of weighted
-order strictly below `formIndex d M P`. -/
+/-- Pointwise vanishing on the product of kernels $`\prod_h \ker(M(h))` of Hasse derivatives of
+weighted order strictly below {lean}`formIndex d M P`. -/
 theorem eval_hasseDeriv_eq_zero_of_lt_formIndex {d : κ → ℕ} {M : κ → ι → R}
     {P : MvPolynomial (κ × ι) R} {I : κ × ι →₀ ℕ}
     (hI : ∑ h, (∑ i, I (h, i) : ℝ≥0∞) / d h < formIndex d M P)
@@ -155,8 +172,8 @@ theorem eval_hasseDeriv_eq_zero_of_lt_formIndex {d : κ → ℕ} {M : κ → ι 
   simpa only [aeval_eq_eval] using
     aeval_hasseDeriv_eq_zero_of_lt_formIndex hI (y := x) (by simpa [smul_eq_mul] using hx)
 
-/-- Any block-linear parameterization `B` of subspaces contained in `ker (M h)` annihilates every
-Hasse derivative of weighted order strictly below `formIndex d M P`. -/
+/-- Any block-linear parameterization {lean}`B` of subspaces contained in $`\ker(M(h))` annihilates
+every Hasse derivative of weighted order strictly below {lean}`formIndex d M P`. -/
 theorem aeval_blockLinearForm_hasseDeriv_eq_zero_of_lt_formIndex [Fintype τ] {d : κ → ℕ}
     {M : κ → ι → R} {P : MvPolynomial (κ × ι) R} {I : κ × ι →₀ ℕ}
     (hI : ∑ h, (∑ i, I (h, i) : ℝ≥0∞) / d h < formIndex d M P)
@@ -178,14 +195,14 @@ section PivotHelpers
 
 variable [DecidableEq ι]
 
-/-- Setting every pivot variable `X (h, i₀ h)` to `0` while keeping complementary variables, via
-`MvPolynomial.killCompl` on `{p : κ × ι // p.2 ≠ i₀ p.1}`. -/
+/-- Setting every pivot variable $`X(h, i_0(h))` to $`0` while keeping complementary variables, via
+{name}`MvPolynomial.killCompl` on {lean}`{p : κ × ι // p.2 ≠ i₀ p.1}`. -/
 private noncomputable def killPivot (i₀ : κ → ι) :
     MvPolynomial (κ × ι) K →ₐ[K] MvPolynomial (κ × ι) K :=
   (rename (Subtype.val : {p : κ × ι // p.2 ≠ i₀ p.1} → κ × ι)).comp
     (killCompl Subtype.val_injective)
 
-/-- Projecting each block onto `ker (M h)` along the pivot coordinate `i₀ h`. -/
+/-- Projecting each block onto $`\ker(M(h))` along the pivot coordinate $`i_0 h`. -/
 private noncomputable def kerForm (M : κ → ι → K) (i₀ : κ → ι) (p : κ × ι) :
     MvPolynomial (κ × ι) K :=
   if p.2 = i₀ p.1 then
@@ -236,8 +253,8 @@ private theorem coeff_killPivot_of_eq_zero {i₀ : κ → ι}
 
 end PivotHelpers
 
-/-- Core existence of a multi-index `I` of exact weighted order `formIndex d M P` whose Hasse
-derivative does not vanish after projecting onto `∏ h, ker (M h)`. -/
+/-- Core existence of a multi-index $`I` of exact weighted order {lean}`formIndex d M P` whose Hasse
+derivative does not vanish after projecting onto $`\prod_h \ker(M(h))`. -/
 private theorem exists_aeval_kerForm_hasseDeriv_ne_zero [DecidableEq ι]
     {d : κ → ℕ} {M : κ → ι → K} {i₀ : κ → ι} (hi₀ : ∀ h, M h (i₀ h) ≠ 0)
     {P : MvPolynomial (κ × ι) K} (hP : P ≠ 0) :
@@ -280,11 +297,12 @@ private theorem exists_aeval_kerForm_hasseDeriv_ne_zero [DecidableEq ι]
     Finset.sum_eq_single (i₀ h) (fun a _ ha ↦ by simp [k, ha]) (by simp)]
   simp [k]
 
-/-- **Nonvanishing Hasse derivative on a parameterized product of kernels.** Over a field `K`, if
-every linear form `M h` is nonzero (`∀ h, M h ≠ 0`), `formIndex d M P ≠ ⊤`, and the columns of
-`B h : ι → τ → K` span `ker (M h)` in each block `h`, then there exists a multi-index `I` of exact
-weighted order `formIndex d M P` such that `hasseDeriv I P` does not vanish under
-`aeval (blockLinearForm B)`. -/
+/-- *Nonvanishing Hasse derivative on a parameterized product of kernels.* Over a field {lean}`K`,
+if every linear form $`M(h)` is nonzero ({lean}`∀ h, M h ≠ 0`), {lean}`formIndex d M P ≠ ⊤`, and the
+columns of $`B h : \iota \to \tau \to K` span $`\ker(M(h))` in each block $`h`, then there exists a
+multi-index $`I` of exact weighted order {lean}`formIndex d M P` such that
+$`\operatorname{hasseDeriv}(I, P)` does not vanish under
+$`\operatorname{aeval}(\operatorname{blockLinearForm}(B))`. -/
 theorem exists_aeval_blockLinearForm_hasseDeriv_ne_zero_of_formIndex_ne_top [Fintype τ]
     {d : κ → ℕ} {M : κ → ι → K} (hM : ∀ h, M h ≠ 0) {P : MvPolynomial (κ × ι) K}
     (htop : formIndex d M P ≠ ⊤) {B : κ → ι → τ → K}
@@ -331,11 +349,12 @@ theorem exists_aeval_blockLinearForm_hasseDeriv_ne_zero_of_formIndex_ne_top [Fin
   · rw [Fintype.sum_eq_single ⟨i, hi⟩ fun j hj ↦ by simp [hi, (Subtype.coe_ne_coe.mpr hj).symm]]
     simp [kerForm, hi]
 
-/-- **Pointwise nonvanishing Hasse derivative on the product of kernels.** Over an infinite field
-`K`, for nonzero linear forms `M` (`∀ h, M h ≠ 0`) and a nonzero polynomial `P`, there exist a
-multi-index `I` of exact weighted order `formIndex d M P` and a point `x : κ × ι → K` in the product
-of kernels `∏ h, ker (M h)` at which `hasseDeriv I P` does not vanish. No positivity of the degree
-weights `d` is needed: when some `d h = 0`, both sides of the order equation may be `⊤`. -/
+/-- *Pointwise nonvanishing Hasse derivative on the product of kernels.* Over an infinite field
+{lean}`K`, for nonzero linear forms {lean}`M` ({lean}`∀ h, M h ≠ 0`) and a nonzero polynomial
+{lean}`P`, there exist a multi-index $`I` of exact weighted order {lean}`formIndex d M P` and a
+point $`x : \kappa \times \iota \to K` in the product of kernels $`\prod_h \ker(M(h))` at which
+$`\operatorname{hasseDeriv}(I, P)` does not vanish. No positivity of the degree weights {lean}`d` is
+needed: when some $`d(h) = 0`, both sides of the order equation may be {lean}`(⊤ : ℝ≥0∞)`. -/
 theorem exists_sum_div_eq_formIndex_and_eval_hasseDeriv_ne_zero [Infinite K] {d : κ → ℕ}
     {M : κ → ι → K} (hM : ∀ h, M h ≠ 0) {P : MvPolynomial (κ × ι) K} (hP : P ≠ 0) :
     ∃ (I : κ × ι →₀ ℕ) (x : κ × ι → K),
@@ -353,10 +372,10 @@ theorem exists_sum_div_eq_formIndex_and_eval_hasseDeriv_ne_zero [Infinite K] {d 
   · have hcomp := comp_aeval_apply (kerForm M i₀) (aeval z) (hasseDeriv I P)
     simpa only [aeval_eq_eval] using hcomp.symm.trans_ne hz
 
-/-- Over an infinite field `K`, if every linear form `M h` is nonzero (`∀ h, M h ≠ 0`) and
-`formIndex d M P ≠ ⊤`, then there exist a multi-index `I` of exact weighted order
-`formIndex d M P` and a point `x : κ × ι → K` in the product of kernels `∏ h, ker (M h)` such that
-`eval x (hasseDeriv I P) ≠ 0`. -/
+/-- Over an infinite field {lean}`K`, if every linear form $`M(h)` is nonzero ({lean}`∀ h, M h ≠ 0`)
+and {lean}`formIndex d M P ≠ ⊤`, then there exist a multi-index $`I` of exact weighted order
+{lean}`formIndex d M P` and a point $`x : \kappa \times \iota \to K` in the product of kernels
+$`\prod_h \ker(M(h))` such that {forward_lean}`eval x (hasseDeriv I P) ≠ 0`. -/
 theorem exists_eval_hasseDeriv_ne_zero_of_formIndex_ne_top [Infinite K]
     {d : κ → ℕ} {M : κ → ι → K} (hM : ∀ h, M h ≠ 0) {P : MvPolynomial (κ × ι) K}
     (htop : formIndex d M P ≠ ⊤) :
@@ -366,10 +385,10 @@ theorem exists_eval_hasseDeriv_ne_zero_of_formIndex_ne_top [Infinite K]
       eval x (hasseDeriv I P) ≠ 0 :=
   exists_sum_div_eq_formIndex_and_eval_hasseDeriv_ne_zero hM fun h0 ↦ htop (by simp [h0])
 
-/-- **Pointwise Hasse-derivative characterization of `formIndex`.** Over an infinite field `K`, for
-nonzero linear forms `M` (`∀ h, M h ≠ 0`), `t ≤ formIndex d M P` if and only if every Hasse
-derivative of `(1 / d h)`-weighted order strictly below `t` vanishes at every `K`-rational point of
-the product of kernels `∏ h, ker (M h)`. -/
+/-- *Pointwise Hasse-derivative characterization of {name}`formIndex`.* Over an infinite field
+{lean}`K`, for nonzero linear forms {lean}`M` ({lean}`∀ h, M h ≠ 0`), {lean}`t ≤ formIndex d M P` if
+and only if every Hasse derivative of $`(1 / d(h))`-weighted order strictly below {lean}`t` vanishes
+at every {lean}`K`-rational point of the product of kernels $`\prod_h \ker(M(h))`. -/
 theorem le_formIndex_iff_forall_eval_hasseDeriv_eq_zero [Infinite K] {t : ℝ≥0∞} {d : κ → ℕ}
     {M : κ → ι → K} (hM : ∀ h, M h ≠ 0) {P : MvPolynomial (κ × ι) K} :
     t ≤ formIndex d M P ↔

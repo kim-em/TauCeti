@@ -11,81 +11,92 @@ public import TauCeti.Combinatorics.Young.Kostka
 import TauCeti.Algebra.BigOperators.Fin
 import TauCeti.Algebra.Order.BigOperators.Sum.ByParts
 import TauCeti.Combinatorics.Young.Diagram
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Schur polynomials
 
-The **Schur polynomial** `s_μ` of a Young diagram `μ` in `N` variables is the generating function
-of the semistandard Young tableaux of shape `μ` whose entries are drawn from the `N`-letter
-alphabet: each such tableau contributes the monomial `∏ᵢ xᵢ ^ (number of cells filled with i)`.
-This file defines it, `TauCeti.diagramSchurPoly`, reads off the basic structure that the
-definition alone gives, and transports it to the partition-indexed Schur polynomial
-`TauCeti.schurPoly` in an arbitrary finite alphabet.
+The *Schur polynomial* $`s_{\mu}` of a Young diagram $`\mu` in $`N` variables is the generating
+function of the semistandard Young tableaux of shape $`\mu` whose entries are drawn from the
+$`N`-letter alphabet: each such tableau contributes the monomial
+$`\prod_i x_i^{(\text{number of cells filled with } i)}`. This file defines it,
+{forward}`TauCeti.diagramSchurPoly`, reads off the basic structure that the definition alone gives,
+and transports it to the partition-indexed Schur polynomial {forward}`TauCeti.schurPoly` in an
+arbitrary finite alphabet.
 
-The tableaux summed over are the bounded ones, `TauCeti.BoundedSSYT`: Mathlib's
-`SemistandardYoungTableau μ` fills cells with arbitrary natural numbers, and it is the bound that
-makes the sum finite. The alphabet is `0, 1, …, N - 1` rather than the classical `1, …, N`,
-matching `SemistandardYoungTableau.content`.
+The tableaux summed over are the bounded ones, {name}`TauCeti.BoundedSSYT`: Mathlib's
+{forward_lean}`SemistandardYoungTableau μ` fills cells with arbitrary natural numbers, and it is the
+bound that makes the sum finite. The alphabet is $`0, 1, \ldots, N - 1` rather than the classical
+$`1, \ldots, N`, matching {name}`SemistandardYoungTableau.content`.
 
-The load-bearing statement is `TauCeti.coeff_diagramSchurPoly`: the coefficient of a monomial
-`x^d` in `s_μ` is the image in the coefficient semiring of the Kostka number `K_{μ d}`, the number
-of semistandard tableaux of shape `μ` and content `d`. Every other result here is read off it
-together with the Kostka theory of `TauCeti.Combinatorics.Young.Kostka`:
+The load-bearing statement is {forward}`TauCeti.coeff_diagramSchurPoly`: the coefficient of a
+monomial $`x^d` in $`s_{\mu}` is the image in the coefficient semiring of the Kostka number
+$`K_{\mu d}`, the number of semistandard tableaux of shape $`\mu` and content $`d`. Every other
+result here is read off it together with the Kostka theory of
+{module}`TauCeti.Combinatorics.Young.Kostka`:
 
-* `TauCeti.diagramSchurPoly_eq_zero_iff`: `s_μ` vanishes exactly when `μ` is taller than the
-  alphabet, since columns are strict and the entry in row `i` is at least `i`.
-* `TauCeti.coeff_diagramSchurPoly_rowLenWeight`: the coefficient at the exponent recording the row
-  lengths of `μ` is `1`, the highest-weight tableau being the unique one of that content.
-* `TauCeti.coeff_diagramSchurPoly_ofPartition_eq_zero_of_not_dominates`: for partitions, the
-  exponent recording the parts of `ν` occurs in `s_μ` only if `μ` dominates `ν`. Together with the
-  previous item this is the triangularity of the Schur polynomials against the dominance order,
-  and `TauCeti.coeff_diagramSchurPoly_eq_zero_of_sum_lt` is the partial-sum form it comes from.
-* `TauCeti.isHomogeneous_diagramSchurPoly`: `s_μ` is homogeneous of degree the number of cells of
-  `μ`, every tableau of shape `μ` having that many entries.
+* {forward}`TauCeti.diagramSchurPoly_eq_zero_iff`: $`s_{\mu}` vanishes exactly when $`\mu` is taller
+  than the alphabet, since columns are strict and the entry in row $`i` is at least $`i`.
+* {forward}`TauCeti.coeff_diagramSchurPoly_rowLenWeight`: the coefficient at the exponent recording
+  the row lengths of $`\mu` is $`1`, the highest-weight tableau being the unique one of that
+  content.
+* {forward}`TauCeti.coeff_diagramSchurPoly_ofPartition_eq_zero_of_not_dominates`: for partitions,
+  the exponent recording the parts of $`\nu` occurs in $`s_{\mu}` only if $`\mu` dominates $`\nu`.
+  Together with the previous item this is the triangularity of the Schur polynomials against the
+  dominance order, and {forward}`TauCeti.coeff_diagramSchurPoly_eq_zero_of_sum_lt` is the
+  partial-sum form it comes from.
+* {forward}`TauCeti.isHomogeneous_diagramSchurPoly`: $`s_{\mu}` is homogeneous of degree the number
+  of cells of $`\mu`, every tableau of shape $`\mu` having that many entries.
 
-An arbitrary finite alphabet `σ` is ordered by `Fintype.equivFin σ`, and `TauCeti.schurPoly σ R μ`
-is `TauCeti.diagramSchurPoly` renamed along that ordering. The result does not depend on the
-ordering, but that is the symmetry of `s_μ`, which is *not* proved here: it is the Bender-Knuth
-involution, and it lives downstream in
-`TauCeti.RingTheory.MvPolynomial.Symmetric.Schur.Symmetric`.  None of the results below need it.
+An arbitrary finite alphabet $`\sigma` is ordered by {name}`Fintype.equivFin` applied to $`\sigma`,
+and {forward}`TauCeti.schurPoly` at $`\sigma`, $`R` and $`\mu` is
+{forward}`TauCeti.diagramSchurPoly` renamed along that ordering. The
+result does not depend on the ordering, but that is the symmetry of $`s_{\mu}`, which is _not_
+proved here: it is the Bender-Knuth involution, and it lives downstream in
+{module -checked}`TauCeti.RingTheory.MvPolynomial.Symmetric.Schur.Symmetric`. None of the results
+below need it.
 
 ## Main definitions
 
-* `TauCeti.BoundedSSYT.weight`: the content of a bounded tableau, packaged as an exponent vector
-  on the alphabet.
-* `TauCeti.diagramSchurPoly`: the Schur polynomial of a Young diagram in the alphabet `Fin N`.
-* `TauCeti.rowLenWeight`: the exponent vector recording the row lengths of a shape, the exponent
-  of the monomial contributed by the highest-weight tableau.
-* `TauCeti.schurPoly`: the Schur polynomial of a partition in a finite alphabet.
-* `TauCeti.partWeight`: the exponent vector on a finite alphabet recording the parts of a
+* {forward}`TauCeti.BoundedSSYT.weight`: the content of a bounded tableau, packaged as an exponent
+  vector on the alphabet.
+* {forward}`TauCeti.diagramSchurPoly`: the Schur polynomial of a Young diagram in the alphabet
+  {forward_lean}`Fin N`.
+* {forward}`TauCeti.rowLenWeight`: the exponent vector recording the row lengths of a shape, the
+  exponent of the monomial contributed by the highest-weight tableau.
+* {forward}`TauCeti.schurPoly`: the Schur polynomial of a partition in a finite alphabet.
+* {forward}`TauCeti.partWeight`: the exponent vector on a finite alphabet recording the parts of a
   partition.
 
 ## Main results
 
-* `TauCeti.coeff_diagramSchurPoly`: the coefficients of a Schur polynomial are the images of the
-  Kostka numbers, `TauCeti.coeff_schurPoly` is its form in an arbitrary finite alphabet, and
-  `TauCeti.coeff_schurPoly_partWeight` reads it at the exponent of a partition.
-* `TauCeti.eval_diagramSchurPoly`: evaluating a Schur polynomial sums the monomials of its
+* {forward}`TauCeti.coeff_diagramSchurPoly`: the coefficients of a Schur polynomial are the images
+  of the Kostka numbers, {forward}`TauCeti.coeff_schurPoly` is its form in an arbitrary finite
+  alphabet, and {forward}`TauCeti.coeff_schurPoly_partWeight` reads it at the exponent of a
+  partition.
+* {forward}`TauCeti.eval_diagramSchurPoly`: evaluating a Schur polynomial sums the monomials of its
   tableaux.
-* `TauCeti.aeval_pow_diagramSchurPoly`: the principal specialization `xᵢ = qⁱ` of a Schur
-  polynomial sums `q ^ (sum of the entries)` over its tableaux.
-* `TauCeti.eval_one_diagramSchurPoly_eq_card_boundedSSYT` and
-  `TauCeti.eval_one_schurPoly_eq_card_boundedSSYT`: evaluating at one counts the bounded
+* {forward}`TauCeti.aeval_pow_diagramSchurPoly`: the principal specialization $`x_i = q^i` of a
+  Schur polynomial sums $`q^{(\text{sum of the entries})}` over its tableaux.
+* {forward}`TauCeti.eval_one_diagramSchurPoly_eq_card_boundedSSYT` and
+  {forward}`TauCeti.eval_one_schurPoly_eq_card_boundedSSYT`: evaluating at one counts the bounded
   tableaux.
-* `TauCeti.diagramSchurPoly_eq_zero_iff` and `TauCeti.schurPoly_eq_zero_iff`: a Schur polynomial
-  vanishes exactly for a shape taller than its alphabet.
-* `TauCeti.sum_nsmul_diagramSchurPoly_eq_sum_colLen_le`: a sum of Schur polynomials over the
-  partitions of `n` only sees the partitions with at most `N` rows.
-* `TauCeti.isHomogeneous_diagramSchurPoly` and `TauCeti.isHomogeneous_schurPoly`: a Schur
-  polynomial is homogeneous of degree the number of cells of its shape.
-* `TauCeti.BoundedSSYT.sum_mul_rowLen_rev_le_sum_mul_weight`: against an antitone vector, the
-  weight of a bounded tableau of shape `μ` pairs to at least the lowest weight, the row lengths of
-  `μ` in reverse order.
+* {forward}`TauCeti.diagramSchurPoly_eq_zero_iff` and {forward}`TauCeti.schurPoly_eq_zero_iff`: a
+  Schur polynomial vanishes exactly for a shape taller than its alphabet.
+* {forward}`TauCeti.sum_nsmul_diagramSchurPoly_eq_sum_colLen_le`: a sum of Schur polynomials over
+  the partitions of $`n` only sees the partitions with at most $`N` rows.
+* {forward}`TauCeti.isHomogeneous_diagramSchurPoly` and {forward}`TauCeti.isHomogeneous_schurPoly`:
+  a Schur polynomial is homogeneous of degree the number of cells of its shape.
+* {forward}`TauCeti.BoundedSSYT.sum_mul_rowLen_rev_le_sum_mul_weight`: against an antitone vector,
+  the weight of a bounded tableau of shape $`\mu` pairs to at least the lowest weight, the row
+  lengths of $`\mu` in reverse order.
 
 ## References
 
-* [W. Fulton, *Young Tableaux*][fulton1997], Section 2.2.
-* [I. G. Macdonald, *Symmetric Functions and Hall Polynomials*][macdonald1995], Chapter I,
+* {cite "fulton1997"}[W. Fulton, _Young Tableaux_], Section 2.2.
+* {cite "macdonald1995"}[I. G. Macdonald, _Symmetric Functions and Hall Polynomials_], Chapter I,
   Section 5.
 -/
 
@@ -101,7 +112,7 @@ namespace BoundedSSYT
 variable {N : ℕ} {μ : YoungDiagram}
 
 /-- The letters a bounded tableau uses all come from the alphabet, so its content is supported on
-the image of `Fin N`. -/
+the image of {lean}`Fin N`. -/
 private theorem support_content_subset_range (T : BoundedSSYT N μ) :
     ↑(SemistandardYoungTableau.content T.val).support ⊆ Set.range (Fin.val : Fin N → ℕ) := by
   intro x hx
@@ -109,9 +120,9 @@ private theorem support_content_subset_range (T : BoundedSSYT N μ) :
   obtain ⟨c, hc, rfl⟩ := hx
   exact ⟨⟨_, entry_lt T ((YoungDiagram.mem_cells _).mp hc)⟩, rfl⟩
 
-/-- The **weight** of a bounded tableau: its content, read as an exponent vector indexed by the
-alphabet `Fin N`. This is the exponent of the monomial the tableau contributes to
-`TauCeti.diagramSchurPoly`. -/
+/-- The *weight* of a bounded tableau: its content, read as an exponent vector indexed by the
+alphabet {lean}`Fin N`. This is the exponent of the monomial the tableau contributes to
+{forward}`TauCeti.diagramSchurPoly`. -/
 noncomputable def weight (T : BoundedSSYT N μ) : Fin N →₀ ℕ :=
   Finsupp.comapDomain Fin.val (SemistandardYoungTableau.content T.val) Fin.val_injective.injOn
 
@@ -126,8 +137,8 @@ theorem mapDomain_weight (T : BoundedSSYT N μ) :
     Finsupp.mapDomain Fin.val (weight T) = SemistandardYoungTableau.content T.val :=
   Finsupp.mapDomain_comapDomain _ Fin.val_injective _ (support_content_subset_range T)
 
-/-- The sum of the weight of a bounded tableau of shape `μ` is the number of cells of `μ`: every
-cell carries exactly one letter. -/
+/-- The sum of the weight of a bounded tableau of shape {lean}`μ` is the number of cells of
+{lean}`μ`: every cell carries exactly one letter. -/
 theorem sum_weight (T : BoundedSSYT N μ) : ∑ i, weight T i = μ.card := by
   simp only [weight_apply]
   rw [Fin.sum_univ_eq_sum_range fun i => SemistandardYoungTableau.content T.val i]
@@ -150,17 +161,18 @@ theorem prod_pow_weight_eq_prod_cells {M : Type*} [CommMonoid M]
   ext c
   simp [letter, Fin.ext_iff, and_comm]
 
-/-- Each letter occurs at most `μ.rowLen 0` times in a bounded semistandard tableau of shape
-`μ`. -/
+/-- Each letter occurs at most {lean}`μ.rowLen 0` times in a bounded semistandard tableau of shape
+{lean}`μ`. -/
 theorem weight_le_rowLen_zero (T : BoundedSSYT N μ) (i : Fin N) : weight T i ≤ μ.rowLen 0 := by
   rw [weight_apply]
   exact T.val.content_le_rowLen_zero i
 
-/-- **The lowest weight minimises the pairing with an antitone vector.** For an antitone
-`c : Fin N → R`, the pairing of `c` with the weight of a bounded tableau of shape `μ` is at least
-its pairing with the lowest weight, the row lengths of `μ` read in reverse order. In other words,
-on the diagonal matrix `diag(t ^ c 0, …, t ^ c (N - 1))` the lowest weight has the smallest
-exponent of `t`. -/
+/-- *The lowest weight minimises the pairing with an antitone vector.* For an antitone
+{lean}`c : Fin N → R`, the pairing of {lean}`c` with the weight of a bounded tableau of shape
+{lean}`μ` is at least its pairing with the lowest weight, the row lengths of {lean}`μ` read in
+reverse order. In other words, on the diagonal matrix
+$`\operatorname{diag}(t^{c(0)}, \ldots, t^{c(N - 1)})` the lowest weight has the smallest exponent
+of $`t`. -/
 theorem sum_mul_rowLen_rev_le_sum_mul_weight {R : Type*} [Ring R] [PartialOrder R]
     [IsOrderedRing R] (T : BoundedSSYT N μ) {c : Fin N → R} (hc : Antitone c) :
     ∑ i, c i * (μ.rowLen (Fin.rev i) : R) ≤ ∑ i, c i * (T.weight i : R) := by
@@ -205,7 +217,7 @@ theorem sum_mul_rowLen_rev_le_sum_mul_weight {R : Type*} [Ring R] [PartialOrder 
   rw [hlhs, hrhs]
   exact habel
 
-/-- **Boundedness is not an extra condition on a content extended by zero**: a letter outside the
+/-- *Boundedness is not an extra condition on a content extended by zero*: a letter outside the
 alphabet would have to occur in the content, where the extension puts a zero. -/
 private theorem lt_of_content_eq {T : _root_.SemistandardYoungTableau μ} {d : Fin N →₀ ℕ}
     (h : ⇑(SemistandardYoungTableau.content T) = ⇑(Finsupp.mapDomain Fin.val d))
@@ -226,7 +238,7 @@ private theorem weight_eq_of_content_eq (T : BoundedSSYT N μ) {d : Fin N →₀
   ext i
   rw [weight_apply, congrFun h i, Finsupp.mapDomain_apply_of_injective Fin.val_injective]
 
-/-- **The bounded tableaux of a given weight are the tableaux of the corresponding content.**
+/-- *The bounded tableaux of a given weight are the tableaux of the corresponding content.*
 Boundedness is not an extra condition on the right-hand side: a letter outside the alphabet would
 have to occur in the content, where the extension by zero puts a zero. -/
 private noncomputable def weightFiberEquivContentFiber (N : ℕ) (μ : YoungDiagram)
@@ -250,25 +262,26 @@ end BoundedSSYT
 
 variable (N : ℕ) (R : Type*) [CommSemiring R] (μ : YoungDiagram)
 
-/-- **The Schur polynomial** `s_μ` of a Young diagram `μ` in the `N` variables `x₀, …, x_{N-1}`:
-the generating function of the semistandard Young tableaux of shape `μ` in the alphabet
-`{0, …, N - 1}`, each contributing the monomial `∏ᵢ xᵢ ^ (number of cells filled with i)`. -/
+/-- *The Schur polynomial* $`s_{\mu}` of a Young diagram {lean}`μ` in the {lean}`N` variables
+$`x_0, \ldots, x_{N-1}`: the generating function of the semistandard Young tableaux of shape
+{lean}`μ` in the alphabet $`\{0, \ldots, N - 1\}`, each contributing the monomial
+$`\prod_i x_i^{(\text{number of cells filled with } i)}`. -/
 noncomputable def diagramSchurPoly : MvPolynomial (Fin N) R :=
   ∑ T : BoundedSSYT N μ, monomial (BoundedSSYT.weight T) 1
 
-/-- The defining sum of a Schur polynomial, one weight monomial per bounded tableau of the
-shape.  `TauCeti.diagramSchurPoly` is public, but its *body* is not exposed — this file's
-`public section` carries no `@[expose]` — so no equation lemma for it reaches a downstream module;
-this restatement is what such a module rewrites with. -/
+/-- The defining sum of a Schur polynomial, one weight monomial per bounded tableau of the shape.
+{name}`TauCeti.diagramSchurPoly` is public, but its _body_ is not exposed — this file's
+{syntax command}`public section` carries no {attr}`@[expose]` — so no equation lemma for it
+reaches a downstream module; this restatement is what such a module rewrites with. -/
 theorem diagramSchurPoly_eq_sum :
     diagramSchurPoly N R μ = ∑ T : BoundedSSYT N μ, monomial (BoundedSSYT.weight T) 1 :=
   (rfl)
 
 variable {N R μ}
 
-/-- **The coefficients of a Schur polynomial are the Kostka numbers**: the coefficient of `x^d` in
-`s_μ` is the image in `R` of the number of semistandard tableaux of shape `μ` whose content
-is `d`. -/
+/-- *The coefficients of a Schur polynomial are the Kostka numbers*: the coefficient of $`x^d` in
+$`s_{\mu}` is the image in {lean}`R` of the number of semistandard tableaux of shape {lean}`μ` whose
+content is {lean}`d`. -/
 theorem coeff_diagramSchurPoly (d : Fin N →₀ ℕ) :
     (diagramSchurPoly N R μ).coeff d
       = (diagramKostkaNumber μ (Finsupp.mapDomain Fin.val d) : R) := by
@@ -279,7 +292,7 @@ theorem coeff_diagramSchurPoly (d : Fin N →₀ ℕ) :
   rw [Finset.sum_boole, ← BoundedSSYT.card_weight_eq d, Nat.card_eq_fintype_card,
     Fintype.card_subtype]
 
-/-- **A Schur polynomial is the generating function of its tableaux**, in the literal sense: at any
+/-- *A Schur polynomial is the generating function of its tableaux*, in the literal sense: at any
 family of values it is the sum, over the bounded tableaux of its shape, of the product of the
 values raised to the multiplicities of the corresponding letters. -/
 theorem eval_diagramSchurPoly (y : Fin N → R) :
@@ -290,10 +303,10 @@ theorem eval_diagramSchurPoly (y : Fin N → R) :
   rw [eval_monomial, one_mul]
   exact Finsupp.prod_fintype _ _ fun _ => pow_zero _
 
-/-- **The principal specialization of a Schur polynomial** is the generating function of its
-tableaux by the sum of their entries: at `xᵢ = qⁱ`, the Schur polynomial `s_μ` in `N` variables
-is the sum of `q ^ (∑_(c ∈ μ) T c)` over the semistandard tableaux `T` of shape `μ` in the alphabet
-`{0, …, N - 1}`. -/
+/-- *The principal specialization of a Schur polynomial* is the generating function of its tableaux
+by the sum of their entries: at $`x_i = q^i`, the Schur polynomial $`s_{\mu}` in {lean}`N` variables
+is the sum of $`q^{\sum_{c \in \mu} T c}` over the semistandard tableaux $`T` of shape {lean}`μ` in
+the alphabet $`\{0, \ldots, N - 1\}`. -/
 theorem aeval_pow_diagramSchurPoly {A : Type*} [CommSemiring A] [Algebra R A] (q : A) :
     aeval (fun i : Fin N => q ^ (i : ℕ)) (diagramSchurPoly N R μ)
       = ∑ T : BoundedSSYT N μ, q ^ ∑ c ∈ μ.cells, T.val c.1 c.2 := by
@@ -303,9 +316,9 @@ theorem aeval_pow_diagramSchurPoly {A : Type*} [CommSemiring A] [Algebra R A] (q
     BoundedSSYT.prod_pow_weight_eq_prod_cells T fun i => q ^ (i : ℕ)]
   exact (prod_coe_sort μ.cells fun c => q ^ T.val c.1 c.2).trans (prod_pow_eq_pow_sum _ _ _)
 
-/-- **A Schur polynomial evaluated at one counts bounded semistandard tableaux.**  Every monomial
+/-- *A Schur polynomial evaluated at one counts bounded semistandard tableaux.*  Every monomial
 in the tableau generating function contributes one, so the value is the cardinality of
-`TauCeti.BoundedSSYT N μ`. -/
+{lean}`TauCeti.BoundedSSYT N μ`. -/
 @[simp] theorem eval_one_diagramSchurPoly_eq_card_boundedSSYT (N : ℕ) (μ : YoungDiagram) :
     eval (fun _ : Fin N => (1 : R)) (diagramSchurPoly N R μ) =
       (Nat.card (BoundedSSYT N μ) : R) := by
@@ -320,14 +333,14 @@ theorem map_diagramSchurPoly {S : Type*} [CommSemiring S] (f : R →+* S) :
   ext d
   rw [MvPolynomial.coeff_map, coeff_diagramSchurPoly, coeff_diagramSchurPoly, map_natCast]
 
-/-- **A Schur polynomial of a shape taller than its alphabet vanishes**, there being no tableau to
+/-- *A Schur polynomial of a shape taller than its alphabet vanishes*, there being no tableau to
 sum over. -/
 theorem diagramSchurPoly_eq_zero_of_lt_colLen (h : N < μ.colLen 0) :
     diagramSchurPoly N R μ = 0 := by
   have := BoundedSSYT.isEmpty_of_lt_colLen h
   simp [diagramSchurPoly]
 
-/-- **The Schur polynomial of the empty shape is `1`**, the empty tableau contributing the empty
+/-- *The Schur polynomial of the empty shape is $`1`*, the empty tableau contributing the empty
 monomial. -/
 @[simp]
 theorem diagramSchurPoly_bot : diagramSchurPoly N R (⊥ : YoungDiagram) = 1 := by
@@ -341,9 +354,9 @@ theorem diagramSchurPoly_bot : diagramSchurPoly N R (⊥ : YoungDiagram) = 1 := 
 
 variable (N μ)
 
-/-- The exponent vector on the alphabet `Fin N` recording the row lengths of `μ`: the content of
-the highest-weight tableau of shape `μ`, and the exponent of the monomial it contributes to
-`TauCeti.diagramSchurPoly`. -/
+/-- The exponent vector on the alphabet {lean}`Fin N` recording the row lengths of {lean}`μ`: the
+content of the highest-weight tableau of shape {lean}`μ`, and the exponent of the monomial it
+contributes to {name}`TauCeti.diagramSchurPoly`. -/
 noncomputable def rowLenWeight : Fin N →₀ ℕ :=
   Finsupp.equivFunOnFinite.symm fun i : Fin N => μ.rowLen i
 
@@ -387,14 +400,14 @@ theorem degree_rowLenWeight (h : μ.colLen 0 ≤ N) : (rowLenWeight N μ).degree
   simp only [rowLenWeight_apply]
   rw [Fin.sum_univ_eq_sum_range fun i => μ.rowLen i, YoungDiagram.card_eq_sum_range_rowLen μ h]
 
-/-- **The coefficient of a Schur polynomial at the row lengths of its shape is `1`**: the
-highest-weight tableau, whose `i`-th row consists of `i`s, is the unique tableau of shape `μ`
-whose content is the row lengths of `μ`. -/
+/-- *The coefficient of a Schur polynomial at the row lengths of its shape is $`1`*: the
+highest-weight tableau, whose $`i`-th row consists of $`i`s, is the unique tableau of shape
+{lean}`μ` whose content is the row lengths of {lean}`μ`. -/
 theorem coeff_diagramSchurPoly_rowLenWeight (h : μ.colLen 0 ≤ N) :
     (diagramSchurPoly N R μ).coeff (rowLenWeight N μ) = 1 := by
   rw [coeff_diagramSchurPoly, mapDomain_rowLenWeight h, diagramKostkaNumber_rowLen, Nat.cast_one]
 
-/-- **A Schur polynomial of a shape no taller than its alphabet is nonzero.** -/
+/-- *A Schur polynomial of a shape no taller than its alphabet is nonzero.* -/
 theorem diagramSchurPoly_ne_zero [Nontrivial R] (h : μ.colLen 0 ≤ N) :
     diagramSchurPoly N R μ ≠ 0 := by
   intro hz
@@ -402,15 +415,15 @@ theorem diagramSchurPoly_ne_zero [Nontrivial R] (h : μ.colLen 0 ≤ N) :
   rw [hz] at h1
   simp at h1
 
-/-- **A Schur polynomial vanishes exactly for a shape taller than its alphabet.** -/
+/-- *A Schur polynomial vanishes exactly for a shape taller than its alphabet.* -/
 theorem diagramSchurPoly_eq_zero_iff [Nontrivial R] :
     diagramSchurPoly N R μ = 0 ↔ N < μ.colLen 0 :=
   ⟨fun h => not_le.mp fun hle => diagramSchurPoly_ne_zero hle h,
     diagramSchurPoly_eq_zero_of_lt_colLen⟩
 
-/-- **Triangularity of the Schur polynomials**: an exponent whose partial sums overshoot those of
-the row lengths of `μ` does not occur in `s_μ`. For partitions this is the vanishing of `s_μ`
-outside the dominance order, `TauCeti.kostkaNumber_eq_zero_of_not_dominates`. -/
+/-- *Triangularity of the Schur polynomials*: an exponent whose partial sums overshoot those of the
+row lengths of {lean}`μ` does not occur in $`s_{\mu}`. For partitions this is the vanishing of
+$`s_{\mu}` outside the dominance order, {name}`TauCeti.kostkaNumber_eq_zero_of_not_dominates`. -/
 theorem coeff_diagramSchurPoly_eq_zero_of_sum_lt {d : Fin N →₀ ℕ} {k : ℕ}
     (h : (μ.rowLens.take k).sum < ∑ i ∈ Finset.range k, Finsupp.mapDomain Fin.val d i) :
     (diagramSchurPoly N R μ).coeff d = 0 := by
@@ -419,8 +432,8 @@ theorem coeff_diagramSchurPoly_eq_zero_of_sum_lt {d : Fin N →₀ ℕ} {k : ℕ
     exact absurd (sum_le_sum_take_rowLens_of_diagramKostkaNumber_ne_zero hne k) (not_le.mpr h)
   rw [coeff_diagramSchurPoly, hzero, Nat.cast_zero]
 
-/-- **A Schur polynomial is homogeneous** of degree the number of cells of its shape: a tableau of
-shape `μ` has one entry per cell. -/
+/-- *A Schur polynomial is homogeneous* of degree the number of cells of its shape: a tableau of
+shape {lean}`μ` has one entry per cell. -/
 theorem isHomogeneous_diagramSchurPoly : (diagramSchurPoly N R μ).IsHomogeneous μ.card :=
   IsHomogeneous.sum _ _ _ fun T _ =>
     isHomogeneous_monomial _ ((Finsupp.degree_eq_sum _).trans (BoundedSSYT.sum_weight T))
@@ -434,19 +447,19 @@ section Partition
 
 variable {n : ℕ} (μ ν : n.Partition)
 
-/-- **The coefficients of a Schur polynomial are the Kostka numbers of partitions**: the
-coefficient of `s_μ` at the exponent recording the parts of `ν` is the image in `R` of `K_{μν}`.
-The row bound is what makes the exponent record all of `ν`: an alphabet shorter than the number of
-parts of `ν` would truncate it. -/
+/-- *The coefficients of a Schur polynomial are the Kostka numbers of partitions*: the coefficient
+of $`s_{\mu}` at the exponent recording the parts of {lean}`ν` is the image in {lean}`R` of
+$`K_{\mu\nu}`. The row bound is what makes the exponent record all of {lean}`ν`: an alphabet shorter
+than the number of parts of {lean}`ν` would truncate it. -/
 theorem coeff_diagramSchurPoly_ofPartition (h : (ofPartition ν).colLen 0 ≤ N) :
     (diagramSchurPoly N R (ofPartition μ)).coeff (rowLenWeight N (ofPartition ν))
       = (kostkaNumber μ ν : R) := by
   rw [coeff_diagramSchurPoly, mapDomain_rowLenWeight h, kostkaNumber_def]
 
-/-- **The Schur polynomials are triangular for the dominance order**: the exponent recording the
-parts of `ν` occurs in `s_μ` only if `μ` dominates `ν`. No row bound is needed: an alphabet too
-short to record all of `ν` truncates the exponent to one of degree less than `n`, where `s_μ`
-vanishes by homogeneity. -/
+/-- *The Schur polynomials are triangular for the dominance order*: the exponent recording the parts
+of {lean}`ν` occurs in $`s_{\mu}` only if {lean}`μ` dominates {lean}`ν`. No row bound is needed: an
+alphabet too short to record all of {lean}`ν` truncates the exponent to one of degree less than
+{lean}`n`, where $`s_{\mu}` vanishes by homogeneity. -/
 theorem coeff_diagramSchurPoly_ofPartition_eq_zero_of_not_dominates (hd : ¬ μ.Dominates ν) :
     (diagramSchurPoly N R (ofPartition μ)).coeff (rowLenWeight N (ofPartition ν)) = 0 := by
   rcases le_or_gt ((ofPartition ν).colLen 0) N with h | h
@@ -456,8 +469,8 @@ theorem coeff_diagramSchurPoly_ofPartition_eq_zero_of_not_dominates (hd : ¬ μ.
     rw [card_ofPartition]
     exact ((degree_rowLenWeight_lt h).trans_eq (card_ofPartition ν)).ne
 
-/-- A sum of Schur polynomials in the alphabet `Fin N` over the partitions of `n` only sees the
-partitions with at most `N` rows: the Schur polynomials of the others vanish. -/
+/-- A sum of Schur polynomials in the alphabet {lean}`Fin N` over the partitions of {lean}`n` only
+sees the partitions with at most {lean}`N` rows: the Schur polynomials of the others vanish. -/
 theorem sum_nsmul_diagramSchurPoly_eq_sum_colLen_le (c : n.Partition → ℕ) :
     ∑ ν, c ν • diagramSchurPoly N R (ofPartition ν) =
       ∑ ν : {ν : n.Partition // (ofPartition ν).colLen 0 ≤ N},
@@ -473,38 +486,41 @@ section Alphabet
 
 variable {σ : Type*} [Fintype σ] {n : ℕ}
 
-/-- **The Schur polynomial** `s_μ` of a partition `μ` in the finite alphabet `σ`: the Schur
-polynomial `TauCeti.diagramSchurPoly` of the Young diagram of `μ` in the alphabet
-`Fin (Fintype.card σ)`, renamed along the ordering `Fintype.equivFin σ` of `σ`. The ordering does
-not matter, `s_μ` being symmetric (`TauCeti.schurPoly_isSymmetric`, proved downstream). -/
+/-- *The Schur polynomial* $`s_{\mu}` of a partition {lean}`μ` in the finite alphabet {lean}`σ`: the
+Schur polynomial {name}`TauCeti.diagramSchurPoly` of the Young diagram of {lean}`μ` in the alphabet
+{lean}`Fin (Fintype.card σ)`, renamed along the ordering {lean}`Fintype.equivFin σ` of {lean}`σ`.
+The ordering does not matter, $`s_{\mu}` being symmetric
+({name (scope := "TauCeti.RingTheory.MvPolynomial.Symmetric.Schur.Symmetric")}`TauCeti.schurPoly_isSymmetric`,
+proved downstream). -/
 noncomputable def schurPoly (σ : Type*) [Fintype σ] (R : Type*) [CommSemiring R] {n : ℕ}
     (μ : n.Partition) : MvPolynomial σ R :=
   rename (Fintype.equivFin σ).symm (diagramSchurPoly (Fintype.card σ) R (ofPartition μ))
 
-/-- The Schur polynomial of a partition is the Schur polynomial of its Young diagram, renamed
-along the chosen ordering of the alphabet.  As for `TauCeti.diagramSchurPoly_eq_sum`, the body of
-`TauCeti.schurPoly` is not exposed outside this module, so this restatement is what a downstream
-module rewrites with. -/
+/-- The Schur polynomial of a partition is the Schur polynomial of its Young diagram, renamed along
+the chosen ordering of the alphabet. As for {name}`TauCeti.diagramSchurPoly_eq_sum`, the body of
+{name}`TauCeti.schurPoly` is not exposed outside this module, so this restatement is what a
+downstream module rewrites with. -/
 theorem schurPoly_eq_rename (μ : n.Partition) :
     schurPoly σ R μ
       = rename (Fintype.equivFin σ).symm (diagramSchurPoly (Fintype.card σ) R (ofPartition μ)) :=
   (rfl)
 
-/-- **A Schur polynomial evaluated at one counts bounded semistandard tableaux**: the value of
-`s_μ` at the all-ones point of the alphabet `σ` is the number of semistandard tableaux of shape
-`μ` with entries below the number of letters of `σ`. -/
+/-- *A Schur polynomial evaluated at one counts bounded semistandard tableaux*: the value of
+$`s_{\mu}` at the all-ones point of the alphabet {lean}`σ` is the number of semistandard tableaux of
+shape {lean}`μ` with entries below the number of letters of {lean}`σ`. -/
 @[simp] theorem eval_one_schurPoly_eq_card_boundedSSYT (μ : n.Partition) :
     eval (fun _ : σ => (1 : R)) (schurPoly σ R μ) =
       (Nat.card (BoundedSSYT (Fintype.card σ) (ofPartition μ)) : R) := by
   simp [schurPoly_eq_rename, eval_rename, Function.comp_def]
 
-/-- The exponent vector on the alphabet `σ` recording the parts of `ν`, read through the ordering
-`Fintype.equivFin σ`: the image of `TauCeti.rowLenWeight` of the Young diagram of `ν`. -/
+/-- The exponent vector on the alphabet {lean}`σ` recording the parts of {lean}`ν`, read through the
+ordering {lean}`Fintype.equivFin σ`: the image of {name}`TauCeti.rowLenWeight` of the Young diagram
+of {lean}`ν`. -/
 noncomputable def partWeight (σ : Type*) [Fintype σ] {n : ℕ} (ν : n.Partition) : σ →₀ ℕ :=
   Finsupp.mapDomain (Fintype.equivFin σ).symm (rowLenWeight (Fintype.card σ) (ofPartition ν))
 
-/-- `TauCeti.partWeight σ ν` is the image of `TauCeti.rowLenWeight` of the Young diagram of `ν`
-under the reindexing `(Fintype.equivFin σ).symm`. -/
+/-- {lean}`TauCeti.partWeight σ ν` is the image of {name}`TauCeti.rowLenWeight` of the Young diagram
+of {lean}`ν` under the reindexing {lean}`(Fintype.equivFin σ).symm`. -/
 theorem partWeight_eq_mapDomain (ν : n.Partition) :
     partWeight σ ν = Finsupp.mapDomain (Fintype.equivFin σ).symm
       (rowLenWeight (Fintype.card σ) (ofPartition ν)) := by
@@ -516,9 +532,10 @@ theorem partWeight_apply (ν : n.Partition) (x : σ) :
   conv_lhs => rw [partWeight, ← (Fintype.equivFin σ).symm_apply_apply x]
   rw [Finsupp.mapDomain_apply_of_injective (Fintype.equivFin σ).symm.injective, rowLenWeight_apply]
 
-/-- **The letters naming no part of `ν` have weight `0` in `TauCeti.partWeight σ ν`**: when `ν` has
-at most as many parts as `σ` has letters, the parts of `ν` are recorded on the first letters of `σ`
-in the ordering `Fintype.equivFin σ`, and each later letter lies beyond the last row of `ν`. -/
+/-- *The letters naming no part of {lean}`ν` have weight $`0` in {lean}`TauCeti.partWeight σ ν`*:
+when {lean}`ν` has at most as many parts as {lean}`σ` has letters, the parts of {lean}`ν` are
+recorded on the first letters of {lean}`σ` in the ordering {lean}`Fintype.equivFin σ`, and each
+later letter lies beyond the last row of {lean}`ν`. -/
 theorem partWeight_eq_zero_of_notMem_range {ν : n.Partition}
     (hν : ν.parts.card ≤ Fintype.card σ) {x : σ}
     (hx : x ∉ Set.range ((Fintype.equivFin σ).symm ∘ Fin.castLE hν)) : partWeight σ ν x = 0 := by
@@ -528,18 +545,20 @@ theorem partWeight_eq_zero_of_notMem_range {ν : n.Partition}
 
 variable (μ ν : n.Partition)
 
-/-- **The coefficients of a Schur polynomial in a finite alphabet are the Kostka numbers**: at the
-exponent obtained from `d` by the ordering of the alphabet, the coefficient of `s_μ` is the image
-in `R` of the Kostka number of `μ` and the content that `d` extends to by zero. -/
+/-- *The coefficients of a Schur polynomial in a finite alphabet are the Kostka numbers*: at the
+exponent obtained from {lean}`d` by the ordering of the alphabet, the coefficient of $`s_{\mu}` is
+the image in {lean}`R` of the Kostka number of {lean}`μ` and the content that {lean}`d` extends to
+by zero. -/
 theorem coeff_schurPoly_mapDomain (d : Fin (Fintype.card σ) →₀ ℕ) :
     (schurPoly σ R μ).coeff (Finsupp.mapDomain (Fintype.equivFin σ).symm d)
       = (diagramKostkaNumber (ofPartition μ) (Finsupp.mapDomain Fin.val d) : R) := by
   rw [schurPoly, MvPolynomial.coeff_rename_mapDomain _ (Fintype.equivFin σ).symm.injective,
     coeff_diagramSchurPoly]
 
-/-- **The coefficients of a Schur polynomial in a finite alphabet are the Kostka numbers**: the
-coefficient of `s_μ` at an arbitrary exponent `d` is the image in `R` of the Kostka number of `μ`
-and the content obtained from `d` by numbering the alphabet with `Fintype.equivFin`. -/
+/-- *The coefficients of a Schur polynomial in a finite alphabet are the Kostka numbers*: the
+coefficient of $`s_{\mu}` at an arbitrary exponent {lean}`d` is the image in {lean}`R` of the Kostka
+number of {lean}`μ` and the content obtained from {lean}`d` by numbering the alphabet with
+{name}`Fintype.equivFin`. -/
 theorem coeff_schurPoly (d : σ →₀ ℕ) :
     (schurPoly σ R μ).coeff d
       = (diagramKostkaNumber (ofPartition μ)
@@ -552,17 +571,18 @@ theorem coeff_schurPoly (d : σ →₀ ℕ) :
   rw [coeff_schurPoly_mapDomain, ← Finsupp.mapDomain_comp]
   rfl
 
-/-- **The coefficient of a Schur polynomial at a partition is a Kostka number**: the coefficient
-of `s_μ` at the exponent recording the parts of `ν` is the image in `R` of `K_{μν}`. The row bound
-is what makes the exponent record all of `ν`: an alphabet with fewer letters than `ν` has parts
-would truncate the record. -/
+/-- *The coefficient of a Schur polynomial at a partition is a Kostka number*: the coefficient of
+$`s_{\mu}` at the exponent recording the parts of {lean}`ν` is the image in {lean}`R` of
+$`K_{\mu\nu}`. The row bound is what makes the exponent record all of {lean}`ν`: an alphabet with
+fewer letters than {lean}`ν` has parts would truncate the record. -/
 theorem coeff_schurPoly_partWeight (h : (ofPartition ν).colLen 0 ≤ Fintype.card σ) :
     (schurPoly σ R μ).coeff (partWeight σ ν) = (kostkaNumber μ ν : R) := by
   rw [partWeight, coeff_schurPoly_mapDomain, mapDomain_rowLenWeight h, kostkaNumber_def]
 
-/-- **Schur polynomials are triangular for dominance**: the exponent recording the parts of `ν`
-occurs in `s_μ` only if `μ` dominates `ν`. No row bound needed: an alphabet too short to record all
-of `ν` truncates the exponent to degree less than `n`, where `s_μ` vanishes by homogeneity. -/
+/-- *Schur polynomials are triangular for dominance*: the exponent recording the parts of {lean}`ν`
+occurs in $`s_{\mu}` only if {lean}`μ` dominates {lean}`ν`. No row bound needed: an alphabet too
+short to record all of {lean}`ν` truncates the exponent to degree less than {lean}`n`, where
+$`s_{\mu}` vanishes by homogeneity. -/
 theorem coeff_schurPoly_partWeight_eq_zero_of_not_dominates (hd : ¬ μ.Dominates ν) :
     (schurPoly σ R μ).coeff (partWeight σ ν) = 0 := by
   rw [partWeight, schurPoly]
@@ -575,7 +595,7 @@ theorem map_schurPoly {S : Type*} [CommSemiring S] (f : R →+* S) :
     MvPolynomial.map f (schurPoly σ R μ) = schurPoly σ S μ := by
   rw [schurPoly, schurPoly, map_rename, map_diagramSchurPoly]
 
-/-- **The Schur polynomial of the partition of `0` is `1`**, its Young diagram being empty and the
+/-- *The Schur polynomial of the partition of $`0` is $`1`*, its Young diagram being empty and the
 empty tableau contributing the empty monomial. -/
 @[simp]
 theorem schurPoly_partition_zero (p : Nat.Partition 0) : schurPoly σ R p = 1 := by
@@ -584,22 +604,22 @@ theorem schurPoly_partition_zero (p : Nat.Partition 0) : schurPoly σ R p = 1 :=
       YoungDiagram.cells_bot.symm)
   rw [schurPoly, hbot, diagramSchurPoly_bot, map_one]
 
-/-- **A Schur polynomial vanishes for a partition with more parts than the alphabet has letters**,
-over every commutative semiring; `TauCeti.schurPoly_eq_zero_iff` is the converse over a nontrivial
-one. -/
+/-- *A Schur polynomial vanishes for a partition with more parts than the alphabet has letters*,
+over every commutative semiring; {forward}`TauCeti.schurPoly_eq_zero_iff` is the converse over a
+nontrivial one. -/
 theorem schurPoly_eq_zero_of_card_lt (h : Fintype.card σ < μ.parts.card) :
     schurPoly σ R μ = 0 := by
   rw [schurPoly, diagramSchurPoly_eq_zero_of_lt_colLen
     (by rwa [YoungDiagram.colLen_zero_ofPartition]), map_zero]
 
-/-- **A Schur polynomial vanishes exactly for a partition with more parts than the alphabet has
-letters.** -/
+/-- *A Schur polynomial vanishes exactly for a partition with more parts than the alphabet has
+letters.* -/
 theorem schurPoly_eq_zero_iff [Nontrivial R] :
     schurPoly σ R μ = 0 ↔ Fintype.card σ < (ofPartition μ).colLen 0 := by
   rw [schurPoly, map_eq_zero_iff _ (rename_injective _ (Fintype.equivFin σ).symm.injective),
     diagramSchurPoly_eq_zero_iff]
 
-/-- **A Schur polynomial is homogeneous** of degree the natural number its partition partitions: a
+/-- *A Schur polynomial is homogeneous* of degree the natural number its partition partitions: a
 tableau of that shape has one entry per cell. -/
 theorem isHomogeneous_schurPoly : (schurPoly σ R μ).IsHomogeneous n := by
   have h := isHomogeneous_diagramSchurPoly (N := Fintype.card σ) (R := R) (μ := ofPartition μ)

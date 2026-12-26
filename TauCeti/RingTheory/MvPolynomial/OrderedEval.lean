@@ -14,18 +14,19 @@ public import Mathlib.Data.Finsupp.Weight
 public import TauCeti.Algebra.MvPolynomial.AevalOfCommute
 public import TauCeti.Algebra.MonoidAlgebra.List
 
+set_option doc.verso true
+
 /-!
 # Ordered evaluation of polynomials in a noncommutative algebra
 
-A polynomial in finitely many numbered variables has a canonical linear evaluation in any
-algebra: evaluate each monomial with the variables in increasing order. This is useful for
-writing polynomial relations in a free associative algebra, before imposing commutation of
-its generators. It agrees with ordinary evaluation in commutative algebras, but is only a
-linear map in general. At a pairwise commuting family it is multiplicative and compatible
-with renaming the variables and passing to the opposite algebra. Rescaling the variables of
-the polynomial amounts to scaling the evaluation points, without any commutation hypothesis.
-Next to an element `ε`, ordered evaluation only depends on the points next to `ε`, provided the
-points commute with `ε`.
+A polynomial in finitely many numbered variables has a canonical linear evaluation in any algebra:
+evaluate each monomial with the variables in increasing order. This is useful for writing polynomial
+relations in a free associative algebra, before imposing commutation of its generators. It agrees
+with ordinary evaluation in commutative algebras, but is only a linear map in general. At a pairwise
+commuting family it is multiplicative and compatible with renaming the variables and passing to the
+opposite algebra. Rescaling the variables of the polynomial amounts to scaling the evaluation
+points, without any commutation hypothesis. Next to an element $`\varepsilon`, ordered evaluation
+only depends on the points next to $`\varepsilon`, provided the points commute with $`\varepsilon`.
 
 Ordered evaluation of a weighted homogeneous polynomial at homogeneous elements of a graded
 algebra is homogeneous of the weighted degree. The weight-bound lemmas apply to multiplicative
@@ -183,8 +184,8 @@ theorem orderedProdEval_mul_of_pairwise_commute {x : Fin m → B}
     orderedProdEval_eq_aevalOfCommute x hc]
   exact map_mul (aevalOfCommute x hc) p q
 
-/-- Ordered evaluations at two families of points agree next to `ε` if the points agree next
-to `ε` and the points of the second family commute with `ε`. -/
+/-- Ordered evaluations at two families of points agree next to {lean}`ε` if the points agree next
+to {lean}`ε` and the points of the second family commute with {lean}`ε`. -/
 theorem orderedProdEval_mul_eq_of_mul_eq {x x' : Fin m → B} {ε : B} (hx : ∀ t, x t * ε = x' t * ε)
     (hc : ∀ t, Commute (x' t) ε) (p : MvPolynomial (Fin m) R) :
     orderedProdEval x p * ε = orderedProdEval x' p * ε := by
@@ -250,7 +251,7 @@ theorem orderedProdEval_mul_mem_of_weight_le {Γ : Type*} [AddCommMonoid Γ] [Pa
     (orderedProdEval_mem_of_weight_le F hF hx hp) hεF
 
 /-- Ordered evaluation of a rescaled polynomial is ordered evaluation at the scaled points
-`a i • x i`. Unlike `MvPolynomial.aeval_rescale`, the points need not commute. -/
+$`a i \cdot x i`. Unlike {name}`MvPolynomial.aeval_rescale`, the points need not commute. -/
 theorem orderedProdEval_rescale (a : Fin m → R) (x : Fin m → B) (p : MvPolynomial (Fin m) R) :
     orderedProdEval x (rescale a p) = orderedProdEval (fun i => a i • x i) p := by
   -- Scalars pull out of an ordered product, by induction on the number of factors.
@@ -270,9 +271,9 @@ theorem orderedProdEval_rescale (a : Fin m → R) (x : Fin m → B) (p : MvPolyn
       Finsupp.prod_fintype _ _ fun i => pow_zero (a i), mul_comm r]
   | add p q hp hq => simp only [map_add, hp, hq]
 
-/-- Next to `ε`, ordered evaluation at points `x t` acting there as the scaled points
-`c t • z t` is ordered evaluation of the rescaled polynomial at the points `z t`, provided
-these commute with `ε`. -/
+/-- Next to {lean}`ε`, ordered evaluation at points $`x(t)` acting there as the scaled points
+$`c t \cdot z t` is ordered evaluation of the rescaled polynomial at the points $`z(t)`, provided
+these commute with {lean}`ε`. -/
 theorem orderedProdEval_mul_eq_rescale_of_mul_eq {x z : Fin m → B} {c : Fin m → R} {ε : B}
     (hx : ∀ t, x t * ε = c t • (z t * ε)) (hz : ∀ t, Commute (z t) ε)
     (p : MvPolynomial (Fin m) R) :

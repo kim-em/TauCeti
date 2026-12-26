@@ -8,45 +8,52 @@ module
 public import Mathlib.RingTheory.TensorProduct.MvPolynomial
 public import TauCeti.RingTheory.MvPolynomial.MultiHomogeneous.Basic
 import TauCeti.RingTheory.MvPolynomial.Decomposition
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Tensor products of forms as bihomogeneous polynomials
 
 The tensor square of a polynomial ring is the polynomial ring in two copies of its variables:
-`MvPolynomial.tensorEquivFinTwoProd` identifies `R[X_ι] ⊗[R] R[X_ι]` with the polynomials in the
-variables `X (h, i)` for `h : Fin 2` and `i : ι`, sending `p ⊗ q` to the product of `p` written in
-the variables `X (0, i)` and `q` written in the variables `X (1, i)`. It is Mathlib's
-`MvPolynomial.tensorEquivSum` followed by the relabelling `ι ⊕ ι ≃ Fin 2 × ι`.
+{forward}`MvPolynomial.tensorEquivFinTwoProd` identifies $`R[X_{\iota}] \otimes_{R} R[X_{\iota}]`
+with the polynomials in the variables $`X(h, i)` for $`h` in {lean}`Fin 2` and $`i : \iota`, sending
+$`p \otimes q` to the product of $`p` written in the variables $`X(0, i)` and $`q` written in the
+variables $`X(1, i)`. It is Mathlib's {name}`MvPolynomial.tensorEquivSum` followed by the
+relabelling {forward_lean}`ι ⊕ ι ≃ Fin 2 × ι`.
 
-Under this identification the tensor product of the forms of degree `m` with the forms of degree
-`n` is the space of polynomials that are multihomogeneous of bidegree `(m, n)`, that is,
-homogeneous of degree `m` in the first pair of variables and of degree `n` in the second
-(`MvPolynomial.homogeneousTensorEquiv`, valued in `MvPolynomial.multiHomogeneousSubmodule`). For
-two variables this is the classical model of the tensor product `Symᵐ(R²) ⊗ Symⁿ(R²)` of two
-symmetric powers as bihomogeneous polynomials in two pairs of variables, in which the highest
-weight vectors of the tensor product are explicit products of powers.
+Under this identification the tensor product of the forms of degree $`m` with the forms of degree
+$`n` is the space of polynomials that are multihomogeneous of bidegree $`(m, n)`, that is,
+homogeneous of degree $`m` in the first pair of variables and of degree $`n` in the second
+({forward}`MvPolynomial.homogeneousTensorEquiv`, valued in
+{name}`MvPolynomial.multiHomogeneousSubmodule`). For two variables this is the classical model of
+the tensor product $`\operatorname{Sym}^m(R^2) \otimes \operatorname{Sym}^n(R^2)` of two symmetric
+powers as bihomogeneous polynomials in two pairs of variables, in which the highest weight vectors
+of the tensor product are explicit products of powers.
 
 ## Main definitions
 
-* `MvPolynomial.tensorEquivFinTwoProd`: the algebra isomorphism
-  `R[X_ι] ⊗[R] R[X_ι] ≃ₐ[R] R[X_(Fin 2 × ι)]`.
-* `MvPolynomial.homogeneousTensorEquiv`: the linear isomorphism between the tensor product of the
-  forms of degrees `m` and `n` and the polynomials that are multihomogeneous of bidegree `(m, n)`.
+* {forward}`MvPolynomial.tensorEquivFinTwoProd`: the algebra isomorphism
+  $`R[X_{\iota}] \otimes_{R} R[X_{\iota}] \simeq_{R\text{-alg}} R[X_{\operatorname{Fin}(2) \times \iota}]`.
+* {forward}`MvPolynomial.homogeneousTensorEquiv`: the linear isomorphism between the tensor product
+  of the forms of degrees $`m` and $`n` and the polynomials that are multihomogeneous of bidegree
+  $`(m, n)`.
 
 ## Main results
 
-* `MvPolynomial.tensorEquivFinTwoProd_tmul`: `p ⊗ q` goes to `p(X (0, ·)) * q(X (1, ·))`.
-* `MvPolynomial.IsHomogeneous.isMultiHomogeneous_tensorEquivFinTwoProd_tmul`: the tensor product of
-  forms of degrees `i` and `j` is multihomogeneous of bidegree `(i, j)`.
-* `MvPolynomial.tensorEquivFinTwoProd_map_homogeneousComponent`: the identification intertwines
-  the tensor product of two homogeneous components with the multihomogeneous component.
-* `MvPolynomial.coe_homogeneousTensorEquiv_tmul`: the value of `homogeneousTensorEquiv` on a pure
-  tensor.
+* {forward}`MvPolynomial.tensorEquivFinTwoProd_tmul`: $`p \otimes q` goes to
+  $`p(X(0, \cdot)) \cdot q(X(1, \cdot))`.
+* {forward}`MvPolynomial.IsHomogeneous.isMultiHomogeneous_tensorEquivFinTwoProd_tmul`: the tensor
+  product of forms of degrees $`i` and $`j` is multihomogeneous of bidegree $`(i, j)`.
+* {forward}`MvPolynomial.tensorEquivFinTwoProd_map_homogeneousComponent`: the identification
+  intertwines the tensor product of two homogeneous components with the multihomogeneous component.
+* {forward}`MvPolynomial.coe_homogeneousTensorEquiv_tmul`: the value of
+  {forward (full := MvPolynomial.homogeneousTensorEquiv)}`homogeneousTensorEquiv` on a pure tensor.
 
 ## References
 
-* P. Etingof, *Lie Groups and Lie Algebras*, arXiv:2201.09397v5, §11.4, pp. 62–65: tensor products
-  of the representations of `SL₂` on binary forms.
+* P. Etingof, _Lie Groups and Lie Algebras_, arXiv:2201.09397v5, §11.4, pp. 62–65: tensor products
+  of the representations of $`\operatorname{SL}_2` on binary forms.
 -/
 
 public section
@@ -59,9 +66,9 @@ section TensorEquiv
 
 variable (ι R : Type*) [CommSemiring R]
 
-/-- The tensor square of the polynomial ring `R[X_ι]` is the polynomial ring in the variables
-`X (h, i)` for `h : Fin 2` and `i : ι`: the isomorphism sends `X i ⊗ 1` to `X (0, i)` and
-`1 ⊗ X i` to `X (1, i)`. -/
+/-- The tensor square of the polynomial ring $`R[X_{\iota}]` is the polynomial ring in the variables
+$`X(h, i)` for $`h` in {lean}`Fin 2` and $`i : \iota`: the isomorphism sends $`X i \otimes 1` to
+$`X(0, i)` and $`1 \otimes X i` to $`X(1, i)`. -/
 noncomputable def tensorEquivFinTwoProd :
     MvPolynomial ι R ⊗[R] MvPolynomial ι R ≃ₐ[R] MvPolynomial (Fin 2 × ι) R :=
   (tensorEquivSum R ι ι R).trans
@@ -77,7 +84,7 @@ theorem tensorEquivFinTwoProd_one_tmul_X (i : ι) :
     tensorEquivFinTwoProd ι R (1 ⊗ₜ X i) = X (1, i) := by
   simp [tensorEquivFinTwoProd, finTwoEquiv]
 
-/-- `p ⊗ 1` goes to `p` written in the variables `X (0, i)`. -/
+/-- $`p \otimes 1` goes to {lean}`p` written in the variables $`X(0, i)`. -/
 theorem tensorEquivFinTwoProd_tmul_one (p : MvPolynomial ι R) :
     tensorEquivFinTwoProd ι R (p ⊗ₜ 1) = rename (Prod.mk 0) p := by
   have : ((tensorEquivFinTwoProd ι R).toAlgHom.comp Algebra.TensorProduct.includeLeft :
@@ -86,7 +93,7 @@ theorem tensorEquivFinTwoProd_tmul_one (p : MvPolynomial ι R) :
     simp [tensorEquivFinTwoProd_X_tmul_one]
   exact congr($this p)
 
-/-- `1 ⊗ q` goes to `q` written in the variables `X (1, i)`. -/
+/-- $`1 \otimes q` goes to {lean}`q` written in the variables $`X(1, i)`. -/
 theorem tensorEquivFinTwoProd_one_tmul (q : MvPolynomial ι R) :
     tensorEquivFinTwoProd ι R (1 ⊗ₜ q) = rename (Prod.mk 1) q := by
   have : ((tensorEquivFinTwoProd ι R).toAlgHom.comp Algebra.TensorProduct.includeRight :
@@ -95,8 +102,8 @@ theorem tensorEquivFinTwoProd_one_tmul (q : MvPolynomial ι R) :
     simp [tensorEquivFinTwoProd_one_tmul_X]
   exact congr($this q)
 
-/-- `p ⊗ q` goes to the product of `p` written in the variables `X (0, i)` and `q` written in the
-variables `X (1, i)`. -/
+/-- $`p \otimes q` goes to the product of {lean}`p` written in the variables $`X(0, i)` and
+{lean}`q` written in the variables $`X(1, i)`. -/
 @[simp]
 theorem tensorEquivFinTwoProd_tmul (p q : MvPolynomial ι R) :
     tensorEquivFinTwoProd ι R (p ⊗ₜ q) = rename (Prod.mk 0) p * rename (Prod.mk 1) q := by
@@ -113,8 +120,8 @@ theorem tensorEquivFinTwoProd_symm_X_one (i : ι) :
     (tensorEquivFinTwoProd ι R).symm (X (1, i)) = 1 ⊗ₜ X i := by
   rw [AlgEquiv.symm_apply_eq, tensorEquivFinTwoProd_one_tmul_X]
 
-/-- The tensor product of a form of degree `i` and a form of degree `j` is multihomogeneous of
-bidegree `(i, j)`. -/
+/-- The tensor product of a form of degree {lean}`i` and a form of degree {lean}`j` is
+multihomogeneous of bidegree $`(i, j)`. -/
 theorem IsHomogeneous.isMultiHomogeneous_tensorEquivFinTwoProd_tmul {p q : MvPolynomial ι R}
     {i j : ℕ} (hp : p.IsHomogeneous i) (hq : q.IsHomogeneous j) :
     IsMultiHomogeneous ![i, j] (tensorEquivFinTwoProd ι R (p ⊗ₜ q)) := by
@@ -123,9 +130,9 @@ theorem IsHomogeneous.isMultiHomogeneous_tensorEquivFinTwoProd_tmul {p q : MvPol
   rw [tensorEquivFinTwoProd_tmul, ← hd]
   exact (hp.isMultiHomogeneous_rename 0).mul (hq.isMultiHomogeneous_rename 1)
 
-/-- Taking the homogeneous components of degrees `m` and `n` of the two tensor factors
-corresponds to taking the component that is homogeneous of degree `m` in the variables `X (0, i)`
-and of degree `n` in the variables `X (1, i)`. -/
+/-- Taking the homogeneous components of degrees {lean}`m` and {lean}`n` of the two tensor factors
+corresponds to taking the component that is homogeneous of degree {lean}`m` in the variables
+$`X(0, i)` and of degree {lean}`n` in the variables $`X(1, i)`. -/
 theorem tensorEquivFinTwoProd_map_homogeneousComponent (m n : ℕ)
     (x : MvPolynomial ι R ⊗[R] MvPolynomial ι R) :
     tensorEquivFinTwoProd ι R
@@ -158,8 +165,8 @@ theorem tensorEquivFinTwoProd_map_homogeneousComponent (m n : ℕ)
 
 attribute [local instance] MvPolynomial.decomposition
 
-/-- The tensor product of the forms of degree `m` and of degree `n`, mapped into the polynomials
-in two blocks of variables. -/
+/-- The tensor product of the forms of degree {lean}`m` and of degree {lean}`n`, mapped into the
+polynomials in two blocks of variables. -/
 private noncomputable def homogeneousTensorMap (m n : ℕ) :
     homogeneousSubmodule ι R m ⊗[R] homogeneousSubmodule ι R n →ₗ[R]
       MvPolynomial (Fin 2 × ι) R :=
@@ -201,10 +208,11 @@ private theorem range_homogeneousTensorMap (m n : ℕ) :
 
 variable (ι R)
 
-/-- **Tensor products of forms are bihomogeneous polynomials.** The tensor product of the forms of
-degree `m` with the forms of degree `n` in the variables `X_ι` is isomorphic to the polynomials in
-the variables `X (h, i)` (`h : Fin 2`, `i : ι`) that are homogeneous of degree `m` in the variables
-`X (0, i)` and of degree `n` in the variables `X (1, i)`. -/
+/-- *Tensor products of forms are bihomogeneous polynomials.* The tensor product of the forms of
+degree {lean}`m` with the forms of degree {lean}`n` in the variables $`X_{\iota}` is isomorphic to
+the polynomials in the variables $`X(h, i)` ($`h` in {lean}`Fin 2`, $`i : \iota`) that are
+homogeneous of degree {lean}`m` in the variables $`X(0, i)` and of degree {lean}`n` in the variables
+$`X(1, i)`. -/
 noncomputable def homogeneousTensorEquiv (m n : ℕ) :
     homogeneousSubmodule ι R m ⊗[R] homogeneousSubmodule ι R n ≃ₗ[R]
       multiHomogeneousSubmodule R ι ![m, n] :=
@@ -213,7 +221,7 @@ noncomputable def homogeneousTensorEquiv (m n : ℕ) :
 
 variable {ι R}
 
-/-- `homogeneousTensorEquiv` is the restriction of `tensorEquivFinTwoProd`. -/
+/-- {name}`homogeneousTensorEquiv` is the restriction of {name}`tensorEquivFinTwoProd`. -/
 theorem coe_homogeneousTensorEquiv_apply (m n : ℕ)
     (x : homogeneousSubmodule ι R m ⊗[R] homogeneousSubmodule ι R n) :
     (homogeneousTensorEquiv ι R m n x : MvPolynomial (Fin 2 × ι) R) =

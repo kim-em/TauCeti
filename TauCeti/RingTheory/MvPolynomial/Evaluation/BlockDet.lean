@@ -8,12 +8,14 @@ module
 public import TauCeti.RingTheory.MvPolynomial.Evaluation.BoundedDegree
 public import TauCeti.LinearAlgebra.Determinant.Block
 
+set_option doc.verso true
+
 /-!
 # Degree of a projected determinant
 
-For each vector `v ∈ D` and linear functional `l` on `D`, suppose the function
-`g ↦ l (π (A g v))` has degree at most `d`. Then the projected determinant has
-degree at most `finrank 𝕜 D * d`. When `D` has no finite basis, Lean defines
+For each vector $`v \in D` and linear functional $`l` on $`D`, suppose the function
+$`g \mapsto l(\pi(A(g)(v)))` has degree at most $`d`. Then the projected determinant has degree at
+most $`\operatorname{finrank}(\mathbb{k}, D) \cdot d`. When $`D` has no finite basis, Lean defines
 the determinant to be one.
 -/
 
@@ -27,8 +29,8 @@ namespace LinearMap
 
 variable {E G I 𝕜 : Type*} [CommRing 𝕜] [AddCommGroup E] [Module 𝕜 E]
 
-/-- If all projected coefficients `g ↦ l (π (A g v))` on `D` have degree at most `d`,
-the block determinant has degree at most `finrank 𝕜 D * d`. -/
+/-- If all projected coefficients $`g \mapsto l(\pi(A(g)(v)))` on {lean}`D` have degree at most
+{lean}`d`, the block determinant has degree at most {lean}`finrank 𝕜 D * d`. -/
 theorem blockDet_mem_polynomialsDegLEVia {D : Submodule 𝕜 E} (π : E →ₗ[𝕜] D)
     {c : G → I → 𝕜} {d : ℕ} {A : G → Module.End 𝕜 E}
     (h : ∀ v ∈ D, ∀ l : D →ₗ[𝕜] 𝕜, (fun g ↦ l (π (A g v))) ∈ polynomialsDegLEVia c d) :

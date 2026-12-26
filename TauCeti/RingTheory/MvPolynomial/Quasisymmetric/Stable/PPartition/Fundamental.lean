@@ -8,43 +8,49 @@ module
 public import TauCeti.RingTheory.MvPolynomial.Quasisymmetric.PPartition.Fundamental
 public import TauCeti.RingTheory.MvPolynomial.Quasisymmetric.Stable.Fundamental
 public import TauCeti.RingTheory.MvPolynomial.Quasisymmetric.Stable.PPartition
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # The fundamental theorem of P-partitions in the quasisymmetric functions
 
-The P-partition enumerator of the chain `Fin n` labelled by a word `u`, as a quasisymmetric function
-of degree `n`, is the fundamental quasisymmetric function `F_α` of the descent composition `α` of
-`u`, the composition of `n` whose interior partial sums are the `i + 1` for the descents `i` of `u`
-(`TauCeti.stablePPartitionEnumerator_fin`). With the expansion of `K_(P,γ)` over the linear
-extensions of `P` this is the fundamental theorem of P-partitions in `QSymⁿ`: for a poset `P` with
-`n` elements and an injective labelling `γ` in a linear order,
+The P-partition enumerator of the chain {forward_lean}`Fin n` labelled by a word $`u`, as a
+quasisymmetric function of degree $`n`, is the fundamental quasisymmetric function $`F_{\alpha}` of
+the descent composition $`\alpha` of $`u`, the composition of $`n` whose interior partial sums are
+the $`i + 1` for the descents $`i` of $`u` ({forward}`TauCeti.stablePPartitionEnumerator_fin`). With
+the expansion of $`K_{P,\gamma}` over the linear extensions of $`P` this is the fundamental theorem
+of P-partitions in $`\operatorname{QSym}^n`: for a poset $`P` with $`n` elements and an injective
+labelling $`\gamma` in a linear order,
 
-`K_(P,γ) = ∑_w F_(comp(γ ∘ w))`,
+$`K_{P,\gamma} = \sum_w F_{\operatorname{comp}(\gamma \circ w)}`,
 
-the sum over the linear extensions `w : Fin n ≃ P` of `P`, where `comp(γ ∘ w)` is the descent
-composition of the word `γ ∘ w`. Reading off coordinates in the fundamental basis, the coordinate of
-`K_(P,γ)` at `F_α` is the number of linear extensions `w` whose word `γ ∘ w` has descent
-composition `α`.
+the sum over the linear extensions {forward_lean}`(w : Fin n ≃ P)` of $`P`, where
+$`\operatorname{comp}(\gamma \circ w)` is the descent composition of the word $`\gamma \circ w`.
+Reading off coordinates in the fundamental basis, the coordinate of $`K_{P,\gamma}` at $`F_{\alpha}`
+is the number of linear extensions $`w` whose word $`\gamma \circ w` has descent composition
+$`\alpha`.
 
-These are the statements `TauCeti.pPartitionEnumerator_fin` and
-`TauCeti.pPartitionEnumerator_eq_sum_fundamentalQuasisymmetric` in each finite alphabet, assembled
-over all alphabets at once.
+These are the statements {name}`TauCeti.pPartitionEnumerator_fin` and
+{name}`TauCeti.pPartitionEnumerator_eq_sum_fundamentalQuasisymmetric` in each finite alphabet,
+assembled over all alphabets at once.
 
 ## Main results
 
-* `TauCeti.stablePPartitionEnumerator_fin`: the P-partition enumerator of a labelled chain is a
-  fundamental quasisymmetric function.
-* `TauCeti.stablePPartitionEnumerator_eq_sum_stableFundamentalQuasisymmetric`: the expansion of
-  `K_(P,γ)` in the fundamental quasisymmetric functions.
-* `TauCeti.stableFundamentalQuasisymmetricBasis_repr_stablePPartitionEnumerator`: the coordinates of
-  `K_(P,γ)` in the fundamental basis count linear extensions by descent composition.
+* {forward}`TauCeti.stablePPartitionEnumerator_fin`: the P-partition enumerator of a labelled chain
+  is a fundamental quasisymmetric function.
+* {forward}`TauCeti.stablePPartitionEnumerator_eq_sum_stableFundamentalQuasisymmetric`: the
+  expansion of $`K_{P,\gamma}` in the fundamental quasisymmetric functions.
+* {forward}`TauCeti.stableFundamentalQuasisymmetricBasis_repr_stablePPartitionEnumerator`: the
+  coordinates of $`K_{P,\gamma}` in the fundamental basis count linear extensions by descent
+  composition.
 
 ## References
 
-* R. P. Stanley, *Enumerative Combinatorics*, Volume 2, §7.19.
-* I. M. Gessel, *Multipartite P-partitions and inner products of skew Schur functions*,
+* R. P. Stanley, _Enumerative Combinatorics_, Volume 2, §7.19.
+* I. M. Gessel, _Multipartite P-partitions and inner products of skew Schur functions_,
   Contemporary Mathematics 34 (1984), Theorem 1.
-* D. Grinberg and V. Reiner, *Hopf algebras in combinatorics*, Theorem 5.2.11.
+* D. Grinberg and V. Reiner, _Hopf algebras in combinatorics_, Theorem 5.2.11.
 -/
 
 public section
@@ -59,19 +65,20 @@ section CommSemiring
 
 variable {R : Type*} [CommSemiring R]
 
-/-- **The P-partition enumerator of a labelled chain is a fundamental quasisymmetric function**:
-for the chain `Fin n` labelled by a word `u`, `K_(Fin n, u)` is the `F_α` of the descent composition
-`α` of `u`. -/
+/-- *The P-partition enumerator of a labelled chain is a fundamental quasisymmetric function*: for
+the chain {lean}`Fin n` labelled by a word {lean}`u`, $`K_{\operatorname{Fin}(n), u}` is the
+$`F_{\alpha}` of the descent composition $`\alpha` of {lean}`u`. -/
 @[simp]
 theorem stablePPartitionEnumerator_fin (u : Fin n → L) (hn : Fintype.card (Fin n) = n) :
     stablePPartitionEnumerator R u hn =
       stableFundamentalQuasisymmetric R (Composition.ofDescentSet n (descentSet u)) :=
   stableQuasisymmetricSubmodule_ext fun d => by simp
 
-/-- **The fundamental theorem of P-partitions**: for a poset `P` with `n` elements and an injective
-labelling `γ`, the P-partition enumerator `K_(P,γ)` is the sum, over the linear extensions
-`w : Fin n ≃ P` of `P` (the bijections with `w.symm` strictly monotone), of the fundamental
-quasisymmetric functions `F_α` of the descent compositions `α` of the words `γ ∘ w`. -/
+/-- *The fundamental theorem of P-partitions*: for a poset {lean}`P` with {lean}`n` elements and an
+injective labelling {lean}`γ`, the P-partition enumerator $`K_{P,\gamma}` is the sum, over the
+linear extensions {forward_lean}`(w : Fin n ≃ P)` of {lean}`P` (the bijections with
+{name}`Equiv.symm` of $`w` strictly monotone), of the fundamental quasisymmetric functions
+$`F_{\alpha}` of the descent compositions $`\alpha` of the words $`\gamma \circ w`. -/
 theorem stablePPartitionEnumerator_eq_sum_stableFundamentalQuasisymmetric {γ : P → L}
     (hγ : Injective γ) (hn : Fintype.card P = n) [Fintype {w : Fin n ≃ P // StrictMono w.symm}] :
     stablePPartitionEnumerator R γ hn =
@@ -86,10 +93,11 @@ section CommRing
 
 variable {R : Type*} [CommRing R]
 
-/-- **The fundamental coordinates of the P-partition enumerator**: for an injective labelling `γ`
-of a poset `P` with `n` elements, the coordinate of `K_(P,γ)` at `F_α` is the number of linear
-extensions `w : Fin n ≃ P` of `P` such that the word `γ ∘ w` has descent composition `α`, a natural
-number cast into `R`. -/
+/-- *The fundamental coordinates of the P-partition enumerator*: for an injective labelling
+{lean}`γ` of a poset {lean}`P` with {lean}`n` elements, the coordinate of $`K_{P,\gamma}` at
+$`F_{\alpha}` is the number of linear extensions {forward_lean}`(w : Fin n ≃ P)` of {lean}`P` such
+that the word $`\gamma \circ w` has descent composition {lean}`α`, a natural number cast into
+{lean}`R`. -/
 theorem stableFundamentalQuasisymmetricBasis_repr_stablePPartitionEnumerator {γ : P → L}
     (hγ : Injective γ) (hn : Fintype.card P = n) [Fintype {w : Fin n ≃ P // StrictMono w.symm}]
     (α : Composition n) :

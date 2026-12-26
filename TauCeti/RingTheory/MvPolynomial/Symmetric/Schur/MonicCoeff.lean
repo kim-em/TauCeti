@@ -13,58 +13,70 @@ public import Mathlib.RingTheory.Polynomial.UniversalFactorizationRing
 
 import TauCeti.LinearAlgebra.Determinant.Basic
 import TauCeti.LinearAlgebra.Lagrange
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Alternant quotients in the coefficients of a monic polynomial
 
-For a commutative ring `R₀` and an exponent tuple `l : Fin a → ℕ`, the **division-free alternant
-quotient in the coefficients of a monic polynomial**
-`TauCeti.monicAlternantQuotient R₀ l : MvPolynomial (Fin a) R₀` is defined without division as the
-determinant of the `a × a` matrix whose `(k, j)` entry is the `k`-th coefficient of
-`X ^ l j %ₘ Polynomial.freeMonic R₀ a`.
+For a commutative ring $`R_0` and an exponent tuple {forward_lean (ns := TauCeti)}`(l : Fin a → ℕ)`,
+the *division-free alternant quotient in the coefficients of a monic polynomial*
+$`\operatorname{monicAlternantQuotient}(R_0, l) \in \operatorname{MvPolynomial}(\operatorname{Fin}(a), R_0)`
+is defined without division as the determinant of the $`a \times a` matrix whose $`(k, j)` entry is
+the $`k`-th coefficient of $`X^{l(j)} \bmod_m \operatorname{freeMonic}(R_0, a)`.
 
-For any commutative `R₀`-algebra `R` and any `R₀`-algebra homomorphism
-`φ : MvPolynomial (Fin a) R₀ →ₐ[R₀] R` specializing `Polynomial.freeMonic R₀ a` to
-`∏ i, (X - C (r i))` (such as `(MvPolynomial.mapEquivMonic R₀ R a).symm` applied to that monic
-polynomial), evaluating `monicAlternantQuotient R₀ l` via `φ` satisfies the division-free
-bialternant formula (`TauCeti.map_monicAlternantQuotient_mul_det_vandermonde`):
+For any commutative $`R_0`-algebra $`R` and any $`R_0`-algebra homomorphism $`\varphi` from
+$`\operatorname{MvPolynomial}(\operatorname{Fin}(a), R_0)` to $`R` specializing
+$`\operatorname{freeMonic}(R_0, a)` to $`\prod_i (X - C(r(i)))` (such as
+$`\operatorname{mapEquivMonic}(R_0, R, a)^{-1}` applied to that monic polynomial), evaluating
+$`\operatorname{monicAlternantQuotient}(R_0, l)` via $`\varphi` satisfies the division-free
+bialternant formula ({forward}`TauCeti.map_monicAlternantQuotient_mul_det_vandermonde`):
 
-`φ (monicAlternantQuotient R₀ l) * (vandermonde r).det = det (r i ^ l j)`.
+$`\varphi(\operatorname{monicAlternantQuotient}(R_0, l)) \cdot \det(\operatorname{vandermonde}(r)) = \det(r(i)^{l(j)})`.
 
-When `l = λ + δ` is strictly decreasing (with `δ` the staircase `(a - 1, …, 0)`),
-`φ (monicAlternantQuotient R₀ l)` is the Schur polynomial `s_λ(r)` up to the sign determined by
-Mathlib's `Matrix.vandermonde` ordering; for an arbitrary exponent tuple `l`, it equals a Schur
-polynomial up to sign or vanishes (when `l` has a repeated entry).
+When $`l = \lambda + \delta` is strictly decreasing (with $`\delta` the staircase
+$`(a - 1, \ldots, 0)`), $`\varphi(\operatorname{monicAlternantQuotient}(R_0, l))` is the Schur
+polynomial $`s_\lambda(r)` up to the sign determined by Mathlib's {name}`Matrix.vandermonde`
+ordering; for an arbitrary exponent tuple $`l`, it equals a Schur polynomial up to sign or vanishes
+(when $`l` has a repeated entry).
 
-Over a field `K`, multiplying by Lagrange interpolation basis polynomials and summing over `i`
-yields the scaling identity (`TauCeti.sum_aeval_lagrangeBasis_mul_map_monicAlternantQuotient`):
-if `ψ i` specializes `Polynomial.freeMonic R₀ a` to the monic polynomial with `r i` scaled by `X`,
+Over a field $`K`, multiplying by Lagrange interpolation basis polynomials and summing over $`i`
+yields the scaling identity
+({forward}`TauCeti.sum_aeval_lagrangeBasis_mul_map_monicAlternantQuotient`): if $`\psi i`
+specializes $`\operatorname{freeMonic}(R_0, a)` to the monic polynomial with $`r(i)` scaled by $`X`,
 then
 
-`∑ i, aeval (X * C (r i)) (Lagrange.basis univ r i) * ψ i (monicAlternantQuotient R₀ l) =
-  C (φ (monicAlternantQuotient R₀ l)) * ∑ j, X ^ l j`.
+$`\sum_i \operatorname{aeval}(X \cdot C(r(i)), \operatorname{Lagrange.basis}(\operatorname{univ}, r, i)) \cdot \psi_i(\operatorname{monicAlternantQuotient}(R_0, l)) = C(\varphi(\operatorname{monicAlternantQuotient}(R_0, l))) \cdot \sum_j X^{l(j)}`.
 
 ## Main definitions and results
 
-* `TauCeti.monicAlternantQuotient`, `TauCeti.monicAlternantQuotient_def`: division-free alternant
-  quotient in the `a` coefficients of `Polynomial.freeMonic R₀ a`, for an arbitrary exponent tuple
-  `l : Fin a → ℕ`.
-* `TauCeti.map_monicAlternantQuotient_mul_det_vandermonde`: division-free bialternant formula over
-  any commutative `R₀`-algebra `R`.
-* `TauCeti.sum_aeval_lagrangeBasis_mul_map_monicAlternantQuotient`: Lagrange scaling identity in
-  `K[X]` for distinct roots `r : Fin a ↪ K` over a field `K`.
+* {forward}`TauCeti.monicAlternantQuotient`, {forward}`TauCeti.monicAlternantQuotient_def`:
+  division-free alternant quotient in the $`a` coefficients of $`\operatorname{freeMonic}(R_0, a)`,
+  for an arbitrary exponent tuple {forward_lean (ns := TauCeti)}`(l : Fin a → ℕ)`.
+* {forward}`TauCeti.map_monicAlternantQuotient_mul_det_vandermonde`: division-free bialternant
+  formula over any commutative $`R_0`-algebra $`R`.
+* {forward}`TauCeti.sum_aeval_lagrangeBasis_mul_map_monicAlternantQuotient`: Lagrange scaling
+  identity in $`K[X]` for distinct roots {forward_lean (ns := TauCeti)}`(r : Fin a ↪ K)` over a
+  field $`K`.
 
 ## Provenance
 
-Adapted from `New.Variety.genericSchur`, `New.Variety.rootCoeffEval_genericSchur_mul_det`,
-`New.Variety.sum_aeval_lagrange_basis_mul_C_pow`, and `New.Variety.sum_lagrange_smul_rootCoeffEval`
-in `src/Lib/General/Combinatorics.lean` of grh-lean (https://github.com/lsernau/grh-lean, commit
-`72fead1`, Apache 2.0, Copyright 2026 Anthropic, PBC).
+Adapted from the source's definition New.Variety.genericSchur, the source's lemma evaluating the
+generic Schur quotient at root coefficients times the determinant, the source's lemma on sums of
+evaluated Lagrange basis polynomials times powers of constants, and the source's lemma on
+Lagrange-weighted sums of root-coefficient evaluations in
+[src/Lib/General/Combinatorics.lean][Combinatorics] of grh-lean
+(https://github.com/lsernau/grh-lean, commit [72fead1][grhlean-72fead1], Apache 2.0, Copyright 2026
+Anthropic, PBC).
 
 ## References
 
-* I. G. Macdonald, *Symmetric Functions and Hall Polynomials*, 2nd ed., Oxford University Press,
+* I. G. Macdonald, _Symmetric Functions and Hall Polynomials_, 2nd ed., Oxford University Press,
   1995, Chapter I, §3.
+
+[Combinatorics]: https://github.com/lsernau/grh-lean/blob/72fead102f663d5c7a407964a13dc0cf9d977207/grh/src/Lib/General/Combinatorics.lean
+[grhlean-72fead1]: https://github.com/lsernau/grh-lean/tree/72fead102f663d5c7a407964a13dc0cf9d977207
 -/
 
 public section
@@ -77,22 +89,25 @@ namespace TauCeti
 
 /-! ### Generic alternant quotients in monic coefficients and the bialternant formula -/
 
-/-- For a commutative ring `R₀` and exponents `l : Fin a → ℕ`, the determinant of the matrix of
-coefficients of the remainders `X ^ l j %ₘ Polynomial.freeMonic R₀ a` in degrees `< a`. -/
+/-- For a commutative ring {lean}`R₀` and exponents {lean}`l : Fin a → ℕ`, the determinant of the
+matrix of coefficients of the remainders $`X^{l(j)} \bmod_m \operatorname{freeMonic}(R_0, a)` in
+degrees $`< a`.
+-/
 def monicAlternantQuotient (R₀ : Type*) [CommRing R₀] {a : ℕ} (l : Fin a → ℕ) :
     MvPolynomial (Fin a) R₀ :=
   (Matrix.of fun k j : Fin a ↦ (X ^ l j %ₘ freeMonic R₀ a).coeff k.val).det
 
-/-- Definitional expansion of `monicAlternantQuotient R₀ l` as a determinant of remainder
+/-- Definitional expansion of {lean}`monicAlternantQuotient R₀ l` as a determinant of remainder
 coefficients. -/
 theorem monicAlternantQuotient_def (R₀ : Type*) [CommRing R₀] {a : ℕ} (l : Fin a → ℕ) :
     monicAlternantQuotient R₀ l =
       (Matrix.of fun k j : Fin a ↦ (X ^ l j %ₘ freeMonic R₀ a).coeff k.val).det := (rfl)
 
-/-- **Division-free bialternant formula in monic coefficients.** Over any commutative `R₀`-algebra
-`R`, if `φ : MvPolynomial (Fin a) R₀ →ₐ[R₀] R` maps `Polynomial.freeMonic R₀ a` to
-`∏ i, (X - C (r i))`, then `φ (monicAlternantQuotient R₀ l) * (vandermonde r).det` equals the
-generalized Vandermonde determinant `det (r i ^ l j)`. -/
+/-- *Division-free bialternant formula in monic coefficients.* Over any commutative
+{lean}`R₀`-algebra {lean}`R`, if {lean}`φ : MvPolynomial (Fin a) R₀ →ₐ[R₀] R` maps
+{lean}`Polynomial.freeMonic R₀ a` to {lean}`∏ i, (X - C (r i))`, then
+{lean}`φ (monicAlternantQuotient R₀ l) * (vandermonde r).det` equals the generalized Vandermonde
+determinant $`\det(r(i)^{l(j)})`. -/
 theorem map_monicAlternantQuotient_mul_det_vandermonde {a : ℕ} {R₀ R : Type*}
     [CommRing R₀] [CommRing R] [Algebra R₀ R] (l : Fin a → ℕ) (r : Fin a → R)
     (φ : MvPolynomial (Fin a) R₀ →ₐ[R₀] R)
@@ -120,12 +135,13 @@ theorem map_monicAlternantQuotient_mul_det_vandermonde {a : ℕ} {R₀ R : Type*
 
 /-! ### Lagrange scaling identity -/
 
-/-- **Lagrange scaling identity for alternant quotients.** For distinct elements `r : Fin a ↪ K`
-of a field `K` (an `R₀`-algebra) and exponents `l : Fin a → ℕ`, if `φ` specializes
-`Polynomial.freeMonic R₀ a` to `∏ i, (X - C (r i))` and each `ψ i` specializes it to the monic
-polynomial with `r i` scaled by `X` in `K[X]`, then summing `ψ i (monicAlternantQuotient R₀ l)`
-against the Lagrange basis polynomials evaluated at `X * C (r i)` multiplies
-`C (φ (monicAlternantQuotient R₀ l))` by `∑ j, X ^ l j`. -/
+/-- *Lagrange scaling identity for alternant quotients.* For distinct elements {lean}`r : Fin a ↪ K`
+of a field {lean}`K` (an {lean}`R₀`-algebra) and exponents {lean}`l : Fin a → ℕ`, if {lean}`φ`
+specializes {lean}`Polynomial.freeMonic R₀ a` to {lean}`∏ i, (X - C (r i))` and each $`\psi i`
+specializes it to the monic polynomial with $`r(i)` scaled by {name}`X` in $`K[X]`, then summing
+$`\psi(i, \operatorname{monicAlternantQuotient}(R_0, l))` against the Lagrange basis polynomials
+evaluated at $`X \cdot C(r(i))` multiplies {lean}`C (φ (monicAlternantQuotient R₀ l))` by
+$`\sum_j X^{l(j)}`. -/
 theorem sum_aeval_lagrangeBasis_mul_map_monicAlternantQuotient {a : ℕ} {R₀ K : Type*}
     [CommRing R₀] [Field K] [Algebra R₀ K] (l : Fin a → ℕ) (r : Fin a ↪ K)
     (φ : MvPolynomial (Fin a) R₀ →ₐ[R₀] K)

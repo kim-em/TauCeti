@@ -9,22 +9,25 @@ public import Mathlib.Algebra.MvPolynomial.Supported
 public import Mathlib.Algebra.Module.FinitePresentation
 public import TauCeti.LinearAlgebra.Matrix.BaseChange
 
+set_option doc.verso true
+
 /-!
 # Finite-variable descent of module presentations
 
-A finitely presented module over `R[σ]`, even for infinite `σ`, is obtained by extension of
-scalars from a finitely presented module over a polynomial subalgebra in finitely many of the
-same variables. Indeed, the entries of a finite presentation matrix involve only finitely
-many variables. The comparison is a linear equivalence over the full polynomial ring,
-not just an identification after restricting scalars.
+A finitely presented module over $`R[\sigma]`, even for infinite $`\sigma`, is obtained by extension
+of scalars from a finitely presented module over a polynomial subalgebra in finitely many of the
+same variables. Indeed, the entries of a finite presentation matrix involve only finitely many
+variables. The comparison is a linear equivalence over the full polynomial ring, not just an
+identification after restricting scalars.
 
-We use `MvPolynomial.supported R s` for the finite stage, so the coefficient map is its
-actual inclusion in `R[σ]`. Mathlib's `supportedEquivMvPolynomial` identifies this stage with
-`R[s]`. In particular, when `R` is Noetherian these stages are Noetherian, although `R[σ]`
-need not be. No Noetherian hypothesis is needed for the descent itself.
+We use {name}`MvPolynomial.supported` $`R` $`s` for the finite stage, so the coefficient map is its
+actual inclusion in $`R[\sigma]`. Mathlib's
+{name (full := MvPolynomial.supportedEquivMvPolynomial)}`supportedEquivMvPolynomial` identifies this
+stage with $`R[s]`. In particular, when $`R` is Noetherian these stages are Noetherian, although
+$`R[\sigma]` need not be. No Noetherian hypothesis is needed for the descent itself.
 
-The construction uses Mathlib's `Module.FinitePresentation.exists_fin'` by Joël Riou for
-the finite presentation and `MvPolynomial.mem_supported` for variable support. The matrix
+The construction uses Mathlib's {name}`Module.FinitePresentation.exists_fin'` by Joël Riou for
+the finite presentation and {name}`MvPolynomial.mem_supported` for variable support. The matrix
 cokernel comparison then supplies the scalar-extension equivalence.
 -/
 

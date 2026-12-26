@@ -11,51 +11,61 @@ import TauCeti.Algebra.DirectSum.Component
 import TauCeti.Algebra.DirectSum.Internal
 import TauCeti.Algebra.Homology.Ext.Retract
 import TauCeti.RingTheory.GradedAlgebra.Homogeneous.Quotient
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Character decomposition of the root stages of a polystable block
 
-Let `B = R[X_i : i ∈ σ] / (∏ i, X_i - ϖ)` be a polystable block and `B_n` its `n`-th root stage,
-a module over the block with parameter `ϖ ^ n` through `X_i ↦ X_i ^ n`. When `R` contains the
-`n`-th roots of unity, the group `{ζ ∈ μₙ^σ | ∏ ζᵢ = 1}` acts on `B_n` over the base by
-`X_i ↦ ζᵢ X_i`; its character group is
-`TauCeti.PolystableBlock.Character σ n = (ℤ/n)^σ / ℤ/n·(1, …, 1)`. A monomial `X ^ d` has the
-character of its exponent vector reduced modulo `n`
-(`TauCeti.PolystableBlock.weight_characterWeight`). The defining relation `∏ X_i - ϖ` has the
-trivial character, so `B_n` is the internal direct sum of the **character summands**
-`TauCeti.PolystableBlock.characterSummand n ϖ χ`, spanned by the monomials of character `χ`
-(`TauCeti.PolystableBlock.isInternal_characterSummand`). This needs no assumption on `R`, `ϖ`
-or `n`, and no roots of unity in `R`: the decomposition is by exponents, not by eigenvalues.
+Let $`B = R[X_i : i \in \sigma] / (\prod_i X_i - \varpi)` be a polystable block and $`B_n` its
+$`n`-th root stage, a module over the block with parameter $`\varpi^n` through $`X_i \mapsto X_i^n`.
+When $`R` contains the $`n`-th roots of unity, the group
+$`\{\zeta \in \mu_n^{\sigma} \mid \prod_i \zeta_i = 1\}` acts on $`B_n` over the base by
+$`X_i \mapsto \zeta_i X_i`; its character group is
+{forward}`TauCeti.PolystableBlock.Character` of $`\sigma` and $`n`, that is
+$`(\mathbb{Z}/n)^{\sigma} / (\mathbb{Z}/n)\cdot(1, \ldots, 1)`. A monomial $`X^d` has the
+character of its exponent vector reduced modulo $`n`
+({forward}`TauCeti.PolystableBlock.weight_characterWeight`). The defining relation
+$`\prod_i X_i - \varpi` has the trivial character, so $`B_n` is the internal direct sum of the
+*character summands* {forward}`TauCeti.PolystableBlock.characterSummand` of $`n`, $`\varpi` and
+$`\chi`, spanned by the monomials of character $`\chi`
+({forward}`TauCeti.PolystableBlock.isInternal_characterSummand`). This needs no
+assumption on $`R`, $`\varpi` or $`n`, and no roots of unity in $`R`: the decomposition is by
+exponents, not by eigenvalues.
 
 The summands are submodules over the base, multiply according to their characters
-(`TauCeti.PolystableBlock.mul_mem_characterSummand`), and the summand of the trivial character
-is the image of the base under the root map
-(`TauCeti.PolystableBlock.mem_characterSummand_zero_iff`). For `n > 0` the projection trace kills
-every nontrivial summand
-(`TauCeti.PolystableBlock.projectionTrace_eq_zero_of_mem_characterSummand`). If moreover the
-coordinate type is nonempty, the projection trace is the projection onto the trivial summand
+({forward}`TauCeti.PolystableBlock.mul_mem_characterSummand`), and the summand of the trivial
+character is the image of the base under the root map
+({forward}`TauCeti.PolystableBlock.mem_characterSummand_zero_iff`). For $`n > 0` the projection
+trace kills every nontrivial summand
+({forward}`TauCeti.PolystableBlock.projectionTrace_eq_zero_of_mem_characterSummand`). If moreover
+the coordinate type is nonempty, the projection trace is the projection onto the trivial summand
 followed by the inverse of the root map
-(`TauCeti.PolystableBlock.toRootStage_rootMap_projectionTrace`), and it retracts the root map on
-that summand.
+({forward}`TauCeti.PolystableBlock.toRootStage_rootMap_projectionTrace`), and it retracts the root
+map on that summand.
 
 Consequently the self-duality of the root stage splits character by character. Summands of
 characters that are not opposite are orthogonal for the projection pairing
-(`TauCeti.PolystableBlock.projectionPairing_eq_zero_of_mem_characterSummand`), and for a nonempty
-coordinate type the restricted pairing `TauCeti.PolystableBlock.characterPairing n ϖ χ` of the
-summands of `χ` and `-χ` is perfect (its `LinearMap.IsPerfPair` instance). For `n > 0` and a
-nonempty coordinate type, each summand is a direct summand of the root stage, so it has no higher
-extensions by projective modules
-(`TauCeti.PolystableBlock.subsingleton_ext_characterSummand`). Together these say that the
-projection pairing identifies the summand of `χ` with the derived dual of the summand of `-χ`.
+({forward}`TauCeti.PolystableBlock.projectionPairing_eq_zero_of_mem_characterSummand`), and for a
+nonempty coordinate type the restricted pairing
+{forward}`TauCeti.PolystableBlock.characterPairing` of $`n`, $`\varpi` and $`\chi` on the
+summands of $`\chi` and $`-\chi` is perfect (its {name}`LinearMap.IsPerfPair` instance). For
+$`n > 0` and a nonempty coordinate type, each summand is a direct summand of the root stage, so it
+has no higher extensions by projective modules
+({forward}`TauCeti.PolystableBlock.subsingleton_ext_characterSummand`). Together these say that the
+projection pairing identifies the summand of $`\chi` with the derived dual of the summand of
+$`-\chi`.
 
-The summands need not be free over the base. For the node `σ = {0, 1}`, `ϖ = 0` and `n = 2`, the
-base is `A = R[U, V] / (U V)` acting through `U ↦ X₀ ^ 2` and `V ↦ X₁ ^ 2`. The summand of the
-nontrivial character is generated by the classes of `X₀` and `X₁`, which `V` and `U` respectively
-annihilate, and it is isomorphic to `A / (V) ⊕ A / (U)`.
+The summands need not be free over the base. For the node $`\sigma = \{0, 1\}`, $`\varpi = 0` and
+$`n = 2`, the base is $`A = R[U, V] / (U V)` acting through $`U \mapsto X_0^2` and
+$`V \mapsto X_1^2`. The summand of the nontrivial character is generated by the classes of $`X_0`
+and $`X_1`, which $`V` and $`U` respectively annihilate, and it is isomorphic to
+$`A / (V) \oplus A / (U)`.
 
 ## References
 
-* B. Zavyalov, *Mod-p Poincaré Duality in p-adic Analytic Geometry*,
+* B. Zavyalov, _Mod-p Poincaré Duality in p-adic Analytic Geometry_,
   [arXiv:2111.01830v3](https://arxiv.org/abs/2111.01830v3): Lemma 4.2.15 and Definition 4.2.17
   (the character summands of the root stages of a polystable chart), Definition 4.3.3 (the
   projection trace as the projection onto the trivial character) and Corollary 4.3.7 (the
@@ -74,20 +84,22 @@ section Character
 
 variable (σ : Type*) (n : ℕ)
 
-/-- The **character group** `(ℤ/n)^σ / ℤ/n·(1, …, 1)` of the `n`-th root stage of a polystable
-block in the coordinates `σ`. It is the character group of `{ζ ∈ μₙ^σ | ∏ ζᵢ = 1}`, equivalently
-`n⁻¹L / L` for the character lattice `L = ℤ^σ / ℤ·(1, …, 1)` of the torus of block product one. -/
+/-- The *character group* $`(\mathbb{Z}/n)^{\sigma} / \mathbb{Z}/n\cdot(1, \ldots, 1)` of the
+{lean}`n`-th root stage of a polystable block in the coordinates {lean}`σ`. It is the character
+group of $`\{\zeta \in \mu_n^{\sigma} \mid \prod_i \zeta_i = 1\}`, equivalently $`n^{-1}L / L` for
+the character lattice $`L = \mathbb{Z}^{\sigma} / \mathbb{Z}\cdot(1, \ldots, 1)` of the torus of
+block product one. -/
 abbrev Character : Type _ :=
   (σ → ZMod n) ⧸ AddSubgroup.zmultiples (1 : σ → ZMod n)
 
-/-- The character of the coordinate `X_i`: the class of the `i`-th standard basis vector. -/
+/-- The character of the coordinate $`X_i`: the class of the {lean}`i`-th standard basis vector. -/
 noncomputable def characterWeight (i : σ) : Character σ n :=
   QuotientAddGroup.mk fun j ↦ ((Finsupp.single i 1 : σ →₀ ℕ) j : ZMod n)
 
 variable {σ n}
 
-/-- The character of the monomial `X ^ d` is the class of its exponent vector reduced
-modulo `n`. -/
+/-- The character of the monomial $`X^d` is the class of its exponent vector reduced
+modulo {lean}`n`. -/
 @[simp]
 theorem weight_characterWeight (d : σ →₀ ℕ) :
     Finsupp.weight (characterWeight σ n) d = QuotientAddGroup.mk fun i ↦ (d i : ZMod n) := by
@@ -108,7 +120,7 @@ theorem weight_characterWeight (d : σ →₀ ℕ) :
     by_cases h : j = i <;> simp [Finsupp.single_apply, h]
 
 /-- A monomial has the trivial character exactly when its exponents are all congruent
-modulo `n`. -/
+modulo {lean}`n`. -/
 theorem weight_characterWeight_eq_zero_iff (d : σ →₀ ℕ) :
     Finsupp.weight (characterWeight σ n) d = 0 ↔ ∃ c : ZMod n, ∀ i, (d i : ZMod n) = c := by
   rw [weight_characterWeight, QuotientAddGroup.eq_zero_iff, AddSubgroup.mem_zmultiples_iff]
@@ -119,8 +131,8 @@ theorem weight_characterWeight_eq_zero_iff (d : σ →₀ ℕ) :
     obtain ⟨k, rfl⟩ := ZMod.intCast_surjective c
     exact ⟨k, funext fun i ↦ by simp [hc]⟩
 
-/-- An exponent vector of trivial character is `n` times a vector plus a constant vector below
-`n` (any constant vector when `n = 0`). -/
+/-- An exponent vector of trivial character is {lean}`n` times a vector plus a constant vector below
+{lean}`n` (any constant vector when $`n = 0`). -/
 private theorem eq_nsmul_add_const_of_weight_eq_zero [Finite σ] {d : σ →₀ ℕ}
     (hd : Finsupp.weight (characterWeight σ n) d = 0) :
     ∃ e : σ →₀ ℕ, ∃ k : ℕ, d = n • e + Finsupp.equivFunOnFinite.symm fun _ ↦ k := by
@@ -129,7 +141,7 @@ private theorem eq_nsmul_add_const_of_weight_eq_zero [Finite σ] {d : σ →₀ 
   have hmod : d i % n = c.val := by rw [← ZMod.val_natCast, hc]
   simp [← hmod, Nat.div_add_mod]
 
-/-- An exponent vector whose residues modulo `n` form a constant vector has trivial
+/-- An exponent vector whose residues modulo {lean}`n` form a constant vector has trivial
 character. -/
 private theorem weight_eq_zero_of_mapRange_mod_eq [Finite σ] {d : σ →₀ ℕ} {k : ℕ}
     (h : d.mapRange (· % n) (Nat.zero_mod n) = Finsupp.equivFunOnFinite.symm fun _ ↦ k) :
@@ -158,7 +170,7 @@ private theorem isWeightedHomogeneous_prod_X_sub_C :
   exact hprod.sub (isWeightedHomogeneous_C w ϖ)
 
 omit [Fintype σ] in
-/-- Substituting `X_i ^ n` for `X_i` gives a polynomial of trivial character. -/
+/-- Substituting $`X_i^n` for $`X_i` gives a polynomial of trivial character. -/
 private theorem isWeightedHomogeneous_expand (f : P) :
     IsWeightedHomogeneous w (expand n f) 0 := by
   induction f using MvPolynomial.induction_on' with
@@ -168,9 +180,9 @@ private theorem isWeightedHomogeneous_expand (f : P) :
     exact ⟨0, fun _ ↦ by simp⟩
   | add f g hf hg => simpa using hf.add hg
 
-/-- The **character summand** of `χ` in the `n`-th root stage of the block with parameter `ϖ`:
-the classes of the polynomials all of whose monomials have character `χ`. It is a submodule
-over the base, since the root map takes values in polynomials of trivial character. -/
+/-- The *character summand* of {lean}`χ` in the {lean}`n`-th root stage of the block with parameter
+{lean}`ϖ`: the classes of the polynomials all of whose monomials have character {lean}`χ`. It is a
+submodule over the base, since the root map takes values in polynomials of trivial character. -/
 def characterSummand (χ : Character σ n) :
     Submodule (PolystableBlock R σ (ϖ ^ n)) (RootStage σ n ϖ) where
   carrier := {x | ∃ f : P, IsWeightedHomogeneous w f χ ∧ toRootStage n ϖ ((π ϖ) f) = x}
@@ -199,7 +211,7 @@ theorem toRootStage_mk_monomial_mem_characterSummand (d : σ →₀ ℕ) (c : R)
       characterSummand n ϖ (Finsupp.weight (characterWeight σ n) d) :=
   ⟨monomial d c, isWeightedHomogeneous_monomial _ _ _ rfl, rfl⟩
 
-/-- **The character summands multiply according to their characters.** -/
+/-- *The character summands multiply according to their characters.* -/
 theorem mul_mem_characterSummand {χ ψ : Character σ n} {a b : PolystableBlock R σ ϖ}
     (ha : toRootStage n ϖ a ∈ characterSummand n ϖ χ)
     (hb : toRootStage n ϖ b ∈ characterSummand n ϖ ψ) :
@@ -210,7 +222,7 @@ theorem mul_mem_characterSummand {χ ψ : Character σ n} {a b : PolystableBlock
   exact ⟨f * g, hf.mul hg, by rw [map_mul]⟩
 
 variable (n ϖ) in
-/-- **The character decomposition of the root stage.** The `n`-th root stage of a polystable
+/-- *The character decomposition of the root stage.* The {lean}`n`-th root stage of a polystable
 block is the internal direct sum of its character summands. -/
 theorem isInternal_characterSummand [DecidableEq (Character σ n)] :
     DirectSum.IsInternal (characterSummand (σ := σ) n ϖ) := by
@@ -235,7 +247,7 @@ noncomputable instance [DecidableEq (Character σ n)] :
     DirectSum.Decomposition (characterSummand (σ := σ) n ϖ) :=
   (isInternal_characterSummand n ϖ).chooseDecomposition
 
-/-- **The trivial summand is the image of the base.** The summand of the trivial character
+/-- *The trivial summand is the image of the base.* The summand of the trivial character
 consists of the images of the base under the root map. -/
 theorem mem_characterSummand_zero_iff {x : RootStage σ n ϖ} :
     x ∈ characterSummand n ϖ 0 ↔ ∃ a, toRootStage n ϖ (rootMap n ϖ a) = x := by
@@ -264,7 +276,7 @@ section Trace
 
 variable [NeZero n]
 
-/-- **The projection trace kills the nontrivial character summands.** -/
+/-- *The projection trace kills the nontrivial character summands.* -/
 theorem projectionTrace_eq_zero_of_mem_characterSummand {χ : Character σ n} (hχ : χ ≠ 0)
     {x : RootStage σ n ϖ} (hx : x ∈ characterSummand n ϖ χ) : projectionTrace n ϖ x = 0 := by
   obtain ⟨f, hf, rfl⟩ := hx
@@ -284,7 +296,7 @@ theorem toRootStage_rootMap_projectionTrace_of_mem_characterSummand_zero [Nonemp
   obtain ⟨a, rfl⟩ := mem_characterSummand_zero_iff.1 hx
   rw [projectionTrace_toRootStage_rootMap]
 
-/-- **The projection trace is the projection onto the trivial character.** Followed by the root
+/-- *The projection trace is the projection onto the trivial character.* Followed by the root
 map, the projection trace is the component of the trivial character in the character
 decomposition. -/
 theorem toRootStage_rootMap_projectionTrace [Nonempty σ] [DecidableEq (Character σ n)]
@@ -298,7 +310,7 @@ theorem toRootStage_rootMap_projectionTrace [Nonempty σ] [DecidableEq (Characte
     (fun h ↦ by rw [DFinsupp.notMem_support_iff.1 h, ZeroMemClass.coe_zero, map_zero]),
     toRootStage_rootMap_projectionTrace_of_mem_characterSummand_zero (SetLike.coe_mem _)]
 
-/-- **Orthogonality of the character summands.** Summands of characters that are not opposite
+/-- *Orthogonality of the character summands.* Summands of characters that are not opposite
 are orthogonal for the projection pairing. -/
 theorem projectionPairing_eq_zero_of_mem_characterSummand {χ ψ : Character σ n}
     (h : χ + ψ ≠ 0) {x y : RootStage σ n ϖ} (hx : x ∈ characterSummand n ϖ χ)
@@ -308,7 +320,7 @@ theorem projectionPairing_eq_zero_of_mem_characterSummand {χ ψ : Character σ 
   rw [projectionPairing_toRootStage]
   exact projectionTrace_eq_zero_of_mem_characterSummand h (mul_mem_characterSummand hx hy)
 
-/-- Paired with an element of the summand of `χ`, any element pairs as its component of the
+/-- Paired with an element of the summand of {lean}`χ`, any element pairs as its component of the
 opposite character. -/
 private theorem projectionPairing_decompose [DecidableEq (Character σ n)] {χ ψ : Character σ n}
     (h : χ + ψ = 0) {x : RootStage σ n ϖ} (hx : x ∈ characterSummand n ϖ χ)
@@ -323,8 +335,8 @@ private theorem projectionPairing_decompose [DecidableEq (Character σ n)] {χ �
     (fun h' ↦ by rw [DFinsupp.notMem_support_iff.1 h', ZeroMemClass.coe_zero, map_zero])]
 
 variable (n ϖ) in
-/-- The **characterwise projection pairing**: the projection pairing restricted to the summands
-of the opposite characters `χ` and `-χ`. -/
+/-- The *characterwise projection pairing*: the projection pairing restricted to the summands
+of the opposite characters {lean}`χ` and $`-\chi`. -/
 noncomputable def characterPairing (χ : Character σ n) :
     characterSummand n ϖ χ →ₗ[PolystableBlock R σ (ϖ ^ n)]
       characterSummand n ϖ (-χ) →ₗ[PolystableBlock R σ (ϖ ^ n)] PolystableBlock R σ (ϖ ^ n) :=
@@ -365,10 +377,11 @@ private theorem bijective_projectionPairing_compl₁₂ {χ ψ : Character σ n}
       projectionPairing_comm, hz, LinearMap.comp_apply, homogeneousProj_apply_of_mem _ y.property]
 
 variable (n ϖ) in
-/-- **The characterwise duality.** For a polystable block in at least one variable and `n > 0`,
-the projection pairing of the summands of opposite characters is perfect: every linear
-functional on the summand of `-χ` is `y ↦ projectionPairing n ϖ x y`, the projection trace of
-the product `x * y` taken in the root stage, for exactly one `x` in the summand of `χ`. -/
+/-- *The characterwise duality.* For a polystable block in at least one variable and $`n > 0`, the
+projection pairing of the summands of opposite characters is perfect: every linear functional on the
+summand of $`-\chi` is $`y \mapsto \operatorname{projectionPairing}(n, \varpi, x, y)`, the
+projection trace of the product $`x \cdot y` taken in the root stage, for exactly one $`x` in the
+summand of {lean}`χ`. -/
 instance (χ : Character σ n) : (characterPairing n ϖ χ).IsPerfPair where
   bijective_left := bijective_projectionPairing_compl₁₂ (add_neg_cancel χ)
   bijective_right := by
@@ -379,10 +392,10 @@ instance (χ : Character σ n) : (characterPairing n ϖ χ).IsPerfPair where
     exact projectionPairing_comm n ϖ _ _
 
 variable (n ϖ) in
-/-- **Characterwise vanishing of higher extensions.** Each character summand of the root stage
+/-- *Characterwise vanishing of higher extensions.* Each character summand of the root stage
 of a polystable block in at least one variable has no higher extensions by projective modules
 over the base. With the perfect characterwise pairing, this says that the projection pairing
-identifies the summand of `χ` with the derived dual of the summand of `-χ`. -/
+identifies the summand of {lean}`χ` with the derived dual of the summand of $`-\chi`. -/
 theorem subsingleton_ext_characterSummand (χ : Character σ n)
     (Q : ModuleCat (PolystableBlock R σ (ϖ ^ n)))
     [Module.Projective (PolystableBlock R σ (ϖ ^ n)) Q]

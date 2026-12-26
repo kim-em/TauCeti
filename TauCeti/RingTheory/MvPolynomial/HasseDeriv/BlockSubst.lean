@@ -9,51 +9,59 @@ public import TauCeti.RingTheory.MvPolynomial.Block.Subst
 public import TauCeti.RingTheory.MvPolynomial.HasseDeriv.ChainRule
 import Mathlib.Tactic.FieldSimp
 import Mathlib.Tactic.Linarith
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Hasse derivatives and block-linear changes of variables
 
 This file propagates coefficient-vanishing conditions across Hasse derivatives after a block
-change of variables `MvPolynomial.blockSubst A` (defined in
-`TauCeti.RingTheory.MvPolynomial.Block.Subst`).
+change of variables {name}`MvPolynomial.blockSubst` applied to $`A` (defined in
+{module}`TauCeti.RingTheory.MvPolynomial.Block.Subst`).
 
-By the chain rule for block-linear substitutions (`MvPolynomial.hasseDeriv_blockSubst`), a Hasse
-derivative of `P` of order `I` becomes, in the coordinates of the rows of an invertible matrix `A`,
-a combination of derivatives of `blockSubst A⁻¹ P` whose orders `e` have the same block degrees
-`∑ j, e (h, j) = ∑ j, I (h, j)` as `I` (`MvPolynomial.blockSubst_inv_hasseDeriv`). Shifting an
-exponent vector by such an `e` raises its weighted degree in a single form by at most the weighted
-order `∑ h, (∑ j, I (h, j)) / d h` of `I`. No division by integers occurs, so no assumption on the
-characteristic is needed.
+By the chain rule for block-linear substitutions ({forward}`MvPolynomial.hasseDeriv_blockSubst`), a
+Hasse derivative of $`P` of order $`I` becomes, in the coordinates of the rows of an invertible
+matrix $`A`, a combination of derivatives of $`\operatorname{blockSubst}(A^{-1}, P)` whose orders
+$`e` have the same block degrees $`\sum_j e(h, j) = \sum_j I(h, j)` as $`I`
+({forward}`MvPolynomial.blockSubst_inv_hasseDeriv`). Shifting an exponent vector by such an $`e`
+raises its weighted degree in a single form by at most the weighted order
+$`\sum_h \left(\sum_j I(h, j)\right) / d(h)` of $`I`. No division by integers occurs, so no
+assumption on the characteristic is needed.
 
-For a multihomogeneous polynomial in at least two variables per block, lower-tail vanishing at
-order zero along every row of `A` upgrades automatically to two-sided concentration around the mean
-`card κ / card ι` (`MvPolynomial.coeff_blockSubst_hasseDeriv_eq_zero_of_notMem_Ioo`).
+For a multihomogeneous polynomial in at least two variables per block, lower-tail vanishing at order
+zero along every row of $`A` upgrades automatically to two-sided concentration around the mean
+$`\operatorname{card} \kappa / \operatorname{card} \iota`
+({forward}`MvPolynomial.coeff_blockSubst_hasseDeriv_eq_zero_of_notMem_Ioo`).
 
 ## Main results
 
-* `MvPolynomial.hasseDeriv_blockSubst`: the chain rule for a block substitution.
-* `MvPolynomial.blockSubst_inv_hasseDeriv`: a Hasse derivative of `P`, written in the coordinates
-  of the rows of `A`, is a combination of the derivatives of `blockSubst A⁻¹ P` of the same block
-  degrees.
-* `TauCeti.coeff_blockSubst_inv_hasseDeriv_eq_zero_of_weight_gt` transfers coefficient vanishing
-  above a weighted threshold to the derivative after allowing for the normalized derivative order.
-  This and the one-row result use the shifted-coefficient criterion
-  `MvPolynomial.coeff_blockSubst_hasseDeriv_eq_zero_of_forall_coeff_add`.
-* `MvPolynomial.coeff_blockSubst_hasseDeriv_eq_zero`,
-  `MvPolynomial.coeff_blockSubst_hasseDeriv_eq_zero_of_le`: if the coefficients of
-  `blockSubst A⁻¹ P` vanish below (or at most) the threshold `θ` in the weighted degree
-  `∑ h, N (h, i) / d h`, then those of `blockSubst A⁻¹ (hasseDeriv I P)` vanish below (or at most)
-  `θ` minus the weighted order of `I`.
-* `MvPolynomial.coeff_blockSubst_hasseDeriv_eq_zero_of_notMem_Ioo`: for a multihomogeneous `P` in
-  at least two variables per block, lower-tail vanishing at order zero along every row of `A`
-  forces the coefficients of `blockSubst A⁻¹ (hasseDeriv I P)` to vanish outside the open interval
-  `(m / card ι - 2 m η, m / card ι + 2 m (card ι - 1) η)`.
+* {forward}`MvPolynomial.hasseDeriv_blockSubst`: the chain rule for a block substitution.
+* {forward}`MvPolynomial.blockSubst_inv_hasseDeriv`: a Hasse derivative of $`P`, written in the
+  coordinates of the rows of $`A`, is a combination of the derivatives of
+  $`\operatorname{blockSubst}(A^{-1}, P)` of the same block degrees.
+* {forward}`TauCeti.coeff_blockSubst_inv_hasseDeriv_eq_zero_of_weight_gt` transfers coefficient
+  vanishing above a weighted threshold to the derivative after allowing for the normalized
+  derivative order. This and the one-row result use the shifted-coefficient criterion
+  {forward}`MvPolynomial.coeff_blockSubst_hasseDeriv_eq_zero_of_forall_coeff_add`.
+* {forward}`MvPolynomial.coeff_blockSubst_hasseDeriv_eq_zero`,
+  {forward}`MvPolynomial.coeff_blockSubst_hasseDeriv_eq_zero_of_le`: if the coefficients of
+  $`\operatorname{blockSubst}(A^{-1}, P)` vanish below (or at most) the threshold $`\theta` in the
+  weighted degree $`\sum_h N(h, i) / d(h)`, then those of
+  $`\operatorname{blockSubst}(A^{-1}, \operatorname{hasseDeriv}(I, P))` vanish below (or at most)
+  $`\theta` minus the weighted order of $`I`.
+* {forward}`MvPolynomial.coeff_blockSubst_hasseDeriv_eq_zero_of_notMem_Ioo`: for a multihomogeneous
+  $`P` in at least two variables per block, lower-tail vanishing at order zero along every row of
+  $`A` forces the coefficients of
+  $`\operatorname{blockSubst}(A^{-1}, \operatorname{hasseDeriv}(I, P))` to vanish outside the open
+  interval
+  $`(m / \operatorname{card} \iota - 2 m \eta, m / \operatorname{card} \iota + 2 m (\operatorname{card} \iota - 1) \eta)`.
 
 ## References
 
-* E. Bombieri and W. Gubler, *Heights in Diophantine Geometry*, Cambridge University Press
+* E. Bombieri and W. Gubler, _Heights in Diophantine Geometry_, Cambridge University Press
   (2006), §7.5.14 and Lemma 7.5.15.
-* J.-H. Evertse and R. G. Ferretti, *A further improvement of the quantitative Subspace theorem*,
+* J.-H. Evertse and R. G. Ferretti, _A further improvement of the quantitative Subspace theorem_,
   Ann. of Math. 177 (2013), §13, Proposition 13.6.
 -/
 
@@ -67,10 +75,10 @@ section CommSemiring
 
 variable {R κ ι : Type*} [CommSemiring R] [Fintype ι] [Fintype κ] [DecidableEq κ] [DecidableEq ι]
 
-/-- **The chain rule for a block substitution**:
-`∂^I (Q(A x)) = ∑_e c_{e,I} (∂^e Q)(A x)`, where `c_{e,I}` is the coefficient of `X ^ I` in the
-substituted monomial `(A X) ^ e`, and the sum runs over the `e` with the block degrees
-`∑ j, e (h, j) = ∑ j, I (h, j)` of `I`. -/
+/-- *The chain rule for a block substitution*:
+$`\partial^I (Q(A x)) = \sum_e c_{e,I} (\partial^e Q)(A x)`, where $`c_{e,I}` is the coefficient of
+$`X^I` in the substituted monomial $`(A X)^e`, and the sum runs over the $`e` with the block degrees
+$`\sum_j e(h, j) = \sum_j I(h, j)` of {lean}`I`. -/
 theorem hasseDeriv_blockSubst (A : Matrix ι ι R) (I : κ × ι →₀ ℕ) (Q : MvPolynomial (κ × ι) R) :
     hasseDeriv I (blockSubst A Q) =
       ∑ e ∈ univ.finsuppAntidiag I.degree with ∀ h, ∑ j, e (h, j) = ∑ j, I (h, j),
@@ -84,9 +92,9 @@ section CommRing
 
 variable {R κ ι : Type*} [CommRing R] [Fintype ι] [DecidableEq ι] {A : Matrix ι ι R}
 
-/-- A Hasse derivative of `P`, written in the coordinates of the rows of an invertible matrix `A`,
-is a combination of the derivatives of `blockSubst A⁻¹ P` (that is, of `P` in those coordinates)
-whose orders have the same block degrees as the order `I`. -/
+/-- A Hasse derivative of {lean}`P`, written in the coordinates of the rows of an invertible matrix
+{lean}`A`, is a combination of the derivatives of {lean}`blockSubst A⁻¹ P` (that is, of {lean}`P` in
+those coordinates) whose orders have the same block degrees as the order {lean}`I`. -/
 theorem blockSubst_inv_hasseDeriv [Fintype κ] [DecidableEq κ] (hA : IsUnit A.det) (I : κ × ι →₀ ℕ)
     (P : MvPolynomial (κ × ι) R) :
     blockSubst A⁻¹ (hasseDeriv I P) =
@@ -95,9 +103,9 @@ theorem blockSubst_inv_hasseDeriv [Fintype κ] [DecidableEq κ] (hA : IsUnit A.d
   conv_lhs => rw [← blockSubst_blockSubst_inv hA P]
   simp only [hasseDeriv_blockSubst, map_sum, map_smul, blockSubst_inv_blockSubst hA]
 
-/-- If the coefficients of `blockSubst A⁻¹ P` vanish at every shift `J + e` of `J` by an order `e`
-with the block degrees of `I`, then the coefficient of `blockSubst A⁻¹ (hasseDeriv I P)` at `J`
-vanishes. -/
+/-- If the coefficients of {lean}`blockSubst A⁻¹ P` vanish at every shift $`J + e` of {lean}`J` by
+an order $`e` with the block degrees of {lean}`I`, then the coefficient of
+{lean}`blockSubst A⁻¹ (hasseDeriv I P)` at {lean}`J` vanishes. -/
 theorem coeff_blockSubst_hasseDeriv_eq_zero_of_forall_coeff_add [Finite κ]
     (hA : IsUnit A.det) {P : MvPolynomial (κ × ι) R} {I J : κ × ι →₀ ℕ}
     (hP : ∀ e : κ × ι →₀ ℕ, (∀ h, ∑ j, e (h, j) = ∑ j, I (h, j)) →
@@ -110,10 +118,10 @@ theorem coeff_blockSubst_hasseDeriv_eq_zero_of_forall_coeff_add [Finite κ]
   rw [AddMonoidAlgebra.coeff_smul_apply, hasseDeriv_coeff, hP e (mem_filter.1 he).2, mul_zero,
     smul_zero]
 
-/-- Suppose `A.det` is a unit and the coefficients of `blockSubst A⁻¹ P` vanish above weight
-`θ`. If the weights in block `h` are bounded below by `b h`, the coefficients of
-`blockSubst A⁻¹ (hasseDeriv I P)` vanish above `θ` minus the sum of the blockwise lower bounds
-times the corresponding block orders of `I`. -/
+/-- Suppose {lean}`A.det` is a unit and the coefficients of {lean}`blockSubst A⁻¹ P` vanish above
+weight {lean}`θ`. If the weights in block $`h` are bounded below by $`b(h)`, the coefficients of
+{lean}`blockSubst A⁻¹ (hasseDeriv I P)` vanish above {lean}`θ` minus the sum of the blockwise lower
+bounds times the corresponding block orders of {lean}`I`. -/
 theorem _root_.TauCeti.coeff_blockSubst_inv_hasseDeriv_eq_zero_of_weight_gt_of_blockwise_le
     [Fintype κ] (hA : IsUnit A.det) {P : MvPolynomial (κ × ι) R}
     {u : κ × ι → ℝ} {b : κ → ℝ} {θ : ℝ} (hw : ∀ h i, b h ≤ u (h, i))
@@ -132,10 +140,11 @@ theorem _root_.TauCeti.coeff_blockSubst_inv_hasseDeriv_eq_zero_of_weight_gt_of_b
   rw [map_add]
   linarith
 
-/-- Suppose `A.det` is a unit, every weight is at least `-γ`, and coefficients of
-`blockSubst A⁻¹ P` vanish above normalized weight `θ`. The coefficients of
-`blockSubst A⁻¹ (hasseDeriv I P)` then vanish above `θ` plus `γ` times the normalized order.
-Both weights and derivative orders are normalized by the original block degrees. -/
+/-- Suppose {lean}`A.det` is a unit, every weight is at least $`-\gamma`, and coefficients of
+{lean}`blockSubst A⁻¹ P` vanish above normalized weight {lean}`θ`. The coefficients of
+{lean}`blockSubst A⁻¹ (hasseDeriv I P)` then vanish above {lean}`θ` plus {lean}`γ` times the
+normalized order. Both weights and derivative orders are normalized by the original block degrees.
+-/
 theorem _root_.TauCeti.coeff_blockSubst_inv_hasseDeriv_eq_zero_of_weight_gt
     [Fintype κ] (hA : IsUnit A.det) {P : MvPolynomial (κ × ι) R} {r : κ → ℕ}
     {w : κ → ι → ℝ} {γ θ : ℝ} (hw : ∀ h i, -γ ≤ w h i)
@@ -153,12 +162,12 @@ theorem _root_.TauCeti.coeff_blockSubst_inv_hasseDeriv_eq_zero_of_weight_gt
     exact sum_congr rfl fun h _ ↦ by ring
   rwa [hloss, sub_neg_eq_add]
 
-/-- **Vanishing along a form passes to Hasse derivatives** (Bombieri–Gubler, §7.5.14). Fix a
-row `i` of the invertible matrix `A` and a multidegree `d`. If the coefficients of
-`blockSubst A⁻¹ P` vanish at every exponent vector `N` whose weighted degree
-`∑ h, N (h, i) / d h` in the variables `X (h, i)` is at most `θ`, then the coefficients of
-`blockSubst A⁻¹ (hasseDeriv I P)` vanish at every `J` whose weighted degree is at most `θ` minus
-the weighted order `∑ h, (∑ j, I (h, j)) / d h` of `I`. -/
+/-- *Vanishing along a form passes to Hasse derivatives* (Bombieri–Gubler, §7.5.14). Fix a row
+{lean}`i` of the invertible matrix {lean}`A` and a multidegree {lean}`d`. If the coefficients of
+{lean}`blockSubst A⁻¹ P` vanish at every exponent vector $`N` whose weighted degree
+$`\sum_h N(h, i) / d(h)` in the variables $`X(h, i)` is at most {lean}`θ`, then the coefficients of
+{lean}`blockSubst A⁻¹ (hasseDeriv I P)` vanish at every {lean}`J` whose weighted degree is at most
+{lean}`θ` minus the weighted order {lean}`∑ h, (∑ j, I (h, j)) / d h` of {lean}`I`. -/
 theorem coeff_blockSubst_hasseDeriv_eq_zero_of_le [Fintype κ] (hA : IsUnit A.det)
     {P : MvPolynomial (κ × ι) R} {d : κ → ℕ} {i : ι} {θ : ℝ}
     (hP : ∀ N : κ × ι →₀ ℕ, ∑ h, (N (h, i) : ℝ) / d h ≤ θ → (blockSubst A⁻¹ P).coeff N = 0)
@@ -174,10 +183,10 @@ theorem coeff_blockSubst_hasseDeriv_eq_zero_of_le [Fintype κ] (hA : IsUnit A.de
   simp only [FunLike.coe_add, Pi.add_apply, Nat.cast_add, add_div, sum_add_distrib]
   linarith
 
-/-- Strict form of `coeff_blockSubst_hasseDeriv_eq_zero_of_le`: if the coefficients of
-`blockSubst A⁻¹ P` vanish whenever `∑ h, N (h, i) / d h < θ`, then those of
-`blockSubst A⁻¹ (hasseDeriv I P)` vanish whenever `∑ h, J (h, i) / d h` is strictly below `θ`
-minus the weighted order of `I`. -/
+/-- Strict form of {name}`coeff_blockSubst_hasseDeriv_eq_zero_of_le`: if the coefficients of
+{lean}`blockSubst A⁻¹ P` vanish whenever $`\sum_h N(h, i) / d(h) < \theta`, then those of
+{lean}`blockSubst A⁻¹ (hasseDeriv I P)` vanish whenever {lean}`∑ h, J (h, i) / d h` is strictly
+below {lean}`θ` minus the weighted order of {lean}`I`. -/
 theorem coeff_blockSubst_hasseDeriv_eq_zero [Fintype κ] (hA : IsUnit A.det)
     {P : MvPolynomial (κ × ι) R} {d : κ → ℕ} {i : ι} {θ : ℝ}
     (hP : ∀ N : κ × ι →₀ ℕ, ∑ h, (N (h, i) : ℝ) / d h < θ → (blockSubst A⁻¹ P).coeff N = 0)
@@ -188,13 +197,16 @@ theorem coeff_blockSubst_hasseDeriv_eq_zero [Fintype κ] (hA : IsUnit A.det)
     (θ := ∑ h, (J (h, i) : ℝ) / d h + ∑ h, ((∑ j, I (h, j) : ℕ) : ℝ) / d h)
     (fun N hN ↦ hP N (hN.trans_lt (add_lt_of_lt_sub_right hJ))) (add_sub_cancel_right _ _).ge
 
-/-- **Two-sided concentration from lower-tail vanishing** (Bombieri–Gubler, Lemma 7.5.15). Suppose
-`ι` has at least two elements, `P` is multihomogeneous of multidegree `d`, and the coefficients of
-`blockSubst A⁻¹ P` vanish whenever the weighted degree along any row `i'` of `A` is at most
-`card κ / card ι - card κ * η`. Then for every order `I` of weighted order at most `card κ * η`,
-the coefficients of `blockSubst A⁻¹ (hasseDeriv I P)` vanish at every `J` whose weighted degree
-along some row `i` lies outside the open interval
-`(card κ / card ι - 2 * card κ * η, card κ / card ι + 2 * card κ * (card ι - 1) * η)`. -/
+/-- *Two-sided concentration from lower-tail vanishing* (Bombieri–Gubler, Lemma 7.5.15). Suppose
+{lean}`ι` has at least two elements, {lean}`P` is multihomogeneous of multidegree {lean}`d`, and the
+coefficients of {lean}`blockSubst A⁻¹ P` vanish whenever the weighted degree along any row $`i'` of
+{lean}`A` is at most
+$`\operatorname{card} \kappa / \operatorname{card} \iota - \operatorname{card} \kappa \cdot \eta`.
+Then for every order {lean}`I` of weighted order at most $`\operatorname{card} \kappa \cdot \eta`,
+the coefficients of {lean}`blockSubst A⁻¹ (hasseDeriv I P)` vanish at every {lean}`J` whose weighted
+degree along some row {lean}`i` lies outside the open interval
+$`(\operatorname{card} \kappa / \operatorname{card} \iota - 2 \cdot \operatorname{card} \kappa \cdot \eta, \operatorname{card} \kappa / \operatorname{card} \iota + 2 \cdot \operatorname{card} \kappa \cdot (\operatorname{card} \iota - 1) \cdot \eta)`.
+-/
 theorem coeff_blockSubst_hasseDeriv_eq_zero_of_notMem_Ioo [Fintype κ] [DecidableEq κ] [Nontrivial ι]
     (hA : IsUnit A.det) {P : MvPolynomial (κ × ι) R} {d : κ → ℕ} (hP_hom : IsMultiHomogeneous d P)
     {η : ℝ} (hP : ∀ (i' : ι) (N : κ × ι →₀ ℕ),

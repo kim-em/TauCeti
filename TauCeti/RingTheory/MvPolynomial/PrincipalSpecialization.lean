@@ -7,51 +7,57 @@ module
 
 public import Mathlib.Algebra.Order.Antidiag.Pi
 public import Mathlib.RingTheory.PowerSeries.Basic
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Limits of principal specializations
 
-The principal specialization of a polynomial `p` in the variables `x_0, …, x_(d-1)` is the
-polynomial `p(1, q, …, q^(d-1))` in one variable `q`. Setting the last variable `x_d` of a
-polynomial in `d + 1` variables to zero instead of `q^d` changes no coefficient of `q^k` with
-`k < d` (`TauCeti.coeff_aeval_pow_aeval_snoc_zero`).
+The principal specialization of a polynomial $`p` in the variables $`x_0, \ldots, x_{d-1}` is the
+polynomial $`p(1, q, \ldots, q^{d-1})` in one variable $`q`. Setting the last variable $`x_d` of a
+polynomial in $`d + 1` variables to zero instead of $`q^d` changes no coefficient of $`q^k` with
+$`k < d` ({forward}`TauCeti.coeff_aeval_pow_aeval_snoc_zero`).
 
-Consequently, for a family of polynomials `p_d` in the alphabets `Fin d` that is compatible under
-setting the last variable to zero, the coefficient of `q^k` in `p_d(1, q, …, q^(d-1))` does not
-depend on `d > k`. These stable coefficients form a power series, the limit
-`p(1, q, q², …)`. For a family of algebra homomorphisms `φ_d` from an `R`-algebra `A` to the
-polynomials in `Fin d`, compatible in the same way, the limits form an algebra homomorphism
-`A →ₐ[R] R⟦q⟧` (`TauCeti.limitPrincipalSpecialization`). The specializations of symmetric and of
+Consequently, for a family of polynomials $`p_d` in the alphabets {forward_lean}`Fin d` that is
+compatible under setting the last variable to zero, the coefficient of $`q^k` in
+$`p_d(1, q, \ldots, q^{d-1})` does not depend on $`d > k`. These stable coefficients form a power
+series, the limit $`p(1, q, q^2, \ldots)`. For a family of algebra homomorphisms $`\varphi_d` from
+an $`R`-algebra $`A` to the polynomials in {forward_lean}`Fin d`, compatible in the same way, the
+limits form an algebra homomorphism from $`A` to $`R[\![q]\!]` over $`R`
+({forward}`TauCeti.limitPrincipalSpecialization`). The specializations of symmetric and of
 quasisymmetric functions to the finite alphabets are such families, and this is how their stable
 principal specializations are built.
 
-When the family is a sum of monomials `x_(f s)` indexed by functions `f : P → Fin d` subject to a
-condition on the natural-number values of `f`, the stable coefficient of `q^k` counts the functions
-`g : P → ℕ` with `∑_s g s = k` satisfying the condition (`TauCeti.coeff_aeval_pow_sum_prod_X`):
-in the degrees below `d`, no such function takes a value outside `Fin d`.
+When the family is a sum of monomials $`x_{f s}` indexed by functions
+$`f : P \to \operatorname{Fin}(d)` subject to a condition on the natural-number values of $`f`, the
+stable coefficient of $`q^k` counts the functions $`g : P \to \mathbb{N}` with $`\sum_s g s = k`
+satisfying the condition ({forward}`TauCeti.coeff_aeval_pow_sum_prod_X`): in the degrees below $`d`,
+no such function takes a value outside {forward_lean}`Fin d`.
 
 ## Main definitions
 
-* `TauCeti.limitPrincipalSpecialization φ hφ`: the algebra homomorphism `A →ₐ[R] R⟦q⟧` taking
-  `x` to the limit of the principal specializations of the `φ_d x`.
+* {forward}`TauCeti.limitPrincipalSpecialization` of $`\varphi` and its compatibility proof: the
+  algebra homomorphism from $`A` to $`R[\![q]\!]` over $`R` taking $`x` to the limit of the
+  principal specializations of the $`\varphi_d x`.
 
 ## Main results
 
-* `TauCeti.coeff_aeval_pow_aeval_snoc_zero`: setting the last variable to zero does not change the
-  principal specialization below degree `d`.
-* `TauCeti.coeff_aeval_pow_eq_of_le`: the coefficients of the principal specializations of a
-  compatible family are stable.
-* `TauCeti.coeff_limitPrincipalSpecialization`: the coefficient of `q^k` in the limit is that of
-  the principal specialization in any alphabet `Fin d` with `k < d`.
-* `TauCeti.coeff_aeval_pow_sum_prod_X`: the principal specialization of a sum of monomials of
-  functions, counted below degree `d`.
+* {forward}`TauCeti.coeff_aeval_pow_aeval_snoc_zero`: setting the last variable to zero does not
+  change the principal specialization below degree $`d`.
+* {forward}`TauCeti.coeff_aeval_pow_eq_of_le`: the coefficients of the principal specializations of
+  a compatible family are stable.
+* {forward}`TauCeti.coeff_limitPrincipalSpecialization`: the coefficient of $`q^k` in the limit is
+  that of the principal specialization in any alphabet {forward_lean}`Fin d` with $`k < d`.
+* {forward}`TauCeti.coeff_aeval_pow_sum_prod_X`: the principal specialization of a sum of monomials
+  of functions, counted below degree $`d`.
 
 ## References
 
-* [I. G. Macdonald, *Symmetric Functions and Hall Polynomials*][macdonald1995], Chapter I,
-  Section 2, Example 2: the specialization `x_i = q^(i-1)` of symmetric functions.
-* R. P. Stanley, *Enumerative Combinatorics*, Volume 2, §7.8: the principal specialization
-  `ps_q(x) = x(1, q, q², …)`.
+* {cite "macdonald1995"}[I. G. Macdonald, _Symmetric Functions and Hall Polynomials_], Chapter I,
+  Section 2, Example 2: the specialization $`x_i = q^{i-1}` of symmetric functions.
+* R. P. Stanley, _Enumerative Combinatorics_, Volume 2, §7.8: the principal specialization
+  $`ps_q(x) = x(1, q, q^2, \ldots)`.
 -/
 
 public section
@@ -62,9 +68,9 @@ open MvPolynomial
 
 variable {R : Type*} [CommSemiring R]
 
-/-- **Setting the last variable to zero does not change the principal specialization below degree
-`d`**: for `k < d`, the coefficient of `q^k` in `p(1, q, …, q^d)` is that in
-`p(1, q, …, q^(d-1), 0)`. -/
+/-- *Setting the last variable to zero does not change the principal specialization below degree
+{lean}`d`*: for $`k < d`, the coefficient of $`q^k` in $`p(1, q, \ldots, q^d)` is that in
+$`p(1, q, \ldots, q^{d-1}, 0)`. -/
 theorem coeff_aeval_pow_aeval_snoc_zero {d k : ℕ} (hk : k < d) (p : MvPolynomial (Fin (d + 1)) R) :
     (aeval (fun i : Fin d => (Polynomial.X : Polynomial R) ^ (i : ℕ))
         (aeval (Fin.snoc (X : Fin d → MvPolynomial (Fin d) R) 0) p)).coeff k =
@@ -97,9 +103,10 @@ theorem coeff_aeval_pow_aeval_snoc_zero {d k : ℕ} (hk : k < d) (p : MvPolynomi
   rw [comp_aeval_apply, hzero, hpow]
   exact (key _ p k hk).symm
 
-/-- **The principal specializations of a compatible family are stable**: if setting the last
-variable of `p (d + 1)` to zero gives `p d` for every `d`, then for `k < d ≤ e` the coefficient of
-`q^k` in `p e (1, q, …, q^(e-1))` is that in `p d (1, q, …, q^(d-1))`. -/
+/-- *The principal specializations of a compatible family are stable*: if setting the last variable
+of {lean}`p (d + 1)` to zero gives {lean}`p d` for every {lean}`d`, then for $`k < d \le e` the
+coefficient of $`q^k` in $`p e (1, q, \ldots, q^{e-1})` is that in $`p d (1, q, \ldots, q^{d-1})`.
+-/
 theorem coeff_aeval_pow_eq_of_le {p : ∀ d, MvPolynomial (Fin d) R}
     (hp : ∀ d, aeval (Fin.snoc (X : Fin d → MvPolynomial (Fin d) R) 0) (p (d + 1)) = p d)
     {d e k : ℕ} (hk : k < d) (hde : d ≤ e) :
@@ -112,10 +119,11 @@ theorem coeff_aeval_pow_eq_of_le {p : ∀ d, MvPolynomial (Fin d) R}
 
 variable {A : Type*} [Semiring A] [Algebra R A]
 
-/-- **The limit of the principal specializations** of a family of algebra homomorphisms
-`φ_d : A →ₐ[R] R[x_0, …, x_(d-1)]` that is compatible under setting the last variable to zero: the
-algebra homomorphism to `R⟦q⟧` whose coefficient of `q^k` is the coefficient of `q^k` in
-`φ_d x (1, q, …, q^(d-1))` for any `d > k` (`TauCeti.coeff_limitPrincipalSpecialization`). -/
+/-- *The limit of the principal specializations* of a family of algebra homomorphisms $`\varphi_d`
+from $`A` to $`R[x_0, \ldots, x_{d-1}]` over $`R` that is compatible under setting the last variable
+to zero: the algebra homomorphism to $`R[\![q]\!]` whose coefficient of $`q^k` is the coefficient of
+$`q^k` in $`\varphi_d x (1, q, \ldots, q^{d-1})` for any $`d > k`
+({forward}`TauCeti.coeff_limitPrincipalSpecialization`). -/
 noncomputable def limitPrincipalSpecialization (φ : ∀ d, A →ₐ[R] MvPolynomial (Fin d) R)
     (hφ : ∀ d x, aeval (Fin.snoc (X : Fin d → MvPolynomial (Fin d) R) 0) (φ (d + 1) x) = φ d x) :
     A →ₐ[R] PowerSeries R where
@@ -150,9 +158,9 @@ private theorem limitPrincipalSpecialization_apply {φ : ∀ d, A →ₐ[R] MvPo
         k :=
   (rfl)
 
-/-- **The limit of the principal specializations is computed in any large alphabet**: for `k < d`,
-the coefficient of `q^k` in the limit at `x` is the coefficient of `q^k` in
-`φ_d x (1, q, …, q^(d-1))`. -/
+/-- *The limit of the principal specializations is computed in any large alphabet*: for $`k < d`,
+the coefficient of $`q^k` in the limit at {lean}`x` is the coefficient of $`q^k` in
+$`\varphi_d x (1, q, \ldots, q^{d-1})`. -/
 theorem coeff_limitPrincipalSpecialization {φ : ∀ d, A →ₐ[R] MvPolynomial (Fin d) R}
     (hφ : ∀ d x, aeval (Fin.snoc (X : Fin d → MvPolynomial (Fin d) R) 0) (φ (d + 1) x) = φ d x)
     (x : A) {k d : ℕ} (hk : k < d) :
@@ -162,10 +170,12 @@ theorem coeff_limitPrincipalSpecialization {φ : ∀ d, A →ₐ[R] MvPolynomial
     coeff_aeval_pow_eq_of_le (p := (φ · x)) (hφ · x) (Nat.lt_succ_self k) (Nat.succ_le_of_lt hk)]
 
 open Finset in
-/-- **The principal specialization of a sum of monomials of functions**: for a condition `Q` on
-the functions `P → ℕ` and `k < d`, the coefficient of `q^k` in the principal specialization of
-`∑_f ∏_s x_(f s)`, the sum over the `f : P → Fin d` whose values satisfy `Q`, is the number of
-`g : P → ℕ` with `∑_s g s = k` that satisfy `Q`. -/
+/-- *The principal specialization of a sum of monomials of functions*: for a condition {lean}`Q` on
+the functions $`P \to \mathbb{N}` and $`k < d`, the coefficient of $`q^k` in the principal
+specialization of $`\sum_f \prod_s x_{f s}`, the sum over the $`f : P \to \operatorname{Fin}(d)`
+whose values satisfy {lean}`Q`, is the number of $`g : P \to \mathbb{N}` with $`\sum_s g s = k` that
+satisfy {lean}`Q`.
+-/
 theorem coeff_aeval_pow_sum_prod_X {P : Type*} [Fintype P] [DecidableEq P]
     (Q : (P → ℕ) → Prop) [DecidablePred Q] {d k : ℕ} (hk : k < d) :
     (aeval (fun i : Fin d => (Polynomial.X : Polynomial R) ^ (i : ℕ))

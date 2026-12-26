@@ -13,56 +13,64 @@ public import TauCeti.RingTheory.Morita.Corner.Basic
 
 import TauCeti.Algebra.Category.ModuleCat.RestrictScalars
 import TauCeti.LinearAlgebra.Pi.Retract
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Morita equivalence through progenerators
 
-A **progenerator** of a ring `A` is a finitely generated projective `A`-module `P` that is a
-generator (`TauCeti.Module.IsGenerator`). This file proves the classical description of Morita
-equivalence over a commutative base `R`:
+A *progenerator* of a ring $`A` is a finitely generated projective $`A`-module $`P` that is a
+generator ({name}`TauCeti.Module.IsGenerator`). This file proves the classical description of Morita
+equivalence over a commutative base $`R`:
 
-* `A` is Morita equivalent to `(End_A P)ᵐᵒᵖ` for every progenerator `P`, and every algebra Morita
-  equivalent to `A` is of this form;
-* two algebras are Morita equivalent as soon as their categories of **finitely generated** modules
-  are `R`-linearly equivalent, and conversely. No finiteness of the algebras is assumed: every
+* $`A` is Morita equivalent to $`(\operatorname{End}_A P)^{mop}` for every progenerator $`P`, and
+  every algebra Morita equivalent to $`A` is of this form;
+* two algebras are Morita equivalent as soon as their categories of *finitely generated* modules
+  are $`R`-linearly equivalent, and conversely. No finiteness of the algebras is assumed: every
   module category is recovered from its finitely generated objects.
 
-The first statement does not pass through a tensor product over `End_A P`, nor through matrices.
-Both `A` and `(End_A P)ᵐᵒᵖ` are corners of the single ring `S = End_A(A × P)ᵐᵒᵖ`: the endomorphism
-ring of a retract of a module `M` is the corner of `End_A M` cut out by the idempotent of the
-retract (`TauCeti.cornerOpEndRetractAlgEquiv`). The corner of `A` is full because `P` is finitely
-generated and projective, a dual basis writing `id_P` as a sum of maps factoring through `A`; the
-corner of `P` is full because `P` is a generator, which writes `id_A` as a sum of maps factoring
-through `P`. Fullness makes `S` Morita equivalent to both corners
-(`IsIdempotentElem.isMoritaEquivalent_corner`).
+The first statement does not pass through a tensor product over $`\operatorname{End}_A P`, nor
+through matrices. Both $`A` and $`(\operatorname{End}_A P)^{mop}` are corners of the single ring
+$`S = \operatorname{End}_A(A \times P)^{mop}`: the endomorphism ring of a retract of a module $`M`
+is the corner of $`\operatorname{End}_A M` cut out by the idempotent of the retract
+({name}`TauCeti.cornerOpEndRetractAlgEquiv`). The corner of $`A` is full because $`P` is finitely
+generated and projective, a dual basis writing $`id_P` as a sum of maps factoring through $`A`; the
+corner of $`P` is full because $`P` is a generator, which writes $`id_A` as a sum of maps factoring
+through $`P`. Fullness makes $`S` Morita equivalent to both corners
+({name}`IsIdempotentElem.isMoritaEquivalent_corner`).
 
-For the second statement, an equivalence `F` from `mod A` to `mod B` carries the regular module `A`
-to a progenerator `P = F(A)` of `B` whose endomorphism ring is that of `A`, namely `Aᵐᵒᵖ`; these
-facts about `F` are in `TauCeti/Algebra/Category/FGModuleCat/Equivalence.lean`.
+For the second statement, an equivalence $`F` from $`\operatorname{mod}(A)` to
+$`\operatorname{mod}(B)` carries the regular module $`A` to a progenerator $`P = F(A)` of $`B` whose
+endomorphism ring is that of $`A`, namely $`A^{mop}`; these facts about $`F` are in
+{module}`TauCeti.Algebra.Category.FGModuleCat.Equivalence`.
 
 ## Main results
 
-* `TauCeti.isMoritaEquivalent_moduleEnd_mulOpposite_of_sum_comp_eq_id`: if each of two modules is a
-  retract of a finite power of the other, their opposite endomorphism rings are Morita equivalent.
-* `TauCeti.exists_moritaEquivalence_moduleEnd_of_comp_eq_id`: if each of two modules is a retract of
-  a finite power of the other, a Morita equivalence between their endomorphism rings carries one to
-  the other.
-* `TauCeti.isMoritaEquivalent_moduleEnd_mulOpposite`: **a ring is Morita equivalent to the opposite
-  endomorphism ring of any progenerator.**
-* `CategoryTheory.Equivalence.isMoritaEquivalent`: the algebras of two `R`-linearly equivalent
-  categories of finitely generated modules are Morita equivalent.
-* `TauCeti.exists_finiteModules_equivalence_iff_isMoritaEquivalent`: **`mod A` and `mod B` are
-  `R`-linearly equivalent exactly when `A` and `B` are Morita equivalent.**
-* `TauCeti.isMoritaEquivalent_iff_exists_progenerator`: `B` is Morita equivalent to `A` exactly when
-  `B ≃ₐ[R] (End_A P)ᵐᵒᵖ` for a progenerator `P` of `A`.
+* {forward}`TauCeti.isMoritaEquivalent_moduleEnd_mulOpposite_of_sum_comp_eq_id`: if each of two
+  modules is a retract of a finite power of the other, their opposite endomorphism rings are Morita
+  equivalent.
+* {forward}`TauCeti.exists_moritaEquivalence_moduleEnd_of_comp_eq_id`: if each of two modules is a
+  retract of a finite power of the other, a Morita equivalence between their endomorphism rings
+  carries one to the other.
+* {forward}`TauCeti.isMoritaEquivalent_moduleEnd_mulOpposite`: *a ring is Morita equivalent to the
+  opposite endomorphism ring of any progenerator.*
+* {forward}`CategoryTheory.Equivalence.isMoritaEquivalent`: the algebras of two $`R`-linearly
+  equivalent categories of finitely generated modules are Morita equivalent.
+* {forward}`TauCeti.exists_finiteModules_equivalence_iff_isMoritaEquivalent`:
+  *$`\operatorname{mod}(A)` and $`\operatorname{mod}(B)` are $`R`-linearly equivalent exactly when
+  $`A` and $`B` are Morita equivalent.*
+* {forward}`TauCeti.isMoritaEquivalent_iff_exists_progenerator`: $`B` is Morita equivalent to $`A`
+  exactly when $`B \simeq_{R\text{-alg}} (\operatorname{End}_A(P))^{\mathrm{mop}}` (an $`R`-algebra
+  isomorphism) for a progenerator $`P` of $`A`.
 
 ## References
 
-* T. Y. Lam, *Lectures on Modules and Rings*, Graduate Texts in Mathematics 189, §18 (progenerators,
+* T. Y. Lam, _Lectures on Modules and Rings_, Graduate Texts in Mathematics 189, §18 (progenerators,
   Morita I and the corner-ring description).
-* F. W. Anderson, K. R. Fuller, *Rings and Categories of Modules*, 2nd ed., GTM 13, Springer (1992),
+* F. W. Anderson, K. R. Fuller, _Rings and Categories of Modules_, 2nd ed., GTM 13, Springer (1992),
   §22.
-* M. Auslander, I. Reiten, S. O. Smalø, *Representation Theory of Artin Algebras*, Cambridge Studies
+* M. Auslander, I. Reiten, S. O. Smalø, _Representation Theory of Artin Algebras_, Cambridge Studies
   in Advanced Mathematics 36 (1995), §II.2.
 -/
 
@@ -81,9 +89,9 @@ variable (R : Type*) [CommSemiring R] {A : Type*} [Semiring A] [Algebra R A]
   {X Y : Type u} [AddCommGroup X] [Module A X] [Module R X] [IsScalarTower R A X]
   [AddCommGroup Y] [Module A Y] [Module R Y] [IsScalarTower R A Y]
 
-/-- If each of two modules `X` and `Y` is a retract of a finite power of the other, their opposite
-endomorphism rings are Morita equivalent. The hypotheses write each identity map as a finite sum of
-maps factoring through the other module. -/
+/-- If each of two modules {lean}`X` and {lean}`Y` is a retract of a finite power of the other,
+their opposite endomorphism rings are Morita equivalent. The hypotheses write each identity map as a
+finite sum of maps factoring through the other module. -/
 theorem isMoritaEquivalent_moduleEnd_mulOpposite_of_sum_comp_eq_id
     {ι κ : Type*} (s : Finset ι) (u : ι → X →ₗ[A] Y) (v : ι → Y →ₗ[A] X)
     (huv : ∑ j ∈ s, u j ∘ₗ v j = .id)
@@ -105,10 +113,11 @@ theorem isMoritaEquivalent_moduleEnd_mulOpposite_of_sum_comp_eq_id
   exact (IsMoritaEquivalent.of_algEquiv R (cornerOpEndRetractAlgEquiv R hX).symm).trans R
     ((h₁.symm R).trans R (h₂.trans R (.of_algEquiv R (cornerOpEndRetractAlgEquiv R hY))))
 
-/-- **Morita equivalence between the endomorphism rings of two modules in each other's additive
-closure.** If each of two `A`-modules `X` and `Y` is a retract of a finite power of the other, a
-Morita equivalence between `Module.End A X` and `Module.End A Y` carries `X` to `Y`. Both rings are
-corners of `Module.End A (X × Y)` at full idempotents. -/
+/-- *Morita equivalence between the endomorphism rings of two modules in each other's additive
+closure.* If each of two {lean}`A`-modules {lean}`X` and {lean}`Y` is a retract of a finite power of
+the other, a Morita equivalence between {lean}`Module.End A X` and {lean}`Module.End A Y` carries
+{lean}`X` to {lean}`Y`. Both rings are corners of {lean}`Module.End A (X × Y)` at full idempotents.
+-/
 theorem exists_moritaEquivalence_moduleEnd_of_comp_eq_id {m n : ℕ}
     {s : Y →ₗ[A] (Fin m → X)} {r : (Fin m → X) →ₗ[A] Y} (hrs : r ∘ₗ s = .id)
     {s' : X →ₗ[A] (Fin n → Y)} {r' : (Fin n → Y) →ₗ[A] X} (hrs' : r' ∘ₗ s' = .id) :
@@ -166,9 +175,10 @@ section Progenerator
 variable (R : Type*) [CommSemiring R] {A : Type u} [Ring A] [Algebra R A]
   (P : Type u) [AddCommGroup P] [Module A P] [Module R P] [IsScalarTower R A P]
 
-/-- **A ring is Morita equivalent to the opposite endomorphism ring of a progenerator**: a finitely
-generated projective generator `P` of `A`. For `P = A` the ring `(End_A A)ᵐᵒᵖ` is `A` itself, and
-for `P = Aⁿ` it is the matrix ring `Matₙ(A)`. -/
+/-- *A ring is Morita equivalent to the opposite endomorphism ring of a progenerator*: a finitely
+generated projective generator {lean}`P` of {lean}`A`. For $`P = A` the ring
+$`(\operatorname{End}_A A)^{mop}` is {lean}`A` itself, and for $`P = A^n` it is the matrix ring
+$`\operatorname{Mat}_n(A)`. -/
 theorem isMoritaEquivalent_moduleEnd_mulOpposite [Module.Finite A P] [Module.Projective A P]
     [Module.IsGenerator A P] : IsMoritaEquivalent R A (Module.End A P)ᵐᵒᵖ := by
   obtain ⟨n, f, g, -, -, hfg⟩ := Module.Finite.exists_comp_eq_id_of_projective A P
@@ -194,9 +204,10 @@ variable {A B : Type u} [Ring A] [Ring B] (e : FGModuleCat.{u} A ≌ FGModuleCat
 variable (R : Type*) [CommSemiring R] [Algebra R A] [Algebra R B] [e.functor.Linear R]
 
 include e in
-/-- **If the categories of finitely generated modules are `R`-linearly equivalent, then `A` and `B`
-are Morita equivalent.** The image `P` of the regular `A`-module is a progenerator of `B` with
-`(End_B P)ᵐᵒᵖ ≃ₐ[R] A`. -/
+/-- *If the categories of finitely generated modules are {lean}`R`-linearly equivalent, then
+{lean}`A` and {lean}`B` are Morita equivalent.* The image $`P` of the regular {lean}`A`-module is a
+progenerator of {lean}`B` with $`(\operatorname{End}_B(P))^{\mathrm{mop}} \simeq_{R\text{-alg}} A`
+(an $`R`-algebra isomorphism). -/
 theorem isMoritaEquivalent : IsMoritaEquivalent R A B :=
   have := e.moduleProjective_functor_obj_regular
   have := e.isGenerator_functor_obj_regular
@@ -209,17 +220,17 @@ namespace TauCeti
 
 variable (R : Type*) [CommSemiring R] (A B : Type u) [Ring A] [Ring B] [Algebra R A] [Algebra R B]
 
-/-- **Morita equivalence through finitely generated modules.** `A` and `B` are Morita equivalent
-exactly when the categories of finitely generated `A`-modules and `B`-modules are `R`-linearly
-equivalent. -/
+/-- *Morita equivalence through finitely generated modules.* {lean}`A` and {lean}`B` are Morita
+equivalent exactly when the categories of finitely generated {lean}`A`-modules and {lean}`B`-modules
+are {lean}`R`-linearly equivalent. -/
 theorem exists_finiteModules_equivalence_iff_isMoritaEquivalent :
     (∃ e : FGModuleCat.{u} A ≌ FGModuleCat.{u} B, e.functor.Linear R) ↔
       IsMoritaEquivalent R A B := by
   refine ⟨fun ⟨e, _⟩ ↦ e.isMoritaEquivalent R, fun ⟨⟨m⟩⟩ ↦ ?_⟩
   exact ⟨m.eqv.finiteModulesEquivalence, inferInstance⟩
 
-/-- **Morita equivalence through progenerators.** `A` and `B` are Morita equivalent exactly when `B`
-is the opposite endomorphism algebra of a progenerator of `A`. -/
+/-- *Morita equivalence through progenerators.* {lean}`A` and {lean}`B` are Morita equivalent
+exactly when {lean}`B` is the opposite endomorphism algebra of a progenerator of {lean}`A`. -/
 theorem isMoritaEquivalent_iff_exists_progenerator :
     IsMoritaEquivalent R A B ↔
       ∃ (P : Type u) (_ : AddCommGroup P) (_ : Module A P) (_ : Module R P)

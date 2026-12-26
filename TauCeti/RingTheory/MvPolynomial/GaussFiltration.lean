@@ -12,45 +12,52 @@ public import Mathlib.Algebra.Order.Archimedean.Real.Basic
 public import Mathlib.RingTheory.MvPolynomial.Homogeneous
 import Mathlib.Algebra.Order.Floor.Ring
 import TauCeti.Data.Finsupp.Weight
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Gauss filtrations of polynomial rings with real weights
 
-For a ring element `w` the `w`-adic filtration of a commutative ring `R` is the family, indexed
-by `t ∈ ℝ`, of the additive subgroups `{x | w ^ ⌈t⌉₊ ∣ x}`, where `⌈t⌉₊` is the ceiling truncated
-at `0`. It is decreasing and multiplicative. Given such a filtration `F` of `R` and real weights
-`c` of the variables, the *Gauss filtration* of `MvPolynomial σ R` at level `t` consists of the
-polynomials whose coefficient at each monomial `X ^ α` lies in `F (t - c · α)`, where `c · α` is
-the weight `Finsupp.weight c α`: each term has order plus weight at least `t`. For the `w`-adic
-filtration this is the Gauss valuation with weights of the variables, read as a filtration.
+For a ring element $`w` the $`w`-adic filtration of a commutative ring $`R` is the family, indexed
+by $`t \in \mathbb{R}`, of the additive subgroups $`\{x \mid w^{\lceil t\rceil_+} \mid x\}`, where
+$`\lceil t\rceil_+` is the ceiling truncated at $`0`. It is decreasing and multiplicative. Given
+such a filtration $`F` of $`R` and real weights $`c` of the variables, the _Gauss filtration_ of
+{name}`MvPolynomial` $`R[X_\sigma]` at level $`t` consists of the polynomials whose coefficient
+at each monomial $`X^{\alpha}` lies in $`F (t - c \cdot \alpha)`, where $`c \cdot \alpha` is the
+weight {name}`Finsupp.weight` of $`\alpha` for $`c`: each term has order plus weight at least $`t`.
+For the $`w`-adic filtration this is the Gauss valuation with weights of the variables, read as a
+filtration.
 
 ## Main definitions
 
-* `TauCeti.adicFiltration w t`: the elements divisible by `w ^ ⌈t⌉₊`.
-* `TauCeti.gaussFiltration F c t`: the polynomials whose coefficient at `X ^ α` lies in
-  `F (t - c · α)`.
+* {forward}`TauCeti.adicFiltration` $`w` $`t`: the elements divisible by $`w^{\lceil t\rceil_+}`.
+* {forward}`TauCeti.gaussFiltration` $`F` $`c` $`t`: the polynomials whose coefficient at
+  $`X^{\alpha}` lies in $`F (t - c \cdot \alpha)`.
 
 ## Main results
 
-* `TauCeti.adicFiltration.gradedMonoid`, `TauCeti.gaussFiltration.gradedMonoid`: both filtrations
-  are multiplicative, as `SetLike.GradedMonoid` instances; `TauCeti.antitone_adicFiltration` and
-  `TauCeti.antitone_gaussFiltration` say that they decrease.
-* `MvPolynomial.IsHomogeneous.mem_gaussFiltration_of_dvd_coeff`: a homogeneous polynomial of
-  degree `n` whose coefficients are divisible by `w ^ a` lies at level `a + n * b` of the
-  `w`-adic Gauss filtration if all variables occurring in it have weight at least `b`.
-* `AlgHom.mem_of_mem_gaussFiltration`: a substitution preserving the variable weights and
+* {forward}`TauCeti.adicFiltration.gradedMonoid`, {forward}`TauCeti.gaussFiltration.gradedMonoid`:
+  both filtrations are multiplicative, as {name}`SetLike.GradedMonoid` instances;
+  {forward}`TauCeti.antitone_adicFiltration` and {forward}`TauCeti.antitone_gaussFiltration` say
+  that they decrease.
+* {forward}`MvPolynomial.IsHomogeneous.mem_gaussFiltration_of_dvd_coeff`: a homogeneous polynomial
+  of degree $`n` whose coefficients are divisible by $`w^a` lies at level $`a + n \cdot b` of the
+  $`w`-adic Gauss filtration if all variables occurring in it have weight at least $`b`.
+* {forward}`AlgHom.mem_of_mem_gaussFiltration`: a substitution preserving the variable weights and
   coefficient levels preserves Gauss-filtration membership without target antitonicity.
-* `TauCeti.algHom_sub_mem_of_mem_gaussFiltration`: substitutions respect weights. If `χ` sends
-  each variable `X i` to level `c i` of a multiplicative filtration `G` of an algebra, and
-  `ψ X i - χ X i` lies higher, at level `c i + ε` for some `ε ≥ 0`, then `ψ` sends level `t` of
-  the Gauss filtration to level `t` of `G`, and `ψ f - χ f` lies in level `t + ε`.
-* `TauCeti.abs_weight_sub_le_of_not_dvd_coeff`: Gauss bounds for weights `c` and `-c` confine
-  the weight of a coefficient not divisible by `w ^ k` to within `e + k - 1` of `t`.
+* {forward}`TauCeti.algHom_sub_mem_of_mem_gaussFiltration`: substitutions respect weights. If
+  $`\chi` sends each variable $`X(i)` to level $`c(i)` of a multiplicative filtration $`G` of an
+  algebra, and $`\psi X i - \chi X i` lies higher, at level $`c i + \varepsilon` for some
+  $`\varepsilon \ge 0`, then $`\psi` sends level $`t` of the Gauss filtration to level $`t` of $`G`,
+  and $`\psi f - \chi f` lies in level $`t + \varepsilon`.
+* {forward}`TauCeti.abs_weight_sub_le_of_not_dvd_coeff`: Gauss bounds for weights $`c` and $`-c`
+  confine the weight of a coefficient not divisible by $`w^k` to within $`e + k - 1` of $`t`.
 
-The definitions and results are adapted from `New.adicFiltration`, `New.gaussFiltration` and
-`New.algHom_sub_mem_of_mem_gaussFiltration` in the file
-`New/UpperBound/ElementaryDivisors/RootLemma.lean` of grh-lean
-(https://github.com/lsernau/grh-lean, Apache 2.0, Copyright 2026 Anthropic, PBC).
+The definitions and results are adapted from the source's adic filtration, its Gauss filtration and
+its lemma that substitutions respect weights in the file
+[New/UpperBound/ElementaryDivisors/RootLemma.lean](https://github.com/lsernau/grh-lean/blob/main/New/UpperBound/ElementaryDivisors/RootLemma.lean)
+of grh-lean (https://github.com/lsernau/grh-lean, Apache 2.0, Copyright 2026 Anthropic, PBC).
 -/
 
 public section
@@ -63,8 +70,8 @@ section Filtration
 
 variable {σ : Type*} {R A : Type*} [CommRing R] [CommRing A] [Algebra R A]
 
-/-- For a ring element `w` and real `t`, the additive subgroup of elements divisible by `w` to the
-power `⌈t⌉₊ = max(⌈t⌉, 0)`. -/
+/-- For a ring element {lean}`w` and real {lean}`t`, the additive subgroup of elements divisible by
+{lean}`w` to the power $`\lceil t\rceil_+ = \max(\lceil t\rceil, 0)`. -/
 def adicFiltration (w : R) (t : ℝ) : AddSubgroup R where
   carrier := {x : R | w ^ ⌈t⌉₊ ∣ x}
   add_mem' := Dvd.dvd.add
@@ -76,26 +83,26 @@ theorem mem_adicFiltration_iff {w : R} {t : ℝ} {x : R} :
     x ∈ adicFiltration w t ↔ w ^ ⌈t⌉₊ ∣ x :=
   Iff.rfl
 
-/-- The `w`-adic filtration is multiplicative. -/
+/-- The {lean}`w`-adic filtration is multiplicative. -/
 instance adicFiltration.gradedMonoid (w : R) : SetLike.GradedMonoid (adicFiltration w) where
   one_mem := by simp
   mul_mem s t x y hx hy :=
     calc w ^ ⌈s + t⌉₊ ∣ w ^ (⌈s⌉₊ + ⌈t⌉₊) := pow_dvd_pow w (ceil_add_le s t)
       _ ∣ x * y := by simpa [pow_add] using mul_dvd_mul hx hy
 
-/-- The `w`-adic filtration is decreasing. -/
+/-- The {lean}`w`-adic filtration is decreasing. -/
 theorem antitone_adicFiltration (w : R) : Antitone (adicFiltration w) :=
   fun _ _ hst _ hx ↦ (pow_dvd_pow w (ceil_mono hst)).trans hx
 
-/-- An element lies in the level `t ≤ 0` of the `w`-adic filtration; more generally, it suffices
-that `t ≤ 0` when the element is non-zero. -/
+/-- An element lies in the level $`t \le 0` of the {lean}`w`-adic filtration; more generally, it
+suffices that $`t \le 0` when the element is non-zero. -/
 theorem mem_adicFiltration_of_nonpos {w x : R} {t : ℝ} (h_nonpos : x ≠ 0 → t ≤ 0) :
     x ∈ adicFiltration w t := by
   by_cases hx : x = 0 <;> simp_all [ceil_eq_zero.2]
 
-/-- The Gauss filtration: for additive subgroups `F t` of `R` and real weights `c` of the
-variables, the additive group of polynomials whose coefficient at each `X ^ α` lies in
-`F (t - c · α)`. -/
+/-- The Gauss filtration: for additive subgroups {lean}`F t` of {lean}`R` and real weights {lean}`c`
+of the variables, the additive group of polynomials whose coefficient at each $`X^{\alpha}` lies in
+$`F (t - c \cdot \alpha)`. -/
 def gaussFiltration (F : ℝ → AddSubgroup R) (c : σ → ℝ) (t : ℝ) :
     AddSubgroup (MvPolynomial σ R) where
   carrier := {f : MvPolynomial σ R | ∀ α : σ →₀ ℕ, f.coeff α ∈ F (t - weight c α)}
@@ -110,7 +117,8 @@ theorem mem_gaussFiltration_iff {f : MvPolynomial σ R} :
     f ∈ gaussFiltration F c t ↔ ∀ α : σ →₀ ℕ, f.coeff α ∈ F (t - weight c α) :=
   Iff.rfl
 
-/-- The term `x X ^ α` lies in level `t` of the Gauss filtration if `x` lies in `F (t - c · α)`. -/
+/-- The term $`x X^{\alpha}` lies in level {lean}`t` of the Gauss filtration if {lean}`x` lies in
+$`F (t - c \cdot \alpha)`. -/
 theorem monomial_mem_gaussFiltration {α : σ →₀ ℕ} {x : R} (hx : x ∈ F (t - weight c α)) :
     monomial α x ∈ gaussFiltration F c t := by
   classical
@@ -140,11 +148,12 @@ instance gaussFiltration.gradedMonoid [SetLike.GradedMonoid F] :
 theorem antitone_gaussFiltration (hF : Antitone F) : Antitone (gaussFiltration F c) :=
   fun _ _ hst _ hf α ↦ hF (sub_le_sub_right hst _) (hf α)
 
-/-- **Substitutions respect weights.** Let `G` be a decreasing multiplicative filtration of the
-`R`-algebra `A` such that the algebra map sends `F s` into `G s`, and let `f` lie in level `t` of
-the Gauss filtration for `F` and the weights `c` of the variables. Let `χ`, `ψ` be substitutions
-with `χ X i` in `G (c i)` and `ψ X i - χ X i` in `G (c i + ε)` for some `ε ≥ 0`. Then `ψ f` lies
-in `G t` and `ψ f - χ f` in `G (t + ε)`. -/
+/-- *Substitutions respect weights.* Let {lean}`G` be a decreasing multiplicative filtration of the
+{lean}`R`-algebra {lean}`A` such that the algebra map sends $`F(s)` into $`G(s)`, and let {lean}`f`
+lie in level {lean}`t` of the Gauss filtration for {lean}`F` and the weights {lean}`c` of the
+variables. Let {lean}`χ`, {lean}`ψ` be substitutions with $`\chi X i` in $`G(c(i))` and
+$`\psi X i - \chi X i` in $`G(c(i) + \varepsilon)` for some $`\varepsilon \ge 0`. Then {lean}`ψ f`
+lies in {lean}`G t` and {lean}`ψ f - χ f` in {lean}`G (t + ε)`. -/
 theorem algHom_sub_mem_of_mem_gaussFiltration (χ : MvPolynomial σ R →ₐ[R] A)
     (G : ℝ → AddSubgroup A) [SetLike.GradedMonoid G] (hG : Antitone G)
     {f : MvPolynomial σ R} (hf : f ∈ gaussFiltration F c t)
@@ -179,10 +188,12 @@ theorem algHom_sub_mem_of_mem_gaussFiltration (χ : MvPolynomial σ R →ₐ[R] 
       (by simpa [← add_assoc] using mul_mem_graded hψp (hψ i))
 
 /-- Bounds for opposite Gauss weights confine the weights of coefficients not divisible by
-`w ^ k`. The loss is the common filtration error `e` plus the maximum allowed integral
-coefficient order, `k - 1`. This adapts the two-sided divisibility argument of
-`New.FrobeniusCycle.abs_defect_sub_copyWeight_le` in
-[grh-lean, `FrobeniusFactors.lean`](https://github.com/lsernau/grh-lean/blob/72fead102f663d5c7a407964a13dc0cf9d977207/grh/src/New/UpperBound/ElementaryDivisors/FrobeniusFactors.lean). -/
+{lean}`w ^ k`. The loss is the common filtration error {lean}`e` plus the maximum allowed integral
+coefficient order, {lean}`k - 1`. This adapts the two-sided divisibility argument of
+[New.FrobeniusCycle.abs\_defect\_sub\_copyWeight\_le][grh] in grh-lean, file FrobeniusFactors.lean.
+
+[grh]: https://github.com/lsernau/grh-lean/blob/72fead102f663d5c7a407964a13dc0cf9d977207/grh/src/New/UpperBound/ElementaryDivisors/FrobeniusFactors.lean#L736
+-/
 theorem abs_weight_sub_le_of_not_dvd_coeff {w : R} {f : MvPolynomial σ R} {e : ℝ}
     (hpos : f ∈ gaussFiltration (adicFiltration w) c (t - e))
     (hneg : f ∈ gaussFiltration (adicFiltration w) (-c) (-t - e))
@@ -200,8 +211,8 @@ theorem abs_weight_sub_le_of_not_dvd_coeff {w : R} {f : MvPolynomial σ R} {e : 
 
 end Filtration
 
-/-- A substitution preserving the weights of variables and the coefficient levels sends
-level `t` of the Gauss filtration into level `t` of a multiplicative target family `G`.
+/-- A substitution preserving the weights of variables and the coefficient levels sends level
+{lean}`t` of the Gauss filtration into level {lean}`t` of a multiplicative target family {lean}`G`.
 The target need not be decreasing. -/
 theorem _root_.AlgHom.mem_of_mem_gaussFiltration {σ R A : Type*} [CommRing R] [Ring A] [Algebra R A]
     (χ : MvPolynomial σ R →ₐ[R] A) (G : ℝ → AddSubgroup A) [SetLike.GradedMul G]
@@ -229,8 +240,8 @@ theorem _root_.AlgHom.mem_of_mem_gaussFiltration {σ R A : Type*} [CommRing R] [
 end TauCeti
 
 open TauCeti MvPolynomial in
-/-- A homogeneous polynomial of degree `n` whose coefficients are divisible by `w ^ a`
-lies at Gauss level `a + n * b` if every variable occurring in it has weight at least `b`. -/
+/-- A homogeneous polynomial of degree {lean}`n` whose coefficients are divisible by $`w^a` lies at
+Gauss level $`a + n \cdot b` if every variable occurring in it has weight at least {lean}`b`. -/
 theorem MvPolynomial.IsHomogeneous.mem_gaussFiltration_of_dvd_coeff
     {σ R : Type*} [CommRing R] {p : MvPolynomial σ R} {n a : ℕ} (hp : p.IsHomogeneous n)
     {w : R} {c : σ → ℝ} {b : ℝ} (hc : ∀ i ∈ p.vars, b ≤ c i)

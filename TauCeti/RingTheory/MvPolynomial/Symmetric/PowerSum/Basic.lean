@@ -19,55 +19,62 @@ import TauCeti.RingTheory.MvPolynomial.Symmetric.Complete.Basic
 import TauCeti.GroupTheory.GroupAction.Burnside
 import TauCeti.GroupTheory.GroupAction.DomAct
 import TauCeti.GroupTheory.Perm.Partition
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Power sums over the cycle type of a permutation
 
-Let `π` be a permutation of a finite set `α`, with cycle lengths `ρ₁, ρ₂, …` (fixed points
-counted as cycles of length one), and let `p_ρ = ∏ᵢ p_{ρᵢ}` be the corresponding product of power
-sums in the variables `x_i`, `i ∈ σ`.  Expanding the product chooses one variable for each cycle
-of `π`, that is, a colouring `f : α → σ` constant on the cycles of `π`:
+Let $`\pi` be a permutation of a finite set $`\alpha`, with cycle lengths $`\rho_1, \rho_2, \ldots`
+(fixed points counted as cycles of length one), and let $`p_{\rho} = \prod_i p_{\rho_i}` be the
+corresponding product of power sums in the variables $`x_i`, $`i \in \sigma`. Expanding the product
+chooses one variable for each cycle of $`\pi`, that is, a colouring $`f : \alpha \to \sigma`
+constant on the cycles of $`\pi`:
 
-`p_ρ = ∑_{f : α → σ, f ∘ π = f} ∏_{a ∈ α} x_{f a}`.
+$`p_{\rho} = \sum_{f : \alpha \to \sigma, f \circ \pi = f} \prod_{a \in \alpha} x_{f a}`.
 
-So the coefficient of `x^d` in `p_ρ` is the number of `π`-invariant colourings of `α` using each
-colour `i` exactly `d i` times.  This is the combinatorial half of the Frobenius formula for the
-permutation characters of the symmetric group: an invariant colouring with prescribed colour
-multiplicities is a tabloid fixed by `π`, so these coefficients are the values of the permutation
-characters of the Young permutation modules.
+So the coefficient of $`x^d` in $`p_{\rho}` is the number of $`\pi`-invariant colourings of
+$`\alpha` using each colour $`i` exactly $`d(i)` times. This is the combinatorial half of the
+Frobenius formula for the permutation characters of the symmetric group: an invariant colouring with
+prescribed colour multiplicities is a tabloid fixed by $`\pi`, so these coefficients are the values
+of the permutation characters of the Young permutation modules.
 
-Summing over the elements of a group `G` of permutations counts each colouring once for each
+Summing over the elements of a group $`G` of permutations counts each colouring once for each
 element of its stabilizer. The stabilizers of the colourings in one orbit have orders summing to
-`|G|`, so the sum is `|G|` times the sum of one monomial for each orbit: this is the polynomial
+$`|G|`, so the sum is $`|G|` times the sum of one monomial for each orbit: this is the polynomial
 identity behind Pólya's enumeration theorem.
 
 ## Main results
 
-* `TauCeti.pderiv_psum`: the partial derivative of a power sum is a power of a single
+* {forward}`TauCeti.pderiv_psum`: the partial derivative of a power sum is a power of a single
   variable multiplied by the degree.
 
-* `TauCeti.psumPart_isSymmetric` and `TauCeti.isHomogeneous_psumPart`: a product of power sums
-  over a partition of `n` is symmetric and homogeneous of degree `n`, that is, it lies in
-  `TauCeti.symmetricHomogeneousSubmodule` (`TauCeti.psumPart_mem_symmetricHomogeneousSubmodule`).
-* `TauCeti.psumPart_partition_sumCongr` and `TauCeti.psumPart_partition_finSumPerm`: the
-  power-sum product of a sum or block permutation is the product of the power-sum products of its
-  two blocks; `TauCeti.psumPart_partition_permCongr`: it is invariant under transport along an
+* {forward}`TauCeti.psumPart_isSymmetric` and {forward}`TauCeti.isHomogeneous_psumPart`: a product
+  of power sums over a partition of $`n` is symmetric and homogeneous of degree $`n`, that is, it
+  lies in {name}`TauCeti.symmetricHomogeneousSubmodule`
+  ({forward}`TauCeti.psumPart_mem_symmetricHomogeneousSubmodule`).
+* {forward}`TauCeti.psumPart_partition_sumCongr` and
+  {forward}`TauCeti.psumPart_partition_finSumPerm`: the power-sum product of a sum or block
+  permutation is the product of the power-sum products of its two blocks;
+  {forward}`TauCeti.psumPart_partition_permCongr`: it is invariant under transport along an
   equivalence.
-* `TauCeti.psumPart_partition_eq_sum_prod_X`: **the power-sum product over the cycle type of `π`
-  is the generating function of the `π`-invariant colourings.**
-* `TauCeti.coeff_psumPart_partition`: its coefficient at `x^d` counts the `π`-invariant colourings
-  with `d i` points of each colour `i`.
-* `TauCeti.sum_psumPart_partition_eq_natCard_nsmul_sum_quotient`: summed over a group `G` of
-  permutations, the power-sum products give `|G|` times the sum of the monomials `∏_a x_{f a}` of
-  one colouring `f` in each `G`-orbit.
-* `TauCeti.sum_card_smul_psumPart_partition`: **averaged over `Equiv.Perm α` against the number of
-  invariant colourings with fiber sizes `r`, the power-sum products give `(card α)! • ∏ᵢ h_{r i}`.**
+* {forward}`TauCeti.psumPart_partition_eq_sum_prod_X`: *the power-sum product over the cycle type of
+  $`\pi` is the generating function of the $`\pi`-invariant colourings.*
+* {forward}`TauCeti.coeff_psumPart_partition`: its coefficient at $`x^d` counts the $`\pi`-invariant
+  colourings with $`d(i)` points of each colour $`i`.
+* {forward}`TauCeti.sum_psumPart_partition_eq_natCard_nsmul_sum_quotient`: summed over a group $`G`
+  of permutations, the power-sum products give $`|G|` times the sum of the monomials
+  $`\prod_a x_{f a}` of one colouring $`f` in each $`G`-orbit.
+* {forward}`TauCeti.sum_card_smul_psumPart_partition`: *averaged over {forward_lean}`Equiv.Perm α`
+  against the number of invariant colourings with fiber sizes $`r`, the power-sum products give
+  $`(\operatorname{card} \alpha)! \cdot \prod_i h_{r(i)}`.*
 
 ## References
 
-* [I. G. Macdonald, *Symmetric Functions and Hall Polynomials*][macdonald1995], Chapter I,
+* {cite "macdonald1995"}[I. G. Macdonald, _Symmetric Functions and Hall Polynomials_], Chapter I,
   Section 7.
-* R. P. Stanley, *Enumerative Combinatorics, Vol. 2*, Proposition 7.7.1 and Section 7.18.
+* R. P. Stanley, _Enumerative Combinatorics, Vol. 2_, Proposition 7.7.1 and Section 7.18.
 -/
 
 public section
@@ -78,7 +85,7 @@ open Equiv Equiv.Perm Finset MvPolynomial
 
 variable {σ : Type*} (R : Type*) [CommSemiring R]
 
-/-- **A product of power sums is a symmetric polynomial**, each factor being symmetric. -/
+/-- *A product of power sums is a symmetric polynomial*, each factor being symmetric. -/
 theorem psumPart_isSymmetric [Fintype σ] {n : ℕ} (μ : n.Partition) :
     (psumPart σ R μ).IsSymmetric := by
   rw [psumPart]
@@ -86,11 +93,12 @@ theorem psumPart_isSymmetric [Fintype σ] {n : ℕ} (μ : n.Partition) :
   obtain ⟨k, -, rfl⟩ := Multiset.mem_map.mp hp
   exact psum_isSymmetric σ R k
 
-/-- The power sum `p_k = ∑ᵢ xᵢ ^ k` is homogeneous of degree `k`. -/
+/-- The power sum $`p_k = \sum_i x_i ^ k` is homogeneous of degree {lean}`k`. -/
 theorem isHomogeneous_psum [Fintype σ] (k : ℕ) : (psum σ R k).IsHomogeneous k :=
   IsHomogeneous.sum _ _ _ fun i _ => isHomogeneous_X_pow i k
 
-/-- The `i`-th partial derivative of the degree-`n` power sum is `n * X i ^ (n - 1)`. -/
+/-- The {lean}`i`-th partial derivative of the degree-{lean}`n` power sum is
+$`n \cdot X(i)^{n - 1}`. -/
 @[simp]
 theorem pderiv_psum [Fintype σ] (i : σ) (n : ℕ) :
     pderiv i (psum σ R n) = (n : MvPolynomial σ R) * X i ^ (n - 1) := by
@@ -102,18 +110,18 @@ theorem pderiv_psum [Fintype σ] (i : σ) (n : ℕ) :
   · exact fun hi ↦ (hi (Finset.mem_univ i)).elim
 
 variable {R} in
-/-- **Stability of the power sums of positive degree**: setting the last of `d + 1` variables to
-zero turns `p_n` in `d + 1` variables into `p_n` in `d` variables. For `n = 0` this fails, as the
-zeroth power sum counts the variables.
+/-- *Stability of the power sums of positive degree*: setting the last of $`d + 1` variables to zero
+turns $`p_n` in $`d + 1` variables into $`p_n` in {lean}`d` variables. For $`n = 0` this fails, as
+the zeroth power sum counts the variables.
 
-Not a `simp` lemma: `simp` rewrites `aeval` to `bind₁` by `MvPolynomial.aeval_eq_bind₁`, so this
-left-hand side is not in `simp`-normal form. -/
+Not a {tactic}`simp` lemma: {tactic}`simp` rewrites {name}`aeval` to {name}`bind₁` by
+{name}`MvPolynomial.aeval_eq_bind₁`, so this left-hand side is not in {tactic}`simp`-normal form. -/
 theorem aeval_snoc_zero_psum (d : ℕ) {n : ℕ} (hn : n ≠ 0) :
     aeval (Fin.snoc (X : Fin d → MvPolynomial (Fin d) R) 0) (psum (Fin (d + 1)) R n) =
       psum (Fin d) R n := by
   simp [psum, map_sum, Fin.sum_univ_castSucc, hn]
 
-/-- **A product of power sums is homogeneous**, of degree the number its partition partitions. -/
+/-- *A product of power sums is homogeneous*, of degree the number its partition partitions. -/
 theorem isHomogeneous_psumPart [Fintype σ] {n : ℕ} (μ : n.Partition) :
     (psumPart σ R μ).IsHomogeneous n := by
   rw [psumPart]
@@ -123,7 +131,7 @@ theorem isHomogeneous_psumPart [Fintype σ] {n : ℕ} (μ : n.Partition) :
         ⟨psum_isSymmetric σ R k, isHomogeneous_psum R k⟩)).2
   simpa only [Multiset.map_id, μ.parts_sum] using h
 
-/-- **A product of power sums is symmetric and homogeneous**, of degree the number its partition
+/-- *A product of power sums is symmetric and homogeneous*, of degree the number its partition
 partitions. -/
 theorem psumPart_mem_symmetricHomogeneousSubmodule [Fintype σ] {n : ℕ} (μ : n.Partition) :
     psumPart σ R μ ∈ symmetricHomogeneousSubmodule σ R n :=
@@ -164,9 +172,9 @@ section InvariantColouring
 /-- Local decidable equality for colourings in the power-sum expansion. -/
 noncomputable local instance instDecidableEqPowerSumColour : DecidableEq σ := Classical.decEq σ
 
-/-- **The power-sum product over the cycle type of `π` is the generating function of the
-`π`-invariant colourings**: `p_ρ = ∑_{f ∘ π = f} ∏_a x_{f a}`, where `ρ` is the cycle type of `π`
-with its fixed points counted as parts equal to one. -/
+/-- *The power-sum product over the cycle type of {lean}`π` is the generating function of the
+{lean}`π`-invariant colourings*: $`p_{\rho} = \sum_{f \circ \pi = f} \prod_a x_{f a}`, where $`\rho`
+is the cycle type of {lean}`π` with its fixed points counted as parts equal to one. -/
 theorem psumPart_partition_eq_sum_prod_X (π : Perm α) :
     psumPart σ R π.partition =
       ∑ f ∈ univ.filter fun f : α → σ => f ∘ π = f, ∏ a, X (f a) := by
@@ -193,9 +201,9 @@ theorem psumPart_partition_eq_sum_prod_X (π : Perm α) :
   rw [← Fintype.prod_fiberwise' m fun c => X (g c)]
   exact Finset.prod_congr rfl fun c _ => by rw [Finset.prod_const, Finset.card_univ]
 
-/-- **The coefficients of the power-sum product over the cycle type of `π` count invariant
-colourings**: the coefficient of `x^d` is the number of colourings `f : α → σ` fixed by `π` that
-use each colour `i` exactly `d i` times. -/
+/-- *The coefficients of the power-sum product over the cycle type of {lean}`π` count invariant
+colourings*: the coefficient of $`x^d` is the number of colourings $`f : \alpha \to \sigma` fixed by
+{lean}`π` that use each colour $`i` exactly $`d(i)` times. -/
 theorem coeff_psumPart_partition (π : Perm α) (d : σ →₀ ℕ) :
     (psumPart σ R π.partition).coeff d =
       #{f : α → σ | f ∘ π = f ∧ ∀ i, #{a | f a = i} = d i} := by
@@ -213,12 +221,12 @@ theorem coeff_psumPart_partition (π : Perm α) (d : σ →₀ ℕ) :
   rw [psumPart_partition_eq_sum_prod_X, coeff_sum]
   simp only [hX, coeff_monomial, sum_boole, filter_filter, hcontent]
 
-/-- **Burnside's lemma for the power sums of a permutation group.** For a group `G` of
-permutations of `α`, acting on the colourings `f : α → σ` by precomposition, the sum of the
-power-sum products over the cycle types of the elements of `G` is `|G|` times the sum, over the
-orbits, of the monomial `∏_a x_{f a}` of one colouring `f` in each orbit:
+/-- *Burnside's lemma for the power sums of a permutation group.* For a group {lean}`G` of
+permutations of {lean}`α`, acting on the colourings $`f : \alpha \to \sigma` by precomposition, the
+sum of the power-sum products over the cycle types of the elements of {lean}`G` is $`|G|` times the
+sum, over the orbits, of the monomial $`\prod_a x_{f a}` of one colouring $`f` in each orbit:
 
-`∑_{g ∈ G} p_{ρ(g)} = |G| • ∑_{orbits} ∏_a x_{f a}`. -/
+$`\sum_{g \in G} p_{\rho(g)} = |G| \cdot \sum_{\text{orbits}} \prod_a x_{f(a)}`. -/
 theorem sum_psumPart_partition_eq_natCard_nsmul_sum_quotient (G : Subgroup (Perm α))
     [Fintype G] [Fintype (_root_.MulAction.orbitRel.Quotient Gᵈᵐᵃ (α → σ))] :
     ∑ g : G, psumPart σ R (g : Perm α).partition =
@@ -246,9 +254,10 @@ section Average
 
 variable [DecidableEq σ] {ι : Type*} [Fintype ι] [DecidableEq ι]
 
-/-- A pair of colourings, one fixed by `π` with fibers of sizes `r` and one fixed by `π`, is a
-colouring by pairs fixed by `π` whose first coordinate has fibers of sizes `r`: the permutation
-character count times the power-sum product is a sum over such colourings by pairs. -/
+/-- A pair of colourings, one fixed by {lean}`π` with fibers of sizes {lean}`r` and one fixed by
+{lean}`π`, is a colouring by pairs fixed by {lean}`π` whose first coordinate has fibers of sizes
+{lean}`r`: the permutation character count times the power-sum product is a sum over such colourings
+by pairs. -/
 private theorem card_filter_smul_psumPart_eq_sum_ite (r : ι → ℕ) (π : Perm α) :
     #{c : α → ι | c ∘ π = c ∧ ∀ i, #{a | c a = i} = r i} • psumPart σ R π.partition =
       ∑ h : α → ι × σ, if h ∘ π = h ∧ ∀ i, #{a | (h a).1 = i} = r i
@@ -260,9 +269,9 @@ private theorem card_filter_smul_psumPart_eq_sum_ite (r : ι → ℕ) (π : Perm
     arrowProdEquivProdArrow, coe_fn_symm_mk, Prod.ext_iff, forall_and]
   tauto
 
-/-- For a colouring `h` of `α` by pairs, the sum over the permutations preserving `h` and the
-first coordinate fiber sizes `r` of the monomial of `h` is the size of the stabiliser of `h` times
-the term `F` of the fiber sizes of `h`. -/
+/-- For a colouring {lean}`h` of {lean}`α` by pairs, the sum over the permutations preserving
+{lean}`h` and the first coordinate fiber sizes {lean}`r` of the monomial of {lean}`h` is the size of
+the stabiliser of {lean}`h` times the term {lean}`F` of the fiber sizes of {lean}`h`. -/
 private theorem sum_ite_prod_X_eq_natCard_smul (r : ι → ℕ) (F : (ι × σ → ℕ) → MvPolynomial σ R)
     (hF : F = fun A => if ∀ i, ∑ s, A (i, s) = r i then ∏ s, X s ^ ∑ i, A (i, s) else 0)
     (h : α → ι × σ) :
@@ -294,16 +303,17 @@ private theorem sum_ite_prod_X_eq_natCard_smul (r : ι → ℕ) (F : (ι × σ �
     rw [← sum_filter, sum_const]
   · simp [hC]
 
-/-- **Averaging power sums against invariant colourings gives complete homogeneous polynomials**:
-for `r : ι → ℕ` with total `card α`,
+/-- *Averaging power sums against invariant colourings gives complete homogeneous polynomials*:
+for $`r : \iota \to \mathbb{N}` with total $`\operatorname{card} \alpha`,
 
-`∑_π #{c : α → ι | c ∘ π = c, c has fibers of sizes r} • p_{ρ(π)} = (card α)! • ∏ᵢ h_{r i}`.
+$`\sum_\pi \#\{c : \alpha \to \iota \mid c \circ \pi = c,\ c \text{ has fibers of sizes } r\} \cdot p_{\rho(\pi)} = (\operatorname{card} \alpha)! \cdot \prod_i h_{r(i)}`.
 
-The count on the left is the value at `π` of the permutation character on the colourings with
-fiber sizes `r`, so this is the statement that the Frobenius characteristic of that permutation
-representation is the product `∏ᵢ h_{r i}`.  Both sides expand over colourings of `α` by pairs
-`ι × σ`: the left side counts each pair colouring once for every permutation preserving it, and
-`TauCeti.sum_natCard_fiberSubgroup_smul` evaluates that count. -/
+The count on the left is the value at $`\pi` of the permutation character on the colourings with
+fiber sizes {lean}`r`, so this is the statement that the Frobenius characteristic of that
+permutation representation is the product $`\prod_i h_{r(i)}`. Both sides expand over colourings of
+{lean}`α` by pairs $`\iota \times \sigma`: the left side counts each pair colouring once for every
+permutation preserving it, and {name}`TauCeti.sum_natCard_fiberSubgroup_smul` evaluates that count.
+-/
 theorem sum_card_smul_psumPart_partition (r : ι → ℕ) (hr : ∑ i, r i = Fintype.card α) :
     ∑ π : Perm α, #{c : α → ι | c ∘ π = c ∧ ∀ i, #{a | c a = i} = r i} •
         psumPart σ R π.partition =

@@ -10,14 +10,18 @@ public import Mathlib.RingTheory.MvPolynomial.Symmetric.FundamentalTheorem
 public import TauCeti.Algebra.MvPolynomial.Equiv
 public import Mathlib.Algebra.Algebra.Subalgebra.Tower
 public import Mathlib.GroupTheory.Perm.Option
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Adjoining one variable to symmetric polynomials
 
-Over any commutative ring, adjoining one variable to the symmetric polynomials gives precisely
-those polynomials symmetric in the other variables. Here the distinguished variable is indexed
-by `none`, and the remaining variables by `some i`. Moving the distinguished variable into the
-coefficient ring identifies this intermediate algebra with symmetric polynomials over `R[X]`.
+Over any commutative ring, adjoining one variable to the symmetric polynomials gives precisely those
+polynomials symmetric in the other variables. Here the distinguished variable is indexed by
+{name}`none`, and the remaining variables by {forward_lean}`some i`. Moving the distinguished
+variable into the coefficient ring identifies this intermediate algebra with symmetric polynomials
+over $`R[X]`.
 
 This identifies the successive rings in the induction tower used to construct the Artin
 monomial basis over symmetric polynomials, and hence the polynomial module for the nilHecke
@@ -26,7 +30,7 @@ requiring division or a domain hypothesis.
 
 ## References
 
-* M. Khovanov and A. Lauda, *A diagrammatic approach to categorification of quantum groups I*,
+* M. Khovanov and A. Lauda, _A diagrammatic approach to categorification of quantum groups I_,
   §2.2 (polynomials over symmetric polynomials).
 -/
 

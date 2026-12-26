@@ -10,16 +10,19 @@ public import TauCeti.RingTheory.MvPolynomial.Homogeneous.Basic
 
 import Mathlib.RingTheory.GradedAlgebra.Homogeneous.Ideal
 
+set_option doc.verso true
+
 /-!
 # Homogeneous certificates for forms without common projective zeros
 
-If a family of forms of degree `d` has no common projective zero on a homogeneous algebraic
+If a family of forms of degree $`d` has no common projective zero on a homogeneous algebraic
 set, a common power of each coordinate is a combination of the forms modulo its equations.
-The coefficients are homogeneous of degree equal to the exponent minus `d`.
+The coefficients are homogeneous of degree equal to the exponent minus $`d`.
 
 The proof adapts the linear-form case from AxiomMath/Mordell at revision
-`5678849972bbad0fb58362c61b553f413a33c86a`,
-`Mordell/Height/Weil/LinearMapLower.lean`, lines 44–123 (Apache 2.0).
+[5678849972bbad0fb58362c61b553f413a33c86a](https://github.com/AxiomMath/Mordell/commit/5678849972bbad0fb58362c61b553f413a33c86a),
+[Mordell/Height/Weil/LinearMapLower.lean](https://github.com/AxiomMath/Mordell/blob/5678849972bbad0fb58362c61b553f413a33c86a/Mordell/Height/Weil/LinearMapLower.lean#L44-L123),
+lines 44–123 (Apache 2.0).
 -/
 
 public section
@@ -30,10 +33,10 @@ namespace TauCeti
 
 attribute [local instance] MvPolynomial.gradedAlgebra
 
-/-- If the simultaneous zero set of the homogeneous equations `S` and the forms `F` over an
-algebraically closed extension is contained in the origin, the forms express a common power of
-each variable modulo the equations. The certificate is already defined over the coefficient
-field. -/
+/-- If the simultaneous zero set of the homogeneous equations {lean}`S` and the forms {lean}`F` over
+an algebraically closed extension is contained in the origin, the forms express a common power of
+each variable modulo the equations. The certificate is already defined over the coefficient field.
+-/
 theorem exists_homogeneous_coordinate_certificate {k L σ ι : Type*} [Field k] [Field L]
     [Algebra k L] [IsAlgClosed L] [Finite σ] [Fintype ι]
     (S : Set (MvPolynomial σ k)) (hS : ∀ P ∈ S, ∃ e, P.IsHomogeneous e)

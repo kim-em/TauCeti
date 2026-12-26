@@ -16,16 +16,18 @@ import Mathlib.RingTheory.RootsOfUnity.AlgebraicallyClosed
 import TauCeti.RingTheory.MvPowerSeries.TateAlgebra.MaximumModulus
 import TauCeti.Topology.MetricSpace.Ultra.Completion
 
+set_option doc.verso true
+
 /-!
 # Simultaneous attainment of polynomial Gauss norms
 
 A finite family of polynomials over a separably closed ultrametric normed field admits one point
 of the closed unit polydisc at which each polynomial attains its unit Gauss norm. The point can
 be chosen in the coefficient field itself, even if it is not complete. In particular this applies
-over the algebraic closure of `ℚ_[p]` without passing to the completed algebraic closure.
+over the algebraic closure of $`\mathbb{Q}_p` without passing to the completed algebraic closure.
 
 This is a finite-family form of the unit-polydisc maximum principle; see Bosch, Güntzer and
-Remmert, *Non-Archimedean Analysis*, §5.1.4.
+Remmert, _Non-Archimedean Analysis_, §5.1.4.
 -/
 
 public section

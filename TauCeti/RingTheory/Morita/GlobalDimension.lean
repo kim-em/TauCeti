@@ -7,29 +7,33 @@ module
 
 public import Mathlib.RingTheory.Morita.Matrix
 public import TauCeti.RingTheory.GlobalDimension
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Morita invariance of the global dimension
 
 The global dimension of a ring is the supremum of the projective dimensions of its modules, and
-projective dimension is defined by the vanishing of `Ext`. An equivalence of module categories
-identifies the `Ext` groups, so it preserves projective dimension
-(`CategoryTheory.Equivalence.projectiveDimension_functor_obj`) and hence the global dimension.
-Mathlib's `IsMoritaEquivalent R A B` provides such an equivalence in the universe `max u₁ u₂`,
-and the global dimension does not depend on the universe of the modules
-(`TauCeti.globalDimension_eq_globalDimension`), so Morita equivalent algebras have the same global
-dimension in every universe in which both are small.
+projective dimension is defined by the vanishing of $`\operatorname{Ext}`. An equivalence of module
+categories identifies the $`\operatorname{Ext}` groups, so it preserves projective dimension
+({name (scope := "TauCeti.Algebra.Homology.Ext.Equivalence")}`CategoryTheory.Equivalence.projectiveDimension_functor_obj`)
+and hence the global dimension. Mathlib's {name}`IsMoritaEquivalent` (for $`R`-algebras $`A` and
+$`B`) provides such an equivalence in the universe $`\max u_1 u_2`, and the global dimension does
+not depend on the universe of the modules ({name}`TauCeti.globalDimension_eq_globalDimension`), so
+Morita equivalent algebras have the same global dimension in every universe in which both are small.
 
 ## Main results
 
-* `RingEquiv.globalDimension_eq`: isomorphic rings have the same global dimension.
-* `IsMoritaEquivalent.globalDimension_eq`: Morita equivalent algebras have the same global
+* {forward}`RingEquiv.globalDimension_eq`: isomorphic rings have the same global dimension.
+* {forward}`IsMoritaEquivalent.globalDimension_eq`: Morita equivalent algebras have the same global
   dimension.
-* `TauCeti.globalDimension_matrix`: a matrix ring has the global dimension of its coefficients.
+* {forward}`TauCeti.globalDimension_matrix`: a matrix ring has the global dimension of its
+  coefficients.
 
 ## References
 
-* M. Auslander, I. Reiten and S. O. Smalø, *Representation theory of Artin algebras*, Cambridge
+* M. Auslander, I. Reiten and S. O. Smalø, _Representation theory of Artin algebras_, Cambridge
   Studies in Advanced Mathematics 36 (1995), Section II.2.
 -/
 
@@ -46,7 +50,7 @@ theorem _root_.RingEquiv.globalDimension_eq {R : Type u} [Ring R] {S : Type u'} 
     (e : R ≃+* S) : globalDimension.{v} R = globalDimension.{v} S :=
   (ModuleCat.restrictScalarsEquivalenceOfRingEquiv e).globalDimension_eq.symm
 
-/-- **Morita equivalent algebras have the same global dimension**, computed with modules in any
+/-- *Morita equivalent algebras have the same global dimension*, computed with modules in any
 universe in which both algebras are small. -/
 theorem _root_.IsMoritaEquivalent.globalDimension_eq {R : Type*} [CommSemiring R]
     {A : Type u₁} [Ring A] [Algebra R A] {B : Type u₂} [Ring B] [Algebra R B]
@@ -57,7 +61,7 @@ theorem _root_.IsMoritaEquivalent.globalDimension_eq {R : Type*} [CommSemiring R
     globalDimension_eq_globalDimension.{v, max u₁ u₂} B]
   exact e.eqv.globalDimension_eq
 
-/-- **A matrix ring has the global dimension of its coefficients.** -/
+/-- *A matrix ring has the global dimension of its coefficients.* -/
 @[simp]
 theorem globalDimension_matrix {A : Type u} [Ring A] (ι : Type u') [Fintype ι] [DecidableEq ι]
     [Nonempty ι] [Small.{v} A] :

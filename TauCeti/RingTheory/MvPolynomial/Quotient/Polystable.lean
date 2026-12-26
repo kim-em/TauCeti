@@ -13,69 +13,80 @@ public import TauCeti.RingTheory.MvPolynomial.Cartier
 import Mathlib.Algebra.Ring.GeomSum
 import TauCeti.Algebra.MvPolynomial.Monomial
 import TauCeti.RingTheory.MvPolynomial.RegularSequence
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Root stages of a polystable block and their projection-trace duality
 
-For a commutative ring `R`, a nonempty finite type `σ` and `ϖ : R`, the **polystable block**
-`TauCeti.PolystableBlock R σ ϖ` is `R[X_i : i ∈ σ] / (∏ i, X_i - ϖ)`. For `n > 0`, substituting
-`X_i ↦ X_i ^ n` defines the **root map**
-`TauCeti.PolystableBlock.rootMap n ϖ : PolystableBlock R σ (ϖ ^ n) → PolystableBlock R σ ϖ`,
-which adjoins `n`-th roots of the coordinates and of the parameter. Its target, regarded as a
-module over its source, is the **root stage** `TauCeti.PolystableBlock.RootStage σ n ϖ`.
+For a commutative ring $`R`, a nonempty finite type $`\sigma` and $`\varpi : R`, the *polystable
+block* $`\operatorname{PolystableBlock}(R, \sigma, \varpi)` is
+$`R[X_i : i \in \sigma] / (\prod_i X_i - \varpi)`. For $`n > 0`, substituting $`X_i \mapsto X_i^n`
+defines the *root map*
+$`\operatorname{rootMap}(n, \varpi) : \operatorname{PolystableBlock}(R, \sigma, \varpi^n) \to \operatorname{PolystableBlock}(R, \sigma, \varpi)`,
+which adjoins $`n`-th roots of the coordinates and of the parameter. Its target, regarded as a
+module over its source, is the *root stage* $`\operatorname{RootStage}(\sigma, n, \varpi)`.
 
-For nonempty `σ` the block with parameter `ϖ` is free over `R` on the monomials whose exponents
-have minimum zero. Grouping these exponents by their class modulo `n` and modulo the diagonal
-`(1, …, 1)` decomposes the root stage into submodules over the base, and the summand of the
-trivial class is the image of the base. The **projection trace**
-`TauCeti.PolystableBlock.projectionTrace n ϖ : RootStage σ n ϖ → PolystableBlock R σ (ϖ ^ n)`
-is the projection onto that summand: on a monomial with exponent `n • d + (k, …, k)`, `k < n`, it
-gives `ϖ ^ k X ^ d` (`TauCeti.PolystableBlock.projectionTrace_toRootStage_mk_monomial`), and it
-kills the monomials whose exponents are not congruent to a multiple of the diagonal modulo `n`
-(`TauCeti.PolystableBlock.projectionTrace_toRootStage_mk_monomial_eq_zero`). It is linear over the
-base and retracts the root map (`TauCeti.PolystableBlock.projectionTrace_toRootStage_rootMap`).
+For nonempty $`\sigma` the block with parameter $`\varpi` is free over $`R` on the monomials whose
+exponents have minimum zero. Grouping these exponents by their class modulo $`n` and modulo the
+diagonal $`(1, \ldots, 1)` decomposes the root stage into submodules over the base, and the summand
+of the trivial class is the image of the base. The *projection trace*
+$`\operatorname{projectionTrace}(n, \varpi) : \operatorname{RootStage}(\sigma, n, \varpi) \to \operatorname{PolystableBlock}(R, \sigma, \varpi^n)`
+is the projection onto that summand: on a monomial with exponent $`n \cdot d + (k, \ldots, k)`,
+$`k < n`, it gives $`\varpi^k X^d`
+({forward}`TauCeti.PolystableBlock.projectionTrace_toRootStage_mk_monomial`), and it kills the
+monomials whose exponents are not congruent to a multiple of the diagonal modulo $`n`
+({forward}`TauCeti.PolystableBlock.projectionTrace_toRootStage_mk_monomial_eq_zero`). It is linear
+over the base and retracts the root map
+({forward}`TauCeti.PolystableBlock.projectionTrace_toRootStage_rootMap`).
 
-For nonempty `σ` and `n > 0`, the root stage is self-dual over the base through this trace, with
-no higher extensions:
+For nonempty $`\sigma` and $`n > 0`, the root stage is self-dual over the base through this trace,
+with no higher extensions:
 
-* the **projection pairing** `TauCeti.PolystableBlock.projectionPairing`,
-  `(x, y) ↦ projectionTrace n ϖ (x y)`, is perfect (its `LinearMap.IsPerfPair` instance): every
-  linear functional on the root stage is `projectionTrace n ϖ (x * -)` for a unique `x`;
-* `TauCeti.PolystableBlock.subsingleton_ext_rootStage`: `Ext^k (RootStage σ n ϖ, Q) = 0` for every
-  `k > 0` and every projective module `Q` over the base, since the root stage is
-  Gorenstein-projective (`TauCeti.PolystableBlock.isGorensteinProjective_rootStage`).
+* the *projection pairing* {forward}`TauCeti.PolystableBlock.projectionPairing`,
+  $`(x, y) \mapsto \operatorname{projectionTrace}(n, \varpi)(x y)`, is perfect (its
+  {name}`LinearMap.IsPerfPair` instance): every linear functional on the root stage is
+  $`\operatorname{projectionTrace}(n, \varpi)(x \cdot -)` for a unique $`x`;
+* {forward}`TauCeti.PolystableBlock.subsingleton_ext_rootStage`:
+  $`\operatorname{Ext}^k(\operatorname{RootStage}(\sigma, n, \varpi), Q) = 0` for every $`k > 0` and
+  every projective module $`Q` over the base, since the root stage is Gorenstein-projective
+  ({forward}`TauCeti.PolystableBlock.isGorensteinProjective_rootStage`).
 
 The root stage need not be projective over the base, and the base need not be regular: with
-`σ = {0, 1}` and `ϖ = 0` the base is the coordinate ring of a node.
+$`\sigma = \{0, 1\}` and $`\varpi = 0` the base is the coordinate ring of a node.
 
-With `R = 𝔽_p`, `ϖ = 0` and `n = p ^ m` this is the characteristic-`p` situation of
-`TauCeti.RingTheory.MvPolynomial.Quotient.RootTrace`, where the root map is the `m`-fold Frobenius.
+With $`R = \mathbb{F}_p`, $`\varpi = 0` and $`n = p^m` this is the characteristic-$`p` situation of
+{module -checked}`TauCeti.RingTheory.MvPolynomial.Quotient.Root.Trace`,
+where the root map is the $`m`-fold Frobenius.
 
 ## Implementation notes
 
-Write `S = R[X_i]`, `w = ∏ X_i - ϖ ^ n` and `g = ∏ X_i - ϖ`, so that the base is `S/(w)` and the
-root stage is `S/(g)`, and let `h = ∑_{i < n} (∏ X_j) ^ i ϖ ^ (n - 1 - i)`, so that
-`h g = expand n w`. Along `expand n`, `S` is free over itself (`TauCeti.MvPolynomial.basisExpand`).
+Write $`S = R[X_i]`, $`w = \prod_i X_i - \varpi^n` and $`g = \prod_i X_i - \varpi`, so that the base
+is $`S/(w)` and the root stage is $`S/(g)`, and let
+$`h = \sum_{i < n} (\prod_j X_j)^i \varpi^{n - 1 - i}`, so that
+$`h(g) = \operatorname{expand}(n, w)`. Along $`\operatorname{expand}(n)`, $`S` is free over itself
+({name}`TauCeti.MvPolynomial.basisExpand`).
 
-* Multiplication by `g` is injective on this free `S`-module, with cokernel the root stage, so
-  the root stage is Gorenstein-projective over `S/(w)` by Eisenbud's matrix factorization
+* Multiplication by $`g` is injective on this free $`S`-module, with cokernel the root stage, so
+  the root stage is Gorenstein-projective over $`S/(w)` by Eisenbud's matrix factorization
   construction
-  (`TauCeti.MatrixFactorization.isGorensteinProjective_restrictScalars_quotientMap`).
-* On polynomials the projection trace is `f ↦ cartier R n ρ (h f)` with `ρ = (n - 1, …, n - 1)`.
-  The top-offset Cartier pairing over `expand n` is perfect
-  (`TauCeti.MvPolynomial.exists_eq_cartier_mul`,
-  `MvPolynomial.mem_map_expand_of_forall_cartier_mul_mem`), and cancelling the
-  non-zero-divisors `g` and `h` transports this to the quotients.
+  ({name}`TauCeti.MatrixFactorization.isGorensteinProjective_restrictScalars_quotientMap`).
+* On polynomials the projection trace is $`f \mapsto \operatorname{cartier}(R, n, \rho)(h f)` with
+  $`\rho = (n - 1, \ldots, n - 1)`. The top-offset Cartier pairing over $`\operatorname{expand}(n)`
+  is perfect ({name}`TauCeti.MvPolynomial.exists_eq_cartier_mul`,
+  {name}`MvPolynomial.mem_map_expand_of_forall_cartier_mul_mem`), and cancelling the
+  non-zero-divisors $`g` and $`h` transports this to the quotients.
 
 ## References
 
-* B. Zavyalov, *Mod-p Poincaré Duality in p-adic Analytic Geometry*, §4.3
-  (the projection traces of the root stages of a polystable chart, Definition 4.3.3, and their
-  derived duality), [arXiv:2111.01830v3](https://arxiv.org/abs/2111.01830v3). Zavyalov derives
-  the duality over `𝒪_C` from the characteristic-`p` case by derived Nakayama; the argument here
-  is the direct one sketched above.
+* B. Zavyalov, _Mod-p Poincaré Duality in p-adic Analytic Geometry_, §4.3 (the projection traces of
+  the root stages of a polystable chart, Definition 4.3.3, and their derived duality),
+  [arXiv:2111.01830v3](https://arxiv.org/abs/2111.01830v3). Zavyalov derives the duality over
+  $`\mathcal{O}_C` from the characteristic-$`p` case by derived Nakayama; the argument here is the
+  direct one sketched above.
 * D. Eisenbud, *Homological algebra on a complete intersection, with an application to group
-  representations*, Trans. Amer. Math. Soc. **260** (1980), §5.
+  representations*, Trans. Amer. Math. Soc. *260* (1980), §5.
 -/
 
 public section
@@ -84,8 +95,8 @@ namespace TauCeti
 
 open _root_.MvPolynomial CategoryTheory
 
-/-- The **polystable block** `R[X_i : i ∈ σ] / (∏ i, X_i - ϖ)`: the coordinate ring of a single
-block of a standard polystable chart with parameter `ϖ`. -/
+/-- The *polystable block* $`R[X_i : i \in \sigma] / (\prod_i X_i - \varpi)`: the coordinate ring of
+a single block of a standard polystable chart with parameter {lean}`ϖ`. -/
 abbrev PolystableBlock (R σ : Type*) [CommRing R] [Fintype σ] (ϖ : R) : Type _ :=
   MvPolynomial σ R ⧸ Ideal.span {∏ i : σ, (X i : MvPolynomial σ R) - C ϖ}
 
@@ -108,26 +119,27 @@ private theorem span_le_comap_expand :
     rw [RingHom.coe_coe, expand_eq_pow_sub_pow]
     exact sub_dvd_pow_sub_pow _ _ n
 
-/-- The **root map** `X_i ↦ X_i ^ n` from the block with parameter `ϖ ^ n` to the block with
-parameter `ϖ`. -/
+/-- The *root map* $`X_i \mapsto X_i^n` from the block with parameter $`\varpi^n` to the block with
+parameter {lean}`ϖ`. -/
 noncomputable def rootMap : PolystableBlock R σ (ϖ ^ n) →ₐ[R] PolystableBlock R σ ϖ :=
   Ideal.quotientMapₐ _ (expand n) (span_le_comap_expand n ϖ)
 
-/-- The root map substitutes `X_i ^ n` for `X_i` in polynomial representatives. -/
+/-- The root map substitutes $`X_i^n` for $`X_i` in polynomial representatives. -/
 @[simp]
 theorem rootMap_mk (f : P) : rootMap n ϖ ((π (ϖ ^ n)) f) = (π ϖ) (expand n f) :=
   (rfl)
 
 variable (σ) in
-/-- The **`n`-th root stage** of the block with parameter `ϖ`: the ring
-`PolystableBlock R σ ϖ`, regarded as a module over `PolystableBlock R σ (ϖ ^ n)` through
-`rootMap n ϖ`. -/
+/-- The *$`n`-th root stage* of the block with parameter {lean}`ϖ`: the ring
+{lean}`PolystableBlock R σ ϖ`, regarded as a module over
+$`\operatorname{PolystableBlock}(R, \sigma, \varpi^n)` through $`\operatorname{rootMap}(n, \varpi)`.
+-/
 def RootStage (_n : ℕ) (ϖ : R) : Type _ := PolystableBlock R σ ϖ
 
 noncomputable instance : AddCommGroup (RootStage σ n ϖ) :=
   inferInstanceAs (AddCommGroup (PolystableBlock R σ ϖ))
 
-/-- Regard an element of the block as an element of its `n`-th root stage. -/
+/-- Regard an element of the block as an element of its {lean}`n`-th root stage. -/
 noncomputable def toRootStage : PolystableBlock R σ ϖ ≃+ RootStage σ n ϖ :=
   AddEquiv.refl _
 
@@ -150,14 +162,15 @@ theorem mk_prod_X : (π ϖ) (∏ i : σ, (X i : P)) = (π ϖ) (C ϖ) :=
 
 section Trace
 
-/-- The cofactor `h = ∑_{i < n} (∏ X_j) ^ i ϖ ^ (n - 1 - i)`, with `h g = expand n w`. -/
+/-- The cofactor $`h = \sum_{i < n} (\prod_j X_j)^i \varpi^{n - 1 - i}`, with
+$`h(g) = \operatorname{expand}(n, w)`. -/
 private noncomputable def cofactor : P :=
   ∑ i ∈ Finset.range n, (∏ j : σ, (X j : P)) ^ i * C ϖ ^ (n - 1 - i)
 
 private theorem cofactor_mul : cofactor n ϖ * (Φ ϖ) = expand n (Φ (ϖ ^ n)) := by
   rw [expand_eq_pow_sub_pow, cofactor, geom_sum₂_mul]
 
-/-- The ideal generated by `expand n w` is generated by `h g`. -/
+/-- The ideal generated by $`\operatorname{expand}(n, w)` is generated by $`h g`. -/
 private theorem map_expand_span : (Ideal.span {Φ (ϖ ^ n)}).map
     (expand n : P →ₐ[R] P).toRingHom = Ideal.span {cofactor n ϖ * (Φ ϖ)} := by
   rw [Ideal.map_span, Set.image_singleton, cofactor_mul, AlgHom.toRingHom_eq_coe,
@@ -166,7 +179,7 @@ private theorem map_expand_span : (Ideal.span {Φ (ϖ ^ n)}).map
 variable [NeZero n]
 
 /-- The trace on polynomial representatives: the Cartier components at the diagonal offsets
-`(k, …, k)`, `k < n`, weighted by `ϖ ^ k`. -/
+$`(k, \ldots, k)`, $`k < n`, weighted by $`\varpi^k`. -/
 private noncomputable def polyTrace : P →ₗ[R] P :=
   ∑ k ∈ Finset.range n, ϖ ^ k • cartier R n (Finsupp.equivFunOnFinite.symm fun _ : σ ↦ k)
 
@@ -223,10 +236,10 @@ private theorem quotTrace_mk (f : P) :
     quotTrace n ϖ ((π ϖ) f) = (π (ϖ ^ n)) (polyTrace n ϖ f) :=
   mk_polyTrace_eq_of_mk_eq n ϖ (Function.surjInv_eq _ _)
 
-/-- The **projection trace** of the `n`-th root stage onto the base: the projection onto the
-summand of the monomials whose exponents are congruent to a multiple of the diagonal modulo `n`,
-followed by the identification of that summand with the base
-(`TauCeti.PolystableBlock.projectionTrace_toRootStage_mk_monomial`). -/
+/-- The *projection trace* of the {lean}`n`-th root stage onto the base: the projection onto the
+summand of the monomials whose exponents are congruent to a multiple of the diagonal modulo
+{lean}`n`, followed by the identification of that summand with the base
+({forward}`TauCeti.PolystableBlock.projectionTrace_toRootStage_mk_monomial`). -/
 noncomputable def projectionTrace :
     RootStage σ n ϖ →ₗ[PolystableBlock R σ (ϖ ^ n)] PolystableBlock R σ (ϖ ^ n) where
   toFun x := quotTrace n ϖ ((toRootStage n ϖ).symm x)
@@ -243,7 +256,7 @@ noncomputable def projectionTrace :
     simp [← map_mul, quotTrace_mk, polyTrace_expand_mul]
 
 /-- On a polynomial representative the projection trace sums the Cartier components at the
-diagonal offsets `(k, …, k)`, `k < n`, weighted by `ϖ ^ k`. -/
+diagonal offsets $`(k, \ldots, k)`, $`k < n`, weighted by $`\varpi^k`. -/
 theorem projectionTrace_toRootStage_mk (f : P) :
     projectionTrace n ϖ (toRootStage n ϖ ((π ϖ) f)) =
       (π (ϖ ^ n)) (∑ k ∈ Finset.range n,
@@ -256,9 +269,10 @@ private theorem projectionTrace_toRootStage_mk_eq_cartier (f : P) :
       (π (ϖ ^ n)) (cartier R n ρ (cofactor n ϖ * f)) := by
   rw [projectionTrace_toRootStage_mk, ← polyTrace_apply, cartier_cofactor_mul]
 
-/-- **The projection trace on monomials.** On the monomial with exponent `n • d + (k, …, k)`,
-`k < n`, the projection trace removes the diagonal part `(k, …, k)` of the exponent at the cost
-of the factor `ϖ ^ k` and divides the rest by `n`. -/
+/-- *The projection trace on monomials.* On the monomial with exponent
+$`n \cdot d + (k, \ldots, k)`, $`k < n`, the projection trace removes the diagonal part
+$`(k, \ldots, k)` of the exponent at the cost of the factor $`\varpi^k` and divides the rest by
+{lean}`n`. -/
 @[simp]
 theorem projectionTrace_toRootStage_mk_monomial [Nonempty σ] (d : σ →₀ ℕ) {k : ℕ} (hk : k < n)
     (c : R) :
@@ -276,8 +290,9 @@ theorem projectionTrace_toRootStage_mk_monomial [Nonempty σ] (d : σ →₀ ℕ
     rw [MvPolynomial.cartier_monomial_nsmul_add (fun _ ↦ by simpa using Finset.mem_range.1 hj)
       (fun _ ↦ by simpa using hk), ite_eq_right (by rw [hdiag]; exact hjk.symm), smul_zero]
 
-/-- **The projection trace kills the nontrivial classes.** A monomial whose exponent is
-`n • d + r`, with every entry of `r` below `n` and `r` not constant, has projection trace zero. -/
+/-- *The projection trace kills the nontrivial classes.* A monomial whose exponent is
+$`n \cdot d + r`, with every entry of {lean}`r` below {lean}`n` and {lean}`r` not constant, has
+projection trace zero. -/
 theorem projectionTrace_toRootStage_mk_monomial_eq_zero (d : σ →₀ ℕ) {r : σ →₀ ℕ}
     (hr : ∀ i, r i < n) (hne : ∀ k, r ≠ Finsupp.equivFunOnFinite.symm fun _ : σ ↦ k) (c : R) :
     projectionTrace n ϖ (toRootStage n ϖ ((π ϖ) (monomial (n • d + r) c))) = 0 := by
@@ -287,7 +302,7 @@ theorem projectionTrace_toRootStage_mk_monomial_eq_zero (d : σ →₀ ℕ) {r :
   rw [MvPolynomial.cartier_monomial_nsmul_add (fun _ ↦ by simpa using Finset.mem_range.1 hj) hr,
     ite_eq_right (hne j), smul_zero]
 
-/-- The projection trace sends `1` to `1`. -/
+/-- The projection trace sends $`1` to $`1`. -/
 @[simp]
 theorem projectionTrace_toRootStage_one [Nonempty σ] :
     projectionTrace n ϖ (toRootStage n ϖ (1 : PolystableBlock R σ ϖ)) = 1 := by
@@ -296,7 +311,7 @@ theorem projectionTrace_toRootStage_one [Nonempty σ] :
   rwa [show (Finsupp.equivFunOnFinite.symm fun _ : σ ↦ 0) = 0 by ext; simp, monomial_zero',
     C_1, map_one] at h
 
-/-- **The projection trace retracts the root map.** -/
+/-- *The projection trace retracts the root map.* -/
 @[simp]
 theorem projectionTrace_toRootStage_rootMap [Nonempty σ] (a : PolystableBlock R σ (ϖ ^ n)) :
     projectionTrace n ϖ (toRootStage n ϖ (rootMap n ϖ a)) = a := by
@@ -305,7 +320,8 @@ theorem projectionTrace_toRootStage_rootMap [Nonempty σ] (a : PolystableBlock R
 
 /-! ### The projection pairing -/
 
-/-- The **projection pairing** `(x, y) ↦ projectionTrace n ϖ (x y)` on the `n`-th root stage. -/
+/-- The *projection pairing* $`(x, y) \mapsto \operatorname{projectionTrace}(n, \varpi)(x y)` on the
+{lean}`n`-th root stage. -/
 noncomputable def projectionPairing :
     RootStage σ n ϖ →ₗ[PolystableBlock R σ (ϖ ^ n)] RootStage σ n ϖ →ₗ[PolystableBlock R σ (ϖ ^ n)]
       PolystableBlock R σ (ϖ ^ n) :=
@@ -402,9 +418,9 @@ private theorem projectionPairing_surjective :
   rw [projectionPairing_toRootStage, ← map_mul, projectionTrace_toRootStage_mk_eq_cartier, ← hF,
     hFu, mul_assoc]
 
-/-- **The projection pairing is perfect.** Every linear functional on the `n`-th root stage of
-a polystable block in at least one variable is `y ↦ projectionTrace n ϖ (x y)` for exactly one
-`x`. -/
+/-- *The projection pairing is perfect.* Every linear functional on the {lean}`n`-th root stage of a
+polystable block in at least one variable is
+$`y \mapsto \operatorname{projectionTrace}(n, \varpi)(x y)` for exactly one $`x`. -/
 instance : (projectionPairing (σ := σ) n ϖ).IsPerfPair where
   bijective_left := ⟨projectionPairing_injective n ϖ, projectionPairing_surjective n ϖ⟩
   bijective_right := by
@@ -420,7 +436,7 @@ section Ext
 variable [NeZero n] [Nonempty σ]
 
 /-- The root stage is the cokernel of a matrix factorization; as a module over the block with
-parameter `ϖ ^ n`, it is Gorenstein-projective. -/
+parameter $`\varpi^n`, it is Gorenstein-projective. -/
 theorem isGorensteinProjective_rootStage :
     IsGorensteinProjective (PolystableBlock R σ (ϖ ^ n))
       (ModuleCat.of (PolystableBlock R σ (ϖ ^ n)) (RootStage σ n ϖ)) := by
@@ -452,10 +468,12 @@ theorem isGorensteinProjective_rootStage :
         rfl }
   exact (IsGorensteinProjective _).prop_of_iso e.toModuleIso hX
 
-/-- **The root stage has no higher extensions by projectives.** For every projective module `Q`
-over the block with parameter `ϖ ^ n` and every `k > 0`, `Ext^k (RootStage σ n ϖ, Q) = 0`. With
-`Q` the base itself, this is the vanishing of the higher cohomology of
-`RHom (RootStage σ n ϖ, PolystableBlock R σ (ϖ ^ n))`. -/
+/-- *The root stage has no higher extensions by projectives.* For every projective module {lean}`Q`
+over the block with parameter $`\varpi^n` and every $`k > 0`,
+$`\operatorname{Ext}^k(\operatorname{RootStage}(\sigma, n, \varpi), Q) = 0`. With {lean}`Q` the base
+itself, this is the vanishing of the higher cohomology of
+$`\operatorname{RHom}(\operatorname{RootStage}(\sigma, n, \varpi), \operatorname{PolystableBlock}(R, \sigma, \varpi^n))`.
+-/
 theorem subsingleton_ext_rootStage (Q : ModuleCat (PolystableBlock R σ (ϖ ^ n)))
     [Module.Projective (PolystableBlock R σ (ϖ ^ n)) Q] {k : ℕ} (hk : 0 < k) :
     Subsingleton (Abelian.Ext

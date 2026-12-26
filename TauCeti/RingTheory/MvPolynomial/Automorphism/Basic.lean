@@ -8,43 +8,49 @@ module
 public import TauCeti.RingTheory.MvPolynomial.Ideal
 public import TauCeti.RingTheory.MvPolynomial.Jacobian.Basic
 import Mathlib.Algebra.MvPolynomial.Nilpotent
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Polynomial automorphisms: the Jacobian and coordinates
 
-An `R`-algebra endomorphism `φ` of `R[X_σ]` is determined by the family `(φ (X i))ᵢ` of its values
-on the variables, and composition of endomorphisms is substitution of these families
-(Mathlib's `MvPolynomial.aeval_unique` and `MvPolynomial.comp_aeval`). This file studies the
-Jacobian of such families, and the *coordinates*, the values `α (X i)` of an automorphism `α`.
+An $`R`-algebra endomorphism $`\varphi` of $`R[X_{\sigma}]` is determined by the family
+$`(\varphi (X i))_i` of its values on the variables, and composition of endomorphisms is
+substitution of these families (Mathlib's {name}`MvPolynomial.aeval_unique` and
+{name}`MvPolynomial.comp_aeval`). This file studies the Jacobian of such families, and the
+_coordinates_, the values $`\alpha(X_i)` of an automorphism $`\alpha`.
 
-By the chain rule (`TauCeti.jacobian_aeval`), the Jacobian determinant of `φ.comp ψ` is that of
-`ψ`, with `φ` applied, times that of `φ`. For an automorphism `α`, composing with `α.symm` gives
-the Jacobian determinant of the identity, which is one, so the Jacobian determinant of `α` is a
-unit of `R[X_σ]`; over a reduced ring it is a constant unit `C c`. Evaluating at a point, the
-Jacobian matrix of `α` is invertible everywhere, in particular at the origin, where it records
-the linear coefficients of the `α (X i)`. So in finitely many variables over a nontrivial ring
-the linear part of every coordinate is nonzero.
+By the chain rule ({name}`TauCeti.jacobian_aeval`), the Jacobian determinant of
+$`\varphi \circ \psi` is that of $`\psi`, with $`\varphi` applied, times that of $`\varphi`. For an
+automorphism $`\alpha`, composing with $`\alpha^{-1}` gives the Jacobian determinant of the
+identity, which is one, so the Jacobian determinant of $`\alpha` is a unit of $`R[X_{\sigma}]`; over
+a reduced ring it is a constant unit $`C(c)`. Evaluating at a point, the Jacobian matrix of
+$`\alpha` is invertible everywhere, in particular at the origin, where it records the linear
+coefficients of the $`\alpha(X_i)`. So in finitely many variables over a nontrivial ring the linear
+part of every coordinate is nonzero.
 
-A coordinate `α (X i)` is the image of the variable `X i` under a ring automorphism. Hence it is
-prime over a domain, and the quotient of `R[X_σ]` by it is the polynomial ring in the remaining
-variables (`AlgEquiv.quotientSpanImageEquiv`); in two variables the quotient is a polynomial ring
-`R[X]` in one variable.
+A coordinate $`\alpha(X_i)` is the image of the variable $`X_i` under a ring automorphism. Hence it
+is prime over a domain, and the quotient of $`R[X_{\sigma}]` by it is the polynomial ring in the
+remaining variables ({name}`AlgEquiv.quotientSpanImageEquiv`); in two variables the quotient is a
+polynomial ring $`R[X]` in one variable.
 
 ## Main results
 
-* `AlgHom.jacobian_comp`: the chain rule for Jacobian determinants of endomorphisms.
-* `AlgEquiv.isUnit_jacobian`: the Jacobian determinant of an automorphism is a unit.
-* `AlgEquiv.exists_jacobian_eq_C`: over a reduced ring it is a constant unit.
-* `AlgEquiv.isUnit_jacobiMatrixAt`: the Jacobian matrix of an automorphism is invertible at every
-  point.
-* `AlgEquiv.exists_coeff_single_apply_X_ne_zero`: in finitely many variables over a nontrivial
-  ring, every coordinate has a nonzero linear coefficient.
-* `AlgEquiv.prime_apply_X`: over a domain, every coordinate is prime.
-* `AlgEquiv.quotientSpanApplyXEquivPolynomial`: in two variables, the quotient by a coordinate
-  `α (X i)` is the polynomial ring `R[X]`.
+* {forward}`AlgHom.jacobian_comp`: the chain rule for Jacobian determinants of endomorphisms.
+* {forward}`AlgEquiv.isUnit_jacobian`: the Jacobian determinant of an automorphism is a unit.
+* {forward}`AlgEquiv.exists_jacobian_eq_C`: over a reduced ring it is a constant unit.
+* {forward}`AlgEquiv.isUnit_jacobiMatrixAt`: the Jacobian matrix of an automorphism is invertible at
+  every point.
+* {forward}`AlgEquiv.exists_coeff_single_apply_X_ne_zero`: in finitely many variables over a
+  nontrivial ring, every coordinate has a nonzero linear coefficient.
+* {forward}`AlgEquiv.prime_apply_X`: over a domain, every coordinate is prime.
+* {forward}`AlgEquiv.quotientSpanApplyXEquivPolynomial`: in two variables, the quotient by a
+  coordinate $`\alpha(X_i)` is the polynomial ring $`R[X]`.
 
-For the polynomial ring in one variable, see `AlgEquiv.exists_apply_X_eq_C_mul_X_add_C`: over a
-reduced ring every automorphism of `R[X]` is `X ↦ a X + b` with `a` a unit.
+For the polynomial ring in one variable, see
+{name (scope := "TauCeti.Algebra.Polynomial.Degree.Comp")}`AlgEquiv.exists_apply_X_eq_C_mul_X_add_C`:
+over a reduced ring every automorphism of $`R[X]` is $`X \mapsto a X + b` with $`a` a unit.
 -/
 
 public section
@@ -55,8 +61,9 @@ variable {R σ : Type*} [CommRing R]
 
 namespace AlgHom
 
-/-- **The chain rule for endomorphisms.** The Jacobian determinant of the family
-`((φ.comp ψ) (X i))ᵢ` is the Jacobian determinant of `ψ`, with `φ` applied, times that of `φ`. -/
+/-- *The chain rule for endomorphisms.* The Jacobian determinant of the family
+$`((\varphi \circ \psi)(X_i))_i` is the Jacobian determinant of {lean}`ψ`, with {lean}`φ` applied,
+times that of {lean}`φ`. -/
 theorem jacobian_comp [Fintype σ] [DecidableEq σ] (φ ψ : MvPolynomial σ R →ₐ[R] MvPolynomial σ R) :
     jacobian (fun i ↦ (φ.comp ψ) (X i)) =
       φ (jacobian fun i ↦ ψ (X i)) * jacobian fun i ↦ φ (X i) := by
@@ -74,30 +81,31 @@ section Jacobian
 
 variable [Fintype σ] [DecidableEq σ] (α : MvPolynomial σ R ≃ₐ[R] MvPolynomial σ R)
 
-/-- The Jacobian determinant of an automorphism of `R[X_σ]` is a unit. -/
+/-- The Jacobian determinant of an automorphism of $`R[X_{\sigma}]` is a unit. -/
 theorem isUnit_jacobian : IsUnit (jacobian fun i ↦ α (X i)) := by
   have h := AlgHom.jacobian_comp (α : MvPolynomial σ R →ₐ[R] MvPolynomial σ R)
     (α.symm : MvPolynomial σ R →ₐ[R] MvPolynomial σ R)
   simp only [AlgEquiv.comp_symm, AlgHom.id_apply, jacobian_X] at h
   exact IsUnit.of_mul_eq_one_right _ h.symm
 
-/-- Over a reduced ring, the Jacobian determinant of an automorphism of `R[X_σ]` is a constant
-unit. Reducedness is needed: over `R = ℚ[ε]/(ε²)`, the automorphism `X ↦ X + ε X²` of `R[X]`, with
-inverse `X ↦ X - ε X²`, has Jacobian determinant `1 + 2 ε X`. -/
+/-- Over a reduced ring, the Jacobian determinant of an automorphism of $`R[X_{\sigma}]` is a
+constant unit. Reducedness is needed: over $`R = \mathbb{Q}[\varepsilon]/(\varepsilon^2)`, the
+automorphism $`X \mapsto X + \varepsilon X^2` of $`R[X]`, with inverse
+$`X \mapsto X - \varepsilon X^2`, has Jacobian determinant $`1 + 2 \varepsilon X`. -/
 theorem exists_jacobian_eq_C [IsReduced R] :
     ∃ c : Rˣ, (jacobian fun i ↦ α (X i)) = C (c : R) := by
   obtain ⟨r, ⟨c, rfl⟩, h⟩ := isUnit_iff_eq_C_of_isReduced.1 α.isUnit_jacobian
   exact ⟨c, h⟩
 
-/-- The Jacobian matrix of an automorphism of `R[X_σ]` is invertible at every point. -/
+/-- The Jacobian matrix of an automorphism of $`R[X_{\sigma}]` is invertible at every point. -/
 theorem isUnit_jacobiMatrixAt (v : σ → R) : IsUnit (jacobiMatrixAt (fun i ↦ α (X i)) v) := by
   rw [Matrix.isUnit_iff_isUnit_det, ← eval_jacobian]
   exact α.isUnit_jacobian.map (eval v)
 
 omit [Fintype σ] [DecidableEq σ] in
-/-- **The linear part of a coordinate is nonzero.** Every value `α (X i)` of an automorphism `α`
-of `R[X_σ]`, in finitely many variables over a nontrivial ring, has a nonzero coefficient on some
-variable `X j`. -/
+/-- *The linear part of a coordinate is nonzero.* Every value {lean}`α (X i)` of an automorphism
+{lean}`α` of $`R[X_{\sigma}]`, in finitely many variables over a nontrivial ring, has a nonzero
+coefficient on some variable $`X_j`. -/
 theorem exists_coeff_single_apply_X_ne_zero [Finite σ] [Nontrivial R] (i : σ) :
     ∃ j, (α (X i)).coeff (Finsupp.single j 1) ≠ 0 := by
   classical
@@ -113,14 +121,14 @@ section Coordinate
 
 variable (α : MvPolynomial σ R ≃ₐ[R] MvPolynomial σ R)
 
-/-- Over a domain, every coordinate `α (X i)` of an automorphism of `R[X_σ]` is prime, in
-particular irreducible. -/
+/-- Over a domain, every coordinate {lean}`α (X i)` of an automorphism of $`R[X_{\sigma}]` is prime,
+in particular irreducible. -/
 theorem prime_apply_X [IsDomain R] (i : σ) : Prime (α (X i)) :=
   (MulEquiv.prime_iff α).2 prime_X
 
-/-- **The quotient by a coordinate of the plane.** For an automorphism `α` of `R[x, y]`, the
-quotient of `R[x, y]` by a coordinate `α (X i)` is a polynomial ring `R[X]` in one variable. This
-is `AlgEquiv.quotientSpanImageEquiv` for `s = {i}`. -/
+/-- *The quotient by a coordinate of the plane.* For an automorphism {lean}`α` of $`R[x, y]`, the
+quotient of $`R[x, y]` by a coordinate {lean}`α (X i)` is a polynomial ring $`R[X]` in one variable.
+This is {name}`AlgEquiv.quotientSpanImageEquiv` for $`s = \{i\}`. -/
 noncomputable def quotientSpanApplyXEquivPolynomial (α : MvPolynomial (Fin 2) R ≃ₐ[R]
     MvPolynomial (Fin 2) R) (i : Fin 2) :
     (MvPolynomial (Fin 2) R ⧸ Ideal.span {α (X i)}) ≃ₐ[R] Polynomial R :=
@@ -130,8 +138,8 @@ noncomputable def quotientSpanApplyXEquivPolynomial (α : MvPolynomial (Fin 2) R
   (Ideal.quotientEquivAlgOfEq R (by rw [Set.image_singleton])).trans <|
     (α.quotientSpanImageEquiv {i}).trans (uniqueAlgEquiv R _)
 
-/-- On a representative polynomial, `quotientSpanApplyXEquivPolynomial i` applies `α.symm`, then
-sends `X i` to `0` and the other variable to `X`. -/
+/-- On a representative polynomial, {lean}`α.quotientSpanApplyXEquivPolynomial i` applies
+{lean}`α.symm`, then sends $`X_i` to $`0` and the other variable to {name}`X`. -/
 theorem quotientSpanApplyXEquivPolynomial_mk
     (α : MvPolynomial (Fin 2) R ≃ₐ[R] MvPolynomial (Fin 2) R) (i : Fin 2)
     (p : MvPolynomial (Fin 2) R) :
@@ -146,16 +154,16 @@ theorem quotientSpanApplyXEquivPolynomial_mk
     simp [Ideal.Quotient.eq_zero_iff_mem.2 (Ideal.mem_span_singleton_self _)]
   · simp [quotientSpanApplyXEquivPolynomial, Set.mem_singleton_iff.not.2 hk, hk]
 
-/-- The isomorphism `quotientSpanApplyXEquivPolynomial` sends the class of the other coordinate
-`α (X j)`, `j ≠ i`, to the variable `X`. -/
+/-- The isomorphism {name}`quotientSpanApplyXEquivPolynomial` sends the class of the other
+coordinate {lean}`α (X j)`, $`j \ne i`, to the variable {name}`X`. -/
 @[simp]
 theorem quotientSpanApplyXEquivPolynomial_mk_apply_X
     (α : MvPolynomial (Fin 2) R ≃ₐ[R] MvPolynomial (Fin 2) R) {i j : Fin 2} (hj : j ≠ i) :
     α.quotientSpanApplyXEquivPolynomial i (Ideal.Quotient.mk _ (α (X j))) = Polynomial.X := by
   simp [quotientSpanApplyXEquivPolynomial_mk, hj]
 
-/-- The inverse of `quotientSpanApplyXEquivPolynomial i` sends the variable `X` to the class of
-the other coordinate `α (X i.rev)`. -/
+/-- The inverse of {lean}`α.quotientSpanApplyXEquivPolynomial i` sends the variable {name}`X` to the
+class of the other coordinate {lean}`α (X i.rev)`. -/
 @[simp]
 theorem quotientSpanApplyXEquivPolynomial_symm_X
     (α : MvPolynomial (Fin 2) R ≃ₐ[R] MvPolynomial (Fin 2) R) (i : Fin 2) :

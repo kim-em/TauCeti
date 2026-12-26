@@ -15,64 +15,72 @@ public import Mathlib.RingTheory.MvPolynomial.Expand
 public import Mathlib.RingTheory.RingHom.Flat
 public import TauCeti.Data.Finsupp.DivMod
 public import TauCeti.RingTheory.RingHom.Basis
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
-# Finiteness and freeness of `MvPolynomial.expand`
+# Finiteness and freeness of {name}`MvPolynomial.expand`
 
-The polynomial ring `R[X_i]` is a finite module over its image under `MvPolynomial.expand n`
-(the subring `R[X_i ^ n]`), spanned by the monomials whose exponents are all below `n`. These
-monomials are in fact a basis: writing each exponent `d` as `n • (d / n) + d % n` identifies
-`R[X_i]` with the free `R[X_i ^ n]`-module on the remainders `d % n`. So for `0 < n` the map
-`expand n` is flat, and for finitely many variables it is finite of finite presentation, of
-constant rank `n ^ Nat.card σ`. Over `𝔽_p` with `n = p`, `expand p` is the Frobenius of
-`𝔽_p[X_i]`, so this is the rank computation for the Frobenius of affine space.
+The polynomial ring $`R[X_i]` is a finite module over its image under {name}`MvPolynomial.expand`
+$`n` (the subring $`R[X_i^n]`), spanned by the monomials whose exponents are all below $`n`. These
+monomials are in fact a basis: writing each exponent $`d` as $`n \cdot (d / n) + d \bmod n`
+identifies $`R[X_i]` with the free $`R[X_i^n]`-module on the remainders $`d \bmod n`. So for
+$`0 < n` the map $`\operatorname{expand}(n)` is flat, and for finitely many variables it is finite
+of finite presentation, of constant rank $`n^{\operatorname{card}(\sigma)}`. Over $`\mathbb{F}_p`
+with $`n = p`, $`\operatorname{expand}(p)` is the Frobenius of $`\mathbb{F}_p[X_i]`, so this is
+the rank computation for the Frobenius of affine space.
 
-Composed with the finiteness of `MvPolynomial.map f` — a separate result, proved in
-`TauCeti/RingTheory/MvPolynomial/Basic.lean` and not imported here — this gives that
-`k'[X_1, …, X_r]` is a finite module over `k[X_1 ^ q, …, X_r ^ q]` for a finite extension
-`k' / k`, the finiteness that Stacks 10.161.13 (tag 032O) records as "`R'[x^{1/q}]` is finite
-over `R[x]`" and that the purely inseparable half of normalization-finiteness rests on.
+Composed with the finiteness of {name}`MvPolynomial.map` $`f` — a separate result, proved in
+{module -checked}`TauCeti.RingTheory.MvPolynomial.Basic` and not imported here — this gives that
+$`k'[X_1, \ldots, X_r]` is a finite module over $`k[X_1^q, \ldots, X_r^q]` for a finite extension
+$`k' / k`, the finiteness that Stacks 10.161.13 (tag 032O) records as "$`R'[x^{1/q}]` is finite
+over $`R[x]`" and that the purely inseparable half of normalization-finiteness rests on.
 
 Also here is the coefficient-level Frobenius computation behind Stacks' "some details omitted":
-if every coefficient of `g` acquires a `q`-th root in `S`, then `g(X ^ q)` becomes a `q`-th power
-in `S[X_i]`. Over `ℤ`, expansion by a prime lifts Frobenius modulo that prime,
+if every coefficient of $`g` acquires a $`q`-th root in $`S`, then $`g(X^q)` becomes a $`q`-th power
+in $`S[X_i]`. Over $`\mathbb{Z}`, expansion by a prime lifts Frobenius modulo that prime,
 providing the coefficient congruence for Hazewinkel's functional equation.
 
 ## Main results
 
-* `TauCeti.MvPolynomial.span_monomial_lt_eq_top`: over the image of `expand n`, the monomials
-  with all exponents below `n` span the polynomial ring.
-* `TauCeti.MvPolynomial.finite_expand`: `expand n` is a finite ring map for `0 < n`.
-* `TauCeti.MvPolynomial.exists_pow_eq_map_expand`: `(map f) (expand (p ^ n) g)` is a
-  `p ^ n`-th power once the coefficients of `g` have `p ^ n`-th roots in `S`.
-* `MvPolynomial.expand_eq_map_frobeniusEquiv_symm_pow`: over a perfect ring, `expand p g`
-  is the `p`-th power of the inverse Frobenius twist of `g`.
-* `MvPolynomial.natCast_dvd_expand_sub_pow`: over `ℤ`, `expand p f ≡ f ^ p` modulo a prime
-  `p`, the integrality input for Hazewinkel's functional equation.
-* `TauCeti.MvPolynomial.basisExpand`: the monomials with exponents below `n` are a basis of
-  `R[X_i]` over itself along `expand n`, for `0 < n`.
-* `MvPolynomial.coeff_basisExpand_repr`: the coordinate of `f` at `β` in that basis has
-  the coefficients of `f` at the exponents `n • d + β`.
-* `TauCeti.MvPolynomial.flat_expand`: `expand n` is flat for `0 < n`.
-* `TauCeti.MvPolynomial.finitePresentation_expand`: `expand n` is of finite presentation for
-  finitely many variables.
-* `TauCeti.MvPolynomial.finrank_expand`: for `0 < n` and finitely many variables, `expand n` has
-  rank `n ^ Nat.card σ` at every prime.
+* {forward}`TauCeti.MvPolynomial.span_monomial_lt_eq_top`: over the image of
+  $`\operatorname{expand}(n)`, the monomials with all exponents below $`n` span the polynomial ring.
+* {forward}`TauCeti.MvPolynomial.finite_expand`: $`\operatorname{expand}(n)` is a finite ring map
+  for $`0 < n`.
+* {forward}`TauCeti.MvPolynomial.exists_pow_eq_map_expand`:
+  $`\operatorname{map}(f)(\operatorname{expand}(p^n, g))` is a $`p^n`-th power once the coefficients
+  of $`g` have $`p^n`-th roots in $`S`.
+* {forward}`MvPolynomial.expand_eq_map_frobeniusEquiv_symm_pow`: over a perfect ring,
+  $`\operatorname{expand}(p, g)` is the $`p`-th power of the inverse Frobenius twist of $`g`.
+* {forward}`MvPolynomial.natCast_dvd_expand_sub_pow`: over $`\mathbb{Z}`,
+  $`\operatorname{expand}(p, f) \equiv f^p` modulo a prime $`p`, the integrality input for
+  Hazewinkel's functional equation.
+* {forward}`TauCeti.MvPolynomial.basisExpand`: the monomials with exponents below $`n` are a basis
+  of $`R[X_i]` over itself along $`\operatorname{expand}(n)`, for $`0 < n`.
+* {forward}`MvPolynomial.coeff_basisExpand_repr`: the coordinate of $`f` at $`\beta` in that basis
+  has the coefficients of $`f` at the exponents $`n \cdot d + \beta`.
+* {forward}`TauCeti.MvPolynomial.flat_expand`: $`\operatorname{expand}(n)` is flat for $`0 < n`.
+* {forward}`TauCeti.MvPolynomial.finitePresentation_expand`: $`\operatorname{expand}(n)` is of
+  finite presentation for finitely many variables.
+* {forward}`TauCeti.MvPolynomial.finrank_expand`: for $`0 < n` and finitely many variables,
+  $`\operatorname{expand}(n)` has rank $`n^{\operatorname{card}(\sigma)}` at every prime.
 
 ## Provenance
 
 All three results are the multivariate form of the univariate argument in Stacks, Lemma 10.161.13
-(tag 032O), whose proof records only "`R′[x^{1/q}]` is finite over `R[x]`" for the first two. The
+(tag 032O), whose proof records only "$`R'[x^{1/q}]` is finite over $`R[x]`" for the first two. The
 third is the coefficient half of the details that lemma omits: "There exists a finite purely
-inseparable field extension `L′/K` and `q = p^e` such that `L ⊂ L′(x^{1/q})`; some details
-omitted". Concretely, with `h = ∑ d_α X ^ α` for `d_α ^ (p ^ n) = f (coeff α g)`, Frobenius gives
-`h ^ (p ^ n) = ∑ f (coeff α g) X ^ (p ^ n • α)`. The multivariate forms are not claimed as source
-material.
+inseparable field extension $`L'/K` and $`q = p^e` such that $`L \subset L'(x^{1/q})`; some details
+omitted". Concretely, with $`h = \sum d_\alpha X^\alpha` for
+$`d_\alpha^{p^n} = f(\operatorname{coeff}(\alpha, g))`, Frobenius gives
+$`h^{p^n} = \sum f(\operatorname{coeff}(\alpha, g)) X^{p^n \cdot \alpha}`. The multivariate forms
+are not claimed as source material.
 
-The argument is the finiteness sentence of Stacks 10.161.13 (tag 032O). **That lemma is
-univariate**: it is stated for the rings `R[x]` and `R'[x^{1/q}]` in a single variable. What is
-formalized here is its multivariate form, over a finite variable type `σ`, which is what the
-`n`-variable Noether normalization downstream needs. The mathematical content of each step is
+The argument is the finiteness sentence of Stacks 10.161.13 (tag 032O). *That lemma is
+univariate*: it is stated for the rings $`R[x]` and $`R'[x^{1/q}]` in a single variable. What is
+formalized here is its multivariate form, over a finite variable type $`\sigma`, which is what the
+$`n`-variable Noether normalization downstream needs. The mathematical content of each step is
 Stacks'; the passage to several variables at once is not, and is not claimed as such below.
 -/
 
@@ -89,9 +97,10 @@ theorem MvPolynomial.natCast_dvd_expand_sub_pow {σ : Type*} (p : ℕ) [Fact p.P
 
 namespace TauCeti
 
-/-- Every monomial lies in the span, over the image of `MvPolynomial.expand n`, of the monomials
-with all exponents below `n`: write each exponent as `n * γ + β` with `β < n`, so that
-`X ^ (n • γ + β) = expand n (X ^ γ) * X ^ β`. -/
+/-- Every monomial lies in the span, over the image of {name}`MvPolynomial.expand` $`n`, of the
+monomials with all exponents below {lean}`n`: write each exponent as $`n \cdot \gamma + \beta` with
+$`\beta < n`, so that
+$`X^{n \cdot \gamma + \beta} = \operatorname{expand}(n, X^{\gamma}) \cdot X^{\beta}`. -/
 private theorem MvPolynomial.monomial_mem_span_monomial_lt {σ R : Type*} [CommSemiring R]
     [Finite σ]
     {n : ℕ} (hn : 0 < n) (d : σ →₀ ℕ) (r : R) :
@@ -130,8 +139,8 @@ private theorem MvPolynomial.monomial_mem_span_monomial_lt {σ R : Type*} [CommS
   rw [key, ← ha]
   exact Submodule.smul_mem _ a hmem
 
-/-- Over the image of `MvPolynomial.expand n`, the finitely many monomials with all exponents
-below `n` span the whole polynomial ring. -/
+/-- Over the image of {name}`MvPolynomial.expand` $`n`, the finitely many monomials with all
+exponents below {lean}`n` span the whole polynomial ring. -/
 theorem MvPolynomial.span_monomial_lt_eq_top {σ R : Type*} [CommSemiring R] [Finite σ] {n : ℕ}
     (hn : 0 < n) :
     Submodule.span (MvPolynomial.expand (σ := σ) (R := R) n).range
@@ -142,8 +151,8 @@ theorem MvPolynomial.span_monomial_lt_eq_top {σ R : Type*} [CommSemiring R] [Fi
   exact MvPolynomial.induction_on' f (fun d r => MvPolynomial.monomial_mem_span_monomial_lt hn d r)
     (fun p q hp hq => Submodule.add_mem _ hp hq)
 
-/-- `MvPolynomial.expand n` is a finite ring map for `0 < n`: the polynomial ring is spanned over
-`R[X_i ^ n]` by the monomials with exponents below `n`. -/
+/-- {name}`MvPolynomial.expand` $`n` is a finite ring map for $`0 < n`: the polynomial ring is
+spanned over $`R[X_i^n]` by the monomials with exponents below {lean}`n`. -/
 theorem MvPolynomial.finite_expand {σ R : Type*} [CommRing R] [Finite σ] {n : ℕ} (hn : 0 < n) :
     (MvPolynomial.expand (σ := σ) (R := R) n).toRingHom.Finite := by
   classical
@@ -169,8 +178,8 @@ theorem MvPolynomial.finite_expand {σ R : Type*} [CommRing R] [Finite σ] {n : 
   rw [hfac]
   exact RingHom.Finite.comp h₂ h₁
 
-/-- If every coefficient of `g` has a `p ^ n`-th root in `S`, then `g(X ^ (p ^ n))`, read in
-`S[X_i]`, is a `p ^ n`-th power. -/
+/-- If every coefficient of {lean}`g` has a $`p^n`-th root in {lean}`S`, then $`g(X^{p^n})`, read in
+$`S[X_i]`, is a $`p^n`-th power. -/
 theorem MvPolynomial.exists_pow_eq_map_expand {σ R S : Type*} [CommSemiring R] [CommSemiring S]
     (f : R →+* S) (p : ℕ) [ExpChar S p] (n : ℕ) {g : MvPolynomial σ R}
     (hg : ∀ i ∈ g.support, ∃ d : S, d ^ p ^ n = f (g.coeff i)) :
@@ -198,9 +207,9 @@ theorem MvPolynomial.exists_pow_eq_map_expand {σ R S : Type*} [CommSemiring R] 
   rw [← MvPolynomial.map_iterateFrobenius_expand (p := p) _ n, MvPolynomial.map_expand, hmap,
     ← MvPolynomial.map_expand]
 
-/-- Over a perfect ring `R` of exponential characteristic `p`, the expansion of a polynomial is the
-`p`-th power of its inverse Frobenius twist: the multivariate form of Mathlib's
-`polynomial_expand_eq`. -/
+/-- Over a perfect ring {lean}`R` of exponential characteristic {lean}`p`, the expansion of a
+polynomial is the {lean}`p`-th power of its inverse Frobenius twist: the multivariate form of
+Mathlib's {name}`polynomial_expand_eq`. -/
 theorem _root_.MvPolynomial.expand_eq_map_frobeniusEquiv_symm_pow {σ R : Type*}
     [CommSemiring R] (p : ℕ) [ExpChar R p] [PerfectRing R p] (g : MvPolynomial σ R) :
     MvPolynomial.expand p g = MvPolynomial.map (frobeniusEquiv R p).symm g ^ p := by
@@ -225,9 +234,9 @@ section Repr
 
 variable (σ R : Type*) [CommSemiring R] (n : ℕ) [NeZero n]
 
-/-- The coordinates of a polynomial over the image of `expand n`: the coefficient at `β` collects
-the monomials whose exponents are `β` modulo `n`, with these remainders removed and the
-exponents divided by `n`. -/
+/-- The coordinates of a polynomial over the image of $`\operatorname{expand}(n)`: the coefficient
+at $`\beta` collects the monomials whose exponents are $`\beta` modulo {lean}`n`, with these
+remainders removed and the exponents divided by {lean}`n`. -/
 private noncomputable def expandRepr : MvPolynomial σ R ≃+ ((σ →₀ Fin n) →₀ MvPolynomial σ R) :=
   AddMonoidAlgebra.coeffAddEquiv.trans <|
     (Finsupp.domCongr (Finsupp.modDivEquiv (σ := σ) n)).trans <|
@@ -240,7 +249,7 @@ private theorem expandRepr_monomial (d : σ →₀ ℕ) (r : R) :
       Finsupp.single (Finsupp.modDivEquiv n d).1 (monomial (Finsupp.modDivEquiv n d).2 r) := by
   simp [expandRepr, ← single_eq_monomial]
 
-/-- The coordinates over the image of `expand n` are linear over that image. -/
+/-- The coordinates over the image of $`\operatorname{expand}(n)` are linear over that image. -/
 private theorem _root_.MvPolynomial.expandRepr_expand_mul (a b : MvPolynomial σ R) :
     expandRepr σ R n (expand n a * b) = a • expandRepr σ R n b := by
   induction a using MvPolynomial.induction_on' with
@@ -254,15 +263,16 @@ private theorem _root_.MvPolynomial.expandRepr_expand_mul (a b : MvPolynomial σ
   | add a₁ a₂ h₁ h₂ => rw [map_add, add_mul, map_add, h₁, h₂, add_smul]
 
 variable (σ R n) in
-/-- **The monomial basis along `expand n`.** `R[X_i]` is free over itself along
-`X_i ↦ X_i ^ n`, with basis the monomials whose exponents are all below `n`
-(`TauCeti.MvPolynomial.basisExpand_apply`). -/
+/-- *The monomial basis along $`\operatorname{expand}(n)`.* $`R[X_i]` is free over itself along
+$`X_i \mapsto X_i^n`, with basis the monomials whose exponents are all below {lean}`n`
+({forward}`TauCeti.MvPolynomial.basisExpand_apply`). -/
 noncomputable def basisExpand :
     @Module.Basis (σ →₀ Fin n) (MvPolynomial σ R) (MvPolynomial σ R) _ _
       (expand n : MvPolynomial σ R →ₐ[R] _).toRingHom.toAlgebra.toModule :=
   RingHom.basisOfAddEquiv _ (expandRepr σ R n) expandRepr_expand_mul
 
-/-- The basis vector of `basisExpand` at `β` is the monomial with exponents `β`. -/
+/-- The basis vector of {name}`basisExpand` at {lean}`β` is the monomial with exponents {lean}`β`.
+-/
 @[simp]
 theorem basisExpand_apply (β : σ →₀ Fin n) :
     basisExpand σ R n β = monomial (β.mapRange Fin.val (Fin.val_zero n)) 1 := by
@@ -271,9 +281,10 @@ theorem basisExpand_apply (β : σ →₀ Fin n) :
   rw [basisExpand, RingHom.basisOfAddEquiv_apply, AddEquiv.symm_apply_eq, expandRepr_monomial, hβ,
     ← C_apply, C_1]
 
-/-- The coordinate at `β` of a polynomial `f` in `basisExpand` has, at `d`, the coefficient of `f`
-at `n • d + β`. The `letI` names the module structure along `expand n`; instance search would
-otherwise pick multiplication, under which `basisExpand` does not typecheck. -/
+/-- The coordinate at {lean}`β` of a polynomial {lean}`f` in {name}`basisExpand` has, at {lean}`d`,
+the coefficient of {lean}`f` at $`n \cdot d + \beta`. The {tactic}`letI` names the module structure
+along $`\operatorname{expand}(n)`; instance search would otherwise pick multiplication, under which
+{name}`basisExpand` does not typecheck. -/
 @[simp]
 theorem _root_.MvPolynomial.coeff_basisExpand_repr (f : MvPolynomial σ R) (β : σ →₀ Fin n)
     (d : σ →₀ ℕ) :
@@ -288,13 +299,13 @@ end Repr
 
 variable {σ R : Type*} [CommRing R] {n : ℕ}
 
-/-- **`MvPolynomial.expand n` is flat** for `0 < n`: `R[X_i]` is flat over `R[X_i]` along
-`X_i ↦ X_i ^ n`. -/
+/-- *{name}`MvPolynomial.expand` $`n` is flat* for $`0 < n`: $`R[X_i]` is flat over $`R[X_i]` along
+$`X_i \mapsto X_i^n`. -/
 theorem flat_expand (hn : 0 < n) : (expand n : MvPolynomial σ R →ₐ[R] _).toRingHom.Flat :=
   have : NeZero n := ⟨hn.ne'⟩
   RingHom.flat_of_addEquiv _ _ expandRepr_expand_mul
 
-/-- `MvPolynomial.expand n` is of finite presentation for finitely many variables. -/
+/-- {name}`MvPolynomial.expand` $`n` is of finite presentation for finitely many variables. -/
 theorem finitePresentation_expand [Finite σ] (n : ℕ) :
     (expand n : MvPolynomial σ R →ₐ[R] _).toRingHom.FinitePresentation := by
   refine .of_comp_finiteType (algebraMap R (MvPolynomial σ R)) ?_
@@ -302,8 +313,9 @@ theorem finitePresentation_expand [Finite σ] (n : ℕ) :
   rw [AlgHom.toRingHom_eq_coe, AlgHom.comp_algebraMap]
   exact RingHom.finitePresentation_algebraMap.2 inferInstance
 
-/-- **The rank of `MvPolynomial.expand n`**: for `0 < n` and finitely many variables, the rank
-of `R[X_i]` over `R[X_i]` along `X_i ↦ X_i ^ n` is `n ^ Nat.card σ` at every prime. -/
+/-- *The rank of {name}`MvPolynomial.expand` $`n`*: for $`0 < n` and finitely many variables, the
+rank of $`R[X_i]` over $`R[X_i]` along $`X_i \mapsto X_i^n` is {lean}`n ^ Nat.card σ` at every
+prime. -/
 theorem finrank_expand [Finite σ] (hn : 0 < n) :
     (expand n : MvPolynomial σ R →ₐ[R] _).toRingHom.finrank = fun _ ↦ n ^ Nat.card σ := by
   have : NeZero n := ⟨hn.ne'⟩

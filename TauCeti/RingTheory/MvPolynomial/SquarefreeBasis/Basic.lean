@@ -10,6 +10,8 @@ public import TauCeti.RingTheory.MvPolynomial.OrderAt
 import TauCeti.Algebra.MvPolynomial.Equiv
 import TauCeti.RingTheory.MvPolynomial.GCDMonoid
 
+set_option doc.verso true
+
 /-!
 # Reconstructing ambient orders from a squarefree basis
 
@@ -19,14 +21,14 @@ coefficient ring over a domain, the unit has order zero, so the ambient Taylor o
 input is the order of its content plus the weighted sum of the orders of its basis factors.
 Thus constant ambient orders for the content and basis transfer to the input family.
 
-The distinguished variable is coordinate zero, through `MvPolynomial.finSuccEquiv`.
+The distinguished variable is coordinate zero, through {name}`MvPolynomial.finSuccEquiv`.
 The content is evaluated at the remaining coordinates. The statements include zero
 inputs, vanishing contents, and empty bases. Orders are ambient Taylor orders, including
 infinity for the zero polynomial; no restriction to a cell is taken before computing them.
 
 ## References
 
-S. McCallum, *An improved projection operation for cylindrical algebraic decomposition*,
+S. McCallum, _An improved projection operation for cylindrical algebraic decomposition_,
 Springer (1998), 242–268, Sections 2–3 (basis preprocessing and order-invariance).
 -/
 

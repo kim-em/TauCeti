@@ -12,106 +12,121 @@ public import TauCeti.RingTheory.MvPolynomial.SAGBI.Finite
 import Mathlib.Basic.Finite.Sum
 import TauCeti.Algebra.MvPolynomial.Eval
 import TauCeti.Algebra.MvPolynomial.Rename
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Certified SAGBI completion and termination
 
-Let `m` be a monomial order on `σ →₀ ℕ` and `k` a field. SAGBI completion enlarges a generating
-set or family of a subalgebra `A = k[G]` until it becomes a SAGBI basis of `A`. Unlike Buchberger
-completion for ideals (`MonomialOrder.exists_sPolynomialStep_completion`), SAGBI completion for
-subalgebras faces two structural subtleties:
+Let $`m` be a monomial order on {forward_lean}`σ →₀ ℕ` and $`k` a field. SAGBI completion enlarges a
+generating set or family of a subalgebra $`A = k[G]` until it becomes a SAGBI basis of $`A`. Unlike
+Buchberger completion for ideals
+({name (scope := "TauCeti.RingTheory.MvPolynomial.Groebner.SPolynomialCompletion")}`MonomialOrder.exists_sPolynomialStep_completion`),
+SAGBI completion for subalgebras faces two structural subtleties:
 
-1. Adjoining a nonzero subduction remainder `r` of an element `f` (such as `aeval b P`) normalizes
-   `r` to `m.monicNormalize r = C (m.leadingCoeff r)⁻¹ * r` and records the scalar
-   `m.leadingCoeff r` (and its inverse) in the presentation maps relating the old and enlarged
-   generator families (`MonomialOrder.IsSubduction.monicNormalize_eq_aeval`,
-   `MonomialOrder.subductionRetract`, `MonomialOrder.subductionLiftExpr`).
-2. Submonoids of `σ →₀ ℕ` need not satisfy the ascending chain condition (it can fail even for
-   two variables), so strictly enlarging the leading-term algebra at each step does not by itself
-   force finite-stage stabilization or eventual basisness—even when the full initial algebra is
-   finitely generated, an unfair selection of relations could neglect a needed generator forever,
+1. Adjoining a nonzero subduction remainder $`r` of an element $`f` (such as
+   $`\operatorname{aeval}(b, P)`) normalizes $`r` to
+   $`\operatorname{monicNormalize}_m(r) = C(\operatorname{leadingCoeff}_m(r)^{-1}) \cdot r` and
+   records the scalar $`\operatorname{leadingCoeff}_m(r)` (and its inverse) in the presentation maps
+   relating the old and enlarged generator families
+   ({name}`MonomialOrder.IsSubduction.monicNormalize_eq_aeval`,
+   {forward}`MonomialOrder.subductionRetract`, {forward}`MonomialOrder.subductionLiftExpr`).
+2. Submonoids of {forward_lean}`σ →₀ ℕ` need not satisfy the ascending chain condition (it can fail
+   even for two variables), so strictly enlarging the leading-term algebra at each step does not by
+   itself force finite-stage stabilization or eventual basisness—even when the full initial algebra
+   is finitely generated, an unfair selection of relations could neglect a needed generator forever,
    and without finite generation of the initial algebra completion may run forever even on a
-   finitely generated subalgebra (see `TauCeti.RingTheory.MvPolynomial.SAGBI.RobbianoSweedler` for
-   the formalized `k[x + y, xy, xy^2]` counterexample).
+   finitely generated subalgebra (see
+   {module -checked}`TauCeti.RingTheory.MvPolynomial.SAGBI.RobbianoSweedler` for the formalized
+   $`k[x + y, xy, xy^2]` counterexample).
 
 This file provides two complementary formalizations of SAGBI completion:
 
-* **Single-step set completion** (`MonomialOrder.SubductionStep`): each step subducts a polynomial
-  `f` by the current generating set `G` and adjoins `m.monicNormalize r` if `r ≠ 0`, preserving
-  `k[G]` when `f ∈ k[G]`, strictly enlarging the leading-term algebra on nontrivial adjunction,
-  and yielding a bounded expression for `f`. Starting from a monic generating set `G 0` and
-  processing elements `f n ∈ k[G n]`, under fairness on binomial generating families of the stage
-  toric ideals, the union of stages is a SAGBI basis
-  (`MonomialOrder.isSAGBIBasis_iUnion_of_subductionStep`), and if in addition
-  `(m.initialAlgebra (Algebra.adjoin k (G 0))).FG` then some finite stage stabilizes at a SAGBI
-  basis (`MonomialOrder.exists_isSAGBIBasis_of_subductionStep`).
-* **Presentation-tracked and batch completion** (`MonomialOrder.subductionRetract`,
-  `MonomialOrder.IsFairSAGBISequence`, `MonomialOrder.sagbiCompletionFamily`): develops the
-  `k`-algebra presentation retractions across normalized remainder adjunctions; proves
+* *Single-step set completion* ({forward}`MonomialOrder.SubductionStep`): each step subducts a
+  polynomial $`f` by the current generating set $`G` and adjoins
+  $`\operatorname{monicNormalize}_m(r)` if $`r \ne 0`, preserving $`k[G]` when $`f \in k[G]`,
+  strictly enlarging the leading-term algebra on nontrivial adjunction, and yielding a bounded
+  expression for $`f`. Starting from a monic generating set $`G(0)` and processing elements
+  $`f n \in k[G n]`, under fairness on binomial generating families of the stage toric ideals, the
+  union of stages is a SAGBI basis ({forward}`MonomialOrder.isSAGBIBasis_iUnion_of_subductionStep`),
+  and if in addition
+  $`\operatorname{FG}(\operatorname{initialAlgebra}_m(\operatorname{adjoin}_k(G(0))))` then some
+  finite stage stabilizes at a SAGBI basis
+  ({forward}`MonomialOrder.exists_isSAGBIBasis_of_subductionStep`).
+* *Presentation-tracked and batch completion* ({forward}`MonomialOrder.subductionRetract`,
+  {forward}`MonomialOrder.IsFairSAGBISequence`, {forward}`MonomialOrder.sagbiCompletionFamily`):
+  develops the $`k`-algebra presentation retractions across normalized remainder adjunctions; proves
   unconditional exhaustion of leading exponents and initial algebras for general fair indexed
-  completion sequences (in which each stage-`n` toric-ideal generator is evaluated in stage `n`'s
-  family and subducted at a possibly different stage `N`, with any nonzero remainder adjoined at
-  some stage `M ≥ N`, allowing batch adjunction of multiple remainders); proves eventual-basis
+  completion sequences (in which each stage-$`n` toric-ideal generator is evaluated in stage $`n`'s
+  family and subducted at a possibly different stage $`N`, with any nonzero remainder adjoined at
+  some stage $`M \ge N`, allowing batch adjunction of multiple remainders); proves eventual-basis
   attainment (every sufficiently late stage is a SAGBI basis, though arbitrary generator families
-  may keep growing) under finite generation of the leading-exponent monoid of `k[c 0]`, indexed
+  may keep growing) under finite generation of the leading-exponent monoid of $`k[c(0)]`, indexed
   termination (bijectivity of all sufficiently late stage inclusions) when every newly adjoined
   index is certified by a nonzero subduction remainder
-  (`MonomialOrder.IsFairSAGBISequence.exists_isSAGBIBasis_and_bijective_of_fg`), and
+  ({forward}`MonomialOrder.IsFairSAGBISequence.exists_isSAGBIBasis_and_bijective_of_fg`), and
   characterizes finite-stage basis attainment for finite stage families by that finite-generation
-  condition; constructs the concrete batch completion sequence `MonomialOrder.sagbiCompletionFamily`
-  with surjective presentation retractions `MonomialOrder.sagbiCompletionRetract`, proving batch
-  fairness (`MonomialOrder.isFairSAGBISequence_sagbiCompletionFamily`) and termination
-  (`MonomialOrder.exists_isSAGBIBasis_and_bijective_sagbiCompletionIndexInclusion_of_fg`) for
-  finite monic initial families `c₀`; and, distinct from that monic-start fairness theorem, for any
-  finite nonzero family `b` whose leading-exponent monoid
-  `(m.leadingExponents (Algebra.adjoin k (Set.range b))).FG` is finitely generated (via prior
-  monic normalization), deduces existence of a finite monic SAGBI basis `c` of `k[b]` together
-  with a surjective presentation homomorphism `φ` satisfying `(aeval b).comp φ = aeval c`
-  (`MonomialOrder.exists_finite_monic_isSAGBIBasis_of_fg`).
+  condition; constructs the concrete batch completion sequence
+  {forward}`MonomialOrder.sagbiCompletionFamily` with surjective presentation retractions
+  {forward}`MonomialOrder.sagbiCompletionRetract`, proving batch fairness
+  ({forward}`MonomialOrder.isFairSAGBISequence_sagbiCompletionFamily`) and termination
+  ({forward}`MonomialOrder.exists_isSAGBIBasis_and_bijective_sagbiCompletionIndexInclusion_of_fg`)
+  for finite monic initial families $`c_0`; and, distinct from that monic-start fairness theorem,
+  for any finite nonzero family $`b` whose leading-exponent monoid
+  $`\operatorname{leadingExponents}_m(\operatorname{adjoin}_k(\operatorname{range}(b)))` is finitely
+  generated (via prior monic normalization), deduces existence of a finite monic SAGBI basis $`c` of
+  $`k[b]` together with a surjective presentation homomorphism $`\varphi` satisfying
+  $`\operatorname{aeval}(b) \circ \varphi = \operatorname{aeval}(c)`
+  ({forward}`MonomialOrder.exists_finite_monic_isSAGBIBasis_of_fg`).
 
 ## Main results
 
-* `MonomialOrder.exists_subductionStep`, `MonomialOrder.SubductionStep.adjoin_eq`,
-  `MonomialOrder.SubductionStep.adjoin_leadingTerm_lt`, and
-  `MonomialOrder.SubductionStep.exists_aeval_eq`: existence and properties of single-element
-  subduction completion steps.
-* `MonomialOrder.isSAGBIBasis_iUnion_of_subductionStep`: unconditional convergence of the union
-  for fair runs of `SubductionStep` starting from monic generators with `f n ∈ k[G n]`.
-* `MonomialOrder.exists_isSAGBIBasis_of_subductionStep`: finite-stage stabilization for such fair
-  runs under `(m.initialAlgebra (Algebra.adjoin k (G 0))).FG`.
-* `MonomialOrder.subductionRetract`, `MonomialOrder.subductionLiftExpr`,
-  `MonomialOrder.aeval_comp_subductionRetract`,
-  `MonomialOrder.ker_subductionRetract_eq_span_of_ne_zero`, and
-  `MonomialOrder.ker_aeval_sumElim_monicNormalize`: factorization of evaluation and presentation
-  kernels across normalized remainder adjunction.
-* `MonomialOrder.IsFairSAGBISequence.iSup_closure_degree_eq_leadingExponents` and
-  `MonomialOrder.IsFairSAGBISequence.iSup_adjoin_leadingTerm_eq_initialAlgebra`: unconditional
-  exhaustion of leading exponents and initial algebras for fair indexed completion sequences.
-* `MonomialOrder.IsFairSAGBISequence.exists_isSAGBIBasis_of_fg`,
-  `MonomialOrder.IsFairSAGBISequence.exists_isSAGBIBasis_and_bijective_of_fg`, and
-  `MonomialOrder.IsFairSAGBISequence.exists_isSAGBIBasis_iff_fg_leadingExponents`: eventual-basis
-  attainment under `(m.leadingExponents (Algebra.adjoin k (Set.range (c 0)))).FG`, indexed
-  termination (bijectivity of late stage inclusions) when new indices are certified by nonzero
-  subduction remainders, and characterization of finite-stage SAGBI-basis attainment for finite
-  stage families by finite generation of the leading-exponent monoid.
-* `MonomialOrder.sagbiCompletionFamily`, `MonomialOrder.sagbiCompletionRetract`,
-  `MonomialOrder.exists_sagbiCompletion_succ`,
-  `MonomialOrder.isFairSAGBISequence_sagbiCompletionFamily`,
-  `MonomialOrder.exists_isSAGBIBasis_and_bijective_sagbiCompletionIndexInclusion_of_fg`, and
-  `MonomialOrder.exists_finite_monic_isSAGBIBasis_of_fg`: concrete certified batch completion
-  (with batch fairness and stage-inclusion bijectivity proved for finite monic initial families)
-  and, distinct from that, for any finite nonzero family whose leading-exponent monoid is finitely
-  generated, existence of a finite monic SAGBI basis with a surjective presentation map.
+* {forward}`MonomialOrder.exists_subductionStep`, {forward}`MonomialOrder.SubductionStep.adjoin_eq`,
+  {forward}`MonomialOrder.SubductionStep.adjoin_leadingTerm_lt`, and
+  {forward}`MonomialOrder.SubductionStep.exists_aeval_eq`: existence and properties of
+  single-element subduction completion steps.
+* {forward}`MonomialOrder.isSAGBIBasis_iUnion_of_subductionStep`: unconditional convergence of the
+  union for fair runs of {forward (full := MonomialOrder.SubductionStep)}`SubductionStep` starting
+  from monic generators with $`f n \in k[G n]`.
+* {forward}`MonomialOrder.exists_isSAGBIBasis_of_subductionStep`: finite-stage stabilization for
+  such fair runs under
+  $`\operatorname{FG}(\operatorname{initialAlgebra}_m(\operatorname{adjoin}_k(G(0))))`.
+* {forward}`MonomialOrder.subductionRetract`, {forward}`MonomialOrder.subductionLiftExpr`,
+  {forward}`MonomialOrder.aeval_comp_subductionRetract`,
+  {forward}`MonomialOrder.ker_subductionRetract_eq_span_of_ne_zero`, and
+  {forward}`MonomialOrder.ker_aeval_sumElim_monicNormalize`: factorization of evaluation and
+  presentation kernels across normalized remainder adjunction.
+* {forward}`MonomialOrder.IsFairSAGBISequence.iSup_closure_degree_eq_leadingExponents` and
+  {forward}`MonomialOrder.IsFairSAGBISequence.iSup_adjoin_leadingTerm_eq_initialAlgebra`:
+  unconditional exhaustion of leading exponents and initial algebras for fair indexed completion
+  sequences.
+* {forward}`MonomialOrder.IsFairSAGBISequence.exists_isSAGBIBasis_of_fg`,
+  {forward}`MonomialOrder.IsFairSAGBISequence.exists_isSAGBIBasis_and_bijective_of_fg`, and
+  {forward}`MonomialOrder.IsFairSAGBISequence.exists_isSAGBIBasis_iff_fg_leadingExponents`:
+  eventual-basis attainment under
+  $`\operatorname{FG}(\operatorname{leadingExponents}_m(\operatorname{adjoin}_k(\operatorname{range}(c(0)))))`,
+  indexed termination (bijectivity of late stage inclusions) when new indices are certified by
+  nonzero subduction remainders, and characterization of finite-stage SAGBI-basis attainment for
+  finite stage families by finite generation of the leading-exponent monoid.
+* {forward}`MonomialOrder.sagbiCompletionFamily`, {forward}`MonomialOrder.sagbiCompletionRetract`,
+  {forward}`MonomialOrder.exists_sagbiCompletion_succ`,
+  {forward}`MonomialOrder.isFairSAGBISequence_sagbiCompletionFamily`,
+  {forward}`MonomialOrder.exists_isSAGBIBasis_and_bijective_sagbiCompletionIndexInclusion_of_fg`,
+  and {forward}`MonomialOrder.exists_finite_monic_isSAGBIBasis_of_fg`: concrete certified batch
+  completion (with batch fairness and stage-inclusion bijectivity proved for finite monic initial
+  families) and, distinct from that, for any finite nonzero family whose leading-exponent monoid is
+  finitely generated, existence of a finite monic SAGBI basis with a surjective presentation map.
 
 ## References
 
-* L. Robbiano, M. Sweedler, *Subalgebra bases*, in *Commutative Algebra (Salvador, 1988)*,
+* L. Robbiano, M. Sweedler, _Subalgebra bases_, in _Commutative Algebra (Salvador, 1988)_,
   Lecture Notes in Mathematics 1430, Springer, 1990, 61–87.
 * D. Kapur, K. Madlener, *A completion procedure for computing a canonical basis for a
-  k-subalgebra*, in *Computers and Mathematics*, Springer, 1989, 1–11.
-* B. Sturmfels, *Gröbner Bases and Convex Polytopes*, University Lecture Series 8, AMS, 1996,
+  k-subalgebra*, in _Computers and Mathematics_, Springer, 1989, 1–11.
+* B. Sturmfels, _Gröbner Bases and Convex Polytopes_, University Lecture Series 8, AMS, 1996,
   Chapter 11.
-* W. Bruns, A. Conca, M. Lembo, *SAGBI combinatorics of maximal minors and a SAGBI algorithm*,
+* W. Bruns, A. Conca, M. Lembo, _SAGBI combinatorics of maximal minors and a SAGBI algorithm_,
   arXiv:2504.10019, Section 2.
 -/
 
@@ -126,8 +141,9 @@ section SingleStep
 variable {σ k : Type*} [Field k] {m : MonomialOrder σ}
 
 variable (m) in
-/-- A step of SAGBI completion processing `f`: subduct `f` by the members of `G`, and adjoin the
-monic normalization of the remainder `r` if `r ≠ 0`. The new set `H` is the first argument. -/
+/-- A step of SAGBI completion processing {lean}`f`: subduct {lean}`f` by the members of {lean}`G`,
+and adjoin the monic normalization of the remainder $`r` if $`r \ne 0`. The new set {lean}`H` is the
+first argument. -/
 def SubductionStep (f : MvPolynomial σ k) (H G : Set (MvPolynomial σ k)) : Prop :=
   ∃ (Q : MvPolynomial G k) (r : MvPolynomial σ k),
     m.IsSubduction ((↑) : G → MvPolynomial σ k) f Q r ∧
@@ -150,8 +166,8 @@ theorem of_remainder_eq_zero {Q : MvPolynomial G k}
     (h : m.IsSubduction ((↑) : G → MvPolynomial σ k) f Q 0) : m.SubductionStep f G G :=
   ⟨Q, 0, h, Or.inl ⟨rfl, rfl⟩⟩
 
-/-- A subduction with nonzero remainder `r` gives a completion step which adjoins the monic
-normalization of `r`. -/
+/-- A subduction with nonzero remainder {lean}`r` gives a completion step which adjoins the monic
+normalization of {lean}`r`. -/
 theorem of_remainder_ne_zero {Q : MvPolynomial G k} {r : MvPolynomial σ k}
     (h : m.IsSubduction ((↑) : G → MvPolynomial σ k) f Q r) (hr : r ≠ 0) :
     m.SubductionStep f (insert (m.monicNormalize r) G) G :=
@@ -240,15 +256,15 @@ theorem adjoin_leadingTerm_lt (h : m.SubductionStep f H G) (hHG : H ≠ G) :
   · exact absurd rfl hHG
   · simpa only [Subtype.range_coe] using hs.adjoin_leadingTerm_lt hr
 
-/-- Processing an element of `A` by a SAGBI basis of `A` adjoins nothing. -/
+/-- Processing an element of {lean}`A` by a SAGBI basis of {lean}`A` adjoins nothing. -/
 theorem eq_of_isSAGBIBasis (h : m.SubductionStep f H G) {A : Subalgebra k (MvPolynomial σ k)}
     (hG : m.IsSAGBIBasis G A) (hf : f ∈ A) : H = G := by
   obtain ⟨_, _, hs, ⟨-, rfl⟩ | ⟨hr, -⟩⟩ := h
   · rfl
   · exact absurd (hs.remainder_eq_zero (by rwa [Subtype.range_coe]) hf) hr
 
-/-- After it is processed, `f` has an expression in the new generators all of whose substituted
-monomials have leading exponent at most that of `f`. -/
+/-- After it is processed, {lean}`f` has an expression in the new generators all of whose
+substituted monomials have leading exponent at most that of {lean}`f`. -/
 theorem exists_aeval_eq (h : m.SubductionStep f H G) :
     ∃ P : MvPolynomial H k, aeval ((↑) : H → MvPolynomial σ k) P = f ∧
       ∀ w ∈ P.support,
@@ -272,69 +288,72 @@ section SubductionRetract
 
 variable {σ ι κ k : Type*} [Field k] (m : MonomialOrder σ)
 
-/-- The `k`-algebra retraction `MvPolynomial (ι ⊕ κ) k →ₐ[k] MvPolynomial ι k` recording a
-subduction-remainder adjunction step: original variables `X (.inl i)` map to `X i`, and each
-adjoined normalized-remainder variable `X (.inr l)` maps to
-`C (m.leadingCoeff (r l))⁻¹ * (P l - Q l)`. -/
+/-- The {lean}`k`-algebra retraction {lean}`MvPolynomial (ι ⊕ κ) k →ₐ[k] MvPolynomial ι k` recording
+a subduction-remainder adjunction step: original variables $`X(\operatorname{inl}(i))` map to
+$`X(i)`, and each adjoined normalized-remainder variable $`X(\operatorname{inr}(l))` maps to
+$`C(\operatorname{leadingCoeff}_m(r(l))^{-1}) \cdot (P(l) - Q(l))`. -/
 noncomputable def subductionRetract (P Q : κ → MvPolynomial ι k) (r : κ → MvPolynomial σ k) :
     MvPolynomial (ι ⊕ κ) k →ₐ[k] MvPolynomial ι k :=
   aeval (Sum.elim X fun l ↦ C (m.leadingCoeff (r l))⁻¹ * (P l - Q l))
 
-/-- The expression `rename Sum.inl (Q l) + C (m.leadingCoeff (r l)) * X (.inr l)` in the enlarged
-family `Sum.elim b (m.monicNormalize ∘ r)`, retaining the leading coefficient of `r l` before
-normalization. When `(Q l, r l)` is a certified subduction pair for `aeval b (P l)`
-(`MonomialOrder.IsSubduction b (aeval b (P l)) (Q l) (r l)`), it evaluates back to `aeval b (P l)`
-(`MonomialOrder.aeval_sumElim_subductionLiftExpr`). -/
+/-- The expression {lean}`rename Sum.inl (Q l) + C (m.leadingCoeff (r l)) * X (.inr l)` in the
+enlarged family $`\operatorname{Sum.elim}(b, \operatorname{monicNormalize}_m \circ r)`, retaining
+the leading coefficient of {lean}`r l` before normalization. When {lean}`(Q l, r l)` is a certified
+subduction pair for $`\operatorname{aeval}(b, P(l))`
+($`\operatorname{IsSubduction}_m(b, \operatorname{aeval}(b, P(l)), Q(l), r(l))`), it evaluates back
+to $`\operatorname{aeval}(b, P(l))` ({forward}`MonomialOrder.aeval_sumElim_subductionLiftExpr`). -/
 noncomputable def subductionLiftExpr (Q : κ → MvPolynomial ι k) (r : κ → MvPolynomial σ k)
     (l : κ) : MvPolynomial (ι ⊕ κ) k :=
   rename Sum.inl (Q l) + C (m.leadingCoeff (r l)) * X (Sum.inr l)
 
 variable {m} {b : ι → MvPolynomial σ k} {P Q : κ → MvPolynomial ι k} {r : κ → MvPolynomial σ k}
 
-/-- Unfolding lemma for `MonomialOrder.subductionRetract`. -/
+/-- Unfolding lemma for {name}`MonomialOrder.subductionRetract`. -/
 theorem subductionRetract_def (P Q : κ → MvPolynomial ι k) (r : κ → MvPolynomial σ k) :
     m.subductionRetract P Q r =
       aeval (Sum.elim X fun l ↦ C (m.leadingCoeff (r l))⁻¹ * (P l - Q l)) :=
   (rfl)
 
-/-- Unfolding lemma for `MonomialOrder.subductionLiftExpr`. -/
+/-- Unfolding lemma for {name}`MonomialOrder.subductionLiftExpr`. -/
 theorem subductionLiftExpr_def (Q : κ → MvPolynomial ι k) (r : κ → MvPolynomial σ k) (l : κ) :
     m.subductionLiftExpr Q r l =
       rename Sum.inl (Q l) + C (m.leadingCoeff (r l)) * X (Sum.inr l) :=
   (rfl)
 
-/-- `MonomialOrder.subductionRetract` fixes original generator variables `X (.inl i)`. -/
+/-- {name}`MonomialOrder.subductionRetract` fixes original generator variables
+$`X(\operatorname{inl}(i))`. -/
 @[simp]
 theorem subductionRetract_X_inl (i : ι) :
     m.subductionRetract P Q r (X (Sum.inl i)) = X i := by
   simp [subductionRetract_def]
 
-/-- `MonomialOrder.subductionRetract` maps each adjoined remainder variable `X (.inr l)` to
-`C (m.leadingCoeff (r l))⁻¹ * (P l - Q l)`. -/
+/-- {name}`MonomialOrder.subductionRetract` maps each adjoined remainder variable
+$`X(\operatorname{inr}(l))` to {lean}`C (m.leadingCoeff (r l))⁻¹ * (P l - Q l)`. -/
 @[simp]
 theorem subductionRetract_X_inr (l : κ) :
     m.subductionRetract P Q r (X (Sum.inr l)) = C (m.leadingCoeff (r l))⁻¹ * (P l - Q l) := by
   simp [subductionRetract_def]
 
-/-- `MonomialOrder.subductionRetract` is a left inverse to `rename Sum.inl` as a `k`-algebra
+/-- {name}`MonomialOrder.subductionRetract` is a left inverse to
+{lean}`(rename Sum.inl : MvPolynomial ι k →ₐ[k] MvPolynomial (ι ⊕ κ) k)` as a {lean}`k`-algebra
 homomorphism. -/
 theorem subductionRetract_comp_rename_inl :
     (m.subductionRetract P Q r).comp (rename Sum.inl) = AlgHom.id k (MvPolynomial ι k) := by
   rw [subductionRetract_def, aeval_comp_rename, Sum.elim_comp_inl, aeval_X_left]
 
-/-- Applying `MonomialOrder.subductionRetract` to a polynomial in the original variables recovers
-that polynomial. -/
+/-- Applying {name}`MonomialOrder.subductionRetract` to a polynomial in the original variables
+recovers that polynomial. -/
 @[simp]
 theorem subductionRetract_rename_inl (p : MvPolynomial ι k) :
     m.subductionRetract P Q r (rename Sum.inl p) = p :=
   AlgHom.congr_fun m.subductionRetract_comp_rename_inl p
 
-/-- `MonomialOrder.subductionRetract` is surjective. -/
+/-- {name}`MonomialOrder.subductionRetract` is surjective. -/
 theorem subductionRetract_surjective : Function.Surjective (m.subductionRetract P Q r) :=
   Function.LeftInverse.surjective m.subductionRetract_rename_inl
 
-/-- Evaluating the enlarged family `Sum.elim b (m.monicNormalize ∘ r)` factors through evaluation of
-`b` along `m.subductionRetract P Q r`. -/
+/-- Evaluating the enlarged family {lean}`Sum.elim b (m.monicNormalize ∘ r)` factors through
+evaluation of {lean}`b` along {lean}`m.subductionRetract P Q r`. -/
 theorem aeval_comp_subductionRetract
     (hs : ∀ l, m.IsSubduction b (aeval b (P l)) (Q l) (r l)) :
     (aeval b).comp (m.subductionRetract P Q r) = aeval (Sum.elim b (m.monicNormalize ∘ r)) := by
@@ -346,7 +365,7 @@ theorem aeval_comp_subductionRetract
       Function.comp_apply]
     exact ((hs l).monicNormalize_eq_aeval rfl).symm
 
-/-- Adjoining a family of normalized subduction remainders of elements of `k[b]` leaves the
+/-- Adjoining a family of normalized subduction remainders of elements of $`k[b]` leaves the
 generated subalgebra unchanged. -/
 theorem adjoin_range_sumElim_monicNormalize
     (hs : ∀ l, m.IsSubduction b (aeval b (P l)) (Q l) (r l)) :
@@ -355,15 +374,15 @@ theorem adjoin_range_sumElim_monicNormalize
   adjoin_range_eq_of_aeval_comp_eq (m.aeval_comp_subductionRetract hs)
     m.subductionRetract_surjective
 
-/-- In the enlarged family `Sum.elim b (m.monicNormalize ∘ r)`, the scalar-retaining expression
-`m.subductionLiftExpr Q r l` evaluates back to `aeval b (P l)`. -/
+/-- In the enlarged family {lean}`Sum.elim b (m.monicNormalize ∘ r)`, the scalar-retaining
+expression {lean}`m.subductionLiftExpr Q r l` evaluates back to {lean}`aeval b (P l)`. -/
 theorem aeval_sumElim_subductionLiftExpr
     (hs : ∀ l, m.IsSubduction b (aeval b (P l)) (Q l) (r l)) (l : κ) :
     aeval (Sum.elim b (m.monicNormalize ∘ r)) (m.subductionLiftExpr Q r l) = aeval b (P l) :=
   aeval_rename_add_C_mul_X (Sum.elim_comp_inl b (m.monicNormalize ∘ r)) (hs l) rfl
 
-/-- Every exponent in the support of `m.subductionLiftExpr Q r l` has weight at most
-`m.degree (aeval b (P l))` with respect to `Sum.elim b (m.monicNormalize ∘ r)`. -/
+/-- Every exponent in the support of {lean}`m.subductionLiftExpr Q r l` has weight at most
+{lean}`m.degree (aeval b (P l))` with respect to {lean}`Sum.elim b (m.monicNormalize ∘ r)`. -/
 theorem linearCombination_subductionLiftExpr_le
     (hs : ∀ l, m.IsSubduction b (aeval b (P l)) (Q l) (r l)) (l : κ)
     {w : ι ⊕ κ →₀ ℕ} (hw : w ∈ (m.subductionLiftExpr Q r l).support) :
@@ -373,9 +392,10 @@ theorem linearCombination_subductionLiftExpr_le
   exact linearCombination_rename_add_C_mul_X_le (Sum.elim_comp_inl b (m.monicNormalize ∘ r))
     (hs l) rfl hw
 
-/-- When every adjoined remainder `r l` is nonzero, clearing `(m.leadingCoeff (r l))⁻¹` identifies
-the kernel of `m.subductionRetract P Q r` with the ideal generated by the lifted subduction
-equations `rename Sum.inl (P l) - m.subductionLiftExpr Q r l`. -/
+/-- When every adjoined remainder $`r(l)` is nonzero, clearing
+$`\operatorname{leadingCoeff}_m(r(l))^{-1}` identifies the kernel of
+{lean}`m.subductionRetract P Q r` with the ideal generated by the lifted subduction equations
+{lean}`fun l ↦ rename Sum.inl (P l) - m.subductionLiftExpr Q r l`. -/
 theorem ker_subductionRetract_eq_span_of_ne_zero (P Q : κ → MvPolynomial ι k)
     {r : κ → MvPolynomial σ k} (hr : ∀ l, r l ≠ 0) :
     RingHom.ker (m.subductionRetract P Q r : MvPolynomial (ι ⊕ κ) k →+* MvPolynomial ι k) =
@@ -406,8 +426,9 @@ theorem ker_subductionRetract_eq_span_of_ne_zero (P Q : κ → MvPolynomial ι k
     ((m.leadingCoeff_ne_zero_iff.2 (hr l)).isUnit.map C).neg
   rw [hrel l, Ideal.span_singleton_mul_left_unit hunit]
 
-/-- The presentation kernel of the enlarged family `Sum.elim b (m.monicNormalize ∘ r)` is the sum
-of the renamed presentation kernel of `b` and the kernel of `m.subductionRetract P Q r`. -/
+/-- The presentation kernel of the enlarged family {lean}`Sum.elim b (m.monicNormalize ∘ r)` is the
+sum of the renamed presentation kernel of {lean}`b` and the kernel of
+{lean}`m.subductionRetract P Q r`. -/
 theorem ker_aeval_sumElim_monicNormalize
     (hs : ∀ l, m.IsSubduction b (aeval b (P l)) (Q l) (r l)) :
     RingHom.ker (aeval (R := k) (Sum.elim b (m.monicNormalize ∘ r)) :
@@ -433,24 +454,26 @@ section FairCompletion
 
 variable {σ k : Type*} [Field k]
 
-/-- A sequence of indexed families `c n : ι n → MvPolynomial σ k` is a *fair SAGBI completion
-sequence* for the monomial order `m` if every generator is monic, each stage retains the previous
-generators inside the same generated subalgebra, and for every stage `n` there is a binomial
-generating set `S` of `TauCeti.toricIdeal k (m.degree ∘ c n)` such that each binomial in `S` is
-evaluated in stage `n`'s family `c n` and subducted at a possibly different stage `N`, with
-`m.monicNormalize r` appearing in `Set.range (c M)` at some stage `M ≥ N` whenever the remainder
-`r` is nonzero. -/
+/-- A sequence of indexed families $`c(n) : \iota(n) \to \operatorname{MvPolynomial}(\sigma, k)` is
+a *fair SAGBI completion sequence* for the monomial order {lean}`m` if every generator is monic,
+each stage retains the previous generators inside the same generated subalgebra, and for every stage
+$`n` there is a binomial generating set $`S` of
+$`\operatorname{toricIdeal}(k, \operatorname{degree}_m \circ c(n))` such that each binomial in $`S`
+is evaluated in stage $`n`'s family $`c(n)` and subducted at a possibly different stage $`N`, with
+$`\operatorname{monicNormalize}_m(r)` appearing in $`\operatorname{range}(c(M))` at some stage
+$`M \ge N` whenever the remainder $`r` is nonzero. -/
 structure IsFairSAGBISequence (m : MonomialOrder σ)
     {ι : ℕ → Type*} (c : ∀ n, ι n → MvPolynomial σ k) : Prop where
   /-- Every generator at every stage is monic. -/
   monic : ∀ n i, m.Monic (c n i)
   /-- Each stage contains all generators of the preceding stage. -/
   range_subset : ∀ n, Set.range (c n) ⊆ Set.range (c (n + 1))
-  /-- Generators of stage `n + 1` belong to the subalgebra generated at stage `n`. -/
+  /-- Generators of stage $`n + 1` belong to the subalgebra generated at stage {lean}`n`. -/
   subset_adjoin : ∀ n, Set.range (c (n + 1)) ⊆ Algebra.adjoin k (Set.range (c n))
-  /-- Every stage's toric ideal admits a binomial generating set `S` such that each binomial in `S`
-  is evaluated in `c n` and subducted at a possibly different stage `N`, with any nonzero
-  remainder `r` required to appear (as `m.monicNormalize r`) at some stage `M ≥ N`. -/
+  /-- Every stage's toric ideal admits a binomial generating set $`S` such that each binomial in
+  $`S` is evaluated in {lean}`c n` and subducted at a possibly different stage $`N`, with any
+  nonzero remainder $`r` required to appear (as $`\operatorname{monicNormalize}_m(r)`) at some stage
+  $`M \ge N`. -/
   fair : ∀ n, ∃ S : Set ((ι n →₀ ℕ) × (ι n →₀ ℕ)),
     TauCeti.toricIdeal k (fun i ↦ m.degree (c n i)) =
       Ideal.span ((fun p : (ι n →₀ ℕ) × (ι n →₀ ℕ) ↦
@@ -463,8 +486,8 @@ namespace IsFairSAGBISequence
 
 variable {m : MonomialOrder σ} {ι : ℕ → Type*} {c : ∀ n, ι n → MvPolynomial σ k}
 
-/-- Every stage of a fair SAGBI completion sequence generates the same `k`-subalgebra as stage
-`0`. -/
+/-- Every stage of a fair SAGBI completion sequence generates the same {lean}`k`-subalgebra as stage
+$`0`. -/
 theorem adjoin_eq (h : m.IsFairSAGBISequence c) (n : ℕ) :
     Algebra.adjoin k (Set.range (c n)) = Algebra.adjoin k (Set.range (c 0)) := by
   induction n with
@@ -478,9 +501,10 @@ theorem range_subset_of_le (h : m.IsFairSAGBISequence c) {n₁ n₂ : ℕ} (hle 
     Set.range (c n₁) ⊆ Set.range (c n₂) :=
   monotone_nat_of_le_succ h.range_subset hle
 
-/-- Once the evaluation at `c n` of a stage-`n` toric binomial has been subducted against `c N`
-and any nonzero normalized remainder lies in `Set.range (c M)` (`M ≥ N`), that evaluation admits a
-representation at stage `M` whose `c M`-weights are strictly below the binomial's common weight. -/
+/-- Once the evaluation at {lean}`c n` of a stage-{lean}`n` toric binomial has been subducted
+against {lean}`c N` and any nonzero normalized remainder lies in {lean}`Set.range (c M)`
+($`M \ge N`), that evaluation admits a representation at stage {lean}`M` whose {lean}`c M`-weights
+are strictly below the binomial's common weight. -/
 private theorem exists_aeval_eq_support_lt_of_isSubduction (h : m.IsFairSAGBISequence c)
     {n N M : ℕ} (hNM : N ≤ M) {u v : ι n →₀ ℕ}
     (huv : Finsupp.linearCombination ℕ (fun i ↦ m.degree (c n i)) u =
@@ -509,8 +533,9 @@ private theorem exists_aeval_eq_support_lt_of_isSubduction (h : m.IsFairSAGBISeq
       aeval_rename_add_C_mul_X hτ.symm hs hir,
       fun w hw ↦ (linearCombination_rename_add_C_mul_X_le hτ.symm hs hir hw).trans_lt hflt⟩
 
-/-- Transport a finite family of stage-wise representations of stage-`n` polynomials to a common
-later stage `M ≥ n`, together with the variable inclusion `τ₀ : ι n → ι M`. -/
+/-- Transport a finite family of stage-wise representations of stage-{lean}`n` polynomials to a
+common later stage $`M \ge n`, together with the variable inclusion $`\tau_0 : \iota n \to \iota M`.
+-/
 private theorem exists_common_stage_family (h : m.IsFairSAGBISequence c) {n : ℕ}
     {S : Type*} (s : Finset S) (u v : S → ι n →₀ ℕ)
     (hsub : ∀ p : S, ∃ (M : ℕ) (Q' : MvPolynomial (ι M) k),
@@ -543,9 +568,10 @@ private theorem exists_common_stage_family (h : m.IsFairSAGBISequence c) {n : �
     rw [heq]
     exact hQfnlt p y₀ hy₀
 
-/-- **Top-weight reduction across completion stages.** If `P` at stage `n` has all `c n`-weights
-at most `δ` and `(aeval (c n) P).coeff δ = 0`, fairness produces a later stage `M ≥ n` and a
-representation `P'` of the same polynomial whose `c M`-weights are strictly below `δ`. -/
+/-- *Top-weight reduction across completion stages.* If {lean}`P` at stage {lean}`n` has all
+{lean}`c n`-weights at most {lean}`δ` and {lean}`(aeval (c n) P).coeff δ = 0`, fairness produces a
+later stage $`M \ge n` and a representation $`P'` of the same polynomial whose $`c(M)`-weights are
+strictly below {lean}`δ`. -/
 private theorem exists_stage_aeval_eq_support_lt (h : m.IsFairSAGBISequence c)
     {n : ℕ} {P : MvPolynomial (ι n) k} {δ : σ →₀ ℕ}
     (hPδ : ∀ w ∈ P.support, Finsupp.linearCombination ℕ (fun i ↦ m.degree (c n i)) w ≼[m] δ)
@@ -605,9 +631,9 @@ private theorem exists_stage_aeval_eq_support_lt (h : m.IsFairSAGBISequence c)
     · intro p hp y hy
       exact hQ'lt p (Finsupp.support_mapRange hp) y hy
 
-/-- **Exhaustion of leading exponents.** In any fair SAGBI completion sequence, the leading
+/-- *Exhaustion of leading exponents.* In any fair SAGBI completion sequence, the leading
 exponent of every nonzero element of the generated subalgebra eventually lies in the additive
-submonoid generated by the leading exponents of some stage `N`. No finiteness hypothesis on the
+submonoid generated by the leading exponents of some stage $`N`. No finiteness hypothesis on the
 variables, generators, or initial algebra is required. -/
 theorem exists_degree_mem_closure (h : m.IsFairSAGBISequence c)
     {f : MvPolynomial σ k} (hf : f ∈ Algebra.adjoin k (Set.range (c 0))) (hf0 : f ≠ 0) :
@@ -621,7 +647,7 @@ theorem exists_degree_mem_closure (h : m.IsFairSAGBISequence c)
     hf0
 
 /-- For any fair SAGBI completion sequence, the supremum over all stages of the monoids generated
-by the stages' leading exponents is the full leading-exponent monoid of `k[c 0]`. -/
+by the stages' leading exponents is the full leading-exponent monoid of $`k[c(0)]`. -/
 theorem iSup_closure_degree_eq_leadingExponents (h : m.IsFairSAGBISequence c) :
     (⨆ n, AddSubmonoid.closure (Set.range fun i ↦ m.degree (c n i))) =
       m.leadingExponents (Algebra.adjoin k (Set.range (c 0))) := by
@@ -635,7 +661,7 @@ theorem iSup_closure_degree_eq_leadingExponents (h : m.IsFairSAGBISequence c) :
     exact le_iSup (fun n ↦ AddSubmonoid.closure (Set.range fun i ↦ m.degree (c n i))) N hN
 
 /-- For any fair SAGBI completion sequence, the supremum over all stages of the leading-term
-subalgebras is the full initial algebra of `k[c 0]`. -/
+subalgebras is the full initial algebra of $`k[c(0)]`. -/
 theorem iSup_adjoin_leadingTerm_eq_initialAlgebra (h : m.IsFairSAGBISequence c) :
     (⨆ n, Algebra.adjoin k (m.leadingTerm '' Set.range (c n))) =
       m.initialAlgebra (Algebra.adjoin k (Set.range (c 0))) := by
@@ -653,10 +679,10 @@ theorem iSup_adjoin_leadingTerm_eq_initialAlgebra (h : m.IsFairSAGBISequence c) 
     rintro _ ⟨i, rfl⟩
     exact ⟨c N i, ⟨⟨i, rfl⟩, (h.monic N i).ne_zero⟩, rfl⟩
 
-/-- **Eventual SAGBI basis under finite generation.** If the monoid of leading exponents of
-`k[c 0]` is finitely generated, every fair SAGBI completion sequence `c` reaches a stage `N` from
-which onward every stage `Set.range (c M)` (`M ≥ N`) is a SAGBI basis of `k[c 0]`. Note that the
-generator families `c M` themselves may keep growing rather than stabilizing. -/
+/-- *Eventual SAGBI basis under finite generation.* If the monoid of leading exponents of $`k[c(0)]`
+is finitely generated, every fair SAGBI completion sequence {lean}`c` reaches a stage $`N` from
+which onward every stage $`\operatorname{range}(c(M))` ($`M \ge N`) is a SAGBI basis of $`k[c(0)]`.
+Note that the generator families $`c(M)` themselves may keep growing rather than stabilizing. -/
 theorem exists_isSAGBIBasis_of_fg (h : m.IsFairSAGBISequence c)
     (hfg : (m.leadingExponents (Algebra.adjoin k (Set.range (c 0)))).FG) :
     ∃ N : ℕ, ∀ M ≥ N,
@@ -673,12 +699,12 @@ theorem exists_isSAGBIBasis_of_fg (h : m.IsFairSAGBISequence c)
   exact ⟨N, fun M hM ↦ hB.mono (hNB.trans (h.range_subset_of_le hM))
     (h.adjoin_eq M ▸ Algebra.subset_adjoin)⟩
 
-/-- **Termination of fair indexed SAGBI completion.** Under the hypotheses of
-`MonomialOrder.IsFairSAGBISequence.exists_isSAGBIBasis_of_fg`, suppose each stage comes with an
-injective index inclusion `τ n : ι n → ι (n + 1)` whose new indices `j ∉ Set.range (τ n)` are
-certified by nonzero subduction remainders of elements of `k[c n]` against `c n`. Then from some
-stage `N` onward, every stage is a SAGBI basis of `k[c 0]` and every stage inclusion `τ M` is
-bijective, so no further indices are adjoined. -/
+/-- *Termination of fair indexed SAGBI completion.* Under the hypotheses of
+{name}`MonomialOrder.IsFairSAGBISequence.exists_isSAGBIBasis_of_fg`, suppose each stage comes with
+an injective index inclusion $`\tau n : \iota n \to \iota (n + 1)` whose new indices
+$`j \notin \operatorname{range}(\tau(n))` are certified by nonzero subduction remainders of elements
+of $`k[c(n)]` against $`c(n)`. Then from some stage $`N` onward, every stage is a SAGBI basis of
+$`k[c(0)]` and every stage inclusion $`\tau M` is bijective, so no further indices are adjoined. -/
 theorem exists_isSAGBIBasis_and_bijective_of_fg (h : m.IsFairSAGBISequence c)
     (hfg : (m.leadingExponents (Algebra.adjoin k (Set.range (c 0)))).FG)
     {τ : ∀ n, ι n → ι (n + 1)} (hτ : ∀ n, Function.Injective (τ n))
@@ -697,7 +723,7 @@ theorem exists_isSAGBIBasis_and_bijective_of_fg (h : m.IsFairSAGBISequence c)
   exact hr (hs.remainder_eq_zero (hN M hM) hf)
 
 /-- For a fair SAGBI completion sequence of finite families, some stage is a SAGBI basis of
-`k[c 0]` if and only if the leading-exponent monoid of `k[c 0]` is finitely generated. -/
+$`k[c(0)]` if and only if the leading-exponent monoid of $`k[c(0)]` is finitely generated. -/
 theorem exists_isSAGBIBasis_iff_fg_leadingExponents [∀ n, Finite (ι n)]
     (h : m.IsFairSAGBISequence c) :
     (∃ N : ℕ, m.IsSAGBIBasis (Set.range (c N)) (Algebra.adjoin k (Set.range (c 0)))) ↔
@@ -760,11 +786,11 @@ private theorem isFairSAGBISequence_of_subductionStep
       · simp only [Subtype.range_coe, hGN]
         exact Set.mem_insert _ _
 
-/-- **Fair SAGBI completion converges.** Consider a run of completion steps
-`G (n + 1)` from `G n` processing `f n ∈ k[G n]`, starting from monic generators. Suppose that,
-for each stage `n`, binomials `Y^(u n j) - Y^(v n j)` generate the toric ideal of the leading
-exponents of `G n`, and that each binomial is evaluated in `G n` and processed at a possibly
-different stage `N`. Then the union of all stages is a SAGBI basis of `k[G 0]`. -/
+/-- *Fair SAGBI completion converges.* Consider a run of completion steps
+$`G(n + 1)` from $`G(n)` processing $`f n \in k[G n]`, starting from monic generators. Suppose that,
+for each stage $`n`, binomials $`Y^{u n j} - Y^{v n j}` generate the toric ideal of the leading
+exponents of $`G(n)`, and that each binomial is evaluated in $`G(n)` and processed at a possibly
+different stage $`N`. Then the union of all stages is a SAGBI basis of $`k[G(0)]`. -/
 theorem isSAGBIBasis_iUnion_of_subductionStep
     (hstep : ∀ n, m.SubductionStep (f n) (G (n + 1)) (G n))
     (hf : ∀ n, f n ∈ Algebra.adjoin k (G n)) (hG : ∀ g ∈ G 0, m.Monic g)
@@ -782,9 +808,9 @@ theorem isSAGBIBasis_iUnion_of_subductionStep
     simp only [Subtype.range_coe] at hsup
     rw [Set.image_iUnion, Algebra.adjoin_iUnion, hsup]
 
-/-- **Termination of SAGBI completion.** Under the hypotheses of
-`MonomialOrder.isSAGBIBasis_iUnion_of_subductionStep`, if the initial algebra of `k[G 0]` is
-finitely generated, then some stage `G N` is a SAGBI basis of `k[G 0]`, and every later step
+/-- *Termination of SAGBI completion.* Under the hypotheses of
+{name}`MonomialOrder.isSAGBIBasis_iUnion_of_subductionStep`, if the initial algebra of $`k[G(0)]` is
+finitely generated, then some stage $`G(N)` is a SAGBI basis of $`k[G(0)]`, and every later step
 adjoins nothing. -/
 theorem exists_isSAGBIBasis_of_subductionStep
     (hstep : ∀ n, m.SubductionStep (f n) (G (n + 1)) (G n))
@@ -817,7 +843,7 @@ universe u v
 
 variable {σ : Type*} {k : Type v} [Field k] {ι₀ : Type u} [Finite ι₀]
 
-/-- Chosen finite binomial generating set of the toric ideal of `m.degree ∘ c`. -/
+/-- Chosen finite binomial generating set of the toric ideal of {lean}`m.degree ∘ c`. -/
 private noncomputable def chosenToricBinomials (m : MonomialOrder σ) {ι : Type u} [Finite ι]
     (c : ι → MvPolynomial σ k) : Finset ((ι →₀ ℕ) × (ι →₀ ℕ)) :=
   (TauCeti.exists_finset_toricIdeal_eq_span.{v} fun i ↦ m.degree (c i)).choose
@@ -829,8 +855,8 @@ private theorem chosenToricBinomials_span (m : MonomialOrder σ) {ι : Type u} [
         monomial p.1 (1 : k) - monomial p.2 1) '' (m.chosenToricBinomials c : Set _)) :=
   (TauCeti.exists_finset_toricIdeal_eq_span.{v} fun i ↦ m.degree (c i)).choose_spec.2 k
 
-/-- Chosen subduction expression and remainder for `f` with respect to `c`, obtained by subducting
-against the nonzero entries of `c` and renaming back to `ι`. -/
+/-- Chosen subduction expression and remainder for {lean}`f` with respect to {lean}`c`, obtained by
+subducting against the nonzero entries of {lean}`c` and renaming back to {lean}`ι`. -/
 private noncomputable def chosenSubductionPair (m : MonomialOrder σ) {ι : Type u}
     (c : ι → MvPolynomial σ k) (f : MvPolynomial σ k) :
     MvPolynomial ι k × MvPolynomial σ k :=
@@ -881,9 +907,10 @@ private structure BatchStage (c₀ : ι₀ → MvPolynomial σ k) where
   family : Idx → MvPolynomial σ k
   retract : MvPolynomial Idx k →ₐ[k] MvPolynomial ι₀ k
 
-/-- One batch completion step: evaluate each chosen toric-ideal binomial generator at `S.family`,
-subduct the resulting polynomial against `S.family`, adjoin the monic normalizations of all nonzero
-remainders, and compose the presentation retraction with `m.subductionRetract`. -/
+/-- One batch completion step: evaluate each chosen toric-ideal binomial generator at the family
+of {lean}`S`, subduct the resulting polynomial against that family, adjoin the monic
+normalizations of all nonzero remainders, and compose the presentation retraction with
+{name}`MonomialOrder.subductionRetract` for {lean}`m`. -/
 private noncomputable def nextBatchStage (m : MonomialOrder σ) {c₀ : ι₀ → MvPolynomial σ k}
     (S : BatchStage c₀) : BatchStage c₀ :=
   haveI : Finite S.Idx := S.instFinite
@@ -903,45 +930,50 @@ private noncomputable def batchStageSeq (m : MonomialOrder σ) (c₀ : ι₀ →
   | 0 => ⟨ι₀, inferInstance, c₀, AlgHom.id k (MvPolynomial ι₀ k)⟩
   | n + 1 => m.nextBatchStage (m.batchStageSeq c₀ n)
 
-/-- The finite index type of stage `n` of batch SAGBI completion starting from `c₀`: stage `0` is
-`ι₀`, and stage `n + 1` extends stage `n` by a sum with the subtype of elements in a chosen finite
-binomial generating set of `TauCeti.toricIdeal k (m.degree ∘ m.sagbiCompletionFamily c₀ n)` whose
-evaluation at `m.sagbiCompletionFamily c₀ n` has nonzero chosen remainder when subducted against
-the nonzero entries of `m.sagbiCompletionFamily c₀ n` (`MonomialOrder.exists_sagbiCompletion_succ`).
-Monicity of `c₀` is needed for fairness (`MonomialOrder.isFairSAGBISequence_sagbiCompletionFamily`).
+/-- The finite index type of stage {lean}`n` of batch SAGBI completion starting from {lean}`c₀`:
+stage $`0` is {lean}`ι₀`, and stage $`n + 1` extends stage {lean}`n` by a sum with the subtype of
+elements in a chosen finite binomial generating set of
+{lean}`TauCeti.toricIdeal k (m.degree ∘ m.sagbiCompletionFamily c₀ n)` whose evaluation at
+{lean}`m.sagbiCompletionFamily c₀ n` has nonzero chosen remainder when subducted against the nonzero
+entries of {lean}`m.sagbiCompletionFamily c₀ n`
+({forward}`MonomialOrder.exists_sagbiCompletion_succ`). Monicity of {lean}`c₀` is needed for
+fairness ({forward}`MonomialOrder.isFairSAGBISequence_sagbiCompletionFamily`).
 -/
 noncomputable def sagbiCompletionIndex (m : MonomialOrder σ) (c₀ : ι₀ → MvPolynomial σ k)
     (n : ℕ) : Type u :=
   (m.batchStageSeq c₀ n).Idx
 
-/-- Every stage index type `m.sagbiCompletionIndex c₀ n` is finite when `ι₀` is finite. -/
+/-- Every stage index type {lean}`m.sagbiCompletionIndex c₀ n` is finite when {lean}`ι₀` is finite.
+-/
 instance instFiniteSagbiCompletionIndex (m : MonomialOrder σ) (c₀ : ι₀ → MvPolynomial σ k)
     (n : ℕ) : Finite (m.sagbiCompletionIndex c₀ n) :=
   (m.batchStageSeq c₀ n).instFinite
 
-/-- The generator family at stage `n` of batch SAGBI completion starting from `c₀`. Stage `0` is
-`c₀`; at stage `n + 1`, each binomial in a chosen finite binomial generating set of
-`TauCeti.toricIdeal k (m.degree ∘ m.sagbiCompletionFamily c₀ n)` is evaluated at
-`m.sagbiCompletionFamily c₀ n`, the resulting polynomial is subducted against
-`m.sagbiCompletionFamily c₀ n` (by filtering to its nonzero entries, yielding a certified
-`MonomialOrder.IsSubduction` pair via `MonomialOrder.exists_sagbiCompletion_succ`), and
-`m.monicNormalize` of every nonzero remainder is adjoined. Monicity of `c₀` is required so that
-unscaled toric binomials cancel leading terms and yield a fair completion sequence
-(`MonomialOrder.isFairSAGBISequence_sagbiCompletionFamily`). -/
+/-- The generator family at stage {lean}`n` of batch SAGBI completion starting from {lean}`c₀`.
+Stage $`0` is {lean}`c₀`; at stage $`n + 1`, each binomial in a chosen finite binomial generating
+set of {lean}`TauCeti.toricIdeal k (m.degree ∘ m.sagbiCompletionFamily c₀ n)` is evaluated at
+{lean}`m.sagbiCompletionFamily c₀ n`, the resulting polynomial is subducted against
+{lean}`m.sagbiCompletionFamily c₀ n` (by filtering to its nonzero entries, yielding a certified
+{name}`MonomialOrder.IsSubduction` pair via {forward}`MonomialOrder.exists_sagbiCompletion_succ`),
+and {lean}`(m.monicNormalize : MvPolynomial σ k → MvPolynomial σ k)` of every nonzero remainder is
+adjoined. Monicity of {lean}`c₀` is required so that unscaled toric binomials cancel leading terms
+and yield a fair completion sequence
+({forward}`MonomialOrder.isFairSAGBISequence_sagbiCompletionFamily`). -/
 noncomputable def sagbiCompletionFamily (m : MonomialOrder σ) (c₀ : ι₀ → MvPolynomial σ k)
     (n : ℕ) : m.sagbiCompletionIndex c₀ n → MvPolynomial σ k :=
   (m.batchStageSeq c₀ n).family
 
-/-- The surjective presentation retraction from stage `n` of batch SAGBI completion back to the
-initial polynomial ring `MvPolynomial ι₀ k`. Starting from `AlgHom.id` at stage `0`, each step
-composes with `MonomialOrder.subductionRetract` for the chosen finite binomial generating set of
-`TauCeti.toricIdeal k (m.degree ∘ m.sagbiCompletionFamily c₀ n)` and the chosen subduction pairs of
-their evaluations at `m.sagbiCompletionFamily c₀ n` against `m.sagbiCompletionFamily c₀ n` for
-nonzero remainders. Filtering zero generators internally makes `MonomialOrder.IsSubduction` hold
-unconditionally (`MonomialOrder.exists_sagbiCompletion_succ`), so the exported evaluation
-factorization `MonomialOrder.aeval_comp_sagbiCompletionRetract` holds for every finite initial
-family `c₀`, while `MonomialOrder.isFairSAGBISequence_sagbiCompletionFamily` assumes monicity of
-`c₀` for fairness. -/
+/-- The surjective presentation retraction from stage {lean}`n` of batch SAGBI completion back to
+the initial polynomial ring {lean}`MvPolynomial ι₀ k`. Starting from {name}`AlgHom.id` at stage
+$`0`, each step composes with {name}`MonomialOrder.subductionRetract` for the chosen finite binomial
+generating set of {lean}`TauCeti.toricIdeal k (m.degree ∘ m.sagbiCompletionFamily c₀ n)` and the
+chosen subduction pairs of their evaluations at {lean}`m.sagbiCompletionFamily c₀ n` against
+{lean}`m.sagbiCompletionFamily c₀ n` for nonzero remainders. Filtering zero generators internally
+makes {name}`MonomialOrder.IsSubduction` hold unconditionally
+({forward}`MonomialOrder.exists_sagbiCompletion_succ`), so the exported evaluation factorization
+{forward}`MonomialOrder.aeval_comp_sagbiCompletionRetract` holds for every finite initial family
+{lean}`c₀`, while {forward}`MonomialOrder.isFairSAGBISequence_sagbiCompletionFamily` assumes
+monicity of {lean}`c₀` for fairness. -/
 noncomputable def sagbiCompletionRetract (m : MonomialOrder σ) (c₀ : ι₀ → MvPolynomial σ k)
     (n : ℕ) : MvPolynomial (m.sagbiCompletionIndex c₀ n) k →ₐ[k] MvPolynomial ι₀ k :=
   (m.batchStageSeq c₀ n).retract
@@ -953,12 +985,13 @@ noncomputable def sagbiCompletionRetract (m : MonomialOrder σ) (c₀ : ι₀ �
 -- All downstream code must go through `sagbiCompletionFamily_zero`, `sagbiCompletionRetract_zero`,
 -- and `exists_sagbiCompletion_succ`.
 
-/-- The canonical equivalence identifying `m.sagbiCompletionIndex c₀ 0` with `ι₀`. -/
+/-- The canonical equivalence identifying {lean}`m.sagbiCompletionIndex c₀ 0` with {lean}`ι₀`. -/
 noncomputable def sagbiCompletionIndexZeroEquiv (m : MonomialOrder σ)
     (c₀ : ι₀ → MvPolynomial σ k) : m.sagbiCompletionIndex c₀ 0 ≃ ι₀ :=
   Equiv.refl ι₀
 
-/-- The canonical inclusion of stage `n` indices into stage `n + 1` of batch SAGBI completion. -/
+/-- The canonical inclusion of stage {lean}`n` indices into stage $`n + 1` of batch SAGBI
+completion. -/
 noncomputable def sagbiCompletionIndexInclusion (m : MonomialOrder σ)
     (c₀ : ι₀ → MvPolynomial σ k) (n : ℕ) :
     m.sagbiCompletionIndex c₀ n → m.sagbiCompletionIndex c₀ (n + 1) :=
@@ -966,16 +999,16 @@ noncomputable def sagbiCompletionIndexInclusion (m : MonomialOrder σ)
 
 variable {m : MonomialOrder σ} {c₀ : ι₀ → MvPolynomial σ k}
 
-/-- At stage `0`, `m.sagbiCompletionFamily c₀ 0` agrees with `c₀` along
-`m.sagbiCompletionIndexZeroEquiv c₀`. -/
+/-- At stage $`0`, {lean}`m.sagbiCompletionFamily c₀ 0` agrees with {lean}`c₀` along
+{lean}`m.sagbiCompletionIndexZeroEquiv c₀`. -/
 @[simp]
 theorem sagbiCompletionFamily_zero (i : m.sagbiCompletionIndex c₀ 0) :
     m.sagbiCompletionFamily c₀ 0 i = c₀ (m.sagbiCompletionIndexZeroEquiv c₀ i) := by
   dsimp only [sagbiCompletionFamily, batchStageSeq, sagbiCompletionIndexZeroEquiv]
   rfl
 
-/-- At stage `0`, `m.sagbiCompletionRetract c₀ 0` is variable renaming along
-`m.sagbiCompletionIndexZeroEquiv c₀`. -/
+/-- At stage $`0`, {lean}`m.sagbiCompletionRetract c₀ 0` is variable renaming along
+{lean}`m.sagbiCompletionIndexZeroEquiv c₀`. -/
 @[simp]
 theorem sagbiCompletionRetract_zero (c₀ : ι₀ → MvPolynomial σ k) :
     m.sagbiCompletionRetract c₀ 0 = rename (m.sagbiCompletionIndexZeroEquiv c₀) :=
@@ -984,18 +1017,20 @@ theorem sagbiCompletionRetract_zero (c₀ : ι₀ → MvPolynomial σ k) :
     dsimp only [sagbiCompletionRetract, batchStageSeq, sagbiCompletionIndexZeroEquiv]
     rfl
 
-/-- **Successor-stage characterization of batch SAGBI completion.** Stage `n + 1` chooses a finite
-binomial generating set `B` of `TauCeti.toricIdeal k (m.degree ∘ m.sagbiCompletionFamily c₀ n)`,
-evaluates each `p ∈ B` at `m.sagbiCompletionFamily c₀ n`, and chooses a subduction pair `(Q p, r p)`
-of that evaluated polynomial against `m.sagbiCompletionFamily c₀ n` (certified by
-`MonomialOrder.IsSubduction`), decomposes
-`m.sagbiCompletionIndex c₀ (n + 1)` via an equivalence
-`e : m.sagbiCompletionIndex c₀ n ⊕ {p : B // r p ≠ 0} ≃ m.sagbiCompletionIndex c₀ (n + 1)`
-extending `m.sagbiCompletionIndexInclusion c₀ n`, adjoins `m.monicNormalize (r l.1)` on the new
-indices, and factors `m.sagbiCompletionRetract c₀ (n + 1)` through `m.sagbiCompletionRetract c₀ n`
-and `MonomialOrder.subductionRetract` along `rename e` (yielding its action on old and new
-variables via `sagbiCompletionRetract_succ_rename_inclusion` together with `MvPolynomial.rename_X`,
-and `subductionRetract_X_inr`). -/
+/-- *Successor-stage characterization of batch SAGBI completion.* Stage $`n + 1` chooses a finite
+binomial generating set $`B` of
+{lean}`TauCeti.toricIdeal k (m.degree ∘ m.sagbiCompletionFamily c₀ n)`, evaluates each $`p \in B` at
+{lean}`m.sagbiCompletionFamily c₀ n`, and chooses a subduction pair $`(Q(p), r(p))` of that
+evaluated polynomial against {lean}`m.sagbiCompletionFamily c₀ n` (certified by
+{name}`MonomialOrder.IsSubduction`), decomposes {lean}`m.sagbiCompletionIndex c₀ (n + 1)` via an
+equivalence
+$`e : \operatorname{sagbiCompletionIndex}_m(c_0, n) \oplus \{p : B \mid r(p) \ne 0\} \simeq \operatorname{sagbiCompletionIndex}_m(c_0, n + 1)`
+extending {lean}`m.sagbiCompletionIndexInclusion c₀ n`, adjoins
+$`\operatorname{monicNormalize}_m(r(l_1))` on the new indices, and factors
+{lean}`m.sagbiCompletionRetract c₀ (n + 1)` through {lean}`m.sagbiCompletionRetract c₀ n` and
+{name}`MonomialOrder.subductionRetract` along $`\operatorname{rename}(e)` (yielding its action on
+old and new variables via {forward}`sagbiCompletionRetract_succ_rename_inclusion` together with
+{name}`MvPolynomial.rename_X`, and {name}`subductionRetract_X_inr`). -/
 theorem exists_sagbiCompletion_succ (c₀ : ι₀ → MvPolynomial σ k) (n : ℕ) :
     ∃ (B : Finset ((m.sagbiCompletionIndex c₀ n →₀ ℕ) × (m.sagbiCompletionIndex c₀ n →₀ ℕ)))
       (Q : B → MvPolynomial (m.sagbiCompletionIndex c₀ n) k)
@@ -1034,7 +1069,8 @@ theorem exists_sagbiCompletion_succ (c₀ : ι₀ → MvPolynomial σ k) (n : �
       dsimp only [e, sagbiCompletionRetract, batchStageSeq, nextBatchStage]
       rfl⟩
 
-/-- Stage `0` of `m.sagbiCompletionFamily c₀` has the same generator set `Set.range c₀`. -/
+/-- Stage $`0` of {lean}`m.sagbiCompletionFamily c₀` has the same generator set
+{lean}`Set.range c₀`. -/
 @[simp]
 theorem range_sagbiCompletionFamily_zero (c₀ : ι₀ → MvPolynomial σ k) :
     Set.range (m.sagbiCompletionFamily c₀ 0) = Set.range c₀ := by
@@ -1042,14 +1078,14 @@ theorem range_sagbiCompletionFamily_zero (c₀ : ι₀ → MvPolynomial σ k) :
   simp only [Set.mem_range, m.sagbiCompletionFamily_zero]
   exact (m.sagbiCompletionIndexZeroEquiv c₀).surjective.exists
 
-/-- The stage-inclusion map `m.sagbiCompletionIndexInclusion c₀ n` is injective. -/
+/-- The stage-inclusion map {lean}`m.sagbiCompletionIndexInclusion c₀ n` is injective. -/
 theorem sagbiCompletionIndexInclusion_injective (c₀ : ι₀ → MvPolynomial σ k) (n : ℕ) :
     Function.Injective (m.sagbiCompletionIndexInclusion c₀ n) := by
   obtain ⟨_, _, _, e, -, -, he_inl, -, -⟩ := m.exists_sagbiCompletion_succ c₀ n
   exact fun _ _ hij ↦ Sum.inl_injective (e.injective (by rwa [he_inl, he_inl]))
 
-/-- On old stage-`n` indices, `m.sagbiCompletionFamily c₀ (n + 1)` reproduces
-`m.sagbiCompletionFamily c₀ n`. -/
+/-- On old stage-{lean}`n` indices, {lean}`m.sagbiCompletionFamily c₀ (n + 1)` reproduces
+{lean}`m.sagbiCompletionFamily c₀ n`. -/
 @[simp]
 theorem sagbiCompletionFamily_succ_inclusion (n : ℕ) (i : m.sagbiCompletionIndex c₀ n) :
     m.sagbiCompletionFamily c₀ (n + 1) (m.sagbiCompletionIndexInclusion c₀ n i) =
@@ -1058,16 +1094,16 @@ theorem sagbiCompletionFamily_succ_inclusion (n : ℕ) (i : m.sagbiCompletionInd
   rw [← he_inl, ← Function.comp_apply (f := m.sagbiCompletionFamily c₀ (n + 1)), hfam,
     Sum.elim_inl]
 
-/-- Composing `m.sagbiCompletionRetract c₀ (n + 1)` with variable renaming along
-`m.sagbiCompletionIndexInclusion c₀ n` recovers `m.sagbiCompletionRetract c₀ n`. -/
+/-- Composing {lean}`m.sagbiCompletionRetract c₀ (n + 1)` with variable renaming along
+{lean}`m.sagbiCompletionIndexInclusion c₀ n` recovers {lean}`m.sagbiCompletionRetract c₀ n`. -/
 theorem sagbiCompletionRetract_succ_comp_rename_inclusion (c₀ : ι₀ → MvPolynomial σ k) (n : ℕ) :
     (m.sagbiCompletionRetract c₀ (n + 1)).comp (rename (m.sagbiCompletionIndexInclusion c₀ n)) =
       m.sagbiCompletionRetract c₀ n := by
   obtain ⟨_, _, _, e, -, -, he_inl, -, hret⟩ := m.exists_sagbiCompletion_succ c₀ n
   exact algHom_ext fun i ↦ by simpa [← he_inl] using AlgHom.congr_fun hret (X (Sum.inl i))
 
-/-- Evaluating `m.sagbiCompletionRetract c₀ (n + 1)` on a polynomial renamed from stage `n` agrees
-with `m.sagbiCompletionRetract c₀ n`. -/
+/-- Evaluating {lean}`m.sagbiCompletionRetract c₀ (n + 1)` on a polynomial renamed from stage
+{lean}`n` agrees with {lean}`m.sagbiCompletionRetract c₀ n`. -/
 @[simp]
 theorem sagbiCompletionRetract_succ_rename_inclusion (n : ℕ)
     (p : MvPolynomial (m.sagbiCompletionIndex c₀ n) k) :
@@ -1075,7 +1111,8 @@ theorem sagbiCompletionRetract_succ_rename_inclusion (n : ℕ)
       m.sagbiCompletionRetract c₀ n p :=
   AlgHom.congr_fun (m.sagbiCompletionRetract_succ_comp_rename_inclusion c₀ n) p
 
-/-- Every generator at every stage of `m.sagbiCompletionFamily c₀` is monic when `c₀` is monic. -/
+/-- Every generator at every stage of {lean}`m.sagbiCompletionFamily c₀` is monic when {lean}`c₀` is
+monic. -/
 theorem monic_sagbiCompletionFamily (hc₀ : ∀ i, m.Monic (c₀ i)) (n : ℕ)
     (i : m.sagbiCompletionIndex c₀ n) :
     m.Monic (m.sagbiCompletionFamily c₀ n i) := by
@@ -1089,7 +1126,7 @@ theorem monic_sagbiCompletionFamily (hc₀ : ∀ i, m.Monic (c₀ i)) (n : ℕ)
     | inl j => rw [Sum.elim_inl]; exact ih j
     | inr l => rw [Sum.elim_inr, Function.comp_apply]; exact m.monic_monicNormalize l.property
 
-/-- Every stage's presentation retraction `m.sagbiCompletionRetract c₀ n` is surjective. -/
+/-- Every stage's presentation retraction {lean}`m.sagbiCompletionRetract c₀ n` is surjective. -/
 theorem sagbiCompletionRetract_surjective (c₀ : ι₀ → MvPolynomial σ k) (n : ℕ) :
     Function.Surjective (m.sagbiCompletionRetract c₀ n) := by
   induction n with
@@ -1102,8 +1139,8 @@ theorem sagbiCompletionRetract_surjective (c₀ : ι₀ → MvPolynomial σ k) (
     rw [← AlgHom.coe_comp, hret, AlgHom.coe_comp]
     exact ih.comp subductionRetract_surjective
 
-/-- Evaluating `c₀` after `m.sagbiCompletionRetract c₀ n` equals evaluating stage `n` of
-`m.sagbiCompletionFamily c₀`. -/
+/-- Evaluating {lean}`c₀` after {lean}`m.sagbiCompletionRetract c₀ n` equals evaluating stage
+{lean}`n` of {lean}`m.sagbiCompletionFamily c₀`. -/
 theorem aeval_comp_sagbiCompletionRetract (c₀ : ι₀ → MvPolynomial σ k) (n : ℕ) :
     (aeval c₀).comp (m.sagbiCompletionRetract c₀ n) = aeval (m.sagbiCompletionFamily c₀ n) := by
   induction n with
@@ -1115,7 +1152,7 @@ theorem aeval_comp_sagbiCompletionRetract (c₀ : ι₀ → MvPolynomial σ k) (
     rw [AlgHom.comp_assoc, hret, ← AlgHom.comp_assoc, ih,
       m.aeval_comp_subductionRetract hs, ← hfam, aeval_comp_rename]
 
-/-- Batch toric-binomial completion starting from a finite monic family `c₀` is a fair SAGBI
+/-- Batch toric-binomial completion starting from a finite monic family {lean}`c₀` is a fair SAGBI
 completion sequence. -/
 theorem isFairSAGBISequence_sagbiCompletionFamily (hc₀ : ∀ i, m.Monic (c₀ i)) :
     m.IsFairSAGBISequence (m.sagbiCompletionFamily c₀) where
@@ -1136,11 +1173,12 @@ theorem isFairSAGBISequence_sagbiCompletionFamily (hc₀ : ∀ i, m.Monic (c₀ 
     rw [← Function.comp_apply (f := m.sagbiCompletionFamily c₀ (n + 1)), hfam, Sum.elim_inr,
       Function.comp_apply]
 
-/-- **Termination of certified batch SAGBI completion.** Starting from a finite monic family
-`c₀`, if the leading-exponent monoid of `k[c₀]` is finitely generated, then there exists a stage
-`N` such that for every `M ≥ N`, `m.sagbiCompletionFamily c₀ M` is a SAGBI basis of `k[c₀]` and
-the stage index inclusion `m.sagbiCompletionIndexInclusion c₀ M` is bijective (so batch completion
-adjoins no further generators). -/
+/-- *Termination of certified batch SAGBI completion.* Starting from a finite monic family
+{lean}`c₀`, if the leading-exponent monoid of $`k[c_0]` is finitely generated, then there exists a
+stage $`N` such that for every $`M \ge N`, $`\operatorname{sagbiCompletionFamily}_m(c_0, M)` is a
+SAGBI basis of $`k[c_0]` and the stage index inclusion
+$`\operatorname{sagbiCompletionIndexInclusion}_m(c_0, M)` is bijective (so batch completion adjoins
+no further generators). -/
 theorem exists_isSAGBIBasis_and_bijective_sagbiCompletionIndexInclusion_of_fg
     (hc₀ : ∀ i, m.Monic (c₀ i))
     (hfg : (m.leadingExponents (Algebra.adjoin k (Set.range c₀))).FG) :
@@ -1165,11 +1203,13 @@ theorem exists_isSAGBIBasis_and_bijective_sagbiCompletionIndexInclusion_of_fg
       exact Set.mem_range_self _
   · simpa only [m.range_sagbiCompletionFamily_zero] using hN M hM
 
-/-- **Certified finite SAGBI completion of a finite nonzero family.** If
-`b : ι₀ → MvPolynomial σ k` is a finite family of nonzero polynomials whose generated subalgebra
-`k[b]` has finitely generated leading-exponent monoid, then there exist a finite monic SAGBI basis
-`c : κ → MvPolynomial σ k` of `k[b]` and a surjective `k`-algebra homomorphism
-`φ : MvPolynomial κ k →ₐ[k] MvPolynomial ι₀ k` satisfying `(aeval b).comp φ = aeval c`. -/
+/-- *Certified finite SAGBI completion of a finite nonzero family.* If
+{lean}`b : ι₀ → MvPolynomial σ k` is a finite family of nonzero polynomials whose generated
+subalgebra $`k[b]` has finitely generated leading-exponent monoid, then there exist a finite monic
+SAGBI basis $`c : \kappa \to \operatorname{MvPolynomial}(\sigma, k)` of $`k[b]` and a surjective
+{lean}`k`-algebra homomorphism $`\varphi` from $`\operatorname{MvPolynomial}(\kappa, k)` to
+$`\operatorname{MvPolynomial}(\iota_0, k)` satisfying
+$`\operatorname{aeval}(b) \circ \varphi = \operatorname{aeval}(c)`. -/
 theorem exists_finite_monic_isSAGBIBasis_of_fg {b : ι₀ → MvPolynomial σ k}
     (hb : ∀ i, b i ≠ 0)
     (hfg : (m.leadingExponents (Algebra.adjoin k (Set.range b))).FG) :

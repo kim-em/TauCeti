@@ -15,31 +15,34 @@ import Mathlib.LinearAlgebra.FiniteDimensional.Lemmas
 import Mathlib.RingTheory.Polynomial.UniqueFactorization
 import TauCeti.Data.Finsupp.Weight
 import TauCeti.LinearAlgebra.Dimension.RankNullity
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Dimension of homogeneous and bounded-degree polynomials
 
 The monomial basis of a homogeneous component is indexed by exponent vectors of its degree.
-In degree one, `TauCeti.homogeneousSubmoduleOneBasis` indexes the basis by the variables.
-For two variables this gives dimension `w + 1`, used for the scalar-matrix trace on binary forms.
-Changing the coefficients along a ring homomorphism, `TauCeti.mapHomogeneousSubmodule`, is
+In degree one, {forward}`TauCeti.homogeneousSubmoduleOneBasis` indexes the basis by the variables.
+For two variables this gives dimension $`w + 1`, used for the scalar-matrix trace on binary forms.
+Changing the coefficients along a ring homomorphism, {forward}`TauCeti.mapHomogeneousSubmodule`, is
 semilinear and sends this basis to the monomial basis over the new ring.
-Summing over the degrees, there are `(m + d choose d)` exponent vectors of degree at most `m` in
-`d` variables, so the polynomials of total degree at most `m` have dimension `(m + d choose d)`,
+Summing over the degrees, there are $`\binom{m + d}{d}` exponent vectors of degree at most $`m` in
+$`d` variables, so the polynomials of total degree at most $`m` have dimension $`\binom{m + d}{d}`,
 the number of rows of an interpolation matrix built from them.
 
-For relatively prime `P` and `Q` of total degrees `D` and `E`, the intersection of the multiples
-`P V_{n + E}` and `Q V_{n + D}` of the spaces `V_m` of polynomials of total degree at most `m` is
-contained in `P Q V_n` (`MvPolynomial.map_mulLeft_inf_map_mulLeft_le`). So a linear map killing
-the ideal `(P, Q)` has rank at most `dim V_{n + D + E} + dim V_n - dim V_{n + E} - dim V_{n + D}`
-on `V_{n + D + E}` (`MvPolynomial.finrank_map_restrictTotalDegree_add_le`), the bound behind the
-Bézout bound for lines. These two lemmas follow the dimension count of Guth's lecture on the
-Bézout theorem.
+For relatively prime $`P` and $`Q` of total degrees $`D` and $`E`, the intersection of the multiples
+$`P V_{n + E}` and $`Q V_{n + D}` of the spaces $`V_m` of polynomials of total degree at most $`m`
+is contained in $`P Q V_n` ({forward}`MvPolynomial.map_mulLeft_inf_map_mulLeft_le`). So a linear map
+killing the ideal $`(P, Q)` has rank at most
+$`\dim V_{n + D + E} + \dim V_n - \dim V_{n + E} - \dim V_{n + D}` on $`V_{n + D + E}`
+({forward}`MvPolynomial.finrank_map_restrictTotalDegree_add_le`), the bound behind the Bézout bound
+for lines. These two lemmas follow the dimension count of Guth's lecture on the Bézout theorem.
 
 ## References
 
-* L. Guth, *The polynomial method*, lecture notes for MIT 18.S997 (Fall 2012), lecture
-  *Bezout theorem*, Lemmas 1.5 and 4.2.
+* L. Guth, _The polynomial method_, lecture notes for MIT 18.S997 (Fall 2012), lecture
+  _Bezout theorem_, Lemmas 1.5 and 4.2.
 -/
 
 public section
@@ -83,8 +86,8 @@ theorem homogeneousMonomialBasis_repr_apply {σ R : Type*} [CommSemiring R] (n :
     (homogeneousMonomialBasis n).repr p s = p.val.coeff s.val := by
   rfl
 
-/-- Mapping the coefficients of the homogeneous polynomials of degree `n` along a ring
-homomorphism `f : R →+* S`, as an `f`-semilinear map. -/
+/-- Mapping the coefficients of the homogeneous polynomials of degree {lean}`n` along a ring
+homomorphism {lean}`f : R →+* S`, as an {lean}`f`-semilinear map. -/
 noncomputable def mapHomogeneousSubmodule {σ R S : Type*} [CommSemiring R] [CommSemiring S]
     (f : R →+* S) (n : ℕ) : homogeneousSubmodule σ R n →ₛₗ[f] homogeneousSubmodule σ S n where
   toFun p := ⟨map f p, p.property.map f⟩
@@ -104,7 +107,8 @@ theorem mapHomogeneousSubmodule_homogeneousMonomialBasis {σ R S : Type*} [CommS
     mapHomogeneousSubmodule f n (homogeneousMonomialBasis n s) = homogeneousMonomialBasis n s :=
   Subtype.ext <| by simp
 
-/-- Changing coefficients along `f` and then along `g` is changing them along `g.comp f`. -/
+/-- Changing coefficients along {lean}`f` and then along {lean}`g` is changing them along
+{lean}`g.comp f`. -/
 @[simp]
 theorem mapHomogeneousSubmodule_mapHomogeneousSubmodule {σ R S T : Type*} [CommSemiring R]
     [CommSemiring S] [CommSemiring T] (f : R →+* S) (g : S →+* T) {n : ℕ}
@@ -119,7 +123,7 @@ theorem mapHomogeneousSubmodule_id_apply {σ R : Type*} [CommSemiring R] {n : �
     (p : homogeneousSubmodule σ R n) : mapHomogeneousSubmodule (RingHom.id R) n p = p :=
   Subtype.ext <| by simp [map_id]
 
-/-- Exponent vectors of degree `w` in two variables are determined by their value at `0`. -/
+/-- Exponent vectors of degree {lean}`w` in two variables are determined by their value at $`0`. -/
 noncomputable def finsuppDegreeFinTwoEquiv (w : ℕ) :
     {s : Fin 2 →₀ ℕ // s.degree = w} ≃ Fin (w + 1) where
   toFun s := ⟨s.val 0, by
@@ -139,7 +143,7 @@ noncomputable def finsuppDegreeFinTwoEquiv (w : ℕ) :
     · simp; omega
   right_inv j := by ext; simp
 
-/-- The equivalence sends an exponent vector of degree `w` to its value at `0`. -/
+/-- The equivalence sends an exponent vector of degree {lean}`w` to its value at $`0`. -/
 @[simp]
 theorem coe_finsuppDegreeFinTwoEquiv_apply (w : ℕ) (s : {s : Fin 2 →₀ ℕ // s.degree = w}) :
     (finsuppDegreeFinTwoEquiv w s : ℕ) = s.val 0 :=
@@ -168,8 +172,8 @@ theorem finrank_homogeneousSubmodule_eq_multichoose (σ R : Type*) [Fintype σ]
     Module.finrank R (homogeneousSubmodule σ R n) = (Fintype.card σ).multichoose n := by
   rw [finrank_homogeneousSubmodule, Nat.card_coe_set_eq, Finsupp.ncard_setOf_degree_eq]
 
-/-- The polynomials of total degree at most `m` in `d = card σ` variables have dimension
-`(m + d choose d)`. -/
+/-- The polynomials of total degree at most {lean}`m` in $`d = \operatorname{card} \sigma` variables
+have dimension $`\binom{m + d}{d}`. -/
 theorem finrank_restrictTotalDegree (σ R : Type*) [Fintype σ] [CommSemiring R]
     [StrongRankCondition R] (m : ℕ) :
     Module.finrank R (restrictTotalDegree σ R m) =
@@ -178,7 +182,7 @@ theorem finrank_restrictTotalDegree (σ R : Type*) [Fintype σ] [CommSemiring R]
   simp only [Finsupp.sum, ← Finsupp.degree_apply, Set.coe_ofPred]
   exact Finsupp.card_degree_le_eq_choose σ m
 
-/-- The degree-`w` homogeneous polynomials in two variables have dimension `w + 1`. -/
+/-- The degree-{lean}`w` homogeneous polynomials in two variables have dimension $`w + 1`. -/
 theorem finrank_homogeneousSubmodule_fin_two (R : Type*) [CommSemiring R]
     [StrongRankCondition R] (w : ℕ) :
     Module.finrank R (homogeneousSubmodule (Fin 2) R w) = w + 1 := by
@@ -219,9 +223,9 @@ section HilbertFunction
 
 variable {σ k : Type*} [Field k]
 
-/-- For relatively prime `P` and `Q` of total degrees `D` and `E`, the intersection of the
-multiples `P V_{n + E}` and `Q V_{n + D}` of the spaces `V_m` of polynomials of total degree at
-most `m` is contained in `P Q V_n`. -/
+/-- For relatively prime {lean}`P` and {lean}`Q` of total degrees $`D` and $`E`, the intersection of
+the multiples $`P V_{n + E}` and $`Q V_{n + D}` of the spaces $`V_m` of polynomials of total degree
+at most $`m` is contained in $`P Q V_n`. -/
 theorem map_mulLeft_inf_map_mulLeft_le {P Q : MvPolynomial σ k} (hPQ : IsRelPrime P Q)
     (n : ℕ) :
     (restrictTotalDegree σ k (n + Q.totalDegree)).map (LinearMap.mulLeft k P) ⊓
@@ -238,10 +242,10 @@ theorem map_mulLeft_inf_map_mulLeft_le {P Q : MvPolynomial σ k} (hPQ : IsRelPri
   rw [totalDegree_mul_of_isDomain hQ hc] at this
   omega
 
-/-- A linear map `f` on polynomials over a field that kills the ideal `(P, Q)` of two relatively
-prime polynomials of total degrees `D` and `E` has rank at most
-`dim V_{n + D + E} + dim V_n - dim V_{n + E} - dim V_{n + D}` on the space `V_{n + D + E}` of
-polynomials of total degree at most `n + D + E`. -/
+/-- A linear map {lean}`f` on polynomials over a field that kills the ideal $`(P, Q)` of two
+relatively prime polynomials of total degrees $`D` and $`E` has rank at most
+$`\dim V_{n + D + E} + \dim V_n - \dim V_{n + E} - \dim V_{n + D}` on the space $`V_{n + D + E}` of
+polynomials of total degree at most $`n + D + E`. -/
 theorem finrank_map_restrictTotalDegree_add_le [Finite σ] {M : Type*} [AddCommGroup M]
     [Module k M] {P Q : MvPolynomial σ k} (hPQ : IsRelPrime P Q) (f : MvPolynomial σ k →ₗ[k] M)
     (hfP : ∀ A, f (P * A) = 0) (hfQ : ∀ B, f (Q * B) = 0) (n : ℕ) :

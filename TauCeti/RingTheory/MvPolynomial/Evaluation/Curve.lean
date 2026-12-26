@@ -9,16 +9,18 @@ public import Mathlib.RingTheory.MvPolynomial.Homogeneous
 public import Mathlib.RingTheory.Polynomial.Basic
 import TauCeti.Algebra.Polynomial.BigOperators
 
+set_option doc.verso true
+
 /-!
 # Top coefficients along polynomial curves
 
-Substituting polynomials of degree at most `d` into a polynomial of total degree at most
-`k` gives a polynomial of degree at most `k * d`. For positive `d` the coefficient at this
-bound depends only on the degree-`k` homogeneous component and the degree-`d` coefficients
+Substituting polynomials of degree at most $`d` into a polynomial of total degree at most
+$`k` gives a polynomial of degree at most $`k \cdot d`. For positive $`d` the coefficient at this
+bound depends only on the degree-$`k` homogeneous component and the degree-$`d` coefficients
 of the coordinates. In particular it is constant in a family with fixed leading vector.
 
 This generalizes the affine-line argument of
-`MvPolynomial.coeff_eval₂_C_add_C_mul_X_of_totalDegree_le`.
+{name (scope := "TauCeti.RingTheory.MvPolynomial.LineRestriction")}`MvPolynomial.coeff_eval₂_C_add_C_mul_X_of_totalDegree_le`.
 -/
 
 public section

@@ -9,6 +9,8 @@ public import TauCeti.RingTheory.MvPolynomial.Groebner.Basic
 public import Mathlib.RingTheory.Polynomial.Basic
 public import Mathlib.RingTheory.PrincipalIdealDomain
 
+set_option doc.verso true
+
 /-!
 # Termination of remainder adjunction
 
@@ -18,15 +20,15 @@ well-founded relation whenever the polynomial ring is Noetherian. This is the te
 argument for completion by reduced S-polynomials; it does not require any particular selection
 of pairs, or Buchberger's criterion.
 
-`MonomialOrder.RemainderStep H G` means that `H` is obtained from `G` by one such adjunction.
-The new family comes first, so that well-founded recursion follows successive enlargements.
-Over a field in finitely many variables, every finite family admits a finite sequence of these
-steps ending at a Gröbner basis of the same ideal. This is an existence result using arbitrary
-elements of the ideal, not an executable S-polynomial completion algorithm.
+{forward}`MonomialOrder.RemainderStep` applied to $`H` and $`G` means that $`H` is obtained from
+$`G` by one such adjunction. The new family comes first, so that well-founded recursion follows
+successive enlargements. Over a field in finitely many variables, every finite family admits a
+finite sequence of these steps ending at a Gröbner basis of the same ideal. This is an existence
+result using arbitrary elements of the ideal, not an executable S-polynomial completion algorithm.
 
 ## References
 
-* D. Cox, J. Little, D. O'Shea, *Ideals, Varieties, and Algorithms*, Chapter 2, §7,
+* D. Cox, J. Little, D. O'Shea, _Ideals, Varieties, and Algorithms_, Chapter 2, §7,
   the termination argument for Buchberger's algorithm.
 -/
 
@@ -153,9 +155,10 @@ section Field
 variable {k : Type*} [Field k] [IsNoetherianRing (MvPolynomial σ k)]
 
 /-- Any finite family over a field with Noetherian polynomial ring has a finite completion by
-certified remainder adjunctions. The endpoint contains the original family and is a Gröbner
-basis of the original ideal. `ReflTransGen` records the finite path with the endpoint first,
-matching `RemainderStep`. In particular this applies to any finite variable type. -/
+certified remainder adjunctions. The endpoint contains the original family and is a Gröbner basis of
+the original ideal. {name (full := Relation.ReflTransGen)}`ReflTransGen` records the finite path
+with the endpoint first, matching {name}`RemainderStep`. In particular this applies to any finite
+variable type. -/
 theorem exists_remainderStep_completion (m : MonomialOrder σ) (G : Finset (MvPolynomial σ k)) :
     ∃ H : Finset (MvPolynomial σ k), Relation.ReflTransGen m.RemainderStep H G ∧
       G ⊆ H ∧ m.IsGroebnerBasis (H : Set (MvPolynomial σ k))

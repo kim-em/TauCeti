@@ -10,11 +10,13 @@ import Mathlib.LinearAlgebra.Dual.Basis
 import TauCeti.Data.Finsupp.Weight
 import TauCeti.RingTheory.MvPolynomial.Finrank
 
+set_option doc.verso true
+
 /-!
 # Evaluation spans the dual of a homogeneous component
 
 Under a residue-field size bound, evaluation at points of a local ring where a homogeneous
-polynomial takes a unit value spans the dual of the degree-`n` component, even after mapping
+polynomial takes a unit value spans the dual of the degree-$`n` component, even after mapping
 those points to another coefficient ring. This lets one test a linear map on the dual using
 point evaluations instead of coefficient functionals.
 -/
@@ -25,9 +27,10 @@ namespace MvPolynomial.IsHomogeneous
 
 open IsLocalRing
 
-/-- Let `g` be homogeneous of degree `e` over a local ring `W`, with a unit value at some point.
-If the residue field has at least `n + e` elements, the evaluations at the images of the points
-where `g` is a unit span the dual of the degree-`n` component over the target of `ι`. -/
+/-- Let {lean}`g` be homogeneous of degree {lean}`e` over a local ring {lean}`W`, with a unit value
+at some point. If the residue field has at least $`n + e` elements, the evaluations at the images of
+the points where {lean}`g` is a unit span the dual of the degree-{lean}`n` component over the target
+of {lean}`ι`. -/
 theorem span_range_aeval_eq_top {σ W R : Type*} [Finite σ] [CommRing W] [IsLocalRing W]
     [CommSemiring R] {n e : ℕ} {g : MvPolynomial σ W} (hg : g.IsHomogeneous e) (ι : W →+* R)
     (hcard : ((n + e : ℕ) : Cardinal) ≤ Cardinal.mk (ResidueField W))

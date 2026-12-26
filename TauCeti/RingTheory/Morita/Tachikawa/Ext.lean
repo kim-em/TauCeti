@@ -20,50 +20,62 @@ import TauCeti.Algebra.Homology.Ext.Presentation
 import TauCeti.Algebra.Homology.ShortComplex.ModuleCat
 import TauCeti.LinearAlgebra.Exact
 import TauCeti.RingTheory.Artinian.End
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Müller's theorem: dominant dimension of an endomorphism ring and self-extensions
 
-Let `A` be an Artin algebra and `M` a generator-cogenerator of `mod A`, with endomorphism ring
-`Γ = Module.End A M` acting on `M` by evaluation. By the Morita-Tachikawa correspondence `Γ` has
-dominant dimension at least two. **Müller's theorem** measures how much larger it is: for every
-`n`, `dom.dim Γ ≥ n + 2` exactly when `Extⁱ_A(M, M) = 0` for `1 ≤ i ≤ n`
-(`TauCeti.natCast_add_two_le_dominantDimension_end_iff`).
+Let $`A` be an Artin algebra and $`M` a generator-cogenerator of $`\operatorname{mod}(A)`, with
+endomorphism ring $`\Gamma = \operatorname{End}_A(M)` acting on $`M` by evaluation. By the
+Morita-Tachikawa correspondence $`\Gamma` has dominant dimension at least two. *Müller's theorem*
+measures how much larger it is: for every $`n`, $`\operatorname{dom.dim} \Gamma \ge n + 2`
+exactly when $`\operatorname{Ext}^i_A(M, M) = 0` for $`1 \le i \le n`
+({forward}`TauCeti.natCast_add_two_le_dominantDimension_end_iff`).
 
-Since `Γ` acts on `M` on the left, the left `Γ`-modules coming from `mod A` are the modules
-`Hom_A(Y, M)`, and the regular module is `Hom_A(M, M)`. The theorem is proved for all of them at
-once (`TauCeti.natCast_add_two_le_dominantDimension_linearMap_iff`): for a finitely generated
-`A`-module `Y`, the `Γ`-module `Hom_A(Y, M)` has dominant dimension at least `n + 2` exactly when
-`Extⁱ_A(Y, M) = 0` for `1 ≤ i ≤ n`. The case `n = 0` always holds
-(`TauCeti.two_le_dominantDimension_linearMap_of_projective_of_injective`). For the inductive step
-take `0 → K → Aᵏ → Y → 0`, which gives the exact sequence
-`0 → Hom_A(Y, M) → Mᵏ → Hom_A(K, M) → Ext¹_A(Y, M) → 0` of `Γ`-modules with `Mᵏ`
-projective-injective. Write `C` for the image of `Mᵏ → Hom_A(K, M)`. Then
-`dom.dim Hom_A(Y, M) ≥ n + 3` exactly when `dom.dim C ≥ n + 2`
-(`ModuleCat.natCast_add_one_le_dominantDimension_iff_of_shortExact`). If `Ext¹_A(Y, M) = 0`,
-then `C = Hom_A(K, M)` and `Extⁱ⁺¹_A(Y, M) ≅ Extⁱ_A(K, M)`, so induction applies to `K`.
+Since $`\Gamma` acts on $`M` on the left, the left $`\Gamma`-modules coming from
+$`\operatorname{mod}(A)` are the modules $`\operatorname{Hom}_A(Y, M)`, and the regular module is
+$`\operatorname{Hom}_A(M, M)`. The theorem is proved for all of them at once
+({forward}`TauCeti.natCast_add_two_le_dominantDimension_linearMap_iff`): for a finitely generated
+$`A`-module $`Y`, the $`\Gamma`-module $`\operatorname{Hom}_A(Y, M)` has dominant dimension at least
+$`n + 2` exactly when $`\operatorname{Ext}^i_A(Y, M) = 0` for $`1 \le i \le n`. The case $`n = 0`
+always holds ({name}`TauCeti.two_le_dominantDimension_linearMap_of_projective_of_injective`). For
+the inductive step take $`0 \to K \to A^k \to Y \to 0`, which gives the exact sequence
+$`0 \to \operatorname{Hom}_A(Y, M) \to M^k \to \operatorname{Hom}_A(K, M) \to \operatorname{Ext}^1_A(Y, M) \to 0`
+of $`\Gamma`-modules with $`M^k` projective-injective. Write $`C` for the image of
+$`M^k \to \operatorname{Hom}_A(K, M)`. Then
+$`\operatorname{dom.dim} \operatorname{Hom}_A(Y, M) \ge n + 3` exactly when
+$`\operatorname{dom.dim} C \ge n + 2`
+({name}`ModuleCat.natCast_add_one_le_dominantDimension_iff_of_shortExact`). If
+$`\operatorname{Ext}^1_A(Y, M) = 0`, then $`C = \operatorname{Hom}_A(K, M)` and
+$`\operatorname{Ext}^{i+1}_A(Y, M) \cong \operatorname{Ext}^i_A(K, M)`, so induction applies to
+$`K`.
 
-Conversely, suppose `dom.dim C ≥ 2`; it remains to show that `E = Hom_A(K, M) / C`, which is
-`Ext¹_A(Y, M)`, vanishes. Since `M` is injective over `Γ` and `A ≅ Module.End Γ M` by the double
-centralizer property of a generator, every `Γ`-linear map `Hom_A(K, M) → M` is evaluation at an
-element of `K` (`TauCeti.Module.IsGenerator.exists_forall_eq_apply`). Such a map vanishing on `C`
-is evaluation at an element of `K` killed by every map `Aᵏ → M`, hence at zero, as `M` is
-faithful. So `E` has no nonzero `Γ`-linear maps to `M`, nor to `Γ`. The Ext criterion for
-dominant dimension then gives `Ext¹_Γ(E, C) = 0`, so `E` is a direct summand of `Hom_A(K, M)`.
-Evaluations at elements of `K` separate the points of `Hom_A(K, M)`, so `E = 0`.
+Conversely, suppose $`\operatorname{dom.dim} C \ge 2`; it remains to show that
+$`E = \operatorname{Hom}_A(K, M) / C`,
+which is $`\operatorname{Ext}^1_A(Y, M)`, vanishes. Since $`M` is injective over $`\Gamma` and
+$`A \cong \operatorname{End}_{\Gamma}(M)` by the double centralizer property of a generator, every
+$`\Gamma`-linear map $`\operatorname{Hom}_A(K, M) \to M` is evaluation at an element of $`K`
+({name}`TauCeti.Module.IsGenerator.exists_forall_eq_apply`). Such a map vanishing on $`C` is
+evaluation at an element of $`K` killed by every map $`A^k \to M`, hence at zero, as $`M` is
+faithful. So $`E` has no nonzero $`\Gamma`-linear maps to $`M`, nor to $`\Gamma`. The Ext criterion
+for dominant dimension then gives $`\operatorname{Ext}^1_{\Gamma}(E, C) = 0`, so $`E` is a direct
+summand of $`\operatorname{Hom}_A(K, M)`. Evaluations at elements of $`K` separate the points of
+$`\operatorname{Hom}_A(K, M)`, so $`E = 0`.
 
 ## Main results
 
-* `TauCeti.natCast_add_two_le_dominantDimension_linearMap_iff`: **Müller's theorem for the modules
-  `Hom_A(Y, M)`**.
-* `TauCeti.natCast_add_two_le_dominantDimension_end_iff_of_injective`: **Müller's theorem** for a
-  generator over a left Noetherian ring that is injective over its Artinian endomorphism ring.
-* `TauCeti.natCast_add_two_le_dominantDimension_end_iff`: **Müller's theorem** for a
-  generator-cogenerator of `mod A`, for an Artin algebra `A`.
+* {forward}`TauCeti.natCast_add_two_le_dominantDimension_linearMap_iff`: *Müller's theorem for the
+  modules $`\operatorname{Hom}_A(Y, M)`*.
+* {forward}`TauCeti.natCast_add_two_le_dominantDimension_end_iff_of_injective`: *Müller's theorem*
+  for a generator over a left Noetherian ring that is injective over its Artinian endomorphism ring.
+* {forward}`TauCeti.natCast_add_two_le_dominantDimension_end_iff`: *Müller's theorem* for a
+  generator-cogenerator of $`\operatorname{mod}(A)`, for an Artin algebra $`A`.
 
 ## References
 
-* B. J. Müller, *The classification of algebras by dominant dimension*, Canad. J. Math. 20 (1968),
+* B. J. Müller, _The classification of algebras by dominant dimension_, Canad. J. Math. 20 (1968),
   398–409, Lemma 3, pp. 401–402.
 -/
 
@@ -77,8 +89,10 @@ namespace TauCeti
 
 variable {A : Type u} [Ring A] {M : Type u} [AddCommGroup M] [Module A M]
 
-/-- If the image `C` of the restriction `Hom_A(Aᵏ, M) → Hom_A(K, M)` along an injective map
-`ι : K → Aᵏ` has dominant dimension at least two over `Γ`, then the restriction is surjective. -/
+/-- If the image $`C` of the restriction
+$`\operatorname{Hom}_A(A^k, M) \to \operatorname{Hom}_A(K, M)` along an injective map
+$`\iota : K \to A^k` has dominant dimension at least two over $`\Gamma`, then the restriction is
+surjective. -/
 private theorem surjective_lcomp_of_two_le_dominantDimension [Module.IsGenerator A M]
     [Module.Injective (Module.End A M) M] {K : Type u} [AddCommGroup K] [Module A K]
     [Module.Finite A K] {k : ℕ} (ι : K →ₗ[A] Fin k → A) (hι : Function.Injective ι)
@@ -125,10 +139,11 @@ private theorem surjective_lcomp_of_two_le_dominantDimension [Module.IsGenerator
   exact LinearMap.range_eq_top.1 (Submodule.Quotient.subsingleton_iff.1
     ⟨fun a b ↦ (hE a).trans (hE b).symm⟩)
 
-/-- For a surjection `p : Aᵏ → Y`, the `Γ`-module `Hom_A(Y, M)` has dominant dimension at least
-`n + 3` exactly when the image of the restriction `Hom_A(Aᵏ, M) → Hom_A(ker p, M)` has dominant
-dimension at least `n + 2`: the sequence `0 → Hom_A(Y, M) → Mᵏ → image → 0` is short exact with
-`Mᵏ` projective-injective. -/
+/-- For a surjection $`p : A^k \to Y`, the $`\Gamma`-module $`\operatorname{Hom}_A(Y, M)` has
+dominant dimension at least $`n + 3` exactly when the image of the restriction
+$`\operatorname{Hom}_A(A^k, M) \to \operatorname{Hom}_A(\ker p, M)` has dominant dimension at least
+$`n + 2`: the sequence $`0 \to \operatorname{Hom}_A(Y, M) \to M^k \to \operatorname{image} \to 0` is
+short exact with $`M^k` projective-injective. -/
 private theorem natCast_add_three_le_dominantDimension_linearMap_iff
     [Module.IsGenerator A M] [Module.Injective (Module.End A M) M]
     [IsArtinianRing (Module.End A M)] (hΓ : 1 ≤ dominantDimension (Module.End A M))
@@ -154,11 +169,12 @@ private theorem natCast_add_three_le_dominantDimension_linearMap_iff
   have : Module.Finite (Module.End A M) S.X₂ := Module.Finite.equiv e.symm
   exact ModuleCat.natCast_add_one_le_dominantDimension_iff_of_shortExact hΓ hS (n + 2)
 
-/-- **Müller's theorem for the modules `Hom_A(Y, M)`.** Let `A` be left Noetherian and `M` a
-finitely generated generator over `A` that is injective over its endomorphism ring `Γ`, and
-suppose that `Γ` is Artinian. For a finitely generated `A`-module `Y`, the `Γ`-module
-`Hom_A(Y, M)` has dominant dimension at least `n + 2` exactly when `Extⁱ_A(Y, M) = 0` for
-`1 ≤ i ≤ n`. -/
+/-- *Müller's theorem for the modules $`\operatorname{Hom}_A(Y, M)`.* Let {lean}`A` be left
+Noetherian and {lean}`M` a finitely generated generator over {lean}`A` that is injective over its
+endomorphism ring $`\Gamma`, and suppose that $`\Gamma` is Artinian. For a finitely generated
+{lean}`A`-module {lean}`Y`, the $`\Gamma`-module $`\operatorname{Hom}_A(Y, M)` has dominant
+dimension at least $`n + 2` exactly when $`\operatorname{Ext}^i_A(Y, M) = 0` for $`1 \le i \le n`.
+-/
 theorem natCast_add_two_le_dominantDimension_linearMap_iff [IsNoetherianRing A]
     [Module.Finite A M] [Module.IsGenerator A M] [Module.Injective (Module.End A M) M]
     [IsArtinianRing (Module.End A M)] (n : ℕ) (Y : Type u) [AddCommGroup Y] [Module A Y]
@@ -212,10 +228,11 @@ theorem natCast_add_two_le_dominantDimension_linearMap_iff [IsNoetherianRing A]
     · rw [hrange (hext.1 (h 0 (by omega)))]
       exact (ih K).2 fun i hi ↦ (hshift i).1 (h (i + 1) (by omega))
 
-/-- **Müller's theorem.** Let `A` be left Noetherian and `M` a finitely generated generator over
-`A` that is injective over its endomorphism ring `Γ`, and suppose that `Γ` is Artinian. Then
-`dom.dim Γ ≥ n + 2` exactly when `Extⁱ_A(M, M) = 0` for `1 ≤ i ≤ n`. This is the case `Y = M` of
-`TauCeti.natCast_add_two_le_dominantDimension_linearMap_iff`. -/
+/-- *Müller's theorem.* Let {lean}`A` be left Noetherian and {lean}`M` a finitely generated
+generator over {lean}`A` that is injective over its endomorphism ring $`\Gamma`, and suppose that
+$`\Gamma` is Artinian. Then $`\operatorname{dom.dim} \Gamma \ge n + 2` exactly when
+$`\operatorname{Ext}^i_A(M, M) = 0` for $`1 \le i \le n`. This is the case $`Y = M` of
+{name}`TauCeti.natCast_add_two_le_dominantDimension_linearMap_iff`. -/
 theorem natCast_add_two_le_dominantDimension_end_iff_of_injective [IsNoetherianRing A]
     [Module.Finite A M] [Module.IsGenerator A M] [Module.Injective (Module.End A M) M]
     [IsArtinianRing (Module.End A M)] (n : ℕ) :
@@ -225,10 +242,12 @@ theorem natCast_add_two_le_dominantDimension_end_iff_of_injective [IsNoetherianR
   exact natCast_add_two_le_dominantDimension_linearMap_iff n M
 
 open scoped ModuleCat.Algebra in
-/-- **Müller's theorem.** Let `A` be an Artin algebra and `M` a generator-cogenerator of `mod A`.
-Then the endomorphism ring `Γ` of `M` has dominant dimension at least `n + 2` exactly when
-`Extⁱ_A(M, M) = 0` for `1 ≤ i ≤ n`. For `n = 0` this is the forward direction of the
-Morita-Tachikawa correspondence, `TauCeti.two_le_dominantDimension_end`. -/
+/-- *Müller's theorem.* Let {lean}`A` be an Artin algebra and $`M` a generator-cogenerator of
+$`\operatorname{mod}(A)`. Then the endomorphism ring $`\Gamma` of $`M` has dominant dimension at
+least $`n + 2` exactly when $`\operatorname{Ext}^i_A(M, M) = 0` for $`1 \le i \le n`. For $`n = 0`
+this is the forward direction of the Morita-Tachikawa correspondence,
+{name (scope := "TauCeti.RingTheory.Morita.Tachikawa.Basic")}`TauCeti.two_le_dominantDimension_end`.
+-/
 theorem natCast_add_two_le_dominantDimension_end_iff (R : Type*) [CommRing R] [IsArtinianRing R]
     [Algebra R A] [Module.Finite R A] (N : FGModuleCat.{u} A) (hN : IsGeneratorCogenerator N)
     (n : ℕ) :

@@ -9,6 +9,8 @@ public import TauCeti.RingTheory.MvPolynomial.Ideal
 import Mathlib.Algebra.CharP.Algebra
 import TauCeti.Algebra.MvPolynomial.Monomial
 
+set_option doc.verso true
+
 /-!
 # Normal-crossing polynomial quotients
 
@@ -104,7 +106,7 @@ theorem prod_mk_X_eq_zero : ∏ i : σ, π (X i) = 0 := by
   exact Ideal.Quotient.mk_singleton_self _
 
 /-- Evaluation at the origin of a normal-crossing hypersurface with at least one coordinate.
-It retracts the constant inclusion by `AlgHom.commutes`. -/
+It retracts the constant inclusion by {name}`AlgHom.commutes`. -/
 noncomputable def evalZero [Nonempty σ] : A →ₐ[R] R :=
   Ideal.Quotient.liftₐ J (aeval (0 : σ → R)) <| by
     intro f hf

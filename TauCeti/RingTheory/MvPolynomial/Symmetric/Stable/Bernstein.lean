@@ -9,63 +9,71 @@ public import TauCeti.RingTheory.MvPolynomial.Symmetric.Stable.Skew.Basic
 public import TauCeti.RingTheory.MvPolynomial.Symmetric.Stable.Straightening
 import Mathlib.RingTheory.PowerSeries.Basic
 import TauCeti.LinearAlgebra.Matrix.Determinant.AdjacentColumns
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Bernstein's creation operators
 
-For an integer `m`, **Bernstein's operator** on the ring `Λ_R` of symmetric functions over a
-commutative ring `R` is
+For an integer $`m`, *Bernstein's operator* on the ring $`\Lambda_R` of symmetric functions over a
+commutative ring $`R` is
 
-`B_m = ∑_(i ≥ 0) (-1)ⁱ h_(m+i) e_i^⊥`,
+$`B_m = \sum_{i \ge 0} (-1)^i h_{m+i} e_i^{\perp}`,
 
-where `h_(m+i)` acts by multiplication (and vanishes when `m + i < 0`) and `e_i^⊥` is the skewing
-operator of the elementary symmetric function `e_i`, the adjoint of multiplication by `e_i`
-(`TauCeti.SymmetricFunction.skew`). On a symmetric function of degree `n` only the terms with
-`i ≤ n` are nonzero, so the sum is finite on each element
-(`TauCeti.SymmetricFunction.bernstein_apply_eq_sum`).
+where $`h_{m+i}` acts by multiplication (and vanishes when $`m + i < 0`) and $`e_i^{\perp}` is the
+skewing operator of the elementary symmetric function $`e_i`, the adjoint of multiplication by
+$`e_i` ({name}`TauCeti.SymmetricFunction.skew`). On a symmetric function of degree $`n` only the
+terms with $`i \le n` are nonzero, so the sum is finite on each element
+({forward}`TauCeti.SymmetricFunction.bernstein_apply_eq_sum`).
 
-The operators `B_m` create Jacobi--Trudi determinants one row at a time. For an integer sequence
-`α = (α₀, …, α_(l-1))` let `s_α = det (h_(αᵢ - i + j))` (`TauCeti.SymmetricFunction.schurInt`).
-Then `B_m s_α = s_(m, α)` (`TauCeti.SymmetricFunction.bernstein_schurInt`), so
+The operators $`B_m` create Jacobi--Trudi determinants one row at a time. For an integer sequence
+$`\alpha = (\alpha_0, \ldots, \alpha_{l-1})` let $`s_{\alpha} = \det (h_{\alpha_i - i + j})`
+({name}`TauCeti.SymmetricFunction.schurInt`). Then $`B_m s_{\alpha} = s_{m, \alpha}`
+({forward}`TauCeti.SymmetricFunction.bernstein_schurInt`), so
 
-`B_(α₀) ⋯ B_(α_(l-1)) (1) = s_α`
+$`B_{\alpha_0} \cdots B_{\alpha_{l-1}} (1) = s_{\alpha}`
 
-(`TauCeti.SymmetricFunction.list_prod_bernstein_apply_one`); for a partition `λ` this produces
-the Schur function `s_λ`. Together with the adjacent exchange relation of the straightening
-rule, this gives the commutation relation `B_m B_n = - B_(n-1) B_(m+1)`
-(`TauCeti.SymmetricFunction.bernstein_mul_bernstein`), and the vanishing rule for repeated
-shifted entries gives `B_m B_(m+1) = 0`
-(`TauCeti.SymmetricFunction.bernstein_mul_bernstein_add_one`).
+({forward}`TauCeti.SymmetricFunction.list_prod_bernstein_apply_one`); for a partition $`\lambda`
+this produces the Schur function $`s_{\lambda}`. Together with the adjacent exchange relation of the
+straightening rule, this gives the commutation relation $`B_m B_n = - B_{n-1} B_{m+1}`
+({forward}`TauCeti.SymmetricFunction.bernstein_mul_bernstein`), and the vanishing rule for repeated
+shifted entries gives $`B_m B_{m+1} = 0`
+({forward}`TauCeti.SymmetricFunction.bernstein_mul_bernstein_add_one`).
 
-The proof of `B_m s_α = s_(m, α)` expands `s_(m, α)` along its first row `(h_(m+c))_c`. The
-minor of the entry `h_(m+c)` is `e_c^⊥ s_α`. To see this, collect the operators `e_c^⊥` into
-the generating series `g ↦ ∑_c tᶜ e_c^⊥ g`. It is a ring homomorphism from `Λ_R` to power series
-over `Λ_R`, because `Δ(e_c) = ∑_(a+b=c) e_a ⊗ e_b`, and it sends `h_k` to `h_k + t h_(k-1)`. So it
-sends `s_α` to the determinant of the matrix `(h_(αᵢ - i + j) + t h_(αᵢ - i + j - 1))`, whose
-coefficient of `tᶜ` is that minor (`Matrix.det_submatrix_succ_add_smul_submatrix_castSucc`).
+The proof of $`B_m s_{\alpha} = s_{m, \alpha}` expands $`s_{m, \alpha}` along its first row
+$`(h_{m+c})_c`. The minor of the entry $`h_{m+c}` is $`e_c^{\perp} s_{\alpha}`. To see this, collect
+the operators $`e_c^{\perp}` into the generating series $`g \mapsto \sum_c t^c e_c^{\perp} g`. It is
+a ring homomorphism from $`\Lambda_R` to power series over $`\Lambda_R`, because
+$`\Delta(e_c) = \sum_{a+b=c} e_a \otimes e_b`, and it sends $`h_k` to $`h_k + t h_{k-1}`. So it
+sends $`s_{\alpha}` to the determinant of the matrix
+$`(h_{\alpha_i - i + j} + t h_{\alpha_i - i + j - 1})`, whose coefficient of $`t^c` is that minor
+({name}`Matrix.det_submatrix_succ_add_smul_submatrix_castSucc`).
 
 ## Main definitions
 
-* `TauCeti.SymmetricFunction.bernstein R m`: Bernstein's operator `B_m` on `Λ_R`.
+* {forward}`TauCeti.SymmetricFunction.bernstein` applied to $`R` and $`m`: Bernstein's operator
+  $`B_m` on $`\Lambda_R`.
 
 ## Main results
 
-* `TauCeti.SymmetricFunction.bernstein_apply_eq_sum`: `B_m x = ∑_(i < N) (-1)ⁱ h_(m+i) e_i^⊥ x`
-  for every `N` beyond which the `e_i^⊥ x` vanish.
-* `TauCeti.SymmetricFunction.bernstein_schurInt`: `B_m s_α = s_(m, α)`.
-* `TauCeti.SymmetricFunction.bernstein_apply_one`: `B_m 1 = h_m`.
-* `TauCeti.SymmetricFunction.list_prod_bernstein_apply_one`:
-  `B_(α₀) ⋯ B_(α_(l-1)) (1) = s_α`.
-* `TauCeti.SymmetricFunction.bernstein_mul_bernstein`: `B_m B_n = - B_(n-1) B_(m+1)`.
-* `TauCeti.SymmetricFunction.bernstein_mul_bernstein_add_one`: `B_m B_(m+1) = 0`.
+* {forward}`TauCeti.SymmetricFunction.bernstein_apply_eq_sum`:
+  $`B_m x = \sum_{i < N} (-1)^i h_{m+i} e_i^{\perp} x` for every $`N` beyond which the
+  $`e_i^{\perp} x` vanish.
+* {forward}`TauCeti.SymmetricFunction.bernstein_schurInt`: $`B_m s_{\alpha} = s_{m, \alpha}`.
+* {forward}`TauCeti.SymmetricFunction.bernstein_apply_one`: $`B_m 1 = h_m`.
+* {forward}`TauCeti.SymmetricFunction.list_prod_bernstein_apply_one`:
+  $`B_{\alpha_0} \cdots B_{\alpha_{l-1}} (1) = s_{\alpha}`.
+* {forward}`TauCeti.SymmetricFunction.bernstein_mul_bernstein`: $`B_m B_n = - B_{n-1} B_{m+1}`.
+* {forward}`TauCeti.SymmetricFunction.bernstein_mul_bernstein_add_one`: $`B_m B_{m+1} = 0`.
 
 ## References
 
-* [I. G. Macdonald, *Symmetric Functions and Hall Polynomials*][macdonald1995], Chapter I,
+* {cite "macdonald1995"}[I. G. Macdonald, _Symmetric Functions and Hall Polynomials_], Chapter I,
   Section 5, Example 29.
-* A. V. Zelevinsky, *Representations of Finite Classical Groups: A Hopf Algebra Approach*,
+* A. V. Zelevinsky, _Representations of Finite Classical Groups: A Hopf Algebra Approach_,
   Lecture Notes in Mathematics 869, Springer, 1981, Section 4.20.
-* D. Grinberg and V. Reiner, *Hopf algebras in combinatorics*, Exercise 2.9.1.
+* D. Grinberg and V. Reiner, _Hopf algebras in combinatorics_, Exercise 2.9.1.
 -/
 
 public section
@@ -80,9 +88,9 @@ variable {R : Type*} [CommRing R]
 
 /-! ### Skewing by elementary symmetric functions -/
 
-/-- The generating series `g ↦ ∑_c tᶜ e_c^⊥ g` of the skewing operators of the elementary
-symmetric functions, a ring homomorphism into power series over `Λ_R` because
-`Δ(e_c) = ∑_(a+b=c) e_a ⊗ e_b`. -/
+/-- The generating series $`g \mapsto \sum_c t^c e_c^{\perp} g` of the skewing operators of the
+elementary symmetric functions, a ring homomorphism into power series over $`\Lambda_R` because
+$`\Delta(e_c) = \sum_{a+b=c} e_a \otimes e_b`. -/
 private noncomputable def skewEsymmSeries :
     SymmetricFunction R →+* PowerSeries (SymmetricFunction R) where
   toFun g := PowerSeries.mk fun c => skew R (of _ c (stableEsymm R c)) g
@@ -106,7 +114,7 @@ private theorem coeff_skewEsymmSeries (c : ℕ) (g : SymmetricFunction R) :
     PowerSeries.coeff c (skewEsymmSeries g) = skew R (of _ c (stableEsymm R c)) g := by
   simp [skewEsymmSeries]
 
-/-- The generating series of the `e_c^⊥` sends `h_k` to `h_k + t h_(k-1)`. -/
+/-- The generating series of the $`e_c^{\perp}` sends $`h_k` to $`h_k + t h_{k-1}`. -/
 private theorem skewEsymmSeries_hsymmInt (k : ℤ) :
     skewEsymmSeries (hsymmInt R k) =
       PowerSeries.C (hsymmInt R k) + PowerSeries.X * PowerSeries.C (hsymmInt R (k - 1)) := by
@@ -115,14 +123,15 @@ private theorem skewEsymmSeries_hsymmInt (k : ℤ) :
   rcases c with _ | _ | c <;> simp [PowerSeries.coeff_C, PowerSeries.coeff_X]
 
 variable (R) in
-/-- The minor `det (h_(αᵢ - i + j'))` of the matrix `(h_(αᵢ - i + j - 1))_(i < l, j ≤ l)` without
-column `c`; it is `e_c^⊥ s_α`. -/
+/-- The minor $`\det (h_{\alpha_i - i + j'})` of the matrix
+$`(h_{\alpha_i - i + j - 1})_{i < l, j \le l}` without column {lean}`c`; it is
+$`e_c^{\perp} s_{\alpha}`. -/
 private noncomputable def schurIntMinor {l : ℕ} (α : Fin l → ℤ) (c : Fin (l + 1)) :
     SymmetricFunction R :=
   (Matrix.of fun i j : Fin l => hsymmInt R (α i - (i : ℕ) + (c.succAbove j : ℕ) - 1)).det
 
-/-- The generating series of the `e_c^⊥` sends `s_α` to `∑_c tᶜ` times the minor without column
-`c`. -/
+/-- The generating series of the $`e_c^{\perp}` sends $`s_{\alpha}` to $`\sum_c t^c` times the minor
+without column $`c`. -/
 private theorem skewEsymmSeries_schurInt {l : ℕ} (α : Fin l → ℤ) :
     skewEsymmSeries (schurInt R α) =
       ∑ c : Fin (l + 1), PowerSeries.X ^ (c : ℕ) * PowerSeries.C (schurIntMinor R α c) := by
@@ -143,8 +152,8 @@ private theorem skewEsymmSeries_schurInt {l : ℕ} (α : Fin l → ℤ) :
     simp only [RingHom.mapMatrix_apply, Matrix.map_apply, Matrix.of_apply, Matrix.submatrix_apply,
       id_eq, X]
 
-/-- `e_c^⊥ s_α` is the minor of `(h_(αᵢ - i + j - 1))_(i < l, j ≤ l)` without column `c`, and
-vanishes for `c > l`. -/
+/-- $`e_c^{\perp} s_{\alpha}` is the minor of $`(h_{\alpha_i - i + j - 1})_{i < l, j \le l}` without
+column {lean}`c`, and vanishes for $`c > l`. -/
 private theorem skew_esymm_schurInt {l : ℕ} (α : Fin l → ℤ) (c : ℕ) :
     skew R (of _ c (stableEsymm R c)) (schurInt R α) =
       if h : c < l + 1 then schurIntMinor R α ⟨c, h⟩ else 0 := by
@@ -170,17 +179,18 @@ private theorem skew_esymm_schurInt {l : ℕ} (α : Fin l → ℤ) (c : ℕ) :
 /-! ### Bernstein's operators -/
 
 variable (R) in
-/-- **Bernstein's creation operator** `B_m = ∑_(i ≥ 0) (-1)ⁱ h_(m+i) e_i^⊥` on the symmetric
-functions, for an integer `m`, with `h_k = 0` for `k < 0`. On a symmetric function of degree `n`
-the terms with `i > n` vanish, so the sum is finite on each element; this is how it is defined,
-degree by degree. It is characterized by `TauCeti.SymmetricFunction.bernstein_apply_eq_sum`. -/
+/-- *Bernstein's creation operator* $`B_m = \sum_{i \ge 0} (-1)^i h_{m+i} e_i^{\perp}` on the
+symmetric functions, for an integer {lean}`m`, with $`h_k = 0` for $`k < 0`. On a symmetric function
+of degree $`n` the terms with $`i > n` vanish, so the sum is finite on each element; this is how it
+is defined, degree by degree. It is characterized by
+{forward}`TauCeti.SymmetricFunction.bernstein_apply_eq_sum`. -/
 noncomputable def bernstein (m : ℤ) : Module.End R (SymmetricFunction R) :=
   toModule R ℕ (SymmetricFunction R) fun n =>
     ∑ i ∈ range (n + 1),
       (LinearMap.mulLeft R ((-1) ^ i * hsymmInt R (m + i)) ∘ₗ
         skew R (of _ i (stableEsymm R i))) ∘ₗ lof R ℕ (fun n => stableSymmetricSubmodule R n) n
 
-/-- On each symmetric function, `B_m` agrees with every long enough truncation of its sum. -/
+/-- On each symmetric function, $`B_m` agrees with every long enough truncation of its sum. -/
 private theorem exists_bernstein_apply_eq_sum (m : ℤ) (x : SymmetricFunction R) :
     ∃ M, ∀ M', M ≤ M' → bernstein R m x =
       ∑ i ∈ range M', (-1) ^ i * hsymmInt R (m + i) * skew R (of _ i (stableEsymm R i)) x := by
@@ -200,9 +210,9 @@ private theorem exists_bernstein_apply_eq_sum (m : ℤ) (x : SymmetricFunction R
       ← Finset.sum_add_distrib]
     simp [mul_add]
 
-/-- **Bernstein's operator as a finite sum**: if `e_i^⊥ x = 0` for all `i ≥ N`, then
-`B_m x = ∑_(i < N) (-1)ⁱ h_(m+i) e_i^⊥ x`. Such an `N` exists for every `x`, one past its
-largest degree (`TauCeti.SymmetricFunction.exists_forall_skew_of_eq_zero`). -/
+/-- *Bernstein's operator as a finite sum*: if $`e_i^{\perp} x = 0` for all $`i \ge N`, then
+$`B_m x = \sum_{i < N} (-1)^i h_{m+i} e_i^{\perp} x`. Such an {lean}`N` exists for every {lean}`x`,
+one past its largest degree ({name}`TauCeti.SymmetricFunction.exists_forall_skew_of_eq_zero`). -/
 theorem bernstein_apply_eq_sum (m : ℤ) {x : SymmetricFunction R} {N : ℕ}
     (hN : ∀ i, N ≤ i → skew R (of _ i (stableEsymm R i)) x = 0) :
     bernstein R m x =
@@ -213,8 +223,9 @@ theorem bernstein_apply_eq_sum (m : ℤ) {x : SymmetricFunction R} {N : ℕ}
     fun i _ hi => ?_).symm
   rw [hN i (by simpa using hi), mul_zero]
 
-/-- **Bernstein's operator adds a row to a Jacobi--Trudi determinant**: for an integer sequence
-`α = (α₀, …, α_(l-1))`, `B_m s_α = s_(m, α₀, …, α_(l-1))`. -/
+/-- *Bernstein's operator adds a row to a Jacobi--Trudi determinant*: for an integer sequence
+$`\alpha = (\alpha_0, \ldots, \alpha_{l-1})`,
+$`B_m s_{\alpha} = s_{m, \alpha_0, \ldots, \alpha_{l-1}}`. -/
 @[simp]
 theorem bernstein_schurInt (m : ℤ) {l : ℕ} (α : Fin l → ℤ) :
     bernstein R m (schurInt R α) = schurInt R (Fin.cons m α) := by
@@ -230,15 +241,16 @@ theorem bernstein_schurInt (m : ℤ) {l : ℕ} (α : Fin l → ℤ) :
   push_cast
   ring_nf
 
-/-- **Bernstein's operator on `1`**: `B_m 1 = h_m`. -/
+/-- *Bernstein's operator on $`1`*: $`B_m 1 = h_m`. -/
 @[simp]
 theorem bernstein_apply_one (m : ℤ) : bernstein R m 1 = hsymmInt R m := by
   simpa using bernstein_schurInt (R := R) m (Fin.elim0 : Fin 0 → ℤ)
 
-/-- **Bernstein's operators create Jacobi--Trudi determinants**: for an integer sequence
-`α = (α₀, …, α_(l-1))`, `B_(α₀) ⋯ B_(α_(l-1)) (1) = s_α`. For the row lengths of a Young diagram
-`λ` with at most `l` rows this is the Schur function `s_λ`
-(`TauCeti.SymmetricFunction.schurInt_rowLen`). -/
+/-- *Bernstein's operators create Jacobi--Trudi determinants*: for an integer sequence
+$`\alpha = (\alpha_0, \ldots, \alpha_{l-1})`,
+$`B_{\alpha_0} \cdots B_{\alpha_{l-1}} (1) = s_{\alpha}`. For the row lengths of a Young diagram
+$`\lambda` with at most {lean}`l` rows this is the Schur function $`s_{\lambda}`
+({name}`TauCeti.SymmetricFunction.schurInt_rowLen`). -/
 theorem list_prod_bernstein_apply_one {l : ℕ} (α : Fin l → ℤ) :
     (List.ofFn fun i => bernstein R (α i)).prod 1 = schurInt R α := by
   induction l with
@@ -247,7 +259,7 @@ theorem list_prod_bernstein_apply_one {l : ℕ} (α : Fin l → ℤ) :
     rw [List.ofFn_succ, List.prod_cons, mul_apply_eq_comp, ih, bernstein_schurInt]
     exact congrArg _ (Fin.cons_self_tail α)
 
-/-- **The commutation relation of Bernstein's operators**: `B_m B_n = - B_(n-1) B_(m+1)`. -/
+/-- *The commutation relation of Bernstein's operators*: $`B_m B_n = - B_{n-1} B_{m+1}`. -/
 theorem bernstein_mul_bernstein (m n : ℤ) :
     bernstein R m * bernstein R n = -(bernstein R (n - 1) * bernstein R (m + 1)) := by
   refine linearMap_ext_schurInt fun l α => ?_
@@ -257,9 +269,9 @@ theorem bernstein_mul_bernstein (m n : ℤ) :
   ext k
   refine Fin.cases ?_ (Fin.cases ?_ fun k => ?_) k <;> simp [Fin.succ_succ_ne_one]
 
-/-- **Consecutive Bernstein operators annihilate each other**: `B_m B_(m+1) = 0`. The commutation
-relation `TauCeti.SymmetricFunction.bernstein_mul_bernstein` only gives `2 B_m B_(m+1) = 0`; here
-`B_m B_(m+1) s_α = s_(m, m+1, α)` vanishes because its first two rows agree. -/
+/-- *Consecutive Bernstein operators annihilate each other*: $`B_m B_{m+1} = 0`. The commutation
+relation {name}`TauCeti.SymmetricFunction.bernstein_mul_bernstein` only gives $`2 B_m B_{m+1} = 0`;
+here $`B_m B_{m+1} s_{\alpha} = s_{m, m+1, \alpha}` vanishes because its first two rows agree. -/
 @[simp]
 theorem bernstein_mul_bernstein_add_one (m : ℤ) : bernstein R m * bernstein R (m + 1) = 0 := by
   refine linearMap_ext_schurInt fun l α => ?_

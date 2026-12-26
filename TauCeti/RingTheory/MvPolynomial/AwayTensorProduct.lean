@@ -7,23 +7,29 @@ module
 
 public import Mathlib.RingTheory.Localization.Away.Basic
 public import Mathlib.RingTheory.TensorProduct.MvPolynomial
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # The tensor product of two localized polynomial rings
 
-For `c ∈ R[X_σ]` and `d ∈ R[X_τ]`, the ring `R[X_{σ ⊕ τ}][1/(c₁ d₂)]`, where `c₁` and `d₂` are the
-images of `c` and `d` under the renamings `Sum.inl` and `Sum.inr` of the variables, contains copies
-of `R[X_σ][1/c]` and of `R[X_τ][1/d]`, along these renamings (`MvPolynomial.awayRenameInl` and
-`MvPolynomial.awayRenameInr`). The induced map from the tensor product
-`R[X_σ][1/c] ⊗[R] R[X_τ][1/d]` is an isomorphism (`MvPolynomial.awayTensorEquiv`), over every
-commutative semiring `R` and for every `c` and `d`; in particular it is injective
-(`MvPolynomial.injective_lift_awayRenameInl_awayRenameInr`).
+For $`c \in R[X_{\sigma}]` and $`d \in R[X_{\tau}]`, the ring
+$`R[X_{\sigma \oplus \tau}][1/(c_1 d_2)]`, where $`c_1` and $`d_2` are the images of $`c` and $`d`
+under the renamings {name}`Sum.inl` and {name}`Sum.inr` of the variables, contains copies of
+$`R[X_{\sigma}][1/c]` and of $`R[X_{\tau}][1/d]`, along these renamings
+({forward}`MvPolynomial.awayRenameInl` and {forward}`MvPolynomial.awayRenameInr`). The induced map
+from the tensor product $`R[X_{\sigma}][1/c] \otimes_{R} R[X_{\tau}][1/d]` is an isomorphism
+({forward}`MvPolynomial.awayTensorEquiv`), over every commutative semiring $`R` and for every $`c`
+and $`d`; in particular it is injective
+({forward}`MvPolynomial.injective_lift_awayRenameInl_awayRenameInr`).
 
-Geometrically, `R[X_σ][1/c]` is the coordinate ring of the open subscheme `D(c)` of affine space,
-and this identifies the coordinate ring of `D(c) × D(d)` with that of the open subscheme
-`D(c₁ d₂)` of affine space in the disjoint union of the two sets of variables. The inverse sends
-the two halves of the variables to the variables of the two factors; it is defined on
-`R[X_{σ ⊕ τ}]` and extends to the localization because `c₁ d₂` goes to the unit `c ⊗ d`.
+Geometrically, $`R[X_{\sigma}][1/c]` is the coordinate ring of the open subscheme $`D(c)` of affine
+space, and this identifies the coordinate ring of $`D(c) \times D(d)` with that of the open
+subscheme $`D(c_1 d_2)` of affine space in the disjoint union of the two sets of variables. The
+inverse sends the two halves of the variables to the variables of the two factors; it is defined on
+$`R[X_{\sigma \oplus \tau}]` and extends to the localization because $`c_1 d_2` goes to the unit
+$`c \otimes d`.
 -/
 
 public section
@@ -34,8 +40,8 @@ namespace MvPolynomial
 
 variable {R : Type*} [CommSemiring R] {σ τ : Type*} (c : MvPolynomial σ R) (d : MvPolynomial τ R)
 
-/-- The inclusion of `R[X_σ][1/c]` into `R[X_{σ ⊕ τ}][1/(c₁ d₂)]` as the first factor, renaming the
-variables along `Sum.inl`. -/
+/-- The inclusion of $`R[X_{\sigma}][1/c]` into $`R[X_{\sigma \oplus \tau}][1/(c_1 d_2)]` as the
+first factor, renaming the variables along {name}`Sum.inl`. -/
 noncomputable def awayRenameInl :
     Localization.Away c →ₐ[R]
       Localization.Away (rename Sum.inl c * rename Sum.inr d : MvPolynomial (σ ⊕ τ) R) :=
@@ -45,8 +51,8 @@ noncomputable def awayRenameInl :
       simpa using isUnit_of_dvd_unit (map_dvd (algebraMap _ _) (dvd_mul_right _ _))
         (IsLocalization.Away.algebraMap_isUnit (rename Sum.inl c * rename Sum.inr d)))
 
-/-- The inclusion of `R[X_τ][1/d]` into `R[X_{σ ⊕ τ}][1/(c₁ d₂)]` as the second factor, renaming
-the variables along `Sum.inr`. -/
+/-- The inclusion of $`R[X_{\tau}][1/d]` into $`R[X_{\sigma \oplus \tau}][1/(c_1 d_2)]` as the
+second factor, renaming the variables along {name}`Sum.inr`. -/
 noncomputable def awayRenameInr :
     Localization.Away d →ₐ[R]
       Localization.Away (rename Sum.inl c * rename Sum.inr d : MvPolynomial (σ ⊕ τ) R) :=
@@ -68,8 +74,8 @@ theorem awayRenameInr_algebraMap (x : MvPolynomial τ R) :
       algebraMap (MvPolynomial (σ ⊕ τ) R) _ (rename Sum.inr x) := by
   simp [awayRenameInr]
 
-/-- The map `R[X_{σ ⊕ τ}] → R[X_σ][1/c] ⊗[R] R[X_τ][1/d]` sending the two halves of the variables
-to the variables of the two factors. -/
+/-- The map $`R[X_{\sigma \oplus \tau}] \to R[X_{\sigma}][1/c] \otimes_{R} R[X_{\tau}][1/d]` sending
+the two halves of the variables to the variables of the two factors. -/
 private noncomputable def toAwayTensor :
     MvPolynomial (σ ⊕ τ) R →ₐ[R] Localization.Away c ⊗[R] Localization.Away d :=
   aeval (Sum.elim (fun i => algebraMap (MvPolynomial σ R) (Localization.Away c) (X i) ⊗ₜ[R] 1)
@@ -89,7 +95,7 @@ private theorem toAwayTensor_comp_rename_inr :
   ext i
   simp [toAwayTensor]
 
-/-- The inverse of `MvPolynomial.awayTensorEquiv`. -/
+/-- The inverse of {forward}`MvPolynomial.awayTensorEquiv`. -/
 private noncomputable def awayTensorEquivSymm :
     Localization.Away (rename Sum.inl c * rename Sum.inr d : MvPolynomial (σ ⊕ τ) R) →ₐ[R]
       Localization.Away c ⊗[R] Localization.Away d :=
@@ -102,8 +108,9 @@ private noncomputable def awayTensorEquivSymm :
     simpa using (hc.map (Algebra.TensorProduct.includeLeft (S := R))).mul
       (hd.map (Algebra.TensorProduct.includeRight (R := R) (A := Localization.Away c)))
 
-/-- **`R[X_σ][1/c] ⊗[R] R[X_τ][1/d] ≃ R[X_{σ ⊕ τ}][1/(c₁ d₂)]`**, through the two renamings of the
-variables, over every commutative semiring `R` and for every `c` and `d`. -/
+/-- *$`R[X_\sigma][1/c] \otimes_R R[X_\tau][1/d] \simeq R[X_{\sigma \oplus \tau}][1/(c_1 d_2)]`*,
+through the two renamings of the variables, over every commutative semiring {lean}`R` and for every
+{lean}`c` and {lean}`d`. -/
 noncomputable def awayTensorEquiv :
     Localization.Away c ⊗[R] Localization.Away d ≃ₐ[R]
       Localization.Away (rename Sum.inl c * rename Sum.inr d : MvPolynomial (σ ⊕ τ) R) :=
@@ -113,7 +120,8 @@ noncomputable def awayTensorEquiv :
       ext (i | i) <;> simp [awayTensorEquivSymm, toAwayTensor, Algebra.algHom])
     (by ext i <;> simp [awayTensorEquivSymm, toAwayTensor, Algebra.algHom])
 
-/-- `MvPolynomial.awayTensorEquiv` is the map induced by the two renamings of the variables. -/
+/-- {name}`MvPolynomial.awayTensorEquiv` is the map induced by the two renamings of the variables.
+-/
 theorem toAlgHom_awayTensorEquiv :
     (awayTensorEquiv c d : Localization.Away c ⊗[R] Localization.Away d →ₐ[R] _) =
       Algebra.TensorProduct.lift (awayRenameInl c d) (awayRenameInr c d) fun _ _ => .all _ _ :=
@@ -134,8 +142,8 @@ theorem awayTensorEquiv_symm_awayRenameInr (y : Localization.Away d) :
     (awayTensorEquiv c d).symm (awayRenameInr c d y) = 1 ⊗ₜ[R] y := by
   rw [AlgEquiv.symm_apply_eq, awayTensorEquiv_tmul, map_one, one_mul]
 
-/-- **`R[X_σ][1/c] ⊗[R] R[X_τ][1/d]` embeds in `R[X_{σ ⊕ τ}][1/(c₁ d₂)]`** through the two
-renamings of the variables. -/
+/-- *$`R[X_{\sigma}][1/c] \otimes_{R} R[X_{\tau}][1/d]` embeds in
+$`R[X_{\sigma \oplus \tau}][1/(c_1 d_2)]`* through the two renamings of the variables. -/
 theorem injective_lift_awayRenameInl_awayRenameInr :
     Function.Injective (Algebra.TensorProduct.lift (awayRenameInl c d) (awayRenameInr c d)
       fun _ _ => .all _ _) := by

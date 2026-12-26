@@ -12,28 +12,35 @@ public import TauCeti.RingTheory.MvPolynomial.SAGBI.Basic
 import TauCeti.Data.Finsupp.Multiset
 import TauCeti.Data.Finsupp.Order
 import TauCeti.Order.Monotone.FiberCard
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Certified Gröbner basis, standard monomials and SAGBI basis for maximal minors
 
-For the generic `n × d` matrix (`d ≠ 0`) over a commutative ring `R`,
-`TauCeti.pluckerQuadrics R n d` is a Gröbner basis of `TauCeti.pluckerIdeal R n d` for
-`TauCeti.MonomialOrder.degRevLex` on `TauCeti.pluckerVar I`, yielding:
+For the generic $`n \times d` matrix ($`d \ne 0`) over a commutative ring $`R`,
+{name}`TauCeti.pluckerQuadrics` (for $`R`, $`n`, $`d`) is a Gröbner basis of
+{name}`TauCeti.pluckerIdeal` (for the same data) for {name}`TauCeti.MonomialOrder.degRevLex` on
+{forward_lean}`TauCeti.pluckerVar I`, yielding:
 
-* **Presentation, base change and initial ideal:** `TauCeti.pluckerIdeal_eq_span_pluckerQuadrics`,
-  `TauCeti.map_pluckerIdeal`, `TauCeti.isHomogeneous_pluckerIdeal`, and
-  `TauCeti.span_leadingTerm_pluckerIdeal`.
-* **Tableau bijection & standard-monomial bases:** `TauCeti.pluckerTableauExponentEquiv`,
-  `TauCeti.injOn_pluckerDiagonalWeight_isPluckerChainExponent`, `TauCeti.pluckerNormalForm`,
-  `TauCeti.pluckerBasisQuotient`, and `TauCeti.pluckerBasisSubalgebra`.
-* **Diagonal SAGBI basis (all `n, d`):** `TauCeti.isSAGBIBasis_range_rename_toLex_maximalMinor` and
-  `TauCeti.leadingExponents_map_rename_toLex_maximalMinorSubalgebra`.
+* *Presentation, base change and initial ideal:*
+  {forward}`TauCeti.pluckerIdeal_eq_span_pluckerQuadrics`, {forward}`TauCeti.map_pluckerIdeal`,
+  {forward}`TauCeti.isHomogeneous_pluckerIdeal`, and
+  {forward}`TauCeti.span_leadingTerm_pluckerIdeal`.
+* *Tableau bijection & standard-monomial bases:* {forward}`TauCeti.pluckerTableauExponentEquiv`,
+  {forward}`TauCeti.injOn_pluckerDiagonalWeight_isPluckerChainExponent`,
+  {forward}`TauCeti.pluckerNormalForm`, {forward}`TauCeti.pluckerBasisQuotient`, and
+  {forward}`TauCeti.pluckerBasisSubalgebra`.
+* *Diagonal SAGBI basis (all $`n, d`):*
+  {forward}`TauCeti.isSAGBIBasis_range_rename_toLex_maximalMinor` and
+  {forward}`TauCeti.leadingExponents_map_rename_toLex_maximalMinorSubalgebra`.
 
 ## References
 
-* E. Miller and B. Sturmfels, *Combinatorial Commutative Algebra*, GTM 227, Springer, 2005, Ch. 14.
-* W. Bruns and U. Vetter, *Determinantal Rings*, LNM 1327, Springer, 1988, Section 4.A.
-* B. Sturmfels, *Gröbner Bases and Convex Polytopes*, ULS 8, AMS, 1996, Chapter 11.
+* E. Miller and B. Sturmfels, _Combinatorial Commutative Algebra_, GTM 227, Springer, 2005, Ch. 14.
+* W. Bruns and U. Vetter, _Determinantal Rings_, LNM 1327, Springer, 1988, Section 4.A.
+* B. Sturmfels, _Gröbner Bases and Convex Polytopes_, ULS 8, AMS, 1996, Chapter 11.
 -/
 
 public section
@@ -47,8 +54,8 @@ section ChainExponents
 
 variable {n d : ℕ}
 
-/-- An exponent on the Plücker variables is a **chain exponent** when any two row embeddings
-occurring in its support are comparable in the componentwise order on `Fin d ↪o Fin n`. -/
+/-- An exponent on the Plücker variables is a *chain exponent* when any two row embeddings
+occurring in its support are comparable in the componentwise order on {lean}`Fin d ↪o Fin n`. -/
 def IsPluckerChainExponent (e : (Lex (Fin d ↪o Fin n))ᵒᵈ →₀ ℕ) : Prop :=
   ∀ ⦃I J : Fin d ↪o Fin n⦄, pluckerVar I ∈ e.support → pluckerVar J ∈ e.support → I ≤ J ∨ J ≤ I
 
@@ -67,8 +74,8 @@ theorem isPluckerChainExponent_single (v : (Lex (Fin d ↪o Fin n))ᵒᵈ) (k : 
     (mem_singleton.1 (Finsupp.support_single_subset hI)).trans
       (mem_singleton.1 (Finsupp.support_single_subset hJ)).symm
 
-/-- An exponent is a chain exponent iff it is not divisible by `X_I * X_J` for any pair `(I, J)`
-with `toLex I < toLex J` and `¬ I ≤ J`. -/
+/-- An exponent is a chain exponent iff it is not divisible by $`X_I \cdot X_J` for any pair
+$`(I, J)` with $`\operatorname{toLex}(I) < \operatorname{toLex}(J)` and $`\neg I \le J`. -/
 theorem isPluckerChainExponent_iff_forall_not_le (e : (Lex (Fin d ↪o Fin n))ᵒᵈ →₀ ℕ) :
     IsPluckerChainExponent e ↔
       ∀ ⦃I J : Fin d ↪o Fin n⦄, ¬ I ≤ J → toLex I < toLex J →
@@ -87,8 +94,8 @@ theorem isPluckerChainExponent_iff_forall_not_le (e : (Lex (Fin d ↪o Fin n))�
     · exact Or.inl (le_of_eq (toLex.injective heq))
     · exact (step hJ hI hlt).symm
 
-/-- The Plücker exponent attached to a monotone chain `C : Fin m →o (Fin d ↪o Fin n)`: the sum of
-the unit steps at the Plücker variables of its columns. -/
+/-- The Plücker exponent attached to a monotone chain {lean}`C : Fin m →o (Fin d ↪o Fin n)`: the sum
+of the unit steps at the Plücker variables of its columns. -/
 noncomputable def pluckerChainExponent {m : ℕ} (C : Fin m →o (Fin d ↪o Fin n)) :
     (Lex (Fin d ↪o Fin n))ᵒᵈ →₀ ℕ :=
   ∑ a : Fin m, Finsupp.single (pluckerVar (C a)) 1
@@ -119,8 +126,8 @@ theorem isPluckerChainExponent_pluckerChainExponent {m : ℕ} (C : Fin m →o (F
   exact (le_total a₁ a₂).imp (fun h ↦ hI' ▸ hJ' ▸ C.monotone h) fun h ↦ hJ' ▸ hI' ▸ C.monotone h
 
 variable (n d) in
-/-- Monotone chains `(m : ℕ) × (Fin m →o (Fin d ↪o Fin n))` correspond bijectively via
-`pluckerChainExponent` to chain exponents `{e | IsPluckerChainExponent e}`. -/
+/-- Monotone chains {lean}`(m : ℕ) × (Fin m →o (Fin d ↪o Fin n))` correspond bijectively via
+{name}`pluckerChainExponent` to chain exponents {lean}`{e | IsPluckerChainExponent e}`. -/
 noncomputable def pluckerChainExponentEquiv :
     ((m : ℕ) × (Fin m →o (Fin d ↪o Fin n))) ≃
       {e : (Lex (Fin d ↪o Fin n))ᵒᵈ →₀ ℕ | IsPluckerChainExponent e} :=
@@ -155,9 +162,10 @@ theorem coe_pluckerChainExponentEquiv_apply {m : ℕ} (C : Fin m →o (Fin d ↪
       pluckerChainExponent C := (rfl)
 
 variable (n d) in
-/-- **Tableau parametrization of chain exponents.** Pairs `(m, T)` of a width `m : ℕ` and a bounded
-semistandard Young tableau `T : BoundedSSYT n (YoungDiagram.rect d m)` correspond bijectively to
-chain exponents via `BoundedSSYT.rectColsEquiv` and `pluckerChainExponentEquiv`. -/
+/-- *Tableau parametrization of chain exponents.* Pairs $`(m, T)` of a width $`m : \mathbb{N}` and a
+bounded semistandard Young tableau {forward_lean}`(T : BoundedSSYT n (YoungDiagram.rect d m))`
+correspond bijectively to chain exponents via {name}`BoundedSSYT.rectColsEquiv` and
+{name}`pluckerChainExponentEquiv`. -/
 noncomputable def pluckerTableauExponentEquiv :
     ((m : ℕ) × BoundedSSYT n (YoungDiagram.rect d m)) ≃
       {e : (Lex (Fin d ↪o Fin n))ᵒᵈ →₀ ℕ | IsPluckerChainExponent e} :=
@@ -175,8 +183,9 @@ section DiagonalWeight
 
 variable (n d : ℕ)
 
-/-- The diagonal-exponent weight map sending a Plücker exponent `e` to the sum of the diagonal
-exponents `maximalMinorDiagonalExponent I` weighted by `e (pluckerVar I)`. -/
+/-- The diagonal-exponent weight map sending a Plücker exponent $`e` to the sum of the diagonal
+exponents {forward_lean}`maximalMinorDiagonalExponent I` weighted by
+$`e(\operatorname{pluckerVar}(I))`. -/
 noncomputable def pluckerDiagonalWeight :
     ((Lex (Fin d ↪o Fin n))ᵒᵈ →₀ ℕ) →ₗ[ℕ] (Fin n ×ₗ Fin d →₀ ℕ) :=
   Finsupp.linearCombination ℕ fun v ↦ maximalMinorDiagonalExponent (pluckerVar.symm v)
@@ -221,8 +230,8 @@ theorem degree_pluckerDiagonalWeight_pluckerChainExponent {m : ℕ}
     (C : Fin m →o (Fin d ↪o Fin n)) :
     (pluckerDiagonalWeight n d (pluckerChainExponent C)).degree = m * d := by simp
 
-/-- **Distinct diagonal leading exponents.** When `d ≠ 0`, distinct chain exponents have distinct
-diagonal weights in `Fin n ×ₗ Fin d →₀ ℕ`. -/
+/-- *Distinct diagonal leading exponents.* When $`d \ne 0`, distinct chain exponents have distinct
+diagonal weights in {lean}`Fin n ×ₗ Fin d →₀ ℕ`. -/
 theorem injOn_pluckerDiagonalWeight_isPluckerChainExponent [NeZero d] :
     Set.InjOn (pluckerDiagonalWeight n d) {e | IsPluckerChainExponent e} := by
   intro e₁ he₁ e₂ he₂ h
@@ -254,8 +263,9 @@ private theorem linearCombination_degree_rename_toLex_maximalMinor [Nontrivial R
       _root_.MonomialOrder.lex.degree (rename toLex (maximalMinor R (pluckerVar.symm v)))) =
       pluckerDiagonalWeight n d := by ext v; simp
 
-/-- For `d ≠ 0` and nonzero `r` supported on `{e | IsPluckerChainExponent e}`, the `lex` leading
-exponent and coefficient of `rename toLex (pluckerEval R n d r)` come from some `e₀ ∈ r.support`. -/
+/-- For $`d \ne 0` and nonzero {lean}`r` supported on {lean}`{e | IsPluckerChainExponent e}`, the
+{name (full := MonomialOrder.lex)}`lex` leading exponent and coefficient of
+{lean}`rename toLex (pluckerEval R n d r)` come from some $`e_0 \in \operatorname{support}(r)`. -/
 theorem exists_mem_support_degree_rename_toLex_pluckerEval_eq_and_leadingCoeff_eq [NeZero d]
     {r : MvPolynomial (Lex (Fin d ↪o Fin n))ᵒᵈ R}
     (hr : r ∈ restrictSupport R {e | IsPluckerChainExponent e}) (hr0 : r ≠ 0) :
@@ -273,8 +283,8 @@ theorem exists_mem_support_degree_rename_toLex_pluckerEval_eq_and_leadingCoeff_e
       (hlin.symm ▸ injOn_pluckerDiagonalWeight_isPluckerChainExponent.mono
         ((mem_restrictSupport_iff R).1 hr)) hr0
 
-/-- For `d ≠ 0` and nonzero `r` supported on chain exponents,
-`rename toLex (pluckerEval R n d r) ≠ 0`. -/
+/-- For $`d \ne 0` and nonzero {lean}`r` supported on chain exponents,
+{lean}`rename toLex (pluckerEval R n d r) ≠ 0`. -/
 theorem rename_toLex_pluckerEval_ne_zero [NeZero d]
     {r : MvPolynomial (Lex (Fin d ↪o Fin n))ᵒᵈ R}
     (hr : r ∈ restrictSupport R {e | IsPluckerChainExponent e}) (hr0 : r ≠ 0) :
@@ -283,8 +293,9 @@ theorem rename_toLex_pluckerEval_ne_zero [NeZero d]
     exists_mem_support_degree_rename_toLex_pluckerEval_eq_and_leadingCoeff_eq R n d hr hr0
   exact fun h0 ↦ MvPolynomial.mem_support_iff.1 he₀ (by simpa [h0] using hlc.symm)
 
-/-- **Linear independence of chain monomials.** Over any commutative ring `R`, when `d ≠ 0`, no
-nonzero polynomial supported on `{e | IsPluckerChainExponent e}` lies in `pluckerIdeal R n d`. -/
+/-- *Linear independence of chain monomials.* Over any commutative ring {lean}`R`, when $`d \ne 0`,
+no nonzero polynomial supported on {lean}`{e | IsPluckerChainExponent e}` lies in
+{lean}`pluckerIdeal R n d`. -/
 theorem eq_zero_of_mem_restrictSupport_isPluckerChainExponent_of_mem_pluckerIdeal [NeZero d]
     {r : MvPolynomial (Lex (Fin d ↪o Fin n))ᵒᵈ R}
     (hr : r ∈ restrictSupport R {e | IsPluckerChainExponent e})
@@ -306,9 +317,9 @@ private theorem pluckerQuadrics_isUnit_leadingCoeff :
     ∀ g ∈ pluckerQuadrics R n d, g ≠ 0 → IsUnit (MonomialOrder.degRevLex.leadingCoeff g) :=
   fun _ hg _ ↦ (monic_of_mem_pluckerQuadrics hg).leadingCoeff_eq_one ▸ isUnit_one
 
-/-- **Certified Gröbner basis of the Plücker ideal.** Over any commutative ring `R`, when `d ≠ 0`,
-`pluckerQuadrics R n d` is a Gröbner basis of `pluckerIdeal R n d` for
-`TauCeti.MonomialOrder.degRevLex`. -/
+/-- *Certified Gröbner basis of the Plücker ideal.* Over any commutative ring {lean}`R`, when
+$`d \ne 0`, {lean}`pluckerQuadrics R n d` is a Gröbner basis of {lean}`pluckerIdeal R n d` for
+{name}`TauCeti.MonomialOrder.degRevLex`. -/
 theorem isGroebnerBasis_pluckerQuadrics [NeZero d] :
     MonomialOrder.degRevLex.IsGroebnerBasis (pluckerQuadrics R n d) (pluckerIdeal R n d) := by
   refine _root_.MonomialOrder.isGroebnerBasis_iff_isRemainder_zero.2
@@ -320,14 +331,14 @@ theorem isGroebnerBasis_pluckerQuadrics [NeZero d] :
     (by simpa only [sub_sub_cancel] using ((pluckerIdeal R n d).sub_mem hf
       (Ideal.span_le.2 (pluckerQuadrics_subset_pluckerIdeal R n d) hr.sub_mem_span))) ▸ hr
 
-/-- **Polynomial presentation of the Plücker ideal.** For `d ≠ 0`, `pluckerIdeal R n d` is generated
-by `pluckerQuadrics R n d` over every commutative ring `R`. -/
+/-- *Polynomial presentation of the Plücker ideal.* For $`d \ne 0`, {lean}`pluckerIdeal R n d` is
+generated by {lean}`pluckerQuadrics R n d` over every commutative ring {lean}`R`. -/
 theorem pluckerIdeal_eq_span_pluckerQuadrics [NeZero d] :
     pluckerIdeal R n d = Ideal.span (pluckerQuadrics R n d) :=
   (isGroebnerBasis_pluckerQuadrics R n d).ideal_eq_span
 
-/-- **Base change of the Plücker ideal.** `pluckerIdeal` commutes with arbitrary ring homomorphisms
-for all `n` and `d`. -/
+/-- *Base change of the Plücker ideal.* {name}`pluckerIdeal` commutes with arbitrary ring
+homomorphisms for all {lean}`n` and {lean}`d`. -/
 theorem map_pluckerIdeal {R S : Type*} [CommRing R] [CommRing S] (φ : R →+* S) (n d : ℕ) :
     Ideal.map (MvPolynomial.map φ) (pluckerIdeal R n d) = pluckerIdeal S n d := by
   rcases eq_or_ne d 0 with rfl | hd
@@ -337,15 +348,18 @@ theorem map_pluckerIdeal {R S : Type*} [CommRing R] [CommRing S] (φ : R →+* S
       Ideal.map_span, image_map_pluckerQuadrics]
 
 attribute [local instance] MvPolynomial.gradedAlgebra in
-/-- For `d ≠ 0`, `pluckerIdeal R n d` is homogeneous for the standard total-degree grading. -/
+/-- For $`d \ne 0`, {lean}`pluckerIdeal R n d` is homogeneous for the standard total-degree grading.
+-/
 theorem isHomogeneous_pluckerIdeal [NeZero d] :
     (pluckerIdeal R n d).IsHomogeneous (homogeneousSubmodule (Lex (Fin d ↪o Fin n))ᵒᵈ R) :=
   pluckerIdeal_eq_span_pluckerQuadrics R n d ▸ Ideal.homogeneous_span _ _ fun _ hg ↦ by
     obtain ⟨_, _, hIJ, -, rfl⟩ := mem_pluckerQuadrics_iff.1 hg
     exact ⟨2, isHomogeneous_pluckerQuadric R hIJ⟩
 
-/-- The `degRevLex` leading terms of `pluckerQuadrics R n d` are the quadratic monomials
-`X (pluckerVar I) * X (pluckerVar J)` for componentwise incomparable `(I, J)`. -/
+/-- The {name (full := TauCeti.MonomialOrder.degRevLex)}`degRevLex` leading terms of
+{lean}`pluckerQuadrics R n d` are the quadratic monomials
+$`X(\operatorname{pluckerVar}(I)) \cdot X(\operatorname{pluckerVar}(J))` for componentwise
+incomparable $`(I, J)`. -/
 theorem image_leadingTerm_pluckerQuadrics :
     MonomialOrder.degRevLex.leadingTerm '' pluckerQuadrics R n d =
       {m | ∃ I J : Fin d ↪o Fin n,
@@ -362,9 +376,11 @@ theorem image_leadingTerm_pluckerQuadrics :
   · have hJI := (OrderEmbedding.not_le_iff_not_le_or_ge_of_toLex_lt hlt).2 (Or.symm.mt hinc)
     exact ⟨_, ⟨J, I, hJI, hlt, rfl⟩, (leadingTerm_pluckerQuadric hJI hlt).trans (mul_comm _ _)⟩
 
-/-- **Initial ideal of the Plücker ideal.** For `d ≠ 0`, the `degRevLex` initial ideal of
-`pluckerIdeal R n d` is generated by `X (pluckerVar I) * X (pluckerVar J)` for incomparable
-pairs `(I, J)`. -/
+/-- *Initial ideal of the Plücker ideal.* For $`d \ne 0`, the
+{name (full := TauCeti.MonomialOrder.degRevLex)}`degRevLex` initial ideal of
+{lean}`pluckerIdeal R n d` is generated by
+$`X(\operatorname{pluckerVar}(I)) \cdot X(\operatorname{pluckerVar}(J))` for incomparable pairs
+$`(I, J)`. -/
 theorem span_leadingTerm_pluckerIdeal [NeZero d] :
     Ideal.span (MonomialOrder.degRevLex.leadingTerm ''
         (pluckerIdeal R n d : Set (MvPolynomial (Lex (Fin d ↪o Fin n))ᵒᵈ R))) =
@@ -373,8 +389,9 @@ theorem span_leadingTerm_pluckerIdeal [NeZero d] :
   rw [(isGroebnerBasis_pluckerQuadrics R n d).span_leadingTerm_image,
     image_leadingTerm_pluckerQuadrics]
 
-/-- Over a nontrivial ring with `d ≠ 0`, the `degRevLex` standard monomials of `pluckerIdeal R n d`
-are the chain exponents. -/
+/-- Over a nontrivial ring with $`d \ne 0`, the
+{name (full := TauCeti.MonomialOrder.degRevLex)}`degRevLex` standard monomials of
+{lean}`pluckerIdeal R n d` are the chain exponents. -/
 theorem standardMonomials_pluckerIdeal [Nontrivial R] [NeZero d] :
     MonomialOrder.degRevLex.standardMonomials (pluckerIdeal R n d) =
       {e | IsPluckerChainExponent e} := by
@@ -401,8 +418,9 @@ private theorem restrictSupport_standardMonomials_pluckerIdeal :
     (fun _ ↦ Submodule.ext fun p ↦ by simp [Subsingleton.elim p 0])
     fun _ ↦ by rw [standardMonomials_pluckerIdeal]
 
-/-- For `d ≠ 0`, the quotient map restricts to an `R`-linear isomorphism from polynomials supported
-on `{e | IsPluckerChainExponent e}` onto the quotient modulo `pluckerIdeal R n d`. -/
+/-- For $`d \ne 0`, the quotient map restricts to an {lean}`R`-linear isomorphism from polynomials
+supported on {lean}`{e | IsPluckerChainExponent e}` onto the quotient modulo
+{lean}`pluckerIdeal R n d`. -/
 noncomputable def restrictSupportEquivQuotientPluckerIdeal :
     restrictSupport R {e : (Lex (Fin d ↪o Fin n))ᵒᵈ →₀ ℕ | IsPluckerChainExponent e} ≃ₗ[R]
       MvPolynomial (Lex (Fin d ↪o Fin n))ᵒᵈ R ⧸ pluckerIdeal R n d :=
@@ -417,9 +435,9 @@ theorem restrictSupportEquivQuotientPluckerIdeal_apply
       Ideal.Quotient.mk (pluckerIdeal R n d) (r : MvPolynomial _ R) := by
   simp [restrictSupportEquivQuotientPluckerIdeal]
 
-/-- **Straightening normal form** modulo `pluckerIdeal R n d` (`d ≠ 0`): the `R`-linear map sending
-`f` to the unique polynomial supported on `{e | IsPluckerChainExponent e}` congruent to `f` modulo
-`pluckerIdeal R n d`. -/
+/-- *Straightening normal form* modulo {lean}`pluckerIdeal R n d` ($`d \ne 0`): the {lean}`R`-linear
+map sending $`f` to the unique polynomial supported on {lean}`{e | IsPluckerChainExponent e}`
+congruent to $`f` modulo {lean}`pluckerIdeal R n d`. -/
 noncomputable def pluckerNormalForm :
     MvPolynomial (Lex (Fin d ↪o Fin n))ᵒᵈ R →ₗ[R] MvPolynomial (Lex (Fin d ↪o Fin n))ᵒᵈ R :=
   (isGroebnerBasis_pluckerQuadrics R n d).normalForm (pluckerQuadrics_isUnit_leadingCoeff R n d)
@@ -455,8 +473,8 @@ theorem pluckerEval_pluckerNormalForm (f : MvPolynomial (Lex (Fin d ↪o Fin n))
   (sub_eq_zero.1 <| map_sub (pluckerEval R n d) f _ ▸
     (mem_pluckerIdeal_iff R).1 (sub_pluckerNormalForm_mem R n d f)).symm
 
-/-- `pluckerNormalForm R n d f` is the unique chain-supported polynomial congruent to `f` modulo
-`pluckerIdeal R n d`. -/
+/-- {lean}`pluckerNormalForm R n d f` is the unique chain-supported polynomial congruent to
+{lean}`f` modulo {lean}`pluckerIdeal R n d`. -/
 theorem pluckerNormalForm_eq_iff {f r : MvPolynomial (Lex (Fin d ↪o Fin n))ᵒᵈ R} :
     pluckerNormalForm R n d f = r ↔
       r ∈ restrictSupport R {e | IsPluckerChainExponent e} ∧ f - r ∈ pluckerIdeal R n d :=
@@ -470,23 +488,24 @@ theorem pluckerNormalForm_of_mem_restrictSupport {r : MvPolynomial (Lex (Fin d �
   (isGroebnerBasis_pluckerQuadrics R n d).normalForm_of_mem_restrictSupport _
     (restrictSupport_standardMonomials_pluckerIdeal R n d ▸ hr)
 
-/-- **Plücker ideal membership.** `pluckerNormalForm R n d f = 0` iff `f ∈ pluckerIdeal R n d`. -/
+/-- *Plücker ideal membership.* {lean}`pluckerNormalForm R n d f = 0` iff
+{lean}`f ∈ pluckerIdeal R n d`. -/
 @[simp]
 theorem pluckerNormalForm_eq_zero_iff {f : MvPolynomial (Lex (Fin d ↪o Fin n))ᵒᵈ R} :
     pluckerNormalForm R n d f = 0 ↔ f ∈ pluckerIdeal R n d :=
   (isGroebnerBasis_pluckerQuadrics R n d).normalForm_eq_zero_iff _
 
-/-- For `d ≠ 0`, remainders of `f` modulo `pluckerQuadrics R n d` equal
-`pluckerNormalForm R n d f`. -/
+/-- For $`d \ne 0`, remainders of {lean}`f` modulo {lean}`pluckerQuadrics R n d` equal
+{lean}`pluckerNormalForm R n d f`. -/
 theorem isRemainder_pluckerQuadrics_iff_eq_pluckerNormalForm
     {f r : MvPolynomial (Lex (Fin d ↪o Fin n))ᵒᵈ R} :
     MonomialOrder.degRevLex.IsRemainder f (pluckerQuadrics R n d) r ↔
       r = pluckerNormalForm R n d f :=
   (isGroebnerBasis_pluckerQuadrics R n d).isRemainder_iff_eq_normalForm _
 
-/-- **Standard-monomial basis of the Plücker quotient.** For `d ≠ 0`,
-`(m : ℕ) × BoundedSSYT n (YoungDiagram.rect d m)` indexes an `R`-basis of
-`MvPolynomial (Lex (Fin d ↪o Fin n))ᵒᵈ R ⧸ pluckerIdeal R n d`. -/
+/-- *Standard-monomial basis of the Plücker quotient.* For $`d \ne 0`,
+{lean}`(m : ℕ) × BoundedSSYT n (YoungDiagram.rect d m)` indexes an {lean}`R`-basis of
+{lean}`MvPolynomial (Lex (Fin d ↪o Fin n))ᵒᵈ R ⧸ pluckerIdeal R n d`. -/
 noncomputable def pluckerBasisQuotient :
     Module.Basis ((m : ℕ) × BoundedSSYT n (YoungDiagram.rect d m)) R
       (MvPolynomial (Lex (Fin d ↪o Fin n))ᵒᵈ R ⧸ pluckerIdeal R n d) :=
@@ -513,9 +532,10 @@ theorem pluckerBasisQuotient_repr_mk (f : MvPolynomial (Lex (Fin d ↪o Fin n))�
       (pluckerNormalForm R n d f).coeff (pluckerTableauExponentEquiv n d p) := by
   nontriviality R; simp [pluckerBasisQuotient, pluckerNormalForm, dite_eq_left ‹Nontrivial R›]
 
-/-- **Standard-monomial basis of the maximal-minor subalgebra.** For `d ≠ 0`,
-`(m : ℕ) × BoundedSSYT n (YoungDiagram.rect d m)` indexes an `R`-basis of
-`maximalMinorSubalgebra R n d`, sending `(m, T)` to the product of its column maximal minors. -/
+/-- *Standard-monomial basis of the maximal-minor subalgebra.* For $`d \ne 0`,
+{lean}`(m : ℕ) × BoundedSSYT n (YoungDiagram.rect d m)` indexes an {lean}`R`-basis of
+{lean}`maximalMinorSubalgebra R n d`, sending $`(m, T)` to the product of its column maximal minors.
+-/
 noncomputable def pluckerBasisSubalgebra :
     Module.Basis ((m : ℕ) × BoundedSSYT n (YoungDiagram.rect d m)) R
       (maximalMinorSubalgebra R n d) :=
@@ -548,8 +568,9 @@ section SAGBI
 
 variable (R : Type*) [CommRing R] (n d : ℕ)
 
-/-- Mapping `maximalMinorSubalgebra R n d` along `rename toLex` gives the subalgebra generated by
-the `toLex`-renamed maximal minors. -/
+/-- Mapping {lean}`maximalMinorSubalgebra R n d` along
+{lean}`rename (R := R) (toLex : Fin n × Fin d → Fin n ×ₗ Fin d)` gives the subalgebra generated by
+the {name}`toLex`-renamed maximal minors. -/
 theorem map_rename_toLex_maximalMinorSubalgebra :
     (maximalMinorSubalgebra R n d).map (rename (toLex : Fin n × Fin d → Fin n ×ₗ Fin d)) =
       Algebra.adjoin R (Set.range fun I : Fin d ↪o Fin n ↦ rename toLex (maximalMinor R I)) := by
@@ -580,8 +601,9 @@ private theorem exists_chain_degree_eq_of_mem_map_maximalMinorSubalgebra
       (coe_pluckerChainExponentEquiv_apply C).symm.trans (congrArg Subtype.val hC)
     exact ⟨m, C, by rw [← hrq, hdeg, ← he₀', pluckerDiagonalWeight_pluckerChainExponent]⟩
 
-/-- **Diagonal SAGBI basis of maximal minors.** Over any commutative ring `R` and for all `n` and
-`d`, the `toLex`-renamed maximal minors form a SAGBI basis for row-major `MonomialOrder.lex`. -/
+/-- *Diagonal SAGBI basis of maximal minors.* Over any commutative ring {lean}`R` and for all
+{lean}`n` and {lean}`d`, the {name}`toLex`-renamed maximal minors form a SAGBI basis for row-major
+{name}`MonomialOrder.lex`. -/
 theorem isSAGBIBasis_range_rename_toLex_maximalMinor :
     _root_.MonomialOrder.lex.IsSAGBIBasis
       (Set.range fun I : Fin d ↪o Fin n ↦ rename toLex (maximalMinor R I))
@@ -599,9 +621,9 @@ theorem isSAGBIBasis_range_rename_toLex_maximalMinor :
     leadingTerm_rename_toLex_maximalMinor (R := R) (C a) ▸
       Algebra.subset_adjoin ⟨_, ⟨C a, rfl⟩, rfl⟩)
 
-/-- Over a domain (any `[NoZeroDivisors R] [Nontrivial R]`), the `MonomialOrder.lex` leading
-exponents of the `toLex`-renamed maximal-minor subalgebra form the additive submonoid generated by
-`maximalMinorDiagonalExponent I`. -/
+/-- Over a domain (any {lean}`NoZeroDivisors R` and {lean}`Nontrivial R`), the
+{name}`MonomialOrder.lex` leading exponents of the {name}`toLex`-renamed maximal-minor subalgebra
+form the additive submonoid generated by {forward_lean}`maximalMinorDiagonalExponent I`. -/
 theorem leadingExponents_map_rename_toLex_maximalMinorSubalgebra [NoZeroDivisors R] [Nontrivial R] :
     _root_.MonomialOrder.lex.leadingExponents
         ((maximalMinorSubalgebra R n d).map (rename (toLex : Fin n × Fin d → Fin n ×ₗ Fin d))) =

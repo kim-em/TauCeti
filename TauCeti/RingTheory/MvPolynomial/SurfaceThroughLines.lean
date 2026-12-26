@@ -10,45 +10,51 @@ public import Mathlib.RingTheory.Nullstellensatz
 import TauCeti.LinearAlgebra.AffineSpace.FiniteDimensional
 import TauCeti.RingTheory.MvPolynomial.LineRestriction
 import TauCeti.RingTheory.MvPolynomial.VanishingOnFinset
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Surfaces of low degree through lines
 
-A line of `Kⁿ` is an affine subspace of `σ → K` whose direction has dimension one, and the zero
-set of a polynomial `P` is Mathlib's `MvPolynomial.zeroLocus K (Ideal.span {P})`. A polynomial of
-total degree `d` that vanishes at `d + 1` points of a line vanishes on the whole line. This turns
-vanishing on lines into finitely many linear conditions, and so gives two basic facts about zero
-sets of polynomials of low degree containing given lines, over every field:
+A line of $`K^n` is an affine subspace of $`\sigma \to K` whose direction has dimension one, and the
+zero set of a polynomial $`P` is Mathlib's {name}`MvPolynomial.zeroLocus` applied to $`K` and
+{name}`Ideal.span` $`\{P\}`. A polynomial of total degree $`d` that vanishes at $`d + 1` points of a
+line vanishes on the whole line. This turns vanishing on lines into finitely many linear conditions,
+and so gives two basic facts about zero sets of polynomials of low degree containing given lines,
+over every field:
 
-* finitely many lines lie in the zero set of a nonzero polynomial of total degree at most `b` as
-  soon as `b + 1` times their number is less than `(b + n choose n)`, the dimension of the space of
-  polynomials of total degree at most `b`; in particular any three lines of `Kⁿ`, `n ≥ 3`, lie in
-  the zero set of a nonzero polynomial of total degree at most two;
+* finitely many lines lie in the zero set of a nonzero polynomial of total degree at most $`b` as
+  soon as $`b + 1` times their number is less than $`\binom{b + n}{n}`, the dimension of the space
+  of polynomials of total degree at most $`b`; in particular any three lines of $`K^n`, $`n \ge 3`,
+  lie in the zero set of a nonzero polynomial of total degree at most two;
 * a polynomial that vanishes on more pairwise disjoint sets than its total degree vanishes on
   every line meeting all of them; in particular a polynomial of total degree at most two that
   vanishes on three pairwise disjoint lines vanishes on every line that meets all three.
 
-Together, three pairwise disjoint lines of `Kⁿ`, `n ≥ 3`, lie in the zero set of a nonzero
+Together, three pairwise disjoint lines of $`K^n`, $`n \ge 3`, lie in the zero set of a nonzero
 polynomial of total degree at most two, and that zero set contains every line meeting all three.
-Informally, over `ℝ` this is the quadric through three skew lines that is used, for instance, in
-Guth and Katz's work on the Erdős distinct distances problem; nothing here proves that the zero set
-is a surface.
+Informally, over $`\mathbb{R}` this is the quadric through three skew lines that is used, for
+instance, in Guth and Katz's work on the Erdős distinct distances problem; nothing here proves that
+the zero set is a surface.
 
 ## Main results
 
-* `MvPolynomial.line_subset_zeroLocus_of_totalDegree_lt_card`: a polynomial vanishing at more
-  points of a line than its total degree vanishes on the line.
-* `TauCeti.exists_ne_zero_totalDegree_le_lines_subset_zeroLocus`: finitely many lines lie in
-  the zero set of a nonzero polynomial of total degree at most `b` when
-  `(number of lines) * (b + 1) < (b + n choose n)`.
-* `TauCeti.exists_ne_zero_totalDegree_le_two_three_lines_subset_zeroLocus`: for `n ≥ 3`, any three
-  lines of `Kⁿ` lie in the zero set of a nonzero polynomial of total degree at most `2`.
-* `MvPolynomial.line_subset_zeroLocus_of_pairwise_disjoint`: a polynomial vanishing on pairwise
-  disjoint sets, more of them than its total degree, vanishes on every line meeting all of them.
+* {forward}`MvPolynomial.line_subset_zeroLocus_of_totalDegree_lt_card`: a polynomial vanishing at
+  more points of a line than its total degree vanishes on the line.
+* {forward}`TauCeti.exists_ne_zero_totalDegree_le_lines_subset_zeroLocus`: finitely many lines lie
+  in the zero set of a nonzero polynomial of total degree at most $`b` when
+  $`(\text{number of lines}) \cdot (b + 1) < \binom{b + n}{n}`.
+* {forward}`TauCeti.exists_ne_zero_totalDegree_le_two_three_lines_subset_zeroLocus`: for $`n \ge 3`,
+  any three lines of $`K^n` lie in the zero set of a nonzero polynomial of total degree at most
+  $`2`.
+* {forward}`MvPolynomial.line_subset_zeroLocus_of_pairwise_disjoint`: a polynomial vanishing on
+  pairwise disjoint sets, more of them than its total degree, vanishes on every line meeting all of
+  them.
 
 ## References
 
-* L. Guth and N. H. Katz, *On the Erdős distinct distances problem in the plane*, Ann. of Math.
+* L. Guth and N. H. Katz, _On the Erdős distinct distances problem in the plane_, Ann. of Math.
   181 (2015), 155–190.
 -/
 
@@ -92,10 +98,10 @@ open MvPolynomial
 
 variable {σ K : Type*} [Field K]
 
-/-- Finitely many lines of `Kⁿ`, where `n = card σ`, lie in the zero set of a nonzero polynomial of
-total degree at most `b` as soon as `b + 1` times their number is less than `(b + n choose n)`,
-the dimension of the space of polynomials of total degree at most `b`. The field `K` is
-arbitrary. -/
+/-- Finitely many lines of $`K^n`, where $`n = \operatorname{card} \sigma`, lie in the zero set of a
+nonzero polynomial of total degree at most {lean}`b` as soon as $`b + 1` times their number is less
+than $`\binom{b + n}{n}`, the dimension of the space of polynomials of total degree at most
+{lean}`b`. The field {lean}`K` is arbitrary. -/
 theorem exists_ne_zero_totalDegree_le_lines_subset_zeroLocus [Fintype σ] {ι : Type*} [Fintype ι]
     (ℓ : ι → AffineSubspace K (σ → K)) (hℓ : ∀ i, Module.finrank K (ℓ i).direction = 1) (b : ℕ)
     (hcard : Fintype.card ι * (b + 1) < (b + Fintype.card σ).choose (Fintype.card σ)) :
@@ -137,9 +143,11 @@ theorem exists_ne_zero_totalDegree_le_lines_subset_zeroLocus [Fintype σ] {ι : 
     obtain ⟨t, rfl⟩ := AffineSubspace.mem_mk'_span_singleton_iff.1 hx
     exact hQS' i (mem_image_of_mem _ (hT t))
 
-/-- For `n = card σ ≥ 3`, any three lines of `Kⁿ` lie in the zero set of a nonzero polynomial of
-total degree at most `2`. This is the case of three lines and degree two of
-`TauCeti.exists_ne_zero_totalDegree_le_lines_subset_zeroLocus`, as `3 * 3 < (n + 2 choose 2)`. -/
+/-- For $`n = \operatorname{card} \sigma \ge 3`, any three lines of $`K^n` lie in the zero set of a
+nonzero polynomial of total degree at most $`2`. This is the case of three lines and degree two of
+{name}`TauCeti.exists_ne_zero_totalDegree_le_lines_subset_zeroLocus`, as
+$`3 \cdot 3 < \binom{n + 2}{2}`.
+-/
 theorem exists_ne_zero_totalDegree_le_two_three_lines_subset_zeroLocus [Fintype σ]
     (hσ : 3 ≤ Fintype.card σ) {ℓ₁ ℓ₂ ℓ₃ : AffineSubspace K (σ → K)}
     (h₁ : Module.finrank K ℓ₁.direction = 1) (h₂ : Module.finrank K ℓ₂.direction = 1)
@@ -162,9 +170,10 @@ namespace MvPolynomial
 
 variable {σ K : Type*} [Field K]
 
-/-- A polynomial that vanishes on pairwise disjoint sets `s i`, more of them than its total degree,
-vanishes on every line that meets all of them. In particular a polynomial of total degree at most
-`2` that vanishes on three pairwise disjoint lines vanishes on every line meeting all three. -/
+/-- A polynomial that vanishes on pairwise disjoint sets $`s(i)`, more of them than its total
+degree, vanishes on every line that meets all of them. In particular a polynomial of total degree at
+most $`2` that vanishes on three pairwise disjoint lines vanishes on every line meeting all three.
+-/
 theorem line_subset_zeroLocus_of_pairwise_disjoint {ι : Type*} [Fintype ι] (P : MvPolynomial σ K)
     {s : ι → Set (σ → K)} (hs : Pairwise (Disjoint on s))
     (hsP : ∀ i, s i ⊆ zeroLocus K (Ideal.span {P})) (hP : P.totalDegree < Fintype.card ι)

@@ -12,59 +12,68 @@ public import TauCeti.RingTheory.MvPolynomial.LinearSubst
 public import TauCeti.RingTheory.MvPolynomial.MultiHomogeneous.Basic
 import TauCeti.Data.Finsupp.Weight
 import TauCeti.RingTheory.MvPolynomial.WeightedHomogeneous
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Linear changes of variables within polynomial blocks
 
-Group the variables of a polynomial ring into blocks: `X (h, l)` is the variable `l` of block
-`h`. Given blockwise coefficients `A : ι → κ → τ → R`, `MvPolynomial.blockLinearForm A` replaces
-each variable `X (h, l)` by the linear form `∑ a, A h l a • X (h, a)` in the parameters of
-the same block `h`. For a single square matrix `A : Matrix ι ι R` applied identically to every
-block, `MvPolynomial.blockSubst A` substitutes `X (h, j) ↦ ∑ i, A j i • X (h, i)`.
+Group the variables of a polynomial ring into blocks: $`X(h, l)` is the variable $`l` of block $`h`.
+Given blockwise coefficients $`A : \iota \to \kappa \to \tau \to R`,
+{forward}`MvPolynomial.blockLinearForm` applied to $`A` replaces each variable $`X(h, l)` by the
+linear form $`\sum_a A(h, l, a) \cdot X(h, a)` in the parameters of the same block $`h`. For a
+single square matrix $`A : \operatorname{Matrix}(\iota, \iota, R)` applied identically to every
+block, {forward}`MvPolynomial.blockSubst` applied to $`A` substitutes
+$`X(h, j) \mapsto \sum_i A(j, i) \cdot X(h, i)`.
 
-When `A` is invertible, `blockSubst A⁻¹ P` writes `P` in the coordinates of the rows of `A`, and
-if row `i'` of `A` coincides with row `i` of another matrix `B`, lower-tail vanishing of the
-coefficients of `blockSubst A⁻¹ P` along row `i'` transfers to row `i` of `blockSubst B⁻¹ P`
-(`MvPolynomial.coeff_blockSubst_inv_eq_zero_of_row_eq`).
+When $`A` is invertible, $`\operatorname{blockSubst}(A^{-1}, P)` writes $`P` in the coordinates of
+the rows of $`A`, and if row $`i'` of $`A` coincides with row $`i` of another matrix $`B`,
+lower-tail vanishing of the coefficients of $`\operatorname{blockSubst}(A^{-1}, P)` along row $`i'`
+transfers to row $`i` of $`\operatorname{blockSubst}(B^{-1}, P)`
+({forward}`MvPolynomial.coeff_blockSubst_inv_eq_zero_of_row_eq`).
 
 ## Main definitions
 
-* `MvPolynomial.blockLinearForm A`: the block-linear forms `X (h, l) ↦ ∑ a, A h l a • X (h, a)`.
-* `MvPolynomial.blockSubst A`: the substitution `X (h, j) ↦ ∑ i, A j i • X (h, i)` in every
-  block.
+* {forward}`MvPolynomial.blockLinearForm` applied to $`A`: the block-linear forms
+  $`X(h, l) \mapsto \sum_a A(h, l, a) \cdot X(h, a)`.
+* {forward}`MvPolynomial.blockSubst` applied to $`A`: the substitution
+  $`X(h, j) \mapsto \sum_i A(j, i) \cdot X(h, i)` in every block.
 
 ## Main results
 
-* `MvPolynomial.eval_blockLinearForm`, `MvPolynomial.eval_aeval_blockLinearForm`: evaluation of
-  block-linear substitutions.
-* `MvPolynomial.isHomogeneous_blockLinearForm`,
-  `MvPolynomial.isWeightedHomogeneous_blockLinearForm`: homogeneity and block-indicator
-  weighted homogeneity of `blockLinearForm`.
-* `MvPolynomial.sum_eq_sum_of_coeff_aeval_blockLinearForm_ne_zero`,
-  `MvPolynomial.degreeOf_aeval_blockLinearForm_le`: preservation of block degrees under
+* {forward}`MvPolynomial.eval_blockLinearForm`, {forward}`MvPolynomial.eval_aeval_blockLinearForm`:
+  evaluation of block-linear substitutions.
+* {forward}`MvPolynomial.isHomogeneous_blockLinearForm`,
+  {forward}`MvPolynomial.isWeightedHomogeneous_blockLinearForm`: homogeneity and block-indicator
+  weighted homogeneity of {forward (full := MvPolynomial.blockLinearForm)}`blockLinearForm`.
+* {forward}`MvPolynomial.sum_eq_sum_of_coeff_aeval_blockLinearForm_ne_zero`,
+  {forward}`MvPolynomial.degreeOf_aeval_blockLinearForm_le`: preservation of block degrees under
   block-linear substitution.
-* `MvPolynomial.aeval_blockLinearForm_eq_linearSubst`, `MvPolynomial.blockSubst_eq_linearSubst`,
-  `MvPolynomial.linearSubst_eq_aeval_blockLinearForm_of_block`: equivalence with block-diagonal
-  `MvPolynomial.linearSubst`.
-* `MvPolynomial.blockSubst_mul`, `MvPolynomial.blockSubst_inv_blockSubst`,
-  `MvPolynomial.blockSubst_blockSubst_inv`: right monoid action and inversion for invertible
-  matrices.
-* `MvPolynomial.eval_blockSubst`, `MvPolynomial.blockSubst_zero`,
-  `MvPolynomial.constantCoeff_blockSubst`, `MvPolynomial.map_blockSubst`: evaluation, zero matrix,
-  constant coefficient, and coefficient maps.
-* `MvPolynomial.IsMultiHomogeneous.aeval_blockLinearForm`,
-  `MvPolynomial.IsMultiHomogeneous.blockSubst`,
-  `MvPolynomial.IsMultiHomogeneous.linearSubst_of_block`,
-  `MvPolynomial.IsHomogeneous.blockSubst_smul`: preservation of multihomogeneity and rescaling.
-* `MvPolynomial.exists_mem_support_blockSubst_inv_le_of_coeff_ne_zero_of_row_eq`,
-  `MvPolynomial.coeff_blockSubst_inv_eq_zero_of_row_eq`: shared-row exponent monotonicity and
-  transfer of lower-tail vanishing.
+* {forward}`MvPolynomial.aeval_blockLinearForm_eq_linearSubst`,
+  {forward}`MvPolynomial.blockSubst_eq_linearSubst`,
+  {forward}`MvPolynomial.linearSubst_eq_aeval_blockLinearForm_of_block`: equivalence with
+  block-diagonal {name}`MvPolynomial.linearSubst`.
+* {forward}`MvPolynomial.blockSubst_mul`, {forward}`MvPolynomial.blockSubst_inv_blockSubst`,
+  {forward}`MvPolynomial.blockSubst_blockSubst_inv`: right monoid action and inversion for
+  invertible matrices.
+* {forward}`MvPolynomial.eval_blockSubst`, {forward}`MvPolynomial.blockSubst_zero`,
+  {forward}`MvPolynomial.constantCoeff_blockSubst`, {forward}`MvPolynomial.map_blockSubst`:
+  evaluation, zero matrix, constant coefficient, and coefficient maps.
+* {forward}`MvPolynomial.IsMultiHomogeneous.aeval_blockLinearForm`,
+  {forward}`MvPolynomial.IsMultiHomogeneous.blockSubst`,
+  {forward}`MvPolynomial.IsMultiHomogeneous.linearSubst_of_block`,
+  {forward}`MvPolynomial.IsHomogeneous.blockSubst_smul`: preservation of multihomogeneity and
+  rescaling.
+* {forward}`MvPolynomial.exists_mem_support_blockSubst_inv_le_of_coeff_ne_zero_of_row_eq`,
+  {forward}`MvPolynomial.coeff_blockSubst_inv_eq_zero_of_row_eq`: shared-row exponent monotonicity
+  and transfer of lower-tail vanishing.
 
 ## References
 
-* E. Bombieri and W. Gubler, *Heights in Diophantine Geometry*, Cambridge University Press (2006),
+* E. Bombieri and W. Gubler, _Heights in Diophantine Geometry_, Cambridge University Press (2006),
   §7.5.14.
-* J.-H. Evertse and H. P. Schlickewei, *A quantitative version of the Absolute Subspace Theorem*,
+* J.-H. Evertse and H. P. Schlickewei, _A quantitative version of the Absolute Subspace Theorem_,
   J. Reine Angew. Math. 548 (2002), 21–127.
 -/
 
@@ -79,8 +88,8 @@ section BlockLinear
 
 variable {R ι κ τ : Type*} [CommSemiring R] [Fintype τ]
 
-/-- The block-linear forms `X_{h,l} ↦ ∑ₐ A_{h,l,a} Y_{h,a}`: the variable `l` of block `h` becomes
-a linear form in the parameters `Y_{h,a}` of the same block. -/
+/-- The block-linear forms $`X_{h,l} \mapsto \sum_a A_{h,l,a} Y_{h,a}`: the variable $`l` of block
+$`h` becomes a linear form in the parameters $`Y_{h,a}` of the same block. -/
 noncomputable def blockLinearForm (A : ι → κ → τ → R) (p : ι × κ) : MvPolynomial (ι × τ) R :=
   ∑ a, C (A p.1 p.2 a) * X (p.1, a)
 
@@ -88,13 +97,13 @@ theorem blockLinearForm_apply (A : ι → κ → τ → R) (p : ι × κ) :
     blockLinearForm A p = ∑ a, C (A p.1 p.2 a) * X (p.1, a) :=
   (rfl)
 
-/-- The value of a block-linear form at `y` is `∑ₐ A_{h,l,a} y_{h,a}`. -/
+/-- The value of a block-linear form at {lean}`y` is $`\sum_a A_{h,l,a} y_{h,a}`. -/
 @[simp]
 theorem eval_blockLinearForm (A : ι → κ → τ → R) (y : ι × τ → R) (p : ι × κ) :
     eval y (blockLinearForm A p) = ∑ a, A p.1 p.2 a * y (p.1, a) := by
   simp [blockLinearForm_apply]
 
-/-- Evaluating after the block-linear substitution is evaluating at the point `Ay`. -/
+/-- Evaluating after the block-linear substitution is evaluating at the point $`Ay`. -/
 theorem eval_aeval_blockLinearForm (A : ι → κ → τ → R) (y : ι × τ → R)
     (F : MvPolynomial (ι × κ) R) :
     eval y (aeval (blockLinearForm A) F) = eval (fun p ↦ ∑ a, A p.1 p.2 a * y (p.1, a)) F := by
@@ -106,17 +115,17 @@ theorem isHomogeneous_blockLinearForm (A : ι → κ → τ → R) (p : ι × κ
     (blockLinearForm A p).IsHomogeneous 1 :=
   IsHomogeneous.sum _ _ _ fun _ _ ↦ isHomogeneous_C_mul_X _ _
 
-/-- With the indicator weight of block `b`, the block-linear form of a variable of block `h` is
-weighted homogeneous of weight `1` if `h = b` and `0` otherwise. -/
+/-- With the indicator weight of block {lean}`b`, the block-linear form of a variable of block $`h`
+is weighted homogeneous of weight $`1` if $`h = b` and $`0` otherwise. -/
 theorem isWeightedHomogeneous_blockLinearForm [DecidableEq ι] (A : ι → κ → τ → R)
     (b : ι) (p : ι × κ) :
     (blockLinearForm A p).IsWeightedHomogeneous (fun q : ι × τ ↦ if q.1 = b then 1 else 0)
       (if p.1 = b then 1 else 0) :=
   IsWeightedHomogeneous.sum _ _ _ fun a _ ↦ (isWeightedHomogeneous_X _ _ (p.1, a)).C_mul _
 
-/-- **Block degrees of the substitution coefficients.** If the coefficient
-`c_{e,k} = [Y^k] ∏_{h,l} (∑ₐ A_{h,l,a} Y_{h,a})^(e_{h,l})` is nonzero, then `e` and `k` have the
-same degree in every block: `∑ₗ e_{b,l} = ∑ₐ k_{b,a}`. -/
+/-- *Block degrees of the substitution coefficients.* If the coefficient
+$`c_{e,k} = [Y^k] \prod_{h,l} \left(\sum_a A_{h,l,a} Y_{h,a}\right)^{e_{h,l}}` is nonzero, then
+{lean}`e` and {lean}`k` have the same degree in every block: $`\sum_l e_{b,l} = \sum_a k_{b,a}`. -/
 theorem sum_eq_sum_of_coeff_aeval_blockLinearForm_ne_zero [Fintype κ]
     {A : ι → κ → τ → R} {e : ι × κ →₀ ℕ} {k : ι × τ →₀ ℕ}
     (h : (aeval (blockLinearForm A) (monomial e (1 : R))).coeff k ≠ 0) (b : ι) :
@@ -127,9 +136,9 @@ theorem sum_eq_sum_of_coeff_aeval_blockLinearForm_ne_zero [Fintype κ]
     (isWeightedHomogeneous_blockLinearForm A b)
   rw [← Finsupp.weight_ite_fst_eq_sum, ← Finsupp.weight_ite_fst_eq_sum, hw h]
 
-/-- **Degrees after a block-linear substitution.** If every monomial of `F` has degree at most
-`d h` in each block `h`, then the substituted polynomial `F(AY)` has degree at most `d h` in each
-parameter `Y_{h,a}` of block `h`. -/
+/-- *Degrees after a block-linear substitution.* If every monomial of {lean}`F` has degree at most
+$`d(h)` in each block $`h`, then the substituted polynomial $`F(AY)` has degree at most $`d(h)` in
+each parameter $`Y_{h,a}` of block $`h`. -/
 theorem degreeOf_aeval_blockLinearForm_le [Fintype κ] (A : ι → κ → τ → R)
     {F : MvPolynomial (ι × κ) R} {d : ι → ℕ} (hF : ∀ μ ∈ F.support, ∀ h, ∑ l, μ (h, l) ≤ d h)
     (q : ι × τ) : (aeval (blockLinearForm A) F).degreeOf q ≤ d q.1 := by
@@ -155,8 +164,8 @@ section CommSemiring
 
 variable {R κ ι : Type*} [CommSemiring R] [Fintype ι]
 
-/-- The linear change of variables `X (h, j) ↦ ∑ i, A j i • X (h, i)`, applied to every block
-`h : κ` of the variables `X (h, j)`. -/
+/-- The linear change of variables $`X(h, j) \mapsto \sum_i A(j, i) \cdot X(h, i)`, applied to every
+block $`h : \kappa` of the variables $`X(h, j)`. -/
 noncomputable def blockSubst (A : Matrix ι ι R) :
     MvPolynomial (κ × ι) R →ₐ[R] MvPolynomial (κ × ι) R :=
   aeval (blockLinearForm fun _ j i ↦ A j i)
@@ -170,8 +179,8 @@ theorem blockSubst_X (A : Matrix ι ι R) (h : κ) (j : ι) :
     blockSubst A (X (h, j) : MvPolynomial (κ × ι) R) = ∑ i, C (A j i) * X (h, i) := by
   rw [blockSubst_eq_aeval, aeval_X, blockLinearForm_apply]
 
-/-- Evaluating `blockSubst A P` at `y` is evaluating `P` at the point whose block `h` is `A`
-applied to the block `h` of `y`. -/
+/-- Evaluating {lean}`blockSubst A P` at {lean}`y` is evaluating {lean}`P` at the point whose block
+$`h` is {lean}`A` applied to the block $`h` of {lean}`y`. -/
 theorem eval_blockSubst (A : Matrix ι ι R) (y : κ × ι → R) (P : MvPolynomial (κ × ι) R) :
     eval y (blockSubst A P) = eval (fun p ↦ ∑ i, A p.2 i * y (p.1, i)) P :=
   eval_aeval_blockLinearForm _ y P
@@ -182,9 +191,9 @@ theorem blockSubst_one [DecidableEq ι] :
   refine algHom_ext fun ⟨h, j⟩ ↦ ?_
   simp [Matrix.one_apply, apply_ite C, ite_mul]
 
-/-- Substituting square block-linear forms `MvPolynomial.blockLinearForm` is the linear
-substitution `MvPolynomial.linearSubst` by the block-diagonal matrix with block `A h` on block
-`h`. -/
+/-- Substituting square block-linear forms {name}`MvPolynomial.blockLinearForm` is the linear
+substitution {name}`MvPolynomial.linearSubst` by the block-diagonal matrix with block $`A(h)` on
+block $`h`. -/
 theorem aeval_blockLinearForm_eq_linearSubst [Fintype κ] [DecidableEq κ] (A : κ → ι → ι → R) :
     aeval (blockLinearForm A) =
       linearSubst (Matrix.of fun p q : κ × ι ↦
@@ -192,8 +201,8 @@ theorem aeval_blockLinearForm_eq_linearSubst [Fintype κ] [DecidableEq κ] (A : 
   refine algHom_ext fun ⟨h, j⟩ ↦ ?_
   simp [blockLinearForm_apply, linearSubst_X, Fintype.sum_prod_type, apply_ite C, ite_mul]
 
-/-- Block substitution is the linear substitution `MvPolynomial.linearSubst` of the
-block-diagonal matrix `1 ⊗ₖ A`, with one copy of `A` for each block. -/
+/-- Block substitution is the linear substitution {name}`MvPolynomial.linearSubst` of the
+block-diagonal matrix {lean}`(1 : Matrix κ κ R) ⊗ₖ A`, with one copy of {lean}`A` for each block. -/
 theorem blockSubst_eq_linearSubst [Fintype κ] [DecidableEq κ] (A : Matrix ι ι R) :
     (blockSubst A : MvPolynomial (κ × ι) R →ₐ[R] _) = linearSubst ((1 : Matrix κ κ R) ⊗ₖ A) := by
   rw [blockSubst_eq_aeval, aeval_blockLinearForm_eq_linearSubst]
@@ -257,9 +266,9 @@ theorem IsMultiHomogeneous.blockSubst [DecidableEq κ] {d : κ → ℕ} {P : MvP
     IsMultiHomogeneous d (MvPolynomial.blockSubst A P) :=
   hP.aeval_blockLinearForm _
 
-/-- A linear substitution whose matrix is block diagonal, `M x y = 0` whenever `x` and `y` lie in
-different blocks, is the substitution of the block-linear forms `MvPolynomial.blockLinearForm`
-given by the diagonal blocks of `M`. -/
+/-- A linear substitution whose matrix is block diagonal, $`M(x, y) = 0` whenever $`x` and $`y` lie
+in different blocks, is the substitution of the block-linear forms
+{name}`MvPolynomial.blockLinearForm` given by the diagonal blocks of {lean}`M`. -/
 theorem linearSubst_eq_aeval_blockLinearForm_of_block [Fintype κ]
     {M : Matrix (κ × ι) (κ × ι) R} (hM : ∀ x y, x.1 ≠ y.1 → M x y = 0) :
     linearSubst M = aeval (blockLinearForm fun h p q ↦ M (h, p) (h, q)) := by
@@ -272,8 +281,8 @@ theorem linearSubst_eq_aeval_blockLinearForm_of_block [Fintype κ]
     simp
   · simp [hh, hM (h, p) (h', q) hh]
 
-/-- A linear substitution whose matrix is block diagonal, `M x y = 0` whenever `x` and `y` lie in
-different blocks, preserves multihomogeneity and the multidegree. -/
+/-- A linear substitution whose matrix is block diagonal, $`M(x, y) = 0` whenever $`x` and $`y` lie
+in different blocks, preserves multihomogeneity and the multidegree. -/
 theorem IsMultiHomogeneous.linearSubst_of_block [Fintype κ] [DecidableEq κ] {d : κ → ℕ}
     {P : MvPolynomial (κ × ι) R} (hP : IsMultiHomogeneous d P) {M : Matrix (κ × ι) (κ × ι) R}
     (hM : ∀ x y, x.1 ≠ y.1 → M x y = 0) :
@@ -281,7 +290,8 @@ theorem IsMultiHomogeneous.linearSubst_of_block [Fintype κ] [DecidableEq κ] {d
   rw [linearSubst_eq_aeval_blockLinearForm_of_block hM]
   exact hP.aeval_blockLinearForm _
 
-/-- Rescaling the matrix by `c` rescales a homogeneous polynomial of degree `n` by `c ^ n`. -/
+/-- Rescaling the matrix by {lean}`c` rescales a homogeneous polynomial of degree {lean}`n` by
+$`c^n`. -/
 theorem IsHomogeneous.blockSubst_smul {P : MvPolynomial (κ × ι) R} {n : ℕ}
     (hp : P.IsHomogeneous n) (c : R) (A : Matrix ι ι R) :
     MvPolynomial.blockSubst (c • A) P = c ^ n • MvPolynomial.blockSubst A P := by
@@ -291,9 +301,10 @@ theorem IsHomogeneous.blockSubst_smul {P : MvPolynomial (κ × ι) R} {n : ℕ}
     simp [blockLinearForm_apply, Finset.smul_sum, smul_eq_C_mul, mul_assoc]
   rw [blockSubst_eq_aeval, blockSubst_eq_aeval, hlin, hp.aeval_smul_of_algebra]
 
-/-- If row `i'` of `M` is the standard basis vector `Pi.single i 1`, then `blockSubst M` sends
-`X (h, i')` to `X (h, i)`, so every monomial `N'` occurring in `blockSubst M (monomial N c)` has
-exponent at least `N (h, i')` at `(h, i)` in every block `h`. -/
+/-- If row {lean}`i'` of {lean}`M` is the standard basis vector {lean}`(Pi.single i 1 : ι → R)`,
+then {lean}`blockSubst M` sends $`X(h, i')` to $`X(h, i)`, so every monomial {lean}`N'` occurring in
+{lean}`blockSubst M (monomial N c)` has exponent at least {lean}`N (h, i')` at $`(h, i)` in every
+block {lean}`h`. -/
 theorem coeff_blockSubst_monomial_eq_zero_of_lt [DecidableEq ι] {M : Matrix ι ι R} {i i' : ι}
     (hM : M i' = Pi.single i 1) {N N' : κ × ι →₀ ℕ} {c : R} {h : κ}
     (hlt : N' (h, i) < N (h, i')) :
@@ -324,10 +335,10 @@ theorem blockSubst_blockSubst_inv (hA : IsUnit A.det) (P : MvPolynomial (κ × �
     blockSubst A (blockSubst A⁻¹ P) = P := by
   rw [← blockSubst_mul_apply, nonsing_inv_mul A hA, blockSubst_one, AlgHom.id_apply]
 
-/-- **Exponents along a shared row do not decrease** (Evertse–Schlickewei). Suppose `A` is
-invertible and row `i'` of `A` equals row `i` of `B`. Every nonzero coefficient of
-`blockSubst B⁻¹ P` at `N'` comes from some exponent vector `N` in the support of `blockSubst A⁻¹ P`
-satisfying `N (h, i') ≤ N' (h, i)` in every block `h`. -/
+/-- *Exponents along a shared row do not decrease* (Evertse–Schlickewei). Suppose {lean}`A` is
+invertible and row {lean}`i'` of {lean}`A` equals row {lean}`i` of {lean}`B`. Every nonzero
+coefficient of {lean}`blockSubst B⁻¹ P` at {lean}`N'` comes from some exponent vector $`N` in the
+support of {lean}`blockSubst A⁻¹ P` satisfying $`N (h, i') \le N' (h, i)` in every block $`h`. -/
 theorem exists_mem_support_blockSubst_inv_le_of_coeff_ne_zero_of_row_eq (hA : IsUnit A.det)
     {B : Matrix ι ι R} {i i' : ι} (hrow : A i' = B i) {P : MvPolynomial (κ × ι) R}
     {N' : κ × ι →₀ ℕ} (hN' : (blockSubst B⁻¹ P).coeff N' ≠ 0) :
@@ -359,9 +370,10 @@ theorem exists_mem_support_blockSubst_inv_le_of_coeff_ne_zero_of_row_eq (hA : Is
       rwa [coeff_zero_blockSubst]
     · exact False.elim (hN' rfl)
 
-/-- If the coefficients of `blockSubst A⁻¹ P` vanish whenever the weighted degree along row `i'` of
-an invertible matrix `A` is at most `θ`, then the coefficients of `blockSubst B⁻¹ P` vanish
-whenever the weighted degree along a matching row `B i = A i'` is at most `θ`. -/
+/-- If the coefficients of {lean}`blockSubst A⁻¹ P` vanish whenever the weighted degree along row
+{lean}`i'` of an invertible matrix {lean}`A` is at most {lean}`θ`, then the coefficients of
+{lean}`blockSubst B⁻¹ P` vanish whenever the weighted degree along a matching row {lean}`B i = A i'`
+is at most {lean}`θ`. -/
 theorem coeff_blockSubst_inv_eq_zero_of_row_eq [Fintype κ] (hA : IsUnit A.det) {B : Matrix ι ι R}
     {i i' : ι} (hrow : A i' = B i) {P : MvPolynomial (κ × ι) R} {d : κ → ℕ} {θ : ℝ}
     (hP : ∀ N : κ × ι →₀ ℕ, ∑ h, (N (h, i') : ℝ) / d h ≤ θ → (blockSubst A⁻¹ P).coeff N = 0)

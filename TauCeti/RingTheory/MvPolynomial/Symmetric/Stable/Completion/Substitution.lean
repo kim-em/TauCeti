@@ -7,45 +7,51 @@ module
 
 public import TauCeti.RingTheory.MvPolynomial.Symmetric.Stable.Completion.Plethysm
 public import TauCeti.RingTheory.MvPolynomial.Symmetric.Stable.Plethysm.OneSub
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
-# The substitutions `X ↦ tX` and `X ↦ X(1 - t)` in the completion
+# The substitutions $`X \mapsto tX` and $`X \mapsto X(1 - t)` in the completion
 
-Let `A` be a special λ-ring, `X = p₁` and `t` a line element of `A`. In the completion `Λ̂_A`,
-the alphabets `tX` and `X(1 - t)` are homogeneous of degree `1`, so plethysm with them maps each
-degree to itself: the term of degree `d` of `f[a]` is `f_d[a]` for `a` of degree `1`
-(`TauCeti.CompletedSymmetricFunction.coeff_plethysm_toGradedCompletion_of_mem_one`). This computes
-the plethysm with these alphabets degree by degree:
+Let $`A` be a special λ-ring, $`X = p_1` and $`t` a line element of $`A`. In the completion
+$`\hat{\Lambda}_A`, the alphabets $`tX` and $`X(1 - t)` are homogeneous of degree $`1`, so plethysm
+with them maps each degree to itself: the term of degree $`d` of $`f[a]` is $`f_d[a]` for $`a` of
+degree $`1`
+({name}`TauCeti.CompletedSymmetricFunction.coeff_plethysm_toGradedCompletion_of_mem_one`). This
+computes the plethysm with these alphabets degree by degree:
 
-* the term of degree `d` of `f[tX]` is `tᵈ f_d`, so that as a power series over `Λ_A`, `f[tX]` is
-  `f` with its variable rescaled by `t`;
-* the term of degree `d` of `f[X(1 - t)]` is `f_d[X(1 - t)]`, the image of `f_d` under the
-  substitution `TauCeti.SymmetricFunction.mulOneSub t` of `Λ_A`.
+* the term of degree $`d` of $`f[tX]` is $`t^d f_d`, so that as a power series over $`\Lambda_A`,
+  $`f[tX]` is $`f` with its variable rescaled by $`t`;
+* the term of degree $`d` of $`f[X(1 - t)]` is $`f_d[X(1 - t)]`, the image of $`f_d` under the
+  substitution {name}`TauCeti.SymmetricFunction.mulOneSub` applied to $`t` of $`\Lambda_A`.
 
-For the plethystic exponential `Ω[g] = Σₙ hₙ[g]` and for `(ω Ω)[g]`, where
-`ω Ω = Σₙ eₙ` (`TauCeti.CompletedSymmetricFunction.omega_hsymmSum`), the terms of degree `n` of
-`Ω[tX]`, `(ω Ω)[tX]` and `Ω[X(1 - t)]` are `tⁿ hₙ`, `tⁿ eₙ` and `Σ_(i+j=n) (-t)ʲ hᵢ eⱼ`. As power
-series over `Λ_A`, `Ω = H(T)` and `ω Ω = E(T)` are the generating series of the `hₙ` and the `eₙ`
-(`TauCeti.CompletedSymmetricFunction.coe_hsymmSum`,
-`TauCeti.CompletedSymmetricFunction.coe_esymmSum`), so `Ω[tX]` and `(ω Ω)[tX]` are `H(tT)` and
-`E(tT)`.
+For the plethystic exponential $`\Omega[g] = \Sigma_n h_n[g]` and for $`(\omega \Omega)[g]`, where
+$`\omega \Omega = \Sigma_n e_n` ({name}`TauCeti.CompletedSymmetricFunction.omega_hsymmSum`), the
+terms of degree $`n` of $`\Omega[tX]`, $`(\omega \Omega)[tX]` and $`\Omega[X(1 - t)]` are
+$`t^n h_n`, $`t^n e_n` and $`\Sigma_{i+j=n} (-t)^j h_i e_j`. As power series over $`\Lambda_A`,
+$`\Omega = H(T)` and $`\omega \Omega = E(T)` are the generating series of the $`h_n` and the $`e_n`
+({name}`TauCeti.CompletedSymmetricFunction.coe_hsymmSum`,
+{name}`TauCeti.CompletedSymmetricFunction.coe_esymmSum`), so $`\Omega[tX]` and
+$`(\omega \Omega)[tX]` are $`H(tT)` and $`E(tT)`.
 
 ## Main results
 
-* `TauCeti.CompletedSymmetricFunction.coeff_plethysm_smul_stablePsum_one_of_isLine`,
-  `TauCeti.CompletedSymmetricFunction.coe_plethysm_smul_stablePsum_one_of_isLine`: the
-  term of degree `d` of `f[tX]` is `tᵈ f_d`, so `f[tX]` is `f` with its variable rescaled by `t`.
-* `TauCeti.CompletedSymmetricFunction.coeff_plethysticExp_smul_stablePsum_one_of_isLine`,
-  `TauCeti.CompletedSymmetricFunction.coeff_plethysm_esymmSum_smul_stablePsum_one_of_isLine`:
-  the terms of degree `n` of `Ω[tX]` and `(ω Ω)[tX]` are `tⁿ hₙ` and `tⁿ eₙ`.
-* `TauCeti.CompletedSymmetricFunction.coeff_plethysm_one_sub_smul_stablePsum_one_of_isLine`:
-  the term of degree `d` of `f[X(1 - t)]` is `f_d[X(1 - t)]`.
-* `TauCeti.CompletedSymmetricFunction.coeff_plethysticExp_one_sub_smul_stablePsum_one_of_isLine`:
-  the term of degree `n` of `Ω[X(1 - t)]` is `Σ_(i+j=n) (-t)ʲ hᵢ eⱼ`.
+* {forward}`TauCeti.CompletedSymmetricFunction.coeff_plethysm_smul_stablePsum_one_of_isLine`,
+  {forward}`TauCeti.CompletedSymmetricFunction.coe_plethysm_smul_stablePsum_one_of_isLine`: the term
+  of degree $`d` of $`f[tX]` is $`t^d f_d`, so $`f[tX]` is $`f` with its variable rescaled by $`t`.
+* {forward}`TauCeti.CompletedSymmetricFunction.coeff_plethysticExp_smul_stablePsum_one_of_isLine`,
+  {forward}`TauCeti.CompletedSymmetricFunction.coeff_plethysm_esymmSum_smul_stablePsum_one_of_isLine`:
+  the terms of degree $`n` of $`\Omega[tX]` and $`(\omega \Omega)[tX]` are $`t^n h_n` and
+  $`t^n e_n`.
+* {forward}`TauCeti.CompletedSymmetricFunction.coeff_plethysm_one_sub_smul_stablePsum_one_of_isLine`:
+  the term of degree $`d` of $`f[X(1 - t)]` is $`f_d[X(1 - t)]`.
+* {forward}`TauCeti.CompletedSymmetricFunction.coeff_plethysticExp_one_sub_smul_stablePsum_one_of_isLine`:
+  the term of degree $`n` of $`\Omega[X(1 - t)]` is $`\Sigma_{i+j=n} (-t)^j h_i e_j`.
 
 ## References
 
-* [I. G. Macdonald, *Symmetric Functions and Hall Polynomials*][macdonald1995], Chapter I,
+* {cite "macdonald1995"}[I. G. Macdonald, _Symmetric Functions and Hall Polynomials_], Chapter I,
   Section 8.
 * N. A. Loehr and J. B. Remmel, *A computational and combinatorial exposé of plethystic
   calculus*, J. Algebraic Combin. 33 (2011).
@@ -65,10 +71,10 @@ namespace CompletedSymmetricFunction
 
 variable {A : Type*} [CommRing A] {Λ : PreLambdaStructure A}
 
-/-! ### The alphabet `tX` -/
+/-! ### The alphabet $`tX` -/
 
-/-- **Plethysm with `tX`**: for a line element `t` of a special λ-ring `A`, the term of degree `d`
-of `f[tX]` is `tᵈ f_d`. -/
+/-- *Plethysm with $`tX`*: for a line element {lean}`t` of a special λ-ring {lean}`A`, the term of
+degree {lean}`d` of $`f[tX]` is $`t^d f_d`. -/
 theorem coeff_plethysm_smul_stablePsum_one_of_isLine (hs : Λ.IsSpecial) {t : A}
     (ht : Λ.IsLine t) (f : CompletedSymmetricFunction A) (d : ℕ) :
     coeff d (plethysm (symmetricFunction_lambda_mem_summand_of_ne_zero Λ)
@@ -84,8 +90,9 @@ theorem coeff_plethysm_smul_stablePsum_one_of_isLine (hs : Λ.IsSpecial) {t : A}
     SymmetricFunction.plethysm_stablePsum_one hs.isLine_one, AlgHom.id_apply, ← map_pow,
     Algebra.smul_def]
 
-/-- **Plethysm with `tX` rescales the variable**: for a line element `t` of a special λ-ring `A`,
-`f[tX]` is the power series `f` over `Λ_A` with its variable `T` replaced by `t T`. -/
+/-- *Plethysm with $`tX` rescales the variable*: for a line element {lean}`t` of a special λ-ring
+{lean}`A`, $`f[tX]` is the power series {lean}`f` over $`\Lambda_A` with its variable $`T` replaced
+by $`t T`. -/
 theorem coe_plethysm_smul_stablePsum_one_of_isLine (hs : Λ.IsSpecial) {t : A}
     (ht : Λ.IsLine t) (f : CompletedSymmetricFunction A) :
     (plethysm (symmetricFunction_lambda_mem_summand_of_ne_zero Λ)
@@ -97,8 +104,8 @@ theorem coe_plethysm_smul_stablePsum_one_of_isLine (hs : Λ.IsSpecial) {t : A}
     rw [coeff_plethysm_smul_stablePsum_one_of_isLine hs ht, coeff_rescale, ← map_pow,
       Algebra.smul_def]
 
-/-- **The terms of `Ω[tX]`**: for a line element `t` of a special λ-ring `A`, the term of degree
-`n` of the plethystic exponential `Ω[tX]` is `tⁿ hₙ`. -/
+/-- *The terms of $`\Omega[tX]`*: for a line element {lean}`t` of a special λ-ring {lean}`A`, the
+term of degree {lean}`n` of the plethystic exponential $`\Omega[tX]` is $`t^n h_n`. -/
 theorem coeff_plethysticExp_smul_stablePsum_one_of_isLine (hs : Λ.IsSpecial) {t : A}
     (ht : Λ.IsLine t) (n : ℕ) :
     coeff n (plethysticExp (symmetricFunction_lambda_mem_summand_of_ne_zero Λ)
@@ -109,9 +116,9 @@ theorem coeff_plethysticExp_smul_stablePsum_one_of_isLine (hs : Λ.IsSpecial) {t
   rw [plethysticExp_def, coeff_plethysm_smul_stablePsum_one_of_isLine hs ht,
     coeff_hsymmSum]
 
-/-- **The terms of `(ω Ω)[tX]`**: for a line element `t` of a special λ-ring `A`, the term of
-degree `n` of `(Σₙ eₙ)[tX]` is `tⁿ eₙ`. Here `Σₙ eₙ = ω Ω`
-(`TauCeti.CompletedSymmetricFunction.omega_hsymmSum`). -/
+/-- *The terms of $`(\omega \Omega)[tX]`*: for a line element {lean}`t` of a special λ-ring
+{lean}`A`, the term of degree {lean}`n` of $`(\Sigma_n e_n)[tX]` is $`t^n e_n`. Here
+$`\Sigma_n e_n = \omega \Omega` ({name}`TauCeti.CompletedSymmetricFunction.omega_hsymmSum`). -/
 theorem coeff_plethysm_esymmSum_smul_stablePsum_one_of_isLine (hs : Λ.IsSpecial)
     {t : A} (ht : Λ.IsLine t) (n : ℕ) :
     coeff n (plethysm (symmetricFunction_lambda_mem_summand_of_ne_zero Λ)
@@ -121,11 +128,11 @@ theorem coeff_plethysm_esymmSum_smul_stablePsum_one_of_isLine (hs : Λ.IsSpecial
       t ^ n • of _ n (stableEsymm A n) := by
   rw [coeff_plethysm_smul_stablePsum_one_of_isLine hs ht, coeff_esymmSum]
 
-/-! ### The alphabet `X(1 - t)` -/
+/-! ### The alphabet $`X(1 - t)` -/
 
-/-- **Plethysm with `X(1 - t)`**: for a line element `t` of a special λ-ring `A`, the term of
-degree `d` of `f[X(1 - t)]` is the image `f_d[X(1 - t)]` of `f_d` under the substitution
-`TauCeti.SymmetricFunction.mulOneSub t` of `Λ_A`. -/
+/-- *Plethysm with $`X(1 - t)`*: for a line element {lean}`t` of a special λ-ring {lean}`A`, the
+term of degree {lean}`d` of $`f[X(1 - t)]` is the image $`f_d[X(1 - t)]` of $`f_d` under the
+substitution {lean}`TauCeti.SymmetricFunction.mulOneSub t` of $`\Lambda_A`. -/
 theorem coeff_plethysm_one_sub_smul_stablePsum_one_of_isLine (hs : Λ.IsSpecial)
     {t : A} (ht : Λ.IsLine t) (f : CompletedSymmetricFunction A) (d : ℕ) :
     coeff d (plethysm (symmetricFunction_lambda_mem_summand_of_ne_zero Λ)
@@ -139,8 +146,9 @@ theorem coeff_plethysm_one_sub_smul_stablePsum_one_of_isLine (hs : Λ.IsSpecial)
       (isLine_symmetricFunction_algebraMap ht),
     SymmetricFunction.plethysm_stablePsum_one hs.isLine_one, AlgHom.id_apply]
 
-/-- **The terms of `Ω[X(1 - t)]`**: for a line element `t` of a special λ-ring `A`, the term of
-degree `n` of the plethystic exponential `Ω[X(1 - t)]` is `Σ_(i+j=n) (-t)ʲ hᵢ eⱼ`. -/
+/-- *The terms of $`\Omega[X(1 - t)]`*: for a line element {lean}`t` of a special λ-ring {lean}`A`,
+the term of degree {lean}`n` of the plethystic exponential $`\Omega[X(1 - t)]` is
+$`\Sigma_{i+j=n} (-t)^j h_i e_j`. -/
 theorem coeff_plethysticExp_one_sub_smul_stablePsum_one_of_isLine (hs : Λ.IsSpecial)
     {t : A} (ht : Λ.IsLine t) (n : ℕ) :
     coeff n (plethysticExp (symmetricFunction_lambda_mem_summand_of_ne_zero Λ)

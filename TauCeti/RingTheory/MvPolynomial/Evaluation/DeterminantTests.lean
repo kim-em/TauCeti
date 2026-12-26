@@ -10,6 +10,9 @@ public import TauCeti.LinearAlgebra.Matrix.GeneralLinearGroup.DetConjLinear
 public import Mathlib.LinearAlgebra.Matrix.ToLin
 import Mathlib.LinearAlgebra.Dimension.Constructions
 import TauCeti.LinearAlgebra.Matrix.StdBasis
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Degree bounds for determinant tests
@@ -34,9 +37,9 @@ namespace TauCeti
 
 variable {ι K : Type*} [Fintype ι] [DecidableEq ι]
 
-/-- A degree bound in the entries of `g` for all projected determinants of
-`Matrix.toLin' g` on `ι → K` and of `detConjLinear g` on `Matrix ι ι K`. This bound
-is independent of the submodule and the projection. -/
+/-- A degree bound in the entries of $`g` for all projected determinants of {name}`Matrix.toLin'`
+applied to $`g` on $`\iota \to K` and of $`\operatorname{detConjLinear}(g)` on
+{forward_lean}`Matrix ι ι K`. This bound is independent of the submodule and the projection. -/
 def determinantTestDegree (ι : Type*) [Fintype ι] : ℕ :=
   Fintype.card ι + Fintype.card ι * Fintype.card ι * (1 + Fintype.card ι)
 

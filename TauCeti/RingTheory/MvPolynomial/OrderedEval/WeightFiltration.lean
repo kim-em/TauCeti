@@ -8,6 +8,8 @@ module
 public import TauCeti.RingTheory.MvPolynomial.OrderedEval
 public import TauCeti.RingTheory.MvPolynomial.WeightFiltration
 
+set_option doc.verso true
+
 /-!
 # Ordered evaluation and natural weight filtrations
 
@@ -23,8 +25,8 @@ variable {R B : Type*} [CommSemiring R] [Semiring B] [Algebra R B]
   (hF : Monotone F)
 include hF
 
-/-- Ordered evaluation at elements `b t ∈ F (w t)` of a polynomial of weight at most `D` lies
-in `F D`. -/
+/-- Ordered evaluation at elements {lean}`∀ t, (b t : B) ∈ F (w t)` of a polynomial of weight at
+most {lean}`D` lies in {lean}`F D`. -/
 theorem orderedProdEval_mem_of_mem_weightFiltration (b : ∀ t, F (w t))
     {q : MvPolynomial (Fin m) R} {D : ℕ} (hq : q ∈ MvPolynomial.weightFiltration R w D) :
     orderedProdEval (fun t ↦ (b t : B)) q ∈ F D :=

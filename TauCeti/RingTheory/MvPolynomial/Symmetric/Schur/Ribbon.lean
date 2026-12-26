@@ -10,48 +10,54 @@ public import TauCeti.RingTheory.MvPolynomial.Symmetric.Complete.Word
 public import TauCeti.RingTheory.MvPolynomial.Symmetric.Schur.Complete
 public import TauCeti.RingTheory.MvPolynomial.Symmetric.Schur.Elementary
 public import TauCeti.RingTheory.MvPolynomial.Symmetric.Schur.Skew
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Ribbon Schur polynomials
 
-The **ribbon Schur polynomial** `r_α` of a composition `α` of `n` is the skew Schur polynomial of
-the ribbon of `α` (`Composition.ribbonOuter` / `Composition.ribbonInner`): the skew shape whose
-rows, read from the bottom, have the lengths `α₀, α₁, …`, each row starting directly above the last
-cell of the row below it. Ribbon Schur polynomials interpolate between `h_n = r_(n)` and
-`e_n = r_(1, …, 1)`, and they are the images of the ribbon basis of the noncommutative symmetric
-functions.
+The *ribbon Schur polynomial* $`r_{\alpha}` of a composition $`\alpha` of $`n` is the skew Schur
+polynomial of the ribbon of $`\alpha` ({name}`Composition.ribbonOuter` /
+{name}`Composition.ribbonInner`): the skew shape whose rows, read from the bottom, have the lengths
+$`\alpha_0, \alpha_1, \ldots`, each row starting directly above the last cell of the row below it.
+Ribbon Schur polynomials interpolate between $`h_n = r_n` and $`e_n = r_{1, \ldots, 1}`, and they
+are the images of the ribbon basis of the noncommutative symmetric functions.
 
-A semistandard tableau of a ribbon is the same as a word with descent composition `α`, that is,
-with `Composition.ofDescentSet n (descentSet w) = α` (`Composition.ribbonTableauEquiv`), so `r_α`
-is the sum of the monomials `x_(w 0) ⋯ x_(w (n-1))` over the words `w` that weakly increase within
-each block of `α` and strictly decrease between consecutive blocks
-(`TauCeti.ribbonSchurPoly_eq_sum_prod_X`). The words weakly increasing within each block of a
-composition `β` are those whose descent composition `β` refines, and their monomials add up to
-`h_β = h_(β₀) h_(β₁) ⋯` (`TauCeti.prod_hsymm_eq_sum_prod_X`, in
-`TauCeti.RingTheory.MvPolynomial.Symmetric.Complete.Word`). Möbius inversion in the refinement
-order (`Composition.sum_neg_one_pow_length_sub_length_right`) then expresses `r_α` in the `h_β`
-for the compositions `β` that `α` refines.
+A semistandard tableau of a ribbon is the same as a word with descent composition $`\alpha`, that
+is, a word $`w` whose descent set {name}`TauCeti.descentSet` is sent to $`\alpha` by
+{name}`Composition.ofDescentSet` ({name}`Composition.ribbonTableauEquiv`), so
+$`r_{\alpha}` is the sum of the monomials $`x_{w 0} \cdots x_{w (n-1)}` over the words $`w` that
+weakly increase within each block of $`\alpha` and strictly decrease between consecutive blocks
+({forward}`TauCeti.ribbonSchurPoly_eq_sum_prod_X`). The words weakly increasing within each block of
+a composition $`\beta` are those whose descent composition $`\beta` refines, and their monomials add
+up to $`h_{\beta} = h_{\beta_0} h_{\beta_1} \cdots` ({name}`TauCeti.prod_hsymm_eq_sum_prod_X`, in
+{module}`TauCeti.RingTheory.MvPolynomial.Symmetric.Complete.Word`). Möbius inversion in the
+refinement order ({name}`Composition.sum_neg_one_pow_length_sub_length_right`) then expresses
+$`r_{\alpha}` in the $`h_{\beta}` for the compositions $`\beta` that $`\alpha` refines.
 
 ## Main definitions
 
-* `TauCeti.ribbonSchurPoly N R α`: the ribbon Schur polynomial of `α` in `N` variables.
+* {forward}`TauCeti.ribbonSchurPoly`: the ribbon Schur polynomial of $`\alpha` in $`N` variables,
+  with coefficients in $`R`.
 
 ## Main results
 
-* `TauCeti.ribbonSchurPoly_eq_sum_prod_X`: the word model of `r_α`.
-* `TauCeti.ribbonSchurPoly_single`, `TauCeti.ribbonSchurPoly_ones`: `r_(n) = h_n` and
-  `r_(1, …, 1) = e_n`.
-* `TauCeti.ribbonSchurPoly_eq_sum_neg_one_pow_mul_prod_hsymm`: **the expansion of ribbon Schur
-  polynomials in the complete homogeneous products**,
-  `r_α = ∑_β (-1)^(ℓ(α) - ℓ(β)) h_β`, the sum over the compositions `β` that `α` refines.
+* {forward}`TauCeti.ribbonSchurPoly_eq_sum_prod_X`: the word model of $`r_{\alpha}`.
+* {forward}`TauCeti.ribbonSchurPoly_single`, {forward}`TauCeti.ribbonSchurPoly_ones`: $`r_n = h_n`
+  and $`r_{1, \ldots, 1} = e_n`.
+* {forward}`TauCeti.ribbonSchurPoly_eq_sum_neg_one_pow_mul_prod_hsymm`: *the expansion of ribbon
+  Schur polynomials in the complete homogeneous products*,
+  $`r_{\alpha} = \sum_{\beta} (-1)^{\mathcal{l}(\alpha) - \mathcal{l}(\beta)} h_{\beta}`, the sum
+  over the compositions $`\beta` that $`\alpha` refines.
 
 ## References
 
-* I. G. Macdonald, *Symmetric Functions and Hall Polynomials*, second edition, Chapter I, §5,
+* I. G. Macdonald, _Symmetric Functions and Hall Polynomials_, second edition, Chapter I, §5,
   (5.4).
-* R. P. Stanley, *Enumerative Combinatorics, Volume 2*, Cambridge University Press (1999),
+* R. P. Stanley, _Enumerative Combinatorics, Volume 2_, Cambridge University Press (1999),
   §7.16, Theorem 7.16.1, and §7.23.
-* D. Grinberg and V. Reiner, *Hopf algebras in combinatorics*, arXiv:1409.8356, Exercise 2.9.14.
+* D. Grinberg and V. Reiner, _Hopf algebras in combinatorics_, arXiv:1409.8356, Exercise 2.9.14.
 -/
 
 public section
@@ -66,12 +72,12 @@ section CommSemiring
 
 variable (N : ℕ) (R : Type*) [CommSemiring R]
 
-/-- The **ribbon Schur polynomial** `r_α` of a composition `α` in `N` variables: the skew Schur
-polynomial of the ribbon of `α`. -/
+/-- The *ribbon Schur polynomial* $`r_{\alpha}` of a composition {lean}`α` in {lean}`N` variables:
+the skew Schur polynomial of the ribbon of {lean}`α`. -/
 noncomputable def ribbonSchurPoly (α : Composition n) : MvPolynomial (Fin N) R :=
   skewSchurPoly N R α.ribbonInner α.ribbonOuter
 
-/-- Unfolds `TauCeti.ribbonSchurPoly`. -/
+/-- Unfolds {name}`TauCeti.ribbonSchurPoly`. -/
 theorem ribbonSchurPoly_def (α : Composition n) :
     ribbonSchurPoly N R α = skewSchurPoly N R α.ribbonInner α.ribbonOuter :=
   (rfl)
@@ -89,8 +95,8 @@ private theorem weight_eq_sum_single (α : Composition n)
   simp only [Finsupp.single_apply, Fin.val_inj]
   exact if_congr eq_comm rfl rfl
 
-/-- **The word model of ribbon Schur polynomials**: `r_α` is the sum of the monomials
-`x_(w 0) ⋯ x_(w (n-1))` over the words `w` whose descent composition is `α`. -/
+/-- *The word model of ribbon Schur polynomials*: $`r_{\alpha}` is the sum of the monomials
+$`x_{w 0} \cdots x_{w (n-1)}` over the words $`w` whose descent composition is {lean}`α`. -/
 theorem ribbonSchurPoly_eq_sum_prod_X (α : Composition n) :
     ribbonSchurPoly N R α =
       ∑ w : Fin n → Fin N with Composition.ofDescentSet n (descentSet w) = α, ∏ t, X (w t) := by
@@ -100,7 +106,7 @@ theorem ribbonSchurPoly_eq_sum_prod_X (α : Composition n) :
   exact Fintype.sum_equiv (α.ribbonTableauEquiv N) _ _ fun T => by
     simp only [weight_eq_sum_single, monomial_sum_one, ← X_pow_eq_monomial, pow_one]
 
-/-- Ribbon Schur polynomials are homogeneous of degree `n`. -/
+/-- Ribbon Schur polynomials are homogeneous of degree {lean}`n`. -/
 theorem isHomogeneous_ribbonSchurPoly (α : Composition n) :
     (ribbonSchurPoly N R α).IsHomogeneous n := by
   rw [ribbonSchurPoly_def]
@@ -113,8 +119,8 @@ theorem map_ribbonSchurPoly {S : Type*} [CommSemiring S] (f : R →+* S) (α : C
     MvPolynomial.map f (ribbonSchurPoly N R α) = ribbonSchurPoly N S α :=
   map_skewSchurPoly f
 
-/-- The ribbon of the composition `(n)` is a single row, so its ribbon Schur polynomial is the
-complete homogeneous symmetric polynomial: `r_(n) = h_n`. -/
+/-- The ribbon of the composition $`(n)` is a single row, so its ribbon Schur polynomial is the
+complete homogeneous symmetric polynomial: $`r_n = h_n`. -/
 @[simp]
 theorem ribbonSchurPoly_single (h : 0 < n) :
     ribbonSchurPoly N R (Composition.single n h) = hsymm (Fin N) R n := by
@@ -122,8 +128,8 @@ theorem ribbonSchurPoly_single (h : 0 < n) :
     diagramSchurPoly_eq_hsymm_of_colLen_le_one (Composition.colLen_ribbonOuter_single_le h),
     Composition.card_ribbonOuter_of_ribbonInner_eq_bot _ (Composition.ribbonInner_single h)]
 
-/-- The ribbon of the composition `(1, …, 1)` is a single column, so its ribbon Schur polynomial
-is the elementary symmetric polynomial: `r_(1, …, 1) = e_n`. -/
+/-- The ribbon of the composition $`(1, \ldots, 1)` is a single column, so its ribbon Schur
+polynomial is the elementary symmetric polynomial: $`r_{1, \ldots, 1} = e_n`. -/
 @[simp]
 theorem ribbonSchurPoly_ones : ribbonSchurPoly N R (Composition.ones n) = esymm (Fin N) R n := by
   rw [ribbonSchurPoly_def, Composition.ribbonInner_ones, skewSchurPoly_bot,
@@ -138,9 +144,10 @@ section CommRing
 
 variable {N : ℕ} {R : Type*} [CommRing R]
 
-/-- **The expansion of ribbon Schur polynomials in complete homogeneous products**:
-`r_α = ∑_β (-1)^(ℓ(α) - ℓ(β)) h_β`, the sum over the compositions `β` that `α` refines, that is,
-whose boundaries are boundaries of `α`, with `h_β = h_(β₀) h_(β₁) ⋯`. -/
+/-- *The expansion of ribbon Schur polynomials in complete homogeneous products*:
+$`r_{\alpha} = \sum_{\beta} (-1)^{\mathcal{l}(\alpha) - \mathcal{l}(\beta)} h_{\beta}`, the sum over
+the compositions $`\beta` that {lean}`α` refines, that is, whose boundaries are boundaries of
+{lean}`α`, with $`h_{\beta} = h_{\beta_0} h_{\beta_1} \cdots`. -/
 theorem ribbonSchurPoly_eq_sum_neg_one_pow_mul_prod_hsymm (α : Composition n) :
     ribbonSchurPoly N R α =
       ∑ β : Composition n with β.boundaries ⊆ α.boundaries,

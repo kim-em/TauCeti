@@ -8,14 +8,16 @@ module
 public import TauCeti.RingTheory.MvPolynomial.Symmetric.Homogeneous
 public import TauCeti.RingTheory.GradedAlgebra.Subalgebra
 
+set_option doc.verso true
+
 /-!
 # Constant-weight gradings on symmetric polynomials
 
-Giving every variable the same weight preserves symmetry under homogeneous projection.
-Consequently the symmetric subalgebra inherits the ambient weighted polynomial grading.
-This includes ordinary polynomial degree and the integer grading in which variables have
-degree two, used for nilHecke algebras. The instance restricts the ambient grading
-using `Subalgebra.gradedAlgebra` and `MvPolynomial.IsSymmetric.weightedHomogeneousComponent`.
+Giving every variable the same weight preserves symmetry under homogeneous projection. Consequently
+the symmetric subalgebra inherits the ambient weighted polynomial grading. This includes ordinary
+polynomial degree and the integer grading in which variables have degree two, used for nilHecke
+algebras. The instance restricts the ambient grading using {name}`Subalgebra.gradedAlgebra` and
+{name}`MvPolynomial.IsSymmetric.weightedHomogeneousComponent`.
 -/
 
 public section

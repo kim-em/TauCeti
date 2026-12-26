@@ -7,6 +7,8 @@ module
 
 public import TauCeti.RingTheory.MvPolynomial.Lazard.Evaluation
 
+set_option doc.verso true
+
 /-!
 # Transport of Lazard evaluation
 

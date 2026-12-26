@@ -13,53 +13,66 @@ import Mathlib.Algebra.Order.Archimedean.Real.Basic
 import Mathlib.Data.Fin.VecNotation
 import Mathlib.Data.Rat.Floor
 import TauCeti.RingTheory.MvPolynomial.WeightedHomogeneous
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Nonzero Hasse jets on bounded integer grids in linear subspaces
 
-Let `F : MvPolynomial (ι × κ) R` be multihomogeneous of positive multidegree `d : ι → ℕ` over a
-domain `R` of characteristic zero, and suppose a Hasse derivative `∂^i F` of bounded weighted order
-`∑ h, (∑ l, i (h, l)) / d h < t` restricts non-identically to a product of linear subspaces
-`X_{h,l} = ∑ₐ b_{h,a,l} Y_{h,a}` parameterized by `τ`. Combining three ingredients produces a
-bounded integer parameter tuple `z : ι → τ → ℤ` whose block combinations `∑ₐ z_{h,a} b_{h,a}` are
-all nonzero and at which some Hasse jet `∂^j F` does not vanish:
+Let $`F : \operatorname{MvPolynomial}(\iota \times \kappa, R)` be multihomogeneous of positive
+multidegree $`d : \iota \to \mathbb{N}` over a domain $`R` of characteristic zero, and suppose a
+Hasse derivative $`\partial^i F` of bounded weighted order
+$`\sum_h \left(\sum_l i(h, l)\right) / d(h) < t` restricts non-identically to a product of linear
+subspaces $`X_{h,l} = \sum_a b_{h,a,l} Y_{h,a}` parameterized by $`\tau`. Combining three
+ingredients produces a bounded integer parameter tuple $`z : \iota \to \tau \to \mathbb{Z}` whose
+block combinations $`\sum_a z_{h,a} b_{h,a}` are all nonzero and at which some Hasse jet
+$`\partial^j F` does not vanish:
 
-1. Because `(∂^i F)(bY)` has degree at most `d h` in each parameter `Y_{h,a}`
-   (`MvPolynomial.degreeOf_aeval_blockLinearForm_le`), Evertse's rectangular integer-grid lemma
-   (`MvPolynomial.exists_int_eval_hasseDeriv_ne_zero`) supplies an integer point `|y_{h,a}| ≤ B`
-   and a parameter derivative order `k_{h,a} ≤ d h / B` at which `∂_Y^k ((∂_X^i F)(bY))` is
-   nonzero.
-2. The block-linear chain rule (`MvPolynomial.exists_eval_hasseDeriv_ne_zero_of_blockLinearForm`)
-   lifts this nonzero parameter jet to a nonzero ambient jet `∂^(i + e) F` at `by` whose block
-   sums satisfy `∑ₗ e (h, l) = ∑ₐ k (h, a)`, increasing the weighted order by at most
-   `card ι * card τ / B` (`MvPolynomial.sum_div_add_lt_of_block_sum_eq`).
-3. Since `∂^(i + e) F` remains multihomogeneous (`MvPolynomial.IsMultiHomogeneous.hasseDeriv`), any
-   block where the combination `∑ₐ y_{h,a} b_{h,a}` vanishes has residual block degree zero
-   (`MvPolynomial.IsWeightedHomogeneous.eq_zero_of_eval₂_ne_zero`) and can be replaced by a single
-   nonzero generator `b h a₀` within the same grid bound `B ≥ 1` without changing the value of
-   `∂^(i + e) F` (`MvPolynomial.IsMultiHomogeneous.exists_block_ne_zero_and_eval_eq`).
+1. Because $`(\partial^i F)(bY)` has degree at most $`d h` in each parameter $`Y_{h,a}`
+   ({name}`MvPolynomial.degreeOf_aeval_blockLinearForm_le`), Evertse's rectangular integer-grid
+   lemma ({name}`MvPolynomial.exists_int_eval_hasseDeriv_ne_zero`) supplies an integer point
+   $`|y_{h,a}| \le B` and a parameter derivative order $`k_{h,a} \le d h / B` at which
+   $`\partial_Y^k((\partial_X^i F)(bY))` is nonzero.
+2. The block-linear chain rule
+   ({name}`MvPolynomial.exists_eval_hasseDeriv_ne_zero_of_blockLinearForm`) lifts this nonzero
+   parameter jet to a nonzero ambient jet $`\partial^{i + e} F` at $`by` whose block sums satisfy
+   $`\sum_l e(h, l) = \sum_a k(h, a)`, increasing the weighted order by at most
+   $`\operatorname{card} \iota \cdot \operatorname{card} \tau / B`
+   ({forward}`MvPolynomial.sum_div_add_lt_of_block_sum_eq`).
+3. Since $`\partial^{i + e} F` remains multihomogeneous
+   ({name}`MvPolynomial.IsMultiHomogeneous.hasseDeriv`), any block where the combination
+   $`\sum_a y_{h,a} b_{h,a}` vanishes has residual block degree zero
+   ({name}`MvPolynomial.IsWeightedHomogeneous.eq_zero_of_eval₂_ne_zero`) and can be replaced by a
+   single nonzero generator $`b h a_0` within the same grid bound $`B \ge 1` without changing the
+   value of $`\partial^{i + e} F`
+   ({forward}`MvPolynomial.IsMultiHomogeneous.exists_block_ne_zero_and_eval_eq`).
 
-For codimension-one subspaces (`card τ + 1 = card κ`) and grid radius `B = card κ / ε`, the
-resulting weighted jet order is strictly below `(2 - 1 / card κ) * card ι * ε` (Evertse, Lemma 26).
+For codimension-one subspaces ($`\operatorname{card} \tau + 1 = \operatorname{card} \kappa`) and
+grid radius $`B = \operatorname{card} \kappa / \varepsilon`, the resulting weighted jet order is
+strictly below
+$`(2 - 1 / \operatorname{card} \kappa) \cdot \operatorname{card} \iota \cdot \varepsilon` (Evertse,
+Lemma 26).
 
 ## Main results
 
-* `MvPolynomial.sum_div_add_lt_of_block_sum_eq`,
-  `MvPolynomial.sum_div_add_lt_two_sub_one_div`: weighted jet-order bounds for `i + e` when
-  `∑ₗ e (h, l) = ∑ₐ k (h, a)`, in general and in codimension one.
-* `MvPolynomial.IsMultiHomogeneous.exists_block_ne_zero_and_eval_eq`: replacing zero block
+* {forward}`MvPolynomial.sum_div_add_lt_of_block_sum_eq`,
+  {forward}`MvPolynomial.sum_div_add_lt_two_sub_one_div`: weighted jet-order bounds for $`i + e`
+  when $`\sum_l e(h, l) = \sum_a k(h, a)`, in general and in codimension one.
+* {forward}`MvPolynomial.IsMultiHomogeneous.exists_block_ne_zero_and_eval_eq`: replacing zero block
   combinations by unit parameter vectors preserves the value of a multihomogeneous polynomial and
-  the integer coordinate bound `B ≥ 1`.
-* `MvPolynomial.IsMultiHomogeneous.exists_int_eval_hasseDeriv_ne_zero_of_blockLinearForm_le`:
-  nonzero Hasse jet on a bounded integer subspace grid of radius `B ≥ 1` for subspaces of arbitrary
-  dimension.
-* `MvPolynomial.IsMultiHomogeneous.exists_int_eval_hasseDeriv_ne_zero_of_codim_one`: Evertse's
-  codimension-one subspace-grid Hasse-jet reduction at radius `card κ / ε` with weighted order
-  below `(2 - 1 / card κ) * card ι * ε`.
+  the integer coordinate bound $`B \ge 1`.
+* {forward}`MvPolynomial.IsMultiHomogeneous.exists_int_eval_hasseDeriv_ne_zero_of_blockLinearForm_le`:
+  nonzero Hasse jet on a bounded integer subspace grid of radius $`B \ge 1` for subspaces of
+  arbitrary dimension.
+* {forward}`MvPolynomial.IsMultiHomogeneous.exists_int_eval_hasseDeriv_ne_zero_of_codim_one`:
+  Evertse's codimension-one subspace-grid Hasse-jet reduction at radius
+  $`\operatorname{card} \kappa / \varepsilon` with weighted order below
+  $`(2 - 1 / \operatorname{card} \kappa) \cdot \operatorname{card} \iota \cdot \varepsilon`.
 
 ## References
 
-* J.-H. Evertse, *An improvement of the quantitative subspace theorem*, Compositio Math. 101
+* J.-H. Evertse, _An improvement of the quantitative subspace theorem_, Compositio Math. 101
   (1996), §7, Lemma 26.
 -/
 
@@ -71,10 +84,11 @@ open Finset
 
 section WeightBound
 
-/-- **Weighted jet-order increment after a block-linear substitution.** If `i` has weighted block
-order `< t`, `e` has the block degrees `∑ₗ e (h, l) = ∑ₐ k (h, a)` of `k`, and each parameter
-derivative order satisfies `k (h, a) ≤ d h / B` with `0 < d h`, then `i + e` has weighted block
-order strictly less than `t + card ι * card τ / B`. -/
+/-- *Weighted jet-order increment after a block-linear substitution.* If {lean}`i` has weighted
+block order $`< t`, {lean}`e` has the block degrees $`\sum_l e(h, l) = \sum_a k(h, a)` of {lean}`k`,
+and each parameter derivative order satisfies $`k (h, a) \le d h / B` with $`0 < d h`, then $`i + e`
+has weighted block order strictly less than
+$`t + \operatorname{card} \iota \cdot \operatorname{card} \tau / B`. -/
 theorem sum_div_add_lt_of_block_sum_eq {ι κ τ S : Type*} [Fintype ι] [Fintype κ] [Fintype τ]
     [Semifield S] [LinearOrder S] [IsStrictOrderedRing S]
     {d : ι → ℕ} (hd : ∀ h, 0 < d h) {B t : S}
@@ -125,11 +139,13 @@ private theorem add_mul_div_div_eq_two_sub_one_div {ι κ τ S : Type*}
   field_simp
   ring
 
-/-- **Codimension-one weighted jet-order bound** (the weight calculation in Evertse, Lemma 26).
-When `card τ + 1 = card κ`, `0 < d h`, and `0 < ε`, combining
-`∑ h, (∑ l, i (h, l)) / d h < card ι * ε` with `∑ l, e (h, l) = ∑ a, k (h, a)` and
-`k (h, a) ≤ d h * ε / card κ` gives
-`∑ h, (∑ l, (i + e) (h, l)) / d h < (2 - 1 / card κ) * card ι * ε`. -/
+/-- *Codimension-one weighted jet-order bound* (the weight calculation in Evertse, Lemma 26). When
+$`\operatorname{card} \tau + 1 = \operatorname{card} \kappa`, $`0 < d h`, and $`0 < \varepsilon`,
+combining $`\sum_h \left(\sum_l i(h, l)\right) / d(h) < \operatorname{card} \iota \cdot \varepsilon`
+with $`\sum_l e(h, l) = \sum_a k(h, a)` and
+$`k(h, a) \le d(h) \cdot \varepsilon / \operatorname{card} \kappa` gives
+$`\sum_h \left(\sum_l (i + e)(h, l)\right) / d(h) < (2 - 1 / \operatorname{card} \kappa) \cdot \operatorname{card} \iota \cdot \varepsilon`.
+-/
 theorem sum_div_add_lt_two_sub_one_div {ι κ τ S : Type*} [Fintype ι] [Fintype κ] [Fintype τ]
     [Field S] [LinearOrder S] [IsStrictOrderedRing S]
     (hcard : Fintype.card τ + 1 = Fintype.card κ)
@@ -161,14 +177,14 @@ end WeightBound
 
 section BlockReplacement
 
-/-- **Nonzero block-representative replacement** (Evertse, Lemma 26, zero-block elimination).
-Suppose `H` is multihomogeneous of multidegree `δ`, every block `h` has at least one nonzero
-generator `b h a ≠ 0`, and `H` does not vanish at the block combination
-`x_{h,l} = ∑ₐ z_{h,a} b_{h,a,l}` with `(z h a).natAbs ≤ B` and `1 ≤ B`. Then any block where
-`x_h = 0` must have `δ h = 0` (`IsWeightedHomogeneous.eq_zero_of_eval₂_ne_zero`), so replacing
-`z h` on those blocks by a unit coordinate vector produces `z'` within the same bound
-`(z' h a).natAbs ≤ B` whose block combinations `∑ₐ z'_{h,a} b_{h,a}` are all nonzero and at which
-`H` takes the exact same value. -/
+/-- *Nonzero block-representative replacement* (Evertse, Lemma 26, zero-block elimination). Suppose
+{lean}`H` is multihomogeneous of multidegree {lean}`δ`, every block $`h` has at least one nonzero
+generator $`b h a \ne 0`, and {lean}`H` does not vanish at the block combination
+$`x_{h,l} = \sum_a z_{h,a} b_{h,a,l}` with $`|z(h, a)| \le B` and $`1 \le B`. Then any block where
+$`x_h = 0` must have $`\delta h = 0` ({name}`IsWeightedHomogeneous.eq_zero_of_eval₂_ne_zero`), so
+replacing $`z(h)` on those blocks by a unit coordinate vector produces $`z'` within the same bound
+$`|z'(h, a)| \le B` whose block combinations $`\sum_a z'_{h,a} b_{h,a}` are all nonzero and at which
+{lean}`H` takes the exact same value. -/
 theorem IsMultiHomogeneous.exists_block_ne_zero_and_eval_eq {R S ι κ τ : Type*}
     [CommRing R] [DecidableEq ι] [Fintype τ]
     [Semiring S] [PartialOrder S] [IsOrderedRing S]
@@ -229,13 +245,16 @@ end BlockReplacement
 
 section SubspaceGrid
 
-/-- **Subspace-grid Hasse-jet nonvanishing at an arbitrary radius `B ≥ 1`.** Over a domain of
-characteristic zero, let `F : MvPolynomial (ι × κ) R` be multihomogeneous of positive multidegree
-`d`, let each block `h` have generators `b h : τ → κ → R` not all zero, and let `1 ≤ B`. If
-`∂^i F` has weighted block order `< t` and its restriction along `blockLinearForm` to the subspace
-family `X_{h,l} = ∑ₐ b_{h,a,l} Y_{h,a}` is nonzero, then there exist integer parameters
-`z : ι → τ → ℤ` bounded by `B` with all block vectors `∑ₐ z_{h,a} b_{h,a}` nonzero and a jet order
-`j` of weighted block order `< t + card ι * card τ / B` such that `(∂^j F)(bz) ≠ 0`. -/
+/-- *Subspace-grid Hasse-jet nonvanishing at an arbitrary radius $`B \ge 1`.* Over a domain of
+characteristic zero, let {lean}`F : MvPolynomial (ι × κ) R` be multihomogeneous of positive
+multidegree {lean}`d`, let each block $`h` have generators $`b h : \tau \to \kappa \to R` not all
+zero, and let $`1 \le B`. If $`\partial^i F` has weighted block order $`< t` and its restriction
+along {name}`blockLinearForm` to the subspace family $`X_{h,l} = \sum_a b_{h,a,l} Y_{h,a}` is
+nonzero, then there exist integer parameters $`z : \iota \to \tau \to \mathbb{Z}` bounded by
+{lean}`B` with all block vectors $`\sum_a z_{h,a} b_{h,a}` nonzero and a jet order $`j` of weighted
+block order $`< t + \operatorname{card} \iota \cdot \operatorname{card} \tau / B` such that
+$`(\partial^j F)(bz) \ne 0`.
+-/
 theorem IsMultiHomogeneous.exists_int_eval_hasseDeriv_ne_zero_of_blockLinearForm_le
     {R S ι κ τ : Type*} [CommRing R] [IsDomain R] [CharZero R]
     [Fintype ι] [Fintype κ] [Fintype τ] [DecidableEq ι]
@@ -275,13 +294,18 @@ theorem IsMultiHomogeneous.exists_int_eval_hasseDeriv_ne_zero_of_blockLinearForm
     (hF.hasseDeriv (i + e)).exists_block_ne_zero_and_eval_eq hb hB (fun h a ↦ hy (h, a)) hneF'
   exact ⟨z', i + e, hz', hbz', hj, heq.symm ▸ hneF'⟩
 
-/-- **Subspace-grid Hasse-jet nonvanishing for codimension-one subspaces** (Evertse, Lemma 26).
-Over a domain `R` of characteristic zero, suppose `F : MvPolynomial (ι × κ) R` is multihomogeneous
-of positive multidegree `d`, each block `h` has generators `b h : τ → κ → R` not all zero with
-`card τ + 1 = card κ`, and `0 < ε ≤ card κ`. If `∂^i F` has weighted block order `< card ι * ε`
-and its restriction along `blockLinearForm` is nonzero, then there exist `z : ι → τ → ℤ` bounded by
-`card κ / ε` with every block vector `∑ₐ z_{h,a} b_{h,a}` nonzero and a jet order `j` of weighted
-block order `< (2 - 1 / card κ) * card ι * ε` such that `(∂^j F)(bz) ≠ 0`. -/
+/-- *Subspace-grid Hasse-jet nonvanishing for codimension-one subspaces* (Evertse, Lemma 26). Over a
+domain {lean}`R` of characteristic zero, suppose {lean}`F : MvPolynomial (ι × κ) R` is
+multihomogeneous of positive multidegree {lean}`d`, each block $`h` has generators
+$`b h : \tau \to \kappa \to R` not all zero with
+$`\operatorname{card} \tau + 1 = \operatorname{card} \kappa`, and
+$`0 < \varepsilon \le \operatorname{card} \kappa`. If $`\partial^i F` has weighted block order
+$`< \operatorname{card} \iota \cdot \varepsilon` and its restriction along {name}`blockLinearForm`
+is nonzero, then there exist $`z : \iota \to \tau \to \mathbb{Z}` bounded by
+$`\operatorname{card} \kappa / \varepsilon` with every block vector $`\sum_a z_{h,a} b_{h,a}`
+nonzero and a jet order $`j` of weighted block order
+$`< (2 - 1 / \operatorname{card} \kappa) \cdot \operatorname{card} \iota \cdot \varepsilon` such
+that $`(\partial^j F)(bz) \ne 0`. -/
 theorem IsMultiHomogeneous.exists_int_eval_hasseDeriv_ne_zero_of_codim_one
     {R S ι κ τ : Type*} [CommRing R] [IsDomain R] [CharZero R]
     [Fintype ι] [Fintype κ] [Fintype τ] [DecidableEq ι]

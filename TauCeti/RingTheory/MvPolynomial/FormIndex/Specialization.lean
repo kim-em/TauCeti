@@ -7,38 +7,46 @@ module
 
 public import TauCeti.Algebra.MvPolynomial.Division
 public import TauCeti.RingTheory.MvPolynomial.FormIndex.Basic
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Variable elimination for the index along linear forms
 
-To reduce the generalized Roth lemma for `formIndex` on arbitrary variable blocks `κ × ι` to the
-affine Roth index theorem, one eliminates in each block `h : κ` every coordinate outside two chosen
-coordinates `i₀ h ≠ i₁ h` with `M h (i₀ h) ≠ 0`, without decreasing `formIndex` or enlarging the set
-of nonzero coefficients.
+To reduce the generalized Roth lemma for {name}`MvPolynomial.formIndex` on arbitrary variable blocks
+$`\kappa \times \iota` to the affine Roth index theorem, one eliminates in each block $`h : \kappa`
+every coordinate outside two chosen coordinates $`i_0 h \ne i_1 h` with $`M(h, i_0(h)) \ne 0`,
+without decreasing {name}`MvPolynomial.formIndex` or enlarging the set of nonzero coefficients.
 
-Setting any variable `X (h₁, j)` to `0` maps `formIdeal t d M` into the form ideal with `M h₁ j`
-zeroed out, so reducing modulo `X (h₁, j)` cannot decrease `formIndex` over any commutative
-semiring (`MvPolynomial.formIndex_le_formIndex_modMonomial_single`); over a field, for a non-pivot
-coordinate `j ≠ i₀ h₁`, this specialization also commutes with `substFormInv`
-(`MvPolynomial.aeval_update_X_zero_substFormInv`). Naive
-specialization `X (h₁, j) ↦ 0` can annihilate `P` when every monomial of `P` is divisible by
-`X (h₁, j)`; instead, one first divides `P` by the maximal power `X (h₁, j) ^ k` dividing `P`
-(which has `formIndex` zero because `j ≠ i₀ h₁`, leaving `formIndex` unchanged by `formIndex_mul`)
-and then reduces modulo `X (h₁, j)`.
+Setting any variable $`X (h_1, j)` to $`0` maps $`\operatorname{formIdeal}(t, d, M)` into the form
+ideal with $`M h_1 j` zeroed out, so reducing modulo $`X (h_1, j)` cannot decrease
+{name}`MvPolynomial.formIndex` over any commutative semiring
+({forward}`MvPolynomial.formIndex_le_formIndex_modMonomial_single`); over a field, for a non-pivot
+coordinate $`j \ne i_0 h_1`, this specialization also commutes with
+{name}`MvPolynomial.substFormInv` ({forward}`MvPolynomial.aeval_update_X_zero_substFormInv`). Naive
+specialization $`X (h_1, j) \mapsto 0` can annihilate $`P` when every monomial of $`P` is divisible
+by $`X (h_1, j)`; instead, one first divides $`P` by the maximal power $`X (h_1, j)^k` dividing $`P`
+(which has {name}`MvPolynomial.formIndex` zero because $`j \ne i_0 h_1`, leaving
+{name}`MvPolynomial.formIndex` unchanged by
+{name (full := MvPolynomial.formIndex_mul)}`formIndex_mul`) and then reduces modulo $`X (h_1, j)`.
 
 Because the minimal exponent of a later variable can strictly increase after an earlier variable is
-sliced (for instance, `X (0, 1) + X (0, 2)` has minimal exponent `0` in both `(0, 1)` and `(0, 2)`,
-so simultaneous specialization vanishes while sequential slicing yields `1`), variables outside
-`{i₀ h, i₁ h}` must be eliminated one at a time. Pulling the resulting polynomial back along the
-two-coordinate embedding `(h, 0) ↦ (h, i₁ h), (h, 1) ↦ (h, i₀ h)` and normalizing each two-variable
-form by `(M h (i₀ h))⁻¹` yields `MvPolynomial.exists_isMultiHomogeneous_formIndex_le`.
+sliced (for instance, $`X(0, 1) + X(0, 2)` has minimal exponent $`0` in both $`(0, 1)` and
+$`(0, 2)`, so simultaneous specialization vanishes while sequential slicing yields $`1`), variables
+outside $`\{i_0(h), i_1(h)\}` must be eliminated one at a time. Pulling the resulting polynomial
+back along the two-coordinate embedding $`(h, 0) \mapsto (h, i_1 h), (h, 1) \mapsto (h, i_0 h)` and
+normalizing each two-variable form by $`(M h (i_0 h))^{-1}` yields
+{forward}`MvPolynomial.exists_isMultiHomogeneous_formIndex_le`.
 
 ## References
 
-* E. Bombieri and W. Gubler, *Heights in Diophantine Geometry*, Cambridge University Press
+* E. Bombieri and W. Gubler, _Heights in Diophantine Geometry_, Cambridge University Press
   (2006), proof of Lemma 7.5.19.
-* Ralf Stephan, `DiophantineApproximation/FormSpecialization.lean` in `rwst/Subspace-Theorems`,
-  commit `09835cb23557ae5ae0cf55a9c4ab9055f5d60338` (Apache 2.0).
+* Ralf Stephan,
+  [DiophantineApproximation/FormSpecialization.lean](https://github.com/rwst/Subspace-Theorems/blob/09835cb23557ae5ae0cf55a9c4ab9055f5d60338/DiophantineApproximation/FormSpecialization.lean)
+  in [rwst/Subspace-Theorems](https://github.com/rwst/Subspace-Theorems), commit
+  09835cb23557ae5ae0cf55a9c4ab9055f5d60338 (Apache 2.0).
 -/
 
 public section
@@ -54,7 +62,8 @@ section CommSemiring
 
 variable [CommSemiring R] [Fintype κ] [Fintype ι] [DecidableEq κ] [DecidableEq ι]
 
-/-- Reducing modulo `X (h₁, j)` and zeroing out `M h₁ j` does not decrease `formIndex`. -/
+/-- Reducing modulo $`X (h_1, j)` and zeroing out {lean}`M h₁ j` does not decrease
+{name}`formIndex`. -/
 theorem formIndex_le_formIndex_modMonomial_single {d : κ → ℕ} {M : κ → ι → R}
     (h₁ : κ) (j : ι) (P : MvPolynomial (κ × ι) R) :
     formIndex d M P ≤
@@ -76,8 +85,9 @@ section SingleVariable
 
 variable [Fintype ι] [DecidableEq κ] [DecidableEq ι]
 
-/-- Setting a non-pivot variable `X (h₁, j)` (`j ≠ i₀ h₁`) to `0` after `substFormInv M i₀` is the
-same as zeroing out `M h₁ j` and applying `substFormInv` after setting `X (h₁, j)` to `0`. -/
+/-- Setting a non-pivot variable $`X (h_1, j)` ({lean}`j ≠ i₀ h₁`) to $`0` after
+{lean}`substFormInv M i₀` is the same as zeroing out {lean}`M h₁ j` and applying
+{name}`substFormInv` after setting $`X (h_1, j)` to $`0`. -/
 theorem aeval_update_X_zero_substFormInv {M : κ → ι → K} {i₀ : κ → ι} {h₁ : κ} {j : ι}
     (hj : j ≠ i₀ h₁) (P : MvPolynomial (κ × ι) K) :
     aeval (Function.update X (h₁, j) (0 : MvPolynomial (κ × ι) K)) (substFormInv M i₀ P) =
@@ -114,7 +124,7 @@ theorem aeval_update_X_zero_substFormInv {M : κ → ι → K} {i₀ : κ → ι
 variable [Fintype κ]
 
 omit [DecidableEq κ] [DecidableEq ι] in
-/-- A power of a non-pivot variable `X (h₁, j)` (`j ≠ i₀ h₁`) has `formIndex` zero. -/
+/-- A power of a non-pivot variable $`X (h_1, j)` ({lean}`j ≠ i₀ h₁`) has {name}`formIndex` zero. -/
 private theorem formIndex_X_pow_eq_zero {d : κ → ℕ} {M : κ → ι → K} {i₀ : κ → ι}
     (hM : ∀ h, M h (i₀ h) ≠ 0) {h₁ : κ} {j : ι} (hj : j ≠ i₀ h₁) (k : ℕ) :
     formIndex d M (X (h₁, j) ^ k : MvPolynomial (κ × ι) K) = 0 := by
@@ -129,8 +139,8 @@ private theorem formIndex_X_pow_eq_zero {d : κ → ℕ} {M : κ → ι → K} {
   have hne : (h₁, j) ≠ (h, i₀ h) := fun hc ↦ hj ((Prod.mk.inj hc).1 ▸ (Prod.mk.inj hc).2)
   simp [hne]
 
-/-- Eliminating a single non-pivot variable `(h₁, j)` (`j ≠ i₀ h₁`) by dividing out its minimal
-exponent in `P` and reducing modulo `X (h₁, j)`. -/
+/-- Eliminating a single non-pivot variable $`(h_1, j)` ({lean}`j ≠ i₀ h₁`) by dividing out its
+minimal exponent in {lean}`P` and reducing modulo $`X (h_1, j)`. -/
 private theorem exists_eliminate_single {d e : κ → ℕ} {M : κ → ι → K} {i₀ : κ → ι}
     (hM : ∀ h, M h (i₀ h) ≠ 0) {P : MvPolynomial (κ × ι) K} (hP : P ≠ 0)
     (hPhom : IsMultiHomogeneous e P) {h₁ : κ} {j : ι} (hj : j ≠ i₀ h₁) :
@@ -179,7 +189,7 @@ section FinsetElimination
 
 variable [Fintype κ] [DecidableEq κ] [Fintype ι]
 
-/-- Iteratively eliminating every variable in a finite set `S` of non-pivot coordinates. -/
+/-- Iteratively eliminating every variable in a finite set {lean}`S` of non-pivot coordinates. -/
 private theorem exists_eliminate_finset {d : κ → ℕ} {i₀ : κ → ι} (S : Finset (κ × ι))
     (hS : ∀ p ∈ S, p.2 ≠ i₀ p.1) :
     ∀ {e : κ → ℕ} {M : κ → ι → K} (_ : ∀ h, M h (i₀ h) ≠ 0)
@@ -228,8 +238,9 @@ private theorem twoCoord_injective {i₀ i₁ : κ → ι} (hne : ∀ h, i₀ h 
   exact Prod.ext rfl (Matrix.injective_pair_iff_ne.mpr (hne h).symm hc)
 
 omit [DecidableEq κ] in
-/-- Pulling `formIndex` back along the injective two-coordinate embedding
-`emb (h, 0) = (h, i₁ h), emb (h, 1) = (h, i₀ h)` when all outside coefficients of `M'` vanish. -/
+/-- Pulling {name}`formIndex` back along the injective two-coordinate embedding
+$`\operatorname{emb}(h, 0) = (h, i_1(h)), \operatorname{emb}(h, 1) = (h, i_0(h))` when all outside
+coefficients of {lean}`M'` vanish. -/
 private theorem formIndex_rename_twoCoord [CommSemiring R] {d : κ → ℕ} {i₀ i₁ : κ → ι}
     (hne : ∀ h, i₀ h ≠ i₁ h) {M' : κ → ι → R}
     (hzero : ∀ h i, i ≠ i₀ h → i ≠ i₁ h → M' h i = 0) (Q : MvPolynomial (κ × Fin 2) R) :
@@ -252,12 +263,12 @@ private theorem formIndex_rename_twoCoord [CommSemiring R] {d : κ → ℕ} {i�
   simpa [killCompl_rename_app] using formIndex_le_formIndex_map (killCompl hemb)
     (fun h ↦ by rw [← hform h, killCompl_rename_app]) (rename emb Q)
 
-/-- **Variable elimination to two coordinates per block.** Given a nonzero multihomogeneous
-polynomial `P` of multidegree `e` and two distinct coordinates `i₀ h ≠ i₁ h` per block with
-`M h (i₀ h) ≠ 0`, sequential minimal-exponent slicing produces a nonzero multihomogeneous polynomial
-`Q` on `κ × Fin 2` of multidegree `e' ≤ e` whose nonzero coefficients all occur in `P` and whose
-index along the affine-chart forms `![M h (i₁ h) / M h (i₀ h), 1]` is at least
-`formIndex d M P`. -/
+/-- *Variable elimination to two coordinates per block.* Given a nonzero multihomogeneous polynomial
+{lean}`P` of multidegree {lean}`e` and two distinct coordinates $`i_0 h \ne i_1 h` per block with
+$`M(h, i_0(h)) \ne 0`, sequential minimal-exponent slicing produces a nonzero multihomogeneous
+polynomial $`Q` on {lean}`κ × Fin 2` of multidegree $`e' \le e` whose nonzero coefficients all occur
+in {lean}`P` and whose index along the affine-chart forms
+{lean}`fun h => ![M h (i₁ h) / M h (i₀ h), 1]` is at least {lean}`formIndex d M P`. -/
 theorem exists_isMultiHomogeneous_formIndex_le {d e : κ → ℕ} {M : κ → ι → K} {i₀ i₁ : κ → ι}
     (hne : ∀ h, i₀ h ≠ i₁ h) (hM : ∀ h, M h (i₀ h) ≠ 0) {P : MvPolynomial (κ × ι) K}
     (hP : P ≠ 0) (hPhom : IsMultiHomogeneous e P) :

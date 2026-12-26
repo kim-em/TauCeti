@@ -11,19 +11,22 @@ public import Mathlib.LinearAlgebra.Matrix.Adjugate
 public import TauCeti.Algebra.MvPolynomial.Degrees
 public import TauCeti.RingTheory.MvPolynomial.RestrictTotalDegree
 
+set_option doc.verso true
+
 /-!
 # Polynomial tests with a degree bound
 
-A polynomial test on `G` is a scalar function given by a polynomial in the coordinates `c`.
+A polynomial test on $`G` is a scalar function given by a polynomial in the coordinates $`c`.
 For example, one can test whether a polynomial in the entries of a matrix vanishes.
-The submodule `TauCeti.polynomialsDegLEVia c d` consists of tests of total degree at most `d`.
+The submodule {forward}`TauCeti.polynomialsDegLEVia` of $`c` and $`d` consists of tests of total
+degree at most $`d`.
 The coordinates need not separate points. With finitely many coordinates, the submodule
 is finitely generated over any commutative semiring.
 
-Substitution of coordinates of degree at most `e` gives a bound of `d * e`.
+Substitution of coordinates of degree at most $`e` gives a bound of $`d \cdot e`.
 In particular, linear changes of coordinates preserve the degree bound.
-Over a commutative ring, a square matrix of size `n` with entries of degree at most `d`
-has determinant of degree at most `n * d`.
+Over a commutative ring, a square matrix of size $`n` with entries of degree at most $`d`
+has determinant of degree at most $`n \cdot d`.
 -/
 
 public section
@@ -34,13 +37,13 @@ namespace TauCeti
 
 variable {G H I J 𝕜 : Type*} [CommSemiring 𝕜]
 
-/-- The image of formal polynomials of total degree at most `d` under evaluation
-at the coordinates `c`. -/
+/-- The image of formal polynomials of total degree at most {lean}`d` under evaluation
+at the coordinates {lean}`c`. -/
 noncomputable def polynomialsDegLEVia (c : G → I → 𝕜) (d : ℕ) :
     Submodule 𝕜 (G → 𝕜) :=
   (restrictTotalDegree I 𝕜 d).map ((LinearMap.funLeft 𝕜 𝕜 c).comp (evalₗ 𝕜 I))
 
-/-- The submodule is the image of evaluation on polynomials of degree at most `d`. -/
+/-- The submodule is the image of evaluation on polynomials of degree at most {lean}`d`. -/
 theorem polynomialsDegLEVia_def (c : G → I → 𝕜) (d : ℕ) :
     polynomialsDegLEVia c d =
       (restrictTotalDegree I 𝕜 d).map ((LinearMap.funLeft 𝕜 𝕜 c).comp (evalₗ 𝕜 I)) := (rfl)
@@ -56,7 +59,7 @@ instance [Finite I] (c : G → I → 𝕜) (d : ℕ) : Module.Finite 𝕜 (polyn
 variable {c : G → I → 𝕜} {d e : ℕ} {f : G → 𝕜}
 
 /-- A function belongs to the submodule if and only if it has a polynomial representative
-of total degree at most `d`. -/
+of total degree at most {lean}`d`. -/
 theorem mem_polynomialsDegLEVia_iff : f ∈ polynomialsDegLEVia c d ↔
     ∃ p : MvPolynomial I 𝕜, p.totalDegree ≤ d ∧ ∀ g, eval (c g) p = f g := by
   simp only [polynomialsDegLEVia_def, Submodule.mem_map, mem_restrictTotalDegree,
@@ -112,7 +115,7 @@ theorem prod_mem_polynomialsDegLEVia {a : J → G → 𝕜} {b : J → ℕ} (s :
     exact mul_mem_polynomialsDegLEVia (h i (Finset.mem_insert_self ..))
       (ih fun j hj ↦ h j (Finset.mem_insert_of_mem hj))
 
-/-- The `n`-th power of a test of degree at most `d` has degree at most `n * d`. -/
+/-- The {lean}`n`-th power of a test of degree at most {lean}`d` has degree at most $`n \cdot d`. -/
 theorem pow_mem_polynomialsDegLEVia (hf : f ∈ polynomialsDegLEVia c d) (n : ℕ) :
     f ^ n ∈ polynomialsDegLEVia c (n * d) := by
   simpa using prod_mem_polynomialsDegLEVia (Finset.range n) fun _ _ ↦ hf
@@ -129,8 +132,8 @@ theorem comp_mem_polynomialsDegLEVia {b : H → J → 𝕜} (hf : f ∈ polynomi
   rw [← aeval_eq_eval, comp_aeval_apply]
   simp only [aeval_eq_eval, hv, he, Function.comp_apply]
 
-/-- If each matrix entry has a representative of degree at most `d`,
-the determinant has a representative of degree at most the matrix size times `d`. -/
+/-- If each matrix entry has a representative of degree at most {lean}`d`,
+the determinant has a representative of degree at most the matrix size times {lean}`d`. -/
 theorem det_mem_polynomialsDegLEVia {K : Type*} [CommRing K] {c : G → I → K}
     [Fintype J] [DecidableEq J] {A : G → Matrix J J K}
     (h : ∀ i j, (fun g ↦ A g i j) ∈ polynomialsDegLEVia c d) :
@@ -147,8 +150,8 @@ section Adjugate
 
 variable {ι K : Type*} [Fintype ι] [DecidableEq ι] [CommRing K]
 
-/-- Each adjugate entry of `g` is a polynomial of degree at most `Fintype.card ι` in the
-entries of `g`. -/
+/-- Each adjugate entry of $`g` is a polynomial of degree at most {lean}`Fintype.card ι` in the
+entries of $`g`. -/
 theorem adjugate_apply_mem_polynomialsDegLEVia
     (M : G → Matrix ι ι K) (i j : ι) :
     (fun g ↦ (M g).adjugate i j) ∈
@@ -163,8 +166,8 @@ theorem adjugate_apply_mem_polynomialsDegLEVia
   · simp only [Matrix.updateRow_apply, ha]
     exact coord_mem_polynomialsDegLEVia (c := (fun g ↦ Function.uncurry (M g))) (a, b)
 
-/-- The entries of `M A adjugate(M)` have degree at most the matrix size plus one
-in the entries of `M`, even when `M` is singular. -/
+/-- The entries of $`M A \operatorname{adj}(M)` have degree at most the matrix size plus one
+in the entries of {lean}`M`, even when {lean}`M` is singular. -/
 theorem mul_mul_adjugate_apply_mem_polynomialsDegLEVia
     (M : G → Matrix ι ι K) (A : Matrix ι ι K) (i j : ι) :
     (fun g ↦ (M g * A * (M g).adjugate) i j) ∈

@@ -10,42 +10,49 @@ public import Mathlib.RingTheory.MvPolynomial.Homogeneous
 public import Mathlib.SetTheory.Cardinal.Basic
 import TauCeti.Data.Finsupp.Weight
 import TauCeti.RingTheory.LocalRing.Module
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Values of homogeneous polynomials and spans of monomial values
 
-Over an integral domain `R`, a homogeneous polynomial of degree `n ≤ #R` vanishing at every point
-is zero (`MvPolynomial.IsHomogeneous.eq_zero_of_forall_eval_eq_zero_of_le_card`). The bound is
-sharp: `X ^ 2 * Y + X * Y ^ 2` vanishes on `𝔽₂ ^ 2`. Consequently, if `g` is homogeneous of
-degree `e` with `g ≠ 0` and `n + e ≤ #R`, a homogeneous polynomial of degree `n`
-vanishing at every point where `g` does not vanish is zero: apply it to the product.
+Over an integral domain $`R`, a homogeneous polynomial of degree $`n \le \#R` vanishing at every
+point is zero ({name}`MvPolynomial.IsHomogeneous.eq_zero_of_forall_eval_eq_zero_of_le_card`). The
+bound is sharp: $`X^2 \cdot Y + X \cdot Y^2` vanishes on $`\mathbb{F}_2^2`. Consequently, if $`g` is
+homogeneous of degree $`e` with $`g \ne 0` and $`n + e \le \#R`, a homogeneous polynomial of degree
+$`n` vanishing at every point where $`g` does not vanish is zero: apply it to the product.
 
-Dually, the vectors `(y ^ γ)_γ` of values of the monomials `γ` of degree `n`, at the points `y`
-where `g` is a unit, span the space of all families indexed by these monomials. Over a local ring
-`W` whose residue field has at least `n + e` elements this holds by reduction to the residue field
-(Nakayama), and it is preserved by any ring homomorphism `W →+* O`.
+Dually, the vectors $`(y^{\gamma})_{\gamma}` of values of the monomials $`\gamma` of degree $`n`, at
+the points $`y` where $`g` is a unit, span the space of all families indexed by these monomials.
+Over a local ring $`W` whose residue field has at least $`n + e` elements this holds by reduction to
+the residue field (Nakayama), and it is preserved by any ring homomorphism from $`W` to $`O`.
 
 ## Main results
 
-* `MvPolynomial.IsHomogeneous.eq_zero_of_forall_eval_eq_zero_of_eval_ne_zero`: a homogeneous
-  polynomial of degree `n` vanishing wherever a nonzero homogeneous `g` of degree `e` does not
-  vanish is zero, if `n + e ≤ #R`.
-* `MvPolynomial.IsHomogeneous.span_range_prod_pow_eq_top`: over a local ring `W` whose residue
-  field has at least `n + e` elements and for a ring homomorphism `ι : W →+* O`, the vectors
-  `(ι (y ^ γ))_γ`, `γ` of degree `n`, at the points `y` where `g` is a unit, span `O ^ Mon_n`.
+* {forward}`MvPolynomial.IsHomogeneous.eq_zero_of_forall_eval_eq_zero_of_eval_ne_zero`: a
+  homogeneous polynomial of degree $`n` vanishing wherever a nonzero homogeneous $`g` of degree $`e`
+  does not vanish is zero, if $`n + e \le \#R`.
+* {forward}`MvPolynomial.IsHomogeneous.span_range_prod_pow_eq_top`: over a local ring $`W` whose
+  residue field has at least $`n + e` elements and for a ring homomorphism $`\iota` from $`W` to
+  $`O`, the vectors $`(\iota (y^{\gamma}))_{\gamma}`, $`\gamma` of degree $`n`, at the points $`y`
+  where $`g` is a unit, span $`O^{\operatorname{Mon}_n}`.
 
 Spanning statements of this kind are how the points of a
 general linear group over a field span its Schur algebra in degrees below the size of the field.
 
 ## References
 
-* J. A. Green, *Polynomial Representations of GLₙ*, Lecture Notes in Mathematics 830 (1980).
-* D. Benson and S. Doty, *Schur–Weyl duality over finite fields*, Arch. Math. 93 (2009).
-* For `MvPolynomial.IsHomogeneous.span_range_prod_pow_eq_top`, see
-  `New.Average.eq_top_of_eval_monomial` in the folder `grh` of
-  https://github.com/lsernau/grh-lean at commit 72fead102f663d5c7a407964a13dc0cf9d977207.
-  Here the residue field need only have at least `n + e` elements (a cardinal bound) and `O` is
+* J. A. Green, _Polynomial Representations of GLₙ_, Lecture Notes in Mathematics 830 (1980).
+* D. Benson and S. Doty, _Schur–Weyl duality over finite fields_, Arch. Math. 93 (2009).
+* For {forward}`MvPolynomial.IsHomogeneous.span_range_prod_pow_eq_top`, see
+  [New.Average.eq\_top\_of\_eval\_monomial][InvariantAverage-301] in the folder grh of
+  [grh-lean](https://github.com/lsernau/grh-lean) at commit
+  72fead102f663d5c7a407964a13dc0cf9d977207.
+  Here the residue field need only have at least $`n + e` elements (a cardinal bound) and $`O` is
   any semiring.
+
+[InvariantAverage-301]: https://github.com/lsernau/grh-lean/blob/72fead102f663d5c7a407964a13dc0cf9d977207/grh/src/New/UpperBound/ElementaryDivisors/InvariantAverage.lean#L301
 -/
 
 public section
@@ -56,10 +63,11 @@ namespace MvPolynomial.IsHomogeneous
 
 variable {σ R : Type*} [CommRing R] [IsDomain R]
 
-/-- **A homogeneous polynomial vanishing off the zero set of another is zero.** Over an integral
-domain `R`, let `g ≠ 0` be homogeneous of degree `e`, and `h` homogeneous of degree `n` with
-`n + e ≤ #R`. If `h` vanishes at every point where `g` does not vanish, then `h = 0`. This is
-`IsHomogeneous.eq_zero_of_forall_eval_eq_zero_of_le_card` applied to `h * g`. -/
+/-- *A homogeneous polynomial vanishing off the zero set of another is zero.* Over an integral
+domain {lean}`R`, let $`g \ne 0` be homogeneous of degree {lean}`e`, and {lean}`h` homogeneous of
+degree {lean}`n` with $`n + e \le \#R`. If {lean}`h` vanishes at every point where {lean}`g` does
+not vanish, then $`h = 0`. This is {name}`IsHomogeneous.eq_zero_of_forall_eval_eq_zero_of_le_card`
+applied to $`h \cdot g`. -/
 theorem eq_zero_of_forall_eval_eq_zero_of_eval_ne_zero {h g : MvPolynomial σ R} {n e : ℕ}
     (hh : h.IsHomogeneous n) (hg : g.IsHomogeneous e)
     (hcard : ((n + e : ℕ) : Cardinal) ≤ Cardinal.mk R) (hg0 : g ≠ 0)
@@ -72,9 +80,9 @@ theorem eq_zero_of_forall_eval_eq_zero_of_eval_ne_zero {h g : MvPolynomial σ R}
 
 variable [Fintype σ]
 
-/-- The field case: the vectors of monomial values at the points where `g` does not vanish span.
-A linear form killing them is the polynomial `∑ γ, c γ • X ^ γ`, which vanishes wherever `g` does
-not. -/
+/-- The field case: the vectors of monomial values at the points where {lean}`g` does not vanish
+span. A linear form killing them is the polynomial $`\sum_{\gamma} c(\gamma) \cdot X^{\gamma}`,
+which vanishes wherever {lean}`g` does not. -/
 private theorem span_range_prod_pow_eq_top_of_field {K : Type*} [Field K] {n e : ℕ}
     {g : MvPolynomial σ K} (hg : g.IsHomogeneous e)
     (hcard : ((n + e : ℕ) : Cardinal) ≤ Cardinal.mk K) (hg0 : g ≠ 0) :
@@ -101,7 +109,7 @@ private theorem span_range_prod_pow_eq_top_of_field {K : Type*} [Field K] {n e :
       congrArg (fun q : MvPolynomial σ K ↦ q.coeff γ.val) h0
   exact hφ (LinearMap.ext fun x ↦ by simp [LinearMap.pi_apply_eq_sum_univ φ x, hc])
 
-/-- The local case over `W` itself, by reduction to the residue field. -/
+/-- The local case over {lean}`W` itself, by reduction to the residue field. -/
 private theorem span_range_prod_pow_eq_top_of_isLocalRing {W : Type*} [CommRing W]
     [IsLocalRing W] {n e : ℕ} {g : MvPolynomial σ W} (hg : g.IsHomogeneous e)
     (hcard : ((n + e : ℕ) : Cardinal) ≤ Cardinal.mk (ResidueField W))
@@ -123,13 +131,14 @@ private theorem span_range_prod_pow_eq_top_of_isLocalRing {W : Type*} [CommRing 
   ext γ
   simp
 
-/-- **Monomial values at the points where a homogeneous polynomial is a unit span.** Let `W` be a
-local ring whose residue field has at least `n + e` elements, `ι : W →+* O` a ring homomorphism to
-any semiring, and `g` a homogeneous polynomial of degree `e` over `W` in finitely many variables
-with a unit value at some point. Then the vectors `(ι (y ^ γ))_γ`, `γ` running over the exponents
-of degree `n`, at the points `y` where `g y` is a unit, span `O ^ {γ // γ.degree = n}` as a left
-`O`-module.
-For a finite residue field the bound reads `n + e ≤ Nat.card (ResidueField W)` (`Nat.cast_card`). -/
+/-- *Monomial values at the points where a homogeneous polynomial is a unit span.* Let {lean}`W` be
+a local ring whose residue field has at least $`n + e` elements, {lean}`ι : W →+* O` a ring
+homomorphism to any semiring, and {lean}`g` a homogeneous polynomial of degree {lean}`e` over
+{lean}`W` in finitely many variables with a unit value at some point. Then the vectors
+$`(\iota (y^{\gamma}))_{\gamma}`, $`\gamma` running over the exponents of degree {lean}`n`, at the
+points $`y` where $`g(y)` is a unit, span {lean}`{γ : σ →₀ ℕ // γ.degree = n} → O` as a left
+{lean}`O`-module. For a finite residue field the bound reads
+{lean}`n + e ≤ Nat.card (ResidueField W)` ({name}`Nat.cast_card`). -/
 theorem span_range_prod_pow_eq_top {W O : Type*} [CommRing W] [IsLocalRing W] [Semiring O]
     {n e : ℕ} {g : MvPolynomial σ W} (hg : g.IsHomogeneous e) (ι : W →+* O)
     (hcard : ((n + e : ℕ) : Cardinal) ≤ Cardinal.mk (ResidueField W))

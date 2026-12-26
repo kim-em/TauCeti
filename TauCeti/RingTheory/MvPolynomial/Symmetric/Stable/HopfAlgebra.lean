@@ -10,44 +10,47 @@ public import Mathlib.RingTheory.HopfAlgebra.Primitive
 public import TauCeti.RingTheory.MvPolynomial.Symmetric.Stable.Omega
 import TauCeti.Algebra.HopfAlgebra.Antipode
 import TauCeti.RingTheory.MvPolynomial.Symmetric.Complete.Elementary
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # The Hopf algebra of symmetric functions
 
 The alphabet-splitting bialgebra of symmetric functions is a Hopf algebra over every
-commutative ring. Its antipode sends the elementary symmetric function `e_n` to
-`(-1)^n h_n`, the complete homogeneous function `h_n` to `(-1)^n e_n`, and the
-positive power sum `p_n` to `-p_n`.
+commutative ring. Its antipode sends the elementary symmetric function $`e_n` to
+$`(-1)^n h_n`, the complete homogeneous function $`h_n` to $`(-1)^n e_n`, and the
+positive power sum $`p_n` to $`-p_n`.
 
 The antipode is constructed on the free elementary generators. The identity
-`H(t) E(-t) = 1` supplies the antipode laws, without division or a restriction on
+$`H(t) E(-t) = 1` supplies the antipode laws, without division or a restriction on
 characteristic. The involutivity theorem for commutative Hopf algebras then gives
 its values on the complete homogeneous functions.
 
-On a symmetric function `f` of degree `n` the antipode is `S f = (-1)^n ω f`
-(`TauCeti.SymmetricFunction.antipode_of`): both `ω ∘ S` and the substitution `xᵢ ↦ -xᵢ` in every
-finite alphabet are algebra homomorphisms sending `e_n` to `(-1)^n e_n`, and the substitution
-multiplies a form of degree `n` by `(-1)^n`.
+On a symmetric function $`f` of degree $`n` the antipode is $`S f = (-1)^n \omega f`
+({forward}`TauCeti.SymmetricFunction.antipode_of`): both $`\omega \circ S` and the substitution
+$`x_i \mapsto -x_i` in every finite alphabet are algebra homomorphisms sending $`e_n` to
+$`(-1)^n e_n`, and the substitution multiplies a form of degree $`n` by $`(-1)^n`.
 
 ## Main results
 
-* `TauCeti.SymmetricFunction.instHopfAlgebra`: the Hopf algebra structure on `Λ_R`.
-* `TauCeti.SymmetricFunction.antipode_of_stableEsymm`,
-  `TauCeti.SymmetricFunction.antipode_of_stableHsymm`: `S(e_n) = (-1)^n h_n` and
-  `S(h_n) = (-1)^n e_n`.
-* `TauCeti.SymmetricFunction.isPrimitiveElem_of_stablePsum`,
-  `TauCeti.SymmetricFunction.antipode_of_stablePsum`: the positive power sums are primitive, so
-  `S(p_n) = -p_n`.
-* `TauCeti.SymmetricFunction.antipode_of`: `S f = (-1)^n ω f` in degree `n`.
+* {forward}`TauCeti.SymmetricFunction.instHopfAlgebra`: the Hopf algebra structure on $`\Lambda_R`.
+* {forward}`TauCeti.SymmetricFunction.antipode_of_stableEsymm`,
+  {forward}`TauCeti.SymmetricFunction.antipode_of_stableHsymm`: $`S(e_n) = (-1)^n h_n` and
+  $`S(h_n) = (-1)^n e_n`.
+* {forward}`TauCeti.SymmetricFunction.isPrimitiveElem_of_stablePsum`,
+  {forward}`TauCeti.SymmetricFunction.antipode_of_stablePsum`: the positive power sums are
+  primitive, so $`S(p_n) = -p_n`.
+* {forward}`TauCeti.SymmetricFunction.antipode_of`: $`S f = (-1)^n \omega f` in degree $`n`.
 
 ## References
 
-* [I. G. Macdonald, *Symmetric Functions and Hall Polynomials*][macdonald1995],
+* {cite "macdonald1995"}[I. G. Macdonald, _Symmetric Functions and Hall Polynomials_],
   Chapter I, Section 5, Example 25.
-* D. Grinberg, V. Reiner, *Hopf algebras in combinatorics*, Section 2.4: the antipode and the
-  involution `ω`.
-* The construction uses Mathlib's `HopfAlgebra.ofAlgHom` and the existing
-  `TauCeti.SymmetricFunction.instBialgebra`.
+* D. Grinberg, V. Reiner, _Hopf algebras in combinatorics_, Section 2.4: the antipode and the
+  involution $`\omega`.
+* The construction uses Mathlib's {name}`HopfAlgebra.ofAlgHom` and the existing
+  {name}`TauCeti.SymmetricFunction.instBialgebra`.
 -/
 
 public section
@@ -107,7 +110,7 @@ private theorem right_antipode_law
     congr($(mul_comm (WithConv.toConv (.id R _)) (WithConv.toConv S)) x)
 
 /-- The alphabet-splitting bialgebra of symmetric functions is a Hopf algebra, with
-antipode `S(e_n) = (-1)^n h_n`. -/
+antipode $`S(e_n) = (-1)^n h_n`. -/
 noncomputable instance instHopfAlgebra : _root_.HopfAlgebra R (SymmetricFunction R) :=
   .ofAlgHom
     ((aeval fun r => (-1 : SymmetricFunction R) ^ (r + 1) *
@@ -116,14 +119,14 @@ noncomputable instance instHopfAlgebra : _root_.HopfAlgebra R (SymmetricFunction
     (by exact left_antipode_law R _ (antipode_aux_of_stableEsymm R))
     (by exact right_antipode_law R _ (antipode_aux_of_stableEsymm R))
 
-/-- The antipode sends `e_n` to `(-1)^n h_n`, including the unit in degree zero. -/
+/-- The antipode sends $`e_n` to $`(-1)^n h_n`, including the unit in degree zero. -/
 @[simp]
 theorem antipode_of_stableEsymm (n : ℕ) :
     HopfAlgebraStruct.antipode R (DirectSum.of _ n (stableEsymm R n)) =
       (-1 : SymmetricFunction R) ^ n * DirectSum.of _ n (stableHsymm R n) := by
   exact antipode_aux_of_stableEsymm R n
 
-/-- The antipode sends `h_n` to `(-1)^n e_n`, including the unit in degree zero. -/
+/-- The antipode sends $`h_n` to $`(-1)^n e_n`, including the unit in degree zero. -/
 @[simp]
 theorem antipode_of_stableHsymm (n : ℕ) :
     HopfAlgebraStruct.antipode R (DirectSum.of _ n (stableHsymm R n)) =
@@ -141,7 +144,8 @@ theorem antipode_of_stableHsymm (n : ℕ) :
       simp [← mul_assoc, ← mul_pow]
     _ = _ := by rw [h]
 
-/-- **The positive power sums are primitive**: `ε(p_n) = 0` and `Δ(p_n) = 1 ⊗ p_n + p_n ⊗ 1`. -/
+/-- *The positive power sums are primitive*: $`\varepsilon(p_n) = 0` and
+$`\Delta(p_n) = 1 \otimes p_n + p_n \otimes 1`. -/
 theorem isPrimitiveElem_of_stablePsum {n : ℕ} (hn : n ≠ 0) :
     Bialgebra.IsPrimitiveElem R (DirectSum.of _ n (stablePsum R hn) : SymmetricFunction R) where
   counit_eq_zero := counit_of_ne_zero R hn _
@@ -154,9 +158,10 @@ theorem antipode_of_stablePsum {n : ℕ} (hn : n ≠ 0) :
       -(DirectSum.of _ n (stablePsum R hn) : SymmetricFunction R) :=
   (isPrimitiveElem_of_stablePsum R hn).antipode_eq_neg
 
-/-- **The antipode is `ω` up to the sign of the degree**: `S f = (-1)^n ω f` for a symmetric
-function `f` of degree `n`. Both `ω ∘ S` and the substitution `xᵢ ↦ -xᵢ` in every finite alphabet
-send `e_n` to `(-1)^n e_n`, and the substitution multiplies a form of degree `n` by `(-1)^n`. -/
+/-- *The antipode is $`\omega` up to the sign of the degree*: $`S f = (-1)^n \omega f` for a
+symmetric function {lean}`f` of degree {lean}`n`. Both $`\omega \circ S` and the substitution
+$`x_i \mapsto -x_i` in every finite alphabet send $`e_n` to $`(-1)^n e_n`, and the substitution
+multiplies a form of degree {lean}`n` by $`(-1)^n`. -/
 theorem antipode_of {n : ℕ} (f : stableSymmetricSubmodule R n) :
     HopfAlgebraStruct.antipode R (DirectSum.of _ n f) =
       (-1 : R) ^ n • omega R (DirectSum.of _ n f) := by

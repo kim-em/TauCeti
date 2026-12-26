@@ -6,48 +6,53 @@ Authors: The Tau Ceti contributors
 module
 
 public import TauCeti.RingTheory.MvPolynomial.Symmetric.Schur.Skew
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Skew Schur polynomials and the cells of a skew shape
 
-The skew Schur polynomial `s_{λ/μ}` of `TauCeti.skewSchurPoly` is the weight generating function
-of the semistandard tableaux of shape `λ / μ`, the fillings of the cells of `λ` outside `μ` that
-weakly increase along each row and strictly increase down each column. These conditions compare
-two cells only when they lie in a common row or a common column, and only through the order of
-their coordinates. So `s_{λ/μ}` is determined by the cell set `λ \ μ` as a set of points of the
-plane, up to a translation, and it factors when that set is made of two pieces with no row and no
-column in common.
+The skew Schur polynomial $`s_{\lambda/\mu}` of {name}`TauCeti.skewSchurPoly` is the weight
+generating function of the semistandard tableaux of shape $`\lambda / \mu`, the fillings of the
+cells of $`\lambda` outside $`\mu` that weakly increase along each row and strictly increase down
+each column. These conditions compare two cells only when they lie in a common row or a common
+column, and only through the order of their coordinates. So $`s_{\lambda/\mu}` is determined by the
+cell set $`\lambda \setminus \mu` as a set of points of the plane, up to a translation, and it
+factors when that set is made of two pieces with no row and no column in common.
 
-To compare the cells of different diagrams, the cells `(i, j)` are placed at the integer points
-`(i, j)` of `ℤ × ℤ`, where translations and half turns act. For skew shapes `μ ≤ λ`, `μ' ≤ λ'`,
-`μ₁ ≤ λ₁` and `μ₂ ≤ λ₂` and polynomials in the alphabet `Fin N`:
+To compare the cells of different diagrams, the cells $`(i, j)` are placed at the integer points
+$`(i, j)` of $`\mathbb{Z} \times \mathbb{Z}`, where translations and half turns act. For skew shapes
+$`\mu \le \lambda`, $`\mu' \le \lambda'`, $`\mu_1 \le \lambda_1` and $`\mu_2 \le \lambda_2` and
+polynomials in the alphabet {forward_lean}`Fin N`:
 
-* if `λ' \ μ'` is the translate of `λ \ μ` by a vector of `ℤ × ℤ`, then
-  `s_{λ'/μ'} = s_{λ/μ}`;
-* if `λ \ μ` is the union of a translate of `λ₁ \ μ₁` and a translate of `λ₂ \ μ₂`, no cell of
-  the first sharing a row or a column with a cell of the second, then
-  `s_{λ/μ} = s_{λ₁/μ₁} · s_{λ₂/μ₂}`;
-* if `λ' \ μ'` is the image of `λ \ μ` under a half turn `c ↦ v - c` of the plane, then
-  `s_{λ'/μ'}` is obtained from `s_{λ/μ}` by the reversal `x_k ↦ x_{N-1-k}` of the variables. A
-  half turn reverses the order of both coordinates, and reversing the alphabet as well makes a
-  rotated semistandard filling semistandard again.
+* if $`\lambda' \setminus \mu'` is the translate of $`\lambda \setminus \mu` by a vector of
+  $`\mathbb{Z} \times \mathbb{Z}`, then $`s_{\lambda'/\mu'} = s_{\lambda/\mu}`;
+* if $`\lambda \setminus \mu` is the union of a translate of $`\lambda_1 \setminus \mu_1` and a
+  translate of $`\lambda_2 \setminus \mu_2`, no cell of the first sharing a row or a column with a
+  cell of the second, then $`s_{\lambda/\mu} = s_{\lambda_1/\mu_1} \cdot s_{\lambda_2/\mu_2}`;
+* if $`\lambda' \setminus \mu'` is the image of $`\lambda \setminus \mu` under a half turn
+  $`c \mapsto v - c` of the plane, then $`s_{\lambda'/\mu'}` is obtained from $`s_{\lambda/\mu}` by
+  the reversal $`x_k \mapsto x_{N-1-k}` of the variables. A half turn reverses the order of both
+  coordinates, and reversing the alphabet as well makes a rotated semistandard filling semistandard
+  again.
 
-The containments `μ ≤ λ` are needed: without one, there is no tableau, while the cell set
-`λ \ μ` may be the same as that of a genuine skew shape.
+The containments $`\mu \le \lambda` are needed: without one, there is no tableau, while the cell set
+$`\lambda \setminus \mu` may be the same as that of a genuine skew shape.
 
 ## Main results
 
-* `TauCeti.skewSchurPoly_eq_mul_of_image_add`: the skew Schur polynomial of a union of
+* {forward}`TauCeti.skewSchurPoly_eq_mul_of_image_add`: the skew Schur polynomial of a union of
   translates with no common row or column is the product.
-* `TauCeti.skewSchurPoly_eq_of_image_add`: skew Schur polynomials are invariant under
+* {forward}`TauCeti.skewSchurPoly_eq_of_image_add`: skew Schur polynomials are invariant under
   translation of the cell set.
-* `TauCeti.skewSchurPoly_eq_rename_rev_of_image_sub`: a half turn of the cell set reverses the
-  alphabet.
+* {forward}`TauCeti.skewSchurPoly_eq_rename_rev_of_image_sub`: a half turn of the cell set reverses
+  the alphabet.
 
 ## References
 
-* I. G. Macdonald, *Symmetric Functions and Hall Polynomials*, second edition, Chapter I, §5.
-* R. P. Stanley, *Enumerative Combinatorics, Vol. 2*, §7.10.
+* I. G. Macdonald, _Symmetric Functions and Hall Polynomials_, second edition, Chapter I, §5.
+* R. P. Stanley, _Enumerative Combinatorics, Vol. 2_, §7.10.
 -/
 
 public section
@@ -84,9 +89,10 @@ private theorem fillingPoly_eq_rename {C : Finset (ι × κ)} {C' : Finset (ι' 
   congr 1
   exact (e.symm.prod_comp fun c => X (g (f c))).symm
 
-/-- Moving the cells by a map `(i, j) ↦ (φ i, ψ j)` with injective coordinates renames the
-variables of the generating function of the semistandard fillings by a bijection `g` of the
-letters, provided `g` matches the semistandardness conditions read through the move. -/
+/-- Moving the cells by a map $`(i, j) \mapsto (\varphi i, \psi j)` with injective coordinates
+renames the variables of the generating function of the semistandard fillings by a bijection
+{lean}`g` of the letters, provided {lean}`g` matches the semistandardness conditions read through
+the move. -/
 private theorem fillingPoly_image_eq_rename (C : Finset (ι × κ)) {φ : ι → ι'} {ψ : κ → κ'}
     (hφ : Function.Injective φ) (hψ : Function.Injective ψ) (g : Fin N ≃ Fin N)
     (h : ∀ f : C → Fin N,
@@ -191,10 +197,11 @@ end Tableau
 
 variable {N : ℕ} {R : Type*} [CommSemiring R]
 
-/-- If the cells of the skew shape `outer / inner`, placed in `ℤ × ℤ`, are the union of the cells
-of `outer₁ / inner₁` translated by `v₁` and those of `outer₂ / inner₂` translated by `v₂`, and no
-cell of the first translate lies in the same row or column as a cell of the second, then the skew
-Schur polynomial of `outer / inner` is the product of the other two. -/
+/-- If the cells of the skew shape {lean}`outer` / {lean}`inner`, placed in
+$`\mathbb{Z} \times \mathbb{Z}`, are the union of the cells of {lean}`outer₁` / {lean}`inner₁`
+translated by {lean}`v₁` and those of {lean}`outer₂` / {lean}`inner₂` translated by {lean}`v₂`, and
+no cell of the first translate lies in the same row or column as a cell of the second, then the skew
+Schur polynomial of {lean}`outer` / {lean}`inner` is the product of the other two. -/
 theorem skewSchurPoly_eq_mul_of_image_add {inner outer inner₁ outer₁ inner₂ outer₂ : YoungDiagram}
     (hle : inner ≤ outer) (hle₁ : inner₁ ≤ outer₁) (hle₂ : inner₂ ≤ outer₂) (v₁ v₂ : ℤ × ℤ)
     (h : (outer.cells \ inner.cells).image (fun c => ((c.1 : ℤ), (c.2 : ℤ))) =
@@ -220,8 +227,8 @@ theorem skewSchurPoly_eq_mul_of_image_add {inner outer inner₁ outer₁ inner�
   exacts [hrow c₁ hc₁ c₂ hc₂, hcol c₁ hc₁ c₂ hc₂]
 
 /-- Skew Schur polynomials are invariant under translation of the cell set: if the cells of
-`outer' / inner'`, placed in `ℤ × ℤ`, are those of `outer / inner` translated by `v`, the two skew
-Schur polynomials are equal. -/
+{lean}`outer'` / {lean}`inner'`, placed in $`\mathbb{Z} \times \mathbb{Z}`, are those of
+{lean}`outer` / {lean}`inner` translated by {lean}`v`, the two skew Schur polynomials are equal. -/
 theorem skewSchurPoly_eq_of_image_add {inner outer inner' outer' : YoungDiagram}
     (hle : inner ≤ outer) (hle' : inner' ≤ outer') (v : ℤ × ℤ)
     (h : (outer'.cells \ inner'.cells).image (fun c => ((c.1 : ℤ), (c.2 : ℤ))) =
@@ -230,10 +237,11 @@ theorem skewSchurPoly_eq_of_image_add {inner outer inner' outer' : YoungDiagram}
   simpa [skewSchurPoly_self] using skewSchurPoly_eq_mul_of_image_add (R := R) (N := N) hle' hle
     (le_refl ⊥) v 0 (by simpa using h) (by simp) (by simp)
 
-/-- A half turn of the cell set reverses the alphabet: if the cells of `outer' / inner'`, placed
-in `ℤ × ℤ`, are the images of those of `outer / inner` under the half turn `c ↦ v - c`, then the
-skew Schur polynomial of `outer' / inner'` is that of `outer / inner` with the variable `x_k`
-replaced by `x_{N-1-k}`. -/
+/-- A half turn of the cell set reverses the alphabet: if the cells of {lean}`outer'` /
+{lean}`inner'`, placed in $`\mathbb{Z} \times \mathbb{Z}`, are the images of those of {lean}`outer`
+/ {lean}`inner` under the half turn $`c \mapsto v - c`, then the skew Schur polynomial of
+{lean}`outer'` / {lean}`inner'` is that of {lean}`outer` / {lean}`inner` with the variable $`x_k`
+replaced by $`x_{N-1-k}`. -/
 theorem skewSchurPoly_eq_rename_rev_of_image_sub {inner outer inner' outer' : YoungDiagram}
     (hle : inner ≤ outer) (hle' : inner' ≤ outer') (v : ℤ × ℤ)
     (h : (outer'.cells \ inner'.cells).image (fun c => ((c.1 : ℤ), (c.2 : ℤ))) =

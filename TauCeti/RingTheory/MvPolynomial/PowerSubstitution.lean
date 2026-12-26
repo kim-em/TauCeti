@@ -21,81 +21,92 @@ import Mathlib.Data.ZMod.Basic
 import TauCeti.Algebra.Polynomial.Expand
 import TauCeti.Algebra.Polynomial.HasseDeriv
 import TauCeti.Data.Finsupp.Weight
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
-# The power substitution `F ↦ F(X, X ^ B)` and jets on the Frobenius graph
+# The power substitution $`F \mapsto F(X, X^B)` and jets on the Frobenius graph
 
-For `B : ℕ`, the *power substitution* `MvPolynomial.powerSubstitution B` sends a bivariate
-polynomial `F(Z, W)` (variable `0` is `Z`, variable `1` is `W`) to the univariate polynomial
-`F(X, X ^ B)`. It is the Kronecker substitution of `TauCeti.RingTheory.MvPolynomial.Kronecker`
-for the weight `![1, B]`, which sends the exponent `μ` to `μ 0 + B * μ 1`. On exponents with
-`μ 0 < B` this map is injective (uniqueness of quotient and remainder on division by `B`), so the
-substitution is injective on polynomials of `Z`-degree below `B`.
+For $`B : \mathbb{N}`, the _power substitution_ {forward}`MvPolynomial.powerSubstitution` $`B` sends
+a bivariate polynomial $`F(Z, W)` (variable $`0` is $`Z`, variable $`1` is $`W`) to the univariate
+polynomial $`F(X, X^B)`. It is the Kronecker substitution of
+{module}`TauCeti.RingTheory.MvPolynomial.Kronecker` for the weight {forward_lean}`![1, B]`, which
+sends the exponent $`\mu` to $`\mu(0) + B \cdot \mu(1)`. On exponents with $`\mu 0 < B` this map is
+injective (uniqueness of quotient and remainder on division by $`B`), so the substitution is
+injective on polynomials of $`Z`-degree below $`B`.
 
-When `B = p ^ e` is a power of the characteristic `p`, differentiating `F(X, X ^ (p ^ e))`
-suppresses variation in `W`:
-* For `0 < e`, `(p ^ e : R) = 0` annihilates `D(X ^ (p ^ e))`, so ordinary differentiation commutes
-  with `powerSubstitution (p ^ e)` at *every* order `k`
-  (`MvPolynomial.iterate_derivative_powerSubstitution`). At `e = 0` (`p ^ 0 = 1`) the substitution
-  is `W ↦ X` and this fails.
-* In exponential characteristic `p`, for *every* `e : ℕ` and every order `k < p ^ e`, Hasse
-  differentiation commutes with `powerSubstitution (p ^ e)`:
-  `D^[k] (F(X, X ^ (p ^ e))) = (∂_Z^[k] F)(X, X ^ (p ^ e))`
-  (`MvPolynomial.hasseDeriv_powerSubstitution`), proved monomial-by-monomial from
-  `Polynomial.hasseDeriv_expand_mul`. Unlike the ordinary derivative, this controls orders in the
-  range `p ≤ k < p ^ e` where `k !` vanishes in `R`; at `k = p ^ e` it fails on `F = W`.
+When $`B = p^e` is a power of the characteristic $`p`, differentiating $`F(X, X^{p^e})`
+suppresses variation in $`W`:
+* For $`0 < e`, $`(p^e : R) = 0` annihilates $`D(X^{p^e})`, so ordinary differentiation commutes
+  with {forward}`MvPolynomial.powerSubstitution` at $`p^e` at _every_ order $`k`
+  ({forward}`MvPolynomial.iterate_derivative_powerSubstitution`). At $`e = 0` ($`p^0 = 1`) the
+  substitution is $`W \mapsto X` and this fails.
+* In exponential characteristic $`p`, for _every_ $`e : \mathbb{N}` and every order $`k < p^e`,
+  Hasse differentiation commutes with {forward}`MvPolynomial.powerSubstitution` at $`p^e`:
+  $`D^{[k]}(F(X, X^{p^e})) = (\partial_Z^{[k]} F)(X, X^{p^e})`
+  ({forward}`MvPolynomial.hasseDeriv_powerSubstitution`), proved monomial-by-monomial from
+  {name}`Polynomial.hasseDeriv_expand_mul`. Unlike the ordinary derivative, this controls orders in
+  the range $`p \le k < p^e` where $`k!` vanishes in $`R`; at $`k = p^e` it fails on $`F = W`.
 
-Combining injectivity below `Z`-degree `p ^ e`, the Hasse derivative identity for `k ≤ m < p ^ e`,
+Combining injectivity below $`Z`-degree $`p^e`, the Hasse derivative identity for $`k \le m < p^e`,
 and the univariate root-multiplicity bound
-`Polynomial.exists_eval_hasseDeriv_ne_zero_of_natDegree_lt` yields the Frobenius-graph nonvanishing
-test (`MvPolynomial.exists_nonzero_hasse_jet_on_frobenius_graph`) and, when `0 < e` and `m < p` so
-that `k !` is a unit, its ordinary-derivative counterpart
-(`MvPolynomial.exists_nonzero_ordinary_jet_on_frobenius_graph`).
+{name}`Polynomial.exists_eval_hasseDeriv_ne_zero_of_natDegree_lt` yields the Frobenius-graph
+nonvanishing test ({forward}`MvPolynomial.exists_nonzero_hasse_jet_on_frobenius_graph`) and, when
+$`0 < e` and $`m < p` so that $`k!` is a unit, its ordinary-derivative counterpart
+({forward}`MvPolynomial.exists_nonzero_ordinary_jet_on_frobenius_graph`).
 
 ## Main results
 
-* `MvPolynomial.coeff_powerSubstitution`: for `F` of `Z`-degree below `B` and `μ 0 < B`, the
-  coefficient of `X ^ (μ 0 + B * μ 1)` in `F(X, X ^ B)` is the coefficient of `Z ^ μ 0 W ^ μ 1`.
-* `MvPolynomial.powerSubstitution_injOn`, `MvPolynomial.powerSubstitution_eq_zero_iff`: the
-  substitution is injective (hence has trivial kernel) on polynomials of `Z`-degree below `B`, for
-  every `B` (at `B = 0` this set is empty).
-* `MvPolynomial.support_powerSubstitution_subset`,
-  `MvPolynomial.natDegree_powerSubstitution_le`: the exponents of `F(X, X ^ B)` are among the
-  weights `μ 0 + B * μ 1` of the exponents of `F`, so its degree is at most
-  `degreeOf 0 F + B * degreeOf 1 F`.
-* `MvPolynomial.powerSubstitution_mem_degreeLT`,
-  `MvPolynomial.map_restrictSupport_powerSubstitution`,
-  `MvPolynomial.powerSubstitutionEquivDegreeLT`: for `0 < B`, the substitution is a linear
+* {forward}`MvPolynomial.coeff_powerSubstitution`: for $`F` of $`Z`-degree below $`B` and
+  $`\mu 0 < B`, the coefficient of $`X^{\mu(0) + B \cdot \mu(1)}` in $`F(X, X^B)` is the coefficient
+  of $`Z^{\mu} 0 W^{\mu} 1`.
+* {forward}`MvPolynomial.powerSubstitution_injOn`,
+  {forward}`MvPolynomial.powerSubstitution_eq_zero_iff`: the substitution is injective (hence has
+  trivial kernel) on polynomials of $`Z`-degree below $`B`, for every $`B` (at $`B = 0` this set is
+  empty).
+* {forward}`MvPolynomial.support_powerSubstitution_subset`,
+  {forward}`MvPolynomial.natDegree_powerSubstitution_le`: the exponents of $`F(X, X^B)` are among
+  the weights $`\mu(0) + B \cdot \mu(1)` of the exponents of $`F`, so its degree is at most
+  $`\operatorname{degreeOf}(0, F) + B \cdot \operatorname{degreeOf}(1, F)`.
+* {forward}`MvPolynomial.powerSubstitution_mem_degreeLT`,
+  {forward}`MvPolynomial.map_restrictSupport_powerSubstitution`,
+  {forward}`MvPolynomial.powerSubstitutionEquivDegreeLT`: for $`0 < B`, the substitution is a linear
   equivalence from the polynomials supported on the weighted strip
-  `{μ | μ 0 < B ∧ weight ![1, B] μ < N}` onto `Polynomial.degreeLT R N`; in particular that space
-  has rank `N` (`MvPolynomial.finrank_restrictSupport_weightedStrip`).
-* `MvPolynomial.powerSubstitution_mem_degreeLT_iff`: for `F` of `Z`-degree below `B`, the degree of
-  `F(X, X ^ B)` is below `N` iff `F` is supported on the exponents of weight `μ 0 + B * μ 1 < N`.
-* `MvPolynomial.powerSubstitutionEquiv`: for `0 < B`, the substitution is a linear equivalence from
-  the polynomials of `Z`-degree below `B` (supported on the strip `{μ | μ 0 < B}`) onto `R[X]`.
-* `MvPolynomial.powerSubstitution_map`: naturality under a ring map of the coefficients.
-* `MvPolynomial.aeval_powerSubstitution`, `MvPolynomial.eval_powerSubstitution`: `F(X, X ^ B)`
-  evaluated at `a` is `F(a, a ^ B)`.
-* `MvPolynomial.derivative_powerSubstitution`, `MvPolynomial.iterate_derivative_powerSubstitution`:
-  in characteristic `p` with `0 < e`, `D^k (F(X, X ^ (p ^ e))) = (∂_Z^k F)(X, X ^ (p ^ e))` for
-  every `k`.
-* `MvPolynomial.hasseDeriv_powerSubstitution`, `MvPolynomial.eval_hasseDeriv_powerSubstitution`:
-  in exponential characteristic `p`, for every `e : ℕ` and `k < p ^ e`,
-  `D^[k] (F(X, X ^ (p ^ e))) = (∂_Z^[k] F)(X, X ^ (p ^ e))`.
-* `MvPolynomial.exists_nonzero_hasse_jet_on_frobenius_graph`,
-  `MvPolynomial.exists_nonzero_ordinary_jet_on_frobenius_graph`: over an integral domain of
-  exponential characteristic `p`, a nonzero bivariate polynomial `F` with `degreeOf 0 F < p ^ e`
-  and `(powerSubstitution (p ^ e) F).natDegree < S.card * (m + 1)` has a nonzero `Z`-jet of order
-  `≤ m` on the Frobenius graph `{(a, a ^ (p ^ e)) | a ∈ S}` (for `m < p ^ e` in Hasse form, and for
-  `0 < e` and `m < p` in ordinary form).
+  $`\{\mu \mid \mu(0) < B \land \operatorname{weight}([1, B], \mu) < N\}` onto
+  {name}`Polynomial.degreeLT` of $`R` and $`N`; in particular that space has rank $`N`
+  ({forward}`MvPolynomial.finrank_restrictSupport_weightedStrip`).
+* {forward}`MvPolynomial.powerSubstitution_mem_degreeLT_iff`: for $`F` of $`Z`-degree below $`B`,
+  the degree of $`F(X, X^B)` is below $`N` iff $`F` is supported on the exponents of weight
+  $`\mu(0) + B \cdot \mu(1) < N`.
+* {forward}`MvPolynomial.powerSubstitutionEquiv`: for $`0 < B`, the substitution is a linear
+  equivalence from the polynomials of $`Z`-degree below $`B` (supported on the strip
+  {forward_lean (ns := MvPolynomial)}`{μ : Fin 2 →₀ ℕ | μ 0 < B}`) onto $`R[X]`.
+* {forward}`MvPolynomial.powerSubstitution_map`: naturality under a ring map of the coefficients.
+* {forward}`MvPolynomial.aeval_powerSubstitution`, {forward}`MvPolynomial.eval_powerSubstitution`:
+  $`F(X, X^B)` evaluated at $`a` is $`F(a, a^B)`.
+* {forward}`MvPolynomial.derivative_powerSubstitution`,
+  {forward}`MvPolynomial.iterate_derivative_powerSubstitution`: in characteristic $`p` with
+  $`0 < e`, $`D^k(F(X, X^{p^e})) = (\partial_Z^k F)(X, X^{p^e})` for every $`k`.
+* {forward}`MvPolynomial.hasseDeriv_powerSubstitution`,
+  {forward}`MvPolynomial.eval_hasseDeriv_powerSubstitution`: in exponential characteristic $`p`, for
+  every $`e : \mathbb{N}` and $`k < p^e`,
+  $`D^{[k]}(F(X, X^{p^e})) = (\partial_Z^{[k]} F)(X, X^{p^e})`.
+* {forward}`MvPolynomial.exists_nonzero_hasse_jet_on_frobenius_graph`,
+  {forward}`MvPolynomial.exists_nonzero_ordinary_jet_on_frobenius_graph`: over an integral domain of
+  exponential characteristic $`p`, a nonzero bivariate polynomial $`F` with
+  $`\operatorname{degreeOf}(0, F) < p^e` and
+  $`\operatorname{natDegree}(F(X, X^{p^e})) < |S| \cdot (m + 1)` has a nonzero $`Z`-jet of order
+  $`\le m` on the Frobenius graph $`\{(a, a^{p^e}) \mid a \in S\}` (for $`m < p^e` in Hasse form,
+  and for $`0 < e` and $`m < p` in ordinary form).
 ## References
 
-* H. Iwaniec and E. Kowalski, *Analytic Number Theory*, AMS Colloquium Publications 53 (2004),
+* H. Iwaniec and E. Kowalski, _Analytic Number Theory_, AMS Colloquium Publications 53 (2004),
   §11.6, Lemmas 11.16–11.17, pp. 283–284, for the multiplicity bound and Hasse derivatives of
-  `h(X, X ^ q)` for `k < q`.
-* L. Pottmeyer, *Diophantine Approximation*, lecture notes (version of 17 January 2022), §3.3,
-  proof of Theorem 3.3.7 and Exercise 3.5(a), the Kronecker substitution `xᵢ ↦ t ^ (d ^ (i - 1))`,
-  injective on monomials of partial degrees below `d`.
+  $`h(X, X^q)` for $`k < q`.
+* L. Pottmeyer, _Diophantine Approximation_, lecture notes (version of 17 January 2022), §3.3, proof
+  of Theorem 3.3.7 and Exercise 3.5(a), the Kronecker substitution $`x_i \mapsto t^{d^{i - 1}}`,
+  injective on monomials of partial degrees below $`d`.
 -/
 
 public section
@@ -110,8 +121,8 @@ section CommSemiring
 
 variable {R S : Type*} [CommSemiring R] [CommSemiring S]
 
-/-- The power substitution `Z ↦ X`, `W ↦ X ^ B` on bivariate polynomials, with variable `0 = Z`
-and variable `1 = W`: the evaluation homomorphism `F ↦ F(X, X ^ B)`. -/
+/-- The power substitution $`Z \mapsto X`, $`W \mapsto X^B` on bivariate polynomials, with variable
+$`0 = Z` and variable $`1 = W`: the evaluation homomorphism $`F \mapsto F(X, X^B)`. -/
 def powerSubstitution (B : ℕ) : MvPolynomial (Fin 2) R →ₐ[R] Polynomial R :=
   aeval ![Polynomial.X, Polynomial.X ^ B]
 
@@ -125,21 +136,24 @@ theorem powerSubstitution_X_one (B : ℕ) :
     powerSubstitution (R := R) B (X 1) = Polynomial.X ^ B := by
   simp [powerSubstitution]
 
-/-- The power substitution is the Kronecker substitution `Xₛ ↦ X ^ eₛ` for the weight
-`e = ![1, B]`. -/
+/-- The power substitution is the Kronecker substitution $`X_s \mapsto X^e_s` for the weight
+{forward_lean}`e = ![1, B]`. -/
 theorem powerSubstitution_eq_aeval_X_pow (B : ℕ) :
     powerSubstitution (R := R) B = aeval fun s ↦ (Polynomial.X : Polynomial R) ^ ![1, B] s := by
   refine algHom_ext fun s ↦ ?_
   fin_cases s <;> simp [powerSubstitution]
 
-/-- The power substitution sends the monomial `c Z ^ μ 0 W ^ μ 1` to `c X ^ (μ 0 + B * μ 1)`. -/
+/-- The power substitution sends the monomial $`c Z^{\mu} 0 W^{\mu} 1` to
+$`c X^{\mu(0) + B \cdot \mu(1)}`.
+-/
 @[simp]
 theorem powerSubstitution_monomial (B : ℕ) (μ : Fin 2 →₀ ℕ) (c : R) :
     powerSubstitution B (monomial μ c) = Polynomial.monomial (μ 0 + B * μ 1) c := by
   rw [powerSubstitution_eq_aeval_X_pow, aeval_X_pow_left_monomial, weight_vecCons_one]
 
-/-- For `F` of `Z`-degree below `B` and an exponent `μ` with `μ 0 < B`, the coefficient of
-`X ^ (μ 0 + B * μ 1)` in `F(X, X ^ B)` is the coefficient of `Z ^ μ 0 W ^ μ 1` in `F`. -/
+/-- For {lean}`F` of $`Z`-degree below {lean}`B` and an exponent {lean}`μ` with {lean}`μ 0 < B`, the
+coefficient of $`X^{\mu(0) + B \cdot \mu(1)}` in $`F(X, X^B)` is the coefficient of
+$`Z^{\mu} 0 W^{\mu} 1` in {lean}`F`. -/
 theorem coeff_powerSubstitution {B : ℕ} {F : MvPolynomial (Fin 2) R} (hF : F.degreeOf 0 < B)
     {μ : Fin 2 →₀ ℕ} (hμ : μ 0 < B) :
     (powerSubstitution B F).coeff (μ 0 + B * μ 1) = F.coeff μ := by
@@ -147,16 +161,16 @@ theorem coeff_powerSubstitution {B : ℕ} {F : MvPolynomial (Fin 2) R} (hF : F.d
   exact coeff_aeval_X_pow_weight (injOn_weight_vecCons_one B)
     ((mem_restrictSupport_iff (R := R)).mp (mem_restrictSupport_of_degreeOf_lt hF)) hμ
 
-/-- **The power substitution is injective below the `Z`-degree `B`.** Two bivariate polynomials
-of `Z`-degree below `B` with the same image `F(X, X ^ B)` are equal. No positivity of `B` is
-needed: for `B = 0` the set is empty. -/
+/-- *The power substitution is injective below the $`Z`-degree {lean}`B`.* Two bivariate polynomials
+of $`Z`-degree below {lean}`B` with the same image $`F(X, X^B)` are equal. No positivity of
+{lean}`B` is needed: for $`B = 0` the set is empty. -/
 theorem powerSubstitution_injOn (B : ℕ) :
     Set.InjOn (powerSubstitution (R := R) B) {F : MvPolynomial (Fin 2) R | F.degreeOf 0 < B} := by
   rw [powerSubstitution_eq_aeval_X_pow]
   exact (injOn_aeval_X_pow (injOn_weight_vecCons_one B)).mono fun _ ↦
     mem_restrictSupport_of_degreeOf_lt
 
-/-- For `F` of `Z`-degree below `B`, `F(X, X ^ B) = 0` if and only if `F = 0`. -/
+/-- For {lean}`F` of $`Z`-degree below {lean}`B`, $`F(X, X^B) = 0` if and only if $`F = 0`. -/
 theorem powerSubstitution_eq_zero_iff {B : ℕ} {F : MvPolynomial (Fin 2) R}
     (hF : F.degreeOf 0 < B) : powerSubstitution B F = 0 ↔ F = 0 := by
   refine ⟨fun h ↦ ?_, fun h ↦ by simp [h]⟩
@@ -165,7 +179,7 @@ theorem powerSubstitution_eq_zero_iff {B : ℕ} {F : MvPolynomial (Fin 2) R}
   · exact powerSubstitution_injOn B hF (by simpa using hB) (by simpa using h)
 
 /-- The power substitution preserves linear independence of a family of polynomials of
-`Z`-degree below `B`. -/
+$`Z`-degree below {lean}`B`. -/
 theorem linearIndependent_powerSubstitution {ι : Type*} {B : ℕ} {φ : ι → MvPolynomial (Fin 2) R}
     (hφB : ∀ i, (φ i).degreeOf 0 < B) (hφ : LinearIndependent R φ) :
     LinearIndependent R fun i ↦ powerSubstitution B (φ i) := by
@@ -173,8 +187,8 @@ theorem linearIndependent_powerSubstitution {ι : Type*} {B : ℕ} {φ : ι → 
   exact linearIndependent_aeval_X_pow (injOn_weight_vecCons_one B)
     (fun i ↦ (mem_restrictSupport_iff (R := R)).mp (mem_restrictSupport_of_degreeOf_lt (hφB i))) hφ
 
-/-- The exponents of `F(X, X ^ B)` are among the weights `μ 0 + B * μ 1` of the exponents `μ`
-of `F`. -/
+/-- The exponents of $`F(X, X^B)` are among the weights $`\mu(0) + B \cdot \mu(1)` of the exponents
+$`\mu` of {lean}`F`. -/
 theorem support_powerSubstitution_subset (B : ℕ) (F : MvPolynomial (Fin 2) R) :
     (powerSubstitution B F).support ⊆ F.support.image fun μ ↦ μ 0 + B * μ 1 := by
   classical
@@ -187,7 +201,7 @@ theorem support_powerSubstitution_subset (B : ℕ) (F : MvPolynomial (Fin 2) R) 
   exact Finset.sum_eq_zero fun μ hμ ↦
     ite_eq_right fun h ↦ hNim (Finset.mem_image.mpr ⟨μ, hμ, h.symm⟩)
 
-/-- The degree of `F(X, X ^ B)` is at most `degreeOf 0 F + B * degreeOf 1 F`. -/
+/-- The degree of $`F(X, X^B)` is at most {lean}`degreeOf 0 F + B * degreeOf 1 F`. -/
 theorem natDegree_powerSubstitution_le (B : ℕ) (F : MvPolynomial (Fin 2) R) :
     (powerSubstitution B F).natDegree ≤ F.degreeOf 0 + B * F.degreeOf 1 := by
   refine Polynomial.natDegree_le_iff_coeff_eq_zero.mpr fun N hN ↦ ?_
@@ -196,7 +210,8 @@ theorem natDegree_powerSubstitution_le (B : ℕ) (F : MvPolynomial (Fin 2) R) :
   exact hN.not_ge (Nat.add_le_add (monomial_le_degreeOf 0 hμ)
     (Nat.mul_le_mul_left B (monomial_le_degreeOf 1 hμ)))
 
-/-- The power substitution commutes with a ring map `f : R →+* S` applied to the coefficients. -/
+/-- The power substitution commutes with a ring map {lean}`f : R →+* S` applied to the coefficients.
+-/
 @[simp]
 theorem powerSubstitution_map (f : R →+* S) (B : ℕ) (F : MvPolynomial (Fin 2) R) :
     powerSubstitution B (map f F) = Polynomial.map f (powerSubstitution B F) := by
@@ -204,7 +219,7 @@ theorem powerSubstitution_map (f : R →+* S) (B : ℕ) (F : MvPolynomial (Fin 2
   | monomial μ c => simp
   | add F G hF hG => simp [hF, hG, Polynomial.map_add]
 
-/-- Evaluating `F(X, X ^ B)` at `a` in an `R`-algebra `S` gives `F(a, a ^ B)`. -/
+/-- Evaluating $`F(X, X^B)` at {lean}`a` in an {lean}`R`-algebra {lean}`S` gives $`F(a, a^B)`. -/
 @[simp]
 theorem aeval_powerSubstitution [Algebra R S] (B : ℕ) (a : S) (F : MvPolynomial (Fin 2) R) :
     Polynomial.aeval a (powerSubstitution B F) = aeval ![a, a ^ B] F := by
@@ -213,17 +228,17 @@ theorem aeval_powerSubstitution [Algebra R S] (B : ℕ) (a : S) (F : MvPolynomia
   | add p q hp hq => simp [hp, hq]
   | mul_X p s hp => fin_cases s <;> simp [hp]
 
-/-- **Evaluation formula.** `F(X, X ^ B)` evaluated at `a` is `F(a, a ^ B)`. -/
+/-- *Evaluation formula.* $`F(X, X^B)` evaluated at {lean}`a` is $`F(a, a^B)`. -/
 @[simp]
 theorem eval_powerSubstitution (B : ℕ) (a : R) (F : MvPolynomial (Fin 2) R) :
     (powerSubstitution B F).eval a = eval ![a, a ^ B] F := by
   rw [← Polynomial.coe_aeval_eq_eval, ← aeval_eq_eval]
   exact aeval_powerSubstitution B a F
 
-/-! ### The weighted strip and `Polynomial.degreeLT` -/
+/-! ### The weighted strip and {name}`Polynomial.degreeLT` -/
 
-/-- A polynomial supported on the exponents of weight `μ 0 + B * μ 1` below `N` is sent by the
-power substitution to a polynomial of degree below `N`. -/
+/-- A polynomial supported on the exponents of weight $`\mu(0) + B \cdot \mu(1)` below {lean}`N` is
+sent by the power substitution to a polynomial of degree below {lean}`N`. -/
 theorem powerSubstitution_mem_degreeLT {B N : ℕ} {F : MvPolynomial (Fin 2) R}
     (hF : F ∈ restrictSupport R {μ : Fin 2 →₀ ℕ | weight ![1, B] μ < N}) :
     powerSubstitution B F ∈ Polynomial.degreeLT R N := by
@@ -234,9 +249,9 @@ theorem powerSubstitution_mem_degreeLT {B N : ℕ} {F : MvPolynomial (Fin 2) R}
   rw [weight_vecCons_one] at hμN
   omega
 
-/-- For `0 < B`, the power substitution maps the polynomials supported on the weighted strip
-`{μ | μ 0 < B ∧ weight ![1, B] μ < N}` onto `Polynomial.degreeLT R N`: every `X ^ n` with `n < N`
-is the image of `Z ^ (n % B) * W ^ (n / B)`. -/
+/-- For $`0 < B`, the power substitution maps the polynomials supported on the weighted strip
+{lean}`{μ | μ 0 < B ∧ weight ![1, B] μ < N}` onto {lean}`Polynomial.degreeLT R N`: every $`X^n` with
+$`n < N` is the image of $`Z^{n \bmod B} \cdot W^{n / B}`. -/
 theorem map_restrictSupport_powerSubstitution {B : ℕ} (hB : 0 < B) (N : ℕ) :
     (restrictSupport R {μ : Fin 2 →₀ ℕ | μ 0 < B ∧ weight ![1, B] μ < N}).map
       (powerSubstitution B).toLinearMap = Polynomial.degreeLT R N := by
@@ -252,10 +267,10 @@ theorem map_restrictSupport_powerSubstitution {B : ℕ} (hB : 0 < B) (N : ℕ) :
   · simpa [weight_vecCons_one, Nat.mod_add_div] using ⟨Nat.mod_lt n hB, hn⟩
   · simp [Nat.mod_add_div, Polynomial.monomial_one_right_eq_X_pow]
 
-/-- **The power substitution on the weighted strip.** For `0 < B`, `F ↦ F(X, X ^ B)` is a linear
-equivalence from the polynomials supported on `{μ | μ 0 < B ∧ weight ![1, B] μ < N}` onto
-`Polynomial.degreeLT R N`: the exponents `(μ 0, μ 1)` of the strip are the remainders and
-quotients on division by `B` of the exponents `n < N`. -/
+/-- *The power substitution on the weighted strip.* For $`0 < B`, $`F \mapsto F(X, X^B)` is a linear
+equivalence from the polynomials supported on {lean}`{μ | μ 0 < B ∧ weight ![1, B] μ < N}` onto
+{lean}`Polynomial.degreeLT R N`: the exponents $`(\mu 0, \mu 1)` of the strip are the remainders and
+quotients on division by {lean}`B` of the exponents $`n < N`. -/
 def powerSubstitutionEquivDegreeLT {B : ℕ} (hB : 0 < B) (N : ℕ) :
     restrictSupport R {μ : Fin 2 →₀ ℕ | μ 0 < B ∧ weight ![1, B] μ < N} ≃ₗ[R]
       Polynomial.degreeLT R N :=
@@ -269,15 +284,16 @@ def powerSubstitutionEquivDegreeLT {B : ℕ} (hB : 0 < B) (N : ℕ) :
       obtain ⟨F, hF, hFf⟩ := (map_restrictSupport_powerSubstitution (R := R) hB N).ge f.property
       exact ⟨⟨F, hF⟩, Subtype.ext hFf⟩⟩
 
-/-- `powerSubstitutionEquivDegreeLT` is the power substitution `F ↦ F(X, X ^ B)`. -/
+/-- {name}`powerSubstitutionEquivDegreeLT` is the power substitution $`F \mapsto F(X, X^B)`. -/
 @[simp]
 theorem coe_powerSubstitutionEquivDegreeLT_apply {B : ℕ} (hB : 0 < B) (N : ℕ)
     (F : restrictSupport R {μ : Fin 2 →₀ ℕ | μ 0 < B ∧ weight ![1, B] μ < N}) :
     (powerSubstitutionEquivDegreeLT hB N F : Polynomial R) = powerSubstitution B (F : _) :=
   (rfl)
 
-/-- The inverse of `powerSubstitutionEquivDegreeLT` reads the coefficient of `Z ^ μ 0 W ^ μ 1`,
-for `μ 0 < B`, off the coefficient of `X ^ (μ 0 + B * μ 1)`. -/
+/-- The inverse of {name}`powerSubstitutionEquivDegreeLT` reads the coefficient of
+$`Z^{\mu} 0 W^{\mu} 1`, for {lean}`μ 0 < B`, off the coefficient of $`X^{\mu(0) + B \cdot \mu(1)}`.
+-/
 @[simp]
 theorem coeff_powerSubstitutionEquivDegreeLT_symm_apply {B : ℕ} (hB : 0 < B) {N : ℕ}
     (f : Polynomial.degreeLT R N) {μ : Fin 2 →₀ ℕ} (hμ : μ 0 < B) :
@@ -289,8 +305,8 @@ theorem coeff_powerSubstitutionEquivDegreeLT_symm_apply {B : ℕ} (hB : 0 < B) {
   rw [hf, coeff_powerSubstitution
     (degreeOf_lt_of_mem_restrictSupport F.property hB fun _ h ↦ h.1) hμ]
 
-/-- The inverse of `powerSubstitutionEquivDegreeLT` has zero coefficient of `Z ^ μ 0 W ^ μ 1`
-for `B ≤ μ 0`, since such `μ` lie outside the weighted strip. -/
+/-- The inverse of {name}`powerSubstitutionEquivDegreeLT` has zero coefficient of
+$`Z^{\mu} 0 W^{\mu} 1` for {lean}`B ≤ μ 0`, since such {lean}`μ` lie outside the weighted strip. -/
 @[simp]
 theorem coeff_powerSubstitutionEquivDegreeLT_symm_apply_of_le {B : ℕ} (hB : 0 < B) {N : ℕ}
     (f : Polynomial.degreeLT R N) {μ : Fin 2 →₀ ℕ} (hμ : B ≤ μ 0) :
@@ -298,8 +314,8 @@ theorem coeff_powerSubstitutionEquivDegreeLT_symm_apply_of_le {B : ℕ} (hB : 0 
   notMem_support_iff.mp fun h ↦
     (((powerSubstitutionEquivDegreeLT hB N).symm f).property h).1.not_ge hμ
 
-/-- For `F` of `Z`-degree below `B`, `F(X, X ^ B)` has degree below `N` exactly when every exponent
-`μ` of `F` has weight `μ 0 + B * μ 1` below `N`. -/
+/-- For {lean}`F` of $`Z`-degree below {lean}`B`, $`F(X, X^B)` has degree below {lean}`N` exactly
+when every exponent $`\mu` of {lean}`F` has weight $`\mu(0) + B \cdot \mu(1)` below {lean}`N`. -/
 theorem powerSubstitution_mem_degreeLT_iff {B N : ℕ} {F : MvPolynomial (Fin 2) R}
     (hF : F.degreeOf 0 < B) :
     powerSubstitution B F ∈ Polynomial.degreeLT R N ↔
@@ -312,10 +328,12 @@ theorem powerSubstitution_mem_degreeLT_iff {B N : ℕ} {F : MvPolynomial (Fin 2)
   rw [Set.mem_ofPred_eq, weight_vecCons_one]
   exact_mod_cast (Polynomial.le_degree_of_ne_zero hc).trans_lt (Polynomial.mem_degreeLT.mp h)
 
-/-- **The power substitution as a linear equivalence.** For `0 < B`, `F ↦ F(X, X ^ B)` is an
-`R`-linear equivalence from the polynomials supported on the strip `{μ | μ 0 < B}`, that is of
-`Z`-degree below `B`, onto `R[X]`. On monomials it is the bijection `μ ↦ μ 0 + B * μ 1` of the strip
-onto `ℕ`, whose inverse is division with remainder by `B`. See `powerSubstitutionEquiv_apply`. -/
+/-- *The power substitution as a linear equivalence.* For $`0 < B`, $`F \mapsto F(X, X^B)` is an
+{lean}`R`-linear equivalence from the polynomials supported on the strip
+{forward_lean (ns := MvPolynomial)}`{μ : Fin 2 →₀ ℕ | μ 0 < B}`, that is of $`Z`-degree below
+{lean}`B`, onto $`R[X]`. On monomials it is the bijection $`\mu \mapsto \mu(0) + B \cdot \mu(1)` of
+the strip onto $`\mathbb{N}`, whose inverse is division with remainder by {lean}`B`. See
+{forward}`powerSubstitutionEquiv_apply`. -/
 def powerSubstitutionEquiv {B : ℕ} (hB : 0 < B) :
     restrictSupport R {μ : Fin 2 →₀ ℕ | μ 0 < B} ≃ₗ[R] Polynomial R :=
   (basisRestrictSupport R _).equiv (Polynomial.basisMonomials R)
@@ -324,7 +342,7 @@ def powerSubstitutionEquiv {B : ℕ} (hB : 0 < B) :
       left_inv μ := Subtype.ext (single_mod_add_single_div μ.property)
       right_inv n := by simpa using Nat.mod_add_div n B }
 
-/-- `powerSubstitutionEquiv` is the power substitution. -/
+/-- {name}`powerSubstitutionEquiv` is the power substitution. -/
 @[simp]
 theorem powerSubstitutionEquiv_apply {B : ℕ} (hB : 0 < B)
     (F : restrictSupport R {μ : Fin 2 →₀ ℕ | μ 0 < B}) :
@@ -334,9 +352,9 @@ theorem powerSubstitutionEquiv_apply {B : ℕ} (hB : 0 < B)
   refine (basisRestrictSupport R _).ext fun μ ↦ ?_
   simp [powerSubstitutionEquiv, Polynomial.coe_basisMonomials]
 
-/-- The coefficients of the bivariate preimage of `P` under `powerSubstitutionEquiv` are those of
-`P`: the coefficient of `Z ^ μ 0 W ^ μ 1`, for `μ 0 < B`, is the coefficient of
-`X ^ (μ 0 + B * μ 1)` in `P`. -/
+/-- The coefficients of the bivariate preimage of {lean}`P` under {name}`powerSubstitutionEquiv` are
+those of {lean}`P`: the coefficient of $`Z^{\mu} 0 W^{\mu} 1`, for {lean}`μ 0 < B`, is the
+coefficient of $`X^{\mu(0) + B \cdot \mu(1)}` in {lean}`P`. -/
 @[simp]
 theorem coeff_powerSubstitutionEquiv_symm {B : ℕ} (hB : 0 < B) (P : Polynomial R)
     {μ : Fin 2 →₀ ℕ} (hμ : μ 0 < B) :
@@ -347,16 +365,17 @@ theorem coeff_powerSubstitutionEquiv_symm {B : ℕ} (hB : 0 < B) (P : Polynomial
     rw [← powerSubstitutionEquiv_apply hB, LinearEquiv.apply_symm_apply]
   rw [hP, coeff_powerSubstitution (degreeOf_lt_of_mem_restrictSupport F.property hB fun _ h ↦ h) hμ]
 
-/-- The bivariate preimage of `P` under `powerSubstitutionEquiv` has zero coefficient of
-`Z ^ μ 0 W ^ μ 1` for `B ≤ μ 0`, since such `μ` lie outside the strip `{μ | μ 0 < B}`. -/
+/-- The bivariate preimage of {lean}`P` under {name}`powerSubstitutionEquiv` has zero coefficient of
+$`Z^{\mu} 0 W^{\mu} 1` for {lean}`B ≤ μ 0`, since such {lean}`μ` lie outside the strip
+{forward_lean (ns := MvPolynomial)}`{μ : Fin 2 →₀ ℕ | μ 0 < B}`. -/
 @[simp]
 theorem coeff_powerSubstitutionEquiv_symm_of_le {B : ℕ} (hB : 0 < B) (P : Polynomial R)
     {μ : Fin 2 →₀ ℕ} (hμ : B ≤ μ 0) :
     ((powerSubstitutionEquiv hB).symm P : MvPolynomial (Fin 2) R).coeff μ = 0 :=
   notMem_support_iff.mp fun h ↦ (((powerSubstitutionEquiv hB).symm P).property h).not_ge hμ
 
-/-- The bivariate preimage of `P ∈ degreeLT R N` under `powerSubstitutionEquivDegreeLT` is its
-preimage under `powerSubstitutionEquiv`. -/
+/-- The bivariate preimage of $`P \in \operatorname{degreeLT}(R, N)` under
+{name}`powerSubstitutionEquivDegreeLT` is its preimage under {name}`powerSubstitutionEquiv`. -/
 theorem coe_powerSubstitutionEquivDegreeLT_symm_apply {B : ℕ} (hB : 0 < B) (N : ℕ)
     (P : Polynomial.degreeLT R N) :
     ((powerSubstitutionEquivDegreeLT hB N).symm P : MvPolynomial (Fin 2) R) =
@@ -368,16 +387,16 @@ theorem coe_powerSubstitutionEquivDegreeLT_symm_apply {B : ℕ} (hB : 0 < B) (N 
   rw [← coe_powerSubstitutionEquivDegreeLT_apply hB N, ← powerSubstitutionEquiv_apply hB,
     LinearEquiv.apply_symm_apply, LinearEquiv.apply_symm_apply]
 
-/-- For `0 < B`, the polynomials supported on the weighted strip
-`{μ | μ 0 < B ∧ weight ![1, B] μ < N}` form a module of rank `N`. -/
+/-- For $`0 < B`, the polynomials supported on the weighted strip
+{lean}`{μ | μ 0 < B ∧ weight ![1, B] μ < N}` form a module of rank {lean}`N`. -/
 theorem finrank_restrictSupport_weightedStrip [StrongRankCondition R] {B : ℕ} (hB : 0 < B)
     (N : ℕ) :
     Module.finrank R (restrictSupport R {μ : Fin 2 →₀ ℕ | μ 0 < B ∧ weight ![1, B] μ < N}) = N := by
   rw [(powerSubstitutionEquivDegreeLT hB N).finrank_eq,
     Module.finrank_eq_card_basis (Polynomial.degreeLT.basis R N), Fintype.card_fin]
 
-/-- When `(B : R) = 0`, differentiating `F(X, X ^ B)` in `X` suppresses the `W`-term
-`B · X ^ (B - 1) = 0` and computes `(∂_Z F)(X, X ^ B)`. -/
+/-- When $`(B : R) = 0`, differentiating $`F(X, X^B)` in {name}`X` suppresses the $`W`-term
+$`B \cdot X^{B - 1} = 0` and computes $`(\partial_Z F)(X, X^B)`. -/
 theorem derivative_powerSubstitution_of_natCast_eq_zero {B : ℕ} (hB : (B : R) = 0)
     (F : MvPolynomial (Fin 2) R) :
     Polynomial.derivative (powerSubstitution B F) = powerSubstitution B (pderiv 0 F) := by
@@ -386,8 +405,8 @@ theorem derivative_powerSubstitution_of_natCast_eq_zero {B : ℕ} (hB : (B : R) 
   | add p q hp hq => simp [hp, hq]
   | mul_X p s hp => fin_cases s <;> simp [hp, Polynomial.derivative_X_pow, hB] <;> ring
 
-/-- When `(B : R) = 0`, iterated ordinary differentiation in `X` commutes with
-`powerSubstitution B` at every order `k`. -/
+/-- When $`(B : R) = 0`, iterated ordinary differentiation in {name}`X` commutes with
+{name}`powerSubstitution` at {lean}`B` at every order {lean}`k`. -/
 theorem iterate_derivative_powerSubstitution_of_natCast_eq_zero {B : ℕ} (hB : (B : R) = 0)
     (k : ℕ) (F : MvPolynomial (Fin 2) R) :
     Polynomial.derivative^[k] (powerSubstitution B F) =
@@ -399,32 +418,32 @@ section CharP
 
 variable {p : ℕ} [CharP R p]
 
-/-- In characteristic `p` and for `0 < e`, differentiating `F(X, X ^ (p ^ e))` in `X` computes
-`(∂_Z F)(X, X ^ (p ^ e))`. -/
+/-- In characteristic {lean}`p` and for $`0 < e`, differentiating $`F(X, X^{p^e})` in {name}`X`
+computes $`(\partial_Z F)(X, X^{p^e})`. -/
 theorem derivative_powerSubstitution {e : ℕ} (he : 0 < e) (F : MvPolynomial (Fin 2) R) :
     Polynomial.derivative (powerSubstitution (p ^ e) F) =
       powerSubstitution (p ^ e) (pderiv 0 F) :=
   derivative_powerSubstitution_of_natCast_eq_zero
     (by rw [Nat.cast_pow, CharP.cast_eq_zero, zero_pow he.ne']) F
 
-/-- In characteristic `p` and for `0 < e`, iterated ordinary differentiation commutes with the
-Frobenius substitution `powerSubstitution (p ^ e)` at every order `k`. -/
+/-- In characteristic {lean}`p` and for $`0 < e`, iterated ordinary differentiation commutes with
+the Frobenius substitution {name}`powerSubstitution` at $`p^e` at every order {lean}`k`. -/
 theorem iterate_derivative_powerSubstitution {e : ℕ} (he : 0 < e) (k : ℕ)
     (F : MvPolynomial (Fin 2) R) :
     Polynomial.derivative^[k] (powerSubstitution (p ^ e) F) =
       powerSubstitution (p ^ e) ((pderiv 0)^[k] F) :=
   ((Function.Semiconj.iterate_right (fun G ↦ (derivative_powerSubstitution he G).symm) k) F).symm
 
-/-- Evaluating `D^k (F(X, X ^ (p ^ e)))` at `a` in an `R`-algebra `S` (for `0 < e` in
-characteristic `p`) gives `(∂_Z^k F)(a, a ^ (p ^ e))`. -/
+/-- Evaluating $`D^k (F(X, X^{p^e}))` at {lean}`a` in an {lean}`R`-algebra {lean}`S` (for $`0 < e`
+in characteristic {lean}`p`) gives $`(\partial_Z^k F)(a, a^{p^e})`. -/
 theorem aeval_iterate_derivative_powerSubstitution [Algebra R S] {e : ℕ} (he : 0 < e) (k : ℕ)
     (a : S) (F : MvPolynomial (Fin 2) R) :
     Polynomial.aeval a (Polynomial.derivative^[k] (powerSubstitution (p ^ e) F)) =
       aeval ![a, a ^ p ^ e] ((pderiv 0)^[k] F) := by
   rw [iterate_derivative_powerSubstitution he, aeval_powerSubstitution]
 
-/-- Evaluating `D^k (F(X, X ^ (p ^ e)))` at `a` (for `0 < e` in characteristic `p`) gives
-`(∂_Z^k F)(a, a ^ (p ^ e))`. -/
+/-- Evaluating $`D^k (F(X, X^{p^e}))` at {lean}`a` (for $`0 < e` in characteristic {lean}`p`) gives
+$`(\partial_Z^k F)(a, a^{p^e})`. -/
 theorem eval_iterate_derivative_powerSubstitution {e : ℕ} (he : 0 < e) (k : ℕ) (a : R)
     (F : MvPolynomial (Fin 2) R) :
     (Polynomial.derivative^[k] (powerSubstitution (p ^ e) F)).eval a =
@@ -437,11 +456,11 @@ section ExpChar
 
 variable {p : ℕ} [ExpChar R p]
 
-/-- **Hasse derivatives commute with the Frobenius substitution below `p ^ e`**
-(Iwaniec–Kowalski, Lemma 11.17). Over any commutative semiring of exponential characteristic `p`,
-for every `e : ℕ` and every `k < p ^ e`,
-`D^[k] (F(X, X ^ (p ^ e))) = (∂_Z^[k] F)(X, X ^ (p ^ e))`. At `e = 0` only `k = 0` is admitted and
-the identity is trivial; at `k = p ^ e` it fails on `F = W`. -/
+/-- *Hasse derivatives commute with the Frobenius substitution below $`p^e`* (Iwaniec–Kowalski,
+Lemma 11.17). Over any commutative semiring of exponential characteristic {lean}`p`, for every
+$`e : \mathbb{N}` and every $`k < p^e`,
+$`D^{[k]}(F(X, X^{p^e})) = (\partial_Z^{[k]} F)(X, X^{p^e})`. At $`e = 0` only $`k = 0` is admitted
+and the identity is trivial; at $`k = p^e` it fails on $`F = W`. -/
 theorem hasseDeriv_powerSubstitution {e k : ℕ} (hk : k < p ^ e) (F : MvPolynomial (Fin 2) R) :
     Polynomial.hasseDeriv k (powerSubstitution (p ^ e) F) =
       powerSubstitution (p ^ e) (hasseDeriv (single 0 k) F) := by
@@ -455,16 +474,16 @@ theorem hasseDeriv_powerSubstitution {e k : ℕ} (hk : k < p ^ e) (F : MvPolynom
     rw [hmon, Polynomial.hasseDeriv_expand_mul hk]
     simp [Polynomial.monomial_mul_monomial, prod_single_index, add_comm, mul_comm]
 
-/-- Evaluating `D^[k] (F(X, X ^ (p ^ e)))` at `a` in an `R`-algebra `S` (for `k < p ^ e` in
-exponential characteristic `p`) gives `(∂_Z^[k] F)(a, a ^ (p ^ e))`. -/
+/-- Evaluating $`D^k (F(X, X^{p^e}))` at {lean}`a` in an {lean}`R`-algebra {lean}`S` (for $`k < p^e`
+in exponential characteristic {lean}`p`) gives $`(\partial_Z^{[k]} F)(a, a^{p^e})`. -/
 theorem aeval_hasseDeriv_powerSubstitution [Algebra R S] {e k : ℕ} (hk : k < p ^ e) (a : S)
     (F : MvPolynomial (Fin 2) R) :
     Polynomial.aeval a (Polynomial.hasseDeriv k (powerSubstitution (p ^ e) F)) =
       aeval ![a, a ^ p ^ e] (hasseDeriv (single 0 k) F) := by
   rw [hasseDeriv_powerSubstitution hk, aeval_powerSubstitution]
 
-/-- Evaluating `D^[k] (F(X, X ^ (p ^ e)))` at `a` (for `k < p ^ e` in exponential characteristic
-`p`) gives `(∂_Z^[k] F)(a, a ^ (p ^ e))`. -/
+/-- Evaluating $`D^k (F(X, X^{p^e}))` at {lean}`a` (for $`k < p^e` in exponential characteristic
+{lean}`p`) gives $`(\partial_Z^{[k]} F)(a, a^{p^e})`. -/
 theorem eval_hasseDeriv_powerSubstitution {e k : ℕ} (hk : k < p ^ e) (a : R)
     (F : MvPolynomial (Fin 2) R) :
     (Polynomial.hasseDeriv k (powerSubstitution (p ^ e) F)).eval a =
@@ -479,12 +498,12 @@ section FrobeniusTest
 
 variable {R : Type*} [CommRing R] [IsDomain R] {p : ℕ} [ExpChar R p]
 
-/-- **The Frobenius-graph nonvanishing test, Hasse form** (Iwaniec–Kowalski, Lemmas 11.16–11.17).
-Over an integral domain `R` of exponential characteristic `p`, for every `e : ℕ`, if a nonzero
-bivariate polynomial `F` has `Z`-degree below `p ^ e` and its Frobenius substitution
-`F(X, X ^ (p ^ e))` has degree strictly below `S.card * (m + 1)` with `m < p ^ e`, then `F` has a
-nonzero Hasse `Z`-jet of order at most `m` at some Frobenius-graph point `(a, a ^ (p ^ e))` with
-`a ∈ S`. -/
+/-- *The Frobenius-graph nonvanishing test, Hasse form* (Iwaniec–Kowalski, Lemmas 11.16–11.17). Over
+an integral domain {lean}`R` of exponential characteristic {lean}`p`, for every $`e : \mathbb{N}`,
+if a nonzero bivariate polynomial {lean}`F` has $`Z`-degree below $`p^e` and its Frobenius
+substitution $`F(X, X^{p^e})` has degree strictly below {lean}`S.card * (m + 1)` with $`m < p^e`,
+then {lean}`F` has a nonzero Hasse $`Z`-jet of order at most {lean}`m` at some Frobenius-graph point
+$`(a, a^{p^e})` with $`a \in S`. -/
 theorem exists_nonzero_hasse_jet_on_frobenius_graph {e : ℕ} {F : MvPolynomial (Fin 2) R}
     (hF : F ≠ 0) (hZ : F.degreeOf 0 < p ^ e) {S : Finset R} {m : ℕ} (hm : m < p ^ e)
     (hdeg : (powerSubstitution (p ^ e) F).natDegree < S.card * (m + 1)) :
@@ -495,10 +514,11 @@ theorem exists_nonzero_hasse_jet_on_frobenius_graph {e : ℕ} {F : MvPolynomial 
   rw [eval_hasseDeriv_powerSubstitution (hk.trans_lt hm)] at hne
   exact ⟨a, ha, k, hk, hne⟩
 
-/-- **The Frobenius-graph nonvanishing test, ordinary form.** Over an integral domain `R` of
-exponential characteristic `p`, for `0 < e` and `m < p`, if a nonzero bivariate polynomial `F` has
-`Z`-degree below `p ^ e` and `(powerSubstitution (p ^ e) F).natDegree < S.card * (m + 1)`, then `F`
-has a nonzero ordinary `Z`-jet `(∂_Z^k F)(a, a ^ (p ^ e))` of order `k ≤ m` at some `a ∈ S`. -/
+/-- *The Frobenius-graph nonvanishing test, ordinary form.* Over an integral domain {lean}`R` of
+exponential characteristic {lean}`p`, for $`0 < e` and $`m < p`, if a nonzero bivariate polynomial
+{lean}`F` has $`Z`-degree below $`p^e` and
+{lean}`(powerSubstitution (p ^ e) F).natDegree < S.card * (m + 1)`, then {lean}`F` has a nonzero
+ordinary $`Z`-jet $`(\partial_Z^k F)(a, a^{p^e})` of order $`k \le m` at some $`a \in S`. -/
 theorem exists_nonzero_ordinary_jet_on_frobenius_graph {e : ℕ} (he : 0 < e)
     {F : MvPolynomial (Fin 2) R} (hF : F ≠ 0) (hZ : F.degreeOf 0 < p ^ e)
     {S : Finset R} {m : ℕ} (hm : m < p)
@@ -635,8 +655,8 @@ example (f : Polynomial.degreeLT ℤ 4) :
       (single 0 1 + single 1 1) = (f : Polynomial ℤ).coeff 3 := by
   simp
 
-/-! For `B = 2`, the coefficient of `Z W` in the bivariate preimage of `X ^ 3 = X ^ (1 + 2 * 1)` is
-`1`. -/
+/-! For $`B = 2`, the coefficient of $`Z W` in the bivariate preimage of $`X^3 = X^{1 + 2 \cdot 1}`
+is $`1`. -/
 
 example : ((powerSubstitutionEquiv (R := ℤ) two_pos).symm (Polynomial.X ^ 3) :
     MvPolynomial (Fin 2) ℤ).coeff (single 0 1 + single 1 1) = 1 := by

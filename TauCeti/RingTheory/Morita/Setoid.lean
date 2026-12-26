@@ -8,6 +8,8 @@ module
 public import Mathlib.Algebra.Category.AlgCat.Basic
 public import Mathlib.RingTheory.Morita.Basic
 
+set_option doc.verso true
+
 /-!
 # Morita classes of algebras
 
@@ -23,12 +25,12 @@ universe u
 
 variable (R : Type*) [CommRing R] (P : AlgCat.{u} R → Prop)
 
-/-- Morita equivalence over `R` as a setoid on the algebras satisfying `P`. -/
+/-- Morita equivalence over {lean}`R` as a setoid on the algebras satisfying {lean}`P`. -/
 def moritaSetoid : Setoid {A : AlgCat.{u} R // P A} where
   r A B := IsMoritaEquivalent R A.val B.val
   iseqv := ⟨fun A ↦ .refl R A.val, .symm R, .trans R⟩
 
-/-- The relation in `moritaSetoid` is Morita equivalence of the underlying algebras. -/
+/-- The relation in {name}`moritaSetoid` is Morita equivalence of the underlying algebras. -/
 @[simp]
 theorem moritaSetoid_rel_iff (A B : {A : AlgCat.{u} R // P A}) :
     (moritaSetoid R P).r A B ↔ IsMoritaEquivalent R A.val B.val :=

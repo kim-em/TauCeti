@@ -14,6 +14,9 @@ import Mathlib.Tactic.Ring
 import TauCeti.Algebra.Module.Equiv.Basic
 import TauCeti.Data.Finsupp.Factorial
 import TauCeti.RingTheory.MvPolynomial.Basic
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # The jet pairing of polynomials with formal power series
@@ -28,20 +31,23 @@ derivative. When the multi-index factorials are units, every linear functional o
 polynomials is represented by a unique formal power series via this pairing.
 
 Conversely, a form on polynomials, linear or semilinear in its first argument, for which
-multiplication by each variable is adjoint to the corresponding partial derivative on both
-sides is determined by its value at `(1, 1)`: if that value is `0`, the form vanishes
-(`MvPolynomial.eq_zero_of_X_mul_adjoint_pderiv`). This is how a pairing is identified with the
-Fischer pairing `(p, q) ↦ (conj p)(∂) q (0)`.
+multiplication by each variable is adjoint to the corresponding partial derivative on both sides is
+determined by its value at $`(1, 1)`: if that value is $`0`, the form vanishes
+({forward}`MvPolynomial.eq_zero_of_X_mul_adjoint_pderiv`). This is how a pairing is identified with
+the Fischer pairing $`(p, q) \mapsto \operatorname{conj}(p)(\partial)(q)(0)`.
 
 ## References
 
-The pairing and its basic identities adapt `New.jet` and related lemmas in ShortProof
-(`src/Lib/GLn/SchurModule/Basic.lean` in <https://github.com/lsernau/grh-lean>,
-Apache 2.0, Copyright 2026 Anthropic, PBC).
-ShortProof is Claude’s Lean rewriting of Levent Alpöge’s proof, published by Anthropic.
-`MvPolynomial.eq_zero_of_X_mul_adjoint_pderiv` is adapted from the private lemma
-`MvPolynomial.sesqForm_apply_eq_zero_of_mul_X_eq_pderiv` of the same source
-(`src/Lib/Weil/Fock/PolynomialVectors.lean`), stated there for sesquilinear forms over `ℂ`.
+The pairing and its basic identities adapt the source's jet definition and related lemmas in
+ShortProof (the file src/Lib/GLn/SchurModule/Basic.lean in
+{url}`https://github.com/lsernau/grh-lean`, Apache 2.0, Copyright 2026 Anthropic, PBC). ShortProof
+is Claude’s Lean rewriting of Levent Alpöge’s proof, published by Anthropic.
+{forward}`MvPolynomial.eq_zero_of_X_mul_adjoint_pderiv` is adapted from the private lemma
+[MvPolynomial.sesqForm\_apply\_eq\_zero\_of\_mul\_X\_eq\_pderiv][PolynomialVectors-37] of the
+same source (the file src/Lib/Weil/Fock/PolynomialVectors.lean), stated there for sesquilinear forms
+over $`\mathbb{C}`.
+
+[PolynomialVectors-37]: https://github.com/lsernau/grh-lean/blob/72fead102f663d5c7a407964a13dc0cf9d977207/grh/src/Lib/Weil/Fock/PolynomialVectors.lean#L37
 -/
 
 public section
@@ -194,9 +200,9 @@ section Adjoint
 
 variable {M : Type*} [CommSemiring R] [AddCommMonoid M] [Module R M] {τ : R →+* R}
 
-/-- A form `B` on polynomials, semilinear in its first argument, for which multiplication by
-`X j` is adjoint to `∂_j` on both sides, `B (X j * p) q = B p (∂_j q)` and
-`B p (X j * q) = B (∂_j p) q`, vanishes if `B 1 1 = 0`. -/
+/-- A form {lean}`B` on polynomials, semilinear in its first argument, for which multiplication by
+$`X(j)` is adjoint to $`\partial_j` on both sides, $`B(X(j) \cdot p, q) = B(p, \partial_j(q))` and
+$`B(p, X(j) \cdot q) = B(\partial_j(p), q)`, vanishes if {lean}`B 1 1 = 0`. -/
 theorem eq_zero_of_X_mul_adjoint_pderiv {B : MvPolynomial σ R →ₛₗ[τ] MvPolynomial σ R →ₗ[R] M}
     (h_one : B 1 1 = 0) (h_left : ∀ j p q, B (X j * p) q = B p (pderiv j q))
     (h_right : ∀ j p q, B p (X j * q) = B (pderiv j p) q) : B = 0 := by
@@ -237,8 +243,8 @@ theorem jetPairing_self_pos [CommRing R] [LinearOrder R] [IsStrictOrderedRing R]
   exact mul_pos (mul_self_pos.mpr (MvPolynomial.mem_support_iff.mp hd))
     (Finset.prod_pos fun _ _ ↦ Nat.cast_pos.mpr (Nat.factorial_pos _))
 
-/-- Over a commutative partially ordered ring, the jet pairing of two monomials with `±1`
-coefficients is at most `(α.degree)!`. -/
+/-- Over a commutative partially ordered ring, the jet pairing of two monomials with $`\pm1`
+coefficients is at most {lean}`α.degree.factorial`. -/
 theorem jetPairing_monomial_monomial_le [CommRing R] [PartialOrder R] [IsOrderedRing R]
     (α β : σ →₀ ℕ) (ε ε' : ℤˣ) :
     jetPairing (monomial α ((ε : ℤ) : R))

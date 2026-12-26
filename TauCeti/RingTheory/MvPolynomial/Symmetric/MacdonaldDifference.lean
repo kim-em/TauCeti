@@ -9,83 +9,95 @@ public import Mathlib.RingTheory.Localization.FractionRing
 public import TauCeti.RingTheory.MvPolynomial.Rescale
 public import TauCeti.RingTheory.MvPolynomial.Symmetric.Symmetrizer
 import Mathlib.RingTheory.MvPolynomial.Tower
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Macdonald's difference operators: symmetry and the alternant form
 
-Let `R` be a commutative domain, `q t : R`, and consider the fraction field of the polynomial
-ring in the variables `x₀, …, x_{N-1}` over `R`. The variables and their `q`-shifts are defined
-over every commutative ring, with values in the total fraction ring of the polynomial ring. For a
-set `I` of variables, `τ_I` replaces `xᵢ` by `q xᵢ` for `i ∈ I`. Macdonald's `r`-th difference
-operator is
-`D_N^r f = t^{r(r-1)/2} ∑_{|I| = r} (∏_{i ∈ I, j ∉ I} (t xᵢ - xⱼ) / (xᵢ - xⱼ)) τ_I f`,
-a priori a rational function. We prove that it sends symmetric polynomials to symmetric
-polynomials, for every `q` and `t`.
+Let $`R` be a commutative domain, $`q, t \in R`, and consider the fraction field of the polynomial
+ring in the variables $`x_0, \ldots, x_{N-1}` over $`R`. The variables and their $`q`-shifts are
+defined over every commutative ring, with values in the total fraction ring of the polynomial ring.
+For a set $`I` of variables, $`\tau_I` replaces $`x_i` by $`q x_i` for $`i \in I`. Macdonald's
+$`r`-th difference operator is
+$`D_N^r f = t^{r(r-1)/2} \sum_{|I| = r} (\prod_{i \in I, j \notin I} (t x_i - x_j) / (x_i - x_j)) \tau_I f`,
+a priori a rational function. We prove that it sends symmetric polynomials to symmetric polynomials,
+for every $`q` and $`t`.
 
-We also prove Macdonald's expression of `D_N^r` through the Vandermonde alternant
-`a_δ = ∏_{i < j} (xⱼ - xᵢ)` of the exponents `δ = (0, 1, …, N - 1)`. Rescaling the variables in `I`
-by `t` multiplies `a_δ` by `t^{r(r-1)/2}` times the coefficient of `I`, where `r = |I|`, so
-`a_δ · D_N^r f = ∑_{|I| = r} (τ_{t,I} a_δ) (τ_{q,I} f)`, with `τ_{u,I}` rescaling the variables in
-`I` by `u`. For a symmetric polynomial `f = ∑ᵢ cᵢ x^{dᵢ}` this becomes
-`a_δ · D_N^r f = ∑ᵢ cᵢ e_r(t^j q^{dᵢ j} : j < N) a_{δ + dᵢ}`. This is the starting point for
-the triangularity of `D_N^r` on the monomial symmetric polynomials, since each quotient
-`a_{δ + dᵢ} / a_δ` is zero or a Schur polynomial up to sign.
+We also prove Macdonald's expression of $`D_N^r` through the Vandermonde alternant
+$`a_{\delta} = \prod_{i < j} (x_j - x_i)` of the exponents $`\delta = (0, 1, \ldots, N - 1)`.
+Rescaling the variables in $`I` by $`t` multiplies $`a_{\delta}` by $`t^{r(r-1)/2}` times the
+coefficient of $`I`, where $`r = |I|`, so
+$`a_{\delta} \cdot D_N^r f = \sum_{|I| = r} (\tau_{t,I} a_{\delta}) (\tau_{q,I} f)`, with
+$`\tau_{u,I}` rescaling the variables in $`I` by $`u`. For a symmetric polynomial
+$`f = \sum_i c_i x^{d_i}` this becomes
+$`a_{\delta} \cdot D_N^r f = \sum_i c_i e_r(t^j q^{d_i j} : j < N) a_{\delta + d_i}`. This is the
+starting point for the triangularity of $`D_N^r` on the monomial symmetric polynomials, since each
+quotient $`a_{\delta + d_i} / a_{\delta}` is zero or a Schur polynomial up to sign.
 
 ## Main definitions
 
-* `TauCeti.Macdonald.coordinate i`: the variable `xᵢ` in the total fraction ring.
-* `TauCeti.Macdonald.shift q I f`: the image of `f` under `xᵢ ↦ q xᵢ` for `i ∈ I`.
-* `TauCeti.Macdonald.coefficient t I`: the product `∏_{i ∈ I, j ∉ I} (t xᵢ - xⱼ) / (xᵢ - xⱼ)`.
-* `TauCeti.Macdonald.difference q t r f`: the difference operator `D_N^r` applied to `f`.
+* {forward}`TauCeti.Macdonald.coordinate` $`i`: the variable $`x_i` in the total fraction ring.
+* {forward}`TauCeti.Macdonald.shift` $`q` $`I` $`f`: the image of $`f` under $`x_i \mapsto q x_i`
+  for $`i \in I`.
+* {forward}`TauCeti.Macdonald.coefficient` $`t` $`I`: the product
+  $`\prod_{i \in I, j \notin I} (t x_i - x_j) / (x_i - x_j)`.
+* {forward}`TauCeti.Macdonald.difference` $`q` $`t` $`r` $`f`: the difference operator $`D_N^r`
+  applied to $`f`.
 
 ## Main results
 
-* `TauCeti.Macdonald.difference_preserves`: for a symmetric polynomial `f`, `D_N^r f` is the
-  image of a symmetric polynomial.
-* `TauCeti.Macdonald.difference_zero`, `TauCeti.Macdonald.difference_eq_zero_of_lt`: `D_N^0` is
-  the identity and `D_N^r = 0` for `r > N`.
-* `TauCeti.Macdonald.algEquivOfAlgEquiv_renameEquiv_coordinate`,
-  `TauCeti.Macdonald.algEquivOfAlgEquiv_renameEquiv_coefficient`,
-  `TauCeti.Macdonald.algEquivOfAlgEquiv_renameEquiv_shift`: the automorphism of the total
-  fraction ring that permutes the variables along `σ` sends `xᵢ` to `x_{σ i}`, and carries the
-  coefficient and the shift of `I` to those of `σ I`.
-* `TauCeti.Macdonald.difference_self`: `D_N^N = t^{N(N-1)/2} τ_{all}`.
-* `TauCeti.Macdonald.algebraMap_rescale_alternant`: rescaling the variables in `I` by `t`
-  multiplies `a_δ` by `t^{|I|(|I|-1)/2}` times the coefficient of `I`.
-* `TauCeti.Macdonald.algebraMap_alternant_mul_difference`: the alternant form
-  `a_δ · D_N^r f = ∑_{|I| = r} (τ_{t,I} a_δ) (τ_{q,I} f)`.
-* `TauCeti.Macdonald.sum_rescale_alternant_mul_rescale`: for symmetric `f = ∑ᵢ cᵢ x^{dᵢ}` and any
-  exponent vector `α`,
-  `∑_{|I| = r} (τ_{t,I} a_α) (τ_{q,I} f) = ∑ᵢ cᵢ e_r(t^{α j} q^{dᵢ j}) a_{α + dᵢ}`, the counterpart
-  of `TauCeti.sum_monomial_mul_alternant` for the rescalings.
-* `TauCeti.Macdonald.algebraMap_alternant_mul_difference_sum_monomial`: for symmetric
-  `f = ∑ᵢ cᵢ x^{dᵢ}`, `a_δ · D_N^r f = ∑ᵢ cᵢ e_r(t^j q^{dᵢ j} : j < N) a_{δ + dᵢ}`.
+* {forward}`TauCeti.Macdonald.difference_preserves`: for a symmetric polynomial $`f`, $`D_N^r f` is
+  the image of a symmetric polynomial.
+* {forward}`TauCeti.Macdonald.difference_zero`,
+  {forward}`TauCeti.Macdonald.difference_eq_zero_of_lt`: $`D_N^0` is the identity and $`D_N^r = 0`
+  for $`r > N`.
+* {forward}`TauCeti.Macdonald.algEquivOfAlgEquiv_renameEquiv_coordinate`,
+  {forward}`TauCeti.Macdonald.algEquivOfAlgEquiv_renameEquiv_coefficient`,
+  {forward}`TauCeti.Macdonald.algEquivOfAlgEquiv_renameEquiv_shift`: the automorphism of the total
+  fraction ring that permutes the variables along $`\sigma` sends $`x_i` to $`x_{\sigma i}`, and
+  carries the coefficient and the shift of $`I` to those of $`\sigma I`.
+* {forward}`TauCeti.Macdonald.difference_self`: $`D_N^N = t^{N(N-1)/2} \tau_{\mathrm{all}}`.
+* {forward}`TauCeti.Macdonald.algebraMap_rescale_alternant`: rescaling the variables in $`I` by $`t`
+  multiplies $`a_{\delta}` by $`t^{|I|(|I|-1)/2}` times the coefficient of $`I`.
+* {forward}`TauCeti.Macdonald.algebraMap_alternant_mul_difference`: the alternant form
+  $`a_{\delta} \cdot D_N^r f = \sum_{|I| = r} (\tau_{t,I} a_{\delta}) (\tau_{q,I} f)`.
+* {forward}`TauCeti.Macdonald.sum_rescale_alternant_mul_rescale`: for symmetric
+  $`f = \sum_i c_i x^{d_i}` and any exponent vector $`\alpha`,
+  $`\sum_{|I| = r} (\tau_{t,I} a_{\alpha}) (\tau_{q,I} f) = \sum_i c_i e_r(t^{\alpha j} q^{d_i j}) a_{\alpha + d_i}`,
+  the counterpart of {name}`TauCeti.sum_monomial_mul_alternant` for the rescalings.
+* {forward}`TauCeti.Macdonald.algebraMap_alternant_mul_difference_sum_monomial`: for symmetric
+  $`f = \sum_i c_i x^{d_i}`,
+  $`a_{\delta} \cdot D_N^r f = \sum_i c_i e_r(t^j q^{d_i j} : j < N) a_{\delta + d_i}`.
 
 ## Proof
 
-Multiply by the Vandermonde product `V`. Each `V · coefficient t I` is a polynomial `P_I`, since
-the denominators `xᵢ - xⱼ` with `i ∈ I`, `j ∉ I` divide `V` jointly, so `V · D_N^r f` is the image
-of the polynomial `t^{r(r-1)/2} ∑_I P_I τ_I f`. The sum `∑_I P_I τ_I f` is divisible by each
-difference `x_a - x_b`: on the diagonal `x_a = x_b`, the summands with `a` and `b` on the same side
-of `I` vanish, since then `x_a - x_b` divides `P_I`, and exchanging `a` and `b` pairs the remaining
-summands with opposite values, because `V` changes sign while the coefficients and the shifts are
-permuted and `f` is symmetric. So `V` divides the sum, and the quotient, whose image is
-`∑_I coefficient t I · τ_I f`, is symmetric because this sum is invariant under every permutation
-of the variables. Multiplying by `t^{r(r-1)/2}` gives `D_N^r f`. No hypothesis on the
-characteristic or on `q` and `t` is needed.
+Multiply by the Vandermonde product $`V`. Each $`V \cdot \operatorname{coefficient}(t, I)` is a
+polynomial $`P_I`, since the denominators $`x_i - x_j` with $`i \in I`, $`j \notin I` divide $`V`
+jointly, so $`V \cdot D_N^r f` is the image of the polynomial $`t^{r(r-1)/2} \sum_I P_I \tau_I f`.
+The sum $`\sum_I P_I \tau_I f` is divisible by each difference $`x_a - x_b`: on the diagonal
+$`x_a = x_b`, the summands with $`a` and $`b` on the same side of $`I` vanish, since then
+$`x_a - x_b` divides $`P_I`, and exchanging $`a` and $`b` pairs the remaining summands with opposite
+values, because $`V` changes sign while the coefficients and the shifts are permuted and $`f` is
+symmetric. So $`V` divides the sum, and the quotient, whose image is
+$`\sum_I \operatorname{coefficient}(t, I) \cdot \tau_I f`, is symmetric because this sum is
+invariant under every permutation of the variables. Multiplying by $`t^{r(r-1)/2}` gives $`D_N^r f`.
+No hypothesis on the characteristic or on $`q` and $`t` is needed.
 
-For the alternant form, write `a_α` as the antisymmetrization `TauCeti.antisymmetrization` of the
-monomial `x^α`, the signed sum of its renamings along the permutations `w`. Since `f` is symmetric,
-renaming the variables along `w` carries `(τ_{t,J} x^α) (τ_{q,J} f)` to
-`(τ_{t,w J} (w · x^α)) (τ_{q,w J} f)`, the summand of `I = w J` for the renamed monomial, so
-`∑_I (τ_{t,I} a_α) (τ_{q,I} f)` is the antisymmetrization of
-`∑_J (τ_{t,J} x^α) (τ_{q,J} f) = ∑ᵢ cᵢ e_r(t^{α j} q^{dᵢ j}) x^{α + dᵢ}`.
+For the alternant form, write $`a_{\alpha}` as the antisymmetrization
+{name}`TauCeti.antisymmetrization` of the monomial $`x^{\alpha}`, the signed sum of its renamings
+along the permutations $`w`. Since $`f` is symmetric, renaming the variables along $`w` carries
+$`(\tau_{t,J} x^{\alpha}) (\tau_{q,J} f)` to
+$`(\tau_{t,w J} (w \cdot x^{\alpha})) (\tau_{q,w J} f)`, the summand of $`I = w J` for the renamed
+monomial, so $`\sum_I (\tau_{t,I} a_{\alpha}) (\tau_{q,I} f)` is the antisymmetrization of
+$`\sum_J (\tau_{t,J} x^{\alpha}) (\tau_{q,J} f) = \sum_i c_i e_r(t^{\alpha j} q^{d_i j}) x^{\alpha + d_i}`.
 
 ## References
 
-* I. G. Macdonald, *Symmetric Functions and Hall Polynomials*, 2nd ed., Oxford University Press,
-  1995, Chapter VI, §3, (3.4)–(3.5), pp. 315–317; the alternant form of `D_N^r` and its action on
-  monomials are the computation of the same section proving that `D_N^r` is triangular.
+* I. G. Macdonald, _Symmetric Functions and Hall Polynomials_, 2nd ed., Oxford University Press,
+  1995, Chapter VI, §3, (3.4)–(3.5), pp. 315–317; the alternant form of $`D_N^r` and its action on
+  monomials are the computation of the same section proving that $`D_N^r` is triangular.
 -/
 
 public section
@@ -96,23 +108,23 @@ open MvPolynomial Finset
 
 variable {R : Type*} [CommRing R] {N : ℕ}
 
-/-- The variable `xᵢ`, viewed in the total fraction ring of the polynomial ring. -/
+/-- The variable $`x_i`, viewed in the total fraction ring of the polynomial ring. -/
 noncomputable def coordinate (i : Fin N) : FractionRing (MvPolynomial (Fin N) R) :=
   algebraMap (MvPolynomial (Fin N) R) _ (X i)
 
-/-- Unfolding `coordinate`. -/
+/-- Unfolding {name}`coordinate`. -/
 theorem coordinate_def (i : Fin N) :
     (coordinate i : FractionRing (MvPolynomial (Fin N) R)) =
       algebraMap (MvPolynomial (Fin N) R) _ (X i) := (rfl)
 
-/-- The simultaneous `q`-shift `xᵢ ↦ q xᵢ` of the variables in `I`, with values in the total
-fraction ring. -/
+/-- The simultaneous {lean}`q`-shift $`x_i \mapsto q x_i` of the variables in {lean}`I`, with values
+in the total fraction ring. -/
 noncomputable def shift (q : R) (I : Finset (Fin N)) (f : MvPolynomial (Fin N) R) :
     FractionRing (MvPolynomial (Fin N) R) :=
   eval₂ (algebraMap R _)
     (fun i ↦ if i ∈ I then algebraMap R _ q * coordinate i else coordinate i) f
 
-/-- Unfolding `shift`. -/
+/-- Unfolding {name}`shift`. -/
 theorem shift_def (q : R) (I : Finset (Fin N)) (f : MvPolynomial (Fin N) R) :
     shift q I f = eval₂ (algebraMap R _)
       (fun i ↦ if i ∈ I then algebraMap R _ q * coordinate i else coordinate i) f := (rfl)
@@ -123,7 +135,7 @@ theorem shift_C (q : R) (I : Finset (Fin N)) (a : R) :
     shift q I (C a) = algebraMap R _ a := by
   simp only [shift_def, eval₂_C]
 
-/-- A shift scales exactly the variables indexed by `I` by `q`. -/
+/-- A shift scales exactly the variables indexed by {lean}`I` by {lean}`q`. -/
 @[simp]
 theorem shift_X (q : R) (I : Finset (Fin N)) (i : Fin N) :
     shift q I (X i) = if i ∈ I then algebraMap R _ q * coordinate i else coordinate i := by
@@ -171,8 +183,8 @@ theorem shift_sum {ι : Type*} (q : R) (I : Finset (Fin N)) (s : Finset ι)
     shift q I (∑ i ∈ s, f i) = ∑ i ∈ s, shift q I (f i) := by
   simp only [shift_def, eval₂_sum]
 
-/-- The shift of a polynomial is the image of a polynomial: the rescaling of the variables by `q`
-for `i ∈ I` and by `1` otherwise. -/
+/-- The shift of a polynomial is the image of a polynomial: the rescaling of the variables by
+{lean}`q` for $`i \in I` and by $`1` otherwise. -/
 theorem shift_eq_algebraMap (q : R) (I : Finset (Fin N)) (f : MvPolynomial (Fin N) R) :
     shift q I f = algebraMap (MvPolynomial (Fin N) R) _
       (rescale (fun i ↦ if i ∈ I then q else 1) f) := by
@@ -191,26 +203,26 @@ theorem shift_empty (q : R) (f : MvPolynomial (Fin N) R) :
 
 variable [IsDomain R]
 
-/-- The cross-subset coefficient `∏_{i ∈ I, j ∉ I} (t xᵢ - xⱼ) / (xᵢ - xⱼ)`. -/
+/-- The cross-subset coefficient $`\prod_{i \in I, j \notin I} (t x_i - x_j) / (x_i - x_j)`. -/
 noncomputable def coefficient (t : R) (I : Finset (Fin N)) :
     FractionRing (MvPolynomial (Fin N) R) :=
   ∏ i ∈ I, ∏ j ∈ univ \ I,
     (algebraMap R _ t * coordinate i - coordinate j) / (coordinate i - coordinate j)
 
-/-- Unfolding `coefficient`. -/
+/-- Unfolding {name}`coefficient`. -/
 theorem coefficient_def (t : R) (I : Finset (Fin N)) :
     (coefficient t I : FractionRing (MvPolynomial (Fin N) R)) = ∏ i ∈ I, ∏ j ∈ univ \ I,
       (algebraMap R _ t * coordinate i - coordinate j) / (coordinate i - coordinate j) := (rfl)
 
-/-- Macdonald's `r`-th difference operator
-`D_N^r f = t^{r(r-1)/2} ∑_{|I| = r} coefficient t I · shift q I f`, with values in the fraction
-field. -/
+/-- Macdonald's {lean}`r`-th difference operator
+$`D_N^r f = t^{r(r-1)/2} \sum_{|I| = r} \operatorname{coefficient}(t, I) \cdot \operatorname{shift}(q, I, f)`,
+with values in the fraction field. -/
 noncomputable def difference (q t : R) (r : ℕ) (f : MvPolynomial (Fin N) R) :
     FractionRing (MvPolynomial (Fin N) R) :=
   algebraMap R _ (t ^ (r * (r - 1) / 2)) *
     ∑ I ∈ (univ : Finset (Fin N)).powersetCard r, coefficient t I * shift q I f
 
-/-- Unfolding `difference`. -/
+/-- Unfolding {name}`difference`. -/
 theorem difference_def (q t : R) (r : ℕ) (f : MvPolynomial (Fin N) R) :
     difference q t r f = algebraMap R _ (t ^ (r * (r - 1) / 2)) *
       ∑ I ∈ (univ : Finset (Fin N)).powersetCard r, coefficient t I * shift q I f := (rfl)
@@ -266,7 +278,7 @@ theorem coefficient_univ (t : R) :
     (coefficient t univ : FractionRing (MvPolynomial (Fin N) R)) = 1 := by
   simp [coefficient_def]
 
-/-- The top difference operator `D_N^N` is `t^{N(N-1)/2}` times the shift of all variables. -/
+/-- The top difference operator $`D_N^N` is $`t^{N(N-1)/2}` times the shift of all variables. -/
 theorem difference_self (q t : R) (f : MvPolynomial (Fin N) R) :
     difference q t N f = algebraMap R _ (t ^ (N * (N - 1) / 2)) * shift q univ f := by
   have h : (univ : Finset (Fin N)).powersetCard N = {univ} := by
@@ -275,12 +287,13 @@ theorem difference_self (q t : R) (f : MvPolynomial (Fin N) R) :
 
 /-! ### Permuting the variables in the total fraction ring
 
-Renaming the variables along a permutation `σ` extends to the automorphism
-`IsFractionRing.algEquivOfAlgEquiv (renameEquiv R σ)` of the total fraction ring over `R`. -/
+Renaming the variables along a permutation $`\sigma` extends to an automorphism of the total
+fraction ring over $`R`: apply {name}`IsFractionRing.algEquivOfAlgEquiv` to the renaming
+equivalence {name}`MvPolynomial.renameEquiv` along $`\sigma`. -/
 
 omit [IsDomain R] in
-/-- The automorphism of the total fraction ring induced by renaming along `σ` sends `xᵢ` to
-`x_{σ i}`. -/
+/-- The automorphism of the total fraction ring induced by renaming along {lean}`σ` sends $`x_i` to
+$`x_{\sigma i}`. -/
 @[simp]
 theorem algEquivOfAlgEquiv_renameEquiv_coordinate (σ : Equiv.Perm (Fin N)) (i : Fin N) :
     IsFractionRing.algEquivOfAlgEquiv (renameEquiv R σ)
@@ -289,8 +302,8 @@ theorem algEquivOfAlgEquiv_renameEquiv_coordinate (σ : Equiv.Perm (Fin N)) (i :
   rw [coordinate_def, IsFractionRing.algEquivOfAlgEquiv_algebraMap, renameEquiv_apply, rename_X,
     coordinate_def]
 
-/-- The automorphism of the fraction field induced by renaming along `σ` sends the coefficient
-of `I` to the coefficient of `σ I`. -/
+/-- The automorphism of the fraction field induced by renaming along {lean}`σ` sends the coefficient
+of {lean}`I` to the coefficient of $`\sigma I`. -/
 @[simp]
 theorem algEquivOfAlgEquiv_renameEquiv_coefficient (σ : Equiv.Perm (Fin N)) (t : R)
     (I : Finset (Fin N)) :
@@ -301,8 +314,8 @@ theorem algEquivOfAlgEquiv_renameEquiv_coefficient (σ : Equiv.Perm (Fin N)) (t 
   exact prod_congr rfl fun i _ ↦ (prod_equiv σ (fun j ↦ by simp) fun j _ ↦ rfl)
 
 omit [IsDomain R] in
-/-- The automorphism of the total fraction ring induced by renaming along `σ` intertwines the
-shifts of `I` and of `σ I`. -/
+/-- The automorphism of the total fraction ring induced by renaming along {lean}`σ` intertwines the
+shifts of {lean}`I` and of $`\sigma I`. -/
 @[simp]
 theorem algEquivOfAlgEquiv_renameEquiv_shift (σ : Equiv.Perm (Fin N)) (q : R)
     (I : Finset (Fin N)) (f : MvPolynomial (Fin N) R) :
@@ -326,8 +339,8 @@ private theorem algEquivOfAlgEquiv_renameEquiv_sum (σ : Equiv.Perm (Fin N)) (q 
 
 /-! ### Clearing the denominators -/
 
-/-- The Vandermonde product times the coefficient of `I` is the image of a polynomial, which is
-divisible by every difference of two variables on the same side of `I`. -/
+/-- The Vandermonde product times the coefficient of {lean}`I` is the image of a polynomial, which
+is divisible by every difference of two variables on the same side of {lean}`I`. -/
 private theorem exists_algebraMap_eq_vandermonde_mul (t : R) (I : Finset (Fin N)) :
     ∃ P : MvPolynomial (Fin N) R,
       algebraMap _ (FractionRing (MvPolynomial (Fin N) R)) P =
@@ -370,7 +383,7 @@ private theorem exists_algebraMap_eq_vandermonde_mul (t : R) (I : Finset (Fin N)
 /-! ### The difference operators preserve symmetric polynomials -/
 
 /-- Renaming the variables permutes polynomials clearing the denominators of the summands of
-`D_N^r f`, up to the sign of the permutation, for symmetric `f`. -/
+$`D_N^r f`, up to the sign of the permutation, for symmetric {lean}`f`. -/
 private theorem rename_eq_sign_smul {q t : R} {f : MvPolynomial (Fin N) R} (hf : f.IsSymmetric)
     {T : Finset (Fin N) → MvPolynomial (Fin N) R}
     (hT : ∀ I, algebraMap _ (FractionRing (MvPolynomial (Fin N) R)) (T I) =
@@ -386,9 +399,9 @@ private theorem rename_eq_sign_smul {q t : R} {f : MvPolynomial (Fin N) R} (hf :
     algEquivOfAlgEquiv_renameEquiv_shift, hf σ, hT, Units.smul_def, zsmul_eq_mul, map_intCast,
     mul_assoc]
 
-/-- For symmetric `f`, the Vandermonde product divides the sum of polynomials `T I` clearing the
-denominators of the summands of `D_N^r f`, if each `T I` is divisible by the differences of two
-variables on the same side of `I`. -/
+/-- For symmetric {lean}`f`, the Vandermonde product divides the sum of polynomials {lean}`T` of
+$`I` clearing the denominators of the summands of $`D_N^r f`, if each {lean}`T` of $`I` is divisible
+by the differences of two variables on the same side of $`I`. -/
 private theorem vandermonde_dvd_sum {q t : R} {f : MvPolynomial (Fin N) R} (hf : f.IsSymmetric)
     {T : Finset (Fin N) → MvPolynomial (Fin N) R}
     (hT : ∀ I, algebraMap _ (FractionRing (MvPolynomial (Fin N) R)) (T I) =
@@ -413,8 +426,8 @@ private theorem vandermonde_dvd_sum {q t : R} {f : MvPolynomial (Fin N) R} (hf :
   · nth_rw 1 [← hI]
     simp [mem_map_equiv]
 
-/-- **Macdonald's difference operators preserve symmetric polynomials**: for a symmetric
-polynomial `f`, the rational function `D_N^r f` is the image of a symmetric polynomial. -/
+/-- *Macdonald's difference operators preserve symmetric polynomials*: for a symmetric
+polynomial {lean}`f`, the rational function $`D_N^r f` is the image of a symmetric polynomial. -/
 theorem difference_preserves (q t : R) (r : ℕ) (f : MvPolynomial (Fin N) R)
     (hf : f.IsSymmetric) :
     ∃ g : MvPolynomial (Fin N) R, g.IsSymmetric ∧
@@ -445,8 +458,9 @@ theorem difference_preserves (q t : R) (r : ℕ) (f : MvPolynomial (Fin N) R)
 
 /-! ### The alternant form of the difference operators -/
 
-/-- Rescaling the variables indexed by `I` by `t` multiplies the Vandermonde alternant
-`a_δ = ∏_{i < j} (xⱼ - xᵢ)` by `t^{|I|(|I|-1)/2}` times the coefficient of `I`. -/
+/-- Rescaling the variables indexed by {lean}`I` by {lean}`t` multiplies the Vandermonde alternant
+$`a_{\delta} = \prod_{i < j} (x_j - x_i)` by $`t^{|I|(|I|-1)/2}` times the coefficient of {lean}`I`.
+-/
 theorem algebraMap_rescale_alternant (t : R) (I : Finset (Fin N)) :
     algebraMap (MvPolynomial (Fin N) R) (FractionRing (MvPolynomial (Fin N) R))
         (rescale (fun k ↦ if k ∈ I then t else 1) (TauCeti.alternant (Fin N) R fun j ↦ j)) =
@@ -503,9 +517,10 @@ theorem algebraMap_rescale_alternant (t : R) (I : Finset (Fin N)) :
   simp only [prod_mul_distrib]
   ring
 
-/-- **The alternant form of the difference operators**: multiplying `D_N^r f` by the Vandermonde
-alternant `a_δ` gives the polynomial `∑_{|I| = r} (τ_{t,I} a_δ) (τ_{q,I} f)`, where `τ_{u,I}`
-rescales the variables indexed by `I` by `u`. -/
+/-- *The alternant form of the difference operators*: multiplying $`D_N^r f` by the Vandermonde
+alternant $`a_{\delta}` gives the polynomial
+$`\sum_{|I| = r} (\tau_{t,I} a_{\delta}) (\tau_{q,I} f)`, where $`\tau_{u,I}` rescales the variables
+indexed by $`I` by $`u`. -/
 theorem algebraMap_alternant_mul_difference (q t : R) (r : ℕ) (f : MvPolynomial (Fin N) R) :
     algebraMap (MvPolynomial (Fin N) R) (FractionRing (MvPolynomial (Fin N) R))
         (TauCeti.alternant (Fin N) R fun j ↦ j) * difference q t r f =
@@ -522,8 +537,8 @@ section AlternantForm
 variable {σ : Type*} [Fintype σ] [DecidableEq σ]
 
 omit [IsDomain R] in
-/-- For symmetric `f`, renaming the variables along `w` commutes with the sum
-`∑_{|I| = r} (τ_{t,I} g) (τ_{q,I} f)`: the renaming permutes the sets `I`. -/
+/-- For symmetric {lean}`f`, renaming the variables along {lean}`w` commutes with the sum
+$`\sum_{|I| = r} (\tau_{t,I} g) (\tau_{q,I} f)`: the renaming permutes the sets $`I`. -/
 private theorem sum_rescale_rename_mul_rescale {q t : R} {r : ℕ} {f : MvPolynomial σ R}
     (hf : f.IsSymmetric) (w : Equiv.Perm σ) (g : MvPolynomial σ R) :
     ∑ I ∈ (univ : Finset σ).powersetCard r,
@@ -537,10 +552,11 @@ private theorem sum_rescale_rename_mul_rescale {q t : R} {r : ℕ} {f : MvPolyno
   simp [rescale_rename, Function.comp_def, mem_map_equiv]
 
 omit [IsDomain R] in
-/-- For a symmetric polynomial `f = ∑_{i ∈ s} cᵢ x^{dᵢ}` and an exponent vector `α`, the sum
-`∑_{|I| = r} (τ_{t,I} a_α) (τ_{q,I} f)`, where `τ_{u,I}` rescales the variables indexed by `I` by
-`u`, is `∑_{i ∈ s} cᵢ e_r(t^{α j} q^{dᵢ j}) a_{α + dᵢ}`, with `e_r` the `r`-th elementary
-symmetric function of the family indexed by the variables `j`. -/
+/-- For a symmetric polynomial $`f = \sum_{i \in s} c_i x^{d_i}` and an exponent vector {lean}`α`,
+the sum $`\sum_{|I| = r} (\tau_{t,I} a_{\alpha}) (\tau_{q,I} f)`, where $`\tau_{u,I}` rescales the
+variables indexed by $`I` by $`u`, is
+$`\sum_{i \in s} c_i e_r(t^{\alpha j} q^{d_i j}) a_{\alpha + d_i}`, with $`e_r` the {lean}`r`-th
+elementary symmetric function of the family indexed by the variables $`j`. -/
 theorem sum_rescale_alternant_mul_rescale (q t : R) (r : ℕ) (α : σ → ℕ) {ι : Type*}
     (s : Finset ι) (d : ι → σ →₀ ℕ) (c : ι → R)
     (hf : (∑ i ∈ s, monomial (d i) (c i)).IsSymmetric) :
@@ -582,11 +598,11 @@ theorem sum_rescale_alternant_mul_rescale (q t : R) (r : ℕ) (α : σ → ℕ) 
 
 end AlternantForm
 
-/-- **Macdonald's difference operators on a symmetric polynomial**, in alternant form: for a
-symmetric polynomial `f = ∑_{i ∈ s} cᵢ x^{dᵢ}`,
-`a_δ · D_N^r f = ∑_{i ∈ s} cᵢ e_r(t^j q^{dᵢ j} : j < N) a_{δ + dᵢ}`,
-where `a_δ` is the Vandermonde alternant of the exponents `δ = (0, 1, …, N - 1)` and `e_r` is the
-`r`-th elementary symmetric function. -/
+/-- *Macdonald's difference operators on a symmetric polynomial*, in alternant form: for a symmetric
+polynomial $`f = \sum_{i \in s} c_i x^{d_i}`,
+$`a_{\delta} \cdot D_N^r f = \sum_{i \in s} c_i e_r(t^j q^{d_i j} : j < N) a_{\delta + d_i}`, where
+$`a_{\delta}` is the Vandermonde alternant of the exponents $`\delta = (0, 1, \ldots, N - 1)` and
+$`e_r` is the {lean}`r`-th elementary symmetric function. -/
 theorem algebraMap_alternant_mul_difference_sum_monomial (q t : R) (r : ℕ) {ι : Type*}
     (s : Finset ι) (d : ι → Fin N →₀ ℕ) (c : ι → R)
     (hf : (∑ i ∈ s, monomial (d i) (c i)).IsSymmetric) :

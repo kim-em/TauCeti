@@ -9,36 +9,44 @@ public import TauCeti.RingTheory.MvPolynomial.Initial.Algebra
 public import TauCeti.RingTheory.MvPolynomial.SAGBI.Rees
 public import TauCeti.RingTheory.MvPolynomial.Subalgebra.WeightFiltration
 import TauCeti.Algebra.Polynomial.AlgHom
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Bounded expressions and the induced weight Rees algebra
 
-Suppose `c i` has weight at most `d i`, with component `g i` in weight `d i`. If relations
-`r j` generate the kernel of substitution by `g`, and each substituted relation has an
-expression `Q j` of strictly smaller weight, every element of `R[c]` of ambient weight at
-most `n` has an expression in the `c i` of weight at most `n`. The bound concerns the
+Suppose $`c(i)` has weight at most $`d(i)`, with component $`g(i)` in weight $`d(i)`. If relations
+$`r(j)` generate the kernel of substitution by $`g`, and each substituted relation has an
+expression $`Q(j)` of strictly smaller weight, every element of $`R[c]` of ambient weight at
+most $`n` has an expression in the $`c(i)` of weight at most $`n`. The bound concerns the
 whole expression, including cancellations, rather than just its substituted value.
 
-Consequently the image of `weightReesAeval c d` is precisely the embedded Rees algebra
-`Subalgebra.weightReesAlgebra` of the induced weight filtration
-(`Subalgebra.map_weightReesAlgebra_eq_range_weightReesAeval`), and when `c` generates `A`, the
-lifted presentation `weightReesAevalLift` surjects onto `A.weightReesAlgebra w`
-(`TauCeti.MvPolynomial.weightReesAevalLift_surjective`); when the generator index `ι` is finite,
-`A.weightReesAlgebra w` is of finite type over `R[t]` (`Subalgebra.finiteType_weightReesAlgebra`).
-The weight-initial algebra `(Algebra.adjoin R (Set.range c)).weightInitialAlgebra w` is `R[g]`
-(`TauCeti.MvPolynomial.weightInitialAlgebra_adjoin_eq`). These results use the same relation
-certificates as `ker_weightReesAeval_eq_span`, so the presentation describes the actual induced
-filtration, as well as its kernel. Zero weights, scalar generators, empty families, and arbitrary
-commutative rings are allowed.
+Consequently the image of $`\operatorname{weightReesAeval}(c, d)` is precisely the embedded Rees
+algebra {name}`Subalgebra.weightReesAlgebra` of the induced weight filtration
+({forward}`Subalgebra.map_weightReesAlgebra_eq_range_weightReesAeval`), and when $`c` generates
+$`A`, the lifted presentation {forward}`TauCeti.MvPolynomial.weightReesAevalLift` surjects onto
+{name}`Subalgebra.weightReesAlgebra` of $`A` for the weight $`w`
+({forward}`TauCeti.MvPolynomial.weightReesAevalLift_surjective`); when the generator index $`\iota`
+is finite, {name}`Subalgebra.weightReesAlgebra` of $`A` for the weight $`w` is of finite type over
+$`R[t]` ({forward}`Subalgebra.finiteType_weightReesAlgebra`). The weight-initial algebra
+{name}`Subalgebra.weightInitialAlgebra` for the weight $`w` of the subalgebra {name}`Algebra.adjoin`
+$`R` of {name}`Set.range` $`c` is $`R[g]`
+({forward}`TauCeti.MvPolynomial.weightInitialAlgebra_adjoin_eq`). These results use the same
+relation certificates as
+{name (full := TauCeti.MvPolynomial.ker_weightReesAeval_eq_span)}`ker_weightReesAeval_eq_span`, so
+the presentation describes the actual induced filtration, as well as its kernel. Zero weights,
+scalar generators, empty families, and arbitrary commutative rings are allowed.
 
-The reduction step is `exists_finsupp_sub_sum_mem_weightFiltrationLT` from
-`TauCeti.RingTheory.MvPolynomial.SAGBI.Rees`: cancel the top block of an expression by
+The reduction step is
+{name (full := TauCeti.MvPolynomial.exists_finsupp_sub_sum_mem_weightFiltrationLT)}`exists_finsupp_sub_sum_mem_weightFiltrationLT`
+from {module}`TauCeti.RingTheory.MvPolynomial.SAGBI.Rees`: cancel the top block of an expression by
 lifted relations, then induct on its weight.
 
 ## References
 
-* B. Sturmfels, *Gröbner Bases and Convex Polytopes*, AMS, 1996, Chapter 11.
-* L. Robbiano, M. Sweedler, *Subalgebra bases*, in *Commutative Algebra (Salvador, 1988)*,
+* B. Sturmfels, _Gröbner Bases and Convex Polytopes_, AMS, 1996, Chapter 11.
+* L. Robbiano, M. Sweedler, _Subalgebra bases_, in _Commutative Algebra (Salvador, 1988)_,
   Lecture Notes in Mathematics 1430, Springer, 1990, 61–87.
 -/
 
@@ -87,8 +95,8 @@ theorem exists_aeval_eq_of_mem_adjoin_of_mem_weightFiltration
   exact reduce (P.weightedTotalDegree d) P
     (mem_weightFiltration_iff_weightedTotalDegree_le.2 le_rfl) hP
 
-/-- Every homogeneous component at a prescribed upper weight bound of an element of `R[c]`
-belongs to `R[g]`, under the bounded relation certificates. -/
+/-- Every homogeneous component at a prescribed upper weight bound of an element of $`R[c]`
+belongs to $`R[g]`, under the bounded relation certificates. -/
 theorem weightedHomogeneousComponent_mem_adjoin_of_mem_weightFiltration
     (hc : ∀ i, c i ∈ weightFiltration R w (d i))
     (hg : ∀ i, weightedHomogeneousComponent w (d i) (c i) = g i)
@@ -105,8 +113,8 @@ theorem weightedHomogeneousComponent_mem_adjoin_of_mem_weightFiltration
   rw [weightedHomogeneousComponent_aeval_of_mem_weightFiltration hc hg hPn, ← aeval_range]
   exact ⟨_, rfl⟩
 
-/-- The bounded relation certificates identify the entire weight-initial algebra of `R[c]`
-with `R[g]`. This uses initial forms of all elements, rather than just of the generators. -/
+/-- The bounded relation certificates identify the entire weight-initial algebra of $`R[c]`
+with $`R[g]`. This uses initial forms of all elements, rather than just of the generators. -/
 theorem weightInitialAlgebra_adjoin_eq
     (hc : ∀ i, c i ∈ weightFiltration R w (d i))
     (hg : ∀ i, weightedHomogeneousComponent w (d i) (c i) = g i)
@@ -133,7 +141,7 @@ theorem weightInitialAlgebra_adjoin_eq
       exact zero_mem _
 
 /-- The image of the Rees presentation is the Rees algebra of the induced weight filtration
-on `R[c]`: the coefficient of `t^n` belongs to `R[c]` and has ambient weight at most `n`. -/
+on $`R[c]`: the coefficient of $`t^n` belongs to $`R[c]` and has ambient weight at most $`n`. -/
 theorem mem_range_weightReesAeval_iff
     (hc : ∀ i, c i ∈ weightFiltration R w (d i))
     (hg : ∀ i, weightedHomogeneousComponent w (d i) (c i) = g i)
@@ -163,7 +171,7 @@ theorem mem_range_weightReesAeval_iff
       rw [weightReesAeval_weightHomogenization hPn, hP]⟩
 
 /-- The image of the Rees presentation is the intersection of the ambient weight Rees
-algebra with the polynomial algebra having coefficients in `R[c]`. -/
+algebra with the polynomial algebra having coefficients in $`R[c]`. -/
 theorem range_weightReesAeval_eq_inf
     (hc : ∀ i, c i ∈ weightFiltration R w (d i))
     (hg : ∀ i, weightedHomogeneousComponent w (d i) (c i) = g i)
@@ -215,8 +223,8 @@ open _root_.MvPolynomial
 open scoped Polynomial
 
 attribute [local instance] Polynomial.algebra in
-/-- Under bounded relation certificates, `weightReesAevalLift` surjects onto the induced weight
-Rees algebra `A.weightReesAlgebra w` whenever the `c i` generate `A`. -/
+/-- Under bounded relation certificates, {name}`weightReesAevalLift` surjects onto the induced
+weight Rees algebra {lean}`A.weightReesAlgebra w` whenever the $`c(i)` generate {lean}`A`. -/
 theorem weightReesAevalLift_surjective {σ ι J R : Type*} [CommRing R]
     {w : σ → ℕ} {c g : ι → MvPolynomial σ R} {d : ι → ℕ}
     {r Q : J → MvPolynomial ι R} {e : J → ℕ} {A : Subalgebra R (MvPolynomial σ R)}
@@ -250,7 +258,7 @@ open scoped Polynomial
 
 attribute [local instance] Polynomial.algebra in
 /-- Under bounded relation certificates with a finite generator index, the induced weight Rees
-algebra `A.weightReesAlgebra w` is of finite type over `R[t]`. -/
+algebra {lean}`A.weightReesAlgebra w` is of finite type over $`R[t]`. -/
 theorem finiteType_weightReesAlgebra {σ ι J R : Type*} [CommRing R] [Finite ι]
     (A : Subalgebra R (MvPolynomial σ R)) (w : σ → ℕ)
     {c g : ι → MvPolynomial σ R} {d : ι → ℕ}

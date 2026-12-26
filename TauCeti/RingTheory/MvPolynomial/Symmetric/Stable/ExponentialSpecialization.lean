@@ -13,60 +13,66 @@ import TauCeti.Combinatorics.Enumerative.Partition.Dominance
 import TauCeti.Combinatorics.Enumerative.Partition.MergeCount
 import Mathlib.Data.Nat.Choose.Cast
 import TauCeti.Data.Finsupp.Antidiagonal
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # The squarefree coefficients and the exponential specialization
 
-The **squarefree coefficient** `sf(f)` of a symmetric function `f` of degree `n` is the coefficient
-of the squarefree monomial `x₀ x₁ ⋯ x_{n-1}` in its specialization to `n` variables, that is, its
-coordinate at the monomial symmetric function `m_(1ⁿ)`. By symmetry it is the coefficient of every
-squarefree monomial `∏_{i ∈ S} xᵢ` with `#S = n`, in every alphabet
-(`TauCeti.SymmetricFunction.coeff_sum_single_specialization`). On all of `Λ_R`,
-`TauCeti.SymmetricFunction.squarefreeCoeff R n` reads `sf` off the homogeneous component of degree
-`n`.
+The *squarefree coefficient* $`\operatorname{sf}(f)` of a symmetric function $`f` of degree $`n` is
+the coefficient of the squarefree monomial $`x_0 x_1 \cdots x_{n-1}` in its specialization to $`n`
+variables, that is, its coordinate at the monomial symmetric function $`m_{1^n}`. By symmetry it is
+the coefficient of every squarefree monomial $`\prod_{i \in S} x_i` with $`\#S = n`, in every
+alphabet ({forward}`TauCeti.SymmetricFunction.coeff_sum_single_specialization`). On all of
+$`\Lambda_R`, {forward}`TauCeti.SymmetricFunction.squarefreeCoeff` (at $`R` and $`n`) reads
+$`\operatorname{sf}` off the homogeneous component of degree $`n`.
 
-Splitting a squarefree monomial of degree `N` into two squarefree monomials amounts to choosing a
+Splitting a squarefree monomial of degree $`N` into two squarefree monomials amounts to choosing a
 subset of its variables, so the squarefree coefficients satisfy the Leibniz rule
-`sf_N(f g) = ∑_{i + j = N} C(N, i) sf_i(f) sf_j(g)` over every commutative ring
-(`TauCeti.SymmetricFunction.squarefreeCoeff_mul`). For `f` of degree `n` and `g` of degree `m` it
-reads `sf(f g) = C(n + m, n) sf(f) sf(g)`
-(`TauCeti.SymmetricFunction.squarefreeCoeff_of_mul_of`). The squarefree coefficient of a Schur
-function `s_λ` is the Kostka number `K_{λ (1ⁿ)}`, the number `f^λ` of standard tableaux of shape
-`λ`; so `sf(h_n) = sf(e_n) = 1`, while `sf(p_1) = 1` and `sf(p_n) = 0` for `n ≥ 2`.
+$`sf_N(f g) = \sum_{i + j = N} C(N, i) sf_i(f) sf_j(g)` over every commutative ring
+({forward}`TauCeti.SymmetricFunction.squarefreeCoeff_mul`). For $`f` of degree $`n` and $`g` of
+degree $`m` it reads $`sf(f g) = C(n + m, n)\, sf(f)\, sf(g)`
+({forward}`TauCeti.SymmetricFunction.squarefreeCoeff_of_mul_of`). The squarefree coefficient of a
+Schur function $`s_\lambda` is the Kostka number $`K_{\lambda (1^n)}`, the number $`f^\lambda` of
+standard tableaux of shape $`\lambda`; so $`sf(h_n) = sf(e_n) = 1`, while $`sf(p_1) = 1` and
+$`sf(p_n) = 0` for $`n \ge 2`.
 
-Over a `ℚ`-algebra the Leibniz rule says that `ex(f) = ∑_n sf(f_n) tⁿ / n!` is multiplicative:
-this is the **exponential specialization**
-`TauCeti.SymmetricFunction.exponentialSpecialization R : Λ_R →ₐ[R] R⟦t⟧`. It sends `p_1` to `t`
-and `p_n` to `0` for `n ≥ 2`, and is the only algebra homomorphism doing so
-(`TauCeti.SymmetricFunction.eq_exponentialSpecialization`). It sends `h_n` and `e_n` to `tⁿ / n!`
-and `s_λ` to `f^λ tⁿ / n!`.
+Over a $`\mathbb{Q}`-algebra the Leibniz rule says that $`ex(f) = \sum_n sf(f_n) t^n / n!` is
+multiplicative: this is the *exponential specialization*
+{forward}`TauCeti.SymmetricFunction.exponentialSpecialization` (at $`R`), an $`R`-algebra
+homomorphism $`\Lambda_R \to R[[t]]`. It sends $`p_1` to $`t`
+and $`p_n` to $`0` for $`n \ge 2`, and is the only algebra homomorphism doing so
+({forward}`TauCeti.SymmetricFunction.eq_exponentialSpecialization`). It sends $`h_n` and $`e_n` to
+$`t^n / n!` and $`s_\lambda` to $`f^\lambda t^n / n!`.
 
 ## Main definitions
 
-* `TauCeti.SymmetricFunction.squarefreeCoeff R n`: the squarefree coefficient in degree `n`, the
-  coordinate at `m_(1ⁿ)`.
-* `TauCeti.SymmetricFunction.exponentialSpecialization R`: the exponential specialization
-  `Λ_R →ₐ[R] R⟦t⟧`, for a `ℚ`-algebra `R`.
+* {forward}`TauCeti.SymmetricFunction.squarefreeCoeff` (at $`R` and $`n`): the squarefree
+  coefficient in degree $`n`, the coordinate at $`m_{1^n}`.
+* {forward}`TauCeti.SymmetricFunction.exponentialSpecialization` (at $`R`): the exponential specialization
+  (an $`R`-algebra homomorphism from $`\Lambda_R` to $`R[[t]]`), for a $`\mathbb{Q}`-algebra $`R`.
 
 ## Main results
 
-* `TauCeti.SymmetricFunction.squarefreeCoeff_of_mul_of`: `sf(f g) = C(n + m, n) sf(f) sf(g)`.
-* `TauCeti.SymmetricFunction.squarefreeCoeff_of_stableSchur`: `sf(s_λ) = f^λ`.
-* `TauCeti.SymmetricFunction.exponentialSpecialization_of_stablePsum_one`,
-  `TauCeti.SymmetricFunction.exponentialSpecialization_of_stablePsum`,
-  `TauCeti.SymmetricFunction.eq_exponentialSpecialization`: `ex` is the algebra homomorphism with
-  `ex(p_1) = t` and `ex(p_n) = 0` for `n ≥ 2`.
-* `TauCeti.SymmetricFunction.exponentialSpecialization_of_stableHsymm`,
-  `TauCeti.SymmetricFunction.exponentialSpecialization_of_stableEsymm`,
-  `TauCeti.SymmetricFunction.exponentialSpecialization_of_stableSchur`:
-  `ex(h_n) = ex(e_n) = tⁿ / n!` and `ex(s_λ) = f^λ tⁿ / n!`.
+* {forward}`TauCeti.SymmetricFunction.squarefreeCoeff_of_mul_of`:
+  $`sf(f g) = C(n + m, n)\, sf(f)\, sf(g)`.
+* {forward}`TauCeti.SymmetricFunction.squarefreeCoeff_of_stableSchur`: $`sf(s_\lambda) = f^\lambda`.
+* {forward}`TauCeti.SymmetricFunction.exponentialSpecialization_of_stablePsum_one`,
+  {forward}`TauCeti.SymmetricFunction.exponentialSpecialization_of_stablePsum`,
+  {forward}`TauCeti.SymmetricFunction.eq_exponentialSpecialization`: $`ex` is the algebra
+  homomorphism with $`ex(p_1) = t` and $`ex(p_n) = 0` for $`n \ge 2`.
+* {forward}`TauCeti.SymmetricFunction.exponentialSpecialization_of_stableHsymm`,
+  {forward}`TauCeti.SymmetricFunction.exponentialSpecialization_of_stableEsymm`,
+  {forward}`TauCeti.SymmetricFunction.exponentialSpecialization_of_stableSchur`:
+  $`ex(h_n) = ex(e_n) = t^n / n!` and $`ex(s_\lambda) = f^\lambda t^n / n!`.
 
 ## References
 
-* [I. G. Macdonald, *Symmetric Functions and Hall Polynomials*][macdonald1995], Chapter I,
+* {cite "macdonald1995"}[I. G. Macdonald, _Symmetric Functions and Hall Polynomials_], Chapter I,
   Section 3, Example 5: the exponential specialization.
-* R. P. Stanley, *Enumerative Combinatorics*, Volume 2, §7.8: the exponential specialization
-  `ex`, with `ex(p_1) = t`, `ex(p_n) = 0` for `n ≥ 2`, and `ex(s_λ) = f^λ tⁿ / n!`.
+* R. P. Stanley, _Enumerative Combinatorics_, Volume 2, §7.8: the exponential specialization $`ex`,
+  with $`ex(p_1) = t`, $`ex(p_n) = 0` for $`n \ge 2`, and $`ex(s_\lambda) = f^\lambda t^n / n!`.
 -/
 
 public section
@@ -82,32 +88,32 @@ section CommRing
 variable {R : Type*} [CommRing R] {n m : ℕ}
 
 variable (R) in
-/-- **The squarefree coefficient in degree `n`** of a symmetric function: the coordinate of its
-homogeneous component of degree `n` at the monomial symmetric function `m_(1ⁿ)`, that is, the
-coefficient of `x₀ x₁ ⋯ x_{n-1}` in its specialization to `n` variables
-(`TauCeti.SymmetricFunction.coeff_sum_single_specialization`). -/
+/-- *The squarefree coefficient in degree {lean}`n`* of a symmetric function: the coordinate of its
+homogeneous component of degree {lean}`n` at the monomial symmetric function $`m_{1^n}`, that is,
+the coefficient of $`x_0 x_1 \cdots x_{n-1}` in its specialization to {lean}`n` variables
+({forward}`TauCeti.SymmetricFunction.coeff_sum_single_specialization`). -/
 noncomputable def squarefreeCoeff (n : ℕ) : SymmetricFunction R →ₗ[R] R :=
   (monomialBasis R).coord ⟨n, Nat.Partition.ones n⟩
 
-/-- The squarefree coefficient in degree `n` is the coordinate of the homogeneous component of
-degree `n` at `m_(1ⁿ)`. -/
+/-- The squarefree coefficient in degree {lean}`n` is the coordinate of the homogeneous component of
+degree {lean}`n` at $`m_{1^n}`. -/
 theorem squarefreeCoeff_apply (n : ℕ) (x : SymmetricFunction R) :
     squarefreeCoeff R n x = (stableMsymmBasis R n).repr (x n) (Nat.Partition.ones n) := by
   rw [squarefreeCoeff, Module.Basis.coord_apply, monomialBasis_repr_apply]
 
-/-- The squarefree coefficient in degree `n` of a symmetric function of degree `n` is its
-coordinate at `m_(1ⁿ)`. -/
+/-- The squarefree coefficient in degree {lean}`n` of a symmetric function of degree {lean}`n` is
+its coordinate at $`m_{1^n}`. -/
 theorem squarefreeCoeff_of (f : stableSymmetricSubmodule R n) :
     squarefreeCoeff R n (of _ n f) = (stableMsymmBasis R n).repr f (Nat.Partition.ones n) := by
   rw [squarefreeCoeff_apply, of_eq_same]
 
-/-- A symmetric function of degree `n` has no squarefree coefficient in any other degree. -/
+/-- A symmetric function of degree {lean}`n` has no squarefree coefficient in any other degree. -/
 @[simp]
 theorem squarefreeCoeff_of_of_ne (h : n ≠ m) (f : stableSymmetricSubmodule R n) :
     squarefreeCoeff R m (of _ n f) = 0 := by
   rw [squarefreeCoeff_apply, of_eq_of_ne _ _ _ h.symm, map_zero, _root_.zero_apply]
 
-/-- **The squarefree coefficients of the unit**: `sf_0(1) = 1`, and `sf_n(1) = 0` for `n ≠ 0`. -/
+/-- *The squarefree coefficients of the unit*: $`sf_0(1) = 1`, and $`sf_n(1) = 0` for $`n \ne 0`. -/
 @[simp]
 theorem squarefreeCoeff_one (n : ℕ) :
     squarefreeCoeff R n 1 = if n = 0 then 1 else 0 := by
@@ -118,9 +124,9 @@ theorem squarefreeCoeff_one (n : ℕ) :
       Subsingleton.elim (Nat.Partition.ones 0) (.indiscrete 0), Finsupp.single_eq_same]
   · exact squarefreeCoeff_of_of_ne (Ne.symm hn) _
 
-/-- **The squarefree coefficients of a specialization are squarefree coefficients**: in any
-alphabet `Fin d`, the coefficient of the squarefree monomial `∏_{i ∈ S} xᵢ` in the specialization of
-a symmetric function `x` is `sf_{#S}(x)`. -/
+/-- *The squarefree coefficients of a specialization are squarefree coefficients*: in any alphabet
+{lean}`Fin d`, the coefficient of the squarefree monomial $`\prod_{i \in S} x_i` in the
+specialization of a symmetric function {lean}`x` is $`sf_{\#S}(x)`. -/
 theorem coeff_sum_single_specialization {d : ℕ} (x : SymmetricFunction R) (S : Finset (Fin d)) :
     (specialization R d x).coeff (∑ i ∈ S, Finsupp.single i 1) = squarefreeCoeff R #S x := by
   have hdeg : (∑ i ∈ S, Finsupp.single i 1 : Fin d →₀ ℕ).degree = #S := by simp [map_sum]
@@ -130,9 +136,9 @@ theorem coeff_sum_single_specialization {d : ℕ} (x : SymmetricFunction R) (S :
   rw [← h, homogeneousComponent_specialization, coeff_stableSymmetricProj _ _ hdeg,
     weightPartition_sum_single_one, squarefreeCoeff_apply]
 
-/-- **The Leibniz rule for the squarefree coefficients**:
-`sf_N(x y) = ∑_{i + j = N} C(N, i) sf_i(x) sf_j(y)`, since splitting the squarefree monomial
-`x₀ ⋯ x_{N-1}` into two monomials amounts to choosing a subset of its letters. -/
+/-- *The Leibniz rule for the squarefree coefficients*:
+$`sf_N(x y) = \sum_{i + j = N} C(N, i) sf_i(x) sf_j(y)`, since splitting the squarefree monomial
+$`x_0 \cdots x_{N-1}` into two monomials amounts to choosing a subset of its letters. -/
 theorem squarefreeCoeff_mul (N : ℕ) (x y : SymmetricFunction R) :
     squarefreeCoeff R N (x * y) = ∑ p ∈ antidiagonal N,
       (N.choose p.1 : R) * squarefreeCoeff R p.1 x * squarefreeCoeff R p.2 y := by
@@ -152,8 +158,8 @@ theorem squarefreeCoeff_mul (N : ℕ) (x y : SymmetricFunction R) :
       (fun i j => (N.choose i : R) * squarefreeCoeff R i x * squarefreeCoeff R j y)]
   exact sum_congr rfl fun k _ => by rw [nsmul_eq_mul, mul_assoc]
 
-/-- **The squarefree coefficient of a product of homogeneous symmetric functions**: for `f` of
-degree `n` and `g` of degree `m`, `sf(f g) = C(n + m, n) sf(f) sf(g)`. -/
+/-- *The squarefree coefficient of a product of homogeneous symmetric functions*: for {lean}`f` of
+degree {lean}`n` and {lean}`g` of degree {lean}`m`, $`sf(f g) = C(n + m, n)\, sf(f)\, sf(g)`. -/
 theorem squarefreeCoeff_of_mul_of (f : stableSymmetricSubmodule R n)
     (g : stableSymmetricSubmodule R m) :
     squarefreeCoeff R (n + m) (of _ n f * of _ m g) =
@@ -163,15 +169,16 @@ theorem squarefreeCoeff_of_mul_of (f : stableSymmetricSubmodule R n)
     rw [squarefreeCoeff_of_of_ne hpn.symm, mul_zero, zero_mul]
   · exact (h (mem_antidiagonal.mpr rfl)).elim
 
-/-- **The squarefree coefficient of a Schur function counts the standard tableaux**:
-`sf(s_λ) = K_{λ (1ⁿ)} = f^λ`, the number of standard Young tableaux of the shape of `λ`. -/
+/-- *The squarefree coefficient of a Schur function counts the standard tableaux*:
+$`sf(s_\lambda) = K_{\lambda (1^n)} = f^\lambda`, the number of standard Young tableaux of the shape
+of $`\lambda`. -/
 @[simp]
 theorem squarefreeCoeff_of_stableSchur (μ : n.Partition) :
     squarefreeCoeff R n (of _ n (stableSchur R μ)) =
       standardCount (YoungDiagram.ofPartition μ) := by
   rw [squarefreeCoeff_of, stableMsymmBasis_repr_stableSchur, kostkaNumber_ones]
 
-/-- The squarefree coefficient of the complete homogeneous symmetric function: `sf(h_n) = 1`. -/
+/-- The squarefree coefficient of the complete homogeneous symmetric function: $`sf(h_n) = 1`. -/
 @[simp]
 theorem squarefreeCoeff_of_stableHsymm (n : ℕ) :
     squarefreeCoeff R n (of _ n (stableHsymm R n)) = 1 := by
@@ -179,7 +186,7 @@ theorem squarefreeCoeff_of_stableHsymm (n : ℕ) :
     standardCount_eq_one_of_colLen_le_one (YoungDiagram.colLen_ofPartition_indiscrete_le_one n),
     Nat.cast_one]
 
-/-- The squarefree coefficient of the elementary symmetric function: `sf(e_n) = 1`. -/
+/-- The squarefree coefficient of the elementary symmetric function: $`sf(e_n) = 1`. -/
 @[simp]
 theorem squarefreeCoeff_of_stableEsymm (n : ℕ) :
     squarefreeCoeff R n (of _ n (stableEsymm R n)) = 1 := by
@@ -187,8 +194,8 @@ theorem squarefreeCoeff_of_stableEsymm (n : ℕ) :
     standardCount_eq_one_of_rowLen_le_one (YoungDiagram.rowLen_ofPartition_ones_le_one n 0),
     Nat.cast_one]
 
-/-- **The squarefree coefficients of the power sums**: `sf(p_1) = 1`, and `sf(p_n) = 0` for
-`n ≥ 2`, since `x₀ ⋯ x_{n-1}` is not a power of a single letter. -/
+/-- *The squarefree coefficients of the power sums*: $`sf(p_1) = 1`, and $`sf(p_n) = 0` for
+$`n \ge 2`, since $`x_0 \cdots x_{n-1}` is not a power of a single letter. -/
 @[simp]
 theorem squarefreeCoeff_of_stablePsum (hn : n ≠ 0) :
     squarefreeCoeff R n (of _ n (stablePsum R hn)) = if n = 1 then 1 else 0 := by
@@ -213,7 +220,7 @@ section Rat
 variable {R : Type*} [CommRing R] [Algebra ℚ R] {n : ℕ}
 
 variable (R) in
-/-- The exponential specialization as a linear map: `x ↦ ∑_n sf_n(x) tⁿ / n!`. -/
+/-- The exponential specialization as a linear map: $`x \mapsto \sum_n sf_n(x) t^n / n!`. -/
 private noncomputable def exponentialSpecializationLinearMap :
     SymmetricFunction R →ₗ[R] PowerSeries R where
   toFun x := PowerSeries.mk fun n => (n.factorial : ℚ)⁻¹ • squarefreeCoeff R n x
@@ -235,10 +242,11 @@ private theorem coeff_exponentialSpecializationLinearMap (n : ℕ) (x : Symmetri
   rw [exponentialSpecializationLinearMap_apply, PowerSeries.coeff_mk]
 
 variable (R) in
-/-- **The exponential specialization** `ex : Λ_R →ₐ[R] R⟦t⟧` over a `ℚ`-algebra `R`:
-`ex(x) = ∑_n sf_n(x) tⁿ / n!`, with `sf_n(x)` the squarefree coefficient of `x` in degree `n`. It is
-multiplicative by the Leibniz rule `TauCeti.SymmetricFunction.squarefreeCoeff_mul`, and its
-coefficients are read off by `TauCeti.SymmetricFunction.coeff_exponentialSpecialization`. -/
+/-- *The exponential specialization* $`ex`, an $`R`-algebra homomorphism from $`\Lambda_R` to
+$`R[[t]]`, over a $`\mathbb{Q}`-algebra {lean}`R`: $`ex(x) = \sum_n sf_n(x) t^n / n!`, with
+$`sf_n(x)` the squarefree coefficient of $`x` in degree $`n`. It is multiplicative by the Leibniz
+rule {name}`TauCeti.SymmetricFunction.squarefreeCoeff_mul`, and its coefficients are read off by
+{forward}`TauCeti.SymmetricFunction.coeff_exponentialSpecialization`. -/
 noncomputable def exponentialSpecialization : SymmetricFunction R →ₐ[R] PowerSeries R :=
   AlgHom.ofLinearMap (exponentialSpecializationLinearMap R)
     (PowerSeries.ext fun n => by
@@ -260,16 +268,16 @@ noncomputable def exponentialSpecialization : SymmetricFunction R →ₐ[R] Powe
       -- The binomial coefficient acts on `R` through `ℚ`.
       rw [mul_assoc, Nat.cast_smul_eq_nsmul, nsmul_eq_mul]
 
-/-- **The coefficients of the exponential specialization**: the coefficient of `tⁿ` in `ex(x)` is
-`sf_n(x) / n!`. -/
+/-- *The coefficients of the exponential specialization*: the coefficient of $`t^n` in
+$`\operatorname{ex}(x)` is $`sf_n(x) / n!`. -/
 @[simp]
 theorem coeff_exponentialSpecialization (n : ℕ) (x : SymmetricFunction R) :
     PowerSeries.coeff n (exponentialSpecialization R x) =
       (n.factorial : ℚ)⁻¹ • squarefreeCoeff R n x :=
   coeff_exponentialSpecializationLinearMap n x
 
-/-- **The exponential specialization of a homogeneous symmetric function**: `f` of degree `n` goes
-to `sf(f) tⁿ / n!`. -/
+/-- *The exponential specialization of a homogeneous symmetric function*: {lean}`f` of degree
+{lean}`n` goes to $`sf(f) t^n / n!`. -/
 theorem exponentialSpecialization_of (f : stableSymmetricSubmodule R n) :
     exponentialSpecialization R (of _ n f) =
       ((n.factorial : ℚ)⁻¹ • squarefreeCoeff R n (of _ n f)) • PowerSeries.X ^ n := by
@@ -279,8 +287,8 @@ theorem exponentialSpecialization_of (f : stableSymmetricSubmodule R n) :
   · rw [ite_eq_left rfl, smul_eq_mul, mul_one]
   · rw [ite_eq_right hk, squarefreeCoeff_of_of_ne (Ne.symm hk), smul_zero, smul_eq_mul, mul_zero]
 
-/-- **The exponential specialization of a Schur function**: `ex(s_λ) = f^λ tⁿ / n!`, with `f^λ`
-the number of standard Young tableaux of the shape of `λ`. -/
+/-- *The exponential specialization of a Schur function*: $`ex(s_\lambda) = f^\lambda t^n / n!`,
+with $`f^\lambda` the number of standard Young tableaux of the shape of $`\lambda`. -/
 @[simp]
 theorem exponentialSpecialization_of_stableSchur (μ : n.Partition) :
     exponentialSpecialization R (of _ n (stableSchur R μ)) =
@@ -289,37 +297,38 @@ theorem exponentialSpecialization_of_stableSchur (μ : n.Partition) :
   -- The number of tableaux acts on `R⟦t⟧` through `R` and through `ℚ` alike.
   rw [Nat.cast_smul_eq_nsmul, ← Nat.cast_smul_eq_nsmul ℚ, smul_smul, inv_mul_eq_div]
 
-/-- **The exponential specialization of a complete homogeneous symmetric function**:
-`ex(h_n) = tⁿ / n!`. -/
+/-- *The exponential specialization of a complete homogeneous symmetric function*:
+$`ex(h_n) = t^n / n!`. -/
 @[simp]
 theorem exponentialSpecialization_of_stableHsymm (n : ℕ) :
     exponentialSpecialization R (of _ n (stableHsymm R n)) =
       (n.factorial : ℚ)⁻¹ • PowerSeries.X ^ n := by
   rw [exponentialSpecialization_of, squarefreeCoeff_of_stableHsymm, smul_one_smul]
 
-/-- **The exponential specialization of an elementary symmetric function**: `ex(e_n) = tⁿ / n!`. -/
+/-- *The exponential specialization of an elementary symmetric function*: $`ex(e_n) = t^n / n!`. -/
 @[simp]
 theorem exponentialSpecialization_of_stableEsymm (n : ℕ) :
     exponentialSpecialization R (of _ n (stableEsymm R n)) =
       (n.factorial : ℚ)⁻¹ • PowerSeries.X ^ n := by
   rw [exponentialSpecialization_of, squarefreeCoeff_of_stableEsymm, smul_one_smul]
 
-/-- **The exponential specialization of `p_1`** is the variable: `ex(p_1) = t`. -/
+/-- *The exponential specialization of $`p_1`* is the variable: $`ex(p_1) = t`. -/
 @[simp]
 theorem exponentialSpecialization_of_stablePsum_one :
     exponentialSpecialization R (of _ 1 (stablePsum R one_ne_zero)) = PowerSeries.X := by
   rw [exponentialSpecialization_of, squarefreeCoeff_of_stablePsum]
   simp
 
-/-- **The exponential specialization kills the higher power sums**: `ex(p_n) = 0` for `n ≥ 2`. -/
+/-- *The exponential specialization kills the higher power sums*: $`ex(p_n) = 0` for $`n \ge 2`. -/
 @[simp]
 theorem exponentialSpecialization_of_stablePsum (hn : n ≠ 0) (h1 : n ≠ 1) :
     exponentialSpecialization R (of _ n (stablePsum R hn)) = 0 := by
   rw [exponentialSpecialization_of, squarefreeCoeff_of_stablePsum, ite_eq_right h1, smul_zero,
     zero_smul]
 
-/-- **The exponential specialization is the only algebra homomorphism with `p_1 ↦ t` and
-`p_n ↦ 0` for `n ≥ 2`**, the power sums generating the symmetric functions over a `ℚ`-algebra. -/
+/-- *The exponential specialization is the only algebra homomorphism with $`p_1 \mapsto t` and
+$`p_n \mapsto 0` for $`n \ge 2`*, the power sums generating the symmetric functions over a
+$`\mathbb{Q}`-algebra. -/
 theorem eq_exponentialSpecialization {φ : SymmetricFunction R →ₐ[R] PowerSeries R}
     (h₁ : φ (of _ 1 (stablePsum R one_ne_zero)) = PowerSeries.X)
     (h : ∀ {n : ℕ} (hn : n ≠ 0), n ≠ 1 → φ (of _ n (stablePsum R hn)) = 0) :

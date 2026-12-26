@@ -10,28 +10,32 @@ public import Mathlib.RingTheory.MvPolynomial.Symmetric.Defs
 public import TauCeti.Combinatorics.Enumerative.Composition
 import TauCeti.Data.Fin.Adjacent
 import TauCeti.RingTheory.MvPolynomial.Symmetric.Complete.Basic
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Complete homogeneous symmetric polynomials as sums over words
 
-Over a finite linearly ordered alphabet `σ`, the complete homogeneous symmetric polynomial `h_d`
-is the sum of the monomials `x_(u 0) ⋯ x_(u (d-1))` over the weakly increasing words `u` of length
-`d` (`TauCeti.hsymm_eq_sum_monotone`).
+Over a finite linearly ordered alphabet $`\sigma`, the complete homogeneous symmetric polynomial
+$`h_d` is the sum of the monomials $`x_{u 0} \cdots x_{u (d-1)}` over the weakly increasing words
+$`u` of length $`d` ({name}`TauCeti.hsymm_eq_sum_monotone`).
 
-For a composition `β = (β₀, β₁, …)` of `n`, a word of length `n` is the same as a family of words,
-one of length `βᵢ` on each block of `β`. Multiplying the expansions of the factors, the product
-`h_β = h_(β₀) h_(β₁) ⋯` is the sum of the monomials of the words of length `n` that weakly
-increase within each block of `β` (`TauCeti.prod_hsymm_eq_sum_prod_X`). This is the word model in
-which the ribbon Schur polynomials expand in the `h_β`.
+For a composition $`\beta = (\beta_0, \beta_1, \ldots)` of $`n`, a word of length $`n` is the same
+as a family of words, one of length $`\beta_i` on each block of $`\beta`. Multiplying the expansions
+of the factors, the product $`h_{\beta} = h_{\beta_0} h_{\beta_1} \cdots` is the sum of the
+monomials of the words of length $`n` that weakly increase within each block of $`\beta`
+({forward}`TauCeti.prod_hsymm_eq_sum_prod_X`). This is the word model in which the ribbon Schur
+polynomials expand in the $`h_{\beta}`.
 
 ## Main results
 
-* `TauCeti.prod_hsymm_eq_sum_prod_X`: `h_β` is the sum over the words weakly increasing within each
-  block of `β`.
+* {forward}`TauCeti.prod_hsymm_eq_sum_prod_X`: $`h_{\beta}` is the sum over the words weakly
+  increasing within each block of $`\beta`.
 
 ## References
 
-* R. P. Stanley, *Enumerative Combinatorics, Volume 2*, Cambridge University Press (1999), §7.5.
+* R. P. Stanley, _Enumerative Combinatorics, Volume 2_, Cambridge University Press (1999), §7.5.
 -/
 
 public section
@@ -42,9 +46,9 @@ open Finset MvPolynomial
 
 variable {σ : Type*} (R : Type*) [CommSemiring R] [LinearOrder σ]
 
-/-- **The word model of complete homogeneous products**: `h_β = h_(β₀) h_(β₁) ⋯` is the sum of the
-monomials `x_(w 0) ⋯ x_(w (n-1))` over the words `w` that weakly increase within each block of
-`β`. -/
+/-- *The word model of complete homogeneous products*: $`h_{\beta} = h_{\beta_0} h_{\beta_1} \cdots`
+is the sum of the monomials $`x_{w 0} \cdots x_{w (n-1)}` over the words $`w` that weakly increase
+within each block of {lean}`β`. -/
 theorem prod_hsymm_eq_sum_prod_X [Fintype σ] {n : ℕ} (β : Composition n) :
     ∏ i, hsymm σ R (β.blocksFun i) =
       ∑ w : Fin n → σ with

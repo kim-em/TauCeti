@@ -9,6 +9,9 @@ public import Mathlib.Algebra.MvPolynomial.PDeriv
 public import Mathlib.RingTheory.MvPolynomial.Homogeneous
 import Mathlib.RingTheory.MvPolynomial.EulerIdentity
 import TauCeti.Algebra.MvPolynomial.PDeriv
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Partial derivatives of homogeneous components
@@ -16,26 +19,30 @@ import TauCeti.Algebra.MvPolynomial.PDeriv
 Partial differentiation lowers homogeneous components by one degree. With Euler's identity this
 gives an induction principle over polynomials killed by prescribed second derivatives.
 
-Let `K` be a commutative `ℚ`-algebra and `r` a relation on the variables `σ`. Call a polynomial
-`P ∈ K[X_σ]` *`r`-harmonic* if `∂_i ∂_j P = 0` whenever `r i j`. A submodule `S` of `K[X_σ]`
-contains every `r`-harmonic polynomial as soon as `1 ∈ S` and `X_j P ∈ S` for every `P ∈ S` with
-`∂_i P = 0` whenever `r i j`. For finitely many variables, the proof inducts on the degree of a
-homogeneous component and writes `(n + 1) P_{n+1} = ∑ j, X_j (∂_j P)_n` by Euler's identity; the
-first derivatives of an `r`-harmonic polynomial are again `r`-harmonic. An arbitrary `σ` reduces
-to the finitely many variables of `P`.
+Let $`K` be a commutative $`\mathbb{Q}`-algebra and $`r` a relation on the variables $`\sigma`. Call
+a polynomial $`P \in K[X_{\sigma}]` _$`r`-harmonic_ if $`\partial_i \partial_j P = 0` whenever
+$`r(i, j)`. A submodule $`S` of $`K[X_{\sigma}]` contains every $`r`-harmonic polynomial as soon as
+$`1 \in S` and $`X_j P \in S` for every $`P \in S` with $`\partial_i P = 0` whenever $`r(i, j)`. For
+finitely many variables, the proof inducts on the degree of a homogeneous component and writes
+$`(n + 1) P_{n+1} = \sum_j X_j (\partial_j P)_n` by Euler's identity; the first derivatives of an
+$`r`-harmonic polynomial are again $`r`-harmonic. An arbitrary $`\sigma` reduces to the finitely
+many variables of $`P`.
 
 ## Main results
 
-* `MvPolynomial.homogeneousComponent_pderiv`: partial differentiation lowers homogeneous
+* {forward}`MvPolynomial.homogeneousComponent_pderiv`: partial differentiation lowers homogeneous
   components by one degree.
-* `MvPolynomial.pderiv_pderiv_eq_zero_induction_on`: the induction principle.
+* {forward}`MvPolynomial.pderiv_pderiv_eq_zero_induction_on`: the induction principle.
 
 ## Provenance
 
 The induction principle is adapted from leanprover-community/riemann-hypothesis
 (https://github.com/leanprover-community/riemann-hypothesis at commit bc0e48a9c6, Apache 2.0,
-descended from https://github.com/lsernau/grh-lean), file `src/Lib/Weil/Fock/OscillatorPair.lean`
-(`New.Fock.harmonic_induction`), which works over `ℂ` in finitely many variables.
+descended from https://github.com/lsernau/grh-lean), file
+[src/Lib/Weil/Fock/OscillatorPair.lean][OscillatorPair] (the source's harmonic induction lemma),
+which works over $`\mathbb{C}` in finitely many variables.
+
+[OscillatorPair]: https://github.com/leanprover-community/riemann-hypothesis/blob/bc0e48a9c669ade0e5ddea93cbacb03a83c353d5/src/Lib/Weil/Fock/OscillatorPair.lean
 -/
 
 public section
@@ -44,8 +51,8 @@ namespace MvPolynomial
 
 variable {σ K : Type*} [CommSemiring K]
 
-/-- The degree-`d` homogeneous component of a partial derivative is the partial derivative of the
-degree-`d + 1` homogeneous component. -/
+/-- The degree-{lean}`d` homogeneous component of a partial derivative is the partial derivative of
+the degree-$`d + 1` homogeneous component. -/
 theorem homogeneousComponent_pderiv (d : ℕ) (i : σ) (φ : MvPolynomial σ K) :
     homogeneousComponent d (pderiv i φ) = pderiv i (homogeneousComponent (d + 1) φ) := by
   ext m
@@ -54,7 +61,8 @@ theorem homogeneousComponent_pderiv (d : ℕ) (i : σ) (φ : MvPolynomial σ K) 
 
 variable [Algebra ℚ K]
 
-/-- The case of finitely many variables of `MvPolynomial.pderiv_pderiv_eq_zero_induction_on`. -/
+/-- The case of finitely many variables of
+{forward}`MvPolynomial.pderiv_pderiv_eq_zero_induction_on`. -/
 private theorem pderiv_pderiv_eq_zero_induction_on_of_finite [Finite σ] {r : σ → σ → Prop}
     (P : MvPolynomial σ K) (hP : ∀ i j, r i j → pderiv i (pderiv j P) = 0)
     (S : Submodule K (MvPolynomial σ K)) (h_one : 1 ∈ S)
@@ -86,10 +94,12 @@ private theorem pderiv_pderiv_eq_zero_induction_on_of_finite [Finite σ] {r : σ
   rw [← P.sum_homogeneousComponent]
   exact Submodule.sum_mem _ fun n _ ↦ h_comp n P hP
 
-/-- **Induction over `r`-harmonic polynomials.** Let `r` be a relation on the variables and `S` a
-submodule of `K[X_σ]`, over a commutative `ℚ`-algebra `K`, containing `1` and containing `X_j Q`
-whenever `Q ∈ S` and `∂_i Q = 0` for every `i` with `r i j`. Then `S` contains every polynomial
-`P` with `∂_i ∂_j P = 0` whenever `r i j`. -/
+/-- *Induction over {lean}`r`-harmonic polynomials.* Let {lean}`r` be a relation on the variables
+and {lean}`S` a submodule of $`K[X_{\sigma}]`, over a commutative $`\mathbb{Q}`-algebra {lean}`K`,
+containing $`1` and containing $`X_j Q` whenever $`Q \in S` and $`\partial_i Q = 0` for every $`i`
+with $`r(i, j)`. Then {lean}`S` contains every polynomial {lean}`P` with
+$`\partial_i \partial_j P = 0` whenever $`r(i, j)`.
+-/
 theorem pderiv_pderiv_eq_zero_induction_on {r : σ → σ → Prop} (P : MvPolynomial σ K)
     (hP : ∀ i j, r i j → pderiv i (pderiv j P) = 0) (S : Submodule K (MvPolynomial σ K))
     (h_one : 1 ∈ S) (h_mul : ∀ j, ∀ Q ∈ S, (∀ i, r i j → pderiv i Q = 0) → X j * Q ∈ S) :

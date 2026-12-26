@@ -7,18 +7,22 @@ module
 
 public import Mathlib.Algebra.MvPolynomial.Rename
 public import Mathlib.RingTheory.Localization.Basic
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Permuting the variables of a localized polynomial ring
 
-Let `S` be a localization of the polynomial ring `R[X_σ]` at a submonoid `M` that every
-permutation of the variables maps onto itself. Then renaming the variables by a permutation
-extends uniquely to an `R`-algebra automorphism of `S` (`TauCeti.localizationRenameEquiv`), and
-these automorphisms form an action of the permutation group of `σ`.
+Let $`S` be a localization of the polynomial ring $`R[X_{\sigma}]` at a submonoid $`M` that every
+permutation of the variables maps onto itself. Then renaming the variables by a permutation extends
+uniquely to an $`R`-algebra automorphism of $`S` ({forward}`TauCeti.localizationRenameEquiv`), and
+these automorphisms form an action of the permutation group of $`\sigma`.
 
 Examples are the Laurent polynomials, the localization away from the product of all the variables
-(`TauCeti.laurentRenameEquiv`), and the localization at the differences of distinct variables
-(`TauCeti.DifferenceLocalization.renameEquiv`).
+({name (scope := "TauCeti.RingTheory.MvPolynomial.Symmetric.Laurent")}`TauCeti.laurentRenameEquiv`),
+and the localization at the differences of distinct variables
+({name (scope := "TauCeti.RingTheory.MvPolynomial.DifferenceLocalization")}`TauCeti.DifferenceLocalization.renameEquiv`).
 -/
 
 public section
@@ -33,8 +37,8 @@ variable {σ R : Type*} [CommSemiring R] (M : Submonoid (MvPolynomial σ R)) (S 
   [CommSemiring S] [Algebra (MvPolynomial σ R) S] [Algebra R S]
   [IsScalarTower R (MvPolynomial σ R) S] [IsLocalization M S]
 
-/-- A permutation of the variables, extended to a localization `S` of the polynomial ring at a
-submonoid `M` that every permutation of the variables maps onto itself. -/
+/-- A permutation of the variables, extended to a localization {lean}`S` of the polynomial ring at a
+submonoid {lean}`M` that every permutation of the variables maps onto itself. -/
 def localizationRenameEquiv (hM : ∀ e : Equiv.Perm σ, M.map (renameEquiv R e) = M)
     (e : Equiv.Perm σ) : S ≃ₐ[R] S :=
   IsLocalization.algEquivOfAlgEquiv S S (renameEquiv R e) (hM e)

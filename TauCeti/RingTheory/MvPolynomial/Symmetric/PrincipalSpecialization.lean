@@ -12,32 +12,36 @@ import Mathlib.Data.Fintype.Fin
 import TauCeti.Algebra.Order.BigOperators.Group.Finset
 import TauCeti.RingTheory.MvPolynomial.Symmetric.Complete.Basic
 import TauCeti.RingTheory.Polynomial.GaussianBinomial.Subsets
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
-# The principal specialization of `e_r`, `h_r` and `p_r`
+# The principal specialization of $`e_r`, $`h_r` and $`p_r`
 
-The principal specialization `ps_(n,q)` evaluates a polynomial in the alphabet `Fin n` at the
-geometric progression `(1, q, …, q^(n-1))`, for `q` in a commutative `R`-algebra `S`. This file
-computes it on the elementary, complete homogeneous and power sum symmetric polynomials, in terms
-of the Gaussian binomial coefficient `[n r]_q = TauCeti.gaussianBinomial q n r`:
+The principal specialization $`ps_{n,q}` evaluates a polynomial in the alphabet
+{forward_lean}`Fin n` at the geometric progression $`(1, q, \ldots, q^{n-1})`, for $`q` in a
+commutative $`R`-algebra $`S`. This file computes it on the elementary, complete homogeneous and
+power sum symmetric polynomials, in terms of the Gaussian binomial coefficient
+$`[n \; r]_q = ` {forward_lean}`TauCeti.gaussianBinomial q n r`:
 
-* `TauCeti.aeval_pow_esymm`: `e_r(1, q, …, q^(n-1)) = q^(r choose 2) [n r]_q`, where
-  `r choose 2 = r(r-1)/2`;
-* `TauCeti.aeval_pow_hsymm`: `h_r(1, q, …, q^(n-1)) = [n + r - 1 r]_q`, with the subtraction of
-  natural numbers, so that the empty alphabet `n = 0` is included;
-* `TauCeti.aeval_pow_psum`: `p_r(1, q, …, q^(n-1)) = ∑_(i < n) q^(r i)`.
+* {forward}`TauCeti.aeval_pow_esymm`: $`e_r(1, q, \ldots, q^{n-1}) = q^{\binom{r}{2}} [n \; r]_q`,
+  where $`\binom{r}{2} = r(r-1)/2`;
+* {forward}`TauCeti.aeval_pow_hsymm`: $`h_r(1, q, \ldots, q^{n-1}) = [n + r - 1 r]_q`, with the
+  subtraction of natural numbers, so that the empty alphabet $`n = 0` is included;
+* {forward}`TauCeti.aeval_pow_psum`: $`p_r(1, q, \ldots, q^{n-1}) = \sum_{i < n} q^{r i}`.
 
-The identities are denominator-free and hold over every commutative semiring. At `q = 1`
-(`TauCeti.gaussianBinomial_one`) the first two count the `r`-subsets and the `r`-multisets of an
-`n`-set. The value of `e_r` is the subset form `TauCeti.gaussianBinomial_eq_sum_powersetCard` of the
-Gaussian binomial, and the value of `h_r` is governed by its column recursion
-`TauCeti.gaussianBinomial_add_succ_eq_sum`.
+The identities are denominator-free and hold over every commutative semiring. At $`q = 1`
+({name}`TauCeti.gaussianBinomial_one`) the first two count the $`r`-subsets and the $`r`-multisets
+of an $`n`-set. The value of $`e_r` is the subset form
+{name}`TauCeti.gaussianBinomial_eq_sum_powersetCard` of the Gaussian binomial, and the value of
+$`h_r` is governed by its column recursion {name}`TauCeti.gaussianBinomial_add_succ_eq_sum`.
 
 ## References
 
-* [I. G. Macdonald, *Symmetric Functions and Hall Polynomials*][macdonald1995], Chapter I,
+* {cite "macdonald1995"}[I. G. Macdonald, _Symmetric Functions and Hall Polynomials_], Chapter I,
   Section 2, Examples.
-* R. P. Stanley, *Enumerative Combinatorics, Vol. 2*, Section 7.8.
+* R. P. Stanley, _Enumerative Combinatorics, Vol. 2_, Section 7.8.
 -/
 
 public section
@@ -48,8 +52,8 @@ namespace TauCeti
 
 variable {R S : Type*} [CommSemiring R] [CommSemiring S] [Algebra R S] (q : S)
 
-/-- **The principal specialization of `e_r`**: `e_r(1, q, …, q^(n-1)) = q^(r choose 2) [n r]_q`,
-with `r choose 2 = r(r-1)/2`. -/
+/-- *The principal specialization of $`e_r`*:
+$`e_r(1, q, \ldots, q^{n-1}) = q^{\binom{r}{2}} [n \; r]_q`, with $`\binom{r}{2} = r(r-1)/2`. -/
 theorem aeval_pow_esymm (n r : ℕ) :
     aeval (fun i : Fin n => q ^ (i : ℕ)) (esymm (Fin n) R r) =
       q ^ r.choose 2 * gaussianBinomial q n r := by
@@ -63,8 +67,8 @@ theorem aeval_pow_esymm (n r : ℕ) :
   simp only [RelEmbedding.coe_toEmbedding, mapEmbedding_apply, sum_map, Fin.valEmbedding_apply,
     map_prod, aeval_X, ← pow_add, Nat.add_sub_cancel' hmin, prod_pow_eq_pow_sum]
 
-/-- Splitting off the variable `1` and scaling the others by `q`:
-`h_r(1, q, …, q^n) = ∑_(i ≤ r) q^i h_i(1, q, …, q^(n-1))`. -/
+/-- Splitting off the variable $`1` and scaling the others by {lean}`q`:
+$`h_r(1, q, \ldots, q^n) = \sum_{i \le r} q^i h_i(1, q, \ldots, q^{n-1})`. -/
 private theorem aeval_pow_hsymm_succ (n r : ℕ) :
     aeval (fun i : Fin (n + 1) => q ^ (i : ℕ)) (hsymm (Fin (n + 1)) R r) =
       ∑ i ∈ range (r + 1), q ^ i * aeval (fun i : Fin n => q ^ (i : ℕ)) (hsymm (Fin n) R i) := by
@@ -83,7 +87,7 @@ private theorem aeval_pow_hsymm_succ (n r : ℕ) :
     at h'
   simpa only [PowerSeries.coeff_rescale, PowerSeries.coeff_mk, Pi.one_apply, mul_one] using h'
 
-/-- `h_r(1, q, …, q^n) = [n + r n]_q`. -/
+/-- $`h_r(1, q, \ldots, q^n) = [n + r n]_q`. -/
 private theorem aeval_pow_hsymm_succ_eq (n r : ℕ) :
     aeval (fun i : Fin (n + 1) => q ^ (i : ℕ)) (hsymm (Fin (n + 1)) R r) =
       gaussianBinomial q (n + r) n := by
@@ -97,10 +101,10 @@ private theorem aeval_pow_hsymm_succ_eq (n r : ℕ) :
     rw [aeval_pow_hsymm_succ, Nat.add_right_comm, add_comm n r, gaussianBinomial_add_succ_eq_sum]
     exact sum_congr rfl fun i _ => by rw [ih, add_comm n i]
 
-/-- **The principal specialization of `h_r`**: `h_r(1, q, …, q^(n-1)) = [n + r - 1 r]_q`.
+/-- *The principal specialization of $`h_r`*: $`h_r(1, q, \ldots, q^{n-1}) = [n + r - 1 r]_q`.
 
-The subtraction is that of natural numbers. At `n = 0` it reads `h_0 = [0 0]_q = 1` and, for
-`r ≥ 1`, `h_r = [r - 1 r]_q = 0` in the empty alphabet. -/
+The subtraction is that of natural numbers. At $`n = 0` it reads $`h_0 = [0 0]_q = 1` and, for
+$`r \ge 1`, $`h_r = [r - 1 r]_q = 0` in the empty alphabet. -/
 theorem aeval_pow_hsymm (n r : ℕ) :
     aeval (fun i : Fin n => q ^ (i : ℕ)) (hsymm (Fin n) R r) =
       gaussianBinomial q (n + r - 1) r := by
@@ -111,7 +115,8 @@ theorem aeval_pow_hsymm (n r : ℕ) :
   · rw [aeval_pow_hsymm_succ_eq, Nat.add_right_comm, Nat.add_sub_cancel,
       ← gaussianBinomial_symm q (Nat.le_add_right n r), Nat.add_sub_cancel_left]
 
-/-- **The principal specialization of `p_r`**: `p_r(1, q, …, q^(n-1)) = ∑_(i < n) q^(r i)`. -/
+/-- *The principal specialization of $`p_r`*: $`p_r(1, q, \ldots, q^{n-1}) = \sum_{i < n} q^{r i}`.
+-/
 theorem aeval_pow_psum (n r : ℕ) :
     aeval (fun i : Fin n => q ^ (i : ℕ)) (psum (Fin n) R r) = ∑ i ∈ range n, q ^ (r * i) := by
   simpa [psum, ← pow_mul, mul_comm] using Fin.sum_univ_eq_sum_range (fun i => q ^ (r * i)) n

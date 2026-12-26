@@ -15,53 +15,61 @@ import TauCeti.RingTheory.PowerSeries.Derivative
 import TauCeti.RingTheory.PowerSeries.Exp.Subst
 import TauCeti.RingTheory.PowerSeries.Log.Basic
 import TauCeti.RingTheory.PowerSeries.Rescale
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # The generating series of the complete homogeneous, elementary and power sum symmetric functions
 
-In the ring `Λ_R⟦t⟧` of power series over the symmetric functions, put
-`H(t) = ∑ₙ hₙ tⁿ`, `E(t) = ∑ₙ eₙ tⁿ` and `P(t) = ∑_{n ≥ 1} pₙ tⁿ⁻¹`. In finitely many variables
-`x₀, …, x_{d-1}` these are `∏ᵢ (1 - xᵢ t)⁻¹`, `∏ᵢ (1 + xᵢ t)` and `∑ᵢ xᵢ / (1 - xᵢ t)`, so
+In the ring $`\Lambda_R⟦t⟧` of power series over the symmetric functions, put
+$`H(t) = \sum_n h_n t^n`, $`E(t) = \sum_n e_n t^n` and $`P(t) = \sum_{n \ge 1} p_n t^{n-1}`. In
+finitely many variables $`x_0, \ldots, x_{d-1}` these are $`\prod_i (1 - x_i t)^{-1}`,
+$`\prod_i (1 + x_i t)` and $`\sum_i x_i / (1 - x_i t)`, so
 
-* `H(t) E(-t) = 1`, since `∏ᵢ (1 - xᵢ t)⁻¹ ∏ᵢ (1 - xᵢ t) = 1`;
-* `H'(t) = P(t) H(t)`, since `P` is the logarithmic derivative of `H`;
-* `E'(t) = P(-t) E(t)`, which follows from the first two by differentiating `H(t) E(-t) = 1`.
+* $`H(t) E(-t) = 1`, since $`\prod_i (1 - x_i t)^{-1} \prod_i (1 - x_i t) = 1`;
+* $`H'(t) = P(t) H(t)`, since $`P` is the logarithmic derivative of $`H`;
+* $`E'(t) = P(-t) E(t)`, which follows from the first two by differentiating $`H(t) E(-t) = 1`.
 
 The first two are read off from finitely many variables, where they are the relation between the
-`hₙ` and the `eₙ` and Newton's identities for the `hₙ`. The coefficients of `t^(m - 1)` in the
-second and third are Newton's identities `m hₘ = ∑_{i = 1}^{m} pᵢ h_{m - i}` and
-`m eₘ = ∑_{i = 1}^{m} (-1)^(i - 1) pᵢ e_{m - i}`.
+$`h_n` and the $`e_n` and Newton's identities for the $`h_n`. The coefficients of $`t^{m - 1}` in
+the second and third are Newton's identities $`m h_m = \sum_{i = 1}^m p_i h_{m - i}` and
+$`m e_m = \sum_{i = 1}^m (-1)^{i - 1} p_i e_{m - i}`.
 
-Over a `ℚ`-algebra `R` the derivative relations integrate: `H(t) = exp (∑_{k ≥ 1} pₖ tᵏ / k)` and
-`E(t) = exp (∑_{k ≥ 1} (-1)^(k - 1) pₖ tᵏ / k)`, the exponential being `PowerSeries.exp R`
-substituted into a series over the `R`-algebra `Λ_R`.
+Over a $`\mathbb{Q}`-algebra $`R` the derivative relations integrate:
+$`H(t) = \exp (\sum_{k \ge 1} p_k t^k / k)` and
+$`E(t) = \exp (\sum_{k \ge 1} (-1)^{k - 1} p_k t^k / k)`, the exponential being
+{name}`PowerSeries.exp` over $`R` substituted into a series over the $`R`-algebra $`\Lambda_R`.
 
 ## Main definitions
 
-* `TauCeti.SymmetricFunction.hsymmSeries R`: `H(t) = ∑ₙ hₙ tⁿ`.
-* `TauCeti.SymmetricFunction.esymmSeries R`: `E(t) = ∑ₙ eₙ tⁿ`.
-* `TauCeti.SymmetricFunction.psumSeries R`: `P(t) = ∑_{n ≥ 1} pₙ tⁿ⁻¹`.
+* {forward}`TauCeti.SymmetricFunction.hsymmSeries` over $`R`: $`H(t) = \sum_n h_n t^n`.
+* {forward}`TauCeti.SymmetricFunction.esymmSeries` over $`R`: $`E(t) = \sum_n e_n t^n`.
+* {forward}`TauCeti.SymmetricFunction.psumSeries` over $`R`: $`P(t) = \sum_{n \ge 1} p_n t^{n-1}`.
 
 ## Main results
 
-* `TauCeti.SymmetricFunction.sum_antidiagonal_of_stableHsymm_mul_neg_one_pow_mul_of_stableEsymm`
+* {forward}`TauCeti.SymmetricFunction.sum_antidiagonal_of_stableHsymm_mul_neg_one_pow_mul_of_stableEsymm`
   and
-  `TauCeti.SymmetricFunction.sum_antidiagonal_of_stableEsymm_mul_neg_one_pow_mul_of_stableHsymm`:
-  the relations `∑_{i + j = m} hᵢ (-1)ʲ eⱼ = δ_{m0}` and `∑_{i + j = m} eᵢ (-1)ʲ hⱼ = δ_{m0}`.
-* `TauCeti.SymmetricFunction.hsymmSeries_mul_rescale_esymmSeries`: `H(t) E(-t) = 1`, and
-  `TauCeti.SymmetricFunction.rescale_hsymmSeries_mul_esymmSeries`: `H(-t) E(t) = 1`.
-* `TauCeti.SymmetricFunction.derivative_hsymmSeries`: `H'(t) = P(t) H(t)`, and its coefficients
-  `TauCeti.SymmetricFunction.mul_of_stableHsymm_eq_sum`, **Newton's identities** for the `hₙ`.
-* `TauCeti.SymmetricFunction.derivative_esymmSeries`: `E'(t) = P(-t) E(t)`.
-* `TauCeti.SymmetricFunction.hsymmSeries_eq_subst_exp`,
-  `TauCeti.SymmetricFunction.esymmSeries_eq_subst_exp`: over a `ℚ`-algebra,
-  `H(t) = exp (∑_{k ≥ 1} pₖ tᵏ / k)` and `E(t) = exp (∑_{k ≥ 1} (-1)^(k - 1) pₖ tᵏ / k)`.
+  {forward}`TauCeti.SymmetricFunction.sum_antidiagonal_of_stableEsymm_mul_neg_one_pow_mul_of_stableHsymm`:
+  the relations $`\sum_{i + j = m} h_i (-1)^j e_j = \delta_{m_0}` and
+  $`\sum_{i + j = m} e_i (-1)^j h_j = \delta_{m_0}`.
+* {forward}`TauCeti.SymmetricFunction.hsymmSeries_mul_rescale_esymmSeries`: $`H(t) E(-t) = 1`, and
+  {forward}`TauCeti.SymmetricFunction.rescale_hsymmSeries_mul_esymmSeries`: $`H(-t) E(t) = 1`.
+* {forward}`TauCeti.SymmetricFunction.derivative_hsymmSeries`: $`H'(t) = P(t) H(t)`, and its
+  coefficients {forward}`TauCeti.SymmetricFunction.mul_of_stableHsymm_eq_sum`, *Newton's identities*
+  for the $`h_n`.
+* {forward}`TauCeti.SymmetricFunction.derivative_esymmSeries`: $`E'(t) = P(-t) E(t)`.
+* {forward}`TauCeti.SymmetricFunction.hsymmSeries_eq_subst_exp`,
+  {forward}`TauCeti.SymmetricFunction.esymmSeries_eq_subst_exp`: over a $`\mathbb{Q}`-algebra,
+  $`H(t) = \exp (\sum_{k \ge 1} p_k t^k / k)` and
+  $`E(t) = \exp (\sum_{k \ge 1} (-1)^{k - 1} p_k t^k / k)`.
 
 ## References
 
-* [I. G. Macdonald, *Symmetric Functions and Hall Polynomials*][macdonald1995], Chapter I,
+* {cite "macdonald1995"}[I. G. Macdonald, _Symmetric Functions and Hall Polynomials_], Chapter I,
   Section 2: the generating functions (2.2), (2.5) and (2.10), the relation (2.6)
-  `H(t) E(-t) = 1`, and the logarithmic derivatives (2.10) and (2.10').
+  $`H(t) E(-t) = 1`, and the logarithmic derivatives (2.10) and (2.10').
 -/
 
 public section
@@ -77,53 +85,54 @@ section CommSemiring
 
 variable (R : Type*) [CommSemiring R]
 
-/-- **The generating series of the complete homogeneous symmetric functions**,
-`H(t) = ∑ₙ hₙ tⁿ`. -/
+/-- *The generating series of the complete homogeneous symmetric functions*,
+$`H(t) = \sum_n h_n t^n`. -/
 noncomputable def hsymmSeries : (SymmetricFunction R)⟦X⟧ :=
   PowerSeries.mk fun n => of _ n (stableHsymm R n)
 
-/-- **The generating series of the elementary symmetric functions**, `E(t) = ∑ₙ eₙ tⁿ`. -/
+/-- *The generating series of the elementary symmetric functions*, $`E(t) = \sum_n e_n t^n`. -/
 noncomputable def esymmSeries : (SymmetricFunction R)⟦X⟧ :=
   PowerSeries.mk fun n => of _ n (stableEsymm R n)
 
-/-- **The generating series of the power sum symmetric functions**,
-`P(t) = ∑_{n ≥ 1} pₙ tⁿ⁻¹ = ∑ₙ pₙ₊₁ tⁿ`. It is the logarithmic derivative of `H(t)`
-(`TauCeti.SymmetricFunction.derivative_hsymmSeries`). There is no power sum `p₀`. -/
+/-- *The generating series of the power sum symmetric functions*,
+$`P(t) = \sum_{n \ge 1} p_n t^{n-1} = \sum_n p_{n+1} t^n`. It is the logarithmic derivative of
+$`H(t)` ({forward}`TauCeti.SymmetricFunction.derivative_hsymmSeries`). There is no power sum $`p_0`.
+-/
 noncomputable def psumSeries : (SymmetricFunction R)⟦X⟧ :=
   PowerSeries.mk fun n => of _ (n + 1) (stablePsum R n.succ_ne_zero)
 
 variable {R}
 
-/-- The coefficient of `tⁿ` in `H(t)` is `hₙ`. -/
+/-- The coefficient of $`t^n` in $`H(t)` is $`h_n`. -/
 @[simp]
 theorem coeff_hsymmSeries (n : ℕ) : coeff n (hsymmSeries R) = of _ n (stableHsymm R n) :=
   coeff_mk _ _
 
-/-- The coefficient of `tⁿ` in `E(t)` is `eₙ`. -/
+/-- The coefficient of $`t^n` in $`E(t)` is $`e_n`. -/
 @[simp]
 theorem coeff_esymmSeries (n : ℕ) : coeff n (esymmSeries R) = of _ n (stableEsymm R n) :=
   coeff_mk _ _
 
-/-- The coefficient of `tⁿ` in `P(t)` is `pₙ₊₁`. -/
+/-- The coefficient of $`t^n` in $`P(t)` is $`p_{n+1}`. -/
 @[simp]
 theorem coeff_psumSeries (n : ℕ) :
     coeff n (psumSeries R) = of _ (n + 1) (stablePsum R n.succ_ne_zero) :=
   coeff_mk _ _
 
-/-- The constant coefficient of `H(t)` is `h₀ = 1`. -/
+/-- The constant coefficient of $`H(t)` is $`h_0 = 1`. -/
 @[simp]
 theorem constantCoeff_hsymmSeries : constantCoeff (hsymmSeries R) = 1 := by
   rw [← coeff_zero_eq_constantCoeff_apply, coeff_hsymmSeries, stableHsymm_zero,
     of_stableSymmetricOne]
 
-/-- The constant coefficient of `E(t)` is `e₀ = 1`. -/
+/-- The constant coefficient of $`E(t)` is $`e_0 = 1`. -/
 @[simp]
 theorem constantCoeff_esymmSeries : constantCoeff (esymmSeries R) = 1 := by
   rw [← coeff_zero_eq_constantCoeff_apply, coeff_esymmSeries, stableEsymm_zero,
     of_stableSymmetricOne]
 
-/-- **The logarithmic derivative of `H(t)`**: `H'(t) = P(t) H(t)`. Its coefficient of `tᵐ⁻¹` is
-Newton's identity `m hₘ = ∑_{i = 1}^{m} pᵢ h_{m - i}`. -/
+/-- *The logarithmic derivative of $`H(t)`*: $`H'(t) = P(t) H(t)`. Its coefficient of $`t^{m-1}` is
+Newton's identity $`m h_m = \sum_{i = 1}^m p_i h_{m - i}`. -/
 theorem derivative_hsymmSeries : d⁄dX (hsymmSeries R) = psumSeries R * hsymmSeries R := by
   -- `t H'(t) = H(t) · t P(t)` holds in every finite alphabet (Newton's identities for the `hₙ`).
   have h : X * d⁄dX (hsymmSeries R) = hsymmSeries R * (X * psumSeries R) := by
@@ -147,9 +156,9 @@ theorem derivative_hsymmSeries : d⁄dX (hsymmSeries R) = psumSeries R * hsymmSe
   exact X_mul_cancel h
 
 variable (R) in
-/-- **Newton's identities for the complete homogeneous symmetric functions**:
-`(n + 1) h_(n + 1) = ∑_{i + j = n} hᵢ p_(j + 1)`, the coefficient of `tⁿ` in
-`TauCeti.SymmetricFunction.derivative_hsymmSeries`. -/
+/-- *Newton's identities for the complete homogeneous symmetric functions*:
+$`(n + 1) h_{n + 1} = \sum_{i + j = n} h_i p_{j + 1}`, the coefficient of $`t^n` in
+{name}`TauCeti.SymmetricFunction.derivative_hsymmSeries`. -/
 theorem mul_of_stableHsymm_eq_sum (n : ℕ) :
     (n + 1 : SymmetricFunction R) * of _ (n + 1) (stableHsymm R (n + 1)) =
       ∑ x ∈ antidiagonal n, of _ x.1 (stableHsymm R x.1) *
@@ -166,8 +175,8 @@ section CommRing
 
 variable (R : Type*) [CommRing R]
 
-/-- **The `h`–`e` relation** `H(t) E(-t) = 1` in the symmetric functions:
-`∑_{i + j = m} hᵢ (-1)ʲ eⱼ = δ_{m0}`. -/
+/-- *The $`h`–$`e` relation* $`H(t) E(-t) = 1` in the symmetric functions:
+$`\sum_{i + j = m} h_i (-1)^j e_j = \delta_{m_0}`. -/
 theorem sum_antidiagonal_of_stableHsymm_mul_neg_one_pow_mul_of_stableEsymm (m : ℕ) :
     ∑ p ∈ antidiagonal m, of _ p.1 (stableHsymm R p.1) *
         ((-1 : SymmetricFunction R) ^ p.2 * of _ p.2 (stableEsymm R p.2)) =
@@ -179,8 +188,8 @@ theorem sum_antidiagonal_of_stableHsymm_mul_neg_one_pow_mul_of_stableEsymm (m : 
 
 variable {R}
 
-/-- **`H(t) E(-t) = 1`**: the generating series of the complete homogeneous symmetric functions is
-inverse to that of the elementary ones at `-t`. -/
+/-- *$`H(t) E(-t) = 1`*: the generating series of the complete homogeneous symmetric functions is
+inverse to that of the elementary ones at $`-t`. -/
 theorem hsymmSeries_mul_rescale_esymmSeries :
     hsymmSeries R * rescale (-1) (esymmSeries R) = 1 := by
   ext m
@@ -188,15 +197,16 @@ theorem hsymmSeries_mul_rescale_esymmSeries :
     ← sum_antidiagonal_of_stableHsymm_mul_neg_one_pow_mul_of_stableEsymm R m]
   simp [coeff_rescale]
 
-/-- **`H(-t) E(t) = 1`**, the relation `H(t) E(-t) = 1` at `-t`. -/
+/-- *$`H(-t) E(t) = 1`*, the relation $`H(t) E(-t) = 1` at $`-t`. -/
 theorem rescale_hsymmSeries_mul_esymmSeries :
     rescale (-1) (hsymmSeries R) * esymmSeries R = 1 := by
   have h := congrArg (rescale (-1 : SymmetricFunction R)) (hsymmSeries_mul_rescale_esymmSeries)
   rwa [map_mul, rescale_neg_one_rescale_neg_one, map_one] at h
 
 variable (R) in
-/-- The `h`–`e` relation with the roles of `e` and `h` exchanged:
-`∑_{i + j = m} eᵢ (-1)ʲ hⱼ = δ_{m0}`, the coefficient of `tᵐ` in `E(t) H(-t) = 1`. -/
+/-- The $`h`–$`e` relation with the roles of $`e` and $`h` exchanged:
+$`\sum_{i + j = m} e_i (-1)^j h_j = \delta_{m_0}`, the coefficient of $`t^m` in $`E(t) H(-t) = 1`.
+-/
 theorem sum_antidiagonal_of_stableEsymm_mul_neg_one_pow_mul_of_stableHsymm (m : ℕ) :
     ∑ p ∈ antidiagonal m, of _ p.1 (stableEsymm R p.1) *
         ((-1 : SymmetricFunction R) ^ p.2 * of _ p.2 (stableHsymm R p.2)) =
@@ -206,8 +216,8 @@ theorem sum_antidiagonal_of_stableEsymm_mul_neg_one_pow_mul_of_stableHsymm (m : 
   rw [← h]
   simp [coeff_rescale]
 
-/-- **The logarithmic derivative of `E(t)`**: `E'(t) = P(-t) E(t)`. Its coefficient of `tᵐ⁻¹` is
-Newton's identity `m eₘ = ∑_{i = 1}^{m} (-1)^(i - 1) pᵢ e_{m - i}`. -/
+/-- *The logarithmic derivative of $`E(t)`*: $`E'(t) = P(-t) E(t)`. Its coefficient of $`t^{m-1}` is
+Newton's identity $`m e_m = \sum_{i = 1}^m (-1)^{i - 1} p_i e_{m - i}`. -/
 theorem derivative_esymmSeries :
     d⁄dX (esymmSeries R) = rescale (-1) (psumSeries R) * esymmSeries R := by
   set H := hsymmSeries R
@@ -229,7 +239,7 @@ section Rat
 
 variable {R : Type*} [CommRing R] [Algebra ℚ R]
 
-/-- **`H(t) = exp (∑_{k ≥ 1} pₖ tᵏ / k)`** over a `ℚ`-algebra. -/
+/-- *$`H(t) = \exp (\sum_{k \ge 1} p_k t^k / k)`* over a $`\mathbb{Q}`-algebra. -/
 theorem hsymmSeries_eq_subst_exp :
     hsymmSeries R = (exp R).subst (PowerSeries.mk fun k =>
       algebraMap ℚ R (k : ℚ)⁻¹ • psumOrZero R k : (SymmetricFunction R)⟦X⟧) := by
@@ -239,7 +249,7 @@ theorem hsymmSeries_eq_subst_exp :
     constantCoeff_hsymmSeries ?_
   rw [derivative_hsymmSeries, hL, psumSeries]
 
-/-- **`E(t) = exp (∑_{k ≥ 1} (-1)^(k - 1) pₖ tᵏ / k)`** over a `ℚ`-algebra. -/
+/-- *$`E(t) = \exp (\sum_{k \ge 1} (-1)^{k - 1} p_k t^k / k)`* over a $`\mathbb{Q}`-algebra. -/
 theorem esymmSeries_eq_subst_exp :
     esymmSeries R = (exp R).subst (PowerSeries.mk fun k =>
       algebraMap ℚ R ((-1) ^ (k + 1) / k) • psumOrZero R k : (SymmetricFunction R)⟦X⟧) := by

@@ -8,19 +8,21 @@ module
 public import TauCeti.RingTheory.MvPolynomial.Demazure.Grading
 public import TauCeti.RingTheory.MvPolynomial.WeightFiltration
 
+set_option doc.verso true
+
 /-!
 # Divided differences and the weight filtration
 
 A divided difference lowers the polynomial weight bound by the common weight of its two
 variables. This gives the filtration bound for equal-colour crossings in the polynomial
 representation of a quiver Hecke algebra. The associated component formula is
-`TauCeti.weightedHomogeneousComponent_demazure`.
+{name}`TauCeti.weightedHomogeneousComponent_demazure`.
 
 The bounds hold over arbitrary commutative rings and permit variables of weight zero.
 
 ## References
 
-* M. Khovanov and A. Lauda, *A diagrammatic approach to categorification of quantum groups I*,
+* M. Khovanov and A. Lauda, _A diagrammatic approach to categorification of quantum groups I_,
   §2.2, for the nilHecke polynomial action.
 -/
 

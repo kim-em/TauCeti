@@ -8,27 +8,30 @@ module
 public import TauCeti.RingTheory.MvPolynomial.Box
 public import TauCeti.RingTheory.MvPolynomial.WeightedIndex
 import Mathlib.LinearAlgebra.FiniteDimensional.Lemmas
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Linear conditions imposing prescribed weighted indices
 
-A polynomial of partial degrees at most `d` has weighted index at least `t` at a point
-exactly when its Hasse derivatives of weighted order strictly less than `t` vanish there.
+A polynomial of partial degrees at most $`d` has weighted index at least $`t` at a point
+exactly when its Hasse derivatives of weighted order strictly less than $`t` vanish there.
 Only derivative orders in the coefficient box need to be tested.
 
-`MvPolynomial.indexConditionMap` writes these conditions as a linear map on coefficient
+{forward}`MvPolynomial.indexConditionMap` writes these conditions as a linear map on coefficient
 vectors, allowing several points in a commutative algebra. Its kernel parametrizes exactly the
 polynomials with the prescribed indices. Over a base field, each equation in a finite-dimensional
 algebra costs at most the algebra's dimension. Thus, if the number of coefficients exceeds that
 cost, a nonzero polynomial with all the prescribed indices exists.
 
-This is the linear-algebraic existence step in the construction of auxiliary polynomials;
-it does not bound the height of the polynomial. The explicit rows are `hasseDerivRow`, so
-height estimates for those rows can be used when selecting small vectors in the kernel.
+This is the linear-algebraic existence step in the construction of auxiliary polynomials; it does
+not bound the height of the polynomial. The explicit rows are {forward}`MvPolynomial.hasseDerivRow`,
+so height estimates for those rows can be used when selecting small vectors in the kernel.
 
 ## References
 
-* E. Bombieri and W. Gubler, *Heights in Diophantine Geometry*, Lemma 6.3.4.
+* E. Bombieri and W. Gubler, _Heights in Diophantine Geometry_, Lemma 6.3.4.
 -/
 
 public section
@@ -39,9 +42,9 @@ open scoped ENNReal
 
 variable {σ κ R F : Type*} [Fintype σ] [DecidableEq σ]
 
-/-- The derivative orders in the box whose weighted order is strictly less than `t`.
-These are precisely the potentially nontrivial equations imposing index at least `t`
-on a polynomial of partial degrees at most `d`. -/
+/-- The derivative orders in the box whose weighted order is strictly less than {lean}`t`.
+These are precisely the potentially nontrivial equations imposing index at least {lean}`t`
+on a polynomial of partial degrees at most {lean}`d`. -/
 noncomputable def indexConditions (d : σ → ℕ) (t : ℝ) : Finset (∀ j, Fin (d j + 1)) :=
   Finset.univ.filter fun I ↦ ∑ j, (I j : ℝ) / d j < t
 
@@ -50,8 +53,8 @@ theorem mem_indexConditions {d : σ → ℕ} {t : ℝ} {I : ∀ j, Fin (d j + 1)
     I ∈ indexConditions d t ↔ ∑ j, (I j : ℝ) / d j < t := by
   simp [indexConditions]
 
-/-- The number of index conditions of threshold `t` is the number of points of the box of
-weighted order strictly less than `t`, the set counted by the simplex-volume bounds. -/
+/-- The number of index conditions of threshold {lean}`t` is the number of points of the box of
+weighted order strictly less than {lean}`t`, the set counted by the simplex-volume bounds. -/
 theorem card_indexConditions (d : σ → ℕ) (t : ℝ) :
     (indexConditions d t).card = {I : ∀ j, Fin (d j + 1) | ∑ j, (I j : ℝ) / d j < t}.ncard := by
   rw [← Set.ncard_coe_finset]
@@ -63,8 +66,9 @@ section Semiring
 
 variable [CommSemiring R]
 
-/-- A bounded-degree polynomial has index at least `t` exactly when the jets indexed by
-`indexConditions d t` vanish. Zero partial-degree bounds and nonpositive thresholds are allowed. -/
+/-- A bounded-degree polynomial has index at least {lean}`t` exactly when the jets indexed by
+{lean}`indexConditions d t` vanish. Zero partial-degree bounds and nonpositive thresholds are
+allowed. -/
 theorem ofReal_le_weightedIndex_iff_indexConditions {d : σ → ℕ} {t : ℝ}
     {a : σ → R} {P : MvPolynomial σ R} (hP : ∀ j, P.degreeOf j ≤ d j) :
     ENNReal.ofReal t ≤ weightedIndex d a P ↔
@@ -83,8 +87,8 @@ theorem ofReal_le_weightedIndex_iff_indexConditions {d : σ → ℕ} {t : ℝ}
 
 variable [CommSemiring F] [Algebra R F]
 
-/-- The linear system on box coefficients imposing the indices `t k` at the points `a k`.
-The equations take values in `F`, but the coefficient vectors and linearity are over `R`. -/
+/-- The linear system on box coefficients imposing the indices $`t(k)` at the points $`a(k)`. The
+equations take values in {lean}`F`, but the coefficient vectors and linearity are over {lean}`R`. -/
 noncomputable def indexConditionMap (d : σ → ℕ) (a : κ → σ → F) (t : κ → ℝ) :
     ((∀ j, Fin (d j + 1)) → R) →ₗ[R]
       ((k : κ) → indexConditions d (t k) → F) :=

@@ -9,6 +9,8 @@ public import TauCeti.RingTheory.MvPolynomial.Block.Support.Count
 public import TauCeti.RingTheory.MvPolynomial.Block.Subst
 import Mathlib.LinearAlgebra.FiniteDimensional.Lemmas
 
+set_option doc.verso true
+
 /-!
 # Multihomogeneous polynomials with simultaneous weight constraints
 
@@ -19,7 +21,7 @@ the prescribed deviations, the exponential support count provides a sufficient b
 
 ## References
 
-* J.-H. Evertse and R. G. Ferretti, *A further improvement of the quantitative Subspace theorem*,
+* J.-H. Evertse and R. G. Ferretti, _A further improvement of the quantitative Subspace theorem_,
   Ann. of Math. 177 (2013), §13, Lemma 13.5.
 -/
 
@@ -34,7 +36,7 @@ namespace TauCeti
 variable {κ ι : Type*} [Fintype κ] [Fintype ι]
 
 /-- If the number of selected coefficient positions across the block substitutions is less than
-the number of monomials of multidegree `r`, there is a nonzero polynomial of that multidegree
+the number of monomials of multidegree {lean}`r`, there is a nonzero polynomial of that multidegree
 whose coefficients at those positions vanish in each substitution. -/
 theorem exists_ne_zero_isMultiHomogeneous_forall_coeff_blockSubst_eq_zero
     [DecidableEq κ] [DecidableEq ι] {K ν : Type*} [Field K] [Fintype ν] (A : ν → Matrix ι ι K)
@@ -61,10 +63,10 @@ theorem exists_ne_zero_isMultiHomogeneous_forall_coeff_blockSubst_eq_zero
   simpa only [conditions, LinearMap.pi_apply, LinearMap.comp_apply, lcoeff_apply,
     AlgHom.toLinearMap_apply, Submodule.subtype_apply, Pi.zero_apply] using h
 
-/-- If the weights are bounded by `γ v` in absolute value and each threshold is at least its
+/-- If the weights are bounded by $`\gamma v` in absolute value and each threshold is at least its
 mean plus the deviation, the exponential budget guarantees a nonzero polynomial of multidegree
-`r` whose coefficients above those thresholds vanish after each block substitution.
-Exponents outside `multiMons ι r` have zero coefficients by multihomogeneity. -/
+{lean}`r` whose coefficients above those thresholds vanish after each block substitution. Exponents
+outside $`\operatorname{multiMons}(\iota, r)` have zero coefficients by multihomogeneity. -/
 theorem exists_ne_zero_isMultiHomogeneous_forall_coeff_blockSubst_eq_zero_of_weight_gt
     [DecidableEq κ] {K ν : Type*} [Field K] [Fintype ν] [Nonempty ι] (A : ν → Matrix ι ι K)
     {r : κ → ℕ} (hr : ∀ h, 0 < r h) {w : ν → κ → ι → ℝ} {γ θ : ν → ℝ} {ε : ℝ}

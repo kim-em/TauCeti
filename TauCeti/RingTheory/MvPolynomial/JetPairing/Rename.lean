@@ -8,6 +8,8 @@ module
 public import Mathlib.RingTheory.MvPowerSeries.Rename
 public import TauCeti.RingTheory.MvPolynomial.JetPairing.Basic
 
+set_option doc.verso true
+
 /-!
 # Renaming variables in the jet pairing
 
@@ -15,10 +17,11 @@ Renaming an operator along an embedding is adjoint to restricting the series to 
 image variables, setting all other variables to zero. In particular a simultaneous rename
 leaves the pairing unchanged, even for infinitely many variables.
 
-The simultaneous-renaming identity corresponds to `New.jet_rename` as used in
-`New.Parameters.map_jet_eq_integral` of [grh-lean][short-proof].
+The simultaneous-renaming identity corresponds to the source's jet-renaming lemma as used in
+[New.Parameters.map\_jet\_eq\_integral][map-jet] of [grh-lean][short-proof].
 
 [short-proof]: https://github.com/lsernau/grh-lean/blob/72fead102f663d5c7a407964a13dc0cf9d977207/grh/src/New/UpperBound/Kernels/JetConjugatesAndBounds.lean
+[map-jet]: https://github.com/lsernau/grh-lean/blob/72fead102f663d5c7a407964a13dc0cf9d977207/grh/src/New/UpperBound/Kernels/JetConjugatesAndBounds.lean#L586
 -/
 
 public section

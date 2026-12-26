@@ -9,60 +9,69 @@ public import TauCeti.RingTheory.MvPolynomial.SAGBI.BoundedPresentation
 public import TauCeti.RingTheory.MvPolynomial.SAGBI.Criterion
 public import TauCeti.RingTheory.MvPolynomial.SAGBI.Monic
 import TauCeti.RingTheory.MvPolynomial.ToricIdeal.WeightedHomogeneous
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Nonmonic SAGBI degenerations via diagonal rescaling
 
 This file extends the flat weight presentations of
-`TauCeti.RingTheory.MvPolynomial.SAGBI.BoundedPresentation` to unnormalized (possibly nonmonic)
-families over a field `k`.
+{module}`TauCeti.RingTheory.MvPolynomial.SAGBI.BoundedPresentation` to unnormalized (possibly
+nonmonic) families over a field $`k`.
 
-For an unnormalized family `b : ι → MvPolynomial σ k` over a field `k` with leading coefficients
-`ℓ i = m.leadingCoeff (b i)` and monic normalizations `c i = m.monicNormalize (b i)` for a
-monomial order `m`, the file first transports the Rees presentation map of `b` to that of `c` via
-the diagonal rescaling `D_ℓ = MvPolynomial.rescale ℓ`
-(`MonomialOrder.weightReesAeval_monicNormalize_comp_mapAlgHom_rescale`,
-`MonomialOrder.range_weightReesAeval_monicNormalize`, and
-`MonomialOrder.ker_weightReesAeval_eq_map`).
+For an unnormalized family $`b : \iota \to \operatorname{MvPolynomial}(\sigma, k)` over a field $`k`
+with leading coefficients $`\ell(i) = \operatorname{leadingCoeff}_m(b(i))` and monic normalizations
+$`c(i) = \operatorname{monicNormalize}_m(b(i))` for a monomial order $`m`, the file first transports
+the Rees presentation map of $`b` to that of $`c` via the diagonal rescaling $`D_\ell` =
+{name}`MvPolynomial.rescale` $`\ell`
+({forward}`MonomialOrder.weightReesAeval_monicNormalize_comp_mapAlgHom_rescale`,
+{forward}`MonomialOrder.range_weightReesAeval_monicNormalize`, and
+{forward}`MonomialOrder.ker_weightReesAeval_eq_map`).
 
-Under *monic toric weight certificates*—where each `c i` has `w`-weight at most
-`d i = Finsupp.weight w (m.degree (b i))` with weight-`d i` component `X^(m.degree (b i))` (forcing
-`b i ≠ 0`), binomials `Y^(u j) - Y^(v j)` generate `toricIdeal k (m.degree ∘ b)`, and polynomials
-`Q j` of `d`-weight strictly below `Finsupp.weight d (u j)` satisfy
-`aeval c (Q j) = aeval c (Y^(u j) - Y^(v j))`—transport along `D_ℓ⁻¹` yields the homogenized Rees
-relations (`MonomialOrder.ker_weightReesAeval_eq_span_rescale`), retaining `∏ i, (ℓ i)⁻¹ ^ x i` on
-every monomial `Y^x` while presenting `A.weightReesAlgebra w` flatly over `k[t]`
-(`MonomialOrder.quotientSpanWeightHomogenizationRescaleEquiv`,
-`MonomialOrder.flat_quotient_span_weightHomogenization_rescale`). Finally,
-`MonomialOrder.IsSAGBIBasis.exists_pos_weight_ker_weightReesAeval` packages the positive-weight
-toric certificates, finite type over `k[t]`, and degeneration for any finite family of nonzero SAGBI
-generators of a subalgebra `A` over a field, with no monicity or finite-variable hypothesis.
+Under _monic toric weight certificates_—where each $`c(i)` has $`w`-weight at most
+$`d(i) = \operatorname{weight}_w(\operatorname{degree}_m(b(i)))` with weight-$`d(i)` component
+$`X^{\operatorname{degree}_m(b(i))}` (forcing $`b i \ne 0`), binomials $`Y^{u j} - Y^{v j}` generate
+$`\operatorname{toricIdeal}(k, \operatorname{degree}_m \circ b)`, and polynomials $`Q(j)` of
+$`d`-weight strictly below $`\operatorname{weight}_d(u(j))` satisfy
+$`\operatorname{aeval}_c(Q(j)) = \operatorname{aeval}_c(Y^{u(j)} - Y^{v(j)})`—transport along
+$`D_{\mathcal{l}}^{-1}` yields the homogenized Rees relations
+({forward}`MonomialOrder.ker_weightReesAeval_eq_span_rescale`), retaining
+$`\prod_i \left(\ell(i)^{-1}\right)^{x(i)}` on every monomial $`Y^x` while presenting
+{name}`Subalgebra.weightReesAlgebra` of $`A` and $`w` flatly over $`k[t]`
+({forward}`MonomialOrder.quotientSpanWeightHomogenizationRescaleEquiv`,
+{forward}`MonomialOrder.flat_quotient_span_weightHomogenization_rescale`). Finally,
+{forward}`MonomialOrder.IsSAGBIBasis.exists_pos_weight_ker_weightReesAeval` packages the
+positive-weight toric certificates, finite type over $`k[t]`, and degeneration for any finite family
+of nonzero SAGBI generators of a subalgebra $`A` over a field, with no monicity or finite-variable
+hypothesis.
 
 ## Main declarations
 
-* `MonomialOrder.weightReesAeval_monicNormalize_comp_mapAlgHom_rescale`,
-  `MonomialOrder.range_weightReesAeval_monicNormalize`, and
-  `MonomialOrder.ker_weightReesAeval_eq_map`: factorization, range invariance, and inverse-rescaling
-  kernel transport for unnormalized (possibly nonmonic) families over a field.
-* `MonomialOrder.ker_weightReesAeval_eq_span_rescale`: `D_ℓ⁻¹` transport of homogenized Rees
-  relations under monic toric weight certificates.
-* `MonomialOrder.weightInitialIdeal_ker_aeval_of_toricIdeal_eq_span`,
-  `MonomialOrder.weightInitialAlgebra_adjoin_eq_of_toricIdeal_eq_span`,
-  `MonomialOrder.map_weightReesAlgebra_eq_range_weightReesAeval_of_toricIdeal_eq_span`,
-  `MonomialOrder.finiteType_weightReesAlgebra_of_toricIdeal_eq_span`,
-  `MonomialOrder.quotientSpanWeightHomogenizationRescaleEquiv`, and
-  `MonomialOrder.flat_quotient_span_weightHomogenization_rescale`: certificate-level nonmonic
-  initial ideal, initial algebra, finite type, `k[t]`-presentation, and flatness.
-* `MonomialOrder.IsSAGBIBasis.exists_pos_weight_ker_weightReesAeval`: existence of toric binomial
-  witnesses, bounded monic subduction certificates, and positive integral weights realizing the
-  initial algebra, presentation initial ideal, `D_ℓ⁻¹`-transported Rees presentation, induced
-  subalgebra Rees algebra, and its `k[t]`-finite type for any finite nonzero SAGBI basis.
+* {forward}`MonomialOrder.weightReesAeval_monicNormalize_comp_mapAlgHom_rescale`,
+  {forward}`MonomialOrder.range_weightReesAeval_monicNormalize`, and
+  {forward}`MonomialOrder.ker_weightReesAeval_eq_map`: factorization, range invariance, and
+  inverse-rescaling kernel transport for unnormalized (possibly nonmonic) families over a field.
+* {forward}`MonomialOrder.ker_weightReesAeval_eq_span_rescale`: $`D_{\mathcal{l}}^{-1}` transport of
+  homogenized Rees relations under monic toric weight certificates.
+* {forward}`MonomialOrder.weightInitialIdeal_ker_aeval_of_toricIdeal_eq_span`,
+  {forward}`MonomialOrder.weightInitialAlgebra_adjoin_eq_of_toricIdeal_eq_span`,
+  {forward}`MonomialOrder.map_weightReesAlgebra_eq_range_weightReesAeval_of_toricIdeal_eq_span`,
+  {forward}`MonomialOrder.finiteType_weightReesAlgebra_of_toricIdeal_eq_span`,
+  {forward}`MonomialOrder.quotientSpanWeightHomogenizationRescaleEquiv`, and
+  {forward}`MonomialOrder.flat_quotient_span_weightHomogenization_rescale`: certificate-level
+  nonmonic initial ideal, initial algebra, finite type, $`k[t]`-presentation, and flatness.
+* {forward}`MonomialOrder.IsSAGBIBasis.exists_pos_weight_ker_weightReesAeval`: existence of toric
+  binomial witnesses, bounded monic subduction certificates, and positive integral weights realizing
+  the initial algebra, presentation initial ideal, $`D_{\mathcal{l}}^{-1}`-transported Rees
+  presentation, induced subalgebra Rees algebra, and its $`k[t]`-finite type for any finite nonzero
+  SAGBI basis.
 
 ## References
 
-* B. Sturmfels, *Gröbner Bases and Convex Polytopes*, University Lecture Series 8, AMS, 1996,
+* B. Sturmfels, _Gröbner Bases and Convex Polytopes_, University Lecture Series 8, AMS, 1996,
   Chapter 11.
-* W. Bruns, A. Conca, M. Lembo, *SAGBI combinatorics of maximal minors and a SAGBI algorithm*,
+* W. Bruns, A. Conca, M. Lembo, _SAGBI combinatorics of maximal minors and a SAGBI algorithm_,
   2025, arXiv:2504.10019, Section 2.
 -/
 
@@ -78,9 +87,9 @@ section Rescale
 
 variable {σ ι k : Type*} [Field k] (m : MonomialOrder σ)
 
-/-- The Rees presentation map of `b` factors through that of the monic normalization
-`m.monicNormalize ∘ b` by the diagonal rescaling `Y i ↦ m.leadingCoeff (b i) * Y i` on the
-presentation variables. -/
+/-- The Rees presentation map of {lean}`b` factors through that of the monic normalization
+{lean}`m.monicNormalize ∘ b` by the diagonal rescaling
+$`Y_i \mapsto \operatorname{leadingCoeff}_m(b(i)) \cdot Y_i` on the presentation variables. -/
 theorem weightReesAeval_monicNormalize_comp_mapAlgHom_rescale
     (b : ι → MvPolynomial σ k) (d : ι → ℕ) :
     (weightReesAeval (fun i ↦ m.monicNormalize (b i)) d).comp
@@ -112,9 +121,10 @@ theorem range_weightReesAeval_monicNormalize (b : ι → MvPolynomial σ k) (d :
 
 variable {m}
 
-/-- **Nonmonic Rees kernel transport.** For a family of nonzero polynomials `b`, the kernel of
-`weightReesAeval b d` is the image of the Rees kernel of the monic normalization under the inverse
-leading-coefficient rescaling `Y i ↦ (m.leadingCoeff (b i))⁻¹ * Y i`. -/
+/-- *Nonmonic Rees kernel transport.* For a family of nonzero polynomials {lean}`b`, the kernel of
+{lean}`weightReesAeval b d` is the image of the Rees kernel of the monic normalization under the
+inverse leading-coefficient rescaling
+$`Y_i \mapsto \operatorname{leadingCoeff}_m(b(i))^{-1} \cdot Y_i`. -/
 theorem ker_weightReesAeval_eq_map {b : ι → MvPolynomial σ k} (hb : ∀ i, b i ≠ 0) (d : ι → ℕ) :
     RingHom.ker (weightReesAeval b d : (MvPolynomial ι k)[X] →+* (MvPolynomial σ k)[X]) =
       (RingHom.ker (weightReesAeval (fun i ↦ m.monicNormalize (b i)) d :
@@ -178,11 +188,12 @@ private theorem nonmonic_certificates :
   rw [m.ker_aeval_leadingTerm_eq_map hb, hJ, Ideal.map_span, ← Set.range_comp]
   simp only [Function.comp_def, RingHom.coe_coe]
 
-/-- **Nonmonic Rees presentation via `D_ℓ⁻¹` transport.** If toric binomials `Y^(u j) - Y^(v j)` and
-monic subduction certificates `Q j` satisfy the monic toric weight hypotheses for
-`m.monicNormalize ∘ b`, then the kernel of `weightReesAeval b` is generated by the homogenizations
-of the `D_ℓ⁻¹`-rescaled relations `rescale ℓ⁻¹ (Y^(u j) - Y^(v j) - Q j)`, retaining
-`∏ i, (ℓ i)⁻¹ ^ x i` on every monomial `Y^x`. -/
+/-- *Nonmonic Rees presentation via $`D_{\mathcal{l}}^{-1}` transport.* If toric binomials
+$`Y^{u j} - Y^{v j}` and monic subduction certificates $`Q(j)` satisfy the monic toric weight
+hypotheses for {lean}`m.monicNormalize ∘ b`, then the kernel of {lean}`weightReesAeval b` is
+generated by the homogenizations of the $`D_{\mathcal{l}}^{-1}`-rescaled relations
+$`\operatorname{rescale}(\ell^{-1})(Y^{u(j)} - Y^{v(j)} - Q(j))`, retaining
+$`\prod_i \left(\ell(i)^{-1}\right)^{x(i)}` on every monomial $`Y^x`. -/
 theorem ker_weightReesAeval_eq_span_rescale :
     RingHom.ker (weightReesAeval b (fun i ↦ Finsupp.weight w (m.degree (b i))) :
         (MvPolynomial ι k)[X] →+* (MvPolynomial σ k)[X]) =
@@ -200,9 +211,9 @@ theorem ker_weightReesAeval_eq_span_rescale :
   rw [Function.comp_apply, RingHom.coe_coe, Polynomial.coe_mapAlgHom,
     MvPolynomial.map_rescale_weightHomogenization]
 
-/-- **Weight-initial presentation ideal for nonmonic generators.** Under monic toric weight
-certificates, the `d`-weight-initial ideal of `RingHom.ker (aeval b)` is the presentation kernel of
-the actual leading terms `m.leadingTerm ∘ b`. -/
+/-- *Weight-initial presentation ideal for nonmonic generators.* Under monic toric weight
+certificates, the $`d`-weight-initial ideal of $`\ker(\operatorname{aeval}(b))` is the presentation
+kernel of the actual leading terms {lean}`m.leadingTerm ∘ b`. -/
 theorem weightInitialIdeal_ker_aeval_of_toricIdeal_eq_span :
     (RingHom.ker (aeval (R := k) b : MvPolynomial ι k →+* MvPolynomial σ k)).weightInitialIdeal
         (fun i ↦ Finsupp.weight w (m.degree (b i))) =
@@ -211,9 +222,9 @@ theorem weightInitialIdeal_ker_aeval_of_toricIdeal_eq_span :
   obtain ⟨hc', hg', hJ', hr', hQ', hQc'⟩ := nonmonic_certificates hc ha hJ hQ hQc
   exact weightInitialIdeal_ker_aeval hc' hg' hJ' hr' hQ' hQc'
 
-/-- **Weight-initial algebra for nonmonic generators.** Under monic toric weight certificates, the
-weight-initial algebra of `Algebra.adjoin k (Set.range b)` is the subalgebra generated by the
-leading terms `m.leadingTerm ∘ b`. -/
+/-- *Weight-initial algebra for nonmonic generators.* Under monic toric weight certificates, the
+weight-initial algebra of {lean}`Algebra.adjoin k (Set.range b)` is the subalgebra generated by the
+leading terms {lean}`m.leadingTerm ∘ b`. -/
 theorem weightInitialAlgebra_adjoin_eq_of_toricIdeal_eq_span :
     (Algebra.adjoin k (Set.range b)).weightInitialAlgebra w =
       Algebra.adjoin k (Set.range fun i ↦ m.leadingTerm (b i)) := by
@@ -221,8 +232,8 @@ theorem weightInitialAlgebra_adjoin_eq_of_toricIdeal_eq_span :
   exact weightInitialAlgebra_adjoin_eq hc' hg' hJ' hr' hQ' hQc'
 
 include hA in
-/-- Under monic toric weight certificates for a family `b` generating `A`, the image of
-`weightReesAeval b` is the embedded induced weight Rees algebra of `A`. -/
+/-- Under monic toric weight certificates for a family {lean}`b` generating {lean}`A`, the image of
+{lean}`weightReesAeval b` is the embedded induced weight Rees algebra of {lean}`A`. -/
 theorem map_weightReesAlgebra_eq_range_weightReesAeval_of_toricIdeal_eq_span :
     (A.weightReesAlgebra w).map (Polynomial.mapAlgHom A.val) =
       (weightReesAeval b fun i ↦ Finsupp.weight w (m.degree (b i))).range := by
@@ -230,17 +241,17 @@ theorem map_weightReesAlgebra_eq_range_weightReesAeval_of_toricIdeal_eq_span :
   exact A.map_weightReesAlgebra_eq_range_weightReesAeval w hA hc' hg' hJ' hr' hQ' hQc'
 
 include hA in
-/-- Under monic toric weight certificates for a finite family `b` generating `A`, the induced
-weight Rees algebra `A.weightReesAlgebra w` is of finite type over `k[t]`. -/
+/-- Under monic toric weight certificates for a finite family {lean}`b` generating {lean}`A`, the
+induced weight Rees algebra {lean}`A.weightReesAlgebra w` is of finite type over $`k[t]`. -/
 theorem finiteType_weightReesAlgebra_of_toricIdeal_eq_span [Finite ι] :
     Algebra.FiniteType k[X] (A.weightReesAlgebra w) := by
   obtain ⟨hc', hg', hJ', hr', hQ', hQc'⟩ := nonmonic_certificates hc ha hJ hQ hQc
   exact A.finiteType_weightReesAlgebra w hA hc' hg' hJ' hr' hQ' hQc'
 
-/-- **`k[t]`-algebra Rees presentation for nonmonic generators.** Under monic toric weight
-certificates for a family `b` generating `A`, quotienting `(MvPolynomial ι k)[t]` by the
-`D_ℓ⁻¹`-transported homogenized relations presents the induced weight Rees algebra
-`A.weightReesAlgebra w`. -/
+/-- *$`k[t]`-algebra Rees presentation for nonmonic generators.* Under monic toric weight
+certificates for a family {lean}`b` generating {lean}`A`, quotienting
+$`\operatorname{MvPolynomial}(\iota, k)[t]` by the $`D_{\mathcal{l}}^{-1}`-transported homogenized
+relations presents the induced weight Rees algebra {lean}`A.weightReesAlgebra w`. -/
 noncomputable def quotientSpanWeightHomogenizationRescaleEquiv :
     ((MvPolynomial ι k)[X] ⧸
       Ideal.span (Set.range fun j ↦
@@ -305,9 +316,9 @@ theorem quotientSpanWeightHomogenizationRescaleEquiv_symm_X :
   rw [AlgEquiv.symm_apply_eq, quotientSpanWeightHomogenizationRescaleEquiv_mk,
     weightReesAevalLift_X]
 
-/-- **Flatness of the `D_ℓ⁻¹`-transported homogenized presentation.** Under monic toric weight
-certificates, the quotient of `(MvPolynomial ι k)[t]` by the `D_ℓ⁻¹`-rescaled homogenized
-relations is flat over `k[t]`. -/
+/-- *Flatness of the $`D_{\mathcal{l}}^{-1}`-transported homogenized presentation.* Under monic
+toric weight certificates, the quotient of $`\operatorname{MvPolynomial}(\iota, k)[t]` by the
+$`D_{\mathcal{l}}^{-1}`-rescaled homogenized relations is flat over $`k[t]`. -/
 theorem flat_quotient_span_weightHomogenization_rescale :
     Module.Flat k[X]
       ((MvPolynomial ι k)[X] ⧸
@@ -321,24 +332,27 @@ theorem flat_quotient_span_weightHomogenization_rescale :
 
 end MonicToric
 
-/-- **Positive-weight degeneration of a finite nonzero SAGBI basis.** Let `b : ι → MvPolynomial σ k`
-be a finite family of nonzero polynomials over a field `k` forming a SAGBI basis of a subalgebra `A`
-(not assumed monic, and with no finiteness assumption on `σ`). Then there exist a finite set `B` of
-toric binomial exponent pairs, monic subduction certificates `Q : B → MvPolynomial ι k`, and
-strictly positive integral weights `w : σ → ℕ` such that, for the generator weights
-`d i = Finsupp.weight w (m.degree (b i))`:
-1. the binomials `Y^(j.val.1) - Y^(j.val.2)` for `j : B` generate the toric ideal of `m.degree ∘ b`,
-   and each `Q j` satisfies `aeval (m.monicNormalize ∘ b) (Q j) =
-   aeval (m.monicNormalize ∘ b) (Y^(j.val.1) - Y^(j.val.2))` with strict monomial-order and
-   `d`-weight bounds below `j.val.1`;
-2. each `b i` has weight at most `d i` with top component `m.leadingTerm (b i)`, and
-   `m.monicNormalize (b i)` has top component `X^(m.degree (b i))`;
-3. `A.weightInitialAlgebra w = m.initialAlgebra A`;
-4. `(RingHom.ker (aeval b)).weightInitialIdeal d = RingHom.ker (aeval (m.leadingTerm ∘ b))`;
-5. `RingHom.ker (weightReesAeval b d)` is generated by the homogenizations of the `D_ℓ⁻¹`-rescaled
-   lifted toric relations;
-6. `(weightReesAeval b d).range` is the embedded weight Rees algebra `A.weightReesAlgebra w`; and
-7. `A.weightReesAlgebra w` is of finite type over `k[t]`. -/
+/-- *Positive-weight degeneration of a finite nonzero SAGBI basis.* Let
+{lean}`b : ι → MvPolynomial σ k` be a finite family of nonzero polynomials over a field {lean}`k`
+forming a SAGBI basis of a subalgebra {lean}`A` (not assumed monic, and with no finiteness
+assumption on {lean}`σ`). Then there exist a finite set $`B` of toric binomial exponent pairs, monic
+subduction certificates $`Q : B \to \operatorname{MvPolynomial}(\iota, k)`, and strictly positive
+integral weights $`w : \sigma \to \mathbb{N}` such that, for the generator weights
+$`d(i) = \operatorname{weight}_w(\operatorname{degree}_m(b(i)))`:
+1. the binomials $`Y^{j_1} - Y^{j_2}` (with $`j = (j_1, j_2)`) for $`j : B` generate the toric ideal
+   of {lean}`m.degree ∘ b`, and each $`Q(j)` satisfies
+   $`\operatorname{aeval}(\operatorname{monicNormalize}_m \circ b)(Q(j)) = \operatorname{aeval}(\operatorname{monicNormalize}_m \circ b)(Y^{j_1} - Y^{j_2})`
+   with strict monomial-order and $`d`-weight bounds below $`j_1`;
+2. each $`b(i)` has weight at most $`d(i)` with top component $`\operatorname{leadingTerm}_m(b(i))`,
+   and $`\operatorname{monicNormalize}_m(b(i))` has top component
+   $`X^{\operatorname{degree}_m(b(i))}`;
+3. $`\operatorname{weightInitialAlgebra}_w(A) = \operatorname{initialAlgebra}_m(A)`;
+4. $`\operatorname{weightInitialIdeal}_d(\ker(\operatorname{aeval}(b))) = \ker(\operatorname{aeval}(\operatorname{leadingTerm}_m \circ b))`;
+5. $`\ker(\operatorname{weightReesAeval}(b, d))` is generated by the homogenizations of the
+   $`D_{\mathcal{l}}^{-1}`-rescaled lifted toric relations;
+6. $`\operatorname{range}(\operatorname{weightReesAeval}(b, d))` is the embedded weight Rees algebra
+   $`\operatorname{weightReesAlgebra}_w(A)`; and
+7. $`\operatorname{weightReesAlgebra}_w(A)` is of finite type over $`k[t]`. -/
 theorem IsSAGBIBasis.exists_pos_weight_ker_weightReesAeval [Finite ι]
     {b : ι → MvPolynomial σ k} {A : Subalgebra k (MvPolynomial σ k)}
     (hb : ∀ i, b i ≠ 0) (h : m.IsSAGBIBasis (Set.range b) A) :

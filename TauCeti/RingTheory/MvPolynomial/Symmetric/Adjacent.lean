@@ -8,6 +8,8 @@ module
 public import Mathlib.RingTheory.MvPolynomial.Symmetric.Defs
 public import Mathlib.GroupTheory.Perm.Sign
 
+set_option doc.verso true
+
 /-!
 # Symmetry from adjacent transpositions
 

@@ -9,67 +9,74 @@ public import TauCeti.RingTheory.MvPolynomial.SAGBI.Subduction
 public import TauCeti.RingTheory.MvPolynomial.ToricIdeal.Basic
 public import TauCeti.RingTheory.MvPolynomial.WeightedHomogeneous
 import TauCeti.Data.Finsupp.Weight
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # The SAGBI criterion for monic families
 
-Let `m` be a monomial order on `σ →₀ ℕ` and let `c : ι → MvPolynomial σ k` be a family of monic
-polynomials over a field, with leading exponents `a i = m.degree (c i)`. Write
-`A w = ∑ i, w i • a i` (`Finsupp.linearCombination ℕ a w`) for the exponent map, and `φ = aeval c`
-for the substitution `Y i ↦ c i` of polynomials in variables `Y i`, `i : ι`. The image
-`φ (Y^w) = ∏ i, c i ^ w i` is monic with leading exponent `A w`. Its leading term `X^(A w)` is the
-image of `Y^w` under the substitution `Y i ↦ X^(a i)` of the leading monomials, whose kernel is the
-toric ideal `TauCeti.toricIdeal k a`.
+Let $`m` be a monomial order on {forward_lean}`σ →₀ ℕ` and let
+$`c : \iota \to \operatorname{MvPolynomial}(\sigma, k)` be a family of monic polynomials over a
+field, with leading exponents $`a i = \operatorname{degree}_m(c i)`. Write
+$`A w = \sum_i w i \cdot a i` for the exponent map ({name}`Finsupp.linearCombination` over
+$`\mathbb{N}` of $`a` at $`w`), and $`\varphi` = {name}`MvPolynomial.aeval` $`c` for the
+substitution $`Y i \mapsto c i` of polynomials in variables $`Y i`, $`i : \iota`. The image
+$`\varphi(Y^w) = \prod_i c i ^{w i}` is monic with leading exponent $`A w`. Its leading term
+$`X^{A w}` is the image of $`Y^w` under the substitution $`Y i \mapsto X^{a i}` of the leading
+monomials, whose kernel is the toric ideal {name}`TauCeti.toricIdeal` of $`k` and $`a`.
 
-Choose binomials `Y^(u j) - Y^(v j)` generating the toric ideal. The images of their two monomials
-under `φ` have the same leading monomial `X^(A (u j))`, which cancels. The **SAGBI criterion**
-states that `c` is a SAGBI basis of the subalgebra `k[c]` it generates if and only if each image
-`φ (Y^(u j) - Y^(v j))` has a *bounded zero subduction*: a polynomial `Q` in the variables `Y i`
-with `φ Q = φ (Y^(u j) - Y^(v j))` all of whose exponents `w` satisfy `A w ≺ A (u j)`. When the
-image is zero this holds with `Q = 0`; no inequality is asserted for the degree of the zero
-polynomial. The finite certificates `Q` are the input to the presentation of `k[c]` and to the
-flat degeneration of `k[c]` to the semigroup algebra of its initial algebra.
+Choose binomials $`Y^{u j} - Y^{v j}` generating the toric ideal. The images of their two monomials
+under $`\varphi` have the same leading monomial $`X^{A (u j)}`, which cancels. The *SAGBI criterion*
+states that $`c` is a SAGBI basis of the subalgebra $`k[c]` it generates if and only if each image
+$`\varphi (Y^{u j} - Y^{v j})` has a _bounded zero subduction_: a polynomial $`Q` in the variables
+$`Y i` with $`\varphi Q = \varphi (Y^{u j} - Y^{v j})` all of whose exponents $`w` satisfy
+$`A w \prec A (u j)`. When the image is zero this holds with $`Q = 0`; no inequality is asserted for
+the degree of the zero polynomial. The finite certificates $`Q` are the input to the presentation of
+$`k[c]` and to the flat degeneration of $`k[c]` to the semigroup algebra of its initial algebra.
 
 ## Main results
 
-* `MonomialOrder.weightedHomogeneousComponent_mem_toricIdeal`: if all exponents `w` of `P` have
-  `A w ≼ e` and the coefficient of `X^e` in `φ P` vanishes, then the part of `P` of weight `e`
-  lies in the toric ideal.
-* `MonomialOrder.IsSAGBIBasis.exists_aeval_eq_aeval_sub`: if `c` is a SAGBI basis of `k[c]`, then
-  every binomial `Y^u - Y^v` with `A u = A v` has a bounded zero subduction.
-* `MonomialOrder.linearCombination_sub_weightedHomogeneousComponent_add_sum_lt`: if every
-  exponent `w` in `P.support` satisfies `A w ≼ δ`, subtracting the weight-`δ` component of `P`
-  and adding combinations `∑ j, g j * Q j`, where every exponent `x` in the support of `g j`
-  satisfies `A x + e j = δ` and every exponent `y` in the support of `Q j` satisfies `A y ≺ e j`,
-  ensures that each product exponent has weight `A x + A y ≺ δ` and strictly lowers the weight
-  bound below `δ`.
-* `MonomialOrder.exists_finsupp_sum_mul_toricIdeal_eq_weightedHomogeneousComponent`: if all
-  exponents `w` of `P` have `A w ≼ δ` and the coefficient of `X^δ` in `φ P` vanishes, then the
-  weight-`δ` component of `P` is a combination `∑ j, g j * (Y^(u j) - Y^(v j))` with every
-  exponent `x` of `g j` satisfying `A x + A (u j) = δ`.
-* `MonomialOrder.exists_finsupp_forall_mem_support_sub_sum_lt`: if all exponents `w` of `P` have
-  `A w ≼ δ` and the coefficient of `X^δ` in `φ P` vanishes, then subtracting a combination of the
-  relations `Y^(u j) - Y^(v j) - Q j` of weight `δ` lowers the bound `δ`, for any polynomials `Q j`
-  all of whose exponents `w` satisfy `A w ≺ A (u j)`.
-* `MonomialOrder.exists_degree_aeval_mem_closure_of_step`: well-founded top-weight descent for
-  monic family representations, shared by the SAGBI criterion and fair completion.
-* `MonomialOrder.isSAGBIBasis_range_iff_forall_exists_aeval_eq`: **the SAGBI criterion**.
+* {forward}`MonomialOrder.weightedHomogeneousComponent_mem_toricIdeal`: if all exponents $`w` of
+  $`P` have $`A w \preceq e` and the coefficient of $`X^e` in $`\varphi P` vanishes, then the part
+  of $`P` of weight $`e` lies in the toric ideal.
+* {forward}`MonomialOrder.IsSAGBIBasis.exists_aeval_eq_aeval_sub`: if $`c` is a SAGBI basis of
+  $`k[c]`, then every binomial $`Y^u - Y^v` with $`A u = A v` has a bounded zero subduction.
+* {forward}`MonomialOrder.linearCombination_sub_weightedHomogeneousComponent_add_sum_lt`: if every
+  exponent $`w` in {name}`MvPolynomial.support` of $`P` satisfies $`A w \preceq \delta`, subtracting
+  the weight-$`\delta` component of $`P` and adding combinations $`\sum_j g j \cdot Q j`, where
+  every exponent $`x` in the support of $`g j` satisfies $`A x + e j = \delta` and every exponent
+  $`y` in the support of $`Q j` satisfies $`A y \prec e j`, ensures that each product exponent has
+  weight $`A x + A y \prec \delta` and strictly lowers the weight bound below $`\delta`.
+* {forward}`MonomialOrder.exists_finsupp_sum_mul_toricIdeal_eq_weightedHomogeneousComponent`: if all
+  exponents $`w` of $`P` have $`A w \preceq \delta` and the coefficient of $`X^{\delta}` in
+  $`\varphi P` vanishes, then the weight-$`\delta` component of $`P` is a combination
+  $`\sum_j g j \cdot (Y^{u j} - Y^{v j})` with every exponent $`x` of $`g j` satisfying
+  $`A x + A (u j) = \delta`.
+* {forward}`MonomialOrder.exists_finsupp_forall_mem_support_sub_sum_lt`: if all exponents $`w` of
+  $`P` have $`A w \preceq \delta` and the coefficient of $`X^{\delta}` in $`\varphi P` vanishes,
+  then subtracting a combination of the relations $`Y^{u j} - Y^{v j} - Q j` of weight $`\delta`
+  lowers the bound $`\delta`, for any polynomials $`Q j` all of whose exponents $`w` satisfy
+  $`A w \prec A (u j)`.
+* {forward}`MonomialOrder.exists_degree_aeval_mem_closure_of_step`: well-founded top-weight descent
+  for monic family representations, shared by the SAGBI criterion and fair completion.
+* {forward}`MonomialOrder.isSAGBIBasis_range_iff_forall_exists_aeval_eq`: *the SAGBI criterion*.
 
 ## Implementation notes
 
-Sufficiency is a well-founded induction on the largest value `δ` of `A` on the exponents of a
-representation `f = φ P` of a nonzero element of `k[c]`. If the coefficients of `P` at the
-exponents `w` with `A w = δ` have nonzero sum, then `f` has leading exponent `δ`, which lies in
-the monoid generated by the `a i`. Otherwise the part of `P` of weight `δ` lies in the toric
-ideal. The weight-`δ` component of its expression through the generating binomials is a sum of
-multiples of the binomials of weight exactly `δ`, and replacing each binomial by its bounded zero
-subduction gives a representation of `f` with smaller `δ`.
+Sufficiency is a well-founded induction on the largest value $`\delta` of $`A` on the exponents of a
+representation $`f = \varphi P` of a nonzero element of $`k[c]`. If the coefficients of $`P` at the
+exponents $`w` with $`A w = \delta` have nonzero sum, then $`f` has leading exponent $`\delta`,
+which lies in the monoid generated by the $`a i`. Otherwise the part of $`P` of weight $`\delta`
+lies in the toric ideal. The weight-$`\delta` component of its expression through the generating
+binomials is a sum of multiples of the binomials of weight exactly $`\delta`, and replacing each
+binomial by its bounded zero subduction gives a representation of $`f` with smaller $`\delta`.
 
 ## References
 
-* B. Sturmfels, *Gröbner Bases and Convex Polytopes*, University Lecture Series 8, AMS, 1996,
+* B. Sturmfels, _Gröbner Bases and Convex Polytopes_, University Lecture Series 8, AMS, 1996,
   Chapter 11.
-* L. Robbiano, M. Sweedler, *Subalgebra bases*, in *Commutative Algebra (Salvador, 1988)*,
+* L. Robbiano, M. Sweedler, _Subalgebra bases_, in _Commutative Algebra (Salvador, 1988)_,
   Lecture Notes in Mathematics 1430, Springer, 1990, 61–87.
 * Bruns, Conca, Lembo, arXiv:2504.10019, §2, Theorem 2.2 and Proposition 2.4, for monic SAGBI
   families and bounded subduction.
@@ -87,10 +94,12 @@ section CommSemiring
 
 variable {R : Type*} [CommSemiring R] {c : ι → MvPolynomial σ R}
 
-/-- Let `c` be a monic family and write `A w = ∑ i, w i • m.degree (c i)`. If every exponent `w` of
-`P` satisfies `A w ≼ δ` and the coefficient of `X^δ` in `aeval c P` vanishes, then the part of `P`
-of weight `δ` for the weights `m.degree (c i)` lies in the toric ideal of the leading exponents of
-`c`: the cancelling top part of `P` is a relation among the leading monomials. -/
+/-- Let {lean}`c` be a monic family and write
+$`A w = \sum_i w i \cdot \operatorname{degree}_m(c i)`. If every exponent $`w` of {lean}`P`
+satisfies $`A w \preceq \delta` and the coefficient of $`X^{\delta}` in {lean}`aeval c P` vanishes,
+then the part of {lean}`P` of weight {lean}`δ` for the weights $`\operatorname{degree}_m(c i)` lies
+in the toric ideal of the leading exponents of {lean}`c`: the cancelling top part of {lean}`P` is a
+relation among the leading monomials. -/
 theorem weightedHomogeneousComponent_mem_toricIdeal (hc : ∀ i, m.Monic (c i))
     {P : MvPolynomial ι R} {δ : σ →₀ ℕ}
     (hP : ∀ w ∈ P.support, Finsupp.linearCombination ℕ (fun i ↦ m.degree (c i)) w ≼[m] δ)
@@ -109,11 +118,11 @@ theorem weightedHomogeneousComponent_mem_toricIdeal (hc : ∀ i, m.Monic (c i))
   simp only [hA]
   rw [hδ, map_zero]
 
-/-- **Well-founded SAGBI descent.** Given a family of monic polynomial families `c s` indexed by
-stages `s : α` and a top-weight reduction step replacing any vanishing top-weight representation
-at stage `s` with a representation of the same polynomial at some stage `s'` with strictly smaller
-support weights, the leading exponent of any nonzero `aeval (c s₀) P₀` lies in the additive
-submonoid generated by the leading exponents of some stage `s`. -/
+/-- *Well-founded SAGBI descent.* Given a family of monic polynomial families $`c s` indexed by
+stages $`s : \alpha` and a top-weight reduction step replacing any vanishing top-weight
+representation at stage $`s` with a representation of the same polynomial at some stage $`s'` with
+strictly smaller support weights, the leading exponent of any nonzero {lean}`aeval (c s₀) P₀` lies
+in the additive submonoid generated by the leading exponents of some stage $`s`. -/
 theorem exists_degree_aeval_mem_closure_of_step {α : Type*} {ι : α → Type*}
     {c : ∀ s, ι s → MvPolynomial σ R} (hc : ∀ s i, m.Monic (c s i))
     (hstep : ∀ {s : α} {P : MvPolynomial (ι s) R} {δ : σ →₀ ℕ},
@@ -166,11 +175,12 @@ section Ring
 
 variable {R J : Type*} [CommRing R]
 
-/-- **Support-weight bound after subtracting a top-weight component.** If every exponent `w` of `P`
-satisfies `A w ≼ δ` for the additive weight `A = Finsupp.linearCombination ℕ a`, every exponent `x`
-of `g j` satisfies `A x + e j = δ`, and every exponent `y` of `Q j` satisfies `A y ≺ e j`, then
-every exponent `w` of `(P - weightedHomogeneousComponent a δ P) + ∑ j, g j * Q j` satisfies
-`A w ≺ δ`. -/
+/-- *Support-weight bound after subtracting a top-weight component.* If every exponent {lean}`w` of
+{lean}`P` satisfies $`A w \preceq \delta` for the additive weight $`A` =
+{lean}`Finsupp.linearCombination ℕ a`, every exponent $`x` of $`g j` satisfies
+$`A x + e j = \delta`, and every exponent $`y` of $`Q j` satisfies $`A y \prec e j`, then every
+exponent {lean}`w` of {lean}`(P - weightedHomogeneousComponent a δ P) + g.sum fun j p ↦ p * Q j`
+satisfies $`A w \prec \delta`. -/
 theorem linearCombination_sub_weightedHomogeneousComponent_add_sum_lt
     (a : ι → σ →₀ ℕ) (e : J → σ →₀ ℕ)
     {P : MvPolynomial ι R} {δ : σ →₀ ℕ} {g : J →₀ MvPolynomial ι R} {Q : J → MvPolynomial ι R}
@@ -203,12 +213,13 @@ section CommRing
 
 variable {R J : Type*} [CommRing R] [Nontrivial R] {c : ι → MvPolynomial σ R}
 
-/-- **Top-weight toric decomposition** for a monic family `c`. Write
-`A w = ∑ i, w i • m.degree (c i)` and let binomials `Y^(u j) - Y^(v j)` generate the toric ideal
-of the leading exponents of `c`. If every exponent `w` of `P` satisfies `A w ≼ δ` and the
-coefficient of `X^δ` in `aeval c P` vanishes, then the weight-`δ` component of `P` is a
-combination `∑ j, g j * (Y^(u j) - Y^(v j))` in which every exponent `x` of `g j` satisfies
-`A x + A (u j) = δ`. -/
+/-- *Top-weight toric decomposition* for a monic family {lean}`c`. Write
+$`A w = \sum_i w i \cdot \operatorname{degree}_m(c i)` and let binomials $`Y^{u j} - Y^{v j}`
+generate the toric ideal of the leading exponents of {lean}`c`. If every exponent $`w` of {lean}`P`
+satisfies $`A w \preceq \delta` and the coefficient of $`X^{\delta}` in {lean}`aeval c P` vanishes,
+then the weight-{lean}`δ` component of {lean}`P` is a combination
+$`\sum_j g j \cdot (Y^{u j} - Y^{v j})` in which every exponent $`x` of $`g j` satisfies
+$`A x + A (u j) = \delta`. -/
 theorem exists_finsupp_sum_mul_toricIdeal_eq_weightedHomogeneousComponent (hc : ∀ i, m.Monic (c i))
     {u v : J → ι →₀ ℕ}
     (hJ : TauCeti.toricIdeal R (fun i ↦ m.degree (c i)) =
@@ -242,12 +253,14 @@ theorem exists_finsupp_sum_mul_toricIdeal_eq_weightedHomogeneousComponent (hc : 
   refine ⟨g, hgP₀, fun j x hx ↦ ?_⟩
   simpa only [hA] using hgA j x hx
 
-/-- **The reduction step** for a monic family `c`. Write `A w = ∑ i, w i • m.degree (c i)`, let
-binomials `Y^(u j) - Y^(v j)` generate the toric ideal of the leading exponents of `c`, and let
-`Q j` be polynomials all of whose exponents `w` satisfy `A w ≺ A (u j)`. If every exponent `w` of
-`P` satisfies `A w ≼ δ` and the coefficient of `X^δ` in `aeval c P` vanishes, then `P` is the sum
-of a combination `∑ j, g j * (Y^(u j) - Y^(v j) - Q j)`, every exponent `x` of `g j` satisfying
-`A x + A (u j) = δ`, and of a polynomial all of whose exponents `w` satisfy `A w ≺ δ`. -/
+/-- *The reduction step* for a monic family {lean}`c`. Write
+$`A w = \sum_i w i \cdot \operatorname{degree}_m(c i)`, let binomials $`Y^{u j} - Y^{v j}` generate
+the toric ideal of the leading exponents of {lean}`c`, and let $`Q j` be polynomials all of whose
+exponents $`w` satisfy $`A w \prec A (u j)`. If every exponent $`w` of {lean}`P` satisfies
+$`A w \preceq \delta` and the coefficient of $`X^{\delta}` in {lean}`aeval c P` vanishes, then
+{lean}`P` is the sum of a combination $`\sum_j g j \cdot (Y^{u j} - Y^{v j} - Q j)`, every exponent
+$`x` of $`g j` satisfying $`A x + A (u j) = \delta`, and of a polynomial all of whose exponents $`w`
+satisfy $`A w \prec \delta`. -/
 theorem exists_finsupp_forall_mem_support_sub_sum_lt (hc : ∀ i, m.Monic (c i))
     {u v : J → ι →₀ ℕ}
     (hJ : TauCeti.toricIdeal R (fun i ↦ m.degree (c i)) =
@@ -288,10 +301,10 @@ section Field
 
 variable {k J : Type*} [Field k] {c : ι → MvPolynomial σ k}
 
-/-- **Necessity in the SAGBI criterion.** Let `c` be a monic family which is a SAGBI basis of the
-subalgebra it generates, and write `A w = ∑ i, w i • m.degree (c i)`. If `A u = A v`, then the image
-of `Y^u - Y^v` under `aeval c` is the image of a polynomial `Q` all of whose exponents `w` satisfy
-`A w ≺ A u`. -/
+/-- *Necessity in the SAGBI criterion.* Let {lean}`c` be a monic family which is a SAGBI basis of
+the subalgebra it generates, and write $`A w = \sum_i w i \cdot \operatorname{degree}_m(c i)`. If
+$`A u = A v`, then the image of $`Y^u - Y^v` under $`\operatorname{aeval}(c)` is the image of a
+polynomial $`Q` all of whose exponents $`w` satisfy $`A w \prec A u`. -/
 theorem IsSAGBIBasis.exists_aeval_eq_aeval_sub (hc : ∀ i, m.Monic (c i))
     (h : m.IsSAGBIBasis (Set.range c) (Algebra.adjoin k (Set.range c))) {u v : ι →₀ ℕ}
     (huv : Finsupp.linearCombination ℕ (fun i ↦ m.degree (c i)) u =
@@ -308,11 +321,12 @@ theorem IsSAGBIBasis.exists_aeval_eq_aeval_sub (hc : ∀ i, m.Monic (c i))
       (m.aeval_monomial_sub_monomial_eq_zero_or_degree_lt hc u v
         (by simpa only [Function.comp_def] using huv))
 
-/-- **The SAGBI criterion.** Let `c` be a family of monic polynomials over a field, write
-`A w = ∑ i, w i • m.degree (c i)`, and let binomials `Y^(u j) - Y^(v j)` generate the toric ideal
-of the leading exponents of `c`. Then `c` is a SAGBI basis of the subalgebra it generates if and
-only if, for every `j`, the image of `Y^(u j) - Y^(v j)` under `aeval c` is the image of a
-polynomial all of whose exponents `w` satisfy `A w ≺ A (u j)`. -/
+/-- *The SAGBI criterion.* Let {lean}`c` be a family of monic polynomials over a field, write
+$`A w = \sum_i w i \cdot \operatorname{degree}_m(c i)`, and let binomials $`Y^{u j} - Y^{v j}`
+generate the toric ideal of the leading exponents of {lean}`c`. Then {lean}`c` is a SAGBI basis of
+the subalgebra it generates if and only if, for every $`j`, the image of $`Y^{u j} - Y^{v j}` under
+$`\operatorname{aeval}(c)` is the image of a polynomial all of whose exponents $`w` satisfy
+$`A w \prec A (u j)`. -/
 theorem isSAGBIBasis_range_iff_forall_exists_aeval_eq (hc : ∀ i, m.Monic (c i))
     {u v : J → ι →₀ ℕ}
     (hJ : TauCeti.toricIdeal k (fun i ↦ m.degree (c i)) =

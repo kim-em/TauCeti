@@ -9,59 +9,66 @@ public import TauCeti.RingTheory.MvPolynomial.Symmetric.Schur.Bialternant
 public import TauCeti.RingTheory.MvPolynomial.Symmetric.Schur.Complete
 import Mathlib.LinearAlgebra.Matrix.Block
 import TauCeti.RingTheory.PowerSeries.Geometric.Basic
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # The Jacobi--Trudi identity
 
-The Schur polynomial `s_μ`, defined in `TauCeti.diagramSchurPoly` as the generating function of
-the semistandard tableaux of shape `μ`, is a determinant of complete homogeneous symmetric
-polynomials:
+The Schur polynomial $`s_{\mu}`, defined in {name}`TauCeti.diagramSchurPoly` as the generating
+function of the semistandard tableaux of shape $`\mu`, is a determinant of complete homogeneous
+symmetric polynomials:
 
-`s_μ = det (h_{μᵢ - i + j})_{0 ≤ i, j < r}`
+$`s_{\mu} = \det (h_{\mu_i - i + j})_{0 \le i, j < r}`
 
-for every `r` at least the number of rows of `μ`, in any number of variables and over any
-commutative ring.  The indices `μᵢ - i + j` are integers, and `h_m` is `0` for `m < 0`; this is
-`TauCeti.hsymmInt`.  The statement is `TauCeti.diagramSchurPoly_eq_det_hsymmInt` for Young
-diagrams in the alphabet `Fin N`, and `TauCeti.schurPoly_eq_det_hsymmInt` for partitions in an
-arbitrary finite alphabet.
+for every $`r` at least the number of rows of $`\mu`, in any number of variables and over any
+commutative ring. The indices $`\mu_i - i + j` are integers, and $`h_m` is $`0` for $`m < 0`; this
+is {name}`TauCeti.hsymmInt`. The statement is {forward}`TauCeti.diagramSchurPoly_eq_det_hsymmInt`
+for Young diagrams in the alphabet {forward_lean}`Fin N`, and
+{forward}`TauCeti.schurPoly_eq_det_hsymmInt` for partitions in an arbitrary finite alphabet.
 
 ## The proof
 
 The route is Macdonald's (I.3.4), through Jacobi's bialternant formula
-`TauCeti.diagramSchurPoly_mul_alternant`, `s_μ · a_δ = a_{μ+δ}`, with `δ_j = N - 1 - j`.
+{name}`TauCeti.diagramSchurPoly_mul_alternant`, $`s_{\mu} \cdot a_{\delta} = a_{\mu+\delta}`, with
+$`\delta_j = N - 1 - j`.
 
-* For a variable `x_k`, the generating functions `∑ₙ hₙ tⁿ = ∏ᵢ (1 - xᵢ t)⁻¹`
-  (`TauCeti.mk_hsymm_eq_prod_mk_pow`) and `E⁽ᵏ⁾(t) = ∏_{i ≠ k} (1 - xᵢ t)` multiply to
-  `(1 - x_k t)⁻¹`.  Comparing coefficients of `tᵐ` gives `x_kᵐ = ∑_{r < N} e⁽ᵏ⁾_r h_{m - r}`,
-  where `e⁽ᵏ⁾_r` is the coefficient of `tʳ` in `E⁽ᵏ⁾`, which vanishes for `r ≥ N`.
-* For every exponent vector `α`, this factors the alternant matrix `(x_k^{α_j})` as the product
-  of the matrix `(e⁽ᵏ⁾_{N-1-l})_{k,l}` and the matrix `(h_{α_j - (N - 1 - l)})_{l,j}`.  For
-  `α = δ` the second factor is unitriangular, so the first has determinant `a_δ`, and for
-  `α = μ + δ` the second factor is the transpose of the Jacobi--Trudi matrix.  Hence
-  `a_{μ+δ} = a_δ · det (h_{μᵢ - i + j})`.
-* Over `ℤ` the polynomial ring is a domain and `a_δ ≠ 0`, so `a_δ` cancels against the
-  bialternant formula.  Both sides commute with changing the coefficients, which carries the
-  identity to every commutative ring.
+* For a variable $`x_k`, the generating functions $`\sum_n h_n t^n = \prod_i (1 - x_i t)^{-1}`
+  ({name}`TauCeti.mk_hsymm_eq_prod_mk_pow`) and $`E^{(k)}(t) = \prod_{i \ne k} (1 - x_i t)` multiply
+  to $`(1 - x_k t)^{-1}`. Comparing coefficients of $`t^m` gives
+  $`x_k^m = \sum_{r < N} e^{(k)}_r h_{m - r}`, where $`e^{(k)}_r` is the coefficient of $`t^r` in
+  $`E^{(k)}`, which vanishes for $`r \ge N`.
+* For every exponent vector $`\alpha`, this factors the alternant matrix $`(x_k^{\alpha_j})` as the
+  product of the matrix $`(e^{(k)}_{N-1-l})_{k,l}` and the matrix
+  $`(h_{\alpha_j - (N - 1 - l)})_{l,j}`. For $`\alpha = \delta` the second factor is unitriangular,
+  so the first has determinant $`a_{\delta}`, and for $`\alpha = \mu + \delta` the second factor is
+  the transpose of the Jacobi--Trudi matrix. Hence
+  $`a_{\mu+\delta} = a_{\delta} \cdot \det (h_{\mu_i - i + j})`.
+* Over $`\mathbb{Z}` the polynomial ring is a domain and $`a_{\delta} \ne 0`, so $`a_{\delta}`
+  cancels against the bialternant formula. Both sides commute with changing the coefficients, which
+  carries the identity to every commutative ring.
 
-This proves the identity with an `N × N` matrix when `μ` has at most `N` rows.  A row of `μ` of
-length `0` contributes a last row `(0, …, 0, 1)` to the matrix, so the determinant does not depend
-on the size `r` once `r` is at least the number of rows.  Finally, for `μ` with more than `N`
-rows both sides vanish compatibly: setting a variable to `0` preserves Schur polynomials
-(`TauCeti.aeval_snoc_zero_diagramSchurPoly`) and complete homogeneous symmetric polynomials
-(`TauCeti.aeval_snoc_zero_hsymmInt`), so the identity descends from `N + 1` variables to `N`.
+This proves the identity with an $`N \times N` matrix when $`\mu` has at most $`N` rows. A row of
+$`\mu` of length $`0` contributes a last row $`(0, \ldots, 0, 1)` to the matrix, so the determinant
+does not depend on the size $`r` once $`r` is at least the number of rows. Finally, for $`\mu` with
+more than $`N` rows both sides vanish compatibly: setting a variable to $`0` preserves Schur
+polynomials ({name}`TauCeti.aeval_snoc_zero_diagramSchurPoly`) and complete homogeneous symmetric
+polynomials ({name}`TauCeti.aeval_snoc_zero_hsymmInt`), so the identity descends from $`N + 1`
+variables to $`N`.
 
 ## Main results
 
-* `TauCeti.diagramSchurPoly_eq_det_hsymmInt`: **the Jacobi--Trudi identity** for the Schur
+* {forward}`TauCeti.diagramSchurPoly_eq_det_hsymmInt`: *the Jacobi--Trudi identity* for the Schur
   polynomial of a Young diagram.
-* `TauCeti.schurPoly_eq_det_hsymmInt`: the Jacobi--Trudi identity for the Schur polynomial of a
-  partition.
+* {forward}`TauCeti.schurPoly_eq_det_hsymmInt`: the Jacobi--Trudi identity for the Schur polynomial
+  of a partition.
 
 ## References
 
-* [I. G. Macdonald, *Symmetric Functions and Hall Polynomials*][macdonald1995], Chapter I,
+* {cite "macdonald1995"}[I. G. Macdonald, _Symmetric Functions and Hall Polynomials_], Chapter I,
   Section 3, formula (3.4) and its proof.
-* R. P. Stanley, *Enumerative Combinatorics, Vol. 2*, Theorem 7.16.1.
+* R. P. Stanley, _Enumerative Combinatorics, Vol. 2_, Theorem 7.16.1.
 -/
 
 public section
@@ -78,12 +85,12 @@ section Expansion
 
 variable {σ : Type*} [Fintype σ] [DecidableEq σ]
 
-/-- The polynomial `E⁽ᵏ⁾(t) = ∏_{i ≠ k} (1 - xᵢ t)`, whose coefficient of `tʳ` is `(-1)ʳ` times
-the `r`-th elementary symmetric polynomial in the variables other than `x_k`. -/
+/-- The polynomial $`E^{(k)}(t) = \prod_{i \ne k} (1 - x_i t)`, whose coefficient of $`t^r` is
+$`(-1)^r` times the $`r`-th elementary symmetric polynomial in the variables other than $`x_k`. -/
 private noncomputable def dropFactor (k : σ) : Polynomial (MvPolynomial σ R) :=
   ∏ i ∈ univ.erase k, (1 - Polynomial.C (X i) * Polynomial.X)
 
-/-- `E⁽ᵏ⁾` is a product of `N - 1` linear factors, so it has no coefficient in degree `N` or
+/-- $`E^{(k)}` is a product of $`N - 1` linear factors, so it has no coefficient in degree $`N` or
 above. -/
 private theorem coeff_dropFactor_eq_zero (k : σ) {r : ℕ} (hr : Fintype.card σ ≤ r) :
     (dropFactor (R := R) k).coeff r = 0 := by
@@ -97,8 +104,8 @@ private theorem coeff_dropFactor_eq_zero (k : σ) {r : ℕ} (hr : Fintype.card �
   rw [sum_const, smul_eq_mul, mul_one, card_erase_of_mem (mem_univ k), card_univ] at this
   omega
 
-/-- `E⁽ᵏ⁾(t) · ∑ₙ hₙ tⁿ = (1 - x_k t)⁻¹`: every factor `1 - xᵢ t` with `i ≠ k` cancels against
-the geometric series in `xᵢ t`. -/
+/-- $`E^{(k)}(t) \cdot \sum_n h_n t^n = (1 - x_k t)^{-1}`: every factor $`1 - x_i t` with $`i \ne k`
+cancels against the geometric series in $`x_i t`. -/
 private theorem coe_dropFactor_mul_mk_hsymm (k : σ) :
     (dropFactor (R := R) k : PowerSeries (MvPolynomial σ R)) *
         PowerSeries.mk (fun n => hsymm σ R n) =
@@ -110,8 +117,8 @@ private theorem coe_dropFactor_mul_mk_hsymm (k : σ) :
     Polynomial.coe_mul, Polynomial.coe_C, Polynomial.coe_X, mul_comm,
     powerSeries_mk_pow_mul_one_sub_C_mul_X_eq_one]
 
-/-- `x_kᵐ = ∑_{r < N} e⁽ᵏ⁾_r h_{m - r}`, the coefficient of `tᵐ` in
-`E⁽ᵏ⁾(t) · ∑ₙ hₙ tⁿ = (1 - x_k t)⁻¹`. -/
+/-- $`x_k^m = \sum_{r < N} e^{(k)}_r h_{m - r}`, the coefficient of $`t^m` in
+$`E^{(k)}(t) \cdot \sum_n h_n t^n = (1 - x_k t)^{-1}`. -/
 private theorem X_pow_eq_sum_coeff_dropFactor_mul_hsymmInt (k : σ) (m : ℕ) :
     (X k : MvPolynomial σ R) ^ m =
       ∑ r ∈ range (Fintype.card σ), (dropFactor (R := R) k).coeff r * hsymmInt σ R (m - r) := by
@@ -142,8 +149,8 @@ section Factorization
 
 variable {N : ℕ}
 
-/-- The alternant matrix `(x_k^{α_j})` is the product of `(e⁽ᵏ⁾_{N-1-l})_{k,l}` and
-`(h_{α_j - (N - 1 - l)})_{l,j}`, so the alternant is the product of their determinants. -/
+/-- The alternant matrix $`(x_k^{\alpha_j})` is the product of $`(e^{(k)}_{N-1-l})_{k,l}` and
+$`(h_{\alpha_j - (N - 1 - l)})_{l,j}`, so the alternant is the product of their determinants. -/
 private theorem alternant_eq_det_mul_det (α : Fin N → ℕ) :
     alternant (Fin N) R α =
       (Matrix.of fun k l : Fin N => (dropFactor (R := R) k).coeff (N - 1 - l)).det *
@@ -155,8 +162,8 @@ private theorem alternant_eq_det_mul_det (α : Fin N → ℕ) :
     Fintype.card_fin, ← sum_range_reflect, ← Fin.sum_univ_eq_sum_range]
   simp only [Matrix.of_apply]
 
-/-- At the staircase `δ_j = N - 1 - j`, the matrix `(h_{δ_j - (N - 1 - l)})_{l,j} = (h_{l - j})`
-is lower unitriangular. -/
+/-- At the staircase $`\delta_j = N - 1 - j`, the matrix
+$`(h_{\delta_j - (N - 1 - l)})_{l,j} = (h_{l - j})` is lower unitriangular. -/
 private theorem det_hsymmInt_staircase :
     (Matrix.of fun l j : Fin N =>
       hsymmInt (Fin N) R (((N - 1 - j : ℕ) : ℤ) - (N - 1 - l : ℕ))).det = 1 := by
@@ -166,13 +173,13 @@ private theorem det_hsymmInt_staircase :
     have : (l : ℕ) < j := h
     omega
 
-/-- The staircase alternant `a_δ` is the determinant of `(e⁽ᵏ⁾_{N-1-l})_{k,l}`. -/
+/-- The staircase alternant $`a_{\delta}` is the determinant of $`(e^{(k)}_{N-1-l})_{k,l}`. -/
 private theorem alternant_staircase_eq_det :
     alternant (Fin N) R (fun j => N - 1 - j) =
       (Matrix.of fun k l : Fin N => (dropFactor (R := R) k).coeff (N - 1 - l)).det := by
   rw [alternant_eq_det_mul_det, det_hsymmInt_staircase, mul_one]
 
-/-- `a_{μ+δ} = a_δ · det (h_{μᵢ - i + j})`. -/
+/-- $`a_{\mu+\delta} = a_{\delta} \cdot \det (h_{\mu_i - i + j})`. -/
 private theorem alternant_betaNumber_eq (μ : YoungDiagram) :
     alternant (Fin N) R (fun j => μ.betaNumber N j) =
       alternant (Fin N) R (fun j => N - 1 - j) *
@@ -189,8 +196,8 @@ private theorem alternant_betaNumber_eq (μ : YoungDiagram) :
   have hj := j.isLt
   omega
 
-/-- The Jacobi--Trudi identity over `ℤ`, with an `N × N` matrix, for a shape with at most `N`
-rows: the staircase alternant cancels from the bialternant formula. -/
+/-- The Jacobi--Trudi identity over $`\mathbb{Z}`, with an $`N \times N` matrix, for a shape with at
+most {lean}`N` rows: the staircase alternant cancels from the bialternant formula. -/
 private theorem diagramSchurPoly_int_eq_det (μ : YoungDiagram) (hμ : μ.colLen 0 ≤ N) :
     diagramSchurPoly N ℤ μ =
       (Matrix.of fun i j : Fin N =>
@@ -208,7 +215,7 @@ end Factorization
 
 section JacobiTrudi
 
-/-- Appending a row of length `0` to the Jacobi--Trudi matrix appends the row `(0, …, 0, 1)`,
+/-- Appending a row of length $`0` to the Jacobi--Trudi matrix appends the row $`(0, \ldots, 0, 1)`,
 which does not change the determinant. -/
 private theorem det_hsymmInt_succ {N : ℕ} (μ : YoungDiagram) {r : ℕ} (hr : μ.rowLen r = 0) :
     (Matrix.of fun i j : Fin (r + 1) =>
@@ -237,7 +244,8 @@ private theorem det_hsymmInt_eq_of_colLen_le {N : ℕ} (μ : YoungDiagram) {r : 
   | succ r hr ih =>
     rw [det_hsymmInt_succ μ (YoungDiagram.rowLen_eq_zero_iff.mpr hr), ih]
 
-/-- The Jacobi--Trudi identity for a shape with at most `N` rows, transported from `ℤ`. -/
+/-- The Jacobi--Trudi identity for a shape with at most {lean}`N` rows, transported from
+$`\mathbb{Z}`. -/
 private theorem diagramSchurPoly_eq_det_of_colLen_le {N : ℕ} (μ : YoungDiagram)
     (hN : μ.colLen 0 ≤ N) :
     diagramSchurPoly N R μ =
@@ -249,12 +257,13 @@ private theorem diagramSchurPoly_eq_det_of_colLen_le {N : ℕ} (μ : YoungDiagra
   ext i j : 1
   simp
 
-/-- **The Jacobi--Trudi identity.**  The Schur polynomial of a Young diagram `μ` in the alphabet
-`Fin N` is the determinant `det (h_{μᵢ - i + j})_{0 ≤ i, j < r}` of complete homogeneous symmetric
-polynomials, for every `r` at least the number of rows of `μ`.  The index `μᵢ - i + j` is an
-integer, and `h_m = 0` for `m < 0` (`TauCeti.hsymmInt`).
+/-- *The Jacobi--Trudi identity.* The Schur polynomial of a Young diagram {lean}`μ` in the alphabet
+{lean}`Fin N` is the determinant $`\det (h_{\mu_i - i + j})_{0 \le i, j < r}` of complete
+homogeneous symmetric polynomials, for every {lean}`r` at least the number of rows of {lean}`μ`. The
+index $`\mu_i - i + j` is an integer, and $`h_m = 0` for $`m < 0` ({name}`TauCeti.hsymmInt`).
 
-There is no condition relating `N` to `μ`: when `μ` has more than `N` rows, both sides vanish. -/
+There is no condition relating {lean}`N` to {lean}`μ`: when {lean}`μ` has more than {lean}`N` rows,
+both sides vanish. -/
 theorem diagramSchurPoly_eq_det_hsymmInt (N : ℕ) (μ : YoungDiagram) {r : ℕ}
     (hr : μ.colLen 0 ≤ r) :
     diagramSchurPoly N R μ =
@@ -274,10 +283,10 @@ theorem diagramSchurPoly_eq_det_hsymmInt (N : ℕ) (μ : YoungDiagram) {r : ℕ}
       ext i j : 1
       simp [aeval_snoc_zero_hsymmInt]
 
-/-- **The Jacobi--Trudi identity for partitions.**  In a finite alphabet `σ`, the Schur polynomial
-of a partition `μ` is `det (h_{μᵢ - i + j})_{0 ≤ i, j < r}` for every `r` at least the number of
-parts of `μ`, where `μᵢ` is the `i`-th largest part (`0` past the last part) and `h_m = 0` for
-`m < 0`. -/
+/-- *The Jacobi--Trudi identity for partitions.* In a finite alphabet {lean}`σ`, the Schur
+polynomial of a partition {lean}`μ` is $`\det (h_{\mu_i - i + j})_{0 \le i, j < r}` for every
+{lean}`r` at least the number of parts of {lean}`μ`, where $`\mu_i` is the $`i`-th largest part
+($`0` past the last part) and $`h_m = 0` for $`m < 0`. -/
 theorem schurPoly_eq_det_hsymmInt {σ : Type*} [Fintype σ] [DecidableEq σ] {n : ℕ}
     (μ : n.Partition) {r : ℕ} (hr : μ.parts.card ≤ r) :
     schurPoly σ R μ =

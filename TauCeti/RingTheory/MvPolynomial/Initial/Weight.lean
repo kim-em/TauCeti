@@ -7,12 +7,15 @@ module
 
 public import Mathlib.RingTheory.MvPolynomial.MonomialOrder
 public import TauCeti.RingTheory.MvPolynomial.WeightedHomogeneous
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Maximal-weight initial forms
 
-For nonnegative integral variable weights, `MvPolynomial.weightInitialForm` retains all terms
-of maximal weight. Ties are retained, so an initial form need not be a monomial. Zero weights,
+For nonnegative integral variable weights, {forward}`MvPolynomial.weightInitialForm` retains all
+terms of maximal weight. Ties are retained, so an initial form need not be a monomial. Zero weights,
 constant polynomials, and the zero polynomial are allowed.
 
 Initial forms are weighted homogeneous and idempotent. Over a semiring without zero divisors
@@ -21,7 +24,7 @@ ideals and special fibres of weight degenerations.
 
 ## References
 
-* B. Sturmfels, *Gröbner Bases and Convex Polytopes*, AMS, 1996, Chapter 1.
+* B. Sturmfels, _Gröbner Bases and Convex Polytopes_, AMS, 1996, Chapter 1.
 -/
 
 public section
@@ -128,8 +131,8 @@ theorem weightedTotalDegree_weightInitialForm (p : MvPolynomial σ R) :
   exact WithBot.coe_injective ((weightedTotalDegree_coe _ _ hi).symm.trans
     ((isWeightedHomogeneous_weightInitialForm w p).weighted_total_degree hi))
 
-/-- If the maximal weight in `q` is strictly larger, it alone supplies the initial form of
-`p + q`. -/
+/-- If the maximal weight in {lean}`q` is strictly larger, it alone supplies the initial form of
+$`p + q`. -/
 theorem weightInitialForm_add_of_lt {p q : MvPolynomial σ R}
     (h : p.weightedTotalDegree w < q.weightedTotalDegree w) :
     weightInitialForm w (p + q) = weightInitialForm w q := by
@@ -146,7 +149,7 @@ theorem weightInitialForm_add_of_lt {p q : MvPolynomial σ R}
       (hc.symm.trans (weightedHomogeneousComponent_eq_zero _ _ hlt))
   rw [weightInitialForm_def, hdeg, hc]
 
-/-- The symmetric form of `weightInitialForm_add_of_lt`. -/
+/-- The symmetric form of {name}`weightInitialForm_add_of_lt`. -/
 theorem weightInitialForm_add_of_gt {p q : MvPolynomial σ R}
     (h : q.weightedTotalDegree w < p.weightedTotalDegree w) :
     weightInitialForm w (p + q) = weightInitialForm w p := by
@@ -210,8 +213,8 @@ section Map
 
 variable [CommSemiring S] (φ : R →+* S)
 
-/-- A coefficient map that preserves the weighted total degree of `p` commutes with taking the
-initial form of `p`. -/
+/-- A coefficient map that preserves the weighted total degree of {lean}`p` commutes with taking the
+initial form of {lean}`p`. -/
 theorem weightInitialForm_map {p : MvPolynomial σ R}
     (h : (map φ p).weightedTotalDegree w = p.weightedTotalDegree w) :
     weightInitialForm w (map φ p) = map φ (weightInitialForm w p) := by

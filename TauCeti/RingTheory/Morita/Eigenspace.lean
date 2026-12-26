@@ -10,44 +10,58 @@ public import Mathlib.RingTheory.Flat.Basic
 public import TauCeti.RingTheory.Morita.ModuleEnd
 
 import TauCeti.LinearAlgebra.Eigenspace.TensorProduct.Basic
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
-# Eigenspaces of modules over an algebra acting on `S` as all of `End S`
+# Eigenspaces of modules over an algebra acting on $`S` as all of $`\operatorname{End} S`
 
-Let `k` be a commutative ring and `A` a `k`-algebra acting on a finite projective `k`-module `S`
-as the whole endomorphism algebra `End_k S`. Every `A`-module `M` is then `S` tensored with its
-multiplicity space, by the evaluation isomorphism
-`TauCeti.isotypicTensorEquivOfBijective : S ⊗[k] (S →ₗ[A] M) ≃ₗ[A] M`. An element `a ∈ A` acts on
-`S ⊗[k] X` through the left factor, as `(a • ·) ⊗ id`
-(`TensorProduct.AlgebraTensorModule.smul_eq_lsmul_rTensor`), so its eigenspaces in `M` are read
-off from its eigenspaces in `S`: evaluation restricts to an isomorphism
+Let $`k` be a commutative ring and $`A` a $`k`-algebra acting on a finite projective $`k`-module
+$`S` as the whole endomorphism algebra $`\operatorname{End}_k S`. Every $`A`-module $`M` is then
+$`S` tensored with its multiplicity space, by the evaluation isomorphism
+{name}`TauCeti.isotypicTensorEquivOfBijective`, an $`A`-linear equivalence
+$`S \otimes_{k} \operatorname{Hom}_A(S, M) \simeq_{A} M`. An element $`a \in A` acts on
+$`S \otimes_{k} X` through the left factor, as $`(a \cdot \cdot) \otimes id`
+({name}`TensorProduct.AlgebraTensorModule.smul_eq_lsmul_rTensor`), so its eigenspaces in $`M` are
+read off from its eigenspaces in $`S`: evaluation restricts to an isomorphism
 
-`Eig(a, μ; S) ⊗[k] (S →ₗ[A] M) ≃ₗ[k] Eig(a, μ; M)`,  `s ⊗ T ↦ T s`,
+a $`k`-linear equivalence from
+$`\operatorname{Eig}(a, \mu; S) \otimes_{k} \operatorname{Hom}_A(S, M)` to
+$`\operatorname{Eig}(a, \mu; M)`, with $`\operatorname{Hom}_A(S, M)` the $`A`-linear maps from $`S`
+to $`M`, $`s \otimes T \mapsto T s`,
 
-whenever the multiplicity space `S →ₗ[A] M` is flat over `k`, for instance whenever `k` is a
-field. Flatness is what makes the kernel of `(a - μ) ⊗ id` the image of `ker (a - μ) ⊗ X`, and it
-cannot be dropped: for `A = S = k` and a non-zero-divisor `r ∈ k`, the `0`-eigenspace of `r` is
-zero in `S` but is the `r`-torsion of `M`. The flat exactness statement is
-`Module.End.exact_rTensor_eigenspace`.
+whenever the multiplicity space $`\operatorname{Hom}_A(S, M)` of $`A`-linear maps from $`S` to $`M`
+is flat over $`k`, for instance whenever $`k` is a field. Flatness is what makes the kernel of
+$`(a - \mu) \otimes id` the image of $`\ker (a - \mu) \otimes X`, and it cannot be dropped: for
+$`A = S = k` and a non-zero-divisor $`r \in k`, the $`0`-eigenspace of $`r` is zero in $`S` but is
+the $`r`-torsion of $`M`. The flat exactness statement is
+{name}`Module.End.exact_rTensor_eigenspace`.
 
-The case in view is the spinor module `S` of an even-dimensional complex Clifford algebra, where
-`a` is the chirality element: the eigenspaces of an arbitrary Clifford module `E` are then
-`S⁺ ⊗ Hom_Cl(S, E)` and `S⁻ ⊗ Hom_Cl(S, E)`.
+The case in view is the spinor module $`S` of an even-dimensional complex Clifford algebra, where
+$`a` is the chirality element: the eigenspaces of an arbitrary Clifford module $`E` are then
+$`S^{+} \otimes \operatorname{Hom}_{\mathrm{Cl}}(S, E)` and
+$`S^{-} \otimes \operatorname{Hom}_{\mathrm{Cl}}(S, E)`.
 
 ## Main definitions
 
-* `TauCeti.eigenspaceTensorEquivOfBijective`: evaluation
-  `Eig(a, μ; S) ⊗[k] (S →ₗ[A] M) ≃ₗ[k] Eig(a, μ; M)`.
+* {forward}`TauCeti.eigenspaceTensorEquivOfBijective`: evaluation a $`k`-linear equivalence from
+  $`\operatorname{Eig}(a, \mu; S) \otimes_{k} \operatorname{Hom}_A(S, M)` to
+  $`\operatorname{Eig}(a, \mu; M)`, with $`\operatorname{Hom}_A(S, M)` the $`A`-linear maps from
+  $`S` to $`M`.
 
 ## Main results
 
-* `TauCeti.coe_eigenspaceTensorEquivOfBijective_tmul`: the equivalence is `s ⊗ T ↦ T s`.
-* `TauCeti.finrank_eigenspace_eq_finrank_mul_finrank_linearMap_of_bijective_lsmul`: over a field,
-  `dim Eig(a, μ; M) = dim Eig(a, μ; S) · dim (S →ₗ[A] M)`.
+* {forward}`TauCeti.coe_eigenspaceTensorEquivOfBijective_tmul`: the equivalence is
+  $`s \otimes T \mapsto T s`.
+* {forward}`TauCeti.finrank_eigenspace_eq_finrank_mul_finrank_linearMap_of_bijective_lsmul`: over a
+  field,
+  $`\dim \operatorname{Eig}(a, \mu; M) = \dim \operatorname{Eig}(a, \mu; S) \cdot \dim \operatorname{Hom}_A(S, M)`,
+  with $`\operatorname{Hom}_A(S, M)` the $`A`-linear maps from $`S` to $`M`.
 
 ## References
 
-* H. B. Lawson and M.-L. Michelsohn, *Spin Geometry* (1989), Chapter I, §5.
+* H. B. Lawson and M.-L. Michelsohn, _Spin Geometry_ (1989), Chapter I, §5.
 -/
 
 public section
@@ -65,8 +79,8 @@ variable (h : Function.Bijective (Algebra.lsmul k k S : A →ₐ[k] Module.End k
 
 variable [Module.Finite k S] [Module.Projective k S] [Module.Flat k (S →ₗ[A] M)]
 
-/-- Evaluation restricted to the `μ`-eigenspace of `a` on `S`, tensored with the multiplicity
-space. -/
+/-- Evaluation restricted to the {lean}`μ`-eigenspace of {lean}`a` on {lean}`S`, tensored with the
+multiplicity space. -/
 private noncomputable def eigenspaceEval (a : A) (μ : k) :
     (Algebra.lsmul k k S a).eigenspace μ ⊗[k] (S →ₗ[A] M) →ₗ[k] M :=
   ((isotypicTensorEquivOfBijective h).restrictScalars k).toLinearMap ∘ₗ
@@ -90,17 +104,18 @@ private theorem range_eigenspaceEval (a : A) (μ : k) :
     rw [map_sub, ha, map_smul]
   rw [he, LinearEquiv.map_eq_zero_iff, sub_eq_zero]
 
-/-- **Eigenspaces through the Morita evaluation.** When `A` acts on the finite projective module
-`S` as all of `End_k S`, evaluation `s ⊗ T ↦ T s` identifies the `μ`-eigenspace of `a ∈ A` on
-`M` with the `μ`-eigenspace of `a` on `S` tensored with the multiplicity space `S →ₗ[A] M`, as
-long as the latter is flat over `k`. -/
+/-- *Eigenspaces through the Morita evaluation.* When {lean}`A` acts on the finite projective module
+{lean}`S` as all of $`\operatorname{End}_k S`, evaluation $`s \otimes T \mapsto T s` identifies the
+{lean}`μ`-eigenspace of $`a \in A` on {lean}`M` with the {lean}`μ`-eigenspace of {lean}`a` on
+{lean}`S` tensored with the multiplicity space {lean}`S →ₗ[A] M`, as long as the latter is flat over
+{lean}`k`. -/
 noncomputable def eigenspaceTensorEquivOfBijective (a : A) (μ : k) :
     (Algebra.lsmul k k S a).eigenspace μ ⊗[k] (S →ₗ[A] M) ≃ₗ[k]
       (Algebra.lsmul k k M a).eigenspace μ :=
   (LinearEquiv.ofInjective _ (eigenspaceEval_injective h a μ)).trans
     (LinearEquiv.ofEq _ _ (range_eigenspaceEval h a μ))
 
-/-- The eigenspace equivalence is evaluation, `s ⊗ T ↦ T s`. -/
+/-- The eigenspace equivalence is evaluation, $`s \otimes T \mapsto T s`. -/
 @[simp]
 theorem coe_eigenspaceTensorEquivOfBijective_tmul (a : A) (μ : k)
     (s : (Algebra.lsmul k k S a).eigenspace μ) (T : S →ₗ[A] M) :
@@ -117,8 +132,8 @@ variable {k A S M : Type*} [Field k] [Ring A] [Algebra k A]
 variable [AddCommGroup S] [Module k S] [Module A S] [IsScalarTower k A S] [FiniteDimensional k S]
 variable [AddCommGroup M] [Module k M] [Module A M] [IsScalarTower k A M]
 
-/-- **The dimension of an eigenspace of a module over `A ≅ End_k S`** is the dimension of the
-corresponding eigenspace on `S` times that of the multiplicity space. -/
+/-- *The dimension of an eigenspace of a module over $`A \cong \operatorname{End}_k S`* is the
+dimension of the corresponding eigenspace on {lean}`S` times that of the multiplicity space. -/
 theorem finrank_eigenspace_eq_finrank_mul_finrank_linearMap_of_bijective_lsmul
     (h : Function.Bijective (Algebra.lsmul k k S : A →ₐ[k] Module.End k S)) (a : A) (μ : k) :
     finrank k ((Algebra.lsmul k k M a).eigenspace μ) =

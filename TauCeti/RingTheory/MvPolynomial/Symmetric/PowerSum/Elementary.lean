@@ -13,54 +13,58 @@ import Mathlib.RingTheory.MvPolynomial.Symmetric.NewtonIdentities
 import Mathlib.Tactic.LinearCombination
 import TauCeti.Data.Nat.Factorial.NatCast
 import TauCeti.RingTheory.PowerSeries.Derivative
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # The elementary symmetric polynomials through the power sums
 
-Newton's identities `(n + 1) e_(n + 1) = ∑_{i + j = n} (-1)ʲ eᵢ p_(j + 1)` can be solved for
-`e_(n + 1)` once `n + 1` is invertible. Over a commutative ring `R` in which `n !` is a unit this
-expresses `e_n` as a polynomial in the power sums, by the polynomials `E_n` in the variables `X r`,
-which stand for `p_(r + 1)`, determined by `E₀ = 1` and Newton's recursion
-`E_(n + 1) = (1 / (n + 1)) ∑_{i + j = n} (-1)ʲ Eᵢ X_j`. Here `1 / (n + 1)` is `Ring.inverse`, which
-is `0` when `n + 1` is not a unit of `R`, so `E_n` is defined over every commutative ring but has
-its meaning only when `n !` is a unit, for instance for every `n` over a `ℚ`-algebra. The
-polynomial `E_n` is homogeneous of degree `n` for the weight `X r ↦ r + 1`. When `n !` is a unit it
-does not depend on the coefficient ring, and it specialises in every finite alphabet to Newton's
-expression of `e_n` through the power sums. Over `ℤ` no such polynomial exists for `n = 2`:
-`p₁² - p₂ = 2 e₂`.
+Newton's identities $`(n + 1) e_{n + 1} = \sum_{i + j = n} (-1)^j e_i p_{j + 1}` can be solved for
+$`e_{n + 1}` once $`n + 1` is invertible. Over a commutative ring $`R` in which $`n!` is a unit this
+expresses $`e_n` as a polynomial in the power sums, by the polynomials $`E_n` in the variables
+$`X_r`, which stand for $`p_{r + 1}`, determined by $`E_0 = 1` and Newton's recursion
+$`E_{n + 1} = (1 / (n + 1)) \sum_{i + j = n} (-1)^j E_i X_j`. Here $`1 / (n + 1)` is
+{name}`Ring.inverse`, which is $`0` when $`n + 1` is not a unit of $`R`, so $`E_n` is defined over
+every commutative ring but has its meaning only when $`n!` is a unit, for instance for every $`n`
+over a $`\mathbb{Q}`-algebra. The polynomial $`E_n` is homogeneous of degree $`n` for the weight
+$`X r \mapsto r + 1`. When $`n!` is a unit it does not depend on the coefficient ring, and it
+specialises in every finite alphabet to Newton's expression of $`e_n` through the power sums. Over
+$`\mathbb{Z}` no such polynomial exists for $`n = 2`: $`p_1^2 - p_2 = 2 e_2`.
 
 ## Main definitions
 
-* `TauCeti.esymmPsumPoly R n`: the polynomial `E_n` expressing `e_n` through the power sums when
-  `n !` is a unit of `R`.
+* {forward}`TauCeti.esymmPsumPoly` $`R` $`n`: the polynomial $`E_n` expressing $`e_n` through the
+  power sums when $`n!` is a unit of $`R`.
 
 ## Main results
 
-* `TauCeti.mul_esymm_succ_eq_sum`: **Newton's identities** in the form
-  `(n + 1) e_(n + 1) = ∑_{i + j = n} (-1)ʲ eᵢ p_(j + 1)`.
-* `TauCeti.X_mul_derivative_mk_esymm`: the same identities as the logarithmic derivative
-  `t E'(t) = E(t) ∑_{k ≥ 1} (-1)^(k-1) pₖ tᵏ` of the generating function `E(t) = ∑ₙ eₙ tⁿ`.
-* `TauCeti.X_mul_derivative_mk_neg_one_pow_mul_esymm`: the signed version
-  `t E'(t) = -E(t) ∑_{k ≥ 1} pₖ tᵏ` for `E(t) = ∑ₙ (-1)ⁿ eₙ tⁿ`.
-* `TauCeti.esymmPsumPoly_succ`: Newton's recursion for `E_n`.
-* `TauCeti.mul_esymmPsumPoly_succ`: when `n + 1` is a unit of `R`, Newton's recursion with the
-  denominator cleared, `(n + 1) E_(n + 1) = ∑_{i + j = n} (-1)ʲ Eᵢ X_j`.
-* `TauCeti.aeval_psum_esymmPsumPoly`: in a finite alphabet, when `n !` is a unit of `R`, `E_n`
-  evaluated at the power sums is the elementary symmetric polynomial `e_n`.
-* `TauCeti.map_esymmPsumPoly`: `E_n` is natural in ring homomorphisms out of a ring in which `n !`
-  is a unit.
-* `TauCeti.isWeightedHomogeneous_esymmPsumPoly`: `E_n` has weighted degree `n`
-  for the weight `X r ↦ r + 1`.
-* `TauCeti.lt_of_mem_vars_esymmPsumPoly`: `E_n` involves only `X 0, …, X (n - 1)`.
-* `TauCeti.two_mul_esymmPsumPoly_two`: when `2` is a unit of `R`, `2 E₂ = X₀² - X₁`,
-  representing `2 e₂ = p₁² - p₂`.
-* `TauCeti.six_mul_esymmPsumPoly_three`: when `2` and `3` are units of `R`,
-  `6 E₃ = X₀³ - 3 X₀ X₁ + 2 X₂`, representing `6 e₃ = p₁³ - 3 p₁ p₂ + 2 p₃`.
+* {forward}`TauCeti.mul_esymm_succ_eq_sum`: *Newton's identities* in the form
+  $`(n + 1) e_{n + 1} = \sum_{i + j = n} (-1)^j e_i p_{j + 1}`.
+* {forward}`TauCeti.X_mul_derivative_mk_esymm`: the same identities as the logarithmic derivative
+  $`t E'(t) = E(t) \sum_{k \ge 1} (-1)^{k-1} p_k t^k` of the generating function
+  $`E(t) = \sum_n e_n t^n`.
+* {forward}`TauCeti.X_mul_derivative_mk_neg_one_pow_mul_esymm`: the signed version
+  $`t E'(t) = -E(t) \sum_{k \ge 1} p_k t^k` for $`E(t) = \sum_n (-1)^n e_n t^n`.
+* {forward}`TauCeti.esymmPsumPoly_succ`: Newton's recursion for $`E_n`.
+* {forward}`TauCeti.mul_esymmPsumPoly_succ`: when $`n + 1` is a unit of $`R`, Newton's recursion
+  with the denominator cleared, $`(n + 1) E_{n + 1} = \sum_{i + j = n} (-1)^j E_i X_j`.
+* {forward}`TauCeti.aeval_psum_esymmPsumPoly`: in a finite alphabet, when $`n!` is a unit of $`R`,
+  $`E_n` evaluated at the power sums is the elementary symmetric polynomial $`e_n`.
+* {forward}`TauCeti.map_esymmPsumPoly`: $`E_n` is natural in ring homomorphisms out of a ring in
+  which $`n!` is a unit.
+* {forward}`TauCeti.isWeightedHomogeneous_esymmPsumPoly`: $`E_n` has weighted degree $`n`
+  for the weight $`X r \mapsto r + 1`.
+* {forward}`TauCeti.lt_of_mem_vars_esymmPsumPoly`: $`E_n` involves only $`X 0, \ldots, X (n - 1)`.
+* {forward}`TauCeti.two_mul_esymmPsumPoly_two`: when $`2` is a unit of $`R`, $`2 E_2 = X_0^2 - X_1`,
+  representing $`2 e_2 = p_1^2 - p_2`.
+* {forward}`TauCeti.six_mul_esymmPsumPoly_three`: when $`2` and $`3` are units of $`R`,
+  $`6 E_3 = X_0^3 - 3 X_0 X_1 + 2 X_2`, representing $`6 e_3 = p_1^3 - 3 p_1 p_2 + 2 p_3`.
 
 ## References
 
-* [I. G. Macdonald, *Symmetric Functions and Hall Polynomials*][macdonald1995], Chapter I,
-  Section 2: Newton's identities (2.11′) and the expression of `e_n` through the power sums
+* {cite "macdonald1995"}[I. G. Macdonald, _Symmetric Functions and Hall Polynomials_], Chapter I,
+  Section 2: Newton's identities (2.11′) and the expression of $`e_n` through the power sums
   (2.14′).
 -/
 
@@ -70,9 +74,9 @@ namespace TauCeti
 
 open MvPolynomial Finset
 
-/-- **Newton's identities** in a finite alphabet, indexed by the antidiagonal of `n`:
-`(n + 1) e_(n + 1) = ∑_{i + j = n} (-1)ʲ eᵢ p_(j + 1)`. This is
-`MvPolynomial.mul_esymm_eq_sum` with the term `i = n + 1` removed and the signs collected. -/
+/-- *Newton's identities* in a finite alphabet, indexed by the antidiagonal of {lean}`n`:
+$`(n + 1) e_{n + 1} = \sum_{i + j = n} (-1)^j e_i p_{j + 1}`. This is
+{name}`MvPolynomial.mul_esymm_eq_sum` with the term $`i = n + 1` removed and the signs collected. -/
 theorem mul_esymm_succ_eq_sum (σ : Type*) [Fintype σ] (R : Type*) [CommRing R] (n : ℕ) :
     ((n : MvPolynomial σ R) + 1) * esymm σ R (n + 1) =
       ∑ x ∈ antidiagonal n, (-1) ^ x.2 * esymm σ R x.1 * psum σ R (x.2 + 1) := by
@@ -90,10 +94,10 @@ theorem mul_esymm_succ_eq_sum (σ : Type*) [Fintype σ] (R : Type*) [CommRing R]
   simp
 
 open PowerSeries in
-/-- **The logarithmic derivative of the generating function of the elementary symmetric
-polynomials**: `t E'(t) = E(t) ∑_{k ≥ 1} (-1)^(k-1) pₖ tᵏ`, where `E(t) = ∑ₙ eₙ tⁿ = ∏ᵢ (1 + xᵢ t)`
-and `pₖ` is the `k`-th power sum. Comparing coefficients gives back Newton's identities
-`TauCeti.mul_esymm_succ_eq_sum`. -/
+/-- *The logarithmic derivative of the generating function of the elementary symmetric polynomials*:
+$`t E'(t) = E(t) \sum_{k \ge 1} (-1)^{k-1} p_k t^k`, where
+$`E(t) = \sum_n e_n t^n = \prod_i (1 + x_i t)` and $`p_k` is the $`k`-th power sum. Comparing
+coefficients gives back Newton's identities {name}`TauCeti.mul_esymm_succ_eq_sum`. -/
 theorem X_mul_derivative_mk_esymm (σ : Type*) [Fintype σ] (R : Type*) [CommRing R] :
     PowerSeries.X * d⁄dX (mk fun n => esymm σ R n) =
       (mk fun n => esymm σ R n) * mk fun n => if n = 0 then 0 else (-1) ^ (n + 1) * psum σ R n := by
@@ -108,10 +112,10 @@ theorem X_mul_derivative_mk_esymm (σ : Type*) [Fintype σ] (R : Type*) [CommRin
   ring
 
 open PowerSeries in
-/-- **The logarithmic derivative of the signed generating function of the elementary symmetric
-polynomials**: `t E'(t) = -E(t) P(t)`, where `E(t) = ∑ₙ (-1)ⁿ eₙ tⁿ = ∏ᵢ (1 - xᵢ t)` and
-`P(t) = ∑_{k ≥ 1} pₖ tᵏ` is the generating function of the power sums. This is
-`TauCeti.X_mul_derivative_mk_esymm` at `-t`. -/
+/-- *The logarithmic derivative of the signed generating function of the elementary symmetric
+polynomials*: $`t E'(t) = -E(t) P(t)`, where $`E(t) = \sum_n (-1)^n e_n t^n = \prod_i (1 - x_i t)`
+and $`P(t) = \sum_{k \ge 1} p_k t^k` is the generating function of the power sums. This is
+{name}`TauCeti.X_mul_derivative_mk_esymm` at $`-t`. -/
 theorem X_mul_derivative_mk_neg_one_pow_mul_esymm (σ : Type*) [Fintype σ] (R : Type*)
     [CommRing R] :
     PowerSeries.X * d⁄dX (mk fun n => (-1) ^ n * esymm σ R n) =
@@ -129,10 +133,11 @@ section
 
 variable (R : Type*) [CommRing R]
 
-/-- The polynomial `E_n` in the variables `X r`, standing for the power sums `p_(r + 1)`, which
-expresses the elementary symmetric function `e_n` when `n !` is a unit of `R`, for instance over a
-`ℚ`-algebra: `E₀ = 1` and `E_(n + 1) = (1 / (n + 1)) ∑_{i + j = n} (-1)ʲ Eᵢ X_j`, Newton's
-recursion. The inverse is `Ring.inverse`, which is `0` at a non-unit. -/
+/-- The polynomial $`E_n` in the variables $`X_r`, standing for the power sums $`p_{r + 1}`, which
+expresses the elementary symmetric function $`e_n` when $`n!` is a unit of {lean}`R`, for instance
+over a $`\mathbb{Q}`-algebra: $`E_0 = 1` and
+$`E_{n + 1} = (1 / (n + 1)) \sum_{i + j = n} (-1)^j E_i X_j`, Newton's recursion. The inverse is
+{name}`Ring.inverse`, which is $`0` at a non-unit. -/
 noncomputable def esymmPsumPoly : ℕ → MvPolynomial ℕ R
   | 0 => 1
   | n + 1 => Ring.inverse ((n + 1 : ℕ) : R) •
@@ -145,7 +150,7 @@ decreasing_by
 theorem esymmPsumPoly_zero : esymmPsumPoly R 0 = 1 := by
   rw [esymmPsumPoly]
 
-/-- **Newton's recursion** for `TauCeti.esymmPsumPoly`. -/
+/-- *Newton's recursion* for {name}`TauCeti.esymmPsumPoly`. -/
 theorem esymmPsumPoly_succ (n : ℕ) :
     esymmPsumPoly R (n + 1) = Ring.inverse ((n + 1 : ℕ) : R) •
       ∑ x ∈ antidiagonal n, (-1) ^ x.2 * esymmPsumPoly R x.1 * X x.2 := by
@@ -154,8 +159,8 @@ theorem esymmPsumPoly_succ (n : ℕ) :
   exact sum_attach (antidiagonal n) fun x => (-1) ^ x.2 * esymmPsumPoly R x.1 * X x.2
 
 variable {R} in
-/-- Newton's recursion for `TauCeti.esymmPsumPoly` with the denominator cleared, when `n + 1` is a
-unit: `(n + 1) E_(n + 1) = ∑_{i + j = n} (-1)ʲ Eᵢ X_j`. -/
+/-- Newton's recursion for {name}`TauCeti.esymmPsumPoly` with the denominator cleared, when $`n + 1`
+is a unit: $`(n + 1) E_{n + 1} = \sum_{i + j = n} (-1)^j E_i X_j`. -/
 theorem mul_esymmPsumPoly_succ {n : ℕ} (hn : IsUnit ((n + 1 : ℕ) : R)) :
     (n + 1 : MvPolynomial ℕ R) * esymmPsumPoly R (n + 1) =
       ∑ x ∈ antidiagonal n, (-1) ^ x.2 * esymmPsumPoly R x.1 * X x.2 := by
@@ -168,8 +173,8 @@ theorem esymmPsumPoly_one : esymmPsumPoly R 1 = X 0 := by
   simp [esymmPsumPoly_succ]
 
 variable {R} in
-/-- `2 E₂ = X₀² - X₁` when `2` is a unit, representing `2 e₂ = p₁² - p₂` under
-`X r ↦ p_(r + 1)`. -/
+/-- $`2 E_2 = X_0^2 - X_1` when $`2` is a unit, representing $`2 e_2 = p_1^2 - p_2` under
+$`X r \mapsto p_{r + 1}`. -/
 theorem two_mul_esymmPsumPoly_two (h2 : IsUnit (2 : R)) :
     2 * esymmPsumPoly R 2 = X 0 ^ 2 - X 1 := by
   have h := mul_esymmPsumPoly_succ (R := R) (n := 1) (by simpa using h2)
@@ -177,8 +182,8 @@ theorem two_mul_esymmPsumPoly_two (h2 : IsUnit (2 : R)) :
   linear_combination h
 
 variable {R} in
-/-- `6 E₃ = X₀³ - 3 X₀ X₁ + 2 X₂` when `2` and `3` are units, representing
-`6 e₃ = p₁³ - 3 p₁ p₂ + 2 p₃` under `X r ↦ p_(r + 1)`. -/
+/-- $`6 E_3 = X_0^3 - 3 X_0 X_1 + 2 X_2` when $`2` and $`3` are units, representing
+$`6 e_3 = p_1^3 - 3 p_1 p_2 + 2 p_3` under $`X r \mapsto p_{r + 1}`. -/
 theorem six_mul_esymmPsumPoly_three (h2 : IsUnit (2 : R)) (h3 : IsUnit (3 : R)) :
     6 * esymmPsumPoly R 3 = X 0 ^ 3 - 3 * X 0 * X 1 + 2 * X 2 := by
   have h := mul_esymmPsumPoly_succ (R := R) (n := 2) (by simpa using h3)
@@ -186,8 +191,8 @@ theorem six_mul_esymmPsumPoly_three (h2 : IsUnit (2 : R)) (h3 : IsUnit (3 : R)) 
   linear_combination 2 * h + X 0 * two_mul_esymmPsumPoly_two h2
 
 variable {R} in
-/-- In a finite alphabet, `E_n` evaluated at the power sums `p₁, p₂, …` is the elementary
-symmetric polynomial `e_n`, when `n !` is a unit. -/
+/-- In a finite alphabet, $`E_n` evaluated at the power sums $`p_1, p_2, \ldots` is the elementary
+symmetric polynomial $`e_n`, when $`n!` is a unit. -/
 theorem aeval_psum_esymmPsumPoly (σ : Type*) [Fintype σ] {n : ℕ}
     (hn : IsUnit (n.factorial : R)) :
     aeval (fun r => psum σ R (r + 1)) (esymmPsumPoly R n) = esymm σ R n := by
@@ -208,8 +213,8 @@ theorem aeval_psum_esymmPsumPoly (σ : Type*) [Fintype σ] {n : ℕ}
       ih x.1 hx' (hn.natCast_factorial_of_le hx'.le)]
 
 variable {R} in
-/-- **`E_n` does not depend on the coefficient ring**: it is natural in ring homomorphisms out of
-a ring in which `n !` is a unit. -/
+/-- *$`E_n` does not depend on the coefficient ring*: it is natural in ring homomorphisms out of
+a ring in which $`n!` is a unit. -/
 @[simp]
 theorem map_esymmPsumPoly {S : Type*} [CommRing S] (f : R →+* S) {n : ℕ}
     (hn : IsUnit (n.factorial : R)) :
@@ -226,7 +231,7 @@ theorem map_esymmPsumPoly {S : Type*} [CommRing S] (f : R →+* S) {n : ℕ}
     rw [map_mul, map_mul, map_pow, map_neg, map_one, map_X,
       ih x.1 hx' (hn.natCast_factorial_of_le hx'.le)]
 
-/-- `E_n` is homogeneous of degree `n` for the weight `X r ↦ r + 1`. -/
+/-- $`E_n` is homogeneous of degree {lean}`n` for the weight $`X r \mapsto r + 1`. -/
 theorem isWeightedHomogeneous_esymmPsumPoly (n : ℕ) :
     IsWeightedHomogeneous (· + 1) (esymmPsumPoly R n) n := by
   induction n using Nat.strong_induction_on with
@@ -243,7 +248,8 @@ theorem isWeightedHomogeneous_esymmPsumPoly (n : ℕ) :
     omega
 
 variable {R} in
-/-- Only the variables `X 0, …, X (n - 1)`, standing for `p₁, …, p_n`, occur in `E_n`. -/
+/-- Only the variables $`X 0, \ldots, X (n - 1)`, standing for $`p_1, \ldots, p_n`, occur in $`E_n`.
+-/
 theorem lt_of_mem_vars_esymmPsumPoly {n r : ℕ} (hr : r ∈ (esymmPsumPoly R n).vars) : r < n := by
   obtain ⟨d, hd, hrd⟩ := (mem_vars_iff_mem_support r).mp hr
   rw [← isWeightedHomogeneous_esymmPsumPoly R n (mem_support_iff.mp hd)]

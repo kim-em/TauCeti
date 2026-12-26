@@ -8,45 +8,53 @@ module
 public import TauCeti.RingTheory.MvPolynomial.Groebner.Basic
 import TauCeti.LinearAlgebra.Finsupp.LinearCombination
 import TauCeti.RingTheory.MvPolynomial.MonomialOrder
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
-# `t`-representations and Buchberger's second criterion
+# $`t`-representations and Buchberger's second criterion
 
-Let `m` be a monomial order on `σ →₀ ℕ` and let `G` be a set of multivariate polynomials. A
-`t`-representation of `f` with respect to `G` is a finite sum `f = ∑ q_b * b` over `b ∈ G` with
-`deg b + deg q_b ≤ t` for each `b` with `q_b ≠ 0`.
+Let $`m` be a monomial order on {forward_lean}`σ →₀ ℕ` and let $`G` be a set of multivariate
+polynomials. A $`t`-representation of $`f` with respect to $`G` is a finite sum $`f = \sum q_b b`
+over $`b \in G` with $`\deg b + \deg q_b \le t` for each $`b` with $`q_b \ne 0`.
 
 ## Main definitions
 
-* `MonomialOrder.HasTRepresentation m G t f`: `f` has a `t`-representation with respect to `G`.
-* `MonomialOrder.HasRepresentationBelowLcm m G g₁ g₂`: the S-polynomial of `g₁` and `g₂` is `0`
-  or has a `t`-representation for some `t` strictly below `deg g₁ ⊔ deg g₂`.
+* {forward}`MonomialOrder.HasTRepresentation` $`m`, $`G`, $`t`, $`f`: $`f` has a $`t`-representation
+  with respect to $`G`.
+* {forward}`MonomialOrder.HasRepresentationBelowLcm` $`m`, $`G`, $`g₁`, $`g₂`: the S-polynomial of
+  $`g_1` and $`g_2` is $`0` or has a $`t`-representation for some $`t` strictly below
+  $`\deg g_1 \sqcup \deg g_2`.
 
 ## Main statements
 
-* `MonomialOrder.isRemainder_zero_iff_hasTRepresentation`: `0` is a remainder of `f` on division
-  by `G` if and only if `f` has a `deg f`-representation with respect to `G`.
-* `MonomialOrder.HasTRepresentation.mono`, `MonomialOrder.HasTRepresentation.add`,
-  `MonomialOrder.HasTRepresentation.monomial_mul` and `MonomialOrder.hasTRepresentation_zero`:
-  the bound of a `t`-representation can be raised, representations with the same bound add, a
-  multiplication by `c X^a` raises the bound by `a`, and `0` has a `t`-representation for each `t`.
-* `MonomialOrder.HasTRepresentation.mem_span`, `MonomialOrder.HasTRepresentation.toSyn_degree_le`
-  and `MonomialOrder.HasTRepresentation.smul`: a polynomial with a `t`-representation by `G` lies
-  in `Ideal.span G` and has degree at most `t`, and `t`-representations are stable under scalars.
-* `MonomialOrder.hasRepresentationBelowLcm_of_isRemainder_sPolynomial_zero`: an S-polynomial with
-  remainder `0` has a representation below the lcm.
-* `MonomialOrder.hasRepresentationBelowLcm_of_degree_le_sup`: **Buchberger's second criterion**,
-  if `p` has a unit leading coefficient, `deg p ≤ deg g₁ ⊔ deg g₂`, and `S(g₁, p)` and `S(p, g₂)`
-  have representations below their lcms, then so does `S(g₁, g₂)`.
+* {forward}`MonomialOrder.isRemainder_zero_iff_hasTRepresentation`: $`0` is a remainder of $`f` on
+  division by $`G` if and only if $`f` has a $`\deg f`-representation with respect to $`G`.
+* {forward}`MonomialOrder.HasTRepresentation.mono`, {forward}`MonomialOrder.HasTRepresentation.add`,
+  {forward}`MonomialOrder.HasTRepresentation.monomial_mul` and
+  {forward}`MonomialOrder.hasTRepresentation_zero`: the bound of a $`t`-representation can be
+  raised, representations with the same bound add, a multiplication by $`c X^a` raises the bound by
+  $`a`, and $`0` has a $`t`-representation for each $`t`.
+* {forward}`MonomialOrder.HasTRepresentation.mem_span`,
+  {forward}`MonomialOrder.HasTRepresentation.toSyn_degree_le` and
+  {forward}`MonomialOrder.HasTRepresentation.smul`: a polynomial with a $`t`-representation by $`G`
+  lies in {name}`Ideal.span` of $`G` and has degree at most $`t`, and $`t`-representations are
+  stable under scalars.
+* {forward}`MonomialOrder.hasRepresentationBelowLcm_of_isRemainder_sPolynomial_zero`: an
+  S-polynomial with remainder $`0` has a representation below the lcm.
+* {forward}`MonomialOrder.hasRepresentationBelowLcm_of_degree_le_sup`: *Buchberger's second
+  criterion*, if $`p` has a unit leading coefficient, $`\deg p \le \deg g_1 \sqcup \deg g_2`, and
+  $`S(g_1, p)` and $`S(p, g_2)` have representations below their lcms, then so does $`S(g_1, g_2)`.
 
 Buchberger's criterion with representations below the lcm is
-`MonomialOrder.isGroebnerBasis_span_of_forall_hasRepresentationBelowLcm`, in
-`TauCeti.RingTheory.MvPolynomial.Groebner.Buchberger`.
+{name (scope := "TauCeti.RingTheory.MvPolynomial.Groebner.Buchberger")}`MonomialOrder.isGroebnerBasis_span_of_forall_hasRepresentationBelowLcm`,
+in {module -checked}`TauCeti.RingTheory.MvPolynomial.Groebner.Buchberger`.
 
 ## References
 
-* T. Becker and V. Weispfenning, *Gröbner Bases: A Computational Approach to Commutative Algebra*,
-  Springer GTM 141, 1993: the definition of `t`-representations and the remark after it, p. 219;
+* T. Becker and V. Weispfenning, _Gröbner Bases: A Computational Approach to Commutative Algebra_,
+  Springer GTM 141, 1993: the definition of $`t`-representations and the remark after it, p. 219;
   Proposition 5.70, pp. 223-224.
 * C. Eder and J.-C. Faugère, A survey on signature-based Gröbner basis computations,
   arXiv:1404.1774v1 (2014): Definition 2.6, p. 6; Lemma 12.2 (chain criterion), p. 36.
@@ -64,8 +72,8 @@ section CommSemiring
 
 variable [CommSemiring R]
 
-/-- A `t`-representation of `f` with respect to `G`: `f = ∑ q_b b` with finitely many nonzero
-`q_b`, and `deg b + deg q_b ≤ t` for every `b` with `q_b ≠ 0`. -/
+/-- A {lean}`t`-representation of {lean}`f` with respect to {lean}`G`: $`f = \sum q_b b` with
+finitely many nonzero $`q_b`, and $`\deg b + \deg q_b \le t` for every $`b` with $`q_b \ne 0`. -/
 def HasTRepresentation (G : Set (MvPolynomial σ R)) (t : σ →₀ ℕ) (f : MvPolynomial σ R) :
     Prop :=
   ∃ q : G →₀ MvPolynomial σ R,
@@ -74,7 +82,7 @@ def HasTRepresentation (G : Set (MvPolynomial σ R)) (t : σ →₀ ℕ) (f : Mv
 
 variable {m} {G : Set (MvPolynomial σ R)} {t t' : σ →₀ ℕ} {f f₁ f₂ : MvPolynomial σ R}
 
-/-- Unfolding lemma for `MonomialOrder.HasTRepresentation`. -/
+/-- Unfolding lemma for {name}`MonomialOrder.HasTRepresentation`. -/
 theorem hasTRepresentation_iff : HasTRepresentation m G t f ↔
     ∃ q : G →₀ MvPolynomial σ R,
       f = Finsupp.linearCombination (MvPolynomial σ R) (fun b : G ↦ (b : MvPolynomial σ R)) q ∧
@@ -82,12 +90,12 @@ theorem hasTRepresentation_iff : HasTRepresentation m G t f ↔
           m.toSyn (m.degree (b : MvPolynomial σ R) + m.degree (q b)) ≤ m.toSyn t :=
   Iff.rfl
 
-/-- The polynomial `0` has a `t`-representation for every `t`. -/
+/-- The polynomial $`0` has a {lean}`t`-representation for every {lean}`t`. -/
 @[simp]
 theorem hasTRepresentation_zero : HasTRepresentation m G t 0 :=
   ⟨0, by rw [map_zero], fun _ h ↦ (h (zero_apply _)).elim⟩
 
-/-- A member `b` of `G` has a `deg b`-representation with respect to `G`. -/
+/-- A member {lean}`b` of {lean}`G` has a $`\deg b`-representation with respect to {lean}`G`. -/
 theorem hasTRepresentation_of_mem {b : MvPolynomial σ R} (hb : b ∈ G) :
     HasTRepresentation m G (m.degree b) b := by
   refine ⟨Finsupp.single ⟨b, hb⟩ 1, by rw [Finsupp.linearCombination_single, one_smul],
@@ -95,12 +103,13 @@ theorem hasTRepresentation_of_mem {b : MvPolynomial σ R} (hb : b ∈ G) :
   obtain ⟨rfl, -⟩ := Finsupp.single_apply_ne_zero.1 hb'
   simp
 
-/-- A polynomial with a `t`-representation by `G` lies in the ideal generated by `G`. -/
+/-- A polynomial with a {lean}`t`-representation by {lean}`G` lies in the ideal generated by
+{lean}`G`. -/
 theorem HasTRepresentation.mem_span (h : HasTRepresentation m G t f) : f ∈ Ideal.span G := by
   obtain ⟨q, rfl, -⟩ := h
   exact (Finsupp.mem_span_iff_linearCombination _ _ _).2 ⟨q, rfl⟩
 
-/-- A polynomial with a `t`-representation has degree at most `t`. -/
+/-- A polynomial with a {lean}`t`-representation has degree at most {lean}`t`. -/
 theorem HasTRepresentation.toSyn_degree_le (h : HasTRepresentation m G t f) :
     m.toSyn (m.degree f) ≤ m.toSyn t := by
   obtain ⟨q, rfl, hq⟩ := h
@@ -111,13 +120,13 @@ theorem HasTRepresentation.toSyn_degree_le (h : HasTRepresentation m G t f) :
   rw [add_comm]
   exact hq b (Finsupp.mem_support_iff.1 hb)
 
-/-- A `t`-representation is a `t'`-representation for every `t' ≥ t`. -/
+/-- A {lean}`t`-representation is a {lean}`t'`-representation for every $`t' \ge t`. -/
 theorem HasTRepresentation.mono (h : HasTRepresentation m G t f)
     (hle : m.toSyn t ≤ m.toSyn t') : HasTRepresentation m G t' f := by
   obtain ⟨q, hq, hdeg⟩ := h
   exact ⟨q, hq, fun b hb ↦ (hdeg b hb).trans hle⟩
 
-/-- `t`-representations add. -/
+/-- {lean}`t`-representations add. -/
 theorem HasTRepresentation.add (h₁ : HasTRepresentation m G t f₁)
     (h₂ : HasTRepresentation m G t f₂) : HasTRepresentation m G t (f₁ + f₂) := by
   obtain ⟨q₁, rfl, h₁⟩ := h₁
@@ -140,7 +149,8 @@ theorem HasTRepresentation.add (h₁ : HasTRepresentation m G t f₁)
   · rw [max_eq_left h] at hle
     exact le_trans (by gcongr) hb₁'
 
-/-- A multiplication by the term `c X^a` raises the bound of a `t`-representation by `a`. -/
+/-- A multiplication by the term $`c X^a` raises the bound of a {lean}`t`-representation by
+{lean}`a`. -/
 theorem HasTRepresentation.monomial_mul (h : HasTRepresentation m G t f) (a : σ →₀ ℕ) (c : R) :
     HasTRepresentation m G (a + t) (monomial a c * f) := by
   obtain ⟨q, rfl, hq⟩ := h
@@ -158,13 +168,14 @@ theorem HasTRepresentation.monomial_mul (h : HasTRepresentation m G t f) (a : σ
         add_left_comm _ _ _
     _ ≤ m.toSyn a + m.toSyn t := by gcongr
 
-/-- Multiplying by a scalar keeps a `t`-representation. -/
+/-- Multiplying by a scalar keeps a {lean}`t`-representation. -/
 theorem HasTRepresentation.smul (h : HasTRepresentation m G t f) (c : R) :
     HasTRepresentation m G t (c • f) := by
   simpa only [zero_add, ← C_apply, ← smul_eq_C_mul] using h.monomial_mul 0 c
 
-/-- `0` is a remainder of `f` on division by `G`, in the sense of `MonomialOrder.IsRemainder`, if
-and only if `f` has a `deg f`-representation with respect to `G`. -/
+/-- $`0` is a remainder of {lean}`f` on division by {lean}`G`, in the sense of
+{name}`MonomialOrder.IsRemainder`, if and only if {lean}`f` has a $`\deg f`-representation with
+respect to {lean}`G`. -/
 theorem isRemainder_zero_iff_hasTRepresentation :
     m.IsRemainder f G 0 ↔ HasTRepresentation m G (m.degree f) f := by
   classical
@@ -187,8 +198,8 @@ theorem isRemainder_zero_iff_hasTRepresentation :
     rw [toWithBotSyn_withBotDegree_add_le_iff hb0 hqb hf, ← map_add]
     exact hdeg b hqb
 
-/-- If `f` is `0` or has a `t`-representation with `t < L`, then `c X^a * f` is `0` or has a
-`t`-representation with `t < a + L`. -/
+/-- If {lean}`f` is $`0` or has a $`t`-representation with $`t < L`, then $`c(X)^a \cdot f` is $`0`
+or has a $`t`-representation with $`t < a + L`. -/
 theorem eq_zero_or_hasTRepresentation_monomial_mul {L : σ →₀ ℕ} {f : MvPolynomial σ R}
     (h : f = 0 ∨ ∃ t, m.toSyn t < m.toSyn L ∧ HasTRepresentation m G t f) (a : σ →₀ ℕ) (c : R) :
     monomial a c * f = 0 ∨
@@ -199,7 +210,8 @@ theorem eq_zero_or_hasTRepresentation_monomial_mul {L : σ →₀ ℕ} {f : MvPo
     rw [map_add, map_add]
     gcongr
 
-/-- If `f₁` and `f₂` are `0` or have `t`-representations with `t < L`, then so is `f₁ + f₂`. -/
+/-- If {lean}`f₁` and {lean}`f₂` are $`0` or have $`t`-representations with $`t < L`, then so is
+$`f_1 + f_2`. -/
 theorem eq_zero_or_hasTRepresentation_add {L : σ →₀ ℕ} {f₁ f₂ : MvPolynomial σ R}
     (h₁ : f₁ = 0 ∨ ∃ t, m.toSyn t < m.toSyn L ∧ HasTRepresentation m G t f₁)
     (h₂ : f₂ = 0 ∨ ∃ t, m.toSyn t < m.toSyn L ∧ HasTRepresentation m G t f₂) :
@@ -219,8 +231,9 @@ section CommRing
 
 variable [CommRing R]
 
-/-- The S-polynomial of `g₁` and `g₂` is `0` or has a `t`-representation with respect to `G` for
-some `t` strictly below `deg g₁ ⊔ deg g₂`, the lcm of the leading monomials. -/
+/-- The S-polynomial of {lean}`g₁` and {lean}`g₂` is $`0` or has a $`t`-representation with respect
+to {lean}`G` for some $`t` strictly below $`\deg g_1 \sqcup \deg g_2`, the lcm of the leading
+monomials. -/
 def HasRepresentationBelowLcm (G : Set (MvPolynomial σ R)) (g₁ g₂ : MvPolynomial σ R) : Prop :=
   m.sPolynomial g₁ g₂ = 0 ∨
     ∃ t, m.toSyn t < m.toSyn (m.degree g₁ ⊔ m.degree g₂) ∧
@@ -228,15 +241,16 @@ def HasRepresentationBelowLcm (G : Set (MvPolynomial σ R)) (g₁ g₂ : MvPolyn
 
 variable {m} {G : Set (MvPolynomial σ R)}
 
-/-- Unfolding lemma for `MonomialOrder.HasRepresentationBelowLcm`. -/
+/-- Unfolding lemma for {name}`MonomialOrder.HasRepresentationBelowLcm`. -/
 theorem hasRepresentationBelowLcm_iff {g₁ g₂ : MvPolynomial σ R} :
     HasRepresentationBelowLcm m G g₁ g₂ ↔ m.sPolynomial g₁ g₂ = 0 ∨
       ∃ t, m.toSyn t < m.toSyn (m.degree g₁ ⊔ m.degree g₂) ∧
         HasTRepresentation m G t (m.sPolynomial g₁ g₂) :=
   Iff.rfl
 
-/-- An S-polynomial with remainder `0` on division by `G` has a representation by `G` below the
-lcm of the two leading monomials, since a nonzero S-polynomial has degree below that lcm. -/
+/-- An S-polynomial with remainder $`0` on division by {lean}`G` has a representation by {lean}`G`
+below the lcm of the two leading monomials, since a nonzero S-polynomial has degree below that lcm.
+-/
 theorem hasRepresentationBelowLcm_of_isRemainder_sPolynomial_zero {g₁ g₂ : MvPolynomial σ R}
     (h : m.IsRemainder (m.sPolynomial g₁ g₂) G 0) : HasRepresentationBelowLcm m G g₁ g₂ := by
   rcases eq_or_ne (m.sPolynomial g₁ g₂) 0 with h0 | h0
@@ -244,9 +258,9 @@ theorem hasRepresentationBelowLcm_of_isRemainder_sPolynomial_zero {g₁ g₂ : M
   · exact .inr ⟨_, m.degree_sPolynomial_lt_sup_degree h0,
       isRemainder_zero_iff_hasTRepresentation.1 h⟩
 
-/-- **Buchberger's second criterion.** If the leading coefficient of `p` is a unit, its leading
-monomial divides `lcm(lm g₁, lm g₂)`, and `S(g₁, p)` and `S(p, g₂)` have representations below
-their lcms, then so does `S(g₁, g₂)`. -/
+/-- *Buchberger's second criterion.* If the leading coefficient of {lean}`p` is a unit, its leading
+monomial divides $`\operatorname{lcm}(\operatorname{lm}(g_1), \operatorname{lm}(g_2))`, and
+$`S(g_1, p)` and $`S(p, g_2)` have representations below their lcms, then so does $`S(g_1, g_2)`. -/
 theorem hasRepresentationBelowLcm_of_degree_le_sup {g₁ g₂ p : MvPolynomial σ R}
     (hp : IsUnit (m.leadingCoeff p)) (hle : m.degree p ≤ m.degree g₁ ⊔ m.degree g₂)
     (h₁ : HasRepresentationBelowLcm m G g₁ p) (h₂ : HasRepresentationBelowLcm m G p g₂) :

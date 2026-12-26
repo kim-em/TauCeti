@@ -9,47 +9,56 @@ public import Mathlib.Algebra.Polynomial.Homogenize
 public import Mathlib.RingTheory.MvPolynomial.WeightedHomogeneous
 public import TauCeti.Algebra.MvPolynomial.Monomial
 public import TauCeti.Data.Finsupp.Weight
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Block homogenization of multivariate polynomials
 
-Let the affine variables `Y_j`, `j : S`, be distributed into finitely many blocks by a map
-`b : S → B`, and fix a degree `d h` for every block `h : B`. For an exponent `e : S →₀ ℕ`
-write `t_h(e) = ∑_{b j = h} e_j` (that is, `e.mapDomain b h`) for its degree in block `h`.
-Adjoining one homogenizing variable `X_h` to every block, the block homogenization of a monomial
-`c Y^e` with `t_h(e) ≤ d h` for all `h` is `c X^(d - t(e)) Y^e`, a polynomial in the variables
-`B ⊕ S` that is homogeneous of degree `d h` in block `h` (whose variables are `X_h` and the `Y_j`
-with `b j = h`). Monomials exceeding some block bound are discarded, so
-`MvPolynomial.blockHomogenize b d` is additive without any degree hypothesis.
+Let the affine variables $`Y_j`, $`j : S`, be distributed into finitely many blocks by a map
+$`b : S \to B`, and fix a degree $`d h` for every block $`h : B`. For an exponent $`e`, a finitely
+supported function $`S \to \mathbb{N}` write $`t_h(e) = \sum_{b j = h} e_j` (that is,
+{name}`Finsupp.mapDomain` of $`b` and $`e`, evaluated at $`h`) for its degree in block $`h`.
+Adjoining one homogenizing variable $`X_h` to every block, the block homogenization of a monomial
+$`c Y^e` with $`t_h(e) \le d h` for all $`h` is $`c X^{d - t(e)} Y^e`, a polynomial in the variables
+$`B \oplus S` that is homogeneous of degree $`d h` in block $`h` (whose variables are $`X_h` and the
+$`Y_j` with $`b(j) = h`). Monomials exceeding some block bound are discarded, so
+{forward}`MvPolynomial.blockHomogenize` applied to $`b` and $`d` is additive without any degree
+hypothesis.
 
-For a polynomial `f` whose monomials all satisfy the block bounds, setting every homogenizing
-variable to `1` recovers `f`, and block homogenization is a bijection on supports preserving
-coefficients. Conversely, a polynomial homogeneous of degree `d h` in every block is the block
+For a polynomial $`f` whose monomials all satisfy the block bounds, setting every homogenizing
+variable to $`1` recovers $`f`, and block homogenization is a bijection on supports preserving
+coefficients. Conversely, a polynomial homogeneous of degree $`d h` in every block is the block
 homogenization of its dehomogenization. With one block and one affine variable this is
-Mathlib's `Polynomial.homogenize`.
+Mathlib's {name}`Polynomial.homogenize`.
 
 Block homogenization turns the affine auxiliary polynomials of the subspace theorem into the
 multihomogeneous polynomials to which the product theorem and the index estimates apply.
 
 ## Main definitions
 
-* `MvPolynomial.blockHomogenizeExponent b d e`: the exponent `(d - t(e)) ⊕ e` on `B ⊕ S`.
-* `MvPolynomial.blockHomogenize b d f`: the block homogenization of `f`.
+* {forward}`MvPolynomial.blockHomogenizeExponent` applied to $`b`, $`d` and $`e`: the exponent
+  $`(d - t(e)) \oplus e` on $`B \oplus S`.
+* {forward}`MvPolynomial.blockHomogenize` applied to $`b`, $`d` and $`f`: the block homogenization
+  of $`f`.
 
 ## Main results
 
-* `MvPolynomial.coeff_sumElim_blockHomogenize`: the coefficient of `X^a Y^e` in the block
-  homogenization is the coefficient of `Y^e` in `f` if `a h + t_h(e) = d h` for all `h`, and
+* {forward}`MvPolynomial.coeff_sumElim_blockHomogenize`: the coefficient of $`X^a Y^e` in the block
+  homogenization is the coefficient of $`Y^e` in $`f` if $`a h + t_h(e) = d h` for all $`h`, and
   zero otherwise.
-* `MvPolynomial.support_blockHomogenize`: for `f` satisfying the block bounds,
-  `blockHomogenizeExponent b d` maps the support of `f` onto that of its block homogenization.
-* `MvPolynomial.eval₂_blockHomogenize_of_eq_one`, `MvPolynomial.aeval_blockHomogenize_one_X`:
-  dehomogenizing recovers `f`.
-* `MvPolynomial.isWeightedHomogeneous_blockHomogenize`: the block homogenization is homogeneous of
-  degree `d h` in block `h`.
-* `MvPolynomial.blockHomogenize_aeval_one_X`: a polynomial homogeneous of degree `d h` in every
-  block is the block homogenization of its dehomogenization.
-* `MvPolynomial.rename_blockHomogenize_unique`: comparison with `Polynomial.homogenize`.
+* {forward}`MvPolynomial.support_blockHomogenize`: for $`f` satisfying the block bounds,
+  {forward}`MvPolynomial.blockHomogenizeExponent` applied to $`b` and $`d` maps the support of $`f`
+  onto that of its block homogenization.
+* {forward}`MvPolynomial.eval₂_blockHomogenize_of_eq_one`,
+  {forward}`MvPolynomial.aeval_blockHomogenize_one_X`: dehomogenizing recovers $`f`.
+* {forward}`MvPolynomial.isWeightedHomogeneous_blockHomogenize`: the block homogenization is
+  homogeneous of degree $`d h` in block $`h`.
+* {forward}`MvPolynomial.blockHomogenize_aeval_one_X`: a polynomial homogeneous of degree $`d h` in
+  every block is the block homogenization of its dehomogenization.
+* {forward}`MvPolynomial.rename_blockHomogenize_unique`: comparison with
+  {name}`Polynomial.homogenize`.
 
 ## References
 
@@ -65,9 +74,9 @@ open Finsupp
 
 variable {R B S : Type*} [CommSemiring R] [Fintype B] (b : S → B) (d : B → ℕ)
 
-/-- The exponent of the block homogenization of the monomial `Y^e`: the homogenizing variable of
-block `h` gets exponent `d h - t_h(e)`, where `t_h(e) = e.mapDomain b h` is the degree of `e` in
-block `h`, and the affine variables keep the exponents `e`. -/
+/-- The exponent of the block homogenization of the monomial $`Y^e`: the homogenizing variable of
+block $`h` gets exponent $`d h - t_h(e)`, where $`t_h(e) = (\operatorname{mapDomain}(b, e))(h)` is
+the degree of {lean}`e` in block $`h`, and the affine variables keep the exponents {lean}`e`. -/
 noncomputable def blockHomogenizeExponent (e : S →₀ ℕ) : B ⊕ S →₀ ℕ :=
   (equivFunOnFinite.symm fun h ↦ d h - e.mapDomain b h).sumElim e
 
@@ -87,23 +96,24 @@ theorem blockHomogenizeExponent_injective :
   ext j
   simpa using DFunLike.congr_fun he (.inr j)
 
-/-- The exponent of the block homogenization of `Y^e` is `X^a Y^e` exactly when `a` is the
-complementary degree `d h - t_h(e)` in every block `h`. -/
+/-- The exponent of the block homogenization of $`Y^e` is $`X^a Y^e` exactly when {lean}`a` is the
+complementary degree $`d h - t_h(e)` in every block $`h`. -/
 theorem blockHomogenizeExponent_eq_sumElim_iff {e : S →₀ ℕ} {a : B →₀ ℕ} :
     blockHomogenizeExponent b d e = a.sumElim e ↔ ∀ h, d h - e.mapDomain b h = a h := by
   refine ⟨fun he h ↦ by simpa using DFunLike.congr_fun he (.inl h), fun he ↦ ?_⟩
   ext (h | j) <;> simp [he]
 
-/-- The block homogenization of `f` with respect to the block map `b : S → B` and the block
-degrees `d`: every monomial `c Y^e` of `f` with `t_h(e) ≤ d h` for all blocks `h` is replaced by
-`c X^(d - t(e)) Y^e`, and the other monomials are discarded. Here `t_h(e) = e.mapDomain b h` is the
-degree of `e` in block `h`, and the variable `.inl h` is the homogenizing variable of block `h`. -/
+/-- The block homogenization of {lean}`f` with respect to the block map $`b : S \to B` and the block
+degrees {lean}`d`: every monomial $`c Y^e` of {lean}`f` with $`t_h(e) \le d h` for all blocks $`h`
+is replaced by $`c X^{d - t(e)} Y^e`, and the other monomials are discarded. Here
+$`t_h(e) = (\operatorname{mapDomain}(b, e))(h)` is the degree of $`e` in block $`h`, and the
+variable {name}`Sum.inl` $`h` is the homogenizing variable of block $`h`. -/
 noncomputable def blockHomogenize (f : MvPolynomial S R) : MvPolynomial (B ⊕ S) R :=
   f.coeff.sum fun e c ↦
     if ∀ h, e.mapDomain b h ≤ d h then monomial (blockHomogenizeExponent b d e) c else 0
 
-/-- The coefficient of `X^a Y^e` in the block homogenization of `f` is the coefficient of `Y^e`
-in `f` when `a h + t_h(e) = d h` for every block `h`, and zero otherwise. -/
+/-- The coefficient of $`X^a Y^e` in the block homogenization of {lean}`f` is the coefficient of
+$`Y^e` in {lean}`f` when $`a h + t_h(e) = d h` for every block $`h`, and zero otherwise. -/
 theorem coeff_sumElim_blockHomogenize (f : MvPolynomial S R) (a : B →₀ ℕ) (e : S →₀ ℕ) :
     (blockHomogenize b d f).coeff (a.sumElim e) =
       if ∀ h, a h + e.mapDomain b h = d h then f.coeff e else 0 := by
@@ -223,8 +233,8 @@ theorem blockHomogenize_degree_zero (f : MvPolynomial S R) :
   · rw [ite_eq_left (h₁.2 H), ite_eq_left (h₀.2 H), H.2]
   · rw [ite_eq_right (mt h₁.1 H), ite_eq_right (mt h₀.1 H)]
 
-/-- If `f` satisfies the block bounds, then evaluating its block homogenization with every
-homogenizing variable set to `1` gives the value of `f`. -/
+/-- If {lean}`f` satisfies the block bounds, then evaluating its block homogenization with every
+homogenizing variable set to $`1` gives the value of {lean}`f`. -/
 theorem eval₂_blockHomogenize_of_eq_one {T : Type*} [CommSemiring T] (φ : R →+* T)
     (x : B ⊕ S → T) (hx : ∀ h, x (.inl h) = 1) {f : MvPolynomial S R}
     (hf : ∀ e ∈ f.support, ∀ h, e.mapDomain b h ≤ d h) :
@@ -236,15 +246,15 @@ theorem eval₂_blockHomogenize_of_eq_one {T : Type*} [CommSemiring T] (φ : R �
   rw [blockHomogenize_monomial, ite_eq_left (hf e he), blockHomogenizeExponent,
     eval₂_monomial_sumElim_of_eq_one φ x fun h _ ↦ hx h]
 
-/-- If `f` satisfies the block bounds, then setting every homogenizing variable of its block
-homogenization to `1` recovers `f`. -/
+/-- If {lean}`f` satisfies the block bounds, then setting every homogenizing variable of its block
+homogenization to $`1` recovers {lean}`f`. -/
 theorem aeval_blockHomogenize_one_X {f : MvPolynomial S R}
     (hf : ∀ e ∈ f.support, ∀ h, e.mapDomain b h ≤ d h) :
     aeval (Sum.elim (fun _ ↦ 1) X) (blockHomogenize b d f) = f := by
   rw [aeval_def, eval₂_blockHomogenize_of_eq_one b d _ _ (fun _ ↦ rfl) hf, Sum.elim_comp_inr,
     ← aeval_def, aeval_X_left_apply]
 
-/-- For a polynomial within the block bounds, `blockHomogenizeExponent b d` maps its support
+/-- For a polynomial within the block bounds, {lean}`blockHomogenizeExponent b d` maps its support
 bijectively onto the support of its block homogenization. -/
 theorem support_blockHomogenize {f : MvPolynomial S R}
     (hf : ∀ e ∈ f.support, ∀ h, e.mapDomain b h ≤ d h) :
@@ -274,8 +284,9 @@ section Weight
 
 variable [DecidableEq B]
 
-/-- The block homogenization is homogeneous of degree `d h` in block `h`, whose variables are
-the homogenizing variable `.inl h` and the affine variables `.inr j` with `b j = h`. -/
+/-- The block homogenization is homogeneous of degree $`d h` in block {lean}`h`, whose variables are
+the homogenizing variable {name}`Sum.inl` $`h` and the affine variables {name}`Sum.inr` $`j` with
+$`b(j) = h`. -/
 theorem isWeightedHomogeneous_blockHomogenize (f : MvPolynomial S R) (h : B) :
     (blockHomogenize b d f).IsWeightedHomogeneous
       (fun v ↦ if Sum.elim id b v = h then 1 else 0) (d h) := by
@@ -287,9 +298,9 @@ theorem isWeightedHomogeneous_blockHomogenize (f : MvPolynomial S R) (h : B) :
   · rw [weight_ite_sumElim_eq_add_mapDomain_apply, H h]
   · exact (hu rfl).elim
 
-/-- A polynomial in the variables `B ⊕ S` that is homogeneous of degree `d h` in every block `h`
-is the block homogenization of its dehomogenization, obtained by setting every homogenizing
-variable to `1`. -/
+/-- A polynomial in the variables $`B \oplus S` that is homogeneous of degree $`d h` in every block
+$`h` is the block homogenization of its dehomogenization, obtained by setting every homogenizing
+variable to $`1`. -/
 theorem blockHomogenize_aeval_one_X {F : MvPolynomial (B ⊕ S) R}
     (hF : ∀ h, F.IsWeightedHomogeneous (fun v ↦ if Sum.elim id b v = h then 1 else 0) (d h)) :
     blockHomogenize b d (aeval (Sum.elim (fun _ ↦ 1) X) F) = F := by
@@ -309,8 +320,8 @@ theorem blockHomogenize_aeval_one_X {F : MvPolynomial (B ⊕ S) R}
 
 end Weight
 
-/-- With one block and one affine variable, block homogenization is `Polynomial.homogenize`:
-the affine variable becomes the variable `0` and the homogenizing variable the variable `1`. -/
+/-- With one block and one affine variable, block homogenization is {name}`Polynomial.homogenize`:
+the affine variable becomes the variable $`0` and the homogenizing variable the variable $`1`. -/
 theorem rename_blockHomogenize_unique [Unique B] [Unique S] (p : Polynomial R) :
     rename (Sum.elim (fun _ ↦ 1) fun _ ↦ 0)
         (blockHomogenize b d ((uniqueAlgEquiv R S).symm p)) =

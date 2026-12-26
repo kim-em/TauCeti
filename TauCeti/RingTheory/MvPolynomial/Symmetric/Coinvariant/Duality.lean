@@ -9,6 +9,8 @@ public import TauCeti.RingTheory.MvPolynomial.Symmetric.Coinvariant.Blocks
 public import TauCeti.RingTheory.MvPolynomial.Demazure.Coinvariant
 public import TauCeti.LinearAlgebra.BilinearForm.TensorProduct
 
+set_option doc.verso true
+
 /-!
 # Poincaré transpose of coinvariant block splitting
 
@@ -18,7 +20,7 @@ The construction works over every commutative ring.
 
 ## References
 
-* M. Khovanov and A. Lauda, *A diagrammatic approach to categorification of quantum groups I*,
+* M. Khovanov and A. Lauda, _A diagrammatic approach to categorification of quantum groups I_,
   §2.2 and Proposition 3.11, for the parabolic restriction motivating this transpose.
 -/
 

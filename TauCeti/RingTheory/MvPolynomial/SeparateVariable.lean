@@ -12,45 +12,51 @@ public import Mathlib.LinearAlgebra.Dimension.Constructions
 public import Mathlib.LinearAlgebra.FiniteDimensional.Defs
 public import Mathlib.RingTheory.MvPolynomial.Basic
 public import TauCeti.Algebra.Polynomial.OfFn
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Separating one variable of a multivariate polynomial
 
-Over a field `K`, every polynomial `P ∈ K[X_σ]` can be written, for a chosen variable `Xᵢ`, as
+Over a field $`K`, every polynomial $`P \in K[X_{\sigma}]` can be written, for a chosen variable
+$`X_i`, as
 
-`P = ∑_{k < m} fₖ · gₖ(Xᵢ)`
+$`P = \sum_{k < m} f_k \cdot g_k(X_i)`
 
-where the `fₖ` do not involve `Xᵢ`, the `gₖ` are one-variable polynomials, both families are
-linearly independent over `K`, and `m ≤ deg_{Xᵢ} P + 1`. Moreover the `fₖ` have partial degrees
-at most those of `P` and the `gₖ` have degree at most `deg_{Xᵢ} P`.
+where the $`f_k` do not involve $`X_i`, the $`g_k` are one-variable polynomials, both families are
+linearly independent over $`K`, and $`m \le \deg_{X_i} P + 1`. Moreover the $`f_k` have partial
+degrees at most those of $`P` and the $`g_k` have degree at most $`\deg_{X_i} P`.
 
-This is the separation of variables in the proof of Roth's lemma: for rows `D k` that do not
-differentiate in `Xᵢ`, the determinant of the Hasse derivatives `∂^(D k + l eᵢ) P` factors as the
-generalized Wronskian of the `fₖ` times the one-variable Wronskian of the `gₖ`
-(`MvPolynomial.det_hasseDeriv_sum_mul_toMvPolynomial`). Over a field of characteristic zero, the
-linear independence of the `fₖ` gives admissible rows `D` with `W_D(f) ≠ 0`, and the linear
-independence of the `gₖ` makes their Hasse Wronskian nonzero.
+This is the separation of variables in the proof of Roth's lemma: for rows $`D(k)` that do not
+differentiate in $`X_i`, the determinant of the Hasse derivatives $`\partial^{(D(k) + l e_i)} P`
+factors as the generalized Wronskian of the $`f_k` times the one-variable Wronskian of the $`g_k`
+({name (scope := "TauCeti.RingTheory.MvPolynomial.HasseDeriv.Wronskian")}`MvPolynomial.det_hasseDeriv_sum_mul_toMvPolynomial`).
+Over a field of characteristic zero, the linear independence of the $`f_k` gives admissible rows
+$`D` with $`W_D(f) \ne 0`, and the linear independence of the $`g_k` makes their Hasse Wronskian
+nonzero.
 
 ## Main results
 
-* `MvPolynomial.exists_eq_sum_mul_X_pow`: the expansion `P = ∑_{j ≤ deg_{Xᵢ} P} Qⱼ · Xᵢ ^ j` with
-  coefficients `Qⱼ` free of `Xᵢ`, over any commutative semiring.
-* `MvPolynomial.exists_sum_mul_linearIndependent`: the separated expression of `P` in the
-  variable `Xᵢ`, with both families linearly independent.
+* {forward}`MvPolynomial.exists_eq_sum_mul_X_pow`: the expansion
+  $`P = \sum_{j \le \deg_{X_i} P} Q_j \cdot X_i^j` with coefficients $`Q_j` free of $`X_i`, over any
+  commutative semiring.
+* {forward}`MvPolynomial.exists_sum_mul_linearIndependent`: the separated expression of $`P` in the
+  variable $`X_i`, with both families linearly independent.
 
 ## Implementation notes
 
-Write `P = ∑_{j ≤ N} Qⱼ Xᵢ ^ j` with `Qⱼ` free of `Xᵢ`, where `N = deg_{Xᵢ} P`. The `fₖ` are a basis
-of the span of the `Qⱼ`, and `gₖ = ∑ⱼ cⱼₖ X ^ j` (built with `Polynomial.ofFn`) where `cⱼₖ` is the
-`k`-th coordinate of `Qⱼ`. Substituting `Qⱼ = ∑ₖ cⱼₖ fₖ` regroups `∑ⱼ Qⱼ Xᵢ ^ j` as
-`∑ₖ fₖ · gₖ(Xᵢ)` (`TauCeti.sum_mul_X_pow_eq_sum_mul_toMvPolynomial`). The `gₖ` are linearly
-independent (`TauCeti.linearIndependent_ofFn_repr`): a linear relation among them gives a linear
-form on the span vanishing on every `Qⱼ`, hence identically, which forces the relation to be
-trivial.
+Write $`P = \sum_{j \le N} Q_j X_i^j` with $`Q_j` free of $`X_i`, where $`N = \deg_{X_i} P`. The
+$`f_k` are a basis of the span of the $`Q_j`, and $`g_k = \sum_j c_{jk} X^j` (built with
+{name}`Polynomial.ofFn`) where $`c_{jk}` is the $`k`-th coordinate of $`Q_j`. Substituting
+$`Q_j = \sum_k c_{jk} f_k` regroups $`\sum_j Q_j X_i^j` as $`\sum_k f_k \cdot g_k(X_i)`
+({forward}`TauCeti.sum_mul_X_pow_eq_sum_mul_toMvPolynomial`). The $`g_k` are linearly independent
+({name}`TauCeti.linearIndependent_ofFn_repr`): a linear relation among them gives a linear form on
+the span vanishing on every $`Q_j`, hence identically, which forces the relation to be trivial.
 
 ## References
 
-* L. Pottmeyer, *Diophantine Approximation*, lecture notes (version of 17 January 2022), §3.3,
+* L. Pottmeyer, _Diophantine Approximation_, lecture notes (version of 17 January 2022), §3.3,
   Lemma 3.3.8.
 -/
 
@@ -62,8 +68,9 @@ open MvPolynomial Finset
 
 variable {R σ : Type*} [CommSemiring R]
 
-/-- Rewriting `∑ⱼ Qⱼ Xᵢʲ` along the expansions `Qⱼ = ∑ₖ cⱼₖ bₖ` of the coefficients in a finite
-family `b`, as `∑ₖ bₖ · gₖ(Xᵢ)` with `gₖ = ∑ⱼ cⱼₖ Tʲ`. -/
+/-- Rewriting $`\sum_j Q_j X_i^j` along the expansions $`Q_j = \sum_k c_{jk} b_k` of the
+coefficients in a finite family {lean}`b`, as $`\sum_k b_k \cdot g_k(X_i)` with
+$`g_k = \sum_j c_{jk} T^j`. -/
 theorem sum_mul_X_pow_eq_sum_mul_toMvPolynomial [DecidableEq R] {κ : Type*} [Fintype κ] {N : ℕ}
     (i : σ) (Q : Fin N → MvPolynomial σ R) (b : κ → MvPolynomial σ R) (c : Fin N → κ → R)
     (hQb : ∀ j, Q j = ∑ k, c j k • b k) :
@@ -83,8 +90,9 @@ open Finset Module
 
 variable {R K σ : Type*} [CommSemiring R] [Field K]
 
-/-- Expansion of `P` in powers of the variable `Xᵢ`: `P = ∑_{j ≤ deg_{Xᵢ} P} Qⱼ · Xᵢ ^ j`, where
-the coefficients `Qⱼ` do not involve `Xᵢ` and have partial degrees at most those of `P`. -/
+/-- Expansion of {lean}`P` in powers of the variable $`X_i`:
+$`P = \sum_{j \le \deg_{X_i} P} Q_j \cdot X_i^j`, where the coefficients $`Q_j` do not involve
+$`X_i` and have partial degrees at most those of {lean}`P`. -/
 theorem exists_eq_sum_mul_X_pow (P : MvPolynomial σ R) (i : σ) :
     ∃ Q : ℕ → MvPolynomial σ R, (∀ j, i ∉ (Q j).vars ∧ ∀ k, (Q j).degreeOf k ≤ P.degreeOf k) ∧
       P = ∑ j ∈ range (P.degreeOf i + 1), Q j * X i ^ j := by
@@ -111,11 +119,11 @@ theorem exists_eq_sum_mul_X_pow (P : MvPolynomial σ R) (i : σ) :
     rw [← (mem_filter.1 hx).2, X_pow_eq_monomial, monomial_mul_monomial, mul_one,
       Finsupp.erase_add_single]
 
-/-- **Separation of one variable** (Pottmeyer, Lemma 3.3.8). Over a field, a polynomial `P` is a
-sum `∑_{k < m} fₖ · gₖ(Xᵢ)` of `m ≤ deg_{Xᵢ} P + 1` products, where the `fₖ` are linearly
-independent and do not involve `Xᵢ`, and the `gₖ` are linearly independent one-variable
-polynomials. The `fₖ` have partial degrees at most those of `P`, and the `gₖ` have degree at most
-`deg_{Xᵢ} P`. -/
+/-- *Separation of one variable* (Pottmeyer, Lemma 3.3.8). Over a field, a polynomial {lean}`P` is a
+sum $`\sum_{k < m} f_k \cdot g_k(X_i)` of $`m \le \deg_{X_i} P + 1` products, where the $`f_k` are
+linearly independent and do not involve $`X_i`, and the $`g_k` are linearly independent one-variable
+polynomials. The $`f_k` have partial degrees at most those of {lean}`P`, and the $`g_k` have degree
+at most $`\deg_{X_i} P`. -/
 theorem exists_sum_mul_linearIndependent (P : MvPolynomial σ K) (i : σ) :
     ∃ m ≤ P.degreeOf i + 1, ∃ (f : Fin m → MvPolynomial σ K) (g : Fin m → Polynomial K),
       LinearIndependent K f ∧ LinearIndependent K g ∧ (∀ k, i ∉ (f k).vars) ∧

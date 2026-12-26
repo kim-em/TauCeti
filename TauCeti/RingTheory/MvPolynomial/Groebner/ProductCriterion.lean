@@ -8,27 +8,29 @@ module
 public import TauCeti.RingTheory.MvPolynomial.Groebner.Buchberger
 import TauCeti.Algebra.Order.Sub.Basic
 
+set_option doc.verso true
+
 /-!
 # Buchberger's first criterion
 
-Pairs with coprime leading monomials can be omitted from Buchberger's test for a Gröbner
-basis. Here coprimality means that the pointwise infimum of the leading exponents is zero.
-When the nonzero members of such a pair have regular leading coefficients, writing `g'` and
-`h'` for the tails of `g` and `h` gives the standard representation
-`S(g, h) = g' * h - h' * g`. If the two products are nonzero, their leading monomials differ,
-so neither product has degree above the degree of the difference.
+Pairs with coprime leading monomials can be omitted from Buchberger's test for a Gröbner basis. Here
+coprimality means that the pointwise infimum of the leading exponents is zero. When the nonzero
+members of such a pair have regular leading coefficients, writing $`g'` and $`h'` for the tails of
+$`g` and $`h` gives the standard representation $`S(g, h) = g' \cdot h - h' \cdot g`. If the two
+products are nonzero, their leading monomials differ, so neither product has degree above the degree
+of the difference.
 
-The product criterion asserts that zero *is a remainder*. A particular division order need
+The product criterion asserts that zero _is a remainder_. A particular division order need
 not produce zero. The criterion holds over a ring without zero divisors and, more generally,
 when the nonzero polynomials of the pair have regular leading coefficients. This includes the unit
-leading coefficients of `MonomialOrder.isGroebnerBasis_span_iff_isRemainder_sPolynomial_zero`.
+leading coefficients of {name}`MonomialOrder.isGroebnerBasis_span_iff_isRemainder_sPolynomial_zero`.
 
 ## References
 
-* T. Becker and V. Weispfenning, *Gröbner Bases*, Lemma 5.66 and Theorem 5.68.
-* D. Cox, J. Little and D. O'Shea, *Ideals, Varieties, and Algorithms*, 4th ed.,
+* T. Becker and V. Weispfenning, _Gröbner Bases_, Lemma 5.66 and Theorem 5.68.
+* D. Cox, J. Little and D. O'Shea, _Ideals, Varieties, and Algorithms_, 4th ed.,
   §2.9, Proposition 4 and Exercise 3.
-* For a related formalization see lean-POLY, `POLY/Groebner/FirstCriterion.lean`.
+* For a related formalization see lean-POLY, its first-criterion file in the Groebner directory.
 -/
 
 public section
@@ -104,7 +106,7 @@ theorem isRemainder_sPolynomial_zero_of_degree_inf_degree_eq_zero_of_mem_nonZero
       le_sup_right.trans hbound
   simp [Finsupp.single_eq_of_ne bh, Finsupp.single_eq_of_ne bg]
 
-/-- **Buchberger's first criterion.** Over a ring without zero divisors, if two polynomials
+/-- *Buchberger's first criterion.* Over a ring without zero divisors, if two polynomials
 have coprime leading monomials, zero is a remainder of their S-polynomial with respect to
 any set containing both polynomials. -/
 theorem isRemainder_sPolynomial_zero_of_degree_inf_degree_eq_zero [NoZeroDivisors R]

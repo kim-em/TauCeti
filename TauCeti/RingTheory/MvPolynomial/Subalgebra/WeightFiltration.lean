@@ -8,29 +8,33 @@ module
 public import TauCeti.RingTheory.GradedAlgebra.CoeffSubalgebra.Flat
 public import TauCeti.RingTheory.MvPolynomial.WeightFiltration
 import TauCeti.Algebra.Polynomial.AlgHom
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # The induced weight filtration on a polynomial subalgebra
 
-For a subalgebra `A` of a multivariate polynomial ring, pull back the ambient weight
-filtration to `A`. Its Rees algebra is realized inside `A[t]` using `coeffSubalgebra`.
-The coefficientwise embedding into the ambient polynomial ring identifies it with the
-intersection of the ambient weight Rees algebra and `A[t]`, induces the canonical inclusion
-`Subalgebra.weightReesInclusion` into `TauCeti.MvPolynomial.weightReesAlgebra R w`, and makes
-`A ↦ A.weightReesAlgebra w` functorial in `A ≤ B` (`Subalgebra.weightReesMap`). When each
-`c i ∈ A` has ambient `w`-weight at most `d i`, the Rees presentation map `weightReesAeval c d`
-(`Y i ↦ c i * t ^ d i`, `t ↦ t`) lifts to an `R[t]`-algebra homomorphism
-`TauCeti.MvPolynomial.weightReesAevalLift` into `A.weightReesAlgebra w` with the same kernel as
-`weightReesAeval c d`.
+For a subalgebra $`A` of a multivariate polynomial ring, pull back the ambient weight filtration to
+$`A`. Its Rees algebra is realized inside $`A[t]` using {name}`TauCeti.coeffSubalgebra`. The
+coefficientwise embedding into the ambient polynomial ring identifies it with the intersection of
+the ambient weight Rees algebra and $`A[t]`, induces the canonical inclusion
+{forward}`Subalgebra.weightReesInclusion` into $`\operatorname{weightReesAlgebra}(R, w)`, and makes
+$`A \mapsto \operatorname{weightReesAlgebra}(A, w)` functorial in $`A \le B`
+({forward}`Subalgebra.weightReesMap`). When each $`c i \in A` has ambient $`w`-weight at most
+$`d(i)`, the Rees presentation map $`\operatorname{weightReesAeval}(c, d)`
+($`Y(i) \mapsto c(i) \cdot t^{d(i)}`, $`t \mapsto t`) lifts to an $`R[t]`-algebra homomorphism
+{forward}`TauCeti.MvPolynomial.weightReesAevalLift` into {forward}`Subalgebra.weightReesAlgebra` of
+$`A` and $`w` with the same kernel as $`\operatorname{weightReesAeval}(c, d)`.
 
-Over a field this Rees algebra is flat over `k[t]`, without any finite generation or SAGBI
+Over a field this Rees algebra is flat over $`k[t]`, without any finite generation or SAGBI
 hypothesis. The increasing and exhaustive filtration also permits applying the shared
-`coeffSubalgebra` unit-fibre comparisons.
+{name}`TauCeti.coeffSubalgebra` unit-fibre comparisons.
 
 ## References
 
-* B. Sturmfels, *Gröbner Bases and Convex Polytopes*, AMS, 1996, Chapter 11.
-* D. Eisenbud, *Commutative Algebra with a View Toward Algebraic Geometry*, §15.8.
+* B. Sturmfels, _Gröbner Bases and Convex Polytopes_, AMS, 1996, Chapter 11.
+* D. Eisenbud, _Commutative Algebra with a View Toward Algebraic Geometry_, §15.8.
 -/
 
 public section
@@ -108,22 +112,22 @@ theorem iSup_weightFiltration : (⨆ n, A.weightFiltration w n) = ⊤ := by
 theorem one_mem_weightFiltration_one : (1 : A) ∈ A.weightFiltration w 1 := by
   simpa using TauCeti.MvPolynomial.one_mem_weightFiltration_one R w
 
-/-- The Rees algebra of the induced weight filtration, inside `A[t]`. -/
+/-- The Rees algebra of the induced weight filtration, inside $`A[t]`. -/
 noncomputable abbrev weightReesAlgebra : Subalgebra R A[X] :=
   coeffSubalgebra (A.weightFiltration w)
 
-/-- The induced weight Rees algebra is an algebra over the polynomial parameter ring `R[t]`. -/
+/-- The induced weight Rees algebra is an algebra over the polynomial parameter ring $`R[t]`. -/
 noncomputable instance weightReesAlgebraAlgebra : Algebra R[X] (A.weightReesAlgebra w) :=
   coeffSubalgebra.algebra (A.weightFiltration w) (A.one_mem_weightFiltration_one w)
 
-/-- The parameter-ring algebra structure on `A.weightReesAlgebra w` extends the `R`-algebra
-structure. -/
+/-- The parameter-ring algebra structure on {lean}`A.weightReesAlgebra w` extends the
+{lean}`R`-algebra structure. -/
 noncomputable instance weightReesAlgebraIsScalarTower :
     IsScalarTower R R[X] (A.weightReesAlgebra w) :=
   coeffSubalgebra.isScalarTower (A.weightFiltration w) (A.one_mem_weightFiltration_one w)
 
 /-- The induced Rees algebra embeds as the intersection of the ambient weight Rees algebra
-with the polynomial algebra having coefficients in `A`. -/
+with the polynomial algebra having coefficients in {lean}`A`. -/
 theorem map_weightReesAlgebra :
     (A.weightReesAlgebra w).map (Polynomial.mapAlgHom A.val) =
       TauCeti.MvPolynomial.weightReesAlgebra R w ⊓ (Polynomial.mapAlgHom A.val).range := by
@@ -140,7 +144,7 @@ theorem map_weightReesAlgebra :
     simpa using mem_coeffSubalgebra_iff.mp hp
 
 /-- The canonical inclusion of the subalgebra weight Rees algebra into the ambient polynomial
-weight Rees algebra, as an `R[t]`-algebra homomorphism. -/
+weight Rees algebra, as an $`R[t]`-algebra homomorphism. -/
 noncomputable def weightReesInclusion :
     A.weightReesAlgebra w →ₐ[R[X]] TauCeti.MvPolynomial.weightReesAlgebra R w :=
   coeffSubalgebra.mapPolynomialAlgHom (A.weightFiltration w)
@@ -188,8 +192,8 @@ namespace Subalgebra
 
 variable {σ R : Type*} [CommSemiring R]
 
-/-- Functoriality of the weight Rees algebra for an inclusion of subalgebras `A ≤ B`, as a map of
-`R[t]`-algebras. -/
+/-- Functoriality of the weight Rees algebra for an inclusion of subalgebras $`A \le B`, as a map of
+$`R[t]`-algebras. -/
 noncomputable def weightReesMap {A B : Subalgebra R (MvPolynomial σ R)} (h : A ≤ B) (w : σ → ℕ) :
     A.weightReesAlgebra w →ₐ[R[X]] B.weightReesAlgebra w :=
   coeffSubalgebra.mapPolynomialAlgHom (A.weightFiltration w) (B.weightFiltration w)
@@ -203,7 +207,8 @@ theorem coe_weightReesMap {A B : Subalgebra R (MvPolynomial σ R)} (h : A ≤ B)
     (weightReesMap h w g : B[X]) = (g : A[X]).map (Subalgebra.inclusion h) := by
   simp [weightReesMap]
 
-/-- Composing `weightReesMap` with `weightReesInclusion` recovers `weightReesInclusion`. -/
+/-- Composing {name}`weightReesMap` with {name}`weightReesInclusion` recovers
+{name}`weightReesInclusion`. -/
 theorem weightReesInclusion_comp_weightReesMap {A B : Subalgebra R (MvPolynomial σ R)} (h : A ≤ B)
     (w : σ → ℕ) :
     (B.weightReesInclusion w).comp (weightReesMap h w) = A.weightReesInclusion w := by
@@ -281,8 +286,8 @@ variable {σ ι R : Type*} [CommSemiring R] {A : Subalgebra R (MvPolynomial σ R
   {w : σ → ℕ} {c : ι → MvPolynomial σ R} {d : ι → ℕ}
   (hcA : ∀ i, c i ∈ A) (hc : ∀ i, c i ∈ weightFiltration R w (d i))
 
-/-- The `R`-algebra lift of `weightReesAeval c d` into `A.weightReesAlgebra w` when each `c i`
-lies in `A` and has weight at most `d i`. -/
+/-- The {lean}`R`-algebra lift of {lean}`weightReesAeval c d` into {lean}`A.weightReesAlgebra w`
+when each $`c(i)` lies in {lean}`A` and has weight at most $`d(i)`. -/
 private noncomputable def weightReesAevalLiftAux :
     (MvPolynomial ι R)[X] →ₐ[R] A.weightReesAlgebra w :=
   Polynomial.aevalTower
@@ -290,9 +295,9 @@ private noncomputable def weightReesAevalLiftAux :
       ((A.mem_weightFiltration_iff w).mpr (hc i)))
     (coeffSubalgebra.X (A.weightFiltration w) (A.one_mem_weightFiltration_one w))
 
-/-- When each `c i` belongs to `A` and has ambient weight at most `d i`, the Rees presentation map
-`weightReesAeval c d` lifts to an `R[t]`-algebra homomorphism from `(MvPolynomial ι R)[t]` into
-`A.weightReesAlgebra w`. -/
+/-- When each $`c(i)` belongs to {lean}`A` and has ambient weight at most $`d(i)`, the Rees
+presentation map {lean}`weightReesAeval c d` lifts to an $`R[t]`-algebra homomorphism from
+$`(\operatorname{MvPolynomial}(\iota, R))[t]` into {lean}`A.weightReesAlgebra w`. -/
 noncomputable def weightReesAevalLift : (MvPolynomial ι R)[X] →ₐ[R[X]] A.weightReesAlgebra w :=
   (weightReesAevalLiftAux hcA hc).toPolynomialAlgHom (by simp [weightReesAevalLiftAux])
 
@@ -309,8 +314,9 @@ theorem weightReesAevalLift_X :
       coeffSubalgebra.X (A.weightFiltration w) (A.one_mem_weightFiltration_one w) := by
   simp [weightReesAevalLift, weightReesAevalLiftAux]
 
-/-- The lift `weightReesAevalLift hcA hc` composed with `A.weightReesInclusion w` and the ambient
-subalgebra inclusion recovers `weightReesAeval c d` as an `R`-algebra homomorphism. -/
+/-- The lift {lean}`weightReesAevalLift hcA hc` composed with {lean}`A.weightReesInclusion w` and
+the ambient subalgebra inclusion recovers {lean}`weightReesAeval c d` as an {lean}`R`-algebra
+homomorphism. -/
 theorem val_comp_weightReesInclusion_comp_weightReesAevalLift :
     ((TauCeti.MvPolynomial.weightReesAlgebra R w).val.comp
         ((A.weightReesInclusion w).restrictScalars R)).comp
@@ -330,8 +336,9 @@ theorem map_val_coe_weightReesAevalLift (f : (MvPolynomial ι R)[X]) :
       weightReesAeval c d f := by
   rw [← A.coe_weightReesInclusion w, coe_weightReesInclusion_weightReesAevalLift]
 
-/-- On a polynomial `P` of weight at most `n`, `weightReesAevalLift` sends the homogenization of
-`P` in degree `n` to `aeval c P * tⁿ` in `A.weightReesAlgebra w`. -/
+/-- On a polynomial {lean}`P` of weight at most {lean}`n`, {name}`weightReesAevalLift` sends the
+homogenization of {lean}`P` in degree {lean}`n` to $`\operatorname{aeval}(c, P) \cdot t^n` in
+{lean}`A.weightReesAlgebra w`. -/
 theorem weightReesAevalLift_weightHomogenization {n : ℕ} {P : MvPolynomial ι R}
     (hP : P ∈ weightFiltration R d n) :
     weightReesAevalLift hcA hc (weightHomogenization R d n P) =
@@ -358,8 +365,8 @@ theorem coe_evalOne_weightReesAevalLift (f : (MvPolynomial ι R)[X]) :
   rw [coeffSubalgebra.evalOne_eq_eval, coe_eval_weightReesAevalLift, map_one,
     Polynomial.eval_one_weightReesAeval]
 
-/-- Composing `weightReesMap` with `weightReesAevalLift` gives the lift for the larger
-subalgebra. -/
+/-- Composing {name (full := Subalgebra.weightReesMap)}`weightReesMap` with
+{name}`weightReesAevalLift` gives the lift for the larger subalgebra. -/
 theorem weightReesMap_comp_weightReesAevalLift {B : Subalgebra R (MvPolynomial σ R)} (h : A ≤ B) :
     (Subalgebra.weightReesMap h w).comp (weightReesAevalLift hcA hc) =
       weightReesAevalLift (fun i ↦ h (hcA i)) hc :=
@@ -374,7 +381,8 @@ theorem weightReesMap_weightReesAevalLift {B : Subalgebra R (MvPolynomial σ R)}
       weightReesAevalLift (fun i ↦ h (hcA i)) hc f :=
   AlgHom.congr_fun (weightReesMap_comp_weightReesAevalLift hcA hc h) f
 
-/-- The kernel of `weightReesAevalLift hcA hc` equals the kernel of `weightReesAeval c d`. -/
+/-- The kernel of {lean}`weightReesAevalLift hcA hc` equals the kernel of
+{lean}`weightReesAeval c d`. -/
 theorem ker_weightReesAevalLift :
     RingHom.ker (weightReesAevalLift hcA hc : (MvPolynomial ι R)[X] →+* A.weightReesAlgebra w) =
       RingHom.ker (weightReesAeval c d : (MvPolynomial ι R)[X] →+* (MvPolynomial σ R)[X]) :=

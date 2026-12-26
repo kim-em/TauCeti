@@ -11,40 +11,48 @@ import TauCeti.Algebra.MvPolynomial.Equiv
 import TauCeti.Algebra.MvPolynomial.PDeriv
 import TauCeti.InformationTheory.Coding.ReedSolomon
 import TauCeti.RingTheory.MvPolynomial.Harmonic
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Double points on a line in the plane
 
-Let `a : ι → k` be distinct elements of a field and consider the points `(a i, 0)` on the first
-coordinate axis of the plane. For a polynomial `f` of total degree at most `d` in the variables
-`x = X 0` and `y = X 1`, the values and the `x`-derivatives of `f` at these points only depend on
-the restriction `f(x, 0)`, a univariate polynomial of degree at most `d`, while the
-`y`-derivatives only depend on `(∂f/∂y)(x, 0)`, a univariate polynomial of degree less than `d`.
-Both restrictions can be prescribed independently, by `g(x) + y h(x)`. So the first-jet matrix
-of the points splits into univariate Hermite interpolation of `g` at the double points `a i`,
-of rank `min (d + 1) (2 n)`, and ordinary interpolation of `h` at the points `a i`, of rank
-`min d n`, where `n = card ι` (`TauCeti.rank_firstJetMatrix_axis`). The points are well poised in
-degree `d` exactly when `2 n ≤ d + 1` (`TauCeti.wellPoised_axis_iff`), the univariate Hermite
-condition, while the dimension count `3 n ≤ (d + 2).choose 2` allows many more points.
+Let $`a : \iota \to k` be distinct elements of a field and consider the points $`(a(i), 0)` on the
+first coordinate axis of the plane. For a polynomial $`f` of total degree at most $`d` in the
+variables $`x = X_0` and $`y = X_1`, the values and the $`x`-derivatives of $`f` at these points
+only depend on the restriction $`f(x, 0)`, a univariate polynomial of degree at most $`d`, while the
+$`y`-derivatives only depend on $`(\partial f/\partial y)(x, 0)`, a univariate polynomial of degree
+less than $`d`. Both restrictions can be prescribed independently, by $`g(x) + y h(x)`. So the
+first-jet matrix of the points splits into univariate Hermite interpolation of $`g` at the double
+points $`a(i)`, of rank $`\min(d + 1, 2 n)`, and ordinary interpolation of $`h` at the points
+$`a(i)`, of rank $`\min(d, n)`, where $`n = \operatorname{card} \iota`
+({forward}`TauCeti.rank_firstJetMatrix_axis`). The points are well poised in degree $`d` exactly
+when $`2 n \le d + 1` ({forward}`TauCeti.wellPoised_axis_iff`), the univariate Hermite condition,
+while the dimension count $`3 n \le \binom{d + 2}{2}` allows many more points.
 
-For instance the seven points `(0, 0), …, (6, 0)` give `21` conditions on the `21` coefficients
-of a polynomial of degree at most five, yet over every field of characteristic zero the rank of
-their first-jet matrix is `6 + 5 = 11`
-(`TauCeti.rank_firstJetMatrix_fin_seven_axis`, `TauCeti.not_wellPoised_fin_seven_axis`). So the
-dimension inequality alone does not make every configuration of distinct points well poised.
+For instance the seven points $`(0, 0), \ldots, (6, 0)` give $`21` conditions on the $`21`
+coefficients of a polynomial of degree at most five, yet over every field of characteristic zero the
+rank of their first-jet matrix is $`6 + 5 = 11`
+({forward}`TauCeti.rank_firstJetMatrix_fin_seven_axis`,
+{forward}`TauCeti.not_wellPoised_fin_seven_axis`). So the dimension inequality alone does not make
+every configuration of distinct points well poised.
 
 ## Main results
 
-* `TauCeti.rank_firstJetMatrix_axis`: points `(a i, 0)` with distinct `a i` have first-jet rank
-  `min (d + 1) (2 * card ι) + min d (card ι)` in degree `d`.
-* `TauCeti.wellPoised_axis_iff`: such points are well poised in degree `d` iff
-  `2 * card ι ≤ d + 1`.
-* `TauCeti.rank_firstJetMatrix_fin_seven_axis`, `TauCeti.not_wellPoised_fin_seven_axis`: the
-  seven collinear points `(i, 0)`, `0 ≤ i ≤ 6`, have rank `11` rather than `21` in degree five.
+* {forward}`TauCeti.rank_firstJetMatrix_axis`: points $`(a(i), 0)` with distinct $`a(i)` have
+  first-jet rank
+  $`\min(d + 1, 2 \cdot \operatorname{card} \iota) + \min(d, \operatorname{card} \iota)` in degree
+  $`d`.
+* {forward}`TauCeti.wellPoised_axis_iff`: such points are well poised in degree $`d` iff
+  $`2 \cdot \operatorname{card} \iota \le d + 1`.
+* {forward}`TauCeti.rank_firstJetMatrix_fin_seven_axis`,
+  {forward}`TauCeti.not_wellPoised_fin_seven_axis`: the seven collinear points $`(i, 0)`,
+  $`0 \le i \le 6`, have rank $`11` rather than $`21` in degree five.
 
 ## References
 
-* J.-M. Couveignes, *Enumerating number fields*, Ann. of Math. 192 (2020), no. 2, 487–497, §3,
+* J.-M. Couveignes, _Enumerating number fields_, Ann. of Math. 192 (2020), no. 2, 487–497, §3,
   where interpolation is asked of points in general position.
 -/
 
@@ -58,7 +66,7 @@ section Axis
 
 variable {k ι : Type*} [Field k]
 
-/-- Restriction of a polynomial in two variables to the first coordinate axis `y = 0`. -/
+/-- Restriction of a polynomial in two variables to the first coordinate axis $`y = 0`. -/
 private noncomputable def axisRestrict : MvPolynomial (Fin 2) k →ₐ[k] MvPolynomial Unit k :=
   aeval ![X (), 0]
 
@@ -82,8 +90,8 @@ private theorem axisRestrict_mem_restrictTotalDegree {m : ℕ} {f : MvPolynomial
     (hf : f ∈ restrictTotalDegree (Fin 2) k m) : axisRestrict f ∈ restrictTotalDegree Unit k m :=
   aeval_mem_restrictTotalDegree f (fun j _ ↦ by fin_cases j <;> simp) hf
 
-/-- The first-jet rows of a univariate jet, placed in the value and `x`-derivative rows of a point
-of the plane, with zero `y`-derivative rows. -/
+/-- The first-jet rows of a univariate jet, placed in the value and $`x`-derivative rows of a point
+of the plane, with zero $`y`-derivative rows. -/
 private noncomputable def axisRows : (ι → Option Unit → k) →ₗ[k] ι → Option (Fin 2) → k :=
   (LinearMap.pi fun z : Option (Fin 2) ↦ z.elim (LinearMap.proj none)
     fun j ↦ if j = 0 then LinearMap.proj (some ()) else 0).compLeft ι
@@ -105,8 +113,8 @@ private theorem axisRows_injective : Function.Injective (axisRows (ι := ι) (k 
   | none => simpa using congr_fun (congr_fun h i) none
   | some u => simpa using congr_fun (congr_fun h i) (some 0)
 
-/-- A family of values, placed in the `y`-derivative rows of points of the plane, with zero value
-and `x`-derivative rows. -/
+/-- A family of values, placed in the $`y`-derivative rows of points of the plane, with zero value
+and $`x`-derivative rows. -/
 private noncomputable def transverseRows : (ι → k) →ₗ[k] ι → Option (Fin 2) → k :=
   (LinearMap.single k (fun _ : Option (Fin 2) ↦ k) (some 1)).compLeft ι
 
@@ -128,18 +136,18 @@ private theorem transverseRows_injective :
 
 variable (a : ι → k) (d : ℕ)
 
-/-- The jets at the points `(a i, 0)` of the polynomials `g(x)` of degree at most `d`. -/
+/-- The jets at the points $`(a(i), 0)` of the polynomials $`g(x)` of degree at most {lean}`d`. -/
 private noncomputable def axisJet : restrictTotalDegree Unit k d →ₗ[k] ι → Option (Fin 2) → k :=
   axisRows ∘ₗ firstJetMap (fun i _ ↦ a i) d
 
-/-- The jets at the points `(a i, 0)` of the polynomials `y h(x)` with `h` of degree less than
-`d`. -/
+/-- The jets at the points $`(a(i), 0)` of the polynomials $`y h(x)` with $`h` of degree less than
+{lean}`d`. -/
 private noncomputable def transverseJet :
     Polynomial.degreeLT k d →ₗ[k] ι → Option (Fin 2) → k :=
   transverseRows ∘ₗ (grsEval a 1).domRestrict (Polynomial.degreeLT k d)
 
-/-- The derivative `(∂f/∂y)(x, 0)` of a polynomial of degree at most `d` has degree less than
-`d`. -/
+/-- The derivative $`(\partial f/\partial y)(x, 0)` of a polynomial of degree at most {lean}`d` has
+degree less than {lean}`d`. -/
 private theorem uniqueAlgEquiv_axisRestrict_pderiv_one_mem_degreeLT {d : ℕ}
     {f : MvPolynomial (Fin 2) k} (hf : f ∈ restrictTotalDegree (Fin 2) k d) :
     uniqueAlgEquiv k Unit (axisRestrict (pderiv 1 f)) ∈ Polynomial.degreeLT k d := by
@@ -154,8 +162,8 @@ private theorem uniqueAlgEquiv_axisRestrict_pderiv_one_mem_degreeLT {d : ℕ}
       ((mem_restrictTotalDegree _ _ _).2 ((totalDegree_pderiv_le _ _).trans ?_)))
     omega
 
-/-- Every jet at the points `(a i, 0)` splits into the jet of `f(x, 0)` and the jet of
-`y (∂f/∂y)(x, 0)`. -/
+/-- Every jet at the points $`(a(i), 0)` splits into the jet of $`f(x, 0)` and the jet of
+$`y (\partial f/\partial y)(x, 0)`. -/
 private theorem range_firstJetMap_axis_le :
     LinearMap.range (firstJetMap (fun i ↦ ![a i, 0]) d) ≤
       LinearMap.range (axisJet a d) ⊔ LinearMap.range (transverseJet a d) := by
@@ -169,8 +177,8 @@ private theorem range_firstJetMap_axis_le :
       simp [axisJet, transverseJet, pderiv_axisRestrict, eval_axisRestrict,
         eval_uniqueAlgEquiv_axisRestrict, -uniqueAlgEquiv_apply]
 
-/-- The jets at the points `(a i, 0)` of the polynomials of degree at most `d` are the sums of
-a jet of some `g(x)` and a jet of some `y h(x)`. -/
+/-- The jets at the points $`(a(i), 0)` of the polynomials of degree at most {lean}`d` are the sums
+of a jet of some $`g(x)` and a jet of some $`y h(x)`. -/
 private theorem range_firstJetMap_axis :
     LinearMap.range (firstJetMap (fun i ↦ ![a i, 0]) d) =
       LinearMap.range (axisJet a d) ⊔ LinearMap.range (transverseJet a d) := by
@@ -196,8 +204,8 @@ private theorem range_firstJetMap_axis :
     · simp [transverseJet]
     · fin_cases j <;> simp [transverseJet, Derivation.leibniz]
 
-/-- A jet of `g(x)` and a jet of `y h(x)` at the points `(a i, 0)` agree only when both vanish:
-the first has zero `y`-derivative rows, the second zero value and `x`-derivative rows. -/
+/-- A jet of $`g(x)` and a jet of $`y h(x)` at the points $`(a(i), 0)` agree only when both vanish:
+the first has zero $`y`-derivative rows, the second zero value and $`x`-derivative rows. -/
 private theorem range_axisJet_inf_range_transverseJet :
     LinearMap.range (axisJet a d) ⊓ LinearMap.range (transverseJet a d) = ⊥ := by
   refine eq_bot_iff.2 fun v hv ↦ ?_
@@ -212,10 +220,11 @@ private theorem range_axisJet_inf_range_transverseJet :
 
 variable {a}
 
-/-- **Double points on a line in the plane.** For distinct `a i` in a field, the first-jet matrix
-of the points `(a i, 0)` in degree `d` has rank `min (d + 1) (2 n) + min d n`, where
-`n = card ι`: the univariate Hermite rank of the restrictions `f(x, 0)`, plus the interpolation
-rank of the restrictions `(∂f/∂y)(x, 0)`, of degree less than `d`. -/
+/-- *Double points on a line in the plane.* For distinct $`a(i)` in a field, the first-jet matrix of
+the points $`(a(i), 0)` in degree {lean}`d` has rank $`\min(d + 1, 2 n) + \min(d, n)`, where
+$`n = \operatorname{card} \iota`: the univariate Hermite rank of the restrictions $`f(x, 0)`, plus
+the interpolation rank of the restrictions $`(\partial f/\partial y)(x, 0)`, of degree less than
+{lean}`d`. -/
 theorem rank_firstJetMatrix_axis [Fintype ι] (ha : Function.Injective a) (d : ℕ) :
     (firstJetMatrix (fun i ↦ ![a i, 0]) d).rank =
       min (d + 1) (2 * Fintype.card ι) + min d (Fintype.card ι) := by
@@ -239,9 +248,9 @@ theorem rank_firstJetMatrix_axis [Fintype ι] (ha : Function.Injective a) (d : �
   rw [range_axisJet_inf_range_transverseJet, finrank_bot, add_zero, hA, hB] at hsum
   rw [rank_firstJetMatrix_eq_finrank_range, range_firstJetMap_axis, hsum]
 
-/-- Distinct points `(a i, 0)` on a line in the plane are well poised in degree `d` exactly when
-`2 * card ι ≤ d + 1`, the condition for univariate Hermite interpolation of their first
-coordinates. -/
+/-- Distinct points $`(a(i), 0)` on a line in the plane are well poised in degree {lean}`d` exactly
+when $`2 \cdot \operatorname{card} \iota \le d + 1`, the condition for univariate Hermite
+interpolation of their first coordinates. -/
 theorem wellPoised_axis_iff [Fintype ι] (ha : Function.Injective a) (d : ℕ) :
     WellPoised (fun i ↦ ![a i, 0]) d ↔ 2 * Fintype.card ι ≤ d + 1 := by
   rw [wellPoised_iff_rank, rank_firstJetMatrix_axis ha, Fintype.card_fin]
@@ -256,17 +265,18 @@ variable (k : Type*) [Field k] [CharZero k]
 private theorem injective_natCast_fin_seven : Function.Injective fun i : Fin 7 ↦ ((i : ℕ) : k) :=
   Nat.cast_injective.comp Fin.val_injective
 
-/-- **Special collinear configurations are not well poised.** The seven points `(i, 0)`,
-`0 ≤ i ≤ 6`, of the plane impose `7 * 3 = 21` value and first-derivative conditions on the
-`(5 + 2).choose 2 = 21` coefficients of a polynomial of degree at most five, but their first-jet
-matrix only has rank `6 + 5 = 11`. -/
+/-- *Special collinear configurations are not well poised.* The seven points $`(i, 0)`,
+$`0 \le i \le 6`, of the plane impose $`7 \cdot 3 = 21` value and first-derivative conditions on the
+{lean}`(5 + 2).choose 2 = 21` coefficients of a polynomial of degree at most five, but their
+first-jet matrix only has rank $`6 + 5 = 11`. -/
 theorem rank_firstJetMatrix_fin_seven_axis :
     (firstJetMatrix (fun i : Fin 7 ↦ ![((i : ℕ) : k), 0]) 5).rank = 11 := by
   rw [rank_firstJetMatrix_axis (injective_natCast_fin_seven k), Fintype.card_fin]
   rfl
 
-/-- The seven points `(i, 0)`, `0 ≤ i ≤ 6`, of the plane are not well poised in degree five,
-although their number of conditions `7 * 3` does not exceed the dimension `(5 + 2).choose 2`. -/
+/-- The seven points $`(i, 0)`, $`0 \le i \le 6`, of the plane are not well poised in degree five,
+although their number of conditions $`7 \cdot 3` does not exceed the dimension
+{lean}`(5 + 2).choose 2`. -/
 theorem not_wellPoised_fin_seven_axis :
     ¬WellPoised (fun i : Fin 7 ↦ ![((i : ℕ) : k), 0]) 5 := by
   rw [wellPoised_axis_iff (injective_natCast_fin_seven k), Fintype.card_fin]

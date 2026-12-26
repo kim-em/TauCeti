@@ -10,58 +10,67 @@ public import Mathlib.Algebra.Polynomial.Reverse
 public import TauCeti.Algebra.MvPolynomial.Equiv
 public import TauCeti.Algebra.Polynomial.Taylor
 public import TauCeti.RingTheory.MvPolynomial.Lazard.Valuation
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Lazard evaluation
 
-Let `p` be a polynomial in variables `X₀, …, Xₙ₋₁` over a commutative ring `S`, and let
-`a : Fin n → S`. *Lazard evaluation* of `p` at `a` eliminates the variables one at a time, in
-the order `X₀, X₁, …`: it divides `p` by the largest power of `X₀ - a₀` dividing it, sets
-`X₀ = a₀`, and continues with the result at the remaining coordinates. The outcome
-`p.lazardEval a : S` is nonzero whenever `p` is, unlike the ordinary value `eval a p`, and the
-exponents of the removed powers form the vector `p.lazardExponent a : Fin n →₀ ℕ`.
+Let $`p` be a polynomial in variables $`X_0, \ldots, X_{n-1}` over a commutative ring $`S`, and let
+{forward_lean (ns := MvPolynomial)}`(a : Fin n → S)`. _Lazard evaluation_ of $`p` at $`a` eliminates
+the variables one at a time, in the order $`X_0, X_1, \ldots`: it divides $`p` by the largest power
+of $`X_0 - a_0` dividing it, sets $`X_0 = a_0`, and continues with the result at the remaining
+coordinates. The outcome $`\operatorname{lazardEval}(p, a) \in S` is nonzero whenever $`p` is,
+unlike the ordinary value $`\operatorname{eval}(a, p)`, and the exponents of the removed powers form
+the vector $`\operatorname{lazardExponent}(p, a)`, a finitely supported function from
+$`\operatorname{Fin}(n)` to $`\mathbb{N}`.
 
-The intended use is `S = R[X]`, with `a` the constant polynomials `C αᵢ` at a point `α ∈ Rⁿ`:
-then `p` is a polynomial in the base coordinates `x` and one further variable `z`, and its Lazard
-evaluation is a nonzero polynomial in `z` even where the ordinary specialization `p(α, z)`
-vanishes identically. This replaces ordinary specialization in Lazard's projection for
-cylindrical algebraic decomposition, which needs no well-orientedness hypothesis.
+The intended use is $`S = R[X]`, with $`a` the constant polynomials $`C \alpha_i` at a point
+$`\alpha \in R^n`: then $`p` is a polynomial in the base coordinates $`x` and one further variable
+$`z`, and its Lazard evaluation is a nonzero polynomial in $`z` even where the ordinary
+specialization $`p(\alpha, z)` vanishes identically. This replaces ordinary specialization in
+Lazard's projection for cylindrical algebraic decomposition, which needs no well-orientedness
+hypothesis.
 
 Each step of the elimination is described by the univariate identity
-`Polynomial.trailingCoeff_taylor`: dividing `q` by the largest power of `X - r` and evaluating
-at `r` gives the trailing coefficient of the Taylor expansion `q(X + r)`, which is its lowest
-nonzero coefficient when `q ≠ 0`. Iterating it, the
-removed exponents are the lexicographically least exponent `u` of a nonzero Taylor coefficient
-of `p` at `a`, and the Lazard evaluation is that coefficient (`lazardExponent_eq_iff`,
-`coeff_taylor_lazardExponent`). Here the lexicographic order on `Fin n →₀ ℕ` makes coordinate
-`0` the most significant, matching the order of elimination.
+{name}`Polynomial.trailingCoeff_taylor`: dividing $`q` by the largest power of $`X - r` and
+evaluating at $`r` gives the trailing coefficient of the Taylor expansion $`q(X + r)`, which is its
+lowest nonzero coefficient when $`q \ne 0`. Iterating it, the removed exponents are the
+lexicographically least exponent $`u` of a nonzero Taylor coefficient of $`p` at $`a`, and the
+Lazard evaluation is that coefficient
+({forward (full := MvPolynomial.lazardExponent_eq_iff)}`lazardExponent_eq_iff`,
+{forward (full := MvPolynomial.coeff_taylor_lazardExponent)}`coeff_taylor_lazardExponent`). Here the
+lexicographic order on {forward_lean}`Fin n →₀ ℕ` makes coordinate $`0` the most significant,
+matching the order of elimination.
 
 ## Main definitions
 
-* `MvPolynomial.lazardEval`: the Lazard evaluation of `p` at `a`.
-* `MvPolynomial.lazardExponent`: the exponents of the powers of `Xᵢ - aᵢ` it removes.
+* {forward}`MvPolynomial.lazardEval`: the Lazard evaluation of $`p` at $`a`.
+* {forward}`MvPolynomial.lazardExponent`: the exponents of the powers of $`X_i - a_i` it removes.
 
 ## Main results
 
-* `MvPolynomial.lazardEval_ne_zero`, `MvPolynomial.lazardEval_eq_zero_iff`: the Lazard evaluation
-  of a nonzero polynomial is nonzero.
-* `MvPolynomial.lazardEval_eq_eval`, `MvPolynomial.lazardExponent_eq_zero_iff`: where `p` does
-  not vanish, Lazard evaluation is ordinary evaluation, and these are exactly the points where
-  no power is removed.
-* `MvPolynomial.coeff_taylor_lazardExponent`,
-  `MvPolynomial.coeff_taylor_eq_zero_of_lt_lazardExponent`, `MvPolynomial.lazardExponent_eq_iff`:
-  the removed exponents are the lexicographically least exponent of a nonzero Taylor coefficient
-  of `p` at `a`, and the Lazard evaluation is that Taylor coefficient.
-* `MvPolynomial.lazardEval_mul`, `MvPolynomial.lazardExponent_mul`: without zero divisors, Lazard
-  evaluation is multiplicative and the removed exponents add.
-* `MvPolynomial.lazardEval_add_of_lazardValuation_lt`,
-  `MvPolynomial.lazardExponent_add_of_lazardValuation_lt`: a summand of strictly smaller Lazard
-  valuation determines the Lazard evaluation and the removed exponents of a sum.
+* {forward}`MvPolynomial.lazardEval_ne_zero`, {forward}`MvPolynomial.lazardEval_eq_zero_iff`: the
+  Lazard evaluation of a nonzero polynomial is nonzero.
+* {forward}`MvPolynomial.lazardEval_eq_eval`, {forward}`MvPolynomial.lazardExponent_eq_zero_iff`:
+  where $`p` does not vanish, Lazard evaluation is ordinary evaluation, and these are exactly the
+  points where no power is removed.
+* {forward}`MvPolynomial.coeff_taylor_lazardExponent`,
+  {forward}`MvPolynomial.coeff_taylor_eq_zero_of_lt_lazardExponent`,
+  {forward}`MvPolynomial.lazardExponent_eq_iff`: the removed exponents are the lexicographically
+  least exponent of a nonzero Taylor coefficient of $`p` at $`a`, and the Lazard evaluation is that
+  Taylor coefficient.
+* {forward}`MvPolynomial.lazardEval_mul`, {forward}`MvPolynomial.lazardExponent_mul`: without zero
+  divisors, Lazard evaluation is multiplicative and the removed exponents add.
+* {forward}`MvPolynomial.lazardEval_add_of_lazardValuation_lt`,
+  {forward}`MvPolynomial.lazardExponent_add_of_lazardValuation_lt`: a summand of strictly smaller
+  Lazard valuation determines the Lazard evaluation and the removed exponents of a sum.
 
 ## References
 
-* D. Lazard, *An improved projection for cylindrical algebraic decomposition*, in
-  *Algebraic Geometry and its Applications*, Springer (1994), 467–476.
+* D. Lazard, _An improved projection for cylindrical algebraic decomposition_, in
+  _Algebraic Geometry and its Applications_, Springer (1994), 467–476.
 * S. McCallum, A. Parusiński, L. Paunescu, *Validity proof of Lazard's method for CAD
   construction*, Journal of Symbolic Computation 92 (2019), 52–69, Section 2.
 -/
@@ -72,22 +81,22 @@ namespace MvPolynomial
 
 variable {S : Type*} [CommRing S] {n : ℕ}
 
-/-- The **Lazard evaluation** of `p` at `a`. Divide `p` by the largest power of `X₀ - a₀`
-dividing it and set `X₀ = a₀`; then continue with the result, a polynomial in the remaining
-variables, at the remaining coordinates `Fin.tail a`. With no variables left it is the constant
-value of `p`.
+/-- The *Lazard evaluation* of $`p` at $`a`. Divide $`p` by the largest power of $`X_0 - a_0`
+dividing it and set $`X_0 = a_0`; then continue with the result, a polynomial in the remaining
+variables, at the remaining coordinates {forward_lean}`Fin.tail a`. With no variables left it is the
+constant value of $`p`.
 
-It is nonzero whenever `p` is (`MvPolynomial.lazardEval_ne_zero`), and it agrees with `eval a p`
-when that is nonzero (`MvPolynomial.lazardEval_eq_eval`). -/
+It is nonzero whenever $`p` is ({forward}`MvPolynomial.lazardEval_ne_zero`), and it agrees with
+$`\operatorname{eval}(a, p)` when that is nonzero ({forward}`MvPolynomial.lazardEval_eq_eval`). -/
 noncomputable def lazardEval : {n : ℕ} → MvPolynomial (Fin n) S → (Fin n → S) → S
   | 0, p, a => eval a p
   | n + 1, p, a =>
     lazardEval ((finSuccEquiv S n p /ₘ (Polynomial.X - Polynomial.C (C (a 0))) ^
       (finSuccEquiv S n p).rootMultiplicity (C (a 0))).eval (C (a 0))) (Fin.tail a)
 
-/-- The exponents of the powers of `Xᵢ - aᵢ` removed by the Lazard evaluation of `p` at `a`
-(`MvPolynomial.lazardEval`). Its value at `i` is the exponent of the largest power of `Xᵢ - aᵢ`
-dividing the polynomial left after eliminating `X₀, …, Xᵢ₋₁`. -/
+/-- The exponents of the powers of $`X_i - a_i` removed by the Lazard evaluation of $`p` at $`a`
+({name}`MvPolynomial.lazardEval`). Its value at $`i` is the exponent of the largest power of
+$`X_i - a_i` dividing the polynomial left after eliminating $`X_0, \ldots, X_{i-1}`. -/
 noncomputable def lazardExponent : {n : ℕ} → MvPolynomial (Fin n) S → (Fin n → S) → Fin n →₀ ℕ
   | 0, _, _ => 0
   | n + 1, p, a =>
@@ -155,14 +164,14 @@ theorem lazardEval_ne_zero {p : MvPolynomial (Fin n) S} (hp : p ≠ 0) (a : Fin 
     rw [lazardEval_fin_succ]
     exact ih (Polynomial.eval_divByMonic_pow_rootMultiplicity_ne_zero _ (by simpa using hp)) _
 
-/-- The Lazard evaluation of `p` vanishes exactly when `p` does. -/
+/-- The Lazard evaluation of {lean}`p` vanishes exactly when {lean}`p` does. -/
 @[simp]
 theorem lazardEval_eq_zero_iff {p : MvPolynomial (Fin n) S} (a : Fin n → S) :
     p.lazardEval a = 0 ↔ p = 0 :=
   ⟨not_imp_not.1 fun hp ↦ lazardEval_ne_zero hp a, fun hp ↦ hp ▸ lazardEval_zero a⟩
 
-/-- The Lazard evaluation of `p` at `a` is the Taylor coefficient of `p` at `a` whose exponent is
-the vector of removed exponents. -/
+/-- The Lazard evaluation of {lean}`p` at {lean}`a` is the Taylor coefficient of {lean}`p` at
+{lean}`a` whose exponent is the vector of removed exponents. -/
 theorem coeff_taylor_lazardExponent (p : MvPolynomial (Fin n) S) (a : Fin n → S) :
     (taylor a p).coeff (p.lazardExponent a) = p.lazardEval a := by
   induction n with
@@ -172,8 +181,8 @@ theorem coeff_taylor_lazardExponent (p : MvPolynomial (Fin n) S) (a : Fin n → 
     rw [lazardExponent_fin_succ, lazardEval_fin_succ, coeff_taylor_cons,
       ← Polynomial.coeff_taylor_rootMultiplicity, ih]
 
-/-- Every Taylor coefficient of `p` at `a` whose exponent is lexicographically less than the
-vector of removed exponents vanishes. -/
+/-- Every Taylor coefficient of {lean}`p` at {lean}`a` whose exponent is lexicographically less than
+the vector of removed exponents vanishes. -/
 theorem coeff_taylor_eq_zero_of_lt_lazardExponent {p : MvPolynomial (Fin n) S} {a : Fin n → S}
     {w : Fin n →₀ ℕ} (hw : toLex w < toLex (p.lazardExponent a)) : (taylor a p).coeff w = 0 := by
   induction n with
@@ -189,9 +198,9 @@ theorem coeff_taylor_eq_zero_of_lt_lazardExponent {p : MvPolynomial (Fin n) S} {
     · rw [hw, Polynomial.coeff_taylor_rootMultiplicity]
       exact ih hw'
 
-/-- **Lazard exponents as a lexicographic minimum.** For `p ≠ 0`, the vector of exponents
-removed by Lazard evaluation at `a` is the lexicographically least exponent of a nonzero Taylor
-coefficient of `p` at `a`. -/
+/-- *Lazard exponents as a lexicographic minimum.* For $`p \ne 0`, the vector of exponents removed
+by Lazard evaluation at {lean}`a` is the lexicographically least exponent of a nonzero Taylor
+coefficient of {lean}`p` at {lean}`a`. -/
 theorem lazardExponent_eq_iff {p : MvPolynomial (Fin n) S} (hp : p ≠ 0) {a : Fin n → S}
     {u : Fin n →₀ ℕ} :
     p.lazardExponent a = u ↔
@@ -214,9 +223,9 @@ theorem lazardValuation_eq_lazardExponent {p : MvPolynomial (Fin n) S} (hp : p �
   apply lazardValuation_eq_coe_iff.2
   simpa only [coeff_taylor_lazardExponent] using (lazardExponent_eq_iff hp).1 rfl
 
-/-- A nonzero polynomial whose Lazard valuation is constant on a set `A` has eventually constant
-Lazard valuation, equal to that of the exponent at `x ∈ A`, along any map `φ` that is eventually in
-`A`. -/
+/-- A nonzero polynomial whose Lazard valuation is constant on a set {lean}`A` has eventually
+constant Lazard valuation, equal to that of the exponent at $`x \in A`, along any map {lean}`φ` that
+is eventually in {lean}`A`. -/
 theorem eventually_lazardValuation_eq {α : Type*} {l : Filter α} {A : Set (Fin n → S)}
     {p : MvPolynomial (Fin n) S} (hp : p ≠ 0) {φ : α → Fin n → S} (hφA : ∀ᶠ u in l, φ u ∈ A)
     (heq : ∀ x ∈ A, ∀ y ∈ A, p.lazardValuation x = p.lazardValuation y) (x : A) :
@@ -235,7 +244,7 @@ theorem finite_range_lazardExponent (p : MvPolynomial (Fin n) S) :
   · exact (finite_setOf_lazardValuation_eq p).subset fun _ ⟨a, ha⟩ ↦
       ⟨a, ha ▸ lazardValuation_eq_lazardExponent hp a⟩
 
-/-- No power is removed by Lazard evaluation at a point where `p` does not vanish. -/
+/-- No power is removed by Lazard evaluation at a point where {lean}`p` does not vanish. -/
 theorem lazardExponent_eq_zero_of_eval_ne_zero {p : MvPolynomial (Fin n) S} {a : Fin n → S}
     (h : eval a p ≠ 0) : p.lazardExponent a = 0 := by
   induction n with
@@ -249,23 +258,23 @@ theorem lazardExponent_eq_zero_of_eval_ne_zero {p : MvPolynomial (Fin n) S} {a :
     rw [lazardExponent_fin_succ, h0, pow_zero, Polynomial.divByMonic_one, ih h,
       Finsupp.cons_zero_zero]
 
-/-- **Agreement with ordinary specialization.** Where `p` does not vanish, its Lazard evaluation
+/-- *Agreement with ordinary specialization.* Where {lean}`p` does not vanish, its Lazard evaluation
 is its value. -/
 theorem lazardEval_eq_eval {p : MvPolynomial (Fin n) S} {a : Fin n → S} (h : eval a p ≠ 0) :
     p.lazardEval a = eval a p := by
   rw [← coeff_taylor_lazardExponent, lazardExponent_eq_zero_of_eval_ne_zero h,
     ← constantCoeff_eq, constantCoeff_taylor]
 
-/-- A nonzero polynomial loses no power under Lazard evaluation at `a` exactly when it does not
-vanish at `a`. -/
+/-- A nonzero polynomial loses no power under Lazard evaluation at {lean}`a` exactly when it does
+not vanish at {lean}`a`. -/
 theorem lazardExponent_eq_zero_iff {p : MvPolynomial (Fin n) S} (hp : p ≠ 0) {a : Fin n → S} :
     p.lazardExponent a = 0 ↔ eval a p ≠ 0 := by
   refine ⟨fun h ↦ ?_, lazardExponent_eq_zero_of_eval_ne_zero⟩
   rw [← constantCoeff_taylor, constantCoeff_eq, ← h, coeff_taylor_lazardExponent]
   exact lazardEval_ne_zero hp a
 
-/-- If `p` has strictly smaller Lazard valuation at `a` than `q`, then Lazard evaluation removes
-the same powers from `p + q` as from `p`. -/
+/-- If {lean}`p` has strictly smaller Lazard valuation at {lean}`a` than {lean}`q`, then Lazard
+evaluation removes the same powers from $`p + q` as from {lean}`p`. -/
 theorem lazardExponent_add_of_lazardValuation_lt {p q : MvPolynomial (Fin n) S} {a : Fin n → S}
     (h : p.lazardValuation a < q.lazardValuation a) :
     (p + q).lazardExponent a = p.lazardExponent a := by
@@ -277,8 +286,8 @@ theorem lazardExponent_add_of_lazardValuation_lt {p q : MvPolynomial (Fin n) S} 
   rw [lazardValuation_eq_lazardExponent hpq, lazardValuation_eq_lazardExponent hp] at hv
   exact toLex.injective (WithTop.coe_injective hv)
 
-/-- If `p` has strictly smaller Lazard valuation at `a` than `q`, then `p + q` has the Lazard
-evaluation of `p` at `a`. -/
+/-- If {lean}`p` has strictly smaller Lazard valuation at {lean}`a` than {lean}`q`, then $`p + q`
+has the Lazard evaluation of {lean}`p` at {lean}`a`. -/
 theorem lazardEval_add_of_lazardValuation_lt {p q : MvPolynomial (Fin n) S} {a : Fin n → S}
     (h : p.lazardValuation a < q.lazardValuation a) :
     (p + q).lazardEval a = p.lazardEval a := by
@@ -288,7 +297,7 @@ theorem lazardEval_add_of_lazardValuation_lt {p q : MvPolynomial (Fin n) S} {a :
   rw [← coeff_taylor_lazardExponent, lazardExponent_add_of_lazardValuation_lt h]
   simp [hq, coeff_taylor_lazardExponent]
 
-/-- Lazard evaluation removes exactly one power of `Xᵢ - aᵢ` from `Xᵢ - aᵢ`. -/
+/-- Lazard evaluation removes exactly one power of $`X_i - a_i` from $`X_i - a_i`. -/
 @[simp]
 theorem lazardExponent_X_sub_C [Nontrivial S] (a : Fin n → S) (i : Fin n) :
     (X i - C (a i)).lazardExponent a = Finsupp.single i 1 := by

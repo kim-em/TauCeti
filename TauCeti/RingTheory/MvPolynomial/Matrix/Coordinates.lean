@@ -8,11 +8,13 @@ module
 public import TauCeti.RingTheory.MvPolynomial.AlgebraicSet
 public import Mathlib.LinearAlgebra.Matrix.GeneralLinearGroup.Defs
 
+set_option doc.verso true
+
 /-!
 # Translations of algebraic sets in matrix coordinates
 
-For a representation `ρ`, each entry of `ρ (a * x * b)` is a linear combination of
-entries of `ρ x`. Thus the preimage of an algebraic set under a two-sided translation
+For a representation $`\rho`, each entry of $`\rho(a \cdot x \cdot b)` is a linear combination of
+entries of $`\rho x`. Thus the preimage of an algebraic set under a two-sided translation
 is algebraic in the same coordinates. The representation need not be faithful.
 -/
 
@@ -31,7 +33,7 @@ def matrixCoordinates [Semiring R] (ρ : G →* Matrix.GeneralLinearGroup ι R)
     (g : G) : ι × ι → R :=
   Function.uncurry (ρ g : Matrix ι ι R)
 
-/-- The coordinate map lists all entries of the matrix of `g`. -/
+/-- The coordinate map lists all entries of the matrix of {lean}`g`. -/
 theorem matrixCoordinates_def [Semiring R] (ρ : G →* Matrix.GeneralLinearGroup ι R)
     (g : G) : matrixCoordinates ρ g = Function.uncurry (ρ g).val := (rfl)
 

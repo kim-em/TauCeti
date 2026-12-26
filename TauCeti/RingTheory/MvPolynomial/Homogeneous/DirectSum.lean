@@ -7,15 +7,19 @@ module
 
 public import Mathlib.Algebra.DirectSum.Basic
 public import Mathlib.RingTheory.MvPolynomial.Homogeneous
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Homogeneous components of graded maps into polynomials
 
-An additive map `F` from a direct sum `⨁ n, A n` over `ℕ` into a polynomial ring that sends the
-summand of degree `n` into the polynomials homogeneous of degree `n` commutes with taking
-homogeneous components: the component of degree `n` of `F x` is the image of the summand of `x` of
-degree `n` (`MvPolynomial.homogeneousComponent_addMonoidHom_directSum`). The specializations of
-the rings of symmetric and of quasisymmetric functions to finite alphabets are such maps.
+An additive map $`F` from a direct sum $`\bigoplus n, A n` over $`\mathbb{N}` into a polynomial ring
+that sends the summand of degree $`n` into the polynomials homogeneous of degree $`n` commutes with
+taking homogeneous components: the component of degree $`n` of $`F(x)` is the image of the summand
+of $`x` of degree $`n` ({forward}`MvPolynomial.homogeneousComponent_addMonoidHom_directSum`). The
+specializations of the rings of symmetric and of quasisymmetric functions to finite alphabets are
+such maps.
 -/
 
 public section
@@ -24,9 +28,10 @@ namespace MvPolynomial
 
 variable {σ R : Type*} [CommSemiring R] {A : ℕ → Type*} [∀ n, AddCommMonoid (A n)]
 
-/-- **The homogeneous component of degree `n` of a graded map into polynomials**: if `F` sends the
-summand of degree `m` of `⨁ m, A m` into the polynomials homogeneous of degree `m`, then the
-component of degree `n` of `F x` is the image of the summand of `x` of degree `n`. -/
+/-- *The homogeneous component of degree {lean}`n` of a graded map into polynomials*: if {lean}`F`
+sends the summand of degree $`m` of $`\bigoplus m, A m` into the polynomials homogeneous of degree
+$`m`, then the component of degree {lean}`n` of {lean}`F x` is the image of the summand of {lean}`x`
+of degree {lean}`n`. -/
 theorem homogeneousComponent_addMonoidHom_directSum (F : (DirectSum ℕ A) →+ MvPolynomial σ R)
     (hF : ∀ m a, (F (DirectSum.of A m a)).IsHomogeneous m) (n : ℕ) (x : DirectSum ℕ A) :
     homogeneousComponent n (F x) = F (DirectSum.of A n (x n)) := by

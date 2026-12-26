@@ -9,19 +9,23 @@ public import Mathlib.LinearAlgebra.Dimension.StrongRankCondition
 public import Mathlib.LinearAlgebra.Dimension.Constructions
 public import TauCeti.RingTheory.MvPolynomial.Quotient.Basic
 import TauCeti.RingTheory.MvPolynomial.Ideal
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # The monomial basis of a truncated polynomial algebra
 
-For a finite set of variables `σ`, a commutative ring `R` and `q : ℕ`, the *truncated polynomial
-algebra* `R[X_i : i ∈ σ] ⧸ (X_i ^ q : i ∈ σ)` is a free `R`-module: the classes of the monomials
-`∏ i, X i ^ e i` with every exponent `e i < q` form a basis
-(`TauCeti.MvPolynomial.truncatedBasis`). Indexing the exponents by `σ → Fin q` makes the rank
-`q ^ card σ` (`TauCeti.MvPolynomial.finrank_truncated`).
+For a finite set of variables $`\sigma`, a commutative ring $`R` and $`q : \mathbb{N}`, the
+*truncated polynomial algebra* $`R[X_i : i \in \sigma] / (X_i^q : i \in \sigma)` is a free
+$`R`-module: the classes of the monomials $`\prod_i X_i^{e(i)}` with every exponent $`e(i) < q` form
+a basis ({forward}`TauCeti.MvPolynomial.truncatedBasis`). Indexing the exponents by
+{forward_lean}`σ → Fin q` makes the rank $`q^{\operatorname{card}(\sigma)}`
+({forward}`TauCeti.MvPolynomial.finrank_truncated`).
 
-The ideal `(X_i ^ q)` is spanned by monomials, so a polynomial lies in it exactly when each
-monomial of its support is divisible by some `X_i ^ q`. Hence the monomials with all exponents
-below `q` stay independent in the quotient, and every other monomial vanishes there.
+The ideal $`(X_i^q)` is spanned by monomials, so a polynomial lies in it exactly when each
+monomial of its support is divisible by some $`X_i^q`. Hence the monomials with all exponents
+below $`q` stay independent in the quotient, and every other monomial vanishes there.
 
 Truncated polynomial algebras are the coordinate rings of the Frobenius kernels of the additive
 group and of the Witt vector groups, so this basis computes the orders of those finite group
@@ -29,11 +33,11 @@ schemes and shows that the maps between them are faithfully flat.
 
 ## Main declarations
 
-* `TauCeti.MvPolynomial.truncatedBasis`: the monomial basis of `R[X_i : i ∈ σ] ⧸ (X_i ^ q)`,
-  indexed by the exponent functions `σ → Fin q`, with
-  `TauCeti.MvPolynomial.truncatedBasis_apply`.
-* `TauCeti.MvPolynomial.finrank_truncated`: the truncated polynomial algebra has rank
-  `q ^ card σ`.
+* {forward}`TauCeti.MvPolynomial.truncatedBasis`: the monomial basis of
+  $`R[X_i : i \in \sigma] / (X_i^q)`, indexed by the exponent functions {forward_lean}`σ → Fin q`,
+  with {forward}`TauCeti.MvPolynomial.truncatedBasis_apply`.
+* {forward}`TauCeti.MvPolynomial.finrank_truncated`: the truncated polynomial algebra has rank
+  $`q^{\operatorname{card}(\sigma)}`.
 -/
 
 public section
@@ -46,7 +50,7 @@ open _root_.MvPolynomial
 
 variable (σ R : Type*) [CommRing R] [Fintype σ] (q : ℕ)
 
-/-- The exponent vector of the monomial `∏ i, X i ^ e i`. -/
+/-- The exponent vector of the monomial $`\prod_i X_i^{e(i)}`. -/
 private noncomputable def truncatedExponent (e : σ → Fin q) : σ →₀ ℕ :=
   Finsupp.equivFunOnFinite.symm fun i ↦ e i
 
@@ -66,8 +70,8 @@ private theorem prod_X_pow_eq_monomial_truncatedExponent (e : σ → Fin q) :
   rw [monomial_eq, C_1, one_mul, Finsupp.prod_fintype _ _ fun _ ↦ pow_zero _]
   rfl
 
-/-- The classes of the monomials whose exponents are all below `q` are linearly independent
-modulo `(X_i ^ q)`. -/
+/-- The classes of the monomials whose exponents are all below {lean}`q` are linearly independent
+modulo $`(X_i^q)`. -/
 private theorem linearIndependent_mk_prod_X_pow :
     LinearIndependent R fun e : σ → Fin q ↦
       Ideal.Quotient.mk (Ideal.span (Set.range fun i : σ ↦ (X i ^ q : MvPolynomial σ R)))
@@ -90,7 +94,7 @@ private theorem linearIndependent_mk_prod_X_pow :
   exact hcoeff.symm.trans (mem_ideal_span_range_X_pow_iff_coeff_eq_zero.mp hf _ fun i ↦
     (truncatedExponent_apply q e i).trans_lt (e i).isLt)
 
-/-- The classes of the monomials whose exponents are all below `q` span the truncated
+/-- The classes of the monomials whose exponents are all below {lean}`q` span the truncated
 polynomial algebra. -/
 private theorem top_le_span_mk_prod_X_pow :
     ⊤ ≤ Submodule.span R (Set.range fun e : σ → Fin q ↦
@@ -112,16 +116,16 @@ private theorem top_le_span_mk_prod_X_pow :
 
 variable (σ R)
 
-/-- **The monomial basis of a truncated polynomial algebra.** The classes of the monomials
-`∏ i, X i ^ e i` with exponents `e : σ → Fin q` form a basis of `R[X_i : i ∈ σ] ⧸ (X_i ^ q)` over
-`R`. -/
+/-- *The monomial basis of a truncated polynomial algebra.* The classes of the monomials
+$`\prod_i X_i^{e(i)}` with exponents $`e` in {lean}`σ → Fin q` form a basis of
+$`R[X_i : i \in \sigma] / (X_i^q)` over {lean}`R`. -/
 noncomputable def truncatedBasis :
     Module.Basis (σ → Fin q) R
       (MvPolynomial σ R ⧸ Ideal.span (Set.range fun i : σ ↦ (X i ^ q : MvPolynomial σ R))) :=
   .mk (linearIndependent_mk_prod_X_pow q) (top_le_span_mk_prod_X_pow q)
 
-/-- The basis vector of `TauCeti.MvPolynomial.truncatedBasis` at the exponent `e` is the class of
-the monomial `∏ i, X i ^ e i`. -/
+/-- The basis vector of {name}`TauCeti.MvPolynomial.truncatedBasis` at the exponent {lean}`e` is the
+class of the monomial $`\prod_i X_i^{e(i)}`. -/
 @[simp]
 theorem truncatedBasis_apply (e : σ → Fin q) :
     truncatedBasis σ R q e =
@@ -130,7 +134,8 @@ theorem truncatedBasis_apply (e : σ → Fin q) :
   Module.Basis.mk_apply _ _ _
 
 omit [Fintype σ] in
-/-- The truncated polynomial algebra `R[X_i : i ∈ σ] ⧸ (X_i ^ q)` is a free `R`-module. -/
+/-- The truncated polynomial algebra $`R[X_i : i \in \sigma] / (X_i^q)` is a free {lean}`R`-module.
+-/
 instance free_truncated [Finite σ] :
     Module.Free R
       (MvPolynomial σ R ⧸ Ideal.span (Set.range fun i : σ ↦ (X i ^ q : MvPolynomial σ R))) :=
@@ -138,15 +143,16 @@ instance free_truncated [Finite σ] :
   .of_basis (truncatedBasis σ R q)
 
 omit [Fintype σ] in
-/-- The truncated polynomial algebra `R[X_i : i ∈ σ] ⧸ (X_i ^ q)` is a finite `R`-module. -/
+/-- The truncated polynomial algebra $`R[X_i : i \in \sigma] / (X_i^q)` is a finite
+{lean}`R`-module. -/
 instance finite_truncated [Finite σ] :
     Module.Finite R
       (MvPolynomial σ R ⧸ Ideal.span (Set.range fun i : σ ↦ (X i ^ q : MvPolynomial σ R))) :=
   have := Fintype.ofFinite σ
   .of_basis (truncatedBasis σ R q)
 
-/-- **The rank of a truncated polynomial algebra.** `R[X_i : i ∈ σ] ⧸ (X_i ^ q)` has rank
-`q ^ card σ` over `R`. -/
+/-- *The rank of a truncated polynomial algebra.* $`R[X_i : i \in \sigma] / (X_i^q)` has rank
+$`q^{\operatorname{card}(\sigma)}` over {lean}`R`. -/
 theorem finrank_truncated [StrongRankCondition R] :
     Module.finrank R
         (MvPolynomial σ R ⧸ Ideal.span (Set.range fun i : σ ↦ (X i ^ q : MvPolynomial σ R))) =

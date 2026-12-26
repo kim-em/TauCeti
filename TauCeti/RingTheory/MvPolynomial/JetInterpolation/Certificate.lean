@@ -10,33 +10,39 @@ public import TauCeti.LinearAlgebra.Matrix.InverseCertificate
 public import TauCeti.LinearAlgebra.Matrix.PackedMatrix
 public import TauCeti.RingTheory.MvPolynomial.JetInterpolation
 import Mathlib.Data.Finsupp.Weight
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Kernel-checked rank certificates for first-jet matrices
 
-A configuration of `q` points of `ℕʳ` is given by a list of lists of coordinates
-(`TauCeti.JetCertificate.points`). Its first-jet matrix in degree `d` has natural entries, and this
-file lays it out as a function of two natural indices (`TauCeti.JetCertificate.table`): the row
-`ρ` is the value row (`ρ % (r + 1) = 0`) or a derivative row at the point `ρ / (r + 1)`
-(`TauCeti.JetCertificate.rowOf`), and the column `c` is the `c`-th exponent function of total
-degree at most `d` (`TauCeti.JetCertificate.expOf`). The kernel evaluates these tables, so a
-certificate computed by `TauCeti.InverseCertificate.compute` can be checked by `decide +kernel` as
-an identity between packed matrices modulo a prime `p`.
+A configuration of $`q` points of $`\mathbb{N}^r` is given by a list of lists of coordinates
+({forward}`TauCeti.JetCertificate.points`). Its first-jet matrix in degree $`d` has natural entries,
+and this file lays it out as a function of two natural indices
+({forward}`TauCeti.JetCertificate.table`): the row $`\rho` is the value row
+({forward_lean}`ρ % (r + 1) = 0`) or a derivative row at the point $`\rho / (r + 1)`
+({forward}`TauCeti.JetCertificate.rowOf`), and the column $`c` is the $`c`-th exponent function of
+total degree at most $`d` ({forward}`TauCeti.JetCertificate.expOf`). The kernel evaluates these
+tables, so a certificate computed by {name}`TauCeti.InverseCertificate.compute` can be checked by
+{tactic}`decide +kernel` as an identity between packed matrices modulo a prime $`p`.
 
-Such an identity makes a square submatrix of the first-jet matrix invertible over `ZMod p`
-(`TauCeti.JetCertificate.toMatrix_ofFn_table`), and then the configuration attains that rank over
-every field of characteristic zero (`TauCeti.rank_firstJetMatrix_eq_of_isUnit_submatrix`).
+Such an identity makes a square submatrix of the first-jet matrix invertible over
+{forward_lean}`ZMod p` ({forward}`TauCeti.JetCertificate.toMatrix_ofFn_table`), and then the
+configuration attains that rank over every field of characteristic zero
+({name}`TauCeti.rank_firstJetMatrix_eq_of_isUnit_submatrix`).
 
 ## Main results
 
-* `TauCeti.JetCertificate.firstJetMatrix_expCol`: the entries of a first-jet matrix with natural
-  coordinates at the column of an exponent function.
-* `TauCeti.JetCertificate.toMatrix_ofFn_table`: the packed matrix of entries of the table is a
-  square submatrix of the first-jet matrix over `ZMod p`.
-* `TauCeti.JetCertificate.exists_rank_eq_of_cert_rows`,
-  `TauCeti.JetCertificate.exists_rank_eq_of_cert_cols`: a certificate modulo a prime for a square
-  submatrix of the maximal size, with all the jet rows or all the monomial columns, gives distinct
-  points of every field of characteristic zero at which the first-jet matrix has maximal rank.
+* {forward}`TauCeti.JetCertificate.firstJetMatrix_expCol`: the entries of a first-jet matrix with
+  natural coordinates at the column of an exponent function.
+* {forward}`TauCeti.JetCertificate.toMatrix_ofFn_table`: the packed matrix of entries of the table
+  is a square submatrix of the first-jet matrix over {forward_lean}`ZMod p`.
+* {forward}`TauCeti.JetCertificate.exists_rank_eq_of_cert_rows`,
+  {forward}`TauCeti.JetCertificate.exists_rank_eq_of_cert_cols`: a certificate modulo a prime for a
+  square submatrix of the maximal size, with all the jet rows or all the monomial columns, gives
+  distinct points of every field of characteristic zero at which the first-jet matrix has maximal
+  rank.
 -/
 
 public section
@@ -53,16 +59,16 @@ section Entries
 
 variable {q r : ℕ}
 
-/-- The entry of a first-jet matrix of natural numbers at the point `x` and the exponent `a`: the
-value `x ^ a` of the monomial in the `none` row and its derivative `aⱼ x ^ (a - eⱼ)` in the
-`some j` row. -/
+/-- The entry of a first-jet matrix of natural numbers at the point {lean}`x` and the exponent
+{lean}`a`: the value $`x^a` of the monomial in the {name}`none` row and its derivative
+$`a_j x^{a - e_j}` in the {forward_lean}`some j` row. -/
 @[expose]
 def entry (x : Fin r → ℕ) (z : Option (Fin r)) (a : Fin r → ℕ) : ℕ :=
   match z with
   | none => ∏ l, x l ^ a l
   | some j => a j * ∏ l, x l ^ (a l - if j = l then 1 else 0)
 
-/-- An exponent function of total degree at most `d`, replaced by `0` when it is larger. -/
+/-- An exponent function of total degree at most {lean}`d`, replaced by $`0` when it is larger. -/
 @[expose]
 def truncExp (d : ℕ) (a : Fin r → ℕ) : Fin r → ℕ :=
   if ∑ j, a j ≤ d then a else 0
@@ -73,14 +79,15 @@ theorem sum_truncExp_le (d : ℕ) (a : Fin r → ℕ) : ∑ j, truncExp d a j �
   · exact h
   · simp
 
-/-- The column of the first-jet matrix in degree `d` of the exponent function `truncExp d a`. -/
+/-- The column of the first-jet matrix in degree {lean}`d` of the exponent function
+{lean}`truncExp d a`. -/
 noncomputable def expCol (d : ℕ) (a : Fin r → ℕ) : {s : Fin r →₀ ℕ // s.degree ≤ d} :=
   ⟨Finsupp.equivFunOnFinite.symm (truncExp d a), by
     rw [Finsupp.degree_eq_sum]
     exact sum_truncExp_le d a⟩
 
-/-- At the column `expCol d a`, the first-jet matrix of a configuration with natural coordinates
-has the entries `entry`, mapped to the coefficient ring. -/
+/-- At the column {lean}`expCol d a`, the first-jet matrix of a configuration with natural
+coordinates has the entries {name}`entry`, mapped to the coefficient ring. -/
 theorem firstJetMatrix_expCol {R : Type*} [CommSemiring R] (P : Fin q → Fin r → ℕ)
     (d : ℕ) (w : Fin q × Option (Fin r)) (a : Fin r → ℕ) :
     firstJetMatrix (fun i j ↦ (P i j : R)) d w (expCol d a) =
@@ -100,37 +107,39 @@ end Entries
 
 section Table
 
-/-- The exponent lists of length `r` and sum at most `d`. -/
+/-- The exponent lists of length $`r` and sum at most $`d`. -/
 @[expose]
 def boundedExps : ℕ → ℕ → List (List ℕ)
   | 0, _ => [[]]
   | r + 1, d => (List.range (d + 1)).flatMap fun e ↦ (boundedExps r (d - e)).map (e :: ·)
 
-/-- The exponent function of the `c`-th exponent list of length `r` and sum at most `d`. -/
+/-- The exponent function of the {lean}`c`-th exponent list of length {lean}`r` and sum at most
+{lean}`d`. -/
 @[expose]
 def expOf (r d c : ℕ) : Fin r → ℕ :=
   fun j ↦ ((boundedExps r d).getD c []).getD j 0
 
-/-- The configuration of `q` points of `ℕʳ` with coordinates read from a list of lists. -/
+/-- The configuration of {lean}`q` points of $`\mathbb{N}^r` with coordinates read from a list of
+lists. -/
 @[expose]
 def points (q r : ℕ) (pts : List (List ℕ)) : Fin q → Fin r → ℕ :=
   fun i j ↦ (pts.getD i []).getD j 0
 
-/-- The jet row of index `ρ`: the point `ρ / (r + 1)` modulo `q`, and the value row or the
-derivative row `ρ % (r + 1) - 1`. -/
+/-- The jet row of index {lean}`ρ`: the point $`\rho / (r + 1)` modulo {lean}`q`, and the value row
+or the derivative row {lean}`ρ % (r + 1) - 1`. -/
 @[expose]
 def rowOf (q r : ℕ) (hq : 0 < q) (ρ : ℕ) : Fin q × Option (Fin r) :=
   (⟨ρ / (r + 1) % q, Nat.mod_lt _ hq⟩,
     if h : 0 < ρ % (r + 1) ∧ ρ % (r + 1) - 1 < r then some ⟨ρ % (r + 1) - 1, h.2⟩ else none)
 
-/-- The first-jet matrix of the configuration `points q r pts`, with rows indexed by `rowOf` and
-columns by `expOf`. -/
+/-- The first-jet matrix of the configuration {lean}`points q r pts`, with rows indexed by
+{name}`rowOf` and columns by {name}`expOf`. -/
 @[expose]
 def table (q r d : ℕ) (hq : 0 < q) (pts : List (List ℕ)) (ρ c : ℕ) : ℕ :=
   entry (points q r pts (rowOf q r hq ρ).1) (rowOf q r hq ρ).2 (truncExp d (expOf r d c))
 
-/-- The packed matrix of the entries of `table` at the rows `ρ i` and the columns `c k` is, over
-`ZMod p`, a square submatrix of the first-jet matrix. -/
+/-- The packed matrix of the entries of {name}`table` at the rows $`\rho i` and the columns $`c(k)`
+is, over {lean}`ZMod p`, a square submatrix of the first-jet matrix. -/
 theorem toMatrix_ofFn_table {q r d : ℕ} (p t : ℕ) [NeZero p] (hq : 0 < q)
     (pts : List (List ℕ)) (ρ c : ℕ → ℕ) :
     PackedMatrix.toMatrix (ZMod p)
@@ -148,8 +157,9 @@ section Rank
 
 variable {K : Type*} [Field K] [CharZero K]
 
-/-- A configuration of distinct natural points whose first-jet matrix has a square submatrix of
-the maximal size `t` invertible over a field `S` gives distinct points of `Kʳ` of rank `t`. -/
+/-- A configuration of distinct natural points whose first-jet matrix has a square submatrix of the
+maximal size {lean}`t` invertible over a field {lean}`S` gives distinct points of $`K^r` of rank
+{lean}`t`. -/
 theorem exists_rank_eq_of_isUnit {S : Type*} [Field S] {q r d t : ℕ}
     {P : Fin q → Fin r → ℕ} (hinj : Function.Injective P)
     (ht : min ((d + r).choose r) (q * (r + 1)) = t)
@@ -161,8 +171,9 @@ theorem exists_rank_eq_of_isUnit {S : Type*} [Field S] {q r d t : ℕ}
 
 variable (p : ℕ) [Fact p.Prime]
 
-/-- A configuration whose first-jet matrix has a square submatrix of size `t` with all the jet
-rows, certified invertible modulo the prime `p` by `cert`, attains the maximal rank `t`. -/
+/-- A configuration whose first-jet matrix has a square submatrix of size {lean}`t` with all the jet
+rows, certified invertible modulo the prime {lean}`p` by {lean}`cert`, attains the maximal rank
+{lean}`t`. -/
 theorem exists_rank_eq_of_cert_rows {q r d t : ℕ} (hq : 0 < q) (pts : List (List ℕ))
     (cert : List ℕ × List (List ℕ)) (hinj : Function.Injective (points q r pts))
     (ht : min ((d + r).choose r) (q * (r + 1)) = t)
@@ -174,9 +185,9 @@ theorem exists_rank_eq_of_cert_rows {q r d t : ℕ} (hq : 0 < q) (pts : List (Li
   rw [toMatrix_ofFn_table p t hq pts (fun i ↦ i) (InverseCertificate.pivot cert)] at h
   exact exists_rank_eq_of_isUnit hinj ht _ _ h
 
-/-- A configuration whose first-jet matrix has a square submatrix of size `t` with all the
-monomial columns, certified invertible modulo the prime `p` by `cert` applied to its transpose,
-attains the maximal rank `t`. -/
+/-- A configuration whose first-jet matrix has a square submatrix of size {lean}`t` with all the
+monomial columns, certified invertible modulo the prime {lean}`p` by {lean}`cert` applied to its
+transpose, attains the maximal rank {lean}`t`. -/
 theorem exists_rank_eq_of_cert_cols {q r d t : ℕ} (hq : 0 < q) (pts : List (List ℕ))
     (cert : List ℕ × List (List ℕ)) (hinj : Function.Injective (points q r pts))
     (ht : min ((d + r).choose r) (q * (r + 1)) = t)

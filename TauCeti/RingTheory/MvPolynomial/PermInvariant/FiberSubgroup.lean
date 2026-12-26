@@ -10,50 +10,55 @@ public import TauCeti.RingTheory.MvPolynomial.PermInvariant.Basic
 public import TauCeti.RingTheory.MvPolynomial.Symmetric.ArtinBasis
 import TauCeti.Algebra.Algebra.Subalgebra.Basic
 import TauCeti.Algebra.MvPolynomial.Sum
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Polynomials over the invariants of a fiber subgroup
 
-For a map `f : σ → β` on a finite set of variables, `TauCeti.fiberSubgroup f` is the Young
-subgroup of the permutations of `σ` that move every variable within its fiber. Its invariants
-`TauCeti.MvPolynomial.permInvariants R (fiberSubgroup f)` are the polynomials that are symmetric
-separately in the variables of each fiber. This file proves that `R[σ]` is a free module of
-finite rank over these invariants, over every commutative ring, and that its rank is the order of
-the fiber subgroup, that is the product of the factorials of the fiber sizes. For a constant map
-this is the freeness of polynomials over symmetric polynomials, with rank `n!`
-(`TauCeti.finrank_symmetricSubalgebra_mvPolynomial`).
+For a map $`f : \sigma \to \beta` on a finite set of variables,
+{forward_lean}`TauCeti.fiberSubgroup f` is the Young subgroup of the permutations of $`\sigma` that
+move every variable within its fiber. Its invariants
+({name}`TauCeti.MvPolynomial.permInvariants` of {name}`TauCeti.fiberSubgroup` of $`f`) are the
+polynomials that are symmetric separately in the variables of each fiber. This file proves that
+$`R[\sigma]` is a free module of finite rank over these invariants, over every commutative ring,
+and that its rank is the order of the fiber subgroup, that is the product of the factorials of the
+fiber sizes. For a constant map this is the freeness of polynomials over symmetric polynomials,
+with rank $`n!` ({name}`TauCeti.finrank_symmetricSubalgebra_mvPolynomial`).
 
-In the quiver Hecke algebra `R(ν)` on `n` strands, the polynomial families indexed by colour
-sequences of content `ν` that are invariant under the symmetric group are, by evaluation at one
-sequence `𝐢`, the polynomials invariant under the fiber subgroup of `𝐢 : Fin n → I`. The
-freeness proved here is the polynomial input to the freeness of `R(ν)` over its centre and to
-the factor `∏ⱼ [νⱼ]!` in its graded rank.
+In the quiver Hecke algebra $`R(\nu)` on $`n` strands, the polynomial families indexed by colour
+sequences of content $`\nu` that are invariant under the symmetric group are, by evaluation at one
+sequence $`\mathbf{i}`, the polynomials invariant under the fiber subgroup of
+$`\mathbf{i} : \operatorname{Fin}(n) \to I`. The freeness proved here is the polynomial input to the
+freeness of $`R(\nu)` over its centre and to the factor $`\prod_j [\nu_j]!` in its graded rank.
 
 ## Main results
 
-* `TauCeti.instFreePermInvariantsFiberSubgroup`: `R[σ]` is free over the fiber
+* {forward}`TauCeti.instFreePermInvariantsFiberSubgroup`: $`R[\sigma]` is free over the fiber
   subgroup invariants.
-* `TauCeti.finrank_permInvariants_fiberSubgroup`: its rank is the order of the
+* {forward}`TauCeti.finrank_permInvariants_fiberSubgroup`: its rank is the order of the
   fiber subgroup.
-* `TauCeti.finrank_permInvariants_fiberSubgroup_eq_prod`: the rank is the product
+* {forward}`TauCeti.finrank_permInvariants_fiberSubgroup_eq_prod`: the rank is the product
   of the factorials of the fiber sizes.
 
 ## Implementation notes
 
-The construction splits off one fiber `A` with complement `B`, so that the fiber subgroup is
-`Perm A` times the fiber subgroup of `B` (`TauCeti.subtypeCongrEquivFiberSubgroup`). Moving the
-variables of `B` into the coefficients, `R[σ] ≅ R[B][A]` (`MvPolynomial.sumComplAlgEquiv`), and
-the invariants become the symmetric polynomials in the variables of `A` whose coefficients are
-invariant under the fiber subgroup of `B`. The Artin monomials are a basis over the symmetric
-polynomials with coefficients in `R[B]` (`TauCeti.artinMonomialBasisOfEquiv`), and a basis of
-`R[B]` over its own invariants, applied coefficientwise, refines this to a basis over the
-invariants of `σ` (`TauCeti.MvPolynomial.basisMulC`).
+The construction splits off one fiber $`A` with complement $`B`, so that the fiber subgroup is
+$`\operatorname{Perm}(A)` times the fiber subgroup of $`B`
+({name}`TauCeti.subtypeCongrEquivFiberSubgroup`). Moving the variables of $`B` into the
+coefficients, $`R[\sigma] \cong R[B][A]` ({name}`MvPolynomial.sumComplAlgEquiv`), and the invariants
+become the symmetric polynomials in the variables of $`A` whose coefficients are invariant under the
+fiber subgroup of $`B`. The Artin monomials are a basis over the symmetric polynomials with
+coefficients in $`R[B]` ({name}`TauCeti.artinMonomialBasisOfEquiv`), and a basis of $`R[B]` over its
+own invariants, applied coefficientwise, refines this to a basis over the invariants of $`\sigma`
+({name}`TauCeti.MvPolynomial.basisMulC`).
 
 ## References
 
-* M. Khovanov and A. Lauda, *A diagrammatic approach to categorification of quantum groups I*,
+* M. Khovanov and A. Lauda, _A diagrammatic approach to categorification of quantum groups I_,
   Represent. Theory 13 (2009), 309–347, §2.2 (the Artin basis over symmetric polynomials) and
-  §2.3 (the centre of `R(ν)`).
+  §2.3 (the centre of $`R(\nu)`).
 -/
 
 public section
@@ -70,7 +75,8 @@ section Split
 
 variable {σ β : Type*} (f : σ → β) (y : β) [DecidableEq β]
 
-/-- The fiber subgroup of the restriction of `f` to the complement of the fiber over `y`. -/
+/-- The fiber subgroup of the restriction of {lean}`f` to the complement of the fiber over
+{lean}`y`. -/
 private abbrev complFiberSubgroup : Subgroup (Perm {x // ¬f x = y}) :=
   fiberSubgroup fun x : {x // ¬f x = y} => f x
 
@@ -87,9 +93,9 @@ private theorem mapAlgHom_rename_eq_self {H : Subgroup (Perm {x // ¬f x = y})}
   rw [mapAlgHom_apply, coeff_map]
   exact mem_permInvariants.1 (hp e) g hg
 
-/-- Under `MvPolynomial.sumComplAlgEquiv`, the fiber subgroup invariants are the polynomials
-symmetric in the fiber over `y` whose coefficients are invariant under the fiber subgroup of the
-complement. -/
+/-- Under {name}`MvPolynomial.sumComplAlgEquiv`, the fiber subgroup invariants are the polynomials
+symmetric in the fiber over {lean}`y` whose coefficients are invariant under the fiber subgroup of
+the complement. -/
 private theorem sumComplAlgEquiv_symm_mem_permInvariants_iff
     (p : MvPolynomial {x // f x = y} (MvPolynomial {x // ¬f x = y} R)) :
     (sumComplAlgEquiv R fun x => f x = y).symm p ∈ permInvariants R (fiberSubgroup f) ↔
@@ -132,8 +138,8 @@ attribute [local instance] RingHomInvPair.of_ringEquiv RingHomInvPair.of_ringEqu
 
 variable (R : Type*) [CommRing R]
 
-/-- A basis of `R[σ]` over the fiber subgroup invariants, indexed by a type whose cardinality is
-the order of the fiber subgroup. -/
+/-- A basis of $`R[\sigma]` over the fiber subgroup invariants, indexed by a type whose cardinality
+is the order of the fiber subgroup. -/
 private theorem exists_basis_permInvariants_fiberSubgroup {β : Type*} (n : ℕ) :
     ∀ {σ : Type*} [Finite σ], Nat.card σ = n → ∀ f : σ → β,
       ∃ (κ : Type) (_ : Fintype κ), Fintype.card κ = Nat.card (fiberSubgroup f) ∧

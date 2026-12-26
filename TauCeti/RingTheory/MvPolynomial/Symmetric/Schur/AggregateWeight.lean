@@ -8,15 +8,18 @@ module
 public import TauCeti.RingTheory.MvPolynomial.Symmetric.Schur.Basic
 import TauCeti.RingTheory.MvPolynomial.Symmetric.Schur.Symmetric
 
+set_option doc.verso true
+
 /-!
 # Aggregate weights of bounded semistandard tableaux
 
-Across all tableaux of a fixed shape, each letter occurs equally often. The same holds when
-summing over all choices of a tableau for each shape in a finite indexed family, with an extra
-arbitrary finite index. `TauCeti.RepresentationTheory.ClassicalGroups.DualWeylModule.RowDegree`
-uses these counts to compute row-degree sums of standard bideterminants.
+Across all tableaux of a fixed shape, each letter occurs equally often. The same holds when summing
+over all choices of a tableau for each shape in a finite indexed family, with an extra arbitrary
+finite index.
+{module -checked}`TauCeti.RepresentationTheory.ClassicalGroups.DualWeylModule.RowDegree` uses these
+counts to compute row-degree sums of standard bideterminants.
 
-The argument uses the Bender–Knuth involution via `TauCeti.BoundedSSYT.weight_benderKnuth`.
+The argument uses the Bender–Knuth involution via {name}`TauCeti.BoundedSSYT.weight_benderKnuth`.
 -/
 
 public section
@@ -53,8 +56,8 @@ theorem card_mul_sum_weight_apply {N : ℕ} {μ : YoungDiagram} (a : Fin N) :
     _ = ∑ T : BoundedSSYT N μ, ∑ j : Fin N, T.weight j := sum_comm
     _ = _ := by simp only [sum_weight, sum_const, card_univ, nsmul_eq_mul, Nat.cast_id]
 
-/-- For one coordinate indexed by a class `c` and a tableau at each place, its degree in
-letter `a` is the sum of the local weights at `a`. Across all coordinates this total,
+/-- For one coordinate indexed by a class $`c` and a tableau at each place, its degree in
+letter {lean}`a` is the sum of the local weights at {lean}`a`. Across all coordinates this total,
 multiplied by the alphabet size, equals the number of coordinates times the total size of
 the shapes. -/
 theorem card_mul_sum_prod_sum_weight_apply {C σ : Type*} [Fintype C] [Fintype σ] [DecidableEq σ]

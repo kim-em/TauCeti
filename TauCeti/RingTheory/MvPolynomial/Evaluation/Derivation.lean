@@ -11,31 +11,35 @@ public import Mathlib.RingTheory.MvPolynomial.Homogeneous
 public import TauCeti.RingTheory.Derivation.Basic
 import Mathlib.RingTheory.MvPolynomial.EulerIdentity
 import TauCeti.RingTheory.MvPolynomial.Homogeneous.Basic
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Chain rule for derivations on evaluated multivariate polynomials
 
-For a `k`-derivation `D : Derivation k A A` and a finite variable type `σ` (`[Fintype σ]`), a
-multivariate polynomial `F : MvPolynomial σ A` evaluated at a point `t : σ → A` satisfies the
-multivariable chain rule
+For a $`k`-derivation $`D`, a {name}`Derivation` of $`A` into itself over $`k` and a finite variable
+type $`\sigma` ({forward_lean}`[Fintype σ]`), a multivariate polynomial $`F`, an
+{name}`MvPolynomial` in the variables $`\sigma` over $`A` evaluated at a point $`t : \sigma \to A`
+satisfies the multivariable chain rule
 
-`D (F.eval t) = (∑ e ∈ F.support, D (F.coeff e) * ∏ j, t j ^ e j) +`
-`  ∑ j, (pderiv j F).eval t * D (t j)`,
+$`D(\operatorname{eval}_t(F)) = \left(\sum_{e \in \operatorname{support}(F)} D(\operatorname{coeff}(e, F)) \cdot \prod_j t(j)^{e(j)}\right) +`
+$`\sum_j \operatorname{eval}_t(\operatorname{pderiv}(j, F)) \cdot D(t(j))`,
 
-differentiating both the coefficients of `F` and the coordinate entries `t j`. When `A` is local,
-`[Finite σ]`, and `t` lies in its maximal ideal `𝔪`, this computes the leading term modulo
-`𝔪 ^ (n + 1)` of `D (F(t))` for a homogeneous form `F` of degree `n + 1` whenever `D` is dual
-modulo `𝔪` to coordinate `i`.
+differentiating both the coefficients of $`F` and the coordinate entries $`t(j)`. When $`A` is
+local, {forward_lean}`[Finite σ]`, and $`t` lies in its maximal ideal $`\mathfrak{m}`, this computes
+the leading term modulo $`\mathfrak{m}^{n + 1}` of $`D(F(t))` for a homogeneous form $`F` of degree
+$`n + 1` whenever $`D` is dual modulo $`\mathfrak{m}` to coordinate $`i`.
 
 ## Main results
 
-* `Derivation.apply_eval_monomial`: chain rule on an evaluated monomial over a finite variable type
-  `[Fintype σ]`.
-* `Derivation.apply_eval_mvPolynomial`: chain rule on an evaluated multivariate polynomial over a
-  finite variable type `[Fintype σ]`.
-* `Derivation.apply_eval_sub_pderiv_mul_mem_pow_succ`: leading-term congruence modulo
-  `𝔪 ^ (n + 1)` for a derivation dual modulo `𝔪` to coordinate `i` acting on a degree-`(n + 1)`
-  homogeneous form over a finite variable type `[Finite σ]`.
+* {forward}`Derivation.apply_eval_monomial`: chain rule on an evaluated monomial over a finite
+  variable type {forward_lean}`[Fintype σ]`.
+* {forward}`Derivation.apply_eval_mvPolynomial`: chain rule on an evaluated multivariate polynomial
+  over a finite variable type {forward_lean}`[Fintype σ]`.
+* {forward}`Derivation.apply_eval_sub_pderiv_mul_mem_pow_succ`: leading-term congruence modulo
+  $`\mathfrak{m}^{n + 1}` for a derivation dual modulo $`\mathfrak{m}` to coordinate $`i` acting on
+  a degree-$`(n + 1)` homogeneous form over a finite variable type {forward_lean}`[Finite σ]`.
 -/
 
 public section
@@ -48,8 +52,8 @@ section ChainRule
 
 variable {k A σ : Type*} [CommSemiring k] [CommSemiring A] [Algebra k A] [Fintype σ]
 
-/-- Applying a `k`-derivation of `A` to a monomial evaluated at `t` differentiates the coefficient
-and the variable powers via the Leibniz rule. -/
+/-- Applying a {lean}`k`-derivation of {lean}`A` to a monomial evaluated at {lean}`t` differentiates
+the coefficient and the variable powers via the Leibniz rule. -/
 theorem apply_eval_monomial (D : Derivation k A A) (e : σ →₀ ℕ) (a : A) (t : σ → A) :
     D ((monomial e a).eval t) =
       D a * (∏ j, t j ^ e j) + ∑ j, (pderiv j (monomial e a)).eval t * D (t j) := by
@@ -80,7 +84,7 @@ theorem apply_eval_monomial (D : Derivation k A A) (e : σ →₀ ℕ) (a : A) (
   rw [hsum]
   ring
 
-/-- **Chain rule for a derivation on a polynomial evaluated at elements of `A`.** -/
+/-- *Chain rule for a derivation on a polynomial evaluated at elements of {lean}`A`.* -/
 theorem apply_eval_mvPolynomial (D : Derivation k A A) (F : MvPolynomial σ A) (t : σ → A) :
     D (F.eval t) =
       (∑ e ∈ F.support, D (F.coeff e) * ∏ j, t j ^ e j) +
@@ -98,9 +102,10 @@ theorem apply_eval_mvPolynomial (D : Derivation k A A) (F : MvPolynomial σ A) (
 
 end ChainRule
 
-/-- A derivation `D` of a local `k`-algebra `A` that is dual modulo `𝔪` to coordinate `i` of
-`t : σ → A` (up to `s : A`) acts on a degree-`(n + 1)` homogeneous form `F(t)` as
-`(pderiv i F).eval t * s` modulo `𝔪 ^ (n + 1)`. -/
+/-- A derivation {lean}`D` of a local {lean}`k`-algebra {lean}`A` that is dual modulo
+$`\mathfrak{m}` to coordinate {lean}`i` of $`t : \sigma \to A` (up to $`s : A`) acts on a
+degree-$`(n + 1)` homogeneous form $`F(t)` as
+$`\operatorname{eval}_t(\operatorname{pderiv}(i, F)) \cdot s` modulo $`\mathfrak{m}^{n + 1}`. -/
 theorem apply_eval_sub_pderiv_mul_mem_pow_succ {k A σ : Type*} [CommRing k] [CommRing A]
     [Algebra k A] [IsLocalRing A] [Finite σ] [DecidableEq σ]
     (D : Derivation k A A) {t : σ → A} (htmem : ∀ j, t j ∈ maximalIdeal A) {n : ℕ}

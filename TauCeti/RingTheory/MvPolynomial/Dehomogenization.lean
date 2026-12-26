@@ -11,37 +11,41 @@ public import TauCeti.RingTheory.Nullstellensatz
 public import Mathlib.RingTheory.MvPolynomial.EulerIdentity
 import Mathlib.RingTheory.MvPolynomial.Tower
 import TauCeti.Algebra.MvPolynomial.Degrees
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Dehomogenization and the affine gradient criterion
 
-Setting the `i`-th coordinate to one turns a polynomial in `n + 1` variables into a
-polynomial in `n` variables. The remaining coordinates are indexed by `i.succAbove`.
-We compute evaluation and partial derivatives of this substitution, and prove that at
-a zero of a homogeneous equation its full gradient vanishes exactly when the gradient
-of the affine equation vanishes. Thus the usual nonsingularity test can be checked in
-any standard affine chart of a projective hypersurface; for a plane curve, take `n = 2`.
+Setting the $`i`-th coordinate to one turns a polynomial in $`n + 1` variables into a polynomial in
+$`n` variables. The remaining coordinates are indexed by {name}`Fin.succAbove` of $`i`. We compute
+evaluation and partial derivatives of this substitution, and prove that at a zero of a homogeneous
+equation its full gradient vanishes exactly when the gradient of the affine equation vanishes. Thus
+the usual nonsingularity test can be checked in any standard affine chart of a projective
+hypersurface; for a plane curve, take $`n = 2`.
 
 Euler's identity recovers the omitted partial derivative. No invertibility of the
 degree is needed, so the criterion also applies when the characteristic divides the degree.
 
 Conversely, a homogeneous polynomial is recovered from its degree and its equation in one chart
-(`TauCeti.dehomogenize_injOn`), and every polynomial of total degree at most `N` is the equation of
-some homogeneous polynomial of degree `N` (`TauCeti.exists_isHomogeneous_dehomogenize_eq`).
-Together they lift a factorization in an affine chart to a factorization of the homogeneous
-equation, up to a power of the omitted coordinate.
+({forward}`TauCeti.dehomogenize_injOn`), and every polynomial of total degree at most $`N` is the
+equation of some homogeneous polynomial of degree $`N`
+({forward}`TauCeti.exists_isHomogeneous_dehomogenize_eq`). Together they lift a factorization in an
+affine chart to a factorization of the homogeneous equation, up to a power of the omitted
+coordinate.
 
-Combined with the weak Nullstellensatz, the pointwise criterion gives an identity of ideals:
-if every point of a projective hypersurface over an algebraically closed extension `K` of `k`
-lying in a standard affine chart is nonsingular, then in that chart the equation and its partial
-derivatives generate the unit ideal of the polynomial ring over `k`
-(`TauCeti.span_insert_range_pderiv_dehomogenize_eq_top`). Conversely, the unit ideal on every
-chart gives a nonzero gradient at every nonzero geometric zero of the homogeneous polynomial
-(`MvPolynomial.IsHomogeneous.forall_exists_aeval_pderiv_ne_zero_iff`).
+Combined with the weak Nullstellensatz, the pointwise criterion gives an identity of ideals: if
+every point of a projective hypersurface over an algebraically closed extension $`K` of $`k` lying
+in a standard affine chart is nonsingular, then in that chart the equation and its partial
+derivatives generate the unit ideal of the polynomial ring over $`k`
+({forward}`TauCeti.span_insert_range_pderiv_dehomogenize_eq_top`). Conversely, the unit ideal on
+every chart gives a nonzero gradient at every nonzero geometric zero of the homogeneous polynomial
+({forward}`MvPolynomial.IsHomogeneous.forall_exists_aeval_pderiv_ne_zero_iff`).
 
 ## References
 
-* W. Fulton, *Algebraic Curves*, Chapter 5, Section 1.
+* W. Fulton, _Algebraic Curves_, Chapter 5, Section 1.
 -/
 
 public section
@@ -56,8 +60,8 @@ section CommSemiring
 
 variable {R : Type*} [CommSemiring R]
 
-/-- The substitution setting coordinate `i` to one and keeping the other coordinates,
-indexed in increasing order by `i.succAbove`. -/
+/-- The substitution setting coordinate {lean}`i` to one and keeping the other coordinates,
+indexed in increasing order by {lean}`i.succAbove`. -/
 noncomputable def dehomogenize (i : Fin (n + 1)) :
     MvPolynomial (Fin (n + 1)) R →ₐ[R] MvPolynomial (Fin n) R :=
   aeval (i.insertNth 1 X)
@@ -70,7 +74,7 @@ theorem dehomogenize_X (i j : Fin (n + 1)) :
   simp [dehomogenize]
 
 /-- Dehomogenizing a monomial drops the exponent of the chosen coordinate and keeps the others,
-indexed by `i.succAbove`. -/
+indexed by {lean}`i.succAbove`. -/
 theorem dehomogenize_monomial (i : Fin (n + 1)) (s : Fin (n + 1) →₀ ℕ) (c : R) :
     dehomogenize i (monomial s c) =
       monomial (Finsupp.equivFunOnFinite.symm (s ∘ i.succAbove)) c := by
@@ -86,8 +90,8 @@ theorem dehomogenize_rename_succAbove (i : Fin (n + 1)) (p : MvPolynomial (Fin n
     dehomogenize i (rename i.succAbove p) = p := by
   rw [dehomogenize, aeval_rename, Fin.insertNth_comp_succAbove, aeval_X_left_apply]
 
-/-- Evaluation in an affine chart at a point of an `R`-algebra is evaluation of the homogeneous
-coordinates with the chosen coordinate equal to one. -/
+/-- Evaluation in an affine chart at a point of an {lean}`R`-algebra is evaluation of the
+homogeneous coordinates with the chosen coordinate equal to one. -/
 @[simp]
 theorem aeval_dehomogenize {S : Type*} [CommSemiring S] [Algebra R S] (i : Fin (n + 1))
     (p : MvPolynomial (Fin (n + 1)) R) (a : Fin n → S) :
@@ -115,9 +119,10 @@ theorem totalDegree_dehomogenize_le (i : Fin (n + 1)) (p : MvPolynomial (Fin (n 
   · rw [Fin.insertNth_apply_succAbove]
     exact totalDegree_X_le l
 
-/-- For a homogeneous `p` of degree `d` and an exponent `s` of total degree `d`, the coefficient
-of `p` at `s` is the coefficient of the affine equation at the restriction of `s` to the retained
-coordinates. The `i`-th entry of `s` is determined by the others, so no information is lost. -/
+/-- For a homogeneous {lean}`p` of degree {lean}`d` and an exponent {lean}`s` of total degree
+{lean}`d`, the coefficient of {lean}`p` at {lean}`s` is the coefficient of the affine equation at
+the restriction of {lean}`s` to the retained coordinates. The {lean}`i`-th entry of {lean}`s` is
+determined by the others, so no information is lost. -/
 theorem coeff_dehomogenize_of_isHomogeneous {p : MvPolynomial (Fin (n + 1)) R} {d : ℕ}
     (hp : p.IsHomogeneous d) (i : Fin (n + 1)) {s : Fin (n + 1) →₀ ℕ} (hs : s.degree = d) :
     (dehomogenize i p).coeff (Finsupp.equivFunOnFinite.symm (s ∘ i.succAbove)) = p.coeff s := by
@@ -148,8 +153,9 @@ theorem coeff_dehomogenize_of_isHomogeneous {p : MvPolynomial (Fin (n + 1)) R} {
   · intro h
     simp [notMem_support_iff.mp h]
 
-/-- For a homogeneous `p` of degree `d`, the coefficient of `X_j ^ d` in the affine equation is
-the coefficient of the corresponding power `X_{i.succAbove j} ^ d` in `p`. -/
+/-- For a homogeneous {lean}`p` of degree {lean}`d`, the coefficient of $`X_j^d` in the affine
+equation is the coefficient of the corresponding power $`X_{\operatorname{succAbove}_i(j)}^d` in
+{lean}`p`. -/
 theorem coeff_dehomogenize_single {p : MvPolynomial (Fin (n + 1)) R} {d : ℕ}
     (hp : p.IsHomogeneous d) (i : Fin (n + 1)) (j : Fin n) :
     (dehomogenize i p).coeff (Finsupp.single j d) =
@@ -159,7 +165,7 @@ theorem coeff_dehomogenize_single {p : MvPolynomial (Fin (n + 1)) R} {d : ℕ}
   ext l
   simp [Finsupp.single_apply, Fin.succAbove_right_injective.eq_iff]
 
-/-- **Dehomogenization is injective on homogeneous polynomials of a fixed degree**: a homogeneous
+/-- *Dehomogenization is injective on homogeneous polynomials of a fixed degree*: a homogeneous
 polynomial is determined by its degree and its equation in any standard affine chart. -/
 theorem dehomogenize_injOn (i : Fin (n + 1)) (d : ℕ) :
     Set.InjOn (dehomogenize (R := R) i) {p | p.IsHomogeneous d} := by
@@ -177,9 +183,10 @@ theorem dehomogenize_ne_zero_of_isHomogeneous {d : ℕ} (i : Fin (n + 1))
     dehomogenize i p ≠ 0 := fun hzero ↦
   hne <| dehomogenize_injOn i d hp (isHomogeneous_zero _ _ _) (by simpa using hzero)
 
-/-- **Homogenization**: every polynomial `p` in `n` variables of total degree at most `N` is the
-equation in the `i`-th standard affine chart of a homogeneous polynomial of degree `N` in `n + 1`
-variables, obtained by padding each homogeneous component of `p` with a power of `X_i`. -/
+/-- *Homogenization*: every polynomial {lean}`p` in {lean}`n` variables of total degree at most
+{lean}`N` is the equation in the {lean}`i`-th standard affine chart of a homogeneous polynomial of
+degree {lean}`N` in $`n + 1` variables, obtained by padding each homogeneous component of {lean}`p`
+with a power of $`X_i`. -/
 theorem exists_isHomogeneous_dehomogenize_eq (i : Fin (n + 1)) {p : MvPolynomial (Fin n) R}
     {N : ℕ} (hp : p.totalDegree ≤ N) :
     ∃ q : MvPolynomial (Fin (n + 1)) R, q.IsHomogeneous N ∧ dehomogenize i q = p := by
@@ -279,8 +286,8 @@ section Semifield
 
 variable {k : Type*} [Semifield k]
 
-/-- At a homogeneous point whose `i`-th coordinate is nonzero, evaluation in the
-standard affine chart differs by the inverse `d`-th power of that coordinate. -/
+/-- At a homogeneous point whose {lean}`i`-th coordinate is nonzero, evaluation in the
+standard affine chart differs by the inverse {lean}`d`-th power of that coordinate. -/
 theorem eval_dehomogenize_div (i : Fin (n + 1))
     {p : MvPolynomial (Fin (n + 1)) k} {d : ℕ} (hp : p.IsHomogeneous d)
     (b : Fin (n + 1) → k) (hi : b i ≠ 0) :
@@ -321,11 +328,11 @@ section Field
 
 variable {k K : Type*} [Field k] [Field K] [Algebra k K] [IsAlgClosed K]
 
-/-- **Nonsingularity of a projective hypersurface, chart by chart**: let `p` be homogeneous over
-`k`, and suppose that at every zero of `p` in `K^(n + 1)` with `i`-th coordinate `1`, for an
-algebraically closed extension `K` of `k`, some partial derivative of `p` is nonzero. Then in the
-`i`-th standard affine chart the equation and its partial derivatives generate the unit ideal of
-`k[X₁, …, Xₙ]`. -/
+/-- *Nonsingularity of a projective hypersurface, chart by chart*: let {lean}`p` be homogeneous over
+{lean}`k`, and suppose that at every zero of {lean}`p` in $`K^{n + 1}` with {lean}`i`-th coordinate
+$`1`, for an algebraically closed extension {lean}`K` of {lean}`k`, some partial derivative of
+{lean}`p` is nonzero. Then in the {lean}`i`-th standard affine chart the equation and its partial
+derivatives generate the unit ideal of $`k[X_1, \ldots, X_n]`. -/
 theorem span_insert_range_pderiv_dehomogenize_eq_top {p : MvPolynomial (Fin (n + 1)) k} {d : ℕ}
     (hp : p.IsHomogeneous d) (i : Fin (n + 1))
     (hsm : ∀ a : Fin n → K, aeval (i.insertNth 1 a) p = 0 →

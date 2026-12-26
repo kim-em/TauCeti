@@ -23,11 +23,12 @@ dominant dimension of its factor, with equality for a nonempty power
 ({name}`ModuleCat.dominantDimension_pi`), and a retract has at least the dominant dimension of the
 ambient object ({name}`CategoryTheory.Retract.dominantDimension_le`).
 
-An equivalence `e : ModuleCat A ≌ ModuleCat B` preserves the dominant dimension of objects
-({name}`CategoryTheory.Functor.dominantDimension_obj`) and carries the regular module $`A` to a
-progenerator of $`B` ({name}`CategoryTheory.Equivalence.isGenerator_functor_obj_self`). So the two
-rings have the same dominant dimension ({forward}`CategoryTheory.Equivalence.dominantDimension_eq`).
-No finiteness of the rings is needed, and the equivalence need not be linear.
+An equivalence {lean}`∀ (A B : Type) [Ring A] [Ring B] (e : ModuleCat A ≌ ModuleCat B), True`
+preserves the dominant dimension of objects ({name}`CategoryTheory.Functor.dominantDimension_obj`)
+and carries the regular module $`A` to a progenerator of $`B`
+({name}`CategoryTheory.Equivalence.isGenerator_functor_obj_self`). So the two rings have the same
+dominant dimension ({forward}`CategoryTheory.Equivalence.dominantDimension_eq`). No finiteness of
+the rings is needed, and the equivalence need not be linear.
 
 ## Main results
 

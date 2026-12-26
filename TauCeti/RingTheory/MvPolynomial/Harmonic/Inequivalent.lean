@@ -8,40 +8,43 @@ module
 public import TauCeti.LinearAlgebra.Matrix.OrthogonalGroup.Basic
 public import TauCeti.LinearAlgebra.Matrix.SpecialOrthogonalGroup.FinTwo.RealRotation
 public import TauCeti.RingTheory.MvPolynomial.Harmonic.Orthogonal
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
-# Inequivalence of the representations of `SO(n)` on harmonic polynomials
+# Inequivalence of the representations of $`\operatorname{SO}(n)` on harmonic polynomials
 
-For `n ≥ 2` the spaces `H_l` of harmonic homogeneous polynomials of degree `l` in `n` real
-variables carry pairwise inequivalent representations of the rotation group `SO(n)`: for
-`l ≠ l'` no linear isomorphism `H_l ≃ H_{l'}` intertwines the actions.
+For $`n \ge 2` the spaces $`H_l` of harmonic homogeneous polynomials of degree $`l` in $`n` real
+variables carry pairwise inequivalent representations of the rotation group $`\operatorname{SO}(n)`:
+for $`l \ne l'` no linear isomorphism $`H_l \simeq H_{l'}` intertwines the actions.
 
-For `n ≥ 3` the dimension of `H_l` is strictly increasing in `l`
-(`MvPolynomial.strictMono_finrank_harmonicSubmodule`), so the two spaces are not even isomorphic
-as vector spaces. For `n = 2` the spaces `H_l` with `l ≥ 1` are all planes, and the argument uses
-the action of a rotation. Over a field of characteristic zero with a square root `a` of `-1`,
-the substitution `T` along `!![c, s; -s, c]` satisfies the quadratic relation
-`T² q = ((c - a s)^l + (c + a s)^l) T q - (c² + s²)^l q` on `H_l`
-(`MvPolynomial.linearSubst_linearSubst_of_mem_harmonicSubmodule_fin_two`).
-Over `ℝ`, by passing to `ℂ`, the rotation by `θ` satisfies `T² p = 2 cos (l θ) T p - p` on `H_l`:
-it acts on `H_l` with the eigenvalues `e^{± i l θ}`, and `2 cos (l θ)` is its trace for `l ≥ 1`.
-At `θ = π / (l + l')` the numbers `cos (l θ)` and `cos (l' θ)` differ when `l ≠ l'`, which
-excludes an intertwining isomorphism.
+For $`n \ge 3` the dimension of $`H_l` is strictly increasing in $`l`
+({name}`MvPolynomial.strictMono_finrank_harmonicSubmodule`), so the two spaces are not even
+isomorphic as vector spaces. For $`n = 2` the spaces $`H_l` with $`l \ge 1` are all planes, and the
+argument uses the action of a rotation. Over a field of characteristic zero with a square root $`a`
+of $`-1`, the substitution $`T` along {forward_lean}`!![c, s; -s, c]` satisfies the quadratic
+relation $`T^2 q = ((c - a s)^l + (c + a s)^l) T q - (c^2 + s^2)^l q` on $`H_l`
+({name}`MvPolynomial.linearSubst_linearSubst_of_mem_harmonicSubmodule_fin_two`). Over $`\mathbb{R}`,
+by passing to $`\mathbb{C}`, the rotation by $`\theta` satisfies $`T^2 p = 2 \cos(l \theta) T p - p`
+on $`H_l`: it acts on $`H_l` with the eigenvalues $`e^{\pm i l \theta}`, and $`2 \cos(l \theta)` is
+its trace for $`l \ge 1`. At $`\theta = \pi / (l + l')` the numbers $`\cos(l(\theta))` and
+$`\cos (l' \theta)` differ when $`l \ne l'`, which excludes an intertwining isomorphism.
 
 ## Main results
 
-* `MvPolynomial.linearSubst_linearSubst_cos_sin_of_mem_harmonicSubmodule` and
-  `MvPolynomial.harmonicRep_harmonicRep_of_coe_eq_planeRotation`: over `ℝ`, the rotation by
-  `θ` satisfies `T² p = 2 cos (l θ) T p - p` on `H_l`.
-* `MvPolynomial.not_exists_linearEquiv_harmonicRep`: for `n ≥ 2` and `l ≠ l'`, no linear
-  isomorphism `H_l ≃ H_{l'}` intertwines the actions of `SO(n)`.
+* {forward}`MvPolynomial.linearSubst_linearSubst_cos_sin_of_mem_harmonicSubmodule` and
+  {forward}`MvPolynomial.harmonicRep_harmonicRep_of_coe_eq_planeRotation`: over $`\mathbb{R}`, the
+  rotation by $`\theta` satisfies $`T^2 p = 2 \cos(l \theta) T p - p` on $`H_l`.
+* {forward}`MvPolynomial.not_exists_linearEquiv_harmonicRep`: for $`n \ge 2` and $`l \ne l'`, no
+  linear isomorphism $`H_l \simeq H_{l'}` intertwines the actions of $`\operatorname{SO}(n)`.
 
 ## References
 
-* N. Ja. Vilenkin and A. U. Klimyk, *Representation of Lie Groups and Special Functions*, Vol. 2,
+* N. Ja. Vilenkin and A. U. Klimyk, _Representation of Lie Groups and Special Functions_, Vol. 2,
   Kluwer (1993), §9.2.6, pp. 35–36.
-* A. Wawrzyńczyk, *Group Representations and Special Functions*, Reidel (1984), §9.1, p. 323.
-* J. Dieudonné, *Special Functions and Linear Representations of Lie Groups*, CBMS Regional
+* A. Wawrzyńczyk, _Group Representations and Special Functions_, Reidel (1984), §9.1, p. 323.
+* J. Dieudonné, _Special Functions and Linear Representations of Lie Groups_, CBMS Regional
   Conference Series in Mathematics 42, AMS (1980), §7, pp. 23–24.
 -/
 
@@ -53,9 +56,10 @@ namespace MvPolynomial
 
 section Real
 
-/-- On the harmonic homogeneous polynomials of degree `l` in two real variables, the substitution
-`T` along the rotation matrix `!![cos θ, sin θ; -sin θ, cos θ]` satisfies
-`T² p = 2 cos (l θ) T p - p`. -/
+/-- On the harmonic homogeneous polynomials of degree {lean}`l` in two real variables, the
+substitution $`T` along the rotation matrix
+{lean}`!![Real.cos θ, Real.sin θ; -Real.sin θ, Real.cos θ]` satisfies
+$`T^2 p = 2 \cos(l \theta) T p - p`. -/
 theorem linearSubst_linearSubst_cos_sin_of_mem_harmonicSubmodule (θ : ℝ) {l : ℕ}
     {p : MvPolynomial (Fin 2) ℝ} (hp : p ∈ harmonicSubmodule (Fin 2) ℝ l) :
     linearSubst !![Real.cos θ, Real.sin θ; -Real.sin θ, Real.cos θ]
@@ -85,9 +89,9 @@ theorem linearSubst_linearSubst_cos_sin_of_mem_harmonicSubmodule (θ : ℝ) {l :
   ring
 
 open Matrix.SpecialOrthogonalGroup in
-/-- An orthogonal matrix `g` that is the rotation of the plane by `θ` acts on the harmonic
-homogeneous polynomials of degree `l` in two real variables with
-`g • (g • p) = 2 cos (l θ) • (g • p) - p`. -/
+/-- An orthogonal matrix {lean}`g` that is the rotation of the plane by {lean}`θ` acts on the
+harmonic homogeneous polynomials of degree {lean}`l` in two real variables with
+$`g \cdot (g \cdot p) = 2 \cos(l \theta) \cdot (g \cdot p) - p`. -/
 theorem harmonicRep_harmonicRep_of_coe_eq_planeRotation {g : Matrix.orthogonalGroup (Fin 2) ℝ}
     {θ : ℝ} (hg : (g : Matrix (Fin 2) (Fin 2) ℝ) = planeRotation θ) (l : ℕ)
     (p : harmonicSubmodule (Fin 2) ℝ l) :
@@ -103,12 +107,12 @@ theorem harmonicRep_harmonicRep_of_coe_eq_planeRotation {g : Matrix.orthogonalGr
   exact linearSubst_linearSubst_cos_sin_of_mem_harmonicSubmodule θ p.property
 
 open Matrix.SpecialOrthogonalGroup Matrix.specialOrthogonalGroup in
-/-- **Inequivalence of the harmonic representations.** For `n ≥ 2` and `l ≠ l'`, no linear
-isomorphism between the spaces of harmonic homogeneous polynomials of degrees `l` and `l'` in
-`n` real variables intertwines the actions of `SO(n)`, which acts through
-`MvPolynomial.harmonicRep` and the inclusion of `SO(n)` in `O(n)`. For `n = 1` the spaces of
-degrees `0` and `1` are both lines with the trivial action of `SO(1)`, so the hypothesis on `n`
-cannot be dropped. -/
+/-- *Inequivalence of the harmonic representations.* For $`n \ge 2` and $`l \ne l'`, no linear
+isomorphism between the spaces of harmonic homogeneous polynomials of degrees {lean}`l` and
+{lean}`l'` in {lean}`n` real variables intertwines the actions of $`\operatorname{SO}(n)`, which
+acts through {name}`MvPolynomial.harmonicRep` and the inclusion of $`\operatorname{SO}(n)` in
+$`O(n)`. For $`n = 1` the spaces of degrees $`0` and $`1` are both lines with the trivial action of
+$`\operatorname{SO}(1)`, so the hypothesis on {lean}`n` cannot be dropped. -/
 theorem not_exists_linearEquiv_harmonicRep {n : ℕ} (hn : 2 ≤ n) {l l' : ℕ} (hll' : l ≠ l') :
     ¬ ∃ e : harmonicSubmodule (Fin n) ℝ l ≃ₗ[ℝ] harmonicSubmodule (Fin n) ℝ l',
       ∀ g : Matrix.specialOrthogonalGroup (Fin n) ℝ, ∀ p,

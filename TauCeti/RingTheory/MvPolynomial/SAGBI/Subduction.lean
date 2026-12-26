@@ -6,11 +6,14 @@ Authors: The Tau Ceti contributors
 module
 
 public import TauCeti.RingTheory.MvPolynomial.SAGBI.Remainder
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Polynomial certificates for SAGBI subduction
 
-For an indexed nonzero SAGBI family `b`, every element of its subalgebra has a polynomial
+For an indexed nonzero SAGBI family $`b`, every element of its subalgebra has a polynomial
 expression whose monomials substitute to products with leading exponent at most that of the
 element. The bound is on each exponent in the expression's support, not just on the degree of
 its substituted value. Such bounds are needed to lift binomial relations among leading
@@ -20,18 +23,20 @@ If the element is zero or has leading exponent strictly below a given bound, we 
 strict subduction certificate, taking the zero polynomial when the element vanishes. This
 also covers scalar generators and bounds of exponent zero, without asserting a strict bound
 on the totalized degree of zero. The binomial certificates for monic families are provided in
-`TauCeti.RingTheory.MvPolynomial.SAGBI.Criterion`.
+{module -checked}`TauCeti.RingTheory.MvPolynomial.SAGBI.Criterion`.
 
-For an arbitrary SAGBI set, `IsSAGBIBasis.mem_span` gives the corresponding bounded linear
-combination of products. These representations characterize SAGBI bases
-(`isSAGBIBasis_iff_forall_mem_span`) and imply that a SAGBI basis generates its algebra
-(`IsSAGBIBasis.adjoin_eq`).
+For an arbitrary SAGBI set,
+{forward (full := MonomialOrder.IsSAGBIBasis.mem_span)}`IsSAGBIBasis.mem_span` gives the
+corresponding bounded linear combination of products. These representations characterize SAGBI bases
+({forward (full := MonomialOrder.isSAGBIBasis_iff_forall_mem_span)}`isSAGBIBasis_iff_forall_mem_span`)
+and imply that a SAGBI basis generates its algebra
+({forward (full := MonomialOrder.IsSAGBIBasis.adjoin_eq)}`IsSAGBIBasis.adjoin_eq`).
 
 ## References
 
-* W. Bruns, A. Conca, F. Lembo, *Sagbi bases, defining equations and algebras of minors*,
+* W. Bruns, A. Conca, F. Lembo, _Sagbi bases, defining equations and algebras of minors_,
   arXiv:2504.10019, §2.
-* B. Sturmfels, *Gröbner Bases and Convex Polytopes*, Chapter 11.
+* B. Sturmfels, _Gröbner Bases and Convex Polytopes_, Chapter 11.
 -/
 
 public section
@@ -54,9 +59,9 @@ theorem IsSAGBIBasis.exists_aeval_eq_support_le
   obtain ⟨Q, r, hs⟩ := m.exists_isSubduction hb f
   exact ⟨Q, by simpa [hs.remainder_eq_zero h hf] using hs.eq_aeval_add.symm, hs.support_le⟩
 
-/-- If an element of a SAGBI subalgebra is zero or has leading exponent below `a`, it has an
-expression all of whose substituted monomials have leading exponent strictly below `a`.
-The zero case is certified by the empty support, including when `a = 0`. -/
+/-- If an element of a SAGBI subalgebra is zero or has leading exponent below {lean}`a`, it has an
+expression all of whose substituted monomials have leading exponent strictly below {lean}`a`.
+The zero case is certified by the empty support, including when $`a = 0`. -/
 theorem IsSAGBIBasis.exists_aeval_eq_support_lt
     (h : m.IsSAGBIBasis (Set.range b) A) (hb : ∀ i, b i ≠ 0) (hf : f ∈ A)
     {a : σ →₀ ℕ} (hfa : f = 0 ∨ m.degree f ≺[m] a) :
@@ -69,8 +74,9 @@ theorem IsSAGBIBasis.exists_aeval_eq_support_lt
 
 variable {B : Set (MvPolynomial σ k)}
 
-/-- **Subduction.** Every element `f` of a subalgebra `A` with SAGBI basis `B` is a `k`-linear
-combination of products of elements of `B` whose leading exponents are at most that of `f`. -/
+/-- *Subduction.* Every element {lean}`f` of a subalgebra {lean}`A` with SAGBI basis {lean}`B` is a
+{lean}`k`-linear combination of products of elements of {lean}`B` whose leading exponents are at
+most that of {lean}`f`. -/
 theorem IsSAGBIBasis.mem_span (h : m.IsSAGBIBasis B A) (hf : f ∈ A) :
     f ∈ Submodule.span k {g ∈ Submonoid.closure B | m.degree g ≼[m] m.degree f} := by
   classical
@@ -99,9 +105,9 @@ theorem IsSAGBIBasis.mem_span (h : m.IsSAGBIBasis B A) (hf : f ∈ A) :
   simpa only [← map_smul, smul_monomial, smul_eq_mul, mul_one] using
     Submodule.smul_mem _ (Q.coeff u) hmem
 
-/-- Over a field, `B ⊆ A` is a SAGBI basis of `A` if and only if every element `f` of `A` is a
-`k`-linear combination of products of elements of `B` whose leading exponents are at most that
-of `f`. -/
+/-- Over a field, $`B \subseteq A` is a SAGBI basis of {lean}`A` if and only if every element $`f`
+of {lean}`A` is a {lean}`k`-linear combination of products of elements of {lean}`B` whose leading
+exponents are at most that of $`f`. -/
 theorem isSAGBIBasis_iff_forall_mem_span :
     m.IsSAGBIBasis B A ↔ B ⊆ A ∧
       ∀ f ∈ A, f ∈ Submodule.span k {g ∈ Submonoid.closure B | m.degree g ≼[m] m.degree f} := by
@@ -122,7 +128,7 @@ theorem isSAGBIBasis_iff_forall_mem_span :
   rw [LinearMap.mem_ker, lcoeff_apply] at hf'
   exact hf0 (m.coeff_degree_eq_zero_iff.1 hf')
 
-/-- A SAGBI basis of `A` generates `A` as a `k`-algebra. -/
+/-- A SAGBI basis of {lean}`A` generates {lean}`A` as a {lean}`k`-algebra. -/
 theorem IsSAGBIBasis.adjoin_eq (h : m.IsSAGBIBasis B A) : Algebra.adjoin k B = A := by
   refine le_antisymm (Algebra.adjoin_le h.subset) fun f hf ↦ ?_
   rw [← Subalgebra.mem_toSubmodule, Algebra.adjoin_eq_span]

@@ -8,20 +8,23 @@ module
 public import Mathlib.RingTheory.MvPolynomial.WeightedHomogeneous
 public import TauCeti.LinearAlgebra.Finsupp.LSum
 public import TauCeti.RingTheory.MvPolynomial.Ideal
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Constant coefficient reduction of maps between free polynomial modules
 
 Setting every variable to zero reduces a semilinear map between free modules over
-`MvPolynomial σ R` to an `R`-linear map when its scalar homomorphism preserves constant
-coefficients. This file constructs that reduction over a commutative semiring and records
-its compatibility with composition and linear operations.
+$`\operatorname{MvPolynomial}(\sigma, R)` to an $`R`-linear map when its scalar homomorphism
+preserves constant coefficients. This file constructs that reduction over a commutative semiring and
+records its compatibility with composition and linear operations.
 
-For inputs in the `k`-th power of the ideal of variables, the coefficients of total degree `k`
-are computed by the reduced map (`LinearMap.coeff_apply_of_mem_pow_idealOfVars`). For a weighted
-homogeneous map, reduction respects the induced degrees on generators and commutes with filtering
-by a set of degrees (`LinearMap.filter_constantCoeffReduction_apply`). These facts provide the
-polynomial input to graded exactness arguments.
+For inputs in the $`k`-th power of the ideal of variables, the coefficients of total degree $`k` are
+computed by the reduced map ({forward}`LinearMap.coeff_apply_of_mem_pow_idealOfVars`). For a
+weighted homogeneous map, reduction respects the induced degrees on generators and commutes with
+filtering by a set of degrees ({forward}`LinearMap.filter_constantCoeffReduction_apply`). These
+facts provide the polynomial input to graded exactness arguments.
 -/
 
 public section
@@ -36,8 +39,8 @@ section Reduction
 
 variable [CommSemiring R] {μ : Type*} {τ : MvPolynomial σ R →+* MvPolynomial σ R}
 
-/-- If `f₀` and `g₀` are the reductions of `f` and `g` modulo the variables, then `g₀ ∘ f₀` is the
-reduction of `g ∘ f`. -/
+/-- If {lean}`f₀` and {lean}`g₀` are the reductions of {lean}`f` and {lean}`g` modulo the variables,
+then $`g_0 \circ f_0` is the reduction of $`g \circ f`. -/
 theorem comp_apply_mapRange_constantCoeff
     (g : (κ →₀ MvPolynomial σ R) →ₗ[MvPolynomial σ R] (μ →₀ MvPolynomial σ R))
     (f : (ι →₀ MvPolynomial σ R) →ₗ[MvPolynomial σ R] (κ →₀ MvPolynomial σ R))
@@ -50,8 +53,8 @@ theorem comp_apply_mapRange_constantCoeff
       ((g ∘ₗ f) x).mapRange constantCoeff (map_zero _) := by
   rw [comp_apply, hf₀, hg₀, comp_apply]
 
-/-- A reduction modulo the variables is determined by the map it reduces: reductions `f₀` of `f`
-and `f₀'` of `f'` agree when `f = f'`. -/
+/-- A reduction modulo the variables is determined by the map it reduces: reductions {lean}`f₀` of
+{lean}`f` and {lean}`f₀'` of {lean}`f'` agree when $`f = f'`. -/
 theorem eq_of_mapRange_constantCoeff (f₀ f₀' : (ι →₀ R) →ₗ[R] (κ →₀ R))
     {f f' : (ι →₀ MvPolynomial σ R) →ₛₗ[τ] (κ →₀ MvPolynomial σ R)}
     (hf₀ : ∀ x, f₀ (x.mapRange constantCoeff (map_zero _)) =
@@ -64,19 +67,19 @@ theorem eq_of_mapRange_constantCoeff (f₀ f₀' : (ι →₀ R) →ₗ[R] (κ �
     (fun c ↦ ⟨C c, constantCoeff_C σ c⟩) x
   rw [hf₀, hf₀', h]
 
-/-- The reduction of a semilinear map `f : (ι →₀ S) → (κ →₀ S)` modulo the variables, for
-`S = R[V_v : v ∈ σ]`: the `R`-linear map `(ι →₀ R) → (κ →₀ R)` whose matrix coefficients are the
-constant coefficients of those of `f`. When the scalar homomorphism preserves constant
-coefficients, it commutes with taking constant coefficients
-(`LinearMap.constantCoeffReduction_mapRange_constantCoeff`). -/
+/-- The reduction of a semilinear map $`f : (\iota \to_0 S) \to (\kappa \to_0 S)` modulo the
+variables, for $`S = R[V_v : v \in \sigma]`: the {lean}`R`-linear map {lean}`(ι →₀ R) → (κ →₀ R)`
+whose matrix coefficients are the constant coefficients of those of {lean}`f`. When the scalar
+homomorphism preserves constant coefficients, it commutes with taking constant coefficients
+({forward}`LinearMap.constantCoeffReduction_mapRange_constantCoeff`). -/
 noncomputable def constantCoeffReduction
     (f : (ι →₀ MvPolynomial σ R) →ₛₗ[τ] (κ →₀ MvPolynomial σ R)) :
     (ι →₀ R) →ₗ[R] (κ →₀ R) :=
   Finsupp.linearCombination R fun i ↦
     (f (Finsupp.single i 1)).mapRange constantCoeff (map_zero _)
 
-/-- The matrix coefficients of the reduction of `f` modulo the variables are the constant
-coefficients of those of `f`. -/
+/-- The matrix coefficients of the reduction of {lean}`f` modulo the variables are the constant
+coefficients of those of {lean}`f`. -/
 @[simp]
 theorem constantCoeffReduction_single_apply
     (f : (ι →₀ MvPolynomial σ R) →ₛₗ[τ] (κ →₀ MvPolynomial σ R)) (i : ι) (c : R)
@@ -85,10 +88,10 @@ theorem constantCoeffReduction_single_apply
       c * constantCoeff (f (Finsupp.single i 1) j) := by
   simp [constantCoeffReduction]
 
-/-- **The reduction commutes with setting the variables to zero.** Applying
-`constantCoeffReduction f` to the constant coefficients of `x` gives the constant coefficients of
-`f x`, provided the scalar homomorphism preserves constant coefficients. The default
-hypothesis handles linear maps. -/
+/-- *The reduction commutes with setting the variables to zero.* Applying
+{lean}`constantCoeffReduction f` to the constant coefficients of {lean}`x` gives the constant
+coefficients of {lean}`f x`, provided the scalar homomorphism preserves constant coefficients. The
+default hypothesis handles linear maps. -/
 @[simp]
 theorem constantCoeffReduction_mapRange_constantCoeff
     (f : (ι →₀ MvPolynomial σ R) →ₛₗ[τ] (κ →₀ MvPolynomial σ R))
@@ -178,8 +181,8 @@ section Coefficients
 
 variable [CommSemiring R]
 
-/-- On `J ^ k • (ι →₀ S)`, the coefficients of `f` in total degree `k` are computed by the
-canonical reduction of `f` modulo the variables. -/
+/-- On $`J^k \cdot (\iota \to_0 S)`, the coefficients of {lean}`f` in total degree {lean}`k` are
+computed by the canonical reduction of {lean}`f` modulo the variables. -/
 theorem coeff_apply_of_mem_pow_idealOfVars
     (f : (ι →₀ MvPolynomial σ R) →ₗ[MvPolynomial σ R] (κ →₀ MvPolynomial σ R))
     {k : ℕ} {z : ι →₀ MvPolynomial σ R} (hz : ∀ i, z i ∈ idealOfVars σ R ^ k)
@@ -197,7 +200,8 @@ section Degrees
 
 variable [CommSemiring R] {w : σ → ℤ} {g : ι → ℤ} {g' : κ → ℤ} {r : ℤ}
 
-/-- The reduction of `f` moves the source generator degree `g` to the target degree `g'` by `r`. -/
+/-- The reduction of {lean}`f` moves the source generator degree {lean}`g` to the target degree
+{lean}`g'` by {lean}`r`. -/
 theorem degree_eq_of_constantCoeffReduction_single_apply_ne_zero
     (f : (ι →₀ MvPolynomial σ R) →ₗ[MvPolynomial σ R] (κ →₀ MvPolynomial σ R))
     (hhom : ∀ i j, IsWeightedHomogeneous w (f (Finsupp.single i 1) j) (g i + r - g' j))
@@ -208,8 +212,8 @@ theorem degree_eq_of_constantCoeffReduction_single_apply_ne_zero
   rw [map_zero] at this
   omega
 
-/-- The reduction of `f` commutes with restricting to generators in a set of degrees, up to the
-shift by `r`. -/
+/-- The reduction of {lean}`f` commutes with restricting to generators in a set of degrees, up to
+the shift by {lean}`r`. -/
 theorem filter_constantCoeffReduction_apply
     (f : (ι →₀ MvPolynomial σ R) →ₗ[MvPolynomial σ R] (κ →₀ MvPolynomial σ R))
     (hhom : ∀ i j, IsWeightedHomogeneous w (f (Finsupp.single i 1) j) (g i + r - g' j))

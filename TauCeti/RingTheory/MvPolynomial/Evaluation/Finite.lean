@@ -11,6 +11,8 @@ import Mathlib.RingTheory.Artinian.Module
 import Mathlib.RingTheory.Localization.FractionRing
 import Mathlib.RingTheory.MvPolynomial.Tower
 
+set_option doc.verso true
+
 /-!
 # Finite evaluation tests for polynomial submodules
 
@@ -65,7 +67,7 @@ namespace TauCeti
 variable {σ R : Type*} [CommRing R] [IsDomain R] [Finite σ]
 
 /-- A fixed finite set in a box with infinite sides tests zero for every polynomial
-of total degree at most `D` over an integral domain. -/
+of total degree at most {lean}`D` over an integral domain. -/
 theorem exists_finset_eq_zero_iff_forall_eval_eq_zero_of_totalDegree_le (D : ℕ)
     (s : σ → Set R) (hs : ∀ i, (s i).Infinite) :
     ∃ T : Finset (σ → R), (↑T : Set (σ → R)) ⊆ Set.pi Set.univ s ∧

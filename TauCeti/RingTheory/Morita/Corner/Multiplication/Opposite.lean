@@ -15,9 +15,11 @@ set_option doc.verso true
 /-!
 # Multiplication for the opposite idempotent
 
-Reversing a tensor `x ⊗ y` in `Ae ⊗[eAe] eA` gives `op y ⊗ op x` in the corresponding
+Reversing a tensor $`x \otimes y` in $`Ae \otimes_{eAe} eA` gives
+$`\operatorname{op}(y) \otimes \operatorname{op}(x)` in the corresponding
 tensor product over the corner of the opposite ring. Under this equivalence multiplication
-is carried to its opposite. In particular, `IsIdempotentElem.injective_idealMul_op_iff`
+is carried to its opposite. In particular,
+{forward}`IsIdempotentElem.injective_idealMul_op_iff`
 transports injectivity between the two sides for an arbitrary ring.
 
 ## References

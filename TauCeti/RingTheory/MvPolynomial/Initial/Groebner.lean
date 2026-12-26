@@ -9,6 +9,9 @@ public import TauCeti.RingTheory.MvPolynomial.Initial.Ideal
 public import TauCeti.RingTheory.MvPolynomial.Groebner.Cone
 public import TauCeti.RingTheory.MvPolynomial.Groebner.Finite
 public import TauCeti.RingTheory.MvPolynomial.Groebner.Map
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Computing weight-initial ideals by Gröbner bases
@@ -25,17 +28,17 @@ ideal with the original monomial-order leading-term ideal. This only represents 
 data needed for this ideal, not every comparison of the monomial order.
 
 Since a change of coefficients carries a Gröbner basis whose nonzero members have unit leading
-coefficients to a Gröbner basis of the extended ideal, it commutes with taking weight-initial
-ideals whenever the weight-refined order admits such a basis
-(`MonomialOrder.IsGroebnerBasis.weightInitialIdeal_map`). Over a field `k`,
-for every ring homomorphism `φ : k →+* S`, for instance a field extension, the weight-initial
-ideal of the extension of an ideal `I` is the extension of the weight-initial ideal of `I`
-(`Ideal.weightInitialIdeal_map`).
+coefficients to a Gröbner basis of the extended ideal, it commutes with taking weight-initial ideals
+whenever the weight-refined order admits such a basis
+({forward}`MonomialOrder.IsGroebnerBasis.weightInitialIdeal_map`). Over a field $`k`, for every ring
+homomorphism $`\varphi` from $`k` to $`S`, for instance a field extension, the weight-initial ideal
+of the extension of an ideal $`I` is the extension of the weight-initial ideal of $`I`
+({forward}`Ideal.weightInitialIdeal_map`).
 
 ## References
 
-* B. Sturmfels, *Gröbner Bases and Convex Polytopes*, AMS, 1996, Chapters 1–2.
-* D. Cox, J. Little, D. O'Shea, *Ideals, Varieties, and Algorithms*, Chapter 2, §6
+* B. Sturmfels, _Gröbner Bases and Convex Polytopes_, AMS, 1996, Chapters 1–2.
+* D. Cox, J. Little, D. O'Shea, _Ideals, Varieties, and Algorithms_, Chapter 2, §6
   (standard representations and Gröbner bases).
 -/
 
@@ -84,8 +87,8 @@ theorem IsRemainder.weightInitialForm_mem_span
         (by simpa [add_comm] using hlt))]
     exact zero_mem _
 
-/-- A coefficient map that does not kill the leading coefficient of `f` for the weight-refined
-order commutes with taking the weight-initial form of `f`. -/
+/-- A coefficient map that does not kill the leading coefficient of {lean}`f` for the weight-refined
+order commutes with taking the weight-initial form of {lean}`f`. -/
 theorem weightInitialForm_map_of_leadingCoeff_ne_zero {S : Type*} [CommSemiring S]
     (φ : R →+* S) (h : φ ((m.weightRefinement w).leadingCoeff f) ≠ 0) :
     weightInitialForm w (map φ f) = map φ (weightInitialForm w f) :=
@@ -164,10 +167,10 @@ theorem exists_pos_weight_weightInitialIdeal_eq_span_leadingTerm {k : Type*} [Fi
     fun g _ ↦ m.isUnit_leadingCoeff.2
   exact ⟨w, hw, heq⟩
 
-/-- **Weight-initial ideals under extension of coefficients.** If `I` has a Gröbner basis for the
-weight-refined order whose nonzero members have unit leading coefficients, then the weight-initial
-ideal of the extension of `I` along a coefficient map `φ` is the extension of the weight-initial
-ideal of `I`. -/
+/-- *Weight-initial ideals under extension of coefficients.* If {lean}`I` has a Gröbner basis for
+the weight-refined order whose nonzero members have unit leading coefficients, then the
+weight-initial ideal of the extension of {lean}`I` along a coefficient map {lean}`φ` is the
+extension of the weight-initial ideal of {lean}`I`. -/
 theorem IsGroebnerBasis.weightInitialIdeal_map {S : Type*} [CommRing S] (φ : R →+* S)
     (h : (m.weightRefinement w).IsGroebnerBasis G I)
     (hG : ∀ g ∈ G, g ≠ 0 → IsUnit ((m.weightRefinement w).leadingCoeff g)) :
@@ -187,9 +190,10 @@ end MonomialOrder
 
 namespace Ideal
 
-/-- **Weight-initial ideals under extension of a field of coefficients.** For a field `k` and a
-ring homomorphism `φ : k →+* S`, for instance a field extension, the weight-initial ideal of the
-extension of an ideal `I` of `k[σ]` is the extension of the weight-initial ideal of `I`. -/
+/-- *Weight-initial ideals under extension of a field of coefficients.* For a field {lean}`k` and a
+ring homomorphism {lean}`φ : k →+* S`, for instance a field extension, the weight-initial ideal of
+the extension of an ideal {lean}`I` of $`k[\sigma]` is the extension of the weight-initial ideal of
+{lean}`I`. -/
 @[simp]
 theorem weightInitialIdeal_map {σ k S : Type*} [Field k] [CommRing S] (φ : k →+* S)
     (I : Ideal (MvPolynomial σ k)) (w : σ → ℕ) :

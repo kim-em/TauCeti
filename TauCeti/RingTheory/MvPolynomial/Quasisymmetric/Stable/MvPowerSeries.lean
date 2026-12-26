@@ -11,62 +11,67 @@ import TauCeti.Data.Finsupp.Fin
 import TauCeti.RingTheory.MvPolynomial.OrderAt
 import TauCeti.RingTheory.MvPowerSeries.InitialSegment
 import TauCeti.RingTheory.MvPowerSeries.Rename
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # The quasisymmetric functions as quasisymmetric power series
 
-A quasisymmetric function over a commutative semiring `R` is a compatible family of quasisymmetric
-polynomials of bounded degree, one in each finite alphabet `Fin d`. Reading all of them at once
-gives a power series in the countably many variables `x₀, x₁, …`: its coefficient at an exponent
-vector `s : ℕ →₀ ℕ` is the coefficient of the same monomial in the specialization to any alphabet
-`Fin d` containing the support of `s`. This is the classical description of `QSym_R` as the ring of
-quasisymmetric power series of bounded degree.
+A quasisymmetric function over a commutative semiring $`R` is a compatible family of quasisymmetric
+polynomials of bounded degree, one in each finite alphabet {forward_lean}`Fin d`. Reading all of
+them at once gives a power series in the countably many variables $`x_0, x_1, \ldots`: its
+coefficient at an exponent vector $`s : \mathbb{N} \to_0 \mathbb{N}` is the coefficient of the same
+monomial in the specialization to any alphabet {forward_lean}`Fin d` containing the support of $`s`.
+This is the classical description of $`\operatorname{QSym}_R` as the ring of quasisymmetric power
+series of bounded degree.
 
-The map is the algebra homomorphism `TauCeti.QuasisymmetricFunction.toMvPowerSeries R`, the lift
-(`MvPowerSeries.liftFin`) of the specializations. It is characterized by
-`TauCeti.QuasisymmetricFunction.killCompl_toMvPowerSeries`: setting the variables
-`x_d, x_(d+1), …` to zero turns it into the specialization to `d` variables. It is injective, since
-the specializations detect equality, and its image is the set of power series that are
-quasisymmetric (`MvPowerSeries.IsQuasisymmetric`) and of bounded degree (all coefficients vanish
-above some total degree). The power series of the monomial quasisymmetric function `M_α` is the sum
-of the monomials of composition `α`, so a quasisymmetric power series of bounded degree is the
-finite combination of the `M_α` with its own coefficients at the monomials
-`x₀^(a_0) ⋯ x_(k-1)^(a_(k-1))`.
+The map is the algebra homomorphism {forward}`TauCeti.QuasisymmetricFunction.toMvPowerSeries`
+applied to $`R`, the lift ({name}`MvPowerSeries.liftFin`) of the specializations. It is
+characterized by {forward}`TauCeti.QuasisymmetricFunction.killCompl_toMvPowerSeries`: setting the
+variables $`x_d, x_{d+1}, \ldots` to zero turns it into the specialization to $`d` variables. It is
+injective, since the specializations detect equality, and its image is the set of power series that
+are quasisymmetric ({name}`MvPowerSeries.IsQuasisymmetric`) and of bounded degree (all coefficients
+vanish above some total degree). The power series of the monomial quasisymmetric function
+$`M_{\alpha}` is the sum of the monomials of composition $`\alpha`, so a quasisymmetric power series
+of bounded degree is the finite combination of the $`M_{\alpha}` with its own coefficients at the
+monomials $`x_0^{a_0} \cdots x_{k-1}^{a_{k-1}}`.
 
-The corresponding map for the symmetric functions, `TauCeti.SymmetricFunction.toMvPowerSeries`, is
-the composite with the inclusion `ι : Λ_R → QSym_R`.
+The corresponding map for the symmetric functions,
+{name (scope := "TauCeti.RingTheory.MvPolynomial.Symmetric.Stable.MvPowerSeries")}`TauCeti.SymmetricFunction.toMvPowerSeries`,
+is the composite with the inclusion $`\iota : \Lambda_R \to \operatorname{QSym}_R`.
 
-Bounded degree cannot be dropped: over a nontrivial `R`, `∏ᵢ (1 + xᵢ)` is quasisymmetric, but has a
-nonzero homogeneous component in every degree.
+Bounded degree cannot be dropped: over a nontrivial $`R`, $`\prod_i (1 + x_i)` is quasisymmetric,
+but has a nonzero homogeneous component in every degree.
 
 ## Main definitions
 
-* `TauCeti.QuasisymmetricFunction.toMvPowerSeries R`: the algebra homomorphism
-  `QSym_R →ₐ[R] R⟦x₀, x₁, …⟧`.
+* {forward}`TauCeti.QuasisymmetricFunction.toMvPowerSeries` applied to $`R`: the algebra
+  homomorphism $`\operatorname{QSym}_R \to R[[x_0, x_1, \ldots]]`.
 
 ## Main results
 
-* `TauCeti.QuasisymmetricFunction.killCompl_toMvPowerSeries`,
-  `TauCeti.QuasisymmetricFunction.coeff_embDomain_toMvPowerSeries`: the power series restricts to
-  every specialization.
-* `TauCeti.QuasisymmetricFunction.toMvPowerSeries_injective`: the map is injective.
-* `TauCeti.QuasisymmetricFunction.isQuasisymmetric_toMvPowerSeries`,
-  `TauCeti.QuasisymmetricFunction.homogeneousComponent_toMvPowerSeries`: the image is
+* {forward}`TauCeti.QuasisymmetricFunction.killCompl_toMvPowerSeries`,
+  {forward}`TauCeti.QuasisymmetricFunction.coeff_embDomain_toMvPowerSeries`: the power series
+  restricts to every specialization.
+* {forward}`TauCeti.QuasisymmetricFunction.toMvPowerSeries_injective`: the map is injective.
+* {forward}`TauCeti.QuasisymmetricFunction.isQuasisymmetric_toMvPowerSeries`,
+  {forward}`TauCeti.QuasisymmetricFunction.homogeneousComponent_toMvPowerSeries`: the image is
   quasisymmetric, and the map preserves homogeneous components.
-* `TauCeti.QuasisymmetricFunction.exists_forall_coeff_toMvPowerSeries_eq_zero`: the image has
-  bounded degree.
-* `TauCeti.QuasisymmetricFunction.coeff_toMvPowerSeries_of_stableMonomialQuasisymmetric`: the
-  power series of `M_α` is the sum of the monomials of composition `α`.
-* `TauCeti.QuasisymmetricFunction.mem_range_toMvPowerSeries_iff`: **the image is the set of
-  quasisymmetric power series of bounded degree.**
+* {forward}`TauCeti.QuasisymmetricFunction.exists_forall_coeff_toMvPowerSeries_eq_zero`: the image
+  has bounded degree.
+* {forward}`TauCeti.QuasisymmetricFunction.coeff_toMvPowerSeries_of_stableMonomialQuasisymmetric`:
+  the power series of $`M_{\alpha}` is the sum of the monomials of composition $`\alpha`.
+* {forward}`TauCeti.QuasisymmetricFunction.mem_range_toMvPowerSeries_iff`: *the image is the set of
+  quasisymmetric power series of bounded degree.*
 
 ## References
 
-* I. M. Gessel, *Multipartite P-partitions and inner products of skew Schur functions*,
+* I. M. Gessel, _Multipartite P-partitions and inner products of skew Schur functions_,
   Contemporary Mathematics 34 (1984), where quasisymmetric functions are power series.
-* R. P. Stanley, *Enumerative Combinatorics*, Volume 2, §7.19.
-* D. Grinberg and V. Reiner, *Hopf algebras in combinatorics*, arXiv:1409.8356, Section 5.1:
-  `QSym` as the quasisymmetric power series of bounded degree.
+* R. P. Stanley, _Enumerative Combinatorics_, Volume 2, §7.19.
+* D. Grinberg and V. Reiner, _Hopf algebras in combinatorics_, arXiv:1409.8356, Section 5.1:
+  $`\operatorname{QSym}` as the quasisymmetric power series of bounded degree.
 -/
 
 public section
@@ -80,50 +85,51 @@ namespace QuasisymmetricFunction
 variable {R : Type*} [CommSemiring R] {n : ℕ}
 
 variable (R) in
-/-- **The power series of a quasisymmetric function**: the algebra homomorphism from the ring
-`QSym_R` of quasisymmetric functions to the power series in the variables `x₀, x₁, …` whose
-coefficient at a monomial is the coefficient of the same monomial in the specialization to any
-finite alphabet containing its variables
-(`TauCeti.QuasisymmetricFunction.coeff_embDomain_toMvPowerSeries`). -/
+/-- *The power series of a quasisymmetric function*: the algebra homomorphism from the ring
+$`\operatorname{QSym}_R` of quasisymmetric functions to the power series in the variables
+$`x_0, x_1, \ldots` whose coefficient at a monomial is the coefficient of the same monomial in the
+specialization to any finite alphabet containing its variables
+({forward}`TauCeti.QuasisymmetricFunction.coeff_embDomain_toMvPowerSeries`). -/
 noncomputable def toMvPowerSeries : QuasisymmetricFunction R →ₐ[R] MvPowerSeries ℕ R :=
   MvPowerSeries.liftFin (fun d => (coeToMvPowerSeries.algHom R).comp (specialization R d))
     fun d e h => AlgHom.ext fun x => by
       simp [killCompl_specialization h]
 
-/-- **The power series of a quasisymmetric function restricts to its specializations**: setting the
-variables `x_d, x_(d+1), …` to zero gives the specialization to `d` variables. Together with
-`MvPowerSeries.ext_killCompl_finValEmbedding` this characterizes the power series. -/
+/-- *The power series of a quasisymmetric function restricts to its specializations*: setting the
+variables $`x_d, x_{d+1}, \ldots` to zero gives the specialization to {lean}`d` variables. Together
+with {name}`MvPowerSeries.ext_killCompl_finValEmbedding` this characterizes the power series. -/
 @[simp]
 theorem killCompl_toMvPowerSeries (d : ℕ) (x : QuasisymmetricFunction R) :
     MvPowerSeries.killCompl Fin.valEmbedding (toMvPowerSeries R x) =
       (specialization R d x : MvPowerSeries (Fin d) R) := by
   simp [toMvPowerSeries]
 
-/-- **The coefficients of the power series of a quasisymmetric function**: the coefficient at a
-monomial in the variables `x₀, …, x_(d-1)` is its coefficient in the specialization to `d`
-variables. -/
+/-- *The coefficients of the power series of a quasisymmetric function*: the coefficient at a
+monomial in the variables $`x_0, \ldots, x_{d-1}` is its coefficient in the specialization to
+{lean}`d` variables. -/
 @[simp]
 theorem coeff_embDomain_toMvPowerSeries {d : ℕ} (x : QuasisymmetricFunction R) (t : Fin d →₀ ℕ) :
     MvPowerSeries.coeff (t.embDomain Fin.valEmbedding) (toMvPowerSeries R x) =
       (specialization R d x).coeff t := by
   rw [← MvPowerSeries.coeff_killCompl, killCompl_toMvPowerSeries, coeff_coe]
 
-/-- **A quasisymmetric function is determined by its power series.** -/
+/-- *A quasisymmetric function is determined by its power series.* -/
 theorem toMvPowerSeries_injective : Function.Injective (toMvPowerSeries R) := fun x y h =>
   ext_specialization fun d => coe_injective _ _ <| by
     rw [← killCompl_toMvPowerSeries, h, killCompl_toMvPowerSeries]
 
 /-! ### The image -/
 
-/-- **The power series of a quasisymmetric function is quasisymmetric.** -/
+/-- *The power series of a quasisymmetric function is quasisymmetric.* -/
 theorem isQuasisymmetric_toMvPowerSeries (x : QuasisymmetricFunction R) :
     (toMvPowerSeries R x).IsQuasisymmetric :=
   MvPowerSeries.isQuasisymmetric_iff_forall_killCompl_finValEmbedding.mpr fun d => by
     rw [killCompl_toMvPowerSeries, MvPowerSeries.isQuasisymmetric_coe]
     exact isQuasisymmetric_specialization d x
 
-/-- **The power series of a quasisymmetric function has the same homogeneous components**: its
-component of degree `n` is the power series of the component of `x` of degree `n`. -/
+/-- *The power series of a quasisymmetric function has the same homogeneous components*: its
+component of degree {lean}`n` is the power series of the component of {lean}`x` of degree {lean}`n`.
+-/
 theorem homogeneousComponent_toMvPowerSeries (n : ℕ) (x : QuasisymmetricFunction R) :
     MvPowerSeries.homogeneousComponent n (toMvPowerSeries R x) =
       toMvPowerSeries R (DirectSum.of _ n (x n)) :=
@@ -132,15 +138,15 @@ theorem homogeneousComponent_toMvPowerSeries (n : ℕ) (x : QuasisymmetricFuncti
       killCompl_toMvPowerSeries, ← coe_homogeneousComponent, homogeneousComponent_specialization,
       specialization_of]
 
-/-- **The coefficients of the power series of a quasisymmetric function by degree**: the coefficient
-at `s` is that of the power series of the homogeneous component of degree `|s|`. -/
+/-- *The coefficients of the power series of a quasisymmetric function by degree*: the coefficient
+at {lean}`s` is that of the power series of the homogeneous component of degree $`|s|`. -/
 theorem coeff_toMvPowerSeries_eq_of_degree (x : QuasisymmetricFunction R) (s : ℕ →₀ ℕ) :
     MvPowerSeries.coeff s (toMvPowerSeries R x) =
       MvPowerSeries.coeff s (toMvPowerSeries R (DirectSum.of _ s.degree (x s.degree))) := by
   rw [← homogeneousComponent_toMvPowerSeries, MvPowerSeries.coeff_homogeneousComponent,
     ite_eq_left rfl]
 
-/-- **The power series of a quasisymmetric function has bounded degree**: its coefficients vanish
+/-- *The power series of a quasisymmetric function has bounded degree*: its coefficients vanish
 above some total degree. -/
 theorem exists_forall_coeff_toMvPowerSeries_eq_zero (x : QuasisymmetricFunction R) :
     ∃ N : ℕ, ∀ s : ℕ →₀ ℕ, N < s.degree → MvPowerSeries.coeff s (toMvPowerSeries R x) = 0 := by
@@ -150,9 +156,9 @@ theorem exists_forall_coeff_toMvPowerSeries_eq_zero (x : QuasisymmetricFunction 
     hs.not_ge (Finset.le_sup (f := id) hmem)
   rw [coeff_toMvPowerSeries_eq_of_degree, hx, map_zero, map_zero, map_zero]
 
-/-- **The power series of a monomial quasisymmetric function** `M_α` is the sum of the monomials of
-composition `α`: its coefficient at `s` is `1` when the nonzero exponents of `s`, in the order of
-the variables, are the parts of `α`, and `0` otherwise. -/
+/-- *The power series of a monomial quasisymmetric function* $`M_{\alpha}` is the sum of the
+monomials of composition {lean}`α`: its coefficient at {lean}`s` is $`1` when the nonzero exponents
+of {lean}`s`, in the order of the variables, are the parts of {lean}`α`, and $`0` otherwise. -/
 @[simp]
 theorem coeff_toMvPowerSeries_of_stableMonomialQuasisymmetric (α : Composition n) (s : ℕ →₀ ℕ) :
     MvPowerSeries.coeff s (toMvPowerSeries R
@@ -170,9 +176,9 @@ theorem coeff_toMvPowerSeries_of_stableMonomialQuasisymmetric (α : Composition 
   · rw [(isHomogeneous_monomialQuasisymmetric α).coeff_eq_zero h,
       ite_eq_right fun h' => h (congrArg Sigma.fst h')]
 
-/-- **The quasisymmetric functions are the quasisymmetric power series of bounded degree**: a power
-series in the variables `ℕ` is the power series of a quasisymmetric function exactly when it is
-quasisymmetric and its coefficients vanish above some total degree. -/
+/-- *The quasisymmetric functions are the quasisymmetric power series of bounded degree*: a power
+series in the variables $`\mathbb{N}` is the power series of a quasisymmetric function exactly when
+it is quasisymmetric and its coefficients vanish above some total degree. -/
 theorem mem_range_toMvPowerSeries_iff {f : MvPowerSeries ℕ R} :
     f ∈ (toMvPowerSeries R).range ↔
       f.IsQuasisymmetric ∧

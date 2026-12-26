@@ -10,35 +10,41 @@ public import Mathlib.Algebra.MvPolynomial.Eval
 public import Mathlib.Algebra.MvPolynomial.PDeriv
 public import Mathlib.RingTheory.MvPolynomial.Homogeneous
 import TauCeti.RingTheory.MvPolynomial.Homogeneous.Basic
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Evaluating multivariate polynomials at dual numbers
 
-Evaluating a polynomial `p` over `R` at the point of `R[ε]`, `ε² = 0`, whose coordinate `i` is
-`ε` and whose other coordinates are `0` reads off two coefficients of `p`: its constant
-coefficient and its coefficient of the variable `Xᵢ`,
+Evaluating a polynomial $`p` over $`R` at the point of $`R[\varepsilon]`, $`\varepsilon^2 = 0`,
+whose coordinate $`i` is $`\varepsilon` and whose other coordinates are $`0` reads off two
+coefficients of $`p`: its constant coefficient and its coefficient of the variable $`X_i`,
 
-  `p(ε eᵢ) = p(0) + (coefficient of Xᵢ in p) ε`.
+  $`p(\varepsilon(e_i)) = p(0) + (\operatorname{coefficient}(of, X_i, in, p))(\varepsilon)`.
 
-As this evaluation is a ring homomorphism, it extracts the linear coefficient of `Xᵢ` from an
+As this evaluation is a ring homomorphism, it extracts the linear coefficient of $`X_i` from an
 element that is only known through a universal property, such as the image of an element of the
 Lazard ring in a polynomial ring.
 
-More generally, evaluating `p` at `v + ε w` gives `p(v) + ε ∑ⱼ wⱼ ∂ⱼp(v)`, so derivatives of
-polynomials can be computed as values over the dual numbers.
+More generally, evaluating $`p` at $`v + \varepsilon w` gives
+$`p(v) + \varepsilon \sum_j w_j \, \partial_j p(v)`, so derivatives of polynomials can be computed
+as values over the dual numbers.
 
-At an infinitesimal point `ε x` with coordinates in an `R`-algebra `A`, the value is
-`p(0) + ε ℓ(x)`, where `ℓ` is the homogeneous component of degree one of `p`. Hence a point of
-`A[ε]` lying over the origin is a zero of `p` exactly when `p(0) = 0` and the linear part of `p`
-vanishes at it: the tangent space at the origin of the zero locus of an ideal is cut out by the
-linear parts of its elements.
+At an infinitesimal point $`\varepsilon x` with coordinates in an $`R`-algebra $`A`, the value is
+$`p(0) + \varepsilon \mathcal{l}(x)`, where $`\mathcal{l}` is the homogeneous component of degree
+one of $`p`. Hence a point of $`A[\varepsilon]` lying over the origin is a zero of $`p` exactly when
+$`p(0) = 0` and the linear part of $`p` vanishes at it: the tangent space at the origin of the zero
+locus of an ideal is cut out by the linear parts of its elements.
 
 ## Main results
 
-* `MvPolynomial.aeval_single_eps`: `p(ε eᵢ) = p(0) + (coefficient of Xᵢ in p) ε`.
-* `MvPolynomial.aeval_inl_add_inr`: `p(v + ε w) = p(v) + ε ∑ⱼ wⱼ ∂ⱼp(v)`.
-* `MvPolynomial.aeval_inr`: `p(ε x) = p(0) + ε ℓ(x)` over every `R`-algebra, with `ℓ` the
-  homogeneous component of degree one of `p`.
+* {forward}`MvPolynomial.aeval_single_eps`:
+  $`p(\varepsilon(e_i)) = p(0) + (\operatorname{coefficient}(of, X_i, in, p))(\varepsilon)`.
+* {forward}`MvPolynomial.aeval_inl_add_inr`:
+  $`p(v + \varepsilon w) = p(v) + \varepsilon \sum_j w_j \, \partial_j p(v)`.
+* {forward}`MvPolynomial.aeval_inr`: $`p(\varepsilon x) = p(0) + \varepsilon \mathcal{l}(x)` over
+  every $`R`-algebra, with $`\mathcal{l}` the homogeneous component of degree one of $`p`.
 -/
 
 public section
@@ -47,8 +53,9 @@ namespace MvPolynomial
 
 variable {σ R : Type*} [CommSemiring R]
 
-/-- **Evaluation at a dual-number point.** Evaluating a polynomial at `v + ε w`, where `ε² = 0`,
-gives its value at `v` plus `ε` times its derivative at `v` in the direction `w`. -/
+/-- *Evaluation at a dual-number point.* Evaluating a polynomial at $`v + \varepsilon w`, where
+$`\varepsilon^2 = 0`, gives its value at {lean}`v` plus $`\varepsilon` times its derivative at
+{lean}`v` in the direction {lean}`w`. -/
 theorem aeval_inl_add_inr [Fintype σ] (f : MvPolynomial σ R) (v w : σ → R) :
     aeval (fun j ↦ TrivSqZeroExt.inl (v j) + TrivSqZeroExt.inr (w j) :
         σ → TrivSqZeroExt R R) f =
@@ -76,10 +83,11 @@ theorem aeval_inl_add_inr [Fintype σ] (f : MvPolynomial σ R) (v w : σ → R) 
       congr 1
       exact Finset.sum_congr rfl fun _ _ ↦ by ring
 
-/-- **Evaluation at an infinitesimal point.** Evaluating a polynomial `p` over `R` at the point
-`ε x` of `A[ε]`, where `ε² = 0` and `x` has coordinates in an `R`-algebra `A`, gives the constant
-coefficient of `p` plus `ε` times the value at `x` of the homogeneous component of degree one of
-`p`. -/
+/-- *Evaluation at an infinitesimal point.* Evaluating a polynomial {lean}`p` over {lean}`R` at the
+point $`\varepsilon x` of $`A[\varepsilon]`, where $`\varepsilon^2 = 0` and {lean}`x` has
+coordinates in an {lean}`R`-algebra {lean}`A`, gives the constant coefficient of {lean}`p` plus
+$`\varepsilon` times the value at {lean}`x` of the homogeneous component of degree one of {lean}`p`.
+-/
 theorem aeval_inr {A : Type*} [CommSemiring A] [Algebra R A] (p : MvPolynomial σ R)
     (x : σ → A) :
     aeval (fun i ↦ (TrivSqZeroExt.inr (x i) : TrivSqZeroExt A A)) p =
@@ -100,8 +108,8 @@ theorem aeval_inr {A : Type*} [CommSemiring A] [Algebra R A] (p : MvPolynomial �
 
 variable [DecidableEq σ]
 
-/-- Evaluating `p` at the point `ε eᵢ` of the dual numbers gives
-`p(0) + (coefficient of Xᵢ in p) ε`. -/
+/-- Evaluating {lean}`p` at the point $`\varepsilon e_i` of the dual numbers gives
+$`p(0) + (\operatorname{coefficient}(of, X_i, in, p))(\varepsilon)`. -/
 theorem aeval_single_eps (i : σ) (p : MvPolynomial σ R) :
     aeval (Pi.single i (DualNumber.eps : DualNumber R)) p =
       algebraMap R (DualNumber R) (constantCoeff p) +

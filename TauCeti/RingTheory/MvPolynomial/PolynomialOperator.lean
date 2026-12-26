@@ -10,51 +10,57 @@ public import TauCeti.Algebra.MvPolynomial.Monomial
 public import TauCeti.Algebra.MvPolynomial.PolynomialOperator
 public import TauCeti.RingTheory.MvPolynomial.BinaryMonomial
 import TauCeti.Algebra.Module.Rat
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
-# Powers of the operators `X a ∂_b` and the `sl₂`-ladder on binary forms
+# Powers of the operators $`X(a)\,\partial_b` and the $`sl_2`-ladder on binary forms
 
-For variables `a` and `b`, `TauCeti.polynomialOperator R a b` is the derivation `X a ∂_b` of
-`R[Xᵢ : i ∈ σ]` (defined in `TauCeti.Algebra.MvPolynomial.PolynomialOperator`, together with its
-action on variables and monomials, the preservation of homogeneous degrees and the commutation
-relations of the elementary matrices). This file computes its powers, as linear endomorphisms, on
-monomials. They make `X a ∂_b` the infinitesimal form of the substitution of standard vectors
-`TauCeti.polynomialAction`: for `a ≠ b` the transvection `1 + t E_ab` acts as the finite
-exponential series `∑ₖ tᵏ / k! (X a ∂_b)ᵏ`.
+For variables $`a` and $`b`, {name}`TauCeti.polynomialOperator` applied to $`R`, $`a` and $`b`
+is the derivation $`X(a)\,\partial_b` of $`R[X_i : i \in \sigma]` (defined in
+{module}`TauCeti.Algebra.MvPolynomial.PolynomialOperator`, together with its action on variables and
+monomials, the preservation of homogeneous degrees and the commutation relations of the elementary
+matrices). This file computes its powers, as linear endomorphisms, on monomials. They make
+$`X(a)\,\partial_b` the infinitesimal form of the substitution of standard vectors
+{name}`TauCeti.polynomialAction`: for $`a \ne b` the transvection $`1 + t E_{ab}` acts as the finite
+exponential series $`\sum_k \frac{t^k}{k!} (X(a)\,\partial_b)^k`.
 
-In two variables, with `x = X 0` and `y = X 1`, the raising operator `E = x ∂_y`, the lowering
-operator `F = y ∂_x` and `H = ⁅E, F⁆ = x ∂_x - y ∂_y` form an `sl₂`-triple. On the binary monomials
-`e_i = x ^ (d - i) * y ^ i` they act by the ladder formulas
+In two variables, with $`x = X(0)` and $`y = X(1)`, the raising operator $`E = x\,\partial_y`, the
+lowering operator $`F = y\,\partial_x` and $`H = [E, F] = x\,\partial_x - y\,\partial_y` form an
+$`sl_2`-triple. On the binary monomials $`e_i = x^{d - i} \cdot y^i` they act by the ladder formulas
 
-`E e_i = i e_(i-1)`, `F e_i = (d - i) e_(i+1)`, `H e_i = (d - 2i) e_i`,
+$`E e_i = i e_{i-1}`, $`F e_i = (d - i) e_{i+1}`, $`H e_i = (d - 2i) e_i`,
 
-with zero endpoints. The transvections `!![1, t; 0, 1]` and `!![1, 0; t, 1]` act as the
-exponentials of `t E` and `t F`. The `sl₂`-triple itself and the primitive vector `x ^ d` are in
-`TauCeti/Algebra/Lie/Sl2/BinaryForm.lean`.
+with zero endpoints. The transvections {forward_lean}`!![1, t; 0, 1]` and
+{forward_lean}`!![1, 0; t, 1]` act as the exponentials of $`t E` and $`t F`. The $`sl_2`-triple
+itself and the primitive vector $`x^d` are in {module -checked}`TauCeti.Algebra.Lie.Sl2.BinaryForm`.
 
 ## Main results
 
-* `TauCeti.polynomialOperator_mul`: `X a ∂_b` satisfies the Leibniz rule.
-* `TauCeti.pow_polynomialOperator_X_pow`: for `a ≠ b`,
-  `(X a ∂_b)ᵏ (X b ^ m) = m(m-1)⋯(m-k+1) X a ^ k X b ^ (m-k)`.
-* `TauCeti.pow_polynomialOperator_monomial`: for `a ≠ b`, the same formula on a monomial `r X^s`.
-* `TauCeti.polynomialAction_transvection_monomial`: the transvection `1 + t E_ab` on a monomial,
-  with binomial coefficients, in every characteristic.
-* `TauCeti.polynomialAction_transvection`: the transvection `1 + t E_ab` acts as
-  `∑ₖ tᵏ / k! (X a ∂_b)ᵏ`.
-* `TauCeti.pow_polynomialOperator_zero_one_polynomialMonomial`,
-  `TauCeti.pow_polynomialOperator_one_zero_polynomialMonomial`: the ladder formulas on the binary
-  monomials.
-* `TauCeti.polynomialAction_transvection_zero_one_polynomialMonomial`,
-  `TauCeti.polynomialAction_transvection_one_zero_polynomialMonomial`: the transvections
-  `!![1, t; 0, 1]` and `!![1, 0; t, 1]` on the binary monomials, with binomial coefficients, in
-  every characteristic.
-* `TauCeti.lie_polynomialOperator_zero_one_one_zero`: `⁅x ∂_y, y ∂_x⁆ = x ∂_x - y ∂_y`.
+* {forward}`TauCeti.polynomialOperator_mul`: $`X(a)\,\partial_b` satisfies the Leibniz rule.
+* {forward}`TauCeti.pow_polynomialOperator_X_pow`: for $`a \ne b`,
+  $`(X(a)\,\partial_b)^k (X(b)^m) = m(m-1)\cdots(m-k+1) X(a)^k X(b)^{m-k}`.
+* {forward}`TauCeti.pow_polynomialOperator_monomial`: for $`a \ne b`, the same formula on a monomial
+  $`r X^s`.
+* {forward}`TauCeti.polynomialAction_transvection_monomial`: the transvection $`1 + t E_{ab}` on a
+  monomial, with binomial coefficients, in every characteristic.
+* {forward}`TauCeti.polynomialAction_transvection`: the transvection $`1 + t E_{ab}` acts as
+  $`\sum_k \frac{t^k}{k!} (X(a)\,\partial_b)^k`.
+* {forward}`TauCeti.pow_polynomialOperator_zero_one_polynomialMonomial`,
+  {forward}`TauCeti.pow_polynomialOperator_one_zero_polynomialMonomial`: the ladder formulas on the
+  binary monomials.
+* {forward}`TauCeti.polynomialAction_transvection_zero_one_polynomialMonomial`,
+  {forward}`TauCeti.polynomialAction_transvection_one_zero_polynomialMonomial`: the transvections
+  {forward_lean}`!![1, t; 0, 1]` and {forward_lean}`!![1, 0; t, 1]` on the binary monomials, with
+  binomial coefficients, in every characteristic.
+* {forward}`TauCeti.lie_polynomialOperator_zero_one_one_zero`:
+  $`[x\,\partial_y, y\,\partial_x] = x\,\partial_x - y\,\partial_y`.
 
 ## References
 
-* P. Etingof, *Lie Groups and Lie Algebras*, arXiv:2201.09397v5, §11.4, pp. 62–64: the
-  representations of `sl₂` on homogeneous polynomials in two variables and their ladder.
+* P. Etingof, _Lie Groups and Lie Algebras_, arXiv:2201.09397v5, §11.4, pp. 62–64: the
+  representations of $`sl_2` on homogeneous polynomials in two variables and their ladder.
 -/
 
 public section
@@ -67,7 +73,7 @@ section Operator
 
 variable {σ R : Type*} [CommSemiring R]
 
-/-- `X a ∂_b` satisfies the Leibniz rule. -/
+/-- $`X(a)\,\partial_b` satisfies the Leibniz rule. -/
 theorem polynomialOperator_mul (a b : σ) (p q : MvPolynomial σ R) :
     polynomialOperator R a b (p * q) =
       polynomialOperator R a b p * q + p * polynomialOperator R a b q := by
@@ -77,8 +83,8 @@ theorem polynomialOperator_mul (a b : σ) (p q : MvPolynomial σ R) :
 theorem polynomialOperator_C (a b : σ) (r : R) : polynomialOperator R a b (C r) = 0 := by
   simp
 
-/-- `X a ∂_a` multiplies a monomial by its degree in `a`. This takes precedence over
-`polynomialOperator_monomial` on the diagonal. -/
+/-- $`X(a)\,\partial_a` multiplies a monomial by its degree in {lean}`a`. This takes precedence over
+{name}`polynomialOperator_monomial` on the diagonal. -/
 @[simp high]
 theorem polynomialOperator_self_monomial (a : σ) (s : σ →₀ ℕ) (r : R) :
     polynomialOperator R a a (monomial s r) = s a • monomial s r := by
@@ -91,7 +97,7 @@ section Power
 
 variable {σ R : Type*} [CommSemiring R] {a b : σ}
 
-/-- For `a ≠ b`, `(X a ∂_b)ᵏ (X b ^ m) = m(m-1)⋯(m-k+1) X a ^ k X b ^ (m - k)`. -/
+/-- For $`a \ne b`, $`(X(a)\,\partial_b)^k (X(b)^m) = m(m-1)\cdots(m-k+1) X(a)^k X(b)^{m - k}`. -/
 theorem pow_polynomialOperator_X_pow (hab : a ≠ b) (k m : ℕ) :
     ((polynomialOperator R a b).toLinearMap ^ k) (X b ^ m) =
       (m.descFactorial k : R) • (X a ^ k * X b ^ (m - k)) := by
@@ -103,7 +109,7 @@ theorem pow_polynomialOperator_X_pow (hab : a ≠ b) (k m : ℕ) :
       smul_eq_C_mul]
     ring
 
-/-- If `X a ∂_b` kills `q`, then it commutes with multiplication by `q`. -/
+/-- If $`X(a)\,\partial_b` kills {lean}`q`, then it commutes with multiplication by {lean}`q`. -/
 private theorem pow_polynomialOperator_mul_of_eq_zero {q : MvPolynomial σ R}
     (hq : polynomialOperator R a b q = 0) (k : ℕ) (p : MvPolynomial σ R) :
     ((polynomialOperator R a b).toLinearMap ^ k) (p * q) =
@@ -113,8 +119,8 @@ private theorem pow_polynomialOperator_mul_of_eq_zero {q : MvPolynomial σ R}
   | succ k ih => rw [pow_succ', mul_apply_eq_comp, ih, Derivation.coeFn_coe, polynomialOperator_mul,
       hq, mul_zero, add_zero, mul_apply_eq_comp, Derivation.coeFn_coe]
 
-/-- For `a ≠ b`, `(X a ∂_b)ᵏ` sends the monomial `r X^s` to
-`s_b(s_b-1)⋯(s_b-k+1) X a ^ k X b ^ (s_b - k) r X^(s - s_b e_b)`. -/
+/-- For $`a \ne b`, $`(X(a)\,\partial_b)^k` sends the monomial $`r X^s` to
+$`s_b(s_b-1)\cdots(s_b-k+1) X a^k X b^{s_b - k} r X^{s - s_b e_b}`. -/
 theorem pow_polynomialOperator_monomial (hab : a ≠ b) (k : ℕ) (s : σ →₀ ℕ) (r : R) :
     ((polynomialOperator R a b).toLinearMap ^ k) (monomial s r) =
       ((s b).descFactorial k : R) • (X a ^ k * X b ^ (s b - k) * monomial (s.erase b) r) := by
@@ -129,7 +135,8 @@ section Transvection
 
 variable {σ R : Type*} [CommRing R] {a b : σ} [Fintype σ] [DecidableEq σ]
 
-/-- The transvection `1 + t E_ab` substitutes `X b ↦ X b + t X a` and fixes the other variables. -/
+/-- The transvection $`1 + t E_{ab}` substitutes $`X b \mapsto X b + t X a` and fixes the other
+variables. -/
 theorem polynomialAction_transvection_X (t : R) (j : σ) :
     polynomialAction (transvection a b t) (X j) = X j + if j = b then C t * X a else 0 := by
   simp only [polynomialAction_X, transvection, Matrix.add_apply, Matrix.one_apply,
@@ -138,7 +145,8 @@ theorem polynomialAction_transvection_X (t : R) (j : σ) :
   · simp [apply_ite C, ite_mul]
   · simp [h, Ne.symm h]
 
-/-- The transvection `1 + t E_ab` fixes the monomials not involving `X b`. -/
+/-- The transvection $`1 + t E_{ab}` fixes the monomials not involving
+{lean}`(X b : MvPolynomial σ R)`. -/
 private theorem polynomialAction_transvection_monomial_of_eq_zero (t : R) {s : σ →₀ ℕ}
     (hs : s b = 0) (r : R) :
     polynomialAction (transvection a b t) (monomial s r) = monomial s r := by
@@ -149,10 +157,10 @@ private theorem polynomialAction_transvection_monomial_of_eq_zero (t : R) {s : �
   rw [map_pow, polynomialAction_transvection_X]
   simp [hjb]
 
-/-- **The transvection on a monomial**, the characteristic-free form of the exponential formula:
-`1 + t E_ab` substitutes `X b ↦ X b + t X a`, so it sends `r X^s` to
-`∑_{k ≤ s b} (s b choose k) tᵏ X a ^ k X b ^ (s b - k) r X^s'`, where `s'` is `s` with the
-exponent of `X b` erased. -/
+/-- *The transvection on a monomial*, the characteristic-free form of the exponential formula:
+$`1 + t E_{ab}` substitutes $`X b \mapsto X b + t X a`, so it sends $`r X^s` to
+$`\sum_{k \le s(b)} \binom{s(b)}{k} t^k X(a)^k X(b)^{s(b) - k} r X^{s'}`, where $`s'` is {lean}`s`
+with the exponent of {lean}`(X b : MvPolynomial σ R)` erased. -/
 theorem polynomialAction_transvection_monomial (t : R) (s : σ →₀ ℕ)
     (r : R) :
     polynomialAction (transvection a b t) (monomial s r) =
@@ -167,9 +175,9 @@ theorem polynomialAction_transvection_monomial (t : R) (s : σ →₀ ℕ)
   rw [mul_pow, smul_eq_C_mul, map_mul, map_pow, map_natCast]
   ring
 
-/-- The transvection `1 + t E_ab` on `X a ^ p * X b ^ q`, for `a ≠ b`: the binomial expansion of
-`X a ^ p * (X b + t X a) ^ q`, summed over any range `k ≤ N` with `q ≤ N`, since the terms with
-`k > q` vanish. -/
+/-- The transvection $`1 + t E_{ab}` on $`X(a)^p \cdot X(b)^q`, for $`a \ne b`: the binomial
+expansion of $`X(a)^p (X(b) + t X(a))^q`, summed over any range $`k \le N` with $`q \le N`, since
+the terms with $`k > q` vanish. -/
 private theorem polynomialAction_transvection_X_pow_mul_X_pow (hab : a ≠ b) (t : R) (p : ℕ)
     {q N : ℕ} (hq : q ≤ N) :
     polynomialAction (transvection a b t) (X a ^ p * X b ^ q) =
@@ -183,9 +191,10 @@ private theorem polynomialAction_transvection_X_pow_mul_X_pow (hab : a ≠ b) (t
   · intro k _ hk
     simp [Nat.choose_eq_zero_of_lt (by simpa using hk : q < k)]
 
-/-- **The exponential formula for a transvection**: over a `ℚ`-algebra, for `a ≠ b` the
-transvection `1 + t E_ab` acts on a polynomial of degree at most `N` in `X b` as the finite
-exponential series `∑_{k ≤ N} tᵏ / k! (X a ∂_b)ᵏ`. -/
+/-- *The exponential formula for a transvection*: over a $`\mathbb{Q}`-algebra, for $`a \ne b` the
+transvection $`1 + t E_{ab}` acts on a polynomial of degree at most {lean}`N` in
+{lean}`(X b : MvPolynomial σ R)` as the finite exponential series
+$`\sum_{k \le N} \frac{t^k}{k!} (X(a)\,\partial_b)^k`. -/
 theorem polynomialAction_transvection [Algebra ℚ R] (hab : a ≠ b) (t : R) {N : ℕ}
     {p : MvPolynomial σ R} (hp : p.degreeOf b ≤ N) :
     polynomialAction (transvection a b t) p =
@@ -217,12 +226,12 @@ end Transvection
 
 section Binary
 
-/-! ### The `sl₂`-ladder on binary forms -/
+/-! ### The $`sl_2`-ladder on binary forms -/
 
 variable {R : Type*} [CommSemiring R] {d i : ℕ}
 
-/-- **The raising ladder**: for `i ≤ d`, the `k`-th power of `E = x ∂_y` sends the binary
-monomial `e_i` to `i(i-1)⋯(i-k+1) e_(i-k)`. -/
+/-- *The raising ladder*: for $`i \le d`, the {lean}`k`-th power of $`E = x\,\partial_y` sends the
+binary monomial $`e_i` to $`i(i-1)\cdots(i-k+1) e_{i-k}`. -/
 @[simp]
 theorem pow_polynomialOperator_zero_one_polynomialMonomial (h : i ≤ d) (k : ℕ) :
     ((polynomialOperator R (0 : Fin 2) 1).toLinearMap ^ k) (polynomialMonomial R d i) =
@@ -237,8 +246,8 @@ theorem pow_polynomialOperator_zero_one_polynomialMonomial (h : i ≤ d) (k : �
     ring
   · simp [Nat.descFactorial_eq_zero_iff_lt.mpr hk]
 
-/-- **The lowering ladder**: the `k`-th power of `F = y ∂_x` sends the binary monomial `e_i` to
-`(d-i)(d-i-1)⋯(d-i-k+1) e_(i+k)`. -/
+/-- *The lowering ladder*: the {lean}`k`-th power of $`F = y\,\partial_x` sends the binary monomial
+$`e_i` to $`(d-i)(d-i-1)\cdots(d-i-k+1) e_{i+k}`. -/
 @[simp]
 theorem pow_polynomialOperator_one_zero_polynomialMonomial (k : ℕ) :
     ((polynomialOperator R (1 : Fin 2) 0).toLinearMap ^ k) (polynomialMonomial R d i) =
@@ -255,7 +264,8 @@ theorem pow_polynomialOperator_one_zero_polynomialMonomial (k : ℕ) :
     · simp [Nat.descFactorial_eq_zero_iff_lt.mpr (show d - i < k by omega)]
   · rw [polynomialMonomial_of_lt h, polynomialMonomial_of_lt (by omega), map_zero, smul_zero]
 
-/-- `E = x ∂_y` sends `e_i` to `i e_(i-1)` for `i ≤ d`; in particular it kills `e_0 = x ^ d`. -/
+/-- $`E = x\,\partial_y` sends $`e_i` to $`i e_{i-1}` for $`i \le d`; in particular it kills
+$`e_0 = x^d`. -/
 @[simp]
 theorem polynomialOperator_zero_one_polynomialMonomial (h : i ≤ d) :
     polynomialOperator R (0 : Fin 2) 1 (polynomialMonomial R d i) =
@@ -263,7 +273,7 @@ theorem polynomialOperator_zero_one_polynomialMonomial (h : i ≤ d) :
   simpa only [pow_one, Nat.descFactorial_one, Derivation.coeFn_coe] using
     pow_polynomialOperator_zero_one_polynomialMonomial (R := R) h 1
 
-/-- `F = y ∂_x` sends `e_i` to `(d - i) e_(i+1)`; in particular it kills `e_d = y ^ d`. -/
+/-- $`F = y\,\partial_x` sends $`e_i` to $`(d - i) e_{i+1}`; in particular it kills $`e_d = y^d`. -/
 @[simp]
 theorem polynomialOperator_one_zero_polynomialMonomial :
     polynomialOperator R (1 : Fin 2) 0 (polynomialMonomial R d i) =
@@ -271,7 +281,7 @@ theorem polynomialOperator_one_zero_polynomialMonomial :
   simpa only [pow_one, Nat.descFactorial_one, Derivation.coeFn_coe] using
     pow_polynomialOperator_one_zero_polynomialMonomial (R := R) (d := d) (i := i) 1
 
-/-- `x ∂_x` multiplies `e_i` by its degree `d - i` in `x`. -/
+/-- $`x\,\partial_x` multiplies $`e_i` by its degree $`d - i` in $`x`. -/
 @[simp]
 theorem polynomialOperator_zero_zero_polynomialMonomial :
     polynomialOperator R (0 : Fin 2) 0 (polynomialMonomial R d i) =
@@ -281,7 +291,7 @@ theorem polynomialOperator_zero_zero_polynomialMonomial :
     simp
   · simp [polynomialMonomial_of_lt h]
 
-/-- `y ∂_y` multiplies `e_i` by its degree `i` in `y`. -/
+/-- $`y\,\partial_y` multiplies $`e_i` by its degree {lean}`i` in $`y`. -/
 @[simp]
 theorem polynomialOperator_one_one_polynomialMonomial :
     polynomialOperator R (1 : Fin 2) 1 (polynomialMonomial R d i) =
@@ -297,9 +307,9 @@ section BinaryTransvection
 
 variable {R : Type*} [CommRing R] {d i : ℕ}
 
-/-- **The upper unitriangular matrix on binary monomials**: `!![1, t; 0, 1]` substitutes
-`y ↦ y + t x`, so it sends `e_i = x ^ (d - i) * y ^ i` to `∑ₖ (i choose k) tᵏ e_(i-k)`, in every
-characteristic. The terms with `k > i` vanish. -/
+/-- *The upper unitriangular matrix on binary monomials*: {lean}`!![1, t; 0, 1]` substitutes
+$`y \mapsto y + t x`, so it sends $`e_i = x^{d - i} \cdot y^i` to
+$`\sum_k \binom{i}{k} t^k e_{i-k}`, in every characteristic. The terms with $`k > i` vanish. -/
 theorem polynomialAction_transvection_zero_one_polynomialMonomial (t : R) (h : i ≤ d) :
     polynomialAction (transvection (0 : Fin 2) 1 t) (polynomialMonomial R d i) =
       ∑ k ∈ Finset.range (d + 1), ((i.choose k : R) * t ^ k) • polynomialMonomial R d (i - k) := by
@@ -309,9 +319,10 @@ theorem polynomialAction_transvection_zero_one_polynomialMonomial (t : R) (h : i
   · rw [polynomialMonomial_of_le (by omega), show d - (i - k) = d - i + k by omega]
   · simp [Nat.choose_eq_zero_of_lt hk]
 
-/-- **The lower unitriangular matrix on binary monomials**: `!![1, 0; t, 1]` substitutes
-`x ↦ x + t y`, so it sends `e_i = x ^ (d - i) * y ^ i` to `∑ₖ (d - i choose k) tᵏ e_(i+k)`, in
-every characteristic. The terms with `i + k > d` vanish. -/
+/-- *The lower unitriangular matrix on binary monomials*: {lean}`!![1, 0; t, 1]` substitutes
+$`x \mapsto x + t y`, so it sends $`e_i = x^{d - i} \cdot y^i` to
+$`\sum_k \binom{d - i}{k} t^k e_{i+k}`, in every characteristic. The terms with $`i + k > d` vanish.
+-/
 theorem polynomialAction_transvection_one_zero_polynomialMonomial (t : R) (h : i ≤ d) :
     polynomialAction (transvection (1 : Fin 2) 0 t) (polynomialMonomial R d i) =
       ∑ k ∈ Finset.range (d + 1),
@@ -329,7 +340,7 @@ section Lie
 
 variable (R : Type*) [CommRing R]
 
-/-- `H = ⁅x ∂_y, y ∂_x⁆` is `x ∂_x - y ∂_y`. -/
+/-- $`H = [x\,\partial_y, y\,\partial_x]` is $`x\,\partial_x - y\,\partial_y`. -/
 theorem lie_polynomialOperator_zero_one_one_zero :
     ⁅polynomialOperator R (0 : Fin 2) 1, polynomialOperator R (1 : Fin 2) 0⁆ =
       polynomialOperator R (0 : Fin 2) 0 - polynomialOperator R (1 : Fin 2) 1 := by

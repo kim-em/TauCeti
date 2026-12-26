@@ -6,18 +6,21 @@ Authors: The Tau Ceti contributors
 module
 
 public import TauCeti.RingTheory.MvPolynomial.RestrictTotalDegree
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Zero-padding bounded-degree polynomial coordinates
 
 Increasing a total-degree bound includes the old polynomial space in the new one. In monomial
-coordinates this is `MvPolynomial.boundedCoefficientPadding`: it retains every old coefficient
-and sets the additional coordinates to zero. Its range is precisely the vectors whose extra
-coordinates vanish. Evaluation commutes with padding, so choosing a larger bound changes the
+coordinates this is {forward}`MvPolynomial.boundedCoefficientPadding`: it retains every old
+coefficient and sets the additional coordinates to zero. Its range is precisely the vectors whose
+extra coordinates vanish. Evaluation commutes with padding, so choosing a larger bound changes the
 finite presentation, not the polynomial functions it represents.
 
-The construction uses Mathlib's submodule inclusions and `LinearMap.piMap`, and the monomial
-coordinate equivalence `MvPolynomial.boundedCoefficientEquiv`.
+The construction uses Mathlib's submodule inclusions and {name}`LinearMap.piMap`, and the monomial
+coordinate equivalence {name}`MvPolynomial.boundedCoefficientEquiv`.
 -/
 
 public section

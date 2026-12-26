@@ -12,45 +12,51 @@ import Mathlib.RingTheory.HopkinsLevitzki
 import TauCeti.Algebra.Category.FGModuleCat.Generator.Endomorphism
 import TauCeti.Algebra.Module.Injective.Copresentation.DoubleCentralizer
 import TauCeti.RingTheory.Noetherian.LinearMap
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # The Morita-Tachikawa correspondence
 
-Let `A` be an Artin algebra and `M` a generator-cogenerator of `mod A`, with endomorphism ring
-`Γ = Module.End A M` acting on `M` by evaluation. The Morita-Tachikawa correspondence says that
-`Γ` has dominant dimension at least two, and that every Artin algebra of dominant dimension at least
-two arises in this way. This file proves both directions.
+Let $`A` be an Artin algebra and $`M` a generator-cogenerator of $`\operatorname{mod}(A)`, with
+endomorphism ring $`\Gamma = \operatorname{End}_A(M)` acting on $`M` by evaluation. The
+Morita-Tachikawa correspondence says that $`\Gamma` has dominant dimension at least two, and that
+every Artin algebra of dominant dimension at least two arises in this way. This file proves both
+directions.
 
-The forward direction (`TauCeti.two_le_dominantDimension_end`) combines Müller's criterion
-(`TauCeti.two_le_dominantDimension_end_of_projective_of_injective`), for a finitely presented module
-that is projective and injective over its endomorphism ring, with the projectivity of a generator
-(`TauCeti.Module.IsGenerator.projective_end`) and the injectivity of a coseparator
-(`CategoryTheory.IsCoseparator.injective_end`) over their endomorphism rings.
+The forward direction ({forward}`TauCeti.two_le_dominantDimension_end`) combines Müller's criterion
+({name}`TauCeti.two_le_dominantDimension_end_of_projective_of_injective`), for a finitely presented
+module that is projective and injective over its endomorphism ring, with the projectivity of a
+generator ({name}`TauCeti.Module.IsGenerator.projective_end`) and the injectivity of a coseparator
+({name}`CategoryTheory.IsCoseparator.injective_end`) over their endomorphism rings.
 
-For the converse (`TauCeti.exists_algEquiv_end_of_two_le_dominantDimension`), let `Γ` be an Artin
-algebra with an exact sequence `0 → Γ → I₀ → I₁` by finitely generated projective-injective
-modules (`TauCeti.two_le_dominantDimension_iff`). Put `Q = I₀ × I₁` and `B = Module.End Γ Q`.
-Then `Q` is a generator over `B`, being finitely generated and projective over `Γ`
-(`TauCeti.Module.isGenerator_end_of_projective`), and a cogenerator, being finitely generated and
-injective (`TauCeti.isCoseparator_end_of_injective`). The copresentation `0 → Γ → Q → Q²`
-gives the double centralizer property `Γ ≅ Module.End B Q`
-(`TauCeti.toModuleEnd_moduleEnd_bijective_of_exact`). The algebra `B` is again an Artin algebra,
-finite over the base ring as a ring of linear maps between finitely generated modules.
+For the converse ({forward}`TauCeti.exists_algEquiv_end_of_two_le_dominantDimension`), let $`\Gamma`
+be an Artin algebra with an exact sequence $`0 \to \Gamma \to I_0 \to I_1` by finitely generated
+projective-injective modules ({name}`TauCeti.two_le_dominantDimension_iff`). Put
+$`Q = I_0 \times I_1` and $`B = \operatorname{End}_\Gamma(Q)`. Then $`Q` is a generator over $`B`,
+being finitely generated and projective over $`\Gamma`
+({name}`TauCeti.Module.isGenerator_end_of_projective`), and a cogenerator, being finitely generated
+and injective ({name}`TauCeti.isCoseparator_end_of_injective`). The copresentation
+$`0 \to \Gamma \to Q \to Q^2` gives the double centralizer property
+$`\Gamma \cong \operatorname{End}_B(Q)` ({name}`TauCeti.toModuleEnd_moduleEnd_bijective_of_exact`).
+The algebra $`B` is again an Artin algebra, finite over the base ring as a ring of linear maps
+between finitely generated modules.
 
 ## Main results
 
-* `TauCeti.two_le_dominantDimension_end`: **the Morita-Tachikawa correspondence, forward
-  direction**: the endomorphism ring of a generator-cogenerator of `mod A`, for an Artin algebra
-  `A`, has dominant dimension at least two.
-* `TauCeti.exists_algEquiv_end_of_two_le_dominantDimension`: **the Morita-Tachikawa
-  correspondence, converse**: an Artin algebra of dominant dimension at least two is the
-  endomorphism algebra of a generator-cogenerator of `mod B` for some Artin algebra `B`.
+* {forward}`TauCeti.two_le_dominantDimension_end`: *the Morita-Tachikawa correspondence, forward
+  direction*: the endomorphism ring of a generator-cogenerator of $`\operatorname{mod}(A)`, for an
+  Artin algebra $`A`, has dominant dimension at least two.
+* {forward}`TauCeti.exists_algEquiv_end_of_two_le_dominantDimension`: *the Morita-Tachikawa
+  correspondence, converse*: an Artin algebra of dominant dimension at least two is the endomorphism
+  algebra of a generator-cogenerator of $`\operatorname{mod}(B)` for some Artin algebra $`B`.
 
 ## References
 
-* B. J. Müller, *The classification of algebras by dominant dimension*, Canad. J. Math. 20 (1968),
+* B. J. Müller, _The classification of algebras by dominant dimension_, Canad. J. Math. 20 (1968),
   398–409, Theorem 2.
-* M. Auslander, I. Reiten, S. O. Smalø, *Representation Theory of Artin Algebras*, Cambridge
+* M. Auslander, I. Reiten, S. O. Smalø, _Representation Theory of Artin Algebras_, Cambridge
   Studies in Advanced Mathematics 36, CUP (1995), Proposition VI.5.4(a) and Theorem VI.5.5.
 -/
 
@@ -62,10 +68,10 @@ open CategoryTheory
 
 universe u v w
 
-/-- **The Morita-Tachikawa correspondence, forward direction.** The endomorphism ring of a
-generator-cogenerator `M` of `mod A`, for an Artin algebra `A`, has dominant dimension at least two.
-The base ring `R` may live in any universe, and the modules in any universe in which `A` is
-small. -/
+/-- *The Morita-Tachikawa correspondence, forward direction.* The endomorphism ring of a
+generator-cogenerator {lean}`M` of $`\operatorname{mod}(A)`, for an Artin algebra {lean}`A`, has
+dominant dimension at least two. The base ring {lean}`R` may live in any universe, and the modules
+in any universe in which {lean}`A` is small. -/
 theorem two_le_dominantDimension_end (R : Type u) [CommRing R] [IsArtinianRing R]
     {A : Type v} [Ring A] [Algebra R A] [Module.Finite R A] [Small.{w} A]
     (M : FGModuleCat.{w} A) (hM : IsGeneratorCogenerator M) :
@@ -79,11 +85,11 @@ theorem two_le_dominantDimension_end (R : Type u) [CommRing R] [IsArtinianRing R
   exact two_le_dominantDimension_end_of_projective_of_injective M.obj
 
 open scoped ModuleCat.Algebra in
-/-- **The Morita-Tachikawa correspondence, converse.** An Artin algebra `Γ` of dominant dimension
-at least two is isomorphic, as an `R`-algebra, to the endomorphism algebra of a
-generator-cogenerator `M` of `mod B`, for some Artin `R`-algebra `B`. The base ring `R` may live in
-any universe. The `R`-algebra structure on `Module.End B M.obj` comes from the action of `R` on `M`
-through `B`. -/
+/-- *The Morita-Tachikawa correspondence, converse.* An Artin algebra {lean}`Γ` of dominant
+dimension at least two is isomorphic, as an {lean}`R`-algebra, to the endomorphism algebra of a
+generator-cogenerator $`M` of $`\operatorname{mod}(B)`, for some Artin {lean}`R`-algebra $`B`. The
+base ring {lean}`R` may live in any universe. The {lean}`R`-algebra structure on
+$`\operatorname{End}_B(M)` comes from the action of {lean}`R` on $`M` through $`B`. -/
 theorem exists_algEquiv_end_of_two_le_dominantDimension (R : Type*) [CommRing R]
     [IsArtinianRing R] (Γ : Type u) [Ring Γ] [Algebra R Γ] [Module.Finite R Γ]
     (hΓ : 2 ≤ dominantDimension Γ) :

@@ -13,42 +13,49 @@ import Mathlib.LinearAlgebra.Matrix.Block
 import TauCeti.RingTheory.MvPolynomial.Finrank
 import TauCeti.RingTheory.MvPolynomial.Homogeneous.LinearForm
 import TauCeti.RingTheory.MvPolynomial.Quotient.Monomial
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Standard monomials for the leading exponents of reductions
 
-Let `φ : A →+* k` be a ring map to a field, `T` an ideal of `A[X_s : s ∈ σ]` and `o` a monomial
-order. An exponent is a *reduced leading exponent* of `T` (`TauCeti.reducedLeadingExponents φ T o`)
-if it leads, for `o`, the nonzero reduction along `φ` of a form in `T` of its degree; the other
-exponents are *standard*. Let `ρ` be a ring map sending every element whose image under `φ` is a
+Let $`\varphi`, a ring homomorphism from $`A` to $`k`, be a ring map to a field, $`T` an ideal of
+$`A[X_s : s \in \sigma]` and $`o` a monomial order. An exponent is a _reduced leading exponent_ of
+$`T` ({forward}`TauCeti.reducedLeadingExponents` of $`\varphi`, $`T` and $`o`) if it leads, for
+$`o`, the nonzero reduction along $`\varphi` of a form in $`T` of its degree; the other exponents
+are _standard_. Let $`\rho` be a ring map sending every element whose image under $`\varphi` is a
 unit to a unit. Division with remainder by these forms shows that, modulo any ideal containing the
-image of `T` along `ρ`, every form of degree `d` is congruent to a polynomial supported on the
-standard monomials of degree `d`.
+image of $`T` along $`\rho`, every form of degree $`d` is congruent to a polynomial supported on the
+standard monomials of degree $`d`.
 
 ## Main declarations
 
-* `TauCeti.map_homogeneousSubmodule_eq_map_restrictSupport`: division with remainder by forms with
-  given leading exponents, in a fixed degree.
-* `TauCeti.reducedLeadingExponents`, with `TauCeti.mem_reducedLeadingExponents`,
-  `TauCeti.isUpperSet_reducedLeadingExponents` and `TauCeti.reducedLeadingExponents_mono`.
-* `TauCeti.exists_mem_restrictSupport_sdiff_reducedLeadingExponents_mkₐ_eq`: if `X c - 1 ∈ T`,
-  homogenization by `X c` makes every polynomial of total degree at most `j` congruent to one
-  supported on the standard monomials of degree `r ^ j`.
-* `TauCeti.mem_of_mem_of_forall_mem_restrictSupport_eq_zero`: if `X c - 1 ∈ T` and no nonzero
-  polynomial supported on the standard monomials of degree `r ^ f.totalDegree` lies in `M ≥ N`,
-  then `f ∈ M` implies `f ∈ N`.
-* `TauCeti.eq_zero_of_mem_restrictSupport_sdiff_reducedLeadingExponents`: over a field, if the
-  standard monomials of degree `d` are no more than the rank of the forms of degree `d` modulo an
-  ideal containing the image of `T`, they are independent modulo it.
+* {forward}`TauCeti.map_homogeneousSubmodule_eq_map_restrictSupport`: division with remainder by
+  forms with given leading exponents, in a fixed degree.
+* {forward}`TauCeti.reducedLeadingExponents`, with {forward}`TauCeti.mem_reducedLeadingExponents`,
+  {forward}`TauCeti.isUpperSet_reducedLeadingExponents` and
+  {forward}`TauCeti.reducedLeadingExponents_mono`.
+* {forward}`TauCeti.exists_mem_restrictSupport_sdiff_reducedLeadingExponents_mkₐ_eq`: if
+  $`X c - 1 \in T`, homogenization by $`X c` makes every polynomial of total degree at most $`j`
+  congruent to one supported on the standard monomials of degree $`r^j`.
+* {forward}`TauCeti.mem_of_mem_of_forall_mem_restrictSupport_eq_zero`: if $`X c - 1 \in T` and no
+  nonzero polynomial supported on the standard monomials of degree
+  $`r^{\operatorname{totalDegree}(f)}` lies in $`M \ge N`, then $`f \in M` implies $`f \in N`.
+* {forward}`TauCeti.eq_zero_of_mem_restrictSupport_sdiff_reducedLeadingExponents`: over a field, if
+  the standard monomials of degree $`d` are no more than the rank of the forms of degree $`d` modulo
+  an ideal containing the image of $`T`, they are independent modulo it.
 
 ## References
 
-* Ported from leanprover-community/riemann-hypothesis at commit `bc0e48a9c6` (Apache 2.0,
-  descended from https://github.com/lsernau/grh-lean), file
-  `src/Lib/Shimura/ThetaModuli/FlatClosure.lean` (`imageMod_homogeneousSubmodule_eq`,
-  `leadingExponents` and steps of `eq_map_and_flat_of_isCutOut`). The leading exponents are a
-  `Set` with `IsUpperSet` instead of an `AddSemigroupIdeal`, and the division step needs only that
-  `ρ` preserves the units detected by `φ` instead of `[IsLocalHom φ]`.
+* Ported from leanprover-community/riemann-hypothesis at commit
+  [bc0e48a9c6](https://github.com/leanprover-community/riemann-hypothesis/commit/bc0e48a9c669ade0e5ddea93cbacb03a83c353d5)
+  (Apache 2.0, descended from https://github.com/lsernau/grh-lean), file
+  [src/Lib/Shimura/ThetaModuli/FlatClosure.lean](https://github.com/leanprover-community/riemann-hypothesis/blob/bc0e48a9c6/src/Lib/Shimura/ThetaModuli/FlatClosure.lean)
+  (the source's lemma on images of homogeneous submodules, its leading exponents and steps of its
+  flatness theorem for cut-out ideals). The leading exponents are a {name}`Set` with
+  {name}`IsUpperSet` instead of an additive semigroup ideal, and the division step needs only that
+  $`\rho` preserves the units detected by $`\varphi` instead of a {name}`IsLocalHom` instance for φ.
 -/
 
 public section
@@ -61,12 +68,13 @@ namespace TauCeti
 
 variable {σ A k K : Type*} [CommRing A] [Field k]
 
-/-- Division with remainder. Let `φ : A →+* k` be a ring map to a field, and suppose every exponent
-in `W` leads, for the monomial order `o`, the nonzero reduction along `φ` of a form in `T` of the
-same degree. Let `ρ : A →+* B` send every element whose image under `φ` is a unit to a unit (for
-instance `ρ = φ`, or any `ρ` when `φ` is local). Then modulo any ideal `I` of `B[X]` containing the
-image of `T` along `ρ`, the forms of degree `d` and the polynomials supported on the monomials of
-degree `d` outside `W` have the same image. -/
+/-- Division with remainder. Let {lean}`φ : A →+* k` be a ring map to a field, and suppose every
+exponent in {lean}`W` leads, for the monomial order {lean}`o`, the nonzero reduction along {lean}`φ`
+of a form in {lean}`T` of the same degree. Let {lean}`ρ : A →+* B` send every element whose image
+under {lean}`φ` is a unit to a unit (for instance $`\rho = \varphi`, or any {lean}`ρ` when {lean}`φ`
+is local). Then modulo any ideal {lean}`I` of $`B[X]` containing the image of {lean}`T` along
+{lean}`ρ`, the forms of degree {lean}`d` and the polynomials supported on the monomials of degree
+{lean}`d` outside {lean}`W` have the same image. -/
 theorem map_homogeneousSubmodule_eq_map_restrictSupport [Finite σ] (φ : A →+* k)
     (T : Ideal (MvPolynomial σ A)) (o : MonomialOrder σ) {W : Set (σ →₀ ℕ)}
     (h_lead : ∀ m ∈ W, ∃ g ∈ T,
@@ -127,13 +135,13 @@ theorem map_homogeneousSubmodule_eq_map_restrictSupport [Finite σ] (φ : A →+
       sum_mem fun m _ ↦ Submodule.smul_of_tower_mem I _ (hI (g m) (hgT m))
     rwa [AlgHom.toLinearMap_apply, map_sub, mkₐ_eq_mk, eq_zero_iff_mem.mpr h_sum, sub_zero]
 
-/-- The exponents that lead, for the monomial order `o`, the nonzero reduction along `φ` of a form
-in `T` (of the degree of the exponent). -/
+/-- The exponents that lead, for the monomial order {lean}`o`, the nonzero reduction along {lean}`φ`
+of a form in {lean}`T` (of the degree of the exponent). -/
 def reducedLeadingExponents (φ : A →+* k) (T : Ideal (MvPolynomial σ A)) (o : MonomialOrder σ) :
     Set (σ →₀ ℕ) :=
   {m | ∃ g ∈ T, m = o.degree (g.map φ) ∧ g.IsHomogeneous m.degree ∧ m ∈ (g.map φ).support}
 
-/-- Membership in `TauCeti.reducedLeadingExponents`. -/
+/-- Membership in {name}`TauCeti.reducedLeadingExponents`. -/
 @[simp]
 theorem mem_reducedLeadingExponents {φ : A →+* k} {T : Ideal (MvPolynomial σ A)}
     {o : MonomialOrder σ} {m : σ →₀ ℕ} :
@@ -167,10 +175,11 @@ theorem reducedLeadingExponents_mono (φ : A →+* k) {T T' : Ideal (MvPolynomia
   obtain ⟨g, hgT, hg⟩ := mem_reducedLeadingExponents.mp hm
   exact mem_reducedLeadingExponents.mpr ⟨g, h hgT, hg⟩
 
-/-- Homogenization by the chart coordinate. Let `X c - 1 ∈ T`, `1 < r`, and let `ρ : A →+* R` send
-every element whose image under `φ` is a unit to a unit. Modulo any ideal `N` of `R[X]` containing
-the image of `T` along `ρ`, every polynomial of total degree at most `j` is congruent to one
-supported on the monomials of degree `r ^ j` that are not reduced leading exponents of `T`. -/
+/-- Homogenization by the chart coordinate. Let {lean}`X c - 1 ∈ T`, $`1 < r`, and let
+{lean}`ρ : A →+* R` send every element whose image under {lean}`φ` is a unit to a unit. Modulo any
+ideal {lean}`N` of $`R[X]` containing the image of {lean}`T` along {lean}`ρ`, every polynomial of
+total degree at most {lean}`j` is congruent to one supported on the monomials of degree $`r^j` that
+are not reduced leading exponents of {lean}`T`. -/
 theorem exists_mem_restrictSupport_sdiff_reducedLeadingExponents_mkₐ_eq [Finite σ] (φ : A →+* k)
     (T : Ideal (MvPolynomial σ A)) (o : MonomialOrder σ) {r : ℕ} (hr : 1 < r) {c : σ}
     (h_chart : X c - 1 ∈ T) {R : Type*} [CommRing R] (ρ : A →+* R)
@@ -188,10 +197,11 @@ theorem exists_mem_restrictSupport_sdiff_reducedLeadingExponents_mkₐ_eq [Finit
       ⟨G, (mem_homogeneousSubmodule _ _).mpr hG, rfl⟩
   exact ⟨s, hs, hsG.trans hGx'⟩
 
-/-- Let `X c - 1 ∈ T`, `1 < r`, and let `N ≤ M` be ideals of `R[X]` with `N` containing the image
-of `T` along `ρ`. If no nonzero polynomial supported on the monomials of degree `r ^ f.totalDegree`
-that are not reduced leading exponents of `T` lies in `M`, then `f ∈ M` implies `f ∈ N`: the
-remainder of `f` modulo `N` supported on these monomials lies in `M`, so is `0`. -/
+/-- Let {lean}`X c - 1 ∈ T`, $`1 < r`, and let $`N \le M` be ideals of $`R[X]` with {lean}`N`
+containing the image of {lean}`T` along {lean}`ρ`. If no nonzero polynomial supported on the
+monomials of degree {lean}`r ^ f.totalDegree` that are not reduced leading exponents of {lean}`T`
+lies in {lean}`M`, then $`f \in M` implies $`f \in N`: the remainder of {lean}`f` modulo {lean}`N`
+supported on these monomials lies in {lean}`M`, so is $`0`. -/
 theorem mem_of_mem_of_forall_mem_restrictSupport_eq_zero [Finite σ] (φ : A →+* k)
     (T : Ideal (MvPolynomial σ A)) (o : MonomialOrder σ) {r : ℕ} (hr : 1 < r) {c : σ}
     (h_chart : X c - 1 ∈ T) {R : Type*} [CommRing R] (ρ : A →+* R)
@@ -207,11 +217,12 @@ theorem mem_of_mem_of_forall_mem_restrictSupport_eq_zero [Finite σ] (φ : A →
   have hs0 : s = 0 := h_free s hs ((M.sub_mem_iff_left hf).mp (hNM hsf'))
   simpa [hs0] using hsf'
 
-/-- Let `ρ : A →+* K` be a ring map to a field sending every element whose image under `φ` is a unit
-to a unit, and let `J` be an ideal of `K[X]` containing the image of `T` along `ρ`. If the
-monomials of degree `d` that are not reduced leading exponents of `T` are no more than the
-dimension (`Module.finrank`) of the forms of degree `d` modulo `J`, then no nonzero polynomial
-supported on them lies in `J`. -/
+/-- Let {lean}`ρ : A →+* K` be a ring map to a field sending every element whose image under
+{lean}`φ` is a unit to a unit, and let {lean}`J` be an ideal of $`K[X]` containing the image of
+{lean}`T` along {lean}`ρ`. If the monomials of degree {lean}`d` that are not reduced leading
+exponents of {lean}`T` are no more than the dimension ({name}`Module.finrank`) of the forms of
+degree {lean}`d` modulo {lean}`J`, then no nonzero polynomial supported on them lies in {lean}`J`.
+-/
 theorem eq_zero_of_mem_restrictSupport_sdiff_reducedLeadingExponents [Finite σ] [Field K]
     (φ : A →+* k) (T : Ideal (MvPolynomial σ A)) (o : MonomialOrder σ) (ρ : A →+* K)
     (hρ : ∀ a, IsUnit (φ a) → IsUnit (ρ a)) {J : Ideal (MvPolynomial σ K)}

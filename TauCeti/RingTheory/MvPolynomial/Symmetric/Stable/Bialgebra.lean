@@ -11,62 +11,78 @@ public import TauCeti.Algebra.Bialgebra.NatAntidiagonal
 public import TauCeti.RingTheory.MvPolynomial.Symmetric.Stable.Generators
 public import TauCeti.RingTheory.MvPolynomial.Symmetric.Sum
 import Mathlib.RingTheory.Flat.Basic
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # The bialgebra of symmetric functions
 
-The ring `Λ_R` of symmetric functions over a commutative ring is the polynomial ring on the
-elementary symmetric functions `e₁, e₂, …` (`TauCeti.SymmetricFunction.esymmAlgEquiv`), so an
-algebra homomorphism out of `Λ_R` may be prescribed freely on the `e_n`. This file makes `Λ_R` a
-cocommutative bialgebra, with the comultiplication `Δ(e_n) = ∑_{i + j = n} e_i ⊗ e_j` and the
-counit taking the constant term.
+The ring $`\Lambda_R` of symmetric functions over a commutative ring is the polynomial ring on the
+elementary symmetric functions $`e_1, e_2, \ldots`
+({name}`TauCeti.SymmetricFunction.esymmAlgEquiv`), so an algebra homomorphism out of $`\Lambda_R`
+may be prescribed freely on the $`e_n`. This file makes $`\Lambda_R` a cocommutative bialgebra, with
+the comultiplication $`\Delta(e_n) = \sum_{i + j = n} e_i \otimes e_j` and the counit taking the
+constant term.
 
-The comultiplication is the restriction of symmetric functions to a disjoint union of two
-alphabets: specializing the two tensor factors to the alphabets `Fin d` and `Fin e`, the
-coproduct of `x` becomes `x` specialized to `Fin d ⊕ Fin e ≃ Fin (d + e)`. These split
-specializations jointly determine an element of `Λ_R ⊗ Λ_R`, so the alphabet-splitting identities
-for `h_n` and `p_n` compute their coproducts: `Δ(h_n) = ∑_{i + j = n} h_i ⊗ h_j`, and the power
+The comultiplication is the restriction of symmetric functions to a disjoint union of two alphabets:
+specializing the two tensor factors to the alphabets {forward_lean}`Fin d` and
+{forward_lean}`Fin e`, the coproduct of $`x` becomes $`x` specialized to
+{forward_lean}`Fin d ⊕ Fin e ≃ Fin (d + e)`. These split specializations jointly determine an
+element of $`\Lambda_R \otimes \Lambda_R`, so the alphabet-splitting identities for $`h_n` and
+$`p_n` compute their coproducts: $`\Delta(h_n) = \sum_{i + j = n} h_i \otimes h_j`, and the power
 sums are primitive.
 
-The same holds for three tensor factors: specializing them to the alphabets `Fin d`, `Fin e` and
-`Fin f` jointly determines an element of `Λ_R ⊗ (Λ_R ⊗ Λ_R)`, and comultiplying either the first
-or the last factor of `Λ_R ⊗ Λ_R` splits the corresponding alphabet into two. Identities between
-maps `Λ_R → Λ_R ⊗ (Λ_R ⊗ Λ_R)`, such as coassociativity laws, can therefore be checked on three
-finite alphabets.
+The same holds for three tensor factors: specializing them to the alphabets {forward_lean}`Fin d`,
+{forward_lean}`Fin e` and {forward_lean}`Fin f` jointly determines an element of
+$`\Lambda_R \otimes (\Lambda_R \otimes \Lambda_R)`, and comultiplying either the first or the last
+factor of $`\Lambda_R \otimes \Lambda_R` splits the corresponding alphabet into two. Identities
+between maps $`\Lambda_R \to \Lambda_R \otimes (\Lambda_R \otimes \Lambda_R)`, such as
+coassociativity laws, can therefore be checked on three finite alphabets.
 
 ## Main definitions
 
-* `TauCeti.SymmetricFunction.instBialgebra`: the bialgebra structure on `Λ_R`.
-* `TauCeti.SymmetricFunction.splitSpecialization R d e`: the specialization of `Λ_R ⊗ Λ_R` to the
-  two disjoint alphabets `Fin d` and `Fin e`.
-* `TauCeti.SymmetricFunction.splitSpecialization₃ R d e f`: the specialization of
-  `Λ_R ⊗ (Λ_R ⊗ Λ_R)` to the three disjoint alphabets `Fin d`, `Fin e` and `Fin f`.
+* {forward}`TauCeti.SymmetricFunction.instBialgebra`: the bialgebra structure on $`\Lambda_R`.
+* {forward}`TauCeti.SymmetricFunction.splitSpecialization` applied to $`R`, $`d` and $`e`: the
+  specialization of $`\Lambda_R \otimes \Lambda_R` to the two disjoint alphabets
+  {forward_lean}`Fin d` and {forward_lean}`Fin e`.
+* {forward}`TauCeti.SymmetricFunction.splitSpecialization₃` applied to $`R`, $`d`, $`e` and $`f`:
+  the specialization of $`\Lambda_R \otimes (\Lambda_R \otimes \Lambda_R)` to the three disjoint
+  alphabets {forward_lean}`Fin d`, {forward_lean}`Fin e` and {forward_lean}`Fin f`.
 
 ## Main results
 
-* `TauCeti.SymmetricFunction.comul_of_stableEsymm`: `Δ(e_n) = ∑_{i + j = n} e_i ⊗ e_j`.
-* `TauCeti.SymmetricFunction.C_counit`, `TauCeti.SymmetricFunction.counit_of_ne_zero`: the counit
-  is the specialization to the empty alphabet, and vanishes in positive degree.
-* `TauCeti.SymmetricFunction.instIsCocomm`: the comultiplication is cocommutative.
-* `TauCeti.SymmetricFunction.splitSpecialization_comul`: the comultiplication splits the alphabet.
-* `TauCeti.SymmetricFunction.ext_splitSpecialization₃`: the specializations to
-  `Fin d ⊕ (Fin d ⊕ Fin d)` determine an element of `Λ_R ⊗ (Λ_R ⊗ Λ_R)`.
-* `TauCeti.SymmetricFunction.ext_splitSpecialization`: the split specializations to `Fin d ⊕ Fin d`
-  determine an element of `Λ_R ⊗ Λ_R`.
-* `TauCeti.SymmetricFunction.splitSpecialization₃_lTensor_comul`,
-  `TauCeti.SymmetricFunction.splitSpecialization₃_assoc_rTensor_comul`: comultiplying the last or
-  the first factor of `Λ_R ⊗ Λ_R` splits its alphabet.
-* `TauCeti.SymmetricFunction.comul_of_stableHsymm`: `Δ(h_n) = ∑_{i + j = n} h_i ⊗ h_j`.
-* `TauCeti.SymmetricFunction.comul_of_stablePsum`: `Δ(p_n) = p_n ⊗ 1 + 1 ⊗ p_n`.
+* {forward}`TauCeti.SymmetricFunction.comul_of_stableEsymm`:
+  $`\Delta(e_n) = \sum_{i + j = n} e_i \otimes e_j`.
+* {forward}`TauCeti.SymmetricFunction.C_counit`,
+  {forward}`TauCeti.SymmetricFunction.counit_of_ne_zero`: the counit is the specialization to the
+  empty alphabet, and vanishes in positive degree.
+* {forward}`TauCeti.SymmetricFunction.instIsCocomm`: the comultiplication is cocommutative.
+* {forward}`TauCeti.SymmetricFunction.splitSpecialization_comul`: the comultiplication splits the
+  alphabet.
+* {forward}`TauCeti.SymmetricFunction.ext_splitSpecialization₃`: the specializations to
+  {forward_lean}`Fin d ⊕ (Fin d ⊕ Fin d)` determine an element of
+  $`\Lambda_R \otimes (\Lambda_R \otimes \Lambda_R)`.
+* {forward}`TauCeti.SymmetricFunction.ext_splitSpecialization`: the split specializations to
+  {forward_lean}`Fin d ⊕ Fin d` determine an element of $`\Lambda_R \otimes \Lambda_R`.
+* {forward}`TauCeti.SymmetricFunction.splitSpecialization₃_lTensor_comul`,
+  {forward}`TauCeti.SymmetricFunction.splitSpecialization₃_assoc_rTensor_comul`: comultiplying the
+  last or the first factor of $`\Lambda_R \otimes \Lambda_R` splits its alphabet.
+* {forward}`TauCeti.SymmetricFunction.comul_of_stableHsymm`:
+  $`\Delta(h_n) = \sum_{i + j = n} h_i \otimes h_j`.
+* {forward}`TauCeti.SymmetricFunction.comul_of_stablePsum`:
+  $`\Delta(p_n) = p_n \otimes 1 + 1 \otimes p_n`.
 
 ## References
 
-* [I. G. Macdonald, *Symmetric Functions and Hall Polynomials*][macdonald1995], Chapter I,
-  Section 5, Example 25: the comultiplication of `Λ` and the alphabet-splitting description.
-* The bialgebra instance is built with `Bialgebra.ofAlgHom`, following the construction of
-  `SymmetricAlgebra.instBialgebra` and `SymmetricAlgebra.instIsCocomm` in Mathlib's
-  `Mathlib.RingTheory.Bialgebra.SymmetricAlgebra`; the bialgebra laws on the generators are those
-  of `TauCeti.Algebra.Bialgebra.NatAntidiagonal`.
+* {cite "macdonald1995"}[I. G. Macdonald, _Symmetric Functions and Hall Polynomials_], Chapter I,
+  Section 5, Example 25: the comultiplication of $`\Lambda` and the alphabet-splitting description.
+* The bialgebra instance is built with {name}`Bialgebra.ofAlgHom`, following the construction of
+  {name (scope := "Mathlib.RingTheory.Bialgebra.SymmetricAlgebra")}`SymmetricAlgebra.instBialgebra`
+  and
+  {name (scope := "Mathlib.RingTheory.Bialgebra.SymmetricAlgebra")}`SymmetricAlgebra.instIsCocomm`
+  in Mathlib's {module -checked}`Mathlib.RingTheory.Bialgebra.SymmetricAlgebra`; the bialgebra laws
+  on the generators are those of {module}`TauCeti.Algebra.Bialgebra.NatAntidiagonal`.
 -/
 
 public section
@@ -81,33 +97,33 @@ section CommSemiring
 
 variable (R : Type*) [CommSemiring R]
 
-/-- **The specialization of `Λ_R ⊗ Λ_R` to two disjoint alphabets**: the first tensor factor is
-specialized to the alphabet `Fin d` and the second to `Fin e`, both read in the polynomials on
-`Fin d ⊕ Fin e`. -/
+/-- *The specialization of $`\Lambda_R \otimes \Lambda_R` to two disjoint alphabets*: the first
+tensor factor is specialized to the alphabet {lean}`Fin d` and the second to {lean}`Fin e`, both
+read in the polynomials on {lean}`Fin d ⊕ Fin e`. -/
 noncomputable def splitSpecialization (d e : ℕ) :
     SymmetricFunction R ⊗[R] SymmetricFunction R →ₐ[R] MvPolynomial (Fin d ⊕ Fin e) R :=
   Algebra.TensorProduct.productMap ((rename Sum.inl).comp (specialization R d))
     ((rename Sum.inr).comp (specialization R e))
 
-/-- The split specialization of a pure tensor `x ⊗ y` is the product of `x` in the first alphabet
-and `y` in the second. -/
+/-- The split specialization of a pure tensor $`x \otimes y` is the product of {lean}`x` in the
+first alphabet and {lean}`y` in the second. -/
 @[simp]
 theorem splitSpecialization_tmul (d e : ℕ) (x y : SymmetricFunction R) :
     splitSpecialization R d e (x ⊗ₜ y) =
       rename Sum.inl (specialization R d x) * rename Sum.inr (specialization R e y) := by
   simp [splitSpecialization]
 
-/-- **The specialization of `Λ_R ⊗ (Λ_R ⊗ Λ_R)` to three disjoint alphabets**: the three tensor
-factors are specialized to the alphabets `Fin d`, `Fin e` and `Fin f`, all read in the polynomials
-on `Fin d ⊕ (Fin e ⊕ Fin f)`. -/
+/-- *The specialization of $`\Lambda_R \otimes (\Lambda_R \otimes \Lambda_R)` to three disjoint
+alphabets*: the three tensor factors are specialized to the alphabets {lean}`Fin d`, {lean}`Fin e`
+and {lean}`Fin f`, all read in the polynomials on {lean}`Fin d ⊕ (Fin e ⊕ Fin f)`. -/
 noncomputable def splitSpecialization₃ (d e f : ℕ) :
     SymmetricFunction R ⊗[R] (SymmetricFunction R ⊗[R] SymmetricFunction R) →ₐ[R]
       MvPolynomial (Fin d ⊕ (Fin e ⊕ Fin f)) R :=
   Algebra.TensorProduct.productMap ((rename Sum.inl).comp (specialization R d))
     ((rename Sum.inr).comp (splitSpecialization R e f))
 
-/-- The three-alphabet specialization of a pure tensor `x ⊗ y` is the product of `x` in the first
-alphabet and the split specialization of `y` in the last two. -/
+/-- The three-alphabet specialization of a pure tensor $`x \otimes y` is the product of {lean}`x` in
+the first alphabet and the split specialization of {lean}`y` in the last two. -/
 @[simp]
 theorem splitSpecialization₃_tmul (d e f : ℕ) (x : SymmetricFunction R)
     (y : SymmetricFunction R ⊗[R] SymmetricFunction R) :
@@ -115,9 +131,9 @@ theorem splitSpecialization₃_tmul (d e f : ℕ) (x : SymmetricFunction R)
       rename Sum.inl (specialization R d x) * rename Sum.inr (splitSpecialization R e f y) := by
   simp [splitSpecialization₃]
 
-/-- The three-alphabet specialization of a reassociated pure tensor `w ⊗ y`, with `w` in the first
-two factors, is the product of the split specialization of `w` in the first two alphabets and `y`
-in the last. -/
+/-- The three-alphabet specialization of a reassociated pure tensor $`w \otimes y`, with {lean}`w`
+in the first two factors, is the product of the split specialization of {lean}`w` in the first two
+alphabets and {lean}`y` in the last. -/
 theorem splitSpecialization₃_assoc_tmul (d e f : ℕ)
     (w : SymmetricFunction R ⊗[R] SymmetricFunction R) (y : SymmetricFunction R) :
     splitSpecialization₃ R d e f (TensorProduct.assoc R _ _ _ (w ⊗ₜ y)) =
@@ -168,8 +184,8 @@ private theorem counit_aux_of_stableEsymm (n : ℕ) :
     rw [stableEsymm_zero, of_stableSymmetricOne, map_one]
   · exact counit_aux_of_ne_zero R hn _
 
-/-- **The bialgebra of symmetric functions**: the comultiplication sends the elementary symmetric
-function `e_n` to `∑_{i + j = n} e_i ⊗ e_j`, and the counit takes the constant term. -/
+/-- *The bialgebra of symmetric functions*: the comultiplication sends the elementary symmetric
+function $`e_n` to $`\sum_{i + j = n} e_i \otimes e_j`, and the counit takes the constant term. -/
 noncomputable instance instBialgebra : Bialgebra R (SymmetricFunction R) :=
   .ofAlgHom
     ((aeval fun r => ∑ p ∈ antidiagonal (r + 1), DirectSum.of _ p.1 (stableEsymm R p.1) ⊗ₜ[R]
@@ -187,7 +203,8 @@ noncomputable instance instBialgebra : Bialgebra R (SymmetricFunction R) :=
         (comul_aux_of_stableEsymm R) (counit_aux_of_stableEsymm R) (n + 1)).trans
           (Algebra.TensorProduct.rid_symm_apply R R _).symm)
 
-/-- **The coproduct of an elementary symmetric function**: `Δ(e_n) = ∑_{i + j = n} e_i ⊗ e_j`. -/
+/-- *The coproduct of an elementary symmetric function*:
+$`\Delta(e_n) = \sum_{i + j = n} e_i \otimes e_j`. -/
 @[simp]
 theorem comul_of_stableEsymm (n : ℕ) :
     Coalgebra.comul (R := R) (A := SymmetricFunction R) (DirectSum.of _ n (stableEsymm R n)) =
@@ -196,19 +213,19 @@ theorem comul_of_stableEsymm (n : ℕ) :
           (DirectSum.of _ p.2 (stableEsymm R p.2) : SymmetricFunction R) :=
   comul_aux_of_stableEsymm R n
 
-/-- **The counit is the specialization to the empty alphabet**: as a constant polynomial in no
-variables, the counit of `x` is `x` specialized to `Fin 0`. -/
+/-- *The counit is the specialization to the empty alphabet*: as a constant polynomial in no
+variables, the counit of {lean}`x` is {lean}`x` specialized to {lean}`Fin 0`. -/
 theorem C_counit (x : SymmetricFunction R) :
     C (Coalgebra.counit (R := R) x) = specialization R 0 x :=
   C_counit_aux R x
 
-/-- **The counit vanishes in positive degree.** -/
+/-- *The counit vanishes in positive degree.* -/
 @[simp]
 theorem counit_of_ne_zero {n : ℕ} (hn : n ≠ 0) (f : stableSymmetricSubmodule R n) :
     Coalgebra.counit (R := R) (A := SymmetricFunction R) (DirectSum.of _ n f) = 0 :=
   counit_aux_of_ne_zero R hn f
 
-/-- **The comultiplication of the symmetric functions is cocommutative.** -/
+/-- *The comultiplication of the symmetric functions is cocommutative.* -/
 instance instIsCocomm : Coalgebra.IsCocomm R (SymmetricFunction R) where
   comm_comp_comul := by
     have h : (Algebra.TensorProduct.comm R (SymmetricFunction R)
@@ -220,9 +237,9 @@ instance instIsCocomm : Coalgebra.IsCocomm R (SymmetricFunction R) where
           (fun k => (Bialgebra.comulAlgHom_apply R _ _).trans (comul_of_stableEsymm R k)) (n + 1)
     congrm ($h).toLinearMap
 
-/-- **The comultiplication splits the alphabet**: specializing the two tensor factors of `Δ(x)` to
-the alphabets `Fin d` and `Fin e` gives `x` specialized to the alphabet `Fin d ⊕ Fin e`, identified
-with `Fin (d + e)`. -/
+/-- *The comultiplication splits the alphabet*: specializing the two tensor factors of $`\Delta(x)`
+to the alphabets {lean}`Fin d` and {lean}`Fin e` gives {lean}`x` specialized to the alphabet
+{lean}`Fin d ⊕ Fin e`, identified with {lean}`Fin (d + e)`. -/
 theorem splitSpecialization_comul (d e : ℕ) (x : SymmetricFunction R) :
     splitSpecialization R d e (Coalgebra.comul x) =
       rename finSumFinEquiv.symm (specialization R (d + e) x) := by
@@ -232,15 +249,15 @@ theorem splitSpecialization_comul (d e : ℕ) (x : SymmetricFunction R) :
   exact DFunLike.congr_fun h x
 
 /-- The polynomials in the elementary symmetric functions of the two tensor factors, as
-polynomials in the variables `ℕ ⊕ ℕ`. -/
+polynomials in the variables $`\mathbb{N} \oplus \mathbb{N}`. -/
 private noncomputable def esymmTensorEquiv :
     MvPolynomial (ℕ ⊕ ℕ) R ≃ₐ[R] SymmetricFunction R ⊗[R] SymmetricFunction R :=
   (tensorEquivSum R ℕ ℕ R).symm.trans
     (Algebra.TensorProduct.congr (esymmAlgEquiv R) (esymmAlgEquiv R))
 
-/-- The split specialization to `Fin d ⊕ Fin d`, read on polynomials in the elementary symmetric
-functions of the two tensor factors, substitutes the elementary symmetric polynomials of the two
-alphabets. -/
+/-- The split specialization to {lean}`Fin d ⊕ Fin d`, read on polynomials in the elementary
+symmetric functions of the two tensor factors, substitutes the elementary symmetric polynomials of
+the two alphabets. -/
 private theorem splitSpecialization_comp_esymmTensorEquiv (d : ℕ) :
     (splitSpecialization R d d).comp (esymmTensorEquiv R).toAlgHom =
       aeval (Sum.elim (fun r : ℕ => rename Sum.inl (esymm (Fin d) R (r + 1)))
@@ -256,9 +273,9 @@ private theorem splitSpecialization_comp_esymmTensorEquiv (d : ℕ) :
       rw [AlgEquiv.symm_apply_eq, tensorEquivSum_one_tmul_X]
     simp [esymmTensorEquiv, hX]
 
-/-- **The comultiplication of the last factor splits its alphabet**: specializing
-`(id ⊗ Δ)(z)` to the alphabets `Fin d`, `Fin e` and `Fin f` gives `z` specialized to the alphabets
-`Fin d` and `Fin e ⊕ Fin f ≃ Fin (e + f)`. -/
+/-- *The comultiplication of the last factor splits its alphabet*: specializing
+$`(id \otimes \Delta)(z)` to the alphabets {lean}`Fin d`, {lean}`Fin e` and {lean}`Fin f` gives
+{lean}`z` specialized to the alphabets {lean}`Fin d` and {lean}`Fin e ⊕ Fin f ≃ Fin (e + f)`. -/
 theorem splitSpecialization₃_lTensor_comul (d e f : ℕ)
     (z : SymmetricFunction R ⊗[R] SymmetricFunction R) :
     splitSpecialization₃ R d e f
@@ -269,9 +286,10 @@ theorem splitSpecialization₃_lTensor_comul (d e f : ℕ)
     simp [splitSpecialization_comul, rename_rename, Function.comp_def]
   | add z z' hz hz' => simp only [map_add, hz, hz']
 
-/-- **The comultiplication of the first factor splits its alphabet**: specializing
-`(Δ ⊗ id)(z)`, reassociated, to the alphabets `Fin d`, `Fin e` and `Fin f` gives `z` specialized
-to the alphabets `Fin d ⊕ Fin e ≃ Fin (d + e)` and `Fin f`. -/
+/-- *The comultiplication of the first factor splits its alphabet*: specializing
+$`(\Delta \otimes id)(z)`, reassociated, to the alphabets {lean}`Fin d`, {lean}`Fin e` and
+{lean}`Fin f` gives {lean}`z` specialized to the alphabets {lean}`Fin d ⊕ Fin e ≃ Fin (d + e)` and
+{lean}`Fin f`. -/
 theorem splitSpecialization₃_assoc_rTensor_comul (d e f : ℕ)
     (z : SymmetricFunction R ⊗[R] SymmetricFunction R) :
     splitSpecialization₃ R d e f (TensorProduct.assoc R _ _ _
@@ -285,14 +303,14 @@ theorem splitSpecialization₃_assoc_rTensor_comul (d e f : ℕ)
   | add z z' hz hz' => simp only [map_add, hz, hz']
 
 /-- The polynomials in the elementary symmetric functions of the three tensor factors, as
-polynomials in the variables `ℕ ⊕ (ℕ ⊕ ℕ)`. -/
+polynomials in the variables $`\mathbb{N} \oplus (\mathbb{N} \oplus \mathbb{N})`. -/
 private noncomputable def esymmTensorEquiv₃ :
     MvPolynomial (ℕ ⊕ (ℕ ⊕ ℕ)) R ≃ₐ[R]
       SymmetricFunction R ⊗[R] (SymmetricFunction R ⊗[R] SymmetricFunction R) :=
   (tensorEquivSum R ℕ (ℕ ⊕ ℕ) R).symm.trans
     (Algebra.TensorProduct.congr (esymmAlgEquiv R) (esymmTensorEquiv R))
 
-/-- The three-alphabet specialization to `Fin d ⊕ (Fin d ⊕ Fin d)`, read on polynomials in the
+/-- The three-alphabet specialization to {lean}`Fin d ⊕ (Fin d ⊕ Fin d)`, read on polynomials in the
 elementary symmetric functions of the three tensor factors, substitutes the elementary symmetric
 polynomials of the three alphabets. -/
 private theorem splitSpecialization₃_comp_esymmTensorEquiv₃ (d : ℕ) :
@@ -313,8 +331,9 @@ private theorem splitSpecialization₃_comp_esymmTensorEquiv₃ (d : ℕ) :
     rw [AlgHom.comp_apply, AlgEquiv.coe_toAlgHom, aeval_X] at h
     simp [esymmTensorEquiv₃, hX, h]
 
-/-- **The three-alphabet specializations determine an element of `Λ_R ⊗ (Λ_R ⊗ Λ_R)`**: two
-elements agreeing on the alphabets `Fin d ⊕ (Fin d ⊕ Fin d)` for every `d` are equal. -/
+/-- *The three-alphabet specializations determine an element of
+$`\Lambda_R \otimes (\Lambda_R \otimes \Lambda_R)`*: two elements agreeing on the alphabets
+{forward_lean}`Fin d ⊕ (Fin d ⊕ Fin d)` for every $`d` are equal. -/
 theorem ext_splitSpecialization₃
     {x y : SymmetricFunction R ⊗[R] (SymmetricFunction R ⊗[R] SymmetricFunction R)}
     (h : ∀ d, splitSpecialization₃ R d d d x = splitSpecialization₃ R d d d y) : x = y := by
@@ -346,8 +365,8 @@ theorem ext_splitSpecialization₃
   rw [(injective_iff_map_eq_zero _).mp (algebraicIndependent_iff_injective_aeval.mp hind) q'
     hN.symm, map_zero, map_zero]
 
-/-- **The split specializations determine an element of `Λ_R ⊗ Λ_R`**: two elements agreeing on
-the alphabets `Fin d ⊕ Fin d` for every `d` are equal. -/
+/-- *The split specializations determine an element of $`\Lambda_R \otimes \Lambda_R`*: two elements
+agreeing on the alphabets {forward_lean}`Fin d ⊕ Fin d` for every $`d` are equal. -/
 theorem ext_splitSpecialization {x y : SymmetricFunction R ⊗[R] SymmetricFunction R}
     (h : ∀ d, splitSpecialization R d d x = splitSpecialization R d d y) : x = y := by
   -- `x ↦ 1 ⊗ x` is injective and moves `x` to the last two of three alphabets
@@ -357,8 +376,8 @@ theorem ext_splitSpecialization {x y : SymmetricFunction R ⊗[R] SymmetricFunct
     (Bialgebra.algebraMap_injective (R := R) (A := SymmetricFunction R))
     (ext_splitSpecialization₃ R fun d => by simp [h d])
 
-/-- **The coproduct of a complete homogeneous symmetric function**:
-`Δ(h_n) = ∑_{i + j = n} h_i ⊗ h_j`. -/
+/-- *The coproduct of a complete homogeneous symmetric function*:
+$`\Delta(h_n) = \sum_{i + j = n} h_i \otimes h_j`. -/
 @[simp]
 theorem comul_of_stableHsymm (n : ℕ) :
     Coalgebra.comul (R := R) (A := SymmetricFunction R) (DirectSum.of _ n (stableHsymm R n)) =
@@ -368,7 +387,8 @@ theorem comul_of_stableHsymm (n : ℕ) :
   ext_splitSpecialization R fun d => by
     simp [splitSpecialization_comul, rename_hsymm, hsymm_sum_type]
 
-/-- **The power sums are primitive**: `Δ(p_n) = p_n ⊗ 1 + 1 ⊗ p_n` for `n ≠ 0`. -/
+/-- *The power sums are primitive*: $`\Delta(p_n) = p_n \otimes 1 + 1 \otimes p_n` for $`n \ne 0`.
+-/
 @[simp]
 theorem comul_of_stablePsum {n : ℕ} (hn : n ≠ 0) :
     Coalgebra.comul (R := R) (A := SymmetricFunction R) (DirectSum.of _ n (stablePsum R hn)) =

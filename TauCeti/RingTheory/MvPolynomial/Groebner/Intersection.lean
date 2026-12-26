@@ -8,23 +8,28 @@ module
 public import TauCeti.RingTheory.MvPolynomial.Ideal
 public import TauCeti.RingTheory.MvPolynomial.Groebner.Basic
 
+set_option doc.verso true
+
 /-!
 # Intersections of polynomial ideals using an auxiliary variable
 
-For generating sets `s` and `t`, adjoining the variable `X none` and using the generators
-`X none * rename some f` for `f ∈ s` and `(1 - X none) * rename some g` for `g ∈ t`
-reduces intersection to contraction along `rename some`.
+For generating sets $`s` and $`t`, adjoining the variable {name (full := MvPolynomial.X)}`X`
+{name (full := Option.none)}`none` and using the generators
+$`X_{\operatorname{none}} \cdot \operatorname{rename}(\operatorname{some}, f)` for $`f \in s` and
+$`(1 - X_{\operatorname{none}}) \cdot \operatorname{rename}(\operatorname{some}, g)` for $`g \in t`
+reduces intersection to contraction along {name (full := MvPolynomial.rename)}`rename`
+{name (full := Option.some)}`some`.
 
 The order-independent contraction formula is
-`Ideal.span_inf_span_eq_comap_rename_some`. Given a Gröbner basis of this auxiliary ideal,
-a remainder of `rename some f` vanishes
-exactly when `f` belongs to both original ideals. Thus an ordinary Gröbner membership
+{name}`Ideal.span_inf_span_eq_comap_rename_some`. Given a Gröbner basis of this auxiliary ideal,
+a remainder of $`\operatorname{rename}(\operatorname{some}, f)` vanishes
+exactly when $`f` belongs to both original ideals. Thus an ordinary Gröbner membership
 certificate in one more variable certifies membership in the intersection, without requiring
 an elimination order. This does not construct a Gröbner basis of the intersection itself.
 
 ## References
 
-* D. Cox, J. Little, D. O'Shea, *Ideals, Varieties, and Algorithms*, Chapter 4, §3,
+* D. Cox, J. Little, D. O'Shea, _Ideals, Varieties, and Algorithms_, Chapter 4, §3,
   computing intersections by elimination.
 -/
 

@@ -13,62 +13,70 @@ import TauCeti.Algebra.Coalgebra.Convolution.MvPolynomial
 import TauCeti.Algebra.Coalgebra.Graded.Convolution
 import TauCeti.RingTheory.GradedAlgebra.Basic
 import TauCeti.RingTheory.MvPolynomial.Homogeneous.Basic
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Quasisymmetric polynomials from characters of connected graded bialgebras
 
-Let `B` be a bialgebra over a commutative semiring `R`, graded by submodules `𝒜 n` for `n : ℕ`, and
-let `ζ : B →ₐ[R] R` be a character. For a composition `α = (a_0, …, a_(k-1))` let `ζ_α : B → R` be
-the composite of the iterated comultiplication `B → B^(⊗k)`, the projection to
-`𝒜 a_0 ⊗ ⋯ ⊗ 𝒜 a_(k-1)` and `ζ^(⊗k)`. In terms of the convolution product of linear functionals on
-`B`, it is the product of the functionals `ζ ∘ π_(a_i)` in the order of the parts, where `π_a` is
-the projection to degree `a`; this is the definition used here (`AlgHom.compositionFunctional`).
+Let $`B` be a bialgebra over a commutative semiring $`R`, graded by submodules $`\mathcal{A} n` for
+$`n : \mathbb{N}`, and let $`\zeta`, an $`R`-algebra map from $`B` to $`R`, be a character. For a
+composition $`\alpha = (a_0, \ldots, a_{k-1})` let $`\zeta_{\alpha} : B \to R` be the composite of
+the iterated comultiplication $`B \to B^{\otimes k}`, the projection to
+$`\mathcal{A} a_0 \otimes \cdots \otimes \mathcal{A} a_{k-1}` and $`\zeta^{\otimes k}`. In terms of
+the convolution product of linear functionals on $`B`, it is the product of the functionals
+$`\zeta \circ \pi_{a_i}` in the order of the parts, where $`\pi_a` is the projection to degree $`a`;
+this is the definition used here ({forward}`AlgHom.compositionFunctional`).
 
-For each `d` the character defines an algebra map
-`Ψ_d : B →ₐ[R] MvPolynomial (Fin d) R` (`AlgHom.toQuasisymmetricPolynomial`), the ordered
-convolution product over the letters `x_0, …, x_(d-1)` of the twisted characters
-`b ↦ ∑ₙ ζ(bₙ) x_iⁿ`, where `bₙ` is the component of `b` of degree `n`. The comultiplication need not
-be cocommutative, so the order of the letters matters.
+For each $`d` the character defines an $`R`-algebra map
+$`\Psi_d : B \to_{\mathrm{alg}} R[x_0, \ldots, x_{d-1}]`
+({forward}`AlgHom.toQuasisymmetricPolynomial`), the ordered convolution product over the letters
+$`x_0, \ldots, x_{d-1}` of the twisted characters $`b \mapsto \sum_n \zeta(b_n) x_i^n`, where $`b_n`
+is the component of $`b` of degree $`n`. The comultiplication need not be cocommutative, so the
+order of the letters matters.
 
-Suppose that the comultiplication preserves degree and that `B` is connected, that is, every element
-of degree `0` is a scalar. Then for `b` of degree `n`
+Suppose that the comultiplication preserves degree and that $`B` is connected, that is, every
+element of degree $`0` is a scalar. Then for $`b` of degree $`n`
 
-`Ψ_d(b) = ∑_(α ⊨ n) ζ_α(b) M_α(x_0, …, x_(d-1))`,
+$`\Psi_d(b) = \sum_{\alpha \models n} \zeta_{\alpha}(b) M_{\alpha}(x_0, \ldots, x_{d-1})`,
 
-with `M_α` the monomial quasisymmetric polynomial. Hence `Ψ_d(b)` is a homogeneous quasisymmetric
-polynomial of degree `n`, setting the last variable to zero turns `Ψ_(d+1)` into `Ψ_d`, and
-substituting `1, 0, …, 0` for the variables recovers `ζ`. The comultiplication of `B` corresponds to
-splitting the alphabet `x_0, …, x_(d+e-1)` into its first `d` and its last `e` letters. The `Ψ_d`
-are the only family of algebra maps that preserve degree, are compatible with splitting off the last
-letter, and recover `ζ` when the only letter of the one-letter alphabet is set to `1`.
+with $`M_{\alpha}` the monomial quasisymmetric polynomial. Hence $`\Psi_d(b)` is a homogeneous
+quasisymmetric polynomial of degree $`n`, setting the last variable to zero turns $`\Psi_{d+1}` into
+$`\Psi_d`, and substituting $`1, 0, \ldots, 0` for the variables recovers $`\zeta`. The
+comultiplication of $`B` corresponds to splitting the alphabet $`x_0, \ldots, x_{d+e-1}` into its
+first $`d` and its last $`e` letters. The $`\Psi_d` are the only family of algebra maps that
+preserve degree, are compatible with splitting off the last letter, and recover $`\zeta` when the
+only letter of the one-letter alphabet is set to $`1`.
 
 This is the universal property of the quasisymmetric functions among connected graded bialgebras
-with a character, stated in the finite alphabets `Fin d`. Neither commutativity nor cocommutativity
-of `B` is assumed, nor is any finiteness or freeness of the `𝒜 n`.
+with a character, stated in the finite alphabets {forward_lean}`Fin d`. Neither commutativity nor
+cocommutativity of $`B` is assumed, nor is any finiteness or freeness of the $`\mathcal{A} n`.
 
 ## Main definitions
 
-* `AlgHom.compositionFunctional ζ 𝒜 α`: the functional `ζ_α`.
-* `AlgHom.toQuasisymmetricPolynomial ζ 𝒜 d`: the algebra map `Ψ_d`.
+* {forward}`AlgHom.compositionFunctional` applied to ζ, 𝒜 and α: the functional $`\zeta_{\alpha}`.
+* {forward}`AlgHom.toQuasisymmetricPolynomial` applied to ζ, 𝒜 and d: the algebra map $`\Psi_d`.
 
 ## Main results
 
-* `AlgHom.toConv_toQuasisymmetricPolynomial_add`: `Ψ_(d+e)` is the convolution product of `Ψ_d` in
-  the first `d` letters and `Ψ_e` in the last `e` letters.
-* `AlgHom.toQuasisymmetricPolynomial_of_mem`: the expansion `Ψ_d(b) = ∑_(α ⊨ n) ζ_α(b) M_α`.
-* `AlgHom.isQuasisymmetric_toQuasisymmetricPolynomial`: `Ψ_d(b)` is quasisymmetric.
-* `AlgHom.aeval_snoc_zero_toQuasisymmetricPolynomial`: setting the last variable to zero turns
-  `Ψ_(d+1)` into `Ψ_d`.
-* `AlgHom.aeval_single_toQuasisymmetricPolynomial`: at `1, 0, …, 0` the map `Ψ_(d+1)` takes the
-  values of `ζ`.
-* `AlgHom.eq_toQuasisymmetricPolynomial`: the uniqueness of the family `Ψ_d`.
+* {forward}`AlgHom.toConv_toQuasisymmetricPolynomial_add`: $`\Psi_{d+e}` is the convolution product
+  of $`\Psi_d` in the first $`d` letters and $`\Psi_e` in the last $`e` letters.
+* {forward}`AlgHom.toQuasisymmetricPolynomial_of_mem`: the expansion
+  $`\Psi_d(b) = \sum_{\alpha \models n} \zeta_{\alpha}(b) M_{\alpha}`.
+* {forward}`AlgHom.isQuasisymmetric_toQuasisymmetricPolynomial`: $`\Psi_d(b)` is quasisymmetric.
+* {forward}`AlgHom.aeval_snoc_zero_toQuasisymmetricPolynomial`: setting the last variable to zero
+  turns $`\Psi_{d+1}` into $`\Psi_d`.
+* {forward}`AlgHom.aeval_single_toQuasisymmetricPolynomial`: at $`1, 0, \ldots, 0` the map
+  $`\Psi_{d+1}` takes the values of $`\zeta`.
+* {forward}`AlgHom.eq_toQuasisymmetricPolynomial`: the uniqueness of the family $`\Psi_d`.
 
 ## References
 
 * M. Aguiar, N. Bergeron, F. Sottile, *Combinatorial Hopf algebras and generalized Dehn–Sommerville
   relations*, Compos. Math. 142 (2006), Theorem 4.1, over a field and for finite-dimensional
   homogeneous components.
-* D. Grinberg, V. Reiner, *Hopf algebras in combinatorics*, arXiv:1409.8356v7, Theorem 7.1.3, over a
+* D. Grinberg, V. Reiner, _Hopf algebras in combinatorics_, arXiv:1409.8356v7, Theorem 7.1.3, over a
   commutative ring.
 -/
 
@@ -83,16 +91,19 @@ namespace AlgHom
 variable {R B : Type*} [CommSemiring R] [Semiring B] [Bialgebra R B] (ζ : B →ₐ[R] R)
   (𝒜 : ℕ → Submodule R B) [GradedAlgebra 𝒜]
 
-/-! ### The functionals `ζ_α` -/
+/-! ### The functionals $`\zeta_{\alpha}` -/
 
-/-- The **functional `ζ_α` of a character `ζ` and a composition `α = (a_0, …, a_(k-1))`**: the
-convolution product `(ζ ∘ π_(a_0)) * ⋯ * (ζ ∘ π_(a_(k-1)))`, where `π_a` is the projection of the
-graded bialgebra `B` to its component of degree `a`. Equivalently, it is the iterated
-comultiplication `B → B^(⊗k)` followed by `(ζ ∘ π_(a_0)) ⊗ ⋯ ⊗ (ζ ∘ π_(a_(k-1)))`. -/
+/-- The *functional $`\zeta_{\alpha}` of a character {lean}`ζ` and a composition
+$`\alpha = (a_0, \ldots, a_{k-1})`*: the convolution product
+$`(\zeta \circ \pi_{a_0}) \cdot \cdots \cdot (\zeta \circ \pi_{a_{k-1}})`, where $`\pi_a` is the
+projection of the graded bialgebra {lean}`B` to its component of degree $`a`. Equivalently, it is
+the iterated comultiplication $`B \to B^{\otimes k}` followed by
+$`(\zeta \circ \pi_{a_0}) \otimes \cdots \otimes (\zeta \circ \pi_{a_{k-1}})`. -/
 noncomputable def compositionFunctional {n : ℕ} (α : Composition n) : B →ₗ[R] R :=
   (α.blocks.map fun a => toConv (ζ.toLinearMap ∘ₗ GradedAlgebra.proj 𝒜 a)).prod.ofConv
 
-/-- The functional `ζ_α` as an ordered convolution product over the parts of `α`. -/
+/-- The functional $`\zeta_{\alpha}` as an ordered convolution product over the parts of {lean}`α`.
+-/
 theorem toConv_compositionFunctional {n : ℕ} (α : Composition n) :
     toConv (ζ.compositionFunctional 𝒜 α) =
       (α.blocks.map fun a => toConv (ζ.toLinearMap ∘ₗ GradedAlgebra.proj 𝒜 a)).prod :=
@@ -104,34 +115,37 @@ theorem toConv_compositionFunctional_of_composition_zero (α : Composition 0) :
     toConv (ζ.compositionFunctional 𝒜 α) = 1 := by
   simp [toConv_compositionFunctional, α.blocks_eq_nil.mpr rfl]
 
-/-- The functional of the composition `(n)` with one part is `ζ` on the component of degree `n`. -/
+/-- The functional of the composition $`(n)` with one part is {lean}`ζ` on the component of degree
+{lean}`n`. -/
 @[simp]
 theorem compositionFunctional_single {n : ℕ} (hn : 0 < n) :
     ζ.compositionFunctional 𝒜 (.single n hn) = ζ.toLinearMap ∘ₗ GradedAlgebra.proj 𝒜 n := by
   simp [compositionFunctional]
 
-/-- **Concatenating compositions multiplies the functionals**: `ζ_(α·β) = ζ_α * ζ_β` for the
-convolution product. -/
+/-- *Concatenating compositions multiplies the functionals*:
+$`\zeta_{\alpha\cdot\beta} = \zeta_{\alpha} \cdot \zeta_{\beta}` for the convolution product. -/
 theorem toConv_compositionFunctional_append {m n : ℕ} (α : Composition m) (β : Composition n) :
     toConv (ζ.compositionFunctional 𝒜 (α.append β)) =
       toConv (ζ.compositionFunctional 𝒜 α) * toConv (ζ.compositionFunctional 𝒜 β) := by
   simp [toConv_compositionFunctional, Composition.append]
 
-/-! ### The maps `Ψ_d` to polynomials -/
+/-! ### The maps $`\Psi_d` to polynomials -/
 
-/-- The **algebra map `Ψ_d` from a graded bialgebra to the polynomials in `d` variables defined by a
-character `ζ`**: the convolution product, in the order of the letters `x_0, …, x_(d-1)`, of the
-algebra maps `b ↦ ∑ₙ ζ(bₙ) x_iⁿ`, where `bₙ` is the component of `b` of degree `n`.
+/-- The *algebra map $`\Psi_d` from a graded bialgebra to the polynomials in {lean}`d` variables
+defined by a character {lean}`ζ`*: the convolution product, in the order of the letters
+$`x_0, \ldots, x_{d-1}`, of the algebra maps $`b \mapsto \sum_n \zeta(b_n) x_i^n`, where $`b_n` is
+the component of $`b` of degree $`n`.
 
-When `B` is connected and its comultiplication preserves degree, its values are quasisymmetric
-(`AlgHom.isQuasisymmetric_toQuasisymmetricPolynomial`), with the expansion
-`AlgHom.toQuasisymmetricPolynomial_of_mem` in the monomial quasisymmetric polynomials. -/
+When {lean}`B` is connected and its comultiplication preserves degree, its values are quasisymmetric
+({forward}`AlgHom.isQuasisymmetric_toQuasisymmetricPolynomial`), with the expansion
+{forward}`AlgHom.toQuasisymmetricPolynomial_of_mem` in the monomial quasisymmetric polynomials. -/
 noncomputable def toQuasisymmetricPolynomial (d : ℕ) : B →ₐ[R] MvPolynomial (Fin d) R :=
   (List.ofFn fun i : Fin d =>
     toConv (((Algebra.ofId R (MvPolynomial (Fin d) R)).comp ζ).twistByDegree 𝒜 (X i))).prod.ofConv
 
-/-- **Evaluating `Ψ_d`**: substituting elements `a_0, …, a_(d-1)` of a commutative algebra for the
-variables gives the ordered convolution product of the twists `b ↦ ∑ₙ ζ(bₙ) a_iⁿ`. -/
+/-- *Evaluating $`\Psi_d`*: substituting elements $`a_0, \ldots, a_{d-1}` of a commutative algebra
+for the variables gives the ordered convolution product of the twists
+$`b \mapsto \sum_n \zeta(b_n) a_i^n`. -/
 theorem toConv_aeval_comp_toQuasisymmetricPolynomial {A : Type*} [CommSemiring A] [Algebra R A]
     {d : ℕ} (a : Fin d → A) :
     toConv ((aeval a).comp (ζ.toQuasisymmetricPolynomial 𝒜 d)) =
@@ -148,20 +162,20 @@ theorem toConv_aeval_comp_toQuasisymmetricPolynomial {A : Type*} [CommSemiring A
       rw [← AlgHom.comp_assoc, Subsingleton.elim ((aeval a).comp (Algebra.ofId R _))]
   rw [toQuasisymmetricPolynomial, List.ofFn_eq_map, h, List.ofFn_eq_map]
 
-/-- In one variable, `Ψ_1` is the twisted character `b ↦ ∑ₙ ζ(bₙ) x_0ⁿ`. -/
+/-- In one variable, $`\Psi_1` is the twisted character $`b \mapsto \sum_n \zeta(b_n) x_0^n`. -/
 theorem toQuasisymmetricPolynomial_one :
     ζ.toQuasisymmetricPolynomial 𝒜 1 =
       ((Algebra.ofId R (MvPolynomial (Fin 1) R)).comp ζ).twistByDegree 𝒜 (X 0) := by
   simp [toQuasisymmetricPolynomial]
 
-/-- In the empty alphabet, `Ψ_0` is the counit. -/
+/-- In the empty alphabet, $`\Psi_0` is the counit. -/
 @[simp]
 theorem toQuasisymmetricPolynomial_zero_apply (b : B) :
     ζ.toQuasisymmetricPolynomial 𝒜 0 b = C (counit (R := R) b) := by
   simp [toQuasisymmetricPolynomial]
 
-/-- **Splitting the alphabet corresponds to the comultiplication**: `Ψ_(d+e)` is the convolution
-product of `Ψ_d` in the first `d` letters and `Ψ_e` in the last `e` letters. -/
+/-- *Splitting the alphabet corresponds to the comultiplication*: $`\Psi_{d+e}` is the convolution
+product of $`\Psi_d` in the first {lean}`d` letters and $`\Psi_e` in the last {lean}`e` letters. -/
 theorem toConv_toQuasisymmetricPolynomial_add (d e : ℕ) :
     toConv (ζ.toQuasisymmetricPolynomial 𝒜 (d + e)) =
       toConv ((rename (Fin.castAdd e)).comp (ζ.toQuasisymmetricPolynomial 𝒜 d)) *
@@ -175,9 +189,10 @@ theorem toConv_toQuasisymmetricPolynomial_add (d e : ℕ) :
   ext1 i
   refine Fin.addCases (fun i => ?_) (fun i => ?_) i <;> simp
 
-/-- **The coefficients of `Ψ_d`**: the coefficient of `Ψ_d(b)` at `∏ x_i ^ (t i)` is the value at
-`b` of the convolution product `(ζ ∘ π_(t 0)) * ⋯ * (ζ ∘ π_(t (d-1)))`, where `π_a` is the
-projection to degree `a`. -/
+/-- *The coefficients of $`\Psi_d`*: the coefficient of $`\Psi_d(b)` at $`\prod_i x_i^{t(i)}` is the
+value at {lean}`b` of the convolution product
+$`(\zeta \circ \pi_{t 0}) \cdot \cdots \cdot (\zeta \circ \pi_{t (d-1)})`, where $`\pi_a` is the
+projection to degree $`a`. -/
 theorem coeff_toQuasisymmetricPolynomial {d : ℕ} (b : B) (t : Fin d →₀ ℕ) :
     (ζ.toQuasisymmetricPolynomial 𝒜 d b).coeff t =
       (List.ofFn fun i => toConv (ζ.toLinearMap ∘ₗ GradedAlgebra.proj 𝒜 (t i))).prod b := by
@@ -208,8 +223,8 @@ variable {𝒜}
 
 include hΔ
 
-/-- If the comultiplication preserves degree, the functional `ζ_α` of a composition `α` of `n`
-vanishes on the elements of degree `m ≠ n`. -/
+/-- If the comultiplication preserves degree, the functional $`\zeta_{\alpha}` of a composition
+{lean}`α` of {lean}`n` vanishes on the elements of degree $`m \ne n`. -/
 theorem compositionFunctional_apply_eq_zero {m n : ℕ} (hmn : m ≠ n) (α : Composition n) {b : B}
     (hb : b ∈ 𝒜 m) : ζ.compositionFunctional 𝒜 α b = 0 :=
   LinearMap.list_prod_map_convMul_apply_eq_zero hΔ (d := id)
@@ -219,10 +234,10 @@ theorem compositionFunctional_apply_eq_zero {m n : ℕ} (hmn : m ≠ n) (α : Co
 
 include h₀
 
-/-- **The coefficients of `Ψ_d` are the values of the functionals `ζ_α`.** If the comultiplication
-of `B` preserves degree and every element of degree `0` is a scalar, the coefficient of `Ψ_d(b)` at
-an exponent vector `t` is `ζ_α(b)`, for `α` the composition formed by the nonzero exponents of `t`
-in the order of the letters. -/
+/-- *The coefficients of $`\Psi_d` are the values of the functionals $`\zeta_{\alpha}`.* If the
+comultiplication of {lean}`B` preserves degree and every element of degree $`0` is a scalar, the
+coefficient of $`\Psi_d(b)` at an exponent vector {lean}`t` is $`\zeta_{\alpha}(b)`, for $`\alpha`
+the composition formed by the nonzero exponents of {lean}`t` in the order of the letters. -/
 theorem coeff_toQuasisymmetricPolynomial_eq_compositionFunctional {d n : ℕ} (b : B)
     (t : Fin d →₀ ℕ) (ht : t.degree = n) :
     (ζ.toQuasisymmetricPolynomial 𝒜 d b).coeff t =
@@ -233,9 +248,10 @@ theorem coeff_toQuasisymmetricPolynomial_eq_compositionFunctional {d n : ℕ} (b
   rw [coeff_toQuasisymmetricPolynomial, compositionFunctional,
     Composition.prod_map_blocks_ofFinsupp _ (ζ.toConv_comp_proj_zero hΔ h₀)]
 
-/-- **The expansion of `Ψ_d` in the monomial quasisymmetric polynomials.** If the comultiplication
-of `B` preserves degree and every element of degree `0` is a scalar, then
-`Ψ_d(b) = ∑_(α ⊨ n) ζ_α(b) M_α` for `b` of degree `n`. -/
+/-- *The expansion of $`\Psi_d` in the monomial quasisymmetric polynomials.* If the comultiplication
+of {lean}`B` preserves degree and every element of degree $`0` is a scalar, then
+$`\Psi_d(b) = \sum_{\alpha \models n} \zeta_{\alpha}(b) M_{\alpha}` for {lean}`b` of degree
+{lean}`n`. -/
 theorem toQuasisymmetricPolynomial_of_mem (d : ℕ) {n : ℕ} {b : B} (hb : b ∈ 𝒜 n) :
     ζ.toQuasisymmetricPolynomial 𝒜 d b =
       ∑ α : Composition n, ζ.compositionFunctional 𝒜 α b • monomialQuasisymmetric (Fin d) R α := by
@@ -250,16 +266,16 @@ theorem toQuasisymmetricPolynomial_of_mem (d : ℕ) {n : ℕ} {b : B} (hb : b �
     exact (Finset.sum_eq_zero fun α _ => by
       rw [(isHomogeneous_monomialQuasisymmetric α).coeff_eq_zero ht, mul_zero]).symm
 
-/-- **`Ψ_d` preserves degree**, if the comultiplication of `B` preserves degree and every element of
-degree `0` is a scalar. -/
+/-- *$`\Psi_d` preserves degree*, if the comultiplication of {lean}`B` preserves degree and every
+element of degree $`0` is a scalar. -/
 theorem isHomogeneous_toQuasisymmetricPolynomial (d : ℕ) {n : ℕ} {b : B} (hb : b ∈ 𝒜 n) :
     (ζ.toQuasisymmetricPolynomial 𝒜 d b).IsHomogeneous n := by
   rw [ζ.toQuasisymmetricPolynomial_of_mem hΔ h₀ d hb]
   exact IsHomogeneous.sum _ _ _ fun α _ =>
     (homogeneousSubmodule (Fin d) R n).smul_mem _ (isHomogeneous_monomialQuasisymmetric α)
 
-/-- **The values of `Ψ_d` are quasisymmetric**, if the comultiplication of `B` preserves degree and
-every element of degree `0` is a scalar. -/
+/-- *The values of $`\Psi_d` are quasisymmetric*, if the comultiplication of {lean}`B` preserves
+degree and every element of degree $`0` is a scalar. -/
 theorem isQuasisymmetric_toQuasisymmetricPolynomial (d : ℕ) (b : B) :
     (ζ.toQuasisymmetricPolynomial 𝒜 d b).IsQuasisymmetric := by
   rw [← mem_quasisymmetricSubalgebra]
@@ -271,8 +287,8 @@ theorem isQuasisymmetric_toQuasisymmetricPolynomial (d : ℕ) (b : B) :
       ((mem_quasisymmetricSubalgebra _).mpr (isQuasisymmetric_monomialQuasisymmetric α)) _
   | add b c hb hc => simpa using add_mem hb hc
 
-/-- **Setting the last variable to zero turns `Ψ_(d+1)` into `Ψ_d`**, if the comultiplication of `B`
-preserves degree and every element of degree `0` is a scalar. -/
+/-- *Setting the last variable to zero turns $`\Psi_{d+1}` into $`\Psi_d`*, if the comultiplication
+of {lean}`B` preserves degree and every element of degree $`0` is a scalar. -/
 theorem aeval_snoc_zero_toQuasisymmetricPolynomial (d : ℕ) (b : B) :
     aeval (Fin.snoc (X : Fin d → MvPolynomial (Fin d) R) 0)
         (ζ.toQuasisymmetricPolynomial 𝒜 (d + 1) b) =
@@ -283,9 +299,9 @@ theorem aeval_snoc_zero_toQuasisymmetricPolynomial (d : ℕ) (b : B) :
     simp [ζ.toQuasisymmetricPolynomial_of_mem hΔ h₀ _ b.property]
   | add b c hb hc => rw [map_add, map_add, map_add, hb, hc]
 
-/-- **`Ψ` recovers the character**: substituting `1` for the first variable and `0` for the others
-in `Ψ_(d+1)(b)` gives `ζ(b)`, if the comultiplication of `B` preserves degree and every element of
-degree `0` is a scalar. -/
+/-- *$`\Psi` recovers the character*: substituting $`1` for the first variable and $`0` for the
+others in $`\Psi_{d+1}(b)` gives $`\zeta(b)`, if the comultiplication of {lean}`B` preserves degree
+and every element of degree $`0` is a scalar. -/
 theorem aeval_single_toQuasisymmetricPolynomial (d : ℕ) (b : B) :
     aeval (Pi.single 0 1 : Fin (d + 1) → R) (ζ.toQuasisymmetricPolynomial 𝒜 (d + 1) b) = ζ b := by
   have h := ζ.toConv_aeval_comp_toQuasisymmetricPolynomial 𝒜 (Pi.single 0 1 : Fin (d + 1) → R)
@@ -295,16 +311,16 @@ theorem aeval_single_toQuasisymmetricPolynomial (d : ℕ) (b : B) :
   rw [Algebra.ofId_self, AlgHom.id_comp] at h
   exact DFunLike.congr_fun (toConv_injective h) b
 
-/-- **Uniqueness of the maps `Ψ_d`.** Let the comultiplication of `B` preserve degree and let every
-element of degree `0` be a scalar. Let `Φ d : B →ₐ[R] MvPolynomial (Fin d) R` be algebra maps, for
-all `d`, such that
+/-- *Uniqueness of the maps $`\Psi_d`.* Let the comultiplication of {lean}`B` preserve degree and
+let every element of degree $`0` be a scalar. Let {lean}`Φ d : B →ₐ[R] MvPolynomial (Fin d) R` be
+algebra maps, for all {lean}`d`, such that
 
-* `Φ d` sends elements of degree `n` to homogeneous polynomials of degree `n`;
-* `Φ (d + 1)` is the convolution product of `Φ d` in the first `d` letters and `Φ 1` in the last
-  letter;
-* setting the only variable to `1` in `Φ 1` gives `ζ`.
+* {lean}`Φ d` sends elements of degree $`n` to homogeneous polynomials of degree $`n`;
+* {lean}`Φ (d + 1)` is the convolution product of {lean}`Φ d` in the first {lean}`d` letters and
+  {lean}`Φ 1` in the last letter;
+* setting the only variable to $`1` in {lean}`Φ 1` gives {lean}`ζ`.
 
-Then `Φ d = Ψ_d` for all `d`. -/
+Then $`\Phi d = \Psi_d` for all {lean}`d`. -/
 theorem eq_toQuasisymmetricPolynomial (Φ : ∀ d, B →ₐ[R] MvPolynomial (Fin d) R)
     (hhom : ∀ d n, ∀ b ∈ 𝒜 n, (Φ d b).IsHomogeneous n)
     (hsplit : ∀ d, toConv (Φ (d + 1)) =

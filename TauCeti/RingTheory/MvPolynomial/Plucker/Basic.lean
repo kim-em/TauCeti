@@ -15,29 +15,37 @@ public import TauCeti.RingTheory.MvPolynomial.DeterminantalIdeal
 import Mathlib.Order.Interval.Finset.Fin
 import Mathlib.Order.Preorder.Finite
 import TauCeti.GroupTheory.Perm.Subgroup
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Maximal minors, Plücker evaluation and quadratic straightening relations
 
-For the generic `n × d` matrix, `TauCeti.maximalMinor R I` (`I : Fin d ↪o Fin n`) is monic under
-row-major `MonomialOrder.lex` with leading exponent `TauCeti.maximalMinorDiagonalExponent I`.
-Evaluation (`TauCeti.pluckerEval R n d`) on variables indexed by `(Lex (Fin d ↪o Fin n))ᵒᵈ`
-(`TauCeti.pluckerVar`) has image `TauCeti.maximalMinorSubalgebra R n d` and kernel
-`TauCeti.pluckerIdeal R n d` (`TauCeti.isPrime_pluckerIdeal`,
-`TauCeti.quotientPluckerIdealAlgEquiv`).
+For the generic $`n \times d` matrix, {name}`TauCeti.maximalMinor` of $`R` and $`I`
+($`I : \operatorname{Fin}(d) \hookrightarrow_o \operatorname{Fin}(n)`) is monic under row-major
+{name}`MonomialOrder.lex` with leading exponent
+{forward_lean}`TauCeti.maximalMinorDiagonalExponent I`. Evaluation ({forward}`TauCeti.pluckerEval`
+of $`R`, $`n`, $`d`) on variables indexed by {forward_lean}`(Lex (Fin d ↪o Fin n))ᵒᵈ`
+({forward}`TauCeti.pluckerVar`) has image {forward}`TauCeti.maximalMinorSubalgebra` of $`R`, $`n`,
+$`d` and kernel {forward}`TauCeti.pluckerIdeal` of $`R`, $`n`, $`d`
+({forward}`TauCeti.isPrime_pluckerIdeal`, {forward}`TauCeti.quotientPluckerIdealAlgEquiv`).
 
-For `hIJ : ¬ I ≤ J`, shuffling `{a | k ≤ a}` of `I` against `{a | a ≤ k}` of `J` at
-`k = TauCeti.pluckerPivot hIJ` yields a homogeneous quadric
-`TauCeti.pluckerQuadric R hIJ ∈ TauCeti.pluckerIdeal R n d` (`TauCeti.pluckerQuadrics R n d`),
-monic for `TauCeti.MonomialOrder.degRevLex` when `toLex I < toLex J` with leading term
-`X (pluckerVar I) * X (pluckerVar J)`, recovering the three-term relation for `d = 2`
-(`TauCeti.pluckerQuadric_fin_two`, `TauCeti.pluckerQuadric_ofStrictMono_pair`).
+For $`\mathit{hIJ} : \neg I \le J`, shuffling $`\{a \mid k \le a\}` of $`I` against
+$`\{a \mid a \le k\}` of $`J` at $`k` equal to {forward}`TauCeti.pluckerPivot` applied to
+$`\mathit{hIJ}` yields a homogeneous quadric {forward}`TauCeti.pluckerQuadric` of $`R` and
+$`\mathit{hIJ}`, which lies in {forward}`TauCeti.pluckerIdeal` of $`R`, $`n`, $`d`
+({forward}`TauCeti.pluckerQuadrics` of $`R`, $`n`, $`d`), monic for
+{name}`TauCeti.MonomialOrder.degRevLex` when $`\operatorname{toLex}(I) < \operatorname{toLex}(J)`
+with leading term $`X(\operatorname{pluckerVar}(I)) \cdot X(\operatorname{pluckerVar}(J))`,
+recovering the three-term relation for $`d = 2` ({forward}`TauCeti.pluckerQuadric_fin_two`,
+{forward}`TauCeti.pluckerQuadric_ofStrictMono_pair`).
 
 ## References
 
-* E. Miller and B. Sturmfels, *Combinatorial Commutative Algebra*, GTM 227, Springer, 2005, Ch. 14.
-* B. Sturmfels, *Algorithms in Invariant Theory*, 2nd ed., Springer, 2008, §3.1, Theorem 3.1.7.
-* W. V. D. Hodge and D. Pedoe, *Methods of Algebraic Geometry*, Vol. II, CUP, 1952.
+* E. Miller and B. Sturmfels, _Combinatorial Commutative Algebra_, GTM 227, Springer, 2005, Ch. 14.
+* B. Sturmfels, _Algorithms in Invariant Theory_, 2nd ed., Springer, 2008, §3.1, Theorem 3.1.7.
+* W. V. D. Hodge and D. Pedoe, _Methods of Algebraic Geometry_, Vol. II, CUP, 1952.
 -/
 
 public section
@@ -55,8 +63,8 @@ section MaximalMinor
 
 variable (R : Type*) [CommRing R]
 
-/-- The **maximal minor** of the generic `n × d` matrix on an increasing `d`-tuple of rows
-`I : Fin d ↪o Fin n` and all `d` columns. -/
+/-- The *maximal minor* of the generic $`n \times d` matrix on an increasing {lean}`d`-tuple of rows
+{lean}`I : Fin d ↪o Fin n` and all {lean}`d` columns. -/
 noncomputable def maximalMinor (I : Fin d ↪o Fin n) : MvPolynomial (Fin n × Fin d) R :=
   Matrix.mvPolynomialMinor R I id
 
@@ -67,7 +75,8 @@ theorem maximalMinor_def (I : Fin d ↪o Fin n) :
 theorem maximalMinor_zero (I : Fin 0 ↪o Fin n) : maximalMinor R I = 1 :=
   Matrix.mvPolynomialMinor_zero I id
 
-/-- Maximal minors are the Plücker coordinates of the columns of the generic `n × d` matrix. -/
+/-- Maximal minors are the Plücker coordinates of the columns of the generic $`n \times d` matrix.
+-/
 theorem maximalMinor_eq_plucker_col (I : Fin d ↪o Fin n) :
     maximalMinor R I =
       plucker (Matrix.mvPolynomialX (Fin n) (Fin d) R).col (Set.powersetCard.ofFinEmbEquiv I) := by
@@ -87,7 +96,8 @@ theorem map_maximalMinor {S : Type*} [CommRing S] (f : R →+* S) (I : Fin d ↪
 theorem isHomogeneous_maximalMinor (I : Fin d ↪o Fin n) : (maximalMinor R I).IsHomogeneous d := by
   simpa [maximalMinor_def] using Matrix.isHomogeneous_mvPolynomialMinor R I (id : Fin d → Fin d)
 
-/-- The `d × d` determinantal ideal of the generic `n × d` matrix is spanned by maximal minors. -/
+/-- The $`d \times d` determinantal ideal of the generic $`n \times d` matrix is spanned by maximal
+minors. -/
 theorem determinantalIdeal_eq_span_range_maximalMinor (n d : ℕ) :
     determinantalIdeal R (Fin n) (Fin d) (Fin d) = Ideal.span (Set.range (maximalMinor R)) := by
   rw [determinantalIdeal_eq_span_orderEmbedding]
@@ -95,8 +105,9 @@ theorem determinantalIdeal_eq_span_range_maximalMinor (n d : ℕ) :
   simp only [Set.mem_ofPred_eq, Set.mem_range, maximalMinor_def]
   exact ⟨fun ⟨r, c, h⟩ ↦ ⟨r, c.strictMono.eq_id ▸ h⟩, fun ⟨r, h⟩ ↦ ⟨r, .refl _, h⟩⟩
 
-/-- The exponent of the main diagonal `∏_(c < d) z_(I c, c)` of `maximalMinor R I` in the
-row-major lexicographically ordered variables `Fin n ×ₗ Fin d`. -/
+/-- The exponent of the main diagonal $`\prod_{c < d} z_{I c, c}` of
+$`\operatorname{maximalMinor}(R, I)` in the row-major lexicographically ordered variables
+{lean}`Fin n ×ₗ Fin d`. -/
 noncomputable def maximalMinorDiagonalExponent (I : Fin d ↪o Fin n) : Fin n ×ₗ Fin d →₀ ℕ :=
   ∑ c : Fin d, Finsupp.single (toLex (I c, c)) 1
 
@@ -155,9 +166,11 @@ end MaximalMinor
 
 /-! ### Plücker variables, evaluation, ideal and subalgebra -/
 
-/-- Equivalence identifying `I : Fin d ↪o Fin n` with its Plücker variable index in
-`(Lex (Fin d ↪o Fin n))ᵒᵈ`, making `TauCeti.MonomialOrder.degRevLex` isotonic with `Lex`:
-`X (pluckerVar I) < X (pluckerVar J) ↔ toLex I < toLex J`. -/
+/-- Equivalence identifying $`I : \operatorname{Fin}(d) \hookrightarrow_o \operatorname{Fin}(n)`
+with its Plücker variable index in {lean}`(Lex (Fin d ↪o Fin n))ᵒᵈ`, making
+{name}`TauCeti.MonomialOrder.degRevLex` isotonic with {name}`Lex`:
+$`X(\operatorname{pluckerVar}(I)) < X(\operatorname{pluckerVar}(J)) \leftrightarrow \operatorname{toLex}(I) < \operatorname{toLex}(J)`.
+-/
 def pluckerVar : (Fin d ↪o Fin n) ≃ (Lex (Fin d ↪o Fin n))ᵒᵈ := toLex.trans OrderDual.toDual
 
 theorem pluckerVar_def :
@@ -184,7 +197,8 @@ section PluckerIdeal
 
 variable (R : Type*) [CommRing R]
 
-/-- Evaluation of Plücker variables at the generic maximal minors `maximalMinor R I`. -/
+/-- Evaluation of Plücker variables at the generic maximal minors {name}`maximalMinor` of $`R` and
+$`I`. -/
 noncomputable def pluckerEval (n d : ℕ) :
     MvPolynomial (Lex (Fin d ↪o Fin n))ᵒᵈ R →ₐ[R] MvPolynomial (Fin n × Fin d) R :=
   aeval fun v ↦ maximalMinor R (pluckerVar.symm v)
@@ -199,8 +213,8 @@ theorem pluckerEval_X (v : (Lex (Fin d ↪o Fin n))ᵒᵈ) :
 theorem pluckerEval_X_pluckerVar (I : Fin d ↪o Fin n) :
     pluckerEval R n d (X (pluckerVar I)) = maximalMinor R I := by simp [pluckerEval_def]
 
-/-- The subalgebra of `MvPolynomial (Fin n × Fin d) R` generated by the maximal minors of the
-generic `n × d` matrix, i.e. the Grassmannian coordinate subalgebra over `R`. -/
+/-- The subalgebra of {lean}`MvPolynomial (Fin n × Fin d) R` generated by the maximal minors of the
+generic $`n \times d` matrix, i.e. the Grassmannian coordinate subalgebra over {lean}`R`. -/
 noncomputable def maximalMinorSubalgebra (n d : ℕ) :
     Subalgebra R (MvPolynomial (Fin n × Fin d) R) :=
   Algebra.adjoin R (Set.range (maximalMinor R))
@@ -220,8 +234,8 @@ theorem maximalMinorSubalgebra_zero (n : ℕ) : maximalMinorSubalgebra R n 0 = �
 theorem range_pluckerEval (n d : ℕ) : (pluckerEval R n d).range = maximalMinorSubalgebra R n d := by
   simp [pluckerEval_def, aeval_range, maximalMinorSubalgebra_def, Set.range_comp']
 
-/-- The **Plücker ideal**: the ideal of polynomial relations among the `d × d` maximal minors of
-the generic `n × d` matrix over `R`. -/
+/-- The *Plücker ideal*: the ideal of polynomial relations among the $`d \times d` maximal minors of
+the generic $`n \times d` matrix over {lean}`R`. -/
 noncomputable def pluckerIdeal (n d : ℕ) : Ideal (MvPolynomial (Lex (Fin d ↪o Fin n))ᵒᵈ R) :=
   RingHom.ker (pluckerEval R n d :
     MvPolynomial (Lex (Fin d ↪o Fin n))ᵒᵈ R →+* MvPolynomial (Fin n × Fin d) R)
@@ -234,8 +248,8 @@ theorem pluckerIdeal_def (n d : ℕ) :
 theorem mem_pluckerIdeal_iff {f : MvPolynomial (Lex (Fin d ↪o Fin n))ᵒᵈ R} :
     f ∈ pluckerIdeal R n d ↔ pluckerEval R n d f = 0 := Iff.rfl
 
-/-- For `d = 0`, the unique Plücker variable evaluates to `1`, so `pluckerIdeal R n 0` is generated
-by `X (pluckerVar .ofIsEmpty) - 1`. -/
+/-- For $`d = 0`, the unique Plücker variable evaluates to $`1`, so {lean}`pluckerIdeal R n 0` is
+generated by {lean}`(X (pluckerVar .ofIsEmpty) - 1 : MvPolynomial (Lex (Fin 0 ↪o Fin n))ᵒᵈ R)`. -/
 theorem pluckerIdeal_zero (n : ℕ) :
     pluckerIdeal R n 0 = Ideal.span {X (pluckerVar OrderEmbedding.ofIsEmpty) - 1} := by
   let v₀ : (Lex (Fin 0 ↪o Fin n))ᵒᵈ := pluckerVar OrderEmbedding.ofIsEmpty
@@ -257,8 +271,8 @@ theorem pluckerIdeal_zero (n : ℕ) :
 instance isPrime_pluckerIdeal [IsDomain R] (n d : ℕ) : (pluckerIdeal R n d).IsPrime :=
   RingHom.ker_isPrime _
 
-/-- First isomorphism theorem for `pluckerEval`: the quotient by `pluckerIdeal R n d` is isomorphic
-as an `R`-algebra to `maximalMinorSubalgebra R n d`. -/
+/-- First isomorphism theorem for {name}`pluckerEval`: the quotient by {lean}`pluckerIdeal R n d` is
+isomorphic as an {lean}`R`-algebra to {lean}`maximalMinorSubalgebra R n d`. -/
 noncomputable def quotientPluckerIdealAlgEquiv (n d : ℕ) :
     (MvPolynomial (Lex (Fin d ↪o Fin n))ᵒᵈ R ⧸ pluckerIdeal R n d) ≃ₐ[R]
       maximalMinorSubalgebra R n d :=
@@ -284,7 +298,8 @@ end PluckerIdeal
 
 section Straightening
 
-/-- Lift a row tuple `r : Fin d → Fin n` to a signed Plücker variable if injective, else `0`. -/
+/-- Lift a row tuple {lean}`r : Fin d → Fin n` to a signed Plücker variable if injective, else $`0`.
+-/
 noncomputable def pluckerLift (R : Type*) [CommRing R] (r : Fin d → Fin n) :
     MvPolynomial (Lex (Fin d ↪o Fin n))ᵒᵈ R :=
   if hr : Function.Injective r then
@@ -320,7 +335,8 @@ theorem pluckerLift_coe (R : Type*) [CommRing R] (I : Fin d ↪o Fin n) :
     Perm.sign_refl, one_smul]
   exact congrArg (fun J ↦ X (pluckerVar J)) (DFunLike.ext _ _ fun _ ↦ rfl)
 
-/-- Permuting `r` by `σ : Perm (Fin d)` scales `pluckerLift R r` by `Perm.sign σ`. -/
+/-- Permuting {lean}`r` by {lean}`σ : Perm (Fin d)` scales {lean}`pluckerLift R r` by
+{lean}`Perm.sign σ`. -/
 theorem pluckerLift_comp_perm (R : Type*) [CommRing R] (r : Fin d → Fin n) (σ : Perm (Fin d)) :
     pluckerLift R (r ∘ σ) = Perm.sign σ • pluckerLift R r := by
   by_cases hr : Function.Injective r
@@ -336,7 +352,7 @@ theorem pluckerLift_comp_perm (R : Type*) [CommRing R] (r : Fin d → Fin n) (σ
       fun h ↦ hr (by simpa [Function.comp_def] using h.comp σ.symm.injective)
     rw [pluckerLift_of_not_injective R hrσ, pluckerLift_of_not_injective R hr, smul_zero]
 
-/-- Swapping the two entries of a `Fin 2` row tuple negates `pluckerLift`. -/
+/-- Swapping the two entries of a {lean}`Fin 2` row tuple negates {name}`pluckerLift`. -/
 theorem pluckerLift_pair_swap (R : Type*) [CommRing R] (x y : Fin n) :
     pluckerLift R ![x, y] = -pluckerLift R ![y, x] := by
   have h : ![x, y] = ![y, x] ∘ Equiv.swap (0 : Fin 2) 1 := funext <| Fin.forall_fin_two.2 ⟨rfl, rfl⟩
@@ -354,7 +370,7 @@ theorem map_pluckerLift {R S : Type*} [CommRing R] [CommRing S] (φ : R →+* S)
     (r : Fin d → Fin n) : map φ (pluckerLift R r) = pluckerLift S r := by
   rw [pluckerLift, pluckerLift]; split_ifs <;> simp [Units.smul_def]
 
-/-- The first column index `k` at which `J k < I k`, witnessing `¬ I ≤ J`. -/
+/-- The first column index $`k` at which $`J(k) < I(k)`, witnessing $`\neg I \le J`. -/
 noncomputable def pluckerPivot {I J : Fin d ↪o Fin n} (hIJ : ¬ I ≤ J) : Fin d :=
   (univ.filter fun c ↦ J c < I c).min' <| by
     rw [OrderEmbedding.le_def] at hIJ; push Not at hIJ
@@ -372,16 +388,19 @@ theorem le_of_lt_pluckerPivot {I J : Fin d ↪o Fin n} (hIJ : ¬ I ≤ J) {c : F
     (hc : c < pluckerPivot hIJ) : I c ≤ J c :=
   le_of_not_gt fun hJc ↦ hc.not_ge (pluckerPivot_le_of_lt hIJ hJc)
 
-/-- Tail `{a : Fin d // ¬ a < pluckerPivot hIJ}` of `I`-columns participating in the shuffle. -/
+/-- Tail {lean}`{a : Fin d // ¬ a < pluckerPivot hIJ}` of {lean}`I`-columns participating in the
+shuffle. -/
 abbrev PluckerLeftTail {I J : Fin d ↪o Fin n} (hIJ : ¬ I ≤ J) : Type :=
   {a : Fin d // ¬ a < pluckerPivot hIJ}
 
-/-- Initial segment `{a : Fin d // ¬ pluckerPivot hIJ < a}` of `J`-columns in the shuffle. -/
+/-- Initial segment {lean}`{a : Fin d // ¬ pluckerPivot hIJ < a}` of {lean}`J`-columns in the
+shuffle. -/
 abbrev PluckerRightInit {I J : Fin d ↪o Fin n} (hIJ : ¬ I ≤ J) : Type :=
   {a : Fin d // ¬ pluckerPivot hIJ < a}
 
-/-- Left row tuple for a shuffle `σ`: keeps `I c` for `c < pluckerPivot hIJ` and inserts
-`σ ∘ Sum.inl`-shuffled entries for `pluckerPivot hIJ ≤ c`. -/
+/-- Left row tuple for a shuffle {lean}`σ`: keeps $`I(c)` for
+$`c < \operatorname{pluckerPivot}(\mathit{hIJ})` and inserts {lean}`σ ∘ Sum.inl`-shuffled entries
+for $`\operatorname{pluckerPivot}(\mathit{hIJ}) \le c`. -/
 noncomputable def pluckerLeftRow {I J : Fin d ↪o Fin n} (hIJ : ¬ I ≤ J)
     (σ : Perm (PluckerLeftTail hIJ ⊕ PluckerRightInit hIJ)) : Fin d → Fin n :=
   Sum.elim (fun a : {a : Fin d // a < pluckerPivot hIJ} ↦ I a.val)
@@ -407,8 +426,9 @@ theorem pluckerLeftRow_apply_of_le {I J : Fin d ↪o Fin n} (hIJ : ¬ I ≤ J)
       Sum.elim (fun a : PluckerLeftTail hIJ ↦ I a.val) (fun b : PluckerRightInit hIJ ↦ J b.val)
         (σ (Sum.inl ⟨c, not_lt.2 hc⟩)) := by simp [pluckerLeftRow_def, Equiv.sumCompl, not_lt.2 hc]
 
-/-- Right row tuple for a shuffle `σ`: keeps `J c` for `pluckerPivot hIJ < c` and inserts
-`σ ∘ Sum.inr`-shuffled entries for `c ≤ pluckerPivot hIJ`. -/
+/-- Right row tuple for a shuffle {lean}`σ`: keeps $`J(c)` for
+$`\operatorname{pluckerPivot}(\mathit{hIJ}) < c` and inserts {lean}`σ ∘ Sum.inr`-shuffled entries
+for $`c \le \operatorname{pluckerPivot}(\mathit{hIJ})`. -/
 noncomputable def pluckerRightRow {I J : Fin d ↪o Fin n} (hIJ : ¬ I ≤ J)
     (σ : Perm (PluckerLeftTail hIJ ⊕ PluckerRightInit hIJ)) : Fin d → Fin n :=
   Sum.elim (fun a : {a : Fin d // pluckerPivot hIJ < a} ↦ J a.val)
@@ -434,8 +454,8 @@ theorem pluckerRightRow_apply_of_le {I J : Fin d ↪o Fin n} (hIJ : ¬ I ≤ J)
       Sum.elim (fun a : PluckerLeftTail hIJ ↦ I a.val) (fun b : PluckerRightInit hIJ ↦ J b.val)
         (σ (Sum.inr ⟨c, not_lt.2 hc⟩)) := by simp [pluckerRightRow_def, Equiv.sumCompl, not_lt.2 hc]
 
-/-- Finset of `(PluckerLeftTail hIJ, PluckerRightInit hIJ)`-shuffles, i.e. permutations `σ`
-strictly increasing on both summands in `Lex`. -/
+/-- Finset of {lean}`(PluckerLeftTail hIJ, PluckerRightInit hIJ)`-shuffles, i.e. permutations
+$`\sigma` strictly increasing on both summands in {name}`Lex`. -/
 noncomputable def pluckerShuffleFinset {I J : Fin d ↪o Fin n} (hIJ : ¬ I ≤ J) :
     Finset (Perm (PluckerLeftTail hIJ ⊕ PluckerRightInit hIJ)) :=
   univ.filter fun σ ↦ StrictMono (toLex ∘ ⇑σ ∘ Sum.inl) ∧ StrictMono (toLex ∘ ⇑σ ∘ Sum.inr)
@@ -485,8 +505,9 @@ private theorem card_lt_pluckerShuffle {I J : Fin d ↪o Fin n} (hIJ : ¬ I ≤ 
   simp [PluckerLeftTail, PluckerRightInit, Fintype.card_subtype, not_lt, Finset.filter_le_eq_Ici,
     Finset.filter_ge_eq_Iic]; omega
 
-/-- The **quadratic Plücker straightening relation** attached to `hIJ : ¬ I ≤ J`, obtained by
-shuffling `{a | k ≤ a}` of `I` with `{a | a ≤ k}` of `J` at `k = pluckerPivot hIJ`. -/
+/-- The *quadratic Plücker straightening relation* attached to {lean}`hIJ : ¬ I ≤ J`, obtained by
+shuffling $`\{a \mid k \le a\}` of {lean}`I` with $`\{a \mid a \le k\}` of {lean}`J` at $`k` equal
+to {lean}`pluckerPivot hIJ`. -/
 noncomputable def pluckerQuadric (R : Type*) [CommRing R] {I J : Fin d ↪o Fin n} (hIJ : ¬ I ≤ J) :
     MvPolynomial (Lex (Fin d ↪o Fin n))ᵒᵈ R :=
   ∑ σ ∈ pluckerShuffleFinset hIJ,
@@ -496,7 +517,7 @@ theorem pluckerQuadric_def (R : Type*) [CommRing R] {I J : Fin d ↪o Fin n} (hI
     pluckerQuadric R hIJ = ∑ σ ∈ pluckerShuffleFinset hIJ, Perm.sign σ •
       (pluckerLift R (pluckerLeftRow hIJ σ) * pluckerLift R (pluckerRightRow hIJ σ)) := (rfl)
 
-/-- Every quadratic Plücker straightening relation belongs to `pluckerIdeal R n d`. -/
+/-- Every quadratic Plücker straightening relation belongs to {lean}`pluckerIdeal R n d`. -/
 theorem pluckerQuadric_mem_pluckerIdeal (R : Type*) [CommRing R] {I J : Fin d ↪o Fin n}
     (hIJ : ¬ I ≤ J) : pluckerQuadric R hIJ ∈ pluckerIdeal R n d := by
   rw [mem_pluckerIdeal_iff, pluckerQuadric_def, map_sum]
@@ -507,7 +528,7 @@ theorem pluckerQuadric_mem_pluckerIdeal (R : Type*) [CommRing R] {I J : Fin d �
     (Sum.elim (fun a : PluckerLeftTail hIJ ↦ I a.val) (fun b : PluckerRightInit hIJ ↦ J b.val))
     (card_lt_pluckerShuffle hIJ) (isComplement_pluckerShuffleFinset hIJ)
 
-/-- Every quadratic Plücker straightening relation is homogeneous of degree `2`. -/
+/-- Every quadratic Plücker straightening relation is homogeneous of degree $`2`. -/
 theorem isHomogeneous_pluckerQuadric (R : Type*) [CommRing R] {I J : Fin d ↪o Fin n}
     (hIJ : ¬ I ≤ J) : (pluckerQuadric R hIJ).IsHomogeneous 2 := by
   rw [pluckerQuadric_def, ← mem_homogeneousSubmodule]
@@ -557,8 +578,9 @@ private theorem toLex_sorted_pluckerLeftRow_lt {I J : Fin d ↪o Fin n} (hIJ : �
       Fin.card_Iio] at hle
   exact hcard_eq ▸ Nat.lt_of_succ_le hle
 
-/-- Separating `1` splits `pluckerQuadric R hIJ` into `X (pluckerVar I) * X (pluckerVar J)` plus
-the non-identity shuffles. -/
+/-- Separating $`1` splits {lean}`pluckerQuadric R hIJ` into
+$`X(\operatorname{pluckerVar}(I)) \cdot X(\operatorname{pluckerVar}(J))` plus the non-identity
+shuffles. -/
 theorem pluckerQuadric_eq_mul_add_sum_erase (R : Type*) [CommRing R] {I J : Fin d ↪o Fin n}
     (hIJ : ¬ I ≤ J) [DecidableEq (Perm (PluckerLeftTail hIJ ⊕ PluckerRightInit hIJ))] :
     pluckerQuadric R hIJ = X (pluckerVar I) * X (pluckerVar J) +
@@ -567,7 +589,7 @@ theorem pluckerQuadric_eq_mul_add_sum_erase (R : Type*) [CommRing R] {I J : Fin 
   rw [pluckerQuadric_def, ← add_sum_erase _ _ (one_mem_pluckerShuffleFinset hIJ), map_one, one_smul,
     pluckerLeftRow_one, pluckerRightRow_one, pluckerLift_coe, pluckerLift_coe]
 
-/-- Separating `1` splits `pluckerQuadric R hIJ` into its diagonal monomial plus non-identity
+/-- Separating $`1` splits {lean}`pluckerQuadric R hIJ` into its diagonal monomial plus non-identity
 shuffles. -/
 theorem pluckerQuadric_eq_monomial_add_sum_erase (R : Type*) [CommRing R] {I J : Fin d ↪o Fin n}
     (hIJ : ¬ I ≤ J) [DecidableEq (Perm (PluckerLeftTail hIJ ⊕ PluckerRightInit hIJ))] :
@@ -679,10 +701,10 @@ private theorem pluckerRightRow_permCongr_finThree {I J : Fin 2 ↪o Fin n} {hIJ
     rw [pluckerRightRow_apply_of_le hIJ _ (by simp [hpiv]), Matrix.cons_val_one,
       ← sumElim_pluckerFinThreeEquiv hpiv]; congr 1⟩
 
-/-- **Three-term Plücker relation for `2 × 2` maximal minors.** For incomparable
-`I, J : Fin 2 ↪o Fin n` with `toLex I < toLex J` (equivalently `I 0 < J 0 < J 1 < I 1`),
-`pluckerQuadric R hIJ` equals
-`X_{I 0, I 1} X_{J 0, J 1} - X_{I 0, J 1} X_{J 0, I 1} + X_{I 0, J 0} X_{J 1, I 1}`. -/
+/-- *Three-term Plücker relation for $`2 \times 2` maximal minors.* For incomparable $`I` and $`J`
+of type {lean}`Fin 2 ↪o Fin n` with {lean}`toLex I < toLex J` (equivalently
+$`I(0) < J(0) < J(1) < I(1)`), {lean}`pluckerQuadric R hIJ` equals
+$`X_{I 0, I 1} X_{J 0, J 1} - X_{I 0, J 1} X_{J 0, I 1} + X_{I 0, J 0} X_{J 1, I 1}`. -/
 theorem pluckerQuadric_fin_two (R : Type*) [CommRing R] {I J : Fin 2 ↪o Fin n}
     (hIJ : ¬ I ≤ J) (hlt : toLex I < toLex J) :
     pluckerQuadric R hIJ =
@@ -706,9 +728,9 @@ theorem pluckerQuadric_fin_two (R : Type*) [CommRing R] {I J : Fin 2 ↪o Fin n}
     pluckerLift_pair_swap R (I 1) (J 1), pluckerLift_pair_swap R (I 1) (J 0)]
   ring
 
-/-- **Explicit three-term Grassmann–Plücker relation** on `a < b < c < e` in `Fin n`: for
-`I = ![a, e]` and `J = ![b, c]`,
-`pluckerQuadric R hIJ = X_{a, e} X_{b, c} - X_{a, c} X_{b, e} + X_{a, b} X_{c, e}`. -/
+/-- *Explicit three-term Grassmann–Plücker relation* on $`a < b < c < e` in {lean}`Fin n`: for
+{forward_lean}`I = ![a, e]` and {forward_lean}`J = ![b, c]`,
+{lean}`pluckerQuadric R hIJ` $`= X_{a, e} X_{b, c} - X_{a, c} X_{b, e} + X_{a, b} X_{c, e}`. -/
 theorem pluckerQuadric_ofStrictMono_pair (R : Type*) [CommRing R] {a b c e : Fin n}
     (hab : a < b) (hbc : b < c) (hce : c < e) {hae : StrictMono ![a, e]} {hbc' : StrictMono ![b, c]}
     (hIJ : ¬ OrderEmbedding.ofStrictMono ![a, e] hae ≤ OrderEmbedding.ofStrictMono ![b, c] hbc') :
@@ -763,8 +785,8 @@ theorem leadingTerm_pluckerQuadric {R : Type*} [CommRing R] {I J : Fin d ↪o Fi
   rw [_root_.MonomialOrder.leadingTerm, degree_pluckerQuadric R hIJ hlt,
     (monic_pluckerQuadric R hIJ hlt).leadingCoeff_eq_one, X, X, monomial_mul_monomial, one_mul]
 
-/-- The set of quadratic Plücker straightening relations for incomparable `(I, J)` with
-`toLex I < toLex J`. -/
+/-- The set of quadratic Plücker straightening relations for incomparable $`(I, J)` with
+$`\operatorname{toLex}(I) < \operatorname{toLex}(J)`. -/
 noncomputable def pluckerQuadrics (R : Type*) [CommRing R] (n d : ℕ) :
     Set (MvPolynomial (Lex (Fin d ↪o Fin n))ᵒᵈ R) :=
   {g | ∃ (I J : Fin d ↪o Fin n) (hIJ : ¬ I ≤ J), toLex I < toLex J ∧ pluckerQuadric R hIJ = g}

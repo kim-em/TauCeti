@@ -7,57 +7,63 @@ module
 
 public import TauCeti.RingTheory.MvPolynomial.Groebner.Representation
 public import TauCeti.RingTheory.MvPolynomial.MonomialOrder
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Buchberger's criterion
 
-Let `m` be a monomial order on `σ →₀ ℕ` and let `G` be a set of multivariate polynomials whose
-nonzero members have unit leading coefficients, for instance any set of polynomials over a field.
-Buchberger's criterion says that `G` is a Gröbner basis of the ideal it generates if and only if
-`0` is a remainder of every S-polynomial `m.sPolynomial g₁ g₂` with `g₁, g₂ ∈ G` on division by `G`.
-This turns the infinitely many conditions in the definition of a Gröbner basis into finitely many
-checks when `G` is finite, and is the key step in the correctness of Buchberger's algorithm.
+Let $`m` be a monomial order on {forward_lean}`σ →₀ ℕ` and let $`G` be a set of multivariate
+polynomials whose nonzero members have unit leading coefficients, for instance any set of
+polynomials over a field. Buchberger's criterion says that $`G` is a Gröbner basis of the ideal it
+generates if and only if $`0` is a remainder of every S-polynomial $`S(g_1, g_2)` with
+$`g_1, g_2 \in G` on division by $`G`. This turns the infinitely many conditions in the definition
+of a Gröbner basis into finitely many checks when $`G` is finite, and is the key step in the
+correctness of Buchberger's algorithm.
 
 ## Main results
 
-* `MonomialOrder.IsGroebnerBasis.isRemainder_sPolynomial_zero`: the S-polynomials of a Gröbner
-  basis have remainder `0`.
-* `MonomialOrder.isGroebnerBasis_span_of_forall_hasRepresentationBelowLcm`: **Buchberger's
-  criterion with `t`-representations**, if every S-polynomial `S(g₁, g₂)` of members of `G` is `0`
-  or has a representation by `G` strictly below `lcm(lm g₁, lm g₂)`, then `G` is a Gröbner basis
-  of `Ideal.span G`. The converse is `MonomialOrder.IsGroebnerBasis.hasRepresentationBelowLcm`.
-* `MonomialOrder.isGroebnerBasis_span_of_isRemainder_sPolynomial_zero`: **Buchberger's criterion**,
-  if every S-polynomial of `G` has remainder `0` on division by `G`, then `G` is a Gröbner basis of
-  `Ideal.span G`.
-* `MonomialOrder.isGroebnerBasis_span_iff_forall_hasRepresentationBelowLcm`,
-  `MonomialOrder.isGroebnerBasis_span_iff_isRemainder_sPolynomial_zero` and
-  `MonomialOrder.isGroebnerBasis_iff_span_eq_and_isRemainder_sPolynomial_zero`: the resulting
-  characterizations of Gröbner bases.
+* {forward}`MonomialOrder.IsGroebnerBasis.isRemainder_sPolynomial_zero`: the S-polynomials of a
+  Gröbner basis have remainder $`0`.
+* {forward}`MonomialOrder.isGroebnerBasis_span_of_forall_hasRepresentationBelowLcm`: *Buchberger's
+  criterion with $`t`-representations*, if every S-polynomial $`S(g_1, g_2)` of members of $`G` is
+  $`0` or has a representation by $`G` strictly below
+  $`\operatorname{lcm}(\operatorname{lm}(g_1), \operatorname{lm}(g_2))`, then $`G` is a Gröbner
+  basis of {name}`Ideal.span` $`G`. The converse is
+  {forward}`MonomialOrder.IsGroebnerBasis.hasRepresentationBelowLcm`.
+* {forward}`MonomialOrder.isGroebnerBasis_span_of_isRemainder_sPolynomial_zero`: *Buchberger's
+  criterion*, if every S-polynomial of $`G` has remainder $`0` on division by $`G`, then $`G` is a
+  Gröbner basis of {name}`Ideal.span` $`G`.
+* {forward}`MonomialOrder.isGroebnerBasis_span_iff_forall_hasRepresentationBelowLcm`,
+  {forward}`MonomialOrder.isGroebnerBasis_span_iff_isRemainder_sPolynomial_zero` and
+  {forward}`MonomialOrder.isGroebnerBasis_iff_span_eq_and_isRemainder_sPolynomial_zero`: the
+  resulting characterizations of Gröbner bases.
 
 ## Implementation notes
 
-A remainder `0` of `f` on division by `G` is a *standard representation* `f = ∑ q_b * b` with
-every `q_b * b` of degree at most that of `f`. The proof works with the `R`-span of the products
-`X^a * b`, `b ∈ G`, whose degree `a + deg b` lies below a bound `d`. Products of degree exactly
-`d` with `b ≠ 0` differ, after normalizing their leading coefficients, by monomial multiples of
-S-polynomials `S(b, b')`. These have representations below `lcm(lm b, lm b')` by hypothesis
-(`MonomialOrder.HasRepresentationBelowLcm`), hence their multiples have representations of degree
-`< d`. A remainder `0` of `S(b, b')` gives such a representation, since a nonzero S-polynomial has
-degree below the lcm. So a representation
-of degree at most `d` of a polynomial whose coefficient at `d` vanishes can be replaced by one of
-degree `< d`, and well-founded induction on `d` shows that every element of `Ideal.span G` has a
-standard representation. Its leading monomial is then divisible by the leading monomial of an
-element of `G`.
+A remainder $`0` of $`f` on division by $`G` is a _standard representation_ $`f = \sum q_b \cdot b`
+with every $`q_b \cdot b` of degree at most that of $`f`. The proof works with the $`R`-span of the
+products $`X^a \cdot b`, $`b \in G`, whose degree $`a + \deg b` lies below a bound $`d`. Products of
+degree exactly $`d` with $`b \ne 0` differ, after normalizing their leading coefficients, by
+monomial multiples of S-polynomials $`S(b, b')`. These have representations below
+$`\operatorname{lcm}(\operatorname{lm}(b), \operatorname{lm}(b'))` by hypothesis
+({name}`MonomialOrder.HasRepresentationBelowLcm`), hence their multiples have representations of
+degree $`< d`. A remainder $`0` of $`S(b, b')` gives such a representation, since a nonzero
+S-polynomial has degree below the lcm. So a representation of degree at most $`d` of a polynomial
+whose coefficient at $`d` vanishes can be replaced by one of degree $`< d`, and well-founded
+induction on $`d` shows that every element of {name}`Ideal.span` $`G` has a standard representation.
+Its leading monomial is then divisible by the leading monomial of an element of $`G`.
 
-The theorems hold over any commutative ring, assuming only that the nonzero members of `G` have
-unit leading coefficients; over a field this is `MonomialOrder.isUnit_leadingCoeff`.
+The theorems hold over any commutative ring, assuming only that the nonzero members of $`G` have
+unit leading coefficients; over a field this is {name}`MonomialOrder.isUnit_leadingCoeff`.
 
 ## References
 
-* D. Cox, J. Little, D. O'Shea, *Ideals, Varieties, and Algorithms*, Chapter 2, §6, Theorem 6
+* D. Cox, J. Little, D. O'Shea, _Ideals, Varieties, and Algorithms_, Chapter 2, §6, Theorem 6
   (Buchberger's criterion) and Lemma 5 (cancellation of leading terms by S-polynomials); §9,
   Theorem 6 (the criterion with representations below the lcm).
-* T. Becker, V. Weispfenning, *Gröbner Bases*, Graduate Texts in Mathematics 141, Springer,
+* T. Becker, V. Weispfenning, _Gröbner Bases_, Graduate Texts in Mathematics 141, Springer,
   1993, Theorem 5.64 and its proof.
 -/
 
@@ -71,9 +77,10 @@ variable {σ R : Type*} {m : MonomialOrder σ} [CommRing R] {G : Set (MvPolynomi
   {I : Ideal (MvPolynomial σ R)}
 
 variable (m) in
-/-- The `R`-span of the products `X^a * b` with `b ∈ G` whose degree `a + deg b`, read in `m.syn`,
-lies in `s`. For `s = Set.Iic d` it consists of the polynomials having a representation
-`∑ q_b * b` by `G` with `deg q_b + deg b ≤ d` for every `b`. -/
+/-- The {lean}`R`-span of the products $`X^a \cdot b` with $`b \in G` whose degree $`a + \deg b`,
+read in {lean}`m.syn`, lies in {lean}`s`. For {lean}`s` equal to {name}`Set.Iic` of $`d` it consists
+of the polynomials having a representation $`\sum q_b \cdot b` by {lean}`G` with
+$`\deg q_b + \deg b \le d` for every $`b`. -/
 private noncomputable def degreeSpan (G : Set (MvPolynomial σ R)) (s : Set m.syn) :
     Submodule R (MvPolynomial σ R) :=
   Submodule.span R {p | ∃ b ∈ G, ∃ a, m.toSyn (a + m.degree b) ∈ s ∧ p = monomial a 1 * b}
@@ -117,8 +124,8 @@ private theorem mul_mem_degreeSpan {d : m.syn} {p : MvPolynomial σ R}
   refine Submodule.sum_mem _ fun c hc ↦ degreeSpan_mono ?_ (monomial_mul_mem_degreeSpan hp c _)
   exact Set.Iic_subset_Iic.2 (by gcongr; exact m.le_degree hc)
 
-/-- A polynomial with a `t`-representation by `G` lies in the span of the products of degree at
-most `t`. -/
+/-- A polynomial with a {lean}`t`-representation by {lean}`G` lies in the span of the products of
+degree at most {lean}`t`. -/
 private theorem HasTRepresentation.mem_degreeSpan {t : σ →₀ ℕ} {f : MvPolynomial σ R}
     (h : HasTRepresentation m G t f) : f ∈ degreeSpan m G (Set.Iic (m.toSyn t)) := by
   obtain ⟨q, rfl, hq⟩ := hasTRepresentation_iff.1 h
@@ -130,7 +137,8 @@ private theorem HasTRepresentation.mem_degreeSpan {t : σ →₀ ℕ} {f : MvPol
   rw [add_comm, ← map_add]
   exact hq b (Finsupp.mem_support_iff.1 hb)
 
-/-- Every element of `Ideal.span G` has a representation by `G` of some bounded degree. -/
+/-- Every element of {lean}`Ideal.span G` has a representation by {lean}`G` of some bounded degree.
+-/
 private theorem exists_mem_degreeSpan_of_mem_span {f : MvPolynomial σ R}
     (hf : f ∈ Ideal.span G) : ∃ d, f ∈ degreeSpan m G (Set.Iic d) := by
   induction hf using Submodule.span_induction with
@@ -145,8 +153,8 @@ private theorem exists_mem_degreeSpan_of_mem_span {f : MvPolynomial σ R}
     obtain ⟨d, hx⟩ := hx
     exact ⟨_, mul_mem_degreeSpan hx q⟩
 
-/-- An element of the span of the products of degree `< d` lies in the span of the products of
-degree at most some `d' < d`. -/
+/-- An element of the span of the products of degree $`< d` lies in the span of the products of
+degree at most some $`d' < d`. -/
 private theorem eq_zero_or_exists_mem_degreeSpan_Iic {d : m.syn} {f : MvPolynomial σ R}
     (hf : f ∈ degreeSpan m G (Set.Iio d)) :
     f = 0 ∨ ∃ d' < d, f ∈ degreeSpan m G (Set.Iic d') := by
@@ -169,8 +177,9 @@ private theorem eq_zero_or_exists_mem_degreeSpan_Iic {d : m.syn} {f : MvPolynomi
     · exact .inl (smul_zero r)
     exact .inr ⟨d', hd', Submodule.smul_mem _ r hx⟩
 
-/-- If an element of the span of the products whose degrees lie in `s` has a nonzero coefficient
-at `e`, then one of these products, with `b ≠ 0`, has degree at least `e`. -/
+/-- If an element of the span of the products whose degrees lie in {lean}`s` has a nonzero
+coefficient at {lean}`e`, then one of these products, with $`b \ne 0`, has degree at least
+{lean}`e`. -/
 private theorem exists_le_of_mem_degreeSpan {s : Set m.syn} {f : MvPolynomial σ R}
     (hf : f ∈ degreeSpan m G s) {e : σ →₀ ℕ} (he : f.coeff e ≠ 0) :
     ∃ b ∈ G, b ≠ 0 ∧ ∃ a, m.toSyn (a + m.degree b) ∈ s ∧ m.toSyn e ≤ m.toSyn (a + m.degree b) := by
@@ -184,9 +193,9 @@ private theorem exists_le_of_mem_degreeSpan {s : Set m.syn} {f : MvPolynomial σ
       ((m.toSyn_degree_monomial_mul_le a 1 b).trans_lt (H b hb hb0 a has))
   exact he (by simpa using hle hf)
 
-/-- **The reduction step.** If every S-polynomial of `G` has a representation by `G` below the lcm
-of the leading monomials, a representation of degree at most `D` of a polynomial whose coefficient
-at `D` vanishes can be replaced by a representation of degree `< D`. -/
+/-- *The reduction step.* If every S-polynomial of {lean}`G` has a representation by {lean}`G` below
+the lcm of the leading monomials, a representation of degree at most {lean}`D` of a polynomial whose
+coefficient at {lean}`D` vanishes can be replaced by a representation of degree $`< D`. -/
 private theorem mem_degreeSpan_Iio_of_coeff_eq_zero
     (hG : ∀ g ∈ G, g ≠ 0 → IsUnit (m.leadingCoeff g))
     (hS : ∀ g₁ ∈ G, ∀ g₂ ∈ G, HasRepresentationBelowLcm m G g₁ g₂) {D : σ →₀ ℕ}
@@ -237,10 +246,10 @@ private theorem mem_degreeSpan_Iio_of_coeff_eq_zero
       exact monomial_one_mul_mem_degreeSpan hb hlt
   simpa [hfD] using hle hf
 
-/-- If every S-polynomial of `G` has a representation by `G` below the lcm of the leading
-monomials, then every polynomial with a representation by `G` of degree at most `d` has a
-representation of degree at most its own degree, so its leading monomial is divisible by the
-leading monomial of a nonzero element of `G`. -/
+/-- If every S-polynomial of {lean}`G` has a representation by {lean}`G` below the lcm of the
+leading monomials, then every polynomial with a representation by {lean}`G` of degree at most
+{lean}`d` has a representation of degree at most its own degree, so its leading monomial is
+divisible by the leading monomial of a nonzero element of {lean}`G`. -/
 private theorem exists_degree_le_degree_of_mem_degreeSpan
     (hG : ∀ g ∈ G, g ≠ 0 → IsUnit (m.leadingCoeff g))
     (hS : ∀ g₁ ∈ G, ∀ g₂ ∈ G, HasRepresentationBelowLcm m G g₁ g₂) (d : m.syn)
@@ -262,7 +271,7 @@ private theorem exists_degree_le_degree_of_mem_degreeSpan
     · exact absurd hf' hf0
     exact ih d' hd' hf' hf0
 
-/-- The S-polynomials of two members of a Gröbner basis have remainder `0` on division by that
+/-- The S-polynomials of two members of a Gröbner basis have remainder $`0` on division by that
 basis. -/
 theorem IsGroebnerBasis.isRemainder_sPolynomial_zero (h : m.IsGroebnerBasis G I)
     {g₁ g₂ : MvPolynomial σ R} (hg₁ : g₁ ∈ G) (hg₂ : g₂ ∈ G) :
@@ -277,10 +286,11 @@ theorem IsGroebnerBasis.hasRepresentationBelowLcm (h : m.IsGroebnerBasis G I)
   hasRepresentationBelowLcm_of_isRemainder_sPolynomial_zero
     (h.isRemainder_sPolynomial_zero hg₁ hg₂)
 
-/-- **Buchberger's criterion with `t`-representations.** If the nonzero members of `G` have unit
-leading coefficients and the S-polynomial of any two members `g₁, g₂` of `G` is `0` or has a
-`t`-representation by `G` for some `t < lcm(lm g₁, lm g₂)`, then `G` is a Gröbner basis of the
-ideal it generates. -/
+/-- *Buchberger's criterion with $`t`-representations.* If the nonzero members of {lean}`G` have
+unit leading coefficients and the S-polynomial of any two members $`g_1, g_2` of {lean}`G` is $`0`
+or has a $`t`-representation by {lean}`G` for some
+$`t < \operatorname{lcm}(\operatorname{lm}(g_1), \operatorname{lm}(g_2))`, then {lean}`G` is a
+Gröbner basis of the ideal it generates. -/
 theorem isGroebnerBasis_span_of_forall_hasRepresentationBelowLcm
     (hG : ∀ g ∈ G, g ≠ 0 → IsUnit (m.leadingCoeff g))
     (hS : ∀ g₁ ∈ G, ∀ g₂ ∈ G, HasRepresentationBelowLcm m G g₁ g₂) :
@@ -290,10 +300,10 @@ theorem isGroebnerBasis_span_of_forall_hasRepresentationBelowLcm
   obtain ⟨d, hfd⟩ := exists_mem_degreeSpan_of_mem_span (m := m) hf
   exact exists_degree_le_degree_of_mem_degreeSpan hG hS d hfd hf0
 
-/-- **Buchberger's criterion with `t`-representations.** A set `G` whose nonzero members have unit
-leading coefficients is a Gröbner basis of the ideal it generates if and only if the S-polynomial
-of any two members of `G` is `0` or has a representation by `G` below the lcm of their leading
-monomials. -/
+/-- *Buchberger's criterion with $`t`-representations.* A set {lean}`G` whose nonzero members have
+unit leading coefficients is a Gröbner basis of the ideal it generates if and only if the
+S-polynomial of any two members of {lean}`G` is $`0` or has a representation by {lean}`G` below the
+lcm of their leading monomials. -/
 theorem isGroebnerBasis_span_iff_forall_hasRepresentationBelowLcm
     (hG : ∀ g ∈ G, g ≠ 0 → IsUnit (m.leadingCoeff g)) :
     m.IsGroebnerBasis G (Ideal.span G) ↔
@@ -301,9 +311,9 @@ theorem isGroebnerBasis_span_iff_forall_hasRepresentationBelowLcm
   ⟨fun h _ hg₁ _ hg₂ ↦ h.hasRepresentationBelowLcm hg₁ hg₂,
     isGroebnerBasis_span_of_forall_hasRepresentationBelowLcm hG⟩
 
-/-- **Buchberger's criterion.** If the nonzero members of `G` have unit leading coefficients and
-the S-polynomial of any two members of `G` has remainder `0` on division by `G`, then `G` is a
-Gröbner basis of the ideal it generates. -/
+/-- *Buchberger's criterion.* If the nonzero members of {lean}`G` have unit leading coefficients and
+the S-polynomial of any two members of {lean}`G` has remainder $`0` on division by {lean}`G`, then
+{lean}`G` is a Gröbner basis of the ideal it generates. -/
 theorem isGroebnerBasis_span_of_isRemainder_sPolynomial_zero
     (hG : ∀ g ∈ G, g ≠ 0 → IsUnit (m.leadingCoeff g))
     (hS : ∀ g₁ ∈ G, ∀ g₂ ∈ G, m.IsRemainder (m.sPolynomial g₁ g₂) G 0) :
@@ -311,9 +321,9 @@ theorem isGroebnerBasis_span_of_isRemainder_sPolynomial_zero
   isGroebnerBasis_span_of_forall_hasRepresentationBelowLcm hG fun _ hg₁ _ hg₂ ↦
     hasRepresentationBelowLcm_of_isRemainder_sPolynomial_zero (hS _ hg₁ _ hg₂)
 
-/-- **Buchberger's criterion.** A set `G` whose nonzero members have unit leading coefficients is a
-Gröbner basis of `I` if and only if it generates `I` and the S-polynomial of any two members of `G`
-has remainder `0` on division by `G`. -/
+/-- *Buchberger's criterion.* A set {lean}`G` whose nonzero members have unit leading coefficients
+is a Gröbner basis of {lean}`I` if and only if it generates {lean}`I` and the S-polynomial of any
+two members of {lean}`G` has remainder $`0` on division by {lean}`G`. -/
 theorem isGroebnerBasis_iff_span_eq_and_isRemainder_sPolynomial_zero
     (hG : ∀ g ∈ G, g ≠ 0 → IsUnit (m.leadingCoeff g)) :
     m.IsGroebnerBasis G I ↔
@@ -323,9 +333,9 @@ theorem isGroebnerBasis_iff_span_eq_and_isRemainder_sPolynomial_zero
   rintro ⟨rfl, hS⟩
   exact isGroebnerBasis_span_of_isRemainder_sPolynomial_zero hG hS
 
-/-- **Buchberger's criterion.** A set `G` whose nonzero members have unit leading coefficients is a
-Gröbner basis of the ideal it generates if and only if the S-polynomial of any two members of `G`
-has remainder `0` on division by `G`. -/
+/-- *Buchberger's criterion.* A set {lean}`G` whose nonzero members have unit leading coefficients
+is a Gröbner basis of the ideal it generates if and only if the S-polynomial of any two members of
+{lean}`G` has remainder $`0` on division by {lean}`G`. -/
 theorem isGroebnerBasis_span_iff_isRemainder_sPolynomial_zero
     (hG : ∀ g ∈ G, g ≠ 0 → IsUnit (m.leadingCoeff g)) :
     m.IsGroebnerBasis G (Ideal.span G) ↔

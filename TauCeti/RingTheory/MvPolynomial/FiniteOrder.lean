@@ -8,6 +8,8 @@ module
 public import TauCeti.RingTheory.MvPolynomial.DirectionalOrder
 public import TauCeti.RingTheory.MvPolynomial.Evaluation.Finite
 
+set_option doc.verso true
+
 /-!
 # Finitely many directions detecting ambient order uniformly
 
@@ -23,7 +25,7 @@ Zero base directions and zero-dimensional bases are included.
 
 ## References
 
-S. McCallum, *An improved projection operation for cylindrical algebraic decomposition*,
+S. McCallum, _An improved projection operation for cylindrical algebraic decomposition_,
 Springer (1998), Sections 2–3 (ambient order and transverse restrictions).
 -/
 

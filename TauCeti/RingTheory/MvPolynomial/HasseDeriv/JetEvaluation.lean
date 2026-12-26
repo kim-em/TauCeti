@@ -9,52 +9,63 @@ public import Mathlib.LinearAlgebra.Matrix.ToLin
 public import TauCeti.Algebra.MvPolynomial.HasseDeriv.Basic
 public import TauCeti.RingTheory.MvPolynomial.Box
 public import TauCeti.RingTheory.MvPolynomial.RestrictSupport
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # The jet evaluation map on a finite polynomial space
 
-For a set `s` of exponent vectors, a family of points `a : ι → σ → R` and one derivative
-multi-index `d i` per point (repeated points allowed), the jet evaluation map sends a polynomial
-`f` supported on `s` to the vector of its Hasse jets `(∂^[d i] f)(a i)`. It is `R`-linear on
-`MvPolynomial.restrictSupport R s`, and its matrix in the monomial basis
-`MvPolynomial.basisRestrictSupport R s` has the entry
-`(∏ⱼ choose (μ j) (d i j)) · (a i) ^ (μ - d i)` in row `i` and column `μ`. This is the
-interpolation matrix whose minors the arithmetic determinant method estimates.
+For a set $`s` of exponent vectors, a family of points $`a : \iota \to \sigma \to R` and one
+derivative multi-index $`d(i)` per point (repeated points allowed), the jet evaluation map sends a
+polynomial $`f` supported on $`s` to the vector of its Hasse jets $`(\partial^{[d(i)]} f)(a(i))`. It
+is $`R`-linear on {name}`MvPolynomial.restrictSupport` $`R` $`s`, and its matrix in the monomial
+basis {name}`MvPolynomial.basisRestrictSupport` $`R` $`s` has the entry
+$`\left(\prod_j \binom{\mu(j)}{d(i)(j)}\right) \cdot a(i)^{\mu - d(i)}` in row $`i` and column
+$`\mu`. This is the interpolation matrix whose minors the arithmetic determinant method estimates.
 
 ## Main definitions
 
-* `MvPolynomial.jetEval s a d`: the jet evaluation map `restrictSupport R s →ₗ[R] ι → R`.
-* `MvPolynomial.jetMatrix s a d`: its matrix in the monomial basis, rows `ι`, columns `s`.
-* `MvPolynomial.ordinaryJetAeval a v k`: the unrestricted ordinary jet map into an evaluation
-  algebra, built using Mathlib's `MvPolynomial.aeval` and iterated `MvPolynomial.pderiv`.
-* `MvPolynomial.ordinaryJetEval s a v k`: the jet map of the ordinary derivatives
-  `∂ᵥ₍ᵢ₎^(k i)`.
+* {forward}`MvPolynomial.jetEval` $`s` $`a` $`d`: the jet evaluation map, an $`R`-linear
+  map from {name}`MvPolynomial.restrictSupport` $`R` $`s` to $`\iota \to R`.
+* {forward}`MvPolynomial.jetMatrix` $`s` $`a` $`d`: its matrix in the monomial basis, rows $`\iota`,
+  columns $`s`.
+* {forward}`MvPolynomial.ordinaryJetAeval` $`a` $`v` $`k`: the unrestricted ordinary jet map into an
+  evaluation algebra, built using Mathlib's {name}`MvPolynomial.aeval` and iterated
+  {name}`MvPolynomial.pderiv`.
+* {forward}`MvPolynomial.ordinaryJetEval` $`s` $`a` $`v` $`k`: the jet map of the ordinary
+  derivatives $`\partial_{v(i)}^{k(i)}`.
 
 ## Main results
 
-* `MvPolynomial.jetMatrix_apply_eq_eval`, `MvPolynomial.jetMatrix_apply`: the entry in row `i` and
-  column `μ` is the jet `(∂^[d i] X^μ)(a i)`, a product of binomial coefficients and powers.
-* `MvPolynomial.hasseDerivRow_eq_jetMatrix`: the row `MvPolynomial.hasseDerivRow` of the degree
-  box (`TauCeti/RingTheory/MvPolynomial/Box.lean`) is a row of the jet matrix of the box. So for
-  points with coordinates in `R` (not in a general `R`-algebra `S`),
-  `MvPolynomial.aeval_hasseDeriv_eq_sum` is the box case of `MvPolynomial.jetEval_eq_mulVec`.
-* `MvPolynomial.toMatrix_jetEval`, `MvPolynomial.jetEval_eq_mulVec`: `jetMatrix` is the matrix of
-  `jetEval` in the monomial basis.
-* `MvPolynomial.mem_ker_jetEval`, `MvPolynomial.mem_ker_ordinaryJetEval`: the kernels consist of
-  the polynomials all of whose prescribed jets vanish.
-* `MvPolynomial.jetEval_mapRestrictSupport`, `MvPolynomial.jetMatrix_map`: naturality for a ring
-  map `R →+* S`. Applied to `Ideal.Quotient.mk J`, they say that the jet map and the jet matrix
-  over `R ⧸ J` are the reductions of those over `R`.
-* `MvPolynomial.ordinaryJetEval_apply_eq_factorial_mul`, `MvPolynomial.toMatrix_ordinaryJetEval`,
-  `MvPolynomial.toMatrix_ordinaryJetEval_eq_diagonal_mul`: the ordinary jet map along multi-indices
-  `k i • eᵥ₍ᵢ₎` is the Hasse one with row `i` multiplied by `(k i)!` (left multiplication by
-  `Matrix.diagonal (fun i ↦ ((k i).factorial : R))`).
+* {forward}`MvPolynomial.jetMatrix_apply_eq_eval`, {forward}`MvPolynomial.jetMatrix_apply`: the
+  entry in row $`i` and column $`\mu` is the jet $`(\partial^{[d(i)]} X^{\mu})(a(i))`, a product of
+  binomial coefficients and powers.
+* {forward}`MvPolynomial.hasseDerivRow_eq_jetMatrix`: the row {name}`MvPolynomial.hasseDerivRow` of
+  the degree box ({module}`TauCeti.RingTheory.MvPolynomial.Box`) is a row of the jet matrix of the
+  box. So for points with coordinates in $`R` (not in a general $`R`-algebra $`S`),
+  {name}`MvPolynomial.aeval_hasseDeriv_eq_sum` is the box case of
+  {forward}`MvPolynomial.jetEval_eq_mulVec`.
+* {forward}`MvPolynomial.toMatrix_jetEval`, {forward}`MvPolynomial.jetEval_eq_mulVec`:
+  {forward (full := MvPolynomial.jetMatrix)}`jetMatrix` is the matrix of
+  {forward (full := MvPolynomial.jetEval)}`jetEval` in the monomial basis.
+* {forward}`MvPolynomial.mem_ker_jetEval`, {forward}`MvPolynomial.mem_ker_ordinaryJetEval`: the
+  kernels consist of the polynomials all of whose prescribed jets vanish.
+* {forward}`MvPolynomial.jetEval_mapRestrictSupport`, {forward}`MvPolynomial.jetMatrix_map`:
+  naturality for a ring map a ring homomorphism from $`R` to $`S`. Applied to
+  {name}`Ideal.Quotient.mk` $`J`, they say that the jet map and the jet matrix over $`R / J` are the
+  reductions of those over $`R`.
+* {forward}`MvPolynomial.ordinaryJetEval_apply_eq_factorial_mul`,
+  {forward}`MvPolynomial.toMatrix_ordinaryJetEval`,
+  {forward}`MvPolynomial.toMatrix_ordinaryJetEval_eq_diagonal_mul`: the ordinary jet map along
+  multi-indices $`k i \cdot e_{v(i)}` is the Hasse one with row $`i` multiplied by $`k(i)!` (left
+  multiplication by $`\operatorname{diag}(k(i)!)_{i}`).
 
 ## References
 
-* H. Iwaniec and E. Kowalski, *Analytic Number Theory*, AMS Colloquium Publications 53 (2004),
-  §11.6, p. 282: the Hasse derivative `E^k X^n = choose n k · X^(n - k)` in one variable.
-* L. Pottmeyer, *Diophantine Approximation*, lecture notes (version of 17 January 2022),
+* H. Iwaniec and E. Kowalski, _Analytic Number Theory_, AMS Colloquium Publications 53 (2004),
+  §11.6, p. 282: the Hasse derivative $`E^k X^n = \binom{n}{k} X^{n - k}` in one variable.
+* L. Pottmeyer, _Diophantine Approximation_, lecture notes (version of 17 January 2022),
   Lemma 2.6.1 and (2.34), pp. 68–69: normalised derivatives of monomials in several variables.
 -/
 
@@ -70,8 +81,8 @@ section Hasse
 
 variable (s : Set (σ →₀ ℕ)) (a : ι → σ → R) (d : ι → σ →₀ ℕ)
 
-/-- The jet evaluation map on the polynomials supported on `s`: a polynomial `f` goes to the vector
-of its Hasse jets `(∂^[d i] f)(a i)`, `i : ι`. -/
+/-- The jet evaluation map on the polynomials supported on {lean}`s`: a polynomial $`f` goes to the
+vector of its Hasse jets $`(\partial^{[d(i)]} f)(a(i))`, $`i : \iota`. -/
 noncomputable def jetEval : restrictSupport R s →ₗ[R] ι → R :=
   LinearMap.pi fun i ↦
     (aeval (a i)).toLinearMap ∘ₗ hasseDeriv (d i) ∘ₗ (restrictSupport R s).subtype
@@ -81,41 +92,43 @@ theorem jetEval_apply (f : restrictSupport R s) (i : ι) :
     jetEval s a d f i = eval (a i) (hasseDeriv (d i) (f : MvPolynomial σ R)) := by
   simp [jetEval]
 
-/-- The matrix of the jet evaluation map in the monomial basis: row `i`, column `μ` is the jet
-`(∂^[d i] X^μ)(a i)` of the monomial `X^μ`. -/
+/-- The matrix of the jet evaluation map in the monomial basis: row $`i`, column $`\mu` is the jet
+$`(\partial^{[d(i)]} X^{\mu})(a(i))` of the monomial $`X^{\mu}`. -/
 noncomputable def jetMatrix : Matrix ι s R :=
   Matrix.of fun i μ ↦ eval (a i) (hasseDeriv (d i) (monomial (μ : σ →₀ ℕ) 1))
 
-/-- The entry of the jet matrix in row `i` and column `μ` is the jet `(∂^[d i] X^μ)(a i)`. -/
+/-- The entry of the jet matrix in row {lean}`i` and column {lean}`μ` is the jet
+$`(\partial^{[d(i)]} X^{\mu})(a(i))`. -/
 @[simp]
 theorem jetMatrix_apply_eq_eval (i : ι) (μ : s) :
     jetMatrix s a d i μ = eval (a i) (hasseDeriv (d i) (monomial (μ : σ →₀ ℕ) 1)) :=
   (rfl)
 
-/-- The entries of the jet matrix: `(∏ⱼ choose (μ j) (d i j)) · (a i) ^ (μ - d i)`. -/
+/-- The entries of the jet matrix:
+$`\left(\prod_j \binom{\mu(j)}{d(i)(j)}\right) \cdot a(i)^{\mu - d(i)}`. -/
 theorem jetMatrix_apply (i : ι) (μ : s) :
     jetMatrix s a d i μ =
       (((d i).prod fun j k ↦ ((μ : σ →₀ ℕ) j).choose k : ℕ) : R) *
         ((μ : σ →₀ ℕ) - d i).prod fun j e ↦ a i j ^ e := by
   simp [eval_monomial]
 
-/-- `jetMatrix` is the matrix of `jetEval` in the monomial basis of `restrictSupport R s` and the
-standard basis of `ι → R`. -/
+/-- {name}`jetMatrix` is the matrix of {name}`jetEval` in the monomial basis of
+{lean}`restrictSupport R s` and the standard basis of $`\iota \to R`. -/
 theorem toMatrix_jetEval [Fintype s] [Finite ι] [DecidableEq s] :
     LinearMap.toMatrix (basisRestrictSupport R s) (Pi.basisFun R ι) (jetEval s a d) =
       jetMatrix s a d := by
   ext i μ
   simp [LinearMap.toMatrix_apply]
 
-/-- The jet vector of a polynomial supported on a finite `s` is the jet matrix applied to its
-coefficients on `s`. -/
+/-- The jet vector of a polynomial supported on a finite {lean}`s` is the jet matrix applied to its
+coefficients on {lean}`s`. -/
 theorem jetEval_eq_mulVec [Fintype s] (f : restrictSupport R s) :
     jetEval s a d f = jetMatrix s a d *ᵥ fun μ ↦ (f : MvPolynomial σ R).coeff μ := by
   ext i
   conv_lhs => rw [← (basisRestrictSupport R s).sum_repr f]
   simp [mulVec, dotProduct, map_sum, basisRestrictSupport_repr_apply, mul_comm]
 
-/-- The kernel of the jet evaluation map consists of the polynomials supported on `s` all of
+/-- The kernel of the jet evaluation map consists of the polynomials supported on {lean}`s` all of
 whose prescribed jets vanish. -/
 theorem mem_ker_jetEval {f : restrictSupport R s} :
     f ∈ LinearMap.ker (jetEval s a d) ↔
@@ -130,14 +143,15 @@ theorem jetEval_empty : jetEval (∅ : Set (σ →₀ ℕ)) a d = 0 := by
     simpa [Set.subset_empty_iff] using (mem_restrictSupport_iff R).1 f.property
   simp [hf]
 
-/-- Naturality of the jet evaluation map: changing coefficients along `f : R →+* S` before or
+/-- Naturality of the jet evaluation map: changing coefficients along {lean}`f : R →+* S` before or
 after evaluating the jets gives the same result. -/
 theorem jetEval_mapRestrictSupport (f : R →+* S) (p : restrictSupport R s) :
     jetEval s (fun i ↦ f ∘ a i) d (mapRestrictSupport s f p) = f ∘ jetEval s a d p := by
   ext i
   simp [eval₂_comp]
 
-/-- Naturality of the jet matrix: over `S` it is the entrywise image of the jet matrix over `R`.
+/-- Naturality of the jet matrix: over {lean}`S` it is the entrywise image of the jet matrix over
+{lean}`R`.
 -/
 theorem jetMatrix_map (f : R →+* S) :
     jetMatrix s (fun i ↦ f ∘ a i) d = (jetMatrix s a d).map f := by
@@ -149,14 +163,15 @@ end Hasse
 
 section Ordinary
 
-/-- The `R`-linear map sending a polynomial to its ordinary jets in an `R`-algebra `S`.
-The `i`th jet differentiates `k i` times in variable `v i` and evaluates at `a i`. -/
+/-- The {lean}`R`-linear map sending a polynomial to its ordinary jets in an {lean}`R`-algebra
+{lean}`S`. The $`i`th jet differentiates $`k(i)` times in variable $`v(i)` and evaluates at $`a(i)`.
+-/
 noncomputable def ordinaryJetAeval [Algebra R S] (a : ι → σ → S) (v : ι → σ) (k : ι → ℕ) :
     MvPolynomial σ R →ₗ[R] ι → S :=
   LinearMap.pi fun i ↦ (aeval (a i)).toLinearMap ∘ₗ ((pderiv (v i)).toLinearMap ^ k i)
 
-/-- The `i`th coordinate of `ordinaryJetAeval` is the iterated partial derivative evaluated
-at `a i`. -/
+/-- The {lean}`i`th coordinate of {name}`ordinaryJetAeval` is the iterated partial derivative
+evaluated at {lean}`a i`. -/
 @[simp]
 theorem ordinaryJetAeval_apply [Algebra R S] (a : ι → σ → S) (v : ι → σ) (k : ι → ℕ)
     (f : MvPolynomial σ R) (i : ι) :
@@ -166,8 +181,8 @@ theorem ordinaryJetAeval_apply [Algebra R S] (a : ι → σ → S) (v : ι → �
 
 variable (s : Set (σ →₀ ℕ)) (a : ι → σ → R) (v : ι → σ) (k : ι → ℕ)
 
-/-- The jet map of ordinary derivatives: a polynomial `f` supported on `s` goes to the vector of
-its ordinary jets `(∂ᵥ₍ᵢ₎^(k i) f)(a i)`, `i : ι`. -/
+/-- The jet map of ordinary derivatives: a polynomial $`f` supported on {lean}`s` goes to the vector
+of its ordinary jets $`(\partial_{v(i)}^{k(i)} f)(a(i))`, $`i : \iota`. -/
 noncomputable def ordinaryJetEval : restrictSupport R s →ₗ[R] ι → R :=
   ordinaryJetAeval a v k ∘ₗ (restrictSupport R s).subtype
 
@@ -177,15 +192,16 @@ theorem ordinaryJetEval_apply (f : restrictSupport R s) (i : ι) :
   simp only [ordinaryJetEval, LinearMap.comp_apply, Submodule.subtype_apply,
     ordinaryJetAeval_apply, aeval_eq_eval]
 
-/-- The ordinary jets along the multi-indices `k i • eᵥ₍ᵢ₎` are the Hasse jets times `(k i)!`. -/
+/-- The ordinary jets along the multi-indices $`k i \cdot e_{v(i)}` are the Hasse jets times
+$`k(i)!`. -/
 theorem ordinaryJetEval_apply_eq_factorial_mul (f : restrictSupport R s) (i : ι) :
     ordinaryJetEval s a v k f i =
       ((k i).factorial : R) * jetEval s a (fun i ↦ single (v i) (k i)) f i := by
   rw [ordinaryJetEval_apply, jetEval_apply, ← factorial_smul_hasseDeriv_single, map_nsmul,
     nsmul_eq_mul]
 
-/-- The matrix of the ordinary jet map is the Hasse jet matrix with row `i` multiplied by
-`(k i)!`. -/
+/-- The matrix of the ordinary jet map is the Hasse jet matrix with row $`i` multiplied by
+$`k(i)!`. -/
 theorem toMatrix_ordinaryJetEval [Fintype s] [Finite ι] [DecidableEq s] :
     LinearMap.toMatrix (basisRestrictSupport R s) (Pi.basisFun R ι) (ordinaryJetEval s a v k) =
       Matrix.of fun i μ ↦
@@ -195,7 +211,7 @@ theorem toMatrix_ordinaryJetEval [Fintype s] [Finite ι] [DecidableEq s] :
     jetEval_apply]
   simp
 
-/-- The matrix of the ordinary jet map is the diagonal matrix of factorials `(k i)!` times the
+/-- The matrix of the ordinary jet map is the diagonal matrix of factorials $`k(i)!` times the
 Hasse jet matrix. -/
 theorem toMatrix_ordinaryJetEval_eq_diagonal_mul [Fintype s] [Fintype ι] [DecidableEq s]
     [DecidableEq ι] :
@@ -206,8 +222,8 @@ theorem toMatrix_ordinaryJetEval_eq_diagonal_mul [Fintype s] [Fintype ι] [Decid
   ext i μ
   simp [Matrix.diagonal_mul]
 
-/-- The kernel of the ordinary jet map consists of the polynomials supported on `s` all of whose
-prescribed ordinary jets vanish. -/
+/-- The kernel of the ordinary jet map consists of the polynomials supported on {lean}`s` all of
+whose prescribed ordinary jets vanish. -/
 theorem mem_ker_ordinaryJetEval {f : restrictSupport R s} :
     f ∈ LinearMap.ker (ordinaryJetEval s a v k) ↔
       ∀ i, eval (a i) ((pderiv (v i))^[k i] (f : MvPolynomial σ R)) = 0 := by
@@ -219,9 +235,9 @@ section Box
 
 variable [Fintype σ]
 
-/-- The row `hasseDerivRow d α μ` of the degree box `{ν | ∀ j, ν j ≤ d j}` is the jet matrix of the
-box for the single point `α` and the single multi-index `μ`, read at the exponent
-`boxMonomial d I`. -/
+/-- The row {lean}`hasseDerivRow d α μ` of the degree box {lean}`{ν : σ →₀ ℕ | ∀ j, ν j ≤ d j}` is
+the jet matrix of the box for the single point {lean}`α` and the single multi-index {lean}`μ`, read
+at the exponent {lean}`boxMonomial d I`. -/
 theorem hasseDerivRow_eq_jetMatrix (d : σ → ℕ) (α : σ → R) (μ : σ →₀ ℕ)
     (I : ∀ j, Fin (d j + 1)) :
     hasseDerivRow d α μ I =

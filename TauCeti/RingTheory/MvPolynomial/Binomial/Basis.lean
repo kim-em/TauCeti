@@ -12,22 +12,24 @@ import Mathlib.RingTheory.AlgebraTower
 import Mathlib.Algebra.CharP.Algebra
 import Mathlib.Algebra.Regular.SMul
 
+set_option doc.verso true
+
 /-!
 # Multivariable binomial polynomials
 
-Over a nontrivial commutative `ℚ`-algebra, the finite products
-`n.prod (fun i k => (X i choose k))`, indexed by `n : σ →₀ ℕ`, form a polynomial basis.
-Restricting scalars gives an integral basis of their additive span, so expansions with
-integer coefficients are unique.
-These are the polynomial normal forms for products of toral binomial coefficients.
+Over a nontrivial commutative $`\mathbb{Q}`-algebra, the finite products
+$`\prod_{i} \binom{X_i}{n_i}`, indexed by finitely supported functions $`n` from $`\sigma` to
+$`\mathbb{N}`, form a polynomial basis. Restricting scalars gives an integral basis of their
+additive span, so expansions with integer coefficients are unique. These are the polynomial normal
+forms for products of toral binomial coefficients.
 
 The construction iterates the univariate basis from
-`TauCeti.RingTheory.Polynomial.Binomial.Basis` using Mathlib's scalar-tower basis.
+{module}`TauCeti.RingTheory.Polynomial.Binomial.Basis` using Mathlib's scalar-tower basis.
 
 ## References
 
-* J. C. Jantzen, *Representations of Algebraic Groups*, II.1.
-* J. E. Humphreys, *Introduction to Lie Algebras and Representation Theory*, §26.
+* J. C. Jantzen, _Representations of Algebraic Groups_, II.1.
+* J. E. Humphreys, _Introduction to Lie Algebras and Representation Theory_, §26.
 -/
 
 public section
@@ -147,7 +149,7 @@ noncomputable def mvBinomialPolynomialBasis (σ : Type*) :
     Module.Basis (σ →₀ ℕ) K (MvPolynomial σ K) :=
   (exists_mvBinomialPolynomialBasis K σ).choose
 
-/-- The basis vector of multidegree `n` is the finite product of the binomial polynomials. -/
+/-- The basis vector of multidegree {lean}`n` is the finite product of the binomial polynomials. -/
 @[simp]
 theorem mvBinomialPolynomialBasis_apply (σ : Type*) (n : σ →₀ ℕ) :
     mvBinomialPolynomialBasis K σ n = n.prod (fun i k => Ring.choose (X i) k) :=

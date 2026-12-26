@@ -18,19 +18,22 @@ public import Mathlib.LinearAlgebra.Finsupp.LinearCombination
 import Mathlib.Algebra.BigOperators.Fin
 import Mathlib.Tactic.FinCases
 import Mathlib.Tactic.Ring
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # The first divided difference of a bivariate polynomial
 
-`MvPolynomial.firstDividedDifference` sends `Q(u,v)` to the polynomial
-`D_Q(u,u',v) = (Q(u',v) - Q(u,v))/(u' - u)`. It is defined monomial by monomial, without
+{forward}`MvPolynomial.firstDividedDifference` sends $`Q(u,v)` to the polynomial
+$`D_Q(u,u',v) = (Q(u',v) - Q(u,v))/(u' - u)`. It is defined monomial by monomial, without
 inverting a variable difference or assuming a domain. The exact-quotient identity remains
-valid after arbitrary specialization, including at `u = u'`. With weights `a,b` on the
-source variables and `a,a,b` on the target variables, it lowers weighted degree by `a`, and
-likewise lowers a weight bound by `a`.
+valid after arbitrary specialization, including at $`u = u'`. With weights $`a,b` on the
+source variables and $`a,a,b` on the target variables, it lowers weighted degree by $`a`, and
+likewise lowers a weight bound by $`a`.
 
 This is the polynomial appearing in the braid defect for quiver Hecke algebras, with the
-conventions of R. Rouquier, *Quiver Hecke algebras and 2-Lie algebras*, §3.2.2.
+conventions of R. Rouquier, _Quiver Hecke algebras and 2-Lie algebras_, §3.2.2.
 -/
 
 public section
@@ -41,9 +44,9 @@ open scoped BigOperators
 
 variable {R S : Type*} [CommSemiring R] [CommSemiring S]
 
-/-- The first divided difference of a bivariate polynomial, with target variables `u,u',v`
-indexed by `0,1,2`. The image of `u^p v^q` is
-`v^q * ∑ a < p, u'^a * u^(p-1-a)`. -/
+/-- The first divided difference of a bivariate polynomial, with target variables $`u,u',v`
+indexed by $`0,1,2`. The image of $`u^p v^q` is
+$`v^q \cdot \sum_{a < p} u'^a \cdot u^{p-1-a}`. -/
 noncomputable def firstDividedDifference :
     MvPolynomial (Fin 2) R →ₗ[R] MvPolynomial (Fin 3) R :=
   (Finsupp.linearCombination R fun m : Fin 2 →₀ ℕ =>
@@ -167,8 +170,8 @@ theorem IsWeightedHomogeneous.firstDividedDifference {Q : MvPolynomial (Fin 2) R
       _ = _ := by ring
 
 /-- The first divided difference commutes with taking weighted homogeneous components, up to
-the shift by the weight of the first variable: the component of weight `n` of the divided
-difference comes from the component of weight `n + a`. -/
+the shift by the weight of the first variable: the component of weight {lean}`n` of the divided
+difference comes from the component of weight $`n + a`. -/
 theorem firstDividedDifference_weightedHomogeneousComponent {a b n : ℕ}
     (Q : MvPolynomial (Fin 2) R) :
     firstDividedDifference (weightedHomogeneousComponent ![a, b] (n + a) Q) =
@@ -224,7 +227,7 @@ theorem firstDividedDifference_mem_weightFiltration {u v n : ℕ}
   have he : m 0 - 1 - a + a + 1 = m 0 := by omega
   exact Or.inl (by nlinarith)
 
-/-- The first divided difference is symmetric in its first two variables `u,u'`. -/
+/-- The first divided difference is symmetric in its first two variables $`u,u'`. -/
 @[simp]
 theorem rename_swap_firstDividedDifference (Q : MvPolynomial (Fin 2) R) :
     rename (Equiv.swap (0 : Fin 3) 1) (firstDividedDifference Q) = firstDividedDifference Q := by

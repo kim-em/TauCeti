@@ -12,24 +12,27 @@ public import Mathlib.RingTheory.MvPolynomial.Symmetric.Defs
 import Mathlib.Algebra.Ring.GeomSum
 import Mathlib.Tactic.Ring
 import Mathlib.Tactic.LinearCombination
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Polynomial Demazure operators
 
-For distinct variable indices `i` and `j`, `demazure R h` is the exact polynomial quotient
-`(f - rename (Equiv.swap i j) f) / (X i - X j)`. The construction transports
-`SymmetricAlgebra.dividedDifference` along `SymmetricAlgebra.equivMvPolynomial`. It works over
-any commutative ring, including rings with zero divisors, and any variable type, because
-differences of distinct variables are regular.
+For distinct variable indices $`i` and $`j`, $`\operatorname{demazure}(R, h)` is the exact
+polynomial quotient $`(f - \operatorname{rename}(\operatorname{swap}(i, j))(f)) / (X(i) - X(j))`.
+The construction transports {name}`SymmetricAlgebra.dividedDifference` along
+{name}`SymmetricAlgebra.equivMvPolynomial`. It works over any commutative ring, including rings with
+zero divisors, and any variable type, because differences of distinct variables are regular.
 
-The twisted Leibniz rule, square-zero relation, dot relations, commutation for disjoint pairs,
-and braid relation supply the operators in the polynomial action of the nilHecke algebra.
-The adjacent operators on `Fin n` are packaged as `adjDemazure R n r` for
-`r : Fin (n - 1)`.
+The twisted Leibniz rule, square-zero relation, dot relations, commutation for disjoint pairs, and
+braid relation supply the operators in the polynomial action of the nilHecke algebra. The adjacent
+operators on {forward_lean}`Fin n` are packaged as $`\operatorname{adjDemazure}(R, n, r)` for
+{forward_lean}`(r : Fin (n - 1))`.
 
 ## References
 
-* M. Khovanov and A. Lauda, *A diagrammatic approach to categorification of quantum groups I*,
+* M. Khovanov and A. Lauda, _A diagrammatic approach to categorification of quantum groups I_,
   §2.2, for the polynomial divided differences and nilHecke relations.
 -/
 
@@ -43,7 +46,8 @@ variable (R : Type*) [CommRing R] {σ : Type*} [DecidableEq σ]
   {i j : σ}
 
 /-- The polynomial Demazure operator for an ordered pair of distinct variables, obtained from
-`SymmetricAlgebra.dividedDifference` by the polynomial presentation of the symmetric algebra. -/
+{name}`SymmetricAlgebra.dividedDifference` by the polynomial presentation of the symmetric algebra.
+-/
 noncomputable def demazure (h : i ≠ j) : MvPolynomial σ R →ₗ[R] MvPolynomial σ R :=
   (SymmetricAlgebra.equivMvPolynomial (Finsupp.basisSingleOne (R := R) (ι := σ))).toLinearEquiv.conj
     (SymmetricAlgebra.dividedDifference (Finsupp.lmapDomain R R (Equiv.swap i j))
@@ -51,8 +55,8 @@ noncomputable def demazure (h : i ≠ j) : MvPolynomial σ R →ₗ[R] MvPolynom
       (Finsupp.sub_lmapDomain_swap_mem_span · i j)
       ((Finsupp.basisSingleOne (R := R)).isRegular_ι_sub h).left)
 
-/-- The divided difference for the adjacent variables numbered `i` and `i + 1` in `Fin n`.
-For zero or one variable, the indexing type is empty. -/
+/-- The divided difference for the adjacent variables numbered {lean}`i` and $`i + 1` in
+{lean}`Fin n`. For zero or one variable, the indexing type is empty. -/
 noncomputable def adjDemazure (n : ℕ) (i : Fin (n - 1)) :
     Module.End R (MvPolynomial (Fin n) R) :=
   demazure R (i := ⟨i, by omega⟩) (j := ⟨i + 1, by omega⟩) (by simp [Fin.ext_iff])
@@ -198,9 +202,10 @@ theorem rename_demazure {τ : Type*} [DecidableEq τ] {e : σ → τ} (h : i ≠
   have key := congrArg (rename e) (X_sub_X_mul_demazure h f)
   simpa only [map_mul, map_sub, rename_X, rename_rename, ← he.swap_comp] using key
 
-/-- **A divided difference on one block of variables.** If `i` and `j` are renamed along an
-injection `e`, and the variables of `q` are renamed along `g` away from `e i` and `e j`, the
-divided difference in `e i` and `e j` acts on `rename e p * rename g q` through `p` alone. -/
+/-- *A divided difference on one block of variables.* If {lean}`i` and {lean}`j` are renamed along
+an injection {lean}`e`, and the variables of {lean}`q` are renamed along {lean}`g` away from
+{lean}`e i` and {lean}`e j`, the divided difference in {lean}`e i` and {lean}`e j` acts on
+{lean}`rename e p * rename g q` through {lean}`p` alone. -/
 theorem demazure_rename_mul_rename {τ υ : Type*} [DecidableEq τ] {e : σ → τ} (h : i ≠ j)
     (he : Function.Injective e) {g : υ → τ} (hi : ∀ k, g k ≠ e i) (hj : ∀ k, g k ≠ e j)
     (p : MvPolynomial σ R) (q : MvPolynomial υ R) :
@@ -377,7 +382,7 @@ theorem demazure_monomial_single_add (h : i ≠ j) (d : σ →₀ ℕ) (r : R)
   rw [monomial_single_add, pow_one, demazure_mul, demazure_X_left,
     one_mul, (demazure_eq_zero_iff h).mpr hfix, mul_zero, add_zero]
 
-/-- The longest divided difference on three variables sends `X i ^ 2 * X j` to one. -/
+/-- The longest divided difference on three variables sends $`X(i)^2 \cdot X(j)` to one. -/
 theorem demazure_triple_X_sq_mul_X {k : σ} (hij : i ≠ j) (hjk : j ≠ k) (hik : i ≠ k) :
     demazure R hij (demazure R hjk (demazure R hij (X i ^ 2 * X j))) = 1 := by
   simp [demazure_mul, demazure_X_of_ne hij hik.symm hjk.symm,

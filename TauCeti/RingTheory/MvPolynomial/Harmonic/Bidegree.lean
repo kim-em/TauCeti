@@ -13,92 +13,106 @@ import TauCeti.Data.Nat.Choose.Basic
 import TauCeti.Data.Finsupp.Weight
 import TauCeti.RingTheory.Binomial
 import TauCeti.RingTheory.MvPolynomial.WeightedHomogeneous
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
-# Harmonic polynomials of bidegree `(p, q)`
+# Harmonic polynomials of bidegree $`(p, q)`
 
-Polynomials in `z = (z₁, …, zₙ)` and `conj z = (conj z₁, …, conj zₙ)` are modelled as
-polynomials in the variables `ι ⊕ ι`, the variable `Sum.inl j` standing for `zⱼ` and `Sum.inr j`
-for `conj zⱼ`. A polynomial has **bidegree** `(p, q)` when it is homogeneous of degree `p` in the
-`zⱼ` and of degree `q` in the `conj zⱼ`; this is weighted homogeneity for the weight
-`bidegreeWeight ι` with values in `ℕ × ℕ`. The **complex Laplacian** is
-`L = ∑ⱼ ∂²/∂zⱼ∂(conj zⱼ)`, and `|z|² = ∑ⱼ zⱼ conj zⱼ`. The space
-`H^{p,q}` of harmonic polynomials of bidegree `(p, q)` is the kernel of `L` on the polynomials
-`P^{p,q}` of bidegree `(p, q)`.
+Polynomials in $`z = (z_1, \ldots, z_n)` and
+$`\operatorname{conj}(z) = (\operatorname{conj}(z_1), \ldots, \operatorname{conj}(z_n))` are
+modelled as polynomials in the variables $`\iota \oplus \iota`, the variable
+{forward_lean}`Sum.inl j` standing for $`z_j` and {forward_lean}`Sum.inr j` for
+$`\operatorname{conj}(z_j)`. A polynomial has *bidegree* $`(p, q)` when it is homogeneous of degree
+$`p` in the $`z_j` and of degree $`q` in the $`\operatorname{conj}(z_j)`; this is weighted
+homogeneity for the weight
+{forward_lean (ns := MvPolynomial.IsWeightedHomogeneous)}`bidegreeWeight ι` with values in
+$`\mathbb{N} \times \mathbb{N}`. The *complex Laplacian* is
+$`L = \sum_j \partial^2 / \partial z_j \partial \operatorname{conj}(z_j)`, and
+$`|z|^2 = \sum_j z_j \operatorname{conj}(z_j)`. The space $`H^{p,q}` of harmonic polynomials of
+bidegree $`(p, q)` is the kernel of $`L` on the polynomials $`P^{p,q}` of bidegree $`(p, q)`.
 
-Over `ℂ`, evaluating at `(z, conj z)` turns these polynomials into the polynomial functions on
-`ℂⁿ = ℝ^{2n}`; `4L` is then the real Laplacian, and the spaces `H^{p,q}` are the building blocks
-of the harmonic analysis of the unit sphere `S^{2n-1} ⊂ ℂⁿ` under the unitary group `U(n)`. This
-file develops their algebra over any commutative semiring, and their dimension over a field of
-characteristic zero.
+Over $`\mathbb{C}`, evaluating at $`(z, \operatorname{conj}(z))` turns these polynomials into the
+polynomial functions on $`\mathbb{C}^n = \mathbb{R}^{2n}`; $`4L` is then the real Laplacian, and the
+spaces $`H^{p,q}` are the building blocks of the harmonic analysis of the unit sphere
+$`S^{2n-1} \subset \mathbb{C}^n` under the unitary group $`U(n)`. This file develops their algebra
+over any commutative semiring, and their dimension over a field of characteristic zero.
 
-For `q` of bidegree `(a, b)` the product rule and Euler's identities give
+For $`q` of bidegree $`(a, b)` the product rule and Euler's identities give
 
-`L (|z|² q) = |z|² L q + (n + a + b) q`,
+$`L(|z|^2 q) = |z|^2 L(q) + (n + a + b) q`,
 
-so `q ↦ L (|z|² q)` is injective on `P^{a,b}` with at least one variable when multiplication by
-positive integers is injective on the coefficients (`HasUniqueDiv R`), and over a field of
-characteristic zero it is bijective on `P^{a,b}`. This yields the
-**complex Fischer decomposition** `P^{a+1,b+1} = H^{a+1,b+1} ⊕ |z|² P^{a,b}` and the dimension
-formula `dim H^{p,q} = dim P^{p,q} - dim P^{p-1,q-1}`.
+so $`q \mapsto L(|z|^2 q)` is injective on $`P^{a,b}` with at least one variable when multiplication
+by positive integers is injective on the coefficients ({name}`HasUniqueDiv` for $`R`), and over a
+field of characteristic zero it is bijective on $`P^{a,b}`. This yields the *complex Fischer
+decomposition* $`P^{a+1,b+1} = H^{a+1,b+1} \oplus |z|^2 P^{a,b}` and the dimension formula
+$`\dim H^{p,q} = \dim P^{p,q} - \dim P^{p-1,q-1}`.
 
 The argument adapts the real Fischer decomposition of
-`TauCeti.RingTheory.MvPolynomial.Harmonic` (`MvPolynomial.laplacian_normSq_mul`,
-`MvPolynomial.eq_zero_of_laplacian_normSq_mul_eq_zero`,
-`MvPolynomial.exists_laplacian_normSq_mul_eq` and the decomposition
-`MvPolynomial.harmonicSubmodule_sup_map_mulLeft_normSq`) to the complex Laplacian and bidegrees.
+{module}`TauCeti.RingTheory.MvPolynomial.Harmonic` ({name}`MvPolynomial.laplacian_normSq_mul`,
+{name}`MvPolynomial.eq_zero_of_laplacian_normSq_mul_eq_zero`,
+{name}`MvPolynomial.exists_laplacian_normSq_mul_eq` and the decomposition
+{name}`MvPolynomial.harmonicSubmodule_sup_map_mulLeft_normSq`) to the complex Laplacian and
+bidegrees.
 
 ## Main definitions
 
-* `MvPolynomial.bidegreeWeight ι`: the weight sending `zⱼ` to `(1, 0)` and `conj zⱼ` to
-  `(0, 1)`.
-* `MvPolynomial.complexLaplacian`: the complex Laplacian `∑ⱼ ∂²/∂zⱼ∂(conj zⱼ)`.
-* `MvPolynomial.complexGradientPairing`: the bilinear form
-  `Γ(f, g) = ∑ⱼ (∂f/∂zⱼ ∂g/∂(conj zⱼ) + ∂f/∂(conj zⱼ) ∂g/∂zⱼ)`, bundled as an `R`-bilinear map.
-* `MvPolynomial.complexNormSq ι R`: the polynomial `|z|² = ∑ⱼ zⱼ conj zⱼ`.
-* `MvPolynomial.bidegreeHarmonic ι R p q`: the harmonic polynomials `H^{p,q}` of bidegree
-  `(p, q)`.
+* {forward_lean}`MvPolynomial.bidegreeWeight ι`: the weight sending $`z_j` to $`(1, 0)` and
+  $`\operatorname{conj}(z_j)` to $`(0, 1)`.
+* {forward}`MvPolynomial.complexLaplacian`: the complex Laplacian
+  $`\sum_j \partial^2 / \partial z_j \partial \operatorname{conj}(z_j)`.
+* {forward}`MvPolynomial.complexGradientPairing`: the bilinear form
+  $`\Gamma(f, g) = \sum_j \left(\frac{\partial f}{\partial z_j} \frac{\partial g}{\partial \operatorname{conj}(z_j)} + \frac{\partial f}{\partial \operatorname{conj}(z_j)} \frac{\partial g}{\partial z_j}\right)`,
+  bundled as an $`R`-bilinear map.
+* {forward}`MvPolynomial.complexNormSq` applied to ι and R: the polynomial
+  $`|z|^2 = \sum_j z_j \operatorname{conj}(z_j)`.
+* {forward}`MvPolynomial.bidegreeHarmonic` applied to ι, R, p and q: the harmonic polynomials
+  $`H^{p,q}` of bidegree $`(p, q)`.
 
 ## Main results
 
-* `MvPolynomial.IsWeightedHomogeneous.sum_X_inl_mul_pderiv_inl`,
-  `MvPolynomial.IsWeightedHomogeneous.sum_X_inr_mul_pderiv_inr`: Euler's identities in `z` and
-  in `conj z`.
-* `MvPolynomial.IsWeightedHomogeneous.complexLaplacian`: the complex Laplacian lowers the bidegree
-  by `(1, 1)`.
-* `MvPolynomial.complexLaplacian_mul`: the product rule
-  `L (f g) = L f · g + f · L g + Γ(f, g)`, with `Γ = MvPolynomial.complexGradientPairing`.
-* `MvPolynomial.complexLaplacian_complexNormSq_mul`: `L (|z|² q) = |z|² L q + (n + a + b) q`.
-* `MvPolynomial.eq_zero_of_complexLaplacian_complexNormSq_mul_eq_zero`: with at least one variable
-  and over coefficients without additive torsion (`HasUniqueDiv R`), `L (|z|² q) = 0` forces
-  `q = 0` for `q` of a fixed bidegree.
-* `MvPolynomial.bidegreeHarmonic_sup_map_mulLeft_complexNormSq` and
-  `MvPolynomial.disjoint_bidegreeHarmonic_map_mulLeft_complexNormSq`: the complex Fischer
-  decomposition `P^{a+1,b+1} = H^{a+1,b+1} ⊕ |z|² P^{a,b}`.
-* `MvPolynomial.finrank_weightedHomogeneousSubmodule_bidegreeWeight`:
-  `dim P^{p,q} = multichoose n p · multichoose n q`.
-* `MvPolynomial.bidegreeHarmonic_zero_left` and `MvPolynomial.bidegreeHarmonic_zero_right`:
-  `H^{0,q} = P^{0,q}` and `H^{p,0} = P^{p,0}`.
-* `MvPolynomial.finrank_bidegreeHarmonic_add_finrank` and
-  `MvPolynomial.finrank_bidegreeHarmonic_succ_succ`: `dim H^{p+1,q+1} + dim P^{p,q} =
-  dim P^{p+1,q+1}`, in terms of multichoose numbers.
-* `MvPolynomial.finrank_bidegreeHarmonic_mul`: for `n ≥ 2` variables `zⱼ`,
-  `dim H^{p,q} = (p + n - 2)! (q + n - 2)! (p + q + n - 1) / ((n - 1)! (n - 2)! p! q!)`, stated
-  after clearing denominators in `ℕ`.
-* `MvPolynomial.finrank_harmonicSubmodule_eq_sum_finrank_bidegreeHarmonic`: the harmonic
-  polynomials of degree `m` in any `2n` real variables `σ` (over any field of characteristic zero)
-  have dimension `∑_{p + q = m} dim H^{p,q}`.
-* `MvPolynomial.finrank_bidegreeHarmonic_succ`: the branching of dimensions
-  `dim H^{p,q}(n + 1) = ∑_{a ≤ p, b ≤ q} dim H^{a,b}(n)` for `n ≥ 1`, the dimension count of the
-  restriction from `U(n + 1)` to `U(n)`.
+* {forward}`MvPolynomial.IsWeightedHomogeneous.sum_X_inl_mul_pderiv_inl`,
+  {forward}`MvPolynomial.IsWeightedHomogeneous.sum_X_inr_mul_pderiv_inr`: Euler's identities in $`z`
+  and in $`\operatorname{conj}(z)`.
+* {forward}`MvPolynomial.IsWeightedHomogeneous.complexLaplacian`: the complex Laplacian lowers the
+  bidegree by $`(1, 1)`.
+* {forward}`MvPolynomial.complexLaplacian_mul`: the product rule
+  $`L(f g) = L(f) \cdot g + f \cdot L(g) + \Gamma(f, g)`, with $`\Gamma` being
+  {forward}`MvPolynomial.complexGradientPairing`.
+* {forward}`MvPolynomial.complexLaplacian_complexNormSq_mul`:
+  $`L(|z|^2 q) = |z|^2 L(q) + (n + a + b) q`.
+* {forward}`MvPolynomial.eq_zero_of_complexLaplacian_complexNormSq_mul_eq_zero`: with at least one
+  variable and over coefficients without additive torsion ({name}`HasUniqueDiv` for $`R`),
+  $`L(|z|^2 q) = 0` forces $`q = 0` for $`q` of a fixed bidegree.
+* {forward}`MvPolynomial.bidegreeHarmonic_sup_map_mulLeft_complexNormSq` and
+  {forward}`MvPolynomial.disjoint_bidegreeHarmonic_map_mulLeft_complexNormSq`: the complex Fischer
+  decomposition $`P^{a+1,b+1} = H^{a+1,b+1} \oplus |z|^2 P^{a,b}`.
+* {forward}`MvPolynomial.finrank_weightedHomogeneousSubmodule_bidegreeWeight`:
+  $`\dim P^{p,q} = \operatorname{multichoose}(n, p) \cdot \operatorname{multichoose}(n, q)`.
+* {forward}`MvPolynomial.bidegreeHarmonic_zero_left` and
+  {forward}`MvPolynomial.bidegreeHarmonic_zero_right`: $`H^{0,q} = P^{0,q}` and
+  $`H^{p,0} = P^{p,0}`.
+* {forward}`MvPolynomial.finrank_bidegreeHarmonic_add_finrank` and
+  {forward}`MvPolynomial.finrank_bidegreeHarmonic_succ_succ`:
+  $`\dim H^{p+1,q+1} + \dim P^{p,q} = \dim P^{p+1,q+1}`, in terms of multichoose numbers.
+* {forward}`MvPolynomial.finrank_bidegreeHarmonic_mul`: for $`n \ge 2` variables $`z_j`,
+  $`\dim H^{p,q} = (p + n - 2)! (q + n - 2)! (p + q + n - 1) / ((n - 1)! (n - 2)! p! q!)`, stated
+  after clearing denominators in $`\mathbb{N}`.
+* {forward}`MvPolynomial.finrank_harmonicSubmodule_eq_sum_finrank_bidegreeHarmonic`: the harmonic
+  polynomials of degree $`m` in any $`2n` real variables $`\sigma` (over any field of characteristic
+  zero) have dimension $`\sum_{p + q = m} \dim H^{p,q}`.
+* {forward}`MvPolynomial.finrank_bidegreeHarmonic_succ`: the branching of dimensions
+  $`\dim H^{p,q}(n + 1) = \sum_{a \le p, b \le q} \dim H^{a,b}(n)` for $`n \ge 1`, the dimension
+  count of the restriction from $`U(n + 1)` to $`U(n)`.
 
 ## References
 
-* N. Ja. Vilenkin and A. U. Klimyk, *Representation of Lie Groups and Special Functions*, Vol. 2,
-  Kluwer (1993), §11.2.1 (13) and (18)–(20), pp. 293–295 (the harmonics of bidegree `(p, q)`, their
+* N. Ja. Vilenkin and A. U. Klimyk, _Representation of Lie Groups and Special Functions_, Vol. 2,
+  Kluwer (1993), §11.2.1 (13) and (18)–(20), pp. 293–295 (the harmonics of bidegree $`(p, q)`, their
   dimension and the decomposition of the real harmonics).
-* A. U. Klimyk and N. Ja. Vilenkin, *Representations of Lie Groups and Special Functions*, in
-  *Representation Theory and Noncommutative Harmonic Analysis II*, Encyclopaedia of Mathematical
+* A. U. Klimyk and N. Ja. Vilenkin, _Representations of Lie Groups and Special Functions_, in
+  _Representation Theory and Noncommutative Harmonic Analysis II_, Encyclopaedia of Mathematical
   Sciences 59, Springer (1995), Part II, Chapter 2, §2.8, p. 182.
 -/
 
@@ -111,10 +125,11 @@ variable {ι R : Type*} [CommSemiring R]
 section Bidegree
 
 variable (ι) in
-/-- The **bidegree weight** on the variables `zⱼ = X (Sum.inl j)` and
-`conj zⱼ = X (Sum.inr j)`: `zⱼ` has bidegree `(1, 0)` and `conj zⱼ` has bidegree `(0, 1)`. A
-polynomial is weighted homogeneous of weight `(p, q)` for it when it is homogeneous of degree `p`
-in the `zⱼ` and of degree `q` in the `conj zⱼ`. -/
+/-- The *bidegree weight* on the variables $`z_j = X(\operatorname{inl}(j))` and
+$`\operatorname{conj}(z_j) = X(\operatorname{inr}(j))`:
+$`z_j` has bidegree $`(1, 0)` and $`\operatorname{conj}(z_j)` has bidegree $`(0, 1)`. A polynomial
+is weighted homogeneous of weight $`(p, q)` for it when it is homogeneous of degree $`p` in the
+$`z_j` and of degree $`q` in the $`\operatorname{conj}(z_j)`. -/
 def bidegreeWeight : ι ⊕ ι → ℕ × ℕ :=
   Sum.elim (fun _ ↦ (1, 0)) (fun _ ↦ (0, 1))
 
@@ -126,14 +141,14 @@ theorem bidegreeWeight_inl (j : ι) : bidegreeWeight ι (.inl j) = (1, 0) :=
 theorem bidegreeWeight_inr (j : ι) : bidegreeWeight ι (.inr j) = (0, 1) :=
   (rfl)
 
-/-- The bidegree of an exponent vector is the pair of its degrees in the `zⱼ` and in the
-`conj zⱼ`. -/
+/-- The bidegree of an exponent vector is the pair of its degrees in the $`z_j` and in the
+$`\operatorname{conj}(z_j)`. -/
 theorem weight_bidegreeWeight [Fintype ι] (d : ι ⊕ ι →₀ ℕ) :
     Finsupp.weight (bidegreeWeight ι) d = (∑ j, d (.inl j), ∑ j, d (.inr j)) := by
   rw [Finsupp.weight_apply, Finsupp.sum_fintype _ _ (by simp), Fintype.sum_sum_type]
   ext <;> simp [Prod.fst_sum, Prod.snd_sum]
 
-/-- A polynomial of bidegree `(0, b)` does not involve the `zⱼ`. -/
+/-- A polynomial of bidegree $`(0, b)` does not involve the $`z_j`. -/
 theorem IsWeightedHomogeneous.pderiv_inl_eq_zero {φ : MvPolynomial (ι ⊕ ι) R} {b : ℕ}
     (hφ : φ.IsWeightedHomogeneous (bidegreeWeight ι) (0, b)) (j : ι) :
     pderiv (.inl j) φ = 0 := by
@@ -141,7 +156,7 @@ theorem IsWeightedHomogeneous.pderiv_inl_eq_zero {φ : MvPolynomial (ι ⊕ ι) 
   have h := (hφ.comp_weight r).pderiv (i := .inl j) (n' := -1) (by simp [r])
   exact h.eq_zero_of_neg (fun i ↦ by cases i <;> simp [r]) (by norm_num)
 
-/-- A polynomial of bidegree `(a, 0)` does not involve the `conj zⱼ`. -/
+/-- A polynomial of bidegree $`(a, 0)` does not involve the $`\operatorname{conj}(z_j)`. -/
 theorem IsWeightedHomogeneous.pderiv_inr_eq_zero {φ : MvPolynomial (ι ⊕ ι) R} {a : ℕ}
     (hφ : φ.IsWeightedHomogeneous (bidegreeWeight ι) (a, 0)) (j : ι) :
     pderiv (.inr j) φ = 0 := by
@@ -151,15 +166,17 @@ theorem IsWeightedHomogeneous.pderiv_inr_eq_zero {φ : MvPolynomial (ι ⊕ ι) 
 
 variable [Fintype ι]
 
-/-- **Euler's identity in `z`**: for `φ` of bidegree `(a, b)`, `∑ⱼ zⱼ ∂φ/∂zⱼ = a φ`. -/
+/-- *Euler's identity in $`z`*: for {lean}`φ` of bidegree $`(a, b)`,
+$`\sum_j z_j \, \partial\varphi/\partial z_j = a \varphi`. -/
 theorem IsWeightedHomogeneous.sum_X_inl_mul_pderiv_inl {φ : MvPolynomial (ι ⊕ ι) R} {a b : ℕ}
     (hφ : φ.IsWeightedHomogeneous (bidegreeWeight ι) (a, b)) :
     ∑ j, X (.inl j) * pderiv (.inl j) φ = a • φ := by
   simpa [Fintype.sum_sum_type] using
     (hφ.comp_weight (AddMonoidHom.fst ℕ ℕ)).sum_weight_X_mul_pderiv
 
-/-- **Euler's identity in `conj z`**: for `φ` of bidegree `(a, b)`,
-`∑ⱼ conj zⱼ ∂φ/∂(conj zⱼ) = b φ`. -/
+/-- *Euler's identity in $`\operatorname{conj}(z)`*: for {lean}`φ` of bidegree $`(a, b)`,
+$`\sum_j \operatorname{conj}(z_j) \, \partial\varphi/\partial \operatorname{conj}(z_j) = b \varphi`.
+-/
 theorem IsWeightedHomogeneous.sum_X_inr_mul_pderiv_inr {φ : MvPolynomial (ι ⊕ ι) R} {a b : ℕ}
     (hφ : φ.IsWeightedHomogeneous (bidegreeWeight ι) (a, b)) :
     ∑ j, X (.inr j) * pderiv (.inr j) φ = b • φ := by
@@ -172,7 +189,8 @@ section ComplexLaplacian
 
 variable [Fintype ι]
 
-/-- The **complex Laplacian** `∑ⱼ ∂²/∂zⱼ∂(conj zⱼ)` on polynomials in `z` and `conj z`. -/
+/-- The *complex Laplacian* $`\sum_j \partial^2 / \partial z_j \partial \operatorname{conj}(z_j)` on
+polynomials in $`z` and $`\operatorname{conj}(z)`. -/
 noncomputable def complexLaplacian : MvPolynomial (ι ⊕ ι) R →ₗ[R] MvPolynomial (ι ⊕ ι) R :=
   ∑ j, (pderiv (.inl j)).toLinearMap ∘ₗ (pderiv (.inr j)).toLinearMap
 
@@ -189,11 +207,14 @@ theorem complexLaplacian_X (i : ι ⊕ ι) : complexLaplacian (X i : MvPolynomia
   classical
   simp [complexLaplacian_apply, pderiv_X, Pi.single_apply, apply_ite]
 
-/-- The bilinear form `Γ(f, g) = ∑ⱼ (∂f/∂zⱼ ∂g/∂(conj zⱼ) + ∂f/∂(conj zⱼ) ∂g/∂zⱼ)` that measures
-the failure of the complex Laplacian to be a derivation:
-`L (f g) = L f · g + f · L g + Γ(f, g)` (`MvPolynomial.complexLaplacian_mul`). It is bundled as
-an `R`-bilinear map, so additivity and homogeneity in each argument come from the `LinearMap` API
-(`map_add`, `map_smul`, `map_sum`, `LinearMap.add_apply`, `LinearMap.smul_apply`, ...). -/
+/-- The bilinear form
+$`\Gamma(f, g) = \sum_j \left(\frac{\partial f}{\partial z_j} \frac{\partial g}{\partial \operatorname{conj}(z_j)} + \frac{\partial f}{\partial \operatorname{conj}(z_j)} \frac{\partial g}{\partial z_j}\right)`
+that measures the failure of the complex Laplacian to be a derivation:
+$`L(f g) = L(f) \cdot g + f \cdot L(g) + \Gamma(f, g)`
+({forward}`MvPolynomial.complexLaplacian_mul`). It is bundled as an {lean}`R`-bilinear map, so
+additivity and homogeneity in each argument come from the {name}`LinearMap` API ({name}`map_add`,
+{name}`map_smul`, {name}`map_sum`, {name}`LinearMap.add_apply`, {name}`LinearMap.smul_apply`, ...).
+-/
 noncomputable def complexGradientPairing :
     MvPolynomial (ι ⊕ ι) R →ₗ[R] MvPolynomial (ι ⊕ ι) R →ₗ[R] MvPolynomial (ι ⊕ ι) R :=
   LinearMap.mk₂ R
@@ -207,27 +228,29 @@ noncomputable def complexGradientPairing :
       exact Finset.sum_congr rfl fun _ _ ↦ by ring)
     (fun c f g ↦ by simp only [Derivation.map_smul, Finset.smul_sum, smul_add, mul_smul_comm])
 
-/-- The definition of `Γ(f, g)` as a sum over the variables. -/
+/-- The definition of $`\Gamma(f, g)` as a sum over the variables. -/
 theorem complexGradientPairing_def (f g : MvPolynomial (ι ⊕ ι) R) :
     complexGradientPairing f g =
       ∑ j, (pderiv (.inl j) f * pderiv (.inr j) g + pderiv (.inr j) f * pderiv (.inl j) g) :=
   (rfl)
 
-/-- Pairing with the coordinate `zⱼ` differentiates in the opposite variable. -/
+/-- Pairing with the coordinate $`z_j` differentiates in the opposite variable. -/
 @[simp]
 theorem complexGradientPairing_X_inl (f : MvPolynomial (ι ⊕ ι) R) (j : ι) :
     complexGradientPairing f (X (Sum.inl j)) = pderiv (Sum.inr j) f := by
   classical
   simp [complexGradientPairing_def, pderiv_X, Pi.single_apply]
 
-/-- Pairing with the coordinate `conj zⱼ` differentiates in the opposite variable. -/
+/-- Pairing with the coordinate $`\operatorname{conj}(z_j)` differentiates in the opposite variable.
+-/
 @[simp]
 theorem complexGradientPairing_X_inr (f : MvPolynomial (ι ⊕ ι) R) (j : ι) :
     complexGradientPairing f (X (Sum.inr j)) = pderiv (Sum.inl j) f := by
   classical
   simp [complexGradientPairing_def, pderiv_X, Pi.single_apply]
 
-/-- **The product rule of the complex Laplacian**: `L (f g) = L f · g + f · L g + Γ(f, g)`. -/
+/-- *The product rule of the complex Laplacian*:
+$`L(f g) = L(f) \cdot g + f \cdot L(g) + \Gamma(f, g)`. -/
 theorem complexLaplacian_mul (f g : MvPolynomial (ι ⊕ ι) R) :
     complexLaplacian (f * g) =
       complexLaplacian f * g + f * complexLaplacian g + complexGradientPairing f g := by
@@ -235,41 +258,41 @@ theorem complexLaplacian_mul (f g : MvPolynomial (ι ⊕ ι) R) :
     Finset.sum_mul, Finset.mul_sum, ← Finset.sum_add_distrib]
   exact Finset.sum_congr rfl fun j _ ↦ by ring
 
-/-- The form `Γ` is symmetric. -/
+/-- The form $`\Gamma` is symmetric. -/
 theorem complexGradientPairing_comm (f g : MvPolynomial (ι ⊕ ι) R) :
     complexGradientPairing f g = complexGradientPairing g f := by
   simp only [complexGradientPairing_def]
   exact Finset.sum_congr rfl fun j _ ↦ by ring
 
-/-- `Γ(f, C a) = 0`: constants pair to zero. -/
+/-- $`\Gamma(f, C a) = 0`: constants pair to zero. -/
 @[simp]
 theorem complexGradientPairing_C_right (f : MvPolynomial (ι ⊕ ι) R) (a : R) :
     complexGradientPairing f (C a) = 0 := by
   simp [complexGradientPairing_def]
 
-/-- `Γ(C a, g) = 0`: constants pair to zero. -/
+/-- $`\Gamma(C a, g) = 0`: constants pair to zero. -/
 @[simp]
 theorem complexGradientPairing_C_left (a : R) (g : MvPolynomial (ι ⊕ ι) R) :
     complexGradientPairing (C a) g = 0 := by
   simp [complexGradientPairing_def]
 
-/-- `Γ(f, ·)` is a derivation: `Γ(f, g h) = g Γ(f, h) + h Γ(f, g)`. -/
+/-- $`\Gamma(f, \cdot)` is a derivation: $`\Gamma(f, g h) = g \Gamma(f, h) + h \Gamma(f, g)`. -/
 theorem complexGradientPairing_mul_right (f g h : MvPolynomial (ι ⊕ ι) R) :
     complexGradientPairing f (g * h) =
       g * complexGradientPairing f h + h * complexGradientPairing f g := by
   simp only [complexGradientPairing_def, pderiv_mul, Finset.mul_sum, ← Finset.sum_add_distrib]
   exact Finset.sum_congr rfl fun j _ ↦ by ring
 
-/-- `Γ(f, gᵏ) = k gᵏ⁻¹ Γ(f, g)`. -/
+/-- $`\Gamma(f, g^k) = k g^{k-1} \Gamma(f, g)`. -/
 theorem complexGradientPairing_pow_right (f g : MvPolynomial (ι ⊕ ι) R) (k : ℕ) :
     complexGradientPairing f (g ^ k) = k * g ^ (k - 1) * complexGradientPairing f g := by
   simp only [complexGradientPairing_def, pderiv_pow, Finset.mul_sum]
   exact Finset.sum_congr rfl fun j _ ↦ by ring
 
-/-- The complex Laplacian lowers the bidegree by `(1, 1)`, with truncated subtraction. On the
-bidegrees `(0, b)` and `(a, 0)` it vanishes
-(`MvPolynomial.IsWeightedHomogeneous.complexLaplacian_eq_zero_left` and
-`MvPolynomial.IsWeightedHomogeneous.complexLaplacian_eq_zero_right`). -/
+/-- The complex Laplacian lowers the bidegree by $`(1, 1)`, with truncated subtraction. On the
+bidegrees $`(0, b)` and $`(a, 0)` it vanishes
+({forward}`MvPolynomial.IsWeightedHomogeneous.complexLaplacian_eq_zero_left` and
+{forward}`MvPolynomial.IsWeightedHomogeneous.complexLaplacian_eq_zero_right`). -/
 theorem IsWeightedHomogeneous.complexLaplacian {φ : MvPolynomial (ι ⊕ ι) R} {a b : ℕ}
     (hφ : φ.IsWeightedHomogeneous (bidegreeWeight ι) (a, b)) :
     (complexLaplacian φ).IsWeightedHomogeneous (bidegreeWeight ι) (a - 1, b - 1) := by
@@ -285,14 +308,14 @@ theorem IsWeightedHomogeneous.complexLaplacian {φ : MvPolynomial (ι ⊕ ι) R}
     exact Submodule.zero_mem _
   exact hr.pderiv (by ext <;> simp; omega)
 
-/-- The complex Laplacian vanishes on polynomials of bidegree `(0, b)`. -/
+/-- The complex Laplacian vanishes on polynomials of bidegree $`(0, b)`. -/
 theorem IsWeightedHomogeneous.complexLaplacian_eq_zero_left {φ : MvPolynomial (ι ⊕ ι) R}
     {b : ℕ} (hφ : φ.IsWeightedHomogeneous (bidegreeWeight ι) (0, b)) :
     MvPolynomial.complexLaplacian φ = 0 := by
   rw [complexLaplacian_apply]
   exact Finset.sum_eq_zero fun j _ ↦ by rw [pderiv_comm, hφ.pderiv_inl_eq_zero, map_zero]
 
-/-- The complex Laplacian vanishes on polynomials of bidegree `(a, 0)`. -/
+/-- The complex Laplacian vanishes on polynomials of bidegree $`(a, 0)`. -/
 theorem IsWeightedHomogeneous.complexLaplacian_eq_zero_right {φ : MvPolynomial (ι ⊕ ι) R}
     {a : ℕ} (hφ : φ.IsWeightedHomogeneous (bidegreeWeight ι) (a, 0)) :
     MvPolynomial.complexLaplacian φ = 0 := by
@@ -300,8 +323,8 @@ theorem IsWeightedHomogeneous.complexLaplacian_eq_zero_right {φ : MvPolynomial 
   exact Finset.sum_eq_zero fun j _ ↦ by rw [hφ.pderiv_inr_eq_zero, map_zero]
 
 variable (ι R) in
-/-- The space `H^{p,q}` of **harmonic polynomials of bidegree `(p, q)`**: the polynomials of
-bidegree `(p, q)` in `z` and `conj z` whose complex Laplacian vanishes. -/
+/-- The space $`H^{p,q}` of *harmonic polynomials of bidegree $`(p, q)`*: the polynomials of
+bidegree $`(p, q)` in $`z` and $`\operatorname{conj}(z)` whose complex Laplacian vanishes. -/
 noncomputable def bidegreeHarmonic (p q : ℕ) : Submodule R (MvPolynomial (ι ⊕ ι) R) :=
   weightedHomogeneousSubmodule R (bidegreeWeight ι) (p, q) ⊓ LinearMap.ker complexLaplacian
 
@@ -315,12 +338,12 @@ theorem bidegreeHarmonic_le_weightedHomogeneousSubmodule (p q : ℕ) :
     bidegreeHarmonic ι R p q ≤ weightedHomogeneousSubmodule R (bidegreeWeight ι) (p, q) :=
   inf_le_left
 
-/-- Every polynomial of bidegree `(0, q)` is harmonic. -/
+/-- Every polynomial of bidegree $`(0, q)` is harmonic. -/
 theorem bidegreeHarmonic_zero_left (q : ℕ) :
     bidegreeHarmonic ι R 0 q = weightedHomogeneousSubmodule R (bidegreeWeight ι) (0, q) :=
   inf_eq_left.2 fun _ hφ ↦ IsWeightedHomogeneous.complexLaplacian_eq_zero_left hφ
 
-/-- Every polynomial of bidegree `(p, 0)` is harmonic. -/
+/-- Every polynomial of bidegree $`(p, 0)` is harmonic. -/
 theorem bidegreeHarmonic_zero_right (p : ℕ) :
     bidegreeHarmonic ι R p 0 = weightedHomogeneousSubmodule R (bidegreeWeight ι) (p, 0) :=
   inf_eq_left.2 fun _ hφ ↦ IsWeightedHomogeneous.complexLaplacian_eq_zero_right hφ
@@ -331,7 +354,7 @@ section ComplexNormSq
 
 variable (ι R) [Fintype ι]
 
-/-- The polynomial `|z|² = ∑ⱼ zⱼ conj zⱼ`. -/
+/-- The polynomial $`|z|^2 = \sum_j z_j \operatorname{conj}(z_j)`. -/
 noncomputable def complexNormSq : MvPolynomial (ι ⊕ ι) R :=
   ∑ j, X (.inl j) * X (.inr j)
 
@@ -340,14 +363,15 @@ theorem complexNormSq_def : complexNormSq ι R = ∑ j, X (.inl j) * X (.inr j) 
 
 variable {ι R}
 
-/-- Evaluating `|z|²` at `x` gives `∑ⱼ x (Sum.inl j) * x (Sum.inr j)`. -/
+/-- Evaluating $`|z|^2` at {lean}`x` gives
+{lean}`∑ j, x (Sum.inl j) * x (Sum.inr j)`. -/
 @[simp]
 theorem eval_complexNormSq (x : ι ⊕ ι → R) :
     eval x (complexNormSq ι R) = ∑ j, x (.inl j) * x (.inr j) := by
   simp [complexNormSq_def]
 
 variable (ι R) in
-/-- `|z|²` has bidegree `(1, 1)`. -/
+/-- $`|z|^2` has bidegree $`(1, 1)`. -/
 theorem isWeightedHomogeneous_complexNormSq :
     (complexNormSq ι R).IsWeightedHomogeneous (bidegreeWeight ι) (1, 1) := by
   rw [complexNormSq_def, ← mem_weightedHomogeneousSubmodule]
@@ -369,13 +393,13 @@ theorem pderiv_inr_complexNormSq (j : ι) :
   classical
   simp [complexNormSq_def, pderiv_X, Pi.single_apply]
 
-/-- With no variables, `|z|² = 0`. -/
+/-- With no variables, $`|z|^2 = 0`. -/
 @[simp]
 theorem complexNormSq_eq_zero_of_isEmpty [IsEmpty ι] : complexNormSq ι R = 0 := by
   simp [complexNormSq_def]
 
 variable (ι R) in
-/-- With at least one variable `zⱼ`, `|z|²` is nonzero. -/
+/-- With at least one variable $`z_j`, $`|z|^2` is nonzero. -/
 theorem complexNormSq_ne_zero [Nontrivial R] [Nonempty ι] : complexNormSq ι R ≠ 0 := by
   classical
   obtain ⟨j₀⟩ := ‹Nonempty ι›
@@ -383,14 +407,14 @@ theorem complexNormSq_ne_zero [Nontrivial R] [Nonempty ι] : complexNormSq ι R 
   have := congrArg (eval (Sum.elim (Pi.single j₀ 1) (Pi.single j₀ 1))) h
   simp [Pi.single_apply] at this
 
-/-- The complex Laplacian of `|z|²` is the number `n` of variables `zⱼ`. -/
+/-- The complex Laplacian of $`|z|^2` is the number $`n` of variables $`z_j`. -/
 @[simp]
 theorem complexLaplacian_complexNormSq :
     complexLaplacian (complexNormSq ι R) = (Fintype.card ι : MvPolynomial (ι ⊕ ι) R) := by
   simp [complexLaplacian_apply]
 
-/-- **The complex Laplacian of `|z|² q`**: for `q` of bidegree `(a, b)` in `n` variables `zⱼ`,
-`L (|z|² q) = |z|² L q + (n + a + b) q`. -/
+/-- *The complex Laplacian of $`|z|^2 q`*: for {lean}`q` of bidegree $`(a, b)` in $`n` variables
+$`z_j`, $`L(|z|^2 q) = |z|^2 L(q) + (n + a + b) q`. -/
 theorem complexLaplacian_complexNormSq_mul {q : MvPolynomial (ι ⊕ ι) R} {a b : ℕ}
     (hq : q.IsWeightedHomogeneous (bidegreeWeight ι) (a, b)) :
     complexLaplacian (complexNormSq ι R * q) =
@@ -413,8 +437,8 @@ variable [HasUniqueDiv R]
 
 variable [Fintype ι]
 
-/-- If `L (|z|² q) + m q = 0` for `q` of a fixed bidegree and `m` a natural number, then
-`q = 0`. -/
+/-- If $`L(|z|^2 q) + m q = 0` for {lean}`q` of a fixed bidegree and {lean}`m` a natural number,
+then $`q = 0`. -/
 private theorem eq_zero_of_complexLaplacian_complexNormSq_mul_add_nsmul_eq_zero [Nonempty ι]
     {a : ℕ} :
     ∀ {q : MvPolynomial (ι ⊕ ι) R} {b m : ℕ},
@@ -445,16 +469,16 @@ private theorem eq_zero_of_complexLaplacian_complexNormSq_mul_add_nsmul_eq_zero 
     exact ih (b := b - 1) (m := N) (by simpa using hq.complexLaplacian) <| by
       simpa only [map_add, map_nsmul, map_zero] using congrArg complexLaplacian h
 
-/-- **Trivial kernel of `q ↦ L (|z|² q)`**: with at least one variable `zⱼ` and coefficients in
-which multiplication by a positive integer is injective (for instance a field of characteristic
-zero), if `q` has a fixed bidegree and `L (|z|² q) = 0`, then `q = 0`. -/
+/-- *Trivial kernel of $`q \mapsto L(|z|^2 q)`*: with at least one variable $`z_j` and coefficients
+in which multiplication by a positive integer is injective (for instance a field of characteristic
+zero), if {lean}`q` has a fixed bidegree and $`L(|z|^2 q) = 0`, then $`q = 0`. -/
 theorem eq_zero_of_complexLaplacian_complexNormSq_mul_eq_zero [Nonempty ι]
     {q : MvPolynomial (ι ⊕ ι) R} {a b : ℕ} (hq : q.IsWeightedHomogeneous (bidegreeWeight ι) (a, b))
     (h : complexLaplacian (complexNormSq ι R * q) = 0) : q = 0 :=
   eq_zero_of_complexLaplacian_complexNormSq_mul_add_nsmul_eq_zero (m := 0) hq (by simpa using h)
 
-/-- **The complex Fischer decomposition**, disjointness: a harmonic polynomial of bidegree
-`(a + 1, b + 1)` divisible by `|z|²` is zero. -/
+/-- *The complex Fischer decomposition*, disjointness: a harmonic polynomial of bidegree
+$`(a + 1, b + 1)` divisible by $`|z|^2` is zero. -/
 theorem disjoint_bidegreeHarmonic_map_mulLeft_complexNormSq (a b : ℕ) :
     Disjoint (bidegreeHarmonic ι R (a + 1) (b + 1))
       ((weightedHomogeneousSubmodule R (bidegreeWeight ι) (a, b)).map
@@ -470,7 +494,8 @@ end Injective
 
 section Fischer
 
-/-- Exponent vectors of bidegree `(p, q)` are pairs of exponent vectors of degrees `p` and `q`. -/
+/-- Exponent vectors of bidegree $`(p, q)` are pairs of exponent vectors of degrees {lean}`p` and
+{lean}`q`. -/
 private noncomputable def bidegreeExponentEquiv [Fintype ι] (p q : ℕ) :
     {d : ι ⊕ ι →₀ ℕ | Finsupp.weight (bidegreeWeight ι) d = (p, q)} ≃
       {a : ι →₀ ℕ | a.degree = p} × {b : ι →₀ ℕ | b.degree = q} :=
@@ -487,8 +512,8 @@ instance [Finite ι] (p q : ℕ) :
   rw [weightedHomogeneousSubmodule_eq_finsupp_supported]
   exact Module.Finite.of_basis (basisRestrictSupport R _)
 
-/-- **The dimension of the polynomials of bidegree `(p, q)`** in `n` variables `zⱼ` is
-`multichoose n p · multichoose n q`. -/
+/-- *The dimension of the polynomials of bidegree $`(p, q)`* in $`n` variables $`z_j` is
+$`\operatorname{multichoose}(n, p) \cdot \operatorname{multichoose}(n, q)`. -/
 theorem finrank_weightedHomogeneousSubmodule_bidegreeWeight [Fintype ι] [StrongRankCondition R]
     (p q : ℕ) :
     Module.finrank R (weightedHomogeneousSubmodule R (bidegreeWeight ι) (p, q)) =
@@ -498,13 +523,13 @@ theorem finrank_weightedHomogeneousSubmodule_bidegreeWeight [Fintype ι] [Strong
   rw [Nat.card_congr (bidegreeExponentEquiv p q), Nat.card_prod, Nat.card_coe_set_eq,
     Nat.card_coe_set_eq, Finsupp.ncard_setOf_degree_eq, Finsupp.ncard_setOf_degree_eq]
 
-/-- The dimension of `H^{0,q}` is `multichoose n q`. -/
+/-- The dimension of $`H^{0,q}` is $`\operatorname{multichoose}(n, q)`. -/
 theorem finrank_bidegreeHarmonic_zero_left [Fintype ι] [StrongRankCondition R] (q : ℕ) :
     Module.finrank R (bidegreeHarmonic ι R 0 q) = (Fintype.card ι).multichoose q := by
   rw [bidegreeHarmonic_zero_left, finrank_weightedHomogeneousSubmodule_bidegreeWeight,
     Nat.multichoose_zero_right, one_mul]
 
-/-- The dimension of `H^{p,0}` is `multichoose n p`. -/
+/-- The dimension of $`H^{p,0}` is $`\operatorname{multichoose}(n, p)`. -/
 theorem finrank_bidegreeHarmonic_zero_right [Fintype ι] [StrongRankCondition R] (p : ℕ) :
     Module.finrank R (bidegreeHarmonic ι R p 0) = (Fintype.card ι).multichoose p := by
   rw [bidegreeHarmonic_zero_right, finrank_weightedHomogeneousSubmodule_bidegreeWeight,
@@ -517,9 +542,9 @@ instance (p q : ℕ) : FiniteDimensional K (bidegreeHarmonic ι K p q) :=
 
 variable [CharZero K]
 
-/-- **Surjectivity of `q ↦ L (|z|² q)`**: over a field of characteristic zero and with at least
-one variable `zⱼ`, every polynomial `p` of bidegree `(a, b)` is `L (|z|² q)` for a polynomial `q`
-of bidegree `(a, b)`. -/
+/-- *Surjectivity of $`q \mapsto L(|z|^2 q)`*: over a field of characteristic zero and with at least
+one variable $`z_j`, every polynomial {lean}`p` of bidegree $`(a, b)` is $`L(|z|^2 q)` for a
+polynomial $`q` of bidegree $`(a, b)`. -/
 theorem exists_complexLaplacian_complexNormSq_mul_eq [Nonempty ι] {p : MvPolynomial (ι ⊕ ι) K}
     {a b : ℕ} (hp : p.IsWeightedHomogeneous (bidegreeWeight ι) (a, b)) :
     ∃ q : MvPolynomial (ι ⊕ ι) K, q.IsWeightedHomogeneous (bidegreeWeight ι) (a, b) ∧
@@ -536,9 +561,9 @@ theorem exists_complexLaplacian_complexNormSq_mul_eq [Nonempty ι] {p : MvPolyno
   obtain ⟨q, hq⟩ := LinearMap.injective_iff_surjective.1 hT ⟨p, hp⟩
   exact ⟨q, q.property, congrArg Subtype.val hq⟩
 
-/-- **The complex Fischer decomposition**: every polynomial of bidegree `(a + 1, b + 1)` is the
-sum of a harmonic one and `|z|²` times a polynomial of bidegree `(a, b)`. The sum is direct by
-`MvPolynomial.disjoint_bidegreeHarmonic_map_mulLeft_complexNormSq`. -/
+/-- *The complex Fischer decomposition*: every polynomial of bidegree $`(a + 1, b + 1)` is the
+sum of a harmonic one and $`|z|^2` times a polynomial of bidegree $`(a, b)`. The sum is direct by
+{name}`MvPolynomial.disjoint_bidegreeHarmonic_map_mulLeft_complexNormSq`. -/
 theorem bidegreeHarmonic_sup_map_mulLeft_complexNormSq (a b : ℕ) :
     bidegreeHarmonic ι K (a + 1) (b + 1) ⊔
         (weightedHomogeneousSubmodule K (bidegreeWeight ι) (a, b)).map
@@ -566,8 +591,8 @@ theorem bidegreeHarmonic_sup_map_mulLeft_complexNormSq (a b : ℕ) :
   · exact Submodule.sub_mem _ hp (hρ hq)
   · simp [hL]
 
-/-- **The dimension of the harmonic polynomials of bidegree `(a + 1, b + 1)`**:
-`dim H^{a+1,b+1} + dim P^{a,b} = dim P^{a+1,b+1}`. -/
+/-- *The dimension of the harmonic polynomials of bidegree $`(a + 1, b + 1)`*:
+$`\dim H^{a+1,b+1} + \dim P^{a,b} = \dim P^{a+1,b+1}`. -/
 theorem finrank_bidegreeHarmonic_add_finrank [Nonempty ι] (a b : ℕ) :
     Module.finrank K (bidegreeHarmonic ι K (a + 1) (b + 1)) +
         Module.finrank K (weightedHomogeneousSubmodule K (bidegreeWeight ι) (a, b)) =
@@ -581,8 +606,10 @@ theorem finrank_bidegreeHarmonic_add_finrank [Nonempty ι] (a b : ℕ) :
     (disjoint_bidegreeHarmonic_map_mulLeft_complexNormSq a b).eq_bot, finrank_bot, add_zero,
     ← (Submodule.equivMapOfInjective _ hinj _).finrank_eq, eq_comm] at h
 
-/-- **The dimension of the harmonic polynomials of bidegree `(a + 1, b + 1)`** in `n` variables
-`zⱼ` is `multichoose n (a + 1) · multichoose n (b + 1) - multichoose n a · multichoose n b`. -/
+/-- *The dimension of the harmonic polynomials of bidegree $`(a + 1, b + 1)`* in $`n` variables
+$`z_j` is
+$`\operatorname{multichoose}(n, a + 1) \cdot \operatorname{multichoose}(n, b + 1) - \operatorname{multichoose}(n, a) \cdot \operatorname{multichoose}(n, b)`.
+-/
 theorem finrank_bidegreeHarmonic_succ_succ (a b : ℕ) :
     Module.finrank K (bidegreeHarmonic ι K (a + 1) (b + 1)) =
       (Fintype.card ι).multichoose (a + 1) * (Fintype.card ι).multichoose (b + 1) -
@@ -597,8 +624,8 @@ theorem finrank_bidegreeHarmonic_succ_succ (a b : ℕ) :
     finrank_weightedHomogeneousSubmodule_bidegreeWeight] at h
   omega
 
-/-- With at least one variable `zⱼ`, `dim H^{a,b}` plus `dim P^{a-1,b-1}` (read as `0` when
-`a = 0` or `b = 0`) is `dim P^{a,b}`. -/
+/-- With at least one variable $`z_j`, $`\dim H^{a,b}` plus $`\dim P^{a-1,b-1}` (read as $`0` when
+$`a = 0` or $`b = 0`) is $`\dim P^{a,b}`. -/
 private theorem finrank_bidegreeHarmonic_add_ite [Nonempty ι] (a b : ℕ) :
     Module.finrank K (bidegreeHarmonic ι K a b) +
         (if 1 ≤ a ∧ 1 ≤ b then
@@ -614,10 +641,10 @@ private theorem finrank_bidegreeHarmonic_add_ite [Nonempty ι] (a b : ℕ) :
   simpa using h
 
 open scoped Nat in
-/-- **The dimension of the harmonic polynomials of bidegree `(p, q)`**: in `n ≥ 2` variables
-`zⱼ` over a field of characteristic zero, `dim H^{p,q}` is
-`(p + n - 2)! (q + n - 2)! (p + q + n - 1) / ((n - 1)! (n - 2)! p! q!)`, stated after clearing
-denominators in `ℕ`. -/
+/-- *The dimension of the harmonic polynomials of bidegree $`(p, q)`*: in $`n \ge 2` variables
+$`z_j` over a field of characteristic zero, $`\dim H^{p,q}` is
+$`(p + n - 2)! \, (q + n - 2)! \, (p + q + n - 1) / ((n - 1)! \, (n - 2)! \, p! \, q!)`, stated
+after clearing denominators in $`\mathbb{N}`. -/
 theorem finrank_bidegreeHarmonic_mul (hn : 2 ≤ Fintype.card ι) (p q : ℕ) :
     Module.finrank K (bidegreeHarmonic ι K p q) *
         ((Fintype.card ι - 1)! * (Fintype.card ι - 2)! * p ! * q !) =
@@ -668,10 +695,11 @@ theorem finrank_bidegreeHarmonic_mul (hn : 2 ≤ Fintype.card ι) (p q : ℕ) :
       ((m + p + 1 + 1) * ((m + 1 + 1).multichoose p * ((m + 1) * m ! * p !)) : ℤ) * hV +
       ((m + 1) * m ! * ((p + 1) * p !) * ((m + 1) * m ! * ((q + 1) * q !)) : ℤ) * h
 
-/-- **Real and complex harmonics**: the harmonic polynomials of degree `m` in `2n` real variables
-have dimension `∑_{p + q = m} dim H^{p,q}`, where `H^{p,q}` is taken in `n` variables `zⱼ`. The
-two sides may be taken over different fields of characteristic zero, for instance `ℝ` for the
-real harmonics on `ℝ^{2n}` and `ℂ` for the harmonics of bidegree `(p, q)` on `ℂⁿ`. -/
+/-- *Real and complex harmonics*: the harmonic polynomials of degree {lean}`m` in $`2n` real
+variables have dimension $`\sum_{p + q = m} \dim H^{p,q}`, where $`H^{p,q}` is taken in $`n`
+variables $`z_j`. The two sides may be taken over different fields of characteristic zero, for
+instance $`\mathbb{R}` for the real harmonics on $`\mathbb{R}^{2n}` and $`\mathbb{C}` for the
+harmonics of bidegree $`(p, q)` on $`\mathbb{C}^n`. -/
 theorem finrank_harmonicSubmodule_eq_sum_finrank_bidegreeHarmonic {σ : Type*} [Fintype σ]
     (K' : Type*) [Field K'] [CharZero K'] (hσ : Fintype.card σ = 2 * Fintype.card ι) (m : ℕ) :
     Module.finrank K' (harmonicSubmodule σ K' m) =
@@ -719,10 +747,10 @@ theorem finrank_harmonicSubmodule_eq_sum_finrank_bidegreeHarmonic {σ : Type*} [
   rw [finrank_harmonicSubmodule, hσ]
   omega
 
-/-- **Branching of the dimension for `U(n + 1) ↓ U(n)`**: for `n ≥ 1`,
-`dim H^{p,q}(n + 1) = ∑_{a ≤ p, b ≤ q} dim H^{a,b}(n)`, where `H^{p,q}(n)` is the space of
-harmonic polynomials of bidegree `(p, q)` in `n` variables `zⱼ`. Here the `n` variables are
-indexed by `ι` and the `n + 1` variables by any `ι'` with one more element. -/
+/-- *Branching of the dimension for $`U(n + 1) \downarrow U(n)`*: for $`n \ge 1`,
+$`\dim H^{p,q}(n + 1) = \sum_{a \le p, b \le q} \dim H^{a,b}(n)`, where $`H^{p,q}(n)` is the space
+of harmonic polynomials of bidegree $`(p, q)` in $`n` variables $`z_j`. Here the $`n` variables are
+indexed by {lean}`ι` and the $`n + 1` variables by any {lean}`ι'` with one more element. -/
 theorem finrank_bidegreeHarmonic_succ [Nonempty ι] {ι' : Type*} [Fintype ι']
     (hι : Fintype.card ι' = Fintype.card ι + 1) (p q : ℕ) :
     Module.finrank K (bidegreeHarmonic ι' K p q) =

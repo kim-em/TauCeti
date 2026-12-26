@@ -7,18 +7,20 @@ module
 
 public import TauCeti.RingTheory.MvPolynomial.Symmetric.Coinvariant.Basic
 
+set_option doc.verso true
+
 /-!
 # A tensor product model for the last strand
 
-The coinvariant algebra on `n + 1` variables is the base change of the polynomial algebra on
-the first `n` variables along the map from symmetric polynomials to `R[t]/(t^(n+1))` sending
-the elementary symmetric polynomial `e_r` to `(-t)^r`. The tensor product model retains the
+The coinvariant algebra on $`n + 1` variables is the base change of the polynomial algebra on
+the first $`n` variables along the map from symmetric polynomials to $`R[t]/(t^{n+1})` sending
+the elementary symmetric polynomial $`e_r` to $`(-t)^r`. The tensor product model retains the
 action on the first variables and multiplication by the last variable, as needed for
 restricting nilHecke coinvariant modules.
 
 ## References
 
-* M. Khovanov and A. Lauda, *A diagrammatic approach to categorification of quantum groups I*,
+* M. Khovanov and A. Lauda, _A diagrammatic approach to categorification of quantum groups I_,
   §2.2 (background on the coinvariant representation) and Proposition 3.11 (background on
   restriction). The explicit tensor realization is constructed here from the symmetric recurrence.
 -/
@@ -34,11 +36,11 @@ open scoped TensorProduct
 
 variable (R : Type*) [CommRing R] (n : ℕ)
 
-/-- The coefficient algebra `R[t]/(t^(n+1))` for restriction to the last strand. -/
+/-- The coefficient algebra $`R[t]/(t^{n+1})` for restriction to the last strand. -/
 abbrev LastStrandCoefficients := AdjoinRoot (Polynomial.X ^ (n + 1) : Polynomial R)
 
-/-- Symmetric polynomials on the first `n` variables act on the truncated last-variable
-algebra by `e_r ↦ (-t)^r`. The inverse of Mathlib's `MvPolynomial.esymmAlgEquiv`
+/-- Symmetric polynomials on the first {lean}`n` variables act on the truncated last-variable
+algebra by $`e_r \mapsto (-t)^r`. The inverse of Mathlib's {name}`MvPolynomial.esymmAlgEquiv`
 supplies the elementary symmetric coordinates used for evaluation. -/
 def lastStrandScalarHom : symmetricSubalgebra (Fin n) R →ₐ[R] LastStrandCoefficients R n :=
   (aeval fun i : Fin n ↦ (-AdjoinRoot.root (Polynomial.X ^ (n + 1) : Polynomial R)) ^
@@ -69,12 +71,12 @@ theorem lastStrandScalarHom_esymm (r : ℕ) :
 scoped instance : Algebra (symmetricSubalgebra (Fin n) R) (LastStrandCoefficients R n) :=
   (lastStrandScalarHom R n).toRingHom.toAlgebra
 
-/-- The symmetric-polynomial action extends the ordinary `R`-action on the truncated
-factor, making the balanced tensor product an `R`-algebra. -/
+/-- The symmetric-polynomial action extends the ordinary {lean}`R`-action on the truncated
+factor, making the balanced tensor product an {lean}`R`-algebra. -/
 scoped instance : IsScalarTower R (symmetricSubalgebra (Fin n) R) (LastStrandCoefficients R n) :=
   IsScalarTower.of_algHom (lastStrandScalarHom R n)
 
-/-- The chosen symmetric-polynomial algebra map is `lastStrandScalarHom`. -/
+/-- The chosen symmetric-polynomial algebra map is {name}`lastStrandScalarHom`. -/
 @[simp]
 theorem algebraMap_lastStrandCoefficients_apply (p : symmetricSubalgebra (Fin n) R) :
     algebraMap (symmetricSubalgebra (Fin n) R) (LastStrandCoefficients R n) p =
@@ -247,8 +249,9 @@ private theorem lastStrandTensorMap_comp_inverse :
     aeval_lastStrandVariables_rename_castSucc, AlgHom.id_apply]
   rw [lastStrandTensorMap_tmul, map_one, mul_one]
 
-/-- **Last-strand tensor product model.** The coinvariants on `n + 1` variables are
-`Polₙ ⊗[Λₙ] R[t]/(t^(n+1))`, with `e_r` acting on the truncated factor as `(-t)^r`. -/
+/-- *Last-strand tensor product model.* The coinvariants on $`n + 1` variables are
+$`\operatorname{Pol}_n \otimes_{\Lambda_n} R[t]/(t^{n+1})`, with $`e_r` acting on the truncated
+factor as $`(-t)^r`. -/
 def lastStrandTensorEquiv : LastStrandModel R n ≃ₐ[R]
     PolynomialCoinvariant R (Fin (n + 1)) :=
   AlgEquiv.ofAlgHom (lastStrandTensorMap R n) (lastStrandTensorInverse R n)

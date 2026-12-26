@@ -8,22 +8,27 @@ module
 public import Mathlib.RingTheory.MvPolynomial.Homogeneous
 import Mathlib.RingTheory.Ideal.Quotient.Operations
 import TauCeti.RingTheory.MvPolynomial.Homogeneous.Basic
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Homogenization by a linear form
 
-Let `F` be a linear form, that is, a homogeneous polynomial of degree `1`. Multiplying each
-homogeneous component of degree `d` of a polynomial `p` by `F ^ (N - d)` gives a form of degree
-`N`, congruent to `p` modulo `F - 1` when `p` has total degree at most `N`
-(`TauCeti.exists_isHomogeneous_sub_one_dvd_sub`). For `F = X c` this is homogenization in the
-affine chart `X c = 1`.
+Let $`F` be a linear form, that is, a homogeneous polynomial of degree $`1`. Multiplying each
+homogeneous component of degree $`d` of a polynomial $`p` by $`F^{N - d}` gives a form of degree
+$`N`, congruent to $`p` modulo $`F - 1` when $`p` has total degree at most $`N`
+({forward}`TauCeti.exists_isHomogeneous_sub_one_dvd_sub`). For
+{lean}`∀ (σ R : Type) [CommRing R] (F : MvPolynomial σ R) (c : σ), F = MvPolynomial.X c → True` this
+is homogenization in the affine chart $`X(c) = 1`.
 
 ## References
 
-* Ported from leanprover-community/riemann-hypothesis at commit `bc0e48a9c6` (Apache 2.0,
-  descended from https://github.com/lsernau/grh-lean), file
-  `src/Lib/General/Algebra/MultivariatePolynomials.lean`
-  (`New.exists_isHomogeneous_sub_one_dvd_sub`).
+* Ported from leanprover-community/riemann-hypothesis at commit
+  [bc0e48a9c6](https://github.com/leanprover-community/riemann-hypothesis/commit/bc0e48a9c6)
+  (Apache 2.0, descended from https://github.com/lsernau/grh-lean), file
+  [src/Lib/General/Algebra/MultivariatePolynomials.lean](https://github.com/leanprover-community/riemann-hypothesis/blob/bc0e48a9c6/src/Lib/General/Algebra/MultivariatePolynomials.lean)
+  (the source's homogenization lemma).
 -/
 
 public section
@@ -32,8 +37,8 @@ open MvPolynomial
 
 namespace TauCeti
 
-/-- Homogenization by a linear form `F`: a polynomial `p` of total degree at most `N` is congruent
-modulo `F - 1` to a form of degree `N`. -/
+/-- Homogenization by a linear form {lean}`F`: a polynomial {lean}`p` of total degree at most
+{lean}`N` is congruent modulo $`F - 1` to a form of degree {lean}`N`. -/
 theorem exists_isHomogeneous_sub_one_dvd_sub {σ R : Type*} [CommRing R] {N : ℕ}
     {F : MvPolynomial σ R} (hF : F.IsHomogeneous 1) (p : MvPolynomial σ R)
     (hp : p.totalDegree ≤ N) :

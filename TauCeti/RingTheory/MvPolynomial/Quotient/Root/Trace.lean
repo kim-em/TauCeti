@@ -10,30 +10,40 @@ public import Mathlib.LinearAlgebra.PerfectPairing.Basic
 public import TauCeti.RingTheory.MvPolynomial.Cartier
 public import TauCeti.RingTheory.MvPolynomial.Quotient.NormalCrossing
 import TauCeti.RingTheory.MvPolynomial.Quotient.Polystable
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Projection traces for normal-crossing hypersurfaces
 
-The additive root stage `MonomialRootAlgebra.rootStage` is a copy of the quotient of
-the polynomial ring over `ZMod p` by the product of the variables. For prime `p` and
-a finite nonempty coordinate type, restricting scalars along iterated Frobenius equips
-the stage with the module structure bundled by `MonomialRootAlgebra.rootModule`.
-The projection trace retains the monomials whose exponents are divisible by `p ^ m` and divides
-their exponents by `p ^ m` (`MonomialRootAlgebra.projectionTrace_toRoot_monomialClass`).
-It retracts the base inclusion (`MonomialRootAlgebra.projectionTrace_comp_rootTransition_zero`)
+The additive root stage
+{forward (full := TauCeti.MonomialRootAlgebra.rootStage)}`MonomialRootAlgebra.rootStage` is a copy
+of the quotient of the polynomial ring over {forward_lean}`ZMod p` by the product of the variables.
+For prime $`p` and a finite nonempty coordinate type, restricting scalars along iterated Frobenius
+equips the stage with the module structure bundled by
+{forward (full := TauCeti.MonomialRootAlgebra.rootModule)}`MonomialRootAlgebra.rootModule`. The
+projection trace retains the monomials whose exponents are divisible by $`p^m` and divides their
+exponents by $`p^m`
+({forward (full := TauCeti.MonomialRootAlgebra.projectionTrace_toRoot_monomialClass)}`MonomialRootAlgebra.projectionTrace_toRoot_monomialClass`).
+It retracts the base inclusion
+({forward (full := TauCeti.MonomialRootAlgebra.projectionTrace_comp_rootTransition_zero)}`MonomialRootAlgebra.projectionTrace_comp_rootTransition_zero`)
 and commutes with the finite-stage inclusions
-(`MonomialRootAlgebra.projectionTrace_comp_rootTransition`).
-The `LinearMap.IsPerfPair` instance for `MonomialRootAlgebra.projectionPairing` identifies each
-root stage with its linear dual.
+({forward (full := TauCeti.MonomialRootAlgebra.projectionTrace_comp_rootTransition)}`MonomialRootAlgebra.projectionTrace_comp_rootTransition`).
+The {name}`LinearMap.IsPerfPair` instance for
+{forward (full := TauCeti.MonomialRootAlgebra.projectionPairing)}`MonomialRootAlgebra.projectionPairing`
+identifies each root stage with its linear dual.
 
-The equivalence `(projectionPairing m).toPerfPair` sends a root-stage element `x` to the
-functional `y ↦ projectionPairing m x y`. The instance is the case `R = ZMod p`, `ϖ = 0` and
-`n = p ^ m` of the `LinearMap.IsPerfPair` instance for `TauCeti.PolystableBlock.projectionPairing`,
-transported along the identification of the quotients by `∏ i, X i` and by `∏ i, X i - C 0`.
+The equivalence {name}`LinearMap.toPerfPair` of
+{forward}`TauCeti.MonomialRootAlgebra.projectionPairing` $`m` sends a root-stage element $`x` to the
+functional $`y \mapsto \operatorname{projectionPairing}(m, x, y)`. The instance is the case
+{forward_lean}`R = ZMod p`, $`\varpi = 0` and $`n = p^m` of the {name}`LinearMap.IsPerfPair`
+instance for {name}`TauCeti.PolystableBlock.projectionPairing`, transported along the identification
+of the quotients by $`\prod_i X_i` and by $`\prod_i X_i - C(0)`.
 
 ## Reference
 
-* B. Zavyalov, *Mod-p Poincaré Duality in p-adic Analytic Geometry*,
+* B. Zavyalov, _Mod-p Poincaré Duality in p-adic Analytic Geometry_,
   [Definition 4.3.1 and Theorem 4.3.2, Step 2](https://arxiv.org/abs/2111.01830v3).
 -/
 
@@ -71,13 +81,13 @@ local notation "A" => MonomialRootAlgebra (ZMod p) σ
 local notation "J" => Ideal.span {∏ i : σ, (X i : P)}
 local notation "π" => Ideal.Quotient.mk J
 
-/-- The additive carrier of the `m`-th root stage for any natural number `p`. -/
+/-- The additive carrier of the $`m`-th root stage for any natural number {lean}`p`. -/
 def rootStage (_m : ℕ) : Type _ := A
 
 noncomputable instance (m : ℕ) : AddCommGroup (rootStage (p := p) (σ := σ) m) :=
   inferInstanceAs (AddCommGroup A)
 
-/-- Regard a class in the hypersurface as an element of the `m`-th root stage. -/
+/-- Regard a class in the hypersurface as an element of the {lean}`m`-th root stage. -/
 noncomputable def toRoot (m : ℕ) : A ≃+ rootStage (p := p) (σ := σ) m :=
   AddEquiv.refl _
 
@@ -87,16 +97,16 @@ section Prime
 
 variable [Nonempty σ] [Fact p.Prime]
 
-/-- The root-stage action is the regular action restricted along the `m`-fold Frobenius. -/
+/-- The root-stage action is the regular action restricted along the {lean}`m`-fold Frobenius. -/
 noncomputable instance (m : ℕ) : Module A (rootStage (p := p) (σ := σ) m) :=
   letI := Module.compHom A (iterateFrobenius A p m)
   (toRoot m).symm.module A
 
-/-- The `m`-th root stage as a bundled module over the hypersurface. -/
+/-- The {lean}`m`-th root stage as a bundled module over the hypersurface. -/
 noncomputable abbrev rootModule (m : ℕ) : ModuleCat A :=
   ModuleCat.of A (rootStage (p := p) (σ := σ) m)
 
-/-- Scalars act by the `p ^ m`-th power on the root stage. -/
+/-- Scalars act by the $`p^m`-th power on the root stage. -/
 @[simp]
 theorem smul_toRoot (m : ℕ) (a b : A) :
     a • toRoot m b = toRoot m (a ^ p ^ m * b) := by
@@ -115,8 +125,8 @@ noncomputable def toRootZero : A ≃ₗ[A] Stage 0 :=
 theorem toRootZero_apply (a : A) : toRootZero a = toRoot 0 a :=
   congrFun (AddEquiv.coe_toLinearEquiv _ _) a
 
-/-- The transition from stage `m` to stage `r` applies the `(r - m)`-fold Frobenius to the
-underlying classes. -/
+/-- The transition from stage {lean}`m` to stage {lean}`r` applies the $`(r - m)`-fold Frobenius to
+the underlying classes. -/
 noncomputable def rootTransition (m r : ℕ) (h : m ≤ r) :
     Stage m →ₗ[A] Stage r :=
   { toFun := fun x ↦ toRoot r (iterateFrobenius A p (r - m) ((toRoot m).symm x))
@@ -129,7 +139,7 @@ noncomputable def rootTransition (m r : ℕ) (h : m ≤ r) :
         Nat.add_sub_of_le h]
       rw [RingHom.id_apply, iterateFrobenius_def] }
 
-/-- On quotient classes the stage transition raises to the `p ^ (r - m)`-th power. -/
+/-- On quotient classes the stage transition raises to the $`p^{r - m}`-th power. -/
 @[simp]
 theorem rootTransition_toRoot (m r : ℕ) (h : m ≤ r) (a : A) :
     rootTransition m r h (toRoot m a) = toRoot r (a ^ p ^ (r - m)) := by
@@ -179,7 +189,7 @@ theorem projectionTrace_toRoot_mk (m : ℕ) (f : P) :
   simp only [projectionTrace, LinearMap.coe_mk, AddHom.coe_mk, AddEquiv.symm_apply_apply,
     projection_mk]
 
-/-- On a monomial, the projection divides all exponents by `p ^ m` if they are divisible,
+/-- On a monomial, the projection divides all exponents by $`p^m` if they are divisible,
 and otherwise gives zero. The coefficient remains unchanged. -/
 @[simp]
 theorem projectionTrace_toRoot_monomialClass (m : ℕ) (d : σ →₀ ℕ) (c : ZMod p) :
@@ -198,7 +208,7 @@ theorem projectionTrace_toRoot_monomialClass (m : ℕ) (d : σ →₀ ℕ) (c : 
     (fun _ ↦ Nat.pos_of_neZero q) hr]
   simp only [hzero, q, apply_ite π, map_zero, monomialClass_eq_mk]
 
-/-- On a product of powers of the coordinates, the projection divides all exponents by `p ^ m`
+/-- On a product of powers of the coordinates, the projection divides all exponents by $`p^m`
 if they are divisible, and otherwise gives zero. -/
 @[simp]
 theorem projectionTrace_toRoot_prod_mk_X_pow (m : ℕ) (e : σ → ℕ) :
@@ -228,8 +238,8 @@ theorem projectionTrace_toRoot_pow (m : ℕ) (a : A) :
 theorem projectionTrace_zero_toRoot (a : A) : projectionTrace 0 (toRoot 0 a) = a := by
   simpa only [pow_zero, pow_one] using projectionTrace_toRoot_pow 0 a
 
-/-- Restricting the projection at stage `m + k` along the `k`-fold Frobenius
-recovers the stage `m` projection. -/
+/-- Restricting the projection at stage $`m + k` along the {lean}`k`-fold Frobenius
+recovers the stage {lean}`m` projection. -/
 @[simp]
 theorem projectionTrace_add_toRoot_pow (m k : ℕ) (a : A) :
     projectionTrace (m + k) (toRoot (m + k) (a ^ p ^ k)) = projectionTrace m (toRoot m a) := by
@@ -281,7 +291,7 @@ private theorem span_prod_X_eq {a : ZMod p} (ha : a = 0) :
     J = Ideal.span {∏ i : σ, (X i : P) - C a} := by
   simp [ha]
 
-/-- The identification of the hypersurface with the polystable block of parameter `a = 0`. -/
+/-- The identification of the hypersurface with the polystable block of parameter $`a = 0`. -/
 private noncomputable def blockEquiv {a : ZMod p} (ha : a = 0) :
     A ≃+* PolystableBlock (ZMod p) σ a :=
   Ideal.quotEquivOfEq (span_prod_X_eq ha)
@@ -328,8 +338,8 @@ theorem projectionPairing_flip (m : ℕ) :
   obtain ⟨b, rfl⟩ := (toRoot m).surjective y
   rw [LinearMap.flip_apply, projectionPairing_toRoot, projectionPairing_toRoot, mul_comm a b]
 
-/-- With `R = ZMod p`, `ϖ = 0` and `n = p ^ m`, the projection pairing of the polystable block
-is the root-stage projection pairing. -/
+/-- With $`R = \operatorname{ZMod}(p)`, $`\varpi = 0` and $`n = p^m`, the projection pairing of the
+polystable block is the root-stage projection pairing. -/
 private theorem polystable_projectionPairing_toRootStage_mk (m : ℕ) (f g : P) :
     PolystableBlock.projectionPairing (p ^ m) (0 : ZMod p)
         (PolystableBlock.toRootStage _ _ (blockEquiv rfl (π f)))
@@ -340,9 +350,9 @@ private theorem polystable_projectionPairing_toRootStage_mk (m : ℕ) (f g : P) 
     projectionTrace_toRoot_mk, zero_pow_eq, ite_smul, Nat.pos_of_neZero,
     show (Finsupp.equivFunOnFinite.symm fun _ : σ ↦ 0) = 0 by ext; simp]
 
-/-! The perfectness of the root-stage pairing is the case `R = ZMod p`, `ϖ = 0`, `n = p ^ m` of the
-`LinearMap.IsPerfPair` instance for `TauCeti.PolystableBlock.projectionPairing`, transported along
-`blockEquiv`. -/
+/-! The perfectness of the root-stage pairing is the case $`R = \operatorname{ZMod}(p)`,
+$`\varpi = 0`, $`n = p^m` of the {name}`LinearMap.IsPerfPair` instance for
+{name}`TauCeti.PolystableBlock.projectionPairing`, transported along {name}`blockEquiv`. -/
 
 private theorem projectionPairing_injective (m : ℕ) :
     Function.Injective (projectionPairing (p := p) (σ := σ) m) := by

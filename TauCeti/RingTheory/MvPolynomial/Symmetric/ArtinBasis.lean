@@ -12,26 +12,29 @@ public import TauCeti.LinearAlgebra.Basis.Semilinear
 public import Mathlib.RingTheory.AlgebraTower
 public import TauCeti.RingTheory.MvPolynomial.Symmetric.Homogeneous
 import TauCeti.Algebra.Algebra.Subalgebra.Basic
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # The Artin monomial basis over symmetric polynomials
 
-The monomials with exponent of `X i` strictly less than `n - i` form a basis of
-`R[X₀, …, Xₙ₋₁]` over its symmetric subalgebra. This gives a finite free module with `n!`
+The monomials with exponent of $`X_i` strictly less than $`n - i` form a basis of
+$`R[X_0, \ldots, X_{n-1}]` over its symmetric subalgebra. This gives a finite free module with $`n!`
 basis vectors over every commutative coefficient ring, without a characteristic or domain
 assumption.
 
-The construction iterates `symmetricVariablePowerBasis`, moving the first variable into the
-coefficient ring through the stabilizer-algebra identification for the next step. Bases are
-transported with `Module.Basis.mapₛₗ` and combined with `Module.Basis.smulTower`; variable
-enumerations use `Subalgebra.equivMapSemilinear`. This is the module underlying the nilHecke
-matrix-algebra description. Homogeneous projection commutes with the Artin coordinate
-maps, subtracting the degree of the basis monomial from the coefficient degree. This
-identifies the grading on matrices of homogeneous polynomial operators.
+The construction iterates {forward_lean (ns := TauCeti)}`symmetricVariablePowerBasis`, moving the
+first variable into the coefficient ring through the stabilizer-algebra identification for the next
+step. Bases are transported with {name}`Module.Basis.mapₛₗ` and combined with
+{name}`Module.Basis.smulTower`; variable enumerations use {name}`Subalgebra.equivMapSemilinear`.
+This is the module underlying the nilHecke matrix-algebra description. Homogeneous projection
+commutes with the Artin coordinate maps, subtracting the degree of the basis monomial from the
+coefficient degree. This identifies the grading on matrices of homogeneous polynomial operators.
 
 ## References
 
-* M. Khovanov and A. Lauda, *A diagrammatic approach to categorification of quantum groups I*,
+* M. Khovanov and A. Lauda, _A diagrammatic approach to categorification of quantum groups I_,
   §2.2 (the bounded monomial basis over symmetric polynomials).
 -/
 
@@ -103,7 +106,7 @@ private theorem artinBasisStep_apply {ι : Type*}
         ((renameEquiv R (finSuccEquiv n)).trans (optionEquivRight R (Fin n))).symm (b j) := by
   simp [artinBasisStep, PowerBasis.basis_eq_pow, Subalgebra.smul_def]
 
-/-- The exponent tuples of the Artin monomials, with `0 ≤ a i < n - i`. -/
+/-- The exponent tuples of the Artin monomials, with $`0 \le a i < n - i`. -/
 abbrev ArtinExponent (n : ℕ) := (i : Fin n) → Fin (n - i.val)
 
 /-- The zero exponent tuple is an Artin exponent for every strand count. -/
@@ -121,7 +124,7 @@ private theorem artinExponentSuccEquiv_symm_apply (a : ArtinExponent (n + 1)) :
     (Equiv.piCongrRight fun i : Fin n => finCongr (by simp))).symm
     (Fin.consEquiv_symm_apply (fun i : Fin (n + 1) => Fin (n + 1 - i.val)) a)
 
-/-- The number of bounded Artin exponent tuples is `n!`. -/
+/-- The number of bounded Artin exponent tuples is $`n!`. -/
 theorem card_artinExponent : Fintype.card (ArtinExponent n) = n.factorial := by
   induction n with
   | zero => simp [ArtinExponent]
@@ -140,15 +143,15 @@ private def artinBasisZero :
   exact (Basis.singleton (ArtinExponent 0) _).map e.toLinearEquiv
 
 /-- The Artin monomial basis of the polynomial ring over its symmetric subalgebra.
-Its exponent tuples satisfy `a i < n - i`; its vectors are given by
-`artinMonomialBasis_apply`. -/
+Its exponent tuples satisfy $`a(i) < n - i`; its vectors are given by
+{forward}`artinMonomialBasis_apply`. -/
 def artinMonomialBasis (R : Type*) [CommRing R] : (n : ℕ) →
     Basis (ArtinExponent n) (symmetricSubalgebra (Fin n) R) (MvPolynomial (Fin n) R)
   | 0 => artinBasisZero R
   | n + 1 => (artinBasisStep R n (artinMonomialBasis R[X] n)).reindex
       (artinExponentSuccEquiv n)
 
-/-- The vector indexed by `a` is the monomial with exponents `a i`. -/
+/-- The vector indexed by {lean}`a` is the monomial with exponents $`a(i)`. -/
 @[simp] theorem artinMonomialBasis_apply (a : ArtinExponent n) :
     artinMonomialBasis R n a = ∏ i : Fin n, X i ^ (a i : ℕ) := by
   induction n generalizing R with

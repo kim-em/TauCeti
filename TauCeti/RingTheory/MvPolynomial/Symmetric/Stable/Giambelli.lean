@@ -7,55 +7,59 @@ module
 
 public import TauCeti.RingTheory.MvPolynomial.Symmetric.Stable.Hook
 public import TauCeti.RingTheory.MvPolynomial.Symmetric.Stable.JacobiTrudi
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Giambelli's formula
 
-Let `μ` be a Young diagram with Durfee size `r` (the number of its diagonal cells) and Frobenius
-coordinates `(a₀, …, a_(r-1) | b₀, …, b_(r-1))`, where `aᵢ` and `bᵢ` are the arm and leg lengths
-of the diagonal cell `(i, i)` (`YoungDiagram.frobeniusCoordinates`). Giambelli's formula expresses
-the Schur function of `μ` in the ring `Λ_R` of symmetric functions as an `r × r` determinant of
-Schur functions of hook diagrams:
+Let $`\mu` be a Young diagram with Durfee size $`r` (the number of its diagonal cells) and Frobenius
+coordinates $`(a_0, \ldots, a_{r-1} | b_0, \ldots, b_{r-1})`, where $`a_i` and $`b_i` are the arm
+and leg lengths of the diagonal cell $`(i, i)` ({name}`YoungDiagram.frobeniusCoordinates`).
+Giambelli's formula expresses the Schur function of $`\mu` in the ring $`\Lambda_R` of symmetric
+functions as an $`r \times r` determinant of Schur functions of hook diagrams:
 
-`s_μ = det (s_(aᵢ | bⱼ))_(0 ≤ i, j < r)`,
+$`s_{\mu} = \det (s_{a_i | b_j})_{0 \le i, j < r}`,
 
-where `(a | b)` is the hook diagram `TauCeti.hookDiagram a b`. It holds over every commutative
-ring. For a hook (`r = 1`) it is a tautology, and for the empty diagram (`r = 0`) both sides
-are `1`.
+where $`(a \mid b)` is the hook diagram {forward_lean}`TauCeti.hookDiagram a b`. It holds over every
+commutative ring. For a hook ($`r = 1`) it is a tautology, and for the empty diagram ($`r = 0`) both
+sides are $`1`.
 
 ## The proof
 
-The route is a factorization of the Jacobi--Trudi matrix. Fix `n` at least the number of rows of
-`μ` and `r`, and let `M = (h_(μᵢ - i + c))_(i, c < n)` be the Jacobi--Trudi matrix, so that
-`s_μ = det M`. Let `E = ((-1)^(c' - c) e_(c' - c))_(c, c' < n)` be the signed elementary
-Toeplitz matrix `TauCeti.SymmetricFunction.esymmToeplitz`; it is upper unitriangular, so
-`det E = 1`, and it is the inverse of the Toeplitz matrix `(h_(c' - c))`
-(`TauCeti.SymmetricFunction.hsymmToeplitz_mul_esymmToeplitz`). Below its diagonal it
-vanishes, so its sign may be taken as `(-1)^(c + c')`. In the product `M E`:
+The route is a factorization of the Jacobi--Trudi matrix. Fix $`n` at least the number of rows of
+$`\mu` and $`r`, and let $`M = (h_{\mu_i - i + c})_{i, c < n}` be the Jacobi--Trudi matrix, so that
+$`s_{\mu} = \det M`. Let $`E = ((-1)^{c' - c} e_{c' - c})_{c, c' < n}` be the signed elementary
+Toeplitz matrix {name}`TauCeti.SymmetricFunction.esymmToeplitz`; it is upper unitriangular, so
+$`\det E = 1`, and it is the inverse of the Toeplitz matrix $`(h_{c' - c})`
+({name}`TauCeti.SymmetricFunction.hsymmToeplitz_mul_esymmToeplitz`). Below its diagonal it
+vanishes, so its sign may be taken as $`(-1)^{c + c'}`. In the product $`M E`:
 
-* a row `i < r` has `μᵢ - i = aᵢ + 1`, and its entry in column `c'` is
-  `∑_(c ≤ c') (-1)^(c + c') h_(aᵢ + 1 + c) e_(c' - c) = (-1)^(c') s_(aᵢ | c')`, by the formula
-  for the Schur function of a hook,
-  `TauCeti.SymmetricFunction.of_stableSchur_shapePartition_hookDiagram_eq_sum`;
-* a row `i ≥ r` has `pᵢ = i - μᵢ ≥ 0`, and the relation
-  `∑_(k = p)^(c') h_(k - p) (-1)^(c' - k) e_(c' - k) = δ_(p c')`
-  (`TauCeti.SymmetricFunction.sum_Icc_hsymmInt_mul_neg_one_pow_mul_esymmInt`) makes it the
-  standard basis row at the column `pᵢ`.
+* a row $`i < r` has $`\mu_i - i = a_i + 1`, and its entry in column $`c'` is
+  $`\sum_{c \le c'} (-1)^{c + c'} h_{a_i + 1 + c} e_{c' - c} = (-1)^{c'} s_{a_i | c'}`, by the
+  formula for the Schur function of a hook,
+  {name}`TauCeti.SymmetricFunction.of_stableSchur_shapePartition_hookDiagram_eq_sum`;
+* a row $`i \ge r` has $`p_i = i - \mu_i \ge 0`, and the relation
+  $`\sum_{k = p}^{c'} h_{k - p} (-1)^{c' - k} e_{c' - k} = \delta_{p c'}`
+  ({name}`TauCeti.SymmetricFunction.sum_Icc_hsymmInt_mul_neg_one_pow_mul_esymmInt`) makes it the
+  standard basis row at the column $`p_i`.
 
-The leg lengths `bⱼ` and the numbers `pᵢ` are complementary in `{0, …, n - 1}`: listing them in
-this order is the Frobenius shuffle `YoungDiagram.frobeniusShufflePerm`. Permuting the columns of
-`M E` by it leaves a block triangular matrix with an identity block, whose determinant is that of
-`((-1)^(bⱼ) s_(aᵢ | bⱼ))_(i, j < r)`. The sign of the shuffle is `(-1)^(b₀ + ⋯ + b_(r-1))`
-(`YoungDiagram.sign_frobeniusShufflePerm`), and it cancels the column signs.
+The leg lengths $`b_j` and the numbers $`p_i` are complementary in $`\{0, \ldots, n - 1\}`: listing
+them in this order is the Frobenius shuffle {name}`YoungDiagram.frobeniusShufflePerm`. Permuting the
+columns of $`M E` by it leaves a block triangular matrix with an identity block, whose determinant
+is that of $`((-1)^{b_j} s_{a_i | b_j})_{i, j < r}`. The sign of the shuffle is
+$`(-1)^{b_0 + \cdots + b_{r-1}}` ({name}`YoungDiagram.sign_frobeniusShufflePerm`), and it cancels
+the column signs.
 
 ## Main results
 
-* `TauCeti.SymmetricFunction.of_stableSchur_shapePartition_eq_det_hookDiagram`:
-  **Giambelli's formula** `s_μ = det (s_(aᵢ | bⱼ))`.
+* {forward}`TauCeti.SymmetricFunction.of_stableSchur_shapePartition_eq_det_hookDiagram`:
+  *Giambelli's formula* $`s_{\mu} = \det (s_{a_i | b_j})`.
 
 ## References
 
-* [I. G. Macdonald, *Symmetric Functions and Hall Polynomials*][macdonald1995], Chapter I,
+* {cite "macdonald1995"}[I. G. Macdonald, _Symmetric Functions and Hall Polynomials_], Chapter I,
   Section 3, Example 9.
 -/
 
@@ -70,8 +74,8 @@ namespace SymmetricFunction
 variable (R : Type*) [CommRing R]
 
 /-- In the product of the Jacobi--Trudi matrix with the signed elementary Toeplitz matrix
-`((-1)^(c + c') e_(c' - c))`, only the columns `c ≤ c'` contribute to the entry in column `c'`,
-because `e_(c' - c) = 0` for `c > c'`. -/
+$`((-1)^{c + c'} e_{c' - c})`, only the columns $`c \le c'` contribute to the entry in column
+{lean}`c'`, because $`e_{c' - c} = 0` for $`c > c'`. -/
 private theorem sum_fin_mul_neg_one_pow_mul_esymmInt {n : ℕ} (g : ℕ → SymmetricFunction R)
     (c' : Fin n) :
     ∑ c : Fin n, g c * ((-1) ^ ((c : ℕ) + c') * esymmInt R ((c' : ℕ) - (c : ℕ) : ℤ)) =
@@ -82,8 +86,8 @@ private theorem sum_fin_mul_neg_one_pow_mul_esymmInt {n : ℕ} (g : ℕ → Symm
   refine (sum_subset (range_subset_range.mpr c'.isLt) fun c _ hc ↦ ?_).symm
   rw [esymmInt_of_neg (by simp only [mem_range, not_lt] at hc; omega), mul_zero, mul_zero]
 
-/-- A row `aᵢ + 1 = μᵢ - i ≥ 1` of the Jacobi--Trudi matrix, multiplied into the signed elementary
-Toeplitz matrix, gives the signed hook Schur functions `(-1)^(c') s_(aᵢ | c')`. -/
+/-- A row $`a_i + 1 = \mu_i - i \ge 1` of the Jacobi--Trudi matrix, multiplied into the signed
+elementary Toeplitz matrix, gives the signed hook Schur functions $`(-1)^{c'} s_{a_i | c'}`. -/
 private theorem sum_range_hsymmInt_mul_neg_one_pow_mul_esymmInt_eq_hook (a n : ℕ) :
     ∑ c ∈ range (n + 1),
         hsymmInt R ((a + 1 + c : ℕ) : ℤ) * ((-1) ^ (c + n) * esymmInt R ((n : ℤ) - c)) =
@@ -95,9 +99,9 @@ private theorem sum_range_hsymmInt_mul_neg_one_pow_mul_esymmInt_eq_hook (a n : �
   rw [hsymmInt_natCast, show (n : ℤ) - c = ((n - c : ℕ) : ℤ) by omega, esymmInt_natCast, pow_add]
   ring
 
-/-- A row `μᵢ - i = -p ≤ 0` of the Jacobi--Trudi matrix, multiplied into the signed elementary
-Toeplitz matrix, gives the standard basis row at the column `p`: this is the relation
-`TauCeti.SymmetricFunction.sum_Icc_hsymmInt_mul_neg_one_pow_mul_esymmInt`. -/
+/-- A row $`\mu_i - i = -p \le 0` of the Jacobi--Trudi matrix, multiplied into the signed elementary
+Toeplitz matrix, gives the standard basis row at the column {lean}`p`: this is the relation
+{name}`TauCeti.SymmetricFunction.sum_Icc_hsymmInt_mul_neg_one_pow_mul_esymmInt`. -/
 private theorem sum_range_hsymmInt_mul_neg_one_pow_mul_esymmInt_eq_ite (p n : ℕ) :
     ∑ c ∈ range (n + 1),
         hsymmInt R ((c : ℤ) - p) * ((-1) ^ (c + n) * esymmInt R ((n : ℤ) - c)) =
@@ -113,9 +117,9 @@ private theorem sum_range_hsymmInt_mul_neg_one_pow_mul_esymmInt_eq_ite (p n : �
   rw [show (((c + d : ℕ) : ℤ) - c).toNat = d by omega, show c + (c + d) = d + 2 * c by ring]
   simp [pow_add, pow_mul]
 
-/-- A row `i` of the Jacobi--Trudi matrix of `μ` in the Durfee square, multiplied into the signed
-elementary Toeplitz matrix, gives the signed hook Schur functions `(-1)^(c') s_(aᵢ | c')`, where
-`aᵢ` is the arm length of the diagonal cell `(i, i)`. -/
+/-- A row {lean}`i` of the Jacobi--Trudi matrix of {lean}`μ` in the Durfee square, multiplied into
+the signed elementary Toeplitz matrix, gives the signed hook Schur functions
+$`(-1)^{c'} s_{a_i | c'}`, where $`a_i` is the arm length of the diagonal cell $`(i, i)`. -/
 private theorem sum_hsymmInt_mul_neg_one_pow_mul_esymmInt_of_lt_durfeeSize (μ : YoungDiagram)
     {n i : ℕ} (hi : i < μ.durfeeSize) (c' : Fin n) :
     ∑ c : Fin n, hsymmInt R ((μ.rowLen i : ℤ) - i + (c : ℕ)) * esymmToeplitz R n c c' =
@@ -131,8 +135,9 @@ private theorem sum_hsymmInt_mul_neg_one_pow_mul_esymmInt_of_lt_durfeeSize (μ :
   dsimp only
   omega
 
-/-- A row `i` of the Jacobi--Trudi matrix of `μ` below the Durfee square, multiplied into the
-signed elementary Toeplitz matrix, gives the standard basis row at the column `i - μᵢ`. -/
+/-- A row {lean}`i` of the Jacobi--Trudi matrix of {lean}`μ` below the Durfee square, multiplied
+into the signed elementary Toeplitz matrix, gives the standard basis row at the column $`i - \mu_i`.
+-/
 private theorem sum_hsymmInt_mul_neg_one_pow_mul_esymmInt_of_durfeeSize_le (μ : YoungDiagram)
     {n i : ℕ} (hi : μ.durfeeSize ≤ i) (c' : Fin n) :
     ∑ c : Fin n, hsymmInt R ((μ.rowLen i : ℤ) - i + (c : ℕ)) * esymmToeplitz R n c c' =
@@ -145,8 +150,8 @@ private theorem sum_hsymmInt_mul_neg_one_pow_mul_esymmInt_of_durfeeSize_le (μ :
   congr 2
   omega
 
-/-- The sign of the Frobenius shuffle, in `Λ_R`, is the product of the signs `(-1)^(bⱼ)` given
-by the leg lengths `bⱼ` of the diagonal cells. -/
+/-- The sign of the Frobenius shuffle, in $`\Lambda_R`, is the product of the signs $`(-1)^{b_j}`
+given by the leg lengths $`b_j` of the diagonal cells. -/
 private theorem intCast_sign_frobeniusShufflePerm {μ : YoungDiagram} {n : ℕ}
     (hn : μ.colLen 0 ≤ n) :
     ((Equiv.Perm.sign (frobeniusShufflePerm hn) : ℤ) : SymmetricFunction R) =
@@ -154,10 +159,10 @@ private theorem intCast_sign_frobeniusShufflePerm {μ : YoungDiagram} {n : ℕ}
   simp [prod_pow_eq_pow_sum,
     Fin.prod_univ_eq_prod_range (fun j ↦ (-1 : SymmetricFunction R) ^ μ.legLength (j, j))]
 
-/-- **Giambelli's formula.** The Schur function of a Young diagram `μ` with Durfee size `r` is the
-`r × r` determinant `det (s_(aᵢ | bⱼ))` of Schur functions of hook diagrams, where
-`(a₀, …, a_(r-1) | b₀, …, b_(r-1))` are the Frobenius coordinates of `μ`: `aᵢ` is the arm length
-and `bᵢ` the leg length of the diagonal cell `(i, i)`. -/
+/-- *Giambelli's formula.* The Schur function of a Young diagram {lean}`μ` with Durfee size $`r` is
+the $`r \times r` determinant $`\det (s_{a_i | b_j})` of Schur functions of hook diagrams, where
+$`(a_0, \ldots, a_{r-1} | b_0, \ldots, b_{r-1})` are the Frobenius coordinates of {lean}`μ`: $`a_i`
+is the arm length and $`b_i` the leg length of the diagonal cell $`(i, i)`. -/
 theorem of_stableSchur_shapePartition_eq_det_hookDiagram (μ : YoungDiagram) :
     DirectSum.of _ μ.card (stableSchur R (shapePartition μ)) =
       (Matrix.of fun i j : Fin μ.durfeeSize =>

@@ -8,56 +8,64 @@ module
 public import Mathlib.LinearAlgebra.UnitaryGroup
 public import TauCeti.RingTheory.MvPolynomial.Harmonic
 public import TauCeti.RingTheory.MvPolynomial.LinearSubst
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Orthogonal invariance of harmonic polynomials
 
-Under the linear change of variables `Xᵢ ↦ ∑ⱼ Mᵢⱼ Xⱼ` (`MvPolynomial.linearSubst M`), which
-turns a polynomial `p` into `x ↦ p (M x)`, the chain rule transforms the Laplacian
-`Δ = ∑ᵢ ∂²/∂Xᵢ²` into the constant-coefficient operator with coefficient matrix `M Mᵀ`:
+Under the linear change of variables $`X_i \mapsto \sum_j M_{ij} X_j`
+({name}`MvPolynomial.linearSubst` applied to $`M`), which turns a polynomial $`p` into
+$`x \mapsto p(M x)`, the chain rule transforms the Laplacian
+$`\Delta = \sum_i \partial^2/\partial X_i^2` into the constant-coefficient operator with coefficient
+matrix $`M M^T`:
 
-`Δ (p ∘ M) = ∑ᵢₖ (M Mᵀ)ᵢₖ (∂ₖ ∂ᵢ p) ∘ M`.
+$`\Delta (p \circ M) = \sum_{i,k} (M M^T)_{ik} (\partial_k \partial_i p) \circ M`.
 
 So an orthogonal substitution commutes with the Laplacian, and it fixes the squared norm
-`r² = ∑ᵢ Xᵢ²`. It preserves homogeneity, hence maps the harmonic homogeneous polynomials `H_d` of
-degree `d` to themselves. The orthogonal group `O(n)` therefore acts linearly on `H_d` by
+$`r^2 = \sum_i X_i^2`. It preserves homogeneity, hence maps the harmonic homogeneous polynomials
+$`H_d` of degree $`d` to themselves. The orthogonal group $`O(n)` therefore acts linearly on $`H_d`
+by
 
-`(g • p)(x) = p (g⁻¹ x)`,
+$`(g \cdot p)(x) = p(g^{-1} x)`,
 
-which is the substitution along `g⁻¹ = gᵀ`. Over `ℝ`, restricting polynomials to the unit sphere
-turns this into the action of `O(n)` on spherical harmonics of degree `d`; that restriction is not
-treated here.
+which is the substitution along $`g^{-1} = g^T`. Over $`\mathbb{R}`, restricting polynomials to the
+unit sphere turns this into the action of $`O(n)` on spherical harmonics of degree $`d`; that
+restriction is not treated here.
 
-The identities for a single matrix hold over any commutative semiring, and the representation
-over any commutative ring, so complex harmonic polynomials under the complex orthogonal group
-`Mᵀ M = 1` are included. As in `Mathlib.LinearAlgebra.UnitaryGroup`, `Matrix.orthogonalGroup` is
-read through the trivial star structure `starRingOfComm`.
+The identities for a single matrix hold over any commutative semiring, and the representation over
+any commutative ring, so complex harmonic polynomials under the complex orthogonal group
+$`M^T M = 1` are included. As in {module}`Mathlib.LinearAlgebra.UnitaryGroup`,
+{name}`Matrix.orthogonalGroup` is read through the trivial star structure {name}`starRingOfComm`.
 
 ## Main definitions
 
-* `MvPolynomial.harmonicRep σ R d`: the representation of `Matrix.orthogonalGroup σ R` on the
-  harmonic homogeneous polynomials of degree `d`.
+* {forward}`MvPolynomial.harmonicRep`: the representation of the orthogonal group
+  {name}`Matrix.orthogonalGroup` on the harmonic homogeneous polynomials of degree $`d`.
 
 ## Main results
 
-* `MvPolynomial.laplacian_linearSubst`: the chain rule
-  `Δ (p ∘ M) = ∑ᵢₖ (M Mᵀ)ᵢₖ (∂ₖ ∂ᵢ p) ∘ M`.
-* `MvPolynomial.laplacian_linearSubst_of_mul_transpose_eq_one`: if `M Mᵀ = 1`, then
-  `Δ (p ∘ M) = (Δ p) ∘ M`.
-* `MvPolynomial.linearSubst_normSq_of_transpose_mul_eq_one`: if `Mᵀ M = 1`, then `r² ∘ M = r²`.
-* `MvPolynomial.linearSubst_mem_harmonicSubmodule`: if `M Mᵀ = 1`, the substitution along `M`
-  maps `H_d` to itself.
-* `MvPolynomial.eval_harmonicRep_apply`: `(g • p)(x) = p (g⁻¹ x)`.
-* `MvPolynomial.linearSubst_linearSubst_of_mem_harmonicSubmodule_fin_two`: over a field of
-  characteristic zero with a square root `a` of `-1`, the substitution `T` along
-  `!![c, s; -s, c]` satisfies `T² q = ((c - a s)^l + (c + a s)^l) T q - (c² + s²)^l q` on the
-  harmonic homogeneous polynomials of degree `l` in two variables.
+* {forward}`MvPolynomial.laplacian_linearSubst`: the chain rule
+  $`\Delta (p \circ M) = \sum_{i,k} (M M^T)_{ik} (\partial_k \partial_i p) \circ M`.
+* {forward}`MvPolynomial.laplacian_linearSubst_of_mul_transpose_eq_one`: if $`M M^T = 1`, then
+  $`\Delta (p \circ M) = (\Delta p) \circ M`.
+* {forward}`MvPolynomial.linearSubst_normSq_of_transpose_mul_eq_one`: if $`M^T M = 1`, then
+  $`r^2 \circ M = r^2`.
+* {forward}`MvPolynomial.linearSubst_mem_harmonicSubmodule`: if $`M M^T = 1`, the substitution along
+  $`M` maps $`H_d` to itself.
+* {forward}`MvPolynomial.eval_harmonicRep_apply`: $`(g \cdot p)(x) = p(g^{-1} x)`.
+* {forward}`MvPolynomial.linearSubst_linearSubst_of_mem_harmonicSubmodule_fin_two`: over a field of
+  characteristic zero with a square root $`a` of $`-1`, the substitution $`T` along
+  {forward_lean}`!![c, s; -s, c]` satisfies
+  $`T^2 q = ((c - a s)^l + (c + a s)^l) T q - (c^2 + s^2)^l q` on the harmonic homogeneous
+  polynomials of degree $`l` in two variables.
 
 ## References
 
-* S. Axler, P. Bourdon and W. Ramey, *Harmonic Function Theory*, 2nd ed., Springer GTM 137
+* S. Axler, P. Bourdon and W. Ramey, _Harmonic Function Theory_, 2nd ed., Springer GTM 137
   (2001), Chapter 1 (orthogonal invariance of the Laplacian) and Chapter 5.
-* E. M. Stein and G. Weiss, *Introduction to Fourier Analysis on Euclidean Spaces*, Princeton
+* E. M. Stein and G. Weiss, _Introduction to Fourier Analysis on Euclidean Spaces_, Princeton
   University Press (1971), Chapter IV, Section 2 (the action of rotations on spherical harmonics).
 -/
 
@@ -69,8 +77,8 @@ namespace MvPolynomial
 
 variable {σ R : Type*} [Fintype σ] [CommSemiring R]
 
-/-- **The chain rule for the Laplacian** under a linear change of variables:
-`Δ (p ∘ M) = ∑ᵢₖ (M Mᵀ)ᵢₖ (∂ₖ ∂ᵢ p) ∘ M`. -/
+/-- *The chain rule for the Laplacian* under a linear change of variables:
+$`\Delta (p \circ M) = \sum_{i,k} (M M^T)_{ik} (\partial_k \partial_i p) \circ M`. -/
 theorem laplacian_linearSubst (M : Matrix σ σ R) (p : MvPolynomial σ R) :
     laplacian (linearSubst M p) =
       ∑ i, ∑ k, C ((M * Mᵀ) i k) * linearSubst M (pderiv k (pderiv i p)) := by
@@ -79,15 +87,15 @@ theorem laplacian_linearSubst (M : Matrix σ σ R) (p : MvPolynomial σ R) :
   rw [Finset.sum_comm]
   exact Finset.sum_congr rfl fun _ _ ↦ Finset.sum_comm
 
-/-- A substitution along a matrix with `M Mᵀ = 1` commutes with the Laplacian:
-`Δ (p ∘ M) = (Δ p) ∘ M`. -/
+/-- A substitution along a matrix with $`M M^T = 1` commutes with the Laplacian:
+$`\Delta (p \circ M) = (\Delta p) \circ M`. -/
 theorem laplacian_linearSubst_of_mul_transpose_eq_one [DecidableEq σ] {M : Matrix σ σ R}
     (hM : M * Mᵀ = 1) (p : MvPolynomial σ R) :
     laplacian (linearSubst M p) = linearSubst M (laplacian p) := by
   rw [laplacian_linearSubst, hM]
   simp [Matrix.one_apply, laplacian_apply]
 
-/-- A substitution along a matrix with `Mᵀ M = 1` fixes the squared norm `r² = ∑ᵢ Xᵢ²`. -/
+/-- A substitution along a matrix with $`M^T M = 1` fixes the squared norm $`r^2 = \sum_i X_i^2`. -/
 theorem linearSubst_normSq_of_transpose_mul_eq_one [DecidableEq σ] {M : Matrix σ σ R}
     (hM : Mᵀ * M = 1) : linearSubst M (normSq σ R) = normSq σ R := by
   have hMjk (j k : σ) : ∑ i, M i j * M i k = if j = k then 1 else 0 := by
@@ -103,8 +111,8 @@ theorem linearSubst_normSq_of_transpose_mul_eq_one [DecidableEq σ] {M : Matrix 
   rw [Finset.sum_comm]
   simp [hsum, hMjk]
 
-/-- A substitution along a matrix with `M Mᵀ = 1` maps the harmonic homogeneous polynomials of
-degree `d` to themselves. -/
+/-- A substitution along a matrix with $`M M^T = 1` maps the harmonic homogeneous polynomials of
+degree {lean}`d` to themselves. -/
 theorem linearSubst_mem_harmonicSubmodule [DecidableEq σ] {M : Matrix σ σ R}
     (hM : M * Mᵀ = 1) {d : ℕ} {p : MvPolynomial σ R}
     (hp : p ∈ harmonicSubmodule σ R d) : linearSubst M p ∈ harmonicSubmodule σ R d := by
@@ -120,9 +128,9 @@ attribute [local instance] starRingOfComm
 
 variable (σ) (R : Type*) [CommRing R] [DecidableEq σ]
 
-/-- The orthogonal group acts on the harmonic homogeneous polynomials of degree `d` by
-`(g • p)(x) = p (g⁻¹ x)` (`MvPolynomial.eval_harmonicRep_apply`). Since `g⁻¹ = gᵀ`, the element
-`g` acts by the substitution `linearSubst gᵀ`. -/
+/-- The orthogonal group acts on the harmonic homogeneous polynomials of degree {lean}`d` by
+$`(g \cdot p)(x) = p(g^{-1} x)` ({forward}`MvPolynomial.eval_harmonicRep_apply`). Since
+$`g^{-1} = g^T`, the element $`g` acts by the substitution $`\operatorname{linearSubst}(g^T)`. -/
 noncomputable def harmonicRep (d : ℕ) :
     Representation R (Matrix.orthogonalGroup σ R) (harmonicSubmodule σ R d) where
   toFun g := (linearSubst (g : Matrix σ σ R)ᵀ).toLinearMap.restrict fun _ hp ↦
@@ -141,7 +149,7 @@ theorem coe_harmonicRep_apply {d : ℕ} (g : Matrix.orthogonalGroup σ R)
     (harmonicRep σ R d g p : MvPolynomial σ R) = linearSubst (g : Matrix σ σ R)ᵀ p :=
   (rfl)
 
-/-- The orthogonal group acts on harmonic polynomials by `(g • p)(x) = p (g⁻¹ x)`. -/
+/-- The orthogonal group acts on harmonic polynomials by $`(g \cdot p)(x) = p(g^{-1} x)`. -/
 theorem eval_harmonicRep_apply {d : ℕ} (g : Matrix.orthogonalGroup σ R)
     (p : harmonicSubmodule σ R d) (x : σ → R) :
     eval x (harmonicRep σ R d g p : MvPolynomial σ R) =
@@ -158,10 +166,11 @@ section Field
 
 variable {K : Type*} [Field K] [CharZero K] {a : K}
 
-/-- Over a field of characteristic zero with a square root `a` of `-1`, the substitution `T`
-along `!![c, s; -s, c]` satisfies on the harmonic homogeneous polynomials of degree `l` in two
-variables the quadratic relation `T² q = ((c - a s)^l + (c + a s)^l) T q - (c² + s²)^l q`: it
-multiplies `(X₀ + a X₁)^l` by `(c - a s)^l` and `(X₀ - a X₁)^l` by `(c + a s)^l`. -/
+/-- Over a field of characteristic zero with a square root {lean}`a` of $`-1`, the substitution $`T`
+along {lean}`!![c, s; -s, c]` satisfies on the harmonic homogeneous polynomials of degree {lean}`l`
+in two variables the quadratic relation
+$`T^2 q = ((c - a s)^l + (c + a s)^l) T q - (c^2 + s^2)^l q`: it multiplies $`(X_0 + a X_1)^l` by
+$`(c - a s)^l` and $`(X_0 - a X_1)^l` by $`(c + a s)^l`. -/
 theorem linearSubst_linearSubst_of_mem_harmonicSubmodule_fin_two (ha : a ^ 2 = -1) (c s : K)
     {l : ℕ} {q : MvPolynomial (Fin 2) K} (hq : q ∈ harmonicSubmodule (Fin 2) K l) :
     linearSubst !![c, s; -s, c] (linearSubst !![c, s; -s, c] q) =

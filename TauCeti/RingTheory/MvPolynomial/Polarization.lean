@@ -9,37 +9,41 @@ public import Mathlib.RingTheory.MvPolynomial.Homogeneous
 import Mathlib.Algebra.MvPolynomial.Coeff
 import TauCeti.RingTheory.MvPolynomial.Homogeneous.Basic
 import Mathlib.LinearAlgebra.Dual.Lemmas
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Powers of linear forms span the homogeneous polynomials
 
-Over a field `K` of characteristic zero, the `n`-th powers of linear forms span the space of
-homogeneous polynomials of degree `n` in finitely many variables. This file proves the sharper
+Over a field $`K` of characteristic zero, the $`n`-th powers of linear forms span the space of
+homogeneous polynomials of degree $`n` in finitely many variables. This file proves the sharper
 statement in which the linear forms are restricted to a polynomially dense set of coefficient
-vectors: if `S ⊆ K^σ` is such that only the zero polynomial vanishes at every point of `S`, then
-the powers `(∑ i, x i • X i) ^ n` for `x ∈ S` already span the degree-`n` homogeneous polynomials.
+vectors: if $`S \subseteq K^{\sigma}` is such that only the zero polynomial vanishes at every point
+of $`S`, then the powers $`\left(\sum_i x_i X_i\right)^n` for $`x \in S` already span the
+degree-$`n` homogeneous polynomials.
 
-The argument is by duality. A linear functional `φ` on the polynomial ring that vanishes on all
-these powers defines a polynomial `Q` in the coordinates `x`, with
-`Q (x) = φ ((∑ i, x i • X i) ^ n)` for every point `x`; by the multinomial theorem the
-coefficient of `Q` at an exponent `d` of total degree `n` is the multinomial coefficient of `d`
-times `φ (X ^ d)`. Since `Q` vanishes on `S`, it is zero, and since multinomial coefficients do not
-vanish in characteristic zero, `φ` kills every monomial of degree `n`, hence the whole homogeneous
-component.
+The argument is by duality. A linear functional $`\varphi` on the polynomial ring that vanishes on
+all these powers defines a polynomial $`Q` in the coordinates $`x`, with
+$`Q(x) = \varphi\left(\left(\sum_i x_i X_i\right)^n\right)` for every point $`x`; by the multinomial
+theorem the coefficient of $`Q` at an exponent $`d` of total degree $`n` is the multinomial
+coefficient of $`d` times $`\varphi (X^d)`. Since $`Q` vanishes on $`S`, it is zero, and since
+multinomial coefficients do not vanish in characteristic zero, $`\varphi` kills every monomial of
+degree $`n`, hence the whole homogeneous component.
 
 This is the classical polarization argument, used for instance to show that the restrictions of
 the trace polynomials of the representations of a semisimple Lie algebra span the invariant
-polynomials on a Cartan subalgebra, where `S` is the set of dominant integral weights.
+polynomials on a Cartan subalgebra, where $`S` is the set of dominant integral weights.
 
 ## Main results
 
-* `TauCeti.MvPolynomial.span_sum_smul_X_pow_eq_homogeneousSubmodule`: the `n`-th powers of the
-  linear forms with coefficient vectors in a polynomially dense set span the homogeneous
-  polynomials of degree `n`.
+* {forward}`TauCeti.MvPolynomial.span_sum_smul_X_pow_eq_homogeneousSubmodule`: the $`n`-th powers of
+  the linear forms with coefficient vectors in a polynomially dense set span the homogeneous
+  polynomials of degree $`n`.
 
 ## References
 
-* J. E. Humphreys, *Introduction to Lie Algebras and Representation Theory*, GTM 9, §23.1.
+* J. E. Humphreys, _Introduction to Lie Algebras and Representation Theory_, GTM 9, §23.1.
 -/
 
 public section
@@ -52,10 +56,10 @@ variable {σ : Type*} [Fintype σ]
 
 variable {K : Type*} [Field K] [CharZero K]
 
-/-- **Polarization.** Over a field of characteristic zero, let `S` be a polynomially dense set of
-points of `K^σ`, in the sense that only the zero polynomial vanishes at every point of `S`. Then the
-`n`-th powers of the linear forms `∑ i, x i • X i` with `x ∈ S` span the homogeneous polynomials of
-degree `n`. -/
+/-- *Polarization.* Over a field of characteristic zero, let {lean}`S` be a polynomially dense set
+of points of $`K^{\sigma}`, in the sense that only the zero polynomial vanishes at every point of
+{lean}`S`. Then the {lean}`n`-th powers of the linear forms $`\sum_i x_i X_i` with $`x \in S` span
+the homogeneous polynomials of degree {lean}`n`. -/
 theorem span_sum_smul_X_pow_eq_homogeneousSubmodule (S : Set (σ → K))
     (hS : ∀ q : MvPolynomial σ K, (∀ x ∈ S, eval x q = 0) → q = 0) (n : ℕ) :
     Submodule.span K ((fun x ↦ (∑ i, x i • X i : MvPolynomial σ K) ^ n) '' S) =

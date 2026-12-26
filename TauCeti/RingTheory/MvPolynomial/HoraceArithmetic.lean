@@ -12,51 +12,54 @@ import TauCeti.Data.Nat.Choose.Basic
 import Mathlib.Tactic.IntervalCases
 import Mathlib.Tactic.Linarith
 import Mathlib.Tactic.Ring
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # The size inequalities of the differential Horace method
 
-Polynomials of total degree at most `d` in `r` variables form a space of dimension
-`N(r, d) = (r + d).choose d`, and a double point in projective `r`-space imposes `r + 1`
+Polynomials of total degree at most $`d` in $`r` variables form a space of dimension
+$`N(r, d) = \binom{r + d}{d}`, and a double point in projective $`r`-space imposes $`r + 1`
 conditions on them. The differential Horace method of Alexander and Hirschowitz, in the form of
-Brambilla and Ottaviani, proves that `q` general double points impose independent conditions in
-degree `d` at the two critical counts `⌊N(r, d) / (r + 1)⌋ ≤ q ≤ ⌈N(r, d) / (r + 1)⌉` by
-specializing some of the points to a hyperplane `H`. How many points go to `H` is fixed by the
-Euclidean division
+Brambilla and Ottaviani, proves that $`q` general double points impose independent conditions in
+degree $`d` at the two critical counts
+$`\lfloor N(r, d) / (r + 1)\rfloor \le q \le \lceil N(r, d) / (r + 1)\rceil` by specializing some of
+the points to a hyperplane $`H`. How many points go to $`H` is fixed by the Euclidean division
 
-  `r * u + e = q * (r + 1) - N(r, d - 1)`, with `0 ≤ e < r`,
+  $`r \cdot u + e = q \cdot (r + 1) - N(r, d - 1)`, with $`0 \le e < r`,
 
-taken in `ℤ`: `u` double points are moved onto `H`, `e` further points are moved onto `H` and
-then off it again in a family, and the remaining `q - u - e` points stay off `H`. The residual
-scheme in degree `d - 1` consists of the `u` points as simple points, the `e` points as double
-points of `H` (of length `r`), and the `q - u - e` double points off `H`. This file proves the
-numerical inequalities that make this choice work, for `r ≥ 2` and `d ≥ 4`. Apart from `u ≤ q`
-they use only `e < r`, not `0 ≤ e`.
+taken in $`\mathbb{Z}`: $`u` double points are moved onto $`H`, $`e` further points are moved onto
+$`H` and then off it again in a family, and the remaining $`q - u - e` points stay off $`H`. The
+residual scheme in degree $`d - 1` consists of the $`u` points as simple points, the $`e` points as
+double points of $`H` (of length $`r`), and the $`q - u - e` double points off $`H`. This file
+proves the numerical inequalities that make this choice work, for $`r \ge 2` and $`d \ge 4`. Apart
+from $`u \le q` they use only $`e < r`, not $`0 \le e`.
 
 ## Main results
 
-* `TauCeti.horace_trace_size_le`: for `q ≤ ⌈N(r, d) / (r + 1)⌉`, the part of the residual scheme
-  on `H` has length at most the dimension of the forms of degree `d - 1` on `H`:
-  `r * e + u ≤ N(r - 1, d - 1)`.
-* `TauCeti.horace_residual_size_ge`: for the same `q`, the `q - u - e` double points off `H` have
-  total length at least the dimension of the forms of degree `d - 2`:
-  `N(r, d - 2) ≤ (q - u - e) * (r + 1)`.
-* `TauCeti.horace_quartic_residual_ge`: for quartics in dimension `r ≥ 10` there are at least
-  `r + 1` points off `H`.
-* `TauCeti.horace_critical_bounds`: at the critical counts, `r - 1 ≤ u ≤ q`, so `e ≤ u`, and
-  `0 ≤ q - u - e`.
+* {forward}`TauCeti.horace_trace_size_le`: for $`q \le \lceil N(r, d) / (r + 1)\rceil`, the part of
+  the residual scheme on $`H` has length at most the dimension of the forms of degree $`d - 1` on
+  $`H`: $`r \cdot e + u \le N(r - 1, d - 1)`.
+* {forward}`TauCeti.horace_residual_size_ge`: for the same $`q`, the $`q - u - e` double points off
+  $`H` have total length at least the dimension of the forms of degree $`d - 2`:
+  $`N(r, d - 2) \le (q - u - e) \cdot (r + 1)`.
+* {forward}`TauCeti.horace_quartic_residual_ge`: for quartics in dimension $`r \ge 10` there are at
+  least $`r + 1` points off $`H`.
+* {forward}`TauCeti.horace_critical_bounds`: at the critical counts, $`r - 1 \le u \le q`, so
+  $`e \le u`, and $`0 \le q - u - e`.
 
-For the Euclidean division, the trace inequality is an equality at `(r, d, q) = (2, 4, 5)` and
-`(4, 4, 14)`.
+For the Euclidean division, the trace inequality is an equality at $`(r, d, q) = (2, 4, 5)` and
+$`(4, 4, 14)`.
 
 ## Implementation notes
 
-For `d = 4` and `r ≤ 4` the general binomial estimate behind the trace inequality fails, and the
+For $`d = 4` and $`r \le 4` the general binomial estimate behind the trace inequality fails, and the
 integer division is evaluated directly.
 
 ## References
 
-* M. C. Brambilla, G. Ottaviani, *On the Alexander–Hirschowitz theorem*, J. Pure Appl. Algebra
+* M. C. Brambilla, G. Ottaviani, _On the Alexander–Hirschowitz theorem_, J. Pure Appl. Algebra
   212 (2008), no. 5, 1229–1251, §6, Lemma 6.3 and Theorem 6.4.
 -/
 
@@ -64,8 +67,9 @@ public section
 
 namespace TauCeti
 
-/-- For `m ≥ 4`, the binomial coefficient `(s + 1 + m).choose m` is at least
-`(s + 5).choose 4`, whose `24`-fold multiple is `(s + 5) (s + 4) (s + 3) (s + 2)`. -/
+/-- For $`m \ge 4`, the binomial coefficient {lean}`(s + 1 + m).choose m` is at least
+{lean}`(s + 5).choose 4`, whose $`24`-fold multiple is
+{lean}`(s + 5) * (s + 4) * (s + 3) * (s + 2)`. -/
 private lemma choose_four_le {s m : ℕ} (hm : 4 ≤ m) :
     (s + 5) * (s + 4) * (s + 3) * (s + 2) ≤ 24 * (s + 1 + m).choose m := by
   have h24 : 24 * (s + 5).choose 4 = (s + 5) * (s + 4) * (s + 3) * (s + 2) :=
@@ -76,7 +80,7 @@ private lemma choose_four_le {s m : ℕ} (hm : 4 ≤ m) :
     Nat.choose_symm_add] at hle
   omega
 
-/-- Pascal's rule in the form `N(r, d) = N(r, d - 1) + N(r - 1, d)`. -/
+/-- Pascal's rule in the form $`N(r, d) = N(r, d - 1) + N(r - 1, d)`. -/
 private lemma choose_add_eq_pred {r d : ℕ} (hr : 1 ≤ r) (hd : 1 ≤ d) :
     (r + d).choose d = (r + (d - 1)).choose (d - 1) + (r - 1 + d).choose d := by
   obtain ⟨r, rfl⟩ : ∃ r', r = r' + 1 := ⟨r - 1, by omega⟩
@@ -84,8 +88,8 @@ private lemma choose_add_eq_pred {r d : ℕ} (hr : 1 ≤ r) (hd : 1 ≤ d) :
   rw [Nat.add_sub_cancel, Nat.add_sub_cancel, show r + 1 + (d + 1) = r + 1 + d + 1 by ring,
     show r + (d + 1) = r + 1 + d by ring, Nat.choose_succ_succ']
 
-/-- With `r = s + 2` and `d = t + 4`, outside `d = 4, r ≤ 4`, the binomial estimate
-`d (r³ - r² - r + 2) ≤ (r - 1) (d - 1) N(r - 1, d - 1)`. -/
+/-- With $`r = s + 2` and $`d = t + 4`, outside $`d = 4, r \le 4`, the binomial estimate
+$`d (r^3 - r^2 - r + 2) \le (r - 1) (d - 1) N(r - 1, d - 1)`. -/
 private lemma horace_trace_key_le {s t : ℕ} (h : ¬(t = 0 ∧ s ≤ 2)) :
     (t + 4) * (s ^ 3 + 5 * s ^ 2 + 7 * s + 4) ≤ (s + 1) * (t + 3) * (s + t + 4).choose (t + 3) := by
   rcases Nat.eq_zero_or_pos t with rfl | ht
@@ -119,7 +123,7 @@ private lemma horace_trace_key_le {s t : ℕ} (h : ¬(t = 0 ∧ s ≤ 2)) :
       _ ≤ (5 * (t + 3)) * (4 * ((s + 1) * (s + t + 4).choose (t + 3))) := Nat.mul_le_mul h45 h5
       _ = 20 * ((s + 1) * (t + 3) * (s + t + 4).choose (t + 3)) := by ring
 
-/-- The core of the trace-size inequality, with `r = s + 2` and `d = t + 4`. -/
+/-- The core of the trace-size inequality, with $`r = s + 2` and $`d = t + 4`. -/
 private lemma horace_trace_size_le_aux (s t q : ℕ) {u e : ℤ}
     (hq : q * (s + 3) ≤ (s + t + 6).choose (t + 4) + (s + 2))
     (hdiv : ((s : ℤ) + 2) * u + e = q * (s + 3) - ((s + t + 5).choose (t + 3) : ℕ))
@@ -157,12 +161,12 @@ private lemma horace_trace_size_le_aux (s t q : ℕ) {u e : ℤ}
   have := lt_of_mul_lt_mul_left hlt (by positivity)
   linarith
 
-/-- **Horace trace-size inequality.** Let `r ≥ 2`, `d ≥ 4` and `q ≤ ⌈N(r, d) / (r + 1)⌉`, where
-`N(r, d) = (r + d).choose d`, and let the integers `u` and `e < r` satisfy
-`r * u + e = q * (r + 1) - N(r, d - 1)`, for instance the Euclidean division. Then
-`r * e + u ≤ N(r - 1, d - 1)`: `u` simple points and `e` double points of a hyperplane
-`H ≅ ℙ^(r-1)`, each of length `r`, have total length at most the dimension of the forms of
-degree `d - 1` on `H`. -/
+/-- *Horace trace-size inequality.* Let $`r \ge 2`, $`d \ge 4` and
+$`q \le \lceil N(r, d) / (r + 1)\rceil`, where $`N(r, d) = \binom{r + d}{d}`, and let the integers
+{lean}`u` and $`e < r` satisfy $`r \cdot u + e = q \cdot (r + 1) - N(r, d - 1)`, for instance the
+Euclidean division. Then $`r \cdot e + u \le N(r - 1, d - 1)`: {lean}`u` simple points and {lean}`e`
+double points of a hyperplane $`H \cong \mathbb{P}^{r-1}`, each of length {lean}`r`, have total
+length at most the dimension of the forms of degree $`d - 1` on $`H`. -/
 theorem horace_trace_size_le {r d q : ℕ} (hr : 2 ≤ r) (hd : 4 ≤ d)
     (hq : q ≤ (r + d).choose d ⌈/⌉ (r + 1)) {u e : ℤ}
     (hdiv : r * u + e = q * (r + 1) - ((r + (d - 1)).choose (d - 1) : ℕ)) (her : e < r) :
@@ -178,9 +182,10 @@ theorem horace_trace_size_le {r d q : ℕ} (hr : 2 ≤ r) (hd : 4 ≤ d)
   push_cast at hdiv her ⊢
   exact horace_trace_size_le_aux s t q hq' (by linarith) her
 
-/-- **Horace residual-size inequality.** Under the hypotheses of `horace_trace_size_le`, the
-`q - u - e` double points left off the hyperplane, each of length `r + 1`, have total length at
-least the dimension of the forms of degree `d - 2`: `N(r, d - 2) ≤ (q - u - e) * (r + 1)`. -/
+/-- *Horace residual-size inequality.* Under the hypotheses of {name}`horace_trace_size_le`, the
+$`q - u - e` double points left off the hyperplane, each of length $`r + 1`, have total length at
+least the dimension of the forms of degree $`d - 2`: $`N(r, d - 2) \le (q - u - e) \cdot (r + 1)`.
+-/
 theorem horace_residual_size_ge {r d q : ℕ} (hr : 2 ≤ r) (hd : 4 ≤ d)
     (hq : q ≤ (r + d).choose d ⌈/⌉ (r + 1)) {u e : ℤ}
     (hdiv : r * u + e = q * (r + 1) - ((r + (d - 1)).choose (d - 1) : ℕ)) (her : e < r) :
@@ -193,10 +198,10 @@ theorem horace_residual_size_ge {r d q : ℕ} (hr : 2 ≤ r) (hd : 4 ≤ d)
   -- `(q - u - e) (r + 1) = N(r, d - 1) - (r e + u)`.
   linarith
 
-/-- **Large-dimensional quartic residual bound.** For quartics, `d = 4`, in dimension `r ≥ 10`,
-let `q ≤ ⌈N(r, 4) / (r + 1)⌉` and let the integers `u` and `e < r` satisfy
-`r * u + e = q * (r + 1) - N(r, 3)`. Then at least `r + 1` double points stay off the hyperplane:
-`r + 1 ≤ q - u - e`. -/
+/-- *Large-dimensional quartic residual bound.* For quartics, $`d = 4`, in dimension $`r \ge 10`,
+let $`q \le \lceil N(r, 4) / (r + 1)\rceil` and let the integers {lean}`u` and $`e < r` satisfy
+$`r \cdot u + e = q \cdot (r + 1) - N(r, 3)`. Then at least $`r + 1` double points stay off the
+hyperplane: $`r + 1 \le q - u - e`. -/
 theorem horace_quartic_residual_ge {r q : ℕ} (hr : 10 ≤ r)
     (hq : q ≤ (r + 4).choose 4 ⌈/⌉ (r + 1)) {u e : ℤ}
     (hdiv : r * u + e = q * (r + 1) - ((r + 3).choose 3 : ℕ)) (her : e < r) :
@@ -237,10 +242,10 @@ theorem horace_quartic_residual_ge {r q : ℕ} (hr : 10 ≤ r)
     positivity
   nlinarith [h1, h2, h3, hB', hC', hpos]
 
-/-- **Nonnegative critical Horace data.** Let `r ≥ 2`, `d ≥ 4` and let `q` be a critical count,
-`⌊N(r, d) / (r + 1)⌋ ≤ q ≤ ⌈N(r, d) / (r + 1)⌉`. Then the Euclidean division
-`r * u + e = q * (r + 1) - N(r, d - 1)`, `0 ≤ e < r`, satisfies `r - 1 ≤ u ≤ q` and
-`0 ≤ q - u - e`. In particular `e ≤ u`. -/
+/-- *Nonnegative critical Horace data.* Let $`r \ge 2`, $`d \ge 4` and let {lean}`q` be a critical
+count, $`\lfloor N(r, d) / (r + 1)\rfloor \le q \le \lceil N(r, d) / (r + 1)\rceil`. Then the
+Euclidean division $`r \cdot u + e = q \cdot (r + 1) - N(r, d - 1)`, $`0 \le e < r`, satisfies
+$`r - 1 \le u \le q` and $`0 \le q - u - e`. In particular $`e \le u`. -/
 theorem horace_critical_bounds {r d q : ℕ} (hr : 2 ≤ r) (hd : 4 ≤ d)
     (hqf : (r + d).choose d / (r + 1) ≤ q) (hqc : q ≤ (r + d).choose d ⌈/⌉ (r + 1)) {u e : ℤ}
     (hdiv : r * u + e = q * (r + 1) - ((r + (d - 1)).choose (d - 1) : ℕ)) (he : 0 ≤ e)

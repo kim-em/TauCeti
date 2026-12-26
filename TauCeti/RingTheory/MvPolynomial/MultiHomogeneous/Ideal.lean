@@ -8,47 +8,63 @@ module
 public import Mathlib.RingTheory.Ideal.Maps
 public import TauCeti.RingTheory.MvPolynomial.Block.Homogenize
 import Mathlib.RingTheory.Ideal.Span
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Multihomogeneous evaluation and principal-open ideals on products of projective lines
 
-For a polynomial `Φ : MvPolynomial ι A` over a commutative semiring `A` in finitely many variables
-`ι`, evaluating `MvPolynomial.blockHomogenize id (fun i ↦ Φ.degreeOf i) Φ` at homogeneous coordinate
-pairs `r : ι → B × B` along `φ : A →+* B` gives `MvPolynomial.multiHomogeneousEval φ r Φ : B`.
-Joining the principal ideal of `multiHomogeneousEval φ r Φ * ∏ i, (r i).snd` with `Ideal.map φ J`
-gives `MvPolynomial.multiHomogeneousIdeal Φ J φ r : Ideal B`, cutting out the complement of the
-affine principal open `D(Φ) ⊆ 𝔸^ι ⊆ (ℙ¹)^ι` over `Spec (A ⧸ J)`.
+For a polynomial $`\Phi : \operatorname{MvPolynomial}(\iota, A)` over a commutative semiring $`A` in
+finitely many variables $`\iota`, evaluating
+$`\operatorname{blockHomogenize}(\operatorname{id}, (i \mapsto \operatorname{degreeOf}(i, \Phi)), \Phi)`
+at homogeneous coordinate pairs $`r : \iota \to B \times B` along a ring homomorphism
+$`\varphi : A \to B` gives $`\operatorname{multiHomogeneousEval}(\varphi, r, \Phi) \in B`. Joining
+the principal ideal of
+$`\operatorname{multiHomogeneousEval}(\varphi, r, \Phi) \cdot \prod_i \operatorname{snd}(r(i))` with
+the image $`\varphi(J)` ({name}`Ideal.map`) of $`J` gives
+$`\operatorname{multiHomogeneousIdeal}(\Phi, J, \varphi, r)`, an ideal of
+$`B`, cutting out the complement of the affine principal open
+$`D(\Phi) \subseteq \mathbb{A}^{\iota} \subseteq (\mathbb{P}^1)^{\iota}` over
+$`\operatorname{Spec} (A / J)`.
 
 ## Main definitions and results
 
-* `MvPolynomial.multiHomogeneousEval`, `MvPolynomial.multiHomogeneousEval_def`,
-  `MvPolynomial.multiHomogeneousEval_eq_sum`: multihomogeneous evaluation of `Φ` at coordinate
-  pairs `r : ι → B × B`, its unfolding lemma, and its monomial expansion.
-* `MvPolynomial.multiHomogeneousEval_one_right`, `MvPolynomial.map_multiHomogeneousEval_of_smul`,
-  `MvPolynomial.multiHomogeneousEval_smul`, `MvPolynomial.multiHomogeneousEval_eq_mul_eval₂`:
-  specialization to `(x i, 1)`, homogeneity under ring homomorphisms and coordinate rescaling, and
-  factorization when each `(r i).snd` is a unit.
-* `MvPolynomial.multiHomogeneousIdeal`, `MvPolynomial.multiHomogeneousIdeal_def`,
-  `MvPolynomial.mem_multiHomogeneousIdeal_iff`,
-  `MvPolynomial.multiHomogeneousEval_mul_prod_mem_multiHomogeneousIdeal`,
-  `MvPolynomial.map_le_multiHomogeneousIdeal`, `MvPolynomial.multiHomogeneousIdeal_le_iff`,
-  `MvPolynomial.map_multiHomogeneousIdeal`: the multihomogeneous ideal, its basic membership and
-  containment properties, and its invariance under ring homomorphisms carrying coordinate pairs to
-  unit multiples.
-* `MvPolynomial.multiHomogeneousIdeal_bot_eq_top_iff`,
-  `MvPolynomial.multiHomogeneousIdeal_bot_eq_top_iff_exists_units`: characterization of when
-  `multiHomogeneousIdeal Φ ⊥ φ r = ⊤`.
+* {forward}`MvPolynomial.multiHomogeneousEval`, {forward}`MvPolynomial.multiHomogeneousEval_def`,
+  {forward}`MvPolynomial.multiHomogeneousEval_eq_sum`: multihomogeneous evaluation of $`\Phi` at
+  coordinate pairs $`r : \iota \to B \times B`, its unfolding lemma, and its monomial expansion.
+* {forward}`MvPolynomial.multiHomogeneousEval_one_right`,
+  {forward}`MvPolynomial.map_multiHomogeneousEval_of_smul`,
+  {forward}`MvPolynomial.multiHomogeneousEval_smul`,
+  {forward}`MvPolynomial.multiHomogeneousEval_eq_mul_eval₂`: specialization to $`(x(i), 1)`,
+  homogeneity under ring homomorphisms and coordinate rescaling, and factorization when each
+  second coordinate of $`r(i)` is a unit.
+* {forward}`MvPolynomial.multiHomogeneousIdeal`, {forward}`MvPolynomial.multiHomogeneousIdeal_def`,
+  {forward}`MvPolynomial.mem_multiHomogeneousIdeal_iff`,
+  {forward}`MvPolynomial.multiHomogeneousEval_mul_prod_mem_multiHomogeneousIdeal`,
+  {forward}`MvPolynomial.map_le_multiHomogeneousIdeal`,
+  {forward}`MvPolynomial.multiHomogeneousIdeal_le_iff`,
+  {forward}`MvPolynomial.map_multiHomogeneousIdeal`: the multihomogeneous ideal, its basic
+  membership and containment properties, and its invariance under ring homomorphisms carrying
+  coordinate pairs to unit multiples.
+* {forward}`MvPolynomial.multiHomogeneousIdeal_bot_eq_top_iff`,
+  {forward}`MvPolynomial.multiHomogeneousIdeal_bot_eq_top_iff_exists_units`: characterization of
+  when $`\operatorname{multiHomogeneousIdeal}(\Phi, \bot, \varphi, r) = \top`.
 
 ## References
 
-* A. Grothendieck, *Éléments de géométrie algébrique II*, Publ. Math. IHÉS 8 (1961), §2.5.
+* A. Grothendieck, _Éléments de géométrie algébrique II_, Publ. Math. IHÉS 8 (1961), §2.5.
 
 ## Provenance
 
-Adapted from `grh-lean` (https://github.com/lsernau/grh-lean at commit
-`72fead102f663d5c7a407964a13dc0cf9d977207`, Apache 2.0, Copyright 2026 Anthropic, PBC), file
-`src/Lib/PadicComparison/Duality/GoodPairs.lean` (`New.Variety.multihomogeneousIdeal`,
-`New.Variety.map_multihomogeneousIdeal`, `New.Variety.multihomogeneousIdeal_eq_top_iff`).
+Adapted from grh-lean (https://github.com/lsernau/grh-lean at commit
+[72fead102f663d5c7a407964a13dc0cf9d977207][grhlean-72fead1], Apache 2.0, Copyright 2026 Anthropic,
+PBC), file [src/Lib/PadicComparison/Duality/GoodPairs.lean][GoodPairs] (the source's definition of
+the multihomogeneous ideal, the source's lemma on mapping the multihomogeneous ideal, the source's
+characterization of when the multihomogeneous ideal is the unit ideal).
+
+[grhlean-72fead1]: https://github.com/lsernau/grh-lean/tree/72fead102f663d5c7a407964a13dc0cf9d977207
+[GoodPairs]: https://github.com/lsernau/grh-lean/blob/72fead102f663d5c7a407964a13dc0cf9d977207/grh/src/Lib/PadicComparison/Duality/GoodPairs.lean
 -/
 
 public section
@@ -59,20 +75,21 @@ namespace MvPolynomial
 
 variable {ι A B R : Type*} [Fintype ι] [CommSemiring A] [CommSemiring B] [CommSemiring R]
 
-/-- Evaluation of the multihomogenization of `Φ : MvPolynomial ι A` (homogeneous of degree
-`Φ.degreeOf i` in the `i`-th coordinate pair) at `r : ι → B × B` along `φ : A →+* B`. -/
+/-- Evaluation of the multihomogenization of {lean}`Φ : MvPolynomial ι A` (homogeneous of degree
+{lean}`Φ.degreeOf` $`i` in the $`i`-th coordinate pair) at $`r : \iota \to B \times B` along
+{lean}`φ : A →+* B`. -/
 noncomputable def multiHomogeneousEval (φ : A →+* B) (r : ι → B × B) (Φ : MvPolynomial ι A) : B :=
   eval₂ φ (Sum.elim (fun i ↦ (r i).snd) (fun i ↦ (r i).fst))
     (blockHomogenize id (fun i ↦ Φ.degreeOf i) Φ)
 
-/-- Unfolding lemma for `multiHomogeneousEval`. -/
+/-- Unfolding lemma for {name}`multiHomogeneousEval`. -/
 theorem multiHomogeneousEval_def (φ : A →+* B) (r : ι → B × B) (Φ : MvPolynomial ι A) :
     multiHomogeneousEval φ r Φ =
       eval₂ φ (Sum.elim (fun i ↦ (r i).snd) (fun i ↦ (r i).fst))
         (blockHomogenize id (fun i ↦ Φ.degreeOf i) Φ) := by
   rfl
 
-/-- Explicit monomial expansion of `multiHomogeneousEval`. -/
+/-- Explicit monomial expansion of {name}`multiHomogeneousEval`. -/
 theorem multiHomogeneousEval_eq_sum (φ : A →+* B) (r : ι → B × B) (Φ : MvPolynomial ι A) :
     multiHomogeneousEval φ r Φ = ∑ m ∈ Φ.support,
       φ (Φ.coeff m) * ∏ i : ι, (r i).fst ^ m i * (r i).snd ^ (Φ.degreeOf i - m i) := by
@@ -90,8 +107,8 @@ theorem multiHomogeneousEval_eq_sum (φ : A →+* B) (r : ι → B × B) (Φ : M
   · simp [blockHomogenizeExponent_inr]
   · simp [blockHomogenizeExponent_inl, Finsupp.mapDomain_id, d]
 
-/-- Evaluating `multiHomogeneousEval` on affine coordinates `(x i, 1)` recovers
-`MvPolynomial.eval₂`. -/
+/-- Evaluating {name}`multiHomogeneousEval` on affine coordinates $`(x(i), 1)` recovers
+{name}`MvPolynomial.eval₂`. -/
 @[simp]
 theorem multiHomogeneousEval_one_right (φ : A →+* B) (x : ι → B) (Φ : MvPolynomial ι A) :
     multiHomogeneousEval φ (fun i ↦ (x i, 1)) Φ = eval₂ φ x Φ := by
@@ -100,8 +117,8 @@ theorem multiHomogeneousEval_one_right (φ : A →+* B) (x : ι → B) (Φ : MvP
     (fun _ hm i ↦ by simpa [Finsupp.mapDomain_id] using Φ.monomial_le_degreeOf i hm),
     Sum.elim_comp_inr]
 
-/-- Applying a ring homomorphism `f : B →+* R` carrying `r i` to `l i • r' i` multiplies
-`multiHomogeneousEval` by `∏ i, l i ^ Φ.degreeOf i`. -/
+/-- Applying a ring homomorphism {lean}`f : B →+* R` carrying $`r(i)` to $`l i \cdot r' i`
+multiplies {name}`multiHomogeneousEval` by {lean}`∏ i, l i ^ Φ.degreeOf i`. -/
 theorem map_multiHomogeneousEval_of_smul (φ : A →+* B) (f : B →+* R) {r : ι → B × B}
     {r' : ι → R × R} {l : ι → R} (h_row : ∀ i : ι, (r i).map f f = l i • r' i)
     (Φ : MvPolynomial ι A) :
@@ -118,8 +135,8 @@ theorem map_multiHomogeneousEval_of_smul (φ : A →+* B) (f : B →+* R) {r : �
   rw [← pow_mul_pow_sub (l i) (Φ.monomial_le_degreeOf i hm)]
   ac_rfl
 
-/-- Rescaling each coordinate pair `r i` by `l i` multiplies `multiHomogeneousEval` by
-`∏ i, l i ^ Φ.degreeOf i`. -/
+/-- Rescaling each coordinate pair $`r(i)` by $`l(i)` multiplies {name}`multiHomogeneousEval` by
+{lean}`∏ i, l i ^ Φ.degreeOf i`. -/
 theorem multiHomogeneousEval_smul (φ : A →+* B) (r : ι → B × B) (l : ι → B)
     (Φ : MvPolynomial ι A) :
     multiHomogeneousEval φ (fun i ↦ l i • r i) Φ =
@@ -127,8 +144,9 @@ theorem multiHomogeneousEval_smul (φ : A →+* B) (r : ι → B × B) (l : ι �
   simpa using map_multiHomogeneousEval_of_smul φ (RingHom.id B)
     (r := fun i ↦ l i • r i) (r' := r) (l := l) (fun _ ↦ by simp) Φ
 
-/-- When every `(r i).snd` is a unit `u i`, `multiHomogeneousEval` factors as
-`(∏ i, (u i : B) ^ Φ.degreeOf i)` times `eval₂` at `(r i).fst * (u i)⁻¹`. -/
+/-- When every second coordinate of $`r(i)` is a unit $`u(i)`, {name}`multiHomogeneousEval` factors
+as {lean}`(∏ i, (u i : B) ^ Φ.degreeOf i)` times {name}`eval₂` at
+{lean}`fun i ↦ (r i).fst * ↑(u i)⁻¹`. -/
 theorem multiHomogeneousEval_eq_mul_eval₂ (φ : A →+* B) {r : ι → B × B} {u : ι → Bˣ}
     (hu : ∀ i : ι, (r i).snd = u i) (Φ : MvPolynomial ι A) :
     multiHomogeneousEval φ r Φ =
@@ -139,20 +157,20 @@ theorem multiHomogeneousEval_eq_mul_eval₂ (φ : A →+* B) {r : ι → B × B}
   conv_lhs => rw [hr]
   rw [multiHomogeneousEval_smul, multiHomogeneousEval_one_right]
 
-/-- The ideal of `B` generated by `multiHomogeneousEval φ r Φ * ∏ i, (r i).snd` and
-`Ideal.map φ J`. -/
+/-- The ideal of {lean}`B` generated by {lean}`multiHomogeneousEval φ r Φ * ∏ i, (r i).snd` and
+{lean}`Ideal.map φ J`. -/
 noncomputable def multiHomogeneousIdeal (Φ : MvPolynomial ι A) (J : Ideal A) (φ : A →+* B)
     (r : ι → B × B) : Ideal B :=
   Ideal.span {multiHomogeneousEval φ r Φ * ∏ i : ι, (r i).snd} ⊔ Ideal.map φ J
 
-/-- Unfolding lemma for `multiHomogeneousIdeal`. -/
+/-- Unfolding lemma for {name}`multiHomogeneousIdeal`. -/
 theorem multiHomogeneousIdeal_def (Φ : MvPolynomial ι A) (J : Ideal A) (φ : A →+* B)
     (r : ι → B × B) :
     multiHomogeneousIdeal Φ J φ r =
       Ideal.span {multiHomogeneousEval φ r Φ * ∏ i : ι, (r i).snd} ⊔ Ideal.map φ J := by
   rfl
 
-/-- Membership characterization for `multiHomogeneousIdeal`. -/
+/-- Membership characterization for {name}`multiHomogeneousIdeal`. -/
 theorem mem_multiHomogeneousIdeal_iff {Φ : MvPolynomial ι A} {J : Ideal A} {φ : A →+* B}
     {r : ι → B × B} {x : B} :
     x ∈ multiHomogeneousIdeal Φ J φ r ↔
@@ -160,31 +178,32 @@ theorem mem_multiHomogeneousIdeal_iff {Φ : MvPolynomial ι A} {J : Ideal A} {φ
         a * (multiHomogeneousEval φ r Φ * ∏ i : ι, (r i).snd) + y = x := by
   rw [multiHomogeneousIdeal_def, Ideal.mem_span_singleton_sup]
 
-/-- The generator `multiHomogeneousEval φ r Φ * ∏ i, (r i).snd` lies in
-`multiHomogeneousIdeal Φ J φ r`. -/
+/-- The generator {lean}`multiHomogeneousEval φ r Φ * ∏ i, (r i).snd` lies in
+{lean}`multiHomogeneousIdeal Φ J φ r`. -/
 theorem multiHomogeneousEval_mul_prod_mem_multiHomogeneousIdeal (Φ : MvPolynomial ι A)
     (J : Ideal A) (φ : A →+* B) (r : ι → B × B) :
     multiHomogeneousEval φ r Φ * ∏ i : ι, (r i).snd ∈ multiHomogeneousIdeal Φ J φ r := by
   rw [multiHomogeneousIdeal_def]
   exact Ideal.mem_sup_left (Ideal.subset_span rfl)
 
-/-- The mapped base ideal `Ideal.map φ J` is contained in `multiHomogeneousIdeal Φ J φ r`. -/
+/-- The mapped base ideal {lean}`Ideal.map φ J` is contained in
+{lean}`multiHomogeneousIdeal Φ J φ r`. -/
 theorem map_le_multiHomogeneousIdeal (Φ : MvPolynomial ι A) (J : Ideal A) (φ : A →+* B)
     (r : ι → B × B) :
     Ideal.map φ J ≤ multiHomogeneousIdeal Φ J φ r := by
   rw [multiHomogeneousIdeal_def]
   exact le_sup_right
 
-/-- An ideal `I` contains `multiHomogeneousIdeal Φ J φ r` iff it contains the generator
-`multiHomogeneousEval φ r Φ * ∏ i, (r i).snd` and `Ideal.map φ J`. -/
+/-- An ideal {lean}`I` contains {lean}`multiHomogeneousIdeal Φ J φ r` iff it contains the generator
+{lean}`multiHomogeneousEval φ r Φ * ∏ i, (r i).snd` and {lean}`Ideal.map φ J`. -/
 theorem multiHomogeneousIdeal_le_iff {Φ : MvPolynomial ι A} {J : Ideal A} {φ : A →+* B}
     {r : ι → B × B} {I : Ideal B} :
     multiHomogeneousIdeal Φ J φ r ≤ I ↔
       multiHomogeneousEval φ r Φ * ∏ i : ι, (r i).snd ∈ I ∧ Ideal.map φ J ≤ I := by
   rw [multiHomogeneousIdeal_def, sup_le_iff, Ideal.span_singleton_le_iff_mem]
 
-/-- The ideals `multiHomogeneousIdeal` are compatible with ring homomorphisms carrying coordinate
-pairs `r i` to unit multiples `l i • r' i`. -/
+/-- The ideals {name}`multiHomogeneousIdeal` are compatible with ring homomorphisms carrying
+coordinate pairs $`r(i)` to unit multiples $`l i \cdot r' i`. -/
 theorem map_multiHomogeneousIdeal (Φ : MvPolynomial ι A) {J : Ideal A} {φ : A →+* B} (f : B →+* R)
     {r : ι → B × B} {r' : ι → R × R} {l : ι → Rˣ}
     (h_row : ∀ i : ι, (r i).map f f = (l i : R) • r' i) :
@@ -202,8 +221,8 @@ theorem map_multiHomogeneousIdeal (Φ : MvPolynomial ι A) {J : Ideal A} {φ : A
     ac_rfl
   rw [h_gen, Ideal.span_singleton_mul_right_unit (Units.isUnit _)]
 
-/-- For `J = ⊥`, `multiHomogeneousIdeal Φ ⊥ φ r` is `⊤` iff every `(r i).snd` and
-`multiHomogeneousEval φ r Φ` are units. -/
+/-- For $`J = \bot`, {lean}`multiHomogeneousIdeal Φ ⊥ φ r` is {lean}`(⊤ : Ideal B)` iff every second
+coordinate of $`r(i)` and {lean}`multiHomogeneousEval φ r Φ` are units. -/
 theorem multiHomogeneousIdeal_bot_eq_top_iff (Φ : MvPolynomial ι A) (φ : A →+* B)
     (r : ι → B × B) :
     multiHomogeneousIdeal Φ ⊥ φ r = ⊤ ↔
@@ -211,8 +230,10 @@ theorem multiHomogeneousIdeal_bot_eq_top_iff (Φ : MvPolynomial ι A) (φ : A �
   rw [multiHomogeneousIdeal_def, Ideal.map_bot, sup_bot_eq, Ideal.span_singleton_eq_top,
     IsUnit.mul_iff, IsUnit.prod_univ_iff, and_comm]
 
-/-- For `J = ⊥`, `multiHomogeneousIdeal Φ ⊥ φ r` is `⊤` iff every `(r i).snd` is a unit `u i` and
-`eval₂ φ (fun i ↦ (r i).fst * (u i)⁻¹) Φ` is a unit. -/
+/-- For $`J = \bot`, {lean}`multiHomogeneousIdeal Φ ⊥ φ r` is {lean}`(⊤ : Ideal B)` iff every second
+coordinate of $`r(i)` is a unit $`u(i)` and
+$`\operatorname{eval}_2(\varphi, i \mapsto \operatorname{fst}(r(i)) \cdot u(i)^{-1}, \Phi)` is a
+unit. -/
 theorem multiHomogeneousIdeal_bot_eq_top_iff_exists_units (Φ : MvPolynomial ι A) (φ : A →+* B)
     (r : ι → B × B) :
     multiHomogeneousIdeal Φ ⊥ φ r = ⊤ ↔ ∃ u : ι → Bˣ, (∀ i : ι, (r i).snd = u i) ∧

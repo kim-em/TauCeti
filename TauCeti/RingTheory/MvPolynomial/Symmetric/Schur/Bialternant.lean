@@ -9,66 +9,73 @@ import Mathlib.Tactic.LinearCombination
 public import TauCeti.Combinatorics.Young.BetaNumbers
 public import TauCeti.RingTheory.MvPolynomial.Symmetric.Alternant
 public import TauCeti.RingTheory.MvPolynomial.Symmetric.Schur.Branching
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Jacobi's bialternant formula
 
-For a Young diagram `μ` with at most `N` rows, write `λ_j = μ.rowLen j` for its row lengths and
-`δ_j = N - 1 - j` for the staircase exponents on the alphabet `Fin N`.  **Jacobi's bialternant
-formula** says that the Schur polynomial `s_μ`, defined combinatorially as the generating function
-of the semistandard tableaux of shape `μ`, is the quotient of two alternants,
-`s_μ = a_{λ+δ} / a_δ`.  The quotient is not itself an operation on `MvPolynomial`, so the formula
-is stated here in the division-free form
+For a Young diagram $`\mu` with at most $`N` rows, write $`\lambda_j` given by
+{name}`YoungDiagram.rowLen` of $`\mu` at $`j` for its row lengths and $`\delta_j = N - 1 - j` for
+the staircase exponents on the alphabet {forward_lean}`Fin N`. *Jacobi's bialternant formula* says
+that the Schur polynomial $`s_{\mu}`, defined combinatorially as the generating function of the
+semistandard tableaux of shape $`\mu`, is the quotient of two alternants,
+$`s_{\mu} = a_{\lambda+\delta} / a_{\delta}`. The quotient is not itself an operation on
+{name}`MvPolynomial`, so the formula is stated here in the division-free form
 
-`s_μ · a_δ = a_{λ+δ}`,
+$`s_{\mu} \cdot a_{\delta} = a_{\lambda+\delta}`,
 
-`TauCeti.diagramSchurPoly_mul_alternant`.  It is the symmetric-polynomial form of the Weyl character
-formula for `GL_N`, with `a_δ` the Weyl denominator and `a_{λ+δ}` the Weyl numerator; identifying
-`s_μ` with the character of the irreducible representation of highest weight `λ` is a separate
-statement, not made here.
+{forward}`TauCeti.diagramSchurPoly_mul_alternant`. It is the symmetric-polynomial form of the Weyl
+character formula for $`\operatorname{GL}_N`, with $`a_{\delta}` the Weyl denominator and
+$`a_{\lambda+\delta}` the Weyl numerator; identifying $`s_{\mu}` with the character of the
+irreducible representation of highest weight $`\lambda` is a separate statement, not made here.
 
 ## Both sides branch in the same way
 
 The tableau side has a branching rule in the last variable,
-`TauCeti.diagramSchurPoly_eq_sum_interlacingShapes`:
-`s_μ(x₀, …, x_n) = ∑_{ν ≺ μ} x_n ^ (|μ| - |ν|) · s_ν(x₀, …, x_{n-1})`, the sum running over the
-shapes `ν` with at most `n` rows interlacing `μ`.  The alternant side satisfies the same rule up to
-the Vandermonde factor `∏_{i < n} (x_i - x_n)`: this is
-`TauCeti.alternant_eq_prod_mul_sum_interlacingShapes`,
+{name}`TauCeti.diagramSchurPoly_eq_sum_interlacingShapes`:
+$`s_{\mu}(x_0, \ldots, x_n) = \sum_{\nu \prec \mu} x_n^{|\mu| - |\nu|} \cdot s_{\nu}(x_0, \ldots, x_{n-1})`,
+the sum running over the shapes $`\nu` with at most $`n` rows interlacing $`\mu`. The alternant side
+satisfies the same rule up to the Vandermonde factor $`\prod_{i < n} (x_i - x_n)`: this is
+{forward}`TauCeti.alternant_eq_prod_mul_sum_interlacingShapes`,
 
-`a_{λ+δ}(x₀, …, x_n) = ∏_{i < n} (x_i - x_n) · ∑_{ν ≺ μ} x_n ^ (|μ| - |ν|) · a_{ν+δ'}(x')`,
+$`a_{\lambda+\delta}(x_0, \ldots, x_n) = \prod_{i < n} (x_i - x_n) \cdot \sum_{\nu \prec \mu} x_n^{|\mu| - |\nu|} \cdot a_{\nu+\delta'}(x')`,
 
-with `x' = (x₀, …, x_{n-1})` and `δ'` the staircase on those `n` letters.  For the empty shape it
-is the recursion `a_δ = ∏_{i < n} (x_i - x_n) · a_{δ'}` of the Vandermonde determinant, and the
-bialternant formula follows from the two branching rules by induction on the number of variables.
+with $`x' = (x_0, \ldots, x_{n-1})` and $`\delta'` the staircase on those $`n` letters. For the
+empty shape it is the recursion $`a_{\delta} = \prod_{i < n} (x_i - x_n) \cdot a_{\delta'}` of the
+Vandermonde determinant, and the bialternant formula follows from the two branching rules by
+induction on the number of variables.
 
 ## Main statements
 
-* `TauCeti.injective_staircase`: the staircase exponents are pairwise distinct, so `a_δ` is
-  nonzero over a domain and may be cancelled.
-* `TauCeti.alternant_eq_prod_mul_sum_interlacingShapes`: the branching rule for the alternants
-  `a_{λ+δ}`.
-* `TauCeti.diagramSchurPoly_mul_alternant`: **Jacobi's bialternant formula** for Young diagrams.
-* `TauCeti.schurPoly_mul_alternant`: the formula for partitions in any finite alphabet.
+* {forward}`TauCeti.injective_staircase`: the staircase exponents are pairwise distinct, so
+  $`a_{\delta}` is nonzero over a domain and may be cancelled.
+* {forward}`TauCeti.alternant_eq_prod_mul_sum_interlacingShapes`: the branching rule for the
+  alternants $`a_{\lambda+\delta}`.
+* {forward}`TauCeti.diagramSchurPoly_mul_alternant`: *Jacobi's bialternant formula* for Young
+  diagrams.
+* {forward}`TauCeti.schurPoly_mul_alternant`: the formula for partitions in any finite alphabet.
 
 ## Implementation notes
 
-The branching rule for alternants is a determinant computation.  Writing `y = x_n` and
-`e_j = λ_j + n - j` for the exponents, subtracting `y ^ (e_j - e_{j+1})` times column `j + 1` from
-column `j` for every `j < n` at once (right multiplication by a unitriangular matrix) empties the
-last row except for its final entry `y ^ λ_n`.  In the remaining `n × n` block the entry in row `i`
-and column `j` is `x_i - y` times the geometric sum
-`∑_{λ_{j+1} ≤ m ≤ λ_j} x_i ^ (m + n - 1 - j) · y ^ (λ_j - m)`.  Pulling the factor `x_i - y` out of
-each row and expanding the determinant multilinearly in its columns
-(`MultilinearMap.map_sum_finset`) gives a sum over families `m_j ∈ [λ_{j+1}, λ_j]`. These are the
-row lengths of shapes interlacing `μ` (`YoungDiagram.sum_interlacingShapes_eq_sum_piFinset`).
+The branching rule for alternants is a determinant computation. Writing $`y = x_n` and
+$`e_j = \lambda_j + n - j` for the exponents, subtracting $`y^{e_j - e_{j+1}}` times column $`j + 1`
+from column $`j` for every $`j < n` at once (right multiplication by a unitriangular matrix) empties
+the last row except for its final entry $`y^{\lambda_n}`. In the remaining $`n \times n` block the
+entry in row $`i` and column $`j` is $`x_i - y` times the geometric sum
+$`\sum_{\lambda_{j+1} \le m \le \lambda_j} x_i^{m + n - 1 - j} \cdot y^{\lambda_j - m}`. Pulling the
+factor $`x_i - y` out of each row and expanding the determinant multilinearly in its columns
+({name}`MultilinearMap.map_sum_finset`) gives a sum over families
+$`m_j \in [\lambda_{j+1}, \lambda_j]`. These are the row lengths of shapes interlacing $`\mu`
+({name}`YoungDiagram.sum_interlacingShapes_eq_sum_piFinset`).
 
 ## References
 
-* [I. G. Macdonald, *Symmetric Functions and Hall Polynomials*][macdonald1995], Chapter I,
+* {cite "macdonald1995"}[I. G. Macdonald, _Symmetric Functions and Hall Polynomials_], Chapter I,
   Section 3 (the Schur functions as quotients of alternants) and Section 5 (their tableau
   expansion).
-* [W. Fulton, *Young Tableaux*][fulton1997], Chapter 6.
+* {cite "fulton1997"}[W. Fulton, _Young Tableaux_], Chapter 6.
 -/
 
 public section
@@ -79,10 +86,10 @@ namespace TauCeti
 
 variable {R : Type*} [CommRing R]
 
-/-- **Column reduction of an alternant.**  For weakly decreasing exponents `e` on `n + 1` letters,
-subtracting `x_n ^ (e_j - e_{j+1})` times column `j + 1` from column `j`, for every `j < n` at
-once, empties the last row of `(x_i ^ e_j)` except for its final entry `x_n ^ e_n`, so the
-alternant is that entry times the determinant of the remaining `n × n` block. -/
+/-- *Column reduction of an alternant.* For weakly decreasing exponents {lean}`e` on $`n + 1`
+letters, subtracting $`x_n^{e_j - e_{j+1}}` times column $`j + 1` from column $`j`, for every
+$`j < n` at once, empties the last row of $`(x_i^{e_j})` except for its final entry $`x_n^{e_n}`, so
+the alternant is that entry times the determinant of the remaining $`n \times n` block. -/
 private theorem alternant_eq_X_last_pow_mul_det {n : ℕ} (e : Fin (n + 1) → ℕ)
     (he : ∀ j : Fin n, e j.succ ≤ e j.castSucc) :
     alternant (Fin (n + 1)) R e = X (Fin.last n) ^ e (Fin.last n) *
@@ -128,9 +135,10 @@ private theorem alternant_eq_X_last_pow_mul_det {n : ℕ} (e : Fin (n + 1) → �
   exact congrArg (y ^ e (Fin.last n) * Matrix.det ·)
     (Matrix.ext fun i j => by rw [Matrix.submatrix_apply, hAU_cs, Matrix.of_apply])
 
-/-- **The reduced block of the branching rule.**  Each entry of the `n × n` block left after
-column reduction of the alternant of the row lengths of `μ` is `x_i - y` times the geometric sum
-`∑_{λ_{j+1} ≤ m ≤ λ_j} x_i ^ (m + n - 1 - j) · y ^ (λ_j - m)`, where `y = x_n`. -/
+/-- *The reduced block of the branching rule.* Each entry of the $`n \times n` block left after
+column reduction of the alternant of the row lengths of {lean}`μ` is $`x_i - y` times the geometric
+sum $`\sum_{\lambda_{j+1} \le m \le \lambda_j} x_i^{m + n - 1 - j} \cdot y^{\lambda_j - m}`, where
+$`y = x_n`. -/
 private theorem block_eq_mul_sum (n : ℕ) (μ : _root_.YoungDiagram) :
     (Matrix.of fun i j : Fin n => (X i.castSucc : MvPolynomial (Fin (n + 1)) R) ^
       μ.betaNumber (n + 1) j.castSucc - X i.castSucc ^ μ.betaNumber (n + 1) j.succ *
@@ -168,8 +176,8 @@ private theorem block_eq_mul_sum (n : ℕ) (μ : _root_.YoungDiagram) :
   rw [hsum, h3, h1, h2]
   linear_combination (-(X i.castSucc ^ c : MvPolynomial (Fin (n + 1)) R)) * hgeom
 
-/-- **Multilinear expansion of the reduced block.**  The determinant of the block whose entries
-are the geometric sums of `block_eq_mul_sum` is the sum, over the families of row lengths of the
+/-- *Multilinear expansion of the reduced block.* The determinant of the block whose entries are the
+geometric sums of {name}`block_eq_mul_sum` is the sum, over the families of row lengths of the
 interlacing shapes, of the determinants obtained by choosing one summand in each column. -/
 private theorem det_sum_block_eq_sum_det (n : ℕ) (μ : _root_.YoungDiagram) :
     (Matrix.of fun i j : Fin n =>
@@ -193,10 +201,9 @@ private theorem det_sum_block_eq_sum_det (n : ℕ) (μ : _root_.YoungDiagram) :
     simp [Finset.sum_apply]
   · rfl
 
-/-- One summand of `det_sum_block_eq_sum_det`: the block with entries
-`x_i ^ (r_j + n - 1 - j) · y ^ (λ_j - r_j)` has determinant
-`∏_j y ^ (λ_j - r_j)` times the alternant of the exponents `r_j + n - 1 - j` in the first `n`
-letters. -/
+/-- One summand of {name}`det_sum_block_eq_sum_det`: the block with entries
+$`x_i^{r_j + n - 1 - j} \cdot y^{\lambda_j - r_j}` has determinant $`\prod_j y^{\lambda_j - r_j}`
+times the alternant of the exponents $`r_j + n - 1 - j` in the first {lean}`n` letters. -/
 private theorem det_block_term (n : ℕ) (μ : _root_.YoungDiagram) (r : Fin n → ℕ) :
     (Matrix.of fun i j : Fin n =>
       (X i.castSucc : MvPolynomial (Fin (n + 1)) R) ^ (r j + (n - 1 - j)) *
@@ -208,14 +215,15 @@ private theorem det_block_term (n : ℕ) (μ : _root_.YoungDiagram) (r : Fin n �
   ext i j : 1
   simp [mul_comm]
 
-/-- **The branching rule for alternants.**  For a shape `μ` with at most `n + 1` rows, the
-alternant `a_{λ+δ}` of its row lengths `λ` shifted by the staircase `δ_j = n - j` on `n + 1`
-letters is the Vandermonde factor `∏_{i < n} (x_i - x_n)` times the sum, over the shapes `ν` with
-at most `n` rows interlacing `μ`, of `x_n ^ (|μ| - |ν|)` times the alternant `a_{ν+δ'}` in the
-first `n` letters, `δ'_j = n - 1 - j`.
+/-- *The branching rule for alternants.* For a shape {lean}`μ` with at most $`n + 1` rows, the
+alternant $`a_{\lambda+\delta}` of its row lengths $`\lambda` shifted by the staircase
+$`\delta_j = n - j` on $`n + 1` letters is the Vandermonde factor $`\prod_{i < n} (x_i - x_n)` times
+the sum, over the shapes $`\nu` with at most {lean}`n` rows interlacing {lean}`μ`, of
+$`x_n^{|\mu| - |\nu|}` times the alternant $`a_{\nu+\delta'}` in the first {lean}`n` letters,
+$`\delta'_j = n - 1 - j`.
 
 This is the alternant counterpart of the branching rule
-`TauCeti.diagramSchurPoly_eq_sum_interlacingShapes` for Schur polynomials. -/
+{name}`TauCeti.diagramSchurPoly_eq_sum_interlacingShapes` for Schur polynomials. -/
 theorem alternant_eq_prod_mul_sum_interlacingShapes (n : ℕ) (μ : _root_.YoungDiagram)
     (hμ : μ.colLen 0 ≤ n + 1) :
     alternant (Fin (n + 1)) R (fun j => μ.betaNumber (n + 1) j) =
@@ -254,22 +262,24 @@ theorem alternant_eq_prod_mul_sum_interlacingShapes (n : ℕ) (μ : _root_.Young
   congr 2
   omega
 
-/-- The staircase exponents `δ_j = N - 1 - j` are pairwise distinct.  Together with
-`TauCeti.alternant_ne_zero_of_injective` this is what makes the Vandermonde alternant `a_δ`
-nonzero, and so cancellable, over a domain. -/
+/-- The staircase exponents $`\delta_j = N - 1 - j` are pairwise distinct. Together with
+{name}`TauCeti.alternant_ne_zero_of_injective` this is what makes the Vandermonde alternant
+$`a_{\delta}` nonzero, and so cancellable, over a domain. -/
 theorem injective_staircase (N : ℕ) : Function.Injective fun j : Fin N => N - 1 - (j : ℕ) :=
   fun i j hij => by
     have := i.isLt
     have := j.isLt
     exact Fin.ext (by simp only at hij; omega)
 
-/-- **Jacobi's bialternant formula.**  For a Young diagram `μ` with at most `N` rows, the Schur
-polynomial `s_μ` in the alphabet `Fin N` times the Vandermonde alternant `a_δ`, `δ_j = N - 1 - j`,
-is the alternant `a_{λ+δ}` of the row lengths `λ_j = μ.rowLen j` shifted by the staircase:
-`s_μ · a_δ = a_{λ+δ}`.  This is the division-free form of `s_μ = a_{λ+δ} / a_δ`.
+/-- *Jacobi's bialternant formula.* For a Young diagram {lean}`μ` with at most {lean}`N` rows, the
+Schur polynomial $`s_{\mu}` in the alphabet {lean}`Fin N` times the Vandermonde alternant
+$`a_{\delta}`, $`\delta_j = N - 1 - j`, is the alternant $`a_{\lambda+\delta}` of the row lengths
+$`\lambda_j` given by {name}`YoungDiagram.rowLen` of $`\mu` at $`j` shifted by the staircase:
+$`s_{\mu} \cdot a_{\delta} = a_{\lambda+\delta}`. This is the division-free form of
+$`s_{\mu} = a_{\lambda+\delta} / a_{\delta}`.
 
-The row bound is necessary: for a taller shape `s_μ` vanishes, while the right-hand side, which
-only sees the first `N` rows, need not. -/
+The row bound is necessary: for a taller shape $`s_{\mu}` vanishes, while the right-hand side, which
+only sees the first {lean}`N` rows, need not. -/
 theorem diagramSchurPoly_mul_alternant (N : ℕ) (μ : _root_.YoungDiagram) (hμ : μ.colLen 0 ≤ N) :
     diagramSchurPoly N R μ * alternant (Fin N) R (fun j => N - 1 - j) =
       alternant (Fin N) R fun j => μ.betaNumber N j := by
@@ -299,9 +309,9 @@ theorem diagramSchurPoly_mul_alternant (N : ℕ) (μ : _root_.YoungDiagram) (hμ
     rw [← ih ν (YoungDiagram.mem_interlacingShapes.mp hν).2, map_mul]
     ring
 
-/-- **Jacobi's bialternant formula for partitions.** In a finite alphabet `σ`, ordered by
-`Fintype.equivFin σ`, the Schur polynomial of `μ` times the renamed staircase alternant equals
-the renamed alternant of the beta-numbers of its Young diagram. -/
+/-- *Jacobi's bialternant formula for partitions.* In a finite alphabet {lean}`σ`, ordered by
+{lean}`Fintype.equivFin σ`, the Schur polynomial of {lean}`μ` times the renamed staircase alternant
+equals the renamed alternant of the beta-numbers of its Young diagram. -/
 theorem schurPoly_mul_alternant {σ : Type*} [Fintype σ] {n : ℕ} (μ : n.Partition)
     (hμ : (YoungDiagram.ofPartition μ).colLen 0 ≤ Fintype.card σ) :
     schurPoly σ R μ *

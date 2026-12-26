@@ -12,25 +12,30 @@ import Mathlib.RingTheory.MvPolynomial.Localization
 import Mathlib.RingTheory.Polynomial.Basic
 import Mathlib.RingTheory.PrincipalIdealDomain
 import TauCeti.RingTheory.Localization.Finiteness
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
-# Submodules of free modules over polynomial rings are finitely generated up to `A`-torsion
+# Submodules of free modules over polynomial rings are finitely generated up to $`A`-torsion
 
-Let `A` be a domain, which need not be Noetherian, and `σ`, `ι` finite types. Every submodule `K`
-of `ι → MvPolynomial σ A` is finitely generated up to `A`-torsion: a finite subset of `K` spans a
-submodule containing a multiple `b • x`, with `b` a non-zero-divisor of `A`, of every `x ∈ K`.
+Let $`A` be a domain, which need not be Noetherian, and $`\sigma`, $`\iota` finite types. Every
+submodule $`K` of $`\iota \to \operatorname{MvPolynomial}(\sigma, A)` is finitely generated up to
+$`A`-torsion: a finite subset of $`K` spans a submodule containing a multiple $`b \cdot x`, with
+$`b` a non-zero-divisor of $`A`, of every $`x \in K`.
 
 This approximates an arbitrary presentation of a finite module over a polynomial ring over a
-non-Noetherian domain by a finite presentation whose comparison map has `A`-torsion kernel. It
-feeds generic freeness over a domain in `TauCeti.RingTheory.Spectrum.Prime.GenericFreeness`.
+non-Noetherian domain by a finite presentation whose comparison map has $`A`-torsion kernel. It
+feeds generic freeness over a domain in
+{module -checked}`TauCeti.RingTheory.Spectrum.Prime.GenericFreeness`.
 
 ## Main declarations
 
-* `Submodule.exists_finset_smul_mem_span_of_isDomain`: over a domain `A`, a submodule of a finite
-  free module over a polynomial ring in finitely many variables is finitely generated up to
-  `A`-torsion.
-* `Ideal.exists_finset_smul_mem_span_of_isDomain`: the corresponding result for ideals of the
-  polynomial ring.
+* {forward}`Submodule.exists_finset_smul_mem_span_of_isDomain`: over a domain $`A`, a submodule of a
+  finite free module over a polynomial ring in finitely many variables is finitely generated up to
+  $`A`-torsion.
+* {forward}`Ideal.exists_finset_smul_mem_span_of_isDomain`: the corresponding result for ideals of
+  the polynomial ring.
 -/
 
 public section
@@ -38,9 +43,9 @@ public section
 namespace Submodule
 
 attribute [local instance] MvPolynomial.algebraMvPolynomial in
-/-- Over a domain `A`, every submodule `K` of `ι → MvPolynomial σ A` is finitely generated up to
-`A`-torsion: some finite subset of `K` spans a submodule containing a multiple `b • x`, with
-`b ∈ nonZeroDivisors A`, of each `x ∈ K`. -/
+/-- Over a domain {lean}`A`, every submodule {lean}`K` of {lean}`ι → MvPolynomial σ A` is finitely
+generated up to {lean}`A`-torsion: some finite subset of {lean}`K` spans a submodule containing a
+multiple $`b \cdot x`, with $`b \in \operatorname{nonZeroDivisors}(A)`, of each $`x \in K`. -/
 theorem exists_finset_smul_mem_span_of_isDomain {A : Type*} [CommRing A] [IsDomain A]
     {σ ι : Type*} [Finite σ] [Finite ι] (K : Submodule (MvPolynomial σ A) (ι → MvPolynomial σ A)) :
     ∃ s : Finset (ι → MvPolynomial σ A), (s : Set (ι → MvPolynomial σ A)) ⊆ K ∧
@@ -68,8 +73,8 @@ end Submodule
 
 namespace Ideal
 
-/-- Over a domain `A`, an ideal of a polynomial ring in finitely many variables contains a finite
-set whose ideal span contains a nonzero `A`-multiple of every element of the ideal. -/
+/-- Over a domain {lean}`A`, an ideal of a polynomial ring in finitely many variables contains a
+finite set whose ideal span contains a nonzero {lean}`A`-multiple of every element of the ideal. -/
 theorem exists_finset_smul_mem_span_of_isDomain {A σ : Type*} [CommRing A] [IsDomain A] [Finite σ]
     (I : Ideal (MvPolynomial σ A)) :
     ∃ s : Finset (MvPolynomial σ A), (s : Set (MvPolynomial σ A)) ⊆ I ∧

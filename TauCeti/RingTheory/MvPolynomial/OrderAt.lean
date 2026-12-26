@@ -18,100 +18,113 @@ public import TauCeti.RingTheory.MvPowerSeries.Derivative
 public import TauCeti.RingTheory.MvPowerSeries.Order
 import TauCeti.Algebra.MvPolynomial.Degrees
 import TauCeti.Data.Finsupp.Weight
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # The order of vanishing of a multivariate polynomial at a point
 
-`MvPolynomial.taylor a` is the Taylor shift `p ↦ p(X + a)`, which substitutes `Xᵢ + aᵢ` for
-each variable `Xᵢ`; the coefficients of `taylor a p` are the Taylor coefficients of `p` at `a`.
-The order of vanishing `p.orderAt a : ℕ∞` is the least total degree of a nonzero Taylor
-coefficient of `p` at `a`, and `⊤` when `p = 0`. It is the order of `taylor a p` viewed as a
-multivariate power series, so it is positive exactly at the zeros of `p`, and over a domain it
-is additive on products.
+{forward}`MvPolynomial.taylor` at $`a` is the Taylor shift $`p \mapsto p(X + a)`, which substitutes
+$`X_i + a_i` for each variable $`X_i`; the coefficients of {forward}`MvPolynomial.taylor` applied to
+$`a` and $`p` are the Taylor coefficients of $`p` at $`a`. The order of vanishing of $`p` at $`a`,
+{forward}`MvPolynomial.orderAt` applied to $`p` and $`a` (a value in {lean}`ℕ∞`), is the least
+total degree of a nonzero Taylor coefficient of $`p` at $`a`, and {lean}`(⊤ : ℕ∞)` when $`p = 0`.
+It is the order of {forward}`MvPolynomial.taylor` applied to $`a` and $`p` viewed as a
+multivariate power series, so it is positive exactly at the zeros of $`p`, and over a domain it is
+additive on products.
 
-This is the ambient order of `p` at `a`, computed in all variables at once. It is the invariant
+This is the ambient order of $`p` at $`a`, computed in all variables at once. It is the invariant
 of order-invariant cylindrical algebraic decompositions in McCallum's projection theory: there
 each polynomial is required to have constant order on each cell, which is stronger than constant
 sign.
 
 Over a commutative semiring without additive torsion, the order is detected by partial derivatives:
-`p` has order at least `n` at `a` exactly when every iterated partial derivative of `p` of order
-less than `n` vanishes at `a`. Over a commutative semiring, a nonzero polynomial vanishes to
-order at most its total degree, so finitely many derivatives suffice. Over a ring, substituting
-polynomials into `p` can only increase the order at corresponding points. Renaming the variables
-along an injective map does not change it.
-The Taylor shift itself preserves the degree in each variable (`MvPolynomial.degreeOf_taylor`).
-Over a commutative ring and a finite type `σ`, the Taylor shift at `a` is the action of the
-translation by `-a` of the affine group of `σ → R` (`MvPolynomial.constVAdd_smul_eq_taylor`).
+$`p` has order at least $`n` at $`a` exactly when every iterated partial derivative of $`p` of order
+less than $`n` vanishes at $`a`. Over a commutative semiring, a nonzero polynomial vanishes to order
+at most its total degree, so finitely many derivatives suffice. Over a ring, substituting
+polynomials into $`p` can only increase the order at corresponding points. Renaming the variables
+along an injective map does not change it. The Taylor shift itself preserves the degree in each
+variable ({forward}`MvPolynomial.degreeOf_taylor`). Over a commutative ring and a finite type
+$`\sigma`, the Taylor shift at $`a` is the action of the translation by $`-a` of the affine group of
+$`\sigma \to R` ({forward}`MvPolynomial.constVAdd_smul_eq_taylor`).
 
 ## Main definitions
 
-* `MvPolynomial.taylor`: the Taylor shift `p ↦ p(X + a)`.
-* `MvPolynomial.taylorEquiv`: over a commutative ring, the Taylor shift as an algebra
-  automorphism, with inverse the Taylor shift at `-a`.
-* `MvPolynomial.orderAt`: the order of vanishing of `p` at `a`.
+* {forward}`MvPolynomial.taylor`: the Taylor shift $`p \mapsto p(X + a)`.
+* {forward}`MvPolynomial.taylorEquiv`: over a commutative ring, the Taylor shift as an algebra
+  automorphism, with inverse the Taylor shift at $`-a`.
+* {forward}`MvPolynomial.orderAt`: the order of vanishing of $`p` at $`a`.
 
 ## Main results
 
-* `MvPolynomial.taylor_eq_zero`: Taylor shifts reflect zero over commutative semirings.
-* `MvPolynomial.orderAt_eq_top_iff`: the order is `⊤` exactly for the zero polynomial.
-* `MvPolynomial.orderAt_eq_zero_iff`, `MvPolynomial.orderAt_pos_iff`: the order is positive
-  exactly at the zeros of `p`.
-* `MvPolynomial.orderAt_mul`: over a domain, the order of a product is the sum of the orders.
-* `MvPolynomial.orderAt_eq_of_associated`: associated polynomials have the same order.
-* `MvPolynomial.le_orderAt_pderiv`, `MvPolynomial.le_orderAt_iterate_pderiv`: a partial
-  derivative lowers the order at a point by at most one, over any commutative semiring.
-* `MvPolynomial.eval_iterate_pderiv_eq_zero_of_lt_orderAt`: an iterated partial derivative of
-  length less than the order of `p` at `a` vanishes at `a`.
-* `MvPolynomial.orderAt_eq_of_eval_iterate_pderiv_ne_zero`: if `p` has order at least `k` at
-  `a` and `∂ᵏp/∂Xᵢᵏ` does not vanish there, then `p` has order exactly `k`.
-* `MvPolynomial.orderAt_iterate_pderiv_eq_one`: if `p` has order at least `k + 1` at `a` and
-  `∂ᵏ⁺¹p/∂Xᵢᵏ⁺¹` does not vanish there, then `∂ᵏp/∂Xᵢᵏ` has order exactly one at `a`.
-* `MvPolynomial.succ_le_orderAt_iff`: `p` has order at least `n + 1` at `a` if and only if
-  `p` vanishes at `a` and every partial derivative of `p` has order at least `n` there.
-* `MvPolynomial.le_orderAt_iff_eval_foldl_pderiv`: the order is at least `n` if and only if
-  every iterated partial derivative of order less than `n` vanishes at `a`.
-* `MvPolynomial.orderAt_le_totalDegree`: a nonzero polynomial vanishes to order at most its
+* {forward}`MvPolynomial.taylor_eq_zero`: Taylor shifts reflect zero over commutative semirings.
+* {forward}`MvPolynomial.orderAt_eq_top_iff`: the order is {lean}`(⊤ : ℕ∞)` exactly for the zero
+  polynomial.
+* {forward}`MvPolynomial.orderAt_eq_zero_iff`, {forward}`MvPolynomial.orderAt_pos_iff`: the order is
+  positive exactly at the zeros of $`p`.
+* {forward}`MvPolynomial.orderAt_mul`: over a domain, the order of a product is the sum of the
+  orders.
+* {forward}`MvPolynomial.orderAt_eq_of_associated`: associated polynomials have the same order.
+* {forward}`MvPolynomial.le_orderAt_pderiv`, {forward}`MvPolynomial.le_orderAt_iterate_pderiv`: a
+  partial derivative lowers the order at a point by at most one, over any commutative semiring.
+* {forward}`MvPolynomial.eval_iterate_pderiv_eq_zero_of_lt_orderAt`: an iterated partial derivative
+  of length less than the order of $`p` at $`a` vanishes at $`a`.
+* {forward}`MvPolynomial.orderAt_eq_of_eval_iterate_pderiv_ne_zero`: if $`p` has order at least $`k`
+  at $`a` and $`\partial^k p/\partial X_i^k` does not vanish there, then $`p` has order exactly
+  $`k`.
+* {forward}`MvPolynomial.orderAt_iterate_pderiv_eq_one`: if $`p` has order at least $`k + 1` at $`a`
+  and $`\partial^{k+1} p/\partial X_i^{k+1}` does not vanish there, then
+  $`\partial^k p/\partial X_i^k` has order exactly one at $`a`.
+* {forward}`MvPolynomial.succ_le_orderAt_iff`: $`p` has order at least $`n + 1` at $`a` if and only
+  if $`p` vanishes at $`a` and every partial derivative of $`p` has order at least $`n` there.
+* {forward}`MvPolynomial.le_orderAt_iff_eval_foldl_pderiv`: the order is at least $`n` if and only
+  if every iterated partial derivative of order less than $`n` vanishes at $`a`.
+* {forward}`MvPolynomial.orderAt_le_totalDegree`: a nonzero polynomial vanishes to order at most its
   total degree.
-* `MvPolynomial.orderAt_eq_of_forall_eval_foldl_pderiv_eq_zero_iff`: the order at a point is
-  determined by which iterated partial derivatives, up to the total degree, vanish there.
-* `MvPolynomial.orderAt_le_orderAt_aeval`: substitution does not decrease the order.
-* `MvPolynomial.homogeneousComponent_aeval_of_le_order`: if `q` has no terms of degree below `n`
-  and the `h i` have no constant terms, the degree-`n` component of `q(h)` is the degree-`n`
-  component of `q` evaluated at the linear parts of the `h i`.
-* `MvPolynomial.orderAt_taylor`, `MvPolynomial.orderAt_map`: the order is unchanged by Taylor
-  shifts, after translating the point, and by injective coefficient maps.
-* `Polynomial.orderAt_comp_X_add_C`: translating the distinguished variable of a polynomial
+* {forward}`MvPolynomial.orderAt_eq_of_forall_eval_foldl_pderiv_eq_zero_iff`: the order at a point
+  is determined by which iterated partial derivatives, up to the total degree, vanish there.
+* {forward}`MvPolynomial.orderAt_le_orderAt_aeval`: substitution does not decrease the order.
+* {forward}`MvPolynomial.homogeneousComponent_aeval_of_le_order`: if $`q` has no terms of degree
+  below $`n` and the $`h(i)` have no constant terms, the degree-$`n` component of $`q(h)` is the
+  degree-$`n` component of $`q` evaluated at the linear parts of the $`h(i)`.
+* {forward}`MvPolynomial.orderAt_taylor`, {forward}`MvPolynomial.orderAt_map`: the order is
+  unchanged by Taylor shifts, after translating the point, and by injective coefficient maps.
+* {forward}`Polynomial.orderAt_comp_X_add_C`: translating the distinguished variable of a polynomial
   family translates its ambient order.
-* `MvPolynomial.coeff_single_one_taylor`, `MvPolynomial.homogeneousComponent_one_taylor`: the
-  linear Taylor coefficients of `p` at `a` are the values `(∂p/∂Xᵢ)(a)` of its partial
-  derivatives, so the linear part of `p(a + Y)` is the differential `∑ᵢ (∂p/∂Xᵢ)(a) Yᵢ`.
-* `MvPolynomial.aeval_comp_taylor`, `MvPolynomial.aeval_taylor`: evaluating `taylor a p` at `x`
-  evaluates `p` at the shifted point `x + a`.
-* `MvPolynomial.taylor_rename`: Taylor shifts commute with renaming the variables.
-* `MvPolynomial.taylor_aeval`: the Taylor shift of a substitution `p(g)` at `b` substitutes the
-  Taylor shifts of the `g i` at `b`, without their constant terms, into the Taylor shift of `p`
-  at the image point `(g i (b))ᵢ`.
-* `MvPolynomial.order_coe_rename`, `MvPolynomial.orderAt_rename`: renaming along an injective map
-  preserves the order, as a power series and at a point.
-* `MvPolynomial.finSuccEquiv_taylor`, `MvPolynomial.coeff_taylor_cons`: singling out the
-  variable `X₀` turns the Taylor shift at `a` into the univariate Taylor shift at `a₀` followed by
-  the Taylor shift at the remaining coordinates.
-* `MvPolynomial.optionEquivRight_rename_finSuccEquivLast_taylor`,
-  `MvPolynomial.coeff_taylor_snoc`: moving the last variable `Xₙ` into the coefficients turns the
-  Taylor shift at `Fin.snoc α β` into the Taylor shift at the first coordinates `α`, followed by
-  the univariate Taylor shift at `β` of each coefficient.
-* `MvPolynomial.optionEquivLeft_taylor_elim_zero`, `MvPolynomial.coeff_taylor_elim_zero_optionElim`:
-  moving the variable `X none` into the coefficients turns the Taylor shift at a point of the
-  hypersurface `X none = 0` into the coefficientwise Taylor shift.
-* `MvPolynomial.orderAt_elim_zero`, `MvPolynomial.natCast_le_orderAt_elim_zero_iff`: on the
-  hypersurface `X none = 0`, the order of `p` is the least value of `q` plus the order of the
-  coefficient of `X none ^ q`.
+* {forward}`MvPolynomial.coeff_single_one_taylor`,
+  {forward}`MvPolynomial.homogeneousComponent_one_taylor`: the linear Taylor coefficients of $`p` at
+  $`a` are the values $`(\partial p/\partial X_i)(a)` of its partial derivatives, so the linear part
+  of $`p(a + Y)` is the differential $`\sum_i (\partial p/\partial X_i)(a)\, Y_i`.
+* {forward}`MvPolynomial.aeval_comp_taylor`, {forward}`MvPolynomial.aeval_taylor`: evaluating
+  {forward}`MvPolynomial.taylor` applied to $`a` and $`p` at $`x` evaluates $`p` at the shifted
+  point $`x + a`.
+* {forward}`MvPolynomial.taylor_rename`: Taylor shifts commute with renaming the variables.
+* {forward}`MvPolynomial.taylor_aeval`: the Taylor shift of a substitution $`p(g)` at $`b`
+  substitutes the Taylor shifts of the $`g(i)` at $`b`, without their constant terms, into the
+  Taylor shift of $`p` at the image point $`(g i (b))_i`.
+* {forward}`MvPolynomial.order_coe_rename`, {forward}`MvPolynomial.orderAt_rename`: renaming along
+  an injective map preserves the order, as a power series and at a point.
+* {forward}`MvPolynomial.finSuccEquiv_taylor`, {forward}`MvPolynomial.coeff_taylor_cons`: singling
+  out the variable $`X_0` turns the Taylor shift at $`a` into the univariate Taylor shift at $`a_0`
+  followed by the Taylor shift at the remaining coordinates.
+* {forward}`MvPolynomial.optionEquivRight_rename_finSuccEquivLast_taylor`,
+  {forward}`MvPolynomial.coeff_taylor_snoc`: moving the last variable $`X_n` into the coefficients
+  turns the Taylor shift at {forward_lean}`Fin.snoc α β` into the Taylor shift at the first
+  coordinates $`\alpha`, followed by the univariate Taylor shift at $`\beta` of each coefficient.
+* {forward}`MvPolynomial.optionEquivLeft_taylor_elim_zero`,
+  {forward}`MvPolynomial.coeff_taylor_elim_zero_optionElim`: moving the variable
+  $`X_{\operatorname{none}}` into the coefficients turns the Taylor shift at a point of the
+  hypersurface $`X_{\operatorname{none}} = 0` into the coefficientwise Taylor shift.
+* {forward}`MvPolynomial.orderAt_elim_zero`,
+  {forward}`MvPolynomial.natCast_le_orderAt_elim_zero_iff`: on the hypersurface
+  $`X_{\operatorname{none}} = 0`, the order of $`p` is the least value of $`q` plus the order of the
+  coefficient of $`X_{\operatorname{none}}^q`.
 
 ## References
 
-* S. McCallum, *An improved projection operation for cylindrical algebraic decomposition*,
-  in *Quantifier Elimination and Cylindrical Algebraic Decomposition*, Springer (1998),
+* S. McCallum, _An improved projection operation for cylindrical algebraic decomposition_,
+  in _Quantifier Elimination and Cylindrical Algebraic Decomposition_, Springer (1998),
   pp. 242–268, Section 2 (order of a polynomial at a point, order-invariance).
 -/
 
@@ -127,9 +140,10 @@ section Taylor
 
 variable [CommSemiring R]
 
-/-- The Taylor shift of a multivariate polynomial at `a`: the substitution `p ↦ p(X + a)` of
-`Xᵢ + aᵢ` for each variable `Xᵢ`. The coefficients of `taylor a p` are the Taylor coefficients
-of `p` at `a`. -/
+/-- The Taylor shift of a multivariate polynomial at {lean}`a`: the substitution
+$`p \mapsto p(X + a)` of $`X_i + a_i` for each variable $`X_i`. The coefficients of
+{forward}`MvPolynomial.taylor` applied to $`a` and $`p` are the Taylor coefficients of $`p` at
+{lean}`a`. -/
 noncomputable def taylor (a : σ → R) : MvPolynomial σ R →ₐ[R] MvPolynomial σ R :=
   aeval fun i ↦ X i + C (a i)
 
@@ -144,7 +158,7 @@ theorem taylor_X (a : σ → R) (i : σ) : taylor a (X i) = X i + C (a i) :=
 theorem taylor_C (a : σ → R) (r : R) : taylor a (C r) = C r :=
   aeval_C _ _
 
-/-- Evaluating a Taylor shift at `x` is evaluating at the shifted point `x + a`. -/
+/-- Evaluating a Taylor shift at {lean}`x` is evaluating at the shifted point $`x + a`. -/
 theorem aeval_comp_taylor {S : Type*} [CommSemiring S] [Algebra R S] (x : σ → S) (a : σ → R) :
     (aeval x).comp (taylor a) = aeval fun i ↦ x i + algebraMap R S (a i) :=
   algHom_ext fun i ↦ by simp
@@ -164,7 +178,7 @@ theorem map_taylor {S : Type*} [CommSemiring S] (p : MvPolynomial σ R) (a : σ 
   induction p using MvPolynomial.induction_on <;> simp_all
 
 /-- Taylor coefficients depend polynomially on the center. Evaluate the formal center in
-`taylor X (map C p)` at `a` to recover each coefficient of `taylor a p`. -/
+{lean}`taylor X (map C p)` at {lean}`a` to recover each coefficient of {lean}`taylor a p`. -/
 @[simp]
 theorem eval_coeff_taylor_map_C (p : MvPolynomial σ R) (a : σ → R) (v : σ →₀ ℕ) :
     eval a ((taylor (X : σ → MvPolynomial σ R) (map C p)).coeff v) =
@@ -180,7 +194,8 @@ theorem eval_taylor (a x : σ → R) (p : MvPolynomial σ R) :
     eval x (taylor a p) = eval (x + a) p := by
   induction p using MvPolynomial.induction_on <;> simp_all
 
-/-- The constant Taylor coefficient of `p` at `a` is the value of `p` at `a`. -/
+/-- The constant Taylor coefficient of {lean}`p` at {lean}`a` is the value of {lean}`p` at
+{lean}`a`. -/
 @[simp]
 theorem constantCoeff_taylor (a : σ → R) (p : MvPolynomial σ R) :
     constantCoeff (taylor a p) = eval a p := by
@@ -219,8 +234,8 @@ theorem pderiv_taylor (a : σ → R) (i : σ) (p : MvPolynomial σ R) :
     · simp [hp]
     · simp [hp, pderiv_X_of_ne hj]
 
-/-- The linear Taylor coefficients of `p` at `a` are the values of its partial derivatives:
-`[Yᵢ] p(a + Y) = (∂p/∂Xᵢ)(a)`. -/
+/-- The linear Taylor coefficients of {lean}`p` at {lean}`a` are the values of its partial
+derivatives: $`[Y_i] p(a + Y) = (\partial p/\partial X_i)(a)`. -/
 @[simp]
 theorem coeff_single_one_taylor (a : σ → R) (i : σ) (p : MvPolynomial σ R) :
     (taylor a p).coeff (Finsupp.single i 1) = eval a (pderiv i p) := by
@@ -228,8 +243,9 @@ theorem coeff_single_one_taylor (a : σ → R) (i : σ) (p : MvPolynomial σ R) 
   rw [← constantCoeff_taylor, ← pderiv_taylor, constantCoeff_eq, coeff_pderiv]
   simp
 
-/-- The linear part of the Taylor shift of `p` at `a` is the differential of `p` at `a`: the
-degree-one component of `p(a + Y)` is `∑ᵢ (∂p/∂Xᵢ)(a) Yᵢ`. -/
+/-- The linear part of the Taylor shift of {lean}`p` at {lean}`a` is the differential of {lean}`p`
+at {lean}`a`: the degree-one component of $`p(a + Y)` is
+$`\sum_i (\partial p/\partial X_i)(a)\, Y_i`. -/
 theorem homogeneousComponent_one_taylor [Fintype σ] (a : σ → R) (p : MvPolynomial σ R) :
     homogeneousComponent 1 (taylor a p) = ∑ i, eval a (pderiv i p) • X i := by
   simp [homogeneousComponent_one_eq_sum]
@@ -253,8 +269,8 @@ theorem degreeOf_taylor_le (a : σ → R) (i : σ) (p : MvPolynomial σ R) :
     _ ≤ m i := by rw [Finset.sum_ite_eq]; split_ifs <;> simp
     _ ≤ p.degreeOf i := monomial_le_degreeOf i hm
 
-/-- Singling out the variable `X₀` commutes with the Taylor shift: shifting `X₀` by `a₀` is the
-Taylor shift of the resulting univariate polynomial at `a₀`, and the remaining variables are
+/-- Singling out the variable $`X_0` commutes with the Taylor shift: shifting $`X_0` by $`a_0` is
+the Taylor shift of the resulting univariate polynomial at $`a_0`, and the remaining variables are
 shifted coefficientwise. -/
 theorem finSuccEquiv_taylor {n : ℕ} (a : Fin (n + 1) → R) (p : MvPolynomial (Fin (n + 1)) R) :
     finSuccEquiv R n (taylor a p) =
@@ -270,9 +286,9 @@ theorem finSuccEquiv_taylor {n : ℕ} (a : Fin (n + 1) → R) (p : MvPolynomial 
     | succ j =>
       simp [hp, hC, finSuccEquiv_X_succ, Polynomial.taylor_mul, Polynomial.map_mul, Fin.tail]
 
-/-- The Taylor coefficients of `p` at `a`, read off after singling out the variable `X₀`: the
-coefficient of `X₀ ^ i * Xᵘ` is the coefficient of `Xᵘ` in the Taylor shift at `Fin.tail a` of
-the `i`-th coefficient of the univariate Taylor expansion at `a₀`. -/
+/-- The Taylor coefficients of {lean}`p` at {lean}`a`, read off after singling out the variable
+$`X_0`: the coefficient of $`X_0^i \cdot X^u` is the coefficient of $`X^u` in the Taylor shift at
+{lean}`Fin.tail a` of the {lean}`i`-th coefficient of the univariate Taylor expansion at $`a_0`. -/
 theorem coeff_taylor_cons {n : ℕ} (a : Fin (n + 1) → R) (p : MvPolynomial (Fin (n + 1)) R)
     (i : ℕ) (u : Fin n →₀ ℕ) :
     (taylor a p).coeff (u.cons i) =
@@ -281,9 +297,9 @@ theorem coeff_taylor_cons {n : ℕ} (a : Fin (n + 1) → R) (p : MvPolynomial (F
   rw [← finSuccEquiv_coeff_coeff, finSuccEquiv_taylor, Polynomial.coeff_map]
   rfl
 
-/-- Moving the last variable `Xₙ` into the coefficients commutes with the Taylor shift: shifting
-at `Fin.snoc α β` becomes the Taylor shift at the constant polynomials `α`, followed by the
-univariate Taylor shift at `β` of every coefficient. -/
+/-- Moving the last variable $`X_n` into the coefficients commutes with the Taylor shift: shifting
+at {forward_lean}`Fin.snoc α β` becomes the Taylor shift at the constant polynomials {lean}`α`,
+followed by the univariate Taylor shift at {lean}`β` of every coefficient. -/
 theorem optionEquivRight_rename_finSuccEquivLast_taylor {n : ℕ} (α : Fin n → R) (β : R)
     (f : MvPolynomial (Fin (n + 1)) R) :
     optionEquivRight R (Fin n) (rename finSuccEquivLast (taylor (Fin.snoc α β) f)) =
@@ -299,9 +315,10 @@ theorem optionEquivRight_rename_finSuccEquivLast_taylor {n : ℕ} (α : Fin n �
     | last => simp [Polynomial.taylor_X]
     | cast j => simp
 
-/-- The Taylor coefficients of `f` at `Fin.snoc α β`, read off after moving the last variable
-`Xₙ` into the coefficients: the coefficient of `Xᵘ * Xₙ ^ k` is the coefficient of `Xₙ ^ k` in
-the univariate Taylor expansion at `β` of the coefficient of `Xᵘ` in the Taylor shift at `α`. -/
+/-- The Taylor coefficients of {lean}`f` at {forward_lean}`Fin.snoc α β`, read off after moving the
+last variable $`X_n` into the coefficients: the coefficient of $`X^u \cdot X_n^k` is the coefficient
+of $`X_n^k` in the univariate Taylor expansion at {lean}`β` of the coefficient of $`X^u` in the
+Taylor shift at {lean}`α`. -/
 theorem coeff_taylor_snoc {n : ℕ} (α : Fin n → R) (β : R) (f : MvPolynomial (Fin (n + 1)) R)
     (u : Fin n →₀ ℕ) (k : ℕ) :
     (taylor (Fin.snoc α β) f).coeff (u.snoc k) =
@@ -311,8 +328,9 @@ theorem coeff_taylor_snoc {n : ℕ} (α : Fin n → R) (β : R) (f : MvPolynomia
     optionEquivRight_rename_finSuccEquivLast_taylor, coeff_map]
   simp
 
-/-- Moving the variable `X none` into the coefficients commutes with the Taylor shift at a point
-whose `none`-coordinate is zero: the remaining variables are shifted coefficientwise. -/
+/-- Moving the variable $`X_{\operatorname{none}}` into the coefficients commutes with the Taylor
+shift at a point whose {name}`none`-coordinate is zero: the remaining variables are shifted
+coefficientwise. -/
 theorem optionEquivLeft_taylor_elim_zero (a : σ → R) (p : MvPolynomial (Option σ) R) :
     optionEquivLeft R σ (taylor (fun x ↦ x.elim 0 a) p) =
       (optionEquivLeft R σ p).map (taylor a : MvPolynomial σ R →+* MvPolynomial σ R) := by
@@ -321,9 +339,10 @@ theorem optionEquivLeft_taylor_elim_zero (a : σ → R) (p : MvPolynomial (Optio
   | add p q hp hq => simp [hp, hq]
   | mul_X p i hp => cases i <;> simp [hp, Polynomial.map_mul]
 
-/-- The Taylor coefficients of `p` at a point with `none`-coordinate zero, read off after moving
-`X none` into the coefficients: the coefficient of `X none ^ q * Xᵘ` is the coefficient of `Xᵘ`
-in the Taylor shift of the `q`-th coefficient of `p` in `X none`. -/
+/-- The Taylor coefficients of {lean}`p` at a point with {name}`none`-coordinate zero, read off
+after moving $`X_{\operatorname{none}}` into the coefficients: the coefficient of
+$`X_{\operatorname{none}}^q X^u` is the coefficient of $`X^u` in the Taylor shift of the
+{lean}`q`-th coefficient of {lean}`p` in $`X_{\operatorname{none}}`. -/
 theorem coeff_taylor_elim_zero_optionElim (a : σ → R) (p : MvPolynomial (Option σ) R)
     (u : σ →₀ ℕ) (q : ℕ) :
     (taylor (fun x ↦ x.elim 0 a) p).coeff (u.optionElim q) =
@@ -375,18 +394,18 @@ variable [CommRing R]
 theorem taylor_neg_taylor (a : σ → R) (p : MvPolynomial σ R) : taylor (-a) (taylor a p) = p := by
   rw [taylor_taylor, neg_add_cancel, taylor_zero]
 
-/-- The Taylor shift `p ↦ p(X + a)` as an algebra automorphism, with inverse the Taylor shift
-at `-a`. -/
+/-- The Taylor shift $`p \mapsto p(X + a)` as an algebra automorphism, with inverse the Taylor shift
+at $`-a`. -/
 noncomputable def taylorEquiv (a : σ → R) : MvPolynomial σ R ≃ₐ[R] MvPolynomial σ R :=
   AlgEquiv.ofAlgHom (taylor a) (taylor (-a))
     (AlgHom.ext fun _ ↦ by simp [taylor_taylor]) (AlgHom.ext fun _ ↦ taylor_neg_taylor a _)
 
-/-- The automorphism `taylorEquiv a` acts as the Taylor shift `taylor a`. -/
+/-- The automorphism {lean}`taylorEquiv a` acts as the Taylor shift {lean}`taylor a`. -/
 @[simp]
 theorem coe_taylorEquiv (a : σ → R) : ⇑(taylorEquiv a) = taylor a :=
   (rfl)
 
-/-- The inverse of `taylorEquiv a` is the Taylor shift at `-a`. -/
+/-- The inverse of {lean}`taylorEquiv a` is the Taylor shift at $`-a`. -/
 @[simp]
 theorem taylorEquiv_symm (a : σ → R) : (taylorEquiv a).symm = taylorEquiv (-a) :=
   AlgEquiv.ext fun _ ↦ rfl
@@ -407,10 +426,10 @@ theorem degreeOf_taylor (a : σ → R) (i : σ) (p : MvPolynomial σ R) :
   (degreeOf_taylor_le a i p).antisymm <| by
     simpa using degreeOf_taylor_le (-a) i (taylor a p)
 
-/-- **The Taylor shift of a substitution.** Writing `a i = g i (b)` for the image point, the Taylor
-shift of `p(g)` at `b` is obtained by substituting `g i (X + b) - a i`, polynomials without
-constant term, into the Taylor shift of `p` at `a`: in Taylor coordinates the substitution fixes
-the origin. -/
+/-- *The Taylor shift of a substitution.* Writing $`a_i = g_i(b)` for the image point, the Taylor
+shift of $`p(g)` at {lean}`b` is obtained by substituting $`g_i(X + b) - a_i`, polynomials without
+constant term, into the Taylor shift of {lean}`p` at $`a`: in Taylor coordinates the substitution
+fixes the origin. -/
 theorem taylor_aeval (g : σ → MvPolynomial τ R) (b : τ → R) (p : MvPolynomial σ R) :
     taylor b (aeval g p) =
       aeval (fun i ↦ taylor b (g i) - C (eval b (g i))) (taylor (fun i ↦ eval b (g i)) p) := by
@@ -419,7 +438,7 @@ theorem taylor_aeval (g : σ → MvPolynomial τ R) (b : τ → R) (p : MvPolyno
   ext i : 1
   simp [taylor]
 
-/-- The translation by `t` acts on polynomials as the Taylor shift at `-t`. -/
+/-- The translation by {lean}`t` acts on polynomials as the Taylor shift at $`-t`. -/
 theorem constVAdd_smul_eq_taylor [Fintype σ] [DecidableEq σ] (t : σ → R) (p : MvPolynomial σ R) :
     AffineEquiv.constVAdd R (σ → R) t • p = taylor (-t) p := by
   rw [affineEquiv_smul_def]
@@ -488,8 +507,8 @@ theorem coe_aeval_eq_subst (h : σ → MvPolynomial τ R) (q : MvPolynomial σ R
   rw [MvPowerSeries.subst_coe]
   simpa using comp_aeval_apply (coeToMvPowerSeries.algHom R) q (f := h)
 
-/-- The case of finitely many variables of `homogeneousComponent_aeval_of_le_order`, by power-series
-substitution. -/
+/-- The case of finitely many variables of {forward}`homogeneousComponent_aeval_of_le_order`, by
+power-series substitution. -/
 private theorem homogeneousComponent_aeval_of_le_order_of_finite [Finite σ] {q : MvPolynomial σ R}
     {n : ℕ} (hq : n ≤ (q : MvPowerSeries σ R).order) {h : σ → MvPolynomial τ R}
     (hh : ∀ i, constantCoeff (h i) = 0) :
@@ -501,9 +520,9 @@ private theorem homogeneousComponent_aeval_of_le_order_of_finite [Finite σ] {q 
       (MvPowerSeries.hasSubst_of_constantCoeff_zero fun i ↦ by simp [hh i]) fun i ↦ by simp [hh i]]
   simp only [coe_homogeneousComponent]
 
-/-- **The lowest-degree component of a substitution.** If `q` has order at least `n` and the
-polynomials `h i` have no constant terms, the degree-`n` component of `q(h)` is the degree-`n`
-component of `q` evaluated at the linear parts of the `h i`. -/
+/-- *The lowest-degree component of a substitution.* If {lean}`q` has order at least {lean}`n` and
+the polynomials $`h(i)` have no constant terms, the degree-{lean}`n` component of $`q(h)` is the
+degree-{lean}`n` component of {lean}`q` evaluated at the linear parts of the $`h(i)`. -/
 theorem homogeneousComponent_aeval_of_le_order {q : MvPolynomial σ R} {n : ℕ}
     (hq : n ≤ (q : MvPowerSeries σ R).order) {h : σ → MvPolynomial τ R}
     (hh : ∀ i, constantCoeff (h i) = 0) :
@@ -524,8 +543,8 @@ section CommSemiring
 
 variable [CommSemiring R] {p q : MvPolynomial σ R} {a : σ → R}
 
-/-- The order of vanishing of `p` at `a`: the least total degree of a nonzero Taylor coefficient
-of `p` at `a`, and `⊤` if there is none. -/
+/-- The order of vanishing of {lean}`p` at {lean}`a`: the least total degree of a nonzero Taylor
+coefficient of {lean}`p` at {lean}`a`, and {lean}`(⊤ : ℕ∞)` if there is none. -/
 noncomputable def orderAt (p : MvPolynomial σ R) (a : σ → R) : ℕ∞ :=
   (taylor a p : MvPowerSeries σ R).order
 
@@ -533,8 +552,8 @@ theorem orderAt_def (p : MvPolynomial σ R) (a : σ → R) :
     p.orderAt a = (taylor a p : MvPowerSeries σ R).order :=
   (rfl)
 
-/-- `p` has order at least `n` at `a` exactly when every Taylor coefficient of `p` at `a` of
-total degree less than `n` vanishes. -/
+/-- {lean}`p` has order at least {lean}`n` at {lean}`a` exactly when every Taylor coefficient of
+{lean}`p` at {lean}`a` of total degree less than {lean}`n` vanishes. -/
 theorem le_orderAt_iff {n : ℕ∞} :
     n ≤ p.orderAt a ↔ ∀ d : σ →₀ ℕ, (d.degree : ℕ∞) < n → (taylor a p).coeff d = 0 := by
   simp only [orderAt_def, MvPowerSeries.le_order_iff, coeff_coe]
@@ -542,9 +561,9 @@ theorem le_orderAt_iff {n : ℕ∞} :
 theorem orderAt_le {d : σ →₀ ℕ} (h : (taylor a p).coeff d ≠ 0) : p.orderAt a ≤ d.degree :=
   MvPowerSeries.order_le (by simpa using h)
 
-/-- `p` has order exactly `n` at `a` when `n` is the least total degree of a nonzero Taylor
-coefficient of `p` at `a`: some Taylor coefficient of total degree `n` is nonzero, and every
-Taylor coefficient of smaller total degree vanishes. -/
+/-- {lean}`p` has order exactly {lean}`n` at {lean}`a` when {lean}`n` is the least total degree of a
+nonzero Taylor coefficient of {lean}`p` at {lean}`a`: some Taylor coefficient of total degree
+{lean}`n` is nonzero, and every Taylor coefficient of smaller total degree vanishes. -/
 theorem orderAt_eq_coe_iff {n : ℕ} :
     p.orderAt a = n ↔ (∃ d, (taylor a p).coeff d ≠ 0 ∧ d.degree = n) ∧
       ∀ d : σ →₀ ℕ, d.degree < n → (taylor a p).coeff d = 0 := by
@@ -554,12 +573,13 @@ theorem orderAt_eq_coe_iff {n : ℕ} :
 theorem orderAt_zero (a : σ → R) : (0 : MvPolynomial σ R).orderAt a = ⊤ := by
   simp [orderAt_def]
 
-/-- The order of `p` at `a` is zero exactly when `p` does not vanish at `a`. -/
+/-- The order of {lean}`p` at {lean}`a` is zero exactly when {lean}`p` does not vanish at {lean}`a`.
+-/
 theorem orderAt_eq_zero_iff : p.orderAt a = 0 ↔ eval a p ≠ 0 := by
   rw [← not_iff_not, not_not, ← Ne, orderAt_def,
     MvPowerSeries.order_ne_zero_iff_constCoeff_eq_zero, constantCoeff_coe, constantCoeff_taylor]
 
-/-- The order of `p` at `a` is positive exactly when `p` vanishes at `a`. -/
+/-- The order of {lean}`p` at {lean}`a` is positive exactly when {lean}`p` vanishes at {lean}`a`. -/
 theorem orderAt_pos_iff : 0 < p.orderAt a ↔ eval a p = 0 := by
   rw [pos_iff_ne_zero, Ne, orderAt_eq_zero_iff, not_not]
 
@@ -592,7 +612,8 @@ theorem orderAt_eq_of_associated (h : Associated p q) (a : σ → R) :
     _ ≤ (p * u * ↑u⁻¹).orderAt a := le_orderAt_mul _ _ _
     _ = p.orderAt a := by rw [Units.mul_inv_cancel_right]
 
-/-- The order of the Taylor shift of `p` at `a` is the order of `p` at the translated point. -/
+/-- The order of the Taylor shift of {lean}`p` at {lean}`a` is the order of {lean}`p` at the
+translated point. -/
 @[simp]
 theorem orderAt_taylor (a b : σ → R) (p : MvPolynomial σ R) :
     (taylor a p).orderAt b = p.orderAt (b + a) := by
@@ -606,9 +627,9 @@ theorem orderAt_map {S : Type*} [CommSemiring S] {f : R →+* S} (hf : Function.
   refine eq_of_forall_le_iff fun n ↦ ?_
   simp only [le_orderAt_iff, ← map_taylor, coeff_map, map_eq_zero_iff f hf]
 
-/-- Translating the distinguished variable of a polynomial family by `r` translates its ambient
-order: with the distinguished variable as the coordinate `0`, the order of `p(X + r)` at `(t, a)`
-is the order of `p` at `(t + r, a)`. -/
+/-- Translating the distinguished variable of a polynomial family by {lean}`r` translates its
+ambient order: with the distinguished variable as the coordinate $`0`, the order of $`p(X + r)` at
+$`(t, a)` is the order of {lean}`p` at $`(t + r, a)`. -/
 @[simp]
 theorem _root_.Polynomial.orderAt_comp_X_add_C {n : ℕ} (p : Polynomial (MvPolynomial (Fin n) R))
     (r t : R) (a : Fin n → R) :
@@ -633,8 +654,8 @@ theorem orderAt_mul [NoZeroDivisors R] (p q : MvPolynomial σ R) (a : σ → R) 
     (p * q).orderAt a = p.orderAt a + q.orderAt a := by
   simp [orderAt_def, MvPowerSeries.order_mul]
 
-/-- Over a nontrivial semiring without zero divisors, the order of `p ^ n` at `a` is `n` times
-its order at `a`. -/
+/-- Over a nontrivial semiring without zero divisors, the order of $`p^n` at {lean}`a` is {lean}`n`
+times its order at {lean}`a`. -/
 theorem orderAt_pow [NoZeroDivisors R] [Nontrivial R] (p : MvPolynomial σ R) (a : σ → R)
     (n : ℕ) : (p ^ n).orderAt a = n • p.orderAt a := by
   induction n with
@@ -655,8 +676,9 @@ theorem orderAt_rename {f : σ → τ} (hf : Function.Injective f) (p : MvPolyno
   rw [orderAt_def, orderAt_def, taylor_rename]
   exact order_coe_rename hf _
 
-/-- Substituting `aᵢ + X (f i)` for the variable `Xᵢ`, along an injective map `f`, preserves the
-order: the order of the substituted polynomial at the origin is the order of `p` at `a`. -/
+/-- Substituting $`a_i + X_{f(i)}` for the variable $`X_i`, along an injective map {lean}`f`,
+preserves the order: the order of the substituted polynomial at the origin is the order of {lean}`p`
+at {lean}`a`. -/
 theorem orderAt_aeval_C_add_X {f : σ → τ} (hf : Function.Injective f) (p : MvPolynomial σ R)
     (a : σ → R) : (aeval (fun i ↦ C (a i) + X (f i)) p).orderAt (0 : τ → R) = p.orderAt a := by
   have h : aeval (fun i ↦ C (a i) + X (f i)) p = rename f (taylor a p) := by
@@ -704,8 +726,8 @@ theorem orderAt_le_totalDegree (hp : p ≠ 0) (a : σ → R) : p.orderAt a ≤ p
     _ ≤ p.totalDegree := by
       exact_mod_cast (le_totalDegree (mem_support_iff.2 hd)).trans (totalDegree_taylor_le a p)
 
-/-- The order of `p` at a point on the hypersurface `X none = 0` is the least value of `q` plus
-the order of the coefficient of `X none ^ q`. -/
+/-- The order of {lean}`p` at a point on the hypersurface $`X_{\operatorname{none}} = 0` is the
+least value of $`q` plus the order of the coefficient of $`X_{\operatorname{none}}^q`. -/
 theorem orderAt_elim_zero (p : MvPolynomial (Option σ) R) (a : σ → R) :
     p.orderAt (fun x ↦ x.elim 0 a) =
       ⨅ q : ℕ, (q + ((optionEquivLeft R σ p).coeff q).orderAt a) := by
@@ -725,8 +747,9 @@ theorem orderAt_elim_zero (p : MvPolynomial (Option σ) R) (a : σ → R) :
     rw [← optionElim_some d, coeff_taylor_elim_zero_optionElim]
     exact h _ _ (by rwa [← Nat.cast_add, ← degree_optionElim, optionElim_some])
 
-/-- At a point on the hypersurface `X none = 0`, `p` has order at least `d` exactly when, for
-each `q < d`, the coefficient of `X none ^ q` has order at least `d - q`. -/
+/-- At a point on the hypersurface $`X_{\operatorname{none}} = 0`, {lean}`p` has order at least
+{lean}`d` exactly when, for each $`q < d`, the coefficient of $`X_{\operatorname{none}}^q` has order
+at least $`d - q`. -/
 theorem natCast_le_orderAt_elim_zero_iff (p : MvPolynomial (Option σ) R) (a : σ → R) (d : ℕ) :
     (d : ℕ∞) ≤ p.orderAt (fun x ↦ x.elim 0 a) ↔
       ∀ q < d, ((d - q : ℕ) : ℕ∞) ≤ ((optionEquivLeft R σ p).coeff q).orderAt a := by
@@ -745,8 +768,8 @@ theorem le_orderAt_pderiv {n : ℕ∞} (h : n + 1 ≤ p.orderAt a) (i : σ) :
   rw [← pderiv_taylor, ← MvPowerSeries.pderiv_coe]
   exact MvPowerSeries.le_order_pderiv h i
 
-/-- The `k`-th iterated partial derivative along `Xᵢ` lowers the order at a point by at most
-`k`. -/
+/-- The {lean}`k`-th iterated partial derivative along $`X_i` lowers the order at a point by at most
+{lean}`k`. -/
 theorem le_orderAt_iterate_pderiv {n : ℕ∞} (i : σ) (k : ℕ) (h : n + k ≤ p.orderAt a) :
     n ≤ ((pderiv i)^[k] p).orderAt a := by
   induction k generalizing n with
@@ -755,25 +778,26 @@ theorem le_orderAt_iterate_pderiv {n : ℕ∞} (i : σ) (k : ℕ) (h : n + k ≤
     rw [Function.iterate_succ_apply']
     exact le_orderAt_pderiv (ih (by rwa [Nat.cast_succ, ← add_assoc, add_right_comm] at h)) i
 
-/-- An iterated partial derivative of length less than the order of `p` at `a` vanishes at `a`. -/
+/-- An iterated partial derivative of length less than the order of {lean}`p` at {lean}`a` vanishes
+at {lean}`a`. -/
 theorem eval_iterate_pderiv_eq_zero_of_lt_orderAt (i : σ) {k : ℕ} (h : (k : ℕ∞) < p.orderAt a) :
     eval a ((pderiv i)^[k] p) = 0 := by
   refine orderAt_pos_iff.mp (Order.one_le_iff_pos.mp (le_orderAt_iterate_pderiv i k ?_))
   rw [add_comm]
   exact Order.add_one_le_of_lt h
 
-/-- If `p` has order at least `k` at `a` and its `k`-th partial derivative along `Xᵢ` does not
-vanish there, then `p` has order exactly `k` at `a`. -/
+/-- If {lean}`p` has order at least {lean}`k` at {lean}`a` and its {lean}`k`-th partial derivative
+along $`X_i` does not vanish there, then {lean}`p` has order exactly {lean}`k` at {lean}`a`. -/
 theorem orderAt_eq_of_eval_iterate_pderiv_ne_zero {i : σ} {k : ℕ}
     (h : (k : ℕ∞) ≤ p.orderAt a) (hi : eval a ((pderiv i)^[k] p) ≠ 0) :
     p.orderAt a = k :=
   le_antisymm (not_lt.mp fun hlt ↦ hi (eval_iterate_pderiv_eq_zero_of_lt_orderAt i hlt)) h
 
-/-- **Order one of the contact derivative.** If `p` has order at least `k + 1` at `a` and its
-`(k + 1)`-st partial derivative along `Xᵢ` does not vanish there, then the `k`-th partial
-derivative along `Xᵢ` has order exactly one at `a`: it vanishes at `a` and its derivative along
-`Xᵢ` does not. Over a field this is the condition for `∂ᵏp/∂Xᵢᵏ = 0` to define a smooth
-hypersurface at `a`. -/
+/-- *Order one of the contact derivative.* If {lean}`p` has order at least $`k + 1` at {lean}`a` and
+its $`(k + 1)`-st partial derivative along $`X_i` does not vanish there, then the {lean}`k`-th
+partial derivative along $`X_i` has order exactly one at {lean}`a`: it vanishes at {lean}`a` and its
+derivative along $`X_i` does not. Over a field this is the condition for
+$`\partial^k p/\partial X_i^k = 0` to define a smooth hypersurface at {lean}`a`. -/
 theorem orderAt_iterate_pderiv_eq_one {i : σ} {k : ℕ} (h : ((k + 1 : ℕ) : ℕ∞) ≤ p.orderAt a)
     (hi : eval a ((pderiv i)^[k + 1] p) ≠ 0) : ((pderiv i)^[k] p).orderAt a = 1 := by
   refine orderAt_eq_one_of_eval_pderiv_ne_zero
@@ -791,14 +815,14 @@ variable [CommRing R] {p q : MvPolynomial σ R} {a : σ → R}
 theorem orderAt_neg (p : MvPolynomial σ R) (a : σ → R) : (-p).orderAt a = p.orderAt a := by
   simp only [orderAt_def, map_neg, ← coeToMvPowerSeries.ringHom_apply, MvPowerSeries.order_neg]
 
-/-- The coordinate function `Xᵢ - aᵢ` vanishes to order one at `a`. -/
+/-- The coordinate function $`X_i - a_i` vanishes to order one at {lean}`a`. -/
 theorem orderAt_X_sub_C [Nontrivial R] (a : σ → R) (i : σ) : (X i - C (a i)).orderAt a = 1 := by
   rw [orderAt_def, map_sub, taylor_X, taylor_C, add_sub_cancel_right, coe_X, MvPowerSeries.X_def,
     MvPowerSeries.order_monomial_of_ne_zero one_ne_zero, degree_single, Nat.cast_one]
 
-/-- Substitution does not decrease the order: if `g` maps the point `b` to `a`, that is,
-`eval b (g i) = a i` for every `i`, then the order of `aeval g p` at `b` is at least the order
-of `p` at `a`. -/
+/-- Substitution does not decrease the order: if {lean}`g` maps the point {lean}`b` to $`a`, that
+is, $`\operatorname{eval}_b(g(i)) = a(i)` for every $`i`, then the order of {lean}`aeval g p` at
+{lean}`b` is at least the order of {lean}`p` at $`a`. -/
 theorem orderAt_le_orderAt_aeval (g : σ → MvPolynomial τ R) (b : τ → R)
     (p : MvPolynomial σ R) : p.orderAt (fun i ↦ eval b (g i)) ≤ (aeval g p).orderAt b := by
   rw [orderAt_def, orderAt_def, taylor_aeval]
@@ -810,18 +834,18 @@ section Derivative
 
 variable [CommSemiring R] [IsAddTorsionFree R] {p : MvPolynomial σ R} {a : σ → R}
 
-/-- Over a commutative semiring without additive torsion, `p` has order at least `n + 1` at `a`,
-for `n : ℕ∞`, if and only if `p` vanishes at `a` and every partial derivative has order at least
-`n` there. -/
+/-- Over a commutative semiring without additive torsion, {lean}`p` has order at least $`n + 1` at
+{lean}`a`, for {lean}`n : ℕ∞`, if and only if {lean}`p` vanishes at {lean}`a` and every partial
+derivative has order at least {lean}`n` there. -/
 theorem succ_le_orderAt_iff {n : ℕ∞} :
     n + 1 ≤ p.orderAt a ↔
       eval a p = 0 ∧ ∀ i, n ≤ (pderiv i p).orderAt a := by
   rw [orderAt_def, MvPowerSeries.succ_le_order_iff, constantCoeff_coe, constantCoeff_taylor]
   simp only [orderAt_def, MvPowerSeries.pderiv_coe, pderiv_taylor]
 
-/-- Over a commutative semiring without additive torsion, `p` has order at least `n` at `a` if and
-only if, for every list `l` of fewer than `n` variables, the iterated partial derivative of `p`
-along `l` vanishes at `a`. -/
+/-- Over a commutative semiring without additive torsion, {lean}`p` has order at least {lean}`n` at
+{lean}`a` if and only if, for every list $`l` of fewer than {lean}`n` variables, the iterated
+partial derivative of {lean}`p` along $`l` vanishes at {lean}`a`. -/
 theorem le_orderAt_iff_eval_foldl_pderiv {n : ℕ} :
     (n : ℕ∞) ≤ p.orderAt a ↔
       ∀ l : List σ, l.length < n → eval a (l.foldl (fun q i ↦ pderiv i q) p) = 0 := by
@@ -835,9 +859,10 @@ theorem le_orderAt_iff_eval_foldl_pderiv {n : ℕ} :
     | nil => exact h0
     | cons i l => exact h i l (by simpa using hl)
 
-/-- Over a commutative semiring without additive torsion, the order of `p` at a point is determined
-by which iterated partial derivatives of `p`, of order at most its total degree, vanish there:
-if the same ones vanish at `a` and at `b`, then `p` has the same order at `a` and at `b`. -/
+/-- Over a commutative semiring without additive torsion, the order of {lean}`p` at a point is
+determined by which iterated partial derivatives of {lean}`p`, of order at most its total degree,
+vanish there: if the same ones vanish at {lean}`a` and at {lean}`b`, then {lean}`p` has the same
+order at {lean}`a` and at {lean}`b`. -/
 theorem orderAt_eq_of_forall_eval_foldl_pderiv_eq_zero_iff {b : σ → R}
     (h : ∀ l : List σ, l.length ≤ p.totalDegree →
       (eval a (l.foldl (fun q i ↦ pderiv i q) p) = 0 ↔

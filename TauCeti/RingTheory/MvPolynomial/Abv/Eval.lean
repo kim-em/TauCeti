@@ -16,54 +16,63 @@ import Mathlib.Data.Fintype.Order
 import Mathlib.Order.ConditionallyCompleteLattice.Finset
 import TauCeti.Algebra.MvPolynomial.Degrees
 import TauCeti.Data.Finsupp.Interval
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Absolute values of values of polynomials
 
-Let `P` be a polynomial over a commutative ring `R` with partial degrees `degreeOf i P ≤ L i` and
-coefficients of absolute value at most `B` under an absolute value `v` on `R`. Then `P(x)` is a sum
-of at most `∏ i, (L i + 1)` terms, each at most `B ∏ i, max(v(x_i), 1) ^ L i`, so
+Let $`P` be a polynomial over a commutative ring $`R` with partial degrees
+$`\operatorname{degreeOf}(i, P) \le L(i)` and coefficients of absolute value at most $`B` under an
+absolute value $`v` on $`R`. Then $`P(x)` is a sum of at most $`\prod_i (L(i) + 1)` terms, each at
+most $`B \prod_i \max(v(x_i), 1)^{L(i)}`, so
 
-* `v(P(x)) ≤ B ∏ i, (L i + 1) ∏ i, max(v(x_i), 1) ^ L i`;
-* if `v` is nonarchimedean, the ultrametric inequality removes the count:
-  `v(P(x)) ≤ B ∏ i, max(v(x_i), 1) ^ L i`.
+* $`v(P(x)) \le B \prod_i (L(i) + 1) \prod_i \max(v(x_i), 1)^{L(i)}`;
+* if $`v` is nonarchimedean, the ultrametric inequality removes the count:
+  $`v(P(x)) \le B \prod_i \max(v(x_i), 1)^{L(i)}`.
 
-For an integer polynomial `P ∈ ℤ[X_i : i ∈ ι]` with length `ℓ(P) = ∑_s |c_s|`, the sum of the
-absolute values of its coefficients, the value at a point `x` of `R` satisfies:
+For an integer polynomial $`P \in \mathbb{Z}[X_i : i \in \iota]` with length
+$`\mathcal{l}(P) = \sum_s |c_s|`, the sum of the absolute values of its coefficients, the value at a
+point $`x` of $`R` satisfies:
 
-* `v(P(x)) ≤ ℓ(P) ∏ i, max(v(x_i), 1) ^ L i`;
-* if `v` is nonarchimedean, the integer coefficients have `v(c_s) ≤ 1`, so
-  `v(P(x)) ≤ ∏ i, max(v(x_i), 1) ^ L i`.
+* $`v(P(x)) \le \ell(P) \prod_i \max(v(x_i), 1)^{L(i)}`;
+* if $`v` is nonarchimedean, the integer coefficients have $`v(c_s) \le 1`, so
+  $`v(P(x)) \le \prod_i \max(v(x_i), 1)^{L(i)}`.
 
 These are the local estimates behind height bounds for values of polynomials.
 
 ## Main results
 
-* `MvPolynomial.one_le_sum_abs_coeff`: a nonzero integer polynomial has length `ℓ(P) ≥ 1`.
-* `AbsoluteValue.apply_prod_pow_le`: `v(∏ i, x_i ^ s_i) ≤ ∏ i, max(v(x_i), 1) ^ L i` for `s ≤ L`.
-* `AbsoluteValue.apply_coeff_mul_prod_pow_le`: the same bound `v(c_s) ∏ i, max(v(x_i), 1) ^ L i`
-  for a single term `c_s ∏ i, x_i ^ s_i` of `P(x)`.
-* `AbsoluteValue.apply_eval_le`, `IsNonarchimedean.apply_eval_le`: the bounds for a polynomial
-  over `R` with coefficients of absolute value at most `B`.
-* `AbsoluteValue.apply_eval_le_card_support_mul`,
-  `IsNonarchimedean.apply_eval_le_of_forall_mem_support`: the bounds from a bound `M` on every
-  term `v(c_s) ∏ i, v(x_i) ^ s_i`, which may depend on the exponent `s`.
-* `AbsoluteValue.apply_aeval_le`: `v(P(x)) ≤ ℓ(P) ∏ i, max(v(x_i), 1) ^ L i`.
-* `IsNonarchimedean.apply_aeval_le`: `v(P(x)) ≤ ∏ i, max(v(x_i), 1) ^ L i` for nonarchimedean `v`.
-* `AbsoluteValue.apply_aeval_le_of_totalDegree_le` and
-  `IsNonarchimedean.apply_aeval_le_of_totalDegree_le`: bounds in terms of a common coordinate
-  bound raised to the total degree.
-* `IsNonarchimedean.eval_mvPolynomial_le_iSup_coeff_mul_pow`: over a commutative semiring,
-  the coefficient supremum times the degree power of the indexed supremum of the coordinate
-  absolute values bounds homogeneous evaluation. The coordinate supremum is a maximum for a
-  nonempty finite coordinate type. This extends Mathlib's field-level
-  `IsNonarchimedean.eval_mvPolynomial_le`, using `IsNonarchimedean.apply_sum_le_sup`.
-* `IsNonarchimedean.eval_mvPolynomial_le_pow_of_coeff_le_one`: for integral coefficients the
-  coefficient supremum can be replaced by one.
+* {forward}`MvPolynomial.one_le_sum_abs_coeff`: a nonzero integer polynomial has length
+  $`\mathcal{l}(P) \ge 1`.
+* {forward}`AbsoluteValue.apply_prod_pow_le`:
+  $`v\left(\prod_i x_i^{s_i}\right) \le \prod_i \max(v(x_i), 1)^{L(i)}` for $`s \le L`.
+* {forward}`AbsoluteValue.apply_coeff_mul_prod_pow_le`: the same bound
+  $`v(c_s) \prod_i \max(v(x_i), 1)^{L(i)}` for a single term $`c_s \prod_i x_i^{s_i}` of $`P(x)`.
+* {forward}`AbsoluteValue.apply_eval_le`, {forward}`IsNonarchimedean.apply_eval_le`: the bounds for
+  a polynomial over $`R` with coefficients of absolute value at most $`B`.
+* {forward}`AbsoluteValue.apply_eval_le_card_support_mul`,
+  {forward}`IsNonarchimedean.apply_eval_le_of_forall_mem_support`: the bounds from a bound $`M` on
+  every term $`v(c_s) \prod_i v(x_i)^{s_i}`, which may depend on the exponent $`s`.
+* {forward}`AbsoluteValue.apply_aeval_le`: $`v(P(x)) \le \ell(P) \prod_i \max(v(x_i), 1)^{L(i)}`.
+* {forward}`IsNonarchimedean.apply_aeval_le`: $`v(P(x)) \le \prod_i \max(v(x_i), 1)^{L(i)}` for
+  nonarchimedean $`v`.
+* {forward}`AbsoluteValue.apply_aeval_le_of_totalDegree_le` and
+  {forward}`IsNonarchimedean.apply_aeval_le_of_totalDegree_le`: bounds in terms of a common
+  coordinate bound raised to the total degree.
+* {forward}`IsNonarchimedean.eval_mvPolynomial_le_iSup_coeff_mul_pow`: over a commutative semiring,
+  the coefficient supremum times the degree power of the indexed supremum of the coordinate absolute
+  values bounds homogeneous evaluation. The coordinate supremum is a maximum for a nonempty finite
+  coordinate type. This extends Mathlib's field-level
+  {name (scope := "Mathlib.NumberTheory.Height.MvPolynomial")}`IsNonarchimedean.eval_mvPolynomial_le`,
+  using {name}`IsNonarchimedean.apply_sum_le_sup`.
+* {forward}`IsNonarchimedean.eval_mvPolynomial_le_pow_of_coeff_le_one`: for integral coefficients
+  the coefficient supremum can be replaced by one.
 
 ## References
 
-* E. Bombieri and W. Gubler, *Heights in Diophantine Geometry*, Cambridge University Press
+* E. Bombieri and W. Gubler, _Heights in Diophantine Geometry_, Cambridge University Press
   (2006), §1.6.
 * M. Baker and R. Rumely, *Equidistribution of small points, rational dynamics, and potential
   theory*, Remark 3.3 (homogeneous evaluation).
@@ -77,8 +86,8 @@ variable {ι : Type*}
 
 namespace MvPolynomial
 
-/-- A nonzero integer polynomial has length `ℓ(P) ≥ 1`: the sum of the absolute values of its
-coefficients is at least `1`, since it has a nonzero integer coefficient. -/
+/-- A nonzero integer polynomial has length $`\mathcal{l}(P) \ge 1`: the sum of the absolute values
+of its coefficients is at least $`1`, since it has a nonzero integer coefficient. -/
 theorem one_le_sum_abs_coeff {P : MvPolynomial ι ℤ} (hP : P ≠ 0) :
     1 ≤ ∑ s ∈ P.support, |(P.coeff s : ℝ)| := by
   obtain ⟨s, hs⟩ := support_nonempty.mpr hP
@@ -93,8 +102,8 @@ namespace AbsoluteValue
 
 variable {R : Type*} [CommRing R]
 
-/-- A monomial `∏ i, x_i ^ s_i` with exponents `s_i ≤ L i` has absolute value at most
-`∏ i, max(v(x_i), 1) ^ L i`. -/
+/-- A monomial $`\prod_i x_i^{s_i}` with exponents $`s_i \le L i` has absolute value at most
+$`\prod_i \max(v(x_i), 1)^{L(i)}`. -/
 theorem apply_prod_pow_le (v : AbsoluteValue R ℝ) {s L : ι → ℕ} (hs : ∀ i, s i ≤ L i)
     (x : ι → R) : v (∏ i, x i ^ s i) ≤ ∏ i, max (v (x i)) 1 ^ L i := by
   rcases subsingleton_or_nontrivial R with _ | _
@@ -107,8 +116,8 @@ theorem apply_prod_pow_le (v : AbsoluteValue R ℝ) {s L : ι → ℕ} (hs : ∀
     (pow_le_pow_right₀ (le_max_right _ _) (hs i))
 
 omit [Fintype ι] in
-/-- If `B ≥ 1` bounds the absolute values of all coordinates, then `B ^ d` bounds any monomial
-whose total degree is at most `d`. -/
+/-- If $`B \ge 1` bounds the absolute values of all coordinates, then $`B^d` bounds any monomial
+whose total degree is at most {lean}`d`. -/
 theorem apply_finsupp_prod_pow_le (v : AbsoluteValue R ℝ) {s : ι →₀ ℕ} {d : ℕ}
     (hs : s.sum (fun _ e ↦ e) ≤ d) {B : ℝ} (hB : 1 ≤ B) {x : ι → R}
     (hx : ∀ i, v (x i) ≤ B) :
@@ -125,8 +134,9 @@ theorem apply_finsupp_prod_pow_le (v : AbsoluteValue R ℝ) {s : ι →₀ ℕ} 
       rw [prod_pow_eq_pow_sum]
       exact pow_le_pow_right₀ hB (by simpa only [Finsupp.sum] using hs)
 
-/-- A term `c_s ∏ i, x_i ^ s_i` of the value at `x` of an integer polynomial `P` with partial
-degrees `degreeOf i P ≤ L i` has absolute value at most `v(c_s) ∏ i, max(v(x_i), 1) ^ L i`. -/
+/-- A term $`c_s \prod_i x_i^{s_i}` of the value at {lean}`x` of an integer polynomial {lean}`P`
+with partial degrees $`\operatorname{degreeOf}(i, P) \le L(i)` has absolute value at most
+$`v(c_s) \prod_i \max(v(x_i), 1)^{L(i)}`. -/
 theorem apply_coeff_mul_prod_pow_le (v : AbsoluteValue R ℝ) {P : MvPolynomial ι ℤ} {L : ι → ℕ}
     (hL : ∀ i, P.degreeOf i ≤ L i) (x : ι → R) {s : ι →₀ ℕ} :
     v (algebraMap ℤ R (P.coeff s) * ∏ i, x i ^ s i) ≤
@@ -139,9 +149,10 @@ theorem apply_coeff_mul_prod_pow_le (v : AbsoluteValue R ℝ) {P : MvPolynomial 
   exact mul_le_mul_of_nonneg_left
     (v.apply_prod_pow_le (fun i ↦ (monomial_le_degreeOf i hs).trans (hL i)) x) (v.nonneg _)
 
-/-- The value of an integer polynomial `P` with partial degrees `degreeOf i P ≤ L i` at a point
-`x` has absolute value at most `ℓ(P) ∏ i, max(v(x_i), 1) ^ L i`, where `ℓ(P)` is the sum of the
-absolute values of the coefficients of `P`. -/
+/-- The value of an integer polynomial {lean}`P` with partial degrees
+$`\operatorname{degreeOf}(i, P) \le L(i)` at a point {lean}`x` has absolute value at most
+$`\ell(P) \prod_i \max(v(x_i), 1)^{L(i)}`, where $`\mathcal{l}(P)` is the sum of the absolute values
+of the coefficients of {lean}`P`. -/
 theorem apply_aeval_le (v : AbsoluteValue R ℝ) {P : MvPolynomial ι ℤ} {L : ι → ℕ}
     (hL : ∀ i, P.degreeOf i ≤ L i) (x : ι → R) :
     v (aeval x P) ≤ (∑ s ∈ P.support, |(P.coeff s : ℝ)|) * ∏ i, max (v (x i)) 1 ^ L i := by
@@ -154,8 +165,9 @@ theorem apply_aeval_le (v : AbsoluteValue R ℝ) {P : MvPolynomial ι ℤ} {L : 
     (mul_le_mul_of_nonneg_right hc (by positivity))
 
 omit [Fintype ι] in
-/-- An integer polynomial of total degree at most `d` evaluates to at most `ℓ(P) B ^ d` in
-absolute value, where `B ≥ 1` bounds the coordinate absolute values and `ℓ(P)` is its length. -/
+/-- An integer polynomial of total degree at most {lean}`d` evaluates to at most
+$`\mathcal{l}(P) B^d` in absolute value, where $`B \ge 1` bounds the coordinate absolute values and
+$`\mathcal{l}(P)` is its length. -/
 theorem apply_aeval_le_of_totalDegree_le (v : AbsoluteValue R ℝ) {P : MvPolynomial ι ℤ}
     {d : ℕ} (hd : P.totalDegree ≤ d) {B : ℝ} (hB : 1 ≤ B) {x : ι → R}
     (hx : ∀ i, v (x i) ≤ B) :
@@ -169,9 +181,9 @@ theorem apply_aeval_le_of_totalDegree_le (v : AbsoluteValue R ℝ) {P : MvPolyno
   exact mul_le_mul hc (v.apply_finsupp_prod_pow_le ((le_totalDegree hs).trans hd) hB hx)
     (v.nonneg _) (abs_nonneg _)
 
-/-- **The trivial bound for the value of a polynomial.** If `P` has partial degrees
-`degreeOf i P ≤ L i` and coefficients of absolute value at most `B`, then
-`v(P(x)) ≤ B ∏ i, (L i + 1) ∏ i, max(v(x_i), 1) ^ L i`. -/
+/-- *The trivial bound for the value of a polynomial.* If {lean}`P` has partial degrees
+$`\operatorname{degreeOf}(i, P) \le L(i)` and coefficients of absolute value at most {lean}`B`, then
+$`v(P(x)) \le B \prod_i (L(i) + 1) \prod_i \max(v(x_i), 1)^{L(i)}`. -/
 theorem apply_eval_le (v : AbsoluteValue R ℝ) {P : MvPolynomial ι R} {L : ι → ℕ}
     (hL : ∀ i, P.degreeOf i ≤ L i) {B : ℝ} (hB : ∀ s, v (P.coeff s) ≤ B) (x : ι → R) :
     v (eval x P) ≤ B * (∏ i, ((L i : ℝ) + 1)) * ∏ i, max (v (x i)) 1 ^ L i := by
@@ -183,9 +195,9 @@ theorem apply_eval_le (v : AbsoluteValue R ℝ) {P : MvPolynomial ι R} {L : ι 
   rw [v.map_mul]
   exact mul_le_mul (hB s) (v.apply_prod_pow_le (hle s hs) x) (v.nonneg _) hB0
 
-/-- **The termwise bound for the value of a polynomial.** If every term of `P` satisfies
-`v(c_s) ∏ i, v(x_i) ^ s_i ≤ M`, then `v(P(x)) ≤ #P.support · M`. Unlike
-`AbsoluteValue.apply_eval_le`, the bound on a term may depend on its exponent `s`. -/
+/-- *The termwise bound for the value of a polynomial.* If every term of {lean}`P` satisfies
+$`v(c_s) \prod_i v(x_i)^{s_i} \le M`, then {lean}`v (eval x P) ≤ #P.support * M`. Unlike
+{name}`AbsoluteValue.apply_eval_le`, the bound on a term may depend on its exponent $`s`. -/
 theorem apply_eval_le_card_support_mul (v : AbsoluteValue R ℝ) {P : MvPolynomial ι R}
     {x : ι → R} {M : ℝ} (hM : ∀ s ∈ P.support, v (P.coeff s) * ∏ i, v (x i) ^ s i ≤ M) :
     v (eval x P) ≤ #P.support * M := by
@@ -201,8 +213,8 @@ namespace IsNonarchimedean
 
 variable {R : Type*} [CommRing R]
 
-/-- **The termwise bound at a nonarchimedean absolute value.** If every term of `P` satisfies
-`v(c_s) ∏ i, v(x_i) ^ s_i ≤ M` with `0 ≤ M`, then `v(P(x)) ≤ M`. -/
+/-- *The termwise bound at a nonarchimedean absolute value.* If every term of {lean}`P` satisfies
+$`v(c_s) \prod_i v(x_i)^{s_i} \le M` with $`0 \le M`, then $`v(P(x)) \le M`. -/
 theorem apply_eval_le_of_forall_mem_support {v : AbsoluteValue R ℝ} (hv : IsNonarchimedean v)
     {P : MvPolynomial ι R} {x : ι → R} {M : ℝ} (hM₀ : 0 ≤ M)
     (hM : ∀ s ∈ P.support, v (P.coeff s) * ∏ i, v (x i) ^ s i ≤ M) : v (eval x P) ≤ M := by
@@ -213,9 +225,9 @@ theorem apply_eval_le_of_forall_mem_support {v : AbsoluteValue R ℝ} (hv : IsNo
   refine (hv.apply_sum_le_sup hP).trans <| sup'_le _ _ fun s hs ↦ ?_
   simpa only [v.map_mul, map_prod, v.map_pow] using hM s hs
 
-/-- **The trivial bound at a nonarchimedean absolute value.** If `P` has partial degrees
-`degreeOf i P ≤ L i` and coefficients of absolute value at most `B`, then
-`v(P(x)) ≤ B ∏ i, max(v(x_i), 1) ^ L i`. -/
+/-- *The trivial bound at a nonarchimedean absolute value.* If {lean}`P` has partial degrees
+$`\operatorname{degreeOf}(i, P) \le L(i)` and coefficients of absolute value at most {lean}`B`, then
+$`v(P(x)) \le B \prod_i \max(v(x_i), 1)^{L(i)}`. -/
 theorem apply_eval_le {v : AbsoluteValue R ℝ} (hv : IsNonarchimedean v) {P : MvPolynomial ι R}
     {L : ι → ℕ} (hL : ∀ i, P.degreeOf i ≤ L i) {B : ℝ} (hB : ∀ s, v (P.coeff s) ≤ B)
     (x : ι → R) : v (eval x P) ≤ B * ∏ i, max (v (x i)) 1 ^ L i := by
@@ -226,9 +238,9 @@ theorem apply_eval_le {v : AbsoluteValue R ℝ} (hv : IsNonarchimedean v) {P : M
   simpa only [map_prod, v.map_pow] using
     v.apply_prod_pow_le (fun i ↦ (monomial_le_degreeOf i hs).trans (hL i)) x
 
-/-- At a nonarchimedean absolute value the value of an integer polynomial `P` with partial
-degrees `degreeOf i P ≤ L i` at a point `x` has absolute value at most
-`∏ i, max(v(x_i), 1) ^ L i`: the integer coefficients have absolute value at most `1`. -/
+/-- At a nonarchimedean absolute value the value of an integer polynomial {lean}`P` with partial
+degrees $`\operatorname{degreeOf}(i, P) \le L(i)` at a point {lean}`x` has absolute value at most
+$`\prod_i \max(v(x_i), 1)^{L(i)}`: the integer coefficients have absolute value at most $`1`. -/
 theorem apply_aeval_le {v : AbsoluteValue R ℝ} (hv : IsNonarchimedean v)
     {P : MvPolynomial ι ℤ} {L : ι → ℕ} (hL : ∀ i, P.degreeOf i ≤ L i) (x : ι → R) :
     v (aeval x P) ≤ ∏ i, max (v (x i)) 1 ^ L i := by
@@ -242,8 +254,8 @@ theorem apply_aeval_le {v : AbsoluteValue R ℝ} (hv : IsNonarchimedean v)
   exact hv.apply_intCast_le_one (by simp) v.map_one v.map_neg
 
 omit [Fintype ι] in
-/-- At a nonarchimedean absolute value, an integer polynomial of total degree at most `d`
-evaluates to at most `B ^ d` when `B ≥ 1` bounds the coordinate absolute values. -/
+/-- At a nonarchimedean absolute value, an integer polynomial of total degree at most {lean}`d`
+evaluates to at most $`B^d` when $`B \ge 1` bounds the coordinate absolute values. -/
 theorem apply_aeval_le_of_totalDegree_le {v : AbsoluteValue R ℝ} (hv : IsNonarchimedean v)
     {P : MvPolynomial ι ℤ} {d : ℕ} (hd : P.totalDegree ≤ d) {B : ℝ} (hB : 1 ≤ B) {x : ι → R}
     (hx : ∀ i, v (x i) ≤ B) :
@@ -263,10 +275,11 @@ theorem apply_aeval_le_of_totalDegree_le {v : AbsoluteValue R ℝ} (hv : IsNonar
 
 end IsNonarchimedean
 
-/-- The nonarchimedean absolute value of a homogeneous polynomial evaluated at `x` is at most
-the coefficient supremum times the degree power of the indexed supremum of the coordinate
-absolute values. The latter is a maximum for nonempty finite coordinate types. This extends
-`IsNonarchimedean.eval_mvPolynomial_le` to coefficient semirings. -/
+/-- The nonarchimedean absolute value of a homogeneous polynomial evaluated at {lean}`x` is at most
+the coefficient supremum times the degree power of the indexed supremum of the coordinate absolute
+values. The latter is a maximum for nonempty finite coordinate types. This extends
+{name (scope := "Mathlib.NumberTheory.Height.MvPolynomial")}`IsNonarchimedean.eval_mvPolynomial_le`
+to coefficient semirings. -/
 theorem IsNonarchimedean.eval_mvPolynomial_le_iSup_coeff_mul_pow {K ι : Type*}
     [CommSemiring K] [Finite ι] {v : AbsoluteValue K ℝ} (hv : IsNonarchimedean v)
     {P : MvPolynomial ι K} {d : ℕ} (hP : P.IsHomogeneous d) (x : ι → K) :

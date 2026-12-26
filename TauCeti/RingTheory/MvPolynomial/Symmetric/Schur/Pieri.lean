@@ -11,75 +11,84 @@ public import TauCeti.Combinatorics.Young.VerticalStrip
 public import TauCeti.RingTheory.MvPolynomial.Symmetric.Schur.Bialternant
 import TauCeti.Data.Fin.StrictAnti
 import TauCeti.GroupTheory.Perm.SignedDomination
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # The Pieri rules for Schur polynomials
 
 Multiplying a Schur polynomial by a complete homogeneous symmetric polynomial adds horizontal
 strips, and multiplying it by an elementary symmetric polynomial adds vertical strips: for every
-`r`,
+$`r`,
 
-`h_r · s_ν = ∑_μ s_μ` and `e_r · s_ν = ∑_μ s_μ`,
+$`h_r \cdot s_{\nu} = \sum_{\mu} s_{\mu}` and $`e_r \cdot s_{\nu} = \sum_{\mu} s_{\mu}`,
 
-the first sum running over the diagrams `μ` with `ν.card + r` cells whose row lengths
-**interlace** those of `ν`, `μ₀ ≥ ν₀ ≥ μ₁ ≥ ν₁ ≥ ⋯`, equivalently over the `μ ⊇ ν` whose skew
-shape `μ / ν` has at most one cell in each column, and the second running over the `μ` for which
-`μ / ν` is a vertical strip with `r` cells, that is over the ways of lengthening `r` distinct rows
-of `ν` by one cell each.  Every term carries the coefficient `1`; unlike the Murnaghan-Nakayama
-rule for power sums, no sign appears.  These are `TauCeti.hsymm_mul_diagramSchurPoly` and
-`TauCeti.esymm_mul_diagramSchurPoly` for Young diagrams in the alphabet `Fin N`, and
-`TauCeti.hsymm_mul_schurPoly` and `TauCeti.esymm_mul_schurPoly` for partitions in an arbitrary
-finite alphabet.
+the first sum running over the diagrams $`\mu` with $`|\nu| + r` cells whose row lengths *interlace*
+those of $`\nu`, $`\mu_0 \ge \nu_0 \ge \mu_1 \ge \nu_1 \ge \cdots`, equivalently over the
+$`\mu \supseteq \nu` whose skew shape $`\mu / \nu` has at most one cell in each column, and the
+second running over the $`\mu` for which $`\mu / \nu` is a vertical strip with $`r` cells, that is
+over the ways of lengthening $`r` distinct rows of $`\nu` by one cell each. Every term carries the
+coefficient $`1`; unlike the Murnaghan-Nakayama rule for power sums, no sign appears. These are
+{forward}`TauCeti.hsymm_mul_diagramSchurPoly` and {forward}`TauCeti.esymm_mul_diagramSchurPoly` for
+Young diagrams in the alphabet {forward_lean}`Fin N`, and {forward}`TauCeti.hsymm_mul_schurPoly` and
+{forward}`TauCeti.esymm_mul_schurPoly` for partitions in an arbitrary finite alphabet.
 
-Iterating the horizontal-strip rule from `s_∅ = 1` along the parts of a partition `ν` expands the
-product `h_{ν₁} ⋯ h_{ν_k}` in Schur polynomials with the Kostka numbers as coefficients, which is
-the symmetric-function half of Young's rule for the permutation modules of the symmetric groups.
+Iterating the horizontal-strip rule from $`s_\emptyset = 1` along the parts of a partition $`\nu`
+expands the product $`h_{\nu_1} \cdots h_{\nu_k}` in Schur polynomials with the Kostka numbers as
+coefficients, which is the symmetric-function half of Young's rule for the permutation modules of
+the symmetric groups.
 
 ## The cancellation
 
 Both computations happen on alternants, and in both the exponents are taken to be the beta-numbers
-`β_j = ν_j + (N - 1 - j)` of `ν`, for which `a_β = s_ν · a_δ`.
+$`\beta_j = \nu_j + (N - 1 - j)` of $`\nu`, for which $`a_{\beta} = s_{\nu} \cdot a_{\delta}`.
 
-`TauCeti.hsymm_mul_alternant` expands `h_r · a_β` as the sum of `a_{β + γ}` over the exponent
-vectors `γ` of total degree `r`.  Those shifted vectors are no longer decreasing, so each must be
-sorted back (`Function.Injective.strictAnti_sortDesc`, uniquely by `StrictAnti.perm_eq`) at the
-cost of the sign of the sorting permutation; a strictly decreasing result is again a vector of
-beta-numbers (`YoungDiagram.exists_eq_betaNumber_of_strictAnti`), and a repeated exponent kills the
-alternant.  Grouping the shifts by the shape they sort to leaves, for each shape `μ`, the signed
-count of the permutations `τ` with `β_j ≤ β(μ)_{τ j}` for all `j`.  That count is `1` exactly when
-the comparisons cut out the initial segments, which is interlacing, and `0` otherwise
-(`TauCeti.sum_sign_filter_forall_le_of_antitone`).  Both the sorting and the cancellation are
-genuinely needed: a shift of total degree `r` is an arbitrary exponent vector, so the shifted
-beta-numbers are in general neither distinct nor decreasing.
+{name}`TauCeti.hsymm_mul_alternant` expands $`h_r \cdot a_{\beta}` as the sum of
+$`a_{\beta + \gamma}` over the exponent vectors $`\gamma` of total degree $`r`. Those shifted
+vectors are no longer decreasing, so each must be sorted back
+({name}`Function.Injective.strictAnti_sortDesc`, uniquely by {name}`StrictAnti.perm_eq`) at the cost
+of the sign of the sorting permutation; a strictly decreasing result is again a vector of
+beta-numbers ({name}`YoungDiagram.exists_eq_betaNumber_of_strictAnti`), and a repeated exponent
+kills the alternant. Grouping the shifts by the shape they sort to leaves, for each shape $`\mu`,
+the signed count of the permutations $`\tau` with $`\beta_j \le \beta(\mu)_{\tau j}` for all $`j`.
+That count is $`1` exactly when the comparisons cut out the initial segments, which is interlacing,
+and $`0` otherwise ({name}`TauCeti.sum_sign_filter_forall_le_of_antitone`). Both the sorting and the
+cancellation are genuinely needed: a shift of total degree $`r` is an arbitrary exponent vector, so
+the shifted beta-numbers are in general neither distinct nor decreasing.
 
-`TauCeti.esymm_mul_alternant` instead raises by one each of the exponents indexed by an `r`-element
-set `T`, and those shifts are visible as shapes straight away: because `β` is *strictly*
-decreasing, an indicator shift of it either repeats an exponent — and the alternant vanishes — or is
-again strictly decreasing, in which case the shifted row lengths `ν_j + 1_T(j)` are still weakly
-decreasing and so are the row lengths of a Young diagram `μ`.  No sorting is needed and no sign
-appears, which is exactly what separates the `e`-half of the Pieri rule from the `h`-half.
+{name}`TauCeti.esymm_mul_alternant` instead raises by one each of the exponents indexed by an
+$`r`-element set $`T`, and those shifts are visible as shapes straight away: because $`\beta` is
+_strictly_ decreasing, an indicator shift of it either repeats an exponent — and the alternant
+vanishes — or is again strictly decreasing, in which case the shifted row lengths $`\nu_j + 1_T(j)`
+are still weakly decreasing and so are the row lengths of a Young diagram $`\mu`. No sorting is
+needed and no sign appears, which is exactly what separates the $`e`-half of the Pieri rule from the
+$`h`-half.
 
-Cancelling the staircase alternant `a_δ` needs a domain, so both alternant computations are carried
-out over `ℤ`.  Both sides of the resulting Schur-polynomial identities have natural-number
-coefficients, which is why they descend to `ℕ` and from there to an arbitrary commutative semiring.
+Cancelling the staircase alternant $`a_{\delta}` needs a domain, so both alternant computations are
+carried out over $`\mathbb{Z}`. Both sides of the resulting Schur-polynomial identities have
+natural-number coefficients, which is why they descend to $`\mathbb{N}` and from there to an
+arbitrary commutative semiring.
 
 ## Main statements
 
-* `TauCeti.hsymm_mul_alternant_betaNumber`: the Pieri rule for alternants of beta-numbers.
-* `TauCeti.hsymm_mul_diagramSchurPoly`: the Pieri rule for the Schur polynomial of a Young diagram.
-* `TauCeti.hsymm_mul_schurPoly`: the Pieri rule for the Schur polynomial of a partition in a finite
-  alphabet.
-* `TauCeti.esymm_mul_alternant_betaNumber`: the dual Pieri rule for alternants of beta-numbers.
-* `TauCeti.esymm_mul_diagramSchurPoly`: the dual Pieri rule for the Schur polynomial of a Young
+* {forward}`TauCeti.hsymm_mul_alternant_betaNumber`: the Pieri rule for alternants of beta-numbers.
+* {forward}`TauCeti.hsymm_mul_diagramSchurPoly`: the Pieri rule for the Schur polynomial of a Young
   diagram.
-* `TauCeti.esymm_mul_schurPoly`: the dual Pieri rule for the Schur polynomial of a partition in a
-  finite alphabet.
+* {forward}`TauCeti.hsymm_mul_schurPoly`: the Pieri rule for the Schur polynomial of a partition in
+  a finite alphabet.
+* {forward}`TauCeti.esymm_mul_alternant_betaNumber`: the dual Pieri rule for alternants of
+  beta-numbers.
+* {forward}`TauCeti.esymm_mul_diagramSchurPoly`: the dual Pieri rule for the Schur polynomial of a
+  Young diagram.
+* {forward}`TauCeti.esymm_mul_schurPoly`: the dual Pieri rule for the Schur polynomial of a
+  partition in a finite alphabet.
 
 ## References
 
-* [I. G. Macdonald, *Symmetric Functions and Hall Polynomials*][macdonald1995], Chapter I,
+* {cite "macdonald1995"}[I. G. Macdonald, _Symmetric Functions and Hall Polynomials_], Chapter I,
   Section 5, (5.16) and (5.17) (Pieri's formula and its dual).
-* R. P. Stanley, *Enumerative Combinatorics, Vol. 2*, Theorem 7.15.7 (the two Pieri rules).
+* R. P. Stanley, _Enumerative Combinatorics, Vol. 2_, Theorem 7.15.7 (the two Pieri rules).
 -/
 
 public section
@@ -95,8 +104,8 @@ section Alternant
 variable {R : Type*} [CommRing R]
 
 open scoped Classical in
-/-- Sorting a shift of the beta-numbers of `ν` by a permutation dominating them gives a shift of
-total degree `r` with no repeated exponent. -/
+/-- Sorting a shift of the beta-numbers of {lean}`ν` by a permutation dominating them gives a shift
+of total degree {lean}`r` with no repeated exponent. -/
 private theorem sub_betaNumber_mem_piAntidiag {N r : ℕ} {ν : YoungDiagram} (hν : ν.colLen 0 ≤ N)
     {μ : (ν.card + r).Partition} (hμ : (ofPartition μ).colLen 0 ≤ N) {τ : Equiv.Perm (Fin N)}
     (hτ : ∀ j : Fin N, ν.betaNumber N j ≤ (ofPartition μ).betaNumber N (τ j)) :
@@ -153,7 +162,7 @@ private theorem sigma_eq_of_sub_betaNumber_eq {N r : ℕ} {ν : YoungDiagram}
     fun i hi => hbeta ⟨i, hi⟩)) (by rw [hp])
 
 open scoped Classical in
-/-- Every shift of total degree `r` with distinct exponents sorts to a shape and a dominating
+/-- Every shift of total degree {lean}`r` with distinct exponents sorts to a shape and a dominating
 permutation. -/
 private theorem exists_sub_betaNumber_eq {N r : ℕ} {ν : YoungDiagram} (hν : ν.colLen 0 ≤ N)
     {γ : Fin N → ℕ}
@@ -184,7 +193,7 @@ private theorem exists_sub_betaNumber_eq {N r : ℕ} {ν : YoungDiagram} (hν : 
 
 open scoped Classical in
 /-- The alternants of the pairs of a shape and a dominating permutation are the alternants of the
-shifts of total degree `r` with distinct exponents. -/
+shifts of total degree {lean}`r` with distinct exponents. -/
 private theorem sum_sigma_alternant_betaNumber_eq {N : ℕ} {ν : YoungDiagram}
     (hν : ν.colLen 0 ≤ N) (r : ℕ) :
     ∑ x ∈ Finset.sigma (α := fun _ : (ν.card + r).Partition => Equiv.Perm (Fin N))
@@ -218,8 +227,9 @@ private theorem sum_sigma_alternant_betaNumber_eq {N : ℕ} {ν : YoungDiagram}
       (funext fun i : Fin N => (Nat.add_sub_of_le ((Finset.mem_filter.mp hτ).2 i)).symm)
 
 open scoped Classical in
-/-- The permutations dominating the beta-numbers of `ν` by those of a shape `μ` contribute their
-signed count: the alternants add up to that of `μ` if `ν` interlaces `μ` and to zero otherwise. -/
+/-- The permutations dominating the beta-numbers of {lean}`ν` by those of a shape {lean}`μ`
+contribute their signed count: the alternants add up to that of {lean}`μ` if {lean}`ν` interlaces
+{lean}`μ` and to zero otherwise. -/
 private theorem sum_alternant_betaNumber_dominating {N : ℕ} {ν : YoungDiagram}
     (hν : ν.colLen 0 ≤ N) {μ : YoungDiagram} (hμ : μ.colLen 0 ≤ N) :
     ∑ τ ∈ ({τ : Equiv.Perm (Fin N) | ∀ j : Fin N, ν.betaNumber N j ≤ μ.betaNumber N (τ j)} :
@@ -241,11 +251,12 @@ private theorem sum_alternant_betaNumber_dominating {N : ℕ} {ν : YoungDiagram
   split_ifs <;> simp
 
 open scoped Classical in
-/-- **The Pieri rule for alternants of beta-numbers.**  Let `ν` be a Young diagram with at most `N`
-rows and `β` its beta-numbers relative to `N`, so that `a_β = s_ν · a_δ`.  Multiplying `a_β` by the
-complete homogeneous symmetric polynomial `h_r` gives the sum, with no signs, of the alternants of
-the beta-numbers of the diagrams `μ` with at most `N` rows obtained from `ν` by adding a horizontal
-strip of `r` cells. -/
+/-- *The Pieri rule for alternants of beta-numbers.* Let {lean}`ν` be a Young diagram with at most
+{lean}`N` rows and $`\beta` its beta-numbers relative to {lean}`N`, so that
+$`a_{\beta} = s_{\nu} \cdot a_{\delta}`. Multiplying $`a_{\beta}` by the complete homogeneous
+symmetric polynomial $`h_r` gives the sum, with no signs, of the alternants of the beta-numbers of
+the diagrams $`\mu` with at most {lean}`N` rows obtained from {lean}`ν` by adding a horizontal strip
+of {lean}`r` cells. -/
 theorem hsymm_mul_alternant_betaNumber {N : ℕ} (ν : YoungDiagram) (hν : ν.colLen 0 ≤ N) (r : ℕ) :
     hsymm (Fin N) R r * alternant (Fin N) R (fun j => ν.betaNumber N j) =
       ∑ μ : (ν.card + r).Partition with
@@ -275,8 +286,8 @@ theorem hsymm_mul_alternant_betaNumber {N : ℕ} (ν : YoungDiagram) (hν : ν.c
   exact and_comm
 
 open scoped Classical in
-/-- A set `T` of `r` rows whose lengthening of the beta-numbers of `ν` has distinct exponents
-lengthens `ν` to a vertical strip inside `N` rows. -/
+/-- A set {lean}`T` of {lean}`r` rows whose lengthening of the beta-numbers of {lean}`ν` has
+distinct exponents lengthens {lean}`ν` to a vertical strip inside {lean}`N` rows. -/
 private theorem exists_isVerticalStrip_rowLen_eq_add_ite {N r : ℕ} {ν : YoungDiagram}
     (hν : ν.colLen 0 ≤ N) (T : Finset (Fin N)) (hcard : T.card = r)
     (hinj : Function.Injective fun j : Fin N => ν.betaNumber N j + if j ∈ T then 1 else 0) :
@@ -293,11 +304,12 @@ private theorem exists_isVerticalStrip_rowLen_eq_add_ite {N r : ℕ} {ν : Young
     rw [YoungDiagram.ofPartition_toPartition, YoungDiagram.rowLen_ofRowLensFin]
 
 open scoped Classical in
-/-- **The dual Pieri rule for alternants.**  Let `ν` be a Young diagram with at most `N` rows and
-`β` its beta-numbers relative to `N`, so that `a_β = s_ν · a_δ`.  Multiplying `a_β` by the
-elementary symmetric polynomial `e_r` gives the sum of the alternants of the beta-numbers of the
-diagrams `μ` with at most `N` rows for which `μ / ν` is a vertical strip with `r` cells, each
-occurring once and with coefficient `+1`. -/
+/-- *The dual Pieri rule for alternants.* Let {lean}`ν` be a Young diagram with at most {lean}`N`
+rows and $`\beta` its beta-numbers relative to {lean}`N`, so that
+$`a_{\beta} = s_{\nu} \cdot a_{\delta}`. Multiplying $`a_{\beta}` by the elementary symmetric
+polynomial $`e_r` gives the sum of the alternants of the beta-numbers of the diagrams $`\mu` with at
+most {lean}`N` rows for which $`\mu / \nu` is a vertical strip with {lean}`r` cells, each occurring
+once and with coefficient $`+1`. -/
 theorem esymm_mul_alternant_betaNumber {N : ℕ} (ν : YoungDiagram) (hν : ν.colLen 0 ≤ N) (r : ℕ) :
     esymm (Fin N) R r * alternant (Fin N) R (fun j => ν.betaNumber N j) =
       ∑ μ : (ν.card + r).Partition with
@@ -358,16 +370,17 @@ section SchurPolynomials
 variable {R : Type*} [CommSemiring R]
 
 open scoped Classical in
-/-- **From an alternant identity on beta-numbers to a Schur-polynomial identity.**  Let `p` be a
-polynomial with natural-number coefficients and `P` a property of the partitions of `n` under which
-the shape contains `ν`.  If, for every `ν` with at most `N` rows, multiplying the alternant of the
-beta-numbers of `ν` by `p` gives the sum of the alternants of the beta-numbers of the shapes with
-at most `N` rows satisfying `P`, then multiplying the Schur polynomial of `ν` by `p` gives the sum
-of their Schur polynomials, over any commutative semiring and with no bound on the rows of `ν`.
+/-- *From an alternant identity on beta-numbers to a Schur-polynomial identity.* Let {lean}`p` be a
+polynomial with natural-number coefficients and {lean}`P` a property of the partitions of {lean}`n`
+under which the shape contains {lean}`ν`. If, for every {lean}`ν` with at most {lean}`N` rows,
+multiplying the alternant of the beta-numbers of {lean}`ν` by {lean}`p` gives the sum of the
+alternants of the beta-numbers of the shapes with at most {lean}`N` rows satisfying {lean}`P`, then
+multiplying the Schur polynomial of {lean}`ν` by {lean}`p` gives the sum of their Schur polynomials,
+over any commutative semiring and with no bound on the rows of {lean}`ν`.
 
 This is the passage shared by the two Pieri rules below: the staircase alternant is cancelled over
-`ℤ`, the shapes too tall for the alphabet drop out of both sides, and the resulting identity is
-transported through `ℕ` to the target semiring. -/
+$`\mathbb{Z}`, the shapes too tall for the alphabet drop out of both sides, and the resulting
+identity is transported through $`\mathbb{N}` to the target semiring. -/
 private theorem mul_diagramSchurPoly_of_mul_alternant_betaNumber {N n : ℕ}
     (p : MvPolynomial (Fin N) ℕ) (ν : YoungDiagram) (P : n.Partition → Prop)
     (hP : ∀ μ, P μ → ν ≤ ofPartition μ)
@@ -405,12 +418,14 @@ private theorem mul_diagramSchurPoly_of_mul_alternant_betaNumber {N n : ℕ}
     congrArg (MvPolynomial.map (Nat.castRingHom R)) hℕ
 
 open scoped Classical in
-/-- **The Pieri rule for Schur polynomials.**  Multiplying the Schur polynomial of a Young diagram
-`ν` in the alphabet `Fin N` by the complete homogeneous symmetric polynomial `h_r` gives the sum of
-the Schur polynomials of the diagrams `μ` obtained from `ν` by adding a horizontal strip of `r`
-cells, each with coefficient `1`: `h_r · s_ν = ∑_μ s_μ`.  No bound on the number of rows is needed:
-the Schur polynomials of the diagrams with more than `N` rows vanish on both sides.  Nor is `r`
-required to be positive: at `r = 0` the only strip is empty and the sum is the single term `s_ν`. -/
+/-- *The Pieri rule for Schur polynomials.* Multiplying the Schur polynomial of a Young diagram
+{lean}`ν` in the alphabet {lean}`Fin N` by the complete homogeneous symmetric polynomial $`h_r`
+gives the sum of the Schur polynomials of the diagrams $`\mu` obtained from {lean}`ν` by adding a
+horizontal strip of {lean}`r` cells, each with coefficient $`1`:
+$`h_r \cdot s_{\nu} = \sum_{\mu} s_{\mu}`. No bound on the number of rows is needed: the Schur
+polynomials of the diagrams with more than {lean}`N` rows vanish on both sides. Nor is {lean}`r`
+required to be positive: at $`r = 0` the only strip is empty and the sum is the single term
+$`s_{\nu}`. -/
 theorem hsymm_mul_diagramSchurPoly {N : ℕ} (ν : YoungDiagram) (r : ℕ) :
     hsymm (Fin N) R r * diagramSchurPoly N R ν =
       ∑ μ : (ν.card + r).Partition with (ofPartition μ).InterlacedBy ν,
@@ -421,9 +436,10 @@ theorem hsymm_mul_diagramSchurPoly {N : ℕ} (ν : YoungDiagram) (r : ℕ) :
   rwa [map_hsymm] at h
 
 open scoped Classical in
-/-- **The Pieri rule for Schur polynomials of partitions.**  In a finite alphabet `σ`, for a
-partition `ν` of `n`, `h_r · s_ν = ∑_μ s_μ`, the sum running over the partitions `μ` of `n + r`
-whose Young diagram contains that of `ν` with a horizontal strip as complement. -/
+/-- *The Pieri rule for Schur polynomials of partitions.* In a finite alphabet {lean}`σ`, for a
+partition {lean}`ν` of {lean}`n`, $`h_r \cdot s_{\nu} = \sum_{\mu} s_{\mu}`, the sum running over
+the partitions $`\mu` of $`n + r` whose Young diagram contains that of {lean}`ν` with a horizontal
+strip as complement. -/
 theorem hsymm_mul_schurPoly {σ : Type*} [Fintype σ] {n : ℕ} (ν : n.Partition) (r : ℕ) :
     hsymm σ R r * schurPoly σ R ν =
       ∑ μ : (n + r).Partition with (ofPartition μ).InterlacedBy (ofPartition ν),
@@ -436,11 +452,11 @@ theorem hsymm_mul_schurPoly {σ : Type*} [Fintype σ] {n : ℕ} (ν : n.Partitio
   exact sum_congr rfl fun μ _ => (schurPoly_eq_rename μ).symm
 
 open scoped Classical in
-/-- **The dual Pieri rule for Schur polynomials.**  Multiplying the Schur polynomial of a Young
-diagram `ν` in the alphabet `Fin N` by the elementary symmetric polynomial `e_r` gives the sum of
-the Schur polynomials of the diagrams `μ` for which `μ / ν` is a vertical strip with `r` cells:
-`e_r · s_ν = ∑_μ s_μ`.  No bound on the number of rows is needed: the Schur polynomials of the
-diagrams with more than `N` rows vanish on both sides. -/
+/-- *The dual Pieri rule for Schur polynomials.* Multiplying the Schur polynomial of a Young diagram
+{lean}`ν` in the alphabet {lean}`Fin N` by the elementary symmetric polynomial $`e_r` gives the sum
+of the Schur polynomials of the diagrams $`\mu` for which $`\mu / \nu` is a vertical strip with
+{lean}`r` cells: $`e_r \cdot s_{\nu} = \sum_{\mu} s_{\mu}`. No bound on the number of rows is
+needed: the Schur polynomials of the diagrams with more than {lean}`N` rows vanish on both sides. -/
 theorem esymm_mul_diagramSchurPoly {N : ℕ} (ν : YoungDiagram) (r : ℕ) :
     esymm (Fin N) R r * diagramSchurPoly N R ν =
       ∑ μ : (ν.card + r).Partition with (ofPartition μ).IsVerticalStrip ν,
@@ -451,11 +467,10 @@ theorem esymm_mul_diagramSchurPoly {N : ℕ} (ν : YoungDiagram) (r : ℕ) :
   rwa [map_esymm] at h
 
 open scoped Classical in
-/-- **The dual Pieri rule for Schur polynomials of partitions.**  In a finite alphabet `σ`, for a
-partition `ν` of `n` and every `r`,
-`e_r · s_ν = ∑_μ s_μ`,
-the sum running over the partitions `μ` of `n + r` whose Young diagram contains that of `ν` with a
-vertical strip as complement. -/
+/-- *The dual Pieri rule for Schur polynomials of partitions.* In a finite alphabet {lean}`σ`, for a
+partition {lean}`ν` of {lean}`n` and every {lean}`r`, $`e_r \cdot s_{\nu} = \sum_{\mu} s_{\mu}`, the
+sum running over the partitions $`\mu` of $`n + r` whose Young diagram contains that of {lean}`ν`
+with a vertical strip as complement. -/
 theorem esymm_mul_schurPoly {σ : Type*} [Fintype σ] {n : ℕ} (ν : n.Partition) (r : ℕ) :
     esymm σ R r * schurPoly σ R ν =
       ∑ μ : (n + r).Partition with (ofPartition μ).IsVerticalStrip (ofPartition ν),

@@ -13,23 +13,25 @@ public import TauCeti.RingTheory.MvPolynomial.Localization.Rename
 import Mathlib.Tactic.LinearCombination
 import Mathlib.Tactic.Ring
 
+set_option doc.verso true
+
 /-!
 # Polynomial localization at variable differences
 
 Invert the differences of distinct variables over an arbitrary commutative coefficient ring.
 The polynomial ring embeds in this localization, and variable permutations extend to algebra
-automorphisms. The divided differences extend by the formula `(f - s f)/(X i - X j)`.
-These operators preserve the embedded polynomial ring and agree there with `TauCeti.demazure`.
+automorphisms. The divided differences extend by the formula $`(f - s(f))/(X_i - X_j)`.
+These operators preserve the embedded polynomial ring and agree there with {name}`TauCeti.demazure`.
 
 This is the localization used to expand polynomial divided differences in permutation operators.
 The latter remain linearly independent with localized coefficients, even when tested only on
-polynomials, by `TauCeti.linearIndependent_monoidHom_of_isRegular`. Comparing such expansions
+polynomials, by {name}`TauCeti.linearIndependent_monoidHom_of_isRegular`. Comparing such expansions
 does not require a fraction field or a domain hypothesis on the coefficient ring.
 
 ## References
 
-* R. Rouquier, *Quiver Hecke algebras and 2-Lie algebras*, §3.2.3, Propositions 3.7–3.8.
-* M. Khovanov and A. Lauda, *A diagrammatic approach to categorification of quantum groups I*,
+* R. Rouquier, _Quiver Hecke algebras and 2-Lie algebras_, §3.2.3, Propositions 3.7–3.8.
+* M. Khovanov and A. Lauda, _A diagrammatic approach to categorification of quantum groups I_,
   §2.3.
 -/
 
@@ -115,7 +117,8 @@ theorem map_renameEquiv_variableDifferences (w : Equiv.Perm σ) :
     simp
 
 /-- Extend a permutation of polynomial variables to the difference localization. This is
-`TauCeti.localizationRenameEquiv` for the denominator system `TauCeti.variableDifferences`. -/
+{name}`TauCeti.localizationRenameEquiv` for the denominator system
+{name}`TauCeti.variableDifferences`. -/
 abbrev renameEquiv (w : Equiv.Perm σ) : DifferenceLocalization R σ ≃ₐ[R]
     DifferenceLocalization R σ :=
   localizationRenameEquiv (variableDifferences R σ) _ map_renameEquiv_variableDifferences w

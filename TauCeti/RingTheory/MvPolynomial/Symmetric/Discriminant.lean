@@ -7,52 +7,61 @@ module
 
 public import TauCeti.RingTheory.MvPolynomial.Prime
 public import TauCeti.RingTheory.MvPolynomial.Symmetric.Alternant
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # The squared Vandermonde product is prime among symmetric polynomials
 
-Let `δ = ∏_{i < j} (X j - X i)` be the Vandermonde product of the variables of
-`MvPolynomial (Fin n) R`. Permuting the variables multiplies `δ` by the sign of the permutation
-(`MvPolynomial.rename_vandermonde`), so `δ ^ 2`, the discriminant of `∏ i, (X - X i)`, is
-symmetric.
+Let $`\delta = \prod_{i < j} (X j - X i)` be the Vandermonde product of the variables of
+{name}`MvPolynomial` with variables indexed by $`\operatorname{Fin}(n)` and coefficients in $`R`.
+Permuting the variables multiplies $`\delta` by the sign of the permutation
+({name}`MvPolynomial.rename_vandermonde`), so $`\delta^2`, the discriminant of
+$`\prod_i (X - X(i))`, is symmetric.
 
-Over a commutative ring `R` in which `2` is regular:
+Over a commutative ring $`R` in which $`2` is regular:
 
 * a polynomial that changes sign under every transposition of two variables vanishes on each
-  diagonal `X i = X j`, so it is divisible by each difference `X j - X i`, and hence by `δ`
-  (`MvPolynomial.vandermonde_dvd_of_rename_swap`);
-* a symmetric polynomial divisible by one difference `X a - X b` is divisible by all of them, so
-  by `δ`; the quotient is antisymmetric, so it is divisible by `δ` again, and the polynomial is
-  divisible by `δ ^ 2` (`MvPolynomial.vandermonde_sq_dvd_of_isSymmetric`);
-* over a domain and for `n ≥ 2`, `δ ^ 2` is a prime element of the symmetric subalgebra
-  (`MvPolynomial.prime_vandermonde_sq`). Through the fundamental theorem of symmetric polynomials
-  this says that the discriminant of the generic monic polynomial of degree `n` is prime.
+  diagonal $`X(i) = X(j)`, so it is divisible by each difference $`X(j) - X(i)`, and hence by
+  $`\delta` ({forward}`MvPolynomial.vandermonde_dvd_of_rename_swap`);
+* a symmetric polynomial divisible by one difference $`X(a) - X(b)` is divisible by all of them, so
+  by $`\delta`; the quotient is antisymmetric, so it is divisible by $`\delta` again, and the
+  polynomial is divisible by $`\delta^2`
+  ({forward}`MvPolynomial.vandermonde_sq_dvd_of_isSymmetric`);
+* over a domain and for $`n \ge 2`, $`\delta^2` is a prime element of the symmetric subalgebra
+  ({forward}`MvPolynomial.prime_vandermonde_sq`). Through the fundamental theorem of symmetric
+  polynomials this says that the discriminant of the generic monic polynomial of degree $`n` is
+  prime.
 
-The regularity hypothesis on `2` is essential for primality. In characteristic `2` the
-Vandermonde product `δ` is itself symmetric, and `δ ^ 2` is not prime among symmetric polynomials.
+The regularity hypothesis on $`2` is essential for primality. In characteristic $`2` the Vandermonde
+product $`\delta` is itself symmetric, and $`\delta^2` is not prime among symmetric polynomials.
 
 The same divisibility argument applies to the labelwise Vandermonde product
-`TauCeti.prodVandermonde Φ n R`, the product over labels `τ : Φ` of the Vandermonde products of the
-variables `X (τ, i)`: it divides every polynomial divisible by each within-label difference
-`X (τ, j) - X (τ, i)`, and it is regular over any commutative ring.
+{name}`TauCeti.prodVandermonde` of $`\Phi`, $`n` and $`R`, the product over labels $`\tau : \Phi` of
+the Vandermonde products of the variables $`X (\tau, i)`: it divides every polynomial divisible by
+each within-label difference $`X (\tau, j) - X (\tau, i)`, and it is regular over any commutative
+ring.
 
 ## Main results
 
-* `MvPolynomial.isSymmetric_vandermonde_sq`: `δ ^ 2` is symmetric.
-* `MvPolynomial.isRegular_vandermonde`: `δ` is regular over any commutative ring.
-* `MvPolynomial.vandermonde_dvd_of_forall_dvd`: `δ` divides every polynomial divisible by each
-  difference `X j - X i`.
-* `MvPolynomial.vandermonde_dvd_of_rename_swap`: `δ` divides every antisymmetric polynomial.
-* `MvPolynomial.exists_isSymmetric_eq_vandermonde_mul`: if `2` is regular, a polynomial that
-  every permutation multiplies by its sign is `δ` times a symmetric polynomial.
-* `MvPolynomial.vandermonde_sq_dvd_of_isSymmetric`: `δ ^ 2` divides every symmetric polynomial
-  divisible by some difference `X a - X b`.
-* `MvPolynomial.prime_vandermonde_sq`: `δ ^ 2` is prime in `symmetricSubalgebra (Fin n) R`.
-* `MvPolynomial.prodVandermonde_dvd_of_forall_dvd`: the labelwise Vandermonde product divides
-  every polynomial divisible by each within-label difference `X (τ, j) - X (τ, i)`.
-* `TauCeti.isRegular_prodVandermonde`: the labelwise Vandermonde product is regular over any
-  commutative ring.
-* `TauCeti.prodVandermonde_ne_zero`: the labelwise Vandermonde product is nonzero over any
+* {forward}`MvPolynomial.isSymmetric_vandermonde_sq`: $`\delta^2` is symmetric.
+* {forward}`MvPolynomial.isRegular_vandermonde`: $`\delta` is regular over any commutative ring.
+* {forward}`MvPolynomial.vandermonde_dvd_of_forall_dvd`: $`\delta` divides every polynomial
+  divisible by each difference $`X(j) - X(i)`.
+* {forward}`MvPolynomial.vandermonde_dvd_of_rename_swap`: $`\delta` divides every antisymmetric
+  polynomial.
+* {forward}`MvPolynomial.exists_isSymmetric_eq_vandermonde_mul`: if $`2` is regular, a polynomial
+  that every permutation multiplies by its sign is $`\delta` times a symmetric polynomial.
+* {forward}`MvPolynomial.vandermonde_sq_dvd_of_isSymmetric`: $`\delta^2` divides every symmetric
+  polynomial divisible by some difference $`X(a) - X(b)`.
+* {forward}`MvPolynomial.prime_vandermonde_sq`: $`\delta^2` is prime in
+  {name}`MvPolynomial.symmetricSubalgebra` of $`\mathrm{Fin}(n)` over $`R`.
+* {forward}`MvPolynomial.prodVandermonde_dvd_of_forall_dvd`: the labelwise Vandermonde product
+  divides every polynomial divisible by each within-label difference $`X (\tau, j) - X (\tau, i)`.
+* {forward}`TauCeti.isRegular_prodVandermonde`: the labelwise Vandermonde product is regular over
+  any commutative ring.
+* {forward}`TauCeti.prodVandermonde_ne_zero`: the labelwise Vandermonde product is nonzero over any
   nontrivial commutative ring.
 -/
 
@@ -83,7 +92,7 @@ theorem _root_.TauCeti.isRegular_alternant_rev_fin_val :
   exact IsRegular.prod fun _ _ => IsRegular.prod fun _ hj =>
     TauCeti.isRegular_X_sub_X (mem_Ioi.mp hj).ne
 
-/-- A polynomial divisible by each difference `X j - X i` of two variables is
+/-- A polynomial divisible by each difference $`X(j) - X(i)` of two variables is
 divisible by their product, the Vandermonde product. -/
 theorem vandermonde_dvd_of_forall_dvd {p : MvPolynomial (Fin n) R}
     (h : ∀ i j : Fin n, i < j → X j - X i ∣ p) :
@@ -94,7 +103,7 @@ theorem vandermonde_dvd_of_forall_dvd {p : MvPolynomial (Fin n) R}
   exact fun q hq hswap ↦ (mem_filter.1 hq).2.not_gt (mem_filter.1 hswap).2
 
 open TauCeti in
-/-- A polynomial divisible by each difference `X (τ, j) - X (τ, i)` of two
+/-- A polynomial divisible by each difference $`X (\tau, j) - X (\tau, i)` of two
 variables with the same label is divisible by the product over the labels of the Vandermonde
 products. -/
 theorem prodVandermonde_dvd_of_forall_dvd {Φ : Type*} [Fintype Φ] (P : MvPolynomial (Φ × Fin n) R)
@@ -128,7 +137,7 @@ theorem prodVandermonde_dvd_of_forall_dvd {Φ : Type*} [Fintype Φ] (P : MvPolyn
   rw [prodVandermonde_eq_prod, hΔ]
   simpa only [prod_map, he, Prod.mk.eta] using hdvd
 
-/-- If `2` is regular, a polynomial that changes sign under every transposition of
+/-- If $`2` is regular, a polynomial that changes sign under every transposition of
 two variables is divisible by the Vandermonde product. -/
 theorem vandermonde_dvd_of_rename_swap (h2 : IsLeftRegular (2 : R)) {p : MvPolynomial (Fin n) R}
     (hp : ∀ i j : Fin n, i ≠ j → rename (swap i j) p = -p) :
@@ -136,7 +145,7 @@ theorem vandermonde_dvd_of_rename_swap (h2 : IsLeftRegular (2 : R)) {p : MvPolyn
   vandermonde_dvd_of_forall_dvd fun i j hij ↦ p.X_sub_X_dvd_of_rename_swap
     h2 (swap_comm i j ▸ hp i j hij.ne)
 
-/-- **Antisymmetric polynomials.** If `2` is regular, a polynomial that renaming along every
+/-- *Antisymmetric polynomials.* If $`2` is regular, a polynomial that renaming along every
 permutation multiplies by its sign is the Vandermonde product times a symmetric polynomial. -/
 theorem exists_isSymmetric_eq_vandermonde_mul (h2 : IsLeftRegular (2 : R))
     {p : MvPolynomial (Fin n) R} (hp : ∀ e : Perm (Fin n), rename e p = Perm.sign e • p) :
@@ -147,7 +156,7 @@ theorem exists_isSymmetric_eq_vandermonde_mul (h2 : IsLeftRegular (2 : R))
   refine ⟨q, fun e ↦ isRegular_vandermonde.left (MulAction.injective (Perm.sign e) ?_), rfl⟩
   simpa only [map_mul, rename_vandermonde, smul_mul_assoc] using hp e
 
-/-- If `2` is regular, a symmetric polynomial divisible by one difference `X a - X b`
+/-- If $`2` is regular, a symmetric polynomial divisible by one difference $`X(a) - X(b)`
 of two distinct variables is divisible by the square of the Vandermonde product. -/
 theorem vandermonde_sq_dvd_of_isSymmetric (h2 : IsLeftRegular (2 : R)) {p : MvPolynomial (Fin n) R}
     (hp : p.IsSymmetric) {a b : Fin n} (hab : a ≠ b) (h : X a - X b ∣ p) :
@@ -175,9 +184,9 @@ theorem vandermonde_sq_dvd_of_isSymmetric (h2 : IsLeftRegular (2 : R)) {p : MvPo
 
 variable [IsDomain R]
 
-/-- **The discriminant in the roots is prime among symmetric polynomials.** Over a domain in which
-`2 ≠ 0`, for `n ≥ 2`, the square of the Vandermonde product of `n` variables is a prime element of
-the subalgebra of symmetric polynomials. -/
+/-- *The discriminant in the roots is prime among symmetric polynomials.* Over a domain in which
+$`2 \ne 0`, for $`n \ge 2`, the square of the Vandermonde product of {lean}`n` variables is a prime
+element of the subalgebra of symmetric polynomials. -/
 theorem prime_vandermonde_sq (h2 : (2 : R) ≠ 0) (hn : 2 ≤ n) :
     Prime (⟨_, isSymmetric_vandermonde_sq⟩ : symmetricSubalgebra (Fin n) R) := by
   set δ : MvPolynomial (Fin n) R := ∏ i : Fin n, ∏ j ∈ Ioi i, (X j - X i)

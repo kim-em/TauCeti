@@ -6,30 +6,37 @@ Authors: The Tau Ceti contributors
 module
 
 public import Mathlib.RingTheory.MvPolynomial.MonomialOrder
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Prescribed leading terms for a monomial order
 
-For a monomial order `m` on `σ →₀ ℕ`, `MonomialOrder.HasLeadingTerm m F γ a` says that no
-exponent of `F` exceeds `γ` for `m` and that the coefficient of `X ^ γ` in `F` is `a`, which may
-be `0`. Unlike `m.degree` and `m.leadingCoeff`, this is preserved by products, sums with lower
-terms and linear combinations without any hypothesis that leading coefficients do not vanish or
-multiply to zero, so it computes leading terms over every commutative semiring.
+For a monomial order $`m` on {forward_lean}`σ →₀ ℕ`, {forward}`MonomialOrder.HasLeadingTerm`
+applied to $`m`, $`F`, $`\gamma` and $`a` says that no exponent of $`F` exceeds $`\gamma` for $`m`
+and that the coefficient of $`X^{\gamma}` in $`F` is $`a`, which may be $`0`. Unlike
+{name}`MonomialOrder.degree` of $`m` and
+{name}`MonomialOrder.leadingCoeff` of $`m`, this is preserved by products, sums with lower terms and
+linear combinations without any hypothesis that leading coefficients do not vanish or multiply to
+zero, so it computes leading terms over every commutative semiring.
 
 ## Main declarations
 
-* `MonomialOrder.HasLeadingTerm`: `F` has leading term `a * X ^ γ` for `m`.
-* `MonomialOrder.HasLeadingTerm.mul`, `MonomialOrder.HasLeadingTerm.prod`,
-  `MonomialOrder.HasLeadingTerm.sum`, `MonomialOrder.HasLeadingTerm.sum_smul`: leading terms of
-  products, sums and linear combinations.
-* `MonomialOrder.linearIndependent_of_hasLeadingTerm`: linear independence from leading terms with
-  distinct exponents and independent leading coefficients.
+* {forward}`MonomialOrder.HasLeadingTerm`: $`F` has leading term $`a \cdot X^{\gamma}` for $`m`.
+* {forward}`MonomialOrder.HasLeadingTerm.mul`, {forward}`MonomialOrder.HasLeadingTerm.prod`,
+  {forward}`MonomialOrder.HasLeadingTerm.sum`, {forward}`MonomialOrder.HasLeadingTerm.sum_smul`:
+  leading terms of products, sums and linear combinations.
+* {forward}`MonomialOrder.linearIndependent_of_hasLeadingTerm`: linear independence from leading
+  terms with distinct exponents and independent leading coefficients.
 
 ## References
 
 Adapted from grh-lean (https://github.com/lsernau/grh-lean, Apache 2.0, Copyright 2026 Anthropic
-PBC), `src/Lib/GLn/SchurModule/MinorBasis.lean` (`New.GL.HasLeadingTerm` and its lemmas,
-`New.GL.linearIndependent_of_hasLeadingTerm`), stated there for the colexicographic order only.
+PBC), the file src/Lib/GLn/SchurModule/MinorBasis.lean (its version of
+{forward}`MonomialOrder.HasLeadingTerm` and its lemmas, its version of
+{forward}`MonomialOrder.linearIndependent_of_hasLeadingTerm`), stated there for the colexicographic
+order only.
 -/
 
 public section
@@ -44,8 +51,9 @@ section CommSemiring
 
 variable {A : Type*} [CommSemiring A]
 
-/-- `F` has leading term `a * X ^ γ` for the monomial order `m`: no exponent of `F` exceeds `γ`,
-and the coefficient of `X ^ γ` in `F` is `a` (which may be `0`). -/
+/-- {lean}`F` has leading term $`a \cdot X^{\gamma}` for the monomial order {lean}`m`: no exponent
+of {lean}`F` exceeds {lean}`γ`, and the coefficient of $`X^{\gamma}` in {lean}`F` is {lean}`a`
+(which may be $`0`). -/
 def HasLeadingTerm (F : MvPolynomial σ A) (γ : σ →₀ ℕ) (a : A) : Prop :=
   m.degree F ≼[m] γ ∧ F.coeff γ = a
 
@@ -66,7 +74,8 @@ theorem HasLeadingTerm.coeff_eq_zero_of_lt (hF : m.HasLeadingTerm F γ a) (h : �
     F.coeff δ = 0 :=
   m.coeff_eq_zero_of_lt (hF.degree_le.trans_lt h)
 
-/-- A polynomial has its own leading term, `m.leadingCoeff F * X ^ m.degree F`. -/
+/-- A polynomial has its own leading term,
+$`\operatorname{leadingCoeff}(F) \cdot X^{\operatorname{degree}(F)}`. -/
 theorem hasLeadingTerm_degree_leadingCoeff (F : MvPolynomial σ A) :
     m.HasLeadingTerm F (m.degree F) (m.leadingCoeff F) :=
   ⟨le_rfl, rfl⟩
@@ -97,9 +106,9 @@ theorem HasLeadingTerm.add_of_lt (hF : m.HasLeadingTerm F γ a) (hG : m.degree G
   ⟨m.degree_add_le.trans (sup_le hF.degree_le hG.le), by
     simp [hF.coeff_eq, m.coeff_eq_zero_of_lt hG]⟩
 
-/-- Let each `F i` have leading term `a i * X ^ γ i`. If `γ j` exceeds every other `γ i` with
-`i ∈ s`, then the sum of the `F i` over `s` has leading term `a j * X ^ γ j`; the index `j` may lie
-outside `s` when `a j = 0`. -/
+/-- Let each $`F(i)` have leading term $`a(i) \cdot X^{\gamma(i)}`. If {lean}`γ j` exceeds every
+other $`\gamma i` with $`i \in s`, then the sum of the $`F(i)` over {lean}`s` has leading term
+$`a(j) \cdot X^{\gamma(j)}`; the index {lean}`j` may lie outside {lean}`s` when {lean}`a j = 0`. -/
 theorem HasLeadingTerm.sum {ι : Type*} {s : Finset ι} {F : ι → MvPolynomial σ A}
     {γ : ι → σ →₀ ℕ} {a : ι → A} (h : ∀ i, m.HasLeadingTerm (F i) (γ i) (a i)) (j : ι)
     (h_lt : ∀ i ∈ s, i ≠ j → γ i ≺[m] γ j) (h_notMem : j ∉ s → a j = 0) :
@@ -112,8 +121,8 @@ theorem HasLeadingTerm.sum {ι : Type*} {s : Finset ι} {F : ι → MvPolynomial
   · rw [coeff_sum, Finset.sum_eq_single j (fun i hi hij => (h i).coeff_eq_zero_of_lt
       (h_lt i hi hij)) fun hj => (h j).coeff_eq.trans (h_notMem hj), (h j).coeff_eq]
 
-/-- A product of powers of polynomials `u j`, each with leading term the variable `X j`, has as
-leading term the monomial of the exponents, with coefficient `1`. -/
+/-- A product of powers of polynomials $`u(j)`, each with leading term the variable $`X_j`, has as
+leading term the monomial of the exponents, with coefficient $`1`. -/
 theorem hasLeadingTerm_prod_pow [Fintype σ] {u : σ → MvPolynomial σ A}
     (hu : ∀ j, m.HasLeadingTerm (u j) (Finsupp.single j 1) 1) (η : σ →₀ ℕ) :
     m.HasLeadingTerm (∏ j, u j ^ η j) η 1 := by
@@ -123,8 +132,8 @@ theorem hasLeadingTerm_prod_pow [Fintype σ] {u : σ → MvPolynomial σ A}
       HasLeadingTerm.prod (s := range (η j)) fun _ _ => hu j
   simpa [Finsupp.univ_sum_single] using HasLeadingTerm.prod (s := univ) fun j _ => h_pow j
 
-/-- A linear combination of polynomials with the same leading exponent `γ` has leading term the
-same combination of the leading coefficients times `X ^ γ`. -/
+/-- A linear combination of polynomials with the same leading exponent {lean}`γ` has leading term
+the same combination of the leading coefficients times $`X^{\gamma}`. -/
 theorem HasLeadingTerm.sum_smul {S : Type*} [CommSemiring S] [Algebra S A] {ι : Type*}
     (s : Finset ι) {F : ι → MvPolynomial σ A} {a : ι → A}
     (h : ∀ i ∈ s, m.HasLeadingTerm (F i) γ (a i)) (c : ι → S) :
@@ -139,9 +148,9 @@ end CommSemiring
 
 variable {m}
 
-/-- **Linear independence by leading terms.** Let `p ⟨k, a⟩` have leading term
-`q k a * X ^ e k`, with distinct exponents `e k` for distinct `k`. If for each `k` the leading
-coefficients `q k` are linearly independent over `S`, so are the `p`. -/
+/-- *Linear independence by leading terms.* Let $`p \langle k, a\rangle` have leading term
+$`q(k, a) \cdot X^{e(k)}`, with distinct exponents $`e(k)` for distinct $`k`. If for each $`k` the
+leading coefficients $`q(k)` are linearly independent over {lean}`S`, so are the {lean}`p`. -/
 theorem linearIndependent_of_hasLeadingTerm {A S : Type*} [CommRing A] [CommRing S]
     [Algebra S A] {K : Type*} {ι : K → Type*} [Finite K] [∀ k, Finite (ι k)]
     {p : (Σ k, ι k) → MvPolynomial σ A} {e : K → σ →₀ ℕ} (he : Function.Injective e)

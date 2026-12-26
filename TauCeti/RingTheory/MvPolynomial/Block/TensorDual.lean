@@ -9,44 +9,59 @@ public import Mathlib.Data.Finsupp.Weight
 public import Mathlib.LinearAlgebra.PiTensorProduct.Dual
 public import Mathlib.RingTheory.PiTensorProduct
 public import TauCeti.RingTheory.MvPolynomial.Basic
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Tensor products and partial contractions of linear forms on multivariate polynomials
 
-For a finite index type `ι`, an arbitrary variable type `σ`, and a commutative semiring `R`, a
-family of `R`-linear forms `l : ι → Module.Dual R (MvPolynomial σ R)` induces a tensor-product
-linear form `MvPolynomial.blockTensorDual l : Module.Dual R (MvPolynomial (ι × σ) R)` on
-polynomials in `ι`-indexed blocks of `σ`-variables, constructed by pulling back
-`PiTensorProduct.dualDistrib` along the algebra homomorphism `R[X_{ι × σ}] → ⨂_ι R[X_σ]`.
+For a finite index type $`\iota`, an arbitrary variable type $`\sigma`, and a commutative semiring
+$`R`, a family of $`R`-linear forms
+$`l : \iota \to \operatorname{Dual}_R(\operatorname{MvPolynomial}(\sigma, R))` induces a
+tensor-product linear form {forward}`MvPolynomial.blockTensorDual` $`l`, an element of
+$`\operatorname{Dual}_R(\operatorname{MvPolynomial}(\iota \times \sigma, R))`, on polynomials in
+$`\iota`-indexed blocks of $`\sigma`-variables, constructed by pulling back
+{name}`PiTensorProduct.dualDistrib` along the algebra homomorphism
+$`R[X_{\iota \times \sigma}] \to \bigotimes_\iota R[X_\sigma]`.
 
-For a chosen block `j : ι`, the partial contraction
-`MvPolynomial.blockTensorDualExcept l j : MvPolynomial (ι × σ) R →ₗ[R] MvPolynomial σ R` applies
-`l i` in every block `i ≠ j` and leaves a polynomial in block `j`. Composing with a further linear
-form `m` in block `j` recovers `blockTensorDual (Function.update l j m)`
-(`MvPolynomial.dual_apply_blockTensorDualExcept`), non-divisibility of a coefficient lifts to a
-contributing monomial in `f` (`MvPolynomial.exists_of_not_dvd_coeff_blockTensorDualExcept`), and
-total-degree bounds in block `j` are preserved
-(`MvPolynomial.blockTensorDualExcept_mem_restrictTotalDegree`).
+For a chosen block $`j : \iota`, the $`R`-linear partial contraction
+{forward}`MvPolynomial.blockTensorDualExcept` $`l\ j`, an $`R`-linear map
+$`\operatorname{MvPolynomial}(\iota \times \sigma, R) \to \operatorname{MvPolynomial}(\sigma, R)`,
+applies
+$`l(i)` in every block $`i \ne j` and leaves a polynomial in block $`j`. Composing with a further
+linear form $`m` in block $`j` recovers
+{forward}`MvPolynomial.blockTensorDual` applied to $`\operatorname{Function.update}(l, j, m)`
+({forward}`MvPolynomial.dual_apply_blockTensorDualExcept`), non-divisibility of a coefficient lifts
+to a contributing monomial in $`f`
+({forward}`MvPolynomial.exists_of_not_dvd_coeff_blockTensorDualExcept`), and total-degree bounds in
+block $`j` are preserved ({forward}`MvPolynomial.blockTensorDualExcept_mem_restrictTotalDegree`).
 
 ## Main definitions and results
 
-* `MvPolynomial.blockTensorDual`: tensor product of linear forms
-  `l : ι → Module.Dual R (MvPolynomial σ R)` acting on `MvPolynomial (ι × σ) R`.
-* `MvPolynomial.blockTensorDual_prod_rename`, `MvPolynomial.blockTensorDual_monomial`,
-  `MvPolynomial.blockTensorDual_eq_sum`, `MvPolynomial.blockTensorDual_smul_aeval`: evaluation of
-  `blockTensorDual` on block products, monomials, arbitrary polynomials, and scaled point
-  evaluations.
-* `MvPolynomial.blockTensorDualExcept`: the `R`-linear partial contraction applying `l i` for all
-  `i ≠ j`, with `MvPolynomial.blockTensorDualExcept_eq_sum`,
-  `MvPolynomial.blockTensorDualExcept_monomial`, `MvPolynomial.blockTensorDualExcept_prod_rename`,
-  `MvPolynomial.dual_apply_blockTensorDualExcept`,
-  `MvPolynomial.exists_of_not_dvd_coeff_blockTensorDualExcept`, and
-  `MvPolynomial.blockTensorDualExcept_mem_restrictTotalDegree`.
+* {forward}`MvPolynomial.blockTensorDual`: tensor product of linear forms
+  $`l : \iota \to \operatorname{Dual}_R(\operatorname{MvPolynomial}(\sigma, R))` acting on
+  $`\operatorname{MvPolynomial}(\iota \times \sigma, R)`.
+* {forward}`MvPolynomial.blockTensorDual_prod_rename`,
+  {forward}`MvPolynomial.blockTensorDual_monomial`, {forward}`MvPolynomial.blockTensorDual_eq_sum`,
+  {forward}`MvPolynomial.blockTensorDual_smul_aeval`: evaluation of
+  {forward (full := MvPolynomial.blockTensorDual)}`blockTensorDual` on block products, monomials,
+  arbitrary polynomials, and scaled point evaluations.
+* {forward}`MvPolynomial.blockTensorDualExcept`: the $`R`-linear partial contraction applying
+  $`l(i)` for all $`i \ne j`, with {forward}`MvPolynomial.blockTensorDualExcept_eq_sum`,
+  {forward}`MvPolynomial.blockTensorDualExcept_monomial`,
+  {forward}`MvPolynomial.blockTensorDualExcept_prod_rename`,
+  {forward}`MvPolynomial.dual_apply_blockTensorDualExcept`,
+  {forward}`MvPolynomial.exists_of_not_dvd_coeff_blockTensorDualExcept`, and
+  {forward}`MvPolynomial.blockTensorDualExcept_mem_restrictTotalDegree`.
 
 ## References
 
-* Adapted from `section TensorDual` in `grh/src/New/UpperBound/ElementaryDivisors/AveragingMap.lean`
-  of `grh-lean` (`https://github.com/lsernau/grh-lean`, Apache 2.0, Copyright 2026 Anthropic PBC).
+* Adapted from {lit}`section TensorDual` in
+  grh/src/New/UpperBound/ElementaryDivisors/AveragingMap.lean of grh-lean ([https://github.com/lsernau/grh-lean][grhlean], Apache 2.0, Copyright 2026
+  Anthropic PBC).
+
+[grhlean]: https://github.com/lsernau/grh-lean
 -/
 
 public section
@@ -63,9 +78,10 @@ section BlockTensorDual
 
 variable {ι σ R : Type*} [CommSemiring R]
 
-/-- The tensor product of linear forms `l : ι → Dual R (MvPolynomial σ R)` on polynomials in
-`ι`-indexed blocks of `σ`-variables, obtained by pulling back `PiTensorProduct.dualDistrib` along
-the algebra homomorphism `MvPolynomial (ι × σ) R →ₐ[R] ⨂[R] _ : ι, MvPolynomial σ R`. -/
+/-- The tensor product of linear forms {lean}`l : ι → Dual R (MvPolynomial σ R)` on polynomials in
+{lean}`ι`-indexed blocks of {lean}`σ`-variables, obtained by pulling back
+{name}`PiTensorProduct.dualDistrib` along the algebra homomorphism
+{lean}`MvPolynomial (ι × σ) R →ₐ[R] PiTensorProduct R fun _ : ι ↦ MvPolynomial σ R`. -/
 def blockTensorDual [Finite ι] (l : ι → Dual R (MvPolynomial σ R)) :
     Dual R (MvPolynomial (ι × σ) R) :=
   open scoped Classical in
@@ -73,8 +89,8 @@ def blockTensorDual [Finite ι] (l : ι → Dual R (MvPolynomial σ R)) :
     (aeval fun v : ι × σ ↦ singleAlgHom v.1 (X v.2) :
       MvPolynomial (ι × σ) R →ₐ[R] PiTensorProduct R fun _ : ι ↦ MvPolynomial σ R).toLinearMap
 
-/-- On a product of polynomials `f j`, one in each block `j : ι`, the tensor product of the forms
-`l j` is the product of the values `l j (f j)`. -/
+/-- On a product of polynomials $`f(j)`, one in each block $`j : \iota`, the tensor product of the
+forms $`l(j)` is the product of the values $`l(j)(f(j))`. -/
 theorem blockTensorDual_prod_rename [Fintype ι] (l : ι → Dual R (MvPolynomial σ R))
     (f : ι → MvPolynomial σ R) :
     blockTensorDual l (∏ j : ι, rename (fun v : σ ↦ (j, v)) (f j)) = ∏ j : ι, l j (f j) := by
@@ -87,8 +103,9 @@ theorem blockTensorDual_prod_rename [Fintype ι] (l : ι → Dual R (MvPolynomia
     simp [← Ψ.comp_apply, h_block, ← tprod_prod, univ_prod_mulSingle]
   rw [blockTensorDual, LinearMap.comp_apply, AlgHom.toLinearMap_apply, hΨ, dualDistrib_apply]
 
-/-- On a monomial `monomial ν c`, `blockTensorDual l` evaluates to `c` times the product over
-`j : ι` of `l j (monomial (ν.curry j) 1)`. -/
+/-- On a monomial {lean}`monomial ν c`, {lean}`blockTensorDual l` evaluates to {lean}`c` times the
+product over $`j : \iota` of $`l(j)` applied to the
+monomial with exponent $`\nu.\operatorname{curry}(j)` and coefficient $`1`. -/
 @[simp]
 theorem blockTensorDual_monomial [Fintype ι] (l : ι → Dual R (MvPolynomial σ R))
     (ν : ι × σ →₀ ℕ) (c : R) :
@@ -96,15 +113,15 @@ theorem blockTensorDual_monomial [Fintype ι] (l : ι → Dual R (MvPolynomial �
   rw [← smul_monomial_one, map_smul, smul_eq_mul, monomial_eq_prod_rename_curry,
     blockTensorDual_prod_rename]
 
-/-- Expansion of `blockTensorDual l f` as a sum over `f.support`. -/
+/-- Expansion of {lean}`blockTensorDual l f` as a sum over {lean}`f.support`. -/
 theorem blockTensorDual_eq_sum [Fintype ι] (l : ι → Dual R (MvPolynomial σ R))
     (f : MvPolynomial (ι × σ) R) :
     blockTensorDual l f = ∑ ν ∈ f.support, f.coeff ν * ∏ j : ι, l j (monomial (ν.curry j) 1) := by
   simp only [f.linearMap_apply_eq_sum_coeff_smul (blockTensorDual l), smul_eq_mul,
     blockTensorDual_monomial, one_mul]
 
-/-- On blockwise scaled evaluations `j ↦ z j • (aeval (x j)).toLinearMap`, `blockTensorDual`
-evaluates to `(∏ j, z j) * eval (fun v ↦ x v.1 v.2) f`. -/
+/-- On blockwise scaled evaluations $`j \mapsto z(j) \cdot \operatorname{aeval}(x(j))`,
+{name}`blockTensorDual` evaluates to {lean}`(∏ j, z j) * eval (fun v ↦ x v.1 v.2) f`. -/
 theorem blockTensorDual_smul_aeval [Fintype ι] (z : ι → R) (x : ι → σ → R)
     (f : MvPolynomial (ι × σ) R) :
     blockTensorDual (fun j : ι ↦ z j • (aeval (x j)).toLinearMap) f =
@@ -123,8 +140,8 @@ theorem blockTensorDual_smul_aeval [Fintype ι] (z : ι → R) (x : ι → σ �
 
 /-! ### Partial contraction in all blocks except one -/
 
-/-- The `R`-linear map applying the forms `l i` in all blocks `i ≠ j` of variables and leaving a
-polynomial in block `j`. -/
+/-- The {lean}`R`-linear map applying the forms $`l(i)` in all blocks $`i \ne j` of variables and
+leaving a polynomial in block {lean}`j`. -/
 def blockTensorDualExcept [Finite ι] (l : ι → Dual R (MvPolynomial σ R)) (j : ι) :
     MvPolynomial (ι × σ) R →ₗ[R] MvPolynomial σ R :=
   open scoped Classical in
@@ -132,7 +149,7 @@ def blockTensorDualExcept [Finite ι] (l : ι → Dual R (MvPolynomial σ R)) (j
   (basisMonomials (ι × σ) R).constr R fun ν : ι × σ →₀ ℕ ↦
     (∏ i ∈ Finset.univ.erase j, l i (monomial (ν.curry i) 1)) • monomial (ν.curry j) 1
 
-/-- Value of `blockTensorDualExcept l j` on a monomial `monomial ν c`. -/
+/-- Value of {lean}`blockTensorDualExcept l j` on a monomial {lean}`monomial ν c`. -/
 @[simp]
 theorem blockTensorDualExcept_monomial [Fintype ι] [DecidableEq ι]
     (l : ι → Dual R (MvPolynomial σ R)) (j : ι) (ν : ι × σ →₀ ℕ) (c : R) :
@@ -146,7 +163,7 @@ theorem blockTensorDualExcept_monomial [Fintype ι] [DecidableEq ι]
   congr 2
   exact Finset.prod_congr (by ext i; simp) fun _ _ ↦ rfl
 
-/-- Explicit sum formula for `blockTensorDualExcept l j f`. -/
+/-- Explicit sum formula for {lean}`blockTensorDualExcept l j f`. -/
 theorem blockTensorDualExcept_eq_sum [Fintype ι] [DecidableEq ι]
     (l : ι → Dual R (MvPolynomial σ R)) (j : ι) (f : MvPolynomial (ι × σ) R) :
     blockTensorDualExcept l j f = ∑ ν ∈ f.support,
@@ -165,8 +182,8 @@ private theorem prod_update_apply [Fintype ι] [DecidableEq ι]
     funext fun i ↦ Function.apply_update (fun k φ ↦ φ (g k)) l j m i
   rw [hupd, Finset.prod_update_of_mem (Finset.mem_univ j), Finset.sdiff_singleton_eq_erase]
 
-/-- Applying a form `m` to `blockTensorDualExcept l j f` recovers
-`blockTensorDual (Function.update l j m) f`. -/
+/-- Applying a form {lean}`m` to {lean}`blockTensorDualExcept l j f` recovers
+{lean}`blockTensorDual (Function.update l j m) f`. -/
 theorem dual_apply_blockTensorDualExcept [Finite ι] [DecidableEq ι]
     (l : ι → Dual R (MvPolynomial σ R)) (j : ι) (m : Dual R (MvPolynomial σ R))
     (f : MvPolynomial (ι × σ) R) :
@@ -176,8 +193,9 @@ theorem dual_apply_blockTensorDualExcept [Finite ι] [DecidableEq ι]
   refine Finset.sum_congr rfl fun ν _ ↦ ?_
   rw [map_smul, smul_eq_mul, mul_assoc, prod_update_apply, mul_comm (m _)]
 
-/-- On a product of block polynomials `∏ i, rename (i, ·) (f i)`, `blockTensorDualExcept l j`
-evaluates all blocks `i ≠ j` by `l i` and leaves `f j`. -/
+/-- On a product of block polynomials {lean}`∏ i, rename (i, ·) (f i)`,
+{lean}`blockTensorDualExcept l j` evaluates all blocks $`i \ne j` by $`l(i)` and leaves {lean}`f j`.
+-/
 theorem blockTensorDualExcept_prod_rename [Fintype ι] [DecidableEq ι]
     (l : ι → Dual R (MvPolynomial σ R)) (j : ι) (f : ι → MvPolynomial σ R) :
     blockTensorDualExcept l j (∏ i : ι, rename (fun v : σ ↦ (i, v)) (f i)) =
@@ -189,9 +207,10 @@ theorem blockTensorDualExcept_prod_rename [Fintype ι] [DecidableEq ι]
   rw [blockTensorDual_prod_rename, prod_update_apply] at h
   rw [smul_eq_C_mul, coeff_C_mul, ← lcoeff_apply R α, h, lcoeff_apply, mul_comm]
 
-/-- If `z` does not divide the `α`-coefficient of `blockTensorDualExcept l j f`, then `α` is the
-`j`-th block slice `ν.curry j` of some exponent `ν` whose coefficient in `f` is not divisible by `z`
-and whose remaining block slices are not killed by `l i` (`i ≠ j`). -/
+/-- If {lean}`z` does not divide the {lean}`α`-coefficient of {lean}`blockTensorDualExcept l j f`,
+then {lean}`α` is the {lean}`j`-th block slice {forward_lean}`(ν : ι × σ →₀ ℕ).curry j` of some
+exponent $`\nu` whose coefficient in {lean}`f` is not divisible by {lean}`z` and whose remaining
+block slices are not killed by $`l(i)` ($`i \ne j`). -/
 theorem exists_of_not_dvd_coeff_blockTensorDualExcept [Finite ι] (f : MvPolynomial (ι × σ) R)
     {l : ι → Dual R (MvPolynomial σ R)} {j : ι} {z : R} {α : σ →₀ ℕ}
     (h_coeff : ¬z ∣ (blockTensorDualExcept l j f).coeff α) :
@@ -210,8 +229,8 @@ theorem exists_of_not_dvd_coeff_blockTensorDualExcept [Finite ι] (f : MvPolynom
     exact Finset.prod_eq_zero (Finset.mem_erase.2 ⟨hi, Finset.mem_univ i⟩) h_zero
   · exact ite_eq_right (Ne.symm h_part)
 
-/-- `blockTensorDualExcept l j f` has total degree at most `D` whenever every exponent `ν` in the
-support of `f` has `j`-th block slice of degree at most `D`. -/
+/-- {lean}`blockTensorDualExcept l j f` has total degree at most {lean}`D` whenever every exponent
+$`\nu` in the support of {lean}`f` has {lean}`j`-th block slice of degree at most {lean}`D`. -/
 theorem blockTensorDualExcept_mem_restrictTotalDegree [Finite ι]
     (l : ι → Dual R (MvPolynomial σ R)) (j : ι) {f : MvPolynomial (ι × σ) R} {D : ℕ}
     (h_degree : ∀ ν : ι × σ →₀ ℕ, f.coeff ν ≠ 0 → (ν.curry j).degree ≤ D) :

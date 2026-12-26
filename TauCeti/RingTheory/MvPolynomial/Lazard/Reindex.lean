@@ -6,6 +6,9 @@ Authors: The Tau Ceti contributors
 module
 
 public import TauCeti.RingTheory.MvPolynomial.Lazard.Valuation
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Lazard valuations in a specified coordinate order
@@ -15,7 +18,7 @@ from the variables of a polynomial to a linearly ordered type therefore specifie
 order: rename the polynomial along the equivalence and reindex the point by its inverse before
 taking the ordinary Lazard valuation.
 
-`MvPolynomial.lazardValuationReindex` packages this simultaneous reindexing.  It preserves
+{forward}`MvPolynomial.lazardValuationReindex` packages this simultaneous reindexing.  It preserves
 evaluation at the original point, so its zero and top cases have the same intrinsic
 characterizations as the ordinary valuation.  Reindexings compose, renaming by the
 inverse equivalence cancels the reindexing, and the basic product law continues to hold.
@@ -39,7 +42,7 @@ namespace MvPolynomial
 
 variable {R σ τ υ : Type*}
 
-/-- The Lazard valuation after ordering the variables of `p` through an equivalence `e`.
+/-- The Lazard valuation after ordering the variables of {lean}`p` through an equivalence {lean}`e`.
 The point is reindexed simultaneously, so polynomial evaluation is unchanged. -/
 noncomputable def lazardValuationReindex [CommSemiring R] [LinearOrder τ] [WellFoundedGT τ]
     (p : MvPolynomial σ R) (e : σ ≃ τ) (a : σ → R) : WithTop (Lex (τ →₀ ℕ)) :=

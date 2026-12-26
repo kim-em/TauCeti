@@ -7,54 +7,62 @@ module
 
 public import TauCeti.RingTheory.MvPolynomial.Demazure.Basic
 import Mathlib.Tactic.LinearCombination
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Demazure–Lusztig operators on polynomials
 
-For a commutative ring `R`, a parameter `t : R` and distinct variable indices `i ≠ j`, the
-Demazure–Lusztig operator `demazureLusztig t h` acts on `MvPolynomial σ R` by
-`T f = t f - (t X i - X j) ∂ f`, where `∂ = demazure R h` is the exact divided difference
-`(f - s f) / (X i - X j)` and `s` swaps `X i` and `X j`. Over a field, this is the rational
-formula `T f = t f + ((t X i - X j) / (X i - X j)) (s f - f)`; the integral divided difference
-shows that the quotient is a polynomial, with no inverse of `X i - X j` needed in `R`.
-The operators satisfy the relations of the finite Hecke algebra in the normalization with
-eigenvalues `t` and `-1`, together with the cross relation `T X_i T = t X_j`.
+For a commutative ring $`R`, a parameter $`t : R` and distinct variable indices $`i \ne j`, the
+Demazure–Lusztig operator {forward}`TauCeti.demazureLusztig` applied to $`t` and $`h` acts on
+the polynomial ring {name}`MvPolynomial` in variables $`\sigma` over $`R` by
+$`T f = t f - (t X i - X j) \partial f`, where $`\partial = \operatorname{demazure}(R, h)` is
+the exact divided difference $`(f - s f) / (X_i - X_j)` and $`s` swaps $`X_i` and $`X_j`.
+Over a field, this is the rational formula $`T f = t f + ((t X_i - X_j) / (X_i - X_j)) (s f - f)`;
+the integral divided difference shows that the quotient is a polynomial, with no inverse of
+$`X_i - X_j` needed in $`R`. The operators satisfy the relations of the finite Hecke algebra in
+the normalization with eigenvalues $`t` and $`-1`, together with the cross
+relation $`T X_i T = t X_j`.
 
 ## Main definitions
 
-* `TauCeti.demazureLusztig t h`: the Demazure–Lusztig operator for the ordered pair `(i, j)`.
-* `TauCeti.adjDemazureLusztig t n i`: the operator `T_i` for the adjacent variables `i` and
-  `i + 1` of `Fin n`.
+* {forward}`TauCeti.demazureLusztig` $`t` $`h`: the Demazure–Lusztig operator for the ordered pair
+  $`(i, j)`.
+* {forward}`TauCeti.adjDemazureLusztig` $`t` $`n` $`i`: the operator $`T_i` for the adjacent
+  variables $`i` and $`i + 1` of {forward_lean}`Fin n`.
 
 ## Main results
 
-* `TauCeti.demazureLusztig_apply`, `TauCeti.X_sub_X_mul_demazureLusztig`,
-  `TauCeti.demazureLusztig_eq_iff`: the integral and the cleared-denominator forms of the
+* {forward}`TauCeti.demazureLusztig_apply`, {forward}`TauCeti.X_sub_X_mul_demazureLusztig`,
+  {forward}`TauCeti.demazureLusztig_eq_iff`: the integral and the cleared-denominator forms of the
   operator.
-* `TauCeti.map_demazureLusztig`: in a division ring where `X i` and `X j` have distinct images, the
-  operator is given by the rational formula.
-* `TauCeti.demazureLusztig_of_rename_eq`, `TauCeti.demazureLusztig_one`,
-  `TauCeti.demazureLusztig_X_left`, `TauCeti.demazureLusztig_X_right`: evaluations, in
-  particular `T 1 = t`, `T X_i = X_j` and `T X_j = t X_i + (t - 1) X_j`.
-* `TauCeti.demazureLusztig_one_eq_rename`: at `t = 1` the operator is the transposition of the
-  two variables.
-* `TauCeti.demazureLusztig_sq`: the quadratic relation `T² = (t - 1) T + t`.
-* `TauCeti.demazureLusztig_mul`: the Bernstein relation
-  `T (p f) = (s p) (T f) - (t - 1) X_j (∂ p) f` for every polynomial `p`, with the special cases
-  `TauCeti.demazureLusztig_X_left_mul`, `T (X_i f) = X_j T f - (t - 1) X_j f`, and
-  `TauCeti.demazureLusztig_X_right_mul`; the consequence
-  `TauCeti.demazureLusztig_X_left_mul_demazureLusztig` is the cross relation `T X_i T = t X_j`.
-* `TauCeti.demazureLusztig_X_mul_of_ne`, `TauCeti.demazureLusztig_comm`: operators commute
-  with the other variables and with each other for disjoint pairs.
-* `TauCeti.rename_demazureLusztig`: injective renamings of the variables transport the operators.
-* `TauCeti.demazureLusztig_braid`: the braid relation for three distinct variables.
-* `TauCeti.adjDemazureLusztig_sq`, `TauCeti.adjDemazureLusztig_braid`,
-  `TauCeti.adjDemazureLusztig_comm`: the quadratic, braid and far-commutation relations for the
-  adjacent operators.
+* {forward}`TauCeti.map_demazureLusztig`: in a division ring where $`X_i` and $`X_j` have
+  distinct images, the operator is given by the rational formula.
+* {forward}`TauCeti.demazureLusztig_of_rename_eq`, {forward}`TauCeti.demazureLusztig_one`,
+  {forward}`TauCeti.demazureLusztig_X_left`, {forward}`TauCeti.demazureLusztig_X_right`:
+  evaluations, in particular $`T 1 = t`, $`T X_i = X_j` and $`T X_j = t X_i + (t - 1) X_j`.
+* {forward}`TauCeti.demazureLusztig_one_eq_rename`: at $`t = 1` the operator is the transposition of
+  the two variables.
+* {forward}`TauCeti.demazureLusztig_sq`: the quadratic relation $`T^2 = (t - 1) T + t`.
+* {forward}`TauCeti.demazureLusztig_mul`: the Bernstein relation
+  $`T(p f) = (s p)(T f) - (t - 1) X_j (\partial p) f` for every polynomial $`p`, with the special
+  cases {forward}`TauCeti.demazureLusztig_X_left_mul`, $`T(X_i f) = X_j T f - (t - 1) X_j f`, and
+  {forward}`TauCeti.demazureLusztig_X_right_mul`; the consequence
+  {forward}`TauCeti.demazureLusztig_X_left_mul_demazureLusztig` is the cross relation
+  $`T X_i T = t X_j`.
+* {forward}`TauCeti.demazureLusztig_X_mul_of_ne`, {forward}`TauCeti.demazureLusztig_comm`: operators
+  commute with the other variables and with each other for disjoint pairs.
+* {forward}`TauCeti.rename_demazureLusztig`: injective renamings of the variables transport the
+  operators.
+* {forward}`TauCeti.demazureLusztig_braid`: the braid relation for three distinct variables.
+* {forward}`TauCeti.adjDemazureLusztig_sq`, {forward}`TauCeti.adjDemazureLusztig_braid`,
+  {forward}`TauCeti.adjDemazureLusztig_comm`: the quadratic, braid and far-commutation relations for
+  the adjacent operators.
 
 ## References
 
-* I. G. Macdonald, *Affine Hecke Algebras and Orthogonal Polynomials*, Cambridge Tracts in
+* I. G. Macdonald, _Affine Hecke Algebras and Orthogonal Polynomials_, Cambridge Tracts in
   Mathematics 157, Cambridge University Press, 2003, §4.3, (4.3.1)–(4.3.3), pp. 62–63, and §4.2
   for the Bernstein relation.
 -/
@@ -67,8 +75,8 @@ open MvPolynomial
 
 variable {R : Type*} [CommRing R] {σ : Type*} [DecidableEq σ] {i j k l : σ}
 
-/-- The Demazure–Lusztig operator `f ↦ t f - (t X i - X j) ∂ f` for an ordered pair of distinct
-variables, where `∂` is the divided difference `demazure R h`. -/
+/-- The Demazure–Lusztig operator $`f \mapsto t f - (t X i - X j) \partial f` for an ordered pair of
+distinct variables, where $`\partial` is the divided difference {lean}`demazure R h`. -/
 noncomputable def demazureLusztig (t : R) (h : i ≠ j) : Module.End R (MvPolynomial σ R) :=
   t • LinearMap.id - LinearMap.mulLeft R (C t * X i - X j) ∘ₗ demazure R h
 
@@ -78,8 +86,8 @@ theorem demazureLusztig_def (t : R) (h : i ≠ j) :
     demazureLusztig t h =
       t • LinearMap.id - LinearMap.mulLeft R (C t * X i - X j) ∘ₗ demazure R h := (rfl)
 
-/-- The Demazure–Lusztig operator for the adjacent variables numbered `i` and `i + 1` in
-`Fin n`. For zero or one variable, the indexing type is empty. -/
+/-- The Demazure–Lusztig operator for the adjacent variables numbered {lean}`i` and $`i + 1` in
+{lean}`Fin n`. For zero or one variable, the indexing type is empty. -/
 noncomputable def adjDemazureLusztig (t : R) (n : ℕ) (i : Fin (n - 1)) :
     Module.End R (MvPolynomial (Fin n) R) :=
   demazureLusztig t (i := ⟨i, by omega⟩) (j := ⟨i + 1, by omega⟩) (by simp [Fin.ext_iff])
@@ -102,14 +110,15 @@ theorem demazureLusztig_congr {i i' j j' : σ} (t : R) (hi : i = i') (hj : j = j
   subst hi hj
   rfl
 
-/-- The Demazure–Lusztig operator with its denominator `X i - X j` cleared. -/
+/-- The Demazure–Lusztig operator with its denominator {lean}`(X i - X j : MvPolynomial σ R)`
+cleared. -/
 theorem X_sub_X_mul_demazureLusztig (t : R) (h : i ≠ j) (f : MvPolynomial σ R) :
     (X i - X j) * demazureLusztig t h f =
       C t * (X i - X j) * f + (C t * X i - X j) * (rename (Equiv.swap i j) f - f) := by
   linear_combination (X i - X j) * demazureLusztig_apply t h f -
     (C t * X i - X j) * X_sub_X_mul_demazure h f
 
-/-- A polynomial is the Demazure–Lusztig image of `f` exactly when it satisfies the
+/-- A polynomial is the Demazure–Lusztig image of {lean}`f` exactly when it satisfies the
 cleared-denominator identity. -/
 theorem demazureLusztig_eq_iff (t : R) (h : i ≠ j) {f g : MvPolynomial σ R} :
     demazureLusztig t h f = g ↔
@@ -118,9 +127,9 @@ theorem demazureLusztig_eq_iff (t : R) (h : i ≠ j) {f g : MvPolynomial σ R} :
   rw [← X_sub_X_mul_demazureLusztig t h]
   exact ⟨fun he ↦ by rw [he], fun he ↦ (isRegular_X_sub_X (R := R) h).left he.symm⟩
 
-/-- In a division ring where the two variables have distinct images, the Demazure–Lusztig
-operator is `f ↦ t f + ((t X i - X j) / (X i - X j)) (s f - f)`, with `s` the transposition of
-the two variables. -/
+/-- In a division ring where the two variables have distinct images, the Demazure–Lusztig operator
+is $`f \mapsto t f + ((t X i - X j) / (X i - X j)) (s f - f)`, with $`s` the transposition of the
+two variables. -/
 theorem map_demazureLusztig {K : Type*} [DivisionRing K] (φ : MvPolynomial σ R →+* K) (t : R)
     (h : i ≠ j) (hφ : φ (X i) ≠ φ (X j)) (f : MvPolynomial σ R) :
     φ (demazureLusztig t h f) = φ (C t) * φ f +
@@ -140,43 +149,45 @@ theorem map_demazureLusztig {K : Type*} [DivisionRing K] (φ : MvPolynomial σ R
         exact congrArg (fun p ↦ (φ (X i - X j))⁻¹ * φ p) (by ring)
     _ = _ := by rw [mul_add, inv_mul_cancel_left₀ hd, div_eq_mul_inv, ← mul_assoc, hc.eq]
 
-/-- A polynomial fixed by the transposition is an eigenvector of eigenvalue `t`. -/
+/-- A polynomial fixed by the transposition is an eigenvector of eigenvalue {lean}`t`. -/
 theorem demazureLusztig_of_rename_eq (t : R) (h : i ≠ j) {f : MvPolynomial σ R}
     (hf : rename (Equiv.swap i j) f = f) : demazureLusztig t h f = C t * f := by
   rw [demazureLusztig_apply, (demazure_eq_zero_iff h).2 hf, mul_zero, sub_zero]
 
-/-- Demazure–Lusztig operators multiply constants by `t`. -/
+/-- Demazure–Lusztig operators multiply constants by {lean}`t`. -/
 @[simp]
 theorem demazureLusztig_C (t : R) (h : i ≠ j) (r : R) :
     demazureLusztig t h (C r : MvPolynomial σ R) = C (t * r) := by
   rw [demazureLusztig_of_rename_eq t h (rename_C _ r), C_mul]
 
-/-- Demazure–Lusztig operators send `1` to `t`. -/
+/-- Demazure–Lusztig operators send $`1` to {lean}`t`. -/
 @[simp]
 theorem demazureLusztig_one (t : R) (h : i ≠ j) :
     demazureLusztig t h (1 : MvPolynomial σ R) = C t := by
   rw [← C_1, demazureLusztig_C, mul_one]
 
-/-- The Demazure–Lusztig operator for `(i, j)` sends `X i` to `X j`. -/
+/-- The Demazure–Lusztig operator for $`(i, j)` sends {lean}`(X i : MvPolynomial σ R)` to
+{lean}`(X j : MvPolynomial σ R)`. -/
 @[simp]
 theorem demazureLusztig_X_left (t : R) (h : i ≠ j) : demazureLusztig t h (X i) = X j := by
   rw [demazureLusztig_apply, demazure_X_left]
   ring
 
-/-- The Demazure–Lusztig operator for `(i, j)` sends `X j` to `t X i + (t - 1) X j`. -/
+/-- The Demazure–Lusztig operator for $`(i, j)` sends {lean}`(X j : MvPolynomial σ R)` to
+$`t X_i + (t - 1) X_j`. -/
 @[simp]
 theorem demazureLusztig_X_right (t : R) (h : i ≠ j) :
     demazureLusztig t h (X j) = C t * X i + C (t - 1) * X j := by
   rw [demazureLusztig_apply, demazure_X_right, map_sub, map_one]
   ring
 
-/-- A variable outside the pair is multiplied by `t`. -/
+/-- A variable outside the pair is multiplied by {lean}`t`. -/
 @[simp]
 theorem demazureLusztig_X_of_ne (t : R) (h : i ≠ j) (hi : l ≠ i) (hj : l ≠ j) :
     demazureLusztig t h (X l) = C t * X l :=
   demazureLusztig_of_rename_eq t h (by rw [rename_X, Equiv.swap_apply_of_ne_of_ne hi hj])
 
-/-- At `t = 1` the Demazure–Lusztig operator is the transposition of the two variables. -/
+/-- At $`t = 1` the Demazure–Lusztig operator is the transposition of the two variables. -/
 @[simp]
 theorem demazureLusztig_one_eq_rename (h : i ≠ j) :
     demazureLusztig (1 : R) h = (rename (R := R) (Equiv.swap i j)).toLinearMap := by
@@ -193,7 +204,7 @@ theorem demazure_demazureLusztig (t : R) (h : i ≠ j) (f : MvPolynomial σ R) :
     demazure_X_right, rename_C, demazure_demazure]
   ring
 
-/-- The quadratic relation `T (T f) = (t - 1) T f + t f`. -/
+/-- The quadratic relation $`T(T f) = (t - 1) T f + t f`. -/
 @[simp]
 theorem demazureLusztig_demazureLusztig (t : R) (h : i ≠ j) (f : MvPolynomial σ R) :
     demazureLusztig t h (demazureLusztig t h f) =
@@ -202,7 +213,7 @@ theorem demazureLusztig_demazureLusztig (t : R) (h : i ≠ j) (f : MvPolynomial 
     demazureLusztig_apply, map_sub, map_one]
   ring
 
-/-- The quadratic Hecke relation `T² = (t - 1) T + t` with eigenvalues `t` and `-1`. -/
+/-- The quadratic Hecke relation $`T^2 = (t - 1) T + t` with eigenvalues {lean}`t` and $`-1`. -/
 @[simp]
 theorem demazureLusztig_sq (t : R) (h : i ≠ j) :
     demazureLusztig t h ^ 2 = (t - 1) • demazureLusztig t h + t • 1 := by
@@ -213,7 +224,7 @@ theorem demazureLusztig_sq (t : R) (h : i ≠ j) :
 
 /-- The Bernstein relation: commuting a multiplication operator past the Demazure–Lusztig
 operator applies the transposition to the multiplier, up to the correction
-`-(t - 1) X j ∂ p`. -/
+$`-(t - 1) X j \partial p`. -/
 theorem demazureLusztig_mul (t : R) (h : i ≠ j) (p f : MvPolynomial σ R) :
     demazureLusztig t h (p * f) =
       rename (Equiv.swap i j) p * demazureLusztig t h f -
@@ -221,19 +232,19 @@ theorem demazureLusztig_mul (t : R) (h : i ≠ j) (p f : MvPolynomial σ R) :
   simp only [demazureLusztig_apply, demazure_mul, map_sub, map_one]
   linear_combination (-C t * f) * X_sub_X_mul_demazure h p
 
-/-- The Bernstein relation `T (X_i f) = X_j T f - (t - 1) X_j f`. -/
+/-- The Bernstein relation $`T(X_i f) = X_j T f - (t - 1) X_j f`. -/
 theorem demazureLusztig_X_left_mul (t : R) (h : i ≠ j) (f : MvPolynomial σ R) :
     demazureLusztig t h (X i * f) = X j * demazureLusztig t h f - C (t - 1) * X j * f := by
   rw [demazureLusztig_apply, demazureLusztig_apply, demazure_X_left_mul, map_sub, map_one]
   ring
 
-/-- The Bernstein relation for the second variable, `T (X_j f) = X_i T f + (t - 1) X_j f`. -/
+/-- The Bernstein relation for the second variable, $`T(X_j f) = X_i T f + (t - 1) X_j f`. -/
 theorem demazureLusztig_X_right_mul (t : R) (h : i ≠ j) (f : MvPolynomial σ R) :
     demazureLusztig t h (X j * f) = X i * demazureLusztig t h f + C (t - 1) * X j * f := by
   rw [demazureLusztig_mul, rename_X, Equiv.swap_apply_right, demazure_X_right]
   ring
 
-/-- The cross relation `T X_i T = t X_j`. -/
+/-- The cross relation $`T X_i T = t X_j`. -/
 theorem demazureLusztig_X_left_mul_demazureLusztig (t : R) (h : i ≠ j)
     (f : MvPolynomial σ R) :
     demazureLusztig t h (X i * demazureLusztig t h f) = C t * X j * f := by
@@ -291,13 +302,13 @@ theorem demazureLusztig_braid (t : R) (hij : i ≠ j) (hjk : j ≠ k) (hik : i �
     Equiv.swap_apply_of_ne_of_ne hik.symm hjk.symm, Equiv.swap_apply_of_ne_of_ne hij hik]
   linear_combination -(C t * X i - X j) * (C t * X i - X k) * (C t * X j - X k) * hb
 
-/-- The quadratic Hecke relation `T_i² = (t - 1) T_i + t` for the adjacent operators. -/
+/-- The quadratic Hecke relation $`T_i^2 = (t - 1) T_i + t` for the adjacent operators. -/
 @[simp]
 theorem adjDemazureLusztig_sq (t : R) (n : ℕ) (i : Fin (n - 1)) :
     adjDemazureLusztig t n i ^ 2 = (t - 1) • adjDemazureLusztig t n i + t • 1 :=
   demazureLusztig_sq t _
 
-/-- The braid relation `T_i T_j T_i = T_j T_i T_j` for adjacent operators with `j = i + 1`. -/
+/-- The braid relation $`T_i T_j T_i = T_j T_i T_j` for adjacent operators with $`j = i + 1`. -/
 theorem adjDemazureLusztig_braid (t : R) (n : ℕ) {i j : Fin (n - 1)} (hij : (i : ℕ) + 1 = j) :
     adjDemazureLusztig t n i * adjDemazureLusztig t n j * adjDemazureLusztig t n i =
       adjDemazureLusztig t n j * adjDemazureLusztig t n i * adjDemazureLusztig t n j := by
@@ -308,7 +319,7 @@ theorem adjDemazureLusztig_braid (t : R) (n : ℕ) {i j : Fin (n - 1)} (hij : (i
   rw [adjDemazureLusztig_def, hj]
   exact demazureLusztig_braid t _ _ (by simp [Fin.ext_iff])
 
-/-- Adjacent operators `T_i` and `T_j` with `i + 1 < j` commute. -/
+/-- Adjacent operators $`T_i` and $`T_j` with $`i + 1 < j` commute. -/
 theorem adjDemazureLusztig_comm (t : R) (n : ℕ) {i j : Fin (n - 1)} (hij : (i : ℕ) + 1 < j) :
     Commute (adjDemazureLusztig t n i) (adjDemazureLusztig t n j) := by
   rw [adjDemazureLusztig_def, adjDemazureLusztig_def]

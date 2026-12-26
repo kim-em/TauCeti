@@ -11,52 +11,56 @@ public import TauCeti.RingTheory.MvPolynomial.Symmetric.Elementary
 public import TauCeti.LinearAlgebra.Matrix.Determinant.OffsetSign
 import Mathlib.Tactic.LinearCombination
 import TauCeti.Algebra.Ring.Parity
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
-# The `h`--`e` convolution and the Toeplitz inverse
+# The $`h`--$`e` convolution and the Toeplitz inverse
 
-The complete homogeneous symmetric polynomials `h_n` and the elementary symmetric polynomials
-`e_n` are related by the generating-function identity
+The complete homogeneous symmetric polynomials $`h_n` and the elementary symmetric polynomials
+$`e_n` are related by the generating-function identity
 
-`(∑ₙ hₙ tⁿ) · (∑ₙ (-1)ⁿ eₙ tⁿ) = 1`,
+$`\left(\sum_n h_n t^n\right) \cdot \left(\sum_n (-1)^n e_n t^n\right) = 1`,
 
 whose coefficient form is the convolution
 
-`∑_{r + s = m} h_r · (-1)ˢ e_s = δ_{m0}`.
+$`\sum_{r + s = m} h_r \cdot (-1)^s e_s = \delta_{m_0}`.
 
-This is the Toeplitz-inverse identity behind the dual (transpose) Jacobi--Trudi formula: the
-matrix `(h_{j - i})` and the matrix `((-1)^{j - i} e_{j - i})` are inverse to each other, so the
-`s_μ` minor of the first is complementary to the `s_{μᵀ}` minor of the second.  Both matrices
-are upper unitriangular, hence have determinant `1`, so the Schur-complement inversion is exact.
+This is the Toeplitz-inverse identity behind the dual (transpose) Jacobi--Trudi formula: the matrix
+$`(h_{j - i})` and the matrix $`((-1)^{j - i} e_{j - i})` are inverse to each other, so the
+$`s_{\mu}` minor of the first is complementary to the $`s_{\mu^T}` minor of the second. Both
+matrices are upper unitriangular, hence have determinant $`1`, so the Schur-complement inversion is
+exact.
 
-Determinantal formulas index `h` and `e` by integers, with `h_m = e_m = 0` for `m < 0`;
-`TauCeti.hsymmInt` and `TauCeti.esymmInt` are these integer-indexed polynomials.
+Determinantal formulas index $`h` and $`e` by integers, with $`h_m = e_m = 0` for $`m < 0`;
+{name}`TauCeti.hsymmInt` and {name}`TauCeti.esymmInt` are these integer-indexed polynomials.
 
 ## Main results
 
-* `TauCeti.mk_hsymm_mul_mk_neg_one_pow_mul_esymm_eq_one`: the generating functions of `h` and
-  signed `e` are inverse.
-* `TauCeti.sum_antidiagonal_hsymm_mul_neg_one_pow_mul_esymm`: the convolution
-  `∑_{r + s = m} h_r · (-1)ˢ e_s = δ_{m0}`.
-* `TauCeti.esymm_succ_eq_sum_hsymm`: the convolution solved for `e_{k+1}`, in terms of
-  `h₁, …, h_{k+1}` and `e₀, …, e_k`.
-* `TauCeti.sum_Icc_hsymmInt_mul_neg_one_pow_mul_esymmInt`: its integer-indexed form, summed
-  over `[i, j]`.
-* `TauCeti.hsymmToeplitz`, `TauCeti.esymmToeplitz`: the Toeplitz matrices `(h_{j - i})` and
-  `((-1)^{j - i} e_{j - i})`.
-* `TauCeti.hsymmToeplitz_mul_esymmToeplitz`: they are inverse to each other.
-* `TauCeti.det_hsymmToeplitz`, `TauCeti.det_esymmToeplitz`: both matrices are upper
-  unitriangular, so both have determinant `1`.
-* `TauCeti.esymmToeplitz_apply_eq_neg_one_pow_mul`: the sign of an entry of the signed `e`
+* {forward}`TauCeti.mk_hsymm_mul_mk_neg_one_pow_mul_esymm_eq_one`: the generating functions of $`h`
+  and signed $`e` are inverse.
+* {forward}`TauCeti.sum_antidiagonal_hsymm_mul_neg_one_pow_mul_esymm`: the convolution
+  $`\sum_{r + s = m} h_r \cdot (-1)^s e_s = \delta_{m_0}`.
+* {forward}`TauCeti.esymm_succ_eq_sum_hsymm`: the convolution solved for $`e_{k+1}`, in terms of
+  $`h_1, \ldots, h_{k+1}` and $`e_0, \ldots, e_k`.
+* {forward}`TauCeti.sum_Icc_hsymmInt_mul_neg_one_pow_mul_esymmInt`: its integer-indexed form, summed
+  over $`[i, j]`.
+* {forward}`TauCeti.hsymmToeplitz`, {forward}`TauCeti.esymmToeplitz`: the Toeplitz matrices
+  $`(h_{j - i})` and $`((-1)^{j - i} e_{j - i})`.
+* {forward}`TauCeti.hsymmToeplitz_mul_esymmToeplitz`: they are inverse to each other.
+* {forward}`TauCeti.det_hsymmToeplitz`, {forward}`TauCeti.det_esymmToeplitz`: both matrices are
+  upper unitriangular, so both have determinant $`1`.
+* {forward}`TauCeti.esymmToeplitz_apply_eq_neg_one_pow_mul`: the sign of an entry of the signed $`e`
   Toeplitz matrix splits as a row factor times a column factor.
-* `TauCeti.det_submatrix_esymmToeplitz`: consequently a minor of the signed `e` Toeplitz matrix is
-  a product of signs times the corresponding minor of `TauCeti.esymmInt`.
+* {forward}`TauCeti.det_submatrix_esymmToeplitz`: consequently a minor of the signed $`e` Toeplitz
+  matrix is a product of signs times the corresponding minor of {name}`TauCeti.esymmInt`.
 
 ## References
 
-* [I. G. Macdonald, *Symmetric Functions and Hall Polynomials*][macdonald1995], Chapter I,
+* {cite "macdonald1995"}[I. G. Macdonald, _Symmetric Functions and Hall Polynomials_], Chapter I,
   (2.6'), (2.9), and (3.5).
-* R. P. Stanley, *Enumerative Combinatorics, Vol. 2*, §7.6.
+* R. P. Stanley, _Enumerative Combinatorics, Vol. 2_, §7.6.
 -/
 
 public section
@@ -65,8 +69,8 @@ open Finset
 
 namespace TauCeti
 
-/-- **The `h`--`e` generating functions are inverse**:
-`(∑ₙ hₙ tⁿ) · (∑ₙ (-1)ⁿ eₙ tⁿ) = 1`. -/
+/-- *The $`h`--$`e` generating functions are inverse*:
+$`\left(\sum_n h_n t^n\right) \cdot \left(\sum_n (-1)^n e_n t^n\right) = 1`. -/
 theorem mk_hsymm_mul_mk_neg_one_pow_mul_esymm_eq_one {σ : Type*} [Fintype σ] [DecidableEq σ]
     (R : Type*) [CommRing R] :
     PowerSeries.mk (fun n => MvPolynomial.hsymm σ R n) *
@@ -75,8 +79,8 @@ theorem mk_hsymm_mul_mk_neg_one_pow_mul_esymm_eq_one {σ : Type*} [Fintype σ] [
   simpa only [MvPolynomial.aeval_X_left_apply] using
     mk_aeval_hsymm_mul_prod_one_sub_C_mul_X (R := R) (MvPolynomial.X : σ → MvPolynomial σ R)
 
-/-- **The `h`--`e` convolution**: `∑_{r + s = m} hᵣ · (-1)ˢ eₛ = δ_{m0}`, the coefficient form
-of `TauCeti.mk_hsymm_mul_mk_neg_one_pow_mul_esymm_eq_one`. -/
+/-- *The $`h`--$`e` convolution*: $`\sum_{r + s = m} h_r \cdot (-1)^s e_s = \delta_{m_0}`, the
+coefficient form of {name}`TauCeti.mk_hsymm_mul_mk_neg_one_pow_mul_esymm_eq_one`. -/
 theorem sum_antidiagonal_hsymm_mul_neg_one_pow_mul_esymm {σ : Type*} [Fintype σ] [DecidableEq σ]
     (R : Type*) [CommRing R] (m : ℕ) :
     ∑ p ∈ Finset.antidiagonal m,
@@ -87,7 +91,8 @@ theorem sum_antidiagonal_hsymm_mul_neg_one_pow_mul_esymm {σ : Type*} [Fintype �
     (mk_hsymm_mul_mk_neg_one_pow_mul_esymm_eq_one (σ := σ) R)
   simpa only [PowerSeries.coeff_mul, PowerSeries.coeff_mk, PowerSeries.coeff_one] using h
 
-/-- The `h`--`e` convolution summed over `range (m + 1)` rather than over an antidiagonal. -/
+/-- The $`h`--$`e` convolution summed over {lean}`range (m + 1)` rather than over an antidiagonal.
+-/
 theorem sum_range_hsymm_mul_neg_one_pow_mul_esymm {σ : Type*} [Fintype σ] [DecidableEq σ]
     (R : Type*) [CommRing R] (m : ℕ) :
     ∑ r ∈ Finset.range (m + 1),
@@ -97,8 +102,8 @@ theorem sum_range_hsymm_mul_neg_one_pow_mul_esymm {σ : Type*} [Fintype σ] [Dec
   rw [← sum_antidiagonal_hsymm_mul_neg_one_pow_mul_esymm (σ := σ) R m,
     Finset.Nat.sum_antidiagonal_eq_sum_range_succ_mk]
 
-/-- The `h`--`e` convolution of degree `k + 1` solved for `e_{k+1}`:
-`e_{k+1} = -(-1)^{k+1} ∑_{r=0}^{k} h_{r+1} (-1)^{k-r} e_{k-r}`. -/
+/-- The $`h`--$`e` convolution of degree $`k + 1` solved for $`e_{k+1}`:
+$`e_{k+1} = -(-1)^{k+1} \sum_{r=0}^k h_{r+1} (-1)^{k-r} e_{k-r}`. -/
 theorem esymm_succ_eq_sum_hsymm {σ : Type*} [Fintype σ] [DecidableEq σ] (R : Type*) [CommRing R]
     (k : ℕ) :
     MvPolynomial.esymm σ R (k + 1) = -(-1) ^ (k + 1) * ∑ r ∈ Finset.range (k + 1),
@@ -109,8 +114,9 @@ theorem esymm_succ_eq_sum_hsymm {σ : Type*} [Fintype σ] [DecidableEq σ] (R : 
   linear_combination (-1 : MvPolynomial σ R) ^ (k + 1) * h -
     MvPolynomial.esymm σ R (k + 1) * neg_one_pow_mul_neg_one_pow (α := MvPolynomial σ R) (k + 1)
 
-/-- **The integer-indexed `h`--`e` convolution**:
-`∑_{k = i}^{j} h_{k - i} · (-1)^{j - k} e_{j - k} = δ_{ij}`, the sum being empty for `j < i`. -/
+/-- *The integer-indexed $`h`--$`e` convolution*:
+$`\sum_{k = i}^j h_{k - i} \cdot (-1)^{j - k} e_{j - k} = \delta_{ij}`, the sum being empty for
+$`j < i`. -/
 theorem sum_Icc_hsymmInt_mul_neg_one_pow_mul_esymmInt {σ : Type*} [Fintype σ] [DecidableEq σ]
     (R : Type*) [CommRing R] {i j : ℕ} :
     ∑ k ∈ Finset.Icc i j,
@@ -139,8 +145,8 @@ theorem sum_Icc_hsymmInt_mul_neg_one_pow_mul_esymmInt {σ : Type*} [Fintype σ] 
   · have hne : i ≠ j := by omega
     rw [Finset.Icc_eq_empty hij, Finset.sum_empty, ite_eq_right hne]
 
-/-- The `h`--`e` summand vanishes when `k` lies outside the interval `[i, j]`: either
-`k < i`, so `h_{k - i} = 0`, or `j < k`, so `e_{j - k} = 0`. -/
+/-- The $`h`--$`e` summand vanishes when {lean}`k` lies outside the interval $`[i, j]`: either
+$`k < i`, so $`h_{k - i} = 0`, or $`j < k`, so $`e_{j - k} = 0`. -/
 theorem hsymmInt_sub_mul_neg_one_pow_mul_esymmInt_sub_eq_zero {σ : Type*} [Fintype σ]
     [DecidableEq σ] (R : Type*) [CommRing R] {i j k : ℕ} (hk : k < i ∨ j < k) :
     hsymmInt σ R ((k : ℤ) - i) *
@@ -155,8 +161,8 @@ section ToeplitzSemiring
 
 variable (σ : Type*) [Fintype σ] [DecidableEq σ] (R : Type*) [CommSemiring R]
 
-/-- The **Toeplitz matrix of complete homogeneous symmetric polynomials**
-`(h_{j - i})_{0 ≤ i, j < n}`, with negative indices read as `0`. -/
+/-- The *Toeplitz matrix of complete homogeneous symmetric polynomials*
+$`(h_{j - i})_{0 \le i, j < n}`, with negative indices read as $`0`. -/
 noncomputable def hsymmToeplitz (n : ℕ) : Matrix (Fin n) (Fin n) (MvPolynomial σ R) :=
   Matrix.of fun i j => hsymmInt σ R ((j : ℤ) - i)
 
@@ -172,8 +178,8 @@ section Toeplitz
 variable (σ : Type*) [Fintype σ] [DecidableEq σ] (R : Type*) [CommRing R]
 
 omit [DecidableEq σ] in
-/-- The **signed Toeplitz matrix of elementary symmetric polynomials**
-`((-1)^{j - i} e_{j - i})_{0 ≤ i, j < n}`, with negative indices read as `0`. -/
+/-- The *signed Toeplitz matrix of elementary symmetric polynomials*
+$`((-1)^{j - i} e_{j - i})_{0 \le i, j < n}`, with negative indices read as $`0`. -/
 noncomputable def esymmToeplitz (n : ℕ) : Matrix (Fin n) (Fin n) (MvPolynomial σ R) :=
   Matrix.of fun i j =>
     (-1 : MvPolynomial σ R) ^ ((j : ℤ) - i).toNat * esymmInt σ R ((j : ℤ) - i)
@@ -185,8 +191,8 @@ theorem esymmToeplitz_apply (n : ℕ) (i j : Fin n) :
       (-1 : MvPolynomial σ R) ^ ((j : ℤ) - i).toNat * esymmInt σ R ((j : ℤ) - i) := by
   simp [esymmToeplitz]
 
-/-- The entry of `hsymmToeplitz * esymmToeplitz` at `(i, j)` is the convolution of `h` and the
-signed `e` over `r + s = j - i`, which is `δ_{ij}`. -/
+/-- The entry of {lean}`hsymmToeplitz σ R n * esymmToeplitz σ R n` at $`(i, j)` is the convolution
+of $`h` and the signed $`e` over $`r + s = j - i`, which is $`\delta_{ij}`. -/
 theorem hsymmToeplitz_mul_esymmToeplitz_apply (n : ℕ) (i j : Fin n) :
     (hsymmToeplitz σ R n * esymmToeplitz σ R n) i j = if i = j then 1 else 0 := by
   rw [Matrix.mul_apply]
@@ -206,16 +212,16 @@ theorem hsymmToeplitz_mul_esymmToeplitz_apply (n : ℕ) (i j : Fin n) :
     simp only [not_and_or, not_le] at hki
     exact hsymmInt_sub_mul_neg_one_pow_mul_esymmInt_sub_eq_zero (σ := σ) R hki
 
-/-- **The Toeplitz matrices of `h` and signed `e` are inverse**:
-`(h_{j - i}) · ((-1)^{j - i} e_{j - i}) = 1`.  This is the matrix form of the `h`--`e`
-convolution `TauCeti.sum_Icc_hsymmInt_mul_neg_one_pow_mul_esymmInt`, and the input to Jacobi's
+/-- *The Toeplitz matrices of $`h` and signed $`e` are inverse*:
+$`(h_{j - i}) \cdot ((-1)^{j - i} e_{j - i}) = 1`.  This is the matrix form of the $`h`--$`e`
+convolution {name}`TauCeti.sum_Icc_hsymmInt_mul_neg_one_pow_mul_esymmInt`, and the input to Jacobi's
 complementary-minor identity in the dual (transpose) Jacobi--Trudi formula. -/
 theorem hsymmToeplitz_mul_esymmToeplitz (n : ℕ) :
     hsymmToeplitz σ R n * esymmToeplitz σ R n = 1 := by
   refine Matrix.ext fun i j => ?_
   rw [hsymmToeplitz_mul_esymmToeplitz_apply, Matrix.one_apply]
 
-/-- The Toeplitz matrix `(h_{j - i})` is upper unitriangular, so its determinant is `1`. -/
+/-- The Toeplitz matrix $`(h_{j - i})` is upper unitriangular, so its determinant is $`1`. -/
 @[simp]
 theorem det_hsymmToeplitz (n : ℕ) : (hsymmToeplitz σ R n).det = 1 := by
   rw [Matrix.det_of_isUpperTriangular (M := hsymmToeplitz σ R n) ?_]
@@ -228,8 +234,8 @@ theorem det_hsymmToeplitz (n : ℕ) : (hsymmToeplitz σ R n).det = 1 := by
     rw [hsymmToeplitz_apply, hsymmInt_of_neg h]
 
 omit [DecidableEq σ] in
-/-- The signed Toeplitz matrix `((-1)^{j - i} e_{j - i})` is upper unitriangular, so its
-determinant is `1`. -/
+/-- The signed Toeplitz matrix $`((-1)^{j - i} e_{j - i})` is upper unitriangular, so its
+determinant is $`1`. -/
 @[simp]
 theorem det_esymmToeplitz (n : ℕ) : (esymmToeplitz σ R n).det = 1 := by
   rw [Matrix.det_of_isUpperTriangular (M := esymmToeplitz σ R n) ?_]

@@ -8,12 +8,14 @@ module
 public import TauCeti.RingTheory.MvPolynomial.Groebner.Buchberger
 public import TauCeti.RingTheory.MvPolynomial.Groebner.Completion
 
+set_option doc.verso true
+
 /-!
 # Certified completion by S-polynomials
 
-Buchberger completion adjoins a nonzero remainder of the S-polynomial of two current
-basis elements. `MonomialOrder.SPolynomialStep H G` records the pair, its bounded division
-certificate, and the resulting adjunction. As with `MonomialOrder.RemainderStep`, the enlarged
+Buchberger completion adjoins a nonzero remainder of the S-polynomial of two current basis elements.
+{forward}`MonomialOrder.SPolynomialStep` $`H` $`G` records the pair, its bounded division
+certificate, and the resulting adjunction. As with {name}`MonomialOrder.RemainderStep`, the enlarged
 family comes first.
 
 Every such step preserves the generated ideal and strictly enlarges its leading-term ideal.
@@ -28,7 +30,7 @@ polynomial-division algorithm. No monic normalization is imposed on newly adjoin
 
 ## References
 
-* D. Cox, J. Little, D. O'Shea, *Ideals, Varieties, and Algorithms*, Chapter 2, §7,
+* D. Cox, J. Little, D. O'Shea, _Ideals, Varieties, and Algorithms_, Chapter 2, §7,
   Buchberger's algorithm and its termination proof.
 -/
 
@@ -116,12 +118,13 @@ section Field
 
 variable {k : Type*} [Field k] [IsNoetherianRing (MvPolynomial σ k)]
 
-/-- **Finite Buchberger completion.** Every finite family over a field in a Noetherian
+/-- *Finite Buchberger completion.* Every finite family over a field in a Noetherian
 polynomial ring has a finite certified completion using only nonzero S-polynomial remainders.
 The endpoint contains the starting family and is a Gröbner basis of the same ideal.
 
-`ReflTransGen` records the finite sequence with the endpoint first, matching
-`SPolynomialStep`. In particular the theorem applies to every finite variable type. -/
+{name (full := Relation.ReflTransGen)}`ReflTransGen` records the finite sequence with the endpoint
+first, matching {name}`SPolynomialStep`. In particular the theorem applies to every finite variable
+type. -/
 theorem exists_sPolynomialStep_completion (m : MonomialOrder σ) (G : Finset (MvPolynomial σ k)) :
     ∃ H : Finset (MvPolynomial σ k), Relation.ReflTransGen m.SPolynomialStep H G ∧
       G ⊆ H ∧ m.IsGroebnerBasis (H : Set (MvPolynomial σ k))

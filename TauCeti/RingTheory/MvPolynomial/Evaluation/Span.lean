@@ -13,6 +13,8 @@ import Mathlib.LinearAlgebra.Dimension.Constructions
 import Mathlib.LinearAlgebra.StdBasis
 import Mathlib.LinearAlgebra.Dual.Lemmas
 
+set_option doc.verso true
+
 /-!
 # Spanning by polynomial evaluation vectors
 
@@ -21,8 +23,8 @@ coordinate space exactly when the polynomials are linearly independent. One can 
 zero locus of any nonzero polynomial without changing this criterion. In particular, for a
 polynomial basis the evaluations determine every linear map out of the coordinate space.
 
-If each point of a finite set `X` is separated from the others by a polynomial of a subspace `V`,
-then evaluation at `X` maps `V` onto `K^X`, so its image has dimension `#X`.
+If each point of a finite set $`X` is separated from the others by a polynomial of a subspace $`V`,
+then evaluation at $`X` maps $`V` onto $`K^X`, so its image has dimension $`\#X`.
 -/
 
 public section
@@ -31,9 +33,9 @@ namespace MvPolynomial
 
 open Set
 
-/-- On a box with infinite sides, even after removing the zeros of a nonzero polynomial `g`,
+/-- On a box with infinite sides, even after removing the zeros of a nonzero polynomial {lean}`g`,
 the value vectors of a finite family of polynomials span if and only if the family is linearly
-independent. The variable type `σ` need not be finite. -/
+independent. The variable type {lean}`σ` need not be finite. -/
 theorem span_range_eval_eq_top_iff {K σ ι : Type*} [Field K] [Finite ι]
     (p : ι → MvPolynomial σ K) {s : σ → Set K} (hs : ∀ i, (s i).Infinite)
     {g : MvPolynomial σ K} (hg : g ≠ 0) :
@@ -62,8 +64,9 @@ section Separating
 
 variable {K σ : Type*} [Field K] {V : Submodule K (MvPolynomial σ K)} {X : Finset (σ → K)}
 
-/-- If each point `x` of a finite set `X` has a polynomial in `V` that is nonzero at `x` and zero
-at the other points of `X`, then evaluation at `X` maps `V` onto `K^X`. -/
+/-- If each point $`x` of a finite set {name}`X` has a polynomial in {lean}`V` that is nonzero at
+$`x` and zero at the other points of {name}`X`, then evaluation at {name}`X` maps {lean}`V` onto
+$`K^X`. -/
 theorem map_pi_aeval_eq_top
     (hX : ∀ x ∈ X, ∃ F ∈ V, eval x F ≠ 0 ∧ ∀ y ∈ X, y ≠ x → eval y F = 0) :
     V.map (LinearMap.pi fun x : X ↦ (aeval (x : σ → K)).toLinearMap) = ⊤ := by
@@ -77,8 +80,9 @@ theorem map_pi_aeval_eq_top
   · simp [hFx]
   · simp [hyx, hFy y y.property (Subtype.coe_ne_coe.mpr hyx)]
 
-/-- If each point `x` of a finite set `X` has a polynomial in `V` that is nonzero at `x` and zero
-at the other points of `X`, then the image of `V` under evaluation at `X` has dimension `#X`. -/
+/-- If each point $`x` of a finite set {name}`X` has a polynomial in {lean}`V` that is nonzero at
+$`x` and zero at the other points of {name}`X`, then the image of {lean}`V` under evaluation at
+{name}`X` has dimension $`\#X`. -/
 theorem finrank_map_pi_aeval_eq_card
     (hX : ∀ x ∈ X, ∃ F ∈ V, eval x F ≠ 0 ∧ ∀ y ∈ X, y ≠ x → eval y F = 0) :
     Module.finrank K (V.map (LinearMap.pi fun x : X ↦ (aeval (x : σ → K)).toLinearMap)) =

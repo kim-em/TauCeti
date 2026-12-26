@@ -12,11 +12,13 @@ import TauCeti.LinearAlgebra.Matrix.Compound
 import TauCeti.LinearAlgebra.Matrix.Nonsingular.Basic
 import TauCeti.RingTheory.MvPolynomial.Symmetric.Discriminant
 
+set_option doc.verso true
+
 /-!
 # Schur polynomials evaluated on subsets of independent variables
 
-Evaluate the Schur polynomials in an `a × b` rectangle on every `a`-element subset
-of an alphabet of `a+b` independent variables. The resulting columns are linearly
+Evaluate the Schur polynomials in an $`a \times b` rectangle on every $`a`-element subset
+of an alphabet of $`a+b` independent variables. The resulting columns are linearly
 independent over the full polynomial ring, over any commutative coefficient ring.
 
 Multiplying each evaluation by its Vandermonde denominator gives a minor of the
@@ -26,8 +28,8 @@ without a field or characteristic hypothesis. This supplies an integral test for
 relations with symmetric-polynomial coefficients in Grassmannian presentations.
 
 The Schur convention and bialternant formula are those of I. G. Macdonald,
-*Symmetric Functions and Hall Polynomials*, Chapter I, §3. The argument uses
-`Matrix.compound_mul_higherAdjugate` for the minors of a Vandermonde matrix.
+_Symmetric Functions and Hall Polynomials_, Chapter I, §3. The argument uses
+{name}`Matrix.compound_mul_higherAdjugate` for the minors of a Vandermonde matrix.
 -/
 
 public section

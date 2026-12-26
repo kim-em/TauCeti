@@ -9,22 +9,26 @@ public import Mathlib.RingTheory.Flat.Basic
 public import Mathlib.RingTheory.Ideal.Quotient.Operations
 public import Mathlib.RingTheory.MvPolynomial.Basic
 import Mathlib.RingTheory.Flat.EquationalCriterion
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Flatness of polynomial quotients from monomial spanning sets
 
-Let `T` be an ideal of `A[X_s : s ∈ σ]` and `S j` sets of exponents such that modulo `T` every
-polynomial of total degree at most `j` is congruent to one supported on `S j`, while no nonzero
-polynomial supported on `S j` lies in `T`. Then `A[X] ⧸ T` is flat over `A`
-(`TauCeti.flat_of_exists_restrictSupport_of_eq_zero`): a relation in the quotient lifts to a
-relation in the polynomial ring, which is free over `A`, so the relation is trivial.
+Let $`T` be an ideal of $`A[X_s : s \in \sigma]` and $`S(j)` sets of exponents such that modulo $`T`
+every polynomial of total degree at most $`j` is congruent to one supported on $`S(j)`, while no
+nonzero polynomial supported on $`S(j)` lies in $`T`. Then $`A[X] / T` is flat over $`A`
+({forward}`TauCeti.flat_of_exists_restrictSupport_of_eq_zero`): a relation in the quotient lifts to
+a relation in the polynomial ring, which is free over $`A`, so the relation is trivial.
 
 ## References
 
-* Ported from leanprover-community/riemann-hypothesis at commit `bc0e48a9c6` (Apache 2.0,
-  descended from https://github.com/lsernau/grh-lean), file
-  `src/Lib/Shimura/ThetaModuli/FlatClosure.lean` (the flatness step of
-  `New.Variety.ThetaNull.eq_map_and_flat_of_isCutOut`).
+* Ported from leanprover-community/riemann-hypothesis at commit
+  [bc0e48a9c6](https://github.com/leanprover-community/riemann-hypothesis/commit/bc0e48a9c6)
+  (Apache 2.0, descended from https://github.com/lsernau/grh-lean), file
+  [src/Lib/Shimura/ThetaModuli/FlatClosure.lean](https://github.com/leanprover-community/riemann-hypothesis/blob/bc0e48a9c6/src/Lib/Shimura/ThetaModuli/FlatClosure.lean)
+  (the flatness step of the source's theorem that a cut-out theta-null variety is a flat image).
 -/
 
 public section
@@ -33,9 +37,9 @@ open MvPolynomial Module Ideal.Quotient
 
 namespace TauCeti
 
-/-- Let `S j` be sets of exponents such that modulo `T` every polynomial of total degree at most
-`j` is congruent to one supported on `S j`, and no nonzero polynomial supported on `S j` lies in
-`T`. Then `A[X] ⧸ T` is flat over `A`. -/
+/-- Let $`S(j)` be sets of exponents such that modulo {lean}`T` every polynomial of total degree at
+most $`j` is congruent to one supported on $`S(j)`, and no nonzero polynomial supported on $`S(j)`
+lies in {lean}`T`. Then $`A[X] / T` is flat over {lean}`A`. -/
 theorem flat_of_exists_restrictSupport_of_eq_zero {σ A : Type*} [CommRing A]
     (T : Ideal (MvPolynomial σ A)) {S : ℕ → Set (σ →₀ ℕ)}
     (h_span : ∀ (j : ℕ) (x : MvPolynomial σ A), x.totalDegree ≤ j →

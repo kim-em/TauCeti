@@ -11,58 +11,64 @@ public import TauCeti.RingTheory.MvPolynomial.Symmetric.Stable.Omega
 import TauCeti.Algebra.BigOperators.NatAntidiagonal
 import TauCeti.RingTheory.MvPolynomial.Symmetric.Stable.MultiplicativeBasis
 import TauCeti.RingTheory.MvPolynomial.Symmetric.Stable.Specialization
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # The Verschiebung operators on the symmetric functions
 
-Over a commutative ring `R`, the complete homogeneous symmetric functions `h₁, h₂, …` are free
-polynomial generators of the ring `Λ_R` of symmetric functions, so for every `n` there is a unique
-algebra endomorphism `V_n` of `Λ_R`, the **Verschiebung operator**, with `V_n(h_m) = h_(m / n)` when
-`n` divides `m` and `V_n(h_m) = 0` otherwise.
+Over a commutative ring $`R`, the complete homogeneous symmetric functions $`h_1, h_2, \ldots` are
+free polynomial generators of the ring $`\Lambda_R` of symmetric functions, so for every $`n` there
+is a unique algebra endomorphism $`V_n` of $`\Lambda_R`, the *Verschiebung operator*, with
+$`V_n(h_m) = h_{m / n}` when $`n` divides $`m` and $`V_n(h_m) = 0` otherwise.
 
-For `n ≠ 0` it is the adjoint of the Adams operation `ψ_n` of
-`TauCeti.SymmetricFunction.adams` for the Hall inner product: `⟨V_n f, g⟩ = ⟨f, ψ_n g⟩`. Pairing
-with a product `∏ᵢ h_(aᵢ)` reads off the coefficient of `x^a` in any finite alphabet, and the
-coefficient of `x^a` in `g(x₀ⁿ, x₁ⁿ, …)` is the coefficient of `x^(a / n)` in `g` when `n` divides
-every `aᵢ`, and `0` otherwise. Since the Hall inner product is nondegenerate, `V_n` is the only
-linear map with this property.
+For $`n \ne 0` it is the adjoint of the Adams operation $`\psi_n` of
+{name}`TauCeti.SymmetricFunction.adams` for the Hall inner product:
+$`\langle V_n f, g\rangle = \langle f, \psi_n g\rangle`. Pairing with a product $`\prod_i h_{a_i}`
+reads off the coefficient of $`x^a` in any finite alphabet, and the coefficient of $`x^a` in
+$`g(x_0^n, x_1^n, \ldots)` is the coefficient of $`x^{a / n}` in $`g` when $`n` divides every
+$`a_i`, and $`0` otherwise. Since the Hall inner product is nondegenerate, $`V_n` is the only linear
+map with this property.
 
-On the power sums, `V_n(p_(n m)) = n p_m` and `V_n(p_m) = 0` when `n` does not divide `m`. Newton's
-identities `m h_m = ∑_{j = 1}^{m} h_(m - j) p_j` determine `p_m` from the `h_i` and the `p_j` with
-`j < m`, without division, and `V_n` carries the identity for `h_m` to `n` times the identity for
-`h_(m / n)` when `n ∣ m`; so these values hold over every commutative ring.
+On the power sums, $`V_n(p_{n m}) = n p_m` and $`V_n(p_m) = 0` when $`n` does not divide $`m`.
+Newton's identities $`m h_m = \sum_{j = 1}^m h_{m - j} p_j` determine $`p_m` from the $`h_i` and the
+$`p_j` with $`j < m`, without division, and $`V_n` carries the identity for $`h_m` to $`n` times the
+identity for $`h_{m / n}` when $`n \mid m`; so these values hold over every commutative ring.
 
-The definition makes sense for `n = 0` too, with `V_0(h_m) = 0` for every `m ≠ 0`; the statements
-about the Adams operations and the power sums `p_(n m)` assume `n ≠ 0`, as the Adams operations
-do.
+The definition makes sense for $`n = 0` too, with $`V_0(h_m) = 0` for every $`m \ne 0`; the
+statements about the Adams operations and the power sums $`p_{n m}` assume $`n \ne 0`, as the Adams
+operations do.
 
 ## Main definitions
 
-* `TauCeti.SymmetricFunction.verschiebung R n`: the Verschiebung operator `V_n`, an algebra
-  endomorphism of `Λ_R`.
+* {forward}`TauCeti.SymmetricFunction.verschiebung` applied to $`R` and $`n`: the Verschiebung
+  operator $`V_n`, an algebra endomorphism of $`\Lambda_R`.
 
 ## Main results
 
-* `TauCeti.SymmetricFunction.verschiebung_of_stableHsymm`: `V_n(h_m)` is `h_(m / n)` when `n`
-  divides `m` and `0` otherwise; in `simp` normal form,
-  `TauCeti.SymmetricFunction.verschiebung_of_stableHsymm_mul` and
-  `TauCeti.SymmetricFunction.verschiebung_of_stableHsymm_of_not_dvd`.
-* `TauCeti.SymmetricFunction.isAdjointPair_verschiebung_adams`: `V_n` is adjoint to `ψ_n` for the
-  Hall inner product.
-* `TauCeti.SymmetricFunction.eq_verschiebung_of_isAdjointPair`: `V_n` is the only linear map
-  adjoint to `ψ_n`.
-* `TauCeti.SymmetricFunction.verschiebung_of_stablePsum_mul`,
-  `TauCeti.SymmetricFunction.verschiebung_of_stablePsum_of_not_dvd`: `V_n(p_(n m)) = n p_m`, and
-  `V_n(p_m) = 0` when `n` does not divide `m`.
-* `TauCeti.SymmetricFunction.verschiebung_one`,
-  `TauCeti.SymmetricFunction.verschiebung_verschiebung`: `V_1 = id` and `V_n ∘ V_m = V_(nm)`.
-* `TauCeti.SymmetricFunction.map_verschiebung`: `V_n` commutes with changing the coefficients.
+* {forward}`TauCeti.SymmetricFunction.verschiebung_of_stableHsymm`: $`V_n(h_m)` is $`h_{m / n}` when
+  $`n` divides $`m` and $`0` otherwise; in {tactic}`simp` normal form,
+  {forward}`TauCeti.SymmetricFunction.verschiebung_of_stableHsymm_mul` and
+  {forward}`TauCeti.SymmetricFunction.verschiebung_of_stableHsymm_of_not_dvd`.
+* {forward}`TauCeti.SymmetricFunction.isAdjointPair_verschiebung_adams`: $`V_n` is adjoint to
+  $`\psi_n` for the Hall inner product.
+* {forward}`TauCeti.SymmetricFunction.eq_verschiebung_of_isAdjointPair`: $`V_n` is the only linear
+  map adjoint to $`\psi_n`.
+* {forward}`TauCeti.SymmetricFunction.verschiebung_of_stablePsum_mul`,
+  {forward}`TauCeti.SymmetricFunction.verschiebung_of_stablePsum_of_not_dvd`:
+  $`V_n(p_{n m}) = n p_m`, and $`V_n(p_m) = 0` when $`n` does not divide $`m`.
+* {forward}`TauCeti.SymmetricFunction.verschiebung_one`,
+  {forward}`TauCeti.SymmetricFunction.verschiebung_verschiebung`: $`V_1 = id` and
+  $`V_n \circ V_m = V_{nm}`.
+* {forward}`TauCeti.SymmetricFunction.map_verschiebung`: $`V_n` commutes with changing the
+  coefficients.
 
 ## References
 
-* D. Grinberg and V. Reiner, *Hopf algebras in combinatorics*, arXiv:1409.8356, Exercises 2.9.9
-  and 2.9.10: the Verschiebung endomorphisms `V_n` of `Λ`, adjoint to the Frobenius endomorphisms
-  `f ↦ f(x₀ⁿ, x₁ⁿ, …)`.
+* D. Grinberg and V. Reiner, _Hopf algebras in combinatorics_, arXiv:1409.8356, Exercises 2.9.9 and
+  2.9.10: the Verschiebung endomorphisms $`V_n` of $`\Lambda`, adjoint to the Frobenius
+  endomorphisms $`f \mapsto f(x_0^n, x_1^n, \ldots)`.
 -/
 
 public section
@@ -75,17 +81,18 @@ namespace SymmetricFunction
 
 variable (R : Type*) [CommRing R] (n : ℕ)
 
-/-- **The Verschiebung operator `V_n`** on the symmetric functions: the algebra endomorphism of
-`Λ_R` sending the complete homogeneous symmetric function `h_m` to `h_(m / n)` when `n` divides `m`
-and to `0` otherwise (`TauCeti.SymmetricFunction.verschiebung_of_stableHsymm`). For `n ≠ 0` it is
-the adjoint of the Adams operation `ψ_n` for the Hall inner product
-(`TauCeti.SymmetricFunction.isAdjointPair_verschiebung_adams`). -/
+/-- *The Verschiebung operator $`V_n`* on the symmetric functions: the algebra endomorphism of
+$`\Lambda_R` sending the complete homogeneous symmetric function $`h_m` to $`h_{m / n}` when
+{lean}`n` divides $`m` and to $`0` otherwise
+({forward}`TauCeti.SymmetricFunction.verschiebung_of_stableHsymm`). For $`n \ne 0` it is the adjoint
+of the Adams operation $`\psi_n` for the Hall inner product
+({forward}`TauCeti.SymmetricFunction.isAdjointPair_verschiebung_adams`). -/
 noncomputable def verschiebung : SymmetricFunction R →ₐ[R] SymmetricFunction R :=
   liftHsymm R fun r => if n ∣ r + 1 then of _ ((r + 1) / n) (stableHsymm R ((r + 1) / n)) else 0
 
-/-- **`V_n(h_m)` is `h_(m / n)` when `n` divides `m`, and `0` otherwise.** The `simp` normal forms
-are `TauCeti.SymmetricFunction.verschiebung_of_stableHsymm_mul` and
-`TauCeti.SymmetricFunction.verschiebung_of_stableHsymm_of_not_dvd`. -/
+/-- *$`V_n(h_m)` is $`h_{m / n}` when {lean}`n` divides {lean}`m`, and $`0` otherwise.* The
+{tactic}`simp` normal forms are {forward}`TauCeti.SymmetricFunction.verschiebung_of_stableHsymm_mul`
+and {forward}`TauCeti.SymmetricFunction.verschiebung_of_stableHsymm_of_not_dvd`. -/
 theorem verschiebung_of_stableHsymm (m : ℕ) :
     verschiebung R n (of _ m (stableHsymm R m)) =
       if n ∣ m then of _ (m / n) (stableHsymm R (m / n)) else 0 := by
@@ -93,26 +100,26 @@ theorem verschiebung_of_stableHsymm (m : ℕ) :
   | zero => rw [Nat.zero_div, ite_eq_left (dvd_zero n), of_stableHsymm_zero, map_one]
   | succ r => rw [verschiebung, liftHsymm_apply_of_stableHsymm]
 
-/-- **`V_n(h_(n m)) = h_m`** for `n ≠ 0`. -/
+/-- *$`V_n(h_{n m}) = h_m`* for $`n \ne 0`. -/
 @[simp]
 theorem verschiebung_of_stableHsymm_mul [NeZero n] (m : ℕ) :
     verschiebung R n (of _ (n * m) (stableHsymm R (n * m))) = of _ m (stableHsymm R m) := by
   rw [verschiebung_of_stableHsymm, ite_eq_left (dvd_mul_right n m),
     Nat.mul_div_cancel_left m (NeZero.pos n)]
 
-/-- **`V_n(h_m) = 0` when `n` does not divide `m`.** -/
+/-- *$`V_n(h_m) = 0` when {lean}`n` does not divide {lean}`m`.* -/
 @[simp]
 theorem verschiebung_of_stableHsymm_of_not_dvd {m : ℕ} (h : ¬n ∣ m) :
     verschiebung R n (of _ m (stableHsymm R m)) = 0 := by
   rw [verschiebung_of_stableHsymm, ite_eq_right h]
 
-/-- **`V_1` is the identity.** -/
+/-- *$`V_1` is the identity.* -/
 @[simp]
 theorem verschiebung_one : verschiebung R 1 = AlgHom.id R (SymmetricFunction R) :=
   algHom_ext_of_stableHsymm fun r => by
     rw [verschiebung_of_stableHsymm, ite_eq_left (one_dvd _), Nat.div_one, AlgHom.id_apply]
 
-/-- **`V_n ∘ V_m = V_(nm)`**, as algebra homomorphisms. -/
+/-- *$`V_n \circ V_m = V_{nm}`*, as algebra homomorphisms. -/
 @[simp]
 theorem verschiebung_comp_verschiebung (m : ℕ) :
     (verschiebung R n).comp (verschiebung R m) = verschiebung R (n * m) := by
@@ -125,13 +132,13 @@ theorem verschiebung_comp_verschiebung (m : ℕ) :
   · have hnm : ¬n * m ∣ r + 1 := fun h => hm ((dvd_mul_left m n).trans h)
     simp [hm, hnm]
 
-/-- **`V_n ∘ V_m = V_(nm)`.** -/
+/-- *$`V_n \circ V_m = V_{nm}`.* -/
 @[simp]
 theorem verschiebung_verschiebung (m : ℕ) (x : SymmetricFunction R) :
     verschiebung R n (verschiebung R m x) = verschiebung R (n * m) x :=
   DFunLike.congr_fun (verschiebung_comp_verschiebung R n m) x
 
-/-- **The Verschiebung operator commutes with changing the coefficients.** -/
+/-- *The Verschiebung operator commutes with changing the coefficients.* -/
 @[simp]
 theorem map_verschiebung {S : Type*} [CommRing S] (f : R →+* S) (x : SymmetricFunction R) :
     map f (verschiebung R n x) = verschiebung S n (map f x) := by
@@ -146,7 +153,7 @@ theorem map_verschiebung {S : Type*} [CommRing S] (f : R →+* S) (x : Symmetric
 
 /-! ### The power sums -/
 
-/-- Newton's identities `m h_m = ∑_{i + j = m} hᵢ pⱼ`, with `p₀ = 0`. -/
+/-- Newton's identities $`m h_m = \sum_{i + j = m} h_i p_j`, with $`p_0 = 0`. -/
 private theorem sum_antidiagonal_of_stableHsymm_mul_psumOrZero (m : ℕ) :
     ∑ a ∈ antidiagonal m, of _ a.1 (stableHsymm R a.1) * psumOrZero R a.2 =
       (m : SymmetricFunction R) * of _ m (stableHsymm R m) := by
@@ -156,9 +163,9 @@ private theorem sum_antidiagonal_of_stableHsymm_mul_psumOrZero (m : ℕ) :
     rw [Nat.sum_antidiagonal_succ', Nat.cast_add_one, mul_of_stableHsymm_eq_sum]
     simp
 
-/-- `V_n` applied to Newton's identities for `h_m`, with `V_n(pⱼ)` replaced by its expected value:
-the terms with `n ∤ i` vanish, and the others are `n` times Newton's identities for
-`h_(m / n)`. -/
+/-- $`V_n` applied to Newton's identities for $`h_m`, with $`V_n(p_j)` replaced by its expected
+value: the terms with $`n \nmid i` vanish, and the others are {lean}`n` times Newton's identities
+for $`h_{m / n}`. -/
 private theorem sum_antidiagonal_verschiebung_mul_ite (m : ℕ) :
     ∑ a ∈ antidiagonal m, verschiebung R n (of _ a.1 (stableHsymm R a.1)) *
         (if n ∣ a.2 then (n : SymmetricFunction R) * psumOrZero R (a.2 / n) else 0) =
@@ -184,7 +191,7 @@ private theorem sum_antidiagonal_verschiebung_mul_ite (m : ℕ) :
     · rw [ite_eq_right fun h2 => hdvd (ha ▸ dvd_add h1 h2), mul_zero]
     · rw [verschiebung_of_stableHsymm_of_not_dvd R n h1, zero_mul]
 
-/-- `V_n(p_m) = n p_(m / n)` when `n ∣ m`, and `0` otherwise, with `p₀ = 0`. -/
+/-- $`V_n(p_m) = n p_{m / n}` when $`n \mid m`, and $`0` otherwise, with $`p_0 = 0`. -/
 private theorem verschiebung_psumOrZero (m : ℕ) :
     verschiebung R n (psumOrZero R m) =
       if n ∣ m then (n : SymmetricFunction R) * psumOrZero R (m / n) else 0 := by
@@ -202,7 +209,7 @@ private theorem verschiebung_psumOrZero (m : ℕ) :
     have h1 : a.1 ≠ 0 := fun h1 => hne (Prod.ext h1 (by omega))
     rw [ih a.2 (by omega), sub_self]
 
-/-- **`V_n(p_(n m)) = n p_m`** for `m ≠ 0`. -/
+/-- *$`V_n(p_{n m}) = n p_m`* for $`m \ne 0`. -/
 @[simp]
 theorem verschiebung_of_stablePsum_mul [NeZero n] {m : ℕ} (hm : m ≠ 0) :
     verschiebung R n (of _ (n * m) (stablePsum R (mul_ne_zero (NeZero.ne n) hm))) =
@@ -211,7 +218,7 @@ theorem verschiebung_of_stablePsum_mul [NeZero n] {m : ℕ} (hm : m ≠ 0) :
   rw [ite_eq_left (dvd_mul_right n m), Nat.mul_div_cancel_left m (NeZero.pos n)] at h
   simpa [hm, NeZero.ne n] using h
 
-/-- **`V_n(p_m) = 0` when `n` does not divide `m`.** -/
+/-- *$`V_n(p_m) = 0` when {lean}`n` does not divide {lean}`m`.* -/
 @[simp]
 theorem verschiebung_of_stablePsum_of_not_dvd {m : ℕ} (hm : m ≠ 0) (h : ¬n ∣ m) :
     verschiebung R n (of _ m (stablePsum R hm)) = 0 := by
@@ -221,8 +228,8 @@ theorem verschiebung_of_stablePsum_of_not_dvd {m : ℕ} (hm : m ≠ 0) (h : ¬n 
 
 variable [NeZero n]
 
-/-- Adjointness on a product `∏ᵢ h_(aᵢ)` over an exponent vector `a`: both sides are the
-coefficient of `x^(a / n)` when `n` divides every `aᵢ`, and `0` otherwise. -/
+/-- Adjointness on a product $`\prod_i h_{a_i}` over an exponent vector {lean}`a`: both sides are
+the coefficient of $`x^{a / n}` when {lean}`n` divides every $`a_i`, and $`0` otherwise. -/
 private theorem hallInner_verschiebung_prod {d : ℕ} (a : Fin d →₀ ℕ) (y : SymmetricFunction R) :
     hallInner R (verschiebung R n (∏ i, of _ (a i) (stableHsymm R (a i)))) y =
       hallInner R (∏ i, of _ (a i) (stableHsymm R (a i))) (adams R n y) := by
@@ -239,8 +246,8 @@ private theorem hallInner_verschiebung_prod {d : ℕ} (a : Fin d →₀ ℕ) (y 
     rw [prod_eq_zero (mem_univ i) (by simp [hi]), map_zero, LinearMap.zero_apply,
       coeff_expand_of_not_dvd (h := hi)]
 
-/-- **`V_n` is the adjoint of the Adams operation `ψ_n`** for the Hall inner product:
-`⟨V_n f, g⟩ = ⟨f, ψ_n g⟩`. -/
+/-- *$`V_n` is the adjoint of the Adams operation $`\psi_n`* for the Hall inner product:
+$`\langle V_n f, g\rangle = \langle f, \psi_n g\rangle`. -/
 theorem isAdjointPair_verschiebung_adams :
     (hallInner R).IsAdjointPair (hallInner R) (verschiebung R n) (adams R n) := by
   have h : hallInner R ∘ₗ (verschiebung R n).toLinearMap =
@@ -255,8 +262,8 @@ theorem isAdjointPair_verschiebung_adams :
   have hpair := LinearMap.isAdjointPair_iff_comp_eq_compl₂.2 h
   rwa [AlgHom.coe_toLinearMap, AlgHom.coe_toLinearMap] at hpair
 
-/-- **`V_n` is the only adjoint of `ψ_n`**: a linear endomorphism `f` of `Λ_R` with
-`⟨f x, y⟩ = ⟨x, ψ_n y⟩` for all `x` and `y` is `V_n`. -/
+/-- *$`V_n` is the only adjoint of $`\psi_n`*: a linear endomorphism {lean}`f` of $`\Lambda_R` with
+$`\langle f x, y\rangle = \langle x, \psi_n y\rangle` for all $`x` and $`y` is $`V_n`. -/
 theorem eq_verschiebung_of_isAdjointPair {f : SymmetricFunction R →ₗ[R] SymmetricFunction R}
     (hf : (hallInner R).IsAdjointPair (hallInner R) f (adams R n)) :
     f = (verschiebung R n).toLinearMap :=

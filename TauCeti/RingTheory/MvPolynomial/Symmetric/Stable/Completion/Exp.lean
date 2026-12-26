@@ -6,41 +6,49 @@ Authors: The Tau Ceti contributors
 module
 
 public import TauCeti.RingTheory.MvPolynomial.Symmetric.Stable.Completion.Plethysm
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # The plethystic exponential as an exponential
 
-Let `R` be a commutative `ℚ`-algebra and `B = ⨁ₙ Bₙ` an `ℕ`-graded commutative `R`-algebra with a
-pre-λ structure whose positive λ-operations scale degrees, and let `g` be an element of its
-completion `B̂` with term of degree `0` equal to `0`. The plethysm `f ↦ f[g]` of the completion
-`Λ̂_R` of the symmetric functions is an algebra homomorphism `Λ̂_R → B̂` whose `N`-jets only depend
-on `N`-jets. So it commutes with the exponential `TauCeti.gradedCompletion.exp`
-(`TauCeti.gradedCompletion.map_exp_of_jet_congr`), and the relations `Ω = exp (Σ_(k ≥ 1) pₖ / k)`
-and `Σₙ eₙ = exp (Σ_(k ≥ 1) (-1)^(k - 1) pₖ / k)` in `Λ̂_R` give
+Let $`R` be a commutative $`\mathbb{Q}`-algebra and $`B = \bigoplus_n B_n` an $`\mathbb{N}`-graded
+commutative $`R`-algebra with a pre-λ structure whose positive λ-operations scale degrees, and let
+$`g` be an element of its completion $`\hat{B}` with term of degree $`0` equal to $`0`. The plethysm
+$`f \mapsto f[g]` of the completion $`\hat{\Lambda}_R` of the symmetric functions is an algebra
+homomorphism $`\hat{\Lambda}_R \to \hat{B}` whose $`N`-jets only depend on $`N`-jets. So it commutes
+with the exponential {name}`TauCeti.gradedCompletion.exp`
+({name}`TauCeti.gradedCompletion.map_exp_of_jet_congr`), and the relations
+$`\Omega = \exp (\Sigma_{k \ge 1} p_k / k)` and
+$`\Sigma_n e_n = \exp (\Sigma_{k \ge 1} (-1)^{k - 1} p_k / k)` in $`\hat{\Lambda}_R` give
 
-`Ω[g] = exp (Σ_(k ≥ 1) pₖ[g] / k)` and `(Σₙ eₙ)[g] = exp (Σ_(k ≥ 1) (-1)^(k - 1) pₖ[g] / k)`.
+$`\Omega[g] = \exp (\Sigma_{k \ge 1} p_k[g] / k)` and
+$`(\Sigma_n e_n)[g] = \exp (\Sigma_{k \ge 1} (-1)^{k - 1} p_k[g] / k)`.
 
-The sums in the exponentials are the plethysms with `g` of the formal sums `Σ_(k ≥ 1) cₖ pₖ` of
-`Λ̂_R`. Such a plethysm has term of degree `d` equal to `Σ_(1 ≤ k ≤ d) cₖ (pₖ[g])_d`, a finite sum
-because `pₖ[g]` has no terms of degree less than `k`. The main case is `B̂ = Λ̂_A` for a
-`ℚ`-algebra `A` with a pre-λ structure, with `g` in the ideal `Λ̂⁺` of elements without term of
-degree `0`.
+The sums in the exponentials are the plethysms with $`g` of the formal sums
+$`\Sigma_{k \ge 1} c_k p_k` of $`\hat{\Lambda}_R`. Such a plethysm has term of degree $`d` equal to
+$`\Sigma_{1 \le k \le d} c_k (p_k[g])_d`, a finite sum because $`p_k[g]` has no terms of degree less
+than $`k`. The main case is $`\hat{B} = \hat{\Lambda}_A` for a $`\mathbb{Q}`-algebra $`A` with a
+pre-λ structure, with $`g` in the ideal $`\hat{\Lambda}^+` of elements without term of degree $`0`.
 
 ## Main results
 
-* `TauCeti.CompletedSymmetricFunction.plethysm_exp`: over a `ℚ`-algebra, `(exp f)[g] = exp (f[g])`
-  for `f` without term of degree `0`.
-* `TauCeti.CompletedSymmetricFunction.coeff_plethysm_mk_smul_stablePsum`: the term of degree `d`
-  of `(Σ_(k ≥ 1) cₖ pₖ)[g]` is `Σ_(k ≤ d) cₖ (pₖ[g])_d`, with `p₀` read as `0`.
-* `TauCeti.CompletedSymmetricFunction.plethysticExp_eq_exp`: `Ω[g] = exp (Σ_(k ≥ 1) pₖ[g] / k)`.
-* `TauCeti.CompletedSymmetricFunction.plethysm_esymmSum_eq_exp`:
-  `(Σₙ eₙ)[g] = exp (Σ_(k ≥ 1) (-1)^(k - 1) pₖ[g] / k)`.
+* {forward}`TauCeti.CompletedSymmetricFunction.plethysm_exp`: over a $`\mathbb{Q}`-algebra,
+  $`(\exp f)[g] = \exp (f[g])` for $`f` without term of degree $`0`.
+* {forward}`TauCeti.CompletedSymmetricFunction.coeff_plethysm_mk_smul_stablePsum`: the term of
+  degree $`d` of $`(\Sigma_{k \ge 1} c_k p_k)[g]` is $`\Sigma_{k \le d} c_k (p_k[g])_d`, with $`p_0`
+  read as $`0`.
+* {forward}`TauCeti.CompletedSymmetricFunction.plethysticExp_eq_exp`:
+  $`\Omega[g] = \exp (\Sigma_{k \ge 1} p_k[g] / k)`.
+* {forward}`TauCeti.CompletedSymmetricFunction.plethysm_esymmSum_eq_exp`:
+  $`(\Sigma_n e_n)[g] = \exp (\Sigma_{k \ge 1} (-1)^{k - 1} p_k[g] / k)`.
 
 ## References
 
-* [I. G. Macdonald, *Symmetric Functions and Hall Polynomials*][macdonald1995], Chapter I,
-  Section 2, (2.10) and (2.10'): the logarithmic derivatives of `H(t)` and `E(t)`, which
-  integrate to `H(t) = exp (Σ_(k ≥ 1) pₖ tᵏ / k)` and the corresponding formula for `E(t)`.
+* {cite "macdonald1995"}[I. G. Macdonald, _Symmetric Functions and Hall Polynomials_], Chapter I,
+  Section 2, (2.10) and (2.10'): the logarithmic derivatives of $`H(t)` and $`E(t)`, which integrate
+  to $`H(t) = \exp (\Sigma_{k \ge 1} p_k t^k / k)` and the corresponding formula for $`E(t)`.
 * N. A. Loehr and J. B. Remmel, *A computational and combinatorial exposé of plethystic
   calculus*, Section 2: the plethystic exponential.
 -/
@@ -61,8 +69,9 @@ variable {R B : Type*} [CommRing R] [CommRing B] [Algebra R B] {ℬ : ℕ → Su
   [GradedAlgebra ℬ] {Λ : PreLambdaStructure B}
   (hΛ : ∀ k ≠ 0, ∀ i, ∀ x ∈ ℬ i, Λ.lambda k x ∈ ℬ (k * i))
 
-/-- **The terms of `(Σ_(k ≥ 1) cₖ pₖ)[g]`**: its term of degree `d` is `Σ_(k ≤ d) cₖ (pₖ[g])_d`,
-with `p₀` read as `0` (`TauCeti.SymmetricFunction.psumOrZero`). -/
+/-- *The terms of $`(\Sigma_{k \ge 1} c_k p_k)[g]`*: its term of degree {lean}`d` is
+$`\Sigma_{k \le d} c_k (p_k[g])_d`, with $`p_0` read as $`0`
+({name}`TauCeti.SymmetricFunction.psumOrZero`). -/
 theorem coeff_plethysm_mk_smul_stablePsum {g : gradedCompletion ℬ}
     (hg : coeff 0 (g : PowerSeries B) = 0) (c : ℕ → R) (d : ℕ) :
     coeff d (plethysm hΛ g hg (mk fun k => if hk : k = 0 then 0 else c k • stablePsum R hk) :
@@ -78,8 +87,8 @@ theorem coeff_plethysm_mk_smul_stablePsum {g : gradedCompletion ℬ}
 
 variable [Algebra ℚ R]
 
-/-- **Plethysm commutes with the exponential**: over a `ℚ`-algebra, `(exp f)[g] = exp (f[g])` for
-`f` without term of degree `0`. -/
+/-- *Plethysm commutes with the exponential*: over a $`\mathbb{Q}`-algebra,
+$`(\exp f)[g] = \exp (f[g])` for {lean}`f` without term of degree $`0`. -/
 @[simp]
 theorem plethysm_exp {g : gradedCompletion ℬ} (hg : coeff 0 (g : PowerSeries B) = 0)
     (f : CompletedSymmetricFunction R) (hf : HasSubst (f : PowerSeries (SymmetricFunction R)))
@@ -91,10 +100,10 @@ theorem plethysm_exp {g : gradedCompletion ℬ} (hg : coeff 0 (g : PowerSeries B
     rw [jet_plethysm hΛ hg (jet_toGradedCompletion_trunc N f),
       jet_plethysm hΛ hg ((jet_toGradedCompletion_trunc N f).trans h)]) f hf hf₀ _
 
-/-- **The plethystic exponential is an exponential**: over a `ℚ`-algebra,
-`Ω[g] = exp (Σ_(k ≥ 1) pₖ[g] / k)`, the sum being the plethysm with `g` of the formal sum
-`Σ_(k ≥ 1) pₖ / k`, whose terms are given by
-`TauCeti.CompletedSymmetricFunction.coeff_plethysm_mk_smul_stablePsum`. -/
+/-- *The plethystic exponential is an exponential*: over a $`\mathbb{Q}`-algebra,
+$`\Omega[g] = \exp (\Sigma_{k \ge 1} p_k[g] / k)`, the sum being the plethysm with {lean}`g` of the
+formal sum $`\Sigma_{k \ge 1} p_k / k`, whose terms are given by
+{name}`TauCeti.CompletedSymmetricFunction.coeff_plethysm_mk_smul_stablePsum`. -/
 theorem plethysticExp_eq_exp {g : gradedCompletion ℬ} (hg : coeff 0 (g : PowerSeries B) = 0) :
     plethysticExp hΛ g hg = gradedCompletion.exp (plethysm hΛ g hg (mk fun k =>
       if hk : k = 0 then 0 else algebraMap ℚ R (k : ℚ)⁻¹ • stablePsum R hk))
@@ -103,9 +112,10 @@ theorem plethysticExp_eq_exp {g : gradedCompletion ℬ} (hg : coeff 0 (g : Power
   rw [plethysticExp_def, hsymmSum_eq_exp]
   exact plethysm_exp hΛ hg _ _ (by simp)
 
-/-- **`(Σₙ eₙ)[g] = exp (Σ_(k ≥ 1) (-1)^(k - 1) pₖ[g] / k)`** over a `ℚ`-algebra, the sum being
-the plethysm with `g` of the formal sum `Σ_(k ≥ 1) (-1)^(k - 1) pₖ / k`, whose terms are given by
-`TauCeti.CompletedSymmetricFunction.coeff_plethysm_mk_smul_stablePsum`. -/
+/-- *$`(\Sigma_n e_n)[g] = \exp (\Sigma_{k \ge 1} (-1)^{k - 1} p_k[g] / k)`* over a
+$`\mathbb{Q}`-algebra, the sum being the plethysm with {lean}`g` of the formal sum
+$`\Sigma_{k \ge 1} (-1)^{k - 1} p_k / k`, whose terms are given by
+{name}`TauCeti.CompletedSymmetricFunction.coeff_plethysm_mk_smul_stablePsum`. -/
 theorem plethysm_esymmSum_eq_exp {g : gradedCompletion ℬ}
     (hg : coeff 0 (g : PowerSeries B) = 0) :
     plethysm hΛ g hg (esymmSum R) = gradedCompletion.exp (plethysm hΛ g hg (mk fun k =>

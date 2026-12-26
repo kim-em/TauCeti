@@ -9,6 +9,8 @@ public import Mathlib.Algebra.BigOperators.Associated
 public import Mathlib.Algebra.MvPolynomial.Division
 public import Mathlib.Algebra.Squarefree.Basic
 
+set_option doc.verso true
+
 /-!
 # Squarefree products of distinct polynomial variables
 

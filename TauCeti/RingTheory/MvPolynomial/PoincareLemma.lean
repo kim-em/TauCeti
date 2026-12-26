@@ -10,47 +10,53 @@ public import Mathlib.RingTheory.MvPolynomial.EulerIdentity
 public import TauCeti.RingTheory.MvPolynomial.Homogeneous.Basic
 import TauCeti.RingTheory.MvPolynomial.Homogeneous.PDeriv
 import TauCeti.Algebra.MvPolynomial.PDeriv
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # The Poincaré lemma for polynomial vector fields
 
-A family `P : σ → R[X_σ]` of polynomials in finitely many variables is a gradient field
-`Pᵢ = ∂ᵢ Q` exactly when it satisfies the symmetry condition `∂ⱼ Pᵢ = ∂ᵢ Pⱼ`, provided the
-coefficients form a `ℚ`-algebra. Moreover a symmetric family of polynomials of total degree at
-most `m` has a potential of total degree at most `m + 1`, uniquely determined after prescribing its
-constant coefficient.
+A family $`P : \sigma \to R[X_{\sigma}]` of polynomials in finitely many variables is a gradient
+field $`P_i = \partial_i Q` exactly when it satisfies the symmetry condition
+$`\partial_j P_i = \partial_i P_j`, provided the coefficients form a $`\mathbb{Q}`-algebra. Moreover
+a symmetric family of polynomials of total degree at most $`m` has a potential of total degree at
+most $`m + 1`, uniquely determined after prescribing its constant coefficient.
 
 This is the algebraic step in identifying the Sobolev functions whose derivatives of order
-`m + 1` vanish with the polynomials of degree at most `m`: the first derivatives of such a
-function are polynomials of degree at most `m - 1` satisfying the symmetry condition, and a
-potential of degree at most `m` reduces the claim to a function with vanishing gradient.
+$`m + 1` vanish with the polynomials of degree at most $`m`: the first derivatives of such a
+function are polynomials of degree at most $`m - 1` satisfying the symmetry condition, and a
+potential of degree at most $`m` reduces the claim to a function with vanishing gradient.
 
 The argument is the one with homogeneous components and Euler's identity
-(`MvPolynomial.IsHomogeneous.sum_X_mul_pderiv`), the polynomial case of the homotopy formula in
-the proof of the Poincaré lemma for closed differential forms (Bott and Tu, §4). When `Pⱼ` is
-homogeneous of degree `d` and `∂ⱼ Pᵢ = ∂ᵢ Pⱼ` for all `i`, Euler's identity shows that
-`∂ⱼ (∑ᵢ Xᵢ Pᵢ) = (d + 1) Pⱼ`. The proof therefore takes as potential the sum over `d` of
-`(d + 1)⁻¹ ∑ᵢ Xᵢ Pᵢᵈ`, where `Pᵢᵈ` is the degree-`d` homogeneous component of `Pᵢ`. Uniqueness
-up to constants follows from `MvPolynomial.pderiv.ext` (in `TauCeti.Algebra.MvPolynomial.PDeriv`).
+({name}`MvPolynomial.IsHomogeneous.sum_X_mul_pderiv`), the polynomial case of the homotopy formula
+in the proof of the Poincaré lemma for closed differential forms (Bott and Tu, §4). When $`P_j` is
+homogeneous of degree $`d` and $`\partial_j P_i = \partial_i P_j` for all $`i`, Euler's identity
+shows that $`\partial_j \left(\sum_i X_i P_i\right) = (d + 1) P_j`. The proof therefore takes as
+potential the sum over $`d` of $`(d + 1)^{-1} \sum_i X_i P_i^d`, where $`P_i^d` is the degree-$`d`
+homogeneous component of $`P_i`. Uniqueness up to constants follows from
+{name}`MvPolynomial.pderiv.ext` (in {module}`TauCeti.Algebra.MvPolynomial.PDeriv`).
 
 ## Main results
 
-* `MvPolynomial.pderiv_sum_X_mul_of_isHomogeneous`: if `Pⱼ` is homogeneous of degree `d` and
-  `∂ⱼ Pᵢ = ∂ᵢ Pⱼ` for all `i`, then `∂ⱼ (∑ᵢ Xᵢ Pᵢ) = (d + 1) Pⱼ`.
-* `MvPolynomial.exists_isHomogeneous_pderiv_eq`: homogeneous polynomial Poincaré lemma over a
-  commutative `ℚ`-algebra semiring.
-* `MvPolynomial.exists_pderiv_eq`: a symmetric family of polynomials in finitely many variables
-  of total degree at most `m` over a `ℚ`-algebra is the gradient of a polynomial of total degree
-  at most `m + 1`.
-* `MvPolynomial.exists_pderiv_eq_iff`: over a `ℚ`-algebra, a family of polynomials in finitely
-  many variables is a gradient if and only if it satisfies the symmetry condition.
-* `MvPolynomial.existsUnique_mem_restrictTotalDegree_pderiv_eq`,
-  `MvPolynomial.existsUnique_pderiv_eq`: unique polynomial potentials with prescribed constant
-  coefficient.
+* {forward}`MvPolynomial.pderiv_sum_X_mul_of_isHomogeneous`: if $`P_j` is homogeneous of degree $`d`
+  and $`\partial_j P_i = \partial_i P_j` for all $`i`, then
+  $`\partial_j \left(\sum_i X_i P_i\right) = (d + 1) P_j`.
+* {forward}`MvPolynomial.exists_isHomogeneous_pderiv_eq`: homogeneous polynomial Poincaré lemma over
+  a commutative $`\mathbb{Q}`-algebra semiring.
+* {forward}`MvPolynomial.exists_pderiv_eq`: a symmetric family of polynomials in finitely many
+  variables of total degree at most $`m` over a $`\mathbb{Q}`-algebra is the gradient of a
+  polynomial of total degree at most $`m + 1`.
+* {forward}`MvPolynomial.exists_pderiv_eq_iff`: over a $`\mathbb{Q}`-algebra, a family of
+  polynomials in finitely many variables is a gradient if and only if it satisfies the symmetry
+  condition.
+* {forward}`MvPolynomial.existsUnique_mem_restrictTotalDegree_pderiv_eq`,
+  {forward}`MvPolynomial.existsUnique_pderiv_eq`: unique polynomial potentials with prescribed
+  constant coefficient.
 
 ## References
 
-* R. Bott, L. W. Tu, *Differential Forms in Algebraic Topology*, Springer (1982), §4 (the homotopy
+* R. Bott, L. W. Tu, _Differential Forms in Algebraic Topology_, Springer (1982), §4 (the homotopy
   operator construction underlying the homogeneous-component potential formula).
 -/
 
@@ -64,8 +70,8 @@ section CommSemiring
 
 variable {R σ : Type*} [CommSemiring R]
 
-/-- If `Pⱼ` is homogeneous of degree `d` and `∂ⱼ Pᵢ = ∂ᵢ Pⱼ` for all `i`, then
-`∂ⱼ (∑ᵢ Xᵢ Pᵢ) = (d + 1) Pⱼ`. -/
+/-- If $`P_j` is homogeneous of degree {lean}`d` and $`\partial_j P_i = \partial_i P_j` for all
+$`i`, then $`\partial_j \left(\sum_i X_i P_i\right) = (d + 1) P_j`. -/
 theorem pderiv_sum_X_mul_of_isHomogeneous [Fintype σ] {d : ℕ} {P : σ → MvPolynomial σ R}
     {j : σ} (hP : (P j).IsHomogeneous d) (hsymm : ∀ i, pderiv j (P i) = pderiv i (P j)) :
     pderiv j (∑ i, X i * P i) = (d + 1) • P j := by
@@ -79,9 +85,9 @@ section AlgebraRatSemiring
 
 variable {R σ : Type*} [CommSemiring R] [Algebra ℚ R] [Finite σ]
 
-/-- **Homogeneous polynomial Poincaré lemma.** Over a commutative `ℚ`-algebra semiring, a symmetric
-family of degree-`d` homogeneous polynomials in finitely many variables is the gradient of a
-homogeneous polynomial of degree `d + 1`. -/
+/-- *Homogeneous polynomial Poincaré lemma.* Over a commutative $`\mathbb{Q}`-algebra semiring, a
+symmetric family of degree-{lean}`d` homogeneous polynomials in finitely many variables is the
+gradient of a homogeneous polynomial of degree $`d + 1`. -/
 theorem exists_isHomogeneous_pderiv_eq {d : ℕ} (P : σ → MvPolynomial σ R)
     (hP : ∀ i, (P i).IsHomogeneous d) (hsymm : ∀ i j, pderiv j (P i) = pderiv i (P j)) :
     ∃ Q : MvPolynomial σ R, Q.IsHomogeneous (d + 1) ∧ ∀ i, pderiv i Q = P i := by
@@ -106,9 +112,10 @@ section CommRing
 
 variable {R σ : Type*} [CommRing R] [Algebra ℚ R] [Finite σ]
 
-/-- **Polynomial Poincaré lemma.** Over a `ℚ`-algebra, a family `P` of polynomials in finitely
-many variables of total degree at most `m` satisfying the symmetry condition `∂ⱼ Pᵢ = ∂ᵢ Pⱼ` is
-the gradient of a polynomial of total degree at most `m + 1`. -/
+/-- *Polynomial Poincaré lemma.* Over a $`\mathbb{Q}`-algebra, a family {lean}`P` of polynomials in
+finitely many variables of total degree at most {lean}`m` satisfying the symmetry condition
+$`\partial_j P_i = \partial_i P_j` is the gradient of a polynomial of total degree at most $`m + 1`.
+-/
 theorem exists_pderiv_eq {m : ℕ} (P : σ → MvPolynomial σ R)
     (hP : ∀ i, P i ∈ restrictTotalDegree σ R m)
     (hsymm : ∀ i j, pderiv j (P i) = pderiv i (P j)) :
@@ -134,8 +141,9 @@ theorem exists_pderiv_eq {m : ℕ} (P : σ → MvPolynomial σ R)
     (sum_homogeneousComponent_of_totalDegree_le ((mem_restrictTotalDegree _ _ _).1 (hP j)))
   rw [Nat.cast_add_one, inv_mul_cancel₀ (by positivity), one_smul]
 
-/-- Over a `ℚ`-algebra, a family of polynomials in finitely many variables is the gradient of a
-polynomial if and only if it satisfies the symmetry condition `∂ⱼ Pᵢ = ∂ᵢ Pⱼ`. -/
+/-- Over a $`\mathbb{Q}`-algebra, a family of polynomials in finitely many variables is the gradient
+of a polynomial if and only if it satisfies the symmetry condition
+$`\partial_j P_i = \partial_i P_j`. -/
 theorem exists_pderiv_eq_iff (P : σ → MvPolynomial σ R) :
     (∃ Q : MvPolynomial σ R, ∀ i, pderiv i Q = P i) ↔
       ∀ i j, pderiv j (P i) = pderiv i (P j) := by
@@ -147,9 +155,9 @@ theorem exists_pderiv_eq_iff (P : σ → MvPolynomial σ R) :
         (mem_univ i))) hsymm
     exact ⟨Q, hQ⟩
 
-/-- A symmetric family of polynomials in finitely many variables of total degree at most `m` over a
-`ℚ`-algebra has a unique potential of total degree at most `m + 1` with any prescribed constant
-coefficient. -/
+/-- A symmetric family of polynomials in finitely many variables of total degree at most {lean}`m`
+over a $`\mathbb{Q}`-algebra has a unique potential of total degree at most $`m + 1` with any
+prescribed constant coefficient. -/
 theorem existsUnique_mem_restrictTotalDegree_pderiv_eq {m : ℕ} (P : σ → MvPolynomial σ R)
     (hP : ∀ i, P i ∈ restrictTotalDegree σ R m)
     (hsymm : ∀ i j, pderiv j (P i) = pderiv i (P j)) (c : R) :
@@ -167,8 +175,8 @@ theorem existsUnique_mem_restrictTotalDegree_pderiv_eq {m : ℕ} (P : σ → MvP
   exact ⟨Q, ⟨hQdeg, hQp, hQc⟩, fun Q' ⟨_, hQ'p, hQ'c⟩ ↦
     pderiv.ext (fun i ↦ (hQ'p i).trans (hQp i).symm) (hQ'c.trans hQc.symm)⟩
 
-/-- Over a `ℚ`-algebra, every symmetric family of polynomials in finitely many variables has a
-unique polynomial potential with any prescribed constant coefficient. -/
+/-- Over a $`\mathbb{Q}`-algebra, every symmetric family of polynomials in finitely many variables
+has a unique polynomial potential with any prescribed constant coefficient. -/
 theorem existsUnique_pderiv_eq (P : σ → MvPolynomial σ R)
     (hsymm : ∀ i j, pderiv j (P i) = pderiv i (P j)) (c : R) :
     ∃! Q : MvPolynomial σ R, (∀ i, pderiv i Q = P i) ∧ constantCoeff Q = c := by

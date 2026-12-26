@@ -15,43 +15,50 @@ import Mathlib.RingTheory.MvPolynomial.Tower
 import Mathlib.Tactic.LinearCombination
 import TauCeti.Algebra.Ring.Parity
 import TauCeti.Data.Nat.Factorial.NatCast
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # The power sums as generators
 
-Let `R` be a commutative ring and `σ` a finite type of `N` variables. The power sums
-`p₁, …, pₙ` generate the `R`-algebra of symmetric polynomials when `N ≤ n` and `N!` is a unit of
-`R`, and they are algebraically independent when `n ≤ N` and `n!` is a non-zero-divisor of `R`, in
-particular over `ℤ`. Over `ℤ` they do not generate: in two variables `e₂ = (p₁² - p₂) / 2`.
+Let $`R` be a commutative ring and $`\sigma` a finite type of $`N` variables. The power sums
+$`p_1, \ldots, p_n` generate the $`R`-algebra of symmetric polynomials when $`N \le n` and $`N!` is
+a unit of $`R`, and they are algebraically independent when $`n \le N` and $`n!` is a
+non-zero-divisor of $`R`, in particular over $`\mathbb{Z}`. Over $`\mathbb{Z}` they do not generate:
+in two variables $`e_2 = (p_1^2 - p_2) / 2`.
 
-As for Mathlib's `MvPolynomial.esymmAlgHom`, the statements concern the `R`-algebra homomorphism
-`TauCeti.psumAlgHom σ R n` from `R[Y₁, …, Yₙ]` to the symmetric subalgebra with `Yᵢ ↦ pᵢ`. When
-`n!` is a unit, Newton's identities `(k + 1) e_{k+1} = ∑_{i + j = k} (-1)ʲ eᵢ p_{j+1}`, solved
-for the `eₖ` by the polynomials `TauCeti.esymmPsumPoly`, give a triangular change of variables
-with unit diagonal between `psumAlgHom` and `esymmAlgHom`. When `n!` is only a
-non-zero-divisor, injectivity follows by passing to the localization `R[1/n!]`, into which `R`
-embeds.
+As for Mathlib's {name}`MvPolynomial.esymmAlgHom`, the statements concern the $`R`-algebra
+homomorphism {forward}`TauCeti.psumAlgHom` from $`R[Y_1, \ldots, Y_n]` to the symmetric
+subalgebra with $`Y_i \mapsto p_i`. When $`n!` is a unit, Newton's identities
+$`(k + 1) e_{k+1} = \sum_{i + j = k} (-1)^j e_i p_{j+1}`, solved for the $`e_k` by the polynomials
+{name}`TauCeti.esymmPsumPoly`, give a triangular change of variables with unit diagonal between
+{forward (full := TauCeti.psumAlgHom)}`psumAlgHom` and
+{name (full := MvPolynomial.esymmAlgHom)}`esymmAlgHom`. When $`n!` is only a non-zero-divisor,
+injectivity follows by passing to the localization $`R[1/n!]`, into which $`R` embeds.
 
 ## Main definitions
 
-* `TauCeti.psumAlgHom σ R n`: the homomorphism `R[Y₁, …, Yₙ] → R[x_σ]^{S_σ}`, `Yᵢ ↦ pᵢ`.
+* {forward}`TauCeti.psumAlgHom`: the homomorphism
+  $`R[Y_1, \ldots, Y_n] \to R[x_{\sigma}]^{S_{\sigma}}`, $`Y_i \mapsto p_i`.
 
 ## Main results
 
-* `TauCeti.psumAlgHom_injective`: `p₁, …, pₙ` are algebraically independent for `n ≤ N` when `n!`
-  is a non-zero-divisor of `R`.
-* `TauCeti.psumAlgHom_surjective`: `p₁, …, pₙ` generate the symmetric polynomials for `N ≤ n`
-  when `N!` is a unit of `R`.
-* `TauCeti.esymm_two_notMem_adjoin_psum`: `e₂ ∉ ℤ[p₁, p₂]` in two variables.
+* {forward}`TauCeti.psumAlgHom_injective`: $`p_1, \ldots, p_n` are algebraically independent for
+  $`n \le N` when $`n!` is a non-zero-divisor of $`R`.
+* {forward}`TauCeti.psumAlgHom_surjective`: $`p_1, \ldots, p_n` generate the symmetric polynomials
+  for $`N \le n` when $`N!` is a unit of $`R`.
+* {forward}`TauCeti.esymm_two_notMem_adjoin_psum`: $`e_2 \notin \mathbb{Z}[p_1, p_2]` in two
+  variables.
 
 ## References
 
-* I. G. Macdonald, *Symmetric Functions and Hall Polynomials*, 2nd ed., Oxford University Press,
+* I. G. Macdonald, _Symmetric Functions and Hall Polynomials_, 2nd ed., Oxford University Press,
   1995, Chapter I, (2.12), p. 24.
-* N. Bourbaki, *Algebra II, Chapters 4–7*, Springer, 1990, Chapter IV, §6, no. 4,
+* N. Bourbaki, _Algebra II, Chapters 4–7_, Springer, 1990, Chapter IV, §6, no. 4,
   Proposition 3(a), p. A.IV.71.
-* The definitions and proofs are adapted from B. Braams, `lean-POLY`, file
-  `POLY/Symmetric/PowerSum.lean`, <https://github.com/bjbraams/lean-POLY>.
+* The definitions and proofs are adapted from B. Braams, lean-POLY, file
+  POLY/Symmetric/PowerSum.lean, {url}`https://github.com/bjbraams/lean-POLY`.
 -/
 
 public section
@@ -64,26 +71,26 @@ section PsumAlgHom
 
 variable (σ R : Type*) [Fintype σ] [CommSemiring R] (n : ℕ)
 
-/-- The `R`-algebra homomorphism from `R[Y₁, …, Yₙ]` (variables indexed by `Fin n`) to the
-symmetric polynomials in the variables `σ`, sending the variable `i` to the power sum
-`p_{i+1}`. -/
+/-- The {lean}`R`-algebra homomorphism from $`R[Y_1, \ldots, Y_n]` (variables indexed by
+{lean}`Fin n`) to the symmetric polynomials in the variables {lean}`σ`, sending the variable $`i` to
+the power sum $`p_{i+1}`. -/
 noncomputable def psumAlgHom : MvPolynomial (Fin n) R →ₐ[R] symmetricSubalgebra σ R :=
   aeval fun i ↦ ⟨psum σ R (i + 1), psum_isSymmetric σ R _⟩
 
 variable {σ R n}
 
-/-- The underlying polynomial of `psumAlgHom σ R n q` is `q(p₁, …, pₙ)`. -/
+/-- The underlying polynomial of {lean}`psumAlgHom σ R n q` is $`q(p_1, \ldots, p_n)`. -/
 theorem psumAlgHom_apply (q : MvPolynomial (Fin n) R) :
     (psumAlgHom σ R n q : MvPolynomial σ R) = aeval (fun i : Fin n ↦ psum σ R (i + 1)) q :=
   (Subalgebra.mvPolynomial_aeval_coe _ _ _).symm
 
-/-- `psumAlgHom σ R n` sends the variable `i` to `p_{i+1}`. -/
+/-- {lean}`psumAlgHom σ R n` sends the variable {lean}`i` to $`p_{i+1}`. -/
 @[simp]
 theorem psumAlgHom_X (i : Fin n) :
     (psumAlgHom σ R n (X i) : MvPolynomial σ R) = psum σ R (i + 1) := by
   simp [psumAlgHom_apply]
 
-/-- `psumAlgHom` commutes with a change of coefficients `f : R →+* S`. -/
+/-- {name}`psumAlgHom` commutes with a change of coefficients {lean}`f : R →+* S`. -/
 theorem map_psumAlgHom {S : Type*} [CommSemiring S] (f : R →+* S)
     (q : MvPolynomial (Fin n) R) :
     map f (psumAlgHom σ R n q : MvPolynomial σ R) = psumAlgHom σ S n (map f q) := by
@@ -101,9 +108,9 @@ section Newton
 
 variable {n : ℕ}
 
-/-- Let `Eₖ` be Newton's polynomial `TauCeti.esymmPsumPoly R k`, read in `R[Y₁, …, Yₙ]`, with
-`Yᵣ` standing for `pᵣ` and `Yᵣ = 0` for `r > n`. Its image under `Yᵣ ↦ pᵣ` is `eₖ`, for `k ≤ n`,
-if `k!` is a unit. -/
+/-- Let $`E_k` be Newton's polynomial {lean}`TauCeti.esymmPsumPoly R k`, read in
+$`R[Y_1, \ldots, Y_n]`, with $`Y_r` standing for $`p_r` and $`Y_r = 0` for $`r > n`. Its image under
+$`Y_r \mapsto p_r` is $`e_k`, for $`k \le n`, if $`k!` is a unit. -/
 theorem psumAlgHom_aeval_varSeq_esymmPsumPoly {k : ℕ} (hR : IsUnit (k.factorial : R))
     (hk : k ≤ n) :
     (psumAlgHom σ R n (aeval (fun r ↦ varSeq n R (r + 1)) (esymmPsumPoly R k)) :
@@ -113,8 +120,9 @@ theorem psumAlgHom_aeval_varSeq_esymmPsumPoly {k : ℕ} (hR : IsUnit (k.factoria
   refine hom_congr_vars (by ext; simp) (fun r hr _ ↦ ?_) rfl
   simp [varSeq_succ_of_lt ((lt_of_mem_vars_esymmPsumPoly hr).trans_le hk)]
 
-/-- Following the substitution `Yᵣ ↦ Eᵣ` of `R[Y₁, …, Yₙ]`, with `Eᵣ` Newton's polynomial
-`TauCeti.esymmPsumPoly R r`, by `Yᵣ ↦ pᵣ` gives `Yᵣ ↦ eᵣ`, if `n!` is a unit. -/
+/-- Following the substitution $`Y_r \mapsto E_r` of $`R[Y_1, \ldots, Y_n]`, with $`E_r` Newton's
+polynomial {name}`TauCeti.esymmPsumPoly` applied to $`R` and $`r`, by $`Y_r \mapsto p_r` gives
+$`Y_r \mapsto e_r`, if $`n!` is a unit. -/
 theorem psumAlgHom_comp_aeval_esymmPsumPoly (hR : IsUnit (n.factorial : R)) :
     (psumAlgHom σ R n).comp (aeval (R := R) fun i : Fin n ↦
       aeval (fun r ↦ varSeq n R (r + 1)) (esymmPsumPoly R (i + 1))) = esymmAlgHom σ R n := by
@@ -123,9 +131,9 @@ theorem psumAlgHom_comp_aeval_esymmPsumPoly (hR : IsUnit (n.factorial : R)) :
     psumAlgHom_aeval_varSeq_esymmPsumPoly (hR.natCast_factorial_of_le i.isLt) i.isLt,
     esymmAlgHom_apply, aeval_X]
 
-/-- If `n!` is a unit, the substitution `Yᵣ ↦ Eᵣ` of `R[Y₁, …, Yₙ]`, with `Eᵣ` Newton's polynomial
-`TauCeti.esymmPsumPoly R r`, is surjective: each `Y_{k+1}` is recovered from `E_{k+1}` and the
-lower terms. -/
+/-- If $`n!` is a unit, the substitution $`Y_r \mapsto E_r` of $`R[Y_1, \ldots, Y_n]`, with $`E_r`
+Newton's polynomial {name}`TauCeti.esymmPsumPoly` applied to $`R` and $`r`, is surjective: each
+$`Y_{k+1}` is recovered from $`E_{k+1}` and the lower terms. -/
 theorem aeval_esymmPsumPoly_surjective (hR : IsUnit (n.factorial : R)) :
     Function.Surjective (aeval (R := R) fun i : Fin n ↦
       aeval (fun r ↦ varSeq n R (r + 1)) (esymmPsumPoly R (i + 1))) := by
@@ -152,17 +160,17 @@ theorem aeval_esymmPsumPoly_surjective (hR : IsUnit (n.factorial : R)) :
 
 end Newton
 
-/-- Algebraic independence of the power sums when `n!` is a unit. -/
+/-- Algebraic independence of the power sums when $`n!` is a unit. -/
 private theorem psumAlgHom_injective_of_isUnit {n : ℕ} (hn : n ≤ Fintype.card σ)
     (hR : IsUnit (n.factorial : R)) : Function.Injective (psumAlgHom σ R n) := by
   refine Function.Injective.of_comp_right ?_ (aeval_esymmPsumPoly_surjective hR)
   rw [← AlgHom.coe_comp, psumAlgHom_comp_aeval_esymmPsumPoly hR]
   exact esymmAlgHom_injective R hn
 
-/-- **The power sums are algebraically independent**: over a commutative ring `R` in which `n!`
-is a non-zero-divisor, in particular over `ℤ`, if `n` is at most the number of variables, the
-homomorphism `Yᵢ ↦ pᵢ` is injective. Over `𝔽₂` it is not (`p₂ = p₁²`).
-Macdonald, I, (2.12), p. 24. -/
+/-- *The power sums are algebraically independent*: over a commutative ring {lean}`R` in which $`n!`
+is a non-zero-divisor, in particular over $`\mathbb{Z}`, if {lean}`n` is at most the number of
+variables, the homomorphism $`Y_i \mapsto p_i` is injective. Over $`\mathbb{F}_2` it is not
+($`p_2 = p_1^2`). Macdonald, I, (2.12), p. 24. -/
 theorem psumAlgHom_injective {n : ℕ} (hn : n ≤ Fintype.card σ)
     (hR : IsRegular (n.factorial : R)) : Function.Injective (psumAlgHom σ R n) := by
   let S := Localization.Away (n.factorial : R)
@@ -174,9 +182,9 @@ theorem psumAlgHom_injective {n : ℕ} (hn : n ≤ Fintype.card σ)
   refine map_injective _ hf (psumAlgHom_injective_of_isUnit hn hu (Subtype.ext ?_))
   rw [← map_psumAlgHom, ← map_psumAlgHom, h]
 
-/-- **The power sums generate the symmetric polynomials**: over a commutative ring `R` in which
-`N!` is a unit, `N` the number of variables, every symmetric polynomial is a polynomial in
-`p₁, …, pₙ` for every `n ≥ N`. Macdonald, I, (2.12), p. 24; Bourbaki, IV, §6, no. 4,
+/-- *The power sums generate the symmetric polynomials*: over a commutative ring {lean}`R` in which
+$`N!` is a unit, $`N` the number of variables, every symmetric polynomial is a polynomial in
+$`p_1, \ldots, p_n` for every $`n \ge N`. Macdonald, I, (2.12), p. 24; Bourbaki, IV, §6, no. 4,
 Proposition 3(a), p. A.IV.71. -/
 theorem psumAlgHom_surjective {n : ℕ} (hn : Fintype.card σ ≤ n)
     (hR : IsUnit ((Fintype.card σ).factorial : R)) :
@@ -194,9 +202,9 @@ theorem psumAlgHom_surjective {n : ℕ} (hn : Fintype.card σ ≤ n)
   rw [← AlgHom.coe_comp, hc]
   exact hN
 
-/-- **Algebraic independence of the power sums**: over a commutative ring in which `n!` is a
-non-zero-divisor, `p₁, …, pₙ` are algebraically independent whenever `n` is at most the number of
-variables. -/
+/-- *Algebraic independence of the power sums*: over a commutative ring in which $`n!` is a
+non-zero-divisor, $`p_1, \ldots, p_n` are algebraically independent whenever {lean}`n` is at most
+the number of variables. -/
 theorem algebraicIndependent_psum {n : ℕ} (hn : n ≤ Fintype.card σ)
     (hR : IsRegular (n.factorial : R)) :
     AlgebraicIndependent R fun i : Fin n ↦ psum σ R (i + 1) := by
@@ -206,8 +214,9 @@ theorem algebraicIndependent_psum {n : ℕ} (hn : n ≤ Fintype.card σ)
   apply Subtype.ext
   simpa [psumAlgHom_apply] using hpq
 
-/-- **The power sums do not generate over `ℤ`**: in two variables, `e₂ = (p₁² - p₂) / 2` does not
-lie in the subring `ℤ[p₁, p₂]`. Macdonald, I, (2.12), p. 24. -/
+/-- *The power sums do not generate over $`\mathbb{Z}`*: in two variables,
+$`e_2 = (p_1^2 - p_2) / 2` does not lie in the subring $`\mathbb{Z}[p_1, p_2]`. Macdonald, I,
+(2.12), p. 24. -/
 theorem esymm_two_notMem_adjoin_psum :
     esymm (Fin 2) ℤ 2 ∉ Algebra.adjoin ℤ {psum (Fin 2) ℤ 1, psum (Fin 2) ℤ 2} := by
   -- The values at `(1, 1)` and `(0, 0)` agree modulo `2` on `p₁` and `p₂`, but not on `e₂`.

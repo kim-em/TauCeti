@@ -9,6 +9,8 @@ public import TauCeti.RingTheory.MvPolynomial.Groebner.Basic
 public import Mathlib.RingTheory.Polynomial.Basic
 public import Mathlib.RingTheory.PrincipalIdealDomain
 
+set_option doc.verso true
+
 /-!
 # Finite Gröbner bases
 
@@ -17,13 +19,13 @@ finite Gröbner basis. More generally, any Gröbner basis contains a finite Grö
 its leading-term ideal is finitely generated. Over a field, rescaling the nonzero members gives
 a finite monic Gröbner basis.
 
-The extraction uses Mathlib's `Submodule.fg_span_iff_fg_span_finset_subset` and the Hilbert
+The extraction uses Mathlib's {name}`Submodule.fg_span_iff_fg_span_finset_subset` and the Hilbert
 basis theorem. These are existence results, without a choice of completion algorithm or a
 claim that the resulting basis is reduced.
 
 ## References
 
-* D. Cox, J. Little, D. O'Shea, *Ideals, Varieties, and Algorithms*, Chapter 2, §5:
+* D. Cox, J. Little, D. O'Shea, _Ideals, Varieties, and Algorithms_, Chapter 2, §5:
   existence of finite Gröbner bases.
 -/
 

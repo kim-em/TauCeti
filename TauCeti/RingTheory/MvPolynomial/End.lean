@@ -11,6 +11,8 @@ public import TauCeti.Algebra.Algebra.Bilinear
 public import TauCeti.LinearAlgebra.End.Centralizer.Basic
 public import Mathlib.LinearAlgebra.Pi
 
+set_option doc.verso true
+
 /-!
 # Endomorphisms commuting with polynomial multiplication
 

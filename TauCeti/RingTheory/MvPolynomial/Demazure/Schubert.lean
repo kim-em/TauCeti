@@ -8,38 +8,47 @@ module
 public import TauCeti.RingTheory.MvPolynomial.Demazure.Pairing
 public import Mathlib.LinearAlgebra.Determinant
 import TauCeti.LinearAlgebra.Matrix.Triangular
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Schubert polynomials
 
-For a permutation `w` of `Fin n`, the Schubert polynomial of Lascoux and Schützenberger is
-`𝔖_w = ∂_{w⁻¹ w₀}(x^δ)`, where `w₀ = Fin.revPerm` is the longest permutation,
-`x^δ = x₀^{n-1} x₁^{n-2} ⋯ x_{n-2}` is the descending staircase monomial, and `∂_u` is the
-divided difference of `u`. Thus `𝔖_{w₀} = x^δ`, `𝔖_1 = 1`, and the divided differences act on
-Schubert polynomials by the nilCoxeter rule: `∂_u 𝔖_w = 𝔖_{w u⁻¹}` when the lengths add up,
-`ℓ(w u⁻¹) + ℓ(u) = ℓ(w)`, and `∂_u 𝔖_w = 0` otherwise.
+For a permutation $`w` of {forward_lean}`Fin n`, the Schubert polynomial of Lascoux and
+Schützenberger is $`\mathfrak{S}_w = \partial_{w^{-1} w_0}(x^{\delta})`, where
+{forward_lean}`w₀ = Fin.revPerm` is the longest permutation,
+$`x^{\delta} = x_0^{n-1} x_1^{n-2} \cdots x_{n-2}` is the descending staircase monomial, and
+$`\partial_u` is the divided difference of $`u`. Thus $`\mathfrak{S}_{w_0} = x^{\delta}`,
+$`\mathfrak{S}_1 = 1`, and the divided differences act on Schubert polynomials by the nilCoxeter
+rule: $`\partial_u \mathfrak{S}_w = \mathfrak{S}_{w u^{-1}}` when the lengths add up,
+$`\mathcal{l}(w u^{-1}) + \mathcal{l}(u) = \mathcal{l}(w)`, and $`\partial_u \mathfrak{S}_w = 0`
+otherwise.
 
 The main result is that the Schubert polynomials form a basis of the polynomial ring over the
-symmetric polynomials `Λ`, over every commutative ring. The proof pairs `𝔖_u` against
-`𝔖_{w₀ v}` with the pairing `(f, g) ↦ ∂_{w₀}(f g)`. Since `∂_u` is adjoint to `∂_{u⁻¹}` for this
-pairing, the pairing equals `∂_{w₀}(x^δ ∂_{w₀ u} 𝔖_{w₀ v})`, which is `1` for `u = v` and `0`
-when `u ≠ v` and `ℓ(u) ≤ ℓ(v)`. Ordering the permutations by length, the Gram matrix is
-unitriangular. Expanding the Schubert polynomials in the Artin monomial basis therefore gives
-a matrix of unit determinant.
+symmetric polynomials $`\Lambda`, over every commutative ring. The proof pairs $`\mathfrak{S}_u`
+against $`\mathfrak{S}_{w_0 v}` with the pairing $`(f, g) \mapsto \partial_{w_0}(f g)`. Since
+$`\partial_u` is adjoint to $`\partial_{u^{-1}}` for this pairing, the pairing equals
+$`\partial_{w_0}(x^{\delta} \partial_{w_0 u} \mathfrak{S}_{w_0 v})`, which is $`1` for $`u = v` and
+$`0` when $`u \ne v` and $`\mathcal{l}(u) \le \mathcal{l}(v)`. Ordering the permutations by length,
+the Gram matrix is unitriangular. Expanding the Schubert polynomials in the Artin monomial basis
+therefore gives a matrix of unit determinant.
 
 ## Main definitions and results
 
-* `TauCeti.schubertPolynomial`: the Schubert polynomial `𝔖_w`.
-* `TauCeti.demazurePerm_schubertPolynomial`: the nilCoxeter action of divided differences.
-* `TauCeti.demazurePerm_revPerm_schubertPolynomial_mul_schubertPolynomial`: the duality
-  `∂_{w₀}(𝔖_u 𝔖_{w₀ v}) = δ_{uv}` for `ℓ(u) ≤ ℓ(v)`.
-* `TauCeti.schubertBasis`: the Schubert polynomials as a basis over the symmetric polynomials.
+* {forward}`TauCeti.schubertPolynomial`: the Schubert polynomial $`\mathfrak{S}_w`.
+* {forward}`TauCeti.demazurePerm_schubertPolynomial`: the nilCoxeter action of divided differences.
+* {forward}`TauCeti.demazurePerm_revPerm_schubertPolynomial_mul_schubertPolynomial`: the duality
+  $`\partial_{w_0}(\mathfrak{S}_u \mathfrak{S}_{w_0 v}) = \delta_{uv}` for
+  $`\mathcal{l}(u) \le \mathcal{l}(v)`.
+* {forward}`TauCeti.schubertBasis`: the Schubert polynomials as a basis over the symmetric
+  polynomials.
 
 ## References
 
-* A. Lascoux and M.-P. Schützenberger, *Polynômes de Schubert*, C. R. Acad. Sci. Paris 294
+* A. Lascoux and M.-P. Schützenberger, _Polynômes de Schubert_, C. R. Acad. Sci. Paris 294
   (1982).
-* I. G. Macdonald, *Notes on Schubert polynomials*, Chapter IV (the definition, the action of
+* I. G. Macdonald, _Notes on Schubert polynomials_, Chapter IV (the definition, the action of
   divided differences, the duality and the basis over symmetric polynomials).
 -/
 
@@ -53,8 +62,9 @@ open MvPolynomial BraidGroup Module
 
 variable (R : Type*) [CommRing R] {n : ℕ}
 
-/-- The **Schubert polynomial** `𝔖_w = ∂_{w⁻¹ w₀}(x^δ)` of a permutation `w`, where `w₀` is the
-longest permutation and `x^δ = ∏ i, x_i^{n - 1 - i}` is the descending staircase monomial. -/
+/-- The *Schubert polynomial* $`\mathfrak{S}_w = \partial_{w^{-1} w_0}(x^{\delta})` of a permutation
+{lean}`w`, where $`w_0` is the longest permutation and $`x^{\delta} = \prod_i x_i^{n - 1 - i}` is
+the descending staircase monomial. -/
 def schubertPolynomial (w : Equiv.Perm (Fin n)) : MvPolynomial (Fin n) R :=
   demazurePerm R (w⁻¹ * Fin.revPerm) (∏ i : Fin n, X i ^ (n - (i.val + 1)))
 
@@ -72,15 +82,16 @@ theorem schubertPolynomial_revPerm :
   rw [schubertPolynomial_def, (isLongest_permCoxeterSystem_revPerm n).inv_eq,
     (isLongest_permCoxeterSystem_revPerm n).mul_self, demazurePerm_one, one_apply_eq_self]
 
-/-- The Schubert polynomial of the identity permutation is `1`. -/
+/-- The Schubert polynomial of the identity permutation is $`1`. -/
 @[simp]
 theorem schubertPolynomial_one : schubertPolynomial R (1 : Equiv.Perm (Fin n)) = 1 := by
   rw [schubertPolynomial_def, inv_one, one_mul, demazurePerm_revPerm_staircase]
 
 variable {R}
 
-/-- **Divided differences of Schubert polynomials.** The divided difference `∂_u` sends `𝔖_w` to
-`𝔖_{w u⁻¹}` when `ℓ(w u⁻¹) + ℓ(u) = ℓ(w)`, and to zero otherwise. -/
+/-- *Divided differences of Schubert polynomials.* The divided difference $`\partial_u` sends
+$`\mathfrak{S}_w` to $`\mathfrak{S}_{w u^{-1}}` when
+$`\mathcal{l}(w u^{-1}) + \mathcal{l}(u) = \mathcal{l}(w)`, and to zero otherwise. -/
 theorem demazurePerm_schubertPolynomial (u w : Equiv.Perm (Fin n)) :
     demazurePerm R u (schubertPolynomial R w) =
       if (permCoxeterSystem n).length (w * u⁻¹) + (permCoxeterSystem n).length u =
@@ -99,8 +110,9 @@ theorem demazurePerm_schubertPolynomial (u w : Equiv.Perm (Fin n)) :
   · omega
   · exact LinearMap.zero_apply _
 
-/-- **Adjacent divided differences of Schubert polynomials.** `∂_r 𝔖_w = 𝔖_{w s_r}` when `r` is
-a descent of `w`, that is `w (r + 1) < w r`, and `∂_r 𝔖_w = 0` otherwise. -/
+/-- *Adjacent divided differences of Schubert polynomials.*
+$`\partial_r \mathfrak{S}_w = \mathfrak{S}_{w s_r}` when {lean}`r` is a descent of {lean}`w`, that
+is $`w(r + 1) < w(r)`, and $`\partial_r \mathfrak{S}_w = 0` otherwise. -/
 theorem demazure_schubertPolynomial (r : Fin (n - 1)) (w : Equiv.Perm (Fin n)) :
     demazure R (strand_ne_strandSucc r) (schubertPolynomial R w) =
       if w (strandSucc r) < w (strand r) then
@@ -115,8 +127,8 @@ theorem demazure_schubertPolynomial (r : Fin (n - 1)) (w : Equiv.Perm (Fin n)) :
   rw [← isRightDescent_permCoxeterSystem_iff, CoxeterSystem.isRightDescent_iff,
     permCoxeterSystem_simple]
 
-/-- **Duality of Schubert polynomials.** For `ℓ(u) ≤ ℓ(v)`, the pairing
-`∂_{w₀}(𝔖_u 𝔖_{w₀ v})` is `1` if `u = v` and `0` otherwise. -/
+/-- *Duality of Schubert polynomials.* For $`\mathcal{l}(u) \le \mathcal{l}(v)`, the pairing
+$`\partial_{w_0}(\mathfrak{S}_u \mathfrak{S}_{w_0 v})` is $`1` if $`u = v` and $`0` otherwise. -/
 theorem demazurePerm_revPerm_schubertPolynomial_mul_schubertPolynomial
     {u v : Equiv.Perm (Fin n)}
     (huv : (permCoxeterSystem n).length u ≤ (permCoxeterSystem n).length v) :
@@ -140,8 +152,9 @@ theorem demazurePerm_revPerm_schubertPolynomial_mul_schubertPolynomial
 
 /-! ### The Schubert basis -/
 
-/-- The Gram matrix of the Schubert polynomials `𝔖_u` against the `𝔖_{w₀ v}` for the pairing
-`(f, g) ↦ ∂_{w₀}(f g)` has determinant one. -/
+/-- The Gram matrix of the Schubert polynomials $`\mathfrak{S}_u` against the
+$`\mathfrak{S}_{w_0 v}` for the pairing $`(f, g) \mapsto \partial_{w_0}(f g)` has determinant one.
+-/
 private theorem det_schubertGram :
     (Matrix.of fun u v : Equiv.Perm (Fin n) ↦ longestDemazure R n
       (schubertPolynomial R u * schubertPolynomial R (Fin.revPerm * v))).det = 1 :=
@@ -179,9 +192,9 @@ private theorem isUnit_det_schubertPolynomial :
 
 variable (R n)
 
-/-- **The Schubert basis.** Over every commutative ring, the Schubert polynomials `𝔖_w`, indexed by
-the permutations `w` of `Fin n`, form a basis of the polynomial ring over the symmetric
-polynomials. -/
+/-- *The Schubert basis.* Over every commutative ring, the Schubert polynomials $`\mathfrak{S}_w`,
+indexed by the permutations $`w` of {lean}`Fin n`, form a basis of the polynomial ring over the
+symmetric polynomials. -/
 def schubertBasis :
     Basis (Equiv.Perm (Fin n)) (symmetricSubalgebra (Fin n) R) (MvPolynomial (Fin n) R) :=
   have h := (Basis.is_basis_iff_det _).2 (isUnit_det_schubertPolynomial (R := R) (n := n))

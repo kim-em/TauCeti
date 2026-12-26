@@ -19,69 +19,76 @@ import TauCeti.FieldTheory.RealClosure.AbstractRolle
 import TauCeti.FieldTheory.RealClosure.Basic
 import TauCeti.RingTheory.MvPolynomial.Symmetric.Elementary
 import TauCeti.RingTheory.MvPolynomial.Symmetric.NewtonIdentities
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Newton's and Maclaurin's inequalities
 
-For a multiset `s` of `n` elements of an ordered field `K` (for instance `ℝ`), let
-`σ_k = s.esymm k` be its `k`-th elementary symmetric function and `S_k = σ_k / binom(n, k)` the
-corresponding elementary symmetric mean, so that `S_0 = 1`, `S_1` is the arithmetic mean and, for
-`s` nonnegative, `S_n` is the `n`-th power of the geometric mean. This file proves:
+For a multiset $`s` of $`n` elements of an ordered field $`K` (for instance $`\mathbb{R}`), let
+$`\sigma_k`, given by {name}`Multiset.esymm` applied to $`s` and $`k`, be its $`k`-th elementary
+symmetric function and $`S_k = \sigma_k / \operatorname{binom}(n, k)` the corresponding elementary
+symmetric mean, so that $`S_0 = 1`, $`S_1` is the arithmetic mean and, for $`s` nonnegative, $`S_n`
+is the $`n`-th power of the geometric mean. This file proves:
 
-* **Newton's inequalities** `S_k S_{k+2} ≤ S_{k+1}²`, for every `s` and every `k`
-  (`Multiset.esymm_div_choose_mul_esymm_div_choose_le_sq`). No sign condition is needed. For
-  `k + 2 > n` the left side vanishes.
-* **Strict unnormalized Newton inequality** `σ_k σ_{k+2} < σ_{k+1}²` when `σ_{k+1} ≠ 0`
-  (`Multiset.esymm_mul_esymm_lt_sq_of_ne_zero`).
-* **Maclaurin's inequalities** `S_l^k ≤ S_k^l` for `k ≤ l`, when `σ_1, …, σ_l > 0`
-  (`Multiset.esymm_div_choose_pow_le_pow`). For the vector of values of `s` this positivity
-  hypothesis says that the vector lies in the cone `Γ_l = {λ | σ_1(λ) > 0, …, σ_l(λ) > 0}` of the
-  theory of Hessian equations, on which `S_1, …, S_l` are positive
-  (`Multiset.esymm_div_choose_pos`). Off this cone Maclaurin's inequalities fail: for
-  `s = {-1, -1, -1}`, `S_1 = -1 < 1 = S_2^{1/2}`.
-* **Maclaurin's inequalities for nonnegative `s`** `S_l^k ≤ S_k^l` for `k ≤ l`
-  (`Multiset.esymm_div_choose_pow_le_pow_of_nonneg`), and its case `k = 1`, **Maclaurin's bound**
-  `S_l ≤ S_1^l` (`Multiset.esymm_div_choose_le_sum_div_card_pow_of_nonneg`).
-* **The equality case of Newton's inequalities**: if `σ_{k+2}(s) ≠ 0` and
-  `S_k S_{k+2} = S_{k+1}²`, then all elements of `s` are equal
-  (`Multiset.eq_of_esymm_div_choose_mul_esymm_div_choose_eq_sq`).
-* **Rolle's theorem for the elementary symmetric means**: over a real closed field, if `n ≥ 1`,
-  there is a multiset `r` of `n - 1` elements with the same `S_0, …, S_{n-1}` as `s`
-  (`Multiset.exists_esymm_div_choose_eq_of_card_eq_succ`).
+* *Newton's inequalities* $`S_k S_{k+2} \le S_{k+1}^2`, for every $`s` and every $`k`
+  ({forward}`Multiset.esymm_div_choose_mul_esymm_div_choose_le_sq`). No sign condition is needed.
+  For $`k + 2 > n` the left side vanishes.
+* *Strict unnormalized Newton inequality* $`\sigma_k \sigma_{k+2} < \sigma_{k+1}^2` when
+  $`\sigma_{k+1} \ne 0` ({forward}`Multiset.esymm_mul_esymm_lt_sq_of_ne_zero`).
+* *Maclaurin's inequalities* $`S_l^k \le S_k^l` for $`k \le l`, when
+  $`\sigma_1, \ldots, \sigma_l > 0` ({forward}`Multiset.esymm_div_choose_pow_le_pow`). For the
+  vector of values of $`s` this positivity hypothesis says that the vector lies in the cone
+  $`\Gamma_l = \{\lambda \mid \sigma_1(\lambda) > 0, \ldots, \sigma_l(\lambda) > 0\}` of the theory
+  of Hessian equations, on which $`S_1, \ldots, S_l` are positive
+  ({forward}`Multiset.esymm_div_choose_pos`). Off this cone Maclaurin's inequalities fail: for
+  $`s = \{-1, -1, -1\}`, $`S_1 = -1 < 1 = S_2^{1/2}`.
+* *Maclaurin's inequalities for nonnegative $`s`* $`S_l^k \le S_k^l` for $`k \le l`
+  ({forward}`Multiset.esymm_div_choose_pow_le_pow_of_nonneg`), and its case $`k = 1`, *Maclaurin's
+  bound* $`S_l \le S_1^l` ({forward}`Multiset.esymm_div_choose_le_sum_div_card_pow_of_nonneg`).
+* *The equality case of Newton's inequalities*: if $`\sigma_{k+2}(s) \ne 0` and
+  $`S_k S_{k+2} = S_{k+1}^2`, then all elements of $`s` are equal
+  ({forward}`Multiset.eq_of_esymm_div_choose_mul_esymm_div_choose_eq_sq`).
+* *Rolle's theorem for the elementary symmetric means*: over a real closed field, if $`n \ge 1`,
+  there is a multiset $`r` of $`n - 1` elements with the same $`S_0, \ldots, S_{n-1}` as $`s`
+  ({forward}`Multiset.exists_esymm_div_choose_eq_of_card_eq_succ`).
 
-Over `ℝ`, the equivalent root form `S_l^{1/l} ≤ S_k^{1/k}` and the case of nonnegative reals are
-in `TauCeti.Analysis.MeanInequalities` (`Multiset.esymm_div_choose_rpow_le_rpow` and
-`Multiset.esymm_div_choose_rpow_le_rpow_of_nonneg`).
+Over $`\mathbb{R}`, the equivalent root form $`S_l^{1/l} \le S_k^{1/k}` and the case of nonnegative
+reals are in {module -checked}`TauCeti.Analysis.MeanInequalities`
+({name (scope := "TauCeti.Analysis.MeanInequalities")}`Multiset.esymm_div_choose_rpow_le_rpow` and
+{name (scope := "TauCeti.Analysis.MeanInequalities")}`Multiset.esymm_div_choose_rpow_le_rpow_of_nonneg`).
 
-Through `MvPolynomial.aeval_esymm_eq_multiset_esymm`, these apply to the values
-`MvPolynomial.eval μ (MvPolynomial.esymm σ K k)` of the elementary symmetric polynomials at a
-vector `μ : σ → K`, with `s = Finset.univ.val.map μ`.
+Through {name}`MvPolynomial.aeval_esymm_eq_multiset_esymm`, these apply to the values
+$`\operatorname{eval}(\mu, \operatorname{esymm}(\sigma, K, k))` (see {name}`MvPolynomial.eval` and
+{name}`MvPolynomial.esymm`) of the elementary symmetric polynomials at a vector
+$`\mu : \sigma \to K`, with $`s` the image of {name}`Finset.univ` under $`\mu`.
 
 The proof of Newton's inequalities is the classical one through Rolle's theorem. Both sides are
-rational expressions in the elements of `s`, so mapping `s` along an order embedding into a real
-closure of `K` (`TauCeti.RealClosure.exists_realClosure`) reduces it to a real closed ordered field
-`R`. There the polynomial
-`∏_{x ∈ s} (X + x) = ∑_j σ_j X^{n - j}` splits over `R`; differentiating it `n - k - 2` times,
-reflecting the result at degree `k + 2` and differentiating `k` more times gives the quadratic
-`(n!/2) S_{k+2} X² + n! S_{k+1} X + (n!/2) S_k`, and each step preserves splitting
-(`TauCeti.PolynomialRolle.splits_iterate_derivative`, `Polynomial.Splits.reflect`). A split
-quadratic over `R` has a nonnegative discriminant, which is Newton's inequality. Maclaurin's
-inequalities follow from Newton's by induction: on the cone, the sequence `S_0 = 1, S_1, …, S_l`
-is positive and log-concave.
+rational expressions in the elements of $`s`, so mapping $`s` along an order embedding into a real
+closure of $`K` ({name}`TauCeti.RealClosure.exists_realClosure`) reduces it to a real closed ordered
+field $`R`. There the polynomial $`\prod_{x \in s} (X + x) = \sum_j \sigma_j X^{n - j}` splits over
+$`R`; differentiating it $`n - k - 2` times, reflecting the result at degree $`k + 2` and
+differentiating $`k` more times gives the quadratic
+$`(n!/2) S_{k+2} X^2 + n! S_{k+1} X + (n!/2) S_k`, and each step preserves splitting
+({name}`TauCeti.PolynomialRolle.splits_iterate_derivative`, {name}`Polynomial.Splits.reflect`). A
+split quadratic over $`R` has a nonnegative discriminant, which is Newton's inequality. Maclaurin's
+inequalities follow from Newton's by induction: on the cone, the sequence
+$`S_0 = 1, S_1, \ldots, S_l` is positive and log-concave.
 
-The Rolle step takes for `r` the roots of the derivative of `∏_{a ∈ s} (X - a)`
-(`TauCeti.PolynomialRolle.card_roots_le_derivative`). In the equality case, iterating it lowers
-`n` to `k + 2`. Replacing `s` by the inverses of its elements then reverses the sequence
-`S_0, …, S_{k+2}` up to the factor `S_{k+2}`, which reduces the equality case to that of
-`S_0 S_2 ≤ S_1²`, the equality case of the inequality between the arithmetic and the quadratic
+The Rolle step takes for $`r` the roots of the derivative of $`\prod_{a \in s} (X - a)`
+({name}`TauCeti.PolynomialRolle.card_roots_le_derivative`). In the equality case, iterating it
+lowers $`n` to $`k + 2`. Replacing $`s` by the inverses of its elements then reverses the sequence
+$`S_0, \ldots, S_{k+2}` up to the factor $`S_{k+2}`, which reduces the equality case to that of
+$`S_0 S_2 \le S_1^2`, the equality case of the inequality between the arithmetic and the quadratic
 mean. Over a general ordered field the equality case is again transferred from a real closure.
 
 ## References
 
-* G. H. Hardy, J. E. Littlewood, G. Pólya, *Inequalities*, 2nd edition, Cambridge University
+* G. H. Hardy, J. E. Littlewood, G. Pólya, _Inequalities_, 2nd edition, Cambridge University
   Press, 1952, §2.22 (Theorems 51 and 52).
-* J. Spruck, *Geometric aspects of the theory of fully nonlinear elliptic equations*, in
-  *Global theory of minimal surfaces*, Clay Math. Proc. 2, Amer. Math. Soc., 2005, 283–309,
+* J. Spruck, _Geometric aspects of the theory of fully nonlinear elliptic equations_, in
+  _Global theory of minimal surfaces_, Clay Math. Proc. 2, Amer. Math. Soc., 2005, 283–309,
   Lemma 2.6, Proposition 2.7 and Corollary 2.8.
 -/
 
@@ -97,9 +104,9 @@ section RealClosed
 variable {R : Type*} [Field R] [LinearOrder R] [IsStrictOrderedRing R] [IsRealClosed R]
   (s : Multiset R)
 
-/-- The quadratic of the proof of Newton's inequality at the index `k`: the polynomial
-`∏_{x ∈ s} (X + x)` differentiated `card s - k - 2` times, reflected at degree `k + 2` and
-differentiated `k` more times. -/
+/-- The quadratic of the proof of Newton's inequality at the index {lean}`k`: the polynomial
+$`\prod_{x \in s} (X + x)` differentiated {lean}`card s - k - 2` times, reflected at degree $`k + 2`
+and differentiated {lean}`k` more times. -/
 private noncomputable def newtonQuadratic (k : ℕ) : R[X] :=
   derivative^[k] ((derivative^[card s - k - 2] (s.map fun r ↦ X + C r).prod).reflect (k + 2))
 
@@ -119,9 +126,9 @@ private lemma splits_newtonQuadratic (k : ℕ) : (s.newtonQuadratic k).Splits :=
   exact hrolle.splits_iterate_derivative ((hrolle.splits_iterate_derivative hprod _).reflect
     (s.natDegree_iterate_derivative_prod_X_add_C_le k)) k
 
-/-- The combinatorial identity behind the coefficients of `newtonQuadratic`: for `m ≤ 2` and
-`n = k + 2 + a`, `m! (2 - m)! binom(n, k + m)` times the two descending factorials produced by
-the derivatives is `n!`. -/
+/-- The combinatorial identity behind the coefficients of {name}`newtonQuadratic`: for $`m \le 2`
+and $`n = k + 2 + a`, $`m!\,(2 - m)!\,\operatorname{binom}(n, k + m)` times the two descending
+factorials produced by the derivatives is $`n!`. -/
 private lemma factorial_mul_choose_mul_descFactorial {k a m : ℕ} (hm : m ≤ 2) :
     m ! * (2 - m)! * (k + 2 + a).choose (k + m) * (m + k).descFactorial k *
       (2 - m + a).descFactorial a = (k + 2 + a)! := by
@@ -135,8 +142,8 @@ private lemma factorial_mul_choose_mul_descFactorial {k a m : ℕ} (hm : m ≤ 2
   ring
 
 omit [LinearOrder R] [IsStrictOrderedRing R] [IsRealClosed R] in
-/-- The coefficients of `newtonQuadratic` are, up to explicit positive factors, the elementary
-symmetric functions of indices `k`, `k + 1` and `k + 2`. -/
+/-- The coefficients of {name}`newtonQuadratic` are, up to explicit positive factors, the elementary
+symmetric functions of indices {lean}`k`, $`k + 1` and $`k + 2`. -/
 private lemma coeff_newtonQuadratic {k a : ℕ} (hn : card s = k + 2 + a) {m : ℕ} (hm : m ≤ 2) :
     ((m ! * (2 - m)! * (card s).choose (k + m) : ℕ) : R) * (s.newtonQuadratic k).coeff m =
       (card s)! * s.esymm (k + m) := by
@@ -151,8 +158,8 @@ private lemma coeff_newtonQuadratic {k a : ℕ} (hn : card s = k + 2 + a) {m : �
   push_cast
   ring
 
-/-- Newton's inequality in the case `k + 2 ≤ card s`, where all binomial coefficients involved are
-positive. -/
+/-- Newton's inequality in the case {lean}`k + 2 ≤ card s`, where all binomial coefficients involved
+are positive. -/
 private lemma esymm_div_choose_mul_esymm_div_choose_le_sq_of_le {k : ℕ} (hk : k + 2 ≤ card s) :
     s.esymm k / (card s).choose k * (s.esymm (k + 2) / (card s).choose (k + 2)) ≤
       (s.esymm (k + 1) / (card s).choose (k + 1)) ^ 2 := by
@@ -198,9 +205,10 @@ section OrderedField
 
 variable {K : Type*} [Field K] [LinearOrder K] [IsStrictOrderedRing K] (s : Multiset K)
 
-/-- **Newton's inequalities**: for a multiset `s` of elements of an ordered field and every `k`,
-the elementary symmetric means `S_j = σ_j(s) / binom(card s, j)` satisfy `S_k S_{k+2} ≤ S_{k+1}²`.
-No sign condition on the elements of `s` is needed. -/
+/-- *Newton's inequalities*: for a multiset {lean}`s` of elements of an ordered field and every
+{lean}`k`, the elementary symmetric means
+$`S_j = \sigma_j(s) / \operatorname{binom}(\operatorname{card} s, j)` satisfy
+$`S_k S_{k+2} \le S_{k+1}^2`. No sign condition on the elements of {lean}`s` is needed. -/
 theorem esymm_div_choose_mul_esymm_div_choose_le_sq (k : ℕ) :
     s.esymm k / (card s).choose k * (s.esymm (k + 2) / (card s).choose (k + 2)) ≤
       (s.esymm (k + 1) / (card s).choose (k + 1)) ^ 2 := by
@@ -214,7 +222,7 @@ theorem esymm_div_choose_mul_esymm_div_choose_le_sq (k : ℕ) :
   · rw [esymm_of_card_lt hk, zero_div, mul_zero]
     positivity
 
-/-- **Strict unnormalized Newton inequality** when the middle elementary symmetric value is
+/-- *Strict unnormalized Newton inequality* when the middle elementary symmetric value is
 nonzero. Strictness comes from the strict log-concavity of the binomial coefficients. -/
 theorem esymm_mul_esymm_lt_sq_of_ne_zero {j : ℕ} (hmid : s.esymm (j + 1) ≠ 0) :
     s.esymm j * s.esymm (j + 2) < s.esymm (j + 1) ^ 2 := by
@@ -242,8 +250,9 @@ theorem esymm_mul_esymm_lt_sq_of_ne_zero {j : ℕ} (hmid : s.esymm (j + 1) ≠ 0
   · rw [esymm_of_card_lt (not_le.mp hj), mul_zero]
     exact sq_pos_of_ne_zero hmid
 
-/-- If `σ_j(s) > 0`, then the elementary symmetric mean `S_j = σ_j(s) / binom(card s, j)` is
-positive. In particular `S_1, …, S_l` are positive on the cone `σ_1, …, σ_l > 0`. -/
+/-- If $`\sigma_j(s) > 0`, then the elementary symmetric mean
+$`S_j = \sigma_j(s) / \operatorname{binom}(\operatorname{card} s, j)` is positive. In particular
+$`S_1, \ldots, S_l` are positive on the cone $`\sigma_1, \ldots, \sigma_l > 0`. -/
 theorem esymm_div_choose_pos {j : ℕ} (hσ : 0 < s.esymm j) :
     0 < s.esymm j / (card s).choose j := by
   have hjn : j ≤ card s := by
@@ -251,15 +260,16 @@ theorem esymm_div_choose_pos {j : ℕ} (hσ : 0 < s.esymm j) :
     exact hσ.ne' (esymm_of_card_lt (not_le.mp h))
   exact div_pos hσ (by exact_mod_cast Nat.choose_pos hjn)
 
-/-- On the cone `σ_1, …, σ_l > 0`, every `σ_j` with `j ≤ l` is positive (`σ_0 = 1`). -/
+/-- On the cone $`\sigma_1, \ldots, \sigma_l > 0`, every $`\sigma_j` with $`j \le l` is positive
+($`\sigma_0 = 1`). -/
 private lemma esymm_pos_of_le {l : ℕ} (hpos : ∀ j ∈ Finset.Icc 1 l, 0 < s.esymm j) {j : ℕ}
     (hj : j ≤ l) : 0 < s.esymm j := by
   rcases Nat.eq_zero_or_pos j with rfl | hj₀
   · simp
   exact hpos j (Finset.mem_Icc.mpr ⟨hj₀, hj⟩)
 
-/-- Consecutive Maclaurin inequality `S_{j+1}^j ≤ S_j^{j+1}` on the cone `σ_1, …, σ_l > 0`, for
-`j + 1 ≤ l`. -/
+/-- Consecutive Maclaurin inequality $`S_{j+1}^j \le S_j^{j+1}` on the cone
+$`\sigma_1, \ldots, \sigma_l > 0`, for $`j + 1 \le l`. -/
 private lemma esymm_div_choose_pow_le_pow_succ {l : ℕ}
     (hpos : ∀ j ∈ Finset.Icc 1 l, 0 < s.esymm j) {j : ℕ} (hj : j + 1 ≤ l) :
     (s.esymm (j + 1) / (card s).choose (j + 1)) ^ j ≤
@@ -282,8 +292,9 @@ private lemma esymm_div_choose_pow_le_pow_succ {l : ℕ}
         _ = S (j + 1) ^ j * S (j + 1) ^ (j + 2) := by ring
     exact le_of_mul_le_mul_left hstep (by positivity)
 
-/-- **Maclaurin's inequalities**, power form: if `σ_1(s), …, σ_l(s) > 0`, then the elementary
-symmetric means `S_j = σ_j(s) / binom(card s, j)` satisfy `S_l^k ≤ S_k^l` for every `k ≤ l`. -/
+/-- *Maclaurin's inequalities*, power form: if $`\sigma_1(s), \ldots, \sigma_l(s) > 0`, then the
+elementary symmetric means $`S_j = \sigma_j(s) / \operatorname{binom}(\operatorname{card} s, j)`
+satisfy $`S_l^k \le S_k^l` for every $`k \le l`. -/
 theorem esymm_div_choose_pow_le_pow {k l : ℕ} (hkl : k ≤ l)
     (hpos : ∀ j ∈ Finset.Icc 1 l, 0 < s.esymm j) :
     (s.esymm l / (card s).choose l) ^ k ≤ (s.esymm k / (card s).choose k) ^ l := by
@@ -309,9 +320,10 @@ theorem esymm_div_choose_pow_le_pow {k l : ℕ} (hkl : k ≤ l)
       _ ≤ (S k ^ l) ^ (l + 1) := by gcongr; exact ih hpos'
       _ = (S k ^ (l + 1)) ^ l := by ring
 
-/-- **Maclaurin's inequalities** for nonnegative elements: if every element of `s` is nonnegative,
-then the elementary symmetric means `S_j = σ_j(s) / binom(card s, j)` satisfy `S_l^k ≤ S_k^l` for
-every `k ≤ l`. -/
+/-- *Maclaurin's inequalities* for nonnegative elements: if every element of {lean}`s` is
+nonnegative, then the elementary symmetric means
+$`S_j = \sigma_j(s) / \operatorname{binom}(\operatorname{card} s, j)` satisfy $`S_l^k \le S_k^l` for
+every $`k \le l`. -/
 theorem esymm_div_choose_pow_le_pow_of_nonneg {k l : ℕ} (hkl : k ≤ l) (hs : ∀ a ∈ s, 0 ≤ a) :
     (s.esymm l / (card s).choose l) ^ k ≤ (s.esymm k / (card s).choose k) ^ l := by
   rcases Nat.eq_zero_or_pos k with rfl | hk
@@ -325,8 +337,9 @@ theorem esymm_div_choose_pow_le_pow_of_nonneg {k l : ℕ} (hkl : k ≤ l) (hs : 
     zero_div, zero_pow hk.ne']
   exact pow_nonneg (div_nonneg (esymm_nonneg hs k) (Nat.cast_nonneg _)) l
 
-/-- **Maclaurin's bound** for nonnegative elements: if every element of `s` is nonnegative, then
-`σ_k(s) / binom(card s, k) ≤ (∑ s / card s) ^ k` for every `k`, that is `S_k ≤ S_1 ^ k`. -/
+/-- *Maclaurin's bound* for nonnegative elements: if every element of {lean}`s` is nonnegative, then
+$`\sigma_k(s) / \operatorname{binom}(\operatorname{card}(s), k) \le (\sum s / \operatorname{card}(s))^k`
+for every {lean}`k`, that is $`S_k \le S_1^k`. -/
 theorem esymm_div_choose_le_sum_div_card_pow_of_nonneg (hs : ∀ a ∈ s, 0 ≤ a) (k : ℕ) :
     s.esymm k / (card s).choose k ≤ (s.sum / card s) ^ k := by
   rcases Nat.eq_zero_or_pos k with rfl | hk
@@ -338,13 +351,16 @@ end OrderedField
 
 /-! ### The equality case of Newton's inequalities
 
-Write `mNorm s k = e_k(s) / binom(card s, k)` for the elementary symmetric mean `S_k`. -/
+Write {forward}`Multiset.mNorm` $`s` $`k`
+$`= e_k(s) / \operatorname{binom}(\operatorname{card}(s), k)` for the elementary symmetric mean
+$`S_k`. -/
 
 section EqualityCase
 
 variable {K : Type*} [Field K]
 
-/-- The normalized elementary symmetric function `e_k(s) / binom(card s, k)` of a multiset. -/
+/-- The normalized elementary symmetric function
+$`e_k(s) / \operatorname{binom}(\operatorname{card} s, k)` of a multiset. -/
 private noncomputable def mNorm (s : Multiset K) (k : ℕ) : K :=
   s.esymm k / (card s).choose k
 
@@ -355,7 +371,7 @@ private theorem mNorm_of_card_lt {s : Multiset K} {k : ℕ} (h : card s < k) :
     mNorm s k = 0 := by
   rw [mNorm, Multiset.esymm_of_card_lt h, zero_div]
 
-/-- Reversal: for `i + j = card s` and `0 ∉ s`, `S_j(s⁻¹) ∏ s = S_i(s)`. -/
+/-- Reversal: for {lean}`i + j = card s` and $`0 \notin s`, $`S_j(s^{-1}) \prod s = S_i(s)`. -/
 private theorem mNorm_map_inv_mul_prod (s : Multiset K) (hs : (0 : K) ∉ s) {i j : ℕ}
     (hij : i + j = card s) :
     mNorm (s.map (·⁻¹)) j * s.prod = mNorm s i := by
@@ -363,8 +379,9 @@ private theorem mNorm_map_inv_mul_prod (s : Multiset K) (hs : (0 : K) ∉ s) {i 
   rw [mNorm, mNorm, card_map, ← Nat.choose_symm (by omega), div_mul_eq_mul_div,
     Multiset.esymm_map_inv_mul_prod s hs (by omega)]
 
-/-- For `card s = k + 2` and `0 ∉ s`, inverting the elements of `s` expresses `S_{k+2}`, `S_{k+1}`
-and `S_k` through `∏ s` and `S_0`, `S_1`, `S_2` of the inverses. -/
+/-- For {lean}`card s = k + 2` and $`0 \notin s`, inverting the elements of {lean}`s` expresses
+$`S_{k+2}`, $`S_{k+1}` and $`S_k` through {lean}`s.prod` and $`S_0`, $`S_1`, $`S_2` of the inverses.
+-/
 private theorem mNorm_eq_mul_prod_of_card_eq {s : Multiset K} {k : ℕ} (hcard : card s = k + 2)
     (h0 : (0 : K) ∉ s) :
     mNorm s (k + 2) = s.prod ∧ mNorm s (k + 1) = mNorm (s.map (·⁻¹)) 1 * s.prod ∧
@@ -419,8 +436,9 @@ section EqualityCaseRealClosed
 
 variable {R : Type*} [Field R] [LinearOrder R] [IsStrictOrderedRing R] [IsRealClosed R]
 
-/-- Rolle's theorem: the roots `r` of the derivative of `∏_{a ∈ s} (X - a)` lie in `R`, and they
-have the same normalized elementary symmetric functions as `s` up to degree `card r`. -/
+/-- Rolle's theorem: the roots $`r` of the derivative of $`\prod_{a \in s} (X - a)` lie in
+{lean}`R`, and they have the same normalized elementary symmetric functions as {lean}`s` up to
+degree $`\operatorname{card} r`. -/
 private theorem exists_mNorm_eq (s : Multiset R) {m : ℕ} (hs : card s = m + 1) :
     ∃ r : Multiset R, card r = m ∧ ∀ j ≤ m, mNorm s j = mNorm r j := by
   -- `p = ∏_{a ∈ s} (X - a)` is monic of degree `m + 1` with roots `s`.
@@ -467,8 +485,9 @@ private theorem exists_mNorm_eq (s : Multiset R) {m : ℕ} (hs : card s = m + 1)
   refine mul_right_cancel₀ (b := (m + 1 : R)) (by positivity) ?_
   linear_combination s.esymm j * Ch - ((m + 1).choose j : R) * E
 
-/-- Iterated Rolle's theorem: if `m ≤ card s`, there is a multiset `r` of `m` elements of `R` with
-the same normalized elementary symmetric functions as `s` up to degree `m`. -/
+/-- Iterated Rolle's theorem: if {lean}`m ≤ card s`, there is a multiset $`r` of {lean}`m` elements
+of {lean}`R` with the same normalized elementary symmetric functions as {lean}`s` up to degree
+{lean}`m`. -/
 private theorem exists_mNorm_eq_of_le (s : Multiset R) {m : ℕ} (hm : m ≤ card s) :
     ∃ r : Multiset R, card r = m ∧ ∀ j ≤ m, mNorm s j = mNorm r j := by
   obtain ⟨d, hd⟩ := Nat.exists_eq_add_of_le hm
@@ -479,7 +498,7 @@ private theorem exists_mNorm_eq_of_le (s : Multiset R) {m : ℕ} (hm : m ≤ car
     obtain ⟨t, ht, hrt⟩ := ih r (by omega) hr
     exact ⟨t, ht, fun j hj ↦ (hsr j (by omega)).trans (hrt j hj)⟩
 
-/-- The equality case of Newton's inequality for a multiset with `S_{k+2} ≠ 0`, over a real
+/-- The equality case of Newton's inequality for a multiset with $`S_{k+2} \ne 0`, over a real
 closed field. -/
 private theorem eq_of_mNorm_mul_eq_sq (s : Multiset R) (k : ℕ) (hne : mNorm s (k + 2) ≠ 0)
     (heq : mNorm s k * mNorm s (k + 2) = mNorm s (k + 1) ^ 2) :
@@ -512,9 +531,11 @@ private theorem eq_of_mNorm_mul_eq_sq (s : Multiset R) (k : ℕ) (hne : mNorm s 
   rw [← hrep, ← hsr 2 (by omega)] at h2
   exact eq_of_mNorm_two_eq s (by omega) (by rw [h1, h2])
 
-/-- Rolle's theorem for the normalized elementary symmetric functions: if `card s = m + 1` for a
-multiset `s` in a real closed field `R`, there is a multiset `r` of `m` elements of `R` with
-`e_j(s) / binom(m + 1, j) = e_j(r) / binom(m, j)` for every `j ≤ m`. -/
+/-- Rolle's theorem for the normalized elementary symmetric functions: if {lean}`card s = m + 1` for
+a multiset {lean}`s` in a real closed field {lean}`R`, there is a multiset $`r` of {lean}`m`
+elements of {lean}`R` with
+$`e_j(s) / \operatorname{binom}(m + 1, j) = e_j(r) / \operatorname{binom}(m, j)` for every
+$`j \le m`. -/
 theorem exists_esymm_div_choose_eq_of_card_eq_succ (s : Multiset R) {m : ℕ}
     (hs : card s = m + 1) :
     ∃ r : Multiset R, card r = m ∧
@@ -526,8 +547,9 @@ theorem exists_esymm_div_choose_eq_of_card_eq_succ (s : Multiset R) {m : ℕ}
 
 end EqualityCaseRealClosed
 
-/-- The equality case of Newton's inequalities: if `e_{k+2}(s) ≠ 0` and `S_k S_{k+2} = S_{k+1}²`
-for `S_k = e_k(s) / binom(card s, k)`, then all elements of `s` are equal. -/
+/-- The equality case of Newton's inequalities: if $`e_{k+2}(s) \ne 0` and
+$`S_k S_{k+2} = S_{k+1}^2` for $`S_k = e_k(s) / \operatorname{binom}(\operatorname{card} s, k)`,
+then all elements of {lean}`s` are equal. -/
 theorem eq_of_esymm_div_choose_mul_esymm_div_choose_eq_sq {K : Type*} [Field K] [LinearOrder K]
     [IsStrictOrderedRing K] {s : Multiset K} {k : ℕ} (hne : s.esymm (k + 2) ≠ 0)
     (h : s.esymm k / (card s).choose k * (s.esymm (k + 2) / (card s).choose (k + 2)) =

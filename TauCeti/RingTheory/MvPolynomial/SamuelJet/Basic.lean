@@ -11,15 +11,19 @@ public import TauCeti.Data.Finsupp.Weight
 public import Mathlib.RingTheory.MvPolynomial.Ideal
 public import Mathlib.LinearAlgebra.Isomorphisms
 import Mathlib.LinearAlgebra.Dimension.RankNullity
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Samuel jet matrices
 
-The degree-`k` jet of a polynomial at `a` consists of its Taylor coefficients of total degree
-at most `k`. For generators `f i`, the Samuel matrix has these exponents as rows and pairs
-`(i, β)` as columns. Its column holds the truncated coefficients of `X^β * taylor a (f i)`,
-where `X` denotes the centered Taylor variables, rather than just the jet of `f i`. These extra
-columns retain all polynomial multiples of the generators.
+The degree-$`k` jet of a polynomial at $`a` consists of its Taylor coefficients of total degree at
+most $`k`. For generators $`f(i)`, the Samuel matrix has these exponents as rows and pairs
+$`(i, \beta)` as columns. Its column holds the truncated coefficients of
+$`X^{\beta} \cdot \operatorname{taylor}(a, f(i))`, where $`X` denotes the centered Taylor variables,
+rather than just the jet of $`f(i)`. These extra columns retain all polynomial multiples of the
+generators.
 
 The column space is the image of the entire ideal in the space of jets. In particular, both
 its rank and its ideals of minors are independent of the generating family. For finite variable
@@ -27,11 +31,11 @@ and generator types, this provides finite determinantal equations for jet rank c
 derivatives give the entries without a characteristic restriction; in characteristic zero these
 are normalized ordinary derivatives.
 
-Letting the point vary, the entries are polynomials in the point. The Samuel matrix at the
-generic point `X`, with the generators viewed as polynomials with coefficients in
-`MvPolynomial σ R`, has the Hasse derivatives themselves as entries
-(`MvPolynomial.samuelJetMatrix_map_C_X_apply`), and evaluating it at `x` gives the Samuel matrix
-at `x` (`MvPolynomial.map_eval_samuelJetMatrix_map_C_X`).
+Letting the point vary, the entries are polynomials in the point. The Samuel matrix at the generic
+point $`X`, with the generators viewed as polynomials with coefficients in
+$`\operatorname{MvPolynomial}(\sigma, R)`, has the Hasse derivatives themselves as entries
+({forward}`MvPolynomial.samuelJetMatrix_map_C_X_apply`), and evaluating it at $`x` gives the Samuel
+matrix at $`x` ({forward}`MvPolynomial.map_eval_samuelJetMatrix_map_C_X`).
 
 The construction follows Bierstone–Milman, *Canonical desingularization in characteristic zero
 by blowing up the maximum strata of a local invariant* (1997), Definition 7.10 and (7.12).
@@ -47,7 +51,7 @@ section Semiring
 
 variable [CommSemiring R]
 
-/-- The coefficients of total degree at most `k`, as a linear map. -/
+/-- The coefficients of total degree at most {lean}`k`, as a linear map. -/
 noncomputable def jetCoeffs (k : ℕ) :
     MvPolynomial σ R →ₗ[R] ({d : σ →₀ ℕ // d.degree ≤ k} → R) :=
   LinearMap.pi fun d ↦ lcoeff R d.val
@@ -57,7 +61,7 @@ noncomputable def jetCoeffs (k : ℕ) :
 theorem jetCoeffs_apply (k : ℕ) (p : MvPolynomial σ R)
     (d : {d : σ →₀ ℕ // d.degree ≤ k}) : jetCoeffs k p d = p.coeff d.val := (rfl)
 
-/-- Vanishing of the degree-`k` coefficient vector is membership in the `(k+1)`-st power
+/-- Vanishing of the degree-{lean}`k` coefficient vector is membership in the $`(k+1)`-st power
 of the coordinate ideal. Thus these coefficient vectors are genuine truncated jets. -/
 @[simp]
 theorem jetCoeffs_eq_zero_iff (k : ℕ) (p : MvPolynomial σ R) :
@@ -66,8 +70,9 @@ theorem jetCoeffs_eq_zero_iff (k : ℕ) (p : MvPolynomial σ R) :
   simp only [funext_iff, jetCoeffs_apply, Pi.zero_apply, Subtype.forall]
   exact forall_congr' fun d ↦ by rw [Nat.lt_succ_iff]
 
-/-- The Samuel jet matrix: column `(i, β)` holds the truncated coefficients of
-`X^β * taylor a (f i)`, where `X` denotes the centered Taylor variables. -/
+/-- The Samuel jet matrix: column $`(i, \beta)` holds the truncated coefficients of
+$`X^{\beta} \cdot \operatorname{taylor}(a, f(i))`, where {name}`X` denotes the centered Taylor
+variables. -/
 noncomputable def samuelJetMatrix (f : ι → MvPolynomial σ R) (a : σ → R) (k : ℕ) :
     Matrix {d : σ →₀ ℕ // d.degree ≤ k} (ι × {d : σ →₀ ℕ // d.degree ≤ k}) R :=
   fun α iβ ↦ (monomial iβ.2.val 1 * taylor a (f iβ.1)).coeff α.val
@@ -91,15 +96,16 @@ theorem samuelJetMatrix_map {S : Type*} [CommSemiring S] (φ : R →+* S)
   rw [Matrix.map_apply, samuelJetMatrix_apply, samuelJetMatrix_apply, apply_ite φ, map_zero,
     ← coeff_taylor, ← coeff_taylor, ← coeff_map, map_taylor]
 
-/-- At the generic point `X`, the entries of the Samuel matrix are the Hasse derivatives of the
-generators themselves, as polynomials in the point. -/
+/-- At the generic point {name}`X`, the entries of the Samuel matrix are the Hasse derivatives of
+the generators themselves, as polynomials in the point. -/
 theorem samuelJetMatrix_map_C_X_apply (f : ι → MvPolynomial σ R) (k : ℕ)
     (α : {d : σ →₀ ℕ // d.degree ≤ k}) (iβ : ι × {d : σ →₀ ℕ // d.degree ≤ k}) :
     samuelJetMatrix (fun i ↦ map C (f i)) X k α iβ =
       if iβ.2.val ≤ α.val then hasseDeriv (α.val - iβ.2.val) (f iβ.1) else 0 := by
   rw [samuelJetMatrix_apply, ← coeff_taylor, coeff_taylor_X_map_C]
 
-/-- Evaluating the Samuel matrix at the generic point at `x` gives the Samuel matrix at `x`. -/
+/-- Evaluating the Samuel matrix at the generic point at {lean}`x` gives the Samuel matrix at
+{lean}`x`. -/
 @[simp]
 theorem map_eval_samuelJetMatrix_map_C_X (f : ι → MvPolynomial σ R) (x : σ → R) (k : ℕ) :
     (samuelJetMatrix (fun i ↦ map C (f i)) X k).map (eval x) =
@@ -110,7 +116,7 @@ theorem map_eval_samuelJetMatrix_map_C_X (f : ι → MvPolynomial σ R) (x : σ 
   rw [samuelJetMatrix_map]
   simp [map_map, h, map_id]
 
-/-- Monomial multiples of degree greater than `k` have zero degree-`k` jet. -/
+/-- Monomial multiples of degree greater than {lean}`k` have zero degree-{lean}`k` jet. -/
 theorem jetCoeffs_monomial_mul_eq_zero {k : ℕ} {β : σ →₀ ℕ} (hβ : k < β.degree)
     (p : MvPolynomial σ R) : jetCoeffs k (monomial β 1 * p) = 0 := by
   classical
@@ -140,7 +146,7 @@ section Semiring
 
 variable [CommSemiring R]
 
-/-- The image of an ideal in degree-`k` Taylor jets at `a`. -/
+/-- The image of an ideal in degree-{lean}`k` Taylor jets at {lean}`a`. -/
 noncomputable def jetImage (I : Ideal (MvPolynomial σ R)) (a : σ → R) (k : ℕ) :
     Submodule R ({d : σ →₀ ℕ // d.degree ≤ k} → R) :=
   ((I.map (taylor a)).restrictScalars R).map (jetCoeffs k)
@@ -162,9 +168,9 @@ theorem jetImage_top [Finite σ] (a : σ → R) (k : ℕ) :
     jetImage (⊤ : Ideal (MvPolynomial σ R)) a k = ⊤ := by
   simp [jetImage, Ideal.map_top, LinearMap.range_eq_top.mpr (jetCoeffs_surjective k)]
 
-/-- The jet image vanishes exactly when every element of `I` has Taylor order greater than `k`
-at `a`, that is, when the Taylor-transformed ideal lies in the `(k+1)`-st power of the coordinate
-ideal. -/
+/-- The jet image vanishes exactly when every element of {lean}`I` has Taylor order greater than
+{lean}`k` at {lean}`a`, that is, when the Taylor-transformed ideal lies in the $`(k+1)`-st power of
+the coordinate ideal. -/
 theorem jetImage_eq_bot_iff {I : Ideal (MvPolynomial σ R)} {a : σ → R} {k : ℕ} :
     jetImage I a k = ⊥ ↔ I.map (taylor a) ≤ idealOfVars σ R ^ (k + 1) := by
   rw [eq_bot_iff, jetImage, Submodule.map_le_iff_le_comap]
@@ -177,7 +183,7 @@ section Ring
 
 variable [CommRing R] [Finite σ]
 
-/-- Jets identify the quotient by an ideal and the `(k+1)`-st coordinate-ideal power
+/-- Jets identify the quotient by an ideal and the $`(k+1)`-st coordinate-ideal power
 with the quotient of the jet space by the ideal's image, in Taylor coordinates. -/
 noncomputable def jetQuotientEquiv (I : Ideal (MvPolynomial σ R)) (a : σ → R) (k : ℕ) :
     (MvPolynomial σ R ⧸
@@ -206,7 +212,7 @@ theorem jetQuotientEquiv_mk (I : Ideal (MvPolynomial σ R)) (a : σ → R) (k : 
 end Ring
 
 /-- The colength of an ideal in truncated Taylor coordinates plus the dimension of its jet
-image is the number of monomials of total degree at most `k`. -/
+image is the number of monomials of total degree at most {lean}`k`. -/
 theorem finrank_jetQuotient_add_finrank_jetImage {K : Type*} [Field K] [Finite σ]
     (I : Ideal (MvPolynomial σ K)) (a : σ → K) (k : ℕ) :
     Module.finrank K (MvPolynomial σ K ⧸
@@ -251,7 +257,7 @@ private theorem jetCoeffs_mul_generator_mem (f : ι → MvPolynomial σ R) (a : 
 
 /-- The column space of the Samuel matrix is exactly the image of the generated ideal in jets.
 In particular, arbitrary polynomial multipliers are already accounted for by columns of degree
-at most `k`. -/
+at most {lean}`k`. -/
 theorem span_cols_samuelJetMatrix (f : ι → MvPolynomial σ R) (a : σ → R) (k : ℕ) :
     Submodule.span R (Set.range (samuelJetMatrix f a k).col) =
       jetImage (Ideal.span (Set.range f)) a k := by
@@ -277,9 +283,9 @@ theorem span_cols_samuelJetMatrix_eq {κ : Type*}
       Submodule.span R (Set.range (samuelJetMatrix g a k).col) := by
   rw [span_cols_samuelJetMatrix, span_cols_samuelJetMatrix, h]
 
-/-- The column range of the generic Samuel matrix of `f`, whose entries are the Hasse derivatives
-of the `f i` (`MvPolynomial.samuelJetMatrix_map_C_X_apply`), is the image in jets at the generic
-point `X` of the ideal generated by the `f i`. -/
+/-- The column range of the generic Samuel matrix of {lean}`f`, whose entries are the Hasse
+derivatives of the $`f(i)` ({name}`MvPolynomial.samuelJetMatrix_map_C_X_apply`), is the image in
+jets at the generic point {name}`X` of the ideal generated by the $`f(i)`. -/
 theorem range_mulVecLin_samuelJetMatrix_map_C_X (f : ι → MvPolynomial σ R) (k : ℕ)
     [Fintype (ι × {d : σ →₀ ℕ // d.degree ≤ k})] :
     LinearMap.range (samuelJetMatrix (fun i ↦ map C (f i)) X k).mulVecLin =
@@ -289,8 +295,8 @@ theorem range_mulVecLin_samuelJetMatrix_map_C_X (f : ι → MvPolynomial σ R) (
 
 end Semiring
 
-/-! The first derivative distinguishes the double zero at `0` from the simple zero at `1` of
-`X²(X-1)`, although both zero-jets vanish. -/
+/-! The first derivative distinguishes the double zero at $`0` from the simple zero at $`1` of
+$`X^2(X-1)`, although both zero-jets vanish. -/
 
 example : samuelJetMatrix (fun _ : Unit ↦ (X (0 : Fin 1) ^ 2 * (X 0 - 1) :
     MvPolynomial (Fin 1) ℚ)) (fun _ ↦ 0) 1

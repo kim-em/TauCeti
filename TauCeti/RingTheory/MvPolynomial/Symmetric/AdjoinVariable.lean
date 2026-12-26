@@ -10,20 +10,22 @@ public import Mathlib.LinearAlgebra.Matrix.Nondegenerate
 public import Mathlib.RingTheory.IsAdjoinRoot
 public import Mathlib.RingTheory.Polynomial.Vieta
 
+set_option doc.verso true
+
 /-!
 # Adjoining a variable to the symmetric polynomials
 
-For `P = R[x₀, …, xₙ₋₁]` and its symmetric subalgebra `Λ`, adjoining any one variable
-to `Λ` gives a free extension with basis `1, x, …, xⁿ⁻¹`. Its defining equation is
-the monic polynomial `∏ j, (T - xⱼ)`, whose coefficients lie in `Λ`.
+For $`P = R[x_0, \ldots, x_{n-1}]` and its symmetric subalgebra $`\Lambda`, adjoining any one
+variable to $`\Lambda` gives a free extension with basis $`1, x, \ldots, x^{n-1}`. Its defining
+equation is the monic polynomial $`\prod_{j} (T - x_j)`, whose coefficients lie in $`\Lambda`.
 
-This is the first step of the tower used to construct the Artin monomial basis of `P`
-over `Λ`. The independence argument uses the regular Vandermonde determinant, so the
+This is the first step of the tower used to construct the Artin monomial basis of $`P`
+over $`\Lambda`. The independence argument uses the regular Vandermonde determinant, so the
 coefficient ring may have zero divisors and arbitrary characteristic.
 
 ## References
 
-* I. G. Macdonald, *Symmetric Functions and Hall Polynomials*, Chapter I, §2.
+* I. G. Macdonald, _Symmetric Functions and Hall Polynomials_, Chapter I, §2.
 * M. Khovanov and A. Lauda, *A diagrammatic approach to categorification of quantum
   groups I*, §2.2.
 -/
@@ -36,8 +38,8 @@ namespace TauCeti
 
 variable {R : Type*} [CommRing R] {n : ℕ}
 
-/-- The first `n` powers of any variable are linearly independent over the symmetric
-polynomials in `n` variables, over every commutative coefficient ring. -/
+/-- The first {lean}`n` powers of any variable are linearly independent over the symmetric
+polynomials in {lean}`n` variables, over every commutative coefficient ring. -/
 theorem linearIndependent_X_pow_symmetricSubalgebra (a : Fin n) :
     LinearIndependent (symmetricSubalgebra (Fin n) R)
       (fun i : Fin n ↦ (X a : MvPolynomial (Fin n) R) ^ (i : ℕ)) := by
@@ -61,7 +63,7 @@ theorem linearIndependent_X_pow_symmetricSubalgebra (a : Fin n) :
 
 variable (R n) in
 /-- The monic equation of the variables over the symmetric subalgebra:
-`Tⁿ - e₁ Tⁿ⁻¹ + ⋯ + (-1)ⁿ eₙ`. -/
+$`T^n - e_1 T^{n-1} + \cdots + (-1)^n e_n`. -/
 noncomputable def symmetricRootPolynomial :
     Polynomial (symmetricSubalgebra (Fin n) R) :=
   ∑ j ∈ range (n + 1),
@@ -118,7 +120,7 @@ theorem natDegree_symmetricRootPolynomial [Nontrivial R] :
     Polynomial.natDegree_prod_of_monic _ _ fun _ _ ↦ Polynomial.monic_X_sub_C _]
   simp
 
-/-- Reduction by the symmetric root polynomial leaves a remainder of degree below `n`. -/
+/-- Reduction by the symmetric root polynomial leaves a remainder of degree below {lean}`n`. -/
 theorem degree_modByMonic_symmetricRootPolynomial_lt
     (p : Polynomial (symmetricSubalgebra (Fin n) R)) :
     (p %ₘ symmetricRootPolynomial R n).degree < n := by
@@ -238,7 +240,7 @@ theorem symmetricVariableIsAdjoinRoot_root (a : Fin n) :
   simp [symmetricVariableIsAdjoinRoot, IsAdjoinRoot.root]
 
 variable (R) in
-/-- The variable power basis indexed by `Fin n`, with no dimension casts at use sites. -/
+/-- The variable power basis indexed by {lean}`Fin n`, with no dimension casts at use sites. -/
 noncomputable def symmetricVariableBasis (a : Fin n) :
     Basis (Fin n) (symmetricSubalgebra (Fin n) R)
       (Algebra.adjoin (symmetricSubalgebra (Fin n) R) {(X a : MvPolynomial (Fin n) R)}) :=

@@ -11,58 +11,66 @@ import Mathlib.RingTheory.MvPolynomial.Symmetric.Eval
 import Mathlib.RingTheory.Polynomial.Vieta
 import TauCeti.RingTheory.MvPolynomial.Symmetric.FundamentalTheorem
 import TauCeti.RingTheory.MvPolynomial.Symmetric.NewtonIdentities
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Newton polynomials
 
-The power sum `pₖ = x₁ᵏ + ⋯ + xₙᵏ` is a symmetric polynomial in `n` variables, so by the
-fundamental theorem of symmetric polynomials it is a unique polynomial `sₖ(e₁, …, eₙ)` in the
-elementary symmetric polynomials `eⱼ`. Following Milnor and Stasheff (§16), `sₖ` is the *Newton
-polynomial*. It is defined over every commutative ring, and changing the coefficients along a ring
-homomorphism carries the Newton polynomial to the Newton polynomial, so it always has integer
-coefficients. For `n` formal roots `x₁, …, xₙ` in any commutative algebra, `sₖ` evaluated at the
-elementary symmetric functions of the roots is their `k`-th power sum. It is called
-`TauCeti.newtonMvPolynomial` to distinguish it from `TauCeti.newtonPolynomial`, the monic
-univariate polynomial with prescribed power sums, which goes in the opposite direction.
+The power sum $`p_k = x_1^k + \cdots + x_n^k` is a symmetric polynomial in $`n` variables, so by the
+fundamental theorem of symmetric polynomials it is a unique polynomial $`s_k(e_1, \ldots, e_n)` in
+the elementary symmetric polynomials $`e_j`. Following Milnor and Stasheff (§16), $`s_k` is the
+*Newton polynomial*. It is defined over every commutative ring, and changing the coefficients along
+a ring homomorphism carries the Newton polynomial to the Newton polynomial, so it always has integer
+coefficients. For $`n` formal roots $`x_1, \ldots, x_n` in any commutative algebra, $`s_k` evaluated
+at the elementary symmetric functions of the roots is their $`k`-th power sum. It is called
+{forward}`TauCeti.newtonMvPolynomial` to distinguish it from
+{name (scope := "TauCeti.RingTheory.Polynomial.PrescribedPowerSums")}`TauCeti.newtonPolynomial`, the
+monic univariate polynomial with prescribed power sums, which goes in the opposite direction.
 
-In characteristic class theory the `eⱼ` are the Chern classes of a complex vector bundle of rank
-`n` and the `xᵢ` its Chern roots; `sₖ(c₁, …, cₙ) / k!` is then the degree-`2k` component of the
-Chern character, `TauCeti.chernCharacterPolynomial`. Replacing a bundle by its dual changes `cⱼ`
-into `(-1)ʲ cⱼ`, and the Newton polynomial changes by the sign `(-1)ᵏ`.
+In characteristic class theory the $`e_j` are the Chern classes of a complex vector bundle of rank
+$`n` and the $`x_i` its Chern roots; $`s_k(c_1, \ldots, c_n) / k!` is then the degree-$`2k`
+component of the Chern character,
+{name (scope := "TauCeti.RingTheory.PowerSeries.ChernCharacter")}`TauCeti.chernCharacterPolynomial`.
+Replacing a bundle by its dual changes $`c_j` into $`(-1)^j c_j`, and the Newton polynomial changes
+by the sign $`(-1)^k`.
 
-The coefficient `(-1)ᵏ⁻¹ k` of the monomial `eₖ` in `sₖ` is
-`TauCeti.coeff_single_newtonMvPolynomial`. It is proved with multiplicative sequences, so it lives
-in `TauCeti.RingTheory.PowerSeries.MultiplicativeSequence`.
+The coefficient $`(-1)^{k-1} k` of the monomial $`e_k` in $`s_k` is
+{name (scope := "TauCeti.RingTheory.PowerSeries.MultiplicativeSequence")}`TauCeti.coeff_single_newtonMvPolynomial`.
+It is proved with multiplicative sequences, so it lives in
+{module -checked}`TauCeti.RingTheory.PowerSeries.MultiplicativeSequence`.
 
 ## Main definitions
 
-* `TauCeti.newtonMvPolynomial R n k`: the polynomial `sₖ` in `n` variables over `R`, where the
-  variable `j : Fin n` stands for the elementary symmetric polynomial `e_{j+1}`, following
-  `MvPolynomial.esymmAlgHom`.
+* {forward}`TauCeti.newtonMvPolynomial` applied to $`R`, $`n` and $`k`: the polynomial $`s_k` in
+  $`n` variables over $`R`, where the variable $`j : \operatorname{Fin}(n)` stands for the
+  elementary symmetric polynomial $`e_{j+1}`, following {name}`MvPolynomial.esymmAlgHom`.
 
 ## Main results
 
-* `TauCeti.aeval_esymm_newtonMvPolynomial`, `TauCeti.eq_newtonMvPolynomial_iff`: `sₖ` is the unique
-  polynomial whose value at `e₁, …, eₙ` is the power sum `pₖ`.
-* `TauCeti.map_newtonMvPolynomial`: the Newton polynomial is compatible with every change of
-  coefficients; in particular it is the image of the integral Newton polynomial.
-* `Multiset.aeval_esymm_newtonMvPolynomial`: for a multiset `s` of `n` roots,
-  `sₖ(e₁(s), …, eₙ(s)) = ∑_{x ∈ s} xᵏ`.
-* `TauCeti.aeval_neg_one_pow_mul_newtonMvPolynomial`: replacing each `eⱼ` by `(-1)ʲ eⱼ`
-  multiplies `sₖ` by `(-1)ᵏ`.
-* `TauCeti.aeval_snoc_zero_newtonMvPolynomial`: in positive degree the Newton polynomial is
-  unchanged by setting `eₙ₊₁ = 0` in the polynomial for `n + 1` variables.
-* `TauCeti.constantCoeff_newtonMvPolynomial`: in positive degree the Newton polynomial has no
-  constant term.
-* `TauCeti.newtonMvPolynomial_zero_right`, `TauCeti.newtonMvPolynomial_one_right`,
-  `TauCeti.newtonMvPolynomial_two_right`, `TauCeti.newtonMvPolynomial_three_right`: `s₀ = n`,
-  `s₁ = e₁`, `s₂ = e₁² - 2e₂` and `s₃ = e₁³ - 3e₁e₂ + 3e₃`.
+* {forward}`TauCeti.aeval_esymm_newtonMvPolynomial`, {forward}`TauCeti.eq_newtonMvPolynomial_iff`:
+  $`s_k` is the unique polynomial whose value at $`e_1, \ldots, e_n` is the power sum $`p_k`.
+* {forward}`TauCeti.map_newtonMvPolynomial`: the Newton polynomial is compatible with every change
+  of coefficients; in particular it is the image of the integral Newton polynomial.
+* {forward}`Multiset.aeval_esymm_newtonMvPolynomial`: for a multiset $`s` of $`n` roots,
+  $`s_k(e_1(s), \ldots, e_n(s)) = \sum_{x \in s} x^k`.
+* {forward}`TauCeti.aeval_neg_one_pow_mul_newtonMvPolynomial`: replacing each $`e_j` by
+  $`(-1)^j e_j` multiplies $`s_k` by $`(-1)^k`.
+* {forward}`TauCeti.aeval_snoc_zero_newtonMvPolynomial`: in positive degree the Newton polynomial is
+  unchanged by setting $`e_{n+1} = 0` in the polynomial for $`n + 1` variables.
+* {forward}`TauCeti.constantCoeff_newtonMvPolynomial`: in positive degree the Newton polynomial has
+  no constant term.
+* {forward}`TauCeti.newtonMvPolynomial_zero_right`, {forward}`TauCeti.newtonMvPolynomial_one_right`,
+  {forward}`TauCeti.newtonMvPolynomial_two_right`,
+  {forward}`TauCeti.newtonMvPolynomial_three_right`: $`s_0 = n`, $`s_1 = e_1`, $`s_2 = e_1^2 - 2e_2`
+  and $`s_3 = e_1^3 - 3e_1e_2 + 3e_3`.
 
 ## References
 
-* J. W. Milnor, J. D. Stasheff, *Characteristic Classes*, Annals of Mathematics Studies 76,
+* J. W. Milnor, J. D. Stasheff, _Characteristic Classes_, Annals of Mathematics Studies 76,
   Princeton (1974), §16 and Problem 16-A.
-* I. G. Macdonald, *Symmetric Functions and Hall Polynomials*, 2nd ed., Oxford (1995), Ch. I,
+* I. G. Macdonald, _Symmetric Functions and Hall Polynomials_, 2nd ed., Oxford (1995), Ch. I,
   §2.
 -/
 
@@ -74,16 +82,16 @@ namespace TauCeti
 
 variable (R : Type*) [CommRing R] (n k : ℕ)
 
-/-- The **Newton polynomial** `sₖ` in `n` variables: the unique polynomial such that
-substituting the elementary symmetric polynomials `e₁, …, eₙ` of `x₁, …, xₙ` gives the power sum
-`x₁ᵏ + ⋯ + xₙᵏ`. The variable `j : Fin n` stands for `e_{j+1}`, following
-`MvPolynomial.esymmAlgHom`. -/
+/-- The *Newton polynomial* $`s_k` in {lean}`n` variables: the unique polynomial such that
+substituting the elementary symmetric polynomials $`e_1, \ldots, e_n` of $`x_1, \ldots, x_n` gives
+the power sum $`x_1^k + \cdots + x_n^k`. The variable $`j : \operatorname{Fin}(n)` stands for
+$`e_{j+1}`, following {name}`MvPolynomial.esymmAlgHom`. -/
 noncomputable def newtonMvPolynomial : MvPolynomial (Fin n) R :=
   (esymmAlgEquiv (Fin n) R (Fintype.card_fin n)).symm
     ⟨psum (Fin n) R k, psum_isSymmetric (Fin n) R k⟩
 
-/-- The defining property of `TauCeti.newtonMvPolynomial`: its value at the elementary symmetric
-polynomials `e₁, …, eₙ` is the power sum `pₖ`. -/
+/-- The defining property of {name}`TauCeti.newtonMvPolynomial`: its value at the elementary
+symmetric polynomials $`e_1, \ldots, e_n` is the power sum $`p_k`. -/
 theorem aeval_esymm_newtonMvPolynomial :
     aeval (fun j : Fin n => esymm (Fin n) R (j + 1)) (newtonMvPolynomial R n k) =
       psum (Fin n) R k := by
@@ -91,7 +99,7 @@ theorem aeval_esymm_newtonMvPolynomial :
     newtonMvPolynomial, AlgEquiv.apply_symm_apply]
 
 variable {R n k} in
-/-- `TauCeti.newtonMvPolynomial` is characterized by its value at the elementary symmetric
+/-- {name}`TauCeti.newtonMvPolynomial` is characterized by its value at the elementary symmetric
 polynomials. -/
 theorem eq_newtonMvPolynomial_iff {p : MvPolynomial (Fin n) R} :
     p = newtonMvPolynomial R n k ↔
@@ -100,9 +108,9 @@ theorem eq_newtonMvPolynomial_iff {p : MvPolynomial (Fin n) R} :
   refine esymmAlgHom_injective R (Fintype.card_fin n).ge (Subtype.ext ?_)
   rw [esymmAlgHom_apply, esymmAlgHom_apply, aeval_esymm_newtonMvPolynomial, h]
 
-/-- **Integrality of the Newton polynomial**: changing the coefficients along a ring homomorphism
-carries the Newton polynomial to the Newton polynomial. Applied to `Int.castRingHom R`, this says
-that the Newton polynomial over `R` is the image of the integral one. -/
+/-- *Integrality of the Newton polynomial*: changing the coefficients along a ring homomorphism
+carries the Newton polynomial to the Newton polynomial. Applied to {lean}`Int.castRingHom R`, this
+says that the Newton polynomial over {lean}`R` is the image of the integral one. -/
 @[simp]
 theorem map_newtonMvPolynomial {S : Type*} [CommRing S] (f : R →+* S) :
     map f (newtonMvPolynomial R n k) = newtonMvPolynomial S n k := by
@@ -119,8 +127,8 @@ section Roots
 
 variable {R n k} {S : Type*} [CommSemiring S] [Algebra R S]
 
-/-- **Root description of the Newton polynomial**: for a multiset `s` of `n` roots in a
-commutative `R`-algebra, `sₖ(e₁(s), …, eₙ(s)) = ∑_{x ∈ s} xᵏ`. -/
+/-- *Root description of the Newton polynomial*: for a multiset {lean}`s` of {lean}`n` roots in a
+commutative {lean}`R`-algebra, $`s_k(e_1(s), \ldots, e_n(s)) = \sum_{x \in s} x^k`. -/
 theorem _root_.Multiset.aeval_esymm_newtonMvPolynomial (s : Multiset S) (hs : s.card = n) :
     aeval (fun j : Fin n => s.esymm (j + 1)) (newtonMvPolynomial R n k) = (s.map (· ^ k)).sum := by
   -- Mathlib evaluates symmetric polynomials at a multiset through `esymmAlgEquiv` with the
@@ -142,7 +150,7 @@ end Roots
 variable {R n k}
 
 /-- A polynomial whose value at the elementary symmetric functions of the variables is their
-power sum `pₖ` is the Newton polynomial. -/
+power sum $`p_k` is the Newton polynomial. -/
 private theorem eq_newtonMvPolynomial_of_aeval {p : MvPolynomial (Fin n) R}
     (h : aeval (fun j : Fin n => (univ.val.map (X (R := R) (σ := Fin n))).esymm (j + 1)) p =
       ((univ.val.map (X (R := R) (σ := Fin n))).map (· ^ k)).sum) :
@@ -150,8 +158,8 @@ private theorem eq_newtonMvPolynomial_of_aeval {p : MvPolynomial (Fin n) R}
   aeval_multiset_esymm_X_injective R (Fintype.card_fin n).ge <| by
     rw [h, Multiset.aeval_esymm_newtonMvPolynomial _ (by simp)]
 
-/-- **The Newton polynomial of the dual**: replacing each `eⱼ` by `(-1)ʲ eⱼ` multiplies the
-Newton polynomial `sₖ` by `(-1)ᵏ`. For the Chern classes of a complex vector bundle, this is the
+/-- *The Newton polynomial of the dual*: replacing each $`e_j` by $`(-1)^j e_j` multiplies the
+Newton polynomial $`s_k` by $`(-1)^k`. For the Chern classes of a complex vector bundle, this is the
 effect of passing to the dual bundle, whose Chern roots are the negatives of the original ones. -/
 theorem aeval_neg_one_pow_mul_newtonMvPolynomial {S : Type*} [CommRing S] [Algebra R S]
     (c : Fin n → S) :
@@ -171,8 +179,8 @@ theorem aeval_neg_one_pow_mul_newtonMvPolynomial {S : Type*} [CommRing S] [Algeb
     exact congrArg Multiset.sum (Multiset.map_congr rfl fun x _ => neg_pow x k)
   simpa [comp_aeval_apply] using congrArg (aeval c) hX
 
-/-- **Stability of the Newton polynomial**: in positive degree, setting `eₙ₊₁ = 0` in the
-Newton polynomial for `n + 1` variables gives the Newton polynomial for `n` variables. -/
+/-- *Stability of the Newton polynomial*: in positive degree, setting $`e_{n+1} = 0` in the
+Newton polynomial for $`n + 1` variables gives the Newton polynomial for {lean}`n` variables. -/
 @[simp]
 theorem aeval_snoc_zero_newtonMvPolynomial {S : Type*} [CommSemiring S] [Algebra R S]
     (hk : k ≠ 0) (c : Fin n → S) :
@@ -193,8 +201,8 @@ theorem aeval_snoc_zero_newtonMvPolynomial {S : Type*} [CommSemiring S] [Algebra
   refine congrArg (fun f => aeval f _) (funext fun j => ?_)
   refine Fin.lastCases ?_ (fun i => ?_) j <;> simp
 
-/-- In positive degree, the Newton polynomial has no constant term: the power sums of `n` zeros
-vanish. -/
+/-- In positive degree, the Newton polynomial has no constant term: the power sums of {lean}`n`
+zeros vanish. -/
 theorem constantCoeff_newtonMvPolynomial (hk : k ≠ 0) :
     constantCoeff (newtonMvPolynomial R n k) = 0 := by
   have h := Multiset.aeval_esymm_newtonMvPolynomial (R := R) (n := n) (k := k)
@@ -203,26 +211,26 @@ theorem constantCoeff_newtonMvPolynomial (hk : k ≠ 0) :
 
 variable (R n)
 
-/-- The Newton polynomial of degree zero is the constant `n`, the number of roots. -/
+/-- The Newton polynomial of degree zero is the constant {lean}`n`, the number of roots. -/
 @[simp]
 theorem newtonMvPolynomial_zero_right : newtonMvPolynomial R n 0 = n :=
   (eq_newtonMvPolynomial_iff.2 (by simp [psum_zero])).symm
 
-/-- **The linear Newton polynomial**: `s₁ = e₁`. -/
+/-- *The linear Newton polynomial*: $`s_1 = e_1`. -/
 @[simp]
 theorem newtonMvPolynomial_one_right : newtonMvPolynomial R (n + 1) 1 = X 0 := by
   refine (eq_newtonMvPolynomial_of_aeval ?_).symm
   simp only [pow_one, Multiset.map_id', aeval_X, Fin.val_zero, zero_add, Multiset.esymm_one]
 
-/-- **The quadratic Newton polynomial**: in at least two variables, `s₂ = e₁² - 2e₂`. -/
+/-- *The quadratic Newton polynomial*: in at least two variables, $`s_2 = e_1^2 - 2e_2`. -/
 theorem newtonMvPolynomial_two_right :
     newtonMvPolynomial R (n + 2) 2 = X 0 ^ 2 - 2 * X 1 := by
   refine (eq_newtonMvPolynomial_of_aeval ?_).symm
   rw [Multiset.sum_map_pow_two_eq_esymm]
   simp only [map_sub, map_mul, map_pow, map_ofNat, aeval_X, Fin.val_zero, Fin.val_one]
 
-/-- **The cubic Newton polynomial**: in at least three variables,
-`s₃ = e₁³ - 3e₁e₂ + 3e₃`. -/
+/-- *The cubic Newton polynomial*: in at least three variables,
+$`s_3 = e_1^3 - 3e_1e_2 + 3e_3`. -/
 theorem newtonMvPolynomial_three_right :
     newtonMvPolynomial R (n + 3) 3 = X 0 ^ 3 - 3 * X 0 * X 1 + 3 * X 2 := by
   refine (eq_newtonMvPolynomial_of_aeval ?_).symm

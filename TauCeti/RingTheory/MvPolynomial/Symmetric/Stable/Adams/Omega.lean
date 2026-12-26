@@ -8,25 +8,30 @@ module
 public import TauCeti.RingTheory.MvPolynomial.Symmetric.Stable.Adams.Basic
 public import TauCeti.RingTheory.MvPolynomial.Symmetric.Stable.Omega
 import TauCeti.RingTheory.MvPolynomial.Symmetric.Stable.MultiplicativeBasis
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
-# The involution `ω` and the Adams operations
+# The involution $`\omega` and the Adams operations
 
-Over any commutative ring, the involution `ω` commutes with the Adams operation `ψ_n` of
-`TauCeti.SymmetricFunction.adams` up to the sign `(-1)^((n - 1) k)` on the symmetric functions of
-degree `k`. Over `ℚ` this is checked on the power-sum basis using `ω(p_j) = (-1)^(j + 1) p_j`; it
-descends to `ℤ` because changing the coefficients to `ℚ` is injective, and spreads to any
-commutative ring along the Schur basis, which comes from `ℤ`.
+Over any commutative ring, the involution $`\omega` commutes with the Adams operation $`\psi_n` of
+{name}`TauCeti.SymmetricFunction.adams` up to the sign $`(-1)^{(n - 1) k}` on the symmetric
+functions of degree $`k`. Over $`\mathbb{Q}` this is checked on the power-sum basis using
+$`\omega(p_j) = (-1)^{j + 1} p_j`; it descends to $`\mathbb{Z}` because changing the coefficients to
+$`\mathbb{Q}` is injective, and spreads to any commutative ring along the Schur basis, which comes
+from $`\mathbb{Z}`.
 
 ## Main results
 
-* `TauCeti.SymmetricFunction.omega_adams_of`: `ω(ψ_n f) = (-1)^((n - 1) k) ψ_n(ω f)` for `f` of
-  degree `k`.
+* {forward}`TauCeti.SymmetricFunction.omega_adams_of`:
+  $`\omega(\psi_n f) = (-1)^{(n - 1) k} \psi_n(\omega f)` for $`f` of degree $`k`.
 
 ## References
 
-* [I. G. Macdonald, *Symmetric Functions and Hall Polynomials*][macdonald1995], Chapter I,
-  Section 8: the plethysm `p_n ∘ f`, which is `f(x₀ⁿ, x₁ⁿ, …)`, and the involution `ω` on it.
+* {cite "macdonald1995"}[I. G. Macdonald, _Symmetric Functions and Hall Polynomials_], Chapter I,
+  Section 8: the plethysm $`p_n \circ f`, which is $`f(x_0^n, x_1^n, \ldots)`, and the involution
+  $`\omega` on it.
 -/
 
 public section
@@ -42,8 +47,8 @@ section Omega
 variable {R : Type*} [CommRing R] (n : ℕ) {k : ℕ}
 
 variable (R) in
-/-- The sign `(-1)^((n - 1) k)` on the symmetric functions of degree `k`, the discrepancy between
-`ω ∘ ψ_n` and `ψ_n ∘ ω`. -/
+/-- The sign $`(-1)^{(n - 1) k}` on the symmetric functions of degree $`k`, the discrepancy between
+$`\omega \circ \psi_n` and $`\psi_n \circ \omega`. -/
 private noncomputable def adamsSign : SymmetricFunction R →ₗ[R] SymmetricFunction R :=
   toModule R ℕ _ fun k =>
     ((-1 : R) ^ ((n - 1) * k)) • lof R ℕ (fun k => stableSymmetricSubmodule R k) k
@@ -61,7 +66,8 @@ private theorem map_adamsSign {S : Type*} [CommRing S] (f : R →+* S) (x : Symm
 
 variable [NeZero n]
 
-/-- The sign relation between `ω ∘ ψ_n` and `ψ_n ∘ ω` is multiplicative in the degrees. -/
+/-- The sign relation between $`\omega \circ \psi_n` and $`\psi_n \circ \omega` is multiplicative in
+the degrees. -/
 private theorem omega_adams_mul {f g : SymmetricFunction R} {k l : ℕ}
     (hf : omega R (adams R n f) = (-1) ^ ((n - 1) * k) * adams R n (omega R f))
     (hg : omega R (adams R n g) = (-1) ^ ((n - 1) * l) * adams R n (omega R g)) :
@@ -69,7 +75,8 @@ private theorem omega_adams_mul {f g : SymmetricFunction R} {k l : ℕ}
   rw [map_mul, map_mul, hf, hg, map_mul, map_mul, mul_add, pow_add]
   ring
 
-/-- `ω(ψ_n p_m) = (-1)^((n - 1) m) ψ_n(ω p_m)`, from `ω(p_j) = (-1)^(j + 1) p_j`. -/
+/-- $`\omega(\psi_n p_m) = (-1)^{(n - 1) m} \psi_n(\omega p_m)`, from
+$`\omega(p_j) = (-1)^{j + 1} p_j`. -/
 private theorem omega_adams_of_stablePsum {m : ℕ} (hm : m ≠ 0) :
     omega R (adams R n (of _ m (stablePsum R hm))) =
       (-1) ^ ((n - 1) * m) * adams R n (omega R (of _ m (stablePsum R hm))) := by
@@ -80,7 +87,8 @@ private theorem omega_adams_of_stablePsum {m : ℕ} (hm : m ≠ 0) :
   simp only [adams_of_stablePsum, omega_of_stablePsum, map_mul, map_pow, map_neg, map_one,
     ← mul_assoc, ← pow_add, he]
 
-/-- `ω(ψ_n p_μ) = (-1)^((n - 1) m) ψ_n(ω p_μ)` for a partition `μ` of `m`. -/
+/-- $`\omega(\psi_n p_{\mu}) = (-1)^{(n - 1) m} \psi_n(\omega p_{\mu})` for a partition {lean}`μ` of
+{lean}`m`. -/
 private theorem omega_adams_of_stablePsumPart {m : ℕ} (μ : m.Partition) :
     omega R (adams R n (of _ m (stablePsumPart R μ))) =
       (-1) ^ ((n - 1) * m) * adams R n (omega R (of _ m (stablePsumPart R μ))) := by
@@ -95,8 +103,8 @@ private theorem omega_adams_of_stablePsumPart {m : ℕ} (μ : m.Partition) :
   rw [Multiset.attach_map_val', ← ofAdd_multiset_prod, toAdd_ofAdd, μ.parts_sum] at h
   rwa [of_stablePsumPart, Multiset.pmap_eq_map_attach]
 
-/-- To compare `ω ∘ ψ_n` with `ψ_n ∘ ω` twisted by the degree sign, it suffices to compare them on
-a basis. -/
+/-- To compare $`\omega \circ \psi_n` with $`\psi_n \circ \omega` twisted by the degree sign, it
+suffices to compare them on a basis. -/
 private theorem omega_adams_eq_of_basis {ι : Type*} (b : Module.Basis ι R (SymmetricFunction R))
     (h : ∀ i, omega R (adams R n (b i)) = adams R n (omega R (adamsSign R n (b i))))
     (x : SymmetricFunction R) :
@@ -106,7 +114,8 @@ private theorem omega_adams_eq_of_basis {ι : Type*} (b : Module.Basis ι R (Sym
     b.ext fun i => h i
   exact LinearMap.congr_fun hb x
 
-/-- Over `ℚ`, `ω ∘ ψ_n` is `ψ_n ∘ ω` after the degree sign, checked on the power-sum basis. -/
+/-- Over $`\mathbb{Q}`, $`\omega \circ \psi_n` is $`\psi_n \circ \omega` after the degree sign,
+checked on the power-sum basis. -/
 private theorem omega_adams_eq_rat (x : SymmetricFunction ℚ) :
     omega ℚ (adams ℚ n x) = adams ℚ n (omega ℚ (adamsSign ℚ n x)) :=
   omega_adams_eq_of_basis n (psumPartBasis ℚ) (fun μ => by
@@ -114,16 +123,16 @@ private theorem omega_adams_eq_rat (x : SymmetricFunction ℚ) :
       map_one]
     exact omega_adams_of_stablePsumPart n μ.2) x
 
-/-- Over `ℤ`, `ω ∘ ψ_n` is `ψ_n ∘ ω` after the degree sign, since changing the coefficients to `ℚ`
-is injective. -/
+/-- Over $`\mathbb{Z}`, $`\omega \circ \psi_n` is $`\psi_n \circ \omega` after the degree sign,
+since changing the coefficients to $`\mathbb{Q}` is injective. -/
 private theorem omega_adams_eq_int (x : SymmetricFunction ℤ) :
     omega ℤ (adams ℤ n x) = adams ℤ n (omega ℤ (adamsSign ℤ n x)) := by
   refine map_injective (Int.castRingHom ℚ) (RingHom.injective_int _) ?_
   simp only [map_omega, map_adams, map_adamsSign]
   exact omega_adams_eq_rat n _
 
-/-- `ω ∘ ψ_n` is `ψ_n ∘ ω` after the degree sign, checked on the Schur basis, which comes from
-`ℤ`. -/
+/-- $`\omega \circ \psi_n` is $`\psi_n \circ \omega` after the degree sign, checked on the Schur
+basis, which comes from $`\mathbb{Z}`. -/
 private theorem omega_adams_eq_aux (x : SymmetricFunction R) :
     omega R (adams R n x) = adams R n (omega R (adamsSign R n x)) :=
   omega_adams_eq_of_basis n (schurBasis R) (fun μ => by
@@ -132,8 +141,8 @@ private theorem omega_adams_eq_aux (x : SymmetricFunction R) :
     have h := congrArg (map (Int.castRingHom R)) (omega_adams_eq_int n (schurBasis ℤ μ))
     simpa only [map_omega, map_adams, map_adamsSign, ← hμ] using h) x
 
-/-- **`ω` commutes with the Adams operation `ψ_n` up to a sign**:
-`ω(ψ_n f) = (-1)^((n - 1) k) ψ_n(ω f)` for `f` of degree `k`. -/
+/-- *$`\omega` commutes with the Adams operation $`\psi_n` up to a sign*:
+$`\omega(\psi_n f) = (-1)^{(n - 1) k} \psi_n(\omega f)` for $`f` of degree {lean}`k`. -/
 theorem omega_adams_of (x : stableSymmetricSubmodule R k) :
     omega R (adams R n (of _ k x)) = (-1) ^ ((n - 1) * k) * adams R n (omega R (of _ k x)) := by
   simp only [omega_adams_eq_aux, adamsSign_of, Algebra.smul_def, map_mul, map_pow, map_neg,

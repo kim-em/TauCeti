@@ -9,59 +9,66 @@ public import TauCeti.RingTheory.MvPolynomial.JetInterpolation
 import TauCeti.Algebra.MvPolynomial.Degrees
 import TauCeti.Algebra.MvPolynomial.Funext
 import TauCeti.LinearAlgebra.Matrix.Determinant.Basic
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # The universal first-jet matrix and its maximal minors
 
-Treat the coordinates of the points as indeterminates: the *universal first-jet matrix*
-`TauCeti.universalJetMatrix R ι σ d` is the first-jet matrix `TauCeti.firstJetMatrix` of the
-points `i ↦ (X (i, j))ⱼ` over the polynomial ring `R[X_{i j}]` in the coordinates. Its
-`(i, none)` entry at the exponent `α` is the monomial `∏ⱼ X_{i j} ^ αⱼ`, and its `(i, some j)` entry
-is `αⱼ ∏ₖ X_{i k} ^ (α - eⱼ)ₖ`. Evaluating the coordinates at a configuration `P` gives the
-first-jet matrix of `P`, so every minor of the first-jet matrix of a configuration is the value at
-`P` of the corresponding minor of the universal matrix. Its entries have total degree at most `d`,
-so an `m × m` minor has total degree at most `m d`.
+Treat the coordinates of the points as indeterminates: the _universal first-jet matrix_
+{forward}`TauCeti.universalJetMatrix` applied to $`R`, $`\iota`, $`\sigma` and $`d` is the
+first-jet matrix {name}`TauCeti.firstJetMatrix` of the points $`i \mapsto (X (i, j))_j` over the
+polynomial ring $`R[X_{i j}]` in the coordinates. Its
+{forward_lean}`(i, none)` entry at the exponent $`\alpha` is the monomial
+$`\prod_j X_{i j}^{\alpha_j}`, and its {forward_lean}`(i, some j)` entry is
+$`\alpha_j \prod_k X_{i k}^{(\alpha - e_j)_k}`. Evaluating the coordinates at a configuration $`P`
+gives the first-jet matrix of $`P`, so every minor of the first-jet matrix of a configuration is the
+value at $`P` of the corresponding minor of the universal matrix. Its entries have total degree at
+most $`d`, so an $`m \times m` minor has total degree at most $`m d`.
 
-For `|ι| (|σ| + 1)` columns, one for each jet row, the *selected minor*
-`TauCeti.selectedMinor R d cols` is the determinant of the square submatrix of the universal matrix
-in those columns. Where it does not vanish the points of the configuration are distinct, since two
-equal points give two equal value rows, and over a field the configuration is well poised. Its total
-degree is at most `|ι| (|σ| + 1) d`.
+For $`|\iota| (|\sigma| + 1)` columns, one for each jet row, the _selected minor_
+{forward}`TauCeti.selectedMinor` applied to $`R`, $`d` and $`\mathit{cols}` is the determinant of
+the square submatrix of the universal matrix in those columns. Where it does not vanish the points
+of the configuration are distinct, since two equal points give two equal value rows, and over a
+field the configuration is well poised. Its total degree is at most $`|\iota| (|\sigma| + 1) d`.
 
 By the combinatorial Nullstellensatz a nonzero integer selected minor therefore does not vanish at
-some configuration whose coordinates are integers between `0` and `|ι| (|σ| + 1) d`, and such a
-configuration is well poised over every field of characteristic zero. The same argument applies to a
-configuration given by integer polynomials in finitely many parameters, provided the selected minor
-does not vanish identically on it, with the parameters bounded by its partial degrees. These are the
-specialization steps of Couveignes' effective double-point interpolation; they take a nonzero
-selected minor as input.
+some configuration whose coordinates are integers between $`0` and $`|\iota| (|\sigma| + 1) d`, and
+such a configuration is well poised over every field of characteristic zero. The same argument
+applies to a configuration given by integer polynomials in finitely many parameters, provided the
+selected minor does not vanish identically on it, with the parameters bounded by its partial
+degrees. These are the specialization steps of Couveignes' effective double-point interpolation;
+they take a nonzero selected minor as input.
 
 ## Main definitions
 
-* `TauCeti.universalJetMatrix R ι σ d`: the first-jet matrix of the points with indeterminate
-  coordinates `X (i, j)`.
-* `TauCeti.selectedMinor R d cols`: the maximal minor of the universal first-jet matrix in the
-  columns `cols`.
+* {forward}`TauCeti.universalJetMatrix` applied to $`R`, $`\iota`, $`\sigma` and $`d`: the
+  first-jet matrix of the points with indeterminate coordinates $`X(i, j)`.
+* {forward}`TauCeti.selectedMinor` applied to $`R`, $`d` and $`\mathit{cols}`: the maximal minor of
+  the universal first-jet matrix in the columns $`\mathit{cols}`.
 
 ## Main results
 
-* `TauCeti.universalJetMatrix_map_aeval`, `TauCeti.aeval_selectedMinor`: evaluating the
-  coordinates at a configuration gives its first-jet matrix and its selected minor.
-* `TauCeti.selectedMinor_comp_swap`: swapping two selected columns changes the sign of the selected
-  minor.
-* `TauCeti.selectedMinor_eq_zero_of_not_injective`: a non-injective choice of columns gives the zero
-  minor.
-* `TauCeti.totalDegree_det_submatrix_universalJetMatrix_le`, `TauCeti.totalDegree_selectedMinor_le`:
-  the degree bound for minors of the universal first-jet matrix.
-* `TauCeti.exists_bounded_wellPoised_of_aeval_selectedMinor_ne_zero`: a polynomial parametrization
-  on which a selected minor does not vanish identically has a well-poised specialization at natural
-  parameter values bounded by its partial degrees.
-* `TauCeti.exists_bounded_wellPoised_of_selectedMinor_ne_zero`: a nonzero integer selected minor has
-  a well-poised configuration with natural coordinates at most `|ι| (|σ| + 1) d`.
+* {forward}`TauCeti.universalJetMatrix_map_aeval`, {forward}`TauCeti.aeval_selectedMinor`:
+  evaluating the coordinates at a configuration gives its first-jet matrix and its selected minor.
+* {forward}`TauCeti.selectedMinor_comp_swap`: swapping two selected columns changes the sign of the
+  selected minor.
+* {forward}`TauCeti.selectedMinor_eq_zero_of_not_injective`: a non-injective choice of columns gives
+  the zero minor.
+* {forward}`TauCeti.totalDegree_det_submatrix_universalJetMatrix_le`,
+  {forward}`TauCeti.totalDegree_selectedMinor_le`: the degree bound for minors of the universal
+  first-jet matrix.
+* {forward}`TauCeti.exists_bounded_wellPoised_of_aeval_selectedMinor_ne_zero`: a polynomial
+  parametrization on which a selected minor does not vanish identically has a well-poised
+  specialization at natural parameter values bounded by its partial degrees.
+* {forward}`TauCeti.exists_bounded_wellPoised_of_selectedMinor_ne_zero`: a nonzero integer selected
+  minor has a well-poised configuration with natural coordinates at most
+  $`|\iota| (|\sigma| + 1) d`.
 
 ## References
 
-* J.-M. Couveignes, *Enumerating number fields*, Ann. of Math. 192 (2020), no. 2, 487–497, §3.
+* J.-M. Couveignes, _Enumerating number fields_, Ann. of Math. 192 (2020), no. 2, 487–497, §3.
 -/
 
 public section
@@ -77,10 +84,10 @@ section CommSemiring
 variable [CommSemiring R]
 
 variable (R ι σ) in
-/-- The universal first-jet matrix in degree `d`: the first-jet matrix `TauCeti.firstJetMatrix` of
-the points `i ↦ (X (i, j))ⱼ` whose coordinates are the indeterminates of `R[X_{i j}]`. Evaluating
-the indeterminates at a configuration `P` gives the first-jet matrix of `P`
-(`TauCeti.universalJetMatrix_map_aeval`). -/
+/-- The universal first-jet matrix in degree {lean}`d`: the first-jet matrix
+{name}`TauCeti.firstJetMatrix` of the points $`i \mapsto (X (i, j))_j` whose coordinates are the
+indeterminates of $`R[X_{i j}]`. Evaluating the indeterminates at a configuration $`P` gives the
+first-jet matrix of $`P` ({forward}`TauCeti.universalJetMatrix_map_aeval`). -/
 noncomputable def universalJetMatrix (d : ℕ) :
     Matrix (ι × Option σ) {s : σ →₀ ℕ // s.degree ≤ d} (MvPolynomial (ι × σ) R) :=
   firstJetMatrix (fun i j ↦ X (i, j)) d
@@ -89,13 +96,15 @@ noncomputable def universalJetMatrix (d : ℕ) :
 theorem universalJetMatrix_def (d : ℕ) :
     universalJetMatrix R ι σ d = firstJetMatrix (fun i j ↦ X (i, j)) d := (rfl)
 
-/-- A value entry of the universal first-jet matrix is the monomial `∏ⱼ X (i, j) ^ αⱼ`. -/
+/-- A value entry of the universal first-jet matrix is the monomial $`\prod_j X(i, j)^{\alpha_j}`.
+-/
 @[simp]
 theorem universalJetMatrix_apply_none (d : ℕ) (i : ι) (s : {s : σ →₀ ℕ // s.degree ≤ d}) :
     universalJetMatrix R ι σ d (i, none) s = s.val.prod fun j e ↦ X (i, j) ^ e :=
   firstJetMatrix_apply_none _ _ _ _
 
-/-- A derivative entry of the universal first-jet matrix is `αⱼ ∏ₖ X (i, k) ^ (α - eⱼ)ₖ`. -/
+/-- A derivative entry of the universal first-jet matrix is
+$`\alpha_j \prod_k X(i, k)^{(\alpha - e_j)_k}`. -/
 @[simp]
 theorem universalJetMatrix_apply_some (d : ℕ) (i : ι) (j : σ)
     (s : {s : σ →₀ ℕ // s.degree ≤ d}) :
@@ -104,7 +113,7 @@ theorem universalJetMatrix_apply_some (d : ℕ) (i : ι) (j : σ)
   firstJetMatrix_apply_some _ _ _ _ _
 
 /-- Evaluating the indeterminate coordinates of the universal first-jet matrix at a configuration
-`P` gives the first-jet matrix of `P`. -/
+{lean}`P` gives the first-jet matrix of {lean}`P`. -/
 @[simp]
 theorem universalJetMatrix_map_aeval {S : Type*} [CommSemiring S] [Algebra R S]
     (P : ι → σ → S) (d : ℕ) :
@@ -120,7 +129,8 @@ theorem universalJetMatrix_map {S : Type*} [CommSemiring S] (f : R →+* S) (d :
   rw [universalJetMatrix_def, firstJetMatrix_map, universalJetMatrix_def]
   simp
 
-/-- Every entry of the universal first-jet matrix in degree `d` has total degree at most `d`. -/
+/-- Every entry of the universal first-jet matrix in degree {lean}`d` has total degree at most
+{lean}`d`. -/
 theorem totalDegree_universalJetMatrix_apply_le (d : ℕ) (z : ι × Option σ)
     (s : {s : σ →₀ ℕ // s.degree ≤ d}) :
     (universalJetMatrix R ι σ d z s).totalDegree ≤ d := by
@@ -144,8 +154,8 @@ section CommRing
 
 variable [CommRing R]
 
-/-- A square submatrix of the universal first-jet matrix in degree `d` of size `m` has a
-determinant of total degree at most `m d`. -/
+/-- A square submatrix of the universal first-jet matrix in degree {lean}`d` of size $`m` has a
+determinant of total degree at most $`m d`. -/
 theorem totalDegree_det_submatrix_universalJetMatrix_le {κ : Type*} [Fintype κ] [DecidableEq κ]
     (d : ℕ) (r : κ → ι × Option σ) (c : κ → {s : σ →₀ ℕ // s.degree ≤ d}) :
     ((universalJetMatrix R ι σ d).submatrix r c).det.totalDegree ≤ Fintype.card κ * d :=
@@ -154,20 +164,20 @@ theorem totalDegree_det_submatrix_universalJetMatrix_le {κ : Type*} [Fintype κ
 variable [Fintype ι] [DecidableEq ι] [Fintype σ] [DecidableEq σ]
 
 variable (R) in
-/-- The selected minor of the universal first-jet matrix in the columns `cols`: the determinant of
-its square submatrix with all the jet rows `ι × Option σ`, in their given order, and the columns
-`cols`. -/
+/-- The selected minor of the universal first-jet matrix in the columns {lean}`cols`: the
+determinant of its square submatrix with all the jet rows {lean}`ι × Option σ`, in their given
+order, and the columns {lean}`cols`. -/
 noncomputable def selectedMinor (d : ℕ) (cols : ι × Option σ → {s : σ →₀ ℕ // s.degree ≤ d}) :
     MvPolynomial (ι × σ) R :=
   ((universalJetMatrix R ι σ d).submatrix id cols).det
 
 /-- The selected minor is the determinant of the universal first-jet matrix in the columns
-`cols`. -/
+{lean}`cols`. -/
 theorem selectedMinor_def (d : ℕ) (cols : ι × Option σ → {s : σ →₀ ℕ // s.degree ≤ d}) :
     selectedMinor R d cols = ((universalJetMatrix R ι σ d).submatrix id cols).det := (rfl)
 
-/-- Evaluating a selected minor at coordinates `θ` gives the corresponding maximal minor of the
-first-jet matrix of the configuration `i ↦ (θ (i, j))ⱼ`. -/
+/-- Evaluating a selected minor at coordinates {lean}`θ` gives the corresponding maximal minor of
+the first-jet matrix of the configuration $`i \mapsto (\theta (i, j))_j`. -/
 @[simp]
 theorem aeval_selectedMinor {S : Type*} [CommRing S] [Algebra R S] (θ : ι × σ → S) (d : ℕ)
     (cols : ι × Option σ → {s : σ →₀ ℕ // s.degree ≤ d}) :
@@ -177,8 +187,9 @@ theorem aeval_selectedMinor {S : Type*} [CommRing S] [Algebra R S] (θ : ι × �
     universalJetMatrix_def, ← AlgHom.coe_toRingHom, firstJetMatrix_map]
   simp
 
-/-- Evaluating a selected minor at coordinates `θ` in the coefficient ring gives the corresponding
-maximal minor of the first-jet matrix of the configuration `i ↦ (θ (i, j))ⱼ`. -/
+/-- Evaluating a selected minor at coordinates {lean}`θ` in the coefficient ring gives the
+corresponding maximal minor of the first-jet matrix of the configuration
+$`i \mapsto (\theta (i, j))_j`. -/
 @[simp]
 theorem eval_selectedMinor (θ : ι × σ → R) (d : ℕ)
     (cols : ι × Option σ → {s : σ →₀ ℕ // s.degree ≤ d}) :
@@ -212,14 +223,15 @@ theorem selectedMinor_eq_zero_of_not_injective (d : ℕ)
   rw [selectedMinor_def]
   exact Matrix.det_zero_of_column_eq hne fun k ↦ by simp [hab]
 
-/-- A selected minor in degree `d` has total degree at most `|ι| (|σ| + 1) d`. -/
+/-- A selected minor in degree {lean}`d` has total degree at most $`|\iota| (|\sigma| + 1) d`. -/
 theorem totalDegree_selectedMinor_le (d : ℕ)
     (cols : ι × Option σ → {s : σ →₀ ℕ // s.degree ≤ d}) :
     (selectedMinor R d cols).totalDegree ≤ Fintype.card ι * (Fintype.card σ + 1) * d := by
   rw [selectedMinor_def]
   simpa using totalDegree_det_submatrix_universalJetMatrix_le (R := R) d id cols
 
-/-- A selected minor in degree `d` has degree at most `|ι| (|σ| + 1) d` in each coordinate. -/
+/-- A selected minor in degree {lean}`d` has degree at most $`|\iota| (|\sigma| + 1) d` in each
+coordinate. -/
 theorem degreeOf_selectedMinor_le (d : ℕ)
     (cols : ι × Option σ → {s : σ →₀ ℕ // s.degree ≤ d}) (z : ι × σ) :
     (selectedMinor R d cols).degreeOf z ≤ Fintype.card ι * (Fintype.card σ + 1) * d :=
@@ -233,8 +245,8 @@ variable [Fintype ι] [DecidableEq ι] [Fintype σ] [DecidableEq σ] {k : Type*}
   {d : ℕ} {cols : ι × Option σ → {s : σ →₀ ℕ // s.degree ≤ d}}
 
 /-- If a selected minor pulled back along a polynomial configuration is nonzero and has
-partial degrees bounded by `B`, natural parameters `u s ≤ B s` give nonzero evaluation,
-distinct points, and a well-poised configuration after mapping into a field along `φ`. -/
+partial degrees bounded by {lean}`B`, natural parameters $`u s \le B s` give nonzero evaluation,
+distinct points, and a well-poised configuration after mapping into a field along {lean}`φ`. -/
 theorem exists_bounded_wellPoised_of_aeval_selectedMinor_ne_zero
     {R S : Type*} [CommRing R] [IsDomain R] [CharZero R] [Finite S]
     (φ : R →+* k) (hφ : Function.Injective φ)
@@ -257,9 +269,10 @@ theorem exists_bounded_wellPoised_of_aeval_selectedMinor_ne_zero
   exact ⟨u, hu, hne, injective_of_det_submatrix_firstJetMatrix_ne_zero hQ,
     wellPoised_of_isUnit_det_submatrix_firstJetMatrix (isUnit_iff_ne_zero.mpr hQk)⟩
 
-/-- **Bounded integer specialization.** A nonzero integer selected minor in degree `d` does not
-vanish at some configuration with natural coordinates at most `|ι| (|σ| + 1) d`; this configuration
-consists of distinct points and is well poised over every field of characteristic zero. -/
+/-- *Bounded integer specialization.* A nonzero integer selected minor in degree {lean}`d` does not
+vanish at some configuration with natural coordinates at most $`|\iota| (|\sigma| + 1) d`; this
+configuration consists of distinct points and is well poised over every field of characteristic
+zero. -/
 theorem exists_bounded_wellPoised_of_selectedMinor_ne_zero [CharZero k]
     (hΔ : selectedMinor ℤ d cols ≠ 0) :
     ∃ P : ι → σ → ℕ, (∀ i j, P i j ≤ Fintype.card ι * (Fintype.card σ + 1) * d) ∧

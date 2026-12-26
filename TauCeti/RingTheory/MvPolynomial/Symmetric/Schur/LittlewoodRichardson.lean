@@ -10,57 +10,67 @@ public import TauCeti.Combinatorics.Young.Partitions
 public import TauCeti.Combinatorics.Young.LittlewoodRichardson.Yamanouchi
 public import TauCeti.RingTheory.MvPolynomial.Symmetric.Schur.Bialternant
 public import TauCeti.RingTheory.MvPolynomial.Symmetric.Schur.Symmetric
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # The Littlewood–Richardson rule in Stembridge's form
 
-For Young diagrams `λ` and `μ`, the product of Schur polynomials in the alphabet `Fin N` expands
-with natural-number coefficients in the Schur polynomials,
+For Young diagrams $`\lambda` and $`\mu`, the product of Schur polynomials in the alphabet
+{forward_lean}`Fin N` expands with natural-number coefficients in the Schur polynomials,
 
-`s_λ · s_μ = ∑_ν c_ν · s_ν`,
+$`s_{\lambda} \cdot s_{\mu} = \sum_{\nu} c_{\nu} \cdot s_{\nu}`,
 
-where `c_ν` is the number of semistandard tableaux `T` of shape `μ` in the alphabet `Fin N` that are
-`λ`-Yamanouchi (`SemistandardYoungTableau.IsYamanouchi`) and whose content added to `λ` is `ν`.
-This is `TauCeti.diagramSchurPoly_mul_diagramSchurPoly`. The sum runs over the partitions `ν` of
-`|λ| + |μ|`, and no bound on the rows of `λ` or `μ` is needed. When `ν` has at most `N` rows,
-`c_ν` is the number `Nat.card (TauCeti.LRTableau λ ν μ)` of Littlewood–Richardson tableaux, by the
-bijection `TauCeti.lrTableauEquivYamanouchi`; for taller `ν` the Schur polynomial `s_ν` vanishes.
-So the coefficients may equally be taken to be the Littlewood–Richardson coefficients
-(`TauCeti.diagramSchurPoly_mul_diagramSchurPoly_eq_sum_natCard_lrTableau`).
+where $`c_{\nu}` is the number of semistandard tableaux $`T` of shape $`\mu` in the alphabet
+{forward_lean}`Fin N` that are $`\lambda`-Yamanouchi ({name}`SemistandardYoungTableau.IsYamanouchi`)
+and whose content added to $`\lambda` is $`\nu`. This is
+{forward}`TauCeti.diagramSchurPoly_mul_diagramSchurPoly`. The sum runs over the partitions $`\nu` of
+$`|\lambda| + |\mu|`, and no bound on the rows of $`\lambda` or $`\mu` is needed. When $`\nu` has at
+most $`N` rows, $`c_{\nu}` is the number
+$`\operatorname{card}(\operatorname{LRTableau}(\lambda, \nu, \mu))` of Littlewood–Richardson
+tableaux, by the bijection {name}`TauCeti.lrTableauEquivYamanouchi`; for taller $`\nu` the Schur
+polynomial $`s_{\nu}` vanishes. So the coefficients may equally be taken to be the
+Littlewood–Richardson coefficients
+({forward}`TauCeti.diagramSchurPoly_mul_diagramSchurPoly_eq_sum_natCard_lrTableau`).
 
 ## Stembridge's proof
 
-Write `δ_j = N - 1 - j` and `a_α` for the alternant of an exponent vector `α`. Since `s_μ` is
-symmetric and is the sum of the monomials `x^{c(T)}` over its tableaux, multiplying an alternant
-by it shifts the exponents by the contents
-(`TauCeti.diagramSchurPoly_mul_alternant_eq_sum`, from `TauCeti.sum_monomial_mul_alternant`):
+Write $`\delta_j = N - 1 - j` and $`a_{\alpha}` for the alternant of an exponent vector $`\alpha`.
+Since $`s_{\mu}` is symmetric and is the sum of the monomials $`x^{c(T)}` over its tableaux,
+multiplying an alternant by it shifts the exponents by the contents
+({forward}`TauCeti.diagramSchurPoly_mul_alternant_eq_sum`, from
+{name}`TauCeti.sum_monomial_mul_alternant`):
 
-`s_μ · a_{λ+δ} = ∑_T a_{λ+δ+c(T)}`.
+$`s_{\mu} \cdot a_{\lambda+\delta} = \sum_T a_{\lambda+\delta+c(T)}`.
 
-Stembridge's involution (`SemistandardYoungTableau.stembridgeInvolution`) pairs off the tableaux
-that are not `λ`-Yamanouchi: it transposes the exponent vector `λ+δ+c(T)` at two adjacent places,
-so the two alternants cancel, and a tableau it fixed would give an exponent vector with a repeated
-entry, whose alternant vanishes. What is left is the sum over the `λ`-Yamanouchi tableaux
-(`TauCeti.diagramSchurPoly_mul_alternant_betaNumber`). For those, `λ + c(T)` is a partition `ν`,
-and Jacobi's bialternant formula `a_{ν+δ} = s_ν · a_δ` turns the identity into one of Schur
-polynomials after cancelling `a_δ`. Cancelling needs a domain, so the computation runs over `ℤ`;
-both sides have natural-number coefficients, so the identity descends to `ℕ` and from there to any
-commutative semiring.
+Stembridge's involution ({name}`SemistandardYoungTableau.stembridgeInvolution`) pairs off the
+tableaux that are not $`\lambda`-Yamanouchi: it transposes the exponent vector
+$`\lambda+\delta+c(T)` at two adjacent places, so the two alternants cancel, and a tableau it fixed
+would give an exponent vector with a repeated entry, whose alternant vanishes. What is left is the
+sum over the $`\lambda`-Yamanouchi tableaux
+({forward}`TauCeti.diagramSchurPoly_mul_alternant_betaNumber`). For those, $`\lambda + c(T)` is a
+partition $`\nu`, and Jacobi's bialternant formula $`a_{\nu+\delta} = s_{\nu} \cdot a_{\delta}`
+turns the identity into one of Schur polynomials after cancelling $`a_{\delta}`. Cancelling needs a
+domain, so the computation runs over $`\mathbb{Z}`; both sides have natural-number coefficients, so
+the identity descends to $`\mathbb{N}` and from there to any commutative semiring.
 
 ## Main statements
 
-* `TauCeti.diagramSchurPoly_mul_alternant_eq_sum`: `s_μ · a_α = ∑_T a_{α+c(T)}`.
-* `TauCeti.diagramSchurPoly_mul_alternant_betaNumber`: the Littlewood–Richardson rule for
-  alternants, `s_μ · a_{λ+δ} = ∑_T a_{λ+δ+c(T)}`, the sum over the `λ`-Yamanouchi tableaux.
-* `TauCeti.diagramSchurPoly_mul_diagramSchurPoly`: **the Littlewood–Richardson rule**.
-* `TauCeti.diagramSchurPoly_mul_diagramSchurPoly_eq_sum_natCard_lrTableau`: the
-  Littlewood–Richardson rule with the Littlewood–Richardson coefficients `c^ν_{λ μ}`.
+* {forward}`TauCeti.diagramSchurPoly_mul_alternant_eq_sum`:
+  $`s_{\mu} \cdot a_{\alpha} = \sum_T a_{\alpha+c(T)}`.
+* {forward}`TauCeti.diagramSchurPoly_mul_alternant_betaNumber`: the Littlewood–Richardson rule for
+  alternants, $`s_{\mu} \cdot a_{\lambda+\delta} = \sum_T a_{\lambda+\delta+c(T)}`, the sum over the
+  $`\lambda`-Yamanouchi tableaux.
+* {forward}`TauCeti.diagramSchurPoly_mul_diagramSchurPoly`: *the Littlewood–Richardson rule*.
+* {forward}`TauCeti.diagramSchurPoly_mul_diagramSchurPoly_eq_sum_natCard_lrTableau`: the
+  Littlewood–Richardson rule with the Littlewood–Richardson coefficients $`c^{\nu}_{\lambda \mu}`.
 
 ## References
 
-* J. R. Stembridge, *A concise proof of the Littlewood–Richardson rule*, Electron. J. Combin.
-  **9** (2002), Note 5.
-* [I. G. Macdonald, *Symmetric Functions and Hall Polynomials*][macdonald1995], Chapter I,
+* J. R. Stembridge, _A concise proof of the Littlewood–Richardson rule_, Electron. J. Combin.
+  *9* (2002), Note 5.
+* {cite "macdonald1995"}[I. G. Macdonald, _Symmetric Functions and Hall Polynomials_], Chapter I,
   Section 9.
 -/
 
@@ -76,9 +86,9 @@ variable {N : ℕ}
 
 /-! ### Multiplying an alternant by a Schur polynomial -/
 
-/-- **Multiplying an alternant by a Schur polynomial** shifts its exponents by the contents of
-the tableaux: `s_μ · a_α = ∑_T a_{α + c(T)}`, the sum over the semistandard tableaux of shape `μ`
-in the alphabet `Fin N`. -/
+/-- *Multiplying an alternant by a Schur polynomial* shifts its exponents by the contents of the
+tableaux: $`s_{\mu} \cdot a_{\alpha} = \sum_T a_{\alpha + c(T)}`, the sum over the semistandard
+tableaux of shape {lean}`μ` in the alphabet {lean}`Fin N`. -/
 theorem diagramSchurPoly_mul_alternant_eq_sum {R : Type*} [CommRing R] (μ : YoungDiagram)
     (α : Fin N → ℕ) :
     diagramSchurPoly N R μ * alternant (Fin N) R α =
@@ -93,8 +103,8 @@ namespace BoundedSSYT
 
 variable {lam μ : YoungDiagram}
 
-/-- Off the `λ`-Yamanouchi tableaux, Stembridge's involution transposes two adjacent letters of
-the alphabet, so it keeps the alphabet. -/
+/-- Off the $`\lambda`-Yamanouchi tableaux, Stembridge's involution transposes two adjacent letters
+of the alphabet, so it keeps the alphabet. -/
 private theorem exists_stembridgeInvolution (T : BoundedSSYT N μ)
     (h : ¬ T.val.IsYamanouchi lam) :
     ∃ k, k + 1 < N ∧ (∀ i c, (i, c) ∈ μ → T.val.stembridgeInvolution lam i c < N) ∧
@@ -111,7 +121,7 @@ private theorem exists_stembridgeInvolution (T : BoundedSSYT N μ)
   · exact hkN
 
 open scoped Classical in
-/-- **Stembridge's involution on bounded tableaux.** -/
+/-- *Stembridge's involution on bounded tableaux.* -/
 private noncomputable def stembridge (lam : YoungDiagram) (T : BoundedSSYT N μ) :
     BoundedSSYT N μ :=
   if h : T.val.IsYamanouchi lam then T
@@ -130,7 +140,7 @@ private theorem stembridge_stembridge (T : BoundedSSYT N μ) :
     rw [coe_stembridge, coe_stembridge,
       SemistandardYoungTableau.stembridgeInvolution_stembridgeInvolution])
 
-/-- The exponent vector `λ + δ + c(T)` of the alternant contributed by a tableau. -/
+/-- The exponent vector $`\lambda + \delta + c(T)` of the alternant contributed by a tableau. -/
 private theorem betaNumber_add_weight_stembridge (T : BoundedSSYT N μ)
     (h : ¬ T.val.IsYamanouchi lam) :
     ∃ a b : Fin N, a ≠ b ∧
@@ -160,10 +170,10 @@ end BoundedSSYT
 
 open BoundedSSYT in
 open scoped Classical in
-/-- **The Littlewood–Richardson rule for alternants.** For Young diagrams `λ` and `μ`, multiplying
-the alternant `a_{λ+δ}` of the first `N` beta-numbers of `λ` by the Schur polynomial `s_μ` gives
-the sum of the alternants `a_{λ+δ+c(T)}` over the `λ`-Yamanouchi tableaux `T` of shape `μ` in the
-alphabet `Fin N`. -/
+/-- *The Littlewood–Richardson rule for alternants.* For Young diagrams $`\lambda` and {lean}`μ`,
+multiplying the alternant $`a_{\lambda+\delta}` of the first {lean}`N` beta-numbers of $`\lambda` by
+the Schur polynomial $`s_{\mu}` gives the sum of the alternants $`a_{\lambda+\delta+c(T)}` over the
+$`\lambda`-Yamanouchi tableaux $`T` of shape {lean}`μ` in the alphabet {lean}`Fin N`. -/
 theorem diagramSchurPoly_mul_alternant_betaNumber {R : Type*} [CommRing R]
     (lam μ : YoungDiagram) :
     diagramSchurPoly N R μ * alternant (Fin N) R (fun j => lam.betaNumber N j) =
@@ -190,8 +200,8 @@ namespace BoundedSSYT
 
 variable {lam μ : YoungDiagram}
 
-/-- **A `λ`-Yamanouchi tableau has a shape**: the partition `ν` of `|λ| + |μ|` whose row lengths
-are `λ + c(T)`. It is unique, as the row lengths determine a partition. -/
+/-- *A $`\lambda`-Yamanouchi tableau has a shape*: the partition $`\nu` of $`|\lambda| + |\mu|`
+whose row lengths are $`\lambda + c(T)`. It is unique, as the row lengths determine a partition. -/
 private theorem existsUnique_rowLen_eq (hlam : lam.colLen 0 ≤ N) (T : BoundedSSYT N μ)
     (hT : T.val.IsYamanouchi lam) :
     ∃! ν : (lam.card + μ.card).Partition,
@@ -219,7 +229,8 @@ end BoundedSSYT
 
 open BoundedSSYT in
 open scoped Classical in
-/-- The Littlewood–Richardson rule over `ℤ`, for `λ` with at most `N` rows. -/
+/-- The Littlewood–Richardson rule over $`\mathbb{Z}`, for $`\lambda` with at most {lean}`N` rows.
+-/
 private theorem diagramSchurPoly_mul_diagramSchurPoly_int {lam μ : YoungDiagram}
     (hlam : lam.colLen 0 ≤ N) :
     diagramSchurPoly N ℤ lam * diagramSchurPoly N ℤ μ =
@@ -261,11 +272,11 @@ private theorem diagramSchurPoly_mul_diagramSchurPoly_int {lam μ : YoungDiagram
   · exact (sum_eq_zero fun ν _ => ite_eq_right (not_and_of_not_left _ hT)).symm
 
 open scoped Classical in
-/-- **The Littlewood–Richardson rule**, in Stembridge's form. The product of the Schur
-polynomials of two Young diagrams `λ` and `μ` in the alphabet `Fin N` is the sum, over the
-partitions `ν` of `|λ| + |μ|`, of `s_ν` counted with multiplicity the number of semistandard
-tableaux `T` of shape `μ` in the alphabet `Fin N` that are `λ`-Yamanouchi and satisfy
-`λ + c(T) = ν`. -/
+/-- *The Littlewood–Richardson rule*, in Stembridge's form. The product of the Schur polynomials of
+two Young diagrams $`\lambda` and {lean}`μ` in the alphabet {lean}`Fin N` is the sum, over the
+partitions $`\nu` of $`|\lambda| + |\mu|`, of $`s_{\nu}` counted with multiplicity the number of
+semistandard tableaux $`T` of shape {lean}`μ` in the alphabet {lean}`Fin N` that are
+$`\lambda`-Yamanouchi and satisfy $`\lambda + c(T) = \nu`. -/
 theorem diagramSchurPoly_mul_diagramSchurPoly {R : Type*} [CommSemiring R]
     (lam μ : YoungDiagram) :
     diagramSchurPoly N R lam * diagramSchurPoly N R μ =
@@ -301,10 +312,11 @@ theorem diagramSchurPoly_mul_diagramSchurPoly {R : Type*} [CommSemiring R]
       (hlt.trans_le (YoungDiagram.colLen_le_of_le hle 0)), smul_zero]
 
 open scoped Classical in
-/-- **The Littlewood–Richardson rule**, with Littlewood–Richardson tableaux. The product of the
-Schur polynomials of two Young diagrams `λ` and `μ` in the alphabet `Fin N` is the sum, over the
-partitions `ν` of `|λ| + |μ|`, of `s_ν` counted with multiplicity the Littlewood–Richardson
-coefficient `c^ν_{λ μ} = Nat.card (LRTableau λ ν μ)`. -/
+/-- *The Littlewood–Richardson rule*, with Littlewood–Richardson tableaux. The product of the Schur
+polynomials of two Young diagrams $`\lambda` and {lean}`μ` in the alphabet {lean}`Fin N` is the sum,
+over the partitions $`\nu` of $`|\lambda| + |\mu|`, of $`s_{\nu}` counted with multiplicity the
+Littlewood–Richardson coefficient $`c^{\nu}_{\lambda \mu}`, the cardinality ({name}`Nat.card`) of
+{name}`LRTableau` $`\lambda`, $`\nu`, $`\mu`. -/
 theorem diagramSchurPoly_mul_diagramSchurPoly_eq_sum_natCard_lrTableau {R : Type*}
     [CommSemiring R] (lam μ : YoungDiagram) :
     diagramSchurPoly N R lam * diagramSchurPoly N R μ =

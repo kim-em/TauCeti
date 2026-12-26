@@ -9,39 +9,44 @@ public import Mathlib.Algebra.Order.Antidiag.Finsupp
 public import Mathlib.RingTheory.MvPolynomial.Homogeneous
 public import TauCeti.RingTheory.MvPolynomial.Block.Subst
 public import TauCeti.RingTheory.MvPolynomial.HasseDeriv.Taylor
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Hasse derivatives after a linear substitution
 
-Substitute linear forms `gₛ(Y)` (homogeneous polynomials of degree one) for the variables `Xₛ` of
-a polynomial `G`. Since `gₛ(Y + T) = gₛ(Y) + gₛ(T)`, the Taylor expansion of `G` at `g(Y)` gives
-the chain rule for Hasse derivatives
-`∂_Y^k (G(g(Y))) = ∑_{|e| = |k|} c_{e,k} (∂_X^e G)(g(Y))`, where `c_{e,k} = [T^k] g(T)^e`.
+Substitute linear forms $`g_s(Y)` (homogeneous polynomials of degree one) for the variables $`X_s`
+of a polynomial $`G`. Since $`g_s(Y + T) = g_s(Y) + g_s(T)`, the Taylor expansion of $`G` at $`g(Y)`
+gives the chain rule for Hasse derivatives
+$`\partial_Y^k (G(g(Y))) = \sum_{|e| = |k|} c_{e,k} (\partial_X^e G)(g(Y))`, where
+$`c_{e,k} = [T^k] g(T)^e`.
 
-For a *block-linear* substitution `X_{h,l} = ∑ₐ A_{h,l,a} Y_{h,a}`
-(`MvPolynomial.blockLinearForm` in `TauCeti.RingTheory.MvPolynomial.Block.Subst`), in which the
-variables of block `h` only involve the parameters of block `h`, the coefficient `c_{e,k}`
-vanishes unless `e` and `k` have the same degree `∑ₗ e_{h,l} = ∑ₐ k_{h,a}` in every block.
-Consequently a nonzero jet of the substituted polynomial `(∂^i F)(AY)` at a point `y` forces a
-nonzero jet `∂^(i + e) F` of `F` at `Ay`, with `e` of the same block degrees as `k`. This is how
-a nonzero jet of an auxiliary polynomial restricted to a family of subspaces produces a nonzero jet
-of the polynomial itself, in Schmidt's subspace theorem.
+For a _block-linear_ substitution $`X_{h,l} = \sum_a A_{h,l,a} Y_{h,a}`
+({name}`MvPolynomial.blockLinearForm` in {module}`TauCeti.RingTheory.MvPolynomial.Block.Subst`), in
+which the variables of block $`h` only involve the parameters of block $`h`, the coefficient
+$`c_{e,k}` vanishes unless $`e` and $`k` have the same degree $`\sum_l e_{h,l} = \sum_a k_{h,a}` in
+every block. Consequently a nonzero jet of the substituted polynomial $`(\partial^i F)(AY)` at a
+point $`y` forces a nonzero jet $`\partial^{i + e} F` of $`F` at $`Ay`, with $`e` of the same block
+degrees as $`k`. This is how a nonzero jet of an auxiliary polynomial restricted to a family of
+subspaces produces a nonzero jet of the polynomial itself, in Schmidt's subspace theorem.
 
 ## Main results
 
-* `MvPolynomial.taylor_X_map_C_of_isHomogeneous_one`: a linear form satisfies
-  `ℓ(X + Y) = ℓ(X) + ℓ(Y)`.
-* `MvPolynomial.hasseDeriv_aeval`: the chain rule for Hasse derivatives after substituting
+* {forward}`MvPolynomial.taylor_X_map_C_of_isHomogeneous_one`: a linear form satisfies
+  $`\mathcal{l}(X + Y) = \mathcal{l}(X) + \mathcal{l}(Y)`.
+* {forward}`MvPolynomial.hasseDeriv_aeval`: the chain rule for Hasse derivatives after substituting
   linear forms.
-* `MvPolynomial.hasseDeriv_aeval_blockLinearForm_hasseDeriv`: the chain rule
-  `∂_Y^k ((∂_X^i F)(AY)) = ∑_{e ∈ E(k)} c_{e,k} binom(i + e, i) (∂_X^(i + e) F)(AY)`, the sum
-  running over the `e` with the block degrees of `k`.
-* `MvPolynomial.exists_eval_hasseDeriv_ne_zero_of_blockLinearForm`: a nonzero jet of `(∂^i F)(AY)`
-  at `y` gives a nonzero jet `∂^(i + e) F` at `Ay` with `e` of the block degrees of `k`.
+* {forward}`MvPolynomial.hasseDeriv_aeval_blockLinearForm_hasseDeriv`: the chain rule
+  $`\partial_Y^k ((\partial_X^i F)(AY)) = \sum_{e \in E(k)} c_{e,k} \binom{i + e}{i} (\partial_X^{i + e} F)(AY)`,
+  the sum running over the $`e` with the block degrees of $`k`.
+* {forward}`MvPolynomial.exists_eval_hasseDeriv_ne_zero_of_blockLinearForm`: a nonzero jet of
+  $`(\partial^i F)(AY)` at $`y` gives a nonzero jet $`\partial^{i + e} F` at $`Ay` with $`e` of the
+  block degrees of $`k`.
 
 ## References
 
-* J.-H. Evertse, *An improvement of the quantitative subspace theorem*, Compositio Math. 101
+* J.-H. Evertse, _An improvement of the quantitative subspace theorem_, Compositio Math. 101
   (1996), §7, Lemma 26.
 -/
 
@@ -55,8 +60,9 @@ variable {R σ τ : Type*} [CommSemiring R]
 
 section LinearForm
 
-/-- A linear form `ℓ` (a homogeneous polynomial of degree one) satisfies
-`ℓ(X + Y) = ℓ(X) + ℓ(Y)`: its Taylor shift at the generic point is `ℓ(X) + ℓ(Y)`. -/
+/-- A linear form {lean}`ℓ` (a homogeneous polynomial of degree one) satisfies
+$`\mathcal{l}(X + Y) = \mathcal{l}(X) + \mathcal{l}(Y)`: its Taylor shift at the generic point is
+$`\mathcal{l}(X) + \mathcal{l}(Y)`. -/
 theorem taylor_X_map_C_of_isHomogeneous_one {ℓ : MvPolynomial τ R} (hℓ : ℓ.IsHomogeneous 1) :
     taylor (X : τ → MvPolynomial τ R) (map C ℓ) = map C ℓ + C ℓ := by
   have hmem : ℓ ∈ Submodule.span R (Set.range (X : τ → MvPolynomial τ R)) := by
@@ -75,8 +81,8 @@ theorem taylor_X_map_C_of_isHomogeneous_one {ℓ : MvPolynomial τ R} (hℓ : �
     rw [smul_eq_C_mul, map_mul, map_mul, hx, map_C, taylor_C, map_mul]
     ring
 
-/-- Substituting linear forms `g` commutes with Taylor shifts at the generic point:
-`G(g(Y + T)) = ∑_e (∂^e G)(g(Y)) g(T)^e`. -/
+/-- Substituting linear forms {lean}`g` commutes with Taylor shifts at the generic point:
+$`G(g(Y + T)) = \sum_e (\partial^e G)(g(Y)) g(T)^e`. -/
 theorem taylor_X_map_C_aeval {g : σ → MvPolynomial τ R} (hg : ∀ s, (g s).IsHomogeneous 1)
     (G : MvPolynomial σ R) :
     taylor (X : τ → MvPolynomial τ R) (map C (aeval g G)) =
@@ -90,9 +96,9 @@ theorem taylor_X_map_C_aeval {g : σ → MvPolynomial τ R} (hg : ∀ s, (g s).I
       taylor_X_map_C_of_isHomogeneous_one (hg s), eval₂_add, eval₂_X, eval₂_C,
       RingHom.coe_comp, Function.comp_apply, AlgHom.toRingHom_eq_coe, RingHom.coe_coe]
 
-/-- **The chain rule for Hasse derivatives** after substituting linear forms `gₛ` for the
-variables `Xₛ`: `∂^k (G(g)) = ∑_{|e| = |k|} c_{e,k} (∂^e G)(g)`, where `c_{e,k} = [Y^k] g^e` is
-the coefficient of `Y^k` in `∏ₛ gₛ^(eₛ)`. -/
+/-- *The chain rule for Hasse derivatives* after substituting linear forms $`g_s` for the variables
+$`X_s`: $`\partial^k (G(g)) = \sum_{|e| = |k|} c_{e,k} (\partial^e G)(g)`, where
+$`c_{e,k} = [Y^k] g^e` is the coefficient of $`Y^k` in $`\prod_s g_s^{e_s}`. -/
 theorem hasseDeriv_aeval [Fintype σ] [DecidableEq σ] {g : σ → MvPolynomial τ R}
     (hg : ∀ s, (g s).IsHomogeneous 1) (k : τ →₀ ℕ) (G : MvPolynomial σ R) :
     hasseDeriv k (aeval g G) =
@@ -129,10 +135,10 @@ section BlockLinear
 
 variable {ι κ : Type*} [Fintype τ]
 
-/-- **The chain rule for a block-linear substitution**:
-`∂_Y^k ((∂_X^i F)(AY)) = ∑_{e ∈ E(k)} c_{e,k} binom(i + e, i) (∂_X^(i + e) F)(AY)`, where
-`c_{e,k} = [Y^k] ∏_{h,l} (∑ₐ A_{h,l,a} Y_{h,a})^(e_{h,l})` and `E(k)` consists of the `e` with
-the block degrees `∑ₗ e_{h,l} = ∑ₐ k_{h,a}` of `k`. -/
+/-- *The chain rule for a block-linear substitution*:
+$`\partial_Y^k ((\partial_X^i F)(AY)) = \sum_{e \in E(k)} c_{e,k} \binom{i + e}{i} (\partial_X^{i + e} F)(AY)`,
+where $`c_{e,k} = [Y^k] \prod_{h,l} (\sum_a A_{h,l,a} Y_{h,a})^{e_{h,l}}` and $`E(k)` consists of
+the $`e` with the block degrees $`\sum_l e_{h,l} = \sum_a k_{h,a}` of {lean}`k`. -/
 theorem hasseDeriv_aeval_blockLinearForm_hasseDeriv [Fintype ι] [Fintype κ] [DecidableEq ι]
     [DecidableEq κ] (A : ι → κ → τ → R) (F : MvPolynomial (ι × κ) R) (i : ι × κ →₀ ℕ)
     (k : ι × τ →₀ ℕ) :
@@ -146,9 +152,11 @@ theorem hasseDeriv_aeval_blockLinearForm_hasseDeriv [Fintype ι] [Fintype κ] [D
   refine sum_congr rfl fun e _ ↦ ?_
   rw [← LinearMap.comp_apply, hasseDeriv_comp, LinearMap.smul_apply, map_nsmul, add_comm e]
 
-/-- **Nonzero jets after a block-linear substitution.** If the jet `∂_Y^k` of the substituted
-derivative `(∂_X^i F)(AY)` is nonzero at `y`, then some jet `∂^(i + e) F` of `F` is nonzero at the
-point `Ay`, where `e` has the block degrees `∑ₗ e_{h,l} = ∑ₐ k_{h,a}` of `k`. -/
+/-- *Nonzero jets after a block-linear substitution.* If the jet $`\partial_Y^k` of the substituted
+derivative $`(\partial_X^i F)(AY)` is nonzero at {lean}`y`, then some jet $`\partial^{i + e} F` of
+{lean}`F` is nonzero at the point $`Ay`, where $`e` has the block degrees
+$`\sum_l e_{h,l} = \sum_a k_{h,a}` of {lean}`k`.
+-/
 theorem exists_eval_hasseDeriv_ne_zero_of_blockLinearForm [Finite ι] [Fintype κ]
     (A : ι → κ → τ → R) (F : MvPolynomial (ι × κ) R) (i : ι × κ →₀ ℕ) (k : ι × τ →₀ ℕ)
     (y : ι × τ → R) (h : eval y (hasseDeriv k (aeval (blockLinearForm A) (hasseDeriv i F))) ≠ 0) :

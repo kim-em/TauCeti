@@ -10,14 +10,16 @@ public import Mathlib.RingTheory.Polynomial.Quotient
 public import Mathlib.RingTheory.TensorProduct.MvPolynomial
 public import Mathlib.RingTheory.TensorProduct.Quotient
 
+set_option doc.verso true
+
 /-!
 # Polynomial quotients and coefficient extension
 
-Monomials span every polynomial quotient, and a constant factor `C a` acts on a class through
-scalar multiplication by `a`. The canonical tensor-product equivalence identifies
+Monomials span every polynomial quotient, and a constant factor {name}`MvPolynomial.C` $`a` acts on
+a class through scalar multiplication by $`a`. The canonical tensor-product equivalence identifies
 coefficient extension of a quotient with the quotient by the extended ideal. We also give
-simplification lemmas for both directions of the equivalence between polynomials over a
-quotient ring and the polynomial ring modulo the extended coefficient ideal.
+simplification lemmas for both directions of the equivalence between polynomials over a quotient
+ring and the polynomial ring modulo the extended coefficient ideal.
 -/
 
 public section
@@ -28,7 +30,7 @@ namespace MvPolynomial
 
 variable {n A B : Type*} [CommRing A] [CommRing B]
 
-/-- The images of the monomials span `A[n] ⧸ I` as an `A`-module. -/
+/-- The images of the monomials span $`A[n] / I` as an {lean}`A`-module. -/
 @[simp]
 theorem _root_.Ideal.span_range_mk_monomial_eq_top (I : Ideal (MvPolynomial n A)) :
     Submodule.span A (Set.range fun m : n →₀ ℕ ↦ Ideal.Quotient.mk I (monomial m 1)) = ⊤ := by
@@ -37,7 +39,8 @@ theorem _root_.Ideal.span_range_mk_monomial_eq_top (I : Ideal (MvPolynomial n A)
   rwa [Submodule.map_span, Submodule.map_top, LinearMap.range_eq_top.mpr
     (Ideal.Quotient.mkₐ_surjective A I), ← Set.range_comp, coe_basisMonomials] at this
 
-/-- In a polynomial quotient, the class of `C a * p` is `a` times the class of `p`. -/
+/-- In a polynomial quotient, the class of {lean}`C a * p` is {lean}`a` times the class of
+{lean}`p`. -/
 theorem _root_.Ideal.Quotient.mk_C_mul (I : Ideal (MvPolynomial n A)) (a : A)
     (p : MvPolynomial n A) : Ideal.Quotient.mk I (C a * p) = a • Ideal.Quotient.mk I p := by
   rw [C_mul', ← Ideal.Quotient.mkₐ_eq_mk A, map_smul]
@@ -70,7 +73,8 @@ namespace MvPolynomial
 
 variable {σ R : Type*} [CommRing R] {I : Ideal R}
 
-/-- `quotientEquivQuotientMvPolynomial I` sends `p.map (mk I)` to `mk (I.map C) p`. -/
+/-- {lean}`quotientEquivQuotientMvPolynomial I` sends {lean}`p.map (Ideal.Quotient.mk I)` to
+{lean}`Ideal.Quotient.mk (I.map (C : R →+* MvPolynomial σ R)) p`. -/
 @[simp] theorem quotientEquivQuotientMvPolynomial_map_mk (p : MvPolynomial σ R) :
     quotientEquivQuotientMvPolynomial I (p.map (Ideal.Quotient.mk I)) =
       Ideal.Quotient.mk (Ideal.map C I : Ideal (MvPolynomial σ R)) p := by
@@ -81,7 +85,9 @@ variable {σ R : Type*} [CommRing R] {I : Ideal R}
     rw [map_mul, map_mul, map_mul, hp]
     simp [quotientEquivQuotientMvPolynomial]
 
-/-- `(quotientEquivQuotientMvPolynomial I).symm` sends `mk (I.map C) p` to `p.map (mk I)`. -/
+/-- {lean}`(quotientEquivQuotientMvPolynomial I).symm` sends
+{lean}`Ideal.Quotient.mk (I.map (C : R →+* MvPolynomial σ R)) p` to
+{lean}`p.map (Ideal.Quotient.mk I)`. -/
 @[simp] theorem quotientEquivQuotientMvPolynomial_symm_mk (p : MvPolynomial σ R) :
     (quotientEquivQuotientMvPolynomial I).symm
         (Ideal.Quotient.mk (Ideal.map C I : Ideal (MvPolynomial σ R)) p) =

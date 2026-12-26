@@ -9,6 +9,8 @@ public import TauCeti.RingTheory.MvPolynomial.Symmetric.Schur.Basis
 public import Mathlib.LinearAlgebra.TensorProduct.Basis
 public import Mathlib.RingTheory.TensorProduct.MvPolynomial
 
+set_option doc.verso true
+
 /-!
 # Scalar extension of homogeneous symmetric polynomials
 
@@ -19,9 +21,9 @@ characteristic. Its Schur coordinates are obtained by extending coefficients in 
 Schur basis. These statements concern the polynomial grading, with the coefficient rings
 placed in degree zero; doubling that grading gives the usual quantum degrees.
 
-We use the finite-alphabet Schur bases `TauCeti.schurPolyBasis` and Mathlib's
-`Module.Basis.baseChange`. The Schur convention is Macdonald's
-*Symmetric Functions and Hall Polynomials*, Chapter I, §3.
+We use the finite-alphabet Schur bases {name}`TauCeti.schurPolyBasis` and Mathlib's
+{name}`Module.Basis.baseChange`. The Schur convention is Macdonald's
+_Symmetric Functions and Hall Polynomials_, Chapter I, §3.
 -/
 
 public section
@@ -34,8 +36,8 @@ open MvPolynomial TensorProduct
 
 variable (σ R S : Type*) [Fintype σ] [CommRing R] [CommRing S] [Algebra R S] (n : ℕ)
 
-/-- Extension of scalars on the symmetric homogeneous polynomials of degree `n`.
-The comparison identifies the scalar-extended Schur basis with the Schur basis over `S`. -/
+/-- Extension of scalars on the symmetric homogeneous polynomials of degree {lean}`n`.
+The comparison identifies the scalar-extended Schur basis with the Schur basis over {lean}`S`. -/
 def symmetricHomogeneousBaseChangeEquiv :
     S ⊗[R] symmetricHomogeneousSubmodule σ R n ≃ₗ[S]
       symmetricHomogeneousSubmodule σ S n :=

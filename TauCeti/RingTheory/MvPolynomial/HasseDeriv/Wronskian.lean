@@ -9,17 +9,20 @@ public import Mathlib.Algebra.CharZero.Infinite
 public import Mathlib.LinearAlgebra.Matrix.Determinant.Basic
 public import TauCeti.RingTheory.MvPolynomial.Kronecker
 public import TauCeti.RingTheory.Polynomial.HasseWronskian
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Generalized Wronskians of multivariate polynomials
 
-For a family `f : Fin m → MvPolynomial σ R` and a family of multi-indices `D : Fin m → σ →₀ ℕ`,
-the *generalized Wronskian* `W_D(f)` is the determinant `det (∂^(D k) f_l)` of the `m × m`
-matrix whose `(k, l)` entry is the `D k`-th Hasse derivative of `f_l`. The row family is
-*admissible* when `|D k| ≤ k` for every `k`; admissibility is a hypothesis of the theorems, not
-part of the definition. With the rows `D k = k eᵢ` and a family of polynomials in the single
-variable `Xᵢ`, the generalized Wronskian is the one-variable Hasse Wronskian
-`Polynomial.hasseWronskian`.
+For a family $`f : \operatorname{Fin}(m) \to \operatorname{MvPolynomial}(\sigma, R)` and a family of
+multi-indices {forward_lean (ns := MvPolynomial)}`D : Fin m → σ →₀ ℕ`, the _generalized Wronskian_
+$`W_D(f)` is the determinant $`\det(\partial^{D(k)} f_l)` of the $`m \times m` matrix whose
+$`(k, l)` entry is the $`D(k)`-th Hasse derivative of $`f_l`. The row family is _admissible_ when
+$`|D k| \le k` for every $`k`; admissibility is a hypothesis of the theorems, not part of the
+definition. With the rows $`D k = k e_i` and a family of polynomials in the single variable $`X_i`,
+the generalized Wronskian is the one-variable Hasse Wronskian {name}`Polynomial.hasseWronskian`.
 
 Over an integral domain a linearly dependent family has vanishing generalized Wronskians for every
 row family. Over a field of characteristic zero the converse holds in the following form: a
@@ -29,45 +32,51 @@ in several variables at a point; admissibility controls their degrees.
 
 ## Main definitions
 
-* `MvPolynomial.genWronskian D f`: the determinant of the Hasse derivatives `∂^(D k) f_l`.
+* {forward}`MvPolynomial.genWronskian` $`D` $`f`: the determinant of the Hasse derivatives
+  $`\partial^{D(k)} f_l`.
 
 ## Main results
 
-* `MvPolynomial.map_genWronskian`, `MvPolynomial.eval_genWronskian`: generalized Wronskians
-  commute with maps of coefficient rings and with evaluation.
-* `MvPolynomial.genWronskian_single_toMvPolynomial`: in a single variable, with rows `k eᵢ`,
-  the generalized Wronskian is the Hasse Wronskian.
-* `MvPolynomial.genWronskian_eq_zero_of_not_linearIndependent`: over an integral domain,
+* {forward}`MvPolynomial.map_genWronskian`, {forward}`MvPolynomial.eval_genWronskian`: generalized
+  Wronskians commute with maps of coefficient rings and with evaluation.
+* {forward}`MvPolynomial.genWronskian_single_toMvPolynomial`: in a single variable, with rows
+  $`k e_i`, the generalized Wronskian is the Hasse Wronskian.
+* {forward}`MvPolynomial.genWronskian_eq_zero_of_not_linearIndependent`: over an integral domain,
   dependent families have vanishing generalized Wronskians.
-* `MvPolynomial.det_hasseDeriv_sum_mul_toMvPolynomial`: for `P = ∑ₖ fₖ · gₖ(Xᵢ)` with the `fₖ`
-  free of `Xᵢ` and rows `D k` that do not differentiate in `Xᵢ` (`D k i = 0` for every `k`), the
-  determinant `det (∂^(D k + l eᵢ) P)` is the product of the generalized Wronskian of the `fₖ`
-  and the Hasse Wronskian of the `gₖ`.
-* `MvPolynomial.linearIndependent_iff_exists_genWronskian_ne_zero`: over a field of
+* {forward}`MvPolynomial.det_hasseDeriv_sum_mul_toMvPolynomial`: for
+  $`P = \sum_k f_k \cdot g_k(X_i)` with the $`f_k` free of $`X_i` and rows $`D(k)` that do not
+  differentiate in $`X_i` ($`D(k)(i) = 0` for every $`k`), the determinant
+  $`\det(\partial^{D(k) + l e_i} P)` is the product of the generalized Wronskian of the $`f_k` and
+  the Hasse Wronskian of the $`g_k`.
+* {forward}`MvPolynomial.linearIndependent_iff_exists_genWronskian_ne_zero`: over a field of
   characteristic zero, a family is linearly independent if and only if some admissible generalized
   Wronskian is nonzero.
 
 ## Implementation notes
 
-The nonvanishing direction reduces to one variable. The Kronecker substitution `Xₛ ↦ T ^ eₛ`,
-for a weight `e` separating the exponents of the family, preserves linear independence, so the
-image family has a nonzero Hasse Wronskian, which survives evaluation at some point `a`.
-Translating `T` to `a + U` turns the substitution into `Xₛ ↦ (U + a) ^ eₛ - a ^ eₛ`, whose
-images have no constant term. Hence the `k`-th Hasse derivative of an image, evaluated at `a`,
-is a linear combination of Hasse derivatives `∂^ν f` of total order `|ν| ≤ k`, evaluated at
-`(a ^ eₛ)ₛ`. Expanding the determinant multilinearly in its rows exhibits a nonzero admissible
+The nonvanishing direction reduces to one variable. The Kronecker substitution $`X_s \mapsto T^e_s`,
+for a weight $`e` separating the exponents of the family, preserves linear independence, so the
+image family has a nonzero Hasse Wronskian, which survives evaluation at some point $`a`.
+Translating $`T` to $`a + U` turns the substitution into $`X_s \mapsto (U + a)^e_s - a^e_s`, whose
+images have no constant term. Hence the $`k`-th Hasse derivative of an image, evaluated at $`a`, is
+a linear combination of Hasse derivatives $`\partial^\nu f` of total order $`|\nu| \le k`, evaluated
+at $`(a^e_s)_s`. Expanding the determinant multilinearly in its rows exhibits a nonzero admissible
 generalized Wronskian.
 
 ## References
 
-* L. Pottmeyer, *Diophantine Approximation*, lecture notes (version of 17 January 2022), §3.3:
+* L. Pottmeyer, _Diophantine Approximation_, lecture notes (version of 17 January 2022), §3.3:
   Definition 3.3.5, Theorem 3.3.7 and Lemma 3.3.9.
-* E. Bombieri and W. Gubler, *Heights in Diophantine Geometry*, Cambridge University Press
+* E. Bombieri and W. Gubler, _Heights in Diophantine Geometry_, Cambridge University Press
   (2006), Proposition 6.3.10, whose proof by Kronecker substitution is followed here.
 * The proof plan (separating weights, translated substitution and multilinear expansion of the
-  determinant) is adapted from Ralf Stephan's `DiophantineApproximation/GeneralizedWronskian.lean`
-  in [`rwst/Subspace-Theorems`](https://github.com/rwst/Subspace-Theorems), commit
-  `5cff93ceb4b69b2048473301411763febe96bb3f` (Apache 2.0).
+  determinant) is adapted from Ralf Stephan's
+  [DiophantineApproximation/GeneralizedWronskian.lean][GeneralizedWronskian] in
+  [rwst/Subspace-Theorems](https://github.com/rwst/Subspace-Theorems), commit
+  [5cff93ceb4b69b2048473301411763febe96bb3f][SubspaceTheorems-5cff93c] (Apache 2.0).
+
+[GeneralizedWronskian]: https://github.com/rwst/Subspace-Theorems/blob/5cff93ceb4b69b2048473301411763febe96bb3f/DiophantineApproximation/GeneralizedWronskian.lean
+[SubspaceTheorems-5cff93c]: https://github.com/rwst/Subspace-Theorems/tree/5cff93ceb4b69b2048473301411763febe96bb3f
 -/
 
 public section
@@ -80,26 +89,28 @@ open Matrix Finset Finsupp
 
 variable {R S σ : Type*} [CommRing R] [CommRing S] {m : ℕ}
 
-/-- The generalized Wronskian `W_D(f)` of a family `f : Fin m → MvPolynomial σ R` with respect to
-the row family `D : Fin m → σ →₀ ℕ`: the determinant of the matrix whose `(k, l)` entry is the
-Hasse derivative `∂^(D k) f_l`. The generalized Wronskian of the empty family is `1`. -/
+/-- The generalized Wronskian $`W_D(f)` of a family {lean}`f : Fin m → MvPolynomial σ R` with
+respect to the row family {lean}`D : Fin m → σ →₀ ℕ`: the determinant of the matrix whose $`(k, l)`
+entry is the Hasse derivative $`\partial^{D(k)} f_l`. The generalized Wronskian of the empty family
+is $`1`.
+-/
 def genWronskian (D : Fin m → σ →₀ ℕ) (f : Fin m → MvPolynomial σ R) : MvPolynomial σ R :=
   (of fun k l ↦ hasseDeriv (D k) (f l)).det
 
 /-- The generalized Wronskian is the determinant of the matrix of Hasse derivatives
-`∂^(D k) f_l`. -/
+$`\partial^{D(k)} f_l`. -/
 theorem genWronskian_def (D : Fin m → σ →₀ ℕ) (f : Fin m → MvPolynomial σ R) :
     genWronskian D f = (of fun k l ↦ hasseDeriv (D k) (f l)).det := by
   rw [genWronskian]
 
-/-- The generalized Wronskian of the empty family is `1`. -/
+/-- The generalized Wronskian of the empty family is $`1`. -/
 @[simp]
 theorem genWronskian_fin_zero (D : Fin 0 → σ →₀ ℕ) (f : Fin 0 → MvPolynomial σ R) :
     genWronskian D f = 1 := by
   rw [genWronskian_def, det_fin_zero]
 
-/-- The generalized Wronskian of a single polynomial `f₀` is `∂^(D 0) f₀`; for the admissible row
-`D 0 = 0` it is `f₀`. -/
+/-- The generalized Wronskian of a single polynomial $`f_0` is $`\partial^{D(0)} f_0`; for the
+admissible row {lean}`D 0 = 0` it is $`f_0`. -/
 @[simp]
 theorem genWronskian_fin_one (D : Fin 1 → σ →₀ ℕ) (f : Fin 1 → MvPolynomial σ R) :
     genWronskian D f = hasseDeriv (D 0) (f 0) := by
@@ -114,14 +125,14 @@ theorem map_genWronskian (g : R →+* S) (D : Fin m → σ →₀ ℕ) (f : Fin 
   ext1 k l
   simp [hasseDeriv_map]
 
-/-- Evaluating a generalized Wronskian at `x` gives the determinant of the values of the Hasse
-derivatives `∂^(D k) f_l` at `x`. -/
+/-- Evaluating a generalized Wronskian at {lean}`x` gives the determinant of the values of the Hasse
+derivatives $`\partial^{D(k)} f_l` at {lean}`x`. -/
 theorem eval_genWronskian (x : σ → R) (D : Fin m → σ →₀ ℕ) (f : Fin m → MvPolynomial σ R) :
     eval x (genWronskian D f) = (of fun k l ↦ eval x (hasseDeriv (D k) (f l))).det := by
   rw [genWronskian_def, RingHom.map_det]
   congr 1
 
-/-- In the single variable `Xᵢ`, with rows `D k = k eᵢ`, the generalized Wronskian is the
+/-- In the single variable $`X_i`, with rows $`D k = k e_i`, the generalized Wronskian is the
 one-variable Hasse Wronskian. -/
 @[simp]
 theorem genWronskian_single_toMvPolynomial (i : σ) (g : Fin m → Polynomial R) :
@@ -146,10 +157,11 @@ theorem genWronskian_eq_zero_of_not_linearIndependent [IsDomain R] (D : Fin m �
     rw [map_smul, smul_eq_C_mul, mul_comm]
   simpa [mulVec, dotProduct, hc] using hk
 
-/-- **Separation of variables for generalized Wronskians** (Pottmeyer, Lemma 3.3.9). Let
-`P = ∑ₖ fₖ · gₖ(Xᵢ)`, where no `fₖ` involves `Xᵢ`, and let the rows `D k` not differentiate in
-`Xᵢ`. Then the determinant of the Hasse derivatives `∂^(D k + l eᵢ) P` is the product of the
-generalized Wronskian `W_D(f)` and the Hasse Wronskian of the `gₖ`, placed in `Xᵢ`. -/
+/-- *Separation of variables for generalized Wronskians* (Pottmeyer, Lemma 3.3.9). Let
+$`P = \sum_k f_k \cdot g_k(X_i)`, where no $`f_k` involves $`X_i`, and let the rows $`D(k)` not
+differentiate in $`X_i`. Then the determinant of the Hasse derivatives $`\partial^{D(k) + l e_i} P`
+is the product of the generalized Wronskian $`W_D(f)` and the Hasse Wronskian of the $`g_k`, placed
+in $`X_i`. -/
 theorem det_hasseDeriv_sum_mul_toMvPolynomial {i : σ} {D : Fin m → σ →₀ ℕ} (hD : ∀ k, D k i = 0)
     {f : Fin m → MvPolynomial σ R} (hf : ∀ k, i ∉ (f k).vars) (g : Fin m → Polynomial R) :
     (of fun k l : Fin m ↦
@@ -173,7 +185,7 @@ theorem det_hasseDeriv_sum_mul_toMvPolynomial {i : σ} {D : Fin m → σ →₀ 
 /-! ### The generalized Wronskian criterion -/
 
 /-- Over a field of characteristic zero, a linearly independent family of polynomials has a
-nonzero generalized Wronskian with admissible rows `|D k| ≤ k`. -/
+nonzero generalized Wronskian with admissible rows $`|D k| \le k`. -/
 theorem exists_genWronskian_ne_zero {K : Type*} [Field K] [CharZero K]
     {f : Fin m → MvPolynomial σ K} (hf : LinearIndependent K f) :
     ∃ D : Fin m → σ →₀ ℕ, (∀ k, (D k).degree ≤ k) ∧ genWronskian D f ≠ 0 := by
@@ -228,9 +240,9 @@ theorem exists_genWronskian_ne_zero {K : Type*} [Field K] [CharZero K]
   refine ⟨p, fun k ↦ (mem_filter.mp (Fintype.mem_piFinset.mp hp k)).2,
     fun h0 ↦ right_ne_zero_of_mul hpne (by rw [h0, map_zero])⟩
 
-/-- **The generalized Wronskian criterion.** Over a field of characteristic zero, a family of
+/-- *The generalized Wronskian criterion.* Over a field of characteristic zero, a family of
 multivariate polynomials is linearly independent if and only if some generalized Wronskian with
-admissible rows `|D k| ≤ k` is nonzero. -/
+admissible rows $`|D k| \le k` is nonzero. -/
 theorem linearIndependent_iff_exists_genWronskian_ne_zero {K : Type*} [Field K] [CharZero K]
     {f : Fin m → MvPolynomial σ K} :
     LinearIndependent K f ↔ ∃ D : Fin m → σ →₀ ℕ, (∀ k, (D k).degree ≤ k) ∧ genWronskian D f ≠ 0 :=
